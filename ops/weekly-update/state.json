@@ -2754,7 +2754,7 @@
       "editions": [
         "source:undated:anima-deeper-components"
       ],
-      "status": "written",
+      "status": "published",
       "public_plan_sha256": "c5bab09376b7362d4a1a5269bdb996515724e4fa72589fbac5910ca3883dcf98",
       "scope": "57 additional component passports and nine supplier research updates; preserve all existing products, related software and relations.",
       "preparation": {
@@ -2809,7 +2809,7 @@
         "xlsx_sha256": "7b6009054b7f33048741bd24f3c0c668614fb2bb794a6bd0e2fd55c16557de5c"
       },
       "publication": {
-        "status": "web_published_backend_blocked",
+        "status": "published",
         "support_pr": 842,
         "support_ci": 49341470540,
         "support_merge": "310b9cf75df6c440bef45b29ed1899928b82991c",
@@ -2971,6 +2971,209 @@
           "supplier_profiles": 23,
           "suppliers_with_product_coverage": 18,
           "supplier_product_links": 92
+        },
+        "backend_completion": {
+          "imports": [
+            {
+              "step": "products-1",
+              "workflow_run": 49537475253,
+              "run_id": "imp_avUFKzfp2wn-xiPn",
+              "snapshot": "2026-12-15T12:14:39.000Z",
+              "scope": [
+                "hardware",
+                "component-classification",
+                "component-robot-relations"
+              ],
+              "changes": {
+                "hardware": {
+                  "added": 32,
+                  "changed": 18,
+                  "removed": 0,
+                  "unchanged": 138
+                },
+                "component-classification": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 5
+                },
+                "component-robot-relations": {
+                  "added": 7,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 3
+                }
+              },
+              "estimated_rows_written": 776
+            },
+            {
+              "step": "products-2",
+              "workflow_run": 49537729223,
+              "run_id": "imp_srIxEnickthvh-Ye",
+              "snapshot": "2026-12-15T12:16:08.000Z",
+              "scope": [
+                "hardware",
+                "component-classification",
+                "component-robot-relations"
+              ],
+              "changes": {
+                "hardware": {
+                  "added": 17,
+                  "changed": 33,
+                  "removed": 0,
+                  "unchanged": 155
+                },
+                "component-classification": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 5
+                },
+                "component-robot-relations": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 10
+                }
+              },
+              "estimated_rows_written": 772
+            },
+            {
+              "step": "products-3",
+              "workflow_run": 49537987378,
+              "run_id": "imp_kJZwJwbLzywBH-LO",
+              "snapshot": "2026-12-15T12:17:32.000Z",
+              "scope": [
+                "hardware",
+                "component-classification",
+                "component-robot-relations"
+              ],
+              "changes": {
+                "hardware": {
+                  "added": 2,
+                  "changed": 48,
+                  "removed": 0,
+                  "unchanged": 157
+                },
+                "component-classification": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 5
+                },
+                "component-robot-relations": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 10
+                }
+              },
+              "estimated_rows_written": 774
+            },
+            {
+              "step": "products-4",
+              "workflow_run": 49538415290,
+              "run_id": "imp_f8fyEHz3KTq0B6nn",
+              "snapshot": "2026-12-15T12:20:06.000Z",
+              "scope": [
+                "hardware",
+                "component-classification",
+                "component-robot-relations"
+              ],
+              "changes": {
+                "hardware": {
+                  "added": 4,
+                  "changed": 46,
+                  "removed": 0,
+                  "unchanged": 161
+                },
+                "component-classification": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 5
+                },
+                "component-robot-relations": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 10
+                }
+              },
+              "estimated_rows_written": 778
+            },
+            {
+              "step": "products-5",
+              "workflow_run": 49538837265,
+              "run_id": "imp_sPAB29bkOgsJAxrZ",
+              "snapshot": "2026-12-15T12:22:26.000Z",
+              "scope": [
+                "hardware",
+                "component-classification",
+                "component-robot-relations"
+              ],
+              "changes": {
+                "hardware": {
+                  "added": 1,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 211
+                },
+                "component-classification": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 5
+                },
+                "component-robot-relations": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 10
+                }
+              },
+              "estimated_rows_written": 240
+            },
+            {
+              "step": "products-6",
+              "workflow_run": 49539717572,
+              "run_id": "imp_bja3AzVjqWh4w9Ok",
+              "snapshot": "2026-12-15T12:27:15.000Z",
+              "scope": [
+                "hardware",
+                "component-classification",
+                "component-robot-relations"
+              ],
+              "changes": {
+                "hardware": {
+                  "added": 1,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 212
+                },
+                "component-classification": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 5
+                },
+                "component-robot-relations": {
+                  "added": 0,
+                  "changed": 0,
+                  "removed": 0,
+                  "unchanged": 10
+                }
+              },
+              "estimated_rows_written": 241
+            }
+          ],
+          "api": {
+            "hardware_rows": 213,
+            "component_robot_relations": 10
+          },
+          "worker_version": "ca428dd0-6aa7-4852-83d8-f40c31109384",
+          "worker_source": "c83a18d45f34d1d2dc0876933594a13a28c4b745",
+          "observed_at": "2026-12-15T12:27:31Z"
         }
       },
       "open_defects": [
@@ -3010,7 +3213,7 @@
         "source:2026-12-08:loxxess-76f774",
         "source:2026-12-14:dajiangliu-river-changji-a130a1"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 39,
       "cells": 1058,
       "private_cells": 1058,
@@ -3036,6 +3239,91 @@
         "differences": 0,
         "neighbour_cells_checked": 269,
         "unexpected_changes": 0
+      },
+      "publication": {
+        "content_pr": 860,
+        "content_head": "c83a18d45f34d1d2dc0876933594a13a28c4b745",
+        "merge_commit": "5f4464e1de512d32bc9f533f44ccc95dad5c71a7",
+        "pr_ci_run": 49532214822,
+        "pages_run": 49535815319,
+        "static_files_compared": 1160,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace and the agent meta tags added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "deployments",
+            "workflow_run": 49536475219,
+            "run_id": "imp_g0PtanrNPEA4Sa4Z",
+            "snapshot": "2026-12-15T12:08:56.000Z",
+            "scope": [
+              "deployments",
+              "entities",
+              "evidence-links"
+            ],
+            "changes": {
+              "deployments": {
+                "added": 265,
+                "changed": 3,
+                "removed": 0,
+                "unchanged": 325
+              },
+              "entities": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 33
+              },
+              "evidence-links": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 15
+              }
+            },
+            "estimated_rows_written": 5633
+          },
+          {
+            "step": "deployment-updates",
+            "workflow_run": 49536765356,
+            "run_id": "imp_BPpxX6i92fT1-p4g",
+            "snapshot": "2026-12-15T12:10:44.000Z",
+            "scope": [
+              "deployment-updates"
+            ],
+            "changes": {
+              "deployment-updates": {
+                "added": 57,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 76
+              }
+            },
+            "estimated_rows_written": 456
+          },
+          {
+            "step": "deployment-scope",
+            "workflow_run": 49537123504,
+            "run_id": "imp_BsG5SAIftnZk2Q0E",
+            "snapshot": "2026-12-15T12:13:01.000Z",
+            "scope": [
+              "deployment-scope"
+            ],
+            "changes": {
+              "deployment-scope": {
+                "added": 90,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 1369
+              }
+            },
+            "estimated_rows_written": 1731
+          }
+        ],
+        "api": {
+          "deployments_rows": 593,
+          "public_field_differences": 0,
+          "deployment_updates": 132
+        }
       }
     },
     {
@@ -3117,7 +3405,7 @@
         "source:2026-09-16:guangming-online-b2db5c",
         "source:2026-11-17:novares-a06fa3"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 161,
       "cells": 4783,
       "private_cells": 4783,
@@ -3143,6 +3431,91 @@
         "differences": 0,
         "neighbour_cells_checked": 854,
         "unexpected_changes": 0
+      },
+      "publication": {
+        "content_pr": 860,
+        "content_head": "c83a18d45f34d1d2dc0876933594a13a28c4b745",
+        "merge_commit": "5f4464e1de512d32bc9f533f44ccc95dad5c71a7",
+        "pr_ci_run": 49532214822,
+        "pages_run": 49535815319,
+        "static_files_compared": 1160,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace and the agent meta tags added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "deployments",
+            "workflow_run": 49536475219,
+            "run_id": "imp_g0PtanrNPEA4Sa4Z",
+            "snapshot": "2026-12-15T12:08:56.000Z",
+            "scope": [
+              "deployments",
+              "entities",
+              "evidence-links"
+            ],
+            "changes": {
+              "deployments": {
+                "added": 265,
+                "changed": 3,
+                "removed": 0,
+                "unchanged": 325
+              },
+              "entities": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 33
+              },
+              "evidence-links": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 15
+              }
+            },
+            "estimated_rows_written": 5633
+          },
+          {
+            "step": "deployment-updates",
+            "workflow_run": 49536765356,
+            "run_id": "imp_BPpxX6i92fT1-p4g",
+            "snapshot": "2026-12-15T12:10:44.000Z",
+            "scope": [
+              "deployment-updates"
+            ],
+            "changes": {
+              "deployment-updates": {
+                "added": 57,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 76
+              }
+            },
+            "estimated_rows_written": 456
+          },
+          {
+            "step": "deployment-scope",
+            "workflow_run": 49537123504,
+            "run_id": "imp_BsG5SAIftnZk2Q0E",
+            "snapshot": "2026-12-15T12:13:01.000Z",
+            "scope": [
+              "deployment-scope"
+            ],
+            "changes": {
+              "deployment-scope": {
+                "added": 90,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 1369
+              }
+            },
+            "estimated_rows_written": 1731
+          }
+        ],
+        "api": {
+          "deployments_rows": 593,
+          "public_field_differences": 0,
+          "deployment_updates": 132
+        }
       }
     },
     {
@@ -3212,7 +3585,7 @@
         "source:2026-03-07:beijing-daily-484bf5",
         "source:2026-04-10:nandu-bay-finance-via-ea-a6981f"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 98,
       "cells": 3073,
       "private_cells": 3073,
@@ -3238,6 +3611,91 @@
         "differences": 0,
         "neighbour_cells_checked": 695,
         "unexpected_changes": 0
+      },
+      "publication": {
+        "content_pr": 860,
+        "content_head": "c83a18d45f34d1d2dc0876933594a13a28c4b745",
+        "merge_commit": "5f4464e1de512d32bc9f533f44ccc95dad5c71a7",
+        "pr_ci_run": 49532214822,
+        "pages_run": 49535815319,
+        "static_files_compared": 1160,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace and the agent meta tags added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "deployments",
+            "workflow_run": 49536475219,
+            "run_id": "imp_g0PtanrNPEA4Sa4Z",
+            "snapshot": "2026-12-15T12:08:56.000Z",
+            "scope": [
+              "deployments",
+              "entities",
+              "evidence-links"
+            ],
+            "changes": {
+              "deployments": {
+                "added": 265,
+                "changed": 3,
+                "removed": 0,
+                "unchanged": 325
+              },
+              "entities": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 33
+              },
+              "evidence-links": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 15
+              }
+            },
+            "estimated_rows_written": 5633
+          },
+          {
+            "step": "deployment-updates",
+            "workflow_run": 49536765356,
+            "run_id": "imp_BPpxX6i92fT1-p4g",
+            "snapshot": "2026-12-15T12:10:44.000Z",
+            "scope": [
+              "deployment-updates"
+            ],
+            "changes": {
+              "deployment-updates": {
+                "added": 57,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 76
+              }
+            },
+            "estimated_rows_written": 456
+          },
+          {
+            "step": "deployment-scope",
+            "workflow_run": 49537123504,
+            "run_id": "imp_BsG5SAIftnZk2Q0E",
+            "snapshot": "2026-12-15T12:13:01.000Z",
+            "scope": [
+              "deployment-scope"
+            ],
+            "changes": {
+              "deployment-scope": {
+                "added": 90,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 1369
+              }
+            },
+            "estimated_rows_written": 1731
+          }
+        ],
+        "api": {
+          "deployments_rows": 593,
+          "public_field_differences": 0,
+          "deployment_updates": 132
+        }
       }
     },
     {
@@ -3291,7 +3749,7 @@
         "source:2026-11-25:huxiu-86b936",
         "source:2026-11-21:xinhua-finance-9b73af"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 117,
       "cells": 3557,
       "private_cells": 3557,
@@ -3317,6 +3775,91 @@
         "differences": 0,
         "neighbour_cells_checked": 446,
         "unexpected_changes": 0
+      },
+      "publication": {
+        "content_pr": 860,
+        "content_head": "c83a18d45f34d1d2dc0876933594a13a28c4b745",
+        "merge_commit": "5f4464e1de512d32bc9f533f44ccc95dad5c71a7",
+        "pr_ci_run": 49532214822,
+        "pages_run": 49535815319,
+        "static_files_compared": 1160,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace and the agent meta tags added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "deployments",
+            "workflow_run": 49536475219,
+            "run_id": "imp_g0PtanrNPEA4Sa4Z",
+            "snapshot": "2026-12-15T12:08:56.000Z",
+            "scope": [
+              "deployments",
+              "entities",
+              "evidence-links"
+            ],
+            "changes": {
+              "deployments": {
+                "added": 265,
+                "changed": 3,
+                "removed": 0,
+                "unchanged": 325
+              },
+              "entities": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 33
+              },
+              "evidence-links": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 15
+              }
+            },
+            "estimated_rows_written": 5633
+          },
+          {
+            "step": "deployment-updates",
+            "workflow_run": 49536765356,
+            "run_id": "imp_BPpxX6i92fT1-p4g",
+            "snapshot": "2026-12-15T12:10:44.000Z",
+            "scope": [
+              "deployment-updates"
+            ],
+            "changes": {
+              "deployment-updates": {
+                "added": 57,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 76
+              }
+            },
+            "estimated_rows_written": 456
+          },
+          {
+            "step": "deployment-scope",
+            "workflow_run": 49537123504,
+            "run_id": "imp_BsG5SAIftnZk2Q0E",
+            "snapshot": "2026-12-15T12:13:01.000Z",
+            "scope": [
+              "deployment-scope"
+            ],
+            "changes": {
+              "deployment-scope": {
+                "added": 90,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 1369
+              }
+            },
+            "estimated_rows_written": 1731
+          }
+        ],
+        "api": {
+          "deployments_rows": 593,
+          "public_field_differences": 0,
+          "deployment_updates": 132
+        }
       }
     },
     {
@@ -3409,7 +3952,7 @@
         "source:undated:cmp-brg-051",
         "source:undated:cmp-brg-052"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 91,
       "cells": 592,
       "private_cells": 0,
@@ -3430,6 +3973,214 @@
         "differences": 0,
         "neighbour_cells_checked": 3311,
         "unexpected_changes": 0
+      },
+      "publication": {
+        "content_pr": 860,
+        "content_head": "c83a18d45f34d1d2dc0876933594a13a28c4b745",
+        "merge_commit": "5f4464e1de512d32bc9f533f44ccc95dad5c71a7",
+        "pr_ci_run": 49532214822,
+        "pages_run": 49535815319,
+        "static_files_compared": 1160,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace and the agent meta tags added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "products-1",
+            "workflow_run": 49537475253,
+            "run_id": "imp_avUFKzfp2wn-xiPn",
+            "snapshot": "2026-12-15T12:14:39.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 32,
+                "changed": 18,
+                "removed": 0,
+                "unchanged": 138
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 7,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 3
+              }
+            },
+            "estimated_rows_written": 776
+          },
+          {
+            "step": "products-2",
+            "workflow_run": 49537729223,
+            "run_id": "imp_srIxEnickthvh-Ye",
+            "snapshot": "2026-12-15T12:16:08.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 17,
+                "changed": 33,
+                "removed": 0,
+                "unchanged": 155
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 772
+          },
+          {
+            "step": "products-3",
+            "workflow_run": 49537987378,
+            "run_id": "imp_kJZwJwbLzywBH-LO",
+            "snapshot": "2026-12-15T12:17:32.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 2,
+                "changed": 48,
+                "removed": 0,
+                "unchanged": 157
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 774
+          },
+          {
+            "step": "products-4",
+            "workflow_run": 49538415290,
+            "run_id": "imp_f8fyEHz3KTq0B6nn",
+            "snapshot": "2026-12-15T12:20:06.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 4,
+                "changed": 46,
+                "removed": 0,
+                "unchanged": 161
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 778
+          },
+          {
+            "step": "products-5",
+            "workflow_run": 49538837265,
+            "run_id": "imp_sPAB29bkOgsJAxrZ",
+            "snapshot": "2026-12-15T12:22:26.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 1,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 211
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 240
+          },
+          {
+            "step": "products-6",
+            "workflow_run": 49539717572,
+            "run_id": "imp_bja3AzVjqWh4w9Ok",
+            "snapshot": "2026-12-15T12:27:15.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 1,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 212
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 241
+          }
+        ],
+        "api": {
+          "hardware_rows": 213,
+          "component_robot_relations": 10
+        }
       }
     },
     {
@@ -3550,7 +4301,7 @@
         "source:undated:cmp-mat-011",
         "source:undated:cmp-stp-001"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 114,
       "cells": 681,
       "private_cells": 0,
@@ -3571,6 +4322,214 @@
         "differences": 0,
         "neighbour_cells_checked": 4417,
         "unexpected_changes": 0
+      },
+      "publication": {
+        "content_pr": 860,
+        "content_head": "c83a18d45f34d1d2dc0876933594a13a28c4b745",
+        "merge_commit": "5f4464e1de512d32bc9f533f44ccc95dad5c71a7",
+        "pr_ci_run": 49532214822,
+        "pages_run": 49535815319,
+        "static_files_compared": 1160,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace and the agent meta tags added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "products-1",
+            "workflow_run": 49537475253,
+            "run_id": "imp_avUFKzfp2wn-xiPn",
+            "snapshot": "2026-12-15T12:14:39.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 32,
+                "changed": 18,
+                "removed": 0,
+                "unchanged": 138
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 7,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 3
+              }
+            },
+            "estimated_rows_written": 776
+          },
+          {
+            "step": "products-2",
+            "workflow_run": 49537729223,
+            "run_id": "imp_srIxEnickthvh-Ye",
+            "snapshot": "2026-12-15T12:16:08.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 17,
+                "changed": 33,
+                "removed": 0,
+                "unchanged": 155
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 772
+          },
+          {
+            "step": "products-3",
+            "workflow_run": 49537987378,
+            "run_id": "imp_kJZwJwbLzywBH-LO",
+            "snapshot": "2026-12-15T12:17:32.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 2,
+                "changed": 48,
+                "removed": 0,
+                "unchanged": 157
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 774
+          },
+          {
+            "step": "products-4",
+            "workflow_run": 49538415290,
+            "run_id": "imp_f8fyEHz3KTq0B6nn",
+            "snapshot": "2026-12-15T12:20:06.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 4,
+                "changed": 46,
+                "removed": 0,
+                "unchanged": 161
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 778
+          },
+          {
+            "step": "products-5",
+            "workflow_run": 49538837265,
+            "run_id": "imp_sPAB29bkOgsJAxrZ",
+            "snapshot": "2026-12-15T12:22:26.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 1,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 211
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 240
+          },
+          {
+            "step": "products-6",
+            "workflow_run": 49539717572,
+            "run_id": "imp_bja3AzVjqWh4w9Ok",
+            "snapshot": "2026-12-15T12:27:15.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 1,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 212
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 241
+          }
+        ],
+        "api": {
+          "hardware_rows": 213,
+          "component_robot_relations": 10
+        }
       }
     },
     {
@@ -3604,6 +4563,996 @@
       },
       "next": "Wait for the enrichment D1 import to finish. Then Codex: prepare the slots, run preflight on a fresh export, write, read back and leave the receipt. Then Claude runs the independent readback and publishes with one bounded import.",
       "request": "WH-COMPONENTS-ACTUATORS-GROK-20261215"
+    },
+    {
+      "plan_id": "WP-20261215-humanoids-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-humanoids-trust-01.json",
+      "editions": [
+        "source:undated:humanoids-11-s1",
+        "source:undated:humanoids-14-alex",
+        "source:undated:humanoids-18-yogi",
+        "source:2026-07-02:humanoids-19-clone",
+        "source:undated:humanoids-29-ameca",
+        "source:undated:humanoids-41-a-d-a-m",
+        "source:undated:humanoids-46-inmoov",
+        "source:2026-01-05:humanoids-47-nylo",
+        "source:undated:humanoids-48-k-bot",
+        "source:undated:humanoids-50-kinisi-bear-robotics-offering",
+        "source:undated:humanoids-105-sprout",
+        "source:2026-06-16:humanoids-119-eno",
+        "source:undated:humanoids-125-lumi",
+        "source:undated:humanoids-128-feather",
+        "source:2026-09-29:humanoids-131-flourish-1",
+        "source:undated:humanoids-135-mabel",
+        "source:undated:humanoids-140-origin",
+        "source:undated:humanoids-151-t2",
+        "source:undated:humanoids-152-k1",
+        "source:undated:humanoids-164-kengo",
+        "source:undated:humanoids-172-cyborg-r01",
+        "source:undated:humanoids-173-cyborg-w01",
+        "source:2026-05-14:humanoids-176-cinnamon-1",
+        "source:undated:humanoids-178-dxtr",
+        "source:undated:humanoids-179-centaur-g1",
+        "source:2026-11-06:humanoids-180-ne01",
+        "source:2026-04-03:humanoids-181-gento-luna",
+        "source:2026-08-20:humanoids-182-laborer-c1",
+        "source:undated:humanoids-183-laborer-m1",
+        "source:undated:humanoids-184-lumen-h1",
+        "source:undated:humanoids-185-jingchu-1",
+        "source:undated:humanoids-186-jingchu-elf",
+        "source:2025-09-19:humanoids-188-kaist-humanoid",
+        "source:undated:humanoids-189-armar-7",
+        "source:undated:humanoids-190-xman-r1",
+        "source:2024-07-18:humanoids-191-vb1",
+        "source:undated:humanoids-192-linker-humanoid",
+        "source:2026-05-19:humanoids-193-matrix-3",
+        "source:2026-02-18:humanoids-216-gino-1",
+        "source:2026-10-01:humanoids-226-t1",
+        "source:2026-12-07:humanoids-262-honghu-ii",
+        "source:undated:humanoids-263-n",
+        "source:2026-12-02:humanoids-265-honghu-home-concept",
+        "source:undated:humanoids-16-borg-01",
+        "source:2026-06-22:humanoids-20-proxie",
+        "source:undated:humanoids-22-plim",
+        "source:2026-12-08:humanoids-26-openarm-2-0-arms",
+        "source:undated:humanoids-30-codroid-02",
+        "source:2025-12-18:humanoids-32-phantom-mk1",
+        "source:undated:humanoids-35-r1",
+        "source:2026-01-05:humanoids-37-gene-01",
+        "source:undated:humanoids-43-friday",
+        "source:2025-04-16:humanoids-44-iggy-rob",
+        "source:undated:humanoids-45-nadia",
+        "source:undated:humanoids-55-qtrobot-family",
+        "source:2026-01-06:humanoids-57-menteebot",
+        "source:undated:humanoids-61-dora",
+        "source:2025-11-24:humanoids-65-m1",
+        "source:2025-04-16:humanoids-69-reachy-2",
+        "source:undated:humanoids-70-d7",
+        "source:undated:humanoids-71-qinglong",
+        "source:2012-06-03:humanoids-72-hubo",
+        "source:2026-06-01:humanoids-80-k0",
+        "source:2026-09-28:humanoids-83-droid-d01-wave-hands",
+        "source:2026-01-07:humanoids-86-onero-h1",
+        "source:2025-11-17:humanoids-87-eggie",
+        "source:undated:humanoids-91-t230a",
+        "source:undated:humanoids-92-torobo",
+        "source:undated:humanoids-97-generation-1",
+        "source:undated:humanoids-100-isaac",
+        "source:undated:humanoids-102-allex",
+        "source:undated:humanoids-111-khameleon",
+        "source:undated:humanoids-112-industrial-platform-model-unconfirmed",
+        "source:undated:humanoids-113-sudo-r1",
+        "source:2026-04-27:humanoids-114-kaibot",
+        "source:undated:humanoids-116-eden-i",
+        "source:undated:humanoids-117-tobi",
+        "source:undated:humanoids-130-roboto-01-roboto-origin",
+        "source:undated:humanoids-137-darwin-0"
+      ],
+      "status": "awaiting_write",
+      "operations": 79,
+      "cells": 454,
+      "private_cells": 0,
+      "public_plan_sha256": "a65e22c6d1944f6ed18f646e72ce479883a157f623e109bd5683db8ec98764c9",
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-humanoids-trust-02",
+      "plan": "ops/weekly-update/plans/WP-20261215-humanoids-trust-02.json",
+      "editions": [
+        "source:2023-01-05:humanoids-4-aeo",
+        "source:undated:humanoids-5-x1",
+        "source:2024-10-28:humanoids-9-one",
+        "source:2025-04-29:humanoids-12-not-disclosed",
+        "source:undated:humanoids-17-atlas-industrial-electric",
+        "source:undated:humanoids-27-mirokai",
+        "source:2025-01-13:humanoids-28-se01",
+        "source:2026-10-06:humanoids-42-aeon",
+        "source:undated:humanoids-51-kuavo",
+        "source:2025-07-31:humanoids-53-oli",
+        "source:undated:humanoids-56-magicbot",
+        "source:2026-10-01:humanoids-58-not-disclosed",
+        "source:undated:humanoids-62-robee",
+        "source:2024-09-20:humanoids-75-reflex",
+        "source:undated:humanoids-77-not-disclosed",
+        "source:undated:humanoids-81-igris",
+        "source:undated:humanoids-85-moz",
+        "source:2026-12-09:humanoids-109-not-disclosed",
+        "source:2026-11-11:humanoids-123-general-purpose-platform-name-unconfirmed",
+        "source:2026-02-13:humanoids-147-a3",
+        "source:2025-10-16:humanoids-149-g2",
+        "source:undated:humanoids-150-g1",
+        "source:undated:humanoids-160-s1",
+        "source:undated:humanoids-162-dr02",
+        "source:undated:humanoids-163-magicbot-z1",
+        "source:undated:humanoids-169-avatar-humanoid-model-name-not-disclosed",
+        "source:undated:humanoids-171-casbot-w1",
+        "source:undated:humanoids-174-xialan-r03",
+        "source:undated:humanoids-175-xiaqi-x02",
+        "source:undated:humanoids-200-dex",
+        "source:2026-02-11:humanoids-207-tien-kung-3-0",
+        "source:undated:humanoids-208-tian-yi-2-0",
+        "source:undated:humanoids-209-tiangong-omni",
+        "source:undated:humanoids-239-l7",
+        "source:undated:humanoids-240-m7",
+        "source:undated:humanoids-241-q5",
+        "source:undated:humanoids-2-neo-home-robot",
+        "source:2025-11-19:humanoids-6-one",
+        "source:undated:humanoids-8-apollo-2",
+        "source:undated:humanoids-24-moxi",
+        "source:2026-11-28:humanoids-31-figure-03",
+        "source:2026-01-17:humanoids-59-not-disclosed",
+        "source:undated:humanoids-64-not-disclosed",
+        "source:undated:humanoids-82-phoenix",
+        "source:undated:humanoids-89-not-disclosed",
+        "source:undated:humanoids-93-walker-s1",
+        "source:undated:humanoids-122-memo",
+        "source:2026-01-08:humanoids-139-cloid",
+        "source:undated:humanoids-145-walker-s2",
+        "source:undated:humanoids-153-pm01",
+        "source:2025-12-05:humanoids-154-t800",
+        "source:2026-10-02:humanoids-161-et1",
+        "source:2025-06-18:humanoids-170-casbot-02",
+        "source:undated:humanoids-220-a3-ultra",
+        "source:undated:humanoids-221-gr-2",
+        "source:2026-04-13:humanoids-225-mornine-m1",
+        "source:2026-04-14:humanoids-227-casbot-mini",
+        "source:undated:humanoids-230-gr-3",
+        "source:undated:humanoids-231-grw",
+        "source:undated:humanoids-242-panda",
+        "source:undated:humanoids-243-uworld-u1-pro",
+        "source:undated:humanoids-244-uworld-u1-ultra",
+        "source:undated:humanoids-245-walker-c",
+        "source:undated:humanoids-246-walker-c1",
+        "source:undated:humanoids-247-walker-tienkung",
+        "source:undated:humanoids-248-cruzr-s2",
+        "source:undated:humanoids-249-h1-2",
+        "source:undated:humanoids-250-h2-plus",
+        "source:undated:humanoids-252-yanshee",
+        "source:undated:humanoids-255-g1",
+        "source:undated:humanoids-259-cruzr-y1",
+        "source:2026-04-14:humanoids-260-casbot-w2",
+        "source:undated:humanoids-3-alice",
+        "source:undated:humanoids-10-x7",
+        "source:undated:humanoids-13-beomni",
+        "source:undated:humanoids-15-t1",
+        "source:undated:humanoids-67-pib",
+        "source:2026-06-22:humanoids-79-r-noid",
+        "source:2026-02-05:humanoids-107-elixis",
+        "source:undated:humanoids-120-vibe-01",
+        "source:undated:humanoids-121-nori-a3",
+        "source:undated:humanoids-124-deux",
+        "source:undated:humanoids-127-humanoid-service-model-unconfirmed",
+        "source:undated:humanoids-133-voxel-series-1",
+        "source:undated:humanoids-157-kangaroo",
+        "source:2026-12-10:humanoids-158-d9",
+        "source:2024-05-07:humanoids-165-rb-y1",
+        "source:undated:humanoids-194-matrix-1",
+        "source:undated:humanoids-195-asimov-1",
+        "source:undated:humanoids-197-pr-omni",
+        "source:undated:humanoids-198-prowhite",
+        "source:undated:humanoids-199-psibot-v1",
+        "source:undated:humanoids-201-rex-g1",
+        "source:undated:humanoids-202-starbot-astra",
+        "source:undated:humanoids-203-starbot-flex",
+        "source:undated:humanoids-205-tlibot-t1",
+        "source:2026-09-16:humanoids-206-ugo-nova",
+        "source:2026-01-09:humanoids-211-jupiter",
+        "source:2025-11-13:humanoids-212-naviai-i3",
+        "source:undated:humanoids-213-naviai-wa2",
+        "source:2026-03-23:humanoids-214-westlake-o1",
+        "source:undated:humanoids-215-mh3",
+        "source:2026-03-19:humanoids-217-tm-xplore-i",
+        "source:undated:humanoids-232-n2",
+        "source:undated:humanoids-234-e1",
+        "source:undated:humanoids-237-q1",
+        "source:undated:humanoids-238-t1",
+        "source:undated:humanoids-264-copaei"
+      ],
+      "status": "awaiting_write",
+      "operations": 108,
+      "cells": 712,
+      "private_cells": 0,
+      "public_plan_sha256": "69f6d672a3fae761997d337fabd8530b823bedda4ddab89d4e78b5a598e641fd",
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-humanoids-trust-03",
+      "plan": "ops/weekly-update/plans/WP-20261215-humanoids-trust-03.json",
+      "editions": [
+        "source:undated:humanoids-21-dr01",
+        "source:undated:humanoids-23-vega",
+        "source:undated:humanoids-25-atom",
+        "source:2024-10-14:humanoids-33-gr-1",
+        "source:undated:humanoids-36-g1",
+        "source:2024-02-08:humanoids-49-forerunner-k1",
+        "source:2026-05-18:humanoids-52-kapex-co-developed-with-kist-and-lg-ai-research",
+        "source:undated:humanoids-54-lus",
+        "source:undated:humanoids-60-4ne1-gen-4-announced",
+        "source:undated:humanoids-63-talos",
+        "source:undated:humanoids-66-pi",
+        "source:2024-09-09:humanoids-68-adam",
+        "source:undated:humanoids-74-aria",
+        "source:undated:humanoids-90-hmnd-01-alpha-wheeled-bipedal",
+        "source:2026-07-08:humanoids-94-version-0",
+        "source:undated:humanoids-96-wanda",
+        "source:undated:humanoids-98-motion",
+        "source:undated:humanoids-99-calvin-40",
+        "source:undated:humanoids-103-quanta-x2",
+        "source:undated:humanoids-104-cyber-one",
+        "source:2026-10-27:humanoids-108-ff-futurist",
+        "source:2026-04-10:humanoids-110-peri",
+        "source:undated:humanoids-118-axol",
+        "source:undated:humanoids-155-ari",
+        "source:undated:humanoids-156-tiago-pro",
+        "source:undated:humanoids-159-luna",
+        "source:undated:humanoids-166-elf-xuan-2-0",
+        "source:undated:humanoids-167-aidol-walking-version",
+        "source:undated:humanoids-168-fa-l-series",
+        "source:2026-02-04:humanoids-177-moya",
+        "source:undated:humanoids-196-bolt",
+        "source:2026-07-07:humanoids-210-zerith-h1",
+        "source:undated:humanoids-228-master",
+        "source:undated:humanoids-229-master-mini",
+        "source:2025-10-22:humanoids-233-bumi",
+        "source:undated:humanoids-235-w1-hobbs",
+        "source:undated:humanoids-236-tora-double-one",
+        "source:undated:humanoids-251-panther",
+        "source:undated:humanoids-253-nao6",
+        "source:undated:humanoids-254-ai-worker-ffw-bg2",
+        "source:undated:humanoids-256-darwin-mini",
+        "source:2026-08-07:humanoids-257-atom-w",
+        "source:undated:humanoids-258-lumo-l1"
+      ],
+      "status": "awaiting_write",
+      "operations": 43,
+      "cells": 330,
+      "private_cells": 0,
+      "public_plan_sha256": "6c6fb9051f9249dcdf101672b28333571b90aab235ee2fc7c2bf7ee3d3d22947",
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-humanoids-trust-04",
+      "plan": "ops/weekly-update/plans/WP-20261215-humanoids-trust-04.json",
+      "editions": [
+        "source:undated:humanoids-45-nadia",
+        "source:undated:humanoids-174-xialan-r03"
+      ],
+      "status": "awaiting_write",
+      "operations": 2,
+      "cells": 2,
+      "private_cells": 0,
+      "public_plan_sha256": "0280543a957a36fe38a82bd65f4c1b7eafd7cd6fb11eda54b08232f7616ecdf8",
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-safety-manufacturing-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-safety-manufacturing-trust-01.json",
+      "editions": [
+        "source:2025-11-24:safety-evidence-2-safe-agility-field-nrtl",
+        "source:2025-03-31:safety-evidence-3-safe-digit-cat1",
+        "source:2025-03-31:safety-evidence-4-safe-digit-plc",
+        "source:2025-03-31:safety-evidence-5-safe-digit-estops",
+        "source:2025-03-31:safety-evidence-6-safe-digit-fsoe",
+        "source:undated:manufacturing-evidence-2-mfg-1x-hayward",
+        "source:2026-04-29:manufacturing-evidence-4-mfg-figure-botq",
+        "source:undated:manufacturing-evidence-7-mfg-agility-robofab",
+        "source:2026-07-31:manufacturing-evidence-10-mfg-unitree-output2025",
+        "source:2026-07-31:manufacturing-evidence-11-mfg-unitree-shipments2025",
+        "source:2026-11-08:manufacturing-evidence-18-mfg-primebot-output",
+        "source:2026-05-29:manufacturing-evidence-25-mfg-engineai-shenzhen-cycle",
+        "source:2026-09-20:manufacturing-evidence-26-mfg-genisom-output",
+        "source:2026-10-15:manufacturing-evidence-27-mfg-holiday-seongsu",
+        "source:2026-09-08:manufacturing-evidence-37-mfg-xpeng-cycle-target",
+        "source:undated:manufacturing-evidence-42-mfg-unix-shipments",
+        "source:2026-10-16:manufacturing-evidence-44-mfg-wandercraft-paris-cadence",
+        "source:undated:new-safety-evidence-safe-agibot-a2-ultra-marks",
+        "source:2026-09-04:new-safety-evidence-safe-agibot-a3-ultra-tuv",
+        "source:2025-09-26:new-safety-evidence-safe-aimoga-mornine-ce",
+        "source:undated:new-safety-evidence-safe-oversonic-robee-ce",
+        "source:2026-05-26:new-safety-evidence-safe-unitree-g1-ipa",
+        "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-sales2025",
+        "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-capacity2025",
+        "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-sales-h1-2026",
+        "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-target2026",
+        "source:2026-07-31:new-manufacturing-evidence-mfg-unitree-output2025-prospectus",
+        "source:2026-03-20:new-manufacturing-evidence-mfg-unitree-base-target",
+        "source:2026-07-26:new-manufacturing-evidence-mfg-figure-output-1000",
+        "source:2026-08-29:new-manufacturing-evidence-mfg-agibot-minth-serbia"
+      ],
+      "status": "awaiting_write",
+      "operations": 30,
+      "cells": 296,
+      "private_cells": 296,
+      "public_plan_sha256": "f61ab785b6425ec99399a7171cd3a15539ec4d671fac2e0db64c10cd7b5e4ef2",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 296,
+        "sha256": "c4d75db87ca390098581ad7d90d36c381a00c2fa41b532676961a72e897e8cc1"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-companies-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-companies-trust-01.json",
+      "editions": [
+        "source:undated:integrators-2-bumerania",
+        "source:undated:integrators-3-syntech",
+        "source:undated:integrators-5-amerevo",
+        "source:2026-06-11:integrators-7-bravo",
+        "source:undated:integrators-13-zion-solutions-group",
+        "source:2024-10-16:integrators-14-tompkins-solutions",
+        "source:2024-09-09:integrators-15-ricoh-usa",
+        "source:undated:integrators-16-probot-oy",
+        "source:undated:integrators-19-robotlab",
+        "source:undated:integrators-20-mera-robotics",
+        "source:undated:integrators-22-cosmicbrain",
+        "source:undated:integrators-25-innov8-robotics",
+        "source:2026-06-19:integrators-26-gmo-ai-robotics",
+        "source:2026-09-28:integrators-27-techshare",
+        "source:undated:integrators-28-saphai",
+        "source:2026-03-27:integrators-31-terra-robotics",
+        "source:undated:integrators-32-humatrix",
+        "source:undated:integrators-33-schmidtfactories",
+        "source:2026-09-28:integrators-34-extend-robotics",
+        "source:undated:integrators-35-wiredworkers",
+        "source:undated:integrators-36-humanoid-robot-solutions",
+        "source:undated:integrators-37-robonex",
+        "source:undated:integrators-38-vandri-robotics",
+        "source:2026-07-09:integrators-40-tekio-technology",
+        "source:undated:integrators-41-beep-labs",
+        "source:2026-08-31:integrators-42-robo-inc",
+        "source:undated:integrators-45-ruway",
+        "source:2026-03-24:integrators-46-intbot",
+        "source:undated:integrators-47-agility-robotics",
+        "source:2026-06-30:integrators-48-apptronik",
+        "source:2026-05-26:integrators-49-figure-ai",
+        "source:undated:integrators-51-1xdynamics",
+        "source:undated:integrators-52-topstar",
+        "source:undated:integrators-54-agibot",
+        "source:undated:integrators-55-galbot",
+        "source:undated:integrators-56-leju-robot",
+        "source:2026-05-08:integrators-57-robotera",
+        "source:undated:integrators-58-x-square-robot",
+        "source:undated:integrators-59-dobot-robotics",
+        "source:2025-01-16:integrators-60-isoftstone-tianqing",
+        "source:undated:integrators-61-huawei-cloudrobo",
+        "source:undated:integrators-68-wehumanoid",
+        "source:undated:integrators-69-robosavvy",
+        "source:undated:integrators-71-e3r-automation-systems",
+        "source:2025-11-17:integrators-53-ubtech-robotics",
+        "source:undated:integrators-29-generation-robots",
+        "source:undated:integrators-24-rovim-tica",
+        "source:2025-11-10:integrators-11-capgemini",
+        "source:undated:component-suppliers-2-csp-alterity",
+        "source:undated:component-suppliers-4-csp-bitron",
+        "source:undated:component-suppliers-5-csp-composites-martiartu",
+        "source:undated:component-suppliers-6-csp-cooryc",
+        "source:undated:component-suppliers-12-csp-lemar",
+        "source:undated:component-suppliers-14-csp-maflow-spain-automotive",
+        "source:undated:component-suppliers-15-csp-mausa-3d",
+        "source:undated:component-suppliers-18-csp-rpk-group",
+        "source:undated:component-suppliers-22-csp-synapticon",
+        "source:undated:component-suppliers-23-csp-thinex-rotimpres",
+        "source:undated:component-suppliers-24-csp-umec",
+        "source:2026-11-12:associations-5-assoc-assoumanoidi",
+        "source:2024-04-08:associations-23-assoc-national-humanoid-ecosystem",
+        "source:undated:associations-39-assoc-related-japan-robot-association-jara",
+        "source:undated:associations-37-assoc-related-danish-industrial-robot-assoc-",
+        "source:undated:associations-38-assoc-related-georgian-robotics-association",
+        "source:undated:associations-41-assoc-related-tairoa-taiwan-automation-intel",
+        "source:undated:associations-42-assoc-related-vdma-robotics-automation",
+        "source:undated:associations-36-assoc-related-british-automation-robotics-as"
+      ],
+      "status": "awaiting_write",
+      "operations": 67,
+      "cells": 266,
+      "private_cells": 49,
+      "public_plan_sha256": "ba589de8b769b58ffda5f637f70e816ad8e91a740b4693b05dea6491cda45dcc",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 49,
+        "sha256": "18f7780770cfa5ea8583443ec8f228ed8b4f095d648ddb082d3d1a070ffb9cd8"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-datasets-benchmarks-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-datasets-benchmarks-trust-01.json",
+      "editions": [
+        "source:undated:datasets-2-phuma",
+        "source:undated:datasets-3-egocentrik-10k",
+        "source:undated:datasets-4-lafan1",
+        "source:undated:datasets-5-motiontrans",
+        "source:undated:datasets-6-galaxea",
+        "source:undated:datasets-7-open-x-embodiment",
+        "source:undated:datasets-8-droid",
+        "source:undated:datasets-9-openego",
+        "source:undated:datasets-10-sharerobot",
+        "source:undated:datasets-11-humoto",
+        "source:undated:datasets-12-libero-demonstrations",
+        "source:undated:datasets-13-calvin-play-dataset",
+        "source:undated:datasets-14-roboeval-demonstrations",
+        "source:undated:datasets-15-physics-iq-evaluation-dataset",
+        "source:undated:datasets-16-egoscale",
+        "source:undated:datasets-17-human-archive",
+        "source:undated:datasets-18-molmospaces-environments-and-assets",
+        "source:undated:datasets-19-lda-1b",
+        "source:undated:datasets-20-unifolm-wbt-dataset-unitree",
+        "source:undated:datasets-21-humannet",
+        "source:undated:datasets-24-robocolosseum-rollout-data",
+        "source:undated:datasets-25-hubego-100k",
+        "source:undated:datasets-26-agibot-world-colosseo",
+        "source:undated:datasets-27-bridgedata-v2",
+        "source:undated:datasets-28-rh20t",
+        "source:undated:datasets-29-robomind-2-0",
+        "source:undated:datasets-31-robocoin",
+        "source:undated:datasets-34-egodex",
+        "source:undated:datasets-35-ego4d",
+        "source:undated:datasets-36-ego-exo4d",
+        "source:undated:datasets-37-axis-skills-atlas",
+        "source:undated:datasets-38-humyn-labs",
+        "source:undated:datasets-40-nvidia-physicalai-human-1m-100k",
+        "source:undated:datasets-41-nvidia-physicalai-robotics-manipulation-augmente",
+        "source:undated:datasets-42-nvidia-physicalai-worldmodel-synthetic-embodied-",
+        "source:2026-11-18:datasets-44-robobuilder",
+        "source:undated:datasets-46-kairos-data",
+        "source:undated:datasets-47-robocodeverse-assets",
+        "source:undated:benchmarks-2-libero",
+        "source:undated:benchmarks-3-calvin",
+        "source:undated:benchmarks-4-roboeval",
+        "source:undated:benchmarks-5-roboarena",
+        "source:undated:benchmarks-6-polaris",
+        "source:undated:benchmarks-7-realm",
+        "source:undated:benchmarks-8-physics-iq",
+        "source:undated:benchmarks-9-robodojo",
+        "source:undated:benchmarks-11-robocolosseum",
+        "source:undated:benchmarks-12-molmospaces-bench",
+        "source:undated:benchmarks-13-spatialbench",
+        "source:undated:benchmarks-15-simpler",
+        "source:undated:benchmarks-16-maniskill3",
+        "source:undated:benchmarks-17-vlabench",
+        "source:undated:benchmarks-18-robotwin-2-0",
+        "source:undated:benchmarks-19-behavior-1k",
+        "source:undated:benchmarks-20-gensim2",
+        "source:undated:benchmarks-21-openeqa",
+        "source:undated:benchmarks-22-humanoidbench",
+        "source:undated:benchmarks-23-arnold",
+        "source:2026-04-10:benchmarks-28-nvidia-robolab-robolab-120",
+        "source:2026-11-22:benchmarks-29-robodojo-rc-tier-1",
+        "source:2026-06-18:benchmarks-31-nvidia-enpire-pass-8-evaluation",
+        "source:2026-11-18:benchmarks-32-robobuilder",
+        "source:undated:benchmarks-33-aa-robotics-v0-1-physical-arm",
+        "source:undated:benchmarks-34-fraunhofer-ipa-humanoid-benchmark-g1-edu-4",
+        "source:undated:benchmarks-35-vla-replica-paper-v2",
+        "source:undated:benchmarks-36-robochallenge-table30-paper-v1",
+        "source:undated:benchmarks-37-humanoiddojo",
+        "source:undated:benchmarks-38-currentdojo",
+        "source:2026-10-19:benchmarks-39-embodied-first-exam-efe",
+        "source:undated:benchmarks-40-efe-98-playground-short-form",
+        "source:undated:benchmarks-30-six-easy-tasks-set"
+      ],
+      "status": "awaiting_write",
+      "operations": 71,
+      "cells": 276,
+      "private_cells": 1,
+      "public_plan_sha256": "f94a236b82372ce33d77174d0c07e639ec47eac6506fc78e43a69ae1f1593c94",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 1,
+        "sha256": "40422e5ad5bc9ed5ff6bdc3ee56975a1a26ae4787858b370891c1fc65291e391"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-offers-evidence-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-offers-evidence-trust-01.json",
+      "editions": [
+        "source:undated:commercial-offers-4-off-boston-dynamics-spot-purchase",
+        "source:undated:commercial-offers-5-off-boston-dynamics-spot-lease",
+        "source:undated:commercial-offers-8-off-chironix-anymal-purchase",
+        "source:undated:commercial-offers-9-off-chironix-anymal-raas",
+        "source:undated:commercial-offers-10-off-flyability-elios3-light-purchase",
+        "source:undated:commercial-offers-13-off-ascento-guard-raas",
+        "source:undated:commercial-offers-15-off-onex-neo-early-access",
+        "source:undated:commercial-offers-16-off-onex-neo-subscription",
+        "source:undated:commercial-offers-17-off-formic-palletizing-raas",
+        "source:undated:commercial-offers-18-off-formic-machine-tending-raas",
+        "source:undated:commercial-offers-19-off-invia-fulfillment-raas",
+        "source:undated:commercial-offers-20-off-monumental-masonry-service",
+        "source:undated:commercial-offers-21-off-first-class-floor-cleaning-purchase",
+        "source:undated:commercial-offers-22-off-first-class-floor-cleaning-lease",
+        "source:undated:commercial-offers-23-off-first-class-floor-cleaning-raas",
+        "source:undated:commercial-offers-24-off-zipline-business-delivery",
+        "source:undated:commercial-offers-26-off-rugged-layout-service",
+        "source:undated:commercial-offers-27-off-hullbot-managed-grooming",
+        "source:undated:commercial-offers-28-off-greensea-everclean-port-service",
+        "source:undated:commercial-offers-29-off-saildrone-mapping-service",
+        "source:undated:commercial-offers-30-off-neptune-hull-cleaning-service",
+        "source:undated:commercial-offers-33-off-serve-sidewalk-delivery",
+        "source:undated:commercial-offers-34-off-starship-grocery-delivery",
+        "source:undated:commercial-offers-35-off-square-robot-inservice-tank-inspect",
+        "source:undated:commercial-offers-36-off-nimble-robotic-fulfillment-service",
+        "source:undated:commercial-offers-37-off-machina-robotic-metal-forming-servi",
+        "source:undated:commercial-offers-38-off-diligent-moxi-hospital-raas",
+        "source:2026-02-25:commercial-offers-41-off-motion1-managed-humanoid-raas",
+        "source:undated:commercial-offers-25-off-paintjet-painting-service",
+        "source:undated:commercial-offers-39-off-bedrock-auv-survey-service",
+        "source:undated:commercial-offers-40-off-ocean-aero-environmental-mission-se",
+        "source:undated:new-offer-evidence-oev-b5-001",
+        "source:undated:new-offer-evidence-oev-b5-002",
+        "source:undated:new-offer-evidence-oev-b5-003",
+        "source:undated:new-offer-evidence-oev-b5-004",
+        "source:undated:new-offer-evidence-oev-b5-005",
+        "source:undated:new-offer-evidence-oev-b5-006",
+        "source:undated:new-offer-evidence-oev-b5-007",
+        "source:undated:new-offer-evidence-oev-b5-008",
+        "source:undated:new-offer-evidence-oev-b5-009",
+        "source:undated:new-offer-evidence-oev-b5-010",
+        "source:undated:new-offer-evidence-oev-b5-011",
+        "source:undated:new-offer-evidence-oev-b5-012",
+        "source:undated:new-offer-evidence-oev-b5-013",
+        "source:undated:new-offer-evidence-oev-b5-014",
+        "source:undated:new-offer-evidence-oev-b5-015",
+        "source:undated:new-offer-evidence-oev-b5-016",
+        "source:undated:new-offer-evidence-oev-b5-017",
+        "source:undated:new-offer-evidence-oev-b5-018",
+        "source:undated:new-offer-evidence-oev-b5-019",
+        "source:undated:new-offer-evidence-oev-b5-020",
+        "source:undated:new-offer-evidence-oev-b5-021",
+        "source:undated:new-offer-evidence-oev-b5-022",
+        "source:undated:new-offer-evidence-oev-b5-023",
+        "source:undated:new-offer-evidence-oev-b5-024",
+        "source:undated:new-offer-evidence-oev-b5-025",
+        "source:undated:new-offer-evidence-oev-b5-026",
+        "source:undated:new-offer-evidence-oev-b5-027",
+        "source:undated:new-offer-evidence-oev-b5-028",
+        "source:undated:new-offer-evidence-oev-b5-029",
+        "source:undated:new-offer-evidence-oev-b5-030",
+        "source:undated:new-offer-evidence-oev-b5-031",
+        "source:undated:new-offer-evidence-oev-b5-032",
+        "source:undated:new-offer-evidence-oev-b5-033",
+        "source:undated:new-offer-evidence-oev-b5-034",
+        "source:undated:new-offer-evidence-oev-b5-035",
+        "source:undated:new-offer-evidence-oev-b5-036",
+        "source:undated:new-offer-evidence-oev-b5-037",
+        "source:undated:new-offer-evidence-oev-b5-038",
+        "source:undated:new-offer-evidence-oev-b5-039",
+        "source:undated:new-offer-evidence-oev-b5-040",
+        "source:2026-02-25:new-offer-evidence-oev-b5-041",
+        "source:2026-02-25:new-offer-evidence-oev-b5-042",
+        "source:undated:new-offer-evidence-oev-b5-043",
+        "source:undated:new-offer-evidence-oev-b5-044",
+        "source:undated:new-offer-evidence-oev-b5-045",
+        "source:undated:new-offer-evidence-oev-b5-046",
+        "source:undated:new-offer-evidence-oev-b5-047"
+      ],
+      "status": "awaiting_write",
+      "operations": 78,
+      "cells": 832,
+      "private_cells": 832,
+      "public_plan_sha256": "722a25d9008a4e7aab51a192b42dcfa751a86d04ab9ad6963d116dc1bfaaa0f4",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 832,
+        "sha256": "3b3e74c63a7d39a0976e2eb82a3c1406758b56f58389be258972a38917f07b29"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-software-simulators-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-software-simulators-trust-01.json",
+      "editions": [
+        "source:undated:software-4-nvidia-cosmos",
+        "source:undated:software-6-nvidia-osmo",
+        "source:undated:software-7-nvidia-flora",
+        "source:undated:software-8-nvidia-aspire",
+        "source:undated:software-9-lerobot",
+        "source:undated:software-12-t-robotics",
+        "source:undated:software-17-realtime",
+        "source:undated:software-18-braincorp",
+        "source:undated:software-19-field-ai",
+        "source:undated:software-22-open-duck",
+        "source:undated:software-25-open-loong",
+        "source:undated:software-26-pyroki",
+        "source:undated:software-28-robobrain",
+        "source:undated:software-32-reachy2-unitydigitaltwin",
+        "source:undated:software-33-openmind",
+        "source:undated:software-34-articraft",
+        "source:2026-02-16:software-38-build",
+        "source:undated:software-39-foxglove",
+        "source:undated:software-41-umi",
+        "source:undated:software-42-gentlehumanoid",
+        "source:undated:software-44-neuracore",
+        "source:undated:software-45-scanford",
+        "source:undated:software-46-lelab",
+        "source:undated:software-49-vla-safe",
+        "source:undated:software-50-physical-intelligence",
+        "source:undated:software-52-tnkr",
+        "source:undated:software-55-sereact",
+        "source:undated:software-56-pantograph",
+        "source:undated:software-57-protomotions",
+        "source:undated:software-58-roboarena",
+        "source:undated:software-60-general-intuition",
+        "source:undated:software-62-dreamzero",
+        "source:undated:software-63-gigabrain",
+        "source:undated:software-64-xiaomi-robotics",
+        "source:undated:software-66-opencastor",
+        "source:undated:software-67-phys-mem",
+        "source:undated:software-68-memories",
+        "source:undated:software-69-anvil",
+        "source:undated:software-70-mimic-video",
+        "source:2026-03-13:software-72-latent",
+        "source:undated:software-73-simfoundry",
+        "source:undated:software-74-vision-language-delta-action",
+        "source:undated:software-78-viam",
+        "source:2026-11-02:software-79-wall-oss-1-0-x-square-robot",
+        "source:undated:software-80-play2perfect",
+        "source:undated:software-82-robonomics",
+        "source:undated:software-88-openvla",
+        "source:undated:software-89-v-jepa-2",
+        "source:2026-12-07:software-100-robocodeverse",
+        "source:undated:software-102-kairos-3-2-ace-robotics",
+        "source:undated:software-107-insync",
+        "source:undated:software-113-unifolm-wla-1-0-unitree",
+        "source:undated:software-114-dreamdojo-nvidia",
+        "source:undated:software-115-sonic-nvidia",
+        "source:undated:software-116-gr00t-nvidia",
+        "source:undated:software-117-mjlab-nvidia",
+        "source:undated:software-118-gear-sonic-nvidia",
+        "source:undated:software-119-chip-nvidia",
+        "source:undated:software-120-resmimic-amazon",
+        "source:undated:software-121-vlk-amazon",
+        "source:2026-07-16:software-122-rynnbrain-alibaba",
+        "source:2025-09-24:software-123-visualmimic",
+        "source:undated:software-124-hdmi",
+        "source:undated:software-125-hitter",
+        "source:undated:software-126-dreamcontrol",
+        "source:undated:software-127-pyroki",
+        "source:undated:software-128-physhsi",
+        "source:undated:software-129-softmimic",
+        "source:undated:software-130-goalkeeper",
+        "source:undated:software-131-bfm-zero",
+        "source:undated:software-132-gentlehumanoid",
+        "source:undated:software-133-amo",
+        "source:undated:software-134-viral",
+        "source:undated:software-135-gallant",
+        "source:undated:software-136-omniretarget",
+        "source:2026-10-16:software-137-beyondmimic",
+        "source:undated:software-138-holosoma",
+        "source:undated:software-139-doorman",
+        "source:undated:software-140-genmimic",
+        "source:undated:software-141-everyday",
+        "source:undated:software-142-extreme-control",
+        "source:undated:software-143-humi",
+        "source:2026-03-13:software-144-latent",
+        "source:undated:software-146-ladderman",
+        "source:undated:software-147-halo-apple",
+        "source:undated:software-148-reflex",
+        "source:undated:software-149-yk-platform-yk-robotics",
+        "source:undated:software-151-insaion",
+        "source:undated:software-152-fast-dds-eprosima",
+        "source:undated:software-154-unitree-robotskills",
+        "source:undated:software-160-nvidia-isaac-lab",
+        "source:2026-11-16:software-161-nvidia-isaac-ros",
+        "source:undated:software-163-nvidia-isaac-capture-isaac-teleop",
+        "source:undated:software-164-nvidia-isaac-lab-arena",
+        "source:undated:software-165-nvidia-omniverse",
+        "source:undated:software-167-nvidia-jetpack",
+        "source:undated:software-168-nvidia-curobo",
+        "source:undated:software-169-nvidia-warp",
+        "source:undated:software-170-nvidia-halos-for-robotics",
+        "source:undated:software-171-nvidia-isaac-for-healthcare",
+        "source:undated:software-173-nvidia-deepstream-sdk",
+        "source:undated:software-174-nvidia-tensorrt",
+        "source:undated:software-175-nvidia-isaac-gr00t-2",
+        "source:undated:software-176-nvidia-cosmos-3",
+        "source:undated:software-177-nvidia-omniverse-libraries-ovrtx-ovphysx-and-ov",
+        "source:undated:software-178-nvidia-enpire",
+        "source:undated:software-180-nvidia-isaac-gr00t-dreams",
+        "source:undated:software-105-swe-5dd78009f9352e93",
+        "source:undated:software-107-swe-fe93dae285bee259",
+        "source:undated:software-110-swe-1249d373bc925c05",
+        "source:undated:software-111-swe-bb896a4eff2c5166",
+        "source:undated:software-112-swe-dc6dc14e80557b78",
+        "source:undated:software-113-swe-c25127a8e4d93430",
+        "source:2025-09-24:software-115-swe-23be4005428e418d",
+        "source:undated:software-116-swe-91d7ba8aa9bda7f4",
+        "source:undated:software-117-swe-618bc289ccb3ff49",
+        "source:undated:software-118-swe-40547cdee8527cfa",
+        "source:undated:software-119-swe-a67803866edf479b",
+        "source:undated:software-120-swe-b84489a516ad3502",
+        "source:undated:software-121-swe-62a35eaec15f2ad3",
+        "source:undated:software-123-swe-9a490b8973046d57",
+        "source:undated:software-124-swe-34b967dff86a8056",
+        "source:undated:software-125-swe-dd47ae757841bf22",
+        "source:undated:software-126-swe-b3e2a7d4309721e5",
+        "source:undated:software-127-swe-efdbd15f0d43d938",
+        "source:2026-10-16:software-128-swe-cd711431c7a85cc1",
+        "source:undated:software-130-swe-bdc488b43ae6ad4e",
+        "source:undated:software-131-swe-7fef558b15bd2da2",
+        "source:undated:software-133-swe-5783b528eba8b08d",
+        "source:undated:software-134-swe-d3723e020fca52a2",
+        "source:undated:software-136-swe-5254f99bffd2d0c2",
+        "source:undated:software-137-swe-7b39d0952bfe66ca",
+        "source:undated:software-138-swe-7b80b0b8d1f78f7f",
+        "source:undated:software-148-swe-1e1e16ad6cf47af2",
+        "source:undated:software-165-swe-5bd4f6d1594536b8",
+        "source:undated:software-168-swe-13d122eed8dd24c0",
+        "source:undated:software-169-swe-1ae0fb783581c717",
+        "source:undated:software-170-swe-13c29633446b624d",
+        "source:undated:software-173-swe-b73b6335a02cd847",
+        "source:undated:software-174-swe-b0b17e8545cdbcee",
+        "source:undated:software-175-swe-351c4d1abaa7dda8",
+        "source:undated:software-176-swe-20758563c309dae7",
+        "source:undated:software-178-swe-539e0dc4fbf7d0c7",
+        "source:undated:software-179-swe-28aaf73029a01ee2",
+        "source:undated:software-181-swe-5fb4f96d6c6a49bf",
+        "source:undated:software-182-swe-61776dbf5408b2bf",
+        "source:undated:software-183-swe-da8d055d58c46374",
+        "source:undated:software-185-swe-cac6c4e61b98e19d",
+        "source:2026-12-01:simulators-2-simulator",
+        "source:2026-12-10:simulators-3-simulator",
+        "source:2026-10-14:simulators-4-simulator",
+        "source:2026-12-15:simulators-5-simulator",
+        "source:undated:simulators-6-simulator",
+        "source:undated:simulators-10-simulator",
+        "source:2026-12-03:simulators-16-simulator",
+        "source:2023-01-27:simulators-17-simulator",
+        "source:2026-11-17:simulators-18-simulator",
+        "source:2026-03-10:simulators-20-simulator",
+        "source:2026-04-21:simulators-21-simulator",
+        "source:2022-02-03:simulators-22-simulator",
+        "source:undated:simulators-24-simulator",
+        "source:2023-03-01:simulators-7-simulator",
+        "source:2025-07-14:simulators-8-simulator",
+        "source:undated:simulators-19-simulator"
+      ],
+      "status": "awaiting_write",
+      "operations": 164,
+      "cells": 277,
+      "private_cells": 32,
+      "public_plan_sha256": "9c0a06256506c1b49e15597233dbf6d38d3f86f7581192f8018d2869501c6c38",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 32,
+        "sha256": "ce4cbd3e05762701053b95d883531a9eba6e38cf144fdccd8759b299744209d7"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-other-robots-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-other-robots-trust-01.json",
+      "editions": [
+        "source:undated:other-robot-models-2-or-m-locus-origin",
+        "source:undated:other-robot-models-3-or-m-otto-1500",
+        "source:undated:other-robot-models-4-or-m-mir1200-pallet-jack",
+        "source:undated:other-robot-models-5-or-m-bd-stretch",
+        "source:undated:other-robot-models-6-or-m-ur20",
+        "source:undated:other-robot-models-7-or-m-fanuc-crx-10ia",
+        "source:undated:other-robot-models-8-or-m-abb-gofa-crb15000",
+        "source:undated:other-robot-models-9-or-m-franka-research-3",
+        "source:undated:other-robot-models-10-or-m-hello-stretch-3",
+        "source:undated:other-robot-models-11-or-m-hello-stretch-4",
+        "source:undated:other-robot-models-12-or-m-robotnik-rb-kairos-plus",
+        "source:undated:other-robot-models-13-or-m-aethon-t3",
+        "source:undated:other-robot-models-14-or-m-bear-servi-plus",
+        "source:undated:other-robot-models-15-or-m-pudu-bellabot",
+        "source:2025-12-11:other-robot-models-17-or-m-bd-spot",
+        "source:2026-10-27:other-robot-models-18-or-m-anybotics-anymal-x",
+        "source:2026-05-22:other-robot-models-19-or-m-keybotic-keyper",
+        "source:undated:other-robot-models-20-or-m-unitree-b2",
+        "source:undated:other-robot-models-21-or-m-zipline-platform-2",
+        "source:undated:other-robot-models-22-or-m-zipline-platform-1",
+        "source:undated:other-robot-models-23-or-m-skydio-x10",
+        "source:undated:other-robot-models-24-or-m-chasing-m2-pro-max",
+        "source:undated:other-robot-models-25-or-m-chasing-m2-pro",
+        "source:undated:other-robot-models-26-or-m-chasing-m2-s",
+        "source:undated:other-robot-models-27-or-m-avidbots-neo-2-multi-application",
+        "source:undated:other-robot-models-29-or-m-tennant-t7amr",
+        "source:undated:other-robot-models-30-or-m-tennant-t16amr",
+        "source:undated:other-robot-models-31-or-m-bear-servi-mini",
+        "source:undated:other-robot-models-32-or-m-bear-servi",
+        "source:undated:other-robot-models-33-or-m-karcher-kira-b-200",
+        "source:undated:other-robot-models-34-or-m-karcher-kira-cv-50",
+        "source:undated:other-robot-models-35-or-m-karcher-kira-b-50",
+        "source:undated:other-robot-models-36-or-m-keenon-dinerbot-t10",
+        "source:undated:other-robot-models-37-or-m-unitree-go2",
+        "source:undated:other-robot-models-38-or-m-deep-robotics-lite3",
+        "source:undated:other-robot-models-39-or-m-agibot-d1-pro",
+        "source:undated:other-robot-models-40-or-m-agibot-d1-edu",
+        "source:undated:other-robot-models-41-or-m-gausium-delivery-x1",
+        "source:undated:other-robot-models-42-or-m-orionstar-luckibot",
+        "source:undated:other-robot-models-43-or-m-orionstar-greetingbot-mini",
+        "source:undated:other-robot-models-44-or-m-agibot-d1-ultra",
+        "source:undated:other-robot-models-45-or-m-lionsbot-r3-vac",
+        "source:undated:other-robot-models-47-or-m-pudu-kettybot",
+        "source:undated:other-robot-models-48-or-m-orionstar-luckibot-pro",
+        "source:undated:other-robot-models-49-or-m-pudu-holabot",
+        "source:undated:other-robot-models-50-or-m-tennant-x4-rovr",
+        "source:undated:other-robot-models-52-or-m-gausium-phantas",
+        "source:undated:other-robot-models-53-or-m-keenon-butlerbot-w3",
+        "source:undated:other-robot-models-55-or-m-agibot-c5",
+        "source:undated:other-robot-models-56-or-m-gausium-beetle",
+        "source:undated:other-robot-models-57-or-m-gausium-scrubber-50",
+        "source:undated:other-robot-models-58-or-m-agibot-d1-max",
+        "source:undated:other-robot-models-59-or-m-nilfisk-liberty-sc60",
+        "source:undated:other-robot-models-60-or-m-agibot-d1-maxpro",
+        "source:undated:other-robot-models-61-or-m-gausium-scrubber-75",
+        "source:undated:other-robot-models-62-or-m-pudu-bellabot-pro",
+        "source:undated:other-robot-models-63-or-m-pudu-flashbot-max",
+        "source:undated:other-robot-models-64-or-m-nilfisk-liberty-sc50",
+        "source:undated:other-robot-models-65-or-m-gausium-vacuum-40",
+        "source:undated:other-robot-models-66-or-m-matic",
+        "source:undated:other-robot-models-67-or-m-robust-carter",
+        "source:undated:other-robot-models-68-or-m-ati-sherpa-10k",
+        "source:undated:other-robot-models-69-or-m-pff-gitaplus",
+        "source:undated:other-robot-models-70-or-m-pff-gitamini",
+        "source:undated:other-robot-models-72-or-m-hiopos-hiobot",
+        "source:undated:other-robot-models-73-or-m-ultra-op1",
+        "source:undated:other-robot-models-74-or-m-roboligent-robin",
+        "source:undated:other-robot-models-75-or-m-ascento-guard",
+        "source:undated:other-robot-models-77-or-m-cobot-proxie-gen2",
+        "source:undated:other-robot-models-78-or-m-agilex-piper",
+        "source:undated:other-robot-models-79-or-m-trlc-dk1",
+        "source:undated:other-robot-models-80-or-m-normacore-elrobot",
+        "source:undated:other-robot-models-84-or-m-flexiv-rizon-4",
+        "source:2026-07-16:other-robot-models-85-or-m-keyi-loona-petbot",
+        "source:undated:other-robot-models-86-or-m-so-arm101",
+        "source:undated:other-robot-models-87-or-m-pupper-v3",
+        "source:undated:other-robot-models-89-or-m-lekiwi-v1",
+        "source:undated:other-robot-models-90-or-m-koch-v1-1",
+        "source:undated:other-robot-models-91-or-m-open-duck-mini-v2",
+        "source:undated:other-robot-models-92-or-m-jetbot-nano-reference",
+        "source:undated:other-robot-models-93-or-m-poppy-ergo-jr",
+        "source:undated:other-robot-models-94-or-m-mini-pupper-2",
+        "source:undated:other-robot-models-95-or-m-mearm-v3",
+        "source:undated:other-robot-models-96-or-m-jpl-open-source-rover",
+        "source:undated:other-robot-models-97-or-m-sawppy-rover",
+        "source:undated:other-robot-models-98-or-m-thor",
+        "source:undated:other-robot-models-99-or-m-bcn3d-moveo",
+        "source:undated:other-robot-models-100-or-m-parol6",
+        "source:undated:other-robot-models-101-or-m-openbot"
+      ],
+      "status": "awaiting_write",
+      "operations": 89,
+      "cells": 203,
+      "private_cells": 203,
+      "public_plan_sha256": "46dae736138549f9e46f8012a5a47898f622f1e084627102f9866c8bff1d0b63",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 203,
+        "sha256": "f90f7509d4f420cc0b7a1e8bd72e2853ce61ed61938ec37762d9cefc88cfda4f"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-other-robots-trust-02",
+      "plan": "ops/weekly-update/plans/WP-20261215-other-robots-trust-02.json",
+      "editions": [
+        "source:undated:other-robot-models-102-or-m-mushr",
+        "source:undated:other-robot-models-103-or-m-zooids",
+        "source:undated:other-robot-models-104-or-m-barkour-robot",
+        "source:undated:other-robot-models-105-or-m-acromonk",
+        "source:undated:other-robot-models-107-or-m-faze4",
+        "source:undated:other-robot-models-108-or-m-sixi-2",
+        "source:undated:other-robot-models-109-or-m-mini-arm",
+        "source:undated:other-robot-models-110-or-m-lelamp",
+        "source:undated:other-robot-models-111-or-m-openscout",
+        "source:undated:other-robot-models-112-or-m-cubotino-autonomous",
+        "source:undated:other-robot-models-113-or-m-cosi-measure",
+        "source:undated:other-robot-models-114-or-m-ukmarsbot",
+        "source:undated:other-robot-models-115-or-m-open-mobile-robotic-manipulator",
+        "source:undated:other-robot-models-116-or-m-acrobot-workshop-bot",
+        "source:undated:other-robot-models-117-or-m-reasonable-outdoor-mobile-robot",
+        "source:undated:other-robot-models-118-or-m-bumperbot",
+        "source:undated:other-robot-models-119-or-m-t-top",
+        "source:undated:other-robot-models-120-or-m-andino",
+        "source:undated:other-robot-models-121-or-m-arduinobot",
+        "source:undated:other-robot-models-122-or-m-opendog-v3",
+        "source:undated:other-robot-models-123-or-m-pogobot",
+        "source:undated:other-robot-models-124-or-m-stack-chan",
+        "source:undated:other-robot-models-125-or-m-stanford-doggo",
+        "source:undated:other-robot-models-126-or-m-unitree-a1",
+        "source:undated:other-robot-models-127-or-m-unitree-aliengo",
+        "source:undated:other-robot-models-128-or-m-unitree-go1",
+        "source:undated:other-robot-models-129-or-m-unitree-b1",
+        "source:undated:other-robot-models-130-or-m-unitree-a2",
+        "source:undated:other-robot-models-131-or-m-unitree-a2-w",
+        "source:undated:other-robot-models-132-or-m-unitree-as2",
+        "source:undated:other-robot-models-133-or-m-unitree-as2-w",
+        "source:undated:other-robot-models-134-or-m-unitree-b2-w",
+        "source:undated:other-robot-models-135-or-m-unitree-go2-w",
+        "source:undated:other-robot-models-136-or-m-unitree-b2-ex",
+        "source:undated:other-robot-models-137-or-m-deep-robotics-x30",
+        "source:undated:other-robot-models-138-or-m-deep-robotics-m20",
+        "source:undated:other-robot-models-139-or-m-deep-robotics-s10",
+        "source:undated:other-robot-models-140-or-m-deep-robotics-x50",
+        "source:undated:other-robot-models-141-or-m-deep-robotics-x20",
+        "source:undated:other-robot-models-143-or-m-anybotics-anymal-d",
+        "source:undated:other-robot-models-144-or-m-genisom-l1",
+        "source:undated:other-robot-models-145-or-m-genisom-l1-w",
+        "source:undated:other-robot-models-146-or-m-genisom-l1-maker",
+        "source:undated:other-robot-models-147-or-m-genisom-l2",
+        "source:undated:other-robot-models-148-or-m-genisom-m1",
+        "source:undated:other-robot-models-149-or-m-mirrorme-panther-x",
+        "source:undated:other-robot-models-150-or-m-mirrorme-baobao",
+        "source:undated:other-robot-models-151-or-m-mirrorme-apollo",
+        "source:undated:other-robot-models-152-or-m-mirrorme-panther-w",
+        "source:undated:other-robot-models-153-or-m-mirrorme-panther-ii",
+        "source:undated:other-robot-models-154-or-m-magiclab-magicdog",
+        "source:undated:other-robot-models-155-or-m-magiclab-magicdog-w",
+        "source:undated:other-robot-models-156-or-m-magiclab-magicdog-y1",
+        "source:2023-09-25:other-robot-models-157-or-m-limx-w1",
+        "source:undated:other-robot-models-158-or-m-rainbow-rbq-10",
+        "source:undated:other-robot-models-159-or-m-rainbow-rbq-10w",
+        "source:undated:other-robot-models-160-or-m-xiaomi-cyberdog",
+        "source:2023-08-15:other-robot-models-161-or-m-xiaomi-cyberdog2",
+        "source:undated:other-robot-models-162-or-m-pudu-d5",
+        "source:undated:other-robot-models-163-or-m-pudu-d5-w",
+        "source:2022-04-28:other-robot-models-164-or-m-pudu-d1",
+        "source:undated:other-robot-models-165-or-m-neura-quadruped",
+        "source:2026-11-08:other-robot-models-166-or-m-dobot-rover-x1",
+        "source:undated:other-robot-models-168-or-m-engineai-js01",
+        "source:undated:other-robot-models-169-or-m-amc-kyro",
+        "source:undated:other-robot-models-170-or-m-mangdang-mini-pupper-1",
+        "source:undated:other-robot-models-172-or-m-lumos-lud",
+        "source:undated:other-robot-models-173-or-m-glroad-p1z-xl",
+        "source:undated:other-robot-models-174-or-m-glroad-d2-w",
+        "source:undated:other-robot-models-177-or-m-kepler-qilin",
+        "source:2025-10-14:other-robot-models-178-or-m-westlake-aotian-u1",
+        "source:2026-05-12:other-robot-models-179-or-m-vbot-superdog",
+        "source:undated:other-robot-models-180-or-m-ubtech-ugot",
+        "source:2021-09-08:other-robot-models-182-or-m-xpeng-robotics-unicorn",
+        "source:2026-06-16:other-robot-models-183-or-m-trebezia-mairon",
+        "source:undated:other-robot-models-184-or-m-kivnon-k05-twister",
+        "source:undated:other-robot-models-185-or-m-mecalux-amr-100-box",
+        "source:undated:other-robot-models-186-or-m-limx-tron-1",
+        "source:undated:other-robot-models-187-or-m-limx-tron-2",
+        "source:undated:other-robot-models-188-or-m-pndbotics-adam-u",
+        "source:undated:other-robot-models-189-or-m-ubtech-uworld-u1-lite",
+        "source:undated:other-robot-models-190-or-m-unitree-g1-d",
+        "source:undated:other-robot-models-191-or-m-unitree-h2-a",
+        "source:undated:other-robot-models-192-or-m-unitree-h2-d",
+        "source:undated:other-robot-models-193-or-m-unitree-r1-a5-d",
+        "source:undated:other-robot-models-194-or-m-unitree-r1-a5",
+        "source:undated:other-robot-models-195-or-m-unitree-r1-a7-d",
+        "source:undated:other-robot-models-196-or-m-unitree-r1-a7",
+        "source:undated:other-robot-models-197-or-m-robotis-ai-worker-ffw-sg2",
+        "source:undated:other-robot-models-199-or-m-robotnik-rb-vogui-plus",
+        "source:undated:other-robot-models-200-or-m-robo-t1",
+        "source:2018-04-22:other-robot-models-201-or-m-robokind-milo"
+      ],
+      "status": "awaiting_write",
+      "operations": 92,
+      "cells": 230,
+      "private_cells": 230,
+      "public_plan_sha256": "6d0261121b955c59cbec007d62422e2558b4f4f31b988e8349eb28d9eb5ba70c",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 230,
+        "sha256": "c7e3c2fa62e5048fd660d9a38a24d93fd670c7c93edcd21f5c54961d6bff533b"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
     }
   ]
 }

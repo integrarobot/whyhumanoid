@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineered-arts-ameca-28/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-confirm cloud connectivity and privacy
+confirm cloud connectivity and privacy. Maker wiki requires a first install by its engineers, and a barrier or attending staff in public spaces
 
 ## Specifications
 
@@ -17,9 +17,10 @@ confirm cloud connectivity and privacy
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2021-12-01 (Ameca public unveiling)
-- **Platform and mobility**: Social humanoid; locomotion not established by the available evidence
+- **Platform and mobility**: Social humanoid mounted on a supplied weighted base (maker wiki); locomotion not established by the available evidence
 - **Degrees of freedom and grippers**: 61 actuated movements: head/face 27; upper body 34
 - **Sensors and compute**: Two 8 MP cameras; spatial microphones; integrated PC
+- **Battery and charging**: Mains powered: 110-240 V AC input, 400 W (maker base setup document v1, 52-motor version); confirm for the current 61-movement version
 - **Software**: Tritium UI / AI / OS; third-party voice and language services
 - **Voice**: Integrated conversation / voice
 - **Clothed**: Yes
@@ -52,10 +53,13 @@ confirm cloud connectivity and privacy
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Full-body Ameca; not Desktop
 - 2026-12-03 | Introduction-date review | 2021-12-01 | Engineered Arts | Ameca public unveiling | https://www.youtube.com/watch?v=IPukuYb9xWw | Scope: Official first public video; CES 2022 attendance came later.
+- 2026-12-15 | Updated: Battery / charging, Platform / mobility, Buyer checks | https://wiki.engineeredarts.co.uk/images/d/d0/Ameca\_base\_setup\_v1.pdf ; https://wiki.engineeredarts.co.uk/Ameca
 - <https://app.dealroom.co/companies/engineered_arts>
 - <https://engineeredarts.com/tritium/robots/ameca>
 - <https://engineeredarts.com/>
 - <https://www.youtube.com/watch?v=IPukuYb9xWw>
+- <https://wiki.engineeredarts.co.uk/images/d/d0/Ameca_base_setup_v1.pdf>
+- <https://wiki.engineeredarts.co.uk/Ameca>
 
 ## Per-attribute verification
 

@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/galbot-et1-158/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Pre-order stage; verify delivery terms
+Pre-order stage; verify delivery terms. Active learning is described for Pro, and secondary development and customisation for Flagship (QbitAI): choose the version accordingly
 
 ## Specifications
 
@@ -28,7 +28,7 @@ Pre-order stage; verify delivery terms
 
 ## Market
 
-- **Price and availability**: Price not disclosed; Galbot news (2026-09-03) says pre-orders open
+- **Price and availability**: CNY 79,000 Standard, 139,000 Pro, 179,000 Flagship (QbitAI, 2026-10-02); tax basis not stated. Galbot news (2026-09-03) says pre-orders open
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -51,9 +51,11 @@ Pre-order stage; verify delivery terms
 - **Model identity**: Galbot ET1 entertainment humanoid, galbot.com/et1 accessed 2026-11-19 (Standard / Pro / Flagship)
 - 2026-11-19 | Added: YouTube, LinkedIn | https://www.galbot.com/; LinkedIn company page found via web search (slug and company description match official site)
 - 2026-12-03 | Introduction-date review | 2026-08 | Galbot | ET1 public introduction at WRC | https://www.youtube.com/watch?v=1nopOx83KTs | Scope: Official introduction video 20 August; Beijing reporting identifies 19 August appearance, so month precision.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://finance.sina.com.cn/wm/2026-10-02/doc-inituwtp5963713.shtml
 - <https://www.galbot.com/et1>
 - <https://www.galbot.com/>
 - <https://www.youtube.com/watch?v=1nopOx83KTs>
+- <https://finance.sina.com.cn/wm/2026-10-02/doc-inituwtp5963713.shtml>
 
 ## Per-attribute verification
 

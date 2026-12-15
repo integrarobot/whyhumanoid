@@ -2,16 +2,16 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/x-humanoid-tiangong-omni-206/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Specifications from official product page; not independently tested
+Specifications from official product page; not independently tested. Published figures are for the flagship version; confirm compute, sensors and expansion options for standard and basic. IP53 claimed
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: 135 (flagship version, maker)
+- **Weight (kg)**: 39.5 (flagship version, maker)
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
@@ -19,16 +19,16 @@ Specifications from official product page; not independently tested
 - **Unveiled**: 2026-08 (TianGong Omni public debut at WRC 2026)
 - **Platform and mobility**: Small bipedal humanoid research platform
 - **Degrees of freedom and grippers**: 31: legs 6×2, arms 7×2, waist 3, neck 2
-- **Sensors and compute**: 2070 TFLOPS domain controller (flagship version)
+- **Sensors and compute**: 2070 TFLOPS domain controller (flagship version); depth camera, LiDAR and IMU
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: Joint and sensor, system and motion-control APIs open; Huisi Kaiwu development platform and data collection tools (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Not verified
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; cooperation enquiry form, with flagship, standard and basic versions (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -51,6 +51,7 @@ Specifications from official product page; not independently tested
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://www.x-humanoid.com/m/news-view-246.html ; https://www.caixin.com/2026-02-03/102411100.html
 - 2026-12-03 | Introduction-date review | 2026-08 | TianGong Robotics / X-Humanoid | TianGong Omni public debut at WRC 2026 | https://www.youtube.com/watch?v=T8fiUStWED0 | Scope: Issuer live release video published 19 August; month precision avoids treating upload or 20 August reporting as exact event date.
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Software, Height (cm), Weight (kg), Buyer checks | https://www.x-humanoid.com/detail/omni.html
 - <https://www.x-humanoid.com/detail/omni.html>
 - <https://www.x-humanoid.com/m/news-view-246.html>
 - <https://www.caixin.com/2026-02-03/102411100.html>

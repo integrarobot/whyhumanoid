@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/addverb-elixis-105/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Elixis-W figures (67 DoF, 10 kg with both hands) belong to the wheeled version, not the legged Elixis; first deployments planned for at most four or five customers
 
 ## Specifications
 
@@ -20,6 +24,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: Pricing not disclosed. Addverb CEO said the legged version is ready, but the wheeled Elixis-W goes to first customers (AIM, Feb 2026)
 - **B2B clients**: Repetitive, dull and hazardous work
 
 ## Company
@@ -46,11 +51,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: LinkedIn, YouTube | https://addverb.ai/
 - 2026-11-23 | Platform / mobility only reviewed: Official comparison distinguishes Elixis biped from Elixis-W. | https://addverb.ai/humanoid-robot-elixis
 - 2026-12-03 | Introduction-date review | 2025 | Addverb | Elixis public introduction | https://addverb.ai/blog/addverbs-leap-into-humanoid-robotics | Scope: Issuer 30 December 2025 product article identifies named Elixis platform. Generic Addverb humanoid programme announced in 2024 is not the named model's date.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://analyticsindiamag.com/deep-tech/addverb-thrusts-india-into-humanoid-race-betting-on-wheels-over-legs
 - <https://addverb.com/press-release/reliance-acquires-54-stake-in-addverb-technologies-for-132-million/>
 - <https://addverb.ai/elixis>
 - <https://addverb.ai/>
 - <https://addverb.ai/humanoid-robot-elixis>
 - <https://addverb.ai/blog/addverbs-leap-into-humanoid-robotics>
+- <https://analyticsindiamag.com/deep-tech/addverb-thrusts-india-into-humanoid-race-betting-on-wheels-over-legs>
 
 ## Per-attribute verification
 

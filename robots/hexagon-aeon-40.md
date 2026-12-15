@@ -2,33 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/hexagon-aeon-40/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Compare 8 kg continuous carry; 15 kg is a temporary load
+Compare 8 kg continuous carry; 15 kg is a temporary load. Full production deployment at BMW by the end of 2026 is a maker target; confirm status
 
 ## Specifications
 
 - **Height (cm)**: 165
 - **Weight (kg)**: 60
 - **Payload or carry (kg)**: 8 continuous carry; 15 short-term
-- **Runtime (hours)**: 4
+- **Runtime (hours)**: 5 of autonomous work per charge (maker product page, 2026-10); 4 in the 2025 release
 - **Walking speed (km/h)**: 8.64 (maximum speed; wheels)
 - **Running speed (km/h)**: Not applicable (wheeled mobility)
 - **Unveiled**: 2025-06 (AEON public introduction)
-- **Platform and mobility**: Humanoid with wheeled mobility
+- **Platform and mobility**: Humanoid with wheeled mobility; maker says it can also go up stairs
 - **Degrees of freedom and grippers**: 34 DoF
 - **Sensors and compute**: Multimodal fusion and 3D spatial perception
-- **Battery and charging**: Up to 4 h per charge; automatic swapping
+- **Battery and charging**: Up to 5 h per charge (product page, 2026-10; 4 h in the 2025 release); automatic battery self-swap in 1 minute (maker)
 - **Software**: AI motion control; multimodal sensor fusion; 3D spatial intelligence
 - **Voice**: Not disclosed
 - **Clothed**: No
-- **Autonomy and supervision**: AI-driven mission control and end-to-end training; teleoperation supported; pilots with Schaeffler and Pilatus (2025 press release); autonomy level not quantified
+- **Autonomy and supervision**: AI-driven mission control and end-to-end training; teleoperation supported; pilots with Schaeffler and Pilatus (2025 press release); autonomy level not quantified. June 2026: began production tasks at BMW Group Plant Leipzig while still being trained (maker)
 
 ## Market
 
-- **B2B clients**: Industrial inspection, quality control, reality capture, operator tasks
+- **B2B clients**: BMW Group Plant Leipzig (pilot; production tasks since June 2026 while in training, maker). Use cases: industrial inspection, quality control, reality capture, operator tasks
 
 ## Company
 
@@ -61,9 +61,11 @@ Compare 8 kg continuous carry; 15 kg is a temporary load
 - **Model identity**: AEON; Hexagon Robotics product specifications
 - 2026-11-19 | Added: Autonomy / supervision | https://hexagon.com/company/newsroom/press-releases/2025/hexagon-launches-aeon-a-humanoid-built-for-industry
 - 2026-12-03 | Introduction-date review | 2025-06 | Hexagon | AEON public introduction | https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry | Scope: Issuer announcement June 2025.
+- 2026-12-15 | Updated: Power (hours), Battery / charging, Platform / mobility, Autonomy / supervision, B2B Client, Buyer checks | https://robotics.hexagon.com/product/ ; https://robotics.hexagon.com/?p=720
 - <https://robotics.hexagon.com/product/>
 - <https://hexagon.com/company/newsroom/press-releases/2025/hexagon-launches-aeon-a-humanoid-built-for-industry>
 - <https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry>
+- <https://robotics.hexagon.com/?p=720>
 
 ## Per-attribute verification
 

@@ -2,24 +2,24 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Website states 15 kg / 4 h; inherited height, mass and speed need a version assignment
+Website states 15 kg / 4 h for both versions, but Alpha Wheeled weighs 300 kg and Alpha Bipedal 90 kg: check floor load, lift and transport for the version quoted. The maker aims the bipedal version at AI and R&amp;D.
 
 ## Specifications
 
-- **Height (cm)**: 175
-- **Weight (kg)**: 70
+- **Height (cm)**: 175 (version unassigned); 179 (Alpha Bipedal); 220 (Alpha Wheeled)
+- **Weight (kg)**: 70 (version unassigned); 90 (Alpha Bipedal); 300 (Alpha Wheeled)
 - **Payload or carry (kg)**: 15
 - **Runtime (hours)**: 4
-- **Walking speed (km/h)**: 5.4
+- **Walking speed (km/h)**: 5.4 (version unassigned); 7.2 maximum (Alpha Bipedal and Alpha Wheeled)
 - **Running speed (km/h)**: 5.4
 - **Unveiled**: 2025 (HMND 01 public introduction)
-- **Platform and mobility**: Two platforms: wheeled or bipedal; old specifications lack a resolved version
-- **Degrees of freedom and grippers**: 29 excl. end effectors (HMND 01 Alpha)
-- **Sensors and compute**: KinetIQ AI stack on NVIDIA compute; sensor suite not published on homepage
+- **Platform and mobility**: Two platforms: Alpha Wheeled (omnidirectional wheeled base) and Alpha Bipedal. Inherited height, mass and speed still lack a version.
+- **Degrees of freedom and grippers**: 29 excl. end effectors (HMND 01 Alpha); 12-DoF five-finger hand or 1-DoF parallel gripper
+- **Sensors and compute**: KinetIQ AI stack on NVIDIA compute; RGB and depth cameras, 6D force/torque sensors, wrist RGB cameras, haptic feedback, 6-microphone array (Alpha Bipedal, maker)
 - **Software**: KinetIQ; autonomy and task learning
 - **Voice**: Not disclosed
 - **Clothed**: No
@@ -27,6 +27,7 @@ Website states 15 kg / 4 h; inherited height, mass and speed need a version assi
 
 ## Market
 
+- **Price and availability**: Early Access programme through the maker; no price shown (checked 2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -63,10 +64,13 @@ Website states 15 kg / 4 h; inherited height, mass and speed need a version assi
 - 2026-11-19 | https://thehumanoid.ai/
 - 2026-11-19 | Corrected: Z Not verified per configuration → 29 excl. end effectors (HMND 01 Alpha) | https://thehumanoid.ai/
 - 2026-12-03 | Introduction-date review | 2025 | Humanoid | HMND 01 public introduction | https://thehumanoid.ai/3599-2/ | Scope: Company's first model video and 2025 exhibition; combined family record includes later Alpha variants.
+- 2026-12-15 | Updated: Price / availability, Height (cm), Weight (kg), Walk (km/h), DoF / grippers, Sensors / compute, Platform / mobility, Buyer checks | https://thehumanoid.ai/hmnd-01-alpha-wheeled/; https://thehumanoid.ai/hmnd-01-alpha-bipedal/
 - <https://thehumanoid.ai/humanoid-raises-152-million-at-1-35-billion-post-money-valuation-becoming-europes-first-pure-play-humanoid-robotics-unicorn/>
 - <https://www.thehumanoid.ai/>
 - <https://thehumanoid.ai/>
 - <https://thehumanoid.ai/3599-2/>
+- <https://thehumanoid.ai/hmnd-01-alpha-wheeled/>
+- <https://thehumanoid.ai/hmnd-01-alpha-bipedal/>
 
 ## Per-attribute verification
 

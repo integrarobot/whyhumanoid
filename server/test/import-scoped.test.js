@@ -1,10 +1,14 @@
 // Scoped import of the Deployments graph tabs (server/src/import/scoped.js). Synthetic rows only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { T0, createTestDb, fixtureWorkbook } from './helpers.js';
 import { DATASETS_BY_ID } from '../src/datasets.js';
 import { runImport } from '../src/import/run.js';
-import { BENCHMARK_DATASETS, GRAPH_DATASETS, runScopedImport, SCOPED_DATASETS } from '../src/import/scoped.js';
+import { BENCHMARK_DATASETS, GRAPH_DATASETS, runScopedImport, SCOPED_DATASETS, validScopedDatasets } from '../src/import/scoped.js';
 import { createApp } from '../src/app.js';
 import { importFromWorkbook } from '../src/worker.js';
 import { robotSlug } from '../src/relations/graph.js';
@@ -190,7 +194,7 @@ test('a dry run can never become a full import: every other shape is refused bef
 test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
   const { readFileSync } = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /options: \[all, datasets, benchmarks-datasets, deployments, entities, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids\]/);
+  assert.match(wf, /options: \[all, datasets, benchmarks-datasets, deployments, entities, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids, datasets-ids\]/);
   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
@@ -1221,4 +1225,116 @@ test('software-other-robots (7 Dec 2026): the two directory tabs together are a 
   const { validScopedDatasets } = await import('../src/import/scoped.js');
   assert.equal(validScopedDatasets(['software', 'other-robots']), true);
   assert.equal(validScopedDatasets(['software', 'other-robots'], ['CMP-RED-003']), false);
+});
+
+// Id-selected Datasets (15 Dec 2026): a correction of a served dataset is imported while a new dataset is held back.
+test('dataset_ids: only the served datasets named and their metrics change; a held new dataset is never added', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const values = dataEdited(); // revises ds-example-2, adds ds-example-13 and its metric
+  editAtlasRow(values, 'datasets', 'dataset_id', 'ds-example-3', { name: 'Unselected change' });
+  const before = await allTables(db), outside = await outsideData(db);
+  const options = { datasets: dataScope, datasetIds: ['ds-example-2'] };
+  const dry = await runScopedImport(db, values, T0 + 60, { ...options, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual(dry.dataset_ids, ['ds-example-2']);
+  assert.deepEqual(dry.changes.datasets, { added: 0, changed: 1, removed: 0, unchanged: 11 });
+  assert.deepEqual([dry.changes['dataset-metrics'].added, dry.changes['dataset-metrics'].removed], [0, 0]);
+  assert.deepEqual(await allTables(db), before, 'a dry run writes nothing');
+  const applied = await runScopedImport(db, values, T0 + 60, options);
+  assert.equal(applied.ok, true, applied.error);
+  assert.deepEqual(applied.changes, dry.changes);
+  assert.deepEqual(await outsideData(db), outside);
+  const now = await table(db, "SELECT row_id, position, data FROM premium_rows WHERE dataset = 'datasets' ORDER BY position");
+  assert.equal(now.length, 12);
+  assert.ok(!now.some((r) => r.row_id === 'ds-example-13'), 'the held dataset is not added');
+  assert.equal(JSON.parse(now.find((r) => r.row_id === 'ds-example-2').data).name, 'Revised synthetic dataset');
+  for (const r of now.filter((x) => x.row_id !== 'ds-example-2')) assert.equal(r.data, before.premium_rows.find((x) => x.dataset === 'datasets' && x.row_id === r.row_id).data);
+  const docs = await table(db, "SELECT row_id FROM search_docs WHERE dataset = 'datasets'");
+  assert.ok(!docs.some((d) => d.row_id === 'ds-example-13'));
+  const again = await runScopedImport(db, values, T0 + 120, options);
+  assert.deepEqual(again.changes.datasets, { added: 0, changed: 0, removed: 0, unchanged: 12 });
+});
+
+test('dataset_ids: an unserved or missing dataset, a bad list or another scope stops with nothing written', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const rows = async () => (await allTables(db)).premium_rows;
+  const before = await rows();
+  const unserved = await runScopedImport(db, dataEdited(), T0 + 60, { datasets: dataScope, datasetIds: ['ds-example-2', 'ds-example-13'] });
+  assert.match(unserved.error, /ds-example-13 not served; an id-selected import never adds a dataset/);
+  const gone = await runScopedImport(db, dataEdited(), T0 + 60, { datasets: dataScope, datasetIds: ['ds-not-there'] });
+  assert.match(gone.error, /ds-not-there not in the workbook's catalogue; an id-selected import never removes a dataset/);
+  const ok = ['ds-a'];
+  assert.equal(validScopedDatasets(dataScope, null, null, null, ok), true);
+  assert.equal(validScopedDatasets(dataScope), true, 'the datasets scope without ids is unchanged');
+  for (const bad of [[], ['ds-a', 'ds-a'], ['bm-a'], [1], 'ds-a', Array.from({ length: 51 }, (_, i) => `ds-${i}`)]) assert.equal(validScopedDatasets(dataScope, null, null, null, bad), false, JSON.stringify(bad));
+  for (const datasets of [['software'], [...BENCHMARK_DATASETS, ...dataScope], ['datasets']]) assert.equal(validScopedDatasets(datasets, null, null, null, ok), false, String(datasets));
+  assert.equal(validScopedDatasets(dataScope, null, ['bm-a'], null, ok), false);
+  assert.equal((await runScopedImport(db, dataEdited(), T0 + 60, { datasets: ['software'], datasetIds: ok })).error, 'invalid_scope');
+  assert.deepEqual(await rows(), before);
+});
+
+test('dataset_ids: the admin route validates the list and passes it on', async () => {
+  const calls = [];
+  const app = createApp({ db: createTestDb(), config: { allowedOrigins: [], adminToken: 'admin-fixture' }, gateway: {}, mailer: {}, importNow: async (tk, r, scoped) => { calls.push(scoped); return { ok: true, warnings: [], scope: scoped.datasets, changes: {}, snapshotId: 's', dryRun: true }; }, now: () => T0 });
+  const post = (body) => app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify(body) }));
+  for (const [body, error] of [[{ dataset_ids: ['ds-a'] }, 'dataset_ids_require_scope'], [{ datasets: dataScope, dataset_ids: [] }, 'invalid_dataset_ids'], [{ datasets: dataScope, dataset_ids: 'ds-a' }, 'invalid_dataset_ids']]) {
+    const res = await post(body);
+    assert.deepEqual([res.status, (await res.json()).error], [400, error]);
+  }
+  assert.deepEqual(calls, []);
+  const out = await (await post({ datasets: dataScope, dry_run: true, dataset_ids: ['ds-a'] })).json();
+  assert.deepEqual(out.dataset_ids, ['ds-a']);
+  assert.deepEqual(calls, [{ datasets: dataScope, dryRun: true, componentIds: null, benchmarkIds: null, datasetIds: ['ds-a'] }]);
+});
+
+test('dataset_ids: the workflow requires them for datasets-ids, refuses them elsewhere and probes the Worker before importing', () => {
+  const lines = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8').split('\n');
+  const step = (name) => {
+    const runAt = lines.indexOf('        run: |', lines.indexOf(`      - name: ${name}`)), out = [];
+    for (const line of lines.slice(runAt + 1)) { if (line.trim() && !line.startsWith('          ')) break; out.push(line.slice(10)); }
+    return out.join('\n');
+  };
+  const inDir = (fn) => { const dir = mkdtempSync(join(tmpdir(), 'wf-ds-')); try { return fn(dir); } finally { rmSync(dir, { recursive: true, force: true }); } };
+  const config = (env) => inDir((dir) => {
+    mkdirSync(join(dir, 'tools'));
+    writeFileSync(join(dir, 'tools', 'relations.mjs'), "console.log(JSON.stringify({ aliases: {}, catalogue: [] }));\n");
+    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', step('Relations config from this commit')], { cwd: dir, env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+    const file = join(dir, 'relations-body.json');
+    return { status: res.status, stdout: res.stdout, body: existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null };
+  });
+  const ok = config({ SCOPE: 'datasets-ids', DRY_RUN: 'true', DATASET_IDS: ' ds-a, ds-b-2 ' });
+  assert.equal(ok.status, 0, ok.stdout);
+  assert.deepEqual([ok.body.datasets, ok.body.dry_run, ok.body.dataset_ids], [dataScope, true, ['ds-a', 'ds-b-2']]);
+  for (const DATASET_IDS of ['', ' , ', 'ds-a,ds-a', 'bm-a', 'ds-a;rm -rf /']) assert.equal(config({ SCOPE: 'datasets-ids', DRY_RUN: 'false', DATASET_IDS }).status, 1, `"${DATASET_IDS}" must stop`);
+  assert.equal(config({ SCOPE: 'datasets-ids', DRY_RUN: 'false' }).status, 1, 'a missing selector never becomes an import of both tabs');
+  for (const SCOPE of ['all', 'datasets', 'benchmarks', 'humanoids-ids']) assert.equal(config({ SCOPE, DRY_RUN: 'false', DATASET_IDS: 'ds-a' }).status, 1, `${SCOPE} refuses dataset ids`);
+  const plain = config({ SCOPE: 'datasets', DRY_RUN: 'true' });
+  assert.ok(plain.status === 0 && !('dataset_ids' in plain.body), 'the datasets scope is unchanged');
+
+  const curl = `#!/usr/bin/env bash
+out=; data=
+while [ $# -gt 0 ]; do case "$1" in --output) out="$2"; shift 2;; --data) data="\${2#@}"; shift 2;; --header|--write-out|--max-time|--request) shift 2;; *) shift;; esac; done
+if [ -z "$out" ]; then echo '{"value":"synthetic-oidc"}'; exit 0; fi
+cat "$data" >> calls.log
+if [ "$STUB" = new ] && jq -e '.dataset_ids == []' "$data" > /dev/null; then echo '{"ok":false,"error":"invalid_dataset_ids"}' > "$out"; printf 400; exit 0; fi
+echo '{"ok":true}' > "$out"; printf 200
+`;
+  const body = { datasets: dataScope, dry_run: false, dataset_ids: ['ds-a'] };
+  const send = (STUB) => inDir((dir) => {
+    mkdirSync(join(dir, 'bin'));
+    writeFileSync(join(dir, 'bin', 'curl'), curl, { mode: 0o755 });
+    writeFileSync(join(dir, 'relations-body.json'), `${JSON.stringify(body)}\n`);
+    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', step('Import into Cloudflare D1')], { cwd: dir, encoding: 'utf8', env: { PATH: `${join(dir, 'bin')}:${process.env.PATH}`, STUB, TARGET: 'test', OPERATION: 'import', GOOGLE_ACCESS_TOKEN: 'synthetic', PLANNER_PREVIEW: 'false', INTAKE_PREVIEW: 'false', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'synthetic', ACTIONS_ID_TOKEN_REQUEST_URL: 'https://token.invalid/?x=1' } });
+    return { status: res.status, stdout: res.stdout, calls: readFileSync(join(dir, 'calls.log'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)) };
+  });
+  const probe = { ...body, dataset_ids: [], dry_run: true };
+  const fresh = send('new');
+  assert.equal(fresh.status, 0, fresh.stdout);
+  assert.deepEqual(fresh.calls, [probe, body]);
+  const stale = send('old');
+  assert.equal(stale.status, 1);
+  assert.match(stale.stdout, /does not read dataset_ids/);
+  assert.deepEqual(stale.calls, [probe], 'an older Worker never receives the import');
 });

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/booster-k1-149/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -21,14 +21,14 @@ Runtime differs strongly by edition
 - **Degrees of freedom and grippers**: 22: 6 per leg, 4 per arm, 2 head
 - **Sensors and compute**: Binocular camera; 9-axis IMU; GPU 48 (Geek) / 117 (Education) / 200 (Professional) TOPS
 - **Battery and charging**: 5 Ah magnetic battery (2 Ah Geek Edition)
-- **Software**: Large-model support; firmware upgrade; secondary development
+- **Software**: Python and C++ SDK; simulation and physical robot share the same codebase; large-model support; firmware upgrade; secondary development
 - **Voice**: Microphone array + speaker
 - **Clothed**: No
 - **Autonomy and supervision**: Development platform
 
 ## Market
 
-- **Price and availability**: Sold online ("Buy now"); price not captured. Warranty 3 months (Geek) / 1 year (Education, Professional)
+- **Price and availability**: Sold online by the maker. Distributor Generation Robots lists it from EUR 7,500 excl. VAT (EUR 9,000 incl.), delivery in 3-4 weeks (read 2026-12-15). Warranty 3 months (Geek) / 1 year (Education, Professional)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -52,9 +52,11 @@ Runtime differs strongly by edition
 - 2026-11-19 | Added: YouTube | https://www.booster.tech/
 - 2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents-302599614.html
 - 2026-12-03 | Introduction-date review | 2025-10-24 | Booster Robotics | K1 unveiling | https://www.prnewswire.com/news-releases/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents-302599614.html | Scope: Company-issued release, corroborated by contemporaneous event account.
+- 2026-12-15 | Updated: Price / availability, Software | https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot.html; https://www.booster.tech/booster-k1
 - <https://www.booster.tech/booster-k1>
 - <https://www.booster.tech/>
 - <https://www.prnewswire.com/news-releases/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents-302599614.html>
+- <https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot.html>
 
 ## Per-attribute verification
 

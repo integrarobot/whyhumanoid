@@ -2,19 +2,19 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-x1-4/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
 - **Height (cm)**: 130
 - **Weight (kg)**: 33
-- **Payload or carry (kg)**: Not disclosed
+- **Payload or carry (kg)**: 0.5 per arm (maker)
 - **Runtime (hours)**: 2
 - **Walking speed (km/h)**: 3.6
 - **Running speed (km/h)**: Not published
 - **Unveiled**: 2024-08-18 (Lingxi X1 unveiling)
 - **Platform and mobility**: Research bipedal humanoid
-- **Degrees of freedom and grippers**: 34 active DoF
+- **Degrees of freedom and grippers**: 34 active DoF; adaptive gripper OmniPicker, 30 N maximum clamping force (maker)
 - **Sensors and compute**: YIS320 IMU; joint encoders; Intel RealSense D435 camera in open-source BOM
 - **Software**: Open platform; X1 documentation and AimRT framework
 - **Voice**: Not disclosed
@@ -22,6 +22,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: USD 19,499 before tax and shipping at Robotics Center (US distributor), shown in stock, ships in 4-6 weeks (page checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -48,12 +49,15 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Sensors / compute | https://github.com/AGIBOTTech/AGIBOT\_x1\_hardware
 - 2026-11-19 | Corrected: Release Not disclosed → 2024-08-18 (Lingxi X1 launch, AgiBot launch event) | https://www.agibot.com.cn/news/company/post-27
 - 2026-12-03 | Introduction-date review | 2024-08-18 | IT Home | Lingxi X1 unveiling | https://www.ithome.com/0/789/312.htm | Scope: Contemporaneous launch event report explicitly names X1 among five new models.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), DoF / grippers | https://www.roboticscenter.ai/store/product/agibot-x1/ ; https://www.agibot.com/products/X1
 - <https://technode.com/2026/10/14/robot-maker-agibot-nears-new-funding-round-at-rmb-50-billion-valuation/>
 - <https://agibot.com/products/X1>
 - <https://www.agibot.com/>
 - <https://github.com/AGIBOTTech/AGIBOT_x1_hardware>
 - <https://www.agibot.com.cn/news/company/post-27>
 - <https://www.ithome.com/0/789/312.htm>
+- <https://www.roboticscenter.ai/store/product/agibot-x1/>
+- <https://www.agibot.com/products/X1>
 
 ## Per-attribute verification
 

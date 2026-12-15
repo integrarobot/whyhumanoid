@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineai-pm01-150/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Max torque 164 N·m is peak. Speed is "hardware supported"
+Max torque 164 N·m is peak. Speed is "hardware supported". Price: Shenzhen Daily reported an initial price under USD 15,000 (2025-12), which does not match the maker list price: ask which edition applies
 
 ## Specifications
 
@@ -28,7 +28,7 @@ Max torque 164 N·m is peak. Speed is "hardware supported"
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: CNY 188,000 with Buy Now on the maker purchase page (checked 2026-12-15); edition, tax and delivery terms not stated
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -51,10 +51,13 @@ Max torque 164 N·m is peak. Speed is "hardware supported"
 - 2026-11-19 | Added: Careers, LinkedIn | https://en.engineai.com.cn/; LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: Release | https://en.engineai.com.cn/about-process.html
 - 2026-12-03 | Introduction-date review | 2024-12 | EngineAI | PM01 launch | https://www.newsfilecorp.com/release/235198 | Scope: Company-issued release plus Shenzhen government report: December 2024.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://en.engineai.com.cn/product-purchase.html; https://drc.sz.gov.cn/ywb/szxw/ztbd/content/post\_12533344.html
 - <https://en.engineai.com.cn/product-pm01>
 - <https://en.engineai.com.cn/>
 - <https://en.engineai.com.cn/about-process.html>
 - <https://www.newsfilecorp.com/release/235198>
+- <https://en.engineai.com.cn/product-purchase.html>
+- <https://drc.sz.gov.cn/ywb/szxw/ztbd/content/post_12533344.html>
 
 ## Per-attribute verification
 

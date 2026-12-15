@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/intbot-nylo-45/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -19,6 +19,7 @@ IntBot also sells partner bodies from AgiBot and Unitree with its software: conf
 - **Unveiled**: 2025 (Nylo public appearance)
 - **Platform and mobility**: Full-sized social humanoid; stationary or mobile roaming
 - **Degrees of freedom and grippers**: Expressive LED face and hands (DoF not published)
+- **Sensors and compute**: Vision and audio inputs fused in real time by IntEngine (maker); sensor and compute hardware not listed
 - **Software**: IntEngine real-time social intelligence platform (fuses sight, sound, spatial awareness)
 - **Voice**: Hears and speaks 50+ languages on device; choice of voices
 - **Clothed**: Yes (custom wardrobe offered)
@@ -55,6 +56,7 @@ IntBot also sells partner bodies from AgiBot and Unitree with its software: conf
 - 2026-11-19 | Corrected: Clothed? Not disclosed → Yes (custom wardrobe offered) | https://intbot.ai/
 - 2026-11-19 | Corrected: Model checked Nylo | technical specifications pending; partial website/funding review → IntBot Nylo (Nylo / Kai / Nemi family), intbot.ai accessed 2026-11-19 | https://intbot.ai/
 - 2026-12-03 | Introduction-date review | 2025 | IntBot / PRNewswire | Nylo public appearance | https://www.prnewswire.com/news-releases/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo-302652007.html | Scope: Issuer release 5 January 2026 explicitly records Nylo public interactions at NVIDIA GTC in 2025; no later CES date substituted.
+- 2026-12-15 | Updated: Sensors / compute | https://www.prnewswire.com/news-releases/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo-302652007.html
 - <https://intbot.ai/>
 - <https://www.prnewswire.com/news-releases/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo-302652007.html>
 

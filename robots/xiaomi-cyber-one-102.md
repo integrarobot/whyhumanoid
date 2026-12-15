@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/xiaomi-cyber-one-102/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -26,6 +26,7 @@ Arm span 168 cm; 300 Nm peak hip torque; tech demonstrator
 
 ## Market
 
+- **Price and availability**: Not a product for sale: CyberOne never reached mass production (ChinaTalk). Press in 2022 put the cost of a unit at 600,000-700,000 CNY.
 - **B2B clients**: R&amp;D, perception, human-robot interaction prototype
 
 ## Company
@@ -53,9 +54,11 @@ Arm span 168 cm; 300 Nm peak hip torque; tech demonstrator
 - 2026-11-19 | Corrected: V Not disclosed → Dual-microphone voice recognition; MiAI vocal emotion engine (45 emotion classes, 85 environmental sounds) | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/
 - 2026-11-19 | Corrected: X Cyber One | technical specifications pending; partial website/funding review → CyberOne (Xiaomi Robotics Lab), mi.com product page | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/
 - 2026-12-03 | Introduction-date review | 2022-08-11 | Xiaomi | CyberOne unveiling | https://prtimes.jp/main/html/rd/p/000000013.000098799.html | Scope: Issuer explicitly identifies 11 August event, rather than release publication date 22 August.
+- 2026-12-15 | Updated: Price / availability | https://www.chinatalk.media/p/xiaomis-hard-tech-balancing-act
 - <https://www.mi.com/global/discover/article?id=2754>
 - <https://prtimes.jp/main/html/rd/p/000000013.000098799.html>
 - <https://www.mi.com/tr/product/xiaomi-cyberone/>
+- <https://www.chinatalk.media/p/xiaomis-hard-tech-balancing-act>
 
 ## Per-attribute verification
 

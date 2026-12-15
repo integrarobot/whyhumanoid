@@ -2,33 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/menlo-asimov-1-192/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Kit assembled by the buyer
+Kit assembled by the buyer; tools, hands, LiDAR and 360 camera not included
 
 ## Specifications
 
 - **Height (cm)**: 120
 - **Weight (kg)**: 35
-- **Payload or carry (kg)**: Not verified
+- **Payload or carry (kg)**: 5 per arm rated, 15 per arm peak, in curl and front raise (maker)
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-04 (Asimov 1 official launch)
 - **Platform and mobility**: Bipedal open-hardware humanoid kit
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
-- **Battery and charging**: 491 Wh
-- **Software**: Not verified
+- **Degrees of freedom and grippers**: 25 actuated: legs 6×2, arms 5×2, waist 1, neck 2; hands not included (maker)
+- **Sensors and compute**: Raspberry Pi 5 (media and network) and Radxa CM5 (motion control); 2 MP monocular camera; stereo microphone array; LiDAR and 360 camera not included (maker)
+- **Battery and charging**: 491 Wh; rechargeable 13S3P lithium-ion (maker)
+- **Software**: MuJoCo and URDF models with Isaac Lab or MJLab templates; full-body locomotion policy in firmware; client SDK in development (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Directional remote teleoperation available; full-body teleoperation in development (maker)
 
 ## Market
 
-- **Price and availability**: $499 deposit to reserve; full price not verified
+- **Price and availability**: USD 20,000 DIY kit, unassembled, shipping now (maker). Earlier page showed a USD 499 deposit to reserve
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -54,9 +54,12 @@ Kit assembled by the buyer
 - **Model identity**: Asimov 1 open humanoid (build-it-yourself kit), menlo.ai/asimov-1 accessed 2026-11-19 (MenloAI)
 - 2026-11-19 | Added: Careers | https://menlo.ai/
 - 2026-12-03 | Introduction-date review | 2026-04 | Menlo Research | Asimov 1 official launch | https://menlo.ai/handbook/about | Scope: Manufacturer handbook explicitly says officially launched April 2026, distinct from October Product Hunt relaunch.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Battery / charging, Buyer checks | https://github.com/asimovinc/asimov-1 ; https://docs.menlo.ai/asimov
 - <https://menlo.ai/>
 - <https://menlo.ai/asimov-1>
 - <https://menlo.ai/handbook/about>
+- <https://github.com/asimovinc/asimov-1>
+- <https://docs.menlo.ai/asimov>
 
 ## Per-attribute verification
 

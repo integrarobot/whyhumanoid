@@ -2,24 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/vinmotion-motion-96/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Confirm the generation: the first VinMotion robot of 2025 was a prototype and the maker now shows Motion 2 and MiniMotion. Rated payload is 5 kg; ask for conditions before accepting higher figures.
 
 ## Specifications
 
-- **Height (cm)**: Not disclosed
-- **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
+- **Height (cm)**: 163.2 (Motion 2, standing)
+- **Weight (kg)**: 63 (Motion 2, plus or minus 1)
+- **Payload or carry (kg)**: 5 rated (Motion 2, maker)
+- **Runtime (hours)**: 2 walking / 3 standing (Motion 2, maker)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025 (Motion family public introduction)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Walking full-size humanoid (Motion 2: 1,632 x 489 x 253 mm standing, knee torque up to 330 N m, maker)
+- **Degrees of freedom and grippers**: 29 DoF (Motion 2, maker); hand type not stated
+- **Battery and charging**: Motion 2: battery swap in under 60 s (maker); capacity not stated
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Maker describes its deployment infrastructure as using human-in-the-loop AI integration; task autonomy is not quantified
 
 ## Market
 
+- **Price and availability**: Motion 2 presented by the maker with a contact form; no price or delivery terms shown (checked 2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -45,8 +53,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Motion | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://vinmotion.net/
 - 2026-12-03 | Introduction-date review | 2025 | Vingroup / VinMotion | Motion family public introduction | https://ircdn.vingroup.net/storage/Uploads/0\_Bao%20cao%20thuong%20nien/2025/ENG%20Vingroup%20AR25\_Chap%201-6\_260507.pdf#page=27 | Scope: Issuer annual report 2025 explicitly says Motion 1 and Motion 2 launched in reporting year.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Platform / mobility, Autonomy / supervision, Height (cm), Weight (kg), Buyer checks | https://vinmotion.net/ ; https://news.tuoitre.vn/vietnam-unveils-first-humanoid-robot-in-bold-leap-into-global-tech-103250606153729109.htm
 - <https://vinmotion.net/>
 - <https://ircdn.vingroup.net/storage/Uploads/0_Bao%20cao%20thuong%20nien/2025/ENG%20Vingroup%20AR25_Chap%201-6_260507.pdf#page=27>
+- <https://news.tuoitre.vn/vietnam-unveils-first-humanoid-robot-in-bold-leap-into-global-tech-103250606153729109.htm>
 
 ## Per-attribute verification
 

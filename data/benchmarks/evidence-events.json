@@ -1337,45 +1337,45 @@
  },
  "state": {
   "benchmarks": {
-   "bm-libero": "2f75e53622c4ca3a",
-   "bm-calvin": "c30ad0650817cbaf",
-   "bm-roboeval": "cf1ea9b2aa03a9d7",
-   "bm-roboarena": "e0be4bbb86f23f91",
-   "bm-polaris": "5bcae36571593cba",
-   "bm-realm": "ec081d7313b628d6",
-   "bm-physics-iq": "feacc121881b7392",
-   "bm-robodojo": "1d03a3ba86216df7",
+   "bm-libero": "72389b09be7acbf1",
+   "bm-calvin": "d95533521a70f1f3",
+   "bm-roboeval": "b1ce42f86ecc0d17",
+   "bm-roboarena": "d50e27f70bb35fb3",
+   "bm-polaris": "7ae0ca8bbf0ce01f",
+   "bm-realm": "d68316613933e9ae",
+   "bm-physics-iq": "b84857ad625c4ea1",
+   "bm-robodojo": "b23ae0552b986dbb",
    "bm-paw": "53a0036e18cafbad",
-   "bm-robocolosseum": "35fd2d9fed1ab92a",
-   "bm-molmospaces": "b7636dc5359973ab",
-   "bm-spatialbench": "ed228b7874753727",
+   "bm-robocolosseum": "85b805c3eecf878e",
+   "bm-molmospaces": "2ec36bd813ac5896",
+   "bm-spatialbench": "3f134f67174d55db",
    "bm-rlbench": "63d75ef2d7273994",
-   "bm-simpler": "1c409d5ee29f3a53",
-   "bm-maniskill3": "9df0c41f36d41756",
-   "bm-vlabench": "3d6a0232982c2038",
-   "bm-robotwin2": "581e1b54043741e1",
-   "bm-behavior1k": "e5cde9da05ebf6af",
-   "bm-gensim2": "dbb6a42c9986f460",
-   "bm-openeqa": "9eb39e6e1da78a15",
-   "bm-humanoidbench": "cd01f567346c010b",
-   "bm-arnold": "02c12daed92b7d22",
+   "bm-simpler": "d8d17185e587d497",
+   "bm-maniskill3": "0003747c59a483bf",
+   "bm-vlabench": "d6c8a7a46d5b7c30",
+   "bm-robotwin2": "fa64e875cf3deccd",
+   "bm-behavior1k": "1d8bdd677e88fbe9",
+   "bm-gensim2": "e273187c705cf9d8",
+   "bm-openeqa": "616f4cee8204514a",
+   "bm-humanoidbench": "90e8b0b88ad7e373",
+   "bm-arnold": "25e5f2dc3414221b",
    "bm-wgo-bench": "c854eaa71bf670cc",
    "bm-robometerbench": "20f3b132502373a9",
    "bm-roborewardbench": "f8b3d1987d6fa294",
    "bm-aa-robotics-sim": "2f19a69d51b7f16e",
-   "bm-nvidia-robolab-120": "5f8d8a5ff94e4f8e",
-   "bm-robodojo-rc-tier1": "6ea8b0ca95841f8b",
-   "bm-six-easy-tasks": "ee844531fde5a56c",
-   "bm-enpire": "d7220d11eb7a7540",
-   "bm-robobuilder": "e6fdf8200f1c4fc7",
-   "bm-aa-robotics-real": "9c3468a6da527af0",
-   "bm-fraunhofer-humanoid": "f66dd982431e80a7",
-   "bm-vla-replica": "37db54b0b61b8484",
-   "bm-robochallenge-table30": "3fb1bcab92b5bc98",
-   "bm-humanoiddojo": "1cd4a4fd3f143a47",
-   "bm-currentdojo": "069df8607e4abd72",
-   "bm-embodied-first-exam": "171a163bfa98c563",
-   "bm-efe-98": "dc5abd2c773acea9"
+   "bm-nvidia-robolab-120": "d3e11d9577498a80",
+   "bm-robodojo-rc-tier1": "7d6a1d254ffae4df",
+   "bm-six-easy-tasks": "d8d4cb9147a7f67f",
+   "bm-enpire": "0438b5054b2b10e8",
+   "bm-robobuilder": "c97ce93bbe33f0bc",
+   "bm-aa-robotics-real": "d00789500e5f2885",
+   "bm-fraunhofer-humanoid": "37e8f28cc09673bf",
+   "bm-vla-replica": "e12b799947819360",
+   "bm-robochallenge-table30": "412d7a9771b9ec71",
+   "bm-humanoiddojo": "2ed0365135ab1f73",
+   "bm-currentdojo": "df14d9edb456c6d5",
+   "bm-embodied-first-exam": "6f5716f89857a3e2",
+   "bm-efe-98": "9b0de6f4f4ce4938"
   },
   "results": {
    "res-paw-agentic-d10-1-1": "a33f2ffcafb400d5",
@@ -39170,6 +39170,930 @@
    ],
    "source_publication_dates": [],
    "summary": "Benchmark description, protocol text or limitations revised: 1; Observations added: 70."
+  },
+  {
+   "event_id": "be_8743991132a6ca50",
+   "benchmark_id": "bm-aa-robotics-real",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-aa-robotics-real"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_42090b4e6454e153",
+   "benchmark_id": "bm-arnold",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-arnold"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_40a01d3649ebb3d5",
+   "benchmark_id": "bm-behavior1k",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-behavior1k"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_bc0f6fa0c32af04a",
+   "benchmark_id": "bm-calvin",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-calvin"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_c9f596d5b48ef336",
+   "benchmark_id": "bm-currentdojo",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-currentdojo"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_be10cf0bde25368b",
+   "benchmark_id": "bm-efe-98",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-efe-98"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_f678324613f56281",
+   "benchmark_id": "bm-embodied-first-exam",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-embodied-first-exam"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_23e9cdf6661294ae",
+   "benchmark_id": "bm-enpire",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-enpire"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_c729d6ad59d1ffdb",
+   "benchmark_id": "bm-fraunhofer-humanoid",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-fraunhofer-humanoid"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_3fed95fd7228c294",
+   "benchmark_id": "bm-gensim2",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-gensim2"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_50891f39249b8d0e",
+   "benchmark_id": "bm-humanoidbench",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-humanoidbench"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_7b0463e0b43d6352",
+   "benchmark_id": "bm-humanoiddojo",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-humanoiddojo"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_77b7d037a945a65e",
+   "benchmark_id": "bm-libero",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-libero"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_d9067f91597ddcf6",
+   "benchmark_id": "bm-maniskill3",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-maniskill3"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_7f034f3969c54916",
+   "benchmark_id": "bm-molmospaces",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-molmospaces"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_1108a0319661e612",
+   "benchmark_id": "bm-nvidia-robolab-120",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-nvidia-robolab-120"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_b4b36cb6db7f3694",
+   "benchmark_id": "bm-openeqa",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-openeqa"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_b549ec13443f9059",
+   "benchmark_id": "bm-physics-iq",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-physics-iq"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_dc7d339e11baa8b9",
+   "benchmark_id": "bm-polaris",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-polaris"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_e001576963e22a96",
+   "benchmark_id": "bm-realm",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-realm"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_19df12574593bb4e",
+   "benchmark_id": "bm-roboarena",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-roboarena"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_3d613e6f0d54eeb6",
+   "benchmark_id": "bm-robobuilder",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-robobuilder"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_cffbab74422d1e7a",
+   "benchmark_id": "bm-robochallenge-table30",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-robochallenge-table30"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_b9d052daff209bbb",
+   "benchmark_id": "bm-robocolosseum",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-robocolosseum"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_d04ad7ce62163a15",
+   "benchmark_id": "bm-robodojo",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-robodojo"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_d448a908796869dd",
+   "benchmark_id": "bm-robodojo-rc-tier1",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-robodojo-rc-tier1"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_3ac89b571a41a7fd",
+   "benchmark_id": "bm-roboeval",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-roboeval"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_115d3c2eaeb131dd",
+   "benchmark_id": "bm-robotwin2",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-robotwin2"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_45614813f6a147c1",
+   "benchmark_id": "bm-simpler",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-simpler"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_5f8c28e5e14a3195",
+   "benchmark_id": "bm-six-easy-tasks",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-six-easy-tasks"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_d4e4781005eccaad",
+   "benchmark_id": "bm-spatialbench",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-spatialbench"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_805896753b9e2115",
+   "benchmark_id": "bm-vla-replica",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-vla-replica"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
+  },
+  {
+   "event_id": "be_367789e457e68896",
+   "benchmark_id": "bm-vlabench",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "catalogue-trust-2026-12-15",
+    "detected_at": "2026-12-15T12:59:23.043Z",
+    "atlas_exported_at": "2026-12-15T12:57:45.385Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_revised",
+     "ids": [
+      "bm-vlabench"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [],
+   "summary": "Benchmark description, protocol text or limitations revised: 1."
   }
  ]
 }

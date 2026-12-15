@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/vibe-robotics-vibe-01-118/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -10,7 +10,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Platform and mobility**: Wheeled manipulator with lifting column
 - **Degrees of freedom and grippers**: Two 7-joint arms; grippers
 - **Sensors and compute**: Head stereo camera; battery low in base
-- **Autonomy and supervision**: Manufacturer demonstrates autonomous folding; some scenes are renders
+- **Autonomy and supervision**: Maker shows one fully autonomous towel fold in 41.1 s (video at 2x); lift use is only "designed to". Pilot order: guest delivery, housekeeping support, overnight laundry. Some scenes are renders
 
 ## Market
 
@@ -38,6 +38,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers | https://www.viberobotics.co/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.viberobotics.co/
 - 2026-12-03 | Introduction-date review | 2026 | Vibe Robotics | Vibe 01 concept and public hotel presentation | https://www.youtube.com/watch?v=-z2jPElrakw | Scope: Original Vibe 01 Concept Film published 13 October 2026 names this exact product; it is a concept presentation, not evidence of physical performance. Same maker original Vibe 01 First Hotel Appearance title dates its public hotel appearance to 8 November 2026; video uploaded 9 November. Retain year only | Corroboration: https://www.youtube.com/watch?v=cuDjKApdbRY
+- 2026-12-15 | Updated: Autonomy / supervision | https://www.viberobotics.co/
 - <https://www.viberobotics.co/>
 - <https://www.youtube.com/watch?v=-z2jPElrakw>
 - <https://www.youtube.com/watch?v=cuDjKApdbRY>

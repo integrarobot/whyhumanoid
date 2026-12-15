@@ -153,6 +153,11 @@ test('partial modalities, unknown modalities, access and licences are reported a
   assert.equal(licenceStated('Code MIT; constituent datasets retain their own licences'), false, 'a code licence is not a data licence');
   assert.equal(licenceStated('Code Apache-2.0; dataset terms not established'), false);
   assert.equal(licenceStated('CC BY-NC-SA 4.0 (data card); retail access separate'), true);
+  // Notes of 15 Dec 2026: naming another dataset's licence, or the absence of one, does not state this dataset's terms.
+  for (const note of ['Code MIT; constituent datasets retain their own licences. For EgoDex (CC BY-NC-ND), only annotation files are provided.',
+    'Code repository: MIT. The README does not state separate terms for the downloadable dataset.',
+    'No licence stated on the Hugging Face card on 2026-12-15; it refers to the data-use terms of each platform.']) assert.equal(licenceStated(note), false, note);
+  for (const note of ['Apache 2.0, as stated in the dataset card.', 'MIT for dataset; HDRIs and materials retain third-party original licences.', 'Ego4D licence agreement, signed by an individual or an institution.']) assert.equal(licenceStated(note), true, note);
 });
 
 test('evaluation data is marked apart from training data', () => {
@@ -255,6 +260,7 @@ test('committed snapshot: counts from the data and the reviewed corrections', ()
   // OpenEgo contains EgoDex; the code licence is not the data licence.
   assert.deepEqual(r('ds-openego').parents, ['ds-egodex']);
   assert.equal(r('ds-openego').licence_stated, false);
+  for (const id of ['ds-calvin', 'ds-humannet']) assert.equal(r(id).licence_stated, false, `${id}: its source gives no data licence`);
   // LDA-1B / EI-30k and EgoScale: set apart from open corpora.
   assert.equal(of('ds-lda-1b')[0].set_apart, 'Training mixture');
   assert.equal(of('ds-egoscale')[0].set_apart, 'Provider claim');

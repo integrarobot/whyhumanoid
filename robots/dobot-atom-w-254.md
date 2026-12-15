@@ -2,16 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/dobot-atom-w-254/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Needs flat floors: 3-degree slope and about 10 mm obstacles. PLC, fieldbus and functional-safety interfaces are not publicly confirmed (RBTX), so clarify them before a production cell. Hands are extra. Independent task performance is not established.
 
 ## Specifications
 
+- **Height (cm)**: 178.5 (small chassis); 177.2 (large chassis)
+- **Weight (kg)**: 136 (small chassis); 141 (large chassis), without hands
+- **Payload or carry (kg)**: 3.5 rated / 5 maximum per arm, without hand or gripper (maker)
+- **Runtime (hours)**: 10 approx. (maker; activity not stated)
+- **Walking speed (km/h)**: 5.4 (wheeled maximum)
 - **Unveiled**: 2025 (ATOM-W introduction)
-- **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
+- **Platform and mobility**: Wheeled humanoid with articulated upper body; small (500 x 500 mm) or large (510 x 710 mm) chassis; 3-degree slope and about 10 mm obstacle height (maker)
+- **Degrees of freedom and grippers**: 22 DoF without hands in the maker total; itemised head 2, arms 7x2, waist 4 (20, as in the RBTX datasheet); optional 6-DoF hand
+- **Sensors and compute**: Head depth and stereo cameras, 2 navigation LiDAR; Intel i9 and dedicated GPU (41.15 TFLOPS FP32). Wrist and waist depth cameras and hand force sensors are optional
+- **Battery and charging**: 55 Ah (maker guide, 2026-08; 45 Ah in the RBTX datasheet); 2.5 h or less from 20% to 100%; manual charging or automatic docking
+- **Software**: SDK, ROS 2 and URDF resources (RBTX datasheet)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
@@ -28,10 +37,13 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Atom-W; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Atom-W (ATOM-W); confirmed by the Dobot user guide V1.0 of 2026-08-07, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | Dobot / HKEX | ATOM-W introduction | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001520.pdf | Scope: Issuer annual report 2025 chairman statement explicitly lists ATOM-W introduced in the reporting year, not filing year 2026.
+- 2026-12-15 | Updated: Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Platform / mobility, Height (cm), Weight (kg), Walk (km/h), Buyer checks, Model checked | https://a.storyblok.com/f/298593/x/c630717603/dobot-atom-w-wheeled-humanoid-robot-user-guide\_v1-0\_20260807\_en.pdf ; https://a.storyblok.com/f/298593/x/b9055ba087/rbtx\_dobot\_atom-w\_technical\_datasheet\_en.pdf
 - <https://terra-robotics.de/products/dobot-atom-w-serie>
 - <https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001520.pdf>
+- <https://a.storyblok.com/f/298593/x/c630717603/dobot-atom-w-wheeled-humanoid-robot-user-guide_v1-0_20260807_en.pdf>
+- <https://a.storyblok.com/f/298593/x/b9055ba087/rbtx_dobot_atom-w_technical_datasheet_en.pdf>
 
 ## Per-attribute verification
 

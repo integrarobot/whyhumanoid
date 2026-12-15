@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/spirit-moz-83/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Moz2 is now listed beside Moz1: confirm the generation offered. Moz1 is IP40 and not for outdoor use. The manual asks users to monitor it, while the company claims autonomous runs
 
 ## Specifications
 
@@ -14,9 +18,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025 (Moz / Moz1 robot introduction)
 - **Platform and mobility**: Wheeled dual-arm mobile manipulator; Moz1 platform. The exact generation requires confirmation.
-- **Software**: Not found
+- **Degrees of freedom and grippers**: 26 without dexterous hands (Moz1, Synced, 2025-07)
+- **Sensors and compute**: Intel D455 head camera, two Intel D405 wrist cameras, MID-360 LiDAR for SLAM (Moz1, maker)
+- **Battery and charging**: Lithium battery; charging 54.8 V / 10 A with manual connection; at least 1000 cycles (Moz1, maker); capacity and runtime not published
+- **Software**: MozRobot Python SDK built on ROS2 (v0.1.0, 2025-09-25); Isaac and MuJoCo simulation (maker)
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Maker manual: no autonomous decision-making, all commands must be explicitly input by the user, who should monitor the robot and intervene when needed (Moz1)
 
 ## Market
 
@@ -49,12 +57,16 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-23 | Platform / mobility only reviewed: Official mobile-platform component diagram and brake/manual-dragging description. | https://docs.spirit-ai.com/moz1/mechanics.html
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.spirit-ai.com/
 - 2026-12-03 | Remaining-34 introduction-date review | 2025 | Spirit AI manufacturer brochure at World Robot Conference | Moz / Moz1 robot introduction | https://www.worldrobotconference.com/profile/robot/download/2025/07/19/20250719155138000853\_20250719155138A100.pdf | Scope: PDF page 4 explicitly links Moz heading to Moz1; page 2 dates formal Moz1 launch to May 2025. Securities Times contemporaneous WAIC coverage instead says June 2025 (https://finance.sina.com.cn/roll/2025-07-27/doc-infhxqvq2460659.shtml). Preserve year precision, distinguish Moz0 September 2024 and Moz2 July 2026.
+- 2026-12-15 | Updated: Battery / charging, DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Buyer checks | https://docs.spirit-ai.com/moz1/mechanics.html ; https://cloud.tencent.com/developer/article/2547339 ; https://docs.spirit-ai.com/sdk/get-started.html ; https://docs.spirit-ai.com/moz1/product-intro.html
 - <https://www.spirit-ai.com/>
 - <https://www.caixinglobal.com/2026-04-08/chinese-robotics-startup-spirit-ai-raises-145-million-102431806.html>
 - <https://www.spirit-ai.com/news/34>
 - <https://docs.spirit-ai.com/moz1/mechanics.html>
 - <https://www.worldrobotconference.com/profile/robot/download/2025/07/19/20250719155138000853_20250719155138A100.pdf>
 - <https://finance.sina.com.cn/roll/2025-07-27/doc-infhxqvq2460659.shtml>
+- <https://cloud.tencent.com/developer/article/2547339>
+- <https://docs.spirit-ai.com/sdk/get-started.html>
+- <https://docs.spirit-ai.com/moz1/product-intro.html>
 
 ## Per-attribute verification
 

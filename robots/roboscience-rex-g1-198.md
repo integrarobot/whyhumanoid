@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/roboscience-rex-g1-198/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -13,18 +13,18 @@ Specifications from official product page; not independently tested
 - **Height (cm)**: 110-170
 - **Weight (kg)**: Not verified
 - **Payload or carry (kg)**: 10 (dual-arm hold)
-- **Runtime (hours)**: Not verified
+- **Runtime (hours)**: Up to 4 per charge (maker)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2026-08-17 (REX G1 public launch)
 - **Platform and mobility**: Wheeled humanoid: omnidirectional chassis, lifting torso; width 540 mm; working height 0.1-2.0 m
 - **Degrees of freedom and grippers**: 22: head/neck 2, arms 7×2, waist 2, lift 1, chassis 3
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Sensors and compute**: 360° stereo vision; 2,070 TFLOPS onboard compute (maker)
+- **Battery and charging**: Hot-swappable battery; work resumes as fast as 5 s after a swap (maker)
+- **Software**: Visics embodied model with VLOA (vision-language-object-action) architecture (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Maker claims a closed loop from task understanding to execution; supervision and success rate not given
 
 ## Market
 
@@ -54,6 +54,7 @@ Specifications from official product page; not independently tested
 - **Model identity**: REX G1 wheeled humanoid general manipulation robot, robosci.com/rex-g1 accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.robosci.com/
 - 2026-12-03 | Introduction-date review | 2026-08-17 | Gasgoo | REX G1 public launch | https://autonews.gasgoo.com/articles/news/roboscience-launches-rex-g1-wheeled-humanoid-robot-2089717721930678273 | Scope: Contemporaneous 18 August 2026 report explicitly dates launch 17 August, supplying missing year without using review date.
+- 2026-12-15 | Updated: Power (hours), Battery / charging, Sensors / compute, Software, Autonomy / supervision | https://www.robosci.com/rex-g1/
 - <https://www.robosci.com/rex-g1/>
 - <https://www.robosci.com/>
 - <https://autonews.gasgoo.com/articles/news/roboscience-launches-rex-g1-wheeled-humanoid-robot-2089717721930678273>

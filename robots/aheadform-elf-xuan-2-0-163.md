@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/aheadform-elf-xuan-2-0-163/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Hyper-realistic expressive robot for interaction, not a manipulation/work robot. Specifications not published on homepage
+Hyper-realistic expressive robot for interaction, not a manipulation/work robot: wrists and shoulders are locked. Intended for stage, exhibition and brand displays. No numerical specification published; ask for power, weight and running time.
 
 ## Specifications
 
@@ -17,8 +17,8 @@ Hyper-realistic expressive robot for interaction, not a manipulation/work robot.
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-08-18 (Elf-Xuan 2.0 public introduction)
-- **Platform and mobility**: Upper-body bionic humanoid (head and torso); no legs or mobile base stated
-- **Degrees of freedom and grippers**: Not verified
+- **Platform and mobility**: Upper-body bionic humanoid (head and torso) with in-house joint modules and second-generation bionic skin; no legs or mobile base stated
+- **Degrees of freedom and grippers**: Independent control of waist, upper arms and lower arms; wrists and shoulders are locked. DoF count not stated
 - **Sensors and compute**: Not verified
 - **Battery and charging**: Not verified
 - **Software**: Not verified
@@ -28,7 +28,7 @@ Hyper-realistic expressive robot for interaction, not a manipulation/work robot.
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; the maker offers a quote form (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -52,8 +52,10 @@ Hyper-realistic expressive robot for interaction, not a manipulation/work robot.
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Elf·Xuan 2.0, EIF series upper-body bionic robot, aheadform.com accessed 2026-11-19; Origin F1 / M1 desktop bionic heads not included
 - 2026-12-03 | Introduction-date review | 2026-08-18 | AheadForm | Elf-Xuan 2.0 public introduction | https://www.youtube.com/watch?v=Y04xlNj4giw | Scope: Explicit 2.0 body-platform introduction video; not 2024 Elf project start or an earlier head-only generation.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Platform / mobility, Buyer checks | https://www.aheadform.com/elf-xuan-2
 - <https://www.aheadform.com/>
 - <https://www.youtube.com/watch?v=Y04xlNj4giw>
+- <https://www.aheadform.com/elf-xuan-2>
 
 ## Per-attribute verification
 

@@ -2,27 +2,31 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-cruzr-y1-256/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Agent GA Robotics lists 10 kg with both arms, 90 kg robot weight, over 4 h runtime and 1.5 m/s; UBTECH shows its table only as an image. Confirm revision, end effectors, territory, regulatory papers and delivery. Independent performance and deployment not established.
 
 ## Specifications
 
 - **Unveiled**: 2026-06 (Cruzr Y1 public announcement)
 - **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Sensors and compute**: 3D visual perception on domestic Chinese compute chips (UBTECH interim results 2026); models not stated
+- **Software**: ROSA software, VLA model and Co-Agent (UBTECH)
+- **Autonomy and supervision**: UBTECH claims independent perception, decision, grasping and placement in mixed-material sites; intervention rates and required assistance not published
 
 ## Market
 
-- **Price and availability**: Listed by Terra Robotics. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Offered in Japan from 2026-06-30 through agent GA Robotics, trials and quotes on request; also listed by Terra Robotics. No public price found; confirm country eligibility, stock and lead time
 
 ## Company
 
 - **Company country**: China
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
+
+- [Website](<https://www.ubtrobot.com/en/humanoid/products/cruzr-y1>)
 
 ## Public deployment cases
 
@@ -32,10 +36,13 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Cruzr Y1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Cruzr Y1; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Cruzr 1S and S2. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-06 | GA Robotics, UBTECH distributor | Cruzr Y1 public announcement | https://ga-robotics.co.jp/pr/42511/ | Scope: Distributor dates announcement 30 June 2026; other sources refer to 25 June appearance. Month precision preserves the distinction.
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Software, Autonomy / supervision, Buyer checks, Model checked, Web | https://ga-robotics.co.jp/pr/42511/ ; https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf ; https://www.ubtrobot.com/en/humanoid/products/cruzr-y1
 - <https://terra-robotics.de/products/ubtech-cruzr-y1-humanoider-roboter>
 - <https://ga-robotics.co.jp/pr/42511/>
+- <https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf>
+- <https://www.ubtrobot.com/en/humanoid/products/cruzr-y1>
 
 ## Per-attribute verification
 

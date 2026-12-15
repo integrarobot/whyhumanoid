@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mind-industrial-platform-model-unconfirmed-110/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -20,6 +20,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: Not offered publicly: no model, price or order route. Robots are trained and tested on active Rivian production lines (maker, checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -43,6 +44,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Mind Robotics: industrial platform; proprietary biped unconfirmed
 - 2026-11-19 | Added: Careers, LinkedIn | https://www.mindrobotics.com/ ; LinkedIn company page found via web search (slug and company description match official site)
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.mindrobotics.com/
+- 2026-12-15 | Updated: Price / availability | https://www.mindrobotics.com/
 - <https://www.businesswire.com/news/home/20260513731983/en/>
 - <https://www.mindrobotics.com/>
 

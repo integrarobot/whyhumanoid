@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/beyond-imagination-beomni-12/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask which robot is offered: the maker timeline shows Beomni V3 in 2022 and Beyond Mark 3 in 2025, so Beomni may no longer be the current line
 
 ## Specifications
 
@@ -21,6 +25,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: Maker lists pilots, not a sales offer: medical (2021), airline ground (2022), surgical assistant (2023), lab (2024)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -45,6 +50,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Linkedin, Software, Autonomy / supervision | https://www.beyondimagination.com/ ; https://www.linkedin.com/company/beyond-imagination-inc (company page, homepage beomni.ai) ; https://www.beyondimagination.com/ai/
 - 2026-11-19 | Corrected: Web https://www.beomni.ai/ → https://www.beyondimagination.com/ | https://www.beyondimagination.com/
 - 2026-12-03 | Introduction-date review | 2022-01 | Beyond Imagination | Beomni public reveal at CES 2022 | https://www.beyondimagination.com/milestones/ | Scope: Maker distinguishes earlier internal platform versions and pilots from the January 2022 public reveal.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://www.beyondimagination.com/milestones/
 - <https://www.beomni.ai/>
 - <https://www.beyondimagination.com/>
 - <https://www.linkedin.com/company/beyond-imagination-inc>

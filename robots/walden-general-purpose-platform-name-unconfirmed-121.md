@@ -2,20 +2,23 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/walden-general-purpose-platform-name-unconfirmed-121/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Separate funding, orders and customer-specific operational evidence
+Separate funding, orders and customer-specific operational evidence. The 340.3 s between interventions covers one task: ask for the figure on your task and operator staffing. The Toyota customer is related to the company origin (Toyota Research Institute)
 
 ## Specifications
 
 - **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: General-purpose industrial robotics; form unconfirmed in specifications
+- **Software**: LBM 2.0 Sage, a 4.7-billion-parameter multimodal model (maker, 2026-11-11)
+- **Autonomy and supervision**: Autonomous with remote operator assistance; mean time between interventions of 340.3 s on one camshaft-loading task (maker, 2026-11-11)
 
 ## Market
 
 - **Price and availability**: Contact for hiring / projects
+- **B2B clients**: Toyota factory in North America: eight-hour production shifts on an engine manufacturing line (maker, 2026-11-11)
 
 ## Company
 
@@ -40,8 +43,10 @@ Separate funding, orders and customer-specific operational evidence
 - **Model identity**: Walden Robotics; platform, model specification sheet unpublished
 - 2026-11-19 | Added: Careers | https://www.waldenrobotics.com/
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.waldenrobotics.com/
+- 2026-12-15 | Updated: Software, Autonomy / supervision, B2B Client, Buyer checks | https://www.waldenrobotics.com/news/lbm-2-0-accelerating-learning-in-deployment
 - <https://www.waldenrobotics.com/news/walden-robotics-launches-from-stealth>
 - <https://www.waldenrobotics.com/>
+- <https://www.waldenrobotics.com/news/lbm-2-0-accelerating-learning-in-deployment>
 
 ## Per-attribute verification
 

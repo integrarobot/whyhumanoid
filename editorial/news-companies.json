@@ -6,6 +6,109 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-15-why-humanoid-daily/01": {
+      "content_sha256": "a4a6e80e10fe23b423ba0fbd516688a4848f2688d9090194b213ef0b92e5b49d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "OpenAI",
+        "Tutor Intelligence"
+      ],
+      "note": "Reviewed current public company identities. OpenAI computer-use release and Tutor robot demonstration are distinct; no matching company profile."
+    },
+    "roundup-2026-12-15-why-humanoid-daily/02": {
+      "content_sha256": "2f8061c54e3b2cb00d1f084315db2073cee99fbff301119b510d1688ac1c0426",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Ludo Robotics"
+      ],
+      "note": "Benchmark author has no matching public company identity. GPT model is a research input, not a company robot relationship."
+    },
+    "roundup-2026-12-15-why-humanoid-daily/03": {
+      "content_sha256": "5b26eaf8fa9b27615b1d4f00637cbbb512a8f62174419349b354d93b2c1e6774",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138,
+          "note": "Genmo explicitly reports using a Unitree G1 for its own research demonstrations. This identifies the platform, not Unitree as model author or customer operator."
+        }
+      ],
+      "unmatched_names": [
+        "Genmo"
+      ]
+    },
+    "roundup-2026-12-15-why-humanoid-daily/04": {
+      "content_sha256": "5e7708864911607cee4d6aaad11eb9b3fd217abf797df82f9a4c51e7d7adee17",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "cmp_carnegie-mellon-university",
+          "company_path": "/companies/carnegie-mellon-university/",
+          "relation": "subject",
+          "note": "The project page explicitly identifies Carnegie Mellon University as the authors affiliation; the research glove is the subject. No commercial availability inferred."
+        }
+      ]
+    },
+    "roundup-2026-12-15-why-humanoid-daily/05": {
+      "content_sha256": "ce4c7bffedb322219bf64bc9d41ad72dc36d4e3824546449e9e17c5656817170",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "not_company_specific",
+      "note": "Research design by Simon Cowling. The switch is a physical test-board module, not the catalogue company Switch. SO-101 maker is not established by this story; no relationship inferred."
+    },
+    "roundup-2026-12-15-why-humanoid-daily/06": {
+      "content_sha256": "83329d5999738a9a0bca9a460c1d6ac9d56120595ed2883fbc7c08c7e49f7ea4",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "CU Medicine",
+        "Chinese University of Hong Kong"
+      ],
+      "note": "Academic clinical report; current public company identities do not include this institution. Unnamed surgical-system manufacturer is not inferred."
+    },
+    "roundup-2026-12-15-why-humanoid-daily/07": {
+      "content_sha256": "2c6cc42cf74adf26fc0471aab5c07fd0137d9fa40ad3846457cb1512bb55187f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "DeepCybo"
+      ],
+      "note": "Research group and unnamed partner universities; no matching public company profile."
+    },
+    "roundup-2026-12-15-why-humanoid-daily/08": {
+      "content_sha256": "20b83910605c00e8ff7d0435f4f0aa9c892508489d4ec264d694a7331519824c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "HYPRLABS"
+      ],
+      "note": "Roobot manufacturer named by its own primary release; no matching current public company identity."
+    },
+    "roundup-2026-12-15-why-humanoid-daily/09": {
+      "content_sha256": "db23344140432875b30fa4cd6c01da210137e370ce67dd616eb484248091c824",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-15",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Westmag",
+        "a16z",
+        "Lightspeed"
+      ],
+      "note": "Named company and round co-leads have no matching current public company identities. Do not invent a manufacturer profile from an editorial association."
+    },
     "roundup-2026-12-14-why-humanoid-daily/01": {
       "content_sha256": "009d8762bc2f40f7d29cb7608fd9385c20e36f1ba9ec27a23b4fb71d73f1895d",
       "reviewer": "Codex",

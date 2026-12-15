@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/techman-robot-tm-xplore-i-214/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Specs not published in news pages
+The 2025 prototype used Jetson Orin and the 2026 robot is presented with Jetson Thor: confirm the version. Specs not published in news pages
 
 ## Specifications
 
@@ -18,7 +18,7 @@ Specs not published in news pages
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2026-03 (Current wheeled TM Xplore I introduction at GTC 2026)
 - **Platform and mobility**: Humanoid upper body on wheeled mobile base
-- **Degrees of freedom and grippers**: Not verified
+- **Degrees of freedom and grippers**: More than 22 actuated joints (2025 prototype, Digitimes via Robotics &amp; Automation News)
 - **Sensors and compute**: NVIDIA Jetson Thor; built-in vision
 - **Battery and charging**: Not verified
 - **Software**: VLA multimodal model; NVIDIA Isaac Sim / Isaac GR00T / Isaac ROS
@@ -28,7 +28,7 @@ Specs not published in news pages
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; Techman planned to commercialise its wheeled humanoids in 2026 (eWeek, March 2026)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -54,9 +54,12 @@ Specs not published in news pages
 - **Model identity**: TM Xplore I humanoid robot platform, tm-robot.com news accessed 2026-11-19
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://www.twse.com.tw/market\_insights/en/detail/8a8216d6993b71c501993b876b27001b
 - 2026-12-03 | Introduction-date review | 2026-03 | Techman Robot | Current wheeled TM Xplore I introduction at GTC 2026 | https://www2.tm-robot.com/en/tm-news-post/ | Scope: Manufacturer GTC 2026 announcement supports current wheeled platform; September 2025 biped prototype using same name is a different morphology. Month precision.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Buyer checks | https://www.eweek.com/news/techman-tm-xplore-i-humanoid-robot-nvidia-gtc-2026/ ; https://roboticsandautomationnews.com/2025/08/27/techman-robot-unveils-humanoid-prototype-aims-for-2026-launch/93937
 - <https://www.tm-robot.com/en/company/news/Techman-Robot-at-GTC-2026_Unveils-New-AI-Strategy-and-Humanoid-Robot-TM-Xplore-I>
 - <https://www.twse.com.tw/market_insights/en/detail/8a8216d6993b71c501993b876b27001b>
 - <https://www2.tm-robot.com/en/tm-news-post/>
+- <https://www.eweek.com/news/techman-tm-xplore-i-humanoid-robot-nvidia-gtc-2026/>
+- <https://roboticsandautomationnews.com/2025/08/27/techman-robot-unveils-humanoid-prototype-aims-for-2026-launch/93937>
 
 ## Per-attribute verification
 

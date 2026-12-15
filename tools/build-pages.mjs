@@ -14,6 +14,7 @@ import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
+import { SIMULATOR_BUILDER_PATH, SIMULATOR_BUILDER_STYLE, simulatorBuilderPage } from './simulator-builder-view.mjs';
 import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AGENTS_PATH } from './planner-agents-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails } from './services-view.mjs';
@@ -1310,17 +1311,23 @@ const explorerData = () => (explorerCache ??= readExplorer());
 const { workbenchLabPages: simulatorLabs } = await import('../simulators/assets/simulator-workbench-profiles.js');
 const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
 const simulatorWorkbenchAssets = () => `<link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=${assetVersion('simulators/assets/simulator-workbench.css')}">\n<script type="module" src="/simulators/assets/simulator-workbench.js?v=${assetVersion('simulators/assets/simulator-workbench.js')}"></script>\n`;
+const builderStyle = () => `<link rel="stylesheet" href="/${SIMULATOR_BUILDER_STYLE}?v=${assetVersion(SIMULATOR_BUILDER_STYLE)}">\n`;
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
   const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">`;
   const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">`).join('\n');
   const physicalAssets = `<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=${assetVersion('simulators/assets/physical-lab.css')}">\n`;
-  const landingHead = simulatorStyle() + `<link rel="stylesheet" href="/simulators/assets/workcell/workcell.css?v=3.0.0">\n<script type="module" src="/simulators/assets/workcell/workcell.js?v=3.0.0"></script>\n` + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
+  const landingHead = simulatorStyle() + builderStyle() + `<link rel="stylesheet" href="/simulators/assets/workcell/workcell.css?v=3.0.0">\n<script type="module" src="/simulators/assets/workcell/workcell.js?v=3.0.0"></script>\n` + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
     `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n') + simulatorWorkbenchAssets();
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · whyhumanoid',
     description: 'Plan a Unitree G1 workcell with OEM geometry and joint limits, run published Asimov walking policies and explore the full simulator library.',
     path: '/simulators/', section: 'simulators', body: simulatorLanding(atlas, { explorer: renderModelExplorer(explorerData(), { scriptSrc: `/simulators/assets/model-explorer.js?v=${assetVersion('simulators/assets/model-explorer.js')}` }) }), head: landingHead, wide: true,
+  }));
+  const builder = simulatorBuilderPage();
+  files.set(`${SIMULATOR_BUILDER_PATH.slice(1)}index.html`, page({
+    title: builder.title, description: builder.description, path: SIMULATOR_BUILDER_PATH, section: 'simulators', head: simulatorStyle() + builderStyle(),
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, 'Create your own']])}\n${builder.body}`,
   }));
   const software = versionedSimulatorReviews();
   for (const entry of atlas.simulators) {
@@ -1966,7 +1973,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);

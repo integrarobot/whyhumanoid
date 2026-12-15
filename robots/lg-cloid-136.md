@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/lg-cloid-136/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-LG's CES releases call it a home robot; LG lists it among its humanoid robots in the KIRIA release (2026-11-16). KAPEX specifications do not establish CLOiD specifications. LG does not say CLOiD uses AXIUM actuators.
+LG's CES releases call it a home robot; LG lists it among its humanoid robots in the KIRIA release (2026-11-16). KAPEX specifications do not establish CLOiD specifications. LG does not say CLOiD uses AXIUM actuators. Wheeled version only: a separate bipedal CLOiD is due at CES 2027.
 
 ## Specifications
 
@@ -28,7 +28,7 @@ LG's CES releases call it a home robot; LG lists it among its humanoid robots in
 
 ## Market
 
-- **Price and availability**: Price and launch date not disclosed; LG to pursue domestic pilot safety certification with KIRIA (MOU signed 2026-11-13, no timeline)
+- **Price and availability**: Price and launch date not disclosed; LG's CEO said in January 2026 that a feasibility demonstration was planned for about 2027; pilot safety certification with KIRIA to be pursued (MOU 2026-11-13, no timeline)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -56,10 +56,13 @@ LG's CES releases call it a home robot; LG lists it among its humanoid robots in
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: LG CLOiD home robot (CES 2026)
 - 2026-12-03 | Introduction-date review | 2026-01 | LG Electronics | Original wheeled CLOiD public unveiling | https://www.lg.com/us/newsroom/corporate/lg-electronics-unveils-its-approach-to-ai-in-action | Scope: CES 2026 introduction, not bipedal CLOiD planned for CES 2027 or market availability.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://www.koreatimes.co.kr/business/companies/20260108/ces-2026-lg-ai-home-robot-cloid-to-undergo-real-world-testing-next-year ; https://www.digitaltrends.com/home/lg-cloid-bipedal-humanoid-robot-ces-2027/
 - <https://lg.co.kr/media/release/29743>
 - <https://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-presents-lg-cloid-home-robot-to-demonstrate-zero-labor-home-at-ces-2026/>
 - <https://www.lg.co.kr/media/release/30790>
 - <https://www.lg.com/us/newsroom/corporate/lg-electronics-unveils-its-approach-to-ai-in-action>
+- <https://www.koreatimes.co.kr/business/companies/20260108/ces-2026-lg-ai-home-robot-cloid-to-undergo-real-world-testing-next-year>
+- <https://www.digitaltrends.com/home/lg-cloid-bipedal-humanoid-robot-ces-2027/>
 
 ## Per-attribute verification
 

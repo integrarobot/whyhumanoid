@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/deep-dr02-159/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-4 m/s is an extreme lab figure; operating max 1 m/s. Base DR02 has only 4-DoF arms
+4 m/s is an extreme lab figure; operating max 1 m/s. Base DR02 has only 4-DoF arms. Maker states that page figures are laboratory results and not a delivery commitment
 
 ## Specifications
 
@@ -18,13 +18,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: 14.4 top tested (4 m/s, lab)
 - **Unveiled**: 2025 (DR02 public release)
 - **Platform and mobility**: Industrial all-weather bipedal humanoid; IP66; -20 to 55 °C; stairs 25 cm, slopes 20°
-- **Degrees of freedom and grippers**: 21 (DR02: 4 per arm, 6 per leg, 1 waist); 31 (Pro: 7 per arm, 3 waist, 2 head)
+- **Degrees of freedom and grippers**: 21 (DR02: 4 per arm, 6 per leg, 1 waist); 31 (Pro: 7 per arm, 3 waist, 2 head); gripper or dexterous hand options (Pro)
 - **Sensors and compute**: Wide-angle camera; Pro adds LiDAR, 3 depth cameras and AI processor (NVIDIA AGX Orin 275 TOPS standard, AGX Thor optional)
 - **Battery and charging**: ~2.5 h charge; 72 V external power interface
-- **Software**: Not disclosed
+- **Software**: Full joint-control interfaces open for research and validation; OTA upgrade; Ethernet, CAN, UART and USB interfaces (maker)
 - **Voice**: Speaker + microphone array
 - **Clothed**: No
-- **Autonomy and supervision**: Not quantified
+- **Autonomy and supervision**: DR02 Pro specification lists mapping and localization, autonomous navigation and autonomous charging (maker); no intervention rate published
 
 ## Market
 
@@ -50,6 +50,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: DEEP Robotics DR02 and DR02 Pro, deeprobotics.cn product page accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.deeprobotics.cn/
 - 2026-12-03 | Introduction-date review | 2025 | Deep Robotics issuer prospectus | DR02 public release | https://pdf.dfcfw.com/pdf/H2\_AN202605181822411069\_1.pdf | Scope: Issuer prospectus product history table distinguishes DR01 2024 from DR02 2025.
+- 2026-12-15 | Updated: Software, Autonomy / supervision, DoF / grippers, Buyer checks | https://www.deeprobotics.cn/en/products/detail/5.html
 - <https://www.deeprobotics.cn/en/products/detail/5.html>
 - <https://www.deeprobotics.cn/>
 - <https://pdf.dfcfw.com/pdf/H2_AN202605181822411069_1.pdf>

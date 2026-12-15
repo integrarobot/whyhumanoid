@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/sanctuary-ai-phoenix-80/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask whether Phoenix is still supplied or supported: the maker's homepage now offers AI for third-party robots and describes humanoids only as a future path
 
 ## Specifications
 
@@ -22,6 +26,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: No Phoenix offer on the current homepage, which sells Physical AI on commercially available robots and lists robotic hands as in development (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -35,7 +40,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 [Company profile](https://whyhumanoid.com/companies/sanctuary-ai/)
 
-- [Website](<https://sanctuary.ai/resources/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/>)
+- [Website](<https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/>)
 - [X](<https://x.com/TheSanctuaryAI>)
 - [LinkedIn](<https://www.linkedin.com/company/sanctuaryai/>)
 - [YouTube](<https://www.youtube.com/watch?v=-HizP4UQvug>)
@@ -52,6 +57,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers | https://sanctuary.ai/
 - 2026-11-19 | Added: Platform / mobility, DoF / grippers, Autonomy / supervision | https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/
 - 2026-12-03 | Introduction-date review | 2023-05-16 | Sanctuary AI | Phoenix unveiling | https://sanctuary.ai/news/a-retrospective-look-phoenix-and-carbon-unveiling/ | Scope: Issuer explicitly records unveiling on 16 May 2023.
+- 2026-12-15 | Updated: Price / availability, Buyer checks, Web | https://sanctuary.ai/ ; https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/
 - <https://sanctuary.ai/news/sanctuary-ai-closes-75-million-series-a-funding/>
 - <https://sanctuary.ai/resources/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/>
 - <https://sanctuary.ai/>

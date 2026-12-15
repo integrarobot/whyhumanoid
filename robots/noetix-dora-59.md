@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-dora-59/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask Noetix whether Dora is still supplied and supported: its site now promotes other models. The recorded size and speed lack a maker sheet, and walk and run show the same value.
 
 ## Specifications
 
@@ -20,6 +24,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: No maker price found. Dora is not among the core products named on the current Noetix site (Bumi, N and E series, W1); sale status unconfirmed (checked 2026-12-15)
 - **B2B clients**: Household service, STEM education, elder care, research
 
 ## Company
@@ -44,10 +49,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Dora | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.caixinglobal.com/2026-03-02/noetix-robotics-raises-nearly-1-billion-yuan-after-spring-festival-gala-skit-102418646.html ; https://cntechpost.com/2026/03/03/noetix-robotics-gets-catl-linked-backing/
 - 2026-12-03 | Introduction-date review | 2024 | Morgan Stanley Research | Dora public introduction | https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The\_Humanoid\_100\_-\_Mapping\_the\_Humanoid\_Robot\_Value\_Chain.pdf#page=47 | Scope: Original research exhibit 61, printed page 47, records exact named platform Dora as 2024; original date retained at year precision.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://noetixrobotics.com/
 - <https://en.noetixrobotics.com/products.html>
 - <https://www.caixinglobal.com/2026-03-02/noetix-robotics-raises-nearly-1-billion-yuan-after-spring-festival-gala-skit-102418646.html>
 - <https://cntechpost.com/2026/03/03/noetix-robotics-gets-catl-linked-backing/>
 - <https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The_Humanoid_100_-_Mapping_the_Humanoid_Robot_Value_Chain.pdf#page=47>
+- <https://noetixrobotics.com/>
 
 ## Per-attribute verification
 

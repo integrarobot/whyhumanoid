@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "source_digest": "a250c39ec820cdc54a7f9f60cbc5d62e8d17b39e366f1692e6c42d264a141454",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-15",
+    "edition_id": "wh-daily-2026-12-15",
+    "subject": "OpenAI launches Skydive; Tutor Intelligence tries it on a robot",
+    "preheader": "Mochi 2, social robot benchmarks, an $80M actuator round and our new Asimov 1 lab.",
+    "review": {
+      "reviewed_at": "2026-12-15T13:03:33+01:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Tutor Intelligence tries OpenAI’s new computer-use interface on a robot. Also inside: Genmo’s Mochi 2, tools for capturing and testing manipulation, and Westmag’s actuator funding. Finish with a hands-on experiment in our new Asimov 1 lab.",
+    "glance": [
+      "Robot control: Tutor Intelligence’s Skydive experiment and Genmo’s Mochi 2 demonstrations.",
+      "Research: social skills, tactile demonstrations, test boards and panoramic vision.",
+      "Industry: Roobot’s delivery launch, Westmag’s $80M round, plus our Asimov 1 simulator."
+    ],
+    "product_update": {
+      "title": "Try Asimov 1 in your browser",
+      "summary": "Explore how a simulated humanoid responds to walking commands, changes in floor friction and external pushes. The new Asimov 1 lab runs two official locomotion policies, shows joint and motion data, and lets you download your experiment settings and results. The robot loads automatically and waits for you to start the policy. These are simulation experiments, not tests of a physical Asimov 1.",
+      "url": "https://whyhumanoid.com/simulators/labs/asimov-1/",
+      "link_label": "Try the Asimov 1 lab"
+    },
+    "lead": {
+      "id": "daily-2026-12-15-01",
+      "title": "OpenAI launches Skydive for Mac; Tutor Intelligence tries it on a robot",
+      "summary": "OpenAI introduced Skydive on December 14 so users can operate a Mac by voice or text while ChatGPT sees the screen in real time. In a separate experiment, Tutor Intelligence co-founder Josh Gruenstein reports that his team built an interface and used Skydive to control a physical robot on a simple task from a voice instruction, without task-specific training. He says the unedited demo shows the first attempt at normal speed. OpenAI did not announce a robotics product, and the demo does not establish repeatability.",
+      "sources": [
+        "https://openai.com/index/meet-skydive/",
+        "https://x.com/joshgruenstein/status/2132690652102037679"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-15-02",
+        "title": "Ludo Robotics opens LUDIUS, a benchmark for social intelligence",
+        "summary": "Ludo Robotics has opened LUDIUS, a benchmark covering 15 social skills in simulated homes. In three household editions, GPT-5.6 Sol went from 46.2% success with a minimal interface to 79.5% with curated tools, memory retrieval and additional context. Each episode starts from a scripted history, so the results do not show that a real robot remembers a week of interactions.",
+        "sources": [
+          "https://github.com/ludo-robotics-ai/ludius-bench",
+          "https://arxiv.org/html/2611.34328v2#S4.SS4",
+          "https://x.com/LudoRobotics/status/2132283278917095818"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-15-03",
+        "title": "Genmo introduces Mochi 2 for robot simulation and control",
+        "summary": "On December 14, Genmo introduced Mochi 2, a 45-billion-parameter world model that predicts future video frames and uses the same model for simulation and robot control. Genmo reports that a Unitree G1 completed 21 tasks within two attempts per task without task-specific fine-tuning or teleoperation during execution. An operator prompted each stage. These are research demonstrations, not a deployment.",
+        "sources": [
+          "https://www.genmo.ai/blog/mochi2",
+          "https://x.com/genmoai/status/2132540176895533116"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-15-04",
+        "title": "Research pick: ART-Glove records how a hand moves and touches objects",
+        "summary": "In a June preprint, Carnegie Mellon researchers describe an articulated glove that records 22 degrees of hand motion and 2,048 tactile sensing points together at 120 Hz. The goal is to capture human demonstrations that include where contact happens, not just how a hand moves. The authors posted mechanical files, a bill of materials and assembly instructions in November; the repository still lists electronics and firmware as pending and does not specify a license.",
+        "sources": [
+          "https://linchangyi1.github.io/ART-Glove/",
+          "https://arxiv.org/abs/2606.16370",
+          "https://github.com/linchangyi1/ART-Glove"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-15-05",
+        "title": "Research pick: LeBox proposes a robot test board that resets and scores itself",
+        "summary": "In a November design preprint, Simon Cowling proposes a modular board for testing manipulation with a low-cost SO-101 arm. Encoders on the switch, dial, plunger and slider would score where each element ends up, and the same actuators would reset the board for the next trial. The preprint includes CAD files and a proposed evaluation protocol, but reports no physical build, software release or experimental results.",
+        "sources": [
+          "https://arxiv.org/html/2612.02474v1",
+          "https://arxiv.org/abs/2612.02474"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-15-06",
+        "title": "Hong Kong team combines robot-assisted hip surgery with custom 3D printing",
+        "summary": "CU Medicine reports using robotic navigation with a patient-specific, 3D-printed titanium component in at least 10 complex hip replacements. The custom piece fits areas of severe bone loss, and the robotic system guides the surgical team during placement. The December 12 announcement reports clinical use, but gives no comparative evidence or long-term results on implant durability.",
+        "sources": [
+          "https://www.cpr.cuhk.edu.hk/en/press/cuhk-pioneers-hong-kongs-first-robotic-assisted-total-hip-replacement-with-customised-3d-printed-implant-for-severe-hip-bone-loss-elevating-surgical-precision-and-implant-durability-in-comple/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-15-07",
+        "title": "360°-JEPA helps vision models read tilted panoramas",
+        "summary": "Researchers from DeepCybo and partner universities propose a way to adapt vision models to 360° images by predicting features for the same viewing direction across rotated views. The paper reports better segmentation on rotated panoramas for 15 of 16 tested backbones. The team also introduces 360RepBench for panoramic vision. These are image benchmark results, not tests of robot navigation or control.",
+        "sources": [
+          "https://deepcybo-physai.github.io/360-JEPA/",
+          "https://deepcybo-physai.github.io/360-JEPA/360-JEPA.pdf",
+          "https://x.com/Sofilyzia_1/status/2132482939594420612"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-15-08",
+        "title": "HYPRLABS unveils Roobot and reports a first paid delivery",
+        "summary": "HYPRLABS unveiled Roobot on December 10 at SHACK15 in San Francisco. The wheeled courier is designed to travel on roads and sidewalks and enter restaurants for pickup. The company says it completed a first paid delivery at the launch and plans to announce its first pilot city in 2027. Its proposed platform charges restaurants 10% and customers no delivery fee; the launch did not establish the economics or reliability of a wider service.",
+        "sources": [
+          "https://hypr.co/blog/meet-roobot-the-worlds-first-robo-courier"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-15-09",
+        "title": "Westmag raises $80 million to expand US actuator manufacturing",
+        "summary": "Westmag announced an $80 million Series A on December 14, co-led by a16z and Lightspeed, bringing its total funding to $94 million. The company plans to expand US production of robot actuators and drone motors. It says it already delivers thousands of motors a week, but does not name customers or separate robot deliveries from drone deliveries. The funding and production plans do not establish adoption by humanoid manufacturers.",
+        "sources": [
+          "https://www.westmag.com/series-a"
+        ],
+        "topic": "funding"
+      }
+    ]
+  }
+}

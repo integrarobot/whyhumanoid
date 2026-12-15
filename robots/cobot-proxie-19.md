@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cobot-proxie-19/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Specify Gen 1 or Gen 2: the two-arm option and the battery swap station belong to Gen 2. Payload is not published; ask for load limits per arm, gripper and cart, and what the monthly price includes.
 
 ## Specifications
 
@@ -14,12 +18,17 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024-11-20 (Proxie public introduction)
 - **Platform and mobility**: Wheeled mobile manipulator; Proxie uses a 360-degree swerve-drive base.
-- **Software**: Not found
+- **Degrees of freedom and grippers**: Flex Grasp gripper for cart handles, boxes and totes; Gen 2 adds an optional two-arm configuration. DoF not stated.
+- **Sensors and compute**: Gen 2: ScoutSense perception at human eye level; NVIDIA Jetson on-robot compute (model not stated)
+- **Battery and charging**: Gen 2: lithium iron phosphate batteries and a self-swapping battery station (maker); capacity and runtime not stated
+- **Software**: Autotasking (self-identified tasks) and Vista fleet management on AWS; no WMS integration required (maker). No public SDK found on the pages reviewed.
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Maker says Proxie identifies and completes work autonomously without human dispatchers; operators can pause, resume and confirm on the robot
 
 ## Market
 
+- **Price and availability**: Gen 2 orderable from USD 5,000 per month (company release, 2026-06-22); configuration, term and tax basis not stated. Maker page takes fleet reservations; quote on contact.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -44,10 +53,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: LinkedIn | https://www.co.bot/
 - 2026-11-23 | Platform / mobility only reviewed: Official Glide 360 drive architecture; arm configuration depends on generation. | https://www.co.bot/proxie
 - 2026-12-03 | Introduction-date review | 2024-11-20 | Collaborative Robotics / PRNewswire | Proxie public introduction | https://www.prnewswire.com/news-releases/introducing-proxie-cobots-collaborative-robot-built-for-the-real-world-302311699.html | Scope: Original Proxie family. Gen 2 has a separate June 2026 unveiling.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Buyer checks | https://www.roboticstomorrow.com/news/2026/06/22/cobot-announces-second-generation-proxie-bringing-production-tested-physical-ai-to-real-operations/26756/ ; https://www.co.bot/proxie
 - <https://www.prnewswire.com/news-releases/collaborative-robotics-raises-100-million-in-series-b-funding-302112670.html>
 - <https://www.co.bot/>
 - <https://www.co.bot/proxie>
 - <https://www.prnewswire.com/news-releases/introducing-proxie-cobots-collaborative-robot-built-for-the-real-world-302311699.html>
+- <https://www.roboticstomorrow.com/news/2026/06/22/cobot-announces-second-generation-proxie-bringing-production-tested-physical-ai-to-real-operations/26756/>
 
 ## Per-attribute verification
 

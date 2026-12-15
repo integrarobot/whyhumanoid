@@ -2,25 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cyborg-robotics-cyborg-r01-169/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Product page not reviewed; specifications not verified
+Maker figures, not independently tested. Two versions, SE and PRO, differ in battery and weight: confirm which is quoted. Runtime and speed not stated
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
+- **Height (cm)**: 180 (maker)
+- **Weight (kg)**: 75 (SE) / 80 (PRO), maker
+- **Payload or carry (kg)**: 20 with both arms (maker; arm posture not stated)
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025-07-26 (CYBORG-R01 public debut at WAIC 2025)
 - **Platform and mobility**: Full-size bipedal humanoid; company focus on high-risk inspection and special operations
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Degrees of freedom and grippers**: 62: legs 6×2, waist 2, arms 7×2, dexterous hand 16 (maker)
+- **Sensors and compute**: Fisheye and RGBD depth cameras; IMU; LiDAR; six-axis force sensor; 12-core computer, 275 TOPS (maker)
+- **Battery and charging**: 48 V 15 Ah (SE) or 48 V 30 Ah (PRO); 48 V 3.5 Ah backup battery; one-minute hot swap claimed
 - **Software**: Not verified
 - **Voice**: Not verified
 - **Clothed**: Not verified
@@ -50,8 +50,10 @@ Product page not reviewed; specifications not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed (homepage only)
 - **Model identity**: CYBORG-R01 full-size bipedal humanoid, cyb-org.cn homepage accessed 2026-11-19 (Shenzhen Cyborg Robotics)
 - 2026-12-03 | Introduction-date review | 2025-07-26 | Cyborg Robotics | CYBORG-R01 public debut at WAIC 2025 | https://www.cyb-org.cn/index.php?id=29 | Scope: Issuer retrospective explicitly dates the event to 26 July; page upload in November is not the unveiling date.
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Payload/carry (kg), Battery / charging, DoF / grippers, Sensors / compute, Buyer checks | https://www.cyb-org.cn/index.php?id=6
 - <https://www.cyb-org.cn/>
 - <https://www.cyb-org.cn/index.php?id=29>
+- <https://www.cyb-org.cn/index.php?id=6>
 
 ## Per-attribute verification
 

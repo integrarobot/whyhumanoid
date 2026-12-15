@@ -2,21 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/primebot-t1-235/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+The Robots Europa page contradicts itself (100 or 60 cm, 16.8 or 8.5 kg, 8 kg payload or payload unpublished): get a maker sheet. Confirm revision, developer access, end effectors, territory, regulatory documents and delivery. Performance, runtime and deployment not independently established
 
 ## Specifications
 
+- **Height (cm)**: 100 (main table, Robots Europa); 60 in a second table on the same page
+- **Weight (kg)**: 16.8 approx. (main table, Robots Europa); 8.5 in a second table on the same page
+- **Runtime (hours)**: 2-3 combined use (Robots Europa listing)
+- **Walking speed (km/h)**: 9.0 max upright on wheels (2.5 m/s); 10.8 max quadruped (3 m/s) (Robots Europa)
 - **Unveiled**: 2026-07 (T1 public introduction)
-- **Platform and mobility**: Transformable or modular humanoid platform; locomotion depends on the selected configuration.
+- **Platform and mobility**: Changes between wheeled biped and quadruped modes; maximum slope 35° (Robots Europa listing)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: EUR 6,639.22, tax basis not stated; usually ships in 7-14 business days; 12-month warranty (Robots Europa, distributor). Confirm country eligibility and stock
 
 ## Company
 
@@ -32,6 +36,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: T1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-07 | PrimeBOT / IFA exhibitor profile | T1 public introduction | https://www.ifa-berlin.com/exhibitors/primebot | Scope: Issuer exhibitor profile identifies July 2026 launch. Exact day varies across event reports; month precision.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Platform / mobility, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://www.robotseuropa.com/eu-es/PrimeBOT-T1.htm
 - <https://www.primebot.com/>
 - <https://www.robotseuropa.com/eu-es/PrimeBOT-T1.htm>
 - <https://www.ifa-berlin.com/exhibitors/primebot>

@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/khameleon-khameleon-109/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The system includes a second robot, the tool cart: ask for price, space and charging of both. No payload, runtime or cleaning rate is published, and no customer is named.
 
 ## Specifications
 
@@ -14,12 +18,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2026 (Khameleon commercial-space robot public introduction)
 - **Platform and mobility**: Mobile dual-arm robot; mobile base documented, but wheel/leg mechanism not established from reviewed text.
+- **Degrees of freedom and grippers**: Two arms with self-performed tool changes; a companion cart robot carries the tools (maker); DoF not stated
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
 ## Market
 
+- **Price and availability**: No price published; the maker invites hotels, offices and other commercial operators to make contact, including for pilots (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -46,6 +52,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-23 | Platform / mobility only reviewed: Official product describes two arms and mobile base | https://www.khameleonrobotics.com/
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.khameleonrobotics.com/
 - 2026-12-03 | Introduction-date review | 2026 | Khameleon | Khameleon commercial-space robot public introduction | https://www.youtube.com/watch?v=\_EJdqocrS8I | Scope: Original maker video Introducing khameleon explicitly presents the commercial-space robot and links the same maker domain as this row. Player metadata and official channel feed place publication in September 2026 (UTC 30 September, publisher offset 29 September); retain year precision. Earlier 2025 development clips do not establish this named product introduction. Same record, no new robot row. | Corroboration: https://www.khameleonrobotics.com/
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Buyer checks | https://www.khameleonrobotics.com/
 - <https://www.khameleonrobotics.com/>
 - <https://www.youtube.com/watch?v=_EJdqocrS8I>
 

@@ -2,33 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-s2-142/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-24/7 relies on battery-swap stations, not one battery. Height, weight, speed and DoF are on a specification graphic not transcribed: verify before use
+24/7 relies on battery-swap stations: one charge lasts 2.5 h. Manual requires 1.5 m clearance, level dry floor, 0-40 °C. Confirm camera set: manual lists a depth camera, product page pure RGB
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: 15 (waist lift; 0-1.8 m workspace, manufacturer)
-- **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Height (cm)**: 176
+- **Weight (kg)**: 70 (excluding dexterous hands)
+- **Payload or carry (kg)**: 15 maximum for both arms together (maker manual); waist lift; 0-1.8 m workspace
+- **Runtime (hours)**: 2.5 (comprehensive range, maker manual)
+- **Walking speed (km/h)**: 7.2
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025-07-17 (Walker S2 unveiling)
 - **Platform and mobility**: Industrial bipedal humanoid; waist rotation ±162°, 125° pitch for stoop lifting
-- **Degrees of freedom and grippers**: Not verified (specification table not in page text)
-- **Sensors and compute**: Pure-RGB binocular stereo vision in the head (in-house deep-learning depth estimation)
-- **Battery and charging**: Dual battery; autonomous hot-swap battery replacement within 3 minutes; 24/7 operation claimed
-- **Software**: BrainNet 2.0 + Co-Agent (UBTECH industrial agent); production-line swarm intelligence
+- **Degrees of freedom and grippers**: 52 including two 11-DoF hands with 6 tactile arrays (UBTECH introduction); single-hand grasp 7.5 kg
+- **Sensors and compute**: Pure-RGB binocular stereo vision in the head, in-house deep-learning depth estimation (product page); manual lists depth and fisheye cameras, six-axis force sensor, IMU, x86 + NVIDIA Jetson Orin
+- **Battery and charging**: Dual 48 V lithium battery, charged at 54 V / 8 A (maker manual); autonomous hot-swap within 3 minutes; 24/7 operation claimed
+- **Software**: BrainNet 2.0 + Co-Agent (UBTECH industrial agent); production-line swarm intelligence; Ubuntu + ROSA 2.0; OTA updates (manual)
 - **Voice**: Not disclosed
 - **Clothed**: No
 - **Autonomy and supervision**: Autonomous battery swapping; task-driven swarm intelligence on production lines (company)
 
 ## Market
 
-- **Price and availability**: Price not disclosed; UBTECH says mass production and delivery
+- **Price and availability**: UBTECH gives no price and says mass production and delivery. Robots Europa (retailer) lists EUR 124,182.12, 2-4 weeks delivery, tax basis not stated (2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -60,10 +60,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: UBTECH Walker S2 industrial humanoid, product page accessed 2026-11-19
 - 2026-11-19 | Added: Release | https://x.com/UBTECHRobotics (post 2025-07-17, cited in https://technews.tw/2025/07/22/ubtech-walker-s2-self-swap-battery/)
 - 2026-12-03 | Introduction-date review | 2025-07-17 | UBTECH Robotics | Walker S2 unveiling | https://www.youtube.com/watch?v=mHP1WGlw5Wk | Scope: Official model introduction video.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://www.robotseuropa.com/eu-es/UBTECH-Walker-S2.htm; https://www.robotseuropa.com/eu-es/mwdownloads/download/link/id/489; https://funduinoshop.com/media/pdf/ce/e7/5a/UBTECH\_Industrial\_Humanoid\_Robot\_Walker\_S2\_Introduction\_631b03ee-d4da-4c4f-8acd-90a1335a2f76.pdf
 - <https://www.ubtrobot.com/en/humanoid/products/walker-s2>
 - <https://x.com/UBTECHRobotics>
 - <https://technews.tw/2025/07/22/ubtech-walker-s2-self-swap-battery/>
 - <https://www.youtube.com/watch?v=mHP1WGlw5Wk>
+- <https://www.robotseuropa.com/eu-es/UBTECH-Walker-S2.htm>
+- <https://www.robotseuropa.com/eu-es/mwdownloads/download/link/id/489>
+- <https://funduinoshop.com/media/pdf/ce/e7/5a/UBTECH_Industrial_Humanoid_Robot_Walker_S2_Introduction_631b03ee-d4da-4c4f-8acd-90a1335a2f76.pdf>
 
 ## Per-attribute verification
 

@@ -464,8 +464,19 @@ test('the current snapshot matches the verified Motion1 addition and preserves a
   const previous = offersFromExport(prior, { exportedAt: receipt.checked_at, previous: null });
   const current = readOffersSnapshot();
   assert.deepEqual(checkOffersSnapshot(current), []);
-  assert.deepEqual(current, offersFromExport(values, { exportedAt: receipt.checked_at, previous }));
-  assert.deepEqual(current.counts, { offers: 40, charges: 55, responsibilities: 349, evidence: 479 });
+  // 15 Dec 2026: 47 evidence rows (oev_b5_*) and 31 last_checked_at dates were added. Without them, every offer is
+  // still the verified Motion1 release: no published version, charge, responsibility or earlier evidence changed.
+  const motion1 = offersFromExport(values, { exportedAt: receipt.checked_at, previous });
+  const added = current.evidence.filter((e) => e.evidence_id.startsWith('oev_b5_'));
+  assert.equal(added.length, 47);
+  assert.ok(added.every((e) => e.subject_type === 'offer' && e.checked_at === '2026-12-15' && ['supports', 'qualifies'].includes(e.support_relation)));
+  const earlier = (list, key) => new Map(list.map((x) => [x[key], x]));
+  const before = earlier(motion1.offers, 'offer_version_id');
+  assert.equal(current.offers.filter((o) => o.last_checked_at !== before.get(o.offer_version_id).last_checked_at).length, 31);
+  assert.deepEqual(current.offers.map((o) => ({ ...o, last_checked_at: before.get(o.offer_version_id).last_checked_at })), motion1.offers);
+  for (const list of ['charges', 'responsibilities']) assert.deepEqual(current[list], motion1[list]);
+  assert.deepEqual(current.evidence.filter((e) => !added.includes(e)), motion1.evidence);
+  assert.deepEqual(current.counts, { offers: 40, charges: 55, responsibilities: 349, evidence: 526 });
   const match = getOffer(offerIndex(current), 'off_motion1_managed_humanoid_raas');
   assert.equal(match.offer.modality, 'raas');
   assert.equal(match.offer.first_published_at, receipt.first_published_at);

@@ -138,8 +138,11 @@ export const laneOf = (d) => {
   if (d.resource_class === 'simulation_assets') return 'assets';
   return { real_robot: 'robot', human_capture: 'human', simulation: 'synthetic', derived: 'synthetic', mixed: 'mixed' }[d.data_origin] ?? 'other';
 };
-// Licence: stated only when the note names data terms; a code licence alone or "not established" is not a data licence.
-export const licenceStated = (note) => !/not established/i.test(note ?? '') && /\bCC BY\b|\bGPL-\d|\bterms\b/i.test(note ?? '');
+// Licence: stated only when the note names data terms. A code licence alone, "not established", a note that says the
+// source gives no data terms, or the terms of a constituent dataset are not a licence of the dataset itself.
+const NO_DATA_TERMS = /not established|\bno licence stated\b|\bdoes not state separate terms\b|\bconstituent datasets retain their own licences\b/i;
+const DATA_TERMS = /\bCC BY\b|\bGPL-\d|\bterms\b|, as stated in the dataset card\b|\bMIT for dataset\b|\blicence agreement\b|\bResearch License\b/i;
+export const licenceStated = (note) => !NO_DATA_TERMS.test(note ?? '') && DATA_TERMS.test(note ?? '');
 
 // Every problem that must stop an import or a snapshot. `catalogue` and `metrics` are row data objects with lower-case
 // keys (the importer's field names); `benchmarkIds` (optional) are the ids of the Benchmarks catalogue.

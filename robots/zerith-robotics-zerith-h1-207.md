@@ -2,33 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zerith-robotics-zerith-h1-207/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Z1 not verified
+Arm payload, arm repeatability and top speed are shown only in animated counters on the maker page: ask for them in writing. The Malaysian units went to laboratory research and application testing, not to a production site. Z1 not verified
 
 ## Specifications
 
 - **Height (cm)**: Not verified
 - **Weight (kg)**: Not verified
 - **Payload or carry (kg)**: Not verified
-- **Runtime (hours)**: Not verified
+- **Runtime (hours)**: 4 continuous operation (maker)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2025 (Zerith H1 public product presentation)
 - **Platform and mobility**: Wheeled humanoid
-- **Degrees of freedom and grippers**: 23 total
+- **Degrees of freedom and grippers**: 23 total; working height from the floor to 2,156 mm (maker)
 - **Sensors and compute**: Not verified
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: Python and C++ development; SDK with upper and lower level interfaces; URDF supplied (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Not verified
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; three units handed over to a research laboratory in Malaysia on 2026-07-05 (EqualOcean)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -53,9 +53,11 @@ Z1 not verified
 - 2026-11-19 | Added: Careers | https://www.zerith.com/
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
 - 2026-12-03 | Introduction-date review | 2025 | Zerith / ITU workshop presentation | Zerith H1 public product presentation | https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2025/1010/Documents/Guoping%20Pan\_v2.pdf#page=9 | Scope: Manufacturer's product-matrix presentation at ITU workshop October 2025 documents H1, distinct from company founding date. Year only, not workshop day as exact first reveal.
+- 2026-12-15 | Updated: Price / availability, Power (hours), DoF / grippers, Software, Buyer checks | https://equalocean.com/news/2026070722006-hefei-zerith-delivers-humanoid-robots-malaysia-marking-first-overseas-shipment ; https://www.zerith.com/product/ZerithH1/
 - <https://www.zerith.com/product/ZerithH1/>
 - <https://www.zerith.com/>
 - <https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2025/1010/Documents/Guoping%20Pan_v2.pdf#page=9>
+- <https://equalocean.com/news/2026070722006-hefei-zerith-delivers-humanoid-robots-malaysia-marking-first-overseas-shipment>
 
 ## Per-attribute verification
 

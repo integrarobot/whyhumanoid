@@ -2,24 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ihmc-robotics-nadia-43/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Legacy platform: for current IHMC hardware ask about Alex. Alex figures belong to a different robot; both are listed with 29 joints.
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
-- **Weight (kg)**: Not disclosed
+- **Weight (kg)**: 90 (approximate, 2022, without hydraulic pump or battery)
 - **Payload or carry (kg)**: Not disclosed
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2022-10-05 (Nadia public introduction video)
 - **Platform and mobility**: Bipedal humanoid; Nadia research platform (legacy).
+- **Degrees of freedom and grippers**: 29 joints (maker); 7-DoF electric arms, 3-DoF electric pelvis, 2-DoF hydraulic torso, 5-DoF hydraulic legs (IEEE Spectrum, 2022)
+- **Battery and charging**: Tethered in 2022: battery and hydraulic pump were off the robot (IEEE Spectrum)
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: VR teleoperation combined with research on autonomous and semi-autonomous behaviours
 
 ## Market
 
+- **Price and availability**: Not a commercial product: IHMC lists Nadia as a legacy research robot and Alex as its primary platform
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -45,10 +53,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: X, LinkedIn, Careers | https://robots.ihmc.us/
 - 2026-11-23 | Platform / mobility only reviewed: IHMC primary-source Nadia design page and locomotion research; classification concerns structure, not current production. | https://robots.ihmc.us/humanoid-design
 - 2026-12-03 | Introduction-date review | 2022-10-05 | IHMC | Nadia public introduction video | https://www.ihmc.us/news20221005/ | Scope: Official announcement and accompanying introduction video dated 5 October 2022.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, Weight (kg), DoF / grippers, Autonomy / supervision, Buyer checks | https://robots.ihmc.us/humanoid-design ; https://spectrum.ieee.org/ihmc-nadia-humanoid-robot
 - <https://robots.ihmc.us/nadia>
 - <https://robots.ihmc.us/>
 - <https://robots.ihmc.us/humanoid-design>
 - <https://www.ihmc.us/news20221005/>
+- <https://spectrum.ieee.org/ihmc-nadia-humanoid-robot>
 
 ## Per-attribute verification
 

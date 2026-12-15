@@ -2,21 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/oversonic-robee-60/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Series R is far heavier than older RoBee data (up to 293 kg against 120 kg): check floor load. Protection is IP64 in the 2026 PDF sheet and IPX4 on the web page; confirm
 
 ## Specifications
 
-- **Height (cm)**: 135-200
-- **Weight (kg)**: 120
-- **Payload or carry (kg)**: 3
+- **Height (cm)**: 135-200 (earlier figure); 165-199 (Series R, maker)
+- **Weight (kg)**: 120 (earlier figure); up to 293 (Series R, maker)
+- **Payload or carry (kg)**: 3 (earlier figure, version not identified); RoBee Series R: 7.5 per arm, 15 with both arms (maker, 2026)
 - **Runtime (hours)**: 8
-- **Walking speed (km/h)**: Not disclosed
+- **Walking speed (km/h)**: 4.3 (Series R maximum speed, wheels, maker)
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2021 (RoBee public introduction)
 - **Platform and mobility**: Wheeled humanoid; RoBee industrial mobile-base configuration.
-- **Software**: Cognitive AI; autonomous navigation; swarm/fleet operation
+- **Degrees of freedom and grippers**: Series R: two arms, 95 cm reach, repeatability ±0.8 mm (maker); total DoF not stated on the page
+- **Sensors and compute**: Series R: LiDARs and cameras for navigation, depth cameras, power/force feedback, SIL 3 obstacle detection (maker); compute not stated
+- **Battery and charging**: Series R: 2 lithium-ion batteries, up to 8 h, automatic recharge, quick battery change (maker)
+- **Software**: Cognitive AI; autonomous navigation; swarm/fleet operation; APIs for ERP/MES connection, cloud console (maker)
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Autonomous AMR/AGV-style navigation with obstacle avoidance; remote guidance by teach pendant or Oculus headset (maker)
 
 ## Market
 
@@ -45,13 +53,15 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
-- **Model identity**: RoBee | technical specifications pending; partial website/funding review
+- **Model identity**: RoBee Series R (industrial), maker page and 2026 product sheet checked 2026-12-15; Series M and Series F are separate versions
 - 2026-11-19 | Added: Careers | https://www.oversonicrobotics.com/
 - 2026-11-23 | Platform / mobility only reviewed: Official specification lists differential and omnidirectional drive. | https://www.oversonicrobotics.com/robee-r/
 - 2026-12-03 | Introduction-date review | 2021 | Province of Trento | RoBee public introduction | https://www.ufficiostampa.provincia.tn.it/content/view/pdf/199244#page=1 | Scope: Official contemporaneous December 2021 release documents already-presented robot; Wired September 2021 report corroborates same year.
+- 2026-12-15 | Updated: Payload/carry (kg), Battery / charging, DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Height (cm), Weight (kg), Walk (km/h), Buyer checks, Model checked | https://www.oversonicrobotics.com/robee-r/ ; https://www.oversonicrobotics.com/download/Oversonic\_Robee-R-2026-eng.pdf
 - <https://www.oversonicrobotics.com/>
 - <https://www.oversonicrobotics.com/robee-r/>
 - <https://www.ufficiostampa.provincia.tn.it/content/view/pdf/199244#page=1>
+- <https://www.oversonicrobotics.com/download/Oversonic_Robee-R-2026-eng.pdf>
 
 ## Per-attribute verification
 

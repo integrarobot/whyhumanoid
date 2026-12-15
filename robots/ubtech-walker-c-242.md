@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-c-242/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,13 +10,21 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Height (cm)**: 163
+- **Weight (kg)**: 43
+- **Runtime (hours)**: 2 walking; 4 standing (maker)
+- **Running speed (km/h)**: 6 (steady pace, maker)
 - **Unveiled**: 2025 (Walker C public release)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Degrees of freedom and grippers**: 20 (maker); hands not described in the specification
+- **Sensors and compute**: 2 RGB-D and 2 binocular structured-light 3D cameras; IMU (maker); compute not stated
+- **Battery and charging**: 48 V 15 Ah lithium; 1.5 h charge (maker)
+- **Software**: U-SLAM navigation; UBTECH interactive large model, multilingual; joint control and communication interfaces open (maker)
+- **Autonomy and supervision**: Maker claims autonomous positioning on tour routes and AI obstacle detection; required human assistance not published
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Robots Europa (retailer) lists EUR 95,528.37, subject to availability, tax basis not stated (2026-12-15); confirm country eligibility and lead time
 
 ## Company
 
@@ -24,14 +32,18 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
 
+- [Website](<https://www.ubtrobot.com/en/humanoid/products/walker-c>)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Walker C; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Walker C; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Walker C1. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | UBTECH / HKEX | Walker C public release | https://www.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf#page=16 | Scope: Issuer interim report 2025 explicitly says Walker C released and showcased at Osaka Expo; distinct from Walker C1.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Height (cm), Weight (kg), Run (km/h), Model checked, Web | https://www.robotseuropa.com/eu-es/UBTECH-Walker-C-Humanoid-Service-Robot.htm ; https://www.ubtrobot.com/en/humanoid/products/walker-c
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-C-Humanoid-Service-Robot.htm>
 - <https://www.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf#page=16>
+- <https://www.ubtrobot.com/en/humanoid/products/walker-c>
 
 ## Per-attribute verification
 

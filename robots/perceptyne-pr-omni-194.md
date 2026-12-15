@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/perceptyne-pr-omni-194/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Atlas name PR-34D not on site; company also lists PR-Duo
+Electronic braking only, no mechanical brake (maker): ask how arms behave on power loss. Atlas name PR-34D not on site; company also lists PR-Duo
 
 ## Specifications
 
@@ -19,16 +19,16 @@ Atlas name PR-34D not on site; company also lists PR-Duo
 - **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Semi-humanoid upper body on holonomic wheeled base; 800 mm arms
 - **Degrees of freedom and grippers**: Arms 7×2, head 2
-- **Sensors and compute**: Not verified
+- **Sensors and compute**: 3 RGB-D cameras (head and both wrists), 2 LiDARs, tactile sensing, force/torque at every joint; Jetson Orin and Intel NUC (maker)
 - **Battery and charging**: 3 kWh (2×1.5 kWh swappable)
-- **Software**: Not verified
+- **Software**: Proprietary Physical Intelligence (PhI) software; supports open-source models (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Indoor SLAM navigation; VR headset teleoperation supported (maker); task autonomy not quantified
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Pre-order label on the maker page; no price shown
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -54,6 +54,7 @@ Atlas name PR-34D not on site; company also lists PR-Duo
 - **Model identity**: PR-OMNI semi-humanoid, perceptyne.com/product/omni accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.perceptyne.com/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.perceptyne.com/product/omni
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Software, Autonomy / supervision, Buyer checks | https://www.perceptyne.com/product/omni
 - <https://www.perceptyne.com/product/omni>
 - <https://www.perceptyne.com/>
 

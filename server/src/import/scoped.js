@@ -83,7 +83,7 @@ const same = (a, b) => a.position === b.position && a.sheet_row === b.sheet_row 
   && a.visibility === b.visibility && a.data === b.data && a.preview_data === b.preview_data;
 const DOC_FIELDS = ['position', 'title', 'subtitle', 'names', 'haystack', 'tags', 'link'];
 
-export function validScopedDatasets(datasets, componentIds = null, benchmarkIds = null, humanoidIds = null) {
+export function validScopedDatasets(datasets, componentIds = null, benchmarkIds = null, humanoidIds = null, datasetIds = null) {
   return Array.isArray(datasets) && datasets.length > 0
     && datasets.every((id) => SCOPED_DATASETS.includes(id))
     && (!datasets.some((id) => SCOPE_DATASETS.includes(id)) || (datasets.length === 1 && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined)))
@@ -92,7 +92,22 @@ export function validScopedDatasets(datasets, componentIds = null, benchmarkIds 
     && (!datasets.some((id) => DATA_ATLAS_DATASETS.includes(id)) || DATA_ATLAS_DATASETS.every((id) => datasets.includes(id)))
     && validComponentIds(datasets, componentIds)
     && validBenchmarkIds(datasets, componentIds, benchmarkIds)
-    && validHumanoidIds(datasets, componentIds, benchmarkIds, humanoidIds);
+    && validHumanoidIds(datasets, componentIds, benchmarkIds, humanoidIds)
+    && validDatasetIds(datasets, componentIds, benchmarkIds, humanoidIds, datasetIds);
+}
+// An id-selected Datasets import (15 Dec 2026): a non-empty list of distinct dataset ids, only with the two Datasets tabs
+// alone in scope and never with another selector. Every selected dataset must already be served: its row and its metrics
+// are taken from the workbook, so a correction of a published dataset does not wait for a new one that is held back.
+// A workbook dataset that is not selected is never added, and every unselected stored row keeps its stored values.
+// Without dataset_ids the datasets scope behaves as before.
+const DATASET_ID = /^ds-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function validDatasetIds(datasets, componentIds, benchmarkIds, humanoidIds, datasetIds) {
+  if (datasetIds === null || datasetIds === undefined) return true;
+  return Array.isArray(datasetIds) && datasetIds.length > 0 && datasetIds.length <= 50
+    && datasetIds.every((id) => typeof id === 'string' && DATASET_ID.test(id))
+    && new Set(datasetIds).size === datasetIds.length
+    && datasets.length === 2 && DATA_ATLAS_DATASETS.every((id) => datasets.includes(id))
+    && [componentIds, benchmarkIds, humanoidIds].every((x) => x === null || x === undefined);
 }
 // An id-selected Humanoids import (7 Dec 2026, Optimus history, Codex): a non-empty list of distinct catalogue ids, only
 // with the Humanoids tab alone in scope and never with component or benchmark ids. Every selected id must already be
@@ -101,7 +116,10 @@ export function validScopedDatasets(datasets, componentIds = null, benchmarkIds 
 // is written only for the selected rows (their aliases and last_seen, as a full import would). Without humanoid_ids the
 // humanoids scope behaves exactly as before.
 // Catalogue ids are newId('hum'): 12 random bytes in base64url.
-const HUMANOID_ID = /^hum_[A-Za-z0-9_-]{16}$/;
+// A row without an identity of its own (no page, or a page shared with another robot) is served with a pending id formed
+// from its sheet row. Since 15 Dec 2026 it can be selected too, under stricter conditions (unresolvedHumanoid, below).
+const HUMANOID_ID = /^(?:hum_[A-Za-z0-9_-]{16}|pending_humanoids_r[1-9][0-9]{0,4})$/;
+const PENDING_HUMANOID = /^pending_humanoids_r(\d+)$/;
 export function validHumanoidIds(datasets, componentIds, benchmarkIds, humanoidIds) {
   if (humanoidIds === null || humanoidIds === undefined) return true;
   return Array.isArray(humanoidIds) && humanoidIds.length > 0 && humanoidIds.length <= 20
@@ -111,9 +129,37 @@ export function validHumanoidIds(datasets, componentIds, benchmarkIds, humanoidI
     && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined);
 }
 const storedRowsOf = async (db, id) => ((await db.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = ? ORDER BY position').bind(id).all()).results ?? []);
+// The workbook row of a served pending id. It must be on the sheet row the id names, carry the same Lab and Robot as the
+// served row, and be the only row of that name on both sides: the id is never moved to another robot. The row stays
+// unresolved even if it now has a page of its own (only a full import allocates identities), and it is refused if that
+// page already identifies another Humanoids id.
+const humanoidName = (d) => JSON.stringify([String(d?.Lab ?? '').trim(), String(d?.Robot ?? '').trim()]);
+function unresolvedHumanoid(hid, served, incomingRows, storedNames, keyCount, registeredKeys) {
+  const data = JSON.parse(served.data);
+  const own = humanoidName(data);
+  const sheetRow = Number(PENDING_HUMANOID.exec(hid)[1]);
+  const row = incomingRows.find((r) => r.sheetRow === sheetRow);
+  if (data.identity_status !== 'unresolved' || served.sheet_row !== sheetRow) return { problem: `${hid} is not served as the unresolved row of sheet row ${sheetRow}` };
+  if (!row || humanoidName(row.data) !== own) return { problem: `${hid}: sheet row ${sheetRow} no longer holds ${own}; an unresolved row is never matched by position alone` };
+  if (incomingRows.filter((r) => humanoidName(r.data) === own).length > 1 || storedNames.filter((n) => n === own).length > 1) return { problem: `${hid}: ${own} repeats; identity unresolved` };
+  if (row.naturalKey && (keyCount.get(row.naturalKey) ?? 0) === 1 && registeredKeys.has(row.naturalKey)) return { problem: `${hid}: the page of ${own} already identifies another Humanoids id; identity decision needed` };
+  return { row };
+}
+// A registered robot whose page changed in the workbook: the page is its natural key, so a full import would give it a new
+// id and drop the old one. It keeps its id only when exactly one workbook row and one served row have its Lab and Robot,
+// and the new page is that row's alone and identifies no other id. The registry key then follows the page.
+function movedHumanoid(hid, served, incomingRows, storedNames, keyCount, registeredKeys) {
+  const own = humanoidName(JSON.parse(served.data));
+  const rows = incomingRows.filter((r) => humanoidName(r.data) === own);
+  if (rows.length === 0) return { problem: `${hid} is not in the workbook's Humanoids tab; an id-selected import never removes a row` };
+  if (rows.length > 1 || storedNames.filter((n) => n === own).length > 1) return { problem: `${hid}: ${own} repeats; identity unresolved` };
+  const key = rows[0].naturalKey;
+  if (!key || keyCount.get(key) !== 1 || registeredKeys.has(key)) return { problem: `${hid}: the new page of ${own} is missing, shared or already identifies another id; identity decision needed` };
+  return { row: rows[0] };
+}
 // The selected Humanoids rows from the workbook, laid over D1's rows. Identities are read from the registry, never
-// formed: a selected id must name exactly one registered natural key that appears exactly once in the tab, and a row D1
-// serves. Returns the overlay (unselected rows carry their stored strings untouched), the registry updates of the
+// formed: a selected id must name exactly one registered natural key that appears exactly once in the tab (or the one row
+// whose page moved, movedHumanoid), and a row D1 serves. Returns the overlay (unselected rows carry their stored strings untouched), the registry updates of the
 // selected rows only, and a per-row report of the public fields that change.
 async function overlayHumanoids(db, incomingRows, humanoidIds, now) {
   const { results: registry = [] } = await db.prepare('SELECT natural_key, id, aliases FROM identity_registry WHERE namespace = ?').bind('humanoids').all();
@@ -124,12 +170,24 @@ async function overlayHumanoids(db, incomingRows, humanoidIds, now) {
   const storedById = new Map(stored.map((r) => [r.row_id, r]));
   const problems = [];
   const chosen = new Map();
+  const registeredKeys = new Set(registry.map((r) => r.natural_key));
+  const storedNames = stored.map((r) => humanoidName(JSON.parse(r.data)));
   for (const hid of humanoidIds) {
+    if (PENDING_HUMANOID.test(hid)) {
+      if (!storedById.has(hid)) { problems.push(`${hid} is not served in Humanoids; an id-selected import never adds a row`); continue; }
+      const { row, problem } = unresolvedHumanoid(hid, storedById.get(hid), incomingRows, storedNames, keyCount, registeredKeys);
+      if (problem) problems.push(problem); else chosen.set(hid, { reg: null, row });
+      continue;
+    }
     const reg = byId.get(hid);
     if (!reg) { problems.push(`${hid} is not a registered Humanoids id`); continue; }
     if (!storedById.has(hid)) { problems.push(`${hid} is not served in Humanoids; an id-selected import never adds a row`); continue; }
     const n = keyCount.get(reg.natural_key) ?? 0;
-    if (n === 0) { problems.push(`${hid} is not in the workbook's Humanoids tab; an id-selected import never removes a row`); continue; }
+    if (n === 0) {
+      const { row, problem } = movedHumanoid(hid, storedById.get(hid), incomingRows, storedNames, keyCount, registeredKeys);
+      if (problem) problems.push(problem); else chosen.set(hid, { reg, row, moved: true });
+      continue;
+    }
     if (n > 1) { problems.push(`${hid}: its natural key repeats in the workbook's Humanoids tab; identity unresolved`); continue; }
     chosen.set(hid, { reg, row: incomingRows.find((r) => r.naturalKey === reg.natural_key) });
   }
@@ -140,15 +198,19 @@ async function overlayHumanoids(db, incomingRows, humanoidIds, now) {
     if (!chosen.has(s.row_id)) {
       return { id: s.row_id, position: s.position, sheetRow: s.sheet_row, previewRank: s.preview_rank, visibility: s.visibility, stored: s };
     }
-    const { reg, row } = chosen.get(s.row_id);
+    const { reg, row, moved } = chosen.get(s.row_id);
     row.id = s.row_id;
-    row.data.identity_status = 'resolved';
-    const aliases = JSON.parse(reg.aliases);
-    if (row.alias && !aliases.includes(row.alias)) aliases.push(row.alias);
-    statements.push(db.prepare('UPDATE identity_registry SET aliases = ?, last_seen = ? WHERE namespace = ? AND natural_key = ?').bind(JSON.stringify(aliases), now, 'humanoids', reg.natural_key));
+    row.data.identity_status = reg ? 'resolved' : 'unresolved';
+    const aliases = reg ? JSON.parse(reg.aliases) : [];
+    if (reg && row.alias && !aliases.includes(row.alias)) aliases.push(row.alias);
+    // An unresolved row stays unresolved: the registry is never written for it.
+    if (reg) {
+      statements.push(db.prepare('UPDATE identity_registry SET natural_key = ?, aliases = ?, last_seen = ? WHERE namespace = ? AND natural_key = ? AND id = ?')
+        .bind(moved ? row.naturalKey : reg.natural_key, JSON.stringify(aliases), now, 'humanoids', reg.natural_key, s.row_id));
+    }
     const before = JSON.parse(s.data);
     const fields = [...new Set([...Object.keys(before), ...Object.keys(row.data)])].filter((k) => JSON.stringify(before[k]) !== JSON.stringify(row.data[k]));
-    selected.push({ id: s.row_id, position: s.position, sheet_row: row.sheetRow, stored_sheet_row: s.sheet_row, fields_changed: fields });
+    selected.push({ id: s.row_id, position: s.position, sheet_row: row.sheetRow, stored_sheet_row: s.sheet_row, ...(moved ? { page_changed: true } : {}), fields_changed: fields });
     return { ...row, position: s.position, previewRank: s.preview_rank };
   });
   return { rows, statements, selected, sheetRows: new Set([...chosen.values()].map((c) => c.row.sheetRow)) };
@@ -170,12 +232,12 @@ export function validBenchmarkIds(datasets, componentIds, benchmarkIds) {
 // position and preview rank kept) or dropped if the workbook no longer has it; a new selected row is appended; every
 // unselected stored row is kept as D1 holds it. A selected incoming row whose id belongs to an unselected stored row (a
 // result id reused under another benchmark) stops the import: it never replaces that row and is never dropped silently.
-async function overlaySelected(db, id, incomingRows, selected) {
+async function overlaySelected(db, id, incomingRows, selected, parent = 'benchmark') {
   const storedRows = ((await db.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = ? ORDER BY position').bind(id).all()).results ?? [])
     .map((r) => ({ id: r.row_id, position: r.position, sheetRow: r.sheet_row, previewRank: r.preview_rank, visibility: r.visibility, data: JSON.parse(r.data), previewData: r.preview_data ? JSON.parse(r.preview_data) : null }));
   const incoming = new Map(incomingRows.filter((r) => selected(r)).map((r) => [r.id, r]));
   const clash = storedRows.filter((r) => !selected(r) && incoming.has(r.id)).map((r) => r.id);
-  if (clash.length) throw new ImportError(`${DATASETS_BY_ID.get(id).tab}: ${clash.join(', ')} already served for an unselected benchmark; not replaced`);
+  if (clash.length) throw new ImportError(`${DATASETS_BY_ID.get(id).tab}: ${clash.join(', ')} already served for an unselected ${parent}; not replaced`);
   let next = Math.max(-1, ...storedRows.map((r) => r.position)) + 1;
   let rank = Math.max(0, ...storedRows.map((r) => r.previewRank ?? 0)) + 1;
   const rows = [];
@@ -209,8 +271,8 @@ export function validComponentIds(datasets, componentIds) {
     && datasets.includes('hardware') && !datasets.includes('component-software');
 }
 
-export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null, benchmarkIds = null, humanoidIds = null } = {}) {
-  if (!validScopedDatasets(datasets, componentIds, benchmarkIds, humanoidIds)) {
+export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null, benchmarkIds = null, humanoidIds = null, datasetIds = null } = {}) {
+  if (!validScopedDatasets(datasets, componentIds, benchmarkIds, humanoidIds, datasetIds)) {
     return { ok: false, error: 'invalid_scope', allowed: SCOPED_DATASETS };
   }
   const ids = [...new Set(datasets)];
@@ -232,7 +294,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   // identity_registry rows a commit would insert (new identity) or update (aliases, last seen).
   const planned = { inserted: 0, updated: 0 };
   let humanoidSelection = null;
-  // Benchmark-scoped: per tab, the row ids the selection covers (overlaySelected).
+  // Benchmark- or dataset-scoped: per tab, the row ids the selection covers (overlaySelected).
   const benchmarkSelection = new Map();
   try {
     for (const id of ids) {
@@ -286,6 +348,25 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
           const missing = benchmarkIds.filter((bid) => !incoming.has(bid));
           if (missing.length) throw new ImportError(`Benchmarks: ${missing.join(', ')} not in the workbook's catalogue`);
         }
+        const sheetRows = new Set([...incoming.values()].map((r) => r.sheetRow));
+        imported.set(id, { spec, rows });
+        warnings.push(...result.warnings);
+        review.push(...result.review.filter((r) => sheetRows.has(r.sheetRow)).map((r) => ({ dataset: id, ...r })));
+        continue;
+      }
+      // Id-selected Datasets: D1's datasets and metrics, with only the selected datasets and their metrics from the
+      // workbook. A selected dataset must be served and still be in the workbook: nothing is added or removed by id.
+      if (datasetIds && DATA_ATLAS_DATASETS.includes(id)) {
+        const selected = id === 'datasets' ? (r) => datasetIds.includes(r.id) : (r) => datasetIds.includes(r.data?.dataset_id);
+        const { rows, incoming, selection } = await overlaySelected(db, id, result.rows, selected, 'dataset');
+        if (id === 'datasets') {
+          const missing = datasetIds.filter((did) => !incoming.has(did));
+          if (missing.length) throw new ImportError(`Datasets: ${missing.join(', ')} not in the workbook's catalogue; an id-selected import never removes a dataset`);
+          const served = new Set((await storedRowsOf(db, id)).map((r) => r.row_id));
+          const unserved = datasetIds.filter((did) => !served.has(did));
+          if (unserved.length) throw new ImportError(`Datasets: ${unserved.join(', ')} not served; an id-selected import never adds a dataset`);
+        }
+        benchmarkSelection.set(id, selection);
         const sheetRows = new Set([...incoming.values()].map((r) => r.sheetRow));
         imported.set(id, { spec, rows });
         warnings.push(...result.warnings);
@@ -527,7 +608,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   }
 
   writes += WRITES.run;
-  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), ...(benchmarkIds ? { benchmark_ids: benchmarkIds } : {}), ...(humanoidIds ? { humanoid_ids: humanoidIds, humanoid_rows: humanoidSelection } : {}), changes, identities: planned, ...(ids.includes('deployments') || ids.includes('deployment-updates') ? { history, publications } : {}), search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
+  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), ...(benchmarkIds ? { benchmark_ids: benchmarkIds } : {}), ...(humanoidIds ? { humanoid_ids: humanoidIds, humanoid_rows: humanoidSelection } : {}), ...(datasetIds ? { dataset_ids: datasetIds } : {}), changes, identities: planned, ...(ids.includes('deployments') || ids.includes('deployment-updates') ? { history, publications } : {}), search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
   if (dryRun) return { ok: true, dryRun: true, snapshotId, ...report, warnings, review };
 
   const counts = Object.fromEntries([...imported].map(([id, { rows }]) => [id, rows.filter((r) => r.visibility === 'customer').length]));

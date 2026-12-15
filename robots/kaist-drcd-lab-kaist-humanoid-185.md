@@ -2,26 +2,26 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kaist-drcd-lab-kaist-humanoid-185/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Research robot; specs not published on lab page
+Research robot with several versions: v0.7 was shown in October 2026 at about 180 cm and 75 kg (SBS), while KAIST gave 165 cm as the 2025 target. Do not mix versions
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: 165 (design target, KAIST, September 2025; see Buyer checks for v0.7)
+- **Weight (kg)**: 75 (design target, KAIST, September 2025)
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
-- **Running speed (km/h)**: Not verified
+- **Running speed (km/h)**: 11.7 maximum on flat ground (lower-body platform, KAIST, September 2025)
 - **Unveiled**: 2026 (KAIST Humanoid v0.9 public research demonstration)
 - **Platform and mobility**: Full-size bipedal research humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: Reinforcement-learning controller trained in simulation and transferred to the robot (KAIST)
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Not verified
@@ -51,8 +51,11 @@ Research robot; specs not published on lab page
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: KAIST Humanoid, "full-size humanoid robot for dynamic locomotion, fully custom actuator system", KAIST Dynamic Robot Control &amp; Design Lab robots page accessed 2026-11-19
 - 2026-12-03 | Introduction-date review | 2026 | KAIST DRCD Lab | KAIST Humanoid v0.9 public research demonstration | https://www.youtube.com/watch?v=HBFZ2a0Dj9s | Scope: Lab's named full-body prototype, public video 18 October 2026; does not refer to HUBO or Unitree-based KAIST projects.
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Run (km/h), Software, Buyer checks | https://www.kaist.ac.kr/news/html/news/?mode=V&amp;mng\_no=52170 ; https://news.sbs.co.kr/english/endPagePrintPopup.do?news\_id=N1008806370
 - <https://www.dynamicrobot.kaist.ac.kr/new-page>
 - <https://www.youtube.com/watch?v=HBFZ2a0Dj9s>
+- <https://www.kaist.ac.kr/news/html/news/?mode=V&mng_no=52170>
+- <https://news.sbs.co.kr/english/endPagePrintPopup.do?news_id=N1008806370>
 
 ## Per-attribute verification
 

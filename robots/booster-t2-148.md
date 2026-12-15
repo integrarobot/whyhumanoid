@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/booster-t2-148/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Weight and payload marked with \* (conditions) by the company. Check which edition (Education vs Professional) is quoted
+Weight and payload marked with \* (conditions) by the company. Check which edition (Education vs Professional) is quoted. Maker notes that maximum arm payload varies significantly with posture. Hands are a separate cost
 
 ## Specifications
 
@@ -28,7 +28,7 @@ Weight and payload marked with \* (conditions) by the company. Check which editi
 
 ## Market
 
-- **Price and availability**: Sold online ("Buy now"); price not captured. Warranty 1 year
+- **Price and availability**: Sold online by the maker. Distributor Robotics Center lists Edu from USD 38,850 and Pro from USD 44,850 without hands; Edu with grippers USD 52,350 (read 2026-12-15; ships in 4-6 weeks). Warranty 1 year
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -52,10 +52,12 @@ Weight and payload marked with \* (conditions) by the company. Check which editi
 - 2026-11-19 | Added: YouTube | https://www.booster.tech/
 - 2026-11-19 | Added: Release | https://www.booster.tech/cn/about-us/
 - 2026-12-03 | Introduction-date review | 2026-07-10 | Booster Robotics | T2 unveiling | https://www.newsfile-prod.tmx.cloud/release/304940/Booster-Robotics-Unveils-Booster-T2-Its-Flagship-Humanoid-Platform-for-Embodied-AI-Development | Scope: Company-issued product announcement.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://www.roboticscenter.ai/store/product/booster-t2; https://www.booster.tech/booster-t2
 - <https://www.booster.tech/booster-t2>
 - <https://www.booster.tech/>
 - <https://www.booster.tech/cn/about-us/>
 - <https://www.newsfile-prod.tmx.cloud/release/304940/Booster-Robotics-Unveils-Booster-T2-Its-Flagship-Humanoid-Platform-for-Embodied-AI-Development>
+- <https://www.roboticscenter.ai/store/product/booster-t2>
 
 ## Per-attribute verification
 

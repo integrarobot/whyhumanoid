@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/primebot-q1-234/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,13 +10,17 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Height (cm)**: 88
+- **Weight (kg)**: 16 approx. (Robots Europa listing)
+- **Runtime (hours)**: Up to 3 combined use (Robots Europa listing)
 - **Unveiled**: 2025-12-31 (Q1 Chinese public launch)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: 22 DoF (Robots Europa listing)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: EUR 5,726.93, tax basis not stated; allow 2-4 weeks for delivery; 12-month warranty (Robots Europa, distributor). Confirm country eligibility and stock
 
 ## Company
 
@@ -32,6 +36,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Q1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025-12-31 | PrimeBOT | Q1 Chinese public launch | https://www.prnewswire.com/news-releases/primebot-launches-at-ces-2026-ushering-in-the-personal-robotics-era-302654895.html | Scope: January 2026 issuer release explicitly states Q1 launched across Chinese platforms on 31 December. CES international introduction is later.
+- 2026-12-15 | Updated: Price / availability, Power (hours), DoF / grippers, Height (cm), Weight (kg) | https://www.robotseuropa.com/eu-es/PrimeBOT-Q1.htm
 - <https://www.primebot.com/>
 - <https://www.robotseuropa.com/eu-es/PrimeBOT-Q1.htm>
 - <https://www.prnewswire.com/news-releases/primebot-launches-at-ces-2026-ushering-in-the-personal-robotics-era-302654895.html>

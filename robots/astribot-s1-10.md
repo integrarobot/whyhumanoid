@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/astribot-s1-10/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -20,7 +20,7 @@ Distinguish hand speed from travel speed; repeat tests with specified load and r
 - **Platform and mobility**: Manipulation platform
 - **Degrees of freedom and grippers**: 7 DoF per arm; 194 cm span between hands
 - **Battery and charging**: 4–6 h claimed; tethered power supported
-- **Software**: Not found
+- **Software**: Maker lists a comprehensive API, a visual development interface, support for major simulation platforms and AI guidance from data collection to model deployment
 - **Voice**: Not disclosed
 - **Clothed**: No
 - **Autonomy and supervision**: API, AI tools and VR teleoperation
@@ -54,6 +54,7 @@ Distinguish hand speed from travel speed; repeat tests with specified load and r
 - 2026-11-19 | Added: LinkedIn, Careers | https://astribot.com/
 - 2026-11-19 | Added: Valuation, Investors, Rounds | https://www.jiemian.com/article/14525687.html ; https://finance.sina.com.cn/stock/t/2026-10-13/doc-iniuzzhf4981236.shtml ; https://www.prnewswire.com/apac/zh/news-releases/150-302928974.html
 - 2026-12-03 | Introduction-date review | 2024-04-25 | Astribot | S1 public introduction | https://www.youtube.com/watch?v=AePEcHIIk9s | Scope: Official launch video.
+- 2026-12-15 | Updated: Software | https://www.astribot.com/en/product/
 - <https://www.astribot.com/en/product/>
 - <https://www.astribot.com/>
 - <https://astribot.com/>

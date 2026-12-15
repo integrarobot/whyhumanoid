@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/chengdu-humanoid-robot-innovation-center-honghu-ii-259/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -15,6 +15,7 @@ Height and mass are center-reported. The report also relays a &gt;50 kg generic 
 - **Unveiled**: Announced by 2026-12-07 (dated press report; exact unveiling date not established)
 - **Platform and mobility**: Full-size bipedal humanoid for industrial and engineering applications, according to the cited report
 - **Degrees of freedom and grippers**: 74 degrees of freedom claimed by the center, relayed by Red Star News; joint/hand breakdown not published in the reviewed source
+- **Sensors and compute**: Dexterous hand with in-house electronic skin: 0.005 N sensitivity, 1,500 Hz (center claim via Sichuan Online); cameras and compute not stated
 - **Software**: MRHD-2M whole-body motion control and in-house perception/planning software, according to center statements relayed by Red Star News
 - **Autonomy and supervision**: The center claims autonomous perception, planning and execution; independent protocol, interventions and task reliability not established
 
@@ -36,6 +37,7 @@ Height and mass are center-reported. The report also relays a &gt;50 kg generic 
 - **Checks recorded**: Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source.
 - **Model identity**: Honghu II (鸿鹄贰号); industrial/engineering version introduced in December 2026 reporting. Source review only; not independently audited
 - 2026-12-11 | Science and Technology Daily relays centre-reported dimensions and payload claim; no comparable payload conditions or customer use | https://www.stdaily.com/web/gdxw/2026-12/07/content\_625885.html
+- 2026-12-15 | Updated: Sensors / compute | https://sichuan.scol.com.cn/ggxw/202612/83369959.html
 - <https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html>
 - <https://sichuan.scol.com.cn/ggxw/202612/83369959.html>
 - <https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html>

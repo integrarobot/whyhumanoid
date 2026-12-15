@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mirsee-robotics-mh3-212/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -28,7 +28,7 @@ Inherently stable design with power-off brakes (company). Payload not quantified
 
 ## Market
 
-- **Price and availability**: Price not disclosed; phased deployment with manufacturing partners
+- **Price and availability**: Price not disclosed; phased deployment with manufacturing partners; further partners considered selectively from mid-2026 (maker)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -54,6 +54,7 @@ Inherently stable design with power-off brakes (company). Payload not quantified
 - 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.mirsee.com/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.mirsee.com/
 - 2026-12-03 | Introduction-date review | 2025 | Mirsee Robotics | MH3 public unveiling year | https://www.youtube.com/watch?v=n177Zja4E4o | Scope: Original maker video published 3 October 2025 explicitly says its recent Humanoids, AI, and Drinks event in Waterloo unveiled MH3. This binds the third-generation record to a public unveiling in 2025. Retain year only because the exact earlier event day is not stated
+- 2026-12-15 | Updated: Price / availability | https://www.mirsee.com/
 - <https://www.mirsee.com/>
 - <https://www.youtube.com/watch?v=n177Zja4E4o>
 

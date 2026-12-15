@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/starbot-starbot-flex-200/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -16,7 +16,7 @@ Specs not verified; Nova not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
-- **Unveiled**: 2026 (Flex public design introduction)
+- **Unveiled**: 2026-09 (Flex release, maker timeline); specifications still to be announced
 - **Platform and mobility**: Foldable wheeled humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified
@@ -28,7 +28,7 @@ Specs not verified; Nova not verified
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Not yet offered: availability and final specifications to be announced (maker)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -52,6 +52,7 @@ Specs not verified; Nova not verified
 - **Model identity**: StarBot Flex foldable wheeled humanoid design, starbotusa.com accessed 2026-11-19
 - 2026-11-19 | https://www.starbotusa.com/
 - 2026-12-03 | Introduction-date review | 2026 | StarBot | Flex public design introduction | https://www.starbotusa.com/ | Scope: Issuer explicitly states Flex introduced in 2026; current product remains a design, not proof of deliveries. Replaces unsupported September precision.
+- 2026-12-15 | Updated: Price / availability, Release | https://www.starbotusa.com/
 - <https://www.starbotusa.com/>
 
 ## Per-attribute verification

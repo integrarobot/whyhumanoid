@@ -2,25 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/matrix-robotics-matrix-3-190/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Technical specification table not captured
+Launch figures come from press, not from a maker sheet. The 27-DoF hand is listed with PRO only. "Half-tonne load" refers to linear joints with 5,000 N peak thrust, not to robot payload
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: 170 (IT Home, launch specifications)
+- **Weight (kg)**: 65 (IT Home, launch specifications)
 - **Payload or carry (kg)**: Not verified
-- **Runtime (hours)**: Not verified
+- **Runtime (hours)**: 4 (IT Home, launch specifications)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-01-10 (MATRIX-3 public unveiling)
 - **Platform and mobility**: Bipedal humanoid with integrated linear actuators
-- **Degrees of freedom and grippers**: 27-DoF cable-driven hand
+- **Degrees of freedom and grippers**: 27-DoF cable-driven hand, included in the PRO version only as listed (IT Home)
 - **Sensors and compute**: Fingertip tactile sensor arrays (down to 0.1 N); distributed sensing in biomimetic skin; vision system with spatial-perception foundation model (company)
-- **Battery and charging**: Not verified
+- **Battery and charging**: 20-minute fast charge claimed; automotive-grade battery (IT Home); capacity not stated
 - **Software**: Proprietary neural network (Matrix Super Intelligence); zero-shot generalization; natural-language task instructions; motion-control model trained on human motion capture (company)
 - **Voice**: Not verified
 - **Clothed**: Yes (3D woven flexible fabric "skin" covering the body)
@@ -28,7 +28,7 @@ Technical specification table not captured
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: RMB 580,000 (standard) / RMB 680,000 (PRO with 27-DoF hand), each with 1 year of basic service; pre-orders open (IT Home, 2026-05-19)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -55,8 +55,10 @@ Technical specification table not captured
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: Software, Clothed?, Sensors / compute, Autonomy / supervision | https://matrixrobotics.ai/matrix-3
 - 2026-12-03 | Introduction-date review | 2026-01-10 | China Informatization Weekly | MATRIX-3 public unveiling | https://www.cio360.net/show-616-104635-1.html | Scope: Contemporaneous industry newspaper explicitly names event date; manufacturer product page confirms exact generation.
+- 2026-12-15 | Updated: Price / availability, Height (cm), Weight (kg), Power (hours), Battery / charging, DoF / grippers, Buyer checks | https://tech.ifeng.com/c/8tFRqP4r06r
 - <https://matrixrobotics.ai/matrix-3>
 - <https://www.cio360.net/show-616-104635-1.html>
+- <https://tech.ifeng.com/c/8tFRqP4r06r>
 
 ## Per-attribute verification
 
