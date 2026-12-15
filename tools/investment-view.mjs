@@ -30,7 +30,7 @@ const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
 const ext = (u, label) => `<a href="${esc(u)}" rel="noopener noreferrer">${esc(label ?? host(u))}</a>`;
 const na = (t = 'Not recorded') => `<span class="na">${esc(t)}</span>`;
 const uniq = (a) => [...new Set(a)];
-const STANCE = { positive: 'Positive', exit: 'Exit', mixed: 'Mixed' };
+const STANCE = { positive: 'Positive', exit: 'Exit', mixed: 'Mixed', not_summarised: 'Not summarised' };
 const CHART_LABEL = { verified: 'Chart checked', unverified: 'Chart not yet checked', unavailable: 'No chart here' };
 
 export function deskIndex(desk) {

@@ -458,7 +458,7 @@ function page({ title, description, path, body, type = 'website', noindex = fals
 <link rel="canonical" href="${esc(url)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}${refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}">\n` : ''}<meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="${type}">
-<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:site_name" content="whyhumanoid">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -477,7 +477,7 @@ ${body}
 </main>${tail}
 <script src="/assets/nav.js?v=${assetVersion('assets/nav.js')}" defer></script>
 ${section ? "<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>" : ''}
-<footer class="foot">${renderSiteFooterNav()}<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<footer class="foot">${renderSiteFooterNav()}<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
 ${ANALYTICS}
 </body>
 </html>
@@ -601,7 +601,7 @@ function robotPage(rb, model) {
   const links = LINK_FIELDS.filter(([, f]) => /^https?:\/\//.test(r[f] ?? '')).map(([l, f]) => ext(r[f], `${l} ↗`));
   const sources = chk.urls.map((u) => `<li>${ext(u, u)}</li>`).join('');
   const sourceNotes = (chk.notes ?? []).map((note) => `<li>${esc(note)}</li>`).join('');
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
 ${robotHead(rb, m, summary, routes, listings)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
@@ -619,7 +619,7 @@ ${RELATED_ANSWERS[rb.id] ? `<p class="key">Related answer: <a href="${RELATED_AN
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${citationHead()}`, tail: `${verificationTail()}${citationTail()}` });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · whyhumanoid`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${citationHead()}`, tail: `${verificationTail()}${citationTail()}` });
 }
 // Copyable citation of a robot page (tools/citation-view.mjs): the page as a whole, with the catalogue snapshot (export
 // date) and the record's own last check (editorial check date) kept apart from the reader's retrieval date.
@@ -658,10 +658,10 @@ export function answers(model) {
 function answerPages(model) {
   const m = answers(model);
   const head = `<link rel="stylesheet" href="/assets/answers.css?v=${assetVersion('assets/answers.css')}">\n${citationHead()}`;
-  const out = [[`${ANSWERS_PATH.slice(1)}index.html`, page({ title: 'Answers: source-linked questions about humanoid robots · Why Humanoid?', description: 'Short answers to buyer questions about humanoid robots, derived from the public catalogue with filters, dates, gaps and original sources.', path: ANSWERS_PATH, head: `<link rel="stylesheet" href="/assets/answers.css?v=${assetVersion('assets/answers.css')}">\n`, body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Answers']])}\n${renderAnswersIndex(m)}` })]];
+  const out = [[`${ANSWERS_PATH.slice(1)}index.html`, page({ title: 'Answers: source-linked questions about humanoid robots · whyhumanoid', description: 'Short answers to buyer questions about humanoid robots, derived from the public catalogue with filters, dates, gaps and original sources.', path: ANSWERS_PATH, head: `<link rel="stylesheet" href="/assets/answers.css?v=${assetVersion('assets/answers.css')}">\n`, body: `${crumbs([['/', 'whyhumanoid'], [null, 'Answers']])}\n${renderAnswersIndex(m)}` })]];
   for (const a of m.answers) {
     out.push([`${a.path.slice(1)}index.html`, page({ title: answerTitle(a), description: clip(a.description), path: a.path, type: 'article', wide: true, head: `<link rel="alternate" type="text/markdown" href="${esc(a.markdown)}">\n${head}`, tail: citationTail(),
-      body: `${crumbs([['/', 'Why Humanoid?'], [ANSWERS_PATH, 'Answers'], [null, a.question]])}\n${renderAnswerBody(a, m, SITE)}` })]);
+      body: `${crumbs([['/', 'whyhumanoid'], [ANSWERS_PATH, 'Answers'], [null, a.question]])}\n${renderAnswerBody(a, m, SITE)}` })]);
     out.push([a.markdown.slice(1), renderAnswerMarkdown(a, m, SITE)]);
   }
   out.push([ANSWERS_JSON, `${JSON.stringify(answersProjection(m, SITE), null, 1)}\n`]);
@@ -779,7 +779,7 @@ function companyPage(c, model) {
   // A listed company whose chart TradingView offers shows it beside its identity and key facts (stacked under the
   // intro on narrow screens), once; Market data then points to it. Without a chart, Market data keeps the state.
   const top = (c.listings || []).find((l) => chartOffered(DESK_INDEX.byKey.get(l.gf_symbol)));
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/companies/', 'Companies'], [null, c.name]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/companies/', 'Companies'], [null, c.name]])}
 <article class="entity">
 <div class="co-head${top ? ' with-chart' : ''}"><div class="co-id">
 <p class="kicker">Company${c.robotList.length ? ' · humanoid robot maker' : ''}${makerModels ? ' · other robots' : ''}${c.listings?.length ? ' · listed' : ''}${c.integrator ? ' · integrator' : ''}${c.components?.length ? ' · components' : ''}</p>
@@ -815,37 +815,37 @@ ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta
 <section id="company-sources"><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 <p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}.${readManufacturing().claims.some((f) => f.company_id === c.id && f.company_path === c.path) ? ' Manufacturing evidence is separately sourced and dated above.' : teslaCompany(c) ? ' The Tesla robotics research map is separately sourced and dated above.' : nvidiaCompany(c) ? ' The NVIDIA robotics research map is separately sourced and dated above.' : ' No corporate data is added.'}</p>
 </article>`;
-  return page({ head: `${(nvidiaCompany(c) || teslaCompany(c)) ? `<link rel="stylesheet" href="/assets/nvidia-robotics.css?v=${assetVersion('assets/nvidia-robotics.css')}">` : ''}${manufacturingHtml ? manufacturingHead() : ''}${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF_PROFILES.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: teslaCompany(c) ? 'Tesla in robotics: Optimus, learning, manufacturing and evidence · Why Humanoid?' : nvidiaCompany(c) ? 'NVIDIA in robotics: hardware, models, simulation and evidence · Why Humanoid?' : `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
+  return page({ head: `${(nvidiaCompany(c) || teslaCompany(c)) ? `<link rel="stylesheet" href="/assets/nvidia-robotics.css?v=${assetVersion('assets/nvidia-robotics.css')}">` : ''}${manufacturingHtml ? manufacturingHead() : ''}${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF_PROFILES.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: teslaCompany(c) ? 'Tesla in robotics: Optimus, learning, manufacturing and evidence · whyhumanoid' : nvidiaCompany(c) ? 'NVIDIA in robotics: hardware, models, simulation and evidence · whyhumanoid' : `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · whyhumanoid`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });
 }
 
 // ---------- index pages, redirects, sitemap, 404 ----------
 function companiesIndex(model) {
   const rows = [...model.companies].sort((a, b) => a.name.localeCompare(b.name)).map((c) =>
     `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', c.orMaker ? 'Maker of robots in Other Robots' : '', c.manufacturingIdentity ? 'Personal robot manufacturer' : '', c.reviewedCompanyIdentity ? human(c.entity.entity_type) : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}<td>${manufacturingSummary(c)}</td></tr>`).join('');
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1>${nvidiaResearchFeature()}${teslaResearchFeature()}<p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records, the makers those records name and reviewed engineering and manufacturing partner identities. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The News columns count reviewed Integrarobot items and give their latest publication date; manufacturing evidence links to dated source claims; the table is alphabetical, not a ranking.</p>
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Companies']])}<h1>Companies</h1>${nvidiaResearchFeature()}${teslaResearchFeature()}<p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records, the makers those records name and reviewed engineering and manufacturing partner identities. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The News columns count reviewed Integrarobot items and give their latest publication date; manufacturing evidence links to dated source claims; the table is alphabetical, not a ranking.</p>
 <p><a href="#manufacturing-coverage">Manufacturing capacity: coverage and definitions ↓</a></p>
 <div class="scroll"><table><thead><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Deployment records</th><th scope="col">Country as recorded</th><th scope="col">Integrarobot news</th><th scope="col">Latest coverage</th><th scope="col">Manufacturing evidence</th></tr></thead><tbody>${rows}</tbody></table></div>${renderManufacturingCoverage()}`;
-  return page({ title: 'Companies: humanoid robot makers and operators · Why Humanoid?', description: `All ${model.companies.length} companies in Why Humanoid?: humanoid robot makers and the organisations in deployment records, with public facts and record summaries.`, path: '/companies/', body, head: manufacturingHead() + `<link rel="stylesheet" href="/assets/nvidia-robotics.css?v=${assetVersion('assets/nvidia-robotics.css')}">` });
+  return page({ title: 'Companies: humanoid robot makers and operators · whyhumanoid', description: `All ${model.companies.length} companies in Why Humanoid?: humanoid robot makers and the organisations in deployment records, with public facts and record summaries.`, path: '/companies/', body, head: manufacturingHead() + `<link rel="stylesheet" href="/assets/nvidia-robotics.css?v=${assetVersion('assets/nvidia-robotics.css')}">` });
 }
 function redirectPage(to, label) {
   const body = `<h1>This page has moved</h1><p class="lede">The page for ${esc(label)} is now at <a href="${to}">${esc(SITE + to)}</a>.</p>`;
-  return page({ title: `Moved: ${label} · Why Humanoid?`, description: `The page for ${label} has moved.`, path: to, body, noindex: true, refresh: to });
+  return page({ title: `Moved: ${label} · whyhumanoid`, description: `The page for ${label} has moved.`, path: to, body, noindex: true, refresh: to });
 }
 function gonePage(path, kind) {
   const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/research/', 'research reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : kind === 'benchmark profile' ? ['/benchmarks/', 'benchmarks'] : kind === 'safety page' ? ['/deployments/', 'deployment cases'] : kind === 'commercial offer' ? ['/offers/', 'commercial offers'] : ['/companies/', 'companies'];
   const body = `<h1>No longer in the public catalogue</h1><p class="lede">This ${kind} page is no longer published. See all <a href="${index[0]}">${index[1]}</a>.</p>`;
-  return page({ title: `Not in the public catalogue · Why Humanoid?`, description: `This ${kind} is no longer in the public catalogue.`, path, body, noindex: true });
+  return page({ title: `Not in the public catalogue · whyhumanoid`, description: `This ${kind} is no longer in the public catalogue.`, path, body, noindex: true });
 }
 function movedRobotPage(mv, path) {
   const r = mv.record;
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, r.Robot]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/humanoids/', 'Humanoids'], [null, r.Robot]])}
 <article class="entity">
 <p class="kicker">Reclassified as ${esc(mv.to.label)} · historical Humanoids record</p>
 <h1>${esc(r.Robot)} <em>by ${esc(r.Lab)}</em></h1>
 <p class="note"><b>Reclassified as ${esc(mv.to.label)}:</b> this entry is now listed in <a href="${esc(mv.to.path)}">${esc(mv.to.label)}</a> as “${esc(mv.to.name)}”. It is not counted as a humanoid robot. This page is kept at its address as a historical record, with its last public values in the Humanoids catalogue.</p>
 <section><h2>Last values in the Humanoids catalogue</h2>${kv(Object.keys(r).filter((f) => !['id', 'sheet_row'].includes(f) && known(r[f])).map((f) => [f, text(r[f])]))}</section>
 </article>`;
-  return page({ title: `${r.Robot} (moved to ${mv.to.label}) · Why Humanoid?`, description: clip(`${r.Robot} by ${r.Lab} is no longer in the Humanoids catalogue: it is now listed in ${mv.to.label} as ${mv.to.name}.`), path, body, type: 'article', section: 'humanoids', noindex: true });
+  return page({ title: `${r.Robot} (moved to ${mv.to.label}) · whyhumanoid`, description: clip(`${r.Robot} by ${r.Lab} is no longer in the Humanoids catalogue: it is now listed in ${mv.to.label} as ${mv.to.name}.`), path, body, type: 'article', section: 'humanoids', noindex: true });
 }
 function notFound() {
   const body = `<h1>Page not found</h1><p class="lede">See the categories: ${CATEGORIES.map((c) => `<a href="${c.path}">${esc(c.label)}</a>`).join(', ')}; all <a href="/companies/">companies</a>; or the <a href="/">home page</a>.</p>
@@ -857,7 +857,7 @@ function notFound() {
   fetch('/data/pages.json').then(function (r) { return r.json(); }).then(function (p) { var to = p.robots && p.robots[m[1]]; if (to && to !== location.pathname) location.replace(to); }).catch(function () {});
 })();
 </script>`;
-  return page({ title: 'Page not found · Why Humanoid?', description: 'Page not found.', path: '/404.html', body, noindex: true });
+  return page({ title: 'Page not found · whyhumanoid', description: 'Page not found.', path: '/404.html', body, noindex: true });
 }
 // ---------- category pages (access matrix, 23 Nov 2026) ----------
 // One directly loadable page per confirmed category, in the HTML itself. Free categories list every public entry;
@@ -887,7 +887,7 @@ function serviceHtml(id, { showSamples = false } = {}) {
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
-  return `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  return `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity">
 <p class="kicker">Category ${CATEGORIES.indexOf(c) + 1} of ${CATEGORIES.length}${accessBadge(c)}</p>
 <h1>${esc(c.label)}</h1>
@@ -974,22 +974,22 @@ function etfSection(c) {
 }
 function etfArchivePage(model) {
   const path = ETF_ARCHIVE_PATH;
-  return page({ title: `ETF Holdings & Overlap: ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close (archive) · Why Humanoid?`, description: `Archived two-fund comparison of ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close: weights, shared holdings and weighted overlap as published. Not live, and not a recommendation.`, path, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(false)}${etfSelHead()}`, tail: etfTail(), wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [null, `ETF overlap, ${longDate(ETF.as_of)}`]])}\n<article class="entity">\n<p class="key">Archived comparison, kept as published. The current comparison of four funds is in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>; the two are never combined.</p>\n${renderEtfOverlap(ETF, { pathOf: etfPathOf(model), archive: true })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close (archive) · whyhumanoid`, description: `Archived two-fund comparison of ${ETF.pairs[0].funds.join(' and ')} at the ${longDate(ETF.as_of)} close: weights, shared holdings and weighted overlap as published. Not live, and not a recommendation.`, path, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(false)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/investment/', 'Investment'], [null, `ETF overlap, ${longDate(ETF.as_of)}`]])}\n<article class="entity">\n<p class="key">Archived comparison, kept as published. The current comparison of four funds is in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>; the two are never combined.</p>\n${renderEtfOverlap(ETF, { pathOf: etfPathOf(model), archive: true })}\n</article>` });
 }
 function etfCutPage(model, cut) {
   const newest = cut.as_of === ETF_CUTS.at(-1).as_of;
-  return page({ title: `ETF Holdings & Overlap: KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close · Why Humanoid?`, description: `Dated four-fund comparison of KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close: fund weights by role, the six pair overlaps and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfCutPath(cut.as_of), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `Four funds, ${longDate(cut.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap at the ${esc(longDate(cut.as_of))} close</h1>\n<p class="key">${newest ? 'The newest dated cut of the four funds, also shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.' : `A dated cut of the four funds, kept as published. The newest cut is shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.`} The data of this cut: <a href="${esc(`/${etf2Dir().replace(/\/+$/, '')}/${cut.as_of}.json`)}">JSON</a>.</p>\n${renderEtfOverlap4(cut.x, { pathOf: etfPathOf(model, cut.x), history: etfHistory(cut.as_of, etfArchive()), dated: true, pairs: ETF_PAIRS, dataPath: `/${cut.file}` })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close · whyhumanoid`, description: `Dated four-fund comparison of KOID, BOTZ, ROBO and RBOT at the ${longDate(cut.as_of)} close: fund weights by role, the six pair overlaps and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfCutPath(cut.as_of), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `Four funds, ${longDate(cut.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap at the ${esc(longDate(cut.as_of))} close</h1>\n<p class="key">${newest ? 'The newest dated cut of the four funds, also shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.' : `A dated cut of the four funds, kept as published. The newest cut is shown in <a href="/investment/#etf-comparator">ETF Holdings &amp; Overlap</a>.`} The data of this cut: <a href="${esc(`/${etf2Dir().replace(/\/+$/, '')}/${cut.as_of}.json`)}">JSON</a>.</p>\n${renderEtfOverlap4(cut.x, { pathOf: etfPathOf(model, cut.x), history: etfHistory(cut.as_of, etfArchive()), dated: true, pairs: ETF_PAIRS, dataPath: `/${cut.file}` })}\n</article>` });
 }
 function etfHistoryPage() {
-  return page({ title: `ETF Holdings & Overlap: dated history of KOID, BOTZ, ROBO and RBOT · Why Humanoid?`, description: `Every dated cut of the four-fund comparison of KOID, BOTZ, ROBO and RBOT, from ${longDate(ETF_CUTS[0].as_of)} to ${longDate(ETF_CUTS.at(-1).as_of)}: the six pair overlaps and the weight by role in each fund at each close. Not live, and not a recommendation.`, path: ETF_HISTORY_PATH, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [null, 'ETF overlap history']])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: dated history</h1>\n${renderEtfHistory(ETF_CUTS, { archive: etfArchive(), dataPathOf: (c) => `/${c.file}`, groups: ETF_GROUPS, groupDataPathOf: (g) => `/${g.file}` })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: dated history of KOID, BOTZ, ROBO and RBOT · whyhumanoid`, description: `Every dated cut of the four-fund comparison of KOID, BOTZ, ROBO and RBOT, from ${longDate(ETF_CUTS[0].as_of)} to ${longDate(ETF_CUTS.at(-1).as_of)}: the six pair overlaps and the weight by role in each fund at each close. Not live, and not a recommendation.`, path: ETF_HISTORY_PATH, type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/investment/', 'Investment'], [null, 'ETF overlap history']])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: dated history</h1>\n${renderEtfHistory(ETF_CUTS, { archive: etfArchive(), dataPathOf: (c) => `/${c.file}`, groups: ETF_GROUPS, groupDataPathOf: (g) => `/${g.file}` })}\n</article>` });
 }
 function etfGroupPage(model, g) {
   const funds = g.funds.join(', ').replace(/, ([^,]+)$/, ' and $1');
-  return page({ title: `ETF Holdings & Overlap: ${funds}, holdings of ${longDate(g.as_of)} · Why Humanoid?`, description: `Exact-date comparison of ${funds} on the issuer-reported holdings date of ${longDate(g.as_of)}, the date every issuer's file states: fund weights by role, pair overlaps of the same listed share classes and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfGroupPath(g.as_of, g.group_id), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `${funds}, ${longDate(g.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: ${esc(funds)}, holdings of ${esc(longDate(g.as_of))}</h1>\n${renderEtfGroup(g.x, { pathOf: etfPathOf(model, g.x), groups: ETF_GROUPS, dataPath: `/${g.file}`, pairs: ETF_PAIRS })}\n</article>` });
+  return page({ title: `ETF Holdings & Overlap: ${funds}, holdings of ${longDate(g.as_of)} · whyhumanoid`, description: `Exact-date comparison of ${funds} on the issuer-reported holdings date of ${longDate(g.as_of)}, the date every issuer's file states: fund weights by role, pair overlaps of the same listed share classes and their shared securities, kept as published. Not live, and not a recommendation.`, path: etfGroupPath(g.as_of, g.group_id), type: 'article', section: 'investment', head: `${investmentHead()}${etfHead(true)}${etfSelHead()}`, tail: etfTail(), wide: true,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/investment/', 'Investment'], [ETF_HISTORY_PATH, 'ETF overlap history'], [null, `${funds}, ${longDate(g.as_of)}`]])}\n<article class="entity">\n<h1>ETF Holdings &amp; Overlap: ${esc(funds)}, holdings of ${esc(longDate(g.as_of))}</h1>\n${renderEtfGroup(g.x, { pathOf: etfPathOf(model, g.x), groups: ETF_GROUPS, dataPath: `/${g.file}`, pairs: ETF_PAIRS })}\n</article>` });
 }
 const etfPagesFor = (model) => new Map([[ETF_ARCHIVE_PATH, () => etfArchivePage(model)], [ETF_HISTORY_PATH, () => etfHistoryPage()], ...ETF_CUTS.map((c) => [etfCutPath(c.as_of), () => etfCutPage(model, c)]), ...ETF_GROUPS.map((g) => [etfGroupPath(g.as_of, g.group_id), () => etfGroupPage(model, g)])]);
 // x: a four-fund cut, whose profile links follow today's catalogue (etfLive); without it, the two-fund snapshot.
@@ -1018,7 +1018,7 @@ function withEvolution(c, body) {
   if (at < 0) throw new Error(`${c.id}: no page header to place the evolution chart after`);
   return `${body.slice(0, at + 9)}\n${section}${body.slice(at + 9)}`;
 }
-const catPage = (c, model, body, description, opts = {}) => (EVOLUTION.has(c.id) ? page({ title: opts.title ?? `${c.label}: ${c.summary.replace(/[.:].*$/, '').toLowerCase()} · Why Humanoid?`, description: clip(description), path: c.path, body: `${withEvolution(c, body)}\n</article>`, section: c.id, ...opts, head: `${opts.head ?? ''}${evolutionHead()}`, tail: `${opts.tail ?? ''}${evolutionTail()}` }) : page({ title: opts.title ?? `${c.label}: ${c.summary.replace(/[.:].*$/, '').toLowerCase()} · Why Humanoid?`, description: clip(description), path: c.path, body: `${body}\n</article>`, section: c.id, ...opts }));
+const catPage = (c, model, body, description, opts = {}) => (EVOLUTION.has(c.id) ? page({ title: opts.title ?? `${c.label}: ${c.summary.replace(/[.:].*$/, '').toLowerCase()} · whyhumanoid`, description: clip(description), path: c.path, body: `${withEvolution(c, body)}\n</article>`, section: c.id, ...opts, head: `${opts.head ?? ''}${evolutionHead()}`, tail: `${opts.tail ?? ''}${evolutionTail()}` }) : page({ title: opts.title ?? `${c.label}: ${c.summary.replace(/[.:].*$/, '').toLowerCase()} · whyhumanoid`, description: clip(description), path: c.path, body: `${body}\n</article>`, section: c.id, ...opts }));
 const dirTable = (rows, cols) => `<div class="scroll"><table class="dir"><thead><tr>${cols.map(([h]) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${cols.map(([, f]) => `<td>${f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const nameLink = (r) => (nz(r.url) ? ext(r.url, r.name) : esc(r.name));
 const descr = (r) => (r._pending?.includes('description') ? PENDING : nz(r.description) ? text(r.description) : '<span class="na">No description recorded</span>');
@@ -1060,13 +1060,13 @@ function safetyPages(model) {
   const clash = model.cases.find((k) => casePath(k) === SAFETY_HUB_PATH);
   if (clash) throw new Error(`deployment case ${clash.id} would take ${SAFETY_HUB_PATH}`);
   const hub = renderSafetyHub(snap);
-  out.set(`${SAFETY_HUB_PATH.slice(1)}index.html`, page({ title: 'Safety & Standards for robot deployments: guide, standards and evidence · Why Humanoid?', description: hub.description, path: SAFETY_HUB_PATH, section: 'deployments', head: safetyHead(),
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, 'Safety & Standards']])}\n<article class="entity safe-page">\n${hub.html}\n</article>` }));
+  out.set(`${SAFETY_HUB_PATH.slice(1)}index.html`, page({ title: 'Safety & Standards for robot deployments: guide, standards and evidence · whyhumanoid', description: hub.description, path: SAFETY_HUB_PATH, section: 'deployments', head: safetyHead(),
+    body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, 'Safety & Standards']])}\n<article class="entity safe-page">\n${hub.html}\n</article>` }));
   for (const p of snap.profiles) {
     const v = renderSafetyProfile(snap, p);
     const path = safetyProfilePath(p.slug);
-    out.set(`${path.slice(1)}index.html`, page({ title: `${v.title} · Why Humanoid?`, description: v.description, path, type: 'article', section: 'deployments', head: safetyHead(),
-      body: `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [SAFETY_HUB_PATH, 'Safety & Standards'], [null, p.maker]])}\n<article class="entity safe-page">\n${v.html}\n</article>` }));
+    out.set(`${path.slice(1)}index.html`, page({ title: `${v.title} · whyhumanoid`, description: v.description, path, type: 'article', section: 'deployments', head: safetyHead(),
+      body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [SAFETY_HUB_PATH, 'Safety & Standards'], [null, p.maker]])}\n<article class="entity safe-page">\n${v.html}\n</article>` }));
   }
   return out;
 }
@@ -1094,7 +1094,7 @@ function deploymentsCategory(model) {
     offersPath: offersFor(model) ? OFFERS_PATH : null,
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `<link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/deployment-data-pilot.css?v=${assetVersion('assets/deployment-data-pilot.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
+    title: 'Deployments: every robot deployment case, with status and sources · whyhumanoid', head: `<link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/deployment-data-pilot.css?v=${assetVersion('assets/deployment-data-pilot.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
   });
 }
 function casePages(model) {
@@ -1104,13 +1104,13 @@ function casePages(model) {
   const titles = caseTitles(model.cases);
   for (const k of model.cases) {
     const name = `${k.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Deployment case'}`;
-    const body = `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, name]])}
+    const body = `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, name]])}
 <article class="entity">
 ${renderCasePage(k, model.caseLinks, { historyLine: caseHistoryLine(historySnapshot(), history, k.id) })}
 ${offerLine()}
 <p class="meta">Public summary of ${k.records} Deployments record${k.records === 1 ? '' : 's'}, snapshot ${esc(String(model.depSnapshot).slice(0, 10))}. <a href="/deployments/">All cases</a>.</p>
 </article>`;
-    out.set(`${casePath(k).slice(1)}index.html`, page({ title: `${titles.get(k.slug)} · Why Humanoid?`, description: clip(caseDescription(k, titles.get(k.slug))), path: casePath(k), body, type: 'article', section: 'deployments', head: deploymentsHead() }));
+    out.set(`${casePath(k).slice(1)}index.html`, page({ title: `${titles.get(k.slug)} · whyhumanoid`, description: clip(caseDescription(k, titles.get(k.slug))), path: casePath(k), body, type: 'article', section: 'deployments', head: deploymentsHead() }));
   }
   return out;
 }
@@ -1121,13 +1121,13 @@ function componentsCategory(model) {
   const c = CATEGORIES_BY_ID.get('components');
   const cm = model.cm;
   const companyPath = (name) => model.makerPath.get(name)?.path ?? null;
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
 ${renderComponentsCategory(cm, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) }, companyPath, BROWSER_API, `${offerHtml({ heading: 'Go further with Components', id: 'offer' })}\n`)}
 
 ${serviceHtml(c.service)}`;
   return catPage(c, model, body, `Components: the building blocks of embodied intelligence. All ${cm.total} hardware products, grouped by function from perception and hands to motion, compute, energy and materials, listed free with maker, status and sources; full technical passports, technical filters and comparisons are free.`, {
-    title: 'Components: the building blocks of embodied intelligence · Why Humanoid?',
+    title: 'Components: the building blocks of embodied intelligence · whyhumanoid',
     head: `${componentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     // The anatomy section (tools/anatomy-view.mjs): a module that loads three.js only on this page.
     tail: `${componentsTail()}\n<script type="module" src="/assets/anatomy.js?v=${assetVersion('assets/anatomy.js')}"></script>`,
@@ -1141,7 +1141,7 @@ function componentPages(model) {
   const out = new Map();
   const companyPath = (name) => model.makerPath.get(name)?.path ?? null;
   const pub = new Set([...cm.products, ...cm.software].map((r) => r.component_id));
-  const crumb = (name) => crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, name]]);
+  const crumb = (name) => crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, name]]);
   const ascNodes = componentNodes(actuationSnapshot());
   const tscRefs = tactileReferences(tactileSnapshot());
   const bscRefs = batteryTargets(batterySnapshot());
@@ -1150,7 +1150,7 @@ function componentPages(model) {
   for (const r of [...cm.products, ...cm.software]) {
     const path = `/components/${r.component_id.toLowerCase()}/`;
     const body = `${crumb(r.name)}\n<article class="entity atlas-page">\n${renderProductPage(cm, r, companyPath, BROWSER_API)}${componentBacklink(ascNodes.get(r.component_id))}${tactileBacklink(tscRefs.get(r.component_id))}${batteryBacklink(bscRefs.get(r.component_id))}${forceTorqueBacklink(ftscRefs.get(r.component_id))}${powerElectronicsBacklink(pescRefs.get(r.component_id))}`;
-    out.set(`components/${r.component_id.toLowerCase()}/index.html`, page({ title: `${r.name}: ${r.family ?? 'component'} passport · Why Humanoid?`, description: clip(`${r.name}: ${r.principle ?? ''} ${r.measured ?? ''}`), path, body: `${body}\n</article>`, section: 'components', head: componentsHead(), tail: componentsTail(), wide: true }));
+    out.set(`components/${r.component_id.toLowerCase()}/index.html`, page({ title: `${r.name}: ${r.family ?? 'component'} passport · whyhumanoid`, description: clip(`${r.name}: ${r.principle ?? ''} ${r.measured ?? ''}`), path, body: `${body}\n</article>`, section: 'components', head: componentsHead(), tail: componentsTail(), wide: true }));
   }
   for (const id of [...cm.coverage.ids.products, ...cm.coverage.ids.software]) {
     if (!pub.has(id)) throw new Error(`Components is free: missing full public passport ${id}`);
@@ -1166,10 +1166,10 @@ function actuationPage(model) {
   const problems = actuationProblems(snap, { componentIds: new Set(model.cm.products.map((r) => r.component_id)) });
   if (problems.length) throw new Error(`actuation supply chain snapshot:\n${problems.join('\n')}`);
   const v = renderActuationPage(snap, { products: model.cm.products, makers: model.cm.makers });
-  return page({ title: 'Actuation supply chain: motor and gear routes, from product to process · Why Humanoid?', description: v.description, path: ACTUATION_PAGE, section: 'components', wide: true,
+  return page({ title: 'Actuation supply chain: motor and gear routes, from product to process · whyhumanoid', description: v.description, path: ACTUATION_PAGE, section: 'components', wide: true,
     head: `${componentsHead()}<link rel="stylesheet" href="/assets/actuation.css?v=${assetVersion('assets/actuation.css')}">\n`,
     tail: `\n<script src="/assets/actuation.js?v=${assetVersion('assets/actuation.js')}" defer></script>`,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Actuation supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
+    body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Actuation supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
 }
 
 // Tactile sensing supply chain pilot (8 Dec 2026, tools/tactile-view.mjs): one page, only from the public snapshot, with
@@ -1180,10 +1180,10 @@ function tactilePage(model) {
   const problems = tactileProblems(snap, { componentIds: new Set(model.cm.products.map((r) => r.component_id)) });
   if (problems.length) throw new Error(`tactile sensing supply chain snapshot:\n${problems.join('\n')}`);
   const v = renderTactilePage(snap, { products: model.cm.products, makers: model.cm.makers });
-  return page({ title: 'Tactile sensing supply chain: DIGIT and AnySkin, from product to process · Why Humanoid?', description: v.description, path: TACTILE_PAGE, section: 'components', wide: true,
+  return page({ title: 'Tactile sensing supply chain: DIGIT and AnySkin, from product to process · whyhumanoid', description: v.description, path: TACTILE_PAGE, section: 'components', wide: true,
     head: `${componentsHead()}<link rel="stylesheet" href="/assets/actuation.css?v=${assetVersion('assets/actuation.css')}">\n`,
     tail: `\n<script src="/assets/actuation.js?v=${assetVersion('assets/actuation.js')}" defer></script>`,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Tactile sensing supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
+    body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Tactile sensing supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
 }
 
 // Battery supply chain pilot (9 Dec 2026, tools/battery-view.mjs): one page, only from the public snapshot, with the
@@ -1194,10 +1194,10 @@ function batteryPage(model) {
   const problems = batteryProblems(snap, { componentIds: new Set(model.cm.products.map((r) => r.component_id)) });
   if (problems.length) throw new Error(`battery supply chain snapshot:\n${problems.join('\n')}`);
   const v = renderBatteryPage(snap, { products: model.cm.products, makers: model.cm.makers });
-  return page({ title: 'Battery supply chain: from cells to a pack, and the TIDA-010208 BMS reference design · Why Humanoid?', description: v.description, path: BATTERY_PAGE, section: 'components', wide: true,
+  return page({ title: 'Battery supply chain: from cells to a pack, and the TIDA-010208 BMS reference design · whyhumanoid', description: v.description, path: BATTERY_PAGE, section: 'components', wide: true,
     head: `${componentsHead()}<link rel="stylesheet" href="/assets/actuation.css?v=${assetVersion('assets/actuation.css')}">\n`,
     tail: `\n<script src="/assets/actuation.js?v=${assetVersion('assets/actuation.js')}" defer></script>`,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Battery supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
+    body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Battery supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
 }
 
 // Force/torque sensing supply chain pilot (9 Dec 2026, tools/force-torque-view.mjs): one page, only from the public
@@ -1208,10 +1208,10 @@ function forceTorquePage(model) {
   const problems = forceTorqueProblems(snap, { componentIds: new Set(model.cm.products.map((r) => r.component_id)) });
   if (problems.length) throw new Error(`force/torque sensing supply chain snapshot:\n${problems.join('\n')}`);
   const v = renderForceTorquePage(snap, { products: model.cm.products, makers: model.cm.makers });
-  return page({ title: 'Force/torque sensing supply chain: silicon strain gauges, from transducer to host · Why Humanoid?', description: v.description, path: FORCE_TORQUE_PAGE, section: 'components', wide: true,
+  return page({ title: 'Force/torque sensing supply chain: silicon strain gauges, from transducer to host · whyhumanoid', description: v.description, path: FORCE_TORQUE_PAGE, section: 'components', wide: true,
     head: `${componentsHead()}<link rel="stylesheet" href="/assets/actuation.css?v=${assetVersion('assets/actuation.css')}">\n`,
     tail: `\n<script src="/assets/actuation.js?v=${assetVersion('assets/actuation.js')}" defer></script>`,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Force/torque sensing supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
+    body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Force/torque sensing supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
 }
 
 // Power electronics and motor control supply chain pilot (9 Dec 2026, tools/power-electronics-view.mjs): one page, only
@@ -1222,10 +1222,10 @@ function powerElectronicsPage(model) {
   const problems = powerElectronicsProblems(snap, { componentIds: new Set(model.cm.products.map((r) => r.component_id)) });
   if (problems.length) throw new Error(`power electronics supply chain snapshot:\n${problems.join('\n')}`);
   const v = renderPowerElectronicsPage(snap, { products: model.cm.products, makers: model.cm.makers });
-  return page({ title: 'Power electronics and motor control supply chain: the EVSPIN32G4 motor-drive board, as documented · Why Humanoid?', description: v.description, path: POWER_ELECTRONICS_PAGE, section: 'components', wide: true,
+  return page({ title: 'Power electronics and motor control supply chain: the EVSPIN32G4 motor-drive board, as documented · whyhumanoid', description: v.description, path: POWER_ELECTRONICS_PAGE, section: 'components', wide: true,
     head: `${componentsHead()}<link rel="stylesheet" href="/assets/actuation.css?v=${assetVersion('assets/actuation.css')}">\n`,
     tail: `\n<script src="/assets/actuation.js?v=${assetVersion('assets/actuation.js')}" defer></script>`,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Power electronics and motor control supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
+    body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Power electronics and motor control supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
 }
 
 function directoryCategory(id, datasetId, model, { lists = null, intro = '', companyLinks = false } = {}) {
@@ -1263,33 +1263,33 @@ function softwarePages(model) {
   const atlas = remainingSoftware(allSoftware);
   const out = new Map();
   const n = atlas.counts;
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
 ${renderSoftwareCategory(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badgeHtml: accessBadge(c) })}`;
   out.set('software/index.html', catPage(c, model, body, `Find robot software by task: ${n.entries} entries of models, frameworks and tools with editorial classification and ${n.profiles} source-reviewed profiles.`, {
-    title: 'Software: find the models and software that make robots work, by task · Why Humanoid?',
+    title: 'Software: find the models and software that make robots work, by task · whyhumanoid',
     head: softwareHead(),
     tail: `\n<script src="/assets/software.js?v=${assetVersion('assets/software.js')}" defer></script>`,
     wide: true,
   }));
   for (const p of atlas.profiles) {
     const path = profilePath(p.id);
-    const pbody = `${crumbs([['/', 'Why Humanoid?'], ['/software/', 'Software'], [null, p.name]])}
+    const pbody = `${crumbs([['/', 'whyhumanoid'], ['/software/', 'Software'], [null, p.name]])}
 <article class="entity sw-profile">
 ${renderSoftwareProfile(p, atlas)}
 </article>`;
-    out.set(`${path.slice(1)}index.html`, page({ title: `${p.name}: source-reviewed profile · Why Humanoid?`, description: clip(`${p.summary} Purpose, requirements, access, licence scope, evidence and limits, each with its official source. Scope: ${p.version_scope}`), path, body: pbody, section: 'software', head: softwareHead() }));
+    out.set(`${path.slice(1)}index.html`, page({ title: `${p.name}: source-reviewed profile · whyhumanoid`, description: clip(`${p.summary} Purpose, requirements, access, licence scope, evidence and limits, each with its official source. Scope: ${p.version_scope}`), path, body: pbody, section: 'software', head: softwareHead() }));
   }
   const simulatorReviews = versionedSimulatorReviews();
   const comparisons = [...allSoftware.comparisons.filter((cmp) => !movedSoftware.has(comparisonPath(cmp.id))), ...simulatorReviews.comparisons];
   for (const cmp of comparisons) {
     const from = comparisonPath(cmp.id);
     const path = movedSoftware.get(from) ?? from;
-    const cbody = `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], ['/simulators/#comparison', 'Compare'], [null, cmp.title.split(':')[0]]])}
+    const cbody = `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], ['/simulators/#comparison', 'Compare'], [null, cmp.title.split(':')[0]]])}
 <article class="entity sw-compare${movedSoftware.has(from) ? ' simulator-profile' : ''}">
 ${renderSoftwareComparison(cmp, movedSoftware.has(from) ? simulatorReviews : allSoftware)}
 </article>`;
-    out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · Why Humanoid?`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: movedSoftware.has(from) ? 'simulators' : 'software', head: softwareHead() + (movedSoftware.has(from) ? simulatorStyle() : '') }));
+    out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · whyhumanoid`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: movedSoftware.has(from) ? 'simulators' : 'software', head: softwareHead() + (movedSoftware.has(from) ? simulatorStyle() : '') }));
   }
   for (const [from, to] of movedSoftware) {
     out.set(`${from.slice(1)}index.html`, redirectPage(to, 'the Simulators category'));
@@ -1327,7 +1327,7 @@ function simulatorPages(files) {
   const builder = simulatorBuilderPage();
   files.set(`${SIMULATOR_BUILDER_PATH.slice(1)}index.html`, page({
     title: builder.title, description: builder.description, path: SIMULATOR_BUILDER_PATH, section: 'simulators', head: simulatorStyle() + builderStyle(),
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, 'Create your own']])}\n${builder.body}`,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Create your own']])}\n${builder.body}`,
   }));
   const software = versionedSimulatorReviews();
   for (const entry of atlas.simulators) {
@@ -1339,9 +1339,9 @@ ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 �
   .replace('Why Humanoid? installed nothing and ran no shared benchmark.', 'This review relies on documentation. See the lab for separately recorded runs.')}
 </article>` : '';
     files.set(`${path.slice(1)}index.html`, page({
-      title: `${entry.name}: capabilities, requirements and licence · Why Humanoid?`,
+      title: `${entry.name}: capabilities, requirements and licence · whyhumanoid`,
       description: clip(entry.functioning.text), path, section: 'simulators',
-      body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, entry.name]])}
+      body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, entry.name]])}
 ${simulatorProfile(entry, atlas.reviewedAt)}
 ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     }));
@@ -1356,7 +1356,7 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     });
     files.set(`simulators/labs/${name}/index.html`, page({
       title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + labHead + simulatorWorkbenchAssets(),
-      body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
+      body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
     }));
   }
 }
@@ -1367,11 +1367,11 @@ function integratorsCategory(model) {
   const c = CATEGORIES_BY_ID.get('integrators');
   const atlas = model.integrators;
   const n = atlas.counts;
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
 ${renderIntegratorsCategory(atlas, { ...integratorLinks(model), index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badgeHtml: accessBadge(c) })}`;
   return catPage(c, model, body, `${n.providers} humanoid integrators and service providers (${n.humanoid} humanoid-specific): roles, services, platforms, stated territory, named projects and the evidence and limitations behind each claim. Free.`, {
-    title: 'Integrators: who delivers humanoid integration, software, training and support · Why Humanoid?',
+    title: 'Integrators: who delivers humanoid integration, software, training and support · whyhumanoid',
     head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n<link rel="stylesheet" href="/assets/integrator-decision.css?v=${assetVersion('assets/integrator-decision.css')}">\n`,
     tail: `\n<script src="/assets/integrators.js?v=${assetVersion('assets/integrators.js')}" defer></script>\n<script type="module" src="/assets/integrator-decision.js?v=${assetVersion('assets/integrator-decision.js')}"></script>\n<script type="module" src="/assets/integrator-selection-ui.js?v=${assetVersion('assets/integrator-selection-ui.js')}"></script>`,
     wide: true,
@@ -1385,11 +1385,11 @@ let assessmentsCache = null;
 function integratorAssessmentsPage(model) {
   const a = assessmentsCache ??= readAssessments();
   return page({
-    title: 'Integrator evidence review: what the sources show for each provider · Why Humanoid?',
+    title: 'Integrator evidence review: what the sources show for each provider · whyhumanoid',
     description: assessmentsDescription(a), path: ASSESSMENTS_PATH, section: 'integrators', wide: true,
     head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrator-assessments.css?v=${assetVersion('assets/integrator-assessments.css')}">\n`,
     tail: `\n<script src="/assets/integrator-assessments.js?v=${assetVersion('assets/integrator-assessments.js')}" defer></script>`,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/integrators/', 'Integrators'], [null, 'Evidence review']])}\n${renderAssessmentsPage(a, { companyPath: (id) => model.providerCompany.get(id)?.path ?? null })}`,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/integrators/', 'Integrators'], [null, 'Evidence review']])}\n${renderAssessmentsPage(a, { companyPath: (id) => model.providerCompany.get(id)?.path ?? null })}`,
   });
 }
 
@@ -1399,11 +1399,11 @@ function datasetsCategory() {
   const c = CATEGORIES_BY_ID.get('datasets');
   const atlas = read('data/datasets/atlas.json');
   const n = atlas.counts;
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
 ${renderDataAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) })}`;
   return catPage(c, null, body, `Robot Learning Data Atlas: where ${n.resources} robot learning data resources come from, what they contain and how they can be used, with ${n.quantities} reported quantities from ${n.resources_with_quantities} of them. Free.`, {
-    title: 'Robot Learning Data Atlas: where robot learning data comes from and how it can be used · Why Humanoid?',
+    title: 'Robot Learning Data Atlas: where robot learning data comes from and how it can be used · whyhumanoid',
     head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/datasets.css?v=${assetVersion('assets/datasets.css')}">\n<link rel="stylesheet" href="/assets/data-supply.css?v=${assetVersion('assets/data-supply.css')}">\n`,
     tail: `\n<script src="/assets/datasets.js?v=${assetVersion('assets/datasets.js')}" defer></script>\n<script src="/assets/data-supply.js?v=${assetVersion('assets/data-supply.js')}" defer></script>`,
     wide: true,
@@ -1430,11 +1430,11 @@ function benchmarksCategory(model) {
   const identity = read('data/benchmarks/identity.json');
   const explorerSection = renderBenchmarkExplorer(atlas, identity) + renderEvidenceExpansion(atlas);
   const identitySection = renderIdentitySection(identity, atlas);
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
 ${emailOff(renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles, gapMap, explorerSection, identitySection, featuredProfiles: benchmarkProfileSpecs().filter((p) => p.entry_label), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` }))}`;
   return catPage(c, null, body, `Robotics Evaluation Atlas: what ${n.resources} robotics benchmark resources test, ${n.observations} source-reported model results from ${n.resources_with_results} of them, and where evidence is still missing. Free.`, {
-    title: 'Humanoid robotics benchmark aggregator: AI results and comparisons · Why Humanoid?',
+    title: 'Humanoid robotics benchmark aggregator: AI results and comparisons · whyhumanoid',
     head: `<link rel="stylesheet" href="/assets/benchmark-evidence.css?v=${assetVersion('assets/benchmark-evidence.css')}">\n<link rel="stylesheet" href="/assets/benchmark-explorer.css?v=${assetVersion('assets/benchmark-explorer.css')}">\n<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n<link rel="stylesheet" href="/assets/benchmark-gaps.css?v=${assetVersion('assets/benchmark-gaps.css')}">\n<link rel="stylesheet" href="/assets/benchmark-identity.css?v=${assetVersion('assets/benchmark-identity.css')}">\n<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     tail: `\n<script src="/assets/benchmark-evidence-core.js?v=${assetVersion('assets/benchmark-evidence-core.js')}" defer></script>\n<script src="/assets/benchmark-evidence.js?v=${assetVersion('assets/benchmark-evidence.js')}" defer></script>\n<script src="/assets/benchmark-explorer.js?v=${assetVersion('assets/benchmark-explorer.js')}" defer></script>\n<script src="/assets/atlas-core.js?v=${assetVersion('assets/atlas-core.js')}" defer></script>\n<script src="/assets/atlas.js?v=${assetVersion('assets/atlas.js')}" defer></script>`,
     wide: true,
@@ -1451,11 +1451,11 @@ function benchmarkResultsPages() {
   const out = new Map();
   const head = `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n`;
   out.set('benchmarks/results/index.html', page({
-    title: 'Benchmark results: every source-reported observation of the Robotics Evaluation Atlas · Why Humanoid?',
+    title: 'Benchmark results: every source-reported observation of the Robotics Evaluation Atlas · whyhumanoid',
     description: clip(`All ${n.observations} source-reported robotics benchmark observations from ${n.resources_with_results} resources, with values on each source's scale, conditions, comparability groups and citations. Free.`),
     path: '/benchmarks/results/', section: 'benchmarks', wide: true,
     head: `${head}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, 'Results']])}
+    body: `${crumbs([['/', 'whyhumanoid'], ['/benchmarks/', 'Benchmarks'], [null, 'Results']])}
 <article class="entity atlas-page results-page">
 ${emailOff(renderResultsIndex(atlas))}
 </article>`,
@@ -1464,10 +1464,10 @@ ${emailOff(renderResultsIndex(atlas))}
   // snapshot data/benchmarks/configurations.json only (tools/configurations-view.mjs).
   const evaluated = read('data/benchmarks/configurations.json');
   out.set(`${CONFIGURATIONS_PAGE.slice(1)}index.html`, page({
-    title: 'Evaluated configurations: what was tested behind benchmark results · Why Humanoid?',
+    title: 'Evaluated configurations: what was tested behind benchmark results · whyhumanoid',
     description: clip(`${evaluated.counts.configurations} evaluated configurations with eleven factors each (robot, hands, sensors, model, reasoning, harness, tools, adaptation, budgets, task), their dates, source-reported results and what they can and cannot be compared with. Free.`),
     path: CONFIGURATIONS_PAGE, section: 'benchmarks', wide: true, head,
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, 'Evaluated configurations']])}
+    body: `${crumbs([['/', 'whyhumanoid'], ['/benchmarks/', 'Benchmarks'], [null, 'Evaluated configurations']])}
 <article class="entity atlas-page results-page cfg-page">
 ${emailOff(renderConfigurations(evaluated))}
 </article>`,
@@ -1483,11 +1483,11 @@ ${emailOff(renderConfigurations(evaluated))}
     for (const p of res.pages) {
       const paged = res.pages.length > 1 ? `, page ${p.n} of ${res.pages.length}` : '';
       out.set(`${p.path.slice(1)}index.html`, page({
-        title: `${res.name} benchmark results${paged}: source-reported observations · Why Humanoid?`,
+        title: `${res.name} benchmark results${paged}: source-reported observations · whyhumanoid`,
         description: clip(`${res.total} source-reported ${res.name} benchmark observations${res.pages.length > 1 ? ` (${p.first} to ${p.last} on this page)` : ''}, with values on the source's scale, conditions, comparability groups and citations. Free.`),
         path: p.path, section: 'benchmarks', wide: true, head,
         // The breadcrumb carries the benchmark name (for example "pass@8"), so the marker covers it too.
-        body: emailOff(`${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], ['/benchmarks/results/', 'Results'], [null, res.pages.length > 1 ? `${res.name}, page ${p.n}` : res.name]])}
+        body: emailOff(`${crumbs([['/', 'whyhumanoid'], ['/benchmarks/', 'Benchmarks'], ['/benchmarks/results/', 'Results'], [null, res.pages.length > 1 ? `${res.name}, page ${p.n}` : res.name]])}
 <article class="entity atlas-page results-page">
 ${configuredNote(p)}${renderResultsPage(atlas, res, p, profiles)}
 </article>`),
@@ -1510,11 +1510,11 @@ function benchmarkProfilePages() {
     const { html, description } = renderBenchmarkProfile(atlas, spec);
     const path = benchmarkProfilePath(spec.slug);
     const name = atlas.benchmarks.find((b) => b.id === spec.benchmark_id).name;
-    const body = emailOff(`${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, name]])}
+    const body = emailOff(`${crumbs([['/', 'whyhumanoid'], ['/benchmarks/', 'Benchmarks'], [null, name]])}
 <article class="entity bp-page">
 ${html}
 </article>`);
-    out.set(`${path.slice(1)}index.html`, page({ title: `${name} ${spec.version ? `(${spec.version.replace(`${name} `, '')}) ` : ''}benchmark profile: protocol, results and failures · Why Humanoid?`, description, path, body, section: 'benchmarks', wide: true,
+    out.set(`${path.slice(1)}index.html`, page({ title: `${name} ${spec.version ? `(${spec.version.replace(`${name} `, '')}) ` : ''}benchmark profile: protocol, results and failures · whyhumanoid`, description, path, body, section: 'benchmarks', wide: true,
       head: `<link rel="stylesheet" href="/assets/benchmark-profile.css?v=${assetVersion('assets/benchmark-profile.css')}">\n`,
       tail: `\n<script src="/assets/benchmark-profile.js?v=${assetVersion('assets/benchmark-profile.js')}" defer></script>` }));
   }
@@ -1573,8 +1573,8 @@ function offerPages(model) {
   if (!m) return [];
   const head = `<link rel="stylesheet" href="/assets/offers.css?v=${assetVersion('assets/offers.css')}">\n`;
   const tail = `\n<script src="/assets/offers.js?v=${assetVersion('assets/offers.js')}" defer></script>`;
-  const out = [['offers/index.html', page({ title: 'Commercial offers: buy, rent, RaaS or robot-delivered services · Why Humanoid?', description: `${m.offers.length} ways to get robot work done, as their sources state them: purchase, rental, robots as a service and robot-delivered services, with charges, responsibilities, territory and sources. No ranking.`, path: OFFERS_PATH, body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Commercial offers']])}${renderOffersIndex(m)}\n<p class="key">Related answers: <a href="/answers/purchase-rental-raas-and-robotized-services/">How do purchase, rental, RaaS and robotized services differ?</a> · <a href="/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/">Where can I buy or rent a humanoid robot in Spain?</a></p>`, head, tail })]];
-  for (const o of m.offers) out.push([`${o.path.slice(1)}index.html`, page({ title: `${o.v.title}: ${o.v.provider_name} offer · Why Humanoid?`, description: clip(`${o.v.provider_name}: ${o.v.modality_label ?? ''} for ${o.v.task_description ?? o.v.task_ref ?? 'robot work'}. Charges, who does what, territory, sources and what is still unknown.`), path: o.path, body: `${crumbs([['/', 'Why Humanoid?'], [OFFERS_PATH, 'Commercial offers'], [null, o.v.title]])}${renderOfferPage(m, o)}`, head, type: 'article' })]);
+  const out = [['offers/index.html', page({ title: 'Commercial offers: buy, rent, RaaS or robot-delivered services · whyhumanoid', description: `${m.offers.length} ways to get robot work done, as their sources state them: purchase, rental, robots as a service and robot-delivered services, with charges, responsibilities, territory and sources. No ranking.`, path: OFFERS_PATH, body: `${crumbs([['/', 'whyhumanoid'], [null, 'Commercial offers']])}${renderOffersIndex(m)}\n<p class="key">Related answers: <a href="/answers/purchase-rental-raas-and-robotized-services/">How do purchase, rental, RaaS and robotized services differ?</a> · <a href="/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/">Where can I buy or rent a humanoid robot in Spain?</a></p>`, head, tail })]];
+  for (const o of m.offers) out.push([`${o.path.slice(1)}index.html`, page({ title: `${o.v.title}: ${o.v.provider_name} offer · whyhumanoid`, description: clip(`${o.v.provider_name}: ${o.v.modality_label ?? ''} for ${o.v.task_description ?? o.v.task_ref ?? 'robot work'}. Charges, who does what, territory, sources and what is still unknown.`), path: o.path, body: `${crumbs([['/', 'whyhumanoid'], [OFFERS_PATH, 'Commercial offers'], [null, o.v.title]])}${renderOfferPage(m, o)}`, head, type: 'article' })]);
   return out;
 }
 // Offer links on a company or robot page: offers whose provider or listed model is that page's.
@@ -1611,7 +1611,7 @@ ${tables}
 <p class="meta">Snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}.</p>`;
     return catPage(c, model, body, `${counted(meta)} non-humanoid, service and educational robots tracked by Why Humanoid?, free, each with its own page.`);
   }
-  const body = `${crumbs([['/', 'Why Humanoid?'], [OR_PATH, 'Other Robots'], [null, 'Archive']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [OR_PATH, 'Other Robots'], [null, 'Archive']])}
 <article class="entity">
 <p class="kicker">Other Robots · archive</p>
 <h1>The earlier Other Robots list</h1>
@@ -1619,26 +1619,26 @@ ${tables}
 ${tables}
 <p class="meta">Snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}.</p>
 </article>`;
-  return page({ title: 'Other Robots archive: the earlier list of other and educational robots · Why Humanoid?', description: clip(`All ${counted(meta)} of the earlier Other Robots list: other robots and educational robots, each with its own page.`), path: OR_PATHS.archive, body, section: 'other-robots' });
+  return page({ title: 'Other Robots archive: the earlier list of other and educational robots · whyhumanoid', description: clip(`All ${counted(meta)} of the earlier Other Robots list: other robots and educational robots, each with its own page.`), path: OR_PATHS.archive, body, section: 'other-robots' });
 }
 function otherRobotsCategory(model) {
   const m = orModel(model);
   if (!m) return otherRobotsArchive(model, { asCategory: true });
   const c = CATEGORIES_BY_ID.get('other-robots');
-  const head = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  const head = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity orx">
 <p class="kicker">Category ${CATEGORIES.indexOf(c) + 1} of ${CATEGORIES.length}${accessBadge(c)}</p>
 <h1>Other Robots. <em>Automate today. Build towards humanoids.</em></h1>
 <p class="lede">Explore specialised robots, mobile manipulators and the systems that could work alongside humanoids. Compare tasks, deployment evidence and integration requirements to plan your next step.</p>`;
   const body = renderLanding(m, { legacyCounts: legacyCounts(model), head });
-  return page({ title: 'Other Robots: specialised robots and mobile manipulators by task · Why Humanoid?', description: clip(`Specialised robots, mobile manipulators and systems that work alongside humanoids, by task: ${m.models.length} models, ${m.cases.length} cases and ${m.providers.length} providers with sources. Free.`), path: c.path, body: `${body}\n</article>`, section: c.id, head: orHead(), tail: orTail(), wide: true });
+  return page({ title: 'Other Robots: specialised robots and mobile manipulators by task · whyhumanoid', description: clip(`Specialised robots, mobile manipulators and systems that work alongside humanoids, by task: ${m.models.length} models, ${m.cases.length} cases and ${m.providers.length} providers with sources. Free.`), path: c.path, body: `${body}\n</article>`, section: c.id, head: orHead(), tail: orTail(), wide: true });
 }
 // The section's own pages once the atlas is published.
 function otherRobotsAtlasPages(model) {
   const out = new Map();
   const m = orModel(model);
   if (!m) return out;
-  const wrap = (path, crumbsList, title, description, body, type = 'website', extraHead = '') => out.set(`${path.slice(1)}index.html`, page({ title: `${title} · Why Humanoid?`, description: clip(description), path, type, section: 'other-robots', head: orHead() + extraHead, tail: orTail(), wide: true, body: `${crumbs([['/', 'Why Humanoid?'], [OR_PATH, 'Other Robots'], ...crumbsList])}\n<article class="entity orx">\n${body}\n</article>` }));
+  const wrap = (path, crumbsList, title, description, body, type = 'website', extraHead = '') => out.set(`${path.slice(1)}index.html`, page({ title: `${title} · whyhumanoid`, description: clip(description), path, type, section: 'other-robots', head: orHead() + extraHead, tail: orTail(), wide: true, body: `${crumbs([['/', 'whyhumanoid'], [OR_PATH, 'Other Robots'], ...crumbsList])}\n<article class="entity orx">\n${body}\n</article>` }));
   out.set(`${OR_PATHS.archive.slice(1)}index.html`, otherRobotsArchive(model, { asCategory: false }));
   for (const f of m.families) wrap(f.path, [[null, f.title]], `${f.title}: models, cases and providers`, `${f.title}: ${f.overview}`, renderFamily(m, f));
   wrap(OR_PATHS.models, [[null, 'Models']], 'Other Robots models: specialised robots and mobile manipulators', `${m.models.length} researched robot models beyond humanoids, by task and family, with their sources.`, renderModelsDirectory(m));
@@ -1663,7 +1663,7 @@ function orEntryHtml(r, model) {
 function otherRobotPage(r, model) {
   const label = r.list === 'edubot' ? 'Educational robot' : 'Other robot';
   const summary = nz(r.description) ? `${r.label}: ${r.description}` : `${r.label} is in the Other Robots category of Why Humanoid?.`;
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/other-robots/', 'Other Robots'], [null, r.name]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/other-robots/', 'Other Robots'], [null, r.name]])}
 <article class="entity">
 <p class="kicker">${label}</p>
 <h1>${esc(r.name)}</h1>
@@ -1671,7 +1671,7 @@ function otherRobotPage(r, model) {
 <section><h2>Key facts</h2>${kv([['List', esc(label)], ['Website', nz(r.url) ? ext(r.url) : '<span class="na">Not recorded</span>']])}</section>
 ${orEntryHtml(r, model)}<p class="meta">As recorded in the Other Robots list, data as of ${esc(String(model.previewSnapshot).slice(0, 10))}. Free.</p>
 </article>`;
-  return page({ title: `${r.label}: ${label.toLowerCase()} · Why Humanoid?`, description: clip(summary), path: r.path, body, type: 'article', section: 'other-robots', head: orEntryHtml(r, model) ? orHead() : '' });
+  return page({ title: `${r.label}: ${label.toLowerCase()} · whyhumanoid`, description: clip(summary), path: r.path, body, type: 'article', section: 'other-robots', head: orEntryHtml(r, model) ? orHead() : '' });
 }
 
 // ---------- Reports (Javier, 23 Nov 2026): Why Humanoid? analyses and a reviewed catalogue of external reports ----------
@@ -1696,11 +1696,11 @@ const reportsTail = () => `\n<script src="/assets/reports-core.js?v=${assetVersi
 function reportsCategory(model) {
   const c = CATEGORIES_BY_ID.get('reports');
   const n = REPORTS_ATLAS.counts;
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
 ${renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) })}`;
   return catPage(c, model, body, `Research Conclusions Atlas: what ${n.reports} research reports on humanoid robots agree on, where they diverge and which assumptions drive their numbers. ${n.findings} findings, ${n.findings_checked} checked against the originals. Free.`, {
-    title: 'Research · Reports, evidence and comparisons · Why Humanoid?',
+    title: 'Research · Reports, evidence and comparisons · whyhumanoid',
     head: reportsHead(),
     tail: reportsTail(),
     wide: true,
@@ -1708,26 +1708,26 @@ ${renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.indexOf(c) + 1, total: C
 }
 function externalReportPage(r) {
   const fs = REPORTS_ATLAS.findings.filter((f) => f.report === r.id);
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/research/', 'Research'], [null, r.title]])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/research/', 'Research'], [null, r.title]])}
 <article class="entity rp-page">
 ${renderReportPage(REPORTS_ATLAS, r)}
 </article>`;
-  return page({ title: `${r.title} (${r.publisher}, ${String(r.published).slice(0, 4)}): findings · Why Humanoid?`, description: clip(`${r.title}, by ${r.publisher}: scope, access and ${fs.length} findings, each with its page in the original, units, years and check. ${r.scope}`), path: reportPath(r), body, type: 'article', section: 'reports', head: reportsHead(), tail: reportsTail() });
+  return page({ title: `${r.title} (${r.publisher}, ${String(r.published).slice(0, 4)}): findings · whyhumanoid`, description: clip(`${r.title}, by ${r.publisher}: scope, access and ${fs.length} findings, each with its page in the original, units, years and check. ${r.scope}`), path: reportPath(r), body, type: 'article', section: 'reports', head: reportsHead(), tail: reportsTail() });
 }
 
 const servicesHead = () => `<link rel="stylesheet" href="/assets/services.css?v=${assetVersion('assets/services.css')}">\n`;
 const diversificationReportHead = () => `<link rel="stylesheet" href="/assets/diversification-report.css?v=${assetVersion('assets/diversification-report.css')}">\n`;
 function plannerServicePage() {
-  return page({ title: 'Planner · Data, planning tools and agent access · Why Humanoid?', description: 'Research robotics and build your own deployment plan. Complete Deployments, a private Planner and access for your agents in one US$100 annual subscription.', path: '/planner/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Planner']])}${plannerServiceBody()}`, head: servicesHead() });
+  return page({ title: 'Planner · Data, planning tools and agent access · whyhumanoid', description: 'Research robotics and build your own deployment plan. Complete Deployments, a private Planner and access for your agents in one US$100 annual subscription.', path: '/planner/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Planner']])}${plannerServiceBody()}`, head: servicesHead() });
 }
 function reportsServicePage() {
   const atlas = renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.length, total: CATEGORIES.length, badge: '' });
   const legacyHashes = [...new Set([...atlas.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))];
-  return page({ title: 'Reports · Company-specific robotics research · Why Humanoid?', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
+  return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
 }
 
 function subscribePage(model) {
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Planner subscription and Reports']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Planner subscription and Reports']])}
 <article class="entity"><p class="kicker">Choose how you want to work</p><h1>Planner subscription and Reports</h1>
 <p class="lede">Use our data and planning tools to do the work yourself, or ask us to prepare the analysis for your company.</p>
 ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTrialNote: false })}
@@ -1736,14 +1736,14 @@ ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTria
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription is billed annually, with no free trial. Cancel renewal at any time and retain access until the end of the paid year. Existing subscribers retain their contract and currency.</p><p><a href="/planner/#questions">Subscription questions →</a></p></section>
 <section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>${s.id === 'component-manufacturing-study' ? `<details><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}<p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
 </article>`;
-  return page({ title: 'Planner subscription and Reports · Why Humanoid?', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
+  return page({ title: 'Planner subscription and Reports · whyhumanoid', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
 }
 
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------
 const code = (s) => `<pre class="code"><code>${esc(s)}</code></pre>`;
 function agentsPage() {
   const supplierGuide = read('data/datasets/atlas.json').data_supply?.providers.length ? `<section id="data-supply"><h2>Data providers and conditions</h2><p>The public Datasets atlas includes <code>data_supply.providers</code>: source-reviewed provider services, capture methods, signals, access conditions, linked resource IDs and explicit unknowns. Read it with <code>get_atlas {"name":"datasets"}</code> or <code>GET /v1/atlases/datasets</code>. Provider offers are claims, not tested performance or current availability. <a href="/datasets/#data-supply">Explore the provider profiles</a>.</p></section>` : '';
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Agents']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Agents']])}
 <article class="entity">
 <p class="kicker">For your software agents</p>
 <h1>Use the catalogue from your agents</h1>
@@ -1783,27 +1783,27 @@ ${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHU
 <section id="planner"><h2>Connect your planning agent</h2><p>Lead a project for your own company or a client. Each connection is limited to the project and permissions you choose. An agent can prepare drafts, including acceptance-trial drafts started from a published benchmark result, transfer authorised photos and videos and request the report. A draft never accepts or validates a task. Requesting the report never makes a payment.</p><ol><li><a href="/app/#planner">Open the Planner</a> and create your client project. An active Planner right is required for these private agent tools.</li><li>Where your ChatGPT or Claude account supports custom remote MCP connections, add <code>https://whyhumanoid-premium.javier-198.workers.dev/mcp/planner</code> and choose OAuth authentication. The server provides discovery and client registration.</li><li>Follow the Why Humanoid? sign-in screen. Choose one project and separately allow reading, draft editing, media transfer or requesting the report. Approve only a connection you started and recognise the displayed callback host. Revoke access later under Agent access or the project's Export and agent access section.</li><li>Give your agent the project link, brief and files you want to use. Ask it to read the project and schema, keep unknowns open and prepare a draft. Use Refresh saved project to see its work in an already open Planner, then review the information before requesting the report.</li></ol><p>ChatGPT hosts supporting native file inputs can pass the actual attachment to the project file tool. Where your client cannot transfer attachments, including Claude custom connectors, upload photos and short videos in the project web form. A custom connection does not grant access to every file or conversation in your AI account. The same saved project is used for the report request.</p><p><a href="/agents/planner-intake.md">Technical guide and upload protocol (Markdown)</a>. Clients with explicit Bearer-key settings can continue to use <code>/mcp</code> and the per-project key grants.</p></section>
 <section><h2>Good to know</h2><p>Records are claims as their sources state them, not verified facts; missing values stay missing. Custom company reports are ordered by people, in <a href="/subscribe/#reports">the app</a>, not through these tools.</p></section>
 </article>`;
-  return page({ title: 'Agents: API, MCP and command line · Why Humanoid?', description: `Use the Why Humanoid? catalogue from your agents: HTTP API, an MCP server and a command-line tool, with the same subscription (${price()}) and no extra charge. Fair use: ${USAGE_LIMITS.perMinute} requests a minute per key.`, path: '/agents/', body, head: '<link rel="alternate" type="text/markdown" href="/agents.md">\n' });
+  return page({ title: 'Agents: API, MCP and command line · whyhumanoid', description: `Use the Why Humanoid? catalogue from your agents: HTTP API, an MCP server and a command-line tool, with the same subscription (${price()}) and no extra charge. Fair use: ${USAGE_LIMITS.perMinute} requests a minute per key.`, path: '/agents/', body, head: '<link rel="alternate" type="text/markdown" href="/agents.md">\n' });
 }
 
 function evidencePage() {
-  return page({ title: 'Evidence checks · Why Humanoid?', description: 'Count deployment cases correctly and check what the public evidence establishes about robot versions, delivery, autonomy and task performance.', path: '/evidence/',
-    body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Evidence checks']])}<article class="entity"><p class="kicker">Research with sources</p><h1>What does the evidence establish?</h1><p class="lede">Count distinct deployment cases, inspect the latest published source and test whether a claim has the evidence it needs.</p><p>These checks use the current public catalogue. A source record is a claim as recorded. A plan is not an operating deployment, and missing evidence does not establish incapacity. Group counts can overlap.</p><form id="evidence-form" data-api="${esc(API_ORIGIN)}"><label>Question<select disabled aria-label="Question"><option>Loading available checks…</option></select></label><div id="evidence-fields"></div><button type="submit" disabled>Check evidence</button></form><section id="evidence-answer" aria-live="polite" aria-label="Evidence result"><p>Loading the public evidence…</p></section><noscript><p>Enable JavaScript to run a check. The <a href="${esc(API_ORIGIN)}/v1/evidence/contract">public evidence contract</a> is also available as JSON.</p></noscript><p>All checks include their source references and snapshot fingerprint. The same operations are available through the <a href="/agents/#evidence">HTTP API and MCP</a>. <a href="/method/">Read our verification method</a>.</p></article>`,
+  return page({ title: 'Evidence checks · whyhumanoid', description: 'Count deployment cases correctly and check what the public evidence establishes about robot versions, delivery, autonomy and task performance.', path: '/evidence/',
+    body: `${crumbs([['/', 'whyhumanoid'], [null, 'Evidence checks']])}<article class="entity"><p class="kicker">Research with sources</p><h1>What does the evidence establish?</h1><p class="lede">Count distinct deployment cases, inspect the latest published source and test whether a claim has the evidence it needs.</p><p>These checks use the current public catalogue. A source record is a claim as recorded. A plan is not an operating deployment, and missing evidence does not establish incapacity. Group counts can overlap.</p><form id="evidence-form" data-api="${esc(API_ORIGIN)}"><label>Question<select disabled aria-label="Question"><option>Loading available checks…</option></select></label><div id="evidence-fields"></div><button type="submit" disabled>Check evidence</button></form><section id="evidence-answer" aria-live="polite" aria-label="Evidence result"><p>Loading the public evidence…</p></section><noscript><p>Enable JavaScript to run a check. The <a href="${esc(API_ORIGIN)}/v1/evidence/contract">public evidence contract</a> is also available as JSON.</p></noscript><p>All checks include their source references and snapshot fingerprint. The same operations are available through the <a href="/agents/#evidence">HTTP API and MCP</a>. <a href="/method/">Read our verification method</a>.</p></article>`,
     head: `<link rel="stylesheet" href="/assets/evidence.css?v=${assetVersion('assets/evidence.css')}">`, tail: `<script src="/assets/evidence.js?v=${assetVersion('assets/evidence.js')}" defer></script>` });
 }
 
 // The public product guide for the private planning workspace.
 function plannerPage() {
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, 'Deployment Planner']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, 'Deployment Planner']])}
 ${renderPlannerGuide({ price: esc(price()), beforePayment: esc(BEFORE_PAYMENT), pdfVersion: assetVersion(DEMO_PDF_PATH.slice(1)) })}`;
   const head = `<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">
 <link rel="stylesheet" href="/assets/deployment-planner.css?v=${assetVersion('assets/deployment-planner.css')}">
 `;
-  return page({ title: 'Deployment Planner · Why Humanoid?', description: 'Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Try the free palletising demo and sample report.', path: '/deployment-planner/', body, section: 'deployments', head });
+  return page({ title: 'Deployment Planner · whyhumanoid', description: 'Plan a robot deployment with AGENTE. Compare the full cost, define safety and integration requirements, assign responsibilities and decide what your pilot must prove. Try the free palletising demo and sample report.', path: '/deployment-planner/', body, section: 'deployments', head });
 }
 
 function contactPage() {
-  return page({ title: 'Contact Javier · Why Humanoid?', description: 'Send Javier Martín at Integrarobot a question, correction or project enquiry.', path: '/contact/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Contact']])}\n${contactBody(API_ORIGIN)}`,
+  return page({ title: 'Contact Javier · whyhumanoid', description: 'Send Javier Martín at Integrarobot a question, correction or project enquiry.', path: '/contact/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Contact']])}\n${contactBody(API_ORIGIN)}`,
     head: `<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">\n`,
     tail: `<script src="/assets/contact.js?v=${assetVersion('assets/contact.js')}" defer></script>` });
 }
@@ -1811,10 +1811,10 @@ function contactPage() {
 // ---------- about (Javier, 25 Nov 2026): who makes the catalogue and what a record is; no counts or prices ----------
 function aboutPage() {
   const cats = CATEGORIES.map((c) => `<a href="${c.path}">${esc(c.label.charAt(0) + c.label.slice(1).toLowerCase())}</a>`);
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'About']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, 'About']])}
 <article class="entity">
 <p class="kicker">About</p>
-<h1>About Why Humanoid?</h1>
+<h1>About whyhumanoid</h1>
 <p class="lede">Why Humanoid? is Integrarobot's research catalogue of humanoid robots and the ecosystem around them. It helps people and their software agents explore source-linked evidence and work through business questions about these robots.</p>
 <section id="covers"><h2>What it covers</h2><p>${cats.slice(0, -1).join(', ')} and ${cats.at(-1)}.</p></section>
 <section id="records"><h2>What a record is</h2><p>Each record compiles claims made in public sources, with a link to the source. Where the evidence allows, records tell demonstrations, trials and pilots, announcements and operations apart.</p><p>A record states what its source says. It is not an independent verification: manufacturer claims are shown as claims, not as verified capabilities, and a missing value stays missing. The <a href="/method/">Method</a> explains the definitions and how records are kept.</p></section>
@@ -1822,7 +1822,7 @@ function aboutPage() {
 <section id="use"><h2>Using it</h2><p>The public catalogue is free to browse. Complete Deployments, and custom company reports, are described on <a href="/subscribe/">Subscription and reports</a>. Software agents can use the same catalogue through the API, the MCP server and the command-line tool: see <a href="/agents/">For agents</a> and the MCP connection's <a href="/terms/">terms of use</a>.</p></section>
 <section id="contact"><h2>Contact</h2><p>Questions and corrections: <a href="/contact/">send us a message</a>. You can also email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p></section>
 </article>`;
-  return page({ title: 'About Why Humanoid?', description: "Why Humanoid? is Integrarobot's research catalogue of humanoid robots and their ecosystem: source-linked records for people and software agents, with what each record does and does not establish.", path: '/about/', body });
+  return page({ title: 'About whyhumanoid', description: "Why Humanoid? is Integrarobot's research catalogue of humanoid robots and their ecosystem: source-linked records for people and software agents, with what each record does and does not establish.", path: '/about/', body });
 }
 
 // ---------- terms of use for the public MCP connection (Javier, 26 Nov 2026) ----------
@@ -1835,7 +1835,7 @@ const MCP_TOOLS = ['list_categories', 'search_catalogue', 'get_rows', 'get_atlas
 const DEMO_VIDEO = { path: '/assets/whyhumanoid-chatgpt-demo-2026-11-26.mp4', width: 1512, height: 806, seconds: 124, bytes: 2249525, sha256: '5db5c9a5f1e3894f0494753466c7f8d3955fcf065bdb9434d60fccf9078242cb' };
 function demoPage() {
   const v = DEMO_VIDEO;
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/agents/', 'Agents'], [null, 'Demo']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/agents/', 'Agents'], [null, 'Demo']])}
 <article class="entity">
 <p class="kicker">For your software agents · Demo</p>
 <h1>Why Humanoid? in ChatGPT</h1>
@@ -1856,11 +1856,11 @@ function demoPage() {
 <section id="use"><h2>Use it yourself</h2><p>The same read-only tools are available to any MCP client, and to the HTTP API and command-line tool: see <a href="/agents/">Agents</a>. Using the connection is subject to its <a href="/terms/">terms of use</a>.</p></section>
 <p class="meta">Recorded 26 November 2026. File SHA-256 <code>${v.sha256}</code>.</p>
 </article>`;
-  return page({ title: 'ChatGPT demo: the read-only connection in use · Why Humanoid?', description: 'A recording of a real ChatGPT session using the read-only Why Humanoid? connection: logistics deployments with sources, the dataset atlas and its limits, and a refused request to change a record.', path: '/agents/demo/', body, head: '<style>.demo{margin:8px 0 24px}.demo video{display:block;width:100%;height:auto;max-width:100%;background:#000;border:1px solid var(--line-2)}.demo figcaption{font-size:14px;color:var(--bone-2);margin-top:8px}</style>\n' });
+  return page({ title: 'ChatGPT demo: the read-only connection in use · whyhumanoid', description: 'A recording of a real ChatGPT session using the read-only Why Humanoid? connection: logistics deployments with sources, the dataset atlas and its limits, and a refused request to change a record.', path: '/agents/demo/', body, head: '<style>.demo{margin:8px 0 24px}.demo video{display:block;width:100%;height:auto;max-width:100%;background:#000;border:1px solid var(--line-2)}.demo figcaption{font-size:14px;color:var(--bone-2);margin-top:8px}</style>\n' });
 }
 
 function termsPage() {
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Terms of use']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Terms of use']])}
 <article class="entity">
 <p class="kicker">Terms of use</p>
 <h1>Terms of use for the Why Humanoid? MCP connection</h1>
@@ -1875,12 +1875,12 @@ function termsPage() {
 <section id="privacy"><h2>Privacy</h2><p>The public connection needs no account. How Why Humanoid? handles information is described on <a href="/privacy/">Privacy</a>.</p></section>
 <section id="contact"><h2>Contact</h2><p><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p></section>
 </article>`;
-  return page({ title: 'Terms of use for the MCP connection · Why Humanoid?', description: 'Terms of use for the public, read-only Why Humanoid? MCP connection: what its tools do, public scope, the separate subscription, data limits, sources and fair use.', path: '/terms/', body });
+  return page({ title: 'Terms of use for the MCP connection · whyhumanoid', description: 'Terms of use for the public, read-only Why Humanoid? MCP connection: what its tools do, public scope, the separate subscription, data limits, sources and fair use.', path: '/terms/', body });
 }
 
 // ---------- privacy (25 Nov 2026): what the site and the app actually do, nothing more ----------
 function privacyPage() {
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Privacy']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Privacy']])}
 <article class="entity">
 <p class="kicker">Privacy</p>
 <h1>How we handle your information</h1>
@@ -1901,7 +1901,7 @@ ${kv([
     ['Your choices', `Ask us at ${SUPPORT_EMAIL} for a copy of your information or to delete it. Deleting an account does not delete payment records that Stripe or we must keep.`],
   ])}
 </article>`;
-  return page({ title: 'Privacy · Why Humanoid?', description: 'What Why Humanoid? collects, why, and who processes it: sign-in email, Stripe payments, API key fingerprints, custom report questionnaires, the daily email briefing and emails.', path: '/privacy/', body });
+  return page({ title: 'Privacy · whyhumanoid', description: 'What Why Humanoid? collects, why, and who processes it: sign-in email, Stripe payments, API key fingerprints, custom report questionnaires, the daily email briefing and emails.', path: '/privacy/', body });
 }
 
 // ---------- method and report (approved split, phase 2) ----------
@@ -1913,7 +1913,7 @@ function bars(rows, label) {
 function reportPage(model) {
   const a = model.aggregates;
   const other = (k, what) => (k === 'other' ? `Other (${what} with fewer than ${a.min_cell} records, or not recorded)` : k);
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/research/', 'Research'], [null, 'Deployment records']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], ['/research/', 'Research'], [null, 'Deployment records']])}
 <article class="entity">
 <p class="kicker">Report · snapshot ${esc(String(model.projSnapshot).slice(0, 10))}</p>
 <h1>Robot deployment records</h1>
@@ -1924,7 +1924,7 @@ function reportPage(model) {
 <section><h2>By year</h2>${bars(a.by_year.map((r) => ({ label: other(r.key, 'years'), records: r.records })), 'Year observed or published')}</section>
 <section><h2>How to read it</h2><p>Counts are of records, not of robots or sites. Every group with fewer than ${a.min_cell} records is added to «Other», so no number points at a single record. The year is the year the record was observed or, if that is missing, published. How records are collected and labelled is in the <a href="/method/">method</a>; who and where, record by record, is on each <a href="/companies/">company</a> and <a href="/robots/">robot</a> page; the records in full are in the <a href="/subscribe/">Deployments subscription</a> (${esc(price())}).</p></section>
 </article>`;
-  return page({ title: 'Robot deployment records: status, sectors, countries and years · Why Humanoid?', description: clip(`${model.totals.records} robot deployment records (humanoid and adjacent platforms, as each source names them) by status as recorded, sector, country and year. Records are claims from named sources, not verified facts.`), path: '/reports/deployment-records/', body, type: 'article', section: 'reports' });
+  return page({ title: 'Robot deployment records: status, sectors, countries and years · whyhumanoid', description: clip(`${model.totals.records} robot deployment records (humanoid and adjacent platforms, as each source names them) by status as recorded, sector, country and year. Records are claims from named sources, not verified facts.`), path: '/reports/deployment-records/', body, type: 'article', section: 'reports' });
 }
 // Method details of the Investment comparator's valuation rows (data/investment/fundamentals.json).
 function comparatorMethod() {
@@ -1939,7 +1939,7 @@ function comparatorMethod() {
 }
 
 function methodPage(model) {
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Method']])}
+  const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Method']])}
 <article class="entity">
 <p class="kicker">Method, evidence and editorial governance</p>
 <h1>Why Humanoid? Verification Standard <em>v1.0</em></h1>
@@ -1964,7 +1964,7 @@ ${comparatorMethod()}
     ['Data subscription', `Complete Deployments, the Deployment Planner and authenticated agent access, ${esc(price())} billed annually: each case's site, commercial relationship, task description, workflow, integration, timeline, every claim, metrics, evidence relations, confidence, review notes and open questions; the Deployment Planner and authenticated agent access; detailed search and comparisons. Research and data, not a personalised recommendation.`],
   ])}<p>Public counts never reveal a single record: the report groups anything under ${model.aggregates.min_cell} records.</p></section>
 </article>`;
-  return page({ title: 'Verification Standard v1.0, method and sources · Why Humanoid?', description: 'Why Humanoid? Verification Standard v1.0: evidence tiers V0–V4, industrial readiness HRL, comparable specifications, source history, corrections and editorial independence.', path: '/method/', body, type: 'article', head: verificationHead(), tail: verificationTail() });
+  return page({ title: 'Verification Standard v1.0, method and sources · whyhumanoid', description: 'Why Humanoid? Verification Standard v1.0: evidence tiers V0–V4, industrial readiness HRL, comparable specifications, source history, corrections and editorial independence.', path: '/method/', body, type: 'article', head: verificationHead(), tail: verificationTail() });
 }
 
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
@@ -2070,10 +2070,10 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of safetyPages(model)) files.set(f, html);
   files.set('components/index.html', componentsCategory(model));
   if (model.cm.suppliers?.suppliers.length) files.set('components/suppliers/index.html', page({
-    title: 'Component suppliers: ÁNIMA members and their offerings · Why Humanoid?',
+    title: 'Component suppliers: ÁNIMA members and their offerings · whyhumanoid',
     description: `${model.cm.suppliers.suppliers.length} component supplier profiles from ÁNIMA: documented product ranges, custom manufacturing and engineering, with primary sources and evidence limits.`,
     path: SUPPLIERS_PAGE, section: 'components', wide: true, head: componentsHead(),
-    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Component suppliers']])}<article class="entity atlas-page cx">${renderSupplierDirectory(model.cm.suppliers, model.cm.products)}</article>`,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Component suppliers']])}<article class="entity atlas-page cx">${renderSupplierDirectory(model.cm.suppliers, model.cm.products)}</article>`,
   }));
   for (const [f, html] of componentPages(model)) files.set(f, html);
   { const asc = actuationPage(model); if (asc) files.set(`${ACTUATION_PAGE.slice(1)}index.html`, asc); }
@@ -2092,13 +2092,13 @@ export function buildPages(registry = readRegistry()) {
   { const atlas = read('data/datasets/atlas.json');
     for (const provider of atlas.data_supply?.providers ?? []) {
       const path = providerPath(provider);
-      files.set(path.slice(1) + 'index.html', page({title: `${provider.name}: robot-learning data services and conditions · Why Humanoid?`,description: provider.summary,path,section:'datasets',head:`<link rel="stylesheet" href="/assets/data-supply.css?v=${assetVersion('assets/data-supply.css')}">`,body:crumbs([['/','Why Humanoid?'],['/datasets/','Datasets'],['/datasets/#data-supply','Data providers'],[null,provider.name]])+'<article class="entity supply-profile">'+renderProviderProfile(atlas,provider)+'</article>'}));
+      files.set(path.slice(1) + 'index.html', page({title: `${provider.name}: robot-learning data services and conditions · whyhumanoid`,description: provider.summary,path,section:'datasets',head:`<link rel="stylesheet" href="/assets/data-supply.css?v=${assetVersion('assets/data-supply.css')}">`,body:crumbs([['/','whyhumanoid'],['/datasets/','Datasets'],['/datasets/#data-supply','Data providers'],[null,provider.name]])+'<article class="entity supply-profile">'+renderProviderProfile(atlas,provider)+'</article>'}));
     }
   }
   files.set('benchmarks/index.html', benchmarksCategory(model));
   for (const [f, html] of benchmarkProfilePages()) files.set(f, html);
   for (const [f, html] of benchmarkResultsPages()) files.set(f, html);
-  for(const m of [null,...modelEvidence().models]){const path=m?m.path:'/benchmarks/models/';files.set(path.slice(1)+'index.html',page({title:(m?m.name+': evidence passport':'Model evidence passports')+' · Why Humanoid?',description:'Source-linked model checkpoints, benchmarks, conditions and uncertainty. No cross-benchmark ranking.',path,section:'benchmarks',wide:true,head:'<link rel="stylesheet" href="/assets/benchmark-evidence.css">',body:crumbs([['/','Why Humanoid?'],['/benchmarks/','Benchmarks'],[null,m?m.name:'Model passports']])+'<article class="entity bev">'+emailOff(m?renderModelPassport(m):renderModelIndex())+'</article>'}));}
+  for(const m of [null,...modelEvidence().models]){const path=m?m.path:'/benchmarks/models/';files.set(path.slice(1)+'index.html',page({title:(m?m.name+': evidence passport':'Model evidence passports')+' · whyhumanoid',description:'Source-linked model checkpoints, benchmarks, conditions and uncertainty. No cross-benchmark ranking.',path,section:'benchmarks',wide:true,head:'<link rel="stylesheet" href="/assets/benchmark-evidence.css">',body:crumbs([['/','whyhumanoid'],['/benchmarks/','Benchmarks'],[null,m?m.name:'Model passports']])+'<article class="entity bev">'+emailOff(m?renderModelPassport(m):renderModelIndex())+'</article>'}));}
   files.set('investment/index.html', investmentCategory(model));
   { const etfPages = etfPagesFor(model); for (const path of etfArchivePaths()) files.set(`${path.slice(1)}index.html`, etfPages.get(path)()); }
   files.set('other-robots/index.html', otherRobotsCategory(model));
@@ -2113,21 +2113,21 @@ export function buildPages(registry = readRegistry()) {
   files.set('deployment-planner/index.html', plannerPage());
   for (const { body, path, title, description } of plannerAgentPages()) {
     const trail = path === PLANNER_AGENTS_PATH ? [] : [[PLANNER_AGENTS_PATH, 'Planner agents']];
-    const breadcrumbs = crumbs([['/', 'Why Humanoid?'], ['/planner/', 'Planner'], ...trail, [null, title]]);
+    const breadcrumbs = crumbs([['/', 'whyhumanoid'], ['/planner/', 'Planner'], ...trail, [null, title]]);
     const head = `<link rel="stylesheet" href="/assets/planner-agents.css?v=${assetVersion('assets/planner-agents.css')}">\n`;
-    files.set(`${path.slice(1)}index.html`, page({ title: `${title} · Why Humanoid?`, description, path, body: breadcrumbs + body, head }));
+    files.set(`${path.slice(1)}index.html`, page({ title: `${title} · whyhumanoid`, description, path, body: breadcrumbs + body, head }));
   }
   files.set('agents/demo/index.html', demoPage());
   files.set('privacy/index.html', privacyPage());
   files.set('about/index.html', aboutPage());
   files.set('contact/index.html', contactPage());
-  files.set('community/index.html', page({ title: 'Your Integrarobot community gift · Why Humanoid?', description: 'Activate your invitation to 12 months of full Why Humanoid? data access, without a card or automatic renewal.', path: '/community/', noindex: true, head: `<meta name="referrer" content="no-referrer">\n<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">`, body: communityBody(), tail: `<script src="/assets/community.js?v=${assetVersion('assets/community.js')}" defer></script>` }));
+  files.set('community/index.html', page({ title: 'Your Integrarobot community gift · whyhumanoid', description: 'Activate your invitation to 12 months of full Why Humanoid? data access, without a card or automatic renewal.', path: '/community/', noindex: true, head: `<meta name="referrer" content="no-referrer">\n<link rel="stylesheet" href="/assets/contact.css?v=${assetVersion('assets/contact.css')}">`, body: communityBody(), tail: `<script src="/assets/community.js?v=${assetVersion('assets/community.js')}" defer></script>` }));
   files.set('terms/index.html', termsPage());
   // /robots/ was the index of robot pages until 23 Nov 2026: it now points to the Humanoids category.
   files.set('robots/index.html', redirectPage('/humanoids/', 'the humanoid robots'));
   files.set('companies/index.html', companiesIndex(model));
   files.set('reports/deployment-records/index.html', reportPage(model));
-  files.set('reports/verification/index.html', page({ title: 'Verification coverage baseline: November 2026 · Why Humanoid?', description: 'The first 25-model source review under Why Humanoid? Verification Standard v1.0, with per-attribute evidence coverage, source links and open questions.', path: '/reports/verification/', type: 'article', head: verificationHead(), body: `${crumbs([['/', 'Why Humanoid?'], ['/research/', 'Research'], [null, 'Verification coverage']])}<article class="entity"><h1>Verification coverage <em>November 2026</em></h1><p class="lede">An initial primary-source review of 25 selected humanoid models. This baseline makes the evidence gaps visible; it does not certify their performance.</p><p><a href="/method/#verification-standard">Read Verification Standard v1.0</a></p>${renderVerificationReport(read('data/verification/report-quarterly.json'), read('data/verification/audit-cohort.json'), VERIFICATION_ARCHIVES)}</article>` }));
+  files.set('reports/verification/index.html', page({ title: 'Verification coverage baseline: November 2026 · whyhumanoid', description: 'The first 25-model source review under Why Humanoid? Verification Standard v1.0, with per-attribute evidence coverage, source links and open questions.', path: '/reports/verification/', type: 'article', head: verificationHead(), body: `${crumbs([['/', 'whyhumanoid'], ['/research/', 'Research'], [null, 'Verification coverage']])}<article class="entity"><h1>Verification coverage <em>November 2026</em></h1><p class="lede">An initial primary-source review of 25 selected humanoid models. This baseline makes the evidence gaps visible; it does not certify their performance.</p><p><a href="/method/#verification-standard">Read Verification Standard v1.0</a></p>${renderVerificationReport(read('data/verification/report-quarterly.json'), read('data/verification/audit-cohort.json'), VERIFICATION_ARCHIVES)}</article>` }));
   files.set('method/index.html', methodPage(model));
   files.set('sitemap.xml', sitemap(model));
   files.set('404.html', notFound());
@@ -2240,9 +2240,12 @@ export function buildPages(registry = readRegistry()) {
   }
   const otherByKey = new Map(model.otherRobots.map((r) => [r.key, r]));
   // Entries moved out of Other Robots by a reviewed workbook write (27 Nov 2026) redirect to where the entity now lives.
-  const moves = JSON.parse(readFileSync(new URL('tools/other-robots-moves.json', root), 'utf8')).moves;
+  const otherMoves = JSON.parse(readFileSync(new URL('tools/other-robots-moves.json', root), 'utf8'));
+  const { moves, relinked } = otherMoves;
+  // An entry whose source link was corrected has a new key (the key holds the link): it stays the same record.
+  for (const [from, to] of Object.entries(relinked)) if (otherByKey.has(from) || !otherByKey.has(to)) throw new Error(`other-robots relink ${from}: expected only ${to} in the list`);
   for (const [key, slugs] of Object.entries(next.other_robots)) {
-    const r = otherByKey.get(key);
+    const r = otherByKey.get(relinked[key] ?? key);
     const move = r ? null : moves[key];
     if (move && !files.has(`${move.to.slice(1)}index.html`)) throw new Error(`other-robots move ${key}: destination ${move.to} is not a page of this build`);
     for (const s of slugs) {

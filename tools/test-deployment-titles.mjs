@@ -15,7 +15,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const preview = JSON.parse(read('data/preview/deployments.json'));
 const cases = publicCases(preview.rows);
 const permalinks = JSON.parse(read('tools/permalinks.json')).deployments;
-const SUFFIX = ' · Why Humanoid?';
+const SUFFIX = ' · whyhumanoid';
 const unescape = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const pages = new Map(cases.map((c) => {
   const html = read(`${casePath(c).slice(1)}index.html`);

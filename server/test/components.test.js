@@ -300,7 +300,9 @@ test('evidence badges: imported research pending review, maker-stated and paper 
   const by = (st) => Object.values(hw).find((r) => W.reviewState(r) === st);
   assert.match(W.reviewBadge(by('pending')), /Imported research · original-source review pending/);
   assert.match(W.reviewBadge(by('partial')), /ev-partial">Primary sources checked 2026-11-26 for identity and selected specifications; other imported claims remain pending/);
-  assert.match(W.reviewBadge(by('checked')), /ev-checked">Original sources checked 2026-11-26; manufacturer or research claims, not independent testing/);
+  const original = Object.values(hw).find((r) => /^Original sources checked 2026-11-26/.test(r.review_status));
+  assert.match(W.reviewBadge(original), /ev-checked">Original sources checked 2026-11-26; manufacturer or research claims, not independent testing/);
+  assert.match(W.reviewBadge(hw['CMP-TAC-005']), /ev-checked">Eight sources read on 2026-12-15, .*remain maker claims/);
   assert.doesNotMatch(W.passportHtml({ ...by('checked'), _summary: true }), /Independent test/, 'no record claims an independent test');
   assert.ok(W.evidenceTags(SYN.maker).includes('Maker-stated'));
   assert.ok(W.evidenceTags(SYN.rate).includes('Paper conditions'));
@@ -378,6 +380,8 @@ test('an explicit primary-manufacturer webpage review is a source review, never 
   assert.equal(W.reviewState(row), 'checked');
   assert.match(W.reviewBadge(row), /ev-checked/);
   assert.ok(W.reviewBadge(row).includes(status), 'the scope and independent-testing limit remain visible');
+  assert.equal(W.reviewState({ review_status: 'Eight sources read on 2026-12-15, each dated in Sources; performance figures remain maker claims' }), 'checked');
+  assert.equal(W.reviewState({ review_status: 'Eight sources not read yet' }), 'unknown');
   assert.equal(W.reviewState({ review_status: 'Primary manufacturer webpage not reviewed' }), 'unknown');
   assert.equal(W.reviewState({ review_status: 'Manufacturer says its product was reviewed' }), 'unknown');
 });

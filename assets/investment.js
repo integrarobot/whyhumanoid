@@ -111,7 +111,7 @@
       c.search = fold([c.name, c.ticker, c.exchange, c.isin, c.key].join(' '));
       return c;
     }).filter(function (c) { return c.key; }).sort(function (a, z) { return a.name.localeCompare(z.name); });
-    var LABEL = { verified: 'Chart checked', unverified: 'Chart not yet checked', unavailable: 'No chart here', positive: 'Positive', exit: 'Exit', mixed: 'Mixed' };
+    var LABEL = { verified: 'Chart checked', unverified: 'Chart not yet checked', unavailable: 'No chart here', positive: 'Positive', exit: 'Exit', mixed: 'Mixed', not_summarised: 'Not summarised' };
     var FIELDS = [['Ticker', 'ticker'], ['Exchange', 'exchange'], ['Country', 'country'], ['Segment', 'segment'], ['ETF membership', 'etf'], ['Theses in catalogue', 'theses'], ['Stances', 'stances'], ['Publishers', 'publishers'], ['Chart here', 'chart']];
     var status = document.getElementById('cmp-status');
     // Annual revenue from SEC filings, inline in the page (tools/export-fundamentals.mjs). Never fetched.

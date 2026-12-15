@@ -211,7 +211,7 @@ test('pages: original and translation dates apart, source links, items in order 
   assert.doesNotMatch(edition, /Edición sintética|FIXTURE SINTÉTICO/, 'the Spanish original is never rendered');
   const item = built.get('news/nl-2025-03-12-synthetic-first/02/index.html');
   assert.match(item, /<h1>Synthetic reviewed headline for item 2 of nl-2025-03-12-synthetic-first<\/h1>/, 'the reviewed headline heads the item page (Javier, 1 Dec 2026)');
-  assert.match(item, /<title>Synthetic reviewed headline for item 2 of nl-2025-03-12-synthetic-first · News · Why Humanoid\?<\/title>/, 'and titles it');
+  assert.match(item, /<title>Synthetic reviewed headline for item 2 of nl-2025-03-12-synthetic-first · News · whyhumanoid<\/title>/, 'and titles it');
   assert.match(item, /first published in Spanish on <time datetime="2025-03-12">12 March 2025<\/time>/, 'the date stays in the metadata');
   assert.doesNotMatch(item, /<h1>News, /, 'no date-only heading');
   assert.throws(() => editorialPages({ ...store, headlines: { ...syntheticHeadlines(store), headlines: {} } }, { page, crumbs, assetVersion: () => 'test', today: '2026-11-26' }), /without a reviewed headline/, 'the build refuses an item without a reviewed headline');
@@ -407,7 +407,7 @@ test('real corpus: Humyn Labs is one paragraph with its source link and bold, un
   assert.doesNotMatch(entry, /<a href="\/news\/[^"]*">[^<]*Humyn/, 'the sentence is never wrapped in an internal link');
   const item = built.get('news/nl-2026-11-25-why-humanoid/01/index.html');
   assert.match(item, /<h1>Humyn Labs announces a \$47 million Series A<\/h1>/, 'the reviewed headline, not the first sentence');
-  assert.match(item, /<title>Humyn Labs announces a \$47 million Series A · News · Why Humanoid\?<\/title>/);
+  assert.match(item, /<title>Humyn Labs announces a \$47 million Series A · News · whyhumanoid<\/title>/);
   assert.match(item, /first published in Spanish on <time datetime="2026-11-25">25 November 2026<\/time>/);
   assert.match(item, /rel="next">Next item<\/a>/);
 });
@@ -568,9 +568,9 @@ test(`committed News item pages: every address registered and kept, one H1 each 
     const title = html.match(/<title>([^<]*)<\/title>/)[1];
     const sameStory = Boolean(store.headlines.headlines[it.id]?.same_story_as);
     const shortDate = new Date(`${it.group.published_on}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('Sept', 'Sep');
-    if (title !== `${h} · News · Why Humanoid?`) {
+    if (title !== `${h} · News · whyhumanoid`) {
       assert.ok(sameStory, `${path}: only a same-story item has a dated title`);
-      assert.equal(title, `${h} · News, ${shortDate} · Why Humanoid?`, `${path}: the dated title carries the edition date`);
+      assert.equal(title, `${h} · News, ${shortDate} · whyhumanoid`, `${path}: the dated title carries the edition date`);
     }
     titles.set(title, [...(titles.get(title) ?? []), path]);
     assert.ok(html.includes(`<meta property="og:title" content="${title}">`), `${path}: og:title matches the title`);

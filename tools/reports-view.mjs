@@ -137,7 +137,7 @@ const tableView = (m, id, caption, rows) => `<details class="rp-tv" data-table="
 
 // A year × log-value scatter. `colour(f)` gives [key, label]; marks for a range are a vertical bar; open bounds get an arrow.
 function horizonChart(m, { id, title, metrics, years, domain, usd = false, colour, unitLabel, note, wide = false }) {
-  const list = m.atlas.findings.filter((f) => metrics.includes(f.metric) && verified(f) && f.target_year && (isNum(f.value) || isNum(f.min)));
+  const list = m.atlas.findings.filter((f) => metrics.includes(f.metric) && verified(f) && f.target_year && f.target_year <= years[1] && (isNum(f.value) || isNum(f.min)));
   const groups = originGroups(list);
   const W0 = 720, H0 = 330, L = 64, R = 92, T = 18, B = 40;
   const sx = (y) => L + ((y - years[0]) / (years[1] - years[0])) * (W0 - L - R);
@@ -339,6 +339,7 @@ function themeSection(m, t, i) {
   const figs = [];
   if (t.key === 'market') {
     figs.push(horizonChart(m, { id: 'chart-shipments', title: 'Annual shipments: a flow', metrics: ['shipments_annual'], years: [2023, 2041], domain: [1e4, 1e8], colour: estColour, unitLabel: 'Units a year', note: 'One mark per original estimate; ×n means it appears in n reports. A bar is a range as stated; BCG’s is the spread of other publishers’ forecasts.' }));
+    figs.push(cards(m, ['ifr-humanoids-sold-2025'], { id: 'cards-units-sold', title: 'Full-size humanoids sold in 2025', note: 'The IFR counts units sold and only robots above 140 cm. These are not checked shipments, and the population differs from the one in the chart above.' }));
     figs.push(horizonChart(m, { id: 'chart-installed', title: 'Installed base: a stock', metrics: ['installed_base'], years: [2024, 2061], domain: [1e4, 1e10], colour: estColour, unitLabel: 'Units in operation', note: 'Robots in use at a date. Not comparable with shipments.' }));
     figs.push(horizonChart(m, { id: 'chart-revenue', title: 'Humanoid robot market: revenue a year', metrics: ['market_revenue'], years: [2023, 2041], domain: [1e8, 1e12], usd: true, colour: estColour, unitLabel: 'US$ a year, as stated', note: 'Robot sales only. Scenarios are marked apart from base cases.' }));
     figs.push(cards(m, ['capg-physical-gdp', 'fayd-ms-ecosystem-2050', 'fayd-industrial-robots', 'mckinsey-economic-value-2035'], { id: 'cards-opportunity', title: 'Wider economic measures', note: 'Economic activity, ecosystem size, industrial robot sales for context, and estimated economic value from physical AI. Each card uses the publisher’s own measure.' }));
@@ -351,6 +352,8 @@ function themeSection(m, t, i) {
     figs.push(timeline(m, ['anth-ten-40y', 'anth-half-2050', 'anth-half-2085']));
   } else if (t.key === 'costs') {
     figs.push(horizonChart(m, { id: 'chart-costs', title: 'Cost and price per unit, by year', metrics: ['production_cost', 'bom', 'selling_price', 'list_price'], years: [2022, 2036], domain: [1e3, 1e6], usd: true, colour: (f) => COST_KIND[f.metric], unitLabel: 'US$ per unit, as stated', wide: true, note: 'Colour is the measure, not the publisher: bill of materials, production cost, selling price and list price are different things.' }));
+    figs.push(cards(m, ['ms5t-cost-2024'], { id: 'cards-cost-unspecified', title: 'Cost of one humanoid in 2024, basis not specified', note: 'Morgan Stanley writes “cost” and does not say whether it is a production cost or a price to the buyer, so it stays off the chart above.' }));
+    figs.push(cards(m, ['ms5t-price-2050', 'ms5t-price-low-income-2050'], { id: 'cards-price-2050', title: 'Price per unit in 2050', note: 'Morgan Stanley’s long-range forecasts, beyond the years of the chart above.' }));
     figs.push(`<div class="rp-stacks">${stack(m, 'bofa-bom-shares-2030', { title: 'BofA Global Research: 2030 bill of materials by module' })}${stack(m, 'barclays-three-bs', { title: 'Barclays: production cost by the “three Bs”' })}${stack(m, 'nexery-price-stack', { title: 'NEXERY: what is inside a ~US$55,000 selling price' })}</div>`);
     figs.push(pointBars(m, 'fayd-cost-hour', { usd: true }) + cards(m, ['fayd-wage', 'anth-packers', 'fayd-actuation', 'bluebay-actuators'], { id: 'cards-running', title: 'Running costs and the cost of labour', note: 'A model per productive hour, a wage per paid hour and an annual comparison: different denominators, set side by side as each report does.' }));
     figs.push(cards(m, ['mckinsey-integration-safety-spend'], { id: 'cards-implementation', title: 'Safety and infrastructure in large transformations', note: 'McKinsey reports a ratio from its project experience and provides no sample, distribution or cost breakdown.' }));

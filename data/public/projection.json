@@ -13876,6 +13876,22 @@
    "evidence": null
   },
   {
+   "id": "mfr_primus_robotics_spain",
+   "slug": "primus-robotics-spain",
+   "name": "Primus Robotics (Spain)",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    265
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
    "id": "mfr_star_era",
    "slug": "star-era",
    "name": "Star Era",

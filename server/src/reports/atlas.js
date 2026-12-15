@@ -47,6 +47,7 @@ export const CHECK_STATES = Object.freeze({
 export const METRICS = Object.freeze({
   shipments_annual: { label: 'Annual shipments (a flow: units per year)', chart: 'units' },
   shipments_period: { label: 'Shipments in a stated period shorter than a year (not an annual total)' },
+  units_sold_annual: { label: 'Units sold in a year (as stated; not checked as shipments)' },
   installed_base: { label: 'Installed base or units in operation (a stock)', chart: 'units' },
   market_revenue: { label: 'Annual humanoid robot market (revenue)', chart: 'usd' },
   physical_ai_segment_revenue: { label: 'Revenue from a physical AI segment' },
@@ -69,6 +70,7 @@ export const METRICS = Object.freeze({
   production_cost: { label: 'Production cost per unit', chart: 'usd_unit' },
   bom: { label: 'Bill of materials per unit', chart: 'usd_unit' },
   selling_price: { label: 'Selling price per unit', chart: 'usd_unit' },
+  unit_cost_unspecified: { label: 'Cost of one unit (the source does not say whether it is a production cost or a price)' },
   list_price: { label: 'Observed list price', chart: 'usd_unit' },
   bom_structure: { label: 'Structure of the bill of materials' },
   price_structure: { label: 'Structure of the selling price' },

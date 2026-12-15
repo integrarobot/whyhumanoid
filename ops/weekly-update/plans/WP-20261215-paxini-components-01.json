@@ -1,0 +1,380 @@
+{
+ "contract": "whyhumanoid/workbook-plan@1",
+ "plan_id": "WP-20261215-paxini-components-01",
+ "created_at": "2026-12-15T16:19:42Z",
+ "created_by": "Claude",
+ "basis": {
+  "workbook_modified_time": "2026-12-15T15:35:59.881Z"
+ },
+ "editions": [
+  {
+   "edition_id": "source:undated:paxini-px6ax-gen4",
+   "url": "https://paxini.com/en/ax/gen4",
+   "title": "PX6AX GEN4 product page",
+   "published": null,
+   "publication_date_status": "not_stated",
+   "observed_at": "2026-12-15",
+   "section": "source",
+   "item_count": 1
+  }
+ ],
+ "items": [
+  {
+   "item_id": "component-cmp-tac-005",
+   "edition_id": "source:undated:paxini-px6ax-gen4",
+   "order": 1,
+   "title": "PX6AX GEN4",
+   "link": "https://paxini.com/en/ax/gen4",
+   "new_information": "Restores to the master a product that the site and the API already publish under the same ID, with its figures read again in the original sources.",
+   "outcome": "planned",
+   "entity": {
+    "exists": false,
+    "where": "Components: published as CMP-TAC-005, absent from the workbook"
+   },
+   "ops": [
+    "op-001"
+   ]
+  }
+ ],
+ "operations": [
+  {
+   "op_id": "op-001",
+   "item_id": "component-cmp-tac-005",
+   "kind": "append_row",
+   "sheet": "Components",
+   "row": 392,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-TAC-005"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "A",
+     "header": "No.",
+     "expected_previous": "",
+     "proposed": "5"
+    },
+    {
+     "column": "B",
+     "header": "Sensor",
+     "expected_previous": "",
+     "proposed": "PX6AX GEN4"
+    },
+    {
+     "column": "C",
+     "header": "Group",
+     "expected_previous": "",
+     "proposed": "Commercial"
+    },
+    {
+     "column": "D",
+     "header": "Manufacturer / laboratory",
+     "expected_previous": "",
+     "proposed": "PaXini Tech (帕西尼感知科技) (not Contactile)"
+    },
+    {
+     "column": "E",
+     "header": "Country",
+     "expected_previous": "",
+     "proposed": "China"
+    },
+    {
+     "column": "F",
+     "header": "Year (launch / publication)",
+     "expected_previous": "",
+     "proposed": "2026 (GEN4 / FUSE chip launch, August 2026); previous generations GEN2/GEN3"
+    },
+    {
+     "column": "G",
+     "header": "Current status",
+     "expected_previous": "",
+     "proposed": "On sale on the official PaXini store, three Superior models priced; also listed by distributors. Lead time not stated"
+    },
+    {
+     "column": "H",
+     "header": "Sensing principle",
+     "expected_previous": "",
+     "proposed": "Not established for GEN4: the GEN4 specifications do not state it. The site description in the metadata of paxini.com puts a 6D Hall-array technology at the core of the product range and names the GEN3 sensor"
+    },
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "",
+     "proposed": "Distributed 3D force, resultant force and 3D torque (maker). The launch article adds texture, material and temperature, with more than 15 quantities in all"
+    },
+    {
+     "column": "J",
+     "header": "No. of taxels / camera resolution",
+     "expected_previous": "",
+     "proposed": "30 taxels/cm² (maker, range-level figure)"
+    },
+    {
+     "column": "K",
+     "header": "Spatial resolution",
+     "expected_previous": "",
+     "proposed": "0.1 mm (manufacturer)"
+    },
+    {
+     "column": "L",
+     "header": "Force range",
+     "expected_previous": "",
+     "proposed": "Normal 0-25 N; tangential ±10 N; customisable to 300 N and beyond; safe overload 200%, shock overload 300% (maker)"
+    },
+    {
+     "column": "M",
+     "header": "Force resolution",
+     "expected_previous": "",
+     "proposed": "Minimum detectable force 0.005 N; repeatability <0.5% FS (maker laboratory data)"
+    },
+    {
+     "column": "N",
+     "header": "Sampling rate / fps",
+     "expected_previous": "",
+     "proposed": "Chip sampling 1 MHz; maximum output 1,000 Hz (maker)"
+    },
+    {
+     "column": "O",
+     "header": "Dimensions",
+     "expected_previous": "",
+     "proposed": "Fingertip 15×10×7 mm; palm 27×23×2 mm; U-shaped finger pad 33×23×15 mm (maker). Minimum thickness 2 mm (maker page); 1.9 mm (launch article)"
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "Not available"
+    },
+    {
+     "column": "Q",
+     "header": "Sensing surface / shape",
+     "expected_previous": "",
+     "proposed": "Fingertips, U-shaped pads, palm, grippers and electronic skin (Neuron)"
+    },
+    {
+     "column": "R",
+     "header": "Interface / connectivity",
+     "expected_previous": "",
+     "proposed": "Accessory boards: single-channel serial adapter / high-speed communication board (GEN3: USB converter)"
+    },
+    {
+     "column": "S",
+     "header": "Software / SDK / ROS",
+     "expected_previous": "",
+     "proposed": "Official GEN4 SDK Not available; community drivers for GEN3 (THU-DA-Robotics/paxini_ros2, Jingyi-Z/paxini-sdk)"
+    },
+    {
+     "column": "T",
+     "header": "Durability / replaceable skin",
+     "expected_previous": "",
+     "proposed": "More than 10 million cycles; IP68; UL94 V-0; operating -10 to 50 °C (maker; cycle and flame figures are its own laboratory data)"
+    },
+    {
+     "column": "U",
+     "header": "List price (currency, date, source)",
+     "expected_previous": "",
+     "proposed": "Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated)"
+    },
+    {
+     "column": "V",
+     "header": "Estimated BOM cost (open hardware)",
+     "expected_previous": "",
+     "proposed": "N/A"
+    },
+    {
+     "column": "W",
+     "header": "Where to buy",
+     "expected_previous": "",
+     "proposed": "mall.paxini.com (official store); TorqueMicro (distributor)"
+    },
+    {
+     "column": "X",
+     "header": "Open-source license",
+     "expected_previous": "",
+     "proposed": "Proprietary"
+    },
+    {
+     "column": "Y",
+     "header": "Repository / design",
+     "expected_previous": "",
+     "proposed": "https://github.com/THU-DA-Robotics/paxini_ros2 (community, GEN3)"
+    },
+    {
+     "column": "Z",
+     "header": "Key paper (title, journal/conference, year)",
+     "expected_previous": "",
+     "proposed": "Not available (manufacturer product information)"
+    },
+    {
+     "column": "AA",
+     "header": "Known users / integrations",
+     "expected_previous": "",
+     "proposed": "None confirmed for GEN4. PaXini states 1,140 ITPU tactile units for its DexH13 hand, but that page names ITPU GEN2"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Force and torque in a module from 2 mm thick; published store price; IP68; several shapes for fingers, palms and grippers"
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "",
+     "proposed": "Figures come from the maker, with no third-party certification found; sensing principle and GEN4 SDK not stated in the sources read"
+    },
+    {
+     "column": "AD",
+     "header": "Main source URL",
+     "expected_previous": "",
+     "proposed": "https://paxini.com/en/ax/gen4"
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "",
+     "proposed": "The Growbotics directory shows \"$56 - $70\" without naming the currency or the model. It is not a seller quote. Its page address says GEN3 and its content says GEN4."
+    },
+    {
+     "column": "AF",
+     "header": "Component ID",
+     "expected_previous": "",
+     "proposed": "CMP-TAC-005"
+    },
+    {
+     "column": "AG",
+     "header": "Component family",
+     "expected_previous": "",
+     "proposed": "Tactile sensor"
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "",
+     "proposed": "Eight sources read on 2026-12-15, each dated in Sources; performance figures remain maker claims"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "",
+     "proposed": "Maker product page\nhttps://paxini.com/en/ax/gen4\nAccessed: 2026-12-15\nReview status: Read; specifications and model sizes\n\nPaXini home page\nhttps://paxini.com/\nAccessed: 2026-12-15\nReview status: Read; site description in the page metadata (Chinese): 6D Hall-array technology, names GEN3 and not GEN4\n\nOfficial store\nhttps://mall.paxini.com/product/itpu/6a7eb70240ca54a2f80e8bb1\nAccessed: 2026-12-15\nReview status: Read; model codes, CNY prices, accessories and warranty\n\nDistributor page (TorqueMicro)\nhttps://torquemicro.com/products/paxini-px6ax-gen4-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; repeats maker specifications\n\nDirectory entry (Growbotics)\nhttps://robotics.growbotics.ai/suppliers/products/px-6ax-gen3-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; curated directory, not a seller; content names GEN4\n\nLaunch article (18 August 2026)\nhttps://www.sensorexpert.com.cn/article/503118.html\nAccessed: 2026-12-15\nReview status: Read; launch date, 1.9 mm minimum thickness and measured quantities\n\nDexH13 hand page\nhttps://paxini.com/ax/dex/gen2\nAccessed: 2026-12-15\nReview status: Read; 1,140 ITPU units; names ITPU GEN2, not GEN4\n\nCommunity ROS 2 driver\nhttps://github.com/THU-DA-Robotics/paxini_ros2\nAccessed: 2026-12-15\nReview status: Read; GEN3 only, not made by PaXini"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "",
+     "proposed": "Sensor: PX6AX GEN4\nGroup: Commercial\nManufacturer / lab: PaXini Tech (帕西尼感知科技) (not Contactile)\nPrinciple: Not established for GEN4: the GEN4 specifications do not state it. The site description in the metadata of paxini.com puts a 6D Hall-array technology at the core of the product range and names the GEN3 sensor\nMeasured: Distributed 3D force, resultant force and 3D torque (maker). The launch article adds texture, material and temperature, with more than 15 quantities in all\nTaxels: 30 taxels/cm² (maker, range-level figure)\nSpatial resolution: 0.1 mm (manufacturer)\nForce range: Normal 0-25 N; tangential ±10 N; customisable to 300 N and beyond; safe overload 200%, shock overload 300% (maker)\nForce resolution: Minimum detectable force 0.005 N; repeatability <0.5% FS (maker laboratory data)\nOutput rate: Chip sampling 1 MHz; maximum output 1,000 Hz (maker)\nPrice: Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated)\nAdvantages: Force and torque in a module from 2 mm thick; published store price; IP68; several shapes for fingers, palms and grippers\nDrawbacks: Figures come from the maker, with no third-party certification found; sensing principle and GEN4 SDK not stated in the sources read"
+    },
+    {
+     "column": "AL",
+     "header": "COMPONENT_CLASS",
+     "expected_previous": "",
+     "proposed": "tactile_sensor"
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "",
+     "proposed": "Reports multidimensional contact information using the GEN4 FUSE sensor platform."
+    },
+    {
+     "column": "AN",
+     "header": "APPLICATIONS",
+     "expected_previous": "",
+     "proposed": "Embodied sensing; finger and palm sensing"
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "chip_sampling_rate | 1 | MHz | FUSE chip acquisition claim; not module output rate | https://paxini.com/en/ax/gen4 | Product Specifications | 2026-12-15\nmax_output_rate | 1000 | Hz | Maximum output frequency; PaXini laboratory data | https://paxini.com/en/ax/gen4 | Product Specifications | 2026-12-15\ndimensions | 15 x 10 x 7 | mm | PX6AX-GEN4-DP-S1510-Superior only | https://paxini.com/en/ax/gen4 | Fingertip Tactile Sensor | 2026-12-15\ndimensions | 27 x 23 x 2 | mm | Palm Superior model only; the website and the store spell its code differently | https://paxini.com/en/ax/gen4 | Palm Tactile Sensor | 2026-12-15\ndimensions | 33 x 23 x 15 | mm | U-shaped Superior model only; the website and the store spell its code differently | https://paxini.com/en/ax/gen4 | Finger Pad Tactile Sensor | 2026-12-15\nrepeatability | <0.5 | % FS | Range-level claim; test conditions not stated | https://paxini.com/en/ax/gen4 | Product Specifications | 2026-12-15\nsupply_voltage | 3-5 | V | Range-level claim; model not stated | https://paxini.com/en/ax/gen4 | Product Specifications | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Supply 3-5 V. The store recommends a communication accessory: single-channel serial adapter or high-speed communication board. Choose an exact GEN4 model and calibration; distinguish chip sampling from module output."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "",
+     "proposed": "Figures are the maker's own, some marked as PaXini laboratory data, and most describe the GEN4 range, not one model. One MHz is chip sampling and does not establish a one-MHz host data rate. The store and the website use different codes for the palm (S2723, M2723) and U-shaped (S3323, M3323) models. The store states a one-year warranty and no seven-day no-reason return. The distributor and directory pages repeat maker figures and are not independent tests."
+    },
+    {
+     "column": "AR",
+     "header": "EVIDENCE_SCOPE",
+     "expected_previous": "",
+     "proposed": "manufacturer_webpage"
+    },
+    {
+     "column": "AS",
+     "header": "CHECKED_AT",
+     "expected_previous": "",
+     "proposed": "2026-12-15"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://paxini.com/en/ax/gen4",
+     "publisher": "Maker product page",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    },
+    {
+     "url": "https://paxini.com/",
+     "publisher": "PaXini home page",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    },
+    {
+     "url": "https://mall.paxini.com/product/itpu/6a7eb70240ca54a2f80e8bb1",
+     "publisher": "Official store",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    },
+    {
+     "url": "https://torquemicro.com/products/paxini-px6ax-gen4-multidimensional-tactile-sensor",
+     "publisher": "Distributor page (TorqueMicro)",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    },
+    {
+     "url": "https://robotics.growbotics.ai/suppliers/products/px-6ax-gen3-multidimensional-tactile-sensor",
+     "publisher": "Directory entry (Growbotics)",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    },
+    {
+     "url": "https://www.sensorexpert.com.cn/article/503118.html",
+     "publisher": "Launch article (18 August 2026)",
+     "published": "2026-08-18",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://paxini.com/ax/dex/gen2",
+     "publisher": "DexH13 hand page",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    },
+    {
+     "url": "https://github.com/THU-DA-Robotics/paxini_ros2",
+     "publisher": "Community ROS 2 driver",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    }
+   ]
+  }
+ ]
+}

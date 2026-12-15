@@ -201,7 +201,7 @@ test('archive page: the two-fund section as published, its nav link on /investme
   const sec = between(html, '<section id="etf-comparator"');
   assert.ok(sec);
   assert.equal(sec, renderEtfOverlap(x, { pathOf, archive: true }));
-  assert.match(html, /<title>ETF Holdings &amp; Overlap: KOID and BOTZ at the 2 December 2026 close \(archive\) · Why Humanoid\?<\/title>/);
+  assert.match(html, /<title>ETF Holdings &amp; Overlap: KOID and BOTZ at the 2 December 2026 close \(archive\) · whyhumanoid<\/title>/);
   assert.match(sec, /<h2 id="etf-comparator-h">ETF Holdings &amp; Overlap/);
   assert.match(sec, /Portfolios at the 2 December 2026 close\./);
   assert.match(sec, /UCITS fund with the same BOTZ symbol is excluded/);
@@ -635,7 +635,7 @@ test('four funds: the build with a listed snapshot (fixture, in memory) switches
   // The two-fund snapshot: its own dated page, rendered as published, never mixed into the four-fund cross.
   const arch = files.get('investment/etf-overlap/2026-12-02/index.html');
   assert.ok(arch.includes(renderEtfOverlap(x, { pathOf, archive: true })));
-  assert.match(arch, /<title>ETF Holdings &amp; Overlap: KOID and BOTZ at the 2 December 2026 close \(archive\) · Why Humanoid\?<\/title>/);
+  assert.match(arch, /<title>ETF Holdings &amp; Overlap: KOID and BOTZ at the 2 December 2026 close \(archive\) · whyhumanoid<\/title>/);
   assert.match(arch, /Weighted overlap: <b data-overlap-bp="2140">21\.40%<\/b>/);
   assert.doesNotMatch(arch, /#etf-holdings"/, 'archive links go to the profile, whose section shows the current snapshot');
   assert.doesNotMatch(outsideTemplates(sec), /21\.40%|data-overlap-bp/);

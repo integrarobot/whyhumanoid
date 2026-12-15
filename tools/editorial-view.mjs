@@ -206,7 +206,7 @@ export function editorialPages(store, { page, crumbs, assetVersion, redirect = n
   // document title carries the edition date, so every page title stays unique (Codex review, 1 Dec 2026).
   const shared = new Map();
   for (const it of items) shared.set(it.title, (shared.get(it.title) ?? 0) + 1);
-  for (const it of items) it.docTitle = shared.get(it.title) > 1 ? `${it.title} · News, ${shortDate(it.edition.published_on)} · Why Humanoid?` : `${it.title} · News · Why Humanoid?`;
+  for (const it of items) it.docTitle = shared.get(it.title) > 1 ? `${it.title} · News, ${shortDate(it.edition.published_on)} · whyhumanoid` : `${it.title} · News · whyhumanoid`;
 
   const listPage = (section, year) => {
     const isNews = section === 'news';
@@ -222,7 +222,7 @@ ${top ? `${top.html}\n` : ''}${yearNav(years, section, year)}
 ${shown.length ? `${searchForm(isNews ? 'Search the news' : 'Search the blog')}\n${isNews ? itemGroups(shown) : editionCards(shown)}` : NONE(isNews ? 'news items' : 'blog articles')}`;
     const path = year ? yearPath(section, year) : `/${section}/`;
     const description = year ? yearDescription(isNews, year, shown) : (isNews ? NEWS_LEDE : BLOG_LEDE);
-    return page({ title: `${year ? `${title}, ${year}` : title} · Why Humanoid?`, description, path, body, noindex, head: `${head()}${top?.head ?? ''}`, tail });
+    return page({ title: `${year ? `${title}, ${year}` : title} · whyhumanoid`, description, path, body, noindex, head: `${head()}${top?.head ?? ''}`, tail });
   };
   for (const section of ['blog', 'news']) {
     files.set(`${section}/index.html`, listPage(section, null));
@@ -241,7 +241,7 @@ ${e.subtitle ? `<p class="lede">${esc(e.subtitle)}</p>\n` : ''}<p class="meta">B
 ${renderMarkdown(e.body_markdown)}
 </div>
 </article>`;
-    files.set(`blog/${e.id}/index.html`, page({ title: `${e.title} · Blog · Why Humanoid?`, description: excerpt(e.subtitle || e.body_markdown, 155) || BLOG_LEDE, path: editionPath(e.id), body, type: 'article', noindex, head: `${head()}${jsonLdScript(blogPostingLd(e, headline))}\n` }));
+    files.set(`blog/${e.id}/index.html`, page({ title: `${e.title} · Blog · whyhumanoid`, description: excerpt(e.subtitle || e.body_markdown, 155) || BLOG_LEDE, path: editionPath(e.id), body, type: 'article', noindex, head: `${head()}${jsonLdScript(blogPostingLd(e, headline))}\n` }));
   }
 
   for (const record of store.daily ?? []) {

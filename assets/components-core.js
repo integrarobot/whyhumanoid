@@ -262,7 +262,7 @@
     { key: 'caveats', title: 'Notes and uncertainties', fields: [['notes', 'Notes and uncertainties']] }
   ];
   var FUNCTION_SECTION = { key: 'function', title: 'What it does', fields: [['function', 'Function'], ['applications', 'Applications, as stated by the source']] };
-  var SPECS_SECTION = { key: 'specs', title: 'Technical specifications', specs: true, fields: [], note: 'One line per figure, with its unit, conditions, source and the date it was checked. Values are as the source states them: nothing is converted, estimated or rounded.' };
+  var SPECS_SECTION = { key: 'specs', title: 'Technical specifications', specs: true, fields: [], note: 'One line per figure, with its unit, conditions, source and the date it was checked. Values are as the source states them. Where a figure was converted to another unit, the conversion is exact and the conditions give the original. Gear ratios are written in the form 36:1. Estimates and rounding are the source’s own.' };
   // Comparison notes: the record's own labelled lines (scope, limitations), shown as recorded.
   var COMPARISON_SECTION = { key: 'comparison', title: 'Comparison notes', comparison: true, fields: [], note: 'The research record\'s own notes on what can and cannot be compared for this product.' };
   var GENERAL_SECTIONS = [
@@ -304,7 +304,7 @@
     'CMP-TAC-001': '60 fps is the paper\'s figure; the default interface streams VGA at 30 fps. The tactile image is not a calibrated force measurement by default.',
     'CMP-TAC-003': 'Early access is not open sale. The USD 1,200 to 2,500 range comes from third parties and is not an official price; it is never used in price comparisons.',
     'CMP-TAC-004': 'uSPa44, uSCu ALHA and the assembled hand kits have different taxel counts, rates and prices: each figure applies only to the model it names.',
-    'CMP-TAC-005': 'Internal sampling (1 MHz) is not the output rate (up to 1,000 Hz). The record spans several models and form factors. The physical principle is inferred from the maker\'s "Magnetic Armour" name, not confirmed. Community drivers refer to GEN3, and the Western distributor figure does not name a GEN4 configuration: neither is equivalent to GEN4.',
+    'CMP-TAC-005': 'Internal sampling (1 MHz) is not the output rate (up to 1,000 Hz). The record spans several models and form factors. The GEN4 sources do not state a sensing principle. Community drivers refer to GEN3, and the DexH13 hand page names GEN2: neither is evidence about GEN4.',
     'CMP-TAC-010': 'Discontinued in the source: kept for reference and for existing datasets, not as a purchase recommendation.'
   };
 
@@ -316,7 +316,7 @@
   var PUBLIC_CAUTIONS = {
     'CMP-TAC-003': 'Early access is not open sale.',
     'CMP-TAC-004': 'The record spans several models and kits: its specifications apply only to the model each names.',
-    'CMP-TAC-005': 'The record spans several models and form factors. The physical principle is inferred from the maker\'s "Magnetic Armour" name, not confirmed.',
+    'CMP-TAC-005': 'The record spans several models and form factors. The GEN4 sources do not state a sensing principle.',
     'CMP-TAC-010': 'Discontinued in the source: kept for reference and for existing datasets, not as a purchase recommendation.'
   };
   var cautionOf = function (r) { return (isSummary(r) ? PUBLIC_CAUTIONS : PRODUCT_CAUTIONS)[r.component_id] || null; };
@@ -370,7 +370,7 @@
   // Review state as recorded: imported and still pending, checked for a stated scope only (the rest pending), or checked.
   var reviewState = function (r) {
     var s = String(r.review_status || '');
-    var sourcesChecked = /checked/i.test(s) || /^Primary manufacturer webpage reviewed(?:;|$)/i.test(s);
+    var sourcesChecked = /checked/i.test(s) || /^Primary manufacturer webpage reviewed(?:;|$)/i.test(s) || /^\w+ sources read on \d{4}-\d{2}-\d{2}\b/i.test(s);
     if (sourcesChecked && /pending/i.test(s)) return 'partial';
     if (sourcesChecked) return 'checked';
     if (/pending/i.test(s)) return 'pending';

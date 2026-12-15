@@ -58,6 +58,7 @@ function stanceGroup(stance) {
   if (/^Positive\b/.test(stance)) return 'positive';
   if (/^Exit\b/.test(stance)) return 'exit';
   if (/^Mixed\b/.test(stance)) return 'mixed';
+  if (/^Not summarised$/.test(stance)) return 'not_summarised';
   return null;
 }
 const SEMI = /semiconductor|\bchips?\b|\bcompute\b/i;
@@ -151,7 +152,7 @@ export function buildDesk(thesisRows, stocks, review, { exportedAt }) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(t.verified_on)) problems.push(`${id}: verified date ${t.verified_on}`);
     if (!/^https:\/\//.test(t.source_url) || /\s/.test(t.source_url)) problems.push(`${id}: source link`);
     t.stance_group = stanceGroup(t.stance);
-    if (!t.stance_group) problems.push(`${id}: stance outside Positive / Exit / Mixed: ${t.stance}`);
+    if (!t.stance_group) problems.push(`${id}: stance outside Positive / Exit / Mixed / Not summarised: ${t.stance}`);
     t.semiconductor = SEMI.test(t.exposure);
     for (const k of ['company', 'publisher', 'title', 'conclusions', 'exposure', 'type']) if (!t[k]) problems.push(`${id}: empty ${k}`);
     theses.push(Object.fromEntries(THESIS_KEYS.map((k) => [k, t[k]])));

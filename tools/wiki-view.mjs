@@ -96,7 +96,7 @@ ${categories}
 <p class="wiki-date">Content checked ${esc(a.reviewedOn)}. General technical explanation with its own sources; catalogue records are in <a href="/components/">Components</a> and <a href="/humanoids/">Humanoids</a>.</p>
 </article>
 </div>`;
-    return page({ title: `${a.title} · Why Humanoid? Wiki`, description, path: articlePath(a.slug), body, type: 'article', head: head(`${jsonLdScript(ld)}\n`), tail });
+    return page({ title: `${a.title} · whyhumanoid Wiki`, description, path: articlePath(a.slug), body, type: 'article', head: head(`${jsonLdScript(ld)}\n`), tail });
   };
 
   // ---------- main page and categories ----------
@@ -119,7 +119,7 @@ ${list(articles)}
 ${catNav}
 <p class="wiki-date">Content checked ${esc(model.articles.map((a) => a.reviewedOn).sort().at(-1))}. For real products and robots, see <a href="/components/">Components</a> and <a href="/humanoids/">Humanoids</a>.</p>
 </div>`;
-  files.set('wiki/index.html', page({ title: 'Wiki: robotics concepts for humanoid robots · Why Humanoid?', description: 'A free encyclopedia of robotics concepts: actuation, robot mechanics, perception and sensing, locomotion and control, and robot learning, with numbered references to public technical sources.', path: WIKI_BASE, body: indexBody, head: head(), tail }));
+  files.set('wiki/index.html', page({ title: 'Wiki: robotics concepts for humanoid robots · whyhumanoid', description: 'A free encyclopedia of robotics concepts: actuation, robot mechanics, perception and sensing, locomotion and control, and robot learning, with numbered references to public technical sources.', path: WIKI_BASE, body: indexBody, head: head(), tail }));
 
   for (const c of cats) {
     const items = articles.filter((a) => a.categories.includes(c.name));
@@ -134,7 +134,7 @@ ${list(items)}
 </section>
 <nav class="wiki-cat-nav" aria-label="Other categories"><h2>Other categories</h2><ul>${cats.filter((x) => x !== c).map((x) => `<li><a href="${categoryPath(x.slug)}">${esc(x.name)}</a></li>`).join('')}<li><a href="${WIKI_BASE}">All articles</a></li></ul></nav>
 </div>`;
-    files.set(`${categoryPath(c.slug).slice(1)}index.html`, page({ title: `${c.name} · Why Humanoid? Wiki`, description: clip(`${c.description} ${items.length} articles with numbered references.`), path: categoryPath(c.slug), body, head: head(), tail }));
+    files.set(`${categoryPath(c.slug).slice(1)}index.html`, page({ title: `${c.name} · whyhumanoid Wiki`, description: clip(`${c.description} ${items.length} articles with numbered references.`), path: categoryPath(c.slug), body, head: head(), tail }));
   }
   for (const a of model.articles) files.set(`${articlePath(a.slug).slice(1)}index.html`, renderArticle(a));
   return files;

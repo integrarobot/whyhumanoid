@@ -34,7 +34,7 @@ test('the committed snapshot is the build of the committed mapping and passes th
   assert.deepEqual(problemsOf(mapping), []);
   const rebuilt = buildAtlas({ rows: reportRows(masterFrom(mapping)), mapping, exportedAt: atlas.snapshot.exported_at, builtAt: atlas.snapshot.built_at });
   assert.deepEqual(rebuilt.findings, atlas.findings);
-  assert.equal(atlas.reports.length, 21);
+  assert.equal(atlas.reports.length, 24);
   assert.equal(atlas.counts.findings, atlas.findings.length);
   assert.equal(atlas.counts.findings_checked, atlas.findings.filter((f) => f.check.status === 'verified').length);
 });
@@ -147,6 +147,17 @@ test('McKinsey figures appear in comparisons with their stated periods, units an
   }
 });
 
+test('a count of units sold and a cost without a stated basis stay off the shipment and price charts', () => {
+  const sold = byId.get('ifr-humanoids-sold-2025'), cost = byId.get('ms5t-cost-2024');
+  assert.equal(sold.metric, 'units_sold_annual');
+  assert.match(sold.limits, /not checked shipments/);
+  assert.equal(cost.metric, 'unit_cost_unspecified');
+  assert.equal(cost.estimate, null);
+  for (const id of ['chart-shipments', 'chart-costs']) assert.ok(!marks(id).some((x) => x === sold.id || x === cost.id), id);
+  assert.deepEqual(ids(fig('cards-units-sold')), [sold.id]);
+  assert.deepEqual(ids(fig('cards-cost-unspecified')), [cost.id]);
+});
+
 test('work: every percentage keeps its own denominator; exposure, cost-competitiveness and surveys are apart', () => {
   for (const f of atlas.findings.filter((x) => x.unit === '%')) assert.ok(f.denominator, f.id);
   for (const li of page.querySelectorAll('.sb')) assert.match(li.querySelector('.sb-d').textContent, /^Of \S/);
@@ -187,7 +198,7 @@ test('costs: BOM, production cost, selling price and list price are marked apart
 test('repeats: one mark per original estimate, saying in how many reports it appears', () => {
   assert.deepEqual(byId.get('bofa-ship-2035').appears_in, ['RPT-002', 'RPT-007', 'RPT-008']);
   assert.deepEqual(byId.get('bofa-ship-2025').appears_in, ['RPT-002']);
-  assert.equal(atlas.counts.repeated_estimates, 4);
+  assert.equal(atlas.counts.repeated_estimates, 6);
   const ship = marks('chart-shipments');
   assert.equal(ship.filter((id) => byId.get(id).origin === byId.get('bofa-ship-2035').origin).length, 1);
   assert.match(fig('chart-shipments').querySelector('a[data-f="bofa-ship-2035"]').textContent, /×3/);

@@ -346,24 +346,12 @@
       "to": "Company identity matched by name and ticker, not to similarly named robotics companies."
     },
     {
-      "from": "Stocks spelling preserved. Do not confuse with Royal Bank of Canada.",
-      "to": "Not to be confused with Royal Bank of Canada."
-    },
-    {
       "from": "Company is in Stocks; this thesis mainly concerns government technology and infrastructure.",
       "to": "This thesis mainly concerns government technology and infrastructure, not robotics."
     },
     {
       "from": "robotics linkage comes from Stocks, not this software-services argument.",
       "to": "the robotics link comes from the company's place in the list of listed companies, not from this software-services argument."
-    },
-    {
-      "from": " Web reader accessed original; direct download returned 403.",
-      "to": ""
-    },
-    {
-      "from": " PDF metadata title is stale; use the cover, not metadata.",
-      "to": ""
     },
     {
       "from": "Purchase date December 2022 and PDF file label are not publication dates.",
@@ -376,10 +364,6 @@
     {
       "from": " Original read through web reader; automated download returned 403.",
       "to": ""
-    },
-    {
-      "from": "Quarterly cover period, not PDF metadata title or publication date.",
-      "to": "Quarterly period from the cover; not a publication date."
     }
   ],
   "description_patterns": {

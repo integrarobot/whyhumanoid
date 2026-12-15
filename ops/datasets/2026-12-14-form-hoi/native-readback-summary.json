@@ -1,0 +1,35 @@
+{
+  "plan_id": "WP-20261214-form-hoi-dataset",
+  "plan_sha256": "857e0f6b771c8381417243b0f23d5c31ffa1c47a0217a738db5ebb159a1dc7d5",
+  "status": "written_readback_verified",
+  "authorisation": "Javier explicitly authorised applying the reviewed private plan and preparing this PR; D1 and publication deferred.",
+  "plan_main_commit": null,
+  "plan_provenance_note": "Original reviewed private plan applied under explicit user authority; this PR records its unchanged bytes. No claim that it was merged before the write.",
+  "records_written": 10,
+  "cells_written": 199,
+  "cells_already_written": 0,
+  "readback_differences": 0,
+  "unlisted_blank_cells_preserved": 15,
+  "numeric_value_cells_verified": 9,
+  "formats_verified": 214,
+  "prior_and_neighbour_cells_checked_unchanged": 3312,
+  "expected_native_hyperlinks_verified": 12,
+  "unexpected_native_metadata_differences": 0,
+  "native_table_ranges": {
+    "DatasetsCatalog": "A1:AH48",
+    "DatasetMetrics": "A1:T92"
+  },
+  "native_column_types_preserved": true,
+  "private_readback_sha256": "25fe0fe6cdaf11618b27d019c9e63732c1d3228b3e961d7c5b3b31f7c01a2380",
+  "fresh_export_values_reconciled": 199,
+  "visual_review": "Read-only XLSX render fallback: four scoped ranges legible; native values, green table metadata and column types checked independently. Google browser transport unavailable.",
+  "publication_hold": {
+    "d1_authorised": false,
+    "merge_authorised": false,
+    "pages_authorised": false,
+    "reason": "Current instruction covers native write and PR preparation only."
+  },
+  "d1_imports": 0,
+  "production_deployments": 0,
+  "newsletter_actions": 0
+}

@@ -57,8 +57,8 @@ for (const [label, href] of FOOTER_LINKS.filter(([, h]) => h.startsWith('/'))) {
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
 await page.click('nav.site-foot a[href="/about/"]');
 await page.waitForURL(/\/about\/$/);
-check((await page.textContent('h1')).trim() === 'About Why Humanoid?', 'about: reached from the home footer, with its heading');
-check((await page.title()) === 'About Why Humanoid?', `about: title (${await page.title()})`);
+check((await page.textContent('h1')).trim() === 'About whyhumanoid', 'about: reached from the home footer, with its heading');
+check((await page.title()) === 'About whyhumanoid', `about: title (${await page.title()})`);
 check(await page.getAttribute('link[rel="canonical"]', 'href') === 'https://whyhumanoid.com/about/', 'about: canonical /about/');
 check(((await page.getAttribute('meta[name="description"]', 'content')) || '').length > 60, 'about: meta description');
 const hrefs = await page.$$eval('main a', (as) => as.map((a) => a.getAttribute('href')));

@@ -801,6 +801,9 @@
     ],
     "264": [
       "workfar-syntro-264"
+    ],
+    "265": [
+      "primus-robotics-spain-primus-p1-265"
     ]
   },
   "companies": {
@@ -7029,6 +7032,15 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "mfr_primus_robotics_spain": {
+      "slugs": [
+        "primus-robotics-spain"
+      ],
+      "robots": [
+        265
+      ],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8799,6 +8811,9 @@
     ],
     "edubot|robokind.com": [
       "milo-robokind"
+    ],
+    "edubot|robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills": [
+      "milo-robokind"
     ]
   },
   "reports": {
@@ -8864,6 +8879,15 @@
     ],
     "rpt_eu_machinery_regulation_2023_1230": [
       "eu-machinery-regulation-2023-1230"
+    ],
+    "rpt_ifr_2026_world-robotics-service-robots": [
+      "ifr-world-robotics-service-robots-2026"
+    ],
+    "rpt_eurostat_enterprise_ai_use_2026": [
+      "eurostat-enterprise-ai-use-2026"
+    ],
+    "rpt_morgan_stanley_2025_humanoids-5-trillion-market": [
+      "morgan-stanley-humanoids-5-trillion-market-2025"
     ]
   },
   "deployments": {

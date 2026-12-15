@@ -1,12 +1,12 @@
 {
  "id": "investment-desk",
- "exported_at": "2026-11-26T17:42:09.000Z",
+ "exported_at": "2026-12-15T15:35:59.881Z",
  "stocks_snapshot": "2026-11-26T17:42:09Z",
  "counts": {
   "securities": 277,
-  "theses": 98,
+  "theses": 99,
   "companies_with_theses": 68,
-  "publisher_names": 64
+  "publisher_names": 65
  },
  "caveats": [
   "Each thesis is the view of the firm that published it, as recorded with a link to its source: an opinion or forecast, not a fact and not independent research. Valuations, targets and horizons are historic, in the currency and for the period the publisher used.",
@@ -22,7 +22,7 @@
    "security": "NASDAQ:TSLA",
    "company": "Tesla",
    "publisher": "ARK Investment Management",
-   "published": "2023-04-21",
+   "published": "2023-04-20",
    "period": "2027 valuation model",
    "title": "ARK's Expected Value For Tesla In 2027: $2,000 Per Share",
    "stance": "Positive",
@@ -30,11 +30,11 @@
    "type": "Public-equity valuation model",
    "exposure": "Robotaxis / humanoid optionality",
    "conclusions": "ARK's 2023 model attributes most projected enterprise value to autonomous ride-hailing. Electric-vehicle scale supports growth, while robotaxi economics drive the higher-margin opportunity.",
-   "rationale": "2027 expected USD2,000/share; bear USD1,400; bull USD2,500. Robotaxis 67% of enterprise value and 64% of EBITDA.",
-   "limits": "Historical superseded model; forecasts are not outcomes.",
+   "rationale": "2027 expected USD2,000/share; bear USD1,400; bull USD2,500. Robotaxis 67% of enterprise value and 64% of EBITDA. Electric vehicles contribute 47% of expected 2027 revenue, at lower margins than robotaxis.",
+   "limits": "Historical superseded model; forecasts are not outcomes. The bear and bull values are the 25th and 75th percentile results of a Monte Carlo simulation.",
    "locator": "Opening simulation table and business-line attribution",
    "source_url": "https://www.ark-invest.com/articles/valuation-models/arks-tesla-price-target-2027",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -50,11 +50,11 @@
    "type": "Public-equity valuation model",
    "exposure": "Autonomous driving / robotaxis; humanoid optionality",
    "conclusions": "ARK models robotaxis as the main driver of Tesla's future earnings and value. Its 2029 expected share value is $2,600; robotaxis account for nearly 90% of enterprise value and earnings. Optimus has minimal impact on this target, with meaningful external commercialization expected beyond the model's horizon.",
-   "rationale": "2029 expected value $2,600/share; bear $2,000; bull $3,100. One million Monte Carlo simulations using 45 independent inputs.",
+   "rationale": "2029 expected value $2,600/share; bear $2,000; bull $3,100. One million Monte Carlo simulations using 45 independent inputs. Press coverage of the model gives a bear case of 5.8 million cars sold and a $7,000 billion market cap, and a bull case of 14.4 million cars and $10,900 billion.",
    "limits": "Historical 2024 model, not a current price target. Highly assumption-dependent forecasts. Optimus is not the main valuation driver. Publisher is an interested investment manager.",
    "locator": "Opening valuation table; robotaxi value attribution; Humanoid Robots; Risks And Limits Of Our Model",
    "source_url": "https://www.ark-invest.com/articles/valuation-models/arks-tesla-price-target-2029",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -70,11 +70,11 @@
    "type": "Public-equity valuation model",
    "exposure": "Robotaxis / humanoid optionality",
    "conclusions": "ARK assigns most projected enterprise value to robotaxis and now includes a material Optimus service business. Its model depends on rapid deployment, utilisation and AI infrastructure investment.",
-   "rationale": "2031 expected USD4,400/share; bear USD3,300; bull USD5,000. Robotaxis approximately 80% of projected enterprise value.",
-   "limits": "Speculative forecasts, not realised results. Includes Optimus unlike the 2024 model.",
+   "rationale": "2031 expected USD4,400/share; bear USD3,300; bull USD5,000. Robotaxis approximately 80% of projected enterprise value. Press coverage of the model gives a base case of 10.2 million cars sold in 2031, about 8.1 million robotaxis and about $1.45 trillion of revenue, with Optimus at about 15% of enterprise value.",
+   "limits": "Speculative forecasts, not realised results. Optimus is a material part of this model, while it was not a key driver of the 2024 model. The model treats Tesla as a standalone company and excludes robotaxi operations in China. ARK names a slower robotaxi ramp as the main risk and discloses a long-term positive view of the company.",
    "locator": "Overview, simulation outputs, Optimus Contribution and Risks",
    "source_url": "https://www.ark-invest.com/articles/valuation-models/arks-expected-share-price-for-tesla-2031",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -90,11 +90,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Robotaxis / humanoid optionality",
    "conclusions": "Baron considers fears about Chinese competition, price cuts and autonomy execution overstated. It retains conviction in Tesla's EV position and longer-term FSD and robotaxi opportunity.",
-   "rationale": "No numeric target recorded in this summary.",
+   "rationale": "No target price stated. Baron reports that Tesla shares fell 29.3% in the quarter and detracted 13.41% from results. It first bought in February 2014 at a split-adjusted $11.88 per share and later sold about 4.5 million shares at a weighted average of $218.39.",
    "limits": "Long thesis despite short-term underperformance.",
    "locator": "Tesla discussion and sources of underperformance",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-partners-fund-q1-2024",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -110,11 +110,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Robotaxis / humanoid optionality",
    "conclusions": "Baron expects autonomy, energy storage and AI investment to strengthen Tesla's franchise, with Optimus adding long-term optionality despite elevated spending and deployment risk.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Tesla was 3.5% of net assets at quarter end.",
    "limits": "Product progress is reported by the manager; future robotaxi and Optimus outcomes remain assumptions.",
    "locator": "Top detractors, Tesla commentary",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -131,10 +131,10 @@
    "exposure": "Robotaxis / humanoid optionality",
    "conclusions": "Manufacturing scale and integrated system design could extend Tesla into robotaxis and humanoids. Edgewood believes consensus estimates understate physical-AI optionality and that future products can justify the valuation.",
    "rationale": "No formal price target stated.",
-   "limits": "Quarterly period on cover.",
+   "limits": "The document states its quarter on the cover and carries no publication date.",
    "locator": "PDF p.15, Investment Thesis",
    "source_url": "https://www.edgewood.com/documents/Q22026__Edgewood_Update_Book_MRCv2.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -162,7 +162,7 @@
    "security": "NASDAQ:ISRG",
    "company": "Intuitive Surgical",
    "publisher": "Baillie Gifford (Long Term Global Growth)",
-   "published": "2024-09",
+   "published": "2024-10-08",
    "period": "2024-Q3",
    "title": "LTGG Reflections: Flying under the radar",
    "stance": "Positive",
@@ -170,11 +170,11 @@
    "type": "Public-equity portfolio thesis",
    "exposure": "Robot-assisted surgery",
    "conclusions": "Baillie Gifford argues that continued innovation in da Vinci and the Ion lung-biopsy platform extends Intuitive's opportunity in robot-assisted surgery. It presents the holding as an example of long-term value creation through product development despite substantial share-price volatility.",
-   "rationale": "Long-term holding since 2010. Product innovation and adoption support the growth argument; no explicit valuation model or target price.",
-   "limits": "Only month published. Historical portfolio commentary; performance and clinical claims are attributed to the manager. Surgical assistance does not imply autonomous surgery.",
+   "rationale": "Long-term holding since 2010. Product innovation and adoption support the growth argument; no explicit valuation model or target price. The manager reports a 12x return since the original purchase.",
+   "limits": "Historical portfolio commentary, produced and approved in October 2024; performance and clinical claims are attributed to the manager. The manager reports a maximum drawdown of 48 per cent and expects margins to fluctuate in the short term. Surgical assistance does not imply autonomous surgery.",
    "locator": "Intuitive Surgical paragraphs covering da Vinci 5, Ion, the holding since 2010 and maximum drawdown",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q3-reflections-flying-under-the-radar-10050457/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -190,11 +190,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Robot-assisted surgery",
    "conclusions": "Marlin expects growing penetration of robot-assisted surgery. It argues substantial entry barriers should sustain Intuitive's market share as competitors enter.",
-   "rationale": "No target price stated.",
-   "limits": "Clinical benefits are the fund's claims, not independently audited here.",
+   "rationale": "No target price stated. Marlin cites over 11,000 systems placed worldwide and over two million procedures a year.",
+   "limits": "Clinical benefits are the fund's claims, with no independent audit cited. The page is updated over time and carries a holdings summary as at 30 November 2026.",
    "locator": "Intuitive Surgical: Why do we own it?",
    "source_url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -230,11 +230,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "AI compute / physical AI platform",
    "conclusions": "JPMorgan argues the market underestimates NVIDIA's addressable market over five to ten years. Software, systems and AI enablement create entry barriers supporting gaming leadership and data-centre share gains.",
-   "rationale": "No target price stated.",
-   "limits": "Annual reporting period is not the publication date.",
+   "rationale": "No target price stated. NVIDIA was 3.4% of the portfolio and held since December 2022.",
+   "limits": "Annual reporting period is not the publication date. The directors approved the report for issue on 26 March 2024.",
    "locator": "PDF p.27, Investment thesis",
    "source_url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-2023.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -250,11 +250,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "AI compute / physical AI platform",
    "conclusions": "Hardware, software and networking reinforce NVIDIA's ecosystem and switching costs. Marlin expects AI training and inference to sustain accelerated-computing demand.",
-   "rationale": "No target price stated.",
-   "limits": "Dynamic holdings page with an explicit investment rationale, not merely a holdings list.",
+   "rationale": "No target price stated. Marlin cites a share of about 80% of accelerated computing and about 90% of earnings from that business.",
+   "limits": "Dynamic holdings page with an explicit investment rationale, not merely a holdings list. The page is updated over time and carries a holdings summary as at 30 November 2026.",
    "locator": "Nvidia, Why do we own it?",
    "source_url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -270,11 +270,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Motion components / industrial and automotive group",
    "conclusions": "SKAGEN sees a discount to fair value despite cash generation and automotive profitability. Industrial restructuring and new electric-mobility orders could address concerns over combustion-engine exposure.",
-   "rationale": "Fund fair value EUR19; approximately 5x mid-term EV/EBITDA and 8-9% free-cash-flow yield at the time.",
+   "rationale": "Fund fair value EUR19; approximately 5x mid-term EV/EBITDA and 8-9% free-cash-flow yield at the time. Schaeffler was 3.2% of the fund. SKAGEN cites EBIT of EUR 1.7bn, a 12.7% margin and free cash flow of EUR 730m.",
    "limits": "Historical thesis predates current share classes and robotics developments.",
    "locator": "PDF p.10, Investment case update",
    "source_url": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-focus-a/2017/20170131_skagen-focus-january.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -322,7 +322,7 @@
    "security": "TYO:6506",
    "company": "Yaskawa Electric",
    "publisher": "Baillie Gifford Japan Trust",
-   "published": "2026-09",
+   "published": "2026-09-08",
    "period": "2026-Q3",
    "title": "Japan Trust: Japan through a new lens",
    "stance": "Positive",
@@ -331,10 +331,10 @@
    "exposure": "Industrial robots / motion control",
    "conclusions": "Baillie Gifford sees difficult-to-expand mechanical manufacturing capacity as an advantage. Yaskawa's servo-motor capabilities could benefit from rising robot demand, while Chinese competition remains a risk.",
    "rationale": "No target price stated.",
-   "limits": "Page says September 2026; approval note says August. This is the manager's outlook, not proof of humanoid orders.",
+   "limits": "Page dated 8 September 2026, with approval in August 2026. This is the manager's outlook, not proof of humanoid orders. The manager says it must stay open-minded about catch-up from China or elsewhere.",
    "locator": "Japan through a new lens, robotics Q&A transcript",
    "source_url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -342,7 +342,7 @@
    "security": "TYO:6324",
    "company": "Harmonic Drive Systems",
    "publisher": "Baillie Gifford Japan Trust",
-   "published": "2026-09",
+   "published": "2026-09-08",
    "period": "2026-Q3",
    "title": "Japan Trust: Japan through a new lens",
    "stance": "Positive",
@@ -351,10 +351,10 @@
    "exposure": "Precision reducers / robot joints",
    "conclusions": "Specialised precision components and limited manufacturing capacity could support Harmonic Drive as robot demand grows. Baillie Gifford also flags possible competitive catch-up from China.",
    "rationale": "No target price stated.",
-   "limits": "Publication month September; approval month August. Mechanical components are described loosely in the transcript.",
+   "limits": "Page dated 8 September 2026, with approval in August 2026. Mechanical components are described loosely in the transcript. The manager says it must stay open-minded about catch-up from China or elsewhere.",
    "locator": "Japan through a new lens, robotics Q&A transcript",
    "source_url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -370,11 +370,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Precision reducers / robot joints",
    "conclusions": "JPMorgan sees demand for miniature robot-joint reducers benefiting from automation, higher emerging-market wages and manufacturers' pursuit of efficiency.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. The holding was 1.5% of investments at 30 September 2017.",
    "limits": "Historical growth argument; no current valuation implied.",
    "locator": "PDF p.8, Harmonic Drive Systems bullet",
    "source_url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/2017%20half%20year%20report.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -390,11 +390,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Precision reducers / robot components",
    "conclusions": "Precision reduction gears benefit from wider robot adoption, while rail safety systems and construction equipment add growth drivers. SilverCross highlights manufacturing expertise and customer relationships supporting returns and cash generation.",
-   "rationale": "No target price recorded in this summary.",
+   "rationale": "SilverCross estimates a further 30% upside to fair value, with estimates below management forecasts, after a 23% rise since the initial purchase. Nabtesco targeted revenue growth of almost 40% between 2013 and 2017 and 100% between 2013 and 2020.",
    "limits": "Historical published investment case.",
    "locator": "Investment case: Nabtesco; Growth Opportunity",
    "source_url": "https://silvercross-im.com/uploads/downloads/SilverBullet/SilverBullet_nr.3_-_Kicking_the_Tires.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -430,11 +430,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Automotive group / Boston Dynamics exposure",
    "conclusions": "SKAGEN sees undervaluation, a solid balance sheet and potential upside from emerging-market demand, a richer SUV mix and group restructuring. Higher dividends could also reduce the preference-share discount.",
-   "rationale": "Fund argues preference-share valuation gives little value to core auto operations.",
+   "rationale": "Fund argues preference-share valuation gives little value to core auto operations. SKAGEN states a target price of KRW 160,000 for the preference shares, a 65% upside, with a bull case of 175% upside and a bear case of 66% downside.",
    "limits": "Company match is Hyundai Motor, but this thesis specifically concerns its preference shares, not the ordinary shares listed here (005380).",
    "locator": "History, business model and source of investment case; Investment rationale",
    "source_url": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-global-a/2017/20170131_skagen-global-january.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -442,7 +442,7 @@
    "security": "NASDAQ:SYM",
    "company": "Symbotic",
    "publisher": "Baillie Gifford (Long Term Global Growth)",
-   "published": "2024-03",
+   "published": "2024-04-18",
    "period": "2024-Q1",
    "title": "LTGG Reflections: A robotic reality",
    "stance": "Positive",
@@ -450,11 +450,11 @@
    "type": "Public-equity portfolio thesis",
    "exposure": "Warehouse robotics / integrated automation",
    "conclusions": "Baillie Gifford sees an opportunity to automate largely manual warehouses through Symbotic's integrated robotic grid, including retrofits of existing buildings. It highlights a large order backlog, Walmart adoption and potential expansion beyond grocery distribution as reasons for long-term growth.",
-   "rationale": "LTGG reports buying in February 2024. Growth case based on integrated automation and a largely unautomated market; no share-price target provided.",
-   "limits": "Page labels publication March 2024 but says produced/approved April 2024. Month precision preserved. Customer savings and backlog are historical publisher claims, not newly audited operating metrics.",
+   "rationale": "LTGG reports buying in February 2024. Growth case based on integrated automation and a largely unautomated market; no share-price target provided. The article cites current revenues of around $1 billion and an order backlog of over $20bn.",
+   "limits": "Page dated 18 April 2024 and produced and approved in April 2024. Customer savings and backlog are historical publisher claims, not audited operating metrics.",
    "locator": "Symbotic discussion, from 'However, not all companies...' through the Walmart example; Risk factors",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q1-ltgg-reflections-a-robotic-reality-10046681/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -482,7 +482,7 @@
    "security": "OSL:AUTO",
    "company": "AutoStore",
    "publisher": "Baillie Gifford International Growth",
-   "published": "2025-07",
+   "published": "2025-07-10",
    "period": "2025-Q2",
    "title": "International Growth quarterly insights",
    "stance": "Exit / negative",
@@ -494,7 +494,7 @@
    "limits": "Different strategy and period from the European Fund's Q4 sale; short rationale.",
    "locator": "International Growth quarterly insights, portfolio changes",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -570,11 +570,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Precision gears / robot components",
    "conclusions": "abrdn favours precision-gear expertise, customer quality and EV outsourcing. Smart plastic gears, industrial robots and overseas manufacturing provide additional expansion opportunities.",
-   "rationale": "No target price stated.",
-   "limits": "Reporting date is preserved separately from publication date.",
+   "rationale": "No target price stated. abrdn cites a share of over 50% in gears for Chinese EVs. The holding was 1.8% of the portfolio.",
+   "limits": "The annual report covers the year to 31 July 2024 and was signed on 23 October 2024; it carries no separate publication date.",
    "locator": "PDF p.39 / printed p.37, Why do we like the company?",
    "source_url": "https://www.aberdeeninvestments.com/docs?documentId=AA-041124-185376-11",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -585,16 +585,16 @@
    "published": null,
    "period": "2025-Q3",
    "title": "Oakmark International Fund: Third Quarter 2025",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Industrial metrology / engineering software",
    "conclusions": "Oakmark sees undervaluation caused by weak end markets and execution shortfalls. New leadership, portfolio transformation and efficiency improvements could lift returns on capital and cash flow.",
-   "rationale": "Trades below the fund's intrinsic-value estimate; no numeric target stated.",
+   "rationale": "Trades below the fund's intrinsic-value estimate; no numeric target stated. Hexagon was 1.5% of the fund.",
    "limits": "Company-specific value thesis.",
    "locator": "PDF p.3, Hexagon new purchase",
    "source_url": "https://oakmark.com/wp-content/uploads/sites/3/2025/09/Oakmark-International-Fund-Commentary-09-30-2025.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -611,10 +611,10 @@
    "exposure": "Industrial metrology / engineering software",
    "conclusions": "Lazard argues metrology hardware combined with industrial software can benefit from factory investment and recurring analytics and maintenance revenue. Structural automation demand supports the opportunity.",
    "rationale": "No target price stated.",
-   "limits": "Shared article; the summary separates the companies' different roles.",
+   "limits": "Shared article; the summary separates the companies' different roles. The article discloses that both companies are held by Mid Wynd International Investment Trust.",
    "locator": "Keyence and Hexagon discussion; structural drivers",
    "source_url": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -630,11 +630,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Analogue semiconductors / embedded systems",
    "conclusions": "Scale, vertical integration and patient investment through downturns can strengthen Texas Instruments' position. Broad customer diversification and rising analogue-chip content support long-term profit growth.",
-   "rationale": "Long-term investment horizon is the stated valuation edge; no price target.",
-   "limits": "Publication date absent. The December 2022 purchase date is not a publication date.",
+   "rationale": "Long-term investment horizon is the stated valuation edge; no price target. The test applied is whether the company can deliver 10% a year profit growth over the next decade.",
+   "limits": "Publication date absent. The December 2022 purchase date is not a publication date. Baillie Gifford names faster emergence of Chinese competition as the biggest structural concern.",
    "locator": "PDF p.1, Sustainable Growth Hypothesis / Growth / Resilience / Valuation",
    "source_url": "https://media.bailliegifford.com/mws/jfnj1nxt/20250702092355_texas-instruments-jun-25.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -645,16 +645,16 @@
    "published": null,
    "period": "2026-Q2",
    "title": "Ariel International Fund: Quarter Ended June 30, 2026",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Industrial automation / drives / robotics",
    "conclusions": "Ariel expects recovering factory-automation orders, localisation and broader products to support share gains and stabilise margins. Robotics, energy storage and data-centre power create additional upside.",
-   "rationale": "Views EV and margin concerns as overstated.",
+   "rationale": "Views EV and margin concerns as overstated. The holding was 0.9% of the fund.",
    "limits": "Company identity matched by name and ticker, not to similarly named robotics companies.",
    "locator": "Portfolio changes: Shenzhen Inovance Technology",
    "source_url": "https://www.arielinvestments.com/wp-content/uploads/2026/07/2Q26-Ariel-International-Fund-Quarterly-Commentary-1.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -663,18 +663,18 @@
    "company": "Analog Devices",
    "publisher": "AllianceBernstein Low Volatility Equity Portfolio",
    "published": "2022-10-13",
-   "period": "Presentation; valuation inputs historical",
+   "period": "Presentation dated 2022-10-13",
    "title": "AB Low Volatility Equity Portfolio: 13 October 2022",
-   "stance": "Positive",
-   "stance_group": "positive",
+   "stance": "Not summarised",
+   "stance_group": "not_summarised",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Analogue sensing / embedded electronics",
-   "conclusions": "AB favours analog semiconductors' long product lives, structural industrial and automotive demand, strong profitability and shareholder cash returns. It presents ADI as a quality compounder at an attractive valuation.",
-   "rationale": "Approximately 14x forward earnings and 6% free-cash-flow yield in the presentation.",
-   "limits": "Professional-only material; no public quotation or republication permission assumed.",
-   "locator": "PDF p.31, Analog Devices: A Best-in-Class QSP Compounder",
+   "conclusions": "Not summarised. The source document does not allow quotation to the general public.",
+   "rationale": "Not summarised.",
+   "limits": "Historical record, metadata only: publisher, title, date, link and page. The document is marked for investment professionals and not for distribution or quotation to the general public.",
+   "locator": "PDF p.31",
    "source_url": "https://www.alliancebernstein.com/content/dam/alliancebernstein/emea/emea-campaigns/banca-generali/ab_low_volatility_equity_portfolio_banca_generali_sammy_suzuki.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -690,11 +690,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Precision motion / sensing / surgical and industrial components",
    "conclusions": "Designed-in components and patents create sticky customer relationships. Baron sees a depressed valuation, medical and robotics product growth, and acquisitions supporting recovery.",
-   "rationale": "Manager considers the multiple cheap; no target price.",
+   "rationale": "Manager considers the multiple cheap; no target price. Baron believes revenue of $1 billion can double over the coming five years.",
    "limits": "Growth and acquisition assumptions belong to the manager.",
    "locator": "PDF p.38, Recent Activity, Novanta",
    "source_url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -710,11 +710,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Precision motion / sensing / surgical and industrial components",
    "conclusions": "Punch describes an earlier turnaround investment supported by organic growth, margins and a repaired balance sheet. It exited once recognition and valuation reflected substantial future success.",
-   "rationale": "Margin of safety considered exhausted.",
+   "rationale": "Margin of safety considered exhausted. Market capitalisation at exit was $5.5 billion. Punch notes four sell-side analysts and much future success reflected in the valuation.",
    "limits": "Historical thesis includes both original purchase logic and subsequent sale.",
    "locator": "PDF p.3, Novanta exit discussion",
    "source_url": "https://punchinvest.com/institutions/wp-content/uploads/sites/4/2021/10/Q3-2021-Small-Cap-commentary_FINAL.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -751,10 +751,10 @@
    "exposure": "Factory sensing / machine vision",
    "conclusions": "Lazard sees machine vision and metrology benefiting from automation, manufacturing investment and recurring software and service revenue. Keyence provides inline sensing and inspection exposure.",
    "rationale": "No target price stated.",
-   "limits": "The article is a shared investment argument for two holdings.",
+   "limits": "The article is a shared investment argument for two holdings. The article discloses that both companies are held by Mid Wynd International Investment Trust.",
    "locator": "Keyence and Hexagon discussion; structural drivers",
    "source_url": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -771,10 +771,10 @@
    "exposure": "Factory sensing / machine vision",
    "conclusions": "Marlin highlights Keyence's direct salesforce, intellectual property, broad products and disciplined culture as competitive advantages supporting growth from factory automation.",
    "rationale": "No target price stated.",
-   "limits": "Live portfolio page; publication date not supplied.",
+   "limits": "Live portfolio page; publication date not supplied. The page is updated over time and carries a holdings summary as at 30 November 2026.",
    "locator": "Keyence: Why do we own it?",
    "source_url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -810,11 +810,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Thermal management / robot-actuator exposure",
    "conclusions": "Baron's physical-AI case is that Sanhua's robot-actuator exposure can benefit as humanoid robotics develops.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Sanhua was 1.7% of net assets at quarter end.",
    "limits": "Brief company-specific thematic rationale; no standalone valuation or detailed company model.",
    "locator": "PDF p.87, Outlook, physical AI",
    "source_url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -842,7 +842,7 @@
    "security": "NYSE:APTV",
    "company": "Aptiv",
    "publisher": "Tweedy, Browne",
-   "published": null,
+   "published": "2026-10",
    "period": "2026-Q3",
    "title": "Fund Commentary Q3 2026 - US Funds",
    "stance": "Positive / value",
@@ -854,7 +854,7 @@
    "limits": "Brief portfolio rationale shared with other purchases; no detailed stand-alone model.",
    "locator": "New positions / Aptiv",
    "source_url": "https://www.tweedyfunds.com/article/fund-commentary-q3-2026/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -871,10 +871,10 @@
    "exposure": "Precision bearings / industrial components",
    "conclusions": "Mission-critical components, demanding customer requirements and regulatory barriers support customer retention. Baillie Gifford sees aerospace and defence backlogs, reshoring and disciplined acquisitions underpinning long-term compounding.",
    "rationale": "No target price stated.",
-   "limits": "Not to be confused with Royal Bank of Canada.",
+   "limits": "RBC Bearings is a manufacturer of engineered components for aerospace, defence and industrial markets, unrelated to Royal Bank of Canada. Brief purchase rationale without a valuation model.",
    "locator": "PDF p.10, New purchases: RBC Bearings",
    "source_url": "https://media.bailliegifford.com/mws/qckfax3e/639117690401045563worldwide20us20equity20growth20fund20quarterly20report20-20march202026.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -882,7 +882,7 @@
    "security": "HKG:9660",
    "company": "Horizon Robotics",
    "publisher": "Baillie Gifford Long Term Global Growth",
-   "published": "2024-11",
+   "published": "2024-11-30",
    "period": "Following public listing",
    "title": "LTGG Reflections: Private eyes",
    "stance": "Positive",
@@ -890,11 +890,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Assisted and autonomous driving compute",
    "conclusions": "Baillie Gifford highlights automotive-AI expertise, strong engineering support and close collaboration with Chinese vehicle manufacturers. Long-term research and cross-portfolio industry knowledge supported its investment conviction.",
-   "rationale": "No public price target stated.",
+   "rationale": "No public price target stated. The article cites adoption by 27 OEMs across 42 brands and over 290 car models, and a small initial position taken at IPO.",
    "limits": "The article discusses the newly listed holding and also its earlier private investment.",
    "locator": "LTGG Reflections: Private eyes; Horizon Robotics",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q4-ltgg-reflection-nov-2024-10051759/?printversion=true",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -910,11 +910,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Interconnects / sensors",
    "conclusions": "Baron sees technical leadership, rapid manufacturing scale-up and a decentralised culture supporting Amphenol. Higher interconnect content in AI systems adds to diversified electrification demand.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Baron cites approximately $15 billion of sales in an estimated $250 billion market and EPS growth of 13% a year over the last 10 years.",
    "limits": "AI data-centre demand is the main incremental opportunity described, rather than humanoids.",
    "locator": "Recent Activity, Amphenol new position",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-durable-advantage-fund-q2-2025",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -931,10 +931,10 @@
    "exposure": "Interconnects / sensors",
    "conclusions": "AI servers require more interconnect content, expanding Amphenol's growth opportunity. Edgewood also highlights a diversified end-market mix and disciplined acquisitions as sources of durable expansion.",
    "rationale": "No target price stated.",
-   "limits": "Quarterly period from the cover; not a publication date.",
+   "limits": "The document states its quarter on the cover and carries no publication date.",
    "locator": "PDF p.19, Investment Thesis",
    "source_url": "https://www.edgewood.com/documents/Q42025_Edgewood_Update_Book_MRC_vF.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -950,11 +950,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Power management semiconductors",
    "conclusions": "Rising AI rack density makes efficient power delivery more valuable. Brown sees Monolithic's compact conversion technology helping customers overcome power, cooling and space constraints.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Brown cites the company's claim that its Z-Axis architecture can cut distribution losses fivefold.",
    "limits": "Technical efficiency figures are company claims cited by the manager; this is an infrastructure thesis.",
    "locator": "Energy efficiency section, Monolithic Power Systems",
    "source_url": "https://www.brownadvisory.com/us/insights/energy-expansion-and-economics-constraint-how-rising-demand-infrastructure-limits-and",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -991,10 +991,10 @@
    "exposure": "Electric motors / precision motion",
    "conclusions": "Growth from EV traction motors failed to develop as expected and operational execution disappointed, leading Baillie Gifford to sell.",
    "rationale": "No target price stated.",
-   "limits": "Contrasts with earlier positive cases; preserve source date.",
+   "limits": "Contrasts with earlier positive cases from other publishers. The original thesis rested on traction motors for electric vehicles; the manager acknowledges some progress there.",
    "locator": "Webinar transcript: Nidec sale",
    "source_url": "https://media.bailliegifford.com/mws/vdwfsswo/baillie-gifford-webinar-international-all-cap-inflection-points-feb-2024.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1031,10 +1031,10 @@
    "exposure": "Vehicle components / mobility systems",
    "conclusions": "SKAGEN sees a discounted operating business after accounting for the Hyundai Motor stake. Group restructuring, improving margins and growth outside the traditional core could unlock value.",
    "rationale": "Valuation viewed as historically low excluding the Hyundai Motor stake.",
-   "limits": "Do not confuse Hyundai Mobis with Hyundai Motor.",
+   "limits": "Hyundai Mobis and Hyundai Motor are separate listed companies.",
    "locator": "Hyundai Mobis investment discussion",
    "source_url": "https://www.skagenfonder.se/globalassets/pdfs/lux-market-reports/skagen-focus-lux-b-eur/skagen-focus-lux-b-eur-factsheet---q3-2024-eng.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1045,7 +1045,7 @@
    "published": null,
    "period": "2019-Q3",
    "title": "Lazard Pan European Equity Fund: Third Quarter 2019",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Industrial metrology / position measurement",
@@ -1054,7 +1054,7 @@
    "limits": "Historical thesis.",
    "locator": "PDF p.1, Renishaw purchase",
    "source_url": "https://www.lazardassetmanagement.com/docs/57279/LazardPanEuropeanEquityFundCommentary_201909_en.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1062,7 +1062,7 @@
    "security": "SWX:ABBN",
    "company": "ABB",
    "publisher": "J.P. Morgan Asset Management / European Growth & Income",
-   "published": null,
+   "published": "2026-07-06",
    "period": "2026 article",
    "title": "European equities: Macro catalysts and compelling valuations",
    "stance": "Positive",
@@ -1070,11 +1070,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Industrial automation / robotics group",
    "conclusions": "JPMorgan sees ABB benefiting from electricity infrastructure upgrades, rising power demand and historical underinvestment, with strong orders supporting the opportunity.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. ABB was the top contributor to the trust's performance in the 12 months ending 30 April 2026.",
    "limits": "This thesis concerns electrification, not ABB's robotics division specifically.",
    "locator": "Energy infrastructure: ABB",
    "source_url": "https://am.jpmorgan.com/gb/en/asset-management/per/insights/portfolio-insights/investment-trust-insights/uk/european-equities-macro-catalysts-and-compelling-valuations/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1085,16 +1085,16 @@
    "published": null,
    "period": "2026-Q1",
    "title": "Ariel Global Fund: Quarter Ended March 31, 2026",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Material handling / warehouse automation",
    "conclusions": "Ariel expects automation demand, capacity expansion and competitive strengths to support margin improvement. AI, advanced manufacturing and modernised supply chains strengthen the long-term opportunity.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Daifuku was 2.5% of the fund.",
    "limits": "Narrative investment case, not a holdings-only entry.",
    "locator": "Portfolio activity: Daifuku",
    "source_url": "https://www.arielinvestments.com/wp-content/uploads/2026/04/1Q26-Ariel-Global-Fund-Quarterly-Commentary.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1151,10 +1151,10 @@
    "exposure": "AI group / Waymo autonomous driving exposure",
    "conclusions": "Search scale, intellectual property and brands provide competitive protection. Digital advertising migration and AI-related cloud demand support Marlin's growth case.",
    "rationale": "No target price stated.",
-   "limits": "Argument centres on advertising and cloud rather than a valuation of Waymo.",
+   "limits": "Argument centres on advertising and cloud rather than a valuation of Waymo. The page is updated over time and carries a holdings summary as at 30 November 2026.",
    "locator": "Alphabet, Why do we own it?",
    "source_url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1171,10 +1171,10 @@
    "exposure": "Precision agriculture / automated machinery",
    "conclusions": "Baillie Gifford is attracted to precision agriculture combining sensors, cameras and data to improve yields with fewer chemicals, with potential to support more varied farming practices.",
    "rationale": "No target price stated.",
-   "limits": "An impact and business-quality rationale, not a standalone price-target model; regenerative-agriculture contribution is exploratory.",
+   "limits": "An impact and business-quality rationale, not a standalone price-target model; regenerative-agriculture contribution is exploratory. The page carries an April 2023 date, while its footer says that the text was produced and approved in October 2022 and not updated since.",
    "locator": "PDF Deere discussion in Investing in a sustainability revolution",
    "source_url": "https://media.bailliegifford.com/mws/jmrfspms/baillie-gifford-investing-in-a-sustainability-revolution-april-2023.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1210,11 +1210,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Autonomous vehicles / robotaxis",
    "conclusions": "Baron expects cheaper robotaxi hardware, production partnerships and regulatory barriers to support scale, network effects and profitable unit economics.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Baron cites a 70% bill-of-materials cost reduction and a fleet projected to reach tens of thousands of vehicles over the next five years.",
    "limits": "Commercial scale and future unit economics are forecasts, not verified deployment outcomes.",
    "locator": "PDF p.106, Recent Activity, Pony.ai",
    "source_url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1230,11 +1230,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Autonomous vehicles / robotaxis",
    "conclusions": "Platinum argues falling vehicle and autonomy-system costs can improve robotaxi unit economics. Operating leverage from removing drivers supports the case, while remote assistance and competition remain material constraints.",
-   "rationale": "Unit-economics thesis; no target price stated.",
+   "rationale": "Unit-economics thesis; no target price stated. Platinum cites a fully equipped vehicle cost below $50,000 and a target of cutting autonomy-suite cost by a further 40% in the year of the article.",
    "limits": "Autonomy and operating-cost statements are publisher claims, not audited deployment evidence.",
    "locator": "The investment case / Pony AI",
    "source_url": "https://www.platinum.com.au/the-journal/asia-tech-the-future-is-taking-passengers/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1242,7 +1242,7 @@
    "security": "NASDAQ:ILMN",
    "company": "Illumina",
    "publisher": "Baillie Gifford Long Term Global Growth",
-   "published": "2023-12",
+   "published": "2023-12-31",
    "period": "2023 LTGG review",
    "title": "LTGG Reflections: Illumina",
    "stance": "Exit / negative",
@@ -1250,11 +1250,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Automated genomics workflows",
    "conclusions": "Baillie Gifford sold despite a large genomic-sequencing opportunity because growth, margins, management and capital allocation deteriorated, including concerns over the GRAIL acquisition.",
-   "rationale": "Broken investment thesis rather than a market-size objection.",
-   "limits": "Month to be checked against article display.",
+   "rationale": "Broken investment thesis rather than a market-size objection. The manager reduced the holding in late 2022 and sold it in late 2023. It cites a market capitalisation that rose from around $9bn to over $75bn by mid-2021.",
+   "limits": "Page dated 31 December 2023. Historical sale rationale for one strategy.",
    "locator": "LTGG Reflections: Illumina; 10 Question framework",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2023-q4-reflections-illumina-10043520/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1270,11 +1270,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Fleet telematics / physical operations data",
    "conclusions": "Baron sees fleet devices and proprietary operational data creating competitive barriers. It considers software-sector selling excessive relative to Samsara's business progress.",
-   "rationale": "Attractive risk/reward after sector weakness; no target price.",
+   "rationale": "Attractive risk/reward after sector weakness; no target price. Baron cites 20 trillion data points a year.",
    "limits": "Company data volumes and competitive claims attributed to manager.",
    "locator": "Review & Outlook, software discussion",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1305,7 +1305,7 @@
    "published": null,
    "period": "2025-Q2",
    "title": "Oakmark International Small Cap Fund: Second Quarter 2025",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Optics / industrial metrology",
@@ -1314,7 +1314,7 @@
    "limits": "Does not equate optics exposure with a pure robotics business.",
    "locator": "PDF pp.2-3, Jenoptik new purchase",
    "source_url": "https://oakmark.com/wp-content/uploads/sites/3/documents/Oakmark-International-Small-Cap-Fund-Commentary-06-30-2025_v3F.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1362,7 +1362,7 @@
    "security": "TPE:3443",
    "company": "Global Unichip",
    "publisher": "Baillie Gifford International Smaller Companies",
-   "published": "2024-06",
+   "published": "2024-06-12",
    "period": "2024 article",
    "title": "Unlocking the potential of small cap investments",
    "stance": "Positive",
@@ -1371,10 +1371,10 @@
    "exposure": "Custom semiconductor design",
    "conclusions": "Baillie Gifford sees custom-chip design expertise reinforced by TSMC as a major customer and anchor shareholder. Its knowledge of the manufacturing partner supports conviction in Global Unichip.",
    "rationale": "No target price stated.",
-   "limits": "Exact month to be checked against page display.",
+   "limits": "Page dated 12 June 2024. Brief company case within a wider article; TSMC is both a customer and the anchor shareholder.",
    "locator": "Global Unichip / TSMC relationship",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q2-why-smaller-companies-matter-to-us-10047613/?printversion=true",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -1430,11 +1430,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Energy management / industrial automation",
    "conclusions": "Nordea sees durable demand for resource efficiency. Schneider's energy-management platform offers customers economic savings as electrification, energy security and decarbonisation increase demand.",
-   "rationale": "No target price stated.",
-   "limits": "The article uses company-reported savings; these are not independently verified here.",
+   "rationale": "No target price stated. Nordea cites energy savings of 10 to 30% in buildings and up to 25% in industrial operations.",
+   "limits": "The article uses company-reported savings without citing independent verification.",
    "locator": "Efficiency in Practice, Schneider Electric",
    "source_url": "https://www.nordea.lu/en/professional/insights/when-the-tap-runs-dry-the-long-term-investment-case-for-energy-efficiency/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1470,11 +1470,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Photonics / industrial lasers",
    "conclusions": "Baron sees optical transceivers as a growth opportunity as AI infrastructure expands, alongside Coherent's established industrial lasers and vertically integrated photonics capabilities.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Baron calls Coherent the only major western optical transceiver manufacturer connecting servers within data centers.",
    "limits": "Quarterly letter contains a first-quarter reference inside the Q2 discussion; no exact publication date supplied.",
    "locator": "Top contributors, Coherent paragraph",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-smid-cap-etf-q2-2026",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1490,11 +1490,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Photonics / industrial lasers",
    "conclusions": "Baron expects optical links to penetrate deeper into AI data centres, supporting multi-year demand for Coherent's components amid supply constraints.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Coherent was 3.6% of net assets at quarter end.",
    "limits": "Brief infrastructure investment case, rather than a full valuation report.",
    "locator": "Review & Outlook, optical interconnects",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1502,7 +1502,7 @@
    "security": "TYO:9984",
    "company": "Softbank Group",
    "publisher": "Baillie Gifford Japan Trust",
-   "published": "2026-04",
+   "published": "2026-04-20",
    "period": "2026-04",
    "title": "Sonrise again",
    "stance": "Positive",
@@ -1510,11 +1510,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "AI investment group / robotics exposure",
    "conclusions": "Baillie Gifford values Son's ability to reposition capital across technology cycles. Arm, OpenAI exposure and the proposed ABB robotics acquisition broaden SoftBank's physical-AI opportunity.",
-   "rationale": "No target price stated.",
-   "limits": "Article reports the ABB transaction as pending at publication; completion is not established here.",
+   "rationale": "No target price stated. The article cites a compounded shareholder return of a bit over 18 per cent a year, up to $40bn committed to OpenAI since 2024 and a $5.4bn price for ABB's robotics division.",
+   "limits": "Article dated 20 April 2026 describes the ABB robotics transaction as pending at publication.",
    "locator": "Sonrise again; Moving into AI in the real world / Market misconceptions",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q1-intl-future-focus-sonrise-again-10061945/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1602,7 +1602,7 @@
    "security": "TYO:6857",
    "company": "Advantest",
    "publisher": "Baillie Gifford International Growth",
-   "published": "2026-09",
+   "published": "2026-08-31",
    "period": "2026 article",
    "title": "Advantest: the rising value of avoiding failure",
    "stance": "Positive",
@@ -1610,11 +1610,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Semiconductor testing",
    "conclusions": "More complex chips increase the importance and duration of testing. Baillie Gifford sees concentrated competition, switching costs and a strong advanced-chip position supporting growth beyond the semiconductor market.",
-   "rationale": "Retains exposure while trimming after a strong share-price rise.",
+   "rationale": "Retains exposure while trimming after a strong share-price rise. Baillie Gifford invested in 2024 and estimates that overall market share rose from approximately 58 to 65 percent in 2025. It puts the tester market at around $9bn in 2025, with Advantest estimating $13bn to $14.5bn for 2026.",
    "limits": "Explicitly retains semiconductor-cycle and AI-capex risks.",
    "locator": "Advantest case; valuation and position sizing",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -1622,7 +1622,7 @@
    "security": "TSE:CSU",
    "company": "Constellation Software",
    "publisher": "Baillie Gifford",
-   "published": "2025-07",
+   "published": "2025-08-01",
    "period": "2025 article",
    "title": "Nibblers and gobblers: the art of acquisitive growth",
    "stance": "Positive",
@@ -1630,11 +1630,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Vertical-market software",
    "conclusions": "Fragmented vertical software, strict acquisition return hurdles, cash-funded reinvestment and decentralisation can sustain Constellation's acquisition-led compounding.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. The article cites more than 800 acquired companies, a typical deal size of $2m to $4m and a return of around 1,200 per cent since purchase in February 2015.",
    "limits": "Earlier structural case; later Core Growth update separately recorded.",
    "locator": "Constellation Software / six drivers of acquisition-led growth",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q3-nibblers-and-gobblers-10056803/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1642,7 +1642,7 @@
    "security": "TSE:CSU",
    "company": "Constellation Software",
    "publisher": "Baillie Gifford Core Growth",
-   "published": "2026-11",
+   "published": "2026-11-16",
    "period": "2026-Q4 article",
    "title": "Core growth: dark horses in the AI race",
    "stance": "Positive",
@@ -1650,11 +1650,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Vertical-market software",
    "conclusions": "Baillie Gifford sees disciplined acquisition of specialised software businesses as the core engine. AI-related share weakness may also reduce acquisition prices, while existing products require scrutiny for disruption risk.",
-   "rationale": "Added after enterprise-software weakness.",
+   "rationale": "Added after enterprise-software weakness. The interview describes about 1,100 businesses in the group.",
    "limits": "No assumption that all underlying software is immune to AI.",
    "locator": "Constellation Software interview section",
    "source_url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-article/2026-q4-core-growth-dark-horses-in-the-ai-race-10066741/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1665,7 +1665,7 @@
    "published": null,
    "period": "2026-Q3",
    "title": "Baillie Gifford Global Alpha Equities Fund: Third Quarter 2026",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "AI-system connectivity semiconductors",
@@ -1674,7 +1674,7 @@
    "limits": "Forward-looking opportunity, not guaranteed content or revenue.",
    "locator": "PDF p.13, New purchases: Astera Labs",
    "source_url": "https://media.bailliegifford.com/mws/3dana1ec/20261020154930-baillie-gifford-global-alpha-equities-fund-investor-report-q3-2026.pdf",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -1682,7 +1682,7 @@
    "security": "TYO:6920",
    "company": "Lasertec",
    "publisher": "Baillie Gifford International Growth",
-   "published": "2026-09",
+   "published": "2026-08-31",
    "period": "2026 article",
    "title": "Advantest: the rising value of avoiding failure",
    "stance": "Positive",
@@ -1690,11 +1690,11 @@
    "type": "Brief portfolio rationale",
    "exposure": "Semiconductor inspection",
    "conclusions": "Lasertec's mask inspection helps prevent defects being replicated across many chips. Increasing complexity and tighter tolerances raise the value of detecting errors early.",
-   "rationale": "No target price stated.",
+   "rationale": "No target price stated. Baillie Gifford added Lasertec to the portfolio earlier in 2026.",
    "limits": "Separate company thesis within the Advantest article.",
    "locator": "Section on Lasertec / avoiding destruction of embedded value",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -1762,7 +1762,7 @@
    "security": "NYSE:ESTC",
    "company": "Elastic",
    "publisher": "Baillie Gifford International Growth",
-   "published": "2025-07",
+   "published": "2025-07-10",
    "period": "2025-Q2",
    "title": "International Growth quarterly insights",
    "stance": "Exit / negative",
@@ -1774,7 +1774,7 @@
    "limits": "Brief explicit sale rationale; no detailed standalone company model.",
    "locator": "International Growth quarterly insights, portfolio changes",
    "source_url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1782,10 +1782,10 @@
    "security": "HEL:KCR",
    "company": "Konecranes",
    "publisher": "SKAGEN Focus",
-   "published": "2020-10",
+   "published": "2020-10-13",
    "period": "2020-Q3 article",
    "title": "SKAGEN Focus continues strong performance in third quarter",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Brief portfolio rationale",
    "exposure": "Lifting equipment / industrial automation",
@@ -1794,7 +1794,7 @@
    "limits": "Historical merger expectation is not presented as a completed transaction.",
    "locator": "New investment: Konecranes",
    "source_url": "https://www.skagenfondene.no/en/topic/investment-philosophy/skagen-focus-continues-strong-performance-in-third-quarter/",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1871,10 +1871,10 @@
    "exposure": "Motion sensing / power semiconductors",
    "conclusions": "Baron sold Allegro because it considered valuation high and automotive-sector conditions difficult. It preferred indie Semiconductor's growth and valuation.",
    "rationale": "Relative preference for indie Semiconductor.",
-   "limits": "Preserve the historical comparison and date.",
+   "limits": "Historical comparison made in the second-quarter 2024 letter; it reflects relative valuation at that time. Brief sale rationale.",
    "locator": "Portfolio activity: Allegro sale",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -1910,11 +1910,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Accounting software, in the wider list of listed companies",
    "conclusions": "Royce sees sticky accounting software, cloud migration and AI upselling supporting earnings recovery. It believes disruption fears obscure attractive valuation and rerating potential.",
-   "rationale": "Attractive risk/reward according to the manager; no price target.",
-   "limits": "OBC / 4733 is distinct from OBIC / 4684. Commentary page is updated over time. Publication date from page metadata.",
+   "rationale": "Attractive risk/reward according to the manager; no price target. Royce cites annual customer revenue churn of 0.6% and approximately 100,000 customers.",
+   "limits": "OBC / 4733 is distinct from OBIC / 4684. Commentary page is updated over time. Publication date from page metadata. The commentary shows a last update of 4 August 2026.",
    "locator": "OBIC Business Consultants commentary",
    "source_url": "https://www.royceinvest.com/insights/commentary/semiannual/royce-international-premier-fund",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": false
   },
   {
@@ -1950,11 +1950,11 @@
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Automotive sensing / ADAS chips",
    "conclusions": "Baron favours indie's faster growth, lower valuation and a substantial design-win pipeline supporting future revenue visibility.",
-   "rationale": "Relative valuation versus Allegro.",
+   "rationale": "Relative valuation versus Allegro. Baron says indie is growing far faster than Allegro and has visibility to a multi-billion-dollar pipeline.",
    "limits": "Future design wins are not recognised revenue.",
    "locator": "Portfolio activity: automotive semiconductor exposure",
    "source_url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
   },
   {
@@ -1965,17 +1965,37 @@
    "published": null,
    "period": "2024-Q1",
    "title": "Baron Global Advantage Strategy | Q1 2024",
-   "stance": "Positive",
+   "stance": "Positive / new position",
    "stance_group": "positive",
    "type": "Public-equity portfolio thesis / company case",
    "exposure": "Automotive sensing / ADAS chips",
    "conclusions": "Baron expects an automotive-focused mixed-signal portfolio, multiple ADAS technologies and design wins to drive growth and better margins. It sees valuation below both high-growth and mature semiconductor peers.",
-   "rationale": "Future revenue and margin expansion support the case; no target price stated.",
-   "limits": "Historic projections are the fund's estimates and have not been updated here.",
+   "rationale": "Future revenue and margin expansion support the case; no target price stated. Baron cites $6.3 billion of lifetime design awards against approximately $220 million of 2023 revenue, and projects over $500 million of revenue in the medium term and more than $1 billion towards the end of the decade.",
+   "limits": "Historical projections are the fund's estimates as of the first quarter of 2024.",
    "locator": "indie Semiconductor investment discussion",
    "source_url": "https://www.baroncapitalgroup.com/article/strategy-letter-baron-global-advantage-strategy-q1-2024",
-   "verified_on": "2026-11-20",
+   "verified_on": "2026-12-15",
    "semiconductor": true
+  },
+  {
+   "id": "thesis-analog-devices-fpa-crescent-fund-2026-10-09",
+   "security": "NASDAQ:ADI",
+   "company": "Analog Devices",
+   "publisher": "FPA Crescent Fund",
+   "published": "2026-10-09",
+   "period": "2026-Q3",
+   "title": "FPA Crescent Fund 3Q26 Commentary",
+   "stance": "Positive",
+   "stance_group": "positive",
+   "type": "Brief portfolio rationale",
+   "exposure": "Analogue sensing / embedded electronics",
+   "conclusions": "FPA attributes the gains in Analog Devices to demand from AI infrastructure, industrial applications and communications. It says that broad end-market exposure and rising semiconductor content in AI infrastructure helped growth accelerate as the analog semiconductor cycle recovered.",
+   "rationale": "No target price stated. FPA cites record quarterly revenue of $4.0 billion, with growth led by the data center and industrial businesses.",
+   "limits": "Performance commentary on an existing holding, not a full valuation case. The passage does not mention robotics.",
+   "locator": "Trailing twelve-month contributors, Analog Devices paragraph",
+   "source_url": "https://fpa.com/fpa-crescent-fund-3q26-commentary/",
+   "verified_on": "2026-12-15",
+   "semiconductor": false
   }
  ],
  "securities": [
@@ -3283,7 +3303,8 @@
     "website": "https://www.analog.com/"
    },
    "theses": [
-    "thesis-analog-devices-alliancebernstein-low-volatility-equity-portfolio-2022-10-13"
+    "thesis-analog-devices-alliancebernstein-low-volatility-equity-portfolio-2022-10-13",
+    "thesis-analog-devices-fpa-crescent-fund-2026-10-09"
    ]
   },
   {

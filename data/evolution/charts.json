@@ -18,7 +18,7 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "260 catalogue robot entries: 234 dated + 26 date unknown. Each entry counts once.",
+   "subtitle": "261 catalogue robot entries: 234 dated + 27 date unknown. Each entry counts once.",
    "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
    "unit": "models",
    "precision": "year",
@@ -461,7 +461,7 @@
    ],
    "undated": {
     "label": "Date unknown",
-    "models": 26,
+    "models": 27,
     "items": [
      "Agibot A3",
      "Anigon FA-L Series",
@@ -480,6 +480,7 @@
      "Perceptyne PR-OMNI",
      "Persona Inc Not disclosed",
      "Physical Robotics Pi (π)",
+     "Primus Robotics (Spain) Primus P1",
      "PsiBot PsiBot V1",
      "Rapid Not disclosed",
      "Rhoda Not disclosed",
@@ -493,8 +494,8 @@
    },
    "final": {
     "dated": 234,
-    "undated": 26,
-    "total": 260,
+    "undated": 27,
+    "total": 261,
     "by_year": {
      "2004": 1,
      "2005": 0,
@@ -521,10 +522,10 @@
      "2026": 84
     }
    },
-   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 26 date unknown = 260 catalogue entries. 2026 counts to 2026-12-15.",
+   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 27 date unknown = 261 catalogue entries. 2026 counts to 2026-12-15.",
    "coverage": {
     "included": 234,
-    "total": 260,
+    "total": 261,
     "unit": "catalogue entries",
     "excluded": [
      {
@@ -541,6 +542,10 @@
      },
      {
       "reason": "Noble Machines Moby: a plan or target, not a release",
+      "count": 1
+     },
+     {
+      "reason": "Primus Robotics (Spain) Primus P1: a plan or target, not a release",
       "count": 1
      },
      {
@@ -563,7 +568,7 @@
     "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 82 to the day, 71 to the month, 81 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "234 of 260 entries have a documented introduction date (90%). 26 remain undated and are shown separately, outside the timeline.",
+   "status_note": "234 of 261 entries have a documented introduction date (90%). 27 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
      "label": "Free Humanoids catalogue, snapshot 2026-12-15",
@@ -644,12 +649,12 @@
      ],
      [
       "Date unknown",
-      "26",
-      "Agibot A3; Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Minerva Humanoids Roger; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; StarBot StarBot Flex; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed); WorkFar Syntro"
+      "27",
+      "Agibot A3; Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Minerva Humanoids Roger; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); Primus Robotics (Spain) Primus P1; PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; StarBot StarBot Flex; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed); WorkFar Syntro"
      ],
      [
       "Total",
-      "260",
+      "261",
       "Dated entries plus date unknown; each catalogue entry counted once."
      ]
     ]
@@ -1436,7 +1441,7 @@
     },
     {
      "id": "CMP-TAC-005",
-     "label": "PX-6AX GEN4 (PX6AX GEN4)",
+     "label": "PX6AX GEN4",
      "row": "other",
      "date": "2026-08",
      "precision": "month",
@@ -1599,7 +1604,7 @@
      ],
      [
       "2026-08",
-      "PX-6AX GEN4 (PX6AX GEN4)",
+      "PX6AX GEN4",
       "Multimodal or not stated",
       "commercial launch (GEN4)"
      ]
@@ -1876,11 +1881,59 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: ASD retail store assistants",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Chimelong Spaceship Park robot programme",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Huatian Nanjing chip-test tray handling",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: JCET Shanghai chip-tray handling",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Lingyi iTech AOI tray handling",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Longcheer Nanchang G2 tablet-line validation",
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Schaeffler Cheraw Digit deployment",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Toyota Motor Manufacturing Canada Digit agreement",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Mercedes-Benz Apollo 2 kitting proof of concept",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Robins Air Force Base aircraft inspection development",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: BMW Spartanburg Figure 03 sequencing project",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: BMW Spartanburg Figure 02 historical production pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: AKER OpenArm semi-humanoid teleoperation study",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: CARTIF Unitree R1 and Go2-W research platforms",
       "count": 1
      },
      {
@@ -1889,6 +1942,18 @@
      },
      {
       "reason": "Named project without a dated source: DOBOT ATOM-W parts-sorting demonstrator",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Adrian Scripps apple packing-line quality control",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Catalyst Brands Reno distribution-centre agreement",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: CATL battery-line material handling",
       "count": 1
      },
      {
@@ -1924,11 +1989,19 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: San José Mineta airport IntBot pilot",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Shanghai University LC humanoid elder-assistance demonstrator",
       "count": 1
      },
      {
       "reason": "Named project without a dated source: FAW Hongqi KUAVO factory demonstration",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Zhaofeng automotive small-parts loading base",
       "count": 1
      },
      {
@@ -1952,7 +2025,27 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: China Post Hangzhou parcel induction fleet test",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Ambea and Nynäshamn elderly-care proof of concept",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Aragón Play gala robot performance",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Rossmann Burgwedel Walker S2 logistics pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: LT Apparel Greensboro Digit proof of concept",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Dongfeng Liuzhou Walker S1 plan",
       "count": 1
      },
      {
@@ -1960,7 +2053,23 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Hitachi China Walker S2 validation",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: LOXXESS Bor palletising test",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: SANY Renewable Energy Walker S2 application",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Hotel Bled Rose humanoid receptionist pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: UNIDO AIM Global Action Forum robot receptionist",
       "count": 1
      },
      {
@@ -2107,7 +2216,7 @@
    "path": "/datasets/",
    "type": "lanes",
    "title": "Dated papers and announcements of robot learning data resources",
-   "subtitle": "32 of 46 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
+   "subtitle": "33 of 47 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
    "meaning": "Each data resource is placed at the date of its associated paper or official announcement, as the source states it. So far every dated resource uses the first arXiv submission (v1) of its paper, checked against the arXiv history, with the link between resource and paper taken from the official project page, repository or abstract. This is not the date the data was released or became available, and not how its volume grew: current figures may come from later versions. Each date keeps its own meaning: first arxiv submission (v1) of the associated paper; official announcement or project page.",
    "unit": "resources",
    "precision": "day",
@@ -2649,22 +2758,38 @@
      "href": "https://github.com/kairos-agi/kairos32",
      "external": true,
      "t": "2026-12-07"
+    },
+    {
+     "id": "ds-form-hoi",
+     "label": "FORM-HOI",
+     "row": "human",
+     "date": "2026-12-09",
+     "precision": "day",
+     "x": "2026-12-09",
+     "reveal": "2026-12-09",
+     "note": "arXiv 2612.15683. Paper v1 date; not collection, release or preview-availability date.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-12-14",
+     "from": "master",
+     "href": "https://arxiv.org/abs/2612.15683",
+     "external": true,
+     "t": "2026-12-09"
     }
    ],
    "final": {
-    "papers": 32,
+    "papers": 33,
     "by_row": {
      "robot": 9,
-     "human": 9,
+     "human": 10,
      "synthetic": 8,
      "assets": 1,
      "mixed": 5
     }
    },
-   "summary": "32 dated resources from 2021 to 2026: 9 robot-recorded, 9 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 5 mixed origins. Collections overlap: their sizes are never added.",
+   "summary": "33 dated resources from 2021 to 2026: 9 robot-recorded, 10 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 5 mixed origins. Collections overlap: their sizes are never added.",
    "coverage": {
-    "included": 32,
-    "total": 46,
+    "included": 33,
+    "total": 47,
     "unit": "resources",
     "excluded": [
      {
@@ -2675,10 +2800,10 @@
     "note": "Several papers have later versions; current figures are not dated back to v1. A date is the first arXiv submission of the associated paper unless its row says otherwise; where a paper or announcement came earlier, the row says so."
    },
    "status": "partial",
-   "status_note": "Partial: 32 of 46 resources dated; 14 undated. Release and availability dates are not established.",
+   "status_note": "Partial: 33 of 47 resources dated; 14 undated. Release and availability dates are not established.",
    "sources": [
     {
-     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-10 and 2026-12-15",
+     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-10 and 2026-12-14 and 2026-12-15",
      "url": "https://arxiv.org/"
     },
     {
@@ -2885,6 +3010,12 @@
       "Kairos-Data",
       "Mixed origins",
       "Official announcement. Release of annotations, not original capture dates or first model release."
+     ],
+     [
+      "2026-12-09",
+      "FORM-HOI",
+      "Human observation and motion",
+      "arXiv 2612.15683. Paper v1 date; not collection, release or preview-availability date."
      ]
     ]
    }
@@ -4320,7 +4451,7 @@
     "included": 10,
     "total": 14,
     "unit": "findings",
-    "summary": "10 original estimates plotted from 14 annual-shipment findings. Full Research library: 21 report editions and 216 findings across all topics.",
+    "summary": "10 original estimates plotted from 14 annual-shipment findings. Full Research library: 24 report editions and 235 findings across all topics.",
     "excluded": [
      {
       "reason": "Repetitions of an estimate already drawn (one point per original estimate)",
@@ -4334,7 +4465,7 @@
     "note": "Installed base, revenue and other metrics are separate measures and are not drawn on this scale."
    },
    "status": "partial",
-   "status_note": "10 original estimates plotted from 14 annual-shipment findings. The full Research library contains 21 report editions and 216 findings across all topics. This chart covers global annual shipments in units only.",
+   "status_note": "10 original estimates plotted from 14 annual-shipment findings. The full Research library contains 24 report editions and 235 findings across all topics. This chart covers global annual shipments in units only.",
    "sources": [
     {
      "label": "Research Conclusions Atlas, checked 2026-11-24",
