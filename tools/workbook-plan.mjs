@@ -12,6 +12,7 @@
 //   node tools/workbook-plan.mjs preflight <plan.json> --from <export.json> [--private <payload.json>]
 //   node tools/workbook-plan.mjs readback <plan.json> --from <export.json> [--private <payload.json>] [--previous <export.json>]
 //   node tools/workbook-plan.mjs simulate <plan.json> --from <export.json> --out <export.json> --private <payload.json>
+//   (preflight, readback and simulate also need --workbook-id <ID> when a private cell links to the workbook itself)
 //   node tools/workbook-plan.mjs summary <plan.json>
 //   node tools/workbook-plan.mjs hash <file>
 //
@@ -44,9 +45,14 @@ export const isPrivateCell = (sheet, header) => !PUBLIC_SHEETS.has(sheet) || Boo
 export const LIVE_FIELDS = { Humanoids: new Set(['Valuation']), Investment: new Set(['PRICE', 'CHANGE_PCT', 'MARKET_CAP', 'LAST_TRADE', 'DATA_DELAY_MIN', 'QUOTE_STATUS']) };
 const LIVE_VALUE = /^-?[\d,]*\.?\d+%?$|^\d{1,2}\/\d{1,2}\/\d{4} \d{1,2}:\d{2}:\d{2}$|^$/;
 
+// A private cell that links to the workbook itself writes the address as this token. Whoever runs the tool gives the real
+// ID with --workbook-id, so no plan and no payload ever holds the address. A literal Google link is still refused.
+export const WORKBOOK_TOKEN = '{{workbook}}';
+const WORKBOOK_ID = /^[A-Za-z0-9_-]{30,}$/;
 const FORBIDDEN = [
   [/docs\.google\.com\/|drive\.google\.com\//, 'a Google Docs, Sheets or Drive link'],
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, 'an email address'],
+  [/\{\{workbook\}\}/, 'a reference to the workbook, which belongs in the private payload'],
 ];
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const DAY = /^\d{4}(-\d{2}(-\d{2})?)?$/;
@@ -192,11 +198,14 @@ export function validatePayload(plan, payload, bytes) {
 }
 
 // Clear values of a cell, key or unique entry: from the public plan, or from the private payload.
-const resolver = (plan, payload) => (op, column, kind, entry) => {
+// The workbook token becomes the real address only here, in memory; without the ID the value cannot be verified.
+const resolver = (plan, payload, workbookId = null) => (op, column, kind, entry) => {
   const clear = kind === 'proposed' ? entry.proposed : kind === 'previous' ? entry.expected_previous : entry.value;
   if (clear !== undefined) return clear;
   if (kind === 'previous' && entry.expected_previous_hmac === undefined) return '';
-  return payload?.values?.[payloadKey(op.op_id, column, kind)];
+  const value = payload?.values?.[payloadKey(op.op_id, column, kind)];
+  if (!value?.includes(WORKBOOK_TOKEN)) return value;
+  return WORKBOOK_ID.test(workbookId ?? '') ? value.replaceAll(WORKBOOK_TOKEN, `https://docs.google.com/spreadsheets/d/${workbookId}`) : undefined;
 };
 
 // --- Phase 1 authoring: a draft with every value in clear becomes the public plan and the private payload -------------
@@ -287,8 +296,8 @@ export function slotProblems(exportData, op, { after = false } = {}) {
   return [];
 }
 
-export function preflight(plan, exportData, payload = null) {
-  const value = resolver(plan, payload);
+export function preflight(plan, exportData, payload = null, workbookId = null) {
+  const value = resolver(plan, payload, workbookId);
   const cells = [];
   const problems = [];
   for (const op of plan.operations) {
@@ -330,8 +339,8 @@ export function preflight(plan, exportData, payload = null) {
   return { problems, cells: cells.length, pending: count('pending'), applied: count('applied'), conflicts: count('conflict'), unverifiable: count('unverifiable') };
 }
 
-export function readback(plan, exportData, payload = null, previous = null) {
-  const value = resolver(plan, payload);
+export function readback(plan, exportData, payload = null, previous = null, workbookId = null) {
+  const value = resolver(plan, payload, workbookId);
   const differences = [];
   let checked = 0;
   const targets = new Set();
@@ -398,9 +407,9 @@ export function readback(plan, exportData, payload = null, previous = null) {
   return { checked, differences, neighbours, unexpected, live, compared: Boolean(previous) };
 }
 
-export function simulate(plan, exportData, payload) {
+export function simulate(plan, exportData, payload, workbookId = null) {
   const out = structuredClone(exportData);
-  const value = resolver(plan, payload);
+  const value = resolver(plan, payload, workbookId);
   for (const op of plan.operations) {
     const rows = out[op.sheet];
     while (rows.length < op.row) rows.push([]);
@@ -487,15 +496,17 @@ function main() {
     const { payload, bytes } = loadPayload();
     const problems = validatePlan(plan, { text: planBytes.toString('utf8'), payload, payloadBytes: bytes });
     if (problems.length) { console.error('The plan is not valid:'); fail(problems); }
+    const workbookId = arg('--workbook-id');
+    if (Object.values(payload?.values ?? {}).some((v) => v.includes(WORKBOOK_TOKEN)) && !WORKBOOK_ID.test(workbookId ?? '')) fail(['this plan links to the workbook itself: --workbook-id <ID of the master> is required']);
     const exportData = readJson(arg('--from'));
     if (command === 'preflight') {
-      const r = preflight(plan, exportData, payload);
+      const r = preflight(plan, exportData, payload, workbookId);
       console.log(`Preflight ${plan.plan_id}: ${r.cells} cells, ${r.pending} to write, ${r.applied} already written, ${r.conflicts} conflicts, ${r.unverifiable} need the private payload.`);
       if (r.problems.length) fail(r.problems);
     } else if (command === 'readback') {
       // Without the export taken just before the write, changes outside the plan cannot be ruled out: refuse.
       if (!arg('--previous')) fail(['--previous <export taken just before the write> is required: without it, changes outside the plan are not checked']);
-      const r = readback(plan, exportData, payload, readJson(arg('--previous')));
+      const r = readback(plan, exportData, payload, readJson(arg('--previous')), workbookId);
       const receipt = {
         plan_id: plan.plan_id,
         public_plan_sha256: sha256(planBytes),
@@ -510,7 +521,7 @@ function main() {
       if (r.differences.length || r.unexpected.length) fail([...r.differences, ...r.unexpected.slice(0, 50).map((c) => `${c}: changed outside the plan`), ...(r.unexpected.length > 50 ? [`(and ${r.unexpected.length - 50} more)`] : [])]);
     } else {
       if (!arg('--out')) fail(['--out is required']);
-      writeFileSync(arg('--out'), JSON.stringify(simulate(plan, exportData, payload)));
+      writeFileSync(arg('--out'), JSON.stringify(simulate(plan, exportData, payload, workbookId)));
       console.log(`Simulated ${plan.plan_id} on a copy of the export: ${arg('--out')} (private, outside Git).`);
     }
   } else if (command === 'summary') {

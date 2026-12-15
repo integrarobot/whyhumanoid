@@ -7135,7 +7135,6 @@
         "source:2015-01-06:investment-theses-20-nabtesco",
         "source:undated:investment-theses-22-hyundai-motor",
         "source:2024-04-18:investment-theses-23-symbotic",
-        "source:undated:investment-theses-24-autostore",
         "source:2025-07-10:investment-theses-25-autostore",
         "source:undated:investment-theses-29-zhejiang-shuanghuan-driveline",
         "source:undated:investment-theses-30-hexagon",
@@ -7144,7 +7143,6 @@
         "source:undated:investment-theses-33-shenzhen-inovance-technology",
         "source:undated:investment-theses-35-novanta",
         "source:undated:investment-theses-36-novanta",
-        "source:undated:investment-theses-37-keyence",
         "source:undated:investment-theses-38-keyence",
         "source:undated:investment-theses-39-keyence",
         "source:undated:investment-theses-41-zhejiang-sanhua-intelligent-controls",
@@ -7182,21 +7180,22 @@
         "source:2026-08-05:investment-theses-96-obic-business-consultants",
         "source:undated:investment-theses-98-indie-semiconductor-inc",
         "source:undated:investment-theses-99-indie-semiconductor-inc",
-        "source:2026-10-09:investment-theses-34-analog-devices"
+        "source:2022-10-13:investment-theses-34-analog-devices",
+        "source:2026-10-09:investment-theses-new-analog-devices-fpa"
       ],
       "status": "awaiting_write",
-      "operations": 112,
-      "cells": 289,
-      "private_cells": 289,
-      "public_plan_sha256": "86480fb1fbc76622c2b64cdc795f7f6c747b368a68b9d60f228212153f9dcc04",
+      "operations": 111,
+      "cells": 302,
+      "private_cells": 302,
+      "public_plan_sha256": "2c47e3e3d3241765affeede7635bd0acc1f35aa214b7f1603fe732d41f44cffa",
       "private_payload": {
         "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
-        "cells": 289,
-        "sha256": "a7424ad7b2fa5126c9f7774e7fe806fe6e48642f975a6a4be08620a453f9f031"
+        "cells": 302,
+        "sha256": "bbdf85f8e868aa59d77499f51b12102f8c4e43260c5d8ace7073c4ff08a62001"
       },
       "request": "WH-20261215-CATALOGUE-TRUST-01",
       "rebased_from": "d2790fa4e72b7cc4660814f98fa51e2b1ff9ba2d546aee3f430f2f494a6082ba",
-      "rebase_reason": "The first version left the THESIS_* columns of Investment stale and added facts from documents closed to the public. This version updates both tabs, withdraws those additions and replaces row 34 with a public source."
+      "rebase_reason": "The first version left the THESIS_* columns of Investment stale and added facts from documents closed to the public or not to be distributed. This version updates both tabs, withdraws those additions, keeps row 34 and its ID as a metadata-only record and adds a separate thesis from a public source."
     },
     {
       "plan_id": "WP-20261215-held-additions-corrections-01",
