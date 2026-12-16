@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261216-1407-fase1-noticias-16-12",
+  "tarea": "Actualización semanal de Why Humanoid? desde la newsletter de Integrarobot, fase 1 de 3 (investigación y plan) de la edición del 16/12/2026, solo la sección de noticias.",
+  "origen": "Tarea programada de los miércoles a las 14:00 (Europe/Madrid).",
+  "fecha": "2026-12-16T14:07:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Edición leída: «Los robots humanoides van a disparar la demanda de expertos en robótica» (16/12/2026), sección «Más noticias de IA Física y robótica», 20 noticias en su orden.",
+    "Plan WP-20261216-integrarobot-expertos-robotica: 4 operaciones y 17 celdas públicas, sin celdas privadas: Software E23:F23 Mochi 2 (Genmo) en la lista de world models; Humanoids fila 269 Diden Humanoid (Diden Robotics, identidad); Other Robots A102:C102 Roobot! (HYPRLABS); Other Robots G3 Pollen con el press kit de Microduck y la corrección de «open-source».",
+    "Resultado por noticia: 4 previstas (2, 14, 15, 20), 11 ya incorporadas durante la semana (3 a 11, 13, 16, 17), 2 fuera de alcance (1 Skydive, 12 Neuralink) y 2 pendientes de verificación (18 LG UL 3115, 19 Westmag).",
+    "state.json: traspaso awaiting_write, tres entradas nuevas en known_pending (carga de 30 kg de Diden, certificado UL 3115 de LG, Westmag) y línea en runs; fichero de la ejecución ops/weekly-update/runs/2026-12-16-integrarobot.json."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/914"
+    },
+    {
+      "etiqueta": "Edición",
+      "url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar"
+    },
+    {
+      "etiqueta": "Plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/claude/project-thread-aqgm05/ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json"
+    }
+  ],
+  "despliegue": [
+    "No aplica: fase 1, sin escritura en el libro ni publicación. PR 914 con el plan y el estado, pendiente de CI y fusión."
+  ],
+  "verificaciones": [
+    "Libro: modificado 2026-12-16T09:15:15.469Z según los metadatos de Drive; se usó la exportación privada tomada a esa misma hora.",
+    "workbook-plan check (64 planes) y preflight: 17 celdas por escribir, 0 ya escritas, 0 conflictos; simulate sobre una copia en verde; check-public en verde.",
+    "Fuentes primarias leídas: blog de Genmo (14/12), página de productos de Diden Robotics, blog de HYPRLABS (10/12), press kit de Microduck, nota de LG (14/12) y página de Westmag (14/12).",
+    "check-workbook y export-database fallan ya sobre el libro sin el plan: Deployment Updates fila 77 (du_001d1e35f94e), una referencia de prior_revisions a un registro de Deployments no es una revisión guardada. Es previo e independiente de este plan."
+  ],
+  "pendientes": [
+    "Escritura y relectura de las 17 celdas (Codex).",
+    "Resolver el fallo previo de Deployment Updates fila 77 antes de exportar en la fase 3.",
+    "known_pending nuevos: carga de 30 kg de Diden sin ficha técnica; certificado UL 3115 de LG sin listado del certificador; Westmag sin producto de actuador nombrado. Los pendientes anteriores no se han revisado en esta ejecución.",
+    "La edición no se marca como procesada hasta publicar y verificar."
+  ],
+  "siguiente_accion": "Codex, automatización «Incorporar newsletters a Why Humanoid?» (15:00 Europe/Madrid): preflight en la hoja viva, escritura de las 17 celdas literales, relectura y recibo. Después Claude hace la relectura propia y publica (fase 3)."
+}

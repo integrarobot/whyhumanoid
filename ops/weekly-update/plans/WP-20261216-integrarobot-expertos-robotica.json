@@ -1,0 +1,565 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261216-integrarobot-expertos-robotica",
+  "created_at": "2026-12-16T13:40:00Z",
+  "created_by": "claude/opus-5.5 (weekly run of 2026-12-16)",
+  "note": "Phase 1 of the 2026-12-16 edition (news section only). Four operations on free tabs (Software world-model list, Humanoids, Other Robots twice); no private cells. Eleven items were already incorporated by the daily catalogue work of the week.",
+  "basis": {
+    "workbook_modified_time": "2026-12-16T09:15:15.469Z"
+  },
+  "editions": [
+    {
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+      "title": "Los robots humanoides van a disparar la demanda de expertos en robótica",
+      "published": "2026-12-16",
+      "section": "Más noticias de IA Física y robótica",
+      "item_count": 20
+    }
+  ],
+  "items": [
+    {
+      "item_id": "openai-skydive",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 1,
+      "title": "OpenAI: Skydive (Tutor Intelligence robot test)",
+      "link": "https://openai.com/index/meet-skydive/",
+      "new_information": "OpenAI's Skydive lets ChatGPT operate a Mac by voice or text; Tutor Intelligence posted on X that it tried it on a robot.",
+      "entity": {
+        "exists": true,
+        "where": "Tutor Intelligence, Other Robots A54; Skydive absent"
+      },
+      "outcome": "out_of_scope",
+      "ops": [],
+      "reason": "Skydive is a desktop computer-use agent, not robot software. The robot use is a single X post by a Tutor Intelligence person, with no robot model, task scope or results page. Covered as News only."
+    },
+    {
+      "item_id": "genmo-mochi-2",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 2,
+      "title": "Genmo: Mochi 2 world model",
+      "link": "https://www.genmo.ai/blog/mochi2",
+      "new_information": "Genmo blog of 2026-12-14: Mochi 2, a 45B sparse mixture-of-experts world model for robot simulation and control. Genmo reports zero-shot results on two bimanual YAM setups (56 task and object conditions) and a Unitree G1 with dexterous hands (21 tasks), each completed within two attempts; release of code or weights not stated.",
+      "entity": {
+        "exists": false,
+        "where": "Genmo and Mochi 2 absent from the workbook"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "unitree-robotskills",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 3,
+      "title": "Unitree: RobotSkills expansion",
+      "link": "https://github.com/unitreerobotics/unitree_robotskills",
+      "new_information": "Expanded open-source agent skill library.",
+      "entity": {
+        "exists": true,
+        "where": "Software A154 (Unitree RobotSkills, README reviewed 14 December) and its enrichment row"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Incorporated during the week from the same repository."
+    },
+    {
+      "item_id": "generalist-gen-1-6",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 4,
+      "title": "Generalist: GEN-1.6",
+      "link": "https://generalistai.com/blog/gen-1.6",
+      "new_information": "GEN-1.6 claims to beat GEN-1.5 with 1.4% of its pretraining compute.",
+      "entity": {
+        "exists": true,
+        "where": "Software A40 (Generalist), December 8 GEN-1.6 update already recorded"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "The same provider comparison, with its caveat, is already in the description."
+    },
+    {
+      "item_id": "nvidia-robota-rsi",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 5,
+      "title": "NVIDIA: Robota-RSI",
+      "link": "https://robota-ai.github.io/robota-rsi/",
+      "new_information": "Agent improves from its own attempts in simulation with fixed model weights.",
+      "entity": {
+        "exists": true,
+        "where": "Software A99 (Robota-RSI (NVIDIA)) and enrichment row"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Same project page already catalogued."
+    },
+    {
+      "item_id": "current-robotics-currentdojo",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 6,
+      "title": "Current Robotics: CurrentDojo",
+      "link": "https://current-robotics.com/blog/currentdojo",
+      "new_information": "18 tasks on four physical robot setups.",
+      "entity": {
+        "exists": true,
+        "where": "Benchmarks row 38 (bm-currentdojo) with dated Benchmark Results"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Benchmark and results table retrieved 2026-12-14 already in the evaluation atlas."
+    },
+    {
+      "item_id": "artificial-analysis-aa-robotics",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 7,
+      "title": "Artificial Analysis: AA-Robotics physical arm",
+      "link": "https://artificialanalysis.ai/articles/aa-robotics",
+      "new_information": "First AA-Robotics results with a physical arm.",
+      "entity": {
+        "exists": true,
+        "where": "Benchmarks row 33 (AA-Robotics v0.1, physical arm) with results"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Same article already in the evaluation atlas."
+    },
+    {
+      "item_id": "reflection-rm-1",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 8,
+      "title": "Reflection Robotics: RM-1",
+      "link": "https://reflectionrobotics.co/blog/rm-1",
+      "new_information": "Model for programming industrial arms, based on internal trials.",
+      "entity": {
+        "exists": true,
+        "where": "Software A98 (RM-1 (Reflection Robotics))"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Same post already catalogued with its internal-trial caveat."
+    },
+    {
+      "item_id": "roboforce-rf-0-5",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 9,
+      "title": "RoboForce: RF-0.5",
+      "link": "https://www.roboforce.ai/rf-0-5",
+      "new_information": "24-hour test on research arms.",
+      "entity": {
+        "exists": true,
+        "where": "Software A103 (RF-0.5 (RoboForce))"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Same page and 24-hour figure already catalogued."
+    },
+    {
+      "item_id": "nvidia-form-hoi",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 10,
+      "title": "NVIDIA: FORM-HOI dataset",
+      "link": "https://nvidia-isaac.github.io/FORM-HOI/",
+      "new_information": "Human object-manipulation recordings.",
+      "entity": {
+        "exists": true,
+        "where": "Datasets row 48 (ds-form-hoi) and its Dataset Metrics"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Dataset and paper-scope metrics already in the data atlas."
+    },
+    {
+      "item_id": "instinct-instinctgrind",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 11,
+      "title": "Instinct Robotics: InstinctGrind cell",
+      "link": "https://www.instinct-robotics.com/instinctgrind",
+      "new_information": "Cell that scans castings and generates roughing paths.",
+      "entity": {
+        "exists": true,
+        "where": "Other Robots A97 (InstinctGrind) and Deployments cases at Duraloy and Harmony Castings"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Product and two cases already recorded; the newsletter adds no new site or status."
+    },
+    {
+      "item_id": "neuralink-robotic-arm",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 12,
+      "title": "Neuralink: brain-controlled robotic arm at home",
+      "link": "https://neuralink.com/updates/robotic-arm-embodiment/",
+      "new_information": "Neuralink update dated 2026-12-08 on robotic-arm control by study participants.",
+      "entity": {
+        "exists": false,
+        "where": "Neuralink absent"
+      },
+      "outcome": "out_of_scope",
+      "ops": [],
+      "reason": "Assistive brain-computer-interface research; the update page as read names no arm maker or model, participant count or task outcomes. Covered as News only."
+    },
+    {
+      "item_id": "amazon-rivr-austin",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 13,
+      "title": "Amazon: doorstep delivery robot tests in Austin",
+      "link": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+      "new_information": "Small-scale Austin tests of robots that carry packages to doors.",
+      "entity": {
+        "exists": true,
+        "where": "Other Robots A96 (RIVR / Amazon delivery robots) and the Deployments case of its Austin field test"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Same Amazon page already recorded as a field test."
+    },
+    {
+      "item_id": "diden-humanoid",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 14,
+      "title": "Diden Robotics: industrial humanoid lifting 30 kg",
+      "link": "https://x.com/didenrobotics/status/2130181063238648145",
+      "new_information": "Diden Robotics (Seoul) lists the Diden Humanoid on its product page, designed for stairs, ladders and narrow passageways; a company video on X shows it lifting a 30 kg load.",
+      "entity": {
+        "exists": false,
+        "where": "Diden Robotics absent from the workbook"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ],
+      "reason": "The identity row is planned. The 30 kg lift is a single company video, not a rated payload: under the Verification Standard it is not written as a payload and stays pending."
+    },
+    {
+      "item_id": "hyprlabs-roobot",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 15,
+      "title": "HYPRLABS: Roobot! delivery robot",
+      "link": "https://hypr.co/blog/meet-roobot-the-worlds-first-robo-courier",
+      "new_information": "HYPRLABS blog of 2026-12-10: Roobot!, a two-wheeled transforming delivery robot (22 lb payload, up to 25 mph on road) starting paid deliveries for café patrons at SHACK15 in San Francisco; a city pilot programme to be announced in 2027.",
+      "entity": {
+        "exists": false,
+        "where": "HYPRLABS and Roobot absent"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-003"
+      ],
+      "reason": "Other Robots entry only. No Deployments case: the company post names a venue but no operating period, fleet size or supervision mode, and no customer or operator confirmation."
+    },
+    {
+      "item_id": "bfl-mimic",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 16,
+      "title": "Black Forest Labs acquires mimic robotics",
+      "link": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+      "new_information": "Acquisition announced 2026-12-10.",
+      "entity": {
+        "exists": true,
+        "where": "Software A77 (FLUX-mimic), ownership update of 2026-12-10 already recorded"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Same announcement already recorded without renaming the model."
+    },
+    {
+      "item_id": "noble-moby",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 17,
+      "title": "Noble Machines: next-generation Moby pre-orders",
+      "link": "https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby",
+      "new_information": "Pre-orders open; shipments planned for Q2 2027.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 261 (Noble Machines Moby) and row 109"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Pre-orders and Q2 2027 shipping plan already recorded."
+    },
+    {
+      "item_id": "lg-ul-3115",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 18,
+      "title": "LG: UL 3115 certification of its VLA software",
+      "link": "https://www.lgcorp.com/media/release/30891",
+      "new_information": "LG release of 2026-12-14: UL Solutions certified LG Electronics' VLA model (built on NVIDIA Isaac GR00T 1.7) under UL 3115; LG says it applies to the software, not the robot hardware; CLOiD was used in an initial proof of concept at LG's Tennessee factory.",
+      "entity": {
+        "exists": true,
+        "where": "LG CLOiD, Humanoids row 139 and its laundry proof-of-concept Deployments case; certification absent"
+      },
+      "outcome": "pending_verification",
+      "ops": [],
+      "reason": "A Safety Evidence certificate row needs the certifier's listing (certificate identifier and validity), which the LG release does not give; a manufacturer release alone is not a listed certificate under the safety atlas contract, and the scope is software, not the CLOiD robot."
+    },
+    {
+      "item_id": "westmag-series-a",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 19,
+      "title": "Westmag: USD 80M Series A for actuators and drone motors",
+      "link": "https://www.westmag.com/series-a",
+      "new_information": "Westmag (South San Francisco) announced on 2026-12-14 an USD 80M Series A led by a16z and Lightspeed, says it ships over 10,000 motors a month per line per shift and is commissioning two more factories; no humanoid customer named.",
+      "entity": {
+        "exists": false,
+        "where": "Westmag absent"
+      },
+      "outcome": "pending_verification",
+      "ops": [],
+      "reason": "Components is one product per row: no actuator model or datasheet is named. Funding of a private company has no catalogue row, and no robot maker is named as a customer. Needs a product page or datasheet before a Components row (by ID)."
+    },
+    {
+      "item_id": "pollen-microduck",
+      "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+      "order": 20,
+      "title": "Hugging Face / Pollen Robotics: Microduck",
+      "link": "https://pollen-robotics.com/microduck/press-kit/",
+      "new_information": "Microduck: 25 cm, 825 g biped with 15 degrees of freedom, USD 399 introductory before taxes and shipping; first deliveries targeted before Christmas 2026 in North America and Europe; software open source under Apache 2.0, while the press kit says the mechanical and electronic design files are not.",
+      "entity": {
+        "exists": true,
+        "where": "Pollen, Other Robots EDUBOTS row 3 (description calls its robots open-source)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-004"
+      ],
+      "reason": "Corrects the open-source wording and adds the press-kit facts. The start of shipping rests on an X post by Hugging Face's chief executive; the description keeps the press kit's target."
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "genmo-mochi-2",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 23,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "E",
+          "header": "WORLD MODEL",
+          "value": "Mochi 2 (Genmo)"
+        },
+        "unique": [
+          {
+            "column": "F",
+            "header": "URL",
+            "value": "https://www.genmo.ai/blog/mochi2"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "E",
+          "header": "WORLD MODEL",
+          "expected_previous": "",
+          "proposed": "Mochi 2 (Genmo)"
+        },
+        {
+          "column": "F",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.genmo.ai/blog/mochi2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.genmo.ai/blog/mochi2",
+          "publisher": "Genmo",
+          "published": "2026-12-14",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "diden-humanoid",
+      "kind": "append_row",
+      "sheet": "Humanoids",
+      "row": 269,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Diden Humanoid"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "Web",
+            "value": "https://www.didenrobotics.com/en/products"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Lab",
+          "expected_previous": "",
+          "proposed": "Diden Robotics"
+        },
+        {
+          "column": "B",
+          "header": "Robot",
+          "expected_previous": "",
+          "proposed": "Diden Humanoid"
+        },
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "",
+          "proposed": "https://www.didenrobotics.com/en/products"
+        },
+        {
+          "column": "D",
+          "header": "X",
+          "expected_previous": "",
+          "proposed": "https://x.com/didenrobotics"
+        },
+        {
+          "column": "G",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "South Korea"
+        },
+        {
+          "column": "X",
+          "header": "Model checked",
+          "expected_previous": "",
+          "proposed": "Diden Humanoid; identity and stated design environment reviewed 2026-12-16 on the maker's product page. Separate from the maker's Diden Spider quadruped and Diden Walker biped work platforms with magnetic feet."
+        },
+        {
+          "column": "Y",
+          "header": "Platform / mobility",
+          "expected_previous": "",
+          "proposed": "Industrial humanoid that the maker says is designed for existing industrial environments, including stairs, ladders and narrow passageways; leg or wheel architecture not stated on the reviewed page."
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "",
+          "proposed": "Price, order availability and deliveries not established in the reviewed product page."
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources."
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "",
+          "proposed": "A company video on X (December 2026) shows the robot lifting a 30 kg load; it is a demonstration, not a rated payload. Obtain rated specifications, availability and any customer deployment before planning."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "",
+          "proposed": "2026-12-16 | https://www.didenrobotics.com/en/products (product line); https://x.com/didenrobotics/status/2130181063238648145 (company video, 30 kg lift demonstration)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.didenrobotics.com/en/products",
+          "publisher": "Diden Robotics",
+          "published": "2026",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://x.com/didenrobotics/status/2130181063238648145",
+          "publisher": "Diden Robotics (X)",
+          "published": "2026-12",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "hyprlabs-roobot",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 102,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Roobot! (HYPRLABS)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://hypr.co/blog/meet-roobot-the-worlds-first-robo-courier"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Roobot! (HYPRLABS)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://hypr.co/blog/meet-roobot-the-worlds-first-robo-courier"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Two-wheeled transforming delivery robot from HYPRLABS (San Francisco), with a compact mode for storage and charging and a mission mode for longer trips; the company states a 22 lb payload and up to 25 mph on the road. Its post of 2026-12-10 says paid deliveries start for café patrons at SHACK15 in San Francisco and that a first city pilot programme will be announced in 2027. Fleet size, supervision mode and delivery volumes are not stated; these are company claims, not an observed operation."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://hypr.co/blog/meet-roobot-the-worlds-first-robo-courier",
+          "publisher": "HYPRLABS",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "pollen-microduck",
+      "kind": "update_cells",
+      "sheet": "Other Robots",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "E",
+          "header": "EDUBOTS",
+          "value": "Pollen"
+        },
+        "unique": [
+          {
+            "column": "F",
+            "header": "URL",
+            "value": "https://www.pollen-robotics.com/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "DESCRIPTION",
+          "expected_previous": "Pollen Robotics (part of Hugging Face): builds expressive open-source robots for AI builders and makers, including Reachy Mini, Microduck and Reachy 2.",
+          "proposed": "Pollen Robotics (Bordeaux; Hugging Face's robotics team since April 2025): builds expressive robots for AI builders and makers, including Reachy Mini, Microduck and Reachy 2. Microduck press kit (reviewed 2026-12-16): 25 cm, 825 g biped with 15 degrees of freedom, USD 399 introductory price before taxes and shipping, first deliveries targeted before Christmas 2026 in North America and Europe. Its software is open source under Apache 2.0; the press kit says the mechanical and electronic design files are not, so it is not open-source hardware."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pollen-robotics.com/microduck/press-kit/",
+          "publisher": "Pollen Robotics",
+          "published": "2026",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
