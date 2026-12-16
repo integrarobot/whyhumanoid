@@ -13892,6 +13892,22 @@
    "evidence": null
   },
   {
+   "id": "mfr_diden_robotics",
+   "slug": "diden-robotics",
+   "name": "Diden Robotics",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    266
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
    "id": "mfr_star_era",
    "slug": "star-era",
    "name": "Star Era",

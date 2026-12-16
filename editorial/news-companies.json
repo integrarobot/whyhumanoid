@@ -185,12 +185,18 @@
     },
     "nl-2026-12-16-los-robots-humanoides-van-a-disparar/14": {
       "content_sha256": "b91e448a84c534d70cd5bfd8d8a4c2ae43876f881ee35470925ea9a4fca6ff98",
-      "reviewer": "Claude",
+      "reviewer": "Codex",
       "reviewed_on": "2026-12-16",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Diden Robotics"
-      ]
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_diden_robotics",
+          "company_path": "/companies/diden-robotics/",
+          "relation": "subject",
+          "note": "The official Diden Robotics product page (https://www.didenrobotics.com/en/products) establishes the newly catalogued manufacturer. The video is a 30 kg lift demonstration, not a rated payload."
+        }
+      ],
+      "note": "Company identity only: the weekly item says industrial humanoid without naming an exact model."
     },
     "nl-2026-12-16-los-robots-humanoides-van-a-disparar/15": {
       "content_sha256": "5a9e7a200bcbc75be0b921373d537a93ce5903ca5fd14617b6e6e97f039a0d8f",
@@ -1289,12 +1295,18 @@
     "roundup-2026-12-09-why-humanoid-daily/01": {
       "content_sha256": "1f529b7a40d16806120aad52d3f58dc4221b885fb5cce1abae92b287f6e08a7c",
       "reviewer": "Codex",
-      "reviewed_on": "2026-12-09",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Diden Robotics"
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_diden_robotics",
+          "company_path": "/companies/diden-robotics/",
+          "relation": "subject",
+          "robot": 266,
+          "note": "The official Diden Robotics product page (https://www.didenrobotics.com/en/products) establishes the newly catalogued manufacturer. The video is a 30 kg lift demonstration, not a rated payload."
+        }
       ],
-      "note": "Diden is the named maker. The generic word Humanoid is the robot description, not the company Humanoid (The Humanoid)."
+      "note": "The Daily headline names Diden Humanoid exactly."
     },
     "roundup-2026-12-09-why-humanoid-daily/02": {
       "content_sha256": "0cdf2010e9eb78dc7b2efc02fbb0006bb565d810d2514ab7cdafb2cf5a1925b0",
