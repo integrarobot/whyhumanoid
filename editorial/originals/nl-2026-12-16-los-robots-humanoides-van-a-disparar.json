@@ -1,0 +1,112 @@
+{
+  "edition_id": "nl-2026-12-16-los-robots-humanoides-van-a-disparar",
+  "language": "es",
+  "title": "Los robots humanoides van a disparar la demanda de expertos en robótica",
+  "body_markdown": "Hasta que en el ámbito financiero no se empezó a comentar que podía existir una burbuja en las valoraciones de las empresas de Inteligencia Artificial, casi nadie había escuchado hablar de la **paradoja de Jevons**.\n\n> La paradoja de Jevons ocurre cuando una mejora en la eficiencia al usar un recurso reduce su coste relativo y, en vez de bajar el consumo total, lo hace aumentar porque crece la demanda y se abren **nuevos usos**.\n\nY esto de los nuevos usos es lo que más me interesa porque nos presenta un abanico enorme de posibilidades a la hora de trabajar y emprender en el ámbito de la robótica.\n\nA este respecto, lo que hoy quiero pedirte es que leas la [guía de robots humanoides](https://www.udit.es/landings/guia-de-robotica-humanoide-e-ia-fisica/), que he escrito gracias a la colaboración con UDIT, con el foco puesto en ayudar a aquellas personas que quieren meterse en este mundo de la robótica y no saben por dónde empezar.\n\nEmpezar estudiando es una de las mejores opciones, porque volviendo a lo de Jevons, lo que puede pasar en el momento en el que empiecen a venderse los robots por miles, luego cientos de miles y finalmente millones, es que se va a generar toda una economía en torno a este nuevo producto y esto va a generar oportunidades inmensas para mucha gente.\n\nPensemos por ejemplo en lo ocurrido con el sector del automóvil, donde además de los fabricantes de coches miles de empresas y millones de personas se han visto beneficiadas de poder trabajar en ello por ejemplo en la venta de combustible, recambios, reparaciones, …\n\nEntonces con los robots humanoides va a ocurrir algo similar, pero no solo por los propios humanoides, sino por el impulso general que va a tener la robótica en el momento en el que empiece a estar dotada de autonomía gracias a la Inteligencia Artificial. Y a partir de ahí, por todo lo nuevo que va a aparecer a medida que esta tecnología se vaya implantando en el mercado.\n\nAsí que, te animo a leer la guía e informarte sobre el Grado de Robótica que realiza UDIT, si no sabes aún por dónde empezar para meterte a fondo en el apasionante mundo de los robots humanoides.\n\nTambién aprovecho esta newsletter para contarte que sigo mejorando Whyhumanoid y me encantaría que probaras la sección de [simuladores](https://whyhumanoid.com/simulators/), a ver qué te parece.",
+  "more_news": {
+    "status": "present",
+    "note": null,
+    "items": [
+      {
+        "position": 1,
+        "headline": "🎙️ OpenAI ha presentado Skydive para que ChatGPT pueda manejar el Mac con instrucciones de voz o por escrito.",
+        "body_markdown": "## Modelos y software para robots\n\n🎙️ [OpenAI](https://openai.com/index/meet-skydive/) ha presentado **Skydive** para que ChatGPT pueda manejar el Mac con instrucciones de voz o por escrito. Los de [Tutor Intelligence](https://x.com/joshgruenstein/status/2132690652102037679) lo han probado con un robot: conectaron Skydive a sus controles y le pidieron en voz alta que hiciera una tarea. Según el equipo, le salió a la primera."
+      },
+      {
+        "position": 2,
+        "headline": "🤖 Genmo presentó Mochi 2, un modelo del mundo que predice vídeo y sirve para simular y controlar robots.",
+        "body_markdown": "🤖 [Genmo](https://www.genmo.ai/blog/mochi2) presentó Mochi 2, un modelo del mundo que predice vídeo y sirve para simular y controlar robots. La empresa informa de que un Unitree G1 completó **21 tareas en un máximo de dos intentos por tarea**, sin teleoperación durante la ejecución. Una persona daba la instrucción en cada etapa."
+      },
+      {
+        "position": 3,
+        "headline": "⚙️ Unitree amplió RobotSkills, su biblioteca de código abierto para que los agentes usen funciones de robots compatibles.",
+        "body_markdown": "⚙️ [Unitree](https://github.com/unitreerobotics/unitree_robotskills) amplió **RobotSkills**, su biblioteca de código abierto para que los agentes usen funciones de robots compatibles. El repositorio incluye navegación para el R1-D y una habilidad de plegado de camisetas para el G1-D."
+      },
+      {
+        "position": 4,
+        "headline": "📉 Generalist afirma que GEN-1.6 mejora a su versión anterior con el 1,4 % del cómputo de preentrenamiento y un 15 % menos de error medio de predicción en tareas físicas no vistas.",
+        "body_markdown": "📉 [Generalist](https://generalistai.com/blog/gen-1.6) afirma que GEN-1.6 mejora a su versión anterior con el **1,4 % del cómputo de preentrenamiento** y un 15 % menos de error medio de predicción en tareas físicas no vistas. Ese error mide predicción, no el porcentaje de tareas que completa un robot."
+      },
+      {
+        "position": 5,
+        "headline": "🔁 NVIDIA y Robota-RSI probaron cómo un agente puede mejorar sus instrucciones y herramientas con los resultados de sus intentos, sin cambiar los pesos del modelo.",
+        "body_markdown": "🔁 [NVIDIA y Robota-RSI](https://robota-ai.github.io/robota-rsi/) probaron cómo un agente puede mejorar sus instrucciones y herramientas con los resultados de sus intentos, sin cambiar los pesos del modelo. En los entornos de simulación usados para el ajuste, pasó de **31 a 168 aciertos en 340 pruebas**. Las demostraciones con brazos físicos no acreditan esa misma tasa."
+      },
+      {
+        "position": 6,
+        "headline": "🦾 Current Robotics publicó CurrentDojo, con 18 tareas repartidas entre cuatro configuraciones de robots físicos.",
+        "body_markdown": "## Pruebas y datos de entrenamiento\n\n🦾 [Current Robotics](https://current-robotics.com/blog/currentdojo) publicó CurrentDojo, con 18 tareas repartidas entre cuatro configuraciones de robots físicos. GPT-6.3 Astra logró completar el **66,7 % de los intentos con el Unitree G1**. La puntuación por avances parciales se mide por separado."
+      },
+      {
+        "position": 7,
+        "headline": "📊 Artificial Analysis publicó los primeros resultados de AA-Robotics con un brazo físico: 96 puntos para GPT-6.3 Astra frente a 79 para GPT-6.2 Astra.",
+        "body_markdown": "📊 [Artificial Analysis](https://artificialanalysis.ai/articles/aa-robotics) publicó los primeros resultados de AA-Robotics con un brazo físico: **96 puntos para GPT-6.3 Astra frente a 79 para GPT-6.2 Astra**. Son puntuaciones de esa prueba, no porcentajes de tareas completadas de forma autónoma."
+      },
+      {
+        "position": 8,
+        "headline": "🔧 Reflection Robotics presentó RM-1 para programar brazos industriales.",
+        "body_markdown": "🔧 [Reflection Robotics](https://reflectionrobotics.co/blog/rm-1) presentó RM-1 para programar brazos industriales. En dos ensayos internos de una hora, la empresa informa de un **98,91 % de éxito en 92 montajes completos** de electrónica. Son pruebas con entrenamiento específico para la tarea y con reintentos, no resultados de una fábrica cliente."
+      },
+      {
+        "position": 9,
+        "headline": "⏱️ RoboForce probó RF-0.5 durante 24 horas con brazos de investigación.",
+        "body_markdown": "⏱️ [RoboForce](https://www.roboforce.ai/rf-0-5) probó RF-0.5 durante 24 horas con brazos de investigación. Según la empresa, se manipuló correctamente el **99,1 % de 1.430 piezas**, contando los reintentos que acabaron bien. La prueba cubrió recogida, entrega y colocación de piezas, no inspección de defectos."
+      },
+      {
+        "position": 10,
+        "headline": "🎥 NVIDIA y FORM-HOI publicaron un trabajo con 43,6 horas de personas manipulando objetos.",
+        "body_markdown": "🎥 [NVIDIA y FORM-HOI](https://nvidia-isaac.github.io/FORM-HOI/) publicaron un trabajo con **43,6 horas** de personas manipulando objetos. El subconjunto disponible con acceso restringido tiene unas 29 horas. Las políticas para el G1 se probaron en simulación; las grabaciones no son horas de uso de un robot."
+      },
+      {
+        "position": 11,
+        "headline": "🏭 Instinct Robotics desarrolla una célula que escanea piezas de fundición y genera trayectorias de desbaste sin que el operario tenga que programar el robot a mano.",
+        "body_markdown": "## Casos de uso, pilotos y demostraciones\n\n🏭 [Instinct Robotics](https://www.instinct-robotics.com/instinctgrind) desarrolla una célula que escanea piezas de fundición y genera trayectorias de desbaste sin que el operario tenga que programar el robot a mano. En el caso ya documentado de Duraloy, una persona sigue señalando las zonas que hay que trabajar. La empresa anunció por separado [8 millones de dólares de financiación](https://x.com/weiyezha/status/2131087969486348660)."
+      },
+      {
+        "position": 12,
+        "headline": "🧠 Neuralink comunicó que algunos participantes del estudio CONVOY usaron en casa un brazo robótico controlado mediante una interfaz cerebral, por ejemplo para comer.",
+        "body_markdown": "🧠 [Neuralink](https://neuralink.com/updates/robotic-arm-embodiment/) comunicó que algunos participantes del estudio CONVOY usaron en casa un brazo robótico controlado mediante una interfaz cerebral, por ejemplo para comer. En sus pruebas, un nuevo método de calibración redujo el tiempo de cada ciclo de alimentación en más del 40 %. El dispositivo sigue en investigación."
+      },
+      {
+        "position": 13,
+        "headline": "📦 Amazon inició pruebas a pequeña escala en Austin con robots que llevan paquetes desde el vehículo hasta la puerta.",
+        "body_markdown": "📦 [Amazon](https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation) inició pruebas a pequeña escala en Austin con robots que llevan paquetes desde el vehículo hasta la puerta. Trabajan junto a los repartidores y con supervisión cercana. Amazon no ha publicado cuántos robots participan ni cuándo ampliaría las pruebas."
+      },
+      {
+        "position": 14,
+        "headline": "🏋️ Diden Robotics mostró a su humanoide industrial levantándose y llevando una carga de 30 kilos.",
+        "body_markdown": "🏋️ [Diden Robotics](https://x.com/didenrobotics/status/2130181063238648145?s=46) mostró a su humanoide industrial levantándose y llevando una carga de **30 kilos**. El vídeo documenta esa maniobra concreta; la empresa no aporta en ese anuncio una capacidad nominal, resultados de un turno completo ni una instalación en cliente."
+      },
+      {
+        "position": 15,
+        "headline": "🛵 HYPRLABS presentó Roobot, un robot de reparto con ruedas diseñado para circular por calzada y acera y recoger pedidos dentro de restaurantes.",
+        "body_markdown": "🛵 [HYPRLABS](https://hypr.co/blog/meet-roobot-the-worlds-first-robo-courier) presentó Roobot, un robot de reparto con ruedas diseñado para circular por calzada y acera y recoger pedidos dentro de restaurantes. La empresa afirma que completó su **primera entrega pagada** durante el lanzamiento en San Francisco. Prevé anunciar en 2027 la ciudad del primer piloto."
+      },
+      {
+        "position": 16,
+        "headline": "🤝 Black Forest Labs compró mimic robotics.",
+        "body_markdown": "## Industria, financiación y producto\n\n🤝 [Black Forest Labs](https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics) compró mimic robotics. Más de 60 personas se incorporarán, según el anuncio, a una división que reunirá modelos capaces de predecir y proponer acciones con el hardware y el control de los robots. No se comunicó el precio de la operación."
+      },
+      {
+        "position": 17,
+        "headline": "📋 Noble Machines abrió los pedidos anticipados del nuevo Moby, dirigido a construcción, logística y fabricación.",
+        "body_markdown": "📋 [Noble Machines](https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby) abrió los pedidos anticipados del nuevo Moby, dirigido a construcción, logística y fabricación. Prevé iniciar los envíos en el **segundo trimestre de 2027**. Panasonic y Ricoh confirmaron por separado sus inversiones; no se ha anunciado el precio del robot."
+      },
+      {
+        "position": 18,
+        "headline": "🛡️ LG anunció que UL Solutions certificó conforme a UL 3115 su software de visión, lenguaje y acción para robots y los procesos asociados.",
+        "body_markdown": "🛡️ [LG](https://www.lgcorp.com/media/release/30891) anunció que UL Solutions certificó conforme a UL 3115 su software de visión, lenguaje y acción para robots y los procesos asociados. La empresa aportó evidencia de una prueba de concepto con CLOiD en Tennessee. La certificación no cubre el hardware del robot."
+      },
+      {
+        "position": 19,
+        "headline": "💰 Westmag anunció una serie A de 80 millones de dólares, coliderada por a16z y Lightspeed, para ampliar en Estados Unidos la fabricación de actuadores para robots y motores para drones.",
+        "body_markdown": "💰 [Westmag](https://www.westmag.com/series-a) anunció una **serie A de 80 millones de dólares**, coliderada por a16z y Lightspeed, para ampliar en Estados Unidos la fabricación de actuadores para robots y motores para drones. La empresa no desglosa cuántos de los motores que ya suministra van a cada mercado."
+      },
+      {
+        "position": 20,
+        "headline": "🐤 Hugging Face y Pollen Robotics empezaron a enviar Microduck, un bípedo de 25 cm que cuesta 399 dólares antes de impuestos y envío.",
+        "body_markdown": "🐤 [Hugging Face y Pollen Robotics](https://pollen-robotics.com/microduck/press-kit/) empezaron a [enviar Microduck](https://x.com/ClementDelangue/status/2131765690029723777), un bípedo de 25 cm que cuesta 399 dólares antes de impuestos y envío. Hugging Face comunicó un objetivo de 5.000 envíos en diciembre, sin dar una cifra acumulada de entregas."
+      }
+    ]
+  }
+}
