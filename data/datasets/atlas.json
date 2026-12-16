@@ -3,8 +3,8 @@
  "subtitle": "Where robot learning data comes from, what it contains, and how it can be used.",
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
-  "exported_at": "2026-12-15T15:35:59.881Z",
-  "built_at": "2026-12-15T15:48:02.402Z"
+  "exported_at": "2026-12-16T15:18:43.016Z",
+  "built_at": "2026-12-16T15:21:36.425Z"
  },
  "vocabulary": {
   "lanes": [
@@ -5456,7 +5456,7 @@
   "contract": "whyhumanoid/data-supply@1",
   "note": "Source-reviewed provider offers. Capabilities are provider claims, not independently tested performance, availability or a quotation. Signals cover different services and configurations; confirm the selected scope. Empty fields remain unknown. Provider profiles are counted separately from data resources.",
   "counts": {
-   "providers": 7,
+   "providers": 8,
    "linked_resources": 4
   },
   "vocabulary": {
@@ -5994,6 +5994,146 @@
     ],
     "related_dataset_ids": [],
     "limitations": "The provider also offers integration and operation. That offer does not prove a named deployment, transferable customer-data rights or a measured improvement from field data. Per-task signal coverage and commercial conditions need confirmation.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-rocknwool",
+    "name": "ROCKnWOOL",
+    "website_url": "https://rocknwool.com/",
+    "summary": "Commissioned first-person video of physical work for robot learning. Step labels, hand-pose files and depth are offered on request; the provider describes a QA report with each batch.",
+    "roles": [
+     "data_provider",
+     "collection",
+     "annotation",
+     "quality_assurance"
+    ],
+    "service_modes": [
+     "custom_collection",
+     "annotation"
+    ],
+    "capture_methods": [
+     "egocentric_video"
+    ],
+    "signals": [
+     "human_video",
+     "rgb",
+     "depth",
+     "hand_pose",
+     "language"
+    ],
+    "tasks": [
+     "housekeeping",
+     "kitchen work",
+     "household tasks",
+     "light manufacturing",
+     "assembly",
+     "warehousing",
+     "packing",
+     "retail",
+     "maintenance"
+    ],
+    "collection_geography": "Lists Mexico, Brazil, Indonesia, China, Thailand, Jordan, Saudi Arabia, Egypt, Denmark, Ukraine and Australia as countries where it sources workplaces, and states that site access, worker consent and local availability are confirmed for each project. This is potential capture geography, not confirmed availability.",
+    "service_coverage": null,
+    "delivery_formats": [
+     "MP4",
+     "JSON",
+     "LeRobot v3",
+     "HDF5",
+     "RLDS",
+     "MCAP"
+    ],
+    "access_terms": "Project-based. The provider describes a sample pack, a written protocol with tasks, device, metadata and acceptance criteria, a small pilot batch and then production, with delivery to storage the buyer chooses.",
+    "license_terms": "Supplier description: operators consent to commercial AI training use and the licence is set out in each project contract, either the buyer's data agreement or the provider's. Non-exclusive footage of common tasks may be licensed to several buyers. No licence text or grant was reviewed.",
+    "exclusivity_terms": "Exclusive or non-exclusive, agreed per project and written into the contract (supplier description).",
+    "privacy_terms": "Supplier rules: no faces, bystanders, documents or screens in frame; no guest-occupied rooms; written owner approval for each site; every clip linked to an operator ID, a signed consent and a site release, with records available on request. Not checked for any sample or batch.",
+    "quality_assurance": "The provider states that every batch ships with a QA report of accepted and rejected hours with reasons, and that step labels are checked by a person. Its technical guide covers timing and occlusion only through a synthetic towel-folding metadata example and illustrative review decisions; thresholds are agreed per project, and its checker validates the timing of one label sequence, not frame content, consent or calibration.",
+    "sample_access": "Public: an edited housekeeping reel of about 46 seconds (960 x 540 preview at 15 fps) with step labels and hand-landmark overlays. On request: an evaluation pack of 20 labelled housekeeping steps in LeRobot v3, which the provider says loads with LeRobot 0.7.0. The pack was not requested, downloaded or loaded for this review, and no independent validation of it was established.",
+    "pricing": "Supplier-reported billing per accepted hour; rejected hours are not billed. Applicable rates or a quotation were not verified in the reviewed sources.",
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-16",
+    "sources": [
+     {
+      "id": "housekeeping-reel",
+      "title": "Housekeeping from the worker's point of view",
+      "url": "https://rocknwool.com/watch-housekeeping",
+      "publisher": "ROCKnWOOL",
+      "published_at": null,
+      "locator": "Edited reel and step list; Source session; Hand pose; Evaluation pack",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "signals",
+       "tasks",
+       "sample_access"
+      ]
+     },
+     {
+      "id": "spec",
+      "title": "ROCKnWOOL spec sheet",
+      "url": "https://rocknwool.com/spec",
+      "publisher": "ROCKnWOOL",
+      "published_at": null,
+      "locator": "Capture; Environments; Countries; Deliverables; Consent and rights; How we work; Pricing",
+      "fields": [
+       "summary",
+       "roles",
+       "service_modes",
+       "capture_methods",
+       "signals",
+       "tasks",
+       "collection_geography",
+       "delivery_formats",
+       "access_terms",
+       "exclusivity_terms",
+       "privacy_terms",
+       "quality_assurance",
+       "pricing"
+      ]
+     },
+     {
+      "id": "technical-guide",
+      "title": "ROCKnWOOL technical guide",
+      "url": "https://rocknwool.com/technical-guide",
+      "publisher": "ROCKnWOOL",
+      "published_at": null,
+      "locator": "Illustrative towel-folding metadata; timing and occlusion review; checker limits",
+      "fields": [
+       "quality_assurance"
+      ]
+     },
+     {
+      "id": "delivery-formats",
+      "title": "ROCKnWOOL delivery formats",
+      "url": "https://rocknwool.com/lerobot-dataset-delivery",
+      "publisher": "ROCKnWOOL",
+      "published_at": null,
+      "locator": "Formats we deliver; What is in each clip; sample pack; delivery to buyer storage",
+      "fields": [
+       "roles",
+       "signals",
+       "delivery_formats",
+       "access_terms",
+       "quality_assurance",
+       "sample_access"
+      ]
+     },
+     {
+      "id": "consent-licensing",
+      "title": "ROCKnWOOL consent and licensing",
+      "url": "https://rocknwool.com/consent-and-data-licensing",
+      "publisher": "ROCKnWOOL",
+      "published_at": null,
+      "locator": "What every batch carries; How rights are licensed; commercial training question",
+      "fields": [
+       "license_terms",
+       "exclusivity_terms",
+       "privacy_terms"
+      ]
+     }
+    ],
+    "related_dataset_ids": [],
+    "limitations": "Supplier descriptions throughout. A limited visual check of the bottle-placement step at 0:18 in the edited public reel found a label matching the apparent action and landmark overlays on both hands; it does not test timing, coordinates or batch accuracy. The 318 labelled steps (steps, not unique tasks) over a 46-minute source session are provider-reported and were not counted. Depth and hand-pose files are optional on-request supplier offers; no sensor channel was evaluated, and the visible overlays establish no numeric pose accuracy. Hand landmarks are not tactile or force data, robot joint states or robot trajectories. Listed countries are not confirmed service availability. Not yet verified: underlying raw and annotated samples, and timing and occlusion accuracy; actual batch QA, rejection criteria and results; consent and usage or training rights for any sample or batch; an independent customer reference or downstream robot-training results.",
     "status": "published"
    },
    {

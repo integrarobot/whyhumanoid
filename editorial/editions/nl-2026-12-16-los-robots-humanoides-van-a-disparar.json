@@ -1,0 +1,127 @@
+{
+  "edition_id": "nl-2026-12-16-los-robots-humanoides-van-a-disparar",
+  "source_url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+  "published_on": "2026-12-16",
+  "retrieved_on": "2026-12-16",
+  "source_language": "es",
+  "language": "en",
+  "author": "Javier Martín",
+  "title": "Humanoid robots are going to send demand for robotics experts soaring",
+  "subtitle": "I encourage you to read the guide Humanoid Robots: The Opportunity.",
+  "body_markdown": "Until people in finance began to say that there might be a bubble in the valuations of Artificial Intelligence companies, hardly anyone had heard of the **Jevons paradox**.\n\n> The Jevons paradox occurs when an improvement in the efficiency with which a resource is used lowers its relative cost and, instead of reducing total consumption, makes it increase, because demand grows and **new uses** open up.\n\nAnd these new uses are what interests me most, because they present us with an enormous range of possibilities when it comes to working and building businesses in robotics.\n\nIn this regard, what I want to ask of you today is that you read the [humanoid robots guide](https://www.udit.es/landings/guia-de-robotica-humanoide-e-ia-fisica/), which I have written thanks to a collaboration with UDIT, with the focus on helping people who want to get into this world of robotics and don't know where to start.\n\nStarting by studying is one of the best options because, going back to Jevons, what may happen once robots start selling by the thousands, then by the hundreds of thousands and finally by the millions, is that a whole economy will be created around this new product, and that will create immense opportunities for many people.\n\nLet's think, for example, about what happened in the car industry, where, besides the car manufacturers, thousands of companies and millions of people have benefited from being able to work in it, for example selling fuel, spare parts, repairs, …\n\nSo something similar is going to happen with humanoid robots, but not only because of the humanoids themselves: also because of the general boost that robotics is going to get once it starts to be equipped with autonomy thanks to Artificial Intelligence. And from there, because of everything new that will appear as this technology becomes established in the market.\n\nSo I encourage you to read the guide and find out about the Robotics degree that UDIT offers, if you don't yet know where to start to get fully into the exciting world of humanoid robots.\n\nI'm also using this newsletter to tell you that I keep improving whyhumanoid, and I'd love you to try the [simulators](https://whyhumanoid.com/simulators/) section and see what you think.",
+  "more_news": {
+    "status": "present",
+    "note": null,
+    "items": [
+      {
+        "position": 1,
+        "headline": "🎙️ OpenAI has presented Skydive so that ChatGPT can operate the Mac with spoken or written instructions.",
+        "body_markdown": "## Robot models and software\n\n🎙️ [OpenAI](https://openai.com/index/meet-skydive/) has presented **Skydive** so that ChatGPT can operate the Mac with spoken or written instructions. The team at [Tutor Intelligence](https://x.com/joshgruenstein/status/2132690652102037679) has tried it with a robot: they connected Skydive to its controls and asked it out loud to do a task. According to the team, it worked on the first try."
+      },
+      {
+        "position": 2,
+        "headline": "🤖 Genmo presented Mochi 2, a world model that predicts video and is used to simulate and control robots.",
+        "body_markdown": "🤖 [Genmo](https://www.genmo.ai/blog/mochi2) presented Mochi 2, a world model that predicts video and is used to simulate and control robots. The company reports that a Unitree G1 completed **21 tasks with at most two attempts per task**, without teleoperation during execution. A person gave the instruction at each stage."
+      },
+      {
+        "position": 3,
+        "headline": "⚙️ Unitree expanded RobotSkills, its open-source library that lets agents use functions of compatible robots.",
+        "body_markdown": "⚙️ [Unitree](https://github.com/unitreerobotics/unitree_robotskills) expanded **RobotSkills**, its open-source library that lets agents use functions of compatible robots. The repository includes navigation for the R1-D and a T-shirt folding skill for the G1-D."
+      },
+      {
+        "position": 4,
+        "headline": "📉 Generalist says GEN-1.6 improves on its previous version with 1.4% of the pretraining compute and 15% lower mean prediction error on unseen physical tasks.",
+        "body_markdown": "📉 [Generalist](https://generalistai.com/blog/gen-1.6) says GEN-1.6 improves on its previous version with **1.4% of the pretraining compute** and 15% lower mean prediction error on unseen physical tasks. That error measures prediction, not the percentage of tasks a robot completes."
+      },
+      {
+        "position": 5,
+        "headline": "🔁 NVIDIA and Robota-RSI tested how an agent can improve its instructions and tools with the results of its attempts, without changing the model's weights.",
+        "body_markdown": "🔁 [NVIDIA and Robota-RSI](https://robota-ai.github.io/robota-rsi/) tested how an agent can improve its instructions and tools with the results of its attempts, without changing the model's weights. In the simulation environments used for the tuning, it went from **31 to 168 successes in 340 trials**. The demonstrations with physical arms do not establish that same rate."
+      },
+      {
+        "position": 6,
+        "headline": "🦾 Current Robotics published CurrentDojo, with 18 tasks spread across four physical robot configurations.",
+        "body_markdown": "## Tests and training data\n\n🦾 [Current Robotics](https://current-robotics.com/blog/currentdojo) published CurrentDojo, with 18 tasks spread across four physical robot configurations. GPT-6.3 Astra completed **66.7% of attempts with the Unitree G1**. The partial-progress score is measured separately."
+      },
+      {
+        "position": 7,
+        "headline": "📊 Artificial Analysis published the first AA-Robotics results with a physical arm: 96 points for GPT-6.3 Astra versus 79 for GPT-6.2 Astra.",
+        "body_markdown": "📊 [Artificial Analysis](https://artificialanalysis.ai/articles/aa-robotics) published the first AA-Robotics results with a physical arm: **96 points for GPT-6.3 Astra versus 79 for GPT-6.2 Astra**. These are scores on that test, not percentages of tasks completed autonomously."
+      },
+      {
+        "position": 8,
+        "headline": "🔧 Reflection Robotics presented RM-1 for programming industrial arms.",
+        "body_markdown": "🔧 [Reflection Robotics](https://reflectionrobotics.co/blog/rm-1) presented RM-1 for programming industrial arms. In two one-hour internal trials, the company reports **98.91% success in 92 complete assemblies** of electronics. These are tests with task-specific training and with retries, not results from a customer factory."
+      },
+      {
+        "position": 9,
+        "headline": "⏱️ RoboForce tested RF-0.5 for 24 hours with research arms.",
+        "body_markdown": "⏱️ [RoboForce](https://www.roboforce.ai/rf-0-5) tested RF-0.5 for 24 hours with research arms. According to the company, **99.1% of 1,430 parts** were handled correctly, counting retries that ended well. The test covered picking up, handing over and placing parts, not defect inspection."
+      },
+      {
+        "position": 10,
+        "headline": "🎥 NVIDIA and FORM-HOI published a study with 43.6 hours of people manipulating objects.",
+        "body_markdown": "🎥 [NVIDIA and FORM-HOI](https://nvidia-isaac.github.io/FORM-HOI/) published a study with **43.6 hours** of people manipulating objects. The subset available with restricted access has about 29 hours. The policies for the G1 were tested in simulation; the recordings are not hours of robot use."
+      },
+      {
+        "position": 11,
+        "headline": "🏭 Instinct Robotics is developing a cell that scans castings and generates grinding paths without the operator having to program the robot by hand.",
+        "body_markdown": "## Use cases, pilots and demonstrations\n\n🏭 [Instinct Robotics](https://www.instinct-robotics.com/instinctgrind) is developing a cell that scans castings and generates grinding paths without the operator having to program the robot by hand. In the already documented Duraloy case, a person still marks the areas to be worked on. The company separately announced [8 million dollars in funding](https://x.com/weiyezha/status/2131087969486348660)."
+      },
+      {
+        "position": 12,
+        "headline": "🧠 Neuralink reported that some participants in the CONVOY study used a robotic arm controlled through a brain interface at home, for example to eat.",
+        "body_markdown": "🧠 [Neuralink](https://neuralink.com/updates/robotic-arm-embodiment/) reported that some participants in the CONVOY study used a robotic arm controlled through a brain interface at home, for example to eat. In its tests, a new calibration method cut the time of each feeding cycle by more than 40%. The device is still at the research stage."
+      },
+      {
+        "position": 13,
+        "headline": "📦 Amazon began small-scale tests in Austin with robots that carry packages from the vehicle to the door.",
+        "body_markdown": "📦 [Amazon](https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation) began small-scale tests in Austin with robots that carry packages from the vehicle to the door. They work alongside the delivery drivers and under close supervision. Amazon has not published how many robots are taking part or when it would expand the tests."
+      },
+      {
+        "position": 14,
+        "headline": "🏋️ Diden Robotics showed its industrial humanoid getting up and carrying a load of 30 kilos.",
+        "body_markdown": "🏋️ [Diden Robotics](https://x.com/didenrobotics/status/2130181063238648145?s=46) showed its industrial humanoid getting up and carrying a load of **30 kilos**. The video documents that specific move; in that announcement the company gives no rated capacity, results from a full shift or customer installation."
+      },
+      {
+        "position": 15,
+        "headline": "🛵 HYPRLABS presented Roobot, a wheeled delivery robot designed to travel on the road and the sidewalk and to pick up orders inside restaurants.",
+        "body_markdown": "🛵 [HYPRLABS](https://hypr.co/blog/meet-roobot-the-worlds-first-robo-courier) presented Roobot, a wheeled delivery robot designed to travel on the road and the sidewalk and to pick up orders inside restaurants. The company says it completed its **first paid delivery** during the launch in San Francisco. It plans to announce in 2027 the city of its first pilot."
+      },
+      {
+        "position": 16,
+        "headline": "🤝 Black Forest Labs bought mimic robotics.",
+        "body_markdown": "## Industry, funding and product\n\n🤝 [Black Forest Labs](https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics) bought mimic robotics. More than 60 people will join, according to the announcement, a division that will bring together models able to predict and propose actions with robot hardware and control. The price of the deal was not disclosed."
+      },
+      {
+        "position": 17,
+        "headline": "📋 Noble Machines opened pre-orders for the new Moby, aimed at construction, logistics and manufacturing.",
+        "body_markdown": "📋 [Noble Machines](https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby) opened pre-orders for the new Moby, aimed at construction, logistics and manufacturing. It plans to start shipping in the **second quarter of 2027**. Panasonic and Ricoh separately confirmed their investments; the robot's price has not been announced."
+      },
+      {
+        "position": 18,
+        "headline": "🛡️ LG announced that UL Solutions certified its vision-language-action software for robots and the associated processes to UL 3115.",
+        "body_markdown": "🛡️ [LG](https://www.lgcorp.com/media/release/30891) announced that UL Solutions certified its vision-language-action software for robots and the associated processes to UL 3115. The company provided evidence from a proof of concept with CLOiD in Tennessee. The certification does not cover the robot's hardware."
+      },
+      {
+        "position": 19,
+        "headline": "💰 Westmag announced a Series A of 80 million dollars, co-led by a16z and Lightspeed, to expand its manufacturing of robot actuators and drone motors in the United States.",
+        "body_markdown": "💰 [Westmag](https://www.westmag.com/series-a) announced a **Series A of 80 million dollars**, co-led by a16z and Lightspeed, to expand its manufacturing of robot actuators and drone motors in the United States. The company does not break down how many of the motors it already supplies go to each market."
+      },
+      {
+        "position": 20,
+        "headline": "🐤 Hugging Face and Pollen Robotics began shipping Microduck, a 25 cm biped that costs 399 dollars before taxes and shipping.",
+        "body_markdown": "🐤 [Hugging Face and Pollen Robotics](https://pollen-robotics.com/microduck/press-kit/) began [shipping Microduck](https://x.com/ClementDelangue/status/2131765690029723777), a 25 cm biped that costs 399 dollars before taxes and shipping. Hugging Face announced a target of 5,000 shipments in December, without giving a cumulative delivery figure."
+      }
+    ]
+  },
+  "translation": {
+    "translated_on": "2026-12-16",
+    "translated_by": "Claude",
+    "status": "reviewed",
+    "reviewed_by": "Claude",
+    "reviewed_on": "2026-12-16",
+    "review_evidence": "Translated from the complete public source transported by Codex (Substack post 229482273, canonical https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar, post_date 2026-12-16T11:01:59.991Z); the body_html saved here hashes to the reported SHA-256 318cb6014ffe35696532f37948693dbee31c714d539c3d311d63fe6a268d6e58. Compared the title, subtitle, all nine paragraphs of the main article (one a quotation) and all 20 news items with the Spanish source: same order, every link URL, bold and emoji kept, nothing omitted or merged, paragraphs one for one. Reader-facing English typography, at Codex review on 2026-12-16: the subtitle renders the guide title Robots Humanoides: la oportunidad as its faithful English title Humanoid Robots: The Opportunity, and the article prose writes the product name in its current form, whyhumanoid (lowercase, one word); the archived Spanish original keeps Robots Humanoides: la oportunidad and Whyhumanoid exactly as published. Removed as platform markup, not prose: the header image and the two horizontal rules. The More news heading (Más noticias de IA Física y robótica) is the block boundary. Its four thematic headings are kept reader-visible as a level-2 heading at the start of the first item of each section, in the original and the translation; they are not stories and add no item: Modelos y software para robots / Robot models and software (items 1-5); Pruebas y datos de entrenamiento / Tests and training data (items 6-10); Casos de uso, pilotos y demostraciones / Use cases, pilots and demonstrations (items 11-15); Industria, financiación y producto / Industry, funding and product (items 16-20). Decimal commas become points and thousands separators commas (1,4 % as 1.4%, 1.430 as 1,430). Claims stay attributed as in the source (says, reports, according to the company, plans), with its distinctions kept: prediction error is not task success, simulation success is not a physical-arm rate, benchmark points are not completion percentages, internal trials with retries are not customer results, human recordings are not robot hours, a demonstration video is not rated capacity, a target is not cumulative deliveries, and the UL 3115 certification does not cover hardware."
+  },
+  "original_sha256": "a93e45f2bee59788732186904798b05cf9b22b2b16288bb3593a200b449f5c88"
+}

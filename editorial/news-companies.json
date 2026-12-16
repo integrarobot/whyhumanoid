@@ -6,6 +6,278 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/01": {
+      "content_sha256": "c3249dc5536f723746771eb38fa583ba21df7b1024585ce95fcc852f2a7c2a5c",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "OpenAI",
+        "Tutor Intelligence"
+      ],
+      "note": "OpenAI's Skydive release and Tutor Intelligence's robot test are distinct; neither has a canonical company page. No robot model is named."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/02": {
+      "content_sha256": "eb84fb412f1eacf2e917bda56455b9c4e0da42d0001c87767d9b7cd6f92bfd43",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138,
+          "note": "Genmo reports results on the named Unitree G1; Unitree is the platform maker, not the model author."
+        }
+      ],
+      "unmatched_names": [
+        "Genmo"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/03": {
+      "content_sha256": "c13ca364dcb55ea3795c3cfa043d02645648c46f7796336a1a6b321a83fc2353",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Unitree owns RobotSkills. R1-D and G1-D variants are named but not assigned to the R1 or G1 catalogue entries by approximation."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/04": {
+      "content_sha256": "8ae64cbcb11b7781523d5cd9c09ebf5b04b7b1f26d5f786af42530ab18033e13",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Generalist"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/05": {
+      "content_sha256": "066520ee6e19e9743a1bdba50585b066ba24797c59c9688e540ac0647e267ae5",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject",
+          "note": "Named co-author of the Robota-RSI work."
+        }
+      ],
+      "unmatched_names": [
+        "Robota-RSI"
+      ],
+      "note": "Simulation results; no physical robot model or deployment inferred."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/06": {
+      "content_sha256": "2703db46e8b996688fc71b359b288834685bb09b22f4965fa80fe83e4b61534d",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138,
+          "note": "Independent CurrentDojo benchmark result on the named Unitree G1."
+        }
+      ],
+      "unmatched_names": [
+        "Current Robotics"
+      ],
+      "note": "GPT-6.3 Astra is a model name, not a company identification."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/07": {
+      "content_sha256": "08414240c9cb58f76cc64e7c30f1d1b0e810d21752b3ef215557034d4f3f3ae0",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Artificial Analysis"
+      ],
+      "note": "Benchmark publisher; no model owner or arm maker inferred from model names."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/08": {
+      "content_sha256": "3ce4fedfb8f6e81dc34e26cd2ddbb84b3aa7c3675e4c1adf62cdddaeec61bd3b",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Reflection Robotics"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/09": {
+      "content_sha256": "3371683168ceb9432ef01eba472c2043fba44f0efbbd4d04b3711d4171d74e01",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "RoboForce"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/10": {
+      "content_sha256": "4ca9a1cdb689d4c7dfb168b3f94aa6f39ad6c62a87916d3e47e51226b8dc18df",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject",
+          "note": "Named author of FORM-HOI."
+        }
+      ],
+      "note": "The item says only 'the G1' without its maker; the catalogue has Unitree, Galbot and AgiBot G1 entries, so no platform relation is assigned."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/11": {
+      "content_sha256": "ec9fce4a277adbdf26c23423d57db4010620468f1ab1d84efd96948ec41a713d",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_instinct_robotics",
+          "company_path": "/companies/instinct-robotics/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_duraloy_technologies",
+          "company_path": "/companies/duraloy-technologies/",
+          "relation": "participant",
+          "note": "Documented customer case named in the item."
+        }
+      ],
+      "note": "InstinctGrind cell maker, not AMD Instinct."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/12": {
+      "content_sha256": "bc59b2dac299e8fc97e327eea01ff4a29f8a9ffcb2e233528ea74071755a3727",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Neuralink"
+      ],
+      "note": "Investigational brain-interface study; no humanoid maker."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/13": {
+      "content_sha256": "8ad664f384d690220e340be966c4a7fba0962e4a1cae73a172dca70b5d255065",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_amazon",
+          "company_path": "/companies/amazon/",
+          "relation": "subject",
+          "note": "Official About Amazon source identifies Amazon in context."
+        }
+      ],
+      "note": "RIVR is not named in this item; no robot model inferred."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/14": {
+      "content_sha256": "b91e448a84c534d70cd5bfd8d8a4c2ae43876f881ee35470925ea9a4fca6ff98",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Diden Robotics"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/15": {
+      "content_sha256": "5a9e7a200bcbc75be0b921373d537a93ce5903ca5fd14617b6e6e97f039a0d8f",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "HYPRLABS"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/16": {
+      "content_sha256": "6c0b3d7d1030fba4703384c92b0c8824425d3c273d7a53b4f3a7547e2def4ab0",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Black Forest Labs",
+        "mimic robotics"
+      ],
+      "note": "The Not disclosed candidates come from 'was not disclosed' and belong to unrelated deployment records; rejected."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/17": {
+      "content_sha256": "898fcb30501d7e6fb53f99a085dc1d1a288a4ea860ad9204799c196e20e1b7f1",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_noble_machines",
+          "company_path": "/companies/noble-machines/",
+          "relation": "subject",
+          "robot": 258
+        }
+      ],
+      "unmatched_names": [
+        "Panasonic",
+        "Ricoh"
+      ],
+      "note": "The new Moby is named; investors have no canonical company page."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/18": {
+      "content_sha256": "e6034776a1ed95cb4f0e97cd5e5e8b424661f913dc4c91bf3f7323ca297d4e6b",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_lg",
+          "company_path": "/companies/lg/",
+          "relation": "subject",
+          "robot": 136,
+          "note": "CLOiD named in the proof of concept; the certification covers software and processes, not hardware."
+        }
+      ],
+      "unmatched_names": [
+        "UL Solutions"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/19": {
+      "content_sha256": "64d2fee683f148e84286915914a656173534e548e188195faec1b09c00357722",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Westmag",
+        "a16z",
+        "Lightspeed"
+      ]
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/20": {
+      "content_sha256": "a4bc97265b9ef81e486e5a83b83aa04ae4647bca6a011685779c5d765ebd18be",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_pollen",
+          "company_path": "/companies/pollen/",
+          "relation": "subject",
+          "note": "Named co-shipper of Microduck; no catalogue robot entry for Microduck."
+        }
+      ],
+      "unmatched_names": [
+        "Hugging Face"
+      ],
+      "note": "Hugging Face has no separate canonical company page; not merged with Pollen."
+    },
     "roundup-2026-12-16-why-humanoid-daily/01": {
       "content_sha256": "56e9b24a8687ae0959a77634d9ccc4ed01eb026daa36f88cf653b4da0b3366da",
       "reviewer": "Codex",
@@ -465,14 +737,22 @@
     },
     "roundup-2026-12-11-humanoid-robots/06": {
       "content_sha256": "35b22b5780271eb20828b7f84edd5eb797c7f18195b80baffe23860ad3d3d4ab",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-11",
-      "disposition": "no_catalogue_match",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_highlanders",
+          "company_path": "/companies/highlanders/",
+          "relation": "subject",
+          "robot": 260,
+          "note": "N is named; the 2027 production date is a target."
+        }
+      ],
       "unmatched_names": [
-        "Highlanders",
         "Mitsubishi Motors"
       ],
-      "note": "No canonical entries for the named manufacturer or vehicle company. Tokyo is the event location."
+      "note": "Highlanders now resolves. Tokyo is the event location, not Tokyo Robotics (mfr_tokyo); rejected."
     },
     "roundup-2026-12-11-humanoid-robots/07": {
       "content_sha256": "81e390ac928886b75b8151472ac6750bddd8bad00eaa13bfc326bf4fe9249c21",
@@ -487,15 +767,26 @@
     },
     "roundup-2026-12-11-why-humanoid-daily/01": {
       "content_sha256": "18a01f9ffc1d9a464cc008cc480a1aa521c5da666849922480e83f64af559318",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-11",
-      "disposition": "no_catalogue_match",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_instinct_robotics",
+          "company_path": "/companies/instinct-robotics/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_duraloy_technologies",
+          "company_path": "/companies/duraloy-technologies/",
+          "relation": "participant",
+          "note": "Installation documented by the Steel Founders' Society of America; not a new rollout."
+        }
+      ],
       "unmatched_names": [
-        "Instinct Robotics",
-        "Duraloy Technologies",
         "Steel Founders' Society of America"
       ],
-      "note": "No canonical catalogue identity for the named startup, foundry or society. InstinctGrind is its industrial grinding cell, not AMD Instinct. No guessed company or robot association."
+      "note": "Instinct Robotics and Duraloy Technologies now resolve. InstinctGrind is not AMD Instinct."
     },
     "roundup-2026-12-11-why-humanoid-daily/02": {
       "content_sha256": "42d1a7568b429bb600db1b3750fb193410ce59258c9d3f1c98e8d0c7c8e2710b",
@@ -681,8 +972,8 @@
     },
     "roundup-2026-12-10-why-humanoid-daily/15": {
       "content_sha256": "de8e9f84673be5e59dad8f6b0f44f3056fc5c8709f7204f6604aecd8327fa70d",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-10",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
       "disposition": "matched",
       "relations": [
         {
@@ -690,29 +981,36 @@
           "company_path": "/companies/agibot/",
           "relation": "platform_used",
           "robot": 146
+        },
+        {
+          "company": "org_lingyi_itech",
+          "company_path": "/companies/lingyi-itech/",
+          "relation": "subject",
+          "note": "Reported installer and operator of the Genie G2 robots."
         }
       ],
-      "unmatched_names": [
-        "Lingyi iTech"
-      ],
-      "note": "Customer use of the explicitly named AgiBot Genie G2, not G2 Max or Air. Lingyi is unresolved. Generic Not disclosed matches belong to unrelated cases and are rejected."
+      "note": "Previous AgiBot relation kept (Genie G2, not G2 Max or Air). Lingyi iTech now resolves. Generic Not disclosed matches belong to unrelated cases and are rejected."
     },
     "roundup-2026-12-10-why-humanoid-daily/16": {
       "content_sha256": "0baa7fe45e4a781da39e1571cf43e11277f3d6b0cac92afcb36107d12e9bc82d",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-10",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-16",
       "disposition": "matched",
       "relations": [
         {
           "company": "org_amazon",
           "company_path": "/companies/amazon/",
-          "relation": "subject"
+          "relation": "subject",
+          "note": "Official About Amazon release identifies Amazon in context."
+        },
+        {
+          "company": "mfr_rivr",
+          "company_path": "/companies/rivr/",
+          "relation": "participant",
+          "note": "Named as the company Amazon acquired; the item does not say the tested robots are RIVR models."
         }
       ],
-      "unmatched_names": [
-        "RIVR"
-      ],
-      "note": "Official About Amazon release identifies Amazon in context; this is not an inference from an AWS role. RIVR has no resolved company/model identity here."
+      "note": "Previous Amazon relation kept; RIVR now resolves."
     },
     "roundup-2026-12-10-why-humanoid-daily/17": {
       "content_sha256": "ee57b756732cf39a94f54bbc5f64203d7037810ba0cdb0e42bb56910528956e2",
@@ -3282,12 +3580,20 @@
     "nl-2026-10-14-el-despliegue-de-los-robots/09": {
       "content_sha256": "467b79f4d51d6478e90718d2f0ae18b46fa2940383c7978b4bf759ecadc04658",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_minerva_humanoids",
+          "company_path": "/companies/minerva-humanoids/",
+          "relation": "subject",
+          "robot": 263
+        }
+      ],
       "unmatched_names": [
-        "Minerva Humanoids",
         "General Catalyst"
-      ]
+      ],
+      "note": "Minerva Humanoids and Roger now resolve. Same launch as nl-2026-10-07 item 4."
     },
     "nl-2026-10-14-el-despliegue-de-los-robots/10": {
       "content_sha256": "d70d1d68dd78a0aabac7ed4e0071a678d79c6a39ea33e764b50af1d034c8f2ae",
@@ -3403,12 +3709,20 @@
     "nl-2026-10-07-que-es-la-fabricacion-por-vibraciones/04": {
       "content_sha256": "1e207a8a4ed2b0fd4fb2e15532315721246a5962d9e9aef20825c5c4e8e38ec8",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_minerva_humanoids",
+          "company_path": "/companies/minerva-humanoids/",
+          "relation": "subject",
+          "robot": 263
+        }
+      ],
       "unmatched_names": [
-        "Minerva Humanoids",
         "General Catalyst"
-      ]
+      ],
+      "note": "Minerva Humanoids and Roger now resolve."
     },
     "nl-2026-10-07-que-es-la-fabricacion-por-vibraciones/05": {
       "content_sha256": "ff1d21439a1ff4410defb5c470171c46b8a7e8e5d5b7c70d4eb1819bb094c608",
@@ -4736,14 +5050,21 @@
     "nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/04": {
       "content_sha256": "5a645e3c816f850a6fb79d178d32933ae82f08e40465d6c9ba6650923ba97e27",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_highlanders",
+          "company_path": "/companies/highlanders/",
+          "relation": "subject",
+          "note": "Party to the memorandum with Mitsubishi Motors; no robot model is named."
+        }
+      ],
       "unmatched_names": [
         "Mitsubishi Motors",
-        "Highlanders",
         "University of Tokyo"
       ],
-      "note": "Not Mitsubishi Electric; Highlanders is not Tokyo Robotics (mfr_tokyo)"
+      "note": "Highlanders now resolves. Not Mitsubishi Electric; University of Tokyo is not Tokyo Robotics (mfr_tokyo)."
     },
     "nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/05": {
       "content_sha256": "0ff37eb2bdf4927a6ef4cc33c1f657f619c83b0b3742da00233cc561565c2c61",
@@ -6152,11 +6473,16 @@
     "nl-2026-04-29-ups-quiere-comprar-miles-de-robots/02": {
       "content_sha256": "3e46f0ee5bb793854069353cf15694b482f0cc5cbf690d58b9d31d51c49661f7",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Sereact"
-      ]
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_sereact",
+          "company_path": "/companies/sereact/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Sereact now resolves; deployment figures stay company claims."
     },
     "nl-2026-04-29-ups-quiere-comprar-miles-de-robots/03": {
       "content_sha256": "6571b306b0841519bc935b3cdf1f03d247bb70bda4d0b2f8be1aebeceac795b5",
@@ -6695,7 +7021,7 @@
     "nl-2026-03-25-la-industria-del-automovil-se-sube/01": {
       "content_sha256": "3f434ad94f74e56dcdc86920ce82eb9f381732f8ae0650294b72650c89fc983a",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-16",
       "disposition": "matched",
       "relations": [
         {
@@ -6709,11 +7035,15 @@
           "relation": "participant",
           "robot": 103,
           "note": "acquired by Amazon"
+        },
+        {
+          "company": "mfr_rivr",
+          "company_path": "/companies/rivr/",
+          "relation": "participant",
+          "note": "acquired by Amazon"
         }
       ],
-      "unmatched_names": [
-        "Rivr"
-      ]
+      "note": "Previous Amazon and Fauna relations kept; Rivr now resolves."
     },
     "nl-2026-03-25-la-industria-del-automovil-se-sube/02": {
       "content_sha256": "36d200583ab13860b2a096ca6ea86f6d6d82185d4c49006c787a9b00d26cf544",

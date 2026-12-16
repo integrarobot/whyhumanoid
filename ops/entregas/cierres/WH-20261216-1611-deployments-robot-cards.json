@@ -1,0 +1,53 @@
+{
+  "id": "WH-20261216-1611-deployments-robot-cards",
+  "tarea": "Corrección visual de las tarjetas de casos en /deployments/{all-robots,humanoids,other-robots}/ (revisión de Javier del 16/12/2026: JR-West y las tarjetas más largas), sin cambiar contrato, Worker, API, MCP ni maestro.",
+  "origen": "Javier, revisión visual del 16/12/2026; implementa Claude y revisa Codex.",
+  "fecha": "2026-12-16T16:11:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Títulos breves revisados en tools/robot-scope-card-titles.json, con la ruta pública del caso como clave y extractos literales comprobados al construir; un título del contrato de más de 90 caracteres exige uno revisado (16 casos).",
+    "Resumen de la tarjeta: título, organizaciones aparte, «Latest recorded status», lista limpia de robots sin el prefijo de fabricante común, tarea, sector, país y «Known families», y «Robot type» con «inferred from recorded names» o «documented». Se añade una nota breve solo cuando los registros cubren tipos o fases distintos («Records cover different robot types and stages; joint operation is not established»).",
+    "Detalle desplegable, también sin JavaScript: organizaciones tal como constan; fabricante, tipo, evidencia, familia y estado de cada denominación; recuento de nombres; cada registro con versión, estado y fuente; y la base del tipo («reading» se conserva aquí y en los contratos).",
+    "Se conservan los textos de búsqueda (título del contrato y todos los nombres y versiones originales), las anclas, los atributos de filtro, los enlaces y la frontera de acceso. Se corrige además el relleno del chip de estado, que compartía la clase «op» con las cajas de oferta."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other robots",
+      "url": "https://whyhumanoid.com/deployments/other-robots/"
+    },
+    {
+      "etiqueta": "JR-West",
+      "url": "https://whyhumanoid.com/deployments/other-robots/#jrwest-multifunctional-railway-machinery"
+    },
+    {
+      "etiqueta": "All robots",
+      "url": "https://whyhumanoid.com/deployments/all-robots/"
+    },
+    {
+      "etiqueta": "Humanoids",
+      "url": "https://whyhumanoid.com/deployments/humanoids/"
+    },
+    {
+      "etiqueta": "PR 919",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/919"
+    }
+  ],
+  "despliegue": [
+    "PR 919 fusionado en a23ea1796ee436a23b760727b01d72f517b38242 desde el head exacto 05defcedab9b592bdd233f4577162c231c057402, solicitado por Javier, revisado y aceptado por Codex; el SHA se comprobó en la operación de fusión.",
+    "CI 49818745666 sobre 05defced. El intento 1 falló en un solo paso ajeno al diff: verify-planner-physics.mjs --extended agotó 180 s esperando #ph-save. El mismo verificador (blob 9c0b77f4) pasó en 9655932d y en ca5b7499 (CI 49819028725), y la diferencia entre ramas solo afecta a presentación y ops. El intento 2 (rerun-failed-jobs, sin commits de código) terminó en success: test 153513236198 y dependency-audit 153513241072.",
+    "GitHub Pages 49827831372 success. Sin Worker, D1 ni maestro."
+  ],
+  "verificaciones": [
+    "Codex en producción: ocho rutas y recursos públicos idénticos a 05defced (cuatro páginas de Deployments, CSS, JS y los dos JSON), aislando solo el bloque conocido de cuatro meta tags de Cloudflare.",
+    "Navegador público: título de JR-West de 49 caracteres (antes 436). Altura de la tarjeta: 333 px a 1280 (antes 681) y 577 px a 390 con viewport real (antes 930), sin desbordamiento. El detalle abre y cierra con Enter y conserva 5 registros con 5 enlaces (4 fuentes únicas). Spot + Deliver devuelve Veho una vez, como Pilot, y el recorrido Deployments → Spot → caso de Veho → Deployments funciona.",
+    "En local: 219 tarjetas sin desbordamiento a 1280, 390 y 320; se conservan los 593 registros públicos con versiones y fuentes en las tres vistas; 8 pruebas de robot-scope, check-public, CSP y la CI sin navegador en verde."
+  ],
+  "pendientes": [
+    "Clasificación de ZIZAI: las fuentes ya están contrastadas (el PDF de JR-West y JAF Mate contienen declaraciones de forma humana; los dos tipos nuevos siguen siendo planes), pero necesita un tratamiento propio. El catálogo no se ha modificado.",
+    "Las 42 lecturas inferidas de tools/deployment-robot-classes.json siguen como propuestas.",
+    "Límite heredado: los generadores de informes aún no consumen automáticamente el índice de tipos de robot."
+  ],
+  "siguiente_accion": "Codex prepara el tratamiento propio de la clasificación por fuente (ZIZAI); los cierres de este PR operativo se fusionan tras las confirmaciones reales."
+}
