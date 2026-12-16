@@ -7851,14 +7851,15 @@
       "operations": 1,
       "cells": 17,
       "private_cells": 17,
-      "public_plan_sha256": "7a1795c7cb0ef2b36e09754298fe03ff3fce1f1c61392f03337600b7824013e2",
+      "public_plan_sha256": "47bcb841a4dea5b77d51cc8a54715dfc50310f7d05d49bf356214a0d94606c95",
       "request": "WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01",
-      "scope": "One new Other Robot Cases row (A27:S27): Veho and Boston Dynamics Spot residential parcel delivery pilot, Boston area, reported 15 Dec 2026. Reuses OR-M-BD-SPOT unchanged; no Deployments row, no model, provider or link change. Row 27 is confirmed by Codex's native preflight; the plan is rebased if it is not the first empty row.",
+      "scope": "One new Other Robot Cases row (A30:S30): Veho and Boston Dynamics Spot residential parcel delivery pilot, Boston area, reported 15 Dec 2026. Reuses OR-M-BD-SPOT unchanged; no Deployments row, no model, provider or link change. Rebased from row 27 to row 30 after Codex's native read: rows 27-29 hold internal cases that stay untouched.",
       "private_payload": {
-        "sha256": "e01450fe427bead0b64d550d057fa753beb52a50b5a0437a248d2084bd727b75",
+        "sha256": "7dc5a4fdb8fe1abaf85d5cff54c79417057055c14a0283ada7d8f9700eee76cb",
         "channel": "private project folder, delivered to Codex in the coordination thread"
       },
-      "content": "Published with the Deployments by robot type implementation after the write receipt and the readback; the Other Robots atlas export is scoped so that only this case changes."
+      "content": "Published with the Deployments by robot type implementation after the write receipt and the readback; the Other Robots atlas export is scoped so that only this case changes.",
+      "rebased_from": "7a1795c7cb0ef2b36e09754298fe03ff3fce1f1c61392f03337600b7824013e2"
     }
   ]
 }
