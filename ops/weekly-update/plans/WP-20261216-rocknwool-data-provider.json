@@ -1,0 +1,280 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261216-rocknwool-data-provider",
+  "created_at": "2026-12-16T14:13:54.000Z",
+  "created_by": "Claude phase-1 review of the Codex draft; pending Codex validation",
+  "basis": {
+    "workbook_modified_time": "2026-12-16T09:15:15.469Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:dsp-rocknwool",
+      "url": "https://rocknwool.com/watch-housekeeping",
+      "title": "ROCKnWOOL provider-offer evidence review",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-16",
+      "section": "Provider services, observed excerpt and unverified evidence",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "dsp-rocknwool",
+      "edition_id": "source:undated:dsp-rocknwool",
+      "order": 1,
+      "title": "ROCKnWOOL data-provider profile",
+      "link": "https://rocknwool.com/watch-housekeeping",
+      "new_information": "One source-reviewed robotics data provider. Keep a limited visual observation, supplier claims and four explicit unverified areas in durable fields; no dataset metrics, benchmark or deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No match in current Dataset Providers, Datasets or Integrators name/domain search, current public atlas, or repository PR search."
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "dsp-rocknwool",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 9,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "33b75f5729d398a28e6abfaa71cacbcb3bb8f8372d67e9d95f73741df2833941"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE_URL",
+            "value_hmac": "c0d5f6d413a502f0c8a821b3800902787617f3f208509169a2497a6847aa04eb"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "965ef6d2bdd1926e1b02e7b3828600baffbd754e86944b40bf890240b03a0b4c"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4cc0778466642b8fa0a19ae2f69d09eb3e7eb856f9a912d2892c61ba41648474"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0d01727c4a96463cd3192e0dd14e3cfb78cb926a18d189494eaa1d8af0b1d98"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "511f388b82a0633298a0db26626404a40074906568ca5bdbb2d8481292a7ce53"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "712e25ca1b20a0374013c917f9891cf34a8417d7244cc2ab81c7cf0a99de0d44"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8697b263691c7c9f5d1f7d95ed92704520bfc1561eca7a1828011c9286d6d58c"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7da5cb7036200681fe5a14f470b3c300a0b7808ff0f265f97f911857998ec7f2"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81c28af3dddbab93b3c622ddbc891037bb0e6e0bf655fa34259bacfef55ec190"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9fd5a8347ef928867b070b76b3a54bd2565a53ece5e23c45f4650c3219cda157"
+        },
+        {
+          "column": "J",
+          "header": "COLLECTION_GEOGRAPHY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a574556edeec67d54351b1e759aafc2ffa2a55ac949c4b1e00954fa184b17b7"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "de4479427bd65db473835b194e1aa9c46ce99d36bc4b9fd30f70c783d57f4f16"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e8469cc0c7d712691214a1608c469b0e628d613a9c675116196b9d3ebdb1c34"
+        },
+        {
+          "column": "N",
+          "header": "LICENSE_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b51a8b26e46df79da257bfa19166b39f31efb488be629c110fcb2b27596de07a"
+        },
+        {
+          "column": "O",
+          "header": "EXCLUSIVITY_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2907365d7f36e14b767c507abe10be1e9738c5c145183a7fe0c24579276dd340"
+        },
+        {
+          "column": "P",
+          "header": "PRIVACY_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bb690cdcb640719412d6b03457e2c5a831f39736cb78d49bafa9723c1b2b802e"
+        },
+        {
+          "column": "Q",
+          "header": "QUALITY_ASSURANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a385de81e6e3fda249e4e081b744a0b63f4626ac2a5ca3c937c183d0d111555a"
+        },
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c3ee43d2f6ace7425715393e72b4236fb862536231366d9c896777606a79a9f8"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "932c4a6f2f18335bb84acb962d85f1584f6c51cd9044daf9434995268f2dac5b"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9885ef1f5af71618a2b52f2a00803f0316b6a289975a4a3fa0915c04c12b3337"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4ac80e0a4200e5c10d4c05f667c81ef12b287bf97a541d18ed0fc519fd9aa117"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "47f05904901faf9e08f4f756e68c7a8b43f55336e7f54313aa43607a5e471c6e"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9a5208b47cc7e22595b26fe393ec4d4066a40ae04c18f9304f13026e0fd098fb"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62424e16671b24230057f5449bc5d711b9d278f55ad70b71bb155e91dcddeb53"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "12e58b8854be5800240f43c30b92955f7bd3cbe6b041aa94ab4b18c2b3f02e02"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rocknwool.com/watch-housekeeping",
+          "publisher": "ROCKnWOOL",
+          "published": null,
+          "reviewed": "2026-12-16",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-16"
+        },
+        {
+          "url": "https://rocknwool.com/technical-guide",
+          "publisher": "ROCKnWOOL",
+          "published": null,
+          "reviewed": "2026-12-16",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-16"
+        },
+        {
+          "url": "https://rocknwool.com/lerobot-dataset-delivery",
+          "publisher": "ROCKnWOOL",
+          "published": null,
+          "reviewed": "2026-12-16",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-16"
+        },
+        {
+          "url": "https://rocknwool.com/spec",
+          "publisher": "ROCKnWOOL",
+          "published": null,
+          "reviewed": "2026-12-16",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-16"
+        },
+        {
+          "url": "https://rocknwool.com/consent-and-data-licensing",
+          "publisher": "ROCKnWOOL",
+          "published": null,
+          "reviewed": "2026-12-16",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-16"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private project file outside Git, delivered in the authorised project handoff. No credentials, source exports or workbook identifier in the payload.",
+    "cells": 24,
+    "sha256": "6035b9841cf830b371dc63e70e935a54c95c5de0e77189719085261473025de7"
+  }
+}
