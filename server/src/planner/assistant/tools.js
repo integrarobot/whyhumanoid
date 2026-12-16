@@ -120,21 +120,66 @@ export async function runTool(name, rawArgs, ctx) {
       const atlas = await readPublicOtherRobots(ctx.fetchPublic);
       const task = typeof args.task === 'string' ? args.task.slice(0, 60).trim().toLowerCase() : '';
       const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      const modelsById = new Map(atlas.models.map((m) => [m.model_id, m]));
+      const caseTask = (c) => String(c.task ?? '').toLowerCase();
+      // Case-model relations (16 Dec 2026): a documented case can find the model it names for the case's task, but the
+      // model keeps its own stated tasks, capabilities and availability; the case's task, status and human conditions
+      // travel with the case and are never copied onto the model.
+      const caseIdsOf = new Map();
+      for (const c of atlas.cases) for (const id of c.model_ids ?? []) caseIdsOf.set(id, [...(caseIdsOf.get(id) ?? []), c]);
       const modelHay = (m) => [m.name, m.manufacturer, ...(m.families ?? []), ...(m.tasks ?? []), ...(m.environments ?? []), m.architecture].join(' ').toLowerCase();
-      const models = atlas.models.filter((m) => words.every((w) => modelHay(m).includes(w)) && (!task || (m.tasks ?? []).join(' ').toLowerCase().includes(task))).slice(0, 6).map((m) => {
-        const sources = (m.sources ?? []).map((s) => https(s.url)).filter(Boolean).slice(0, 2);
-        const url = https(m.official_url) ?? sources[0] ?? null;
-        const checked = (m.sources ?? []).map((s) => s.checked_at).filter(Boolean).sort().pop() ?? null;
-        const ref = ctx.registry.add(`orm:${m.model_id}`, { kind: 'other_robot_model', title: str(m.name, 120), url, date: checked, sources });
-        return { ref, name: str(m.name, 120), manufacturer: str(m.manufacturer, 120), families: m.families, tasks: m.tasks, environments: m.environments, human_assistance: str(m.human_assistance, 200), capabilities_as_stated: (m.capabilities ?? []).slice(0, 3).map((c) => str(c, 160)), availability: str(typeof m.availability === 'object' ? JSON.stringify(m.availability) : m.availability, 200), limitations: str(Array.isArray(m.limitations) ? m.limitations.join(' ') : m.limitations, 240), sources_checked_at: checked, url, sources };
-      });
-      const caseHay = (c) => [c.title, c.operator, c.task, c.sector, ...(c.families ?? [])].join(' ').toLowerCase();
-      const cases = atlas.cases.filter((c) => words.every((w) => caseHay(c).includes(w)) && (!task || String(c.task ?? '').toLowerCase().includes(task))).slice(0, 4).map((c) => {
-        const sources = (c.sources ?? []).map((s) => https(s.url)).filter(Boolean).slice(0, 2);
+      const caseHay = (c) => [c.title, c.operator, c.task, c.sector, ...(c.families ?? []), ...(c.model_ids ?? []).flatMap((id) => [modelsById.get(id)?.name, modelsById.get(id)?.manufacturer])].join(' ').toLowerCase();
+      const caseOut = new Map();
+      const caseRef = (c) => {
+        if (caseOut.has(c.case_id)) return caseOut.get(c.case_id).ref;
+        const sources = (c.sources ?? []).map((x) => https(x.url)).filter(Boolean).slice(0, 2);
         const ref = ctx.registry.add(`orc:${c.case_id}`, { kind: 'other_robot_case', title: str(c.title, 120), url: sources[0] ?? null, date: c.reported_date || null, sources });
-        return { ref, title: str(c.title, 160), operator: str(c.operator, 120), project_country_not_service_coverage: c.country ?? null, task: c.task, sector: c.sector, status: c.status === 'operation' ? `operation reported on ${c.reported_date ?? 'an unstated date'}` : c.status, reported_date: c.reported_date ?? null, limitations: str(Array.isArray(c.limitations) ? c.limitations.join(' ') : c.limitations, 240), sources };
+        caseOut.set(c.case_id, { ref, c, sources });
+        return ref;
+      };
+      const modelOut = new Map();
+      const modelRef = (m) => {
+        if (modelOut.has(m.model_id)) return modelOut.get(m.model_id).ref;
+        const sources = (m.sources ?? []).map((x) => https(x.url)).filter(Boolean).slice(0, 2);
+        const url = https(m.official_url) ?? sources[0] ?? null;
+        const checked = (m.sources ?? []).map((x) => x.checked_at).filter(Boolean).sort().pop() ?? null;
+        const ref = ctx.registry.add(`orm:${m.model_id}`, { kind: 'other_robot_model', title: str(m.name, 120), url, date: checked, sources });
+        modelOut.set(m.model_id, { ref, m, sources, url, checked });
+        return ref;
+      };
+      const matchedCases = atlas.cases.filter((c) => words.every((w) => caseHay(c).includes(w)) && (!task || caseTask(c).includes(task))).slice(0, 4);
+      const models = [];
+      for (const m of atlas.models) {
+        if (models.length >= 6) break;
+        const byOwnTasks = words.every((w) => modelHay(m).includes(w)) && (!task || (m.tasks ?? []).join(' ').toLowerCase().includes(task));
+        const viaCases = matchedCases.filter((c) => (c.model_ids ?? []).includes(m.model_id));
+        if (!byOwnTasks && !viaCases.length) continue;
+        modelRef(m);
+        const { ref, sources, url, checked } = modelOut.get(m.model_id);
+        models.push({
+          ref, name: str(m.name, 120), manufacturer: str(m.manufacturer, 120), families: m.families,
+          match: byOwnTasks ? 'model_stated_tasks' : 'named_in_documented_case',
+          tasks_stated_for_model: m.tasks, environments: m.environments, human_assistance: str(m.human_assistance, 200),
+          capabilities_as_stated: (m.capabilities ?? []).slice(0, 3).map((c) => str(c, 160)),
+          availability: str(typeof m.availability === 'object' ? JSON.stringify(m.availability) : m.availability, 200),
+          limitations: str(Array.isArray(m.limitations) ? m.limitations.join(' ') : m.limitations, 240),
+          documented_cases: (caseIdsOf.get(m.model_id) ?? []).slice(0, 4).map((c) => ({ case_ref: caseRef(c), task: c.task, status: c.status, reported_date: c.reported_date ?? null })),
+          sources_checked_at: checked, url, sources,
+        });
+      }
+      const cases = matchedCases.map((c) => {
+        const ref = caseRef(c);
+        const { sources } = caseOut.get(c.case_id);
+        return {
+          ref, title: str(c.title, 160), operator: str(c.operator, 120), project_country_not_service_coverage: c.country ?? null, task: c.task, sector: c.sector,
+          status: c.status === 'operation' ? `operation reported on ${c.reported_date ?? 'an unstated date'}` : c.status, reported_date: c.reported_date ?? null,
+          models_named: (c.model_ids ?? []).map((id) => modelsById.get(id)).filter(Boolean).map((m) => ({ model_ref: modelRef(m), name: str(`${m.manufacturer} ${m.name}`, 160) })),
+          control_mode: c.control_mode ?? 'not stated',
+          conditions_as_reported: str(c.description, 700),
+          limitations: str(Array.isArray(c.limitations) ? c.limitations.join(' ') : c.limitations, 700), sources,
+        };
       });
-      return bound({ models, cases, snapshot: atlas.exported_at ?? null, note: 'Manufacturer statements are claims. A case is evidence only for the model it names; a pilot is not production.' });
+      return bound({ models, cases, snapshot: atlas.exported_at ?? null, note: 'Manufacturer statements are claims. A case is evidence only for the model it names, for that case: its task, status and human conditions do not change the model\'s stated tasks, capabilities or availability. A pilot is not production or general commercial availability.' });
     }
     if (name === 'find_offers') {
       const ix = offerIndex(await readPublicOffers(ctx.fetchPublic));

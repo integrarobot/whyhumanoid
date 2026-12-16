@@ -9705,6 +9705,11 @@
     "/deployments/safety/oversonic/",
     "/deployments/safety/unitree/"
   ],
+  "deployment_robot_types": [
+    "/deployments/all-robots/",
+    "/deployments/humanoids/",
+    "/deployments/other-robots/"
+  ],
   "investment": [
     "/investment/etf-overlap/2026-12-02/",
     "/investment/etf-overlap/",
