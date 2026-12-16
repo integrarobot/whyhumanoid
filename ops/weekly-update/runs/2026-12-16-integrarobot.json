@@ -21,7 +21,7 @@
   {
    "plan_id": "WP-20261216-integrarobot-expertos-robotica",
    "file": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
-   "sha256": "18bc66ac78794db588867957f0da35e383c716ac66e464789a9d03730989799e",
+   "sha256": "b1ac7ca683d98512f7b658da38185885fb43db86d771c5478cddffb51ea41457",
    "operations": 4,
    "cells": 17,
    "private_cells": 0,

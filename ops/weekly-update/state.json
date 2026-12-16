@@ -8052,7 +8052,7 @@
       "operations": 4,
       "cells": 17,
       "private_cells": 0,
-      "public_plan_sha256": "18bc66ac78794db588867957f0da35e383c716ac66e464789a9d03730989799e",
+      "public_plan_sha256": "b1ac7ca683d98512f7b658da38185885fb43db86d771c5478cddffb51ea41457",
       "private_payload": null,
       "basis": "workbook modified 2026-12-16T09:15:15.469Z; preflight 17 cells, 0 conflicts",
       "notes_for_phase_2": "op-001 fills Software E23:F23 (world-model list, first free slot after Veeda at row 22; A:C and H:W untouched); op-002 appends Humanoids row 269 (after Primus P1 at row 268; 11 cells, the rest stay empty, payload deliberately empty); op-003 fills Other Robots A102:C102 (first free slot after Rhosie at row 101; E:G untouched); op-004 updates Other Robots G3 (EDUBOTS Pollen description) with its expected previous value in clear. No private payload.",

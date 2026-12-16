@@ -287,7 +287,7 @@
       "new_information": "LG release of 2026-12-14: UL Solutions certified LG Electronics' VLA model (built on NVIDIA Isaac GR00T 1.7) under UL 3115; LG says it applies to the software, not the robot hardware; CLOiD was used in an initial proof of concept at LG's Tennessee factory.",
       "entity": {
         "exists": true,
-        "where": "LG CLOiD, Humanoids row 139 and Deployments case dep_lg_cloid_clarksville_laundry_poc; certification absent"
+        "where": "LG CLOiD, Humanoids row 139 and its laundry proof-of-concept Deployments case; certification absent"
       },
       "outcome": "pending_verification",
       "ops": [],
