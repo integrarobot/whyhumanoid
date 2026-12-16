@@ -50,6 +50,7 @@ const COUNTRY_LIST = [
   ['Singapore', 'singapore', 'singapur'], ['Vietnam', 'vietnam'], ['India', 'india'], ['Denmark', 'denmark', 'dinamarca'],
   ['Austria', 'austria'], ['Belgium', 'belgium', 'belgica'], ['Portugal', 'portugal'], ['Ireland', 'ireland', 'irlanda'],
   ['Russia', 'russia', 'rusia'], ['Malta', 'malta'], ['Indonesia', 'indonesia'], ['South Africa', 'south africa', 'sudafrica'],
+  ['United Arab Emirates', 'united arab emirates', 'emiratos arabes unidos'],
 ];
 const COUNTRY = new Map();
 const COUNTRY_NAME = {};
