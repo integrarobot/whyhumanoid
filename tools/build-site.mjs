@@ -361,7 +361,7 @@ ${renderExploreByTask()}
 export function renderPathsMini() {
   return `<!-- paths-mini:start --><div class="hero-paths" aria-label="Two ways to go further">
           <a class="hp hp-data" href="#paths"><span class="lbl hi">Full data access</span><b>Use the evidence to make your own decisions.</b><span>US$100 per year, billed annually${CHECKOUT_OPEN ? '' : ' · opening soon'}</span></a>
-          <a class="hp hp-rep" href="#paths"><span class="lbl hi">Custom company reports</span><b>Our expertise, applied to your company’s decisions.</b><span>US$1,000 per report · one-off${REPORTS_LIVE_OPEN ? ', ready to order' : ' · not available to order yet'}</span></a>
+          <a class="hp hp-rep" href="#paths"><span class="lbl hi">Custom company reports</span><b>Our expertise, applied to your company’s decisions.</b><span>US$1,000 or EUR 1,000 per report · one-off${REPORTS_LIVE_OPEN ? ', ready to order' : ' · not available to order yet'}</span></a>
         </div><style>.hero-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:14px 0 18px}.hp{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--amber);box-shadow:inset 3px 0 0 var(--amber);background:var(--ink-1) var(--panel-pattern);text-decoration:none;color:var(--bone-2);font-size:13px;line-height:1.35}.hp b{color:var(--bone);font-weight:600;font-size:14px}.hp:hover,.hp:focus-visible{border-color:var(--amber-hi);background-color:var(--ink-2);box-shadow:inset 3px 0 0 var(--amber-hi)}</style><!-- paths-mini:end -->`;
 }
 // The home footer's help line (Codex, 25 Nov 2026): the one public support address, as on every other page.
