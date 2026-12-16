@@ -55,7 +55,9 @@ test('the atlas addition is additive: every earlier benchmark and result is unch
   const expansion = read('ops/benchmarks/expansion-2026-12-11/native-readback.json');
   assert.equal(expansion.results.length,543);
   const redesign=read('ops/benchmarks/redesign-2026-12-14/readback-summary.json');assert.equal(redesign.results,878);assert.equal(redesign.records.length,878);
-  const ids = new Set([...before.results, ...agentic.results, ...robobuilder.results, ...expansion.results].map((r) => r[0]).concat(redesign.records.map(r=>r.id)));
+  // 16 Dec 2026: SE3 RoboDojo Real and SE3 Industrial 1.0 (WP-20261216-se3-benchmarks-01), 192 new results.
+  const se3=read('ops/benchmarks/se3-2026-12-16/readback-summary.json');assert.equal(se3.results,192);assert.equal(se3.records.length,192);
+  const ids = new Set([...before.results, ...agentic.results, ...robobuilder.results, ...expansion.results].map((r) => r[0]).concat(redesign.records.map(r=>r.id), se3.records.map(r=>r.id)));
   const others = atlas.results.filter((r) => !ids.has(r.id));
   assert.equal(others.length, 2717);
   assert.throws(() => addFromReceipt(atlas, agentic, { receiptName: 'x', builtAt: '2026-12-08T00:00:00Z' }), /already published/);
@@ -194,7 +196,11 @@ test('events: the baseline is history; the pilot batch is a product update, seal
   const trust = upd.filter((m) => m.batch.id === 'catalogue-trust-2026-12-15');
   assert.equal(trust.length, 33);
   assert.ok(trust.every((m) => m.change_class === 'revision' && m.measured_changes.length === 0 && m.changes.every((c) => c.kind === 'benchmark_revised')));
-  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length + radar.length + redesign.length + trust.length);
+  // 16 Dec 2026: SE3 RoboDojo Real and SE3 Industrial 1.0 are new resources with their results.
+  const se3 = upd.filter((m) => m.batch.id === 'wh-se3-benchmark-20261216-01');
+  assert.deepEqual(se3.map((m) => [m.benchmark_id, m.change_class]).sort(), [['bm-se3-industrial', 'coverage_expansion'], ['bm-se3-robodojo-real', 'coverage_expansion']]);
+  assert.equal(se3.reduce((n, m) => n + m.observations.length, 0), 192);
+  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length + radar.length + redesign.length + trust.length + se3.length);
   const rc = pilotBatch.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
   assert.deepEqual(rc.source_publication_dates, ['2026-11-22']);
   assert.equal(rc.batch.id, 'eval3-pilot-2026-12-07');

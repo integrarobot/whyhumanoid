@@ -7918,7 +7918,7 @@
       "editions": [
         "source:undated:se3-labs-benchmarks"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 194,
       "cells": 4650,
       "private_cells": 0,
@@ -7926,7 +7926,33 @@
       "request": "WH-SE3-BENCHMARK-20261216-01",
       "scope": "Benchmarks A41:AE42 (bm-se3-robodojo-real, bm-se3-industrial) and Benchmark Results A4162:Z4353 (192 results: SE3 RoboDojo Real 10 overall + 100 per-task + 50 per-skill; SE3 Industrial 1.0 2 overall + 20 per-task + 10 per-skill). Rows 2 to 40 and 2 to 4161 unchanged. The Benchmark Results grid ends at row 4161: the writer extends grid and native table range by 192 rows before writing. Original RoboDojo, RoboDojo-RC Tier 1 and SET unchanged.",
       "basis": "Master export 2026-12-16T08:13:28.503Z; its Benchmarks and Benchmark Results reproduce the published atlas exactly (39 resources, 4160 observations).",
-      "content": "After the write receipt and an independent readback: export-benchmarks, benchmark-identity reporter rules for the two new resources, benchmark-events record, pages and site; scoped production import benchmarks with benchmark_ids bm-se3-robodojo-real,bm-se3-industrial after the D1 quota check."
+      "content": "After the write receipt and an independent readback: export-benchmarks, benchmark-identity reporter rules for the two new resources, benchmark-events record, pages and site; scoped production import benchmarks with benchmark_ids bm-se3-robodojo-real,bm-se3-industrial after the D1 quota check.",
+      "written_at": "2026-12-16T09:14:23.691Z",
+      "phase2": {
+        "status": "written_verified",
+        "writer": "Codex native Google Sheets connector",
+        "ops_pr": 908,
+        "ops_merge": "b7eb6e315e50f1a6e076258db5548e0315428968",
+        "cells_checked": 4650,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "neighbour_cells_unchanged": 140,
+        "table_ranges": "Benchmarks A1:AE42; Benchmark Results A1:Z4353 (grid extended by exactly 192 rows)",
+        "receipt": "Codex native write receipt in the coordination thread, 2026-12-16T09:17Z"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "at": "2026-12-16",
+        "method": "Fresh download of the master (modified 2026-12-16T09:15:15.469Z) and an export of its own, compared against the plan and the basis exported 2026-12-16T08:38:56.977Z",
+        "cells_checked": 4650,
+        "differences": 0,
+        "numeric_formatting_equivalents": 95,
+        "neighbour_cells_checked": 390,
+        "unexpected_changes": 0,
+        "previous_results_identical": 4160,
+        "live_market_changes": "Investment only, not caused by this plan",
+        "summary": "ops/benchmarks/se3-2026-12-16/readback-summary.json"
+      }
     }
   ]
 }
