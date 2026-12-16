@@ -7899,7 +7899,17 @@
         "pages": "pages build and deployment 49760832320 success",
         "verified_at": "2026-12-16",
         "public_checks": "Web pages, public JSON /data/simulators/atlas.json and MCP get_atlas name=simulators (29 simulators, 2 resources, ecosystem with 57 experiences, 8 pathways and 10 recipes; MCP copy identical to main)",
-        "d1_import": "not needed (the Simulators atlas is static)"
+        "d1_import": "not needed (the Simulators atlas is static)",
+        "follow_up_fix": {
+          "issue": "SIM-R09: shared workbench Export downloaded a null record after a failed load",
+          "pr": 912,
+          "exact_head": "6887a88657778f473f0cd70bbcadb97003beb009",
+          "approval": "GitHub review 6368334090",
+          "ci": "49765264483 success",
+          "merge": "06cb5babb81ef9a5f6102db91a3e183d2a9ecd5c",
+          "pages": "pages build and deployment 49768481952 success",
+          "public_acceptance": "GitHub review 6368645524"
+        }
       }
     },
     {
