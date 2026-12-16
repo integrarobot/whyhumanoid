@@ -17,7 +17,9 @@ import { renderPlannerGuide } from './planner-guide-view.mjs';
 import { SIMULATOR_BUILDER_PATH, SIMULATOR_BUILDER_STYLE, simulatorBuilderPage } from './simulator-builder-view.mjs';
 import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AGENTS_PATH } from './planner-agents-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
-import { plannerServiceBody, reportsServiceBody, diversificationReportDetails } from './services-view.mjs';
+import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
+import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
+import { COPY as DV_COPY, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS } from './diversification/offer.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
@@ -446,20 +448,20 @@ export function publicModel(registry = readRegistry(), opts = {}) {
 // The ten categories, in the confirmed order, on every page.
 const nav = (section) => CATEGORIES.map((c) => `<a href="${c.path}"${c.id === section ? ' aria-current="page"' : ''}>${esc(c.label)}${c.access === 'subscription' ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap';
-function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '' }) {
+function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '', lang = 'en', alternates = null }) {
   const url = SITE + path;
   // BreadcrumbList only where the page shows a breadcrumb, read back from that breadcrumb (tools/structured-data.mjs).
   const trail = visibleCrumbs(body);
   if (trail) head += `${jsonLdScript(breadcrumbList(trail))}\n`;
   return `<!doctype html>
-<html lang="en">
+<html lang="${esc(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}${refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}">\n` : ''}<meta name="theme-color" content="#0B0C0E">
+${alternates ? Object.entries(alternates).map(([l, p]) => `<link rel="alternate" hreflang="${esc(l)}" href="${esc(SITE + p)}">\n`).join('') : ''}${noindex ? '<meta name="robots" content="noindex">\n' : ''}${refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}">\n` : ''}<meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="whyhumanoid">
 <meta property="og:url" content="${esc(url)}">
@@ -886,7 +888,7 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const sv = SERVICES.find((x) => x.id === id);
   if (!sv) return '';
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
-  const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : '';
+  const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
@@ -1776,6 +1778,20 @@ function reportsServicePage() {
   return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
 }
 
+// Industrial diversification campaign pages in English and Spanish (WH-DIVERSIFICATION-ES-20261216, draft): noindex and
+// outside the sitemap, with no order link, until every gate in tools/diversification/offer.mjs is open.
+function diversificationPages() {
+  const head = servicesHead() + diversificationReportHead() + `<link rel="stylesheet" href="/assets/diversification-campaign.css?v=${assetVersion('assets/diversification-campaign.css')}">\n`;
+  const alternates = { en: DV_PATHS.en, es: DV_PATHS.es, 'x-default': DV_PATHS.en };
+  return ['en', 'es'].map((lang) => {
+    const t = DV_COPY[lang];
+    const path = DV_PATHS[lang];
+    const pdf = DV_PDF_PATHS[lang].slice(1);
+    const body = `${crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]])}${diversificationPageBody(lang, { pdfHref: `/${pdf}?v=${assetVersion(pdf)}` })}`;
+    return [`${path.slice(1)}index.html`, page({ title: t.title, description: t.description, path, body, head, lang, alternates, noindex: !diversificationIndexable() })];
+  });
+}
+
 function subscribePage(model) {
   const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Planner subscription and Reports']])}
 <article class="entity"><p class="kicker">Choose how you want to work</p><h1>Planner subscription and Reports</h1>
@@ -2157,6 +2173,7 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
   files.set('research/index.html', reportsCategory(model));
   files.set('reports/index.html', reportsServicePage());
+  for (const [f, html] of diversificationPages()) files.set(f, html);
   files.set('planner/index.html', plannerServicePage());
   for (const r of REPORTS) files.set(`${reportPath(r).slice(1)}index.html`, externalReportPage(r));
   files.set('subscribe/index.html', subscribePage(model));

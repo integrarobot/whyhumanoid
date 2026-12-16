@@ -2,6 +2,7 @@ import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { REPORTS_LIVE_OPEN, REPORT_PRICE, REPORT_SERVICES, INVESTMENT_THESIS, INVESTMENT_THESIS_PRICE } from '../server/src/orders/services.js';
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { categoryIcon } from './icons.mjs';
+import { PATHS as DV_PATHS } from './diversification/offer.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const action = (href, label, secondary = false) => `<a class="svc-button${secondary ? ' secondary' : ''}" href="${href}">${label}</a>`;
@@ -31,6 +32,9 @@ function integrationDiagnosticDetails() {
 <p class="report-example"><strong>Fictional example.</strong> For palletising, the diagnostic compares ways to build an accepted pallet, identifies what needs testing with your formats and defines what a supplier trial must demonstrate. <a href="#report-samples-title">See the executive and technical sample reports.</a></p>`;
 }
 
+// Links to the dedicated diversification pages and the free casebook (WH-DIVERSIFICATION-ES-20261216, draft).
+export const diversificationCampaignLinks = () => `<p class="report-campaign"><a href="${DV_PATHS.en}">What a factory could supply to humanoid robotics, with ten European cases →</a> · <a href="${DV_PATHS.es}" hreflang="es" lang="es">Leer en español</a></p>`;
+
 export function diversificationReportDetails() {
   const rows = [
     ['components', 'Where you could enter', 'A ranked shortlist based on technical fit, evidence of demand, access to buyers and the effort to adapt.'],
@@ -41,7 +45,8 @@ export function diversificationReportDetails() {
   return `<p>Find out where your company could supply the robotics industry. We match your processes, materials, equipment and quality systems to the requirements of specific robot components, subsystems and manufacturing services.</p>
 ${reportContents(diversificationCoverage, rows)}
 <p class="report-example"><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
-<p><strong>We have prepared more than 30 diversification reports for automotive suppliers.</strong></p>`;
+<p><strong>We have prepared more than 30 diversification reports for automotive suppliers.</strong></p>
+${diversificationCampaignLinks()}`;
 }
 
 export function plannerServiceBody() {
