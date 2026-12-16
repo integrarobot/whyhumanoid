@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=c540667213">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"NVIDIA PhysX"}]}</script>
 </head>
 <body>
@@ -46,6 +46,13 @@
 <p class="lede">Provides rigid-body, articulation and multiphysics simulation primitives used in robot simulation applications. <a href="#source-1" aria-label="Source 1">[1]</a></p>
 <div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://developer.nvidia.com/physx-sdk" target="_blank" rel="noopener noreferrer">Open PhysX SDK access <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">PhysX is an SDK. Use the official implementation and examples in a compatible development environment.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Integrate the SDK or a compatible application and select a supported CPU/GPU backend and release. A realistic scene is not physical validation.</li></ul><p><a href="/simulators/physx/#licence-and-access">Licence and access details</a></p></details></div>
 
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Physics SDK.</strong> NVIDIA&#39;s physics SDK inside Isaac Sim, game engines and other tools.</p>
+<h3>Related tools</h3><ul><li>Built on (from NVIDIA Isaac Sim): <a href="/simulators/isaac-sim/">NVIDIA Isaac Sim</a> · As documented in the Isaac Sim profile · <a href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">source</a></li></ul>
+
+
+<p>In the pathways: <a href="/simulators/pathways/sensors-integration/">Integrate sensors and software</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
 <section id="capabilities"><h2>Capabilities</h2><ul><li>The provider documents rigid bodies, joints, reduced-coordinate articulations and CPU/GPU simulation features. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
 <section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>Integrate the SDK or a compatible application and select a supported CPU/GPU backend and release. A realistic scene is not physical validation. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
 <section id="limits"><h2>Limits</h2><ul><li>PhysX is an engine, not a complete robot-learning application. Rendering, controller, contact parameters and solver version must be identified. Newton is a separate engine, even when both are available in Isaac workflows. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>

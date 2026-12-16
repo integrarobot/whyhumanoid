@@ -25,5 +25,7 @@ export const workbenchProfiles = [
     panels:[['task','Task',['label[for="newton-preset"]','#newton-preset','#load-newton']],['metrics','Results',['#newton-metrics']]]},
   {id:'palletizing',root:'.simulator-palletizing-flow [data-palletizing-lab]',title:'Palletizing · Flow',mode:'Illustrated process model · invented timings',view:'svg.scene',status:'#scene-stage',time:'[data-pallet-time]',play:'#replay',pause:'#pause',stepLabel:'Step 1 s',
     panels:[['task','Task',['.presets','#controls','#compare']],['metrics','Results',['section.card:has(#results-title)']],['info','Info',['section.card:has(#sources-title)','#settings-help','#try']]]},
+  {id:'manipulation',root:'.simulator-manipulation-runs .lab',title:'Manipulation · Recorded runs',mode:'Recorded CPU output · robosuite and ManiSkill · no fresh physics',view:'figure',status:'#status',time:'#time-label',play:'#play',toggle:true,timeline:'#time',export:'#download',
+    panels:[['task','Task',['.toolbar','.controls']],['metrics','Results',['.telemetry','.runs-table']]]},
 ];
-export const workbenchLabPages = ['native','uaibot','bambot','reachy','rwm-lite','humanoid-workcell','asimov-1','palletizing-flow'];
+export const workbenchLabPages = ['native','uaibot','bambot','reachy','rwm-lite','humanoid-workcell','asimov-1','palletizing-flow','manipulation-runs'];

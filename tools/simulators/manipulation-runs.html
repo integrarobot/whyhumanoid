@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay scripted pick runs recorded with robosuite on MuJoCo and ManiSkill on SAPIEN, change the seed or grasp height, and reproduce them with the published scripts.">
+  <title>Recorded manipulation runs · robosuite and ManiSkill · Why Humanoid?</title>
+  <link rel="stylesheet" href="manipulation.css">
+  <script type="module" src="manipulation.js"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Manipulation lab · Recorded native runs</p>
+    <h1>Why did this grasp fail?</h1>
+    <p class="intro">Two task frameworks ran the same hand-written pick script on a Panda arm. Choose a recorded run, then compare a nominal grasp with one that closes 5 cm too high.</p>
+    <section class="lab" aria-label="Recorded manipulation run replay" aria-busy="true">
+      <div class="toolbar">
+        <label>Framework <select id="producer" disabled></select></label>
+        <label>Cube placement <select id="seed" disabled></select></label>
+        <label>Grasp height <select id="grasp" disabled></select></label>
+        <p id="status" role="status">Loading recorded runs…</p>
+      </div>
+      <figure>
+        <canvas id="scene" aria-label="Side view of the gripper and cube, and their heights over time"></canvas>
+        <figcaption><span id="provenance"></span> <span id="criterion"></span></figcaption>
+      </figure>
+      <div class="controls">
+        <button id="play" type="button" disabled>Play run</button>
+        <label class="timeline" for="time">Simulation time <output id="time-label" for="time">0.00 s</output></label>
+        <input id="time" type="range" min="0" max="0" value="0" disabled>
+      </div>
+      <dl class="telemetry">
+        <div><dt>Phase</dt><dd id="phase">—</dd></div>
+        <div><dt>Cube lifted</dt><dd id="lift">—</dd></div>
+        <div><dt>Gripper opening</dt><dd id="opening">—</dd></div>
+        <div><dt>Task success check</dt><dd id="success">—</dd></div>
+      </dl>
+      <div class="runs-table">
+        <table>
+          <caption>All six recorded runs for this framework</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col">Grasp offset</th><th scope="col">Success check</th><th scope="col">First success</th><th scope="col">Final cube lift</th></tr></thead>
+          <tbody id="runs"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="method" id="method">
+      <h2>What was run</h2>
+      <p>robosuite 1.5.2 ran its Lift task on MuJoCo 3.3.0. ManiSkill 3.0.1 ran PickCube-v1 on SAPIEN 3.0.3 with the PhysX CPU backend. Both used the Panda arm with an end-effector position controller and a hand-written proportional script: approach above the cube, descend, close, then lift or carry. The seed sets the randomised cube placement. The high grasp closes 5 cm above the nominal height.</p>
+      <p>Each framework applies its own success check. In ManiSkill PickCube the goal height is sampled per seed: with seed 2 the goal is about 3 cm above the cube, so that run passes with a small lift. The table says whether the check still passed at the last step.</p>
+      <p>This page replays recorded output. Choosing another run loads another recording; nothing is recomputed in your browser. Lift and PickCube are different tasks with different success checks on different physics engines, so the two frameworks are not ranked against each other. A scripted run is not a learned policy, and a simulated success is not evidence of a real grasp.</p>
+      <h2>Reproduce it</h2>
+      <p><a href="/simulators/recipes/#robosuite-lift">robosuite recipe</a> · <a href="/simulators/assets/robosuite/lift_scripted.py" download>lift_scripted.py</a> · <a href="/simulators/assets/robosuite/lift-runs.json" download>lift-runs.json</a></p>
+      <p><a href="/simulators/recipes/#maniskill-pickcube">ManiSkill recipe</a> · <a href="/simulators/assets/maniskill/pickcube_scripted.py" download>pickcube_scripted.py</a> · <a href="/simulators/assets/maniskill/pickcube-runs.json" download>pickcube-runs.json</a></p>
+      <p>Next: <a href="/simulators/pathways/manipulation/">the manipulation pathway</a> · <a href="/simulators/robosuite/">robosuite</a> · <a href="/simulators/maniskill/">ManiSkill</a> · <a href="/simulators/robocasa/">RoboCasa</a></p>
+    </section>
+    <a id="download" href="/simulators/assets/robosuite/lift-runs.json" download hidden>Download the selected framework's runs (JSON)</a>
+    <noscript><p>Enable JavaScript to replay the runs. The recorded data and scripts are linked above.</p></noscript>
+  </main>
+</body>
+</html>

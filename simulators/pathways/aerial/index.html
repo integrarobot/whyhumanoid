@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fly a drone: a simulation pathway · whyhumanoid</title>
+<meta name="description" content="How do I control and train a quadcopter in simulation? 1 steps with what each one establishes and what it does not.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/pathways/aerial/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/pathways/aerial/">
+<meta property="og:title" content="Fly a drone: a simulation pathway · whyhumanoid">
+<meta property="og:description" content="How do I control and train a quadcopter in simulation? 1 steps with what each one establishes and what it does not.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=c540667213">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Pathways","item":"https://whyhumanoid.com/simulators/pathways/"},{"@type":"ListItem","position":4,"name":"Fly a drone"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <a href="/simulators/pathways/">Pathways</a> <span aria-hidden="true">/</span> <span aria-current="page">Fly a drone</span></nav>
+<article class="entity simulator-profile eco-page"><p class="kicker">Pathway · Fly a drone</p><h1>Fly a drone</h1>
+<p class="lede">How do I control and train a quadcopter in simulation?</p>
+<p class="meta">For learners and researchers in aerial control; a side branch of robotics here. Before you start: Python on Linux or macOS and a C compiler.</p>
+<ol class="eco-steps"><li><article class="eco-card" id="exp-recipe-drones" data-experience="recipe-drones">
+<p class="eco-kind">Physical dynamics · Crazyflie 2.x model</p>
+<h3>gym-pybullet-drones: PID flight</h3>
+<p class="eco-why"><strong>Why this step:</strong> Fly three quadcopters with PID control, then try the hover learning examples.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>How do PID controllers fly three quadcopters along a trajectory?</dd></div><div><dt>You can change</dt><dd>Number of drones, duration, physics mode, controller example.</dd></div><div><dt>You get</dt><dd>Flight logs and plots in your installation.</dd></div><div><dt>Not established</dt><dd>A quadcopter model, not a humanoid; simulated flight is not real aircraft performance.</dd></div><div><dt>Carry forward</dt><dd>Flight logs and a trained hover policy.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="local-install" href="/simulators/recipes/#drones-pid"><span class="eco-mode">Install and run</span> Follow the tested recipe</a></p>
+<p class="eco-meta">Needs a computer · Uses <a href="/simulators/gym-pybullet-drones/">gym-pybullet-drones</a>, <a href="/simulators/pybullet/">PyBullet / Bullet</a></p>
+</article></li></ol>
+<section><h2>Not supported between these steps</h2><ul><li>A Bullet/Ammo demo in the browser would not be an execution of this Python repository.</li></ul></section>
+<section><h2>Continue with</h2><p><a href="/simulators/pybullet/">PyBullet / Bullet</a></p></section>
+<p><a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a> · <a href="/simulators/">Back to Simulators</a></p></article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

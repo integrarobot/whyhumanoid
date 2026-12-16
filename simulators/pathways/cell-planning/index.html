@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan a robot cell: a simulation pathway · whyhumanoid</title>
+<meta name="description" content="Can this robot reach and sequence the steps of my cell, and what still needs validating? 4 steps with what each one establishes and what it does not.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/pathways/cell-planning/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/pathways/cell-planning/">
+<meta property="og:title" content="Plan a robot cell: a simulation pathway · whyhumanoid">
+<meta property="og:description" content="Can this robot reach and sequence the steps of my cell, and what still needs validating? 4 steps with what each one establishes and what it does not.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=c540667213">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Pathways","item":"https://whyhumanoid.com/simulators/pathways/"},{"@type":"ListItem","position":4,"name":"Plan a robot cell"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <a href="/simulators/pathways/">Pathways</a> <span aria-hidden="true">/</span> <span aria-current="page">Plan a robot cell</span></nav>
+<article class="entity simulator-profile eco-page"><p class="kicker">Pathway · Plan a robot cell</p><h1>Plan a robot cell</h1>
+<p class="lede">Can this robot reach and sequence the steps of my cell, and what still needs validating?</p>
+<p class="meta">For integrators and engineers sizing a humanoid or arm cell. Before you start: A layout and task sequence. A desktop browser.</p>
+<ol class="eco-steps"><li><article class="eco-card" id="exp-g1-workcell" data-experience="g1-workcell">
+<p class="eco-kind">Geometry and kinematics · Unitree G1</p>
+<h3>Unitree G1 workcell planner</h3>
+<p class="eco-why"><strong>Why this step:</strong> Check reach, joint limits and speeds for a real humanoid&#39;s geometry in a layout.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>Can a G1 reach every step of this layout within its joint limits and speeds?</dd></div><div><dt>You can change</dt><dd>Layout, task sequence, speed and path settings.</dd></div><div><dt>You get</dt><dd>Reach and joint-limit checks per step, timings, joint table and downloadable files.</dd></div><div><dt>Not established</dt><dd>Geometry and sampled kinematics with OEM geometry and limits. No forces, grasping, balance or validated cycle time.</dd></div><div><dt>Carry forward</dt><dd>The step list, layout and exported files.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/#workcell-planning"><span class="eco-mode">Runs in your browser</span> Plan on this page</a><a class="eco-route" data-mode="browser-local" href="/simulators/labs/humanoid-workcell/"><span class="eco-mode">Runs in your browser</span> Open the dedicated planner</a></p>
+<p class="eco-meta">Desktop recommended</p>
+</article></li>
+<li><article class="eco-card" id="exp-builder" data-experience="builder">
+<p class="eco-kind">Geometry and kinematics · Your robot and cell</p>
+<h3>Robot Simulator Builder</h3>
+<p class="eco-why"><strong>Why this step:</strong> Repeat the same geometric checks for your own robot and layout.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>Can my own robot reach the steps of my own layout?</dd></div><div><dt>You can change</dt><dd>Robot, layout and task, described to an agent in Claude Code or Codex.</dd></div><div><dt>You get</dt><dd>An editable Blender scene and a browser simulator with reach, joint-limit and speed checks.</dd></div><div><dt>Not established</dt><dd>No forces or grasping. Each release is immutable; see its known issues.</dd></div><div><dt>Carry forward</dt><dd>An editable Blender scene and simulator.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="local-install" href="/simulators/builder/"><span class="eco-mode">Install and run</span> Download the Builder</a></p>
+<p class="eco-meta">Needs a computer</p>
+</article></li>
+<li><article class="eco-card" id="exp-palletizing" data-experience="palletizing">
+<p class="eco-kind">Process model · Humanoid and mobile robot in a flow</p>
+<h3>Palletizing flow</h3>
+<p class="eco-why"><strong>Why this step:</strong> Study the flow around the cell under stated, illustrative timings.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>Which step limits deliveries to dispatch in an illustrative shift?</dd></div><div><dt>You can change</dt><dd>Stacking and removal rates, presets.</dd></div><div><dt>You get</dt><dd>Throughput and queues over a two-minute model shift.</dd></div><div><dt>Not established</dt><dd>Invented timings; not measured operational throughput.</dd></div><div><dt>Carry forward</dt><dd>Which step limits throughput, as a question to measure.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/labs/palletizing-flow/"><span class="eco-mode">Runs in your browser</span> Run the flow lab</a></p>
+<p class="eco-meta">Works on phones and tablets</p>
+</article></li>
+<li><article class="eco-card" id="exp-recipe-drake" data-experience="recipe-drake">
+<p class="eco-kind">Physical dynamics · Examples in the Drake tutorials</p>
+<h3>Drake: first multibody tutorial</h3>
+<p class="eco-why"><strong>Why this step:</strong> Move to a dynamics and planning toolbox when forces, contact or optimisation matter.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>How do I model, simulate and plan for a small multibody system?</dd></div><div><dt>You can change</dt><dd>Model, controller and planner in the tutorials.</dd></div><div><dt>You get</dt><dd>Notebook simulations and plans.</dd></div><div><dt>Not established</dt><dd>Not executed by whyhumanoid.</dd></div><div><dt>Carry forward</dt><dd>Your model and the open validation questions.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="local-install" href="/simulators/recipes/#drake"><span class="eco-mode">Install and run</span> Follow the recipe</a></p>
+<p class="eco-meta">Needs a computer · Uses <a href="/simulators/drake/">Drake</a></p>
+</article></li></ol>
+<section><h2>Not supported between these steps</h2><ul><li>The planner and Builder do not export files that Drake, RobotStudio or Isaac Sim import automatically.</li><li>Reach checks do not prove grasping, payload handling or cycle time.</li></ul></section>
+<section><h2>Continue with</h2><p><a href="/simulators/abb-robotstudio/">ABB RobotStudio</a> · <a href="/simulators/isaac-sim/">NVIDIA Isaac Sim</a> · <a href="/simulators/coppeliasim/">CoppeliaSim</a> · <a href="/simulators/lucky-engine/">Lucky Engine</a></p></section>
+<p><a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a> · <a href="/simulators/">Back to Simulators</a></p></article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

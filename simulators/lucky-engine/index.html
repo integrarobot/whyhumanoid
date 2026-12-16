@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=c540667213">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Lucky Engine"}]}</script>
 </head>
 <body>
@@ -44,8 +44,15 @@
 <p class="kicker">Simulation environment</p><h1>Lucky Engine</h1>
 <p class="meta">Lucky Robots · Sources reviewed 2026-12-15</p>
 <p class="lede">Lucky Engine combines a desktop scene editor and MuJoCo physics. The editor assembles robots and objects, launches the scene and supports a vendor workflow for recording simulation data. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://luckyrobots.com/download" target="_blank" rel="noopener noreferrer">Get Lucky Engine <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">The provider currently offers an Ubuntu application. Check its GPU requirements and EULA.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>The 2026.3 install guide lists Windows 10 version 1809 or later and 64-bit Linux, with .NET 9 SDK or higher. Hardware ray tracing is needed for the path-traced mode.</li></ul><p><a href="/simulators/lucky-engine/#licence-and-access">Licence and access details</a></p></details></div>
+<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://luckyrobots.com/download" target="_blank" rel="noopener noreferrer">Get Lucky Engine <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">Release 2026.3 runs on Windows and 64-bit Linux; macOS builds are experimental. It needs a Vulkan 1.3 GPU and the .NET 9 SDK. Check its EULA.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>The 2026.3 install guide lists Windows 10 version 1809 or later and 64-bit Linux, with .NET 9 SDK or higher. Hardware ray tracing is needed for the path-traced mode.</li></ul><p><a href="/simulators/lucky-engine/#licence-and-access">Licence and access details</a></p></details></div>
 
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Simulation environment.</strong> A desktop editor and runtime for robot scenes built on MuJoCo.</p>
+<h3>Related tools</h3><ul><li>Built on: <a href="/simulators/mujoco/">MuJoCo</a> · Lucky Engine 2026.3, per its licence notices · <a href="https://github.com/google-deepmind/mujoco">source</a></li></ul>
+
+
+<p>In the pathways: <a href="/simulators/pathways/cell-planning/">Plan a robot cell</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
 <section id="capabilities"><h2>Capabilities</h2><ul><li>Includes a visual editor, a bundled welcome scene and project templates for creating new simulation scenes. <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Offers rasterized rendering and optional path-traced rendering on compatible hardware. <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Editor sign-in is optional for running the welcome scene and is required to record datasets in the documented workflow. <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
 <section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>The 2026.3 install guide lists Windows 10 version 1809 or later and 64-bit Linux, with .NET 9 SDK or higher. Hardware ray tracing is needed for the path-traced mode. <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
 <section id="limits"><h2>Limits</h2><ul><li>The documented product is a local editor. The public installation documentation does not establish visitor embedding or redistribution rights. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>The provider labels macOS builds experimental and documents no path-traced rendering on that platform. <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>

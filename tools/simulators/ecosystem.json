@@ -1,0 +1,2730 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-16",
+  "task": "WH-SIMULATORS-ECOSYSTEM-20261216-01",
+  "scope": "Reviewed editorial layer over the Simulators atlas: roles, documented relations, experiences with their access routes, goal pathways and tested recipes. Catalogue identities and source facts stay in the atlas. A pathway is an editorial learning sequence, not an executable conversion pipeline. Relations are documented links, not tested compatibility unless their kind says so.",
+  "vocabularies": {
+    "roles": [
+      {
+        "id": "physics-engine",
+        "label": "Physics engine",
+        "definition": "Computes the next physical state of a model: contacts, joints, actuators and integration."
+      },
+      {
+        "id": "physics-sdk",
+        "label": "Physics SDK",
+        "definition": "A physics library embedded inside other applications rather than used on its own."
+      },
+      {
+        "id": "simulation-environment",
+        "label": "Simulation environment",
+        "definition": "Scenes, sensors, tooling and interfaces built around one or more engines."
+      },
+      {
+        "id": "task-framework",
+        "label": "Task and controller framework",
+        "definition": "Robot tasks, controllers, observations and rewards on top of an engine."
+      },
+      {
+        "id": "scenario-suite",
+        "label": "Scenario and benchmark suite",
+        "definition": "Scenes, tasks, demonstrations and evaluation built on a task framework."
+      },
+      {
+        "id": "learning-framework",
+        "label": "Robot learning framework",
+        "definition": "Training and evaluation workflows for policies, usually with several environments."
+      },
+      {
+        "id": "model-library",
+        "label": "Robot model library",
+        "definition": "Robot descriptions to load into an engine. A model is not a controller."
+      },
+      {
+        "id": "engineering-toolbox",
+        "label": "Engineering and control toolbox",
+        "definition": "Dynamics, planning, optimisation and control design tools."
+      },
+      {
+        "id": "robot-package",
+        "label": "Robot-specific simulation",
+        "definition": "Simulation packaged for one robot or product family."
+      },
+      {
+        "id": "teaching-tool",
+        "label": "Teaching tool",
+        "definition": "Built to explain kinematics, control or robotics concepts to learners."
+      },
+      {
+        "id": "learned-model",
+        "label": "Learned world model",
+        "definition": "Predicts future states from data rather than integrating a contact-physics model."
+      },
+      {
+        "id": "engine-integration",
+        "label": "Game engine with robotics integration",
+        "definition": "A real-time 3D engine used for robot worlds through a robotics integration."
+      },
+      {
+        "id": "industrial-commissioning",
+        "label": "Industrial programming and commissioning",
+        "definition": "Programming and checking industrial robot cells in the provider's environment."
+      },
+      {
+        "id": "aerial",
+        "label": "Aerial robots",
+        "definition": "Drone or other flying-robot simulation."
+      },
+      {
+        "id": "directory",
+        "label": "Directory",
+        "definition": "A list of other projects; it computes nothing itself."
+      },
+      {
+        "id": "application-demo",
+        "label": "Application demo",
+        "definition": "A hosted example of one application built on an engine."
+      }
+    ],
+    "goals": [
+      {
+        "id": "cell-planning",
+        "label": "Plan a robot cell",
+        "question": "Can this robot reach and sequence the steps of my cell, and what still needs validating?"
+      },
+      {
+        "id": "locomotion",
+        "label": "Make a robot walk",
+        "question": "Which model, policy and runtime let me run and vary a walking experiment?"
+      },
+      {
+        "id": "manipulation",
+        "label": "Manipulate objects",
+        "question": "How do I start a reproducible pick or place experiment and vary it?"
+      },
+      {
+        "id": "education-contact",
+        "label": "Learn motion and contact",
+        "question": "How do kinematics, control, contact and friction behave, step by step?"
+      },
+      {
+        "id": "sensors-integration",
+        "label": "Integrate sensors and software",
+        "question": "Which environment lets me connect sensors, ROS and my own software?"
+      },
+      {
+        "id": "process-flow",
+        "label": "Study a process flow",
+        "question": "Which step limits a multi-robot process, under stated assumptions?"
+      },
+      {
+        "id": "aerial",
+        "label": "Fly a drone",
+        "question": "How do I control and train a quadcopter in simulation?"
+      },
+      {
+        "id": "learned-prediction",
+        "label": "Predict and contrast",
+        "question": "How does a learned prediction differ from physics simulation and from real tests?"
+      }
+    ],
+    "semanticKinds": [
+      {
+        "id": "geometry-kinematics",
+        "label": "Geometry and kinematics",
+        "definition": "Positions, reach, joint limits and speeds; no forces or contact."
+      },
+      {
+        "id": "physical-dynamics",
+        "label": "Physical dynamics",
+        "definition": "An engine integrates forces, contacts and joints."
+      },
+      {
+        "id": "learned-prediction",
+        "label": "Learned prediction",
+        "definition": "A trained model forecasts states; no contact solver."
+      },
+      {
+        "id": "process-model",
+        "label": "Process model",
+        "definition": "Timed steps and queues with stated, often invented, timings."
+      },
+      {
+        "id": "view-only",
+        "label": "View only",
+        "definition": "Inspect a model or scene; nothing is computed."
+      },
+      {
+        "id": "documentary",
+        "label": "Documented study",
+        "definition": "A sourced comparison or evaluation to read; nothing runs here."
+      }
+    ],
+    "accessModes": [
+      {
+        "id": "browser-local",
+        "label": "Runs in your browser",
+        "definition": "Computation happens on your device in this page."
+      },
+      {
+        "id": "recorded-output",
+        "label": "Recorded output",
+        "definition": "Replays a stored run; changing inputs selects another recording, it does not recompute."
+      },
+      {
+        "id": "local-install",
+        "label": "Install and run",
+        "definition": "Runs on your own computer after installation."
+      },
+      {
+        "id": "external-session",
+        "label": "Provider session or notebook",
+        "definition": "Runs in a provider's cloud, account or a hosted notebook."
+      },
+      {
+        "id": "read",
+        "label": "Read",
+        "definition": "Documentation or a study to read."
+      }
+    ],
+    "relationKinds": [
+      {
+        "id": "built-on",
+        "label": "Built on",
+        "definition": "The source states that the first project runs on the second."
+      },
+      {
+        "id": "backend-option",
+        "label": "Can use as backend",
+        "definition": "The source lists the second project as one selectable backend or solver."
+      },
+      {
+        "id": "models-for",
+        "label": "Supplies models for",
+        "definition": "The first project provides robot models loadable by the second; no controller or task is implied."
+      },
+      {
+        "id": "implementation-of",
+        "label": "Implementation of",
+        "definition": "The first is another implementation of the second engine, with its own requirements."
+      },
+      {
+        "id": "tested-configuration",
+        "label": "Tested here",
+        "definition": "whyhumanoid ran this exact configuration; see the experience."
+      },
+      {
+        "id": "succeeded-by",
+        "label": "Older generation of",
+        "definition": "The source directs users from the first to the second."
+      },
+      {
+        "id": "contrasted-in",
+        "label": "Compared in a study",
+        "definition": "A whyhumanoid study compares both for a stated question."
+      }
+    ],
+    "robotClasses": [
+      {
+        "id": "humanoid",
+        "label": "Humanoid"
+      },
+      {
+        "id": "arm",
+        "label": "Robot arm"
+      },
+      {
+        "id": "mobile",
+        "label": "Wheeled mobile robot"
+      },
+      {
+        "id": "quadruped",
+        "label": "Quadruped"
+      },
+      {
+        "id": "drone",
+        "label": "Drone"
+      },
+      {
+        "id": "own",
+        "label": "My own robot"
+      },
+      {
+        "id": "any",
+        "label": "Any robot"
+      }
+    ],
+    "devices": [
+      {
+        "id": "phone",
+        "label": "Phone or tablet"
+      },
+      {
+        "id": "laptop",
+        "label": "Computer without an NVIDIA GPU"
+      },
+      {
+        "id": "gpu",
+        "label": "Computer with an NVIDIA GPU"
+      }
+    ],
+    "systems": [
+      {
+        "id": "windows",
+        "label": "Windows"
+      },
+      {
+        "id": "macos",
+        "label": "macOS"
+      },
+      {
+        "id": "linux",
+        "label": "Linux"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "sim_mujoco",
+      "roles": [
+        "physics-engine"
+      ],
+      "layer": "The articulated-physics engine under most labs here and under robosuite, RoboCasa, dm_control and Playground.",
+      "goals": [
+        "locomotion",
+        "manipulation",
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_newton",
+      "roles": [
+        "physics-engine"
+      ],
+      "layer": "A Warp-based physics framework with several solvers, including MuJoCo Warp; name the solver for each result.",
+      "goals": [
+        "education-contact",
+        "locomotion"
+      ]
+    },
+    {
+      "id": "sim_isaac_sim",
+      "roles": [
+        "simulation-environment"
+      ],
+      "layer": "USD scenes, rendered sensors and robot integration; one possible backend for Isaac Lab.",
+      "goals": [
+        "sensors-integration",
+        "cell-planning"
+      ]
+    },
+    {
+      "id": "sim_genesis_world",
+      "roles": [
+        "simulation-environment",
+        "physics-engine"
+      ],
+      "layer": "A platform combining physics, rendering and learning environments; its recorded ramp run is replayed here.",
+      "goals": [
+        "education-contact",
+        "locomotion"
+      ]
+    },
+    {
+      "id": "sim_gazebo",
+      "roles": [
+        "simulation-environment"
+      ],
+      "layer": "Worlds, sensors, plugins and ROS messaging; its recorded DART ramp run is replayed here.",
+      "goals": [
+        "sensors-integration",
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_uaibot",
+      "roles": [
+        "teaching-tool"
+      ],
+      "layer": "Browser kinematics for learning reach and joint geometry.",
+      "goals": [
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_bambot",
+      "roles": [
+        "robot-package",
+        "teaching-tool"
+      ],
+      "layer": "A small open robot; here, a MuJoCo drive experiment adapted from its URDF.",
+      "goals": [
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_reachy_2",
+      "roles": [
+        "robot-package"
+      ],
+      "layer": "Pollen Robotics' simulation package; here, a MuJoCo neck experiment on the official model.",
+      "goals": [
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_lucky_engine",
+      "roles": [
+        "simulation-environment"
+      ],
+      "layer": "A desktop editor and runtime for robot scenes built on MuJoCo.",
+      "goals": [
+        "sensors-integration",
+        "cell-planning"
+      ]
+    },
+    {
+      "id": "sim_abb_robotstudio",
+      "roles": [
+        "industrial-commissioning"
+      ],
+      "layer": "ABB's programming and virtual commissioning for industrial arm cells.",
+      "goals": [
+        "cell-planning"
+      ]
+    },
+    {
+      "id": "sim_simulink",
+      "roles": [
+        "engineering-toolbox"
+      ],
+      "layer": "System modelling and controller design before or beside a robot simulator.",
+      "goals": [
+        "education-contact",
+        "cell-planning"
+      ]
+    },
+    {
+      "id": "sim_robotic_world_model",
+      "roles": [
+        "learned-model"
+      ],
+      "layer": "A learned forecast of quadruped states, distinct from contact physics.",
+      "goals": [
+        "learned-prediction",
+        "locomotion"
+      ]
+    },
+    {
+      "id": "sim_webots",
+      "roles": [
+        "simulation-environment",
+        "teaching-tool"
+      ],
+      "layer": "Complete robot worlds with controllers; strong for teaching and mobile robots.",
+      "goals": [
+        "education-contact",
+        "sensors-integration"
+      ]
+    },
+    {
+      "id": "sim_pybullet",
+      "roles": [
+        "physics-engine"
+      ],
+      "layer": "Bullet physics: live here through Ammo/WASM, and separately as Python PyBullet recordings and drone environments.",
+      "goals": [
+        "manipulation",
+        "education-contact",
+        "aerial"
+      ]
+    },
+    {
+      "id": "sim_drake",
+      "roles": [
+        "engineering-toolbox",
+        "physics-engine"
+      ],
+      "layer": "Model-based dynamics, optimisation, planning and control with its own multibody simulator.",
+      "goals": [
+        "cell-planning",
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_coppeliasim",
+      "roles": [
+        "simulation-environment"
+      ],
+      "layer": "Scene authoring and robot integration with a choice of physics engines.",
+      "goals": [
+        "cell-planning",
+        "sensors-integration"
+      ]
+    },
+    {
+      "id": "sim_sapien",
+      "roles": [
+        "physics-engine",
+        "simulation-environment"
+      ],
+      "layer": "The articulated simulation and rendering layer under ManiSkill.",
+      "goals": [
+        "manipulation"
+      ]
+    },
+    {
+      "id": "sim_maniskill",
+      "roles": [
+        "task-framework",
+        "learning-framework"
+      ],
+      "layer": "Manipulation tasks, demonstrations and evaluation on SAPIEN; a recorded PickCube run is replayed here.",
+      "goals": [
+        "manipulation"
+      ]
+    },
+    {
+      "id": "sim_unity_robotics",
+      "roles": [
+        "engine-integration"
+      ],
+      "layer": "Unity worlds connected to ROS through its robotics packages.",
+      "goals": [
+        "sensors-integration"
+      ]
+    },
+    {
+      "id": "sim_unreal_engine",
+      "roles": [
+        "engine-integration"
+      ],
+      "layer": "Unreal worlds for rendered robot environments, with a robotics integration.",
+      "goals": [
+        "sensors-integration"
+      ]
+    },
+    {
+      "id": "sim_physx",
+      "roles": [
+        "physics-sdk"
+      ],
+      "layer": "NVIDIA's physics SDK inside Isaac Sim, game engines and other tools.",
+      "goals": [
+        "sensors-integration"
+      ]
+    },
+    {
+      "id": "sim_robosuite",
+      "roles": [
+        "task-framework"
+      ],
+      "layer": "Manipulation tasks and controllers on MuJoCo; the base of RoboCasa. A recorded Lift run is replayed here.",
+      "goals": [
+        "manipulation"
+      ]
+    },
+    {
+      "id": "sim_robocasa",
+      "roles": [
+        "scenario-suite"
+      ],
+      "layer": "Kitchen scenes, tasks, demonstrations and a leaderboard on robosuite.",
+      "goals": [
+        "manipulation"
+      ]
+    },
+    {
+      "id": "sim_gym_pybullet_drones",
+      "roles": [
+        "aerial",
+        "task-framework"
+      ],
+      "layer": "Quadcopter control and learning environments on PyBullet.",
+      "goals": [
+        "aerial"
+      ]
+    },
+    {
+      "id": "sim_isaac_lab",
+      "roles": [
+        "learning-framework"
+      ],
+      "layer": "GPU robot-learning workflows over a selectable backend: Newton, OVRTX, OVPhysX or Isaac Sim.",
+      "goals": [
+        "locomotion",
+        "manipulation"
+      ]
+    },
+    {
+      "id": "sim_dm_control",
+      "roles": [
+        "task-framework"
+      ],
+      "layer": "DeepMind's control tasks and MJCF tools on MuJoCo; a classic first reinforcement-learning suite.",
+      "goals": [
+        "education-contact",
+        "locomotion"
+      ]
+    },
+    {
+      "id": "sim_mujoco_playground",
+      "roles": [
+        "learning-framework"
+      ],
+      "layer": "Current MuJoCo-team environments and sim-to-real workflows on reaf-sim, MuJoCo and MuJoCo Warp.",
+      "goals": [
+        "locomotion",
+        "manipulation"
+      ]
+    },
+    {
+      "id": "sim_mujoco_menagerie",
+      "roles": [
+        "model-library"
+      ],
+      "layer": "Curated MuJoCo robot models. A model is where a walking or grasping experiment starts, not proof that it works.",
+      "goals": [
+        "locomotion",
+        "manipulation",
+        "cell-planning"
+      ]
+    },
+    {
+      "id": "sim_mujoco_warp",
+      "roles": [
+        "physics-engine"
+      ],
+      "layer": "A GPU implementation of MuJoCo for NVIDIA hardware, maintained within Newton.",
+      "goals": [
+        "locomotion"
+      ]
+    },
+    {
+      "id": "resource_directory",
+      "roles": [
+        "directory"
+      ],
+      "layer": "An external, regularly regenerated list of open-source robot simulators for wider coverage.",
+      "goals": [
+        "sensors-integration"
+      ]
+    },
+    {
+      "id": "resource_pick_and_place",
+      "roles": [
+        "application-demo"
+      ],
+      "layer": "A hosted Franka arm in MuJoCo where Gemini Robotics-ER picks objects from text prompts.",
+      "goals": [
+        "manipulation"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-robosuite-mujoco",
+      "from": "sim_robosuite",
+      "to": "sim_mujoco",
+      "kind": "built-on",
+      "versionScope": "robosuite 1.4 and later use the official MuJoCo Python bindings",
+      "source": {
+        "url": "https://github.com/ARISE-Initiative/robosuite",
+        "locator": "Overview; v1.4 update note"
+      }
+    },
+    {
+      "id": "rel-robocasa-robosuite",
+      "from": "sim_robocasa",
+      "to": "sim_robosuite",
+      "kind": "built-on",
+      "versionScope": "RoboCasa 0.2 and later on robosuite 1.5; installation uses robosuite's master branch",
+      "source": {
+        "url": "https://github.com/robocasa/robocasa",
+        "locator": "Updates (v0.2) and Installation step 3"
+      }
+    },
+    {
+      "id": "rel-maniskill-sapien",
+      "from": "sim_maniskill",
+      "to": "sim_sapien",
+      "kind": "built-on",
+      "versionScope": "ManiSkill 3",
+      "source": {
+        "url": "https://github.com/mani-skill/ManiSkill",
+        "locator": "Features and system support"
+      }
+    },
+    {
+      "id": "rel-drones-pybullet",
+      "from": "sim_gym_pybullet_drones",
+      "to": "sim_pybullet",
+      "kind": "built-on",
+      "versionScope": "Current main branch",
+      "source": {
+        "url": "https://github.com/learnsyslab/gym-pybullet-drones",
+        "locator": "Title, installation"
+      }
+    },
+    {
+      "id": "rel-dmcontrol-mujoco",
+      "from": "sim_dm_control",
+      "to": "sim_mujoco",
+      "kind": "built-on",
+      "versionScope": "dm_control 1.x",
+      "source": {
+        "url": "https://github.com/google-deepmind/dm_control",
+        "locator": "Overview"
+      }
+    },
+    {
+      "id": "rel-playground-mujoco",
+      "from": "sim_mujoco_playground",
+      "to": "sim_mujoco",
+      "kind": "built-on",
+      "versionScope": "Current generation (playground 1.1.0); earlier JAX/MJX environments are a separate generation",
+      "source": {
+        "url": "https://github.com/google-deepmind/mujoco_playground",
+        "locator": "Overview"
+      }
+    },
+    {
+      "id": "rel-playground-warp",
+      "from": "sim_mujoco_playground",
+      "to": "sim_mujoco_warp",
+      "kind": "built-on",
+      "versionScope": "Current generation (playground 1.1.0)",
+      "source": {
+        "url": "https://github.com/google-deepmind/mujoco_playground",
+        "locator": "Overview"
+      }
+    },
+    {
+      "id": "rel-menagerie-mujoco",
+      "from": "sim_mujoco_menagerie",
+      "to": "sim_mujoco",
+      "kind": "models-for",
+      "versionScope": "Minimum MuJoCo version stated in each model README",
+      "source": {
+        "url": "https://github.com/google-deepmind/mujoco_menagerie",
+        "locator": "Getting started, prerequisites"
+      }
+    },
+    {
+      "id": "rel-warp-mujoco",
+      "from": "sim_mujoco_warp",
+      "to": "sim_mujoco",
+      "kind": "implementation-of",
+      "versionScope": "mujoco-warp 4.1.0",
+      "source": {
+        "url": "https://github.com/google-deepmind/mujoco_warp",
+        "locator": "Introduction"
+      }
+    },
+    {
+      "id": "rel-warp-newton",
+      "from": "sim_newton",
+      "to": "sim_mujoco_warp",
+      "kind": "backend-option",
+      "versionScope": "Newton solver list; MuJoCo Warp is maintained as part of Newton",
+      "source": {
+        "url": "https://github.com/google-deepmind/mujoco_warp",
+        "locator": "Introduction: maintained as part of the Newton project"
+      }
+    },
+    {
+      "id": "rel-isaaclab-isaacsim",
+      "from": "sim_isaac_lab",
+      "to": "sim_isaac_sim",
+      "kind": "backend-option",
+      "versionScope": "Isaac Lab 3.x: one of several backends; 2.x releases required Isaac Sim",
+      "source": {
+        "url": "https://github.com/isaac-sim/IsaacLab",
+        "locator": "Overview and Isaac Sim compatibility table"
+      }
+    },
+    {
+      "id": "rel-isaaclab-newton",
+      "from": "sim_isaac_lab",
+      "to": "sim_newton",
+      "kind": "backend-option",
+      "versionScope": "Isaac Lab 3.x Kit-less Newton workflows",
+      "source": {
+        "url": "https://github.com/isaac-sim/IsaacLab",
+        "locator": "Overview and License"
+      }
+    },
+    {
+      "id": "rel-isaacsim-physx",
+      "from": "sim_isaac_sim",
+      "to": "sim_physx",
+      "kind": "built-on",
+      "versionScope": "As documented in the Isaac Sim profile",
+      "source": {
+        "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/index.html",
+        "locator": "Physics"
+      }
+    },
+    {
+      "id": "rel-lucky-mujoco",
+      "from": "sim_lucky_engine",
+      "to": "sim_mujoco",
+      "kind": "built-on",
+      "versionScope": "Lucky Engine 2026.3, per its licence notices",
+      "source": {
+        "url": "https://github.com/google-deepmind/mujoco",
+        "locator": "Upstream licence cited in the Lucky Engine profile"
+      }
+    },
+    {
+      "id": "rel-reachy-mujoco",
+      "from": "sim_reachy_2",
+      "to": "sim_mujoco",
+      "kind": "tested-configuration",
+      "versionScope": "whyhumanoid neck experiment on the official Reachy 2 model",
+      "source": {
+        "url": "https://whyhumanoid.com/simulators/labs/reachy/",
+        "locator": "Method"
+      }
+    },
+    {
+      "id": "rel-bambot-mujoco",
+      "from": "sim_bambot",
+      "to": "sim_mujoco",
+      "kind": "tested-configuration",
+      "versionScope": "whyhumanoid drive experiment, idealised model adapted from the BamBot URDF",
+      "source": {
+        "url": "https://whyhumanoid.com/simulators/labs/bambot/",
+        "locator": "Method"
+      }
+    },
+    {
+      "id": "rel-robosuite-tested",
+      "from": "sim_robosuite",
+      "to": "sim_mujoco",
+      "kind": "tested-configuration",
+      "versionScope": "robosuite 1.5.2 with MuJoCo 3.3.0, Panda Lift, OSC_POSE; failed to start with MuJoCo 4.1.0",
+      "source": {
+        "url": "https://whyhumanoid.com/simulators/labs/manipulation-runs/",
+        "locator": "Producer and reproduction"
+      }
+    },
+    {
+      "id": "rel-maniskill-tested",
+      "from": "sim_maniskill",
+      "to": "sim_sapien",
+      "kind": "tested-configuration",
+      "versionScope": "ManiSkill 3.0.1, SAPIEN 3.0.3 PhysX CPU, PickCube-v1, Panda pd_ee_delta_pos",
+      "source": {
+        "url": "https://whyhumanoid.com/simulators/labs/manipulation-runs/",
+        "locator": "Producer and reproduction"
+      }
+    },
+    {
+      "id": "rel-isaacsim-genesis",
+      "from": "sim_isaac_sim",
+      "to": "sim_genesis_world",
+      "kind": "contrasted-in",
+      "versionScope": "Versions named in the comparison",
+      "source": {
+        "url": "https://whyhumanoid.com/simulators/compare/isaac-sim-vs-genesis/",
+        "locator": "Comparison scope"
+      }
+    }
+  ],
+  "experiences": [
+    {
+      "id": "g1-workcell",
+      "adapterId": "g1",
+      "title": "Unitree G1 workcell planner",
+      "semanticKind": "geometry-kinematics",
+      "projectIds": [],
+      "robot": {
+        "name": "Unitree G1",
+        "classes": [
+          "humanoid"
+        ]
+      },
+      "goals": [
+        "cell-planning"
+      ],
+      "question": "Can a G1 reach every step of this layout within its joint limits and speeds?",
+      "change": "Layout, task sequence, speed and path settings.",
+      "output": "Reach and joint-limit checks per step, timings, joint table and downloadable files.",
+      "limits": "Geometry and sampled kinematics with OEM geometry and limits. No forces, grasping, balance or validated cycle time.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/#workcell-planning",
+          "label": "Plan on this page"
+        },
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/humanoid-workcell/",
+          "label": "Open the dedicated planner"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "builder",
+        "palletizing",
+        "recipe-drake",
+        "model-explorer"
+      ]
+    },
+    {
+      "id": "asimov",
+      "adapterId": "asimov",
+      "title": "Make Asimov walk",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Asimov 1 (Menlo Research)",
+        "classes": [
+          "humanoid"
+        ]
+      },
+      "goals": [
+        "locomotion"
+      ],
+      "question": "How does a published walking policy respond to commands and pushes on its source model?",
+      "change": "Velocity commands, policy, push force and axis, floor friction.",
+      "output": "Live MuJoCo state, gait metrics, trace and JSON export.",
+      "limits": "A research fixture with 23 controlled joints, distinct from the current hardware description. Simulated results, not robot performance.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/#robot-labs",
+          "label": "Run on this page"
+        },
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/asimov-1/",
+          "label": "Open the dedicated lab"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "recipe-playground",
+        "recipe-isaac-lab",
+        "rwm-lite"
+      ]
+    },
+    {
+      "id": "physical",
+      "adapterId": "physical",
+      "title": "Physical robot tasks",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_mujoco",
+        "sim_pybullet"
+      ],
+      "robot": {
+        "name": "Several reviewed robot models",
+        "classes": [
+          "humanoid",
+          "arm"
+        ]
+      },
+      "goals": [
+        "manipulation",
+        "education-contact"
+      ],
+      "question": "How do load, friction and controller gains change a transport or pickup task?",
+      "change": "Engine (MuJoCo or Bullet/Ammo), model, task, scene, gains and probe.",
+      "output": "Live physics, measured results, timeline and export.",
+      "limits": "Only reviewed robot, task and controller configurations. Bullet runs through Ammo/WASM here; Python PyBullet runs are separate recordings.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/#task-lab",
+          "label": "Run with MuJoCo"
+        },
+        {
+          "mode": "browser-local",
+          "path": "/simulators/?physical_engine=bullet#task-lab",
+          "label": "Run with Bullet / Ammo"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "manipulation-runs",
+        "guided"
+      ]
+    },
+    {
+      "id": "guided",
+      "adapterId": "guided",
+      "title": "Guided object tasks",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_mujoco",
+        "sim_pybullet"
+      ],
+      "robot": {
+        "name": "Illustrated robot on a prescribed path",
+        "classes": [
+          "humanoid"
+        ]
+      },
+      "goals": [
+        "manipulation",
+        "education-contact"
+      ],
+      "question": "How do object mass, wheel friction and grip coupling change a towed or lifted object?",
+      "change": "Task, object mass, grip, offsets and engine.",
+      "output": "Object physics, success checks, timeline and export; four recorded PyBullet tests.",
+      "limits": "The robot follows a prescribed teaching motion; only the object is simulated. PyBullet presets replay recorded native CPU runs.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/#guided-task-lab",
+          "label": "Run with MuJoCo object physics"
+        },
+        {
+          "mode": "recorded-output",
+          "path": "/simulators/?engine=pybullet#guided-task-lab",
+          "label": "Replay recorded PyBullet tests"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "physical",
+        "manipulation-runs"
+      ]
+    },
+    {
+      "id": "bambot",
+      "adapterId": "bambot",
+      "title": "BamBot drive",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_bambot",
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "BamBot",
+        "classes": [
+          "mobile"
+        ]
+      },
+      "goals": [
+        "education-contact"
+      ],
+      "question": "How do wheel commands turn into motion of a small robot?",
+      "change": "Wheel command presets and values.",
+      "output": "Live MuJoCo motion and metrics.",
+      "limits": "Idealised model adapted from the BamBot URDF.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/bambot/",
+          "label": "Run the drive lab"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "reachy",
+        "recipe-webots"
+      ]
+    },
+    {
+      "id": "reachy",
+      "adapterId": "reachy",
+      "title": "Reachy 2 neck",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_reachy_2",
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Reachy 2 (Pollen Robotics)",
+        "classes": [
+          "humanoid"
+        ]
+      },
+      "goals": [
+        "education-contact"
+      ],
+      "question": "How does an articulated neck respond to a target?",
+      "change": "Neck target presets and values.",
+      "output": "Live MuJoCo response and metrics.",
+      "limits": "Neck experiment on the official model, not the provider's full simulation container.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/reachy/",
+          "label": "Run the neck lab"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "calvin",
+        "physical"
+      ]
+    },
+    {
+      "id": "uaibot",
+      "adapterId": "uaibot",
+      "title": "UAIbot arm reach",
+      "semanticKind": "geometry-kinematics",
+      "projectIds": [
+        "sim_uaibot"
+      ],
+      "robot": {
+        "name": "Two-joint arm",
+        "classes": [
+          "arm"
+        ]
+      },
+      "goals": [
+        "education-contact"
+      ],
+      "question": "Which targets can a two-joint arm reach, and what happens beyond its reach?",
+      "change": "Target position and presets.",
+      "output": "Joint solution and reach status.",
+      "limits": "Kinematics only; no forces or contact.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/uaibot/",
+          "label": "Run the reach lab"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "bambot",
+        "ramp"
+      ]
+    },
+    {
+      "id": "native",
+      "adapterId": "native",
+      "title": "Genesis and Gazebo ramp replays",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_genesis_world",
+        "sim_gazebo"
+      ],
+      "robot": {
+        "name": "Block on a ramp",
+        "classes": [
+          "any"
+        ]
+      },
+      "goals": [
+        "education-contact"
+      ],
+      "question": "How does friction change a block's motion on a ramp in two native engines?",
+      "change": "Choose among recorded friction settings and engines.",
+      "output": "Recorded engine output, timeline and download.",
+      "limits": "Fixed recorded inputs from native CPU runs (Genesis; Gazebo with DART). Nothing is recomputed.",
+      "routes": [
+        {
+          "mode": "recorded-output",
+          "path": "/simulators/labs/native/?engine=genesis",
+          "label": "Replay Genesis"
+        },
+        {
+          "mode": "recorded-output",
+          "path": "/simulators/labs/native/?engine=gazebo",
+          "label": "Replay Gazebo"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "ramp",
+        "newton"
+      ]
+    },
+    {
+      "id": "rwm-lite",
+      "adapterId": "forecast",
+      "title": "RWM-U Lite forecast",
+      "semanticKind": "learned-prediction",
+      "projectIds": [
+        "sim_robotic_world_model"
+      ],
+      "robot": {
+        "name": "ANYmal D",
+        "classes": [
+          "quadruped"
+        ]
+      },
+      "goals": [
+        "learned-prediction",
+        "locomotion"
+      ],
+      "question": "What does a learned world model predict for a quadruped's next states?",
+      "change": "Velocity command.",
+      "output": "A new eight-step forecast computed in your browser; download.",
+      "limits": "Learned state prediction, not an integrated contact solver.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/rwm-lite/",
+          "label": "Run the forecast"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "robobuilder",
+        "asimov"
+      ]
+    },
+    {
+      "id": "calvin",
+      "adapterId": "calvin",
+      "title": "Humanoid perturbations",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Generic humanoid shown as our Calvin illustration",
+        "classes": [
+          "humanoid"
+        ]
+      },
+      "goals": [
+        "education-contact",
+        "locomotion"
+      ],
+      "question": "How large a push can a humanoid pose-hold controller absorb?",
+      "change": "Force, duration, direction, pulses; compare runs.",
+      "output": "Live MuJoCo height, tilt, contacts and export.",
+      "limits": "Generic humanoid with a simple pose-hold controller; the Calvin drawing is not validated Calvin hardware.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/#humanoid",
+          "label": "Run on this page"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "asimov",
+        "ramp"
+      ]
+    },
+    {
+      "id": "ramp",
+      "adapterId": "ramp",
+      "title": "Contact and friction threshold",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Block on a ramp",
+        "classes": [
+          "any"
+        ]
+      },
+      "goals": [
+        "education-contact"
+      ],
+      "question": "At what slope and friction does a block start to slide?",
+      "change": "Slope, friction and presets.",
+      "output": "Live MuJoCo telemetry, two runs plotted and export.",
+      "limits": "Different solver settings are not accuracy against hardware.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/#experiment",
+          "label": "Run on this page"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "native",
+        "newton"
+      ]
+    },
+    {
+      "id": "newton",
+      "adapterId": "newton",
+      "title": "Newton contact replay",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_newton"
+      ],
+      "robot": {
+        "name": "Block drop and slide",
+        "classes": [
+          "any"
+        ]
+      },
+      "goals": [
+        "education-contact"
+      ],
+      "question": "How do four friction conditions change a drop and slide in Newton?",
+      "change": "Choose among four recorded presets.",
+      "output": "Recorded Newton 1.1.0 / Warp / XPBD CPU output with timeline.",
+      "limits": "Recorded output; a public live native runner is not established.",
+      "routes": [
+        {
+          "mode": "recorded-output",
+          "path": "/simulators/#newton",
+          "label": "Replay on this page"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "native",
+        "recipe-isaac-lab"
+      ]
+    },
+    {
+      "id": "palletizing",
+      "adapterId": "palletizing",
+      "title": "Palletizing flow",
+      "semanticKind": "process-model",
+      "projectIds": [],
+      "robot": {
+        "name": "Humanoid and mobile robot in a flow",
+        "classes": [
+          "humanoid",
+          "mobile"
+        ]
+      },
+      "goals": [
+        "process-flow",
+        "cell-planning"
+      ],
+      "question": "Which step limits deliveries to dispatch in an illustrative shift?",
+      "change": "Stacking and removal rates, presets.",
+      "output": "Throughput and queues over a two-minute model shift.",
+      "limits": "Invented timings; not measured operational throughput.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/palletizing-flow/",
+          "label": "Run the flow lab"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "g1-workcell",
+        "builder"
+      ]
+    },
+    {
+      "id": "manipulation-runs",
+      "adapterId": "manipulation",
+      "title": "Recorded manipulation runs: robosuite and ManiSkill",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_robosuite",
+        "sim_maniskill",
+        "sim_mujoco",
+        "sim_sapien"
+      ],
+      "robot": {
+        "name": "Franka Panda arm",
+        "classes": [
+          "arm"
+        ]
+      },
+      "goals": [
+        "manipulation"
+      ],
+      "question": "What changes when a scripted grasp uses another cube placement or grasps too high?",
+      "change": "Producer (robosuite Lift or ManiSkill PickCube), reset seed, grasp height.",
+      "output": "Recorded gripper and cube trajectories, phases, task success, JSON export and the script to reproduce them.",
+      "limits": "Recorded native CPU runs with a hand-written script, not a learned policy. Lift and PickCube are different tasks on different engines; do not rank them.",
+      "routes": [
+        {
+          "mode": "recorded-output",
+          "path": "/simulators/labs/manipulation-runs/",
+          "label": "Replay the runs"
+        },
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#robosuite-lift",
+          "label": "Reproduce robosuite Lift",
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "gpu": "none"
+        },
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#maniskill-pickcube",
+          "label": "Reproduce ManiSkill PickCube",
+          "os": [
+            "linux"
+          ],
+          "gpu": "none"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "recipe-robocasa",
+        "physical",
+        "resource-pick-and-place"
+      ]
+    },
+    {
+      "id": "builder",
+      "adapterId": null,
+      "title": "Robot Simulator Builder",
+      "semanticKind": "geometry-kinematics",
+      "projectIds": [],
+      "robot": {
+        "name": "Your robot and cell",
+        "classes": [
+          "own",
+          "arm"
+        ]
+      },
+      "goals": [
+        "cell-planning"
+      ],
+      "question": "Can my own robot reach the steps of my own layout?",
+      "change": "Robot, layout and task, described to an agent in Claude Code or Codex.",
+      "output": "An editable Blender scene and a browser simulator with reach, joint-limit and speed checks.",
+      "limits": "No forces or grasping. Each release is immutable; see its known issues.",
+      "routes": [
+        {
+          "mode": "local-install",
+          "path": "/simulators/builder/",
+          "label": "Download the Builder",
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "gpu": "none"
+        }
+      ],
+      "mobile": "not-supported",
+      "next": [
+        "g1-workcell",
+        "recipe-drake"
+      ]
+    },
+    {
+      "id": "model-explorer",
+      "adapterId": null,
+      "title": "Open robot model explorer",
+      "semanticKind": "view-only",
+      "projectIds": [],
+      "robot": {
+        "name": "Several open robot models",
+        "classes": [
+          "humanoid",
+          "arm"
+        ]
+      },
+      "goals": [
+        "cell-planning",
+        "education-contact"
+      ],
+      "question": "What does a robot model contain before I simulate it?",
+      "change": "Model and frame.",
+      "output": "Inspection of meshes and joints with attribution.",
+      "limits": "Geometry only; a mesh does not define dynamics or a controller.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/#robot-explorer",
+          "label": "Explore models"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "g1-workcell",
+        "recipe-menagerie"
+      ]
+    },
+    {
+      "id": "compare-isaac-genesis",
+      "adapterId": null,
+      "title": "Isaac Sim vs Genesis World",
+      "semanticKind": "documentary",
+      "projectIds": [
+        "sim_isaac_sim",
+        "sim_genesis_world"
+      ],
+      "robot": {
+        "name": "Not robot-specific",
+        "classes": [
+          "any"
+        ]
+      },
+      "goals": [
+        "sensors-integration"
+      ],
+      "question": "Which of the two fits my task, hardware and way of working?",
+      "change": "Nothing; criteria with sources and a selection test.",
+      "output": "Criterion-by-criterion comparison with sources.",
+      "limits": "A documented comparison, not a benchmark.",
+      "routes": [
+        {
+          "mode": "read",
+          "path": "/simulators/compare/isaac-sim-vs-genesis/",
+          "label": "Read the comparison"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "setup-isaac-sim",
+        "setup-genesis-world",
+        "resource-directory"
+      ]
+    },
+    {
+      "id": "robobuilder",
+      "adapterId": null,
+      "title": "RoboBuilder: simulation against a real course",
+      "semanticKind": "documentary",
+      "projectIds": [],
+      "robot": {
+        "name": "Robots in the RoboBuilder study",
+        "classes": [
+          "any"
+        ]
+      },
+      "goals": [
+        "learned-prediction",
+        "locomotion"
+      ],
+      "question": "Why does a simulated pass need physical checking?",
+      "change": "Nothing; protocol and paired data.",
+      "output": "Protocol, separate test conditions and paired-data limits.",
+      "limits": "A documented co-design evaluation; no lab runs here.",
+      "routes": [
+        {
+          "mode": "read",
+          "path": "/benchmarks/robobuilder/",
+          "label": "Read the study"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "rwm-lite"
+      ]
+    },
+    {
+      "id": "resource-pick-and-place",
+      "adapterId": null,
+      "title": "Robotics Pick and Place (Google AI Studio)",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "resource_pick_and_place",
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Franka arm",
+        "classes": [
+          "arm"
+        ]
+      },
+      "goals": [
+        "manipulation"
+      ],
+      "question": "How does a vision-language model drive a simulated arm from a text prompt?",
+      "change": "Text prompts, in the provider's app.",
+      "output": "A MuJoCo simulation in Google's hosted app.",
+      "limits": "External provider app; whyhumanoid does not run or verify it.",
+      "routes": [
+        {
+          "mode": "external-session",
+          "url": "https://aistudio.google.com/apps/bundled/robotics_franka_pick_and_place?showPreview=true&showAssistant=true&linkId=47334046",
+          "label": "Open in Google AI Studio",
+          "account": true
+        }
+      ],
+      "mobile": "unknown",
+      "next": [
+        "manipulation-runs"
+      ]
+    },
+    {
+      "id": "resource-directory",
+      "adapterId": null,
+      "title": "Best-of Robot Simulators",
+      "semanticKind": "documentary",
+      "projectIds": [
+        "resource_directory"
+      ],
+      "robot": {
+        "name": "Not robot-specific",
+        "classes": [
+          "any"
+        ]
+      },
+      "goals": [
+        "sensors-integration"
+      ],
+      "question": "Which other open-source simulators exist?",
+      "change": "Nothing.",
+      "output": "An external ranked list generated from project metadata.",
+      "limits": "Popularity metadata is not task fit.",
+      "routes": [
+        {
+          "mode": "read",
+          "url": "https://github.com/knmcguire/best-of-robot-simulators",
+          "label": "Open the directory"
+        }
+      ],
+      "mobile": "works",
+      "next": []
+    },
+    {
+      "id": "recipe-robocasa",
+      "adapterId": null,
+      "title": "RoboCasa: one kitchen task",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_robocasa",
+        "sim_robosuite",
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "RoboCasa default mobile manipulator",
+        "classes": [
+          "arm",
+          "mobile"
+        ]
+      },
+      "goals": [
+        "manipulation"
+      ],
+      "question": "How does a kitchen pick-and-place task look with RoboCasa's scenes and demonstrations?",
+      "change": "Task, scene split and seed in your own installation.",
+      "output": "Random-action rollouts and a video, then demonstration playback.",
+      "limits": "Not executed by whyhumanoid: setup downloads about 10 GB of kitchen assets. Leaderboard numbers are submitted evaluations.",
+      "routes": [
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#robocasa-kitchen",
+          "label": "Follow the recipe",
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "gpu": "optional"
+        }
+      ],
+      "mobile": "not-supported",
+      "next": [
+        "manipulation-runs",
+        "recipe-isaac-lab"
+      ]
+    },
+    {
+      "id": "recipe-drones",
+      "adapterId": null,
+      "title": "gym-pybullet-drones: PID flight",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_gym_pybullet_drones",
+        "sim_pybullet"
+      ],
+      "robot": {
+        "name": "Crazyflie 2.x model",
+        "classes": [
+          "drone"
+        ]
+      },
+      "goals": [
+        "aerial"
+      ],
+      "question": "How do PID controllers fly three quadcopters along a trajectory?",
+      "change": "Number of drones, duration, physics mode, controller example.",
+      "output": "Flight logs and plots in your installation.",
+      "limits": "A quadcopter model, not a humanoid; simulated flight is not real aircraft performance.",
+      "routes": [
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#drones-pid",
+          "label": "Follow the tested recipe",
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "gpu": "none"
+        }
+      ],
+      "mobile": "not-supported",
+      "next": []
+    },
+    {
+      "id": "recipe-dm-control",
+      "adapterId": null,
+      "title": "dm_control: cartpole swing-up",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_dm_control",
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Cartpole",
+        "classes": [
+          "any"
+        ]
+      },
+      "goals": [
+        "education-contact",
+        "locomotion"
+      ],
+      "question": "What does a standard control task expose: observations, actions and rewards?",
+      "change": "Task, seed and your controller.",
+      "output": "Time steps with observations and rewards; optional rendering.",
+      "limits": "A classic control benchmark, not a robot product model.",
+      "routes": [
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#dm-control-cartpole",
+          "label": "Follow the tested recipe",
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "gpu": "none"
+        },
+        {
+          "mode": "external-session",
+          "url": "https://colab.research.google.com/github/google-deepmind/dm_control/blob/main/tutorial.ipynb",
+          "label": "Open the official Colab tutorial",
+          "account": true
+        }
+      ],
+      "mobile": "not-supported",
+      "next": [
+        "recipe-playground",
+        "asimov"
+      ]
+    },
+    {
+      "id": "recipe-playground",
+      "adapterId": null,
+      "title": "MuJoCo Playground quickstart",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_mujoco_playground",
+        "sim_mujoco",
+        "sim_mujoco_warp"
+      ],
+      "robot": {
+        "name": "Robots in the Playground robot directory",
+        "classes": [
+          "humanoid",
+          "arm",
+          "quadruped"
+        ]
+      },
+      "goals": [
+        "locomotion",
+        "manipulation"
+      ],
+      "question": "How do current MuJoCo-team environments train and deploy a policy?",
+      "change": "Environment and training settings in the notebook.",
+      "output": "Training and rollouts in the provider's notebook.",
+      "limits": "Not executed by whyhumanoid. The current generation differs from the earlier JAX/MJX environments.",
+      "routes": [
+        {
+          "mode": "external-session",
+          "url": "https://colab.research.google.com/github/google-deepmind/mujoco_playground/blob/main/notebooks/quickstart.ipynb",
+          "label": "Open the official Colab quickstart",
+          "account": true
+        },
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#playground",
+          "label": "Install locally",
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "gpu": "optional"
+        }
+      ],
+      "mobile": "not-supported",
+      "next": [
+        "recipe-isaac-lab",
+        "asimov"
+      ]
+    },
+    {
+      "id": "recipe-isaac-lab",
+      "adapterId": null,
+      "title": "Isaac Lab: train a locomotion policy",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_isaac_lab",
+        "sim_newton",
+        "sim_isaac_sim"
+      ],
+      "robot": {
+        "name": "Robots shipped with Isaac Lab",
+        "classes": [
+          "humanoid",
+          "quadruped",
+          "arm"
+        ]
+      },
+      "goals": [
+        "locomotion",
+        "manipulation"
+      ],
+      "question": "How do I train and compare a locomotion policy at scale?",
+      "change": "Environment, backend, number of environments and RL library.",
+      "output": "Training logs and checkpoints in your installation.",
+      "limits": "Not executed by whyhumanoid: needs an NVIDIA GPU. Record the Isaac Lab release and backend with every result.",
+      "routes": [
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#isaac-lab",
+          "label": "Follow the recipe",
+          "os": [
+            "linux",
+            "windows"
+          ],
+          "gpu": "required"
+        }
+      ],
+      "mobile": "not-supported",
+      "next": [
+        "robobuilder"
+      ]
+    },
+    {
+      "id": "recipe-menagerie",
+      "adapterId": null,
+      "title": "Load a Menagerie model",
+      "semanticKind": "view-only",
+      "projectIds": [
+        "sim_mujoco_menagerie",
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Any Menagerie model",
+        "classes": [
+          "humanoid",
+          "arm",
+          "quadruped"
+        ]
+      },
+      "goals": [
+        "locomotion",
+        "manipulation",
+        "cell-planning"
+      ],
+      "question": "Where do I get a well-made MuJoCo model of my robot?",
+      "change": "Model choice.",
+      "output": "A scene you can open in MuJoCo's viewer.",
+      "limits": "A model is not a controller or a solved task; check each model's licence.",
+      "routes": [
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#menagerie",
+          "label": "Follow the recipe",
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "gpu": "none"
+        }
+      ],
+      "mobile": "not-supported",
+      "next": [
+        "recipe-dm-control",
+        "recipe-playground"
+      ]
+    },
+    {
+      "id": "recipe-drake",
+      "adapterId": null,
+      "title": "Drake: first multibody tutorial",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_drake"
+      ],
+      "robot": {
+        "name": "Examples in the Drake tutorials",
+        "classes": [
+          "arm",
+          "any"
+        ]
+      },
+      "goals": [
+        "cell-planning",
+        "education-contact"
+      ],
+      "question": "How do I model, simulate and plan for a small multibody system?",
+      "change": "Model, controller and planner in the tutorials.",
+      "output": "Notebook simulations and plans.",
+      "limits": "Not executed by whyhumanoid.",
+      "routes": [
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#drake",
+          "label": "Follow the recipe",
+          "os": [
+            "linux",
+            "macos"
+          ],
+          "gpu": "none"
+        }
+      ],
+      "mobile": "not-supported",
+      "next": [
+        "g1-workcell"
+      ]
+    },
+    {
+      "id": "recipe-webots",
+      "adapterId": null,
+      "title": "Webots: a world in the browser or installed",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_webots"
+      ],
+      "robot": {
+        "name": "Robots in Webots worlds",
+        "classes": [
+          "mobile",
+          "humanoid",
+          "arm"
+        ]
+      },
+      "goals": [
+        "education-contact",
+        "sensors-integration"
+      ],
+      "question": "How does a complete robot world with sensors and a controller run?",
+      "change": "World and controller code.",
+      "output": "A running simulation with sensors.",
+      "limits": "Cloud sessions depend on an available provider server; not run by whyhumanoid.",
+      "routes": [
+        {
+          "mode": "external-session",
+          "url": "https://webots.cloud/simulation",
+          "label": "Explore Webots cloud"
+        },
+        {
+          "mode": "local-install",
+          "path": "/simulators/recipes/#webots",
+          "label": "Install Webots",
+          "os": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "gpu": "none"
+        }
+      ],
+      "mobile": "unknown",
+      "next": [
+        "setup-gazebo"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "robosuite-lift",
+      "experienceId": "manipulation-runs",
+      "title": "Reproduce the robosuite Lift runs",
+      "projectIds": [
+        "sim_robosuite"
+      ],
+      "status": "tested",
+      "testedAt": "2026-12-16",
+      "environment": "Linux x86-64 CPU, Python 3.13.18, robosuite 1.5.2, MuJoCo 3.3.0",
+      "steps": [
+        "python -m venv venv && . venv/bin/activate",
+        "pip install \"mujoco==3.3.0\" \"robosuite==1.5.2\"",
+        "curl -O https://whyhumanoid.com/simulators/assets/robosuite/lift_scripted.py",
+        "MUJOCO_GL=disable python lift_scripted.py --out lift-runs.json"
+      ],
+      "observed": "Six runs; the three nominal grasps lift the cube about 18.5 cm and pass robosuite's success check, the three high grasps fail. Two consecutive runs produced byte-identical JSON on the same machine.",
+      "notTested": "Other platforms and MuJoCo versions. With MuJoCo 4.1.0 the environment failed to start.",
+      "files": [
+        "/simulators/assets/robosuite/lift_scripted.py",
+        "/simulators/assets/robosuite/lift-runs.json"
+      ]
+    },
+    {
+      "id": "maniskill-pickcube",
+      "experienceId": "manipulation-runs",
+      "title": "Reproduce the ManiSkill PickCube runs",
+      "projectIds": [
+        "sim_maniskill",
+        "sim_sapien"
+      ],
+      "status": "tested",
+      "testedAt": "2026-12-16",
+      "environment": "Linux x86-64 CPU without NVIDIA GPU, Python 3.11, ManiSkill 3.0.1, SAPIEN 3.0.3 with Mesa lavapipe Vulkan",
+      "steps": [
+        "python3.11 -m venv venv && . venv/bin/activate",
+        "pip install \"mani_skill==3.0.1\"",
+        "sudo apt install mesa-vulkan-drivers   # only if no Vulkan driver is present",
+        "curl -O https://whyhumanoid.com/simulators/assets/maniskill/pickcube_scripted.py",
+        "python pickcube_scripted.py --out pickcube-runs.json"
+      ],
+      "observed": "Six runs; the three nominal grasps reach the goal and pass ManiSkill's success check, the three high grasps never grasp the cube. Byte-identical output across two runs on the same machine.",
+      "notTested": "GPU simulation, rendering and camera observations. ManiSkill asset terms vary; no asset is redistributed here.",
+      "files": [
+        "/simulators/assets/maniskill/pickcube_scripted.py",
+        "/simulators/assets/maniskill/pickcube-runs.json"
+      ]
+    },
+    {
+      "id": "drones-pid",
+      "experienceId": "recipe-drones",
+      "title": "Fly three drones with PID control",
+      "projectIds": [
+        "sim_gym_pybullet_drones"
+      ],
+      "status": "tested",
+      "testedAt": "2026-12-16",
+      "environment": "Linux x86-64 CPU, Python 3.12, pybullet 3.2.7 compiled from source, gym-pybullet-drones 2.2.0 at commit a997b05",
+      "steps": [
+        "git clone https://github.com/learnsyslab/gym-pybullet-drones.git && cd gym-pybullet-drones",
+        "python3.12 -m venv venv && . venv/bin/activate",
+        "pip install -e .   # compiles pybullet; needs a C compiler",
+        "cd gym_pybullet_drones/examples && python pid.py --gui False --plot False --duration_sec 4"
+      ],
+      "observed": "The example ran 960 steps at 240 Hz for three drones in 0.7 s of wall-clock time and wrote flight logs.",
+      "notTested": "GUI, video recording, the reinforcement-learning examples and Betaflight SITL.",
+      "files": []
+    },
+    {
+      "id": "dm-control-cartpole",
+      "experienceId": "recipe-dm-control",
+      "title": "Step the cartpole swing-up task",
+      "projectIds": [
+        "sim_dm_control"
+      ],
+      "status": "tested",
+      "testedAt": "2026-12-16",
+      "environment": "Linux x86-64 CPU, Python 3.12, dm_control 1.0.53, MuJoCo 4.1.0",
+      "steps": [
+        "python -m venv venv && . venv/bin/activate",
+        "pip install \"dm_control==1.0.53\"",
+        "MUJOCO_GL=disable python -c \"from dm_control import suite; import numpy as np; env = suite.load('cartpole', 'swingup', task_kwargs={'random': 0}); env.reset(); print(sum(env.step(np.zeros(1)).reward for _ in range(200)))\""
+      ],
+      "observed": "200 steps with zero action returned a total reward of 0.001: without a controller the pole does not swing up. Replace the zero action with your controller.",
+      "notTested": "Rendering backends and the Colab tutorial.",
+      "files": []
+    },
+    {
+      "id": "robocasa-kitchen",
+      "experienceId": "recipe-robocasa",
+      "title": "Run one RoboCasa kitchen task",
+      "projectIds": [
+        "sim_robocasa",
+        "sim_robosuite"
+      ],
+      "status": "not-executed",
+      "testedAt": null,
+      "environment": "As documented by RoboCasa v1.0.1: Python 3.11 conda environment, robosuite master branch",
+      "steps": [
+        "conda create -c conda-forge -n robocasa python=3.11 && conda activate robocasa",
+        "git clone https://github.com/ARISE-Initiative/robosuite && cd robosuite && pip install -e . && cd ..",
+        "git clone https://github.com/robocasa/robocasa && cd robocasa && pip install -e .",
+        "python -m robocasa.scripts.setup_macros",
+        "python -m robocasa.scripts.download_kitchen_assets   # about 10 GB",
+        "python -c \"import gymnasium as gym, robocasa; from robocasa.utils.env_utils import run_random_rollouts; env = gym.make('robocasa/PickPlaceCounterToCabinet', split='pretrain', seed=0); run_random_rollouts(env, num_rollouts=1, num_steps=100, video_path='/tmp/test.mp4')\""
+      ],
+      "observed": null,
+      "blocker": "Not executed here: the kitchen asset download (about 10 GB) exceeds this verification environment's budget. The commands are copied from the RoboCasa README.",
+      "notTested": "Everything.",
+      "files": []
+    },
+    {
+      "id": "isaac-lab",
+      "experienceId": "recipe-isaac-lab",
+      "title": "Train a locomotion policy with Isaac Lab",
+      "projectIds": [
+        "sim_isaac_lab"
+      ],
+      "status": "not-executed",
+      "testedAt": null,
+      "environment": "Isaac Lab 3.x on 64-bit Linux or Windows with Python 3.12 and an NVIDIA GPU",
+      "steps": [
+        "Follow the official installation guide for your backend: https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html",
+        "List the shipped environments and pick a locomotion task",
+        "Train with one of the supported RL libraries; record the Isaac Lab release, backend and seed with the checkpoint"
+      ],
+      "observed": null,
+      "blocker": "No NVIDIA GPU is available to whyhumanoid's verification environment, and no hosting or GPU spend is authorised.",
+      "notTested": "Everything.",
+      "files": []
+    },
+    {
+      "id": "playground",
+      "experienceId": "recipe-playground",
+      "title": "Install MuJoCo Playground",
+      "projectIds": [
+        "sim_mujoco_playground"
+      ],
+      "status": "not-executed",
+      "testedAt": null,
+      "environment": "playground 1.1.0, Python 3.12 to 3.14",
+      "steps": [
+        "python3.12 -m venv venv && . venv/bin/activate",
+        "pip install \"playground==1.1.0\"",
+        "Open the quickstart notebook from the repository and choose an environment"
+      ],
+      "observed": null,
+      "blocker": "Not executed here yet; the Colab quickstart is the documented no-install route.",
+      "notTested": "Everything.",
+      "files": []
+    },
+    {
+      "id": "menagerie",
+      "experienceId": "recipe-menagerie",
+      "title": "Open a Menagerie model in MuJoCo",
+      "projectIds": [
+        "sim_mujoco_menagerie",
+        "sim_mujoco"
+      ],
+      "status": "not-executed",
+      "testedAt": null,
+      "environment": "MuJoCo version at or above the model README's minimum",
+      "steps": [
+        "git clone https://github.com/google-deepmind/mujoco_menagerie.git",
+        "pip install mujoco",
+        "python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml",
+        "Read the model's README and LICENSE before using or redistributing it"
+      ],
+      "observed": null,
+      "blocker": "Requires a desktop viewer; not executed in the headless verification environment.",
+      "notTested": "Everything.",
+      "files": []
+    },
+    {
+      "id": "drake",
+      "experienceId": "recipe-drake",
+      "title": "Start the Drake tutorials",
+      "projectIds": [
+        "sim_drake"
+      ],
+      "status": "not-executed",
+      "testedAt": null,
+      "environment": "As in Drake's installation guide",
+      "steps": [
+        "pip install drake",
+        "Open the official tutorials from https://drake.mit.edu/ and run the multibody plant introduction"
+      ],
+      "observed": null,
+      "blocker": "Not executed here yet.",
+      "notTested": "Everything.",
+      "files": []
+    },
+    {
+      "id": "webots",
+      "experienceId": "recipe-webots",
+      "title": "Install Webots and open a sample world",
+      "projectIds": [
+        "sim_webots"
+      ],
+      "status": "not-executed",
+      "testedAt": null,
+      "environment": "As in the Webots installation guide",
+      "steps": [
+        "Download Webots for your system from https://cyberbotics.com/",
+        "Open a sample world from the guided tour and run it",
+        "Edit the controller and run it again"
+      ],
+      "observed": null,
+      "blocker": "Desktop application; not executed in the headless verification environment.",
+      "notTested": "Everything.",
+      "files": []
+    }
+  ],
+  "workflows": [
+    {
+      "id": "cell-planning",
+      "goal": "cell-planning",
+      "title": "Plan a robot cell",
+      "audience": "Integrators and engineers sizing a humanoid or arm cell.",
+      "prerequisites": "A layout and task sequence. A desktop browser.",
+      "steps": [
+        {
+          "experienceId": "g1-workcell",
+          "why": "Check reach, joint limits and speeds for a real humanoid's geometry in a layout.",
+          "carry": "The step list, layout and exported files."
+        },
+        {
+          "experienceId": "builder",
+          "why": "Repeat the same geometric checks for your own robot and layout.",
+          "carry": "An editable Blender scene and simulator."
+        },
+        {
+          "experienceId": "palletizing",
+          "why": "Study the flow around the cell under stated, illustrative timings.",
+          "carry": "Which step limits throughput, as a question to measure."
+        },
+        {
+          "experienceId": "recipe-drake",
+          "why": "Move to a dynamics and planning toolbox when forces, contact or optimisation matter.",
+          "carry": "Your model and the open validation questions."
+        }
+      ],
+      "unsupported": [
+        "The planner and Builder do not export files that Drake, RobotStudio or Isaac Sim import automatically.",
+        "Reach checks do not prove grasping, payload handling or cycle time."
+      ],
+      "nextOutside": [
+        "sim_abb_robotstudio",
+        "sim_isaac_sim",
+        "sim_coppeliasim",
+        "sim_lucky_engine"
+      ]
+    },
+    {
+      "id": "locomotion",
+      "goal": "locomotion",
+      "title": "Make a robot walk",
+      "audience": "Locomotion researchers and learners.",
+      "prerequisites": "A desktop browser to start; an NVIDIA GPU to train at scale.",
+      "steps": [
+        {
+          "experienceId": "asimov",
+          "why": "Run a published policy on its source model and vary commands and pushes.",
+          "carry": "The exported trace and the exact model and policy versions."
+        },
+        {
+          "experienceId": "calvin",
+          "why": "See how a simple controller fails under pushes, to understand why policies are trained.",
+          "carry": "Push thresholds as a question, not a robot specification."
+        },
+        {
+          "experienceId": "recipe-menagerie",
+          "why": "Pick a well-made model for the robot you care about.",
+          "carry": "A model and its licence."
+        },
+        {
+          "experienceId": "recipe-playground",
+          "why": "Train or adapt a policy with current MuJoCo-team workflows.",
+          "carry": "A checkpoint with its release and settings."
+        },
+        {
+          "experienceId": "recipe-isaac-lab",
+          "why": "Scale training on a GPU with a selectable backend.",
+          "carry": "Checkpoints with Isaac Lab release and backend."
+        },
+        {
+          "experienceId": "robobuilder",
+          "why": "Plan how a simulated result will be checked physically.",
+          "carry": "A test plan."
+        }
+      ],
+      "unsupported": [
+        "A policy trained in one runtime is not assumed to run in another without its observation, action and gain definitions.",
+        "A model's availability does not prove a working walking policy."
+      ],
+      "nextOutside": [
+        "sim_mujoco_warp",
+        "sim_newton",
+        "sim_genesis_world"
+      ]
+    },
+    {
+      "id": "manipulation",
+      "goal": "manipulation",
+      "title": "Manipulate objects",
+      "audience": "Manipulation researchers, learners and teams evaluating policies.",
+      "prerequisites": "A browser to start; Python on your computer to reproduce.",
+      "steps": [
+        {
+          "experienceId": "physical",
+          "why": "Feel how load, friction and gains change a task with live physics.",
+          "carry": "Which parameters matter, from the exported results."
+        },
+        {
+          "experienceId": "manipulation-runs",
+          "why": "Inspect real robosuite and ManiSkill runs where only the cube placement or grasp height changes.",
+          "carry": "The run JSON and the script to reproduce it."
+        },
+        {
+          "experienceId": "recipe-robocasa",
+          "why": "Move from one cube to kitchen scenes, demonstrations and evaluation on robosuite.",
+          "carry": "A task, split and seed."
+        },
+        {
+          "experienceId": "resource-pick-and-place",
+          "why": "See a vision-language model choosing grasps in a hosted MuJoCo app.",
+          "carry": "Questions about perception versus control."
+        }
+      ],
+      "unsupported": [
+        "robosuite, RoboCasa and ManiSkill are complementary layers, not interchangeable engines: robosuite and ManiSkill run on different physics (MuJoCo and SAPIEN).",
+        "Recorded runs are not recomputed when you choose another preset."
+      ],
+      "nextOutside": [
+        "sim_isaac_lab",
+        "sim_mujoco_playground",
+        "sim_sapien"
+      ]
+    },
+    {
+      "id": "education-contact",
+      "goal": "education-contact",
+      "title": "Learn motion and contact",
+      "audience": "Teachers and students.",
+      "prerequisites": "A browser; most steps work on a tablet.",
+      "steps": [
+        {
+          "experienceId": "uaibot",
+          "why": "Start with geometry: what a two-joint arm can reach.",
+          "carry": "The idea of a workspace."
+        },
+        {
+          "experienceId": "bambot",
+          "why": "Add motion: wheel commands become movement.",
+          "carry": "Commands versus outcomes."
+        },
+        {
+          "experienceId": "reachy",
+          "why": "Add articulated response on a real robot's model.",
+          "carry": "Targets, gains and settling."
+        },
+        {
+          "experienceId": "ramp",
+          "why": "Add contact: when does friction stop holding?",
+          "carry": "Two exported runs to compare."
+        },
+        {
+          "experienceId": "native",
+          "why": "Compare the same question in recorded native engines.",
+          "carry": "Why solver settings matter."
+        },
+        {
+          "experienceId": "recipe-dm-control",
+          "why": "Meet a standard control task with observations, actions and rewards.",
+          "carry": "A first controller to write."
+        }
+      ],
+      "unsupported": [
+        "Different engines' ramp results are not a ranking of accuracy."
+      ],
+      "nextOutside": [
+        "sim_webots",
+        "sim_simulink",
+        "sim_drake"
+      ]
+    },
+    {
+      "id": "sensors-integration",
+      "goal": "sensors-integration",
+      "title": "Integrate sensors and software",
+      "audience": "Engineers connecting ROS, sensors and their own software.",
+      "prerequisites": "A computer for installation; a GPU for rendered sensors in some environments.",
+      "steps": [
+        {
+          "experienceId": "compare-isaac-genesis",
+          "why": "Decide between two platforms on documented criteria.",
+          "carry": "A shortlist and the criteria."
+        },
+        {
+          "experienceId": "setup-gazebo",
+          "why": "Use Gazebo for ROS-connected worlds and sensor plugins.",
+          "carry": "A versioned distribution choice."
+        },
+        {
+          "experienceId": "recipe-webots",
+          "why": "Use Webots for complete worlds with device controllers.",
+          "carry": "A working world and controller."
+        },
+        {
+          "experienceId": "setup-isaac-sim",
+          "why": "Use Isaac Sim for USD scenes and rendered sensors on NVIDIA hardware.",
+          "carry": "Hardware and licence checks."
+        }
+      ],
+      "unsupported": [
+        "A rendering engine alone does not provide a robot integration; name the integration package and version."
+      ],
+      "nextOutside": [
+        "sim_unity_robotics",
+        "sim_unreal_engine",
+        "sim_coppeliasim",
+        "resource_directory",
+        "sim_physx"
+      ]
+    },
+    {
+      "id": "process-flow",
+      "goal": "process-flow",
+      "title": "Study a process flow",
+      "audience": "Operations teams comparing robot roles in a flow.",
+      "prerequisites": "A browser.",
+      "steps": [
+        {
+          "experienceId": "palletizing",
+          "why": "Change stacking and removal rates and see which step limits dispatch.",
+          "carry": "A bottleneck hypothesis to measure on site."
+        },
+        {
+          "experienceId": "g1-workcell",
+          "why": "Check that the humanoid step is geometrically feasible.",
+          "carry": "Reach results per step."
+        }
+      ],
+      "unsupported": [
+        "The flow uses invented timings; it is not measured throughput."
+      ],
+      "nextOutside": [
+        "sim_abb_robotstudio",
+        "sim_simulink"
+      ]
+    },
+    {
+      "id": "aerial",
+      "goal": "aerial",
+      "title": "Fly a drone",
+      "audience": "Learners and researchers in aerial control; a side branch of robotics here.",
+      "prerequisites": "Python on Linux or macOS and a C compiler.",
+      "steps": [
+        {
+          "experienceId": "recipe-drones",
+          "why": "Fly three quadcopters with PID control, then try the hover learning examples.",
+          "carry": "Flight logs and a trained hover policy."
+        }
+      ],
+      "unsupported": [
+        "A Bullet/Ammo demo in the browser would not be an execution of this Python repository."
+      ],
+      "nextOutside": [
+        "sim_pybullet"
+      ]
+    },
+    {
+      "id": "learned-prediction",
+      "goal": "learned-prediction",
+      "title": "Predict and contrast",
+      "audience": "Researchers comparing learned models, physics and reality.",
+      "prerequisites": "A browser.",
+      "steps": [
+        {
+          "experienceId": "rwm-lite",
+          "why": "Compute a new learned forecast and compare it with the source trajectory.",
+          "carry": "Forecast error over eight steps."
+        },
+        {
+          "experienceId": "newton",
+          "why": "Contrast with an engine that integrates contact.",
+          "carry": "What a physics engine adds."
+        },
+        {
+          "experienceId": "robobuilder",
+          "why": "See how simulation and a real course are paired.",
+          "carry": "A plan for physical checks."
+        }
+      ],
+      "unsupported": [
+        "Without hardware data, no physical validation is claimed."
+      ],
+      "nextOutside": [
+        "sim_genesis_world"
+      ]
+    }
+  ],
+  "inputLinks": {
+    "note": "The thirteen repository links supplied on 16 December 2026 arrived truncated. Numbers 1, 2 and 6 only show the prefix github.com/google-deepmin and remain unidentified; number 4 is ambiguous between isaac-sim/IsaacLab and isaac-sim/IsaacSim. The DeepMind projects added here were assessed on their own merits and are not assigned to those numbers.",
+    "unresolved": [
+      1,
+      2,
+      6
+    ],
+    "ambiguous": [
+      4
+    ],
+    "candidates": {
+      "3": "Genesis-Embodied-AI/genesis-world (sim_genesis_world)",
+      "4": "isaac-sim/IsaacLab (sim_isaac_lab) or isaac-sim/IsaacSim (sim_isaac_sim)",
+      "5": "newton-physics/newton (sim_newton)",
+      "7": "cyberbotics/webots (sim_webots)",
+      "8": "gazebosim/gz-sim (sim_gazebo)",
+      "9": "RobotLocomotion/drake (sim_drake)",
+      "10": "mani-skill/ManiSkill (sim_maniskill)",
+      "11": "robocasa/robocasa (sim_robocasa)",
+      "12": "ARISE-Initiative/robosuite (sim_robosuite)",
+      "13": "learnsyslab/gym-pybullet-drones (sim_gym_pybullet_drones)"
+    }
+  },
+  "consistency": [
+    {
+      "id": "pybullet-routes",
+      "finding": "The atlas lists one availability for sim_pybullet (recorded engine output). The site also runs Bullet through Ammo/WASM in the browser.",
+      "resolution": "Kept the catalogue record. Experiences now list both routes separately: live Bullet/Ammo in the physical lab, and recorded Python PyBullet tests in the guided lab."
+    },
+    {
+      "id": "lucky-requirements",
+      "finding": "The atlas requirement (2026.3: Windows 10 1809+ and 64-bit Linux) disagreed with the launch note, which said Ubuntu application.",
+      "resolution": "Checked the 2026.3 getting-started page on 16 December 2026: Windows and 64-bit Linux, macOS builds experimental, Vulkan 1.3 GPU and .NET 9 SDK. The launch note now follows it; the atlas record already did."
+    }
+  ],
+  "setupRoutes": {
+    "mujoco": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "newton": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "optional",
+      "note": "CPU-only on macOS"
+    },
+    "isaac-sim": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "windows"
+      ],
+      "gpu": "required"
+    },
+    "genesis-world": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "optional"
+    },
+    "gazebo": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "uaibot": {
+      "mode": "external-session",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "bambot": {
+      "mode": "external-session",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "reachy-2": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none",
+      "note": "Docker image for linux/amd64"
+    },
+    "lucky-engine": {
+      "mode": "local-install",
+      "os": [
+        "windows",
+        "linux"
+      ],
+      "gpu": "required",
+      "note": "Vulkan 1.3 GPU; macOS builds experimental"
+    },
+    "abb-robotstudio": {
+      "mode": "external-session",
+      "os": [
+        "windows"
+      ],
+      "gpu": "unknown",
+      "account": true
+    },
+    "simulink": {
+      "mode": "external-session",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none",
+      "account": true
+    },
+    "robotic-world-model": {
+      "mode": "local-install",
+      "os": [
+        "linux"
+      ],
+      "gpu": "unknown"
+    },
+    "webots": {
+      "mode": "external-session",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "pybullet": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "drake": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "gpu": "none"
+    },
+    "coppeliasim": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "sapien": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "windows"
+      ],
+      "gpu": "optional"
+    },
+    "maniskill": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "gpu": "optional",
+      "note": "Best supported on Linux; GPU simulation needs NVIDIA on Linux"
+    },
+    "unity-robotics": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown"
+    },
+    "unreal-engine": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown"
+    },
+    "physx": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "optional"
+    },
+    "robosuite": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "robocasa": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "optional"
+    },
+    "gym-pybullet-drones": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos"
+      ],
+      "gpu": "none"
+    },
+    "isaac-lab": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "windows"
+      ],
+      "gpu": "required"
+    },
+    "dm-control": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "mujoco-playground": {
+      "mode": "external-session",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "optional"
+    },
+    "mujoco-menagerie": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "none"
+    },
+    "mujoco-warp": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "windows"
+      ],
+      "gpu": "required",
+      "note": "CPU path for development only"
+    }
+  }
+}

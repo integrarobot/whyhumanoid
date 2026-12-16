@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=c540667213">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Robotic World Model"}]}</script>
 </head>
 <body>
@@ -49,6 +49,13 @@
 <p>Recorded on Apple Silicon CPU with PyTorch 2.15.0. The upstream checkpoint at iteration 5000 received 32 history steps. Its 5 recurrent model heads forecast body-frame velocity for the recorded actions. This is one rollout from the source dataset.</p>
 <div class="scroll"><table class="dir"><caption>Body-frame X velocity in metres per second</caption><thead><tr><th scope="col">Step ahead</th><th scope="col">Predicted</th><th scope="col">Source trajectory</th><th scope="col">Absolute error</th></tr></thead><tbody><tr><th scope="row">1</th><td>-0.945</td><td>-0.917</td><td>0.028</td></tr><tr><th scope="row">2</th><td>-0.886</td><td>-0.879</td><td>0.007</td></tr><tr><th scope="row">3</th><td>-0.856</td><td>-0.878</td><td>0.023</td></tr><tr><th scope="row">4</th><td>-0.871</td><td>-0.912</td><td>0.041</td></tr><tr><th scope="row">5</th><td>-0.910</td><td>-0.940</td><td>0.030</td></tr><tr><th scope="row">6</th><td>-0.947</td><td>-0.952</td><td>0.005</td></tr><tr><th scope="row">7</th><td>-0.962</td><td>-0.958</td><td>0.004</td></tr><tr><th scope="row">8</th><td>-0.972</td><td>-0.969</td><td>0.003</td></tr></tbody></table></div>
 <p><a href="/simulators/assets/rwm-lite-output.json" download>Download the recorded model outputs</a> · <a href="/simulators/labs/rwm-lite/">Run the checkpoint in your browser</a></p></section>
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Learned world model.</strong> A learned forecast of quadruped states, distinct from contact physics.</p>
+
+<h3>Experiences</h3><ul><li><a href="/simulators/labs/rwm-lite/">RWM-U Lite forecast</a> · Learned prediction · Runs in your browser</li></ul>
+
+<p>In the pathways: <a href="/simulators/pathways/learned-prediction/">Predict and contrast</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
 <section id="capabilities"><h2>Capabilities</h2><ul><li>Authors provide code corresponding to a neural-network simulator and a related uncertainty-aware offline reinforcement-learning study. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>Provides a simulation approach for optimizing control policies trained in the documented research setup, with real-robot evidence scoped to the authors’ experiments. <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-1" aria-label="Source 1">[1]</a></li><li>The separate Lite project provides a pretrained dynamics model and recorded state/action history for an ANYmal D flat-ground environment and can run learned rollouts through PyTorch. <a href="#source-3" aria-label="Source 3">[3]</a></li></ul></section>
 <section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>Reproduction follows the repository’s instructions and requires the matching task, dependencies and training assets or checkpoint. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
 <section id="limits"><h2>Limits</h2><ul><li>The learned transition model is tied to the training data and experiment. Generalization to arbitrary robots, scenes or contacts is outside the cited evidence. <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>

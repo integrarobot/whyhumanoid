@@ -3,6 +3,7 @@ import { robotLabs } from './robot-labs-view.mjs';
 import { simulatorAccess, renderSimulatorAccess, renderSimulatorLibrary } from './simulator-access-view.mjs';
 import { simulatorBuilderEntry } from './simulator-builder-view.mjs';
 import { renderTaskEngineButtons, renderTaskEngineDescription } from './task-engine-view.mjs';
+import { renderBuildYourOwn, renderChooser, renderEcosystemNav, renderProfileEcosystem, renderTryALab } from './simulators-ecosystem-view.mjs';
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -52,6 +53,8 @@ export const experimentPaths = {
   bambot: ["/simulators/labs/bambot/", "Run the BamBot drive lab", "Runs in your browser"],
   "robotic-world-model": ["/simulators/labs/rwm-lite/", "Run the RWM-U Lite forecast", "Runs in your browser"],
   "reachy-2": ["/simulators/labs/reachy/", "Run the official Reachy 2 model", "Runs in your browser via MuJoCo"],
+  robosuite: ["/simulators/labs/manipulation-runs/?producer=robosuite", "Replay robosuite Lift runs", "Recorded CPU run"],
+  maniskill: ["/simulators/labs/manipulation-runs/?producer=maniskill", "Replay ManiSkill PickCube runs", "Recorded CPU run"],
 };
 
 export const movedSoftware = new Map([
@@ -66,7 +69,7 @@ const sections = [
   ["Limits", "limitations"], ["Licence and access", "licence"],
 ];
 
-export function simulatorProfile(record, reviewedAt) {
+export function simulatorProfile(record, reviewedAt, atlas = null) {
   const sources = new Map(record.sources.map((source, index) => [source.id, index + 1]));
   const fact = ({ text, sourceIds }) => `${escape(text)} ${sourceIds.map((id) =>
     `<a href="#source-${sources.get(id)}" aria-label="Source ${sources.get(id)}">[${sources.get(id)}]</a>`).join(" ")}`;
@@ -76,6 +79,7 @@ export function simulatorProfile(record, reviewedAt) {
 <p class="lede">${fact(record.functioning)}</p>
 ${renderSimulatorAccess(record, experimentPaths[record.slug], { expanded: true })}
 ${record.slug === "robotic-world-model" ? learnedRun() : ""}
+${atlas?.ecosystem ? renderProfileEcosystem(atlas.ecosystem, atlas, record) : ""}
 ${sections.map(([heading, field]) => `<section id="${heading.toLowerCase().replaceAll(' ', '-')}"><h2>${heading}</h2><ul>${record[field].map((value) =>
     `<li>${fact(value)}</li>`).join("")}</ul></section>`).join("\n")}
 <section><h2>Official sources</h2><ol>${record.sources.map(({ title, url, locator }, index) =>
@@ -107,14 +111,16 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
     .replace(/(<button id="(?:humanoid-run|humanoid-compare|run|load-newton)"[^>]*)(>)/g, '$1 data-legacy-start disabled$2');
   const content = `<div class="page simulators-lab">
 <header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Plan a Unitree G1 workcell, make Asimov walk, then explore all ${atlas.simulators.length} simulators.</p></div></header>
-<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulators</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
 <section id="workcell-planning" class="featured-lab" aria-label="Unitree G1 workcell planner"><header class="featured-lab-heading"><h2>Unitree G1 workcell planner</h2></header>
 ${workcell}
 </section>
+${atlas.ecosystem ? renderEcosystemNav(atlas.ecosystem) : ''}
 <section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">02 / Walking lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2><p>Choose Walk, press Run policy and try a push.</p></div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
 ${featured}
 <p class="featured-footnote">The model loads automatically (about 45 MB); physics waits for Run policy. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p>${extraRobots}</section>
 ${simulatorBuilderEntry()}
+${atlas.ecosystem ? renderBuildYourOwn(atlas.ecosystem) + renderTryALab(atlas.ecosystem, atlas) + renderChooser(atlas.ecosystem, atlas) : ''}
 <section class="method" id="deployment-labs" aria-labelledby="deployment-labs-title"><p class="eyebrow">From deployments to exercises</p><h2 id="deployment-labs-title">What slows down palletizing?</h2><p>Change how quickly a humanoid stacks boxes and how quickly a mobile robot removes pallets. See which step changes deliveries to dispatch in an illustrative two-minute shift.</p><p><a href="/simulators/labs/palletizing-flow/">Run the palletizing flow lab</a> · <a href="/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the pilot in Bor</a></p></section>
 ${library}
 <section class="more-labs" aria-labelledby="more-labs-title"><p class="eyebrow">Keep experimenting</p><h2 id="more-labs-title">More whyhumanoid labs</h2><p>Open the experiment you want to use. Each lab describes what it calculates.</p>

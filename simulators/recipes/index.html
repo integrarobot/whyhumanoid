@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulator recipes: tested first steps on your computer · whyhumanoid</title>
+<meta name="description" content="Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more, marked tested or not executed.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/recipes/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/recipes/">
+<meta property="og:title" content="Simulator recipes: tested first steps on your computer · whyhumanoid">
+<meta property="og:description" content="Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more, marked tested or not executed.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=c540667213">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Recipes"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Recipes</span></nav>
+<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Recipes</p><h1>Recipes to run on your computer</h1>
+<p class="lede">Concrete first steps for the original tools. A recipe marked tested was run by whyhumanoid on the stated date and environment; a recipe not executed says why. A documentation review date is not a test date.</p>
+<section id="robosuite-lift" class="eco-recipe" data-status="tested"><h2>Reproduce the robosuite Lift runs</h2>
+<p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/robosuite/">robosuite</a></p>
+<p><strong>Environment:</strong> Linux x86-64 CPU, Python 3.13.18, robosuite 1.5.2, MuJoCo 3.3.0</p>
+<pre><code>python -m venv venv &amp;&amp; . venv/bin/activate
+pip install &quot;mujoco==3.3.0&quot; &quot;robosuite==1.5.2&quot;
+curl -O https://whyhumanoid.com/simulators/assets/robosuite/lift_scripted.py
+MUJOCO_GL=disable python lift_scripted.py --out lift-runs.json</code></pre>
+<p><strong>Observed:</strong> Six runs; the three nominal grasps lift the cube about 18.5 cm and pass robosuite&#39;s success check, the three high grasps fail. Two consecutive runs produced byte-identical JSON on the same machine.</p>
+<p><strong>Not tested:</strong> Other platforms and MuJoCo versions. With MuJoCo 4.1.0 the environment failed to start.</p>
+<p><a href="/simulators/assets/robosuite/lift_scripted.py" download>lift_scripted.py</a> · <a href="/simulators/assets/robosuite/lift-runs.json" download>lift-runs.json</a></p></section>
+<section id="maniskill-pickcube" class="eco-recipe" data-status="tested"><h2>Reproduce the ManiSkill PickCube runs</h2>
+<p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/maniskill/">ManiSkill</a>, <a href="/simulators/sapien/">SAPIEN</a></p>
+<p><strong>Environment:</strong> Linux x86-64 CPU without NVIDIA GPU, Python 3.11, ManiSkill 3.0.1, SAPIEN 3.0.3 with Mesa lavapipe Vulkan</p>
+<pre><code>python3.11 -m venv venv &amp;&amp; . venv/bin/activate
+pip install &quot;mani_skill==3.0.1&quot;
+sudo apt install mesa-vulkan-drivers   # only if no Vulkan driver is present
+curl -O https://whyhumanoid.com/simulators/assets/maniskill/pickcube_scripted.py
+python pickcube_scripted.py --out pickcube-runs.json</code></pre>
+<p><strong>Observed:</strong> Six runs; the three nominal grasps reach the goal and pass ManiSkill&#39;s success check, the three high grasps never grasp the cube. Byte-identical output across two runs on the same machine.</p>
+<p><strong>Not tested:</strong> GPU simulation, rendering and camera observations. ManiSkill asset terms vary; no asset is redistributed here.</p>
+<p><a href="/simulators/assets/maniskill/pickcube_scripted.py" download>pickcube_scripted.py</a> · <a href="/simulators/assets/maniskill/pickcube-runs.json" download>pickcube-runs.json</a></p></section>
+<section id="drones-pid" class="eco-recipe" data-status="tested"><h2>Fly three drones with PID control</h2>
+<p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/gym-pybullet-drones/">gym-pybullet-drones</a></p>
+<p><strong>Environment:</strong> Linux x86-64 CPU, Python 3.12, pybullet 3.2.7 compiled from source, gym-pybullet-drones 2.2.0 at commit a997b05</p>
+<pre><code>git clone https://github.com/learnsyslab/gym-pybullet-drones.git &amp;&amp; cd gym-pybullet-drones
+python3.12 -m venv venv &amp;&amp; . venv/bin/activate
+pip install -e .   # compiles pybullet; needs a C compiler
+cd gym_pybullet_drones/examples &amp;&amp; python pid.py --gui False --plot False --duration_sec 4</code></pre>
+<p><strong>Observed:</strong> The example ran 960 steps at 240 Hz for three drones in 0.7 s of wall-clock time and wrote flight logs.</p>
+<p><strong>Not tested:</strong> GUI, video recording, the reinforcement-learning examples and Betaflight SITL.</p>
+</section>
+<section id="dm-control-cartpole" class="eco-recipe" data-status="tested"><h2>Step the cartpole swing-up task</h2>
+<p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/dm-control/">dm_control</a></p>
+<p><strong>Environment:</strong> Linux x86-64 CPU, Python 3.12, dm_control 1.0.53, MuJoCo 4.1.0</p>
+<pre><code>python -m venv venv &amp;&amp; . venv/bin/activate
+pip install &quot;dm_control==1.0.53&quot;
+MUJOCO_GL=disable python -c &quot;from dm_control import suite; import numpy as np; env = suite.load(&#39;cartpole&#39;, &#39;swingup&#39;, task_kwargs={&#39;random&#39;: 0}); env.reset(); print(sum(env.step(np.zeros(1)).reward for _ in range(200)))&quot;</code></pre>
+<p><strong>Observed:</strong> 200 steps with zero action returned a total reward of 0.001: without a controller the pole does not swing up. Replace the zero action with your controller.</p>
+<p><strong>Not tested:</strong> Rendering backends and the Colab tutorial.</p>
+</section>
+<section id="robocasa-kitchen" class="eco-recipe" data-status="not-executed"><h2>Run one RoboCasa kitchen task</h2>
+<p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/robocasa/">RoboCasa</a>, <a href="/simulators/robosuite/">robosuite</a></p>
+<p><strong>Environment:</strong> As documented by RoboCasa v1.0.1: Python 3.11 conda environment, robosuite master branch</p>
+<pre><code>conda create -c conda-forge -n robocasa python=3.11 &amp;&amp; conda activate robocasa
+git clone https://github.com/ARISE-Initiative/robosuite &amp;&amp; cd robosuite &amp;&amp; pip install -e . &amp;&amp; cd ..
+git clone https://github.com/robocasa/robocasa &amp;&amp; cd robocasa &amp;&amp; pip install -e .
+python -m robocasa.scripts.setup_macros
+python -m robocasa.scripts.download_kitchen_assets   # about 10 GB
+python -c &quot;import gymnasium as gym, robocasa; from robocasa.utils.env_utils import run_random_rollouts; env = gym.make(&#39;robocasa/PickPlaceCounterToCabinet&#39;, split=&#39;pretrain&#39;, seed=0); run_random_rollouts(env, num_rollouts=1, num_steps=100, video_path=&#39;/tmp/test.mp4&#39;)&quot;</code></pre>
+<p><strong>Why not executed:</strong> Not executed here: the kitchen asset download (about 10 GB) exceeds this verification environment&#39;s budget. The commands are copied from the RoboCasa README.</p>
+<p><strong>Not tested:</strong> Everything.</p>
+</section>
+<section id="isaac-lab" class="eco-recipe" data-status="not-executed"><h2>Train a locomotion policy with Isaac Lab</h2>
+<p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/isaac-lab/">NVIDIA Isaac Lab</a></p>
+<p><strong>Environment:</strong> Isaac Lab 3.x on 64-bit Linux or Windows with Python 3.12 and an NVIDIA GPU</p>
+<pre><code>Follow the official installation guide for your backend: https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html
+List the shipped environments and pick a locomotion task
+Train with one of the supported RL libraries; record the Isaac Lab release, backend and seed with the checkpoint</code></pre>
+<p><strong>Why not executed:</strong> No NVIDIA GPU is available to whyhumanoid&#39;s verification environment, and no hosting or GPU spend is authorised.</p>
+<p><strong>Not tested:</strong> Everything.</p>
+</section>
+<section id="playground" class="eco-recipe" data-status="not-executed"><h2>Install MuJoCo Playground</h2>
+<p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/mujoco-playground/">MuJoCo Playground</a></p>
+<p><strong>Environment:</strong> playground 1.1.0, Python 3.12 to 3.14</p>
+<pre><code>python3.12 -m venv venv &amp;&amp; . venv/bin/activate
+pip install &quot;playground==1.1.0&quot;
+Open the quickstart notebook from the repository and choose an environment</code></pre>
+<p><strong>Why not executed:</strong> Not executed here yet; the Colab quickstart is the documented no-install route.</p>
+<p><strong>Not tested:</strong> Everything.</p>
+</section>
+<section id="menagerie" class="eco-recipe" data-status="not-executed"><h2>Open a Menagerie model in MuJoCo</h2>
+<p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/mujoco-menagerie/">MuJoCo Menagerie</a>, <a href="/simulators/mujoco/">MuJoCo</a></p>
+<p><strong>Environment:</strong> MuJoCo version at or above the model README&#39;s minimum</p>
+<pre><code>git clone https://github.com/google-deepmind/mujoco_menagerie.git
+pip install mujoco
+python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
+Read the model&#39;s README and LICENSE before using or redistributing it</code></pre>
+<p><strong>Why not executed:</strong> Requires a desktop viewer; not executed in the headless verification environment.</p>
+<p><strong>Not tested:</strong> Everything.</p>
+</section>
+<section id="drake" class="eco-recipe" data-status="not-executed"><h2>Start the Drake tutorials</h2>
+<p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/drake/">Drake</a></p>
+<p><strong>Environment:</strong> As in Drake&#39;s installation guide</p>
+<pre><code>pip install drake
+Open the official tutorials from https://drake.mit.edu/ and run the multibody plant introduction</code></pre>
+<p><strong>Why not executed:</strong> Not executed here yet.</p>
+<p><strong>Not tested:</strong> Everything.</p>
+</section>
+<section id="webots" class="eco-recipe" data-status="not-executed"><h2>Install Webots and open a sample world</h2>
+<p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/webots/">Webots</a></p>
+<p><strong>Environment:</strong> As in the Webots installation guide</p>
+<pre><code>Download Webots for your system from https://cyberbotics.com/
+Open a sample world from the guided tour and run it
+Edit the controller and run it again</code></pre>
+<p><strong>Why not executed:</strong> Desktop application; not executed in the headless verification environment.</p>
+<p><strong>Not tested:</strong> Everything.</p>
+</section>
+<p><a href="/simulators/pathways/">Pathways</a> · <a href="/simulators/">Back to Simulators</a></p></article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
