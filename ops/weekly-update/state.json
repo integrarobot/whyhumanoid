@@ -7993,7 +7993,8 @@
         "worker": {
           "test_version": "2013215b-9200-45b1-8ebc-0bca31465278",
           "production_version": "0aca3777-091b-4768-909b-59afc51bab57",
-          "deployed_by": "Codex"
+          "deployed_by": "Codex",
+          "method": "Build from source with the existing assets, keeping the active runtime (2026-11-01, nodejs_compat, standard); the prebuilt bundles prepared by Claude were only compared, not uploaded"
         },
         "d1_import": "not needed (the Other Robots atlas and the robot-type index are static)",
         "verified_at": "2026-12-16",

@@ -9,7 +9,7 @@
   "cambios": [
     "Índice data/deployments/robot-scope.json con 219 casos únicos (127 humanoides, 55 otros robots, 2 en ambos, 39 sin tipo establecido; 195 de Deployments, 24 solo del atlas y 2 enlazados), cada uno con la base de su tipo: documentado (relación de catálogo, familia de catálogo, programa o caso de Other Robots) o lectura revisada del nombre registrado.",
     "Páginas /deployments/all-robots/, /deployments/humanoids/ y /deployments/other-robots/, legibles sin JavaScript, con filtros de tarea, familia, sector, país y estado en la dirección; sección «Deployments by robot type» en /deployments/ y línea de tipo en cada ficha de caso; enlaces de vuelta desde Other Robots.",
-    "API GET /v1/datasets/deployment-robot-types, MCP y CLI con la misma proyección pública y su procedencia; el asistente del Planner (find_other_robots) devuelve la relación caso-modelo sin anunciar funciones de informe.",
+    "API GET /v1/atlases/deployment-robot-types, MCP get_atlas name=deployment-robot-types y CLI atlas deployment-robot-types con la misma proyección pública y su procedencia; el asistente del Planner (find_other_robots) devuelve la relación caso-modelo sin anunciar funciones de informe.",
     "Caso nuevo del atlas: Veho y Boston Dynamics Spot, piloto de reparto residencial en el área de Boston (fuente del 15/12/2026), reutilizando OR-M-BD-SPOT; la ruta la mapea inicialmente una persona; la formación y la expansión de 2027 constan como planes, sin cifras.",
     "Correcciones de la revisión de Javier y Codex: GXO/SPANX nombra Digit sin generación y no enlaza Digit 5 (R1), validador anidado estricto (R2) y relación caso-modelo en find_other_robots (R3)."
   ],
@@ -42,7 +42,7 @@
   "despliegue": [
     "PR 905 (plan acotado A30:S30) fusionado en 97211d11 con autorización de Javier; escritura nativa de Codex en la fila 30 con 0 diferencias, las 29 filas anteriores y las 3 internas intactas.",
     "PR 907 fusionado en 88b444e6 desde el head 2f2e6935, revisado por Codex; CI 49769135161 en verde y GitHub Pages 49773989219 success (publicación con el commit 2b0b7b86, que contiene la fusión).",
-    "Worker desplegado por Codex con los paquetes de 2f2e6935 preparados según ops/worker-deploy.md: TEST 2013215b-9200-45b1-8ebc-0bca31465278 y producción 0aca3777-091b-4768-909b-59afc51bab57, configuración, bindings, cron y recursos conservados. Sin importación D1."
+    "Worker desplegado por Codex con build desde el código fuente y los assets existentes, conservando el runtime activo (2026-11-01, nodejs_compat, standard), la configuración, los bindings, el cron y los recursos: TEST 2013215b-9200-45b1-8ebc-0bca31465278 y producción 0aca3777-091b-4768-909b-59afc51bab57. Los paquetes prebuilt que preparó Claude solo se cotejaron; no fueron los artefactos subidos. Sin importación D1."
   ],
   "verificaciones": [
     "Codex en producción: nueve comprobaciones de servicio por entorno correctas y 12 rutas y recursos revisados.",
@@ -52,7 +52,7 @@
   "pendientes": [
     "Límite conocido: los generadores de informes (diagnóstico y Planner) aún no consumen automáticamente el índice de tipos de robot; se usa a mano y por la API.",
     "La revisión visual de las tarjetas (JR-West y las más largas) sigue abierta en PR 919, en borrador y pendiente de la revisión independiente de Codex; este cierre no la da por resuelta.",
-    "Tres lecturas de tipo siguen en estado propuesto (JR-West, Guoda e Instinct, entre otras) y la posible discrepancia de fuente de ZIZAI queda para revisión."
+    "Las 42 lecturas inferidas de tools/deployment-robot-classes.json siguen identificadas como propuestas (review_state=proposed). El punto de ZIZAI necesita contraste de fuente; ese paso corresponde a Codex."
   ],
-  "siguiente_accion": "Codex revisa PR 919; Javier decide sobre los puntos de fuente de JR-West."
+  "siguiente_accion": "Codex revisa PR 919 y contrasta la fuente de ZIZAI."
 }

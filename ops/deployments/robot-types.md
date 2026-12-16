@@ -1,6 +1,6 @@
 # Deployments by robot type
 
-Assignment WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01 (Javier, 16 December 2026). Status: implementation under review; publication on hold.
+Assignment WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01 (Javier, 16 December 2026). Status: functional publication verified in production on 16 December 2026 (PR 907, Worker TEST and production, checked by Codex); the visual review of the case cards is still open (PR 919). The inferred readings of `tools/deployment-robot-classes.json` remain proposed.
 
 ## What it is
 
