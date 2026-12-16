@@ -1,0 +1,61 @@
+{
+  "id": "WH-20261216-1821-daily-master-news-catalogue",
+  "tarea": "Conciliar el maestro completo de whyhumanoid y publicar cinco novedades contrastadas.",
+  "origen": "Tarea diaria de las 15:00 Europe/Madrid solicitada por Javier; maestro completo y entradas de noticias.",
+  "fecha": "2026-12-16T18:21:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "17 celdas del plan semanal y1 celda de Flexion escritas una vez y releídas; Mochi 2, Diden Humanoid, Roobot y Microduck, más Reflect v1.5/FUSE.",
+    "Publicación revisada de las proyecciones y fichas; dos importaciones acotadas sin bajas ni cambios de identidad anteriores.",
+    "Búsqueda de empresas: Diden incorporado,763 documentos anteriores conservados; runtime y acceso sin cambios.",
+    "Conciliación separada de catálogo y estados editoriales; no nuevos envíos ni cambios de ediciones congeladas.",
+    "Las dos noticias ya publicadas de Diden enlazan con su nueva empresa; textos y estados de envío conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación de contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/922"
+    },
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "Diden Humanoid",
+      "url": "https://whyhumanoid.com/humanoids/diden-robotics-diden-humanoid-266/"
+    },
+    {
+      "etiqueta": "Roobot",
+      "url": "https://whyhumanoid.com/other-robots/roobot-hyprlabs/"
+    },
+    {
+      "etiqueta": "Pollen / Microduck",
+      "url": "https://whyhumanoid.com/other-robots/pollen/"
+    }
+  ],
+  "despliegue": [
+    "PR922, head e649a46bb0c7645e113c6ec8ae4593806423a143, merge c9fed8f4eafe16981fa8e3e35243b53865feaa54.",
+    "CI de head 49839898341 SUCCESS antes de merge; Pages 49845958402 SUCCESS.",
+    "Importaciones acotadas de producción 49848141835, 49850350751, sin bajas.",
+    "Cinco hechos releídos en web y API/MCP, búsqueda y fuentes contrastadas.",
+    "Paquete de datos probado en TEST y producción; versión activa 91e4fe5a-d62c-491f-89db-5a7b9046d9f0, con código, assets, runtime y 46 bindings de producción conservados."
+  ],
+  "verificaciones": [
+    "74 pestañas/cabeceras nativas contrastadas;20 tablas y18 proyecciones especiales conciliadas por identidad y campo.",
+    "18 valores previstos exactos y vecinos preservados; cambio concurrente de24 celdas de otro propietario positivamente atribuido, no repetido.",
+    "262 Humanoids anteriores y sus IDs conservados; en Software/OtherRobots solo dos altas y dos descripciones de negocio cambiadas.",
+    "17 recursos públicos contrastados con el head revisado; controles de privacidad, datos reservados y CSP correctos.",
+    "Relectura nativa de los ámbitos de importación tras el cambio posterior del libro:0 diferencias.",
+    "Cuotas frescas de lectura/escritura y un solo turno por importación; reserva pública mantenida.",
+    "Los ocho registros de lotes anteriores se comprobaron en167 campos sin acreditar otra publicación ni repetir escrituras.",
+    "Diden queda unido a su ficha permanente en MCP y aparece como empresa; el nivel continúa Pending_Audit, con carga nominal, autonomía y duración no establecidas."
+  ],
+  "pendientes": [
+    "Diden permanece en cola de imagen y sin carga nominal o autonomía demostradas.",
+    "LG: falta la entrada del certificador con identificación y vigencia; el anuncio se refiere a software, no a hardware CLOiD. Westmag: falta un producto o ficha técnica identificados.",
+    "Las demás propuestas de Grok/Dot, incluida la identidad/versiones de Boomy frente a Bumi, conservan sus estados y evidencia pendiente. Los casos internos siguen fuera de la publicación."
+  ],
+  "siguiente_accion": "La rutina diaria continúa desde el maestro y sus recibos; solo incorpora nuevos hechos contrastados. No repetir estas 18 celdas, importaciones o publicación."
+}

@@ -1,27 +1,84 @@
 {
   "note": "State of the newsletter updates (skill .claude/skills/whyhumanoid-weekly-update, contract ops/weekly-update/plan-contract.md). An edition moves to last_processed_edition only after its batch is written, read back, published and verified in production; its unresolved items stay in known_pending.",
   "last_processed_edition": {
-    "url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
-    "date": "2026-12-09",
-    "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
-    "marked_processed": "2026-12-09",
-    "status": "published and verified; unresolved items remain in known_pending",
-    "scope": "news section of 20 items: the 10 planned operations of plans A (4) and B (6) published; the other items are covered as News only or stay in known_pending",
+    "url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+    "date": "2026-12-16",
+    "edition_id": "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar",
+    "marked_processed": "2026-12-16",
+    "status": "published and independently verified; evidence gaps retained in known_pending",
+    "scope": "20 news items: four planned operations published (17 native values), 12 already incorporated, two editorial-only/out of scope and two pending verification. Separate older Flexion follow-up (one native value) also completed.",
     "unresolved": [
-      "Flexion FUSE (pending_verification)",
-      "RoboColosseum second update (pending_verification)",
-      "TACTILIA hand (pending_verification)",
-      "Mecka Series C (pending_verification)",
-      "Mirokai: company, court or administrator source not opened (evidence gap)",
-      "Gino 1: customers, sites and unit counts undisclosed"
+      "LG: UL 3115 certification of its VLA software: A Safety Evidence certificate row needs the certifier's listing (certificate identifier and validity), which the LG release does not give; a manufacturer release alone is not a listed certificate under the safety atlas contract, and the scope is software, not the CLOiD robot.",
+      "Westmag: USD 80M Series A for actuators and drone motors: Components is one product per row: no actuator model or datasheet is named. Funding of a private company has no catalogue row, and no robot maker is named as a customer. Needs a product page or datasheet before a Components row (by ID).",
+      "Diden rated payload remains unknown; identity publication is complete."
     ],
-    "evidence": "Plans WP-20261209-integrarobot-persona (28 cells) and WP-20261209-integrarobot-persona-software (18 cells) written by Codex and read back independently; content PR 708 reviewed at e62a2fb3 (CI 48334335456), merged as af6dd7c57 (main CI 48338908195, Pages 48338905853); Worker by Codex (production version 198cc816); dry run 48339293900 and one scoped production import 48340602468 (newsletter-catalogue), snapshot 2026-12-09T15:47:02.000Z; independent production verification by Codex.",
-    "previous": {
-      "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
-      "date": "2026-12-02",
-      "marked_processed": "2026-12-02"
+    "publication": {
+      "pr": 922,
+      "reviewed_head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+      "commit": "c9fed8f4eafe16981fa8e3e35243b53865feaa54",
+      "head_ci_run": 49839898341,
+      "pages_run": 49845958402,
+      "imports": {
+        "software-other-robots": {
+          "run": 49848141835,
+          "import_id": "imp_1J3vCIQ3rmFcleAK",
+          "snapshot": "2026-12-16T16:36:40.000Z"
+        },
+        "humanoids-ids": {
+          "run": 49850350751,
+          "import_id": "imp_sXZDoW9eOT3LrM-6",
+          "snapshot": "2026-12-16T16:46:47.000Z"
+        }
+      },
+      "post_import_zero_differences": {
+        "software_other_robots": 49848498375,
+        "diden_actual_id": 49852244255
+      },
+      "worker": {
+        "head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+        "test_version": "e9c004a9-9480-4357-b688-f55370a8482a",
+        "production_version": "91e4fe5a-d62c-491f-89db-5a7b9046d9f0",
+        "runtime_assets_and_bindings_preserved": true,
+        "test_checks_passed": 9,
+        "production_checks_passed": 9
+      },
+      "independent_verification": {
+        "public_files_exact": 17,
+        "current_home_exact_with_parallel_updates_preserved": true,
+        "production_rows": 5,
+        "business_fields_exact": 72,
+        "diden_permanent_identity": "diden-robotics-diden-humanoid-266",
+        "diden_company_search": "mfr_diden_robotics",
+        "diden_tier": "Pending_Audit",
+        "payload_runtime_autonomy_not_established": true,
+        "previous_public_humanoids_preserved": 262,
+        "previous_company_documents_preserved": 763,
+        "privacy_access_prices_credentials_unchanged": true
+      }
     },
-    "catalogue_followup": "2026-12-10: FAR-1 manufacturer claim of about 500 production robots incorporated as attributed evidence, with planned 2027 expansion separate; no model/site-specific deployment inferred. PR732 and import48517108045."
+    "previous": {
+      "url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "date": "2026-12-09",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "marked_processed": "2026-12-09",
+      "status": "published and verified; unresolved items remain in known_pending",
+      "scope": "news section of 20 items: the 10 planned operations of plans A (4) and B (6) published; the other items are covered as News only or stay in known_pending",
+      "unresolved": [
+        "Flexion FUSE (pending_verification)",
+        "RoboColosseum second update (pending_verification)",
+        "TACTILIA hand (pending_verification)",
+        "Mecka Series C (pending_verification)",
+        "Mirokai: company, court or administrator source not opened (evidence gap)",
+        "Gino 1: customers, sites and unit counts undisclosed"
+      ],
+      "evidence": "Plans WP-20261209-integrarobot-persona (28 cells) and WP-20261209-integrarobot-persona-software (18 cells) written by Codex and read back independently; content PR 708 reviewed at e62a2fb3 (CI 48334335456), merged as af6dd7c57 (main CI 48338908195, Pages 48338905853); Worker by Codex (production version 198cc816); dry run 48339293900 and one scoped production import 48340602468 (newsletter-catalogue), snapshot 2026-12-09T15:47:02.000Z; independent production verification by Codex.",
+      "previous": {
+        "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+        "date": "2026-12-02",
+        "marked_processed": "2026-12-02"
+      },
+      "catalogue_followup": "2026-12-10: FAR-1 manufacturer claim of about 500 production robots incorporated as attributed evidence, with planned 2027 expansion separate; no model/site-specific deployment inferred. PR732 and import48517108045."
+    }
   },
   "known_pending": [
     {
@@ -104,8 +161,56 @@
       "source_date": "2026-12-03",
       "found": "2026-12-09",
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
-      "outcome": "pending_verification",
-      "needs": "Flexion's own post (https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning): robots used in the 800 trials and whether code or weights are released, before a FUSE entry or a change to Software row 43"
+      "outcome": "incorporated: source-qualified Reflect v1.5/FUSE facts published and independently checked on 2026-12-16",
+      "needs": "Independent validation and customer production reliability remain unestablished; the in-house 800-trial/eight-skill scope is preserved, not a pending rewrite.",
+      "original_need": "Flexion's own post (https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning): robots used in the 800 trials and whether code or weights are released, before a FUSE entry or a change to Software row 43",
+      "status": "published_verified",
+      "followup_plan": "ops/weekly-update/plans/WP-20261216-flexion-fuse-reflect-v15.json",
+      "resolved_at": "2026-12-16T17:11:27.858129+00:00",
+      "publication": {
+        "pr": 922,
+        "reviewed_head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+        "commit": "c9fed8f4eafe16981fa8e3e35243b53865feaa54",
+        "head_ci_run": 49839898341,
+        "pages_run": 49845958402,
+        "imports": {
+          "software-other-robots": {
+            "run": 49848141835,
+            "import_id": "imp_1J3vCIQ3rmFcleAK",
+            "snapshot": "2026-12-16T16:36:40.000Z"
+          },
+          "humanoids-ids": {
+            "run": 49850350751,
+            "import_id": "imp_sXZDoW9eOT3LrM-6",
+            "snapshot": "2026-12-16T16:46:47.000Z"
+          }
+        },
+        "post_import_zero_differences": {
+          "software_other_robots": 49848498375,
+          "diden_actual_id": 49852244255
+        },
+        "worker": {
+          "head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+          "test_version": "e9c004a9-9480-4357-b688-f55370a8482a",
+          "production_version": "91e4fe5a-d62c-491f-89db-5a7b9046d9f0",
+          "runtime_assets_and_bindings_preserved": true,
+          "test_checks_passed": 9,
+          "production_checks_passed": 9
+        },
+        "independent_verification": {
+          "public_files_exact": 17,
+          "current_home_exact_with_parallel_updates_preserved": true,
+          "production_rows": 5,
+          "business_fields_exact": 72,
+          "diden_permanent_identity": "diden-robotics-diden-humanoid-266",
+          "diden_company_search": "mfr_diden_robotics",
+          "diden_tier": "Pending_Audit",
+          "payload_runtime_autonomy_not_established": true,
+          "previous_public_humanoids_preserved": 262,
+          "previous_company_documents_preserved": 763,
+          "privacy_access_prices_credentials_unchanged": true
+        }
+      }
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -374,7 +479,54 @@
       "found": "2026-12-16",
       "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
       "outcome": "pending_verification",
-      "needs": "a rated payload with conditions from a datasheet or specification page before any Payload/carry value; identity row planned as op-002"
+      "needs": "Identity is published. Rated payload with conditions still requires a specification or datasheet; the 30 kg video remains a demonstration and the payload cell stays empty.",
+      "identity_status": "published_verified",
+      "identity_public_id": 266,
+      "identity_requires_write": false,
+      "publication": {
+        "pr": 922,
+        "reviewed_head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+        "commit": "c9fed8f4eafe16981fa8e3e35243b53865feaa54",
+        "head_ci_run": 49839898341,
+        "pages_run": 49845958402,
+        "imports": {
+          "software-other-robots": {
+            "run": 49848141835,
+            "import_id": "imp_1J3vCIQ3rmFcleAK",
+            "snapshot": "2026-12-16T16:36:40.000Z"
+          },
+          "humanoids-ids": {
+            "run": 49850350751,
+            "import_id": "imp_sXZDoW9eOT3LrM-6",
+            "snapshot": "2026-12-16T16:46:47.000Z"
+          }
+        },
+        "post_import_zero_differences": {
+          "software_other_robots": 49848498375,
+          "diden_actual_id": 49852244255
+        },
+        "worker": {
+          "head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+          "test_version": "e9c004a9-9480-4357-b688-f55370a8482a",
+          "production_version": "91e4fe5a-d62c-491f-89db-5a7b9046d9f0",
+          "runtime_assets_and_bindings_preserved": true,
+          "test_checks_passed": 9,
+          "production_checks_passed": 9
+        },
+        "independent_verification": {
+          "public_files_exact": 17,
+          "current_home_exact_with_parallel_updates_preserved": true,
+          "production_rows": 5,
+          "business_fields_exact": 72,
+          "diden_permanent_identity": "diden-robotics-diden-humanoid-266",
+          "diden_company_search": "mfr_diden_robotics",
+          "diden_tier": "Pending_Audit",
+          "payload_runtime_autonomy_not_established": true,
+          "previous_public_humanoids_preserved": 262,
+          "previous_company_documents_preserved": 763,
+          "privacy_access_prices_credentials_unchanged": true
+        }
+      }
     },
     {
       "edition": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
@@ -664,6 +816,62 @@
       "result": "awaiting_write",
       "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
       "file": "ops/weekly-update/runs/2026-12-16-integrarobot.json"
+    },
+    {
+      "id": "daily-master-sync-20261216",
+      "date": "2026-12-16",
+      "source": "complete master and existing news intake",
+      "status": "published_verified",
+      "plans": [
+        "WP-20261216-integrarobot-expertos-robotica",
+        "WP-20261216-flexion-fuse-reflect-v15"
+      ],
+      "native_values": 18,
+      "publication": {
+        "pr": 922,
+        "reviewed_head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+        "commit": "c9fed8f4eafe16981fa8e3e35243b53865feaa54",
+        "head_ci_run": 49839898341,
+        "pages_run": 49845958402,
+        "imports": {
+          "software-other-robots": {
+            "run": 49848141835,
+            "import_id": "imp_1J3vCIQ3rmFcleAK",
+            "snapshot": "2026-12-16T16:36:40.000Z"
+          },
+          "humanoids-ids": {
+            "run": 49850350751,
+            "import_id": "imp_sXZDoW9eOT3LrM-6",
+            "snapshot": "2026-12-16T16:46:47.000Z"
+          }
+        },
+        "post_import_zero_differences": {
+          "software_other_robots": 49848498375,
+          "diden_actual_id": 49852244255
+        },
+        "worker": {
+          "head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+          "test_version": "e9c004a9-9480-4357-b688-f55370a8482a",
+          "production_version": "91e4fe5a-d62c-491f-89db-5a7b9046d9f0",
+          "runtime_assets_and_bindings_preserved": true,
+          "test_checks_passed": 9,
+          "production_checks_passed": 9
+        },
+        "independent_verification": {
+          "public_files_exact": 17,
+          "current_home_exact_with_parallel_updates_preserved": true,
+          "production_rows": 5,
+          "business_fields_exact": 72,
+          "diden_permanent_identity": "diden-robotics-diden-humanoid-266",
+          "diden_company_search": "mfr_diden_robotics",
+          "diden_tier": "Pending_Audit",
+          "payload_runtime_autonomy_not_established": true,
+          "previous_public_humanoids_preserved": 262,
+          "previous_company_documents_preserved": 763,
+          "privacy_access_prices_credentials_unchanged": true
+        }
+      },
+      "editorial_send_states_unchanged": true
     }
   ],
   "handoffs": [
@@ -8076,7 +8284,7 @@
       "editions": [
         "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 4,
       "cells": 17,
       "private_cells": 0,
@@ -8085,7 +8293,7 @@
       "basis": "workbook modified 2026-12-16T09:15:15.469Z; preflight 17 cells, 0 conflicts",
       "notes_for_phase_2": "op-001 fills Software E23:F23 (world-model list, first free slot after Veeda at row 22; A:C and H:W untouched); op-002 appends Humanoids row 269 (after Primus P1 at row 268; 11 cells, the rest stay empty, payload deliberately empty); op-003 fills Other Robots A102:C102 (first free slot after Rhosie at row 101; E:G untouched); op-004 updates Other Robots G3 (EDUBOTS Pollen description) with its expected previous value in clear. No private payload.",
       "notes_for_phase_3": "Scoped publication: Software (world-model list), Other Robots and Humanoids (new public id by sync-humanoids). Before exporting, resolve the pre-existing Deployment Updates row 77 prior_revisions failure (du_001d1e35f94e, prior_revisions reference) that makes check-workbook and export-database fail on the current master independently of this plan.",
-      "next": "Reviewed content PR, full exact-head CI, merge and Pages, bounded imports and independent web/API/MCP readback; not yet published.",
+      "next": "Complete: published and independently verified; do not replay written plan, source cells, imports or data-bundle release.",
       "written_at": "2026-12-16T14:49:49.761747+00:00",
       "write_receipt": {
         "writer": "Codex native Google Sheets connector",
@@ -8107,7 +8315,52 @@
         "separate_plan": "WP-20261216-rocknwool-data-provider",
         "no_other_plan_replayed": true
       },
-      "prior_history_issue_resolution": "Local full import validated using authentic retained historical Deployments payloads in the private revision cache. No native revision/history field altered; live scoped import must still validate production history."
+      "prior_history_issue_resolution": "Local full import validated using authentic retained historical Deployments payloads in the private revision cache. No native revision/history field altered; live scoped import must still validate production history.",
+      "publication": {
+        "pr": 922,
+        "reviewed_head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+        "commit": "c9fed8f4eafe16981fa8e3e35243b53865feaa54",
+        "head_ci_run": 49839898341,
+        "pages_run": 49845958402,
+        "imports": {
+          "software-other-robots": {
+            "run": 49848141835,
+            "import_id": "imp_1J3vCIQ3rmFcleAK",
+            "snapshot": "2026-12-16T16:36:40.000Z"
+          },
+          "humanoids-ids": {
+            "run": 49850350751,
+            "import_id": "imp_sXZDoW9eOT3LrM-6",
+            "snapshot": "2026-12-16T16:46:47.000Z"
+          }
+        },
+        "post_import_zero_differences": {
+          "software_other_robots": 49848498375,
+          "diden_actual_id": 49852244255
+        },
+        "worker": {
+          "head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+          "test_version": "e9c004a9-9480-4357-b688-f55370a8482a",
+          "production_version": "91e4fe5a-d62c-491f-89db-5a7b9046d9f0",
+          "runtime_assets_and_bindings_preserved": true,
+          "test_checks_passed": 9,
+          "production_checks_passed": 9
+        },
+        "independent_verification": {
+          "public_files_exact": 17,
+          "current_home_exact_with_parallel_updates_preserved": true,
+          "production_rows": 5,
+          "business_fields_exact": 72,
+          "diden_permanent_identity": "diden-robotics-diden-humanoid-266",
+          "diden_company_search": "mfr_diden_robotics",
+          "diden_tier": "Pending_Audit",
+          "payload_runtime_autonomy_not_established": true,
+          "previous_public_humanoids_preserved": 262,
+          "previous_company_documents_preserved": 763,
+          "privacy_access_prices_credentials_unchanged": true
+        }
+      },
+      "published_at": "2026-12-16T17:11:27.858129+00:00"
     },
     {
       "plan_id": "WP-20261216-flexion-fuse-reflect-v15",
@@ -8115,12 +8368,12 @@
       "editions": [
         "source:2026-12-03:flexion-fuse-reflect-v15"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 1,
       "cells": 1,
       "private_cells": 0,
       "scope": "Software C43 description only; existing Flexion resource, no new model/benchmark/deployment. Source-qualified Reflectv1.5/FUSE release and internal8skill800trial scope.",
-      "next": "Reviewed content PR, full exact-head CI, merge and Pages, bounded imports and independent web/API/MCP readback; not yet published.",
+      "next": "Complete: published and independently verified; do not replay written plan, source cells, imports or data-bundle release.",
       "public_plan_sha256": "1005140c6c8fe6d1e86e4081c0fab9c8c29c373d57ae2e584322fcfbee1d5c78",
       "written_at": "2026-12-16T14:49:49.761747+00:00",
       "write_receipt": {
@@ -8142,7 +8395,52 @@
         "separate_concurrent_cells_preserved": 24,
         "separate_plan": "WP-20261216-rocknwool-data-provider",
         "no_other_plan_replayed": true
-      }
+      },
+      "publication": {
+        "pr": 922,
+        "reviewed_head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+        "commit": "c9fed8f4eafe16981fa8e3e35243b53865feaa54",
+        "head_ci_run": 49839898341,
+        "pages_run": 49845958402,
+        "imports": {
+          "software-other-robots": {
+            "run": 49848141835,
+            "import_id": "imp_1J3vCIQ3rmFcleAK",
+            "snapshot": "2026-12-16T16:36:40.000Z"
+          },
+          "humanoids-ids": {
+            "run": 49850350751,
+            "import_id": "imp_sXZDoW9eOT3LrM-6",
+            "snapshot": "2026-12-16T16:46:47.000Z"
+          }
+        },
+        "post_import_zero_differences": {
+          "software_other_robots": 49848498375,
+          "diden_actual_id": 49852244255
+        },
+        "worker": {
+          "head": "e649a46bb0c7645e113c6ec8ae4593806423a143",
+          "test_version": "e9c004a9-9480-4357-b688-f55370a8482a",
+          "production_version": "91e4fe5a-d62c-491f-89db-5a7b9046d9f0",
+          "runtime_assets_and_bindings_preserved": true,
+          "test_checks_passed": 9,
+          "production_checks_passed": 9
+        },
+        "independent_verification": {
+          "public_files_exact": 17,
+          "current_home_exact_with_parallel_updates_preserved": true,
+          "production_rows": 5,
+          "business_fields_exact": 72,
+          "diden_permanent_identity": "diden-robotics-diden-humanoid-266",
+          "diden_company_search": "mfr_diden_robotics",
+          "diden_tier": "Pending_Audit",
+          "payload_runtime_autonomy_not_established": true,
+          "previous_public_humanoids_preserved": 262,
+          "previous_company_documents_preserved": 763,
+          "privacy_access_prices_credentials_unchanged": true
+        }
+      },
+      "published_at": "2026-12-16T17:11:27.858129+00:00"
     }
   ]
 }
