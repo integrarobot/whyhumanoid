@@ -35,3 +35,17 @@ No D1 table/import or Worker deployment is required. There is no catalogue row-w
 A private simulated export validates the existing provider contract and preserves all 47 resources, 91 quantities and seven previous providers exactly, adding only the proposed eighth provider. The rendered profile includes all four unverified areas and the five source URLs. All 25 provider/Atlas/public-date/HTTP/MCP regression checks pass. The local whole-site public-text guard cannot complete in this sparse checkout because unrelated company pages are absent; complete repository CI must pass before any merge. This is a simulation, not a master readback or a public release.
 
 The Claude CLI reports no authenticated session. A hidden authenticated web session is available, but automatic approval review rejected opening the private Claude project because this task lacks explicit authorisation to access its private content. Do not bypass that rejection. The project workflow assigns research/publication to Claude and native writes/readback to Codex; the scoped review handoff is prepared while this access remains pending.
+
+## Claude phase-1 review (16 December 2026)
+
+Claude re-read the five public pages on 16 December 2026 and prepared the exact record independently; the earlier Codex payload was not available and was not checked. The plan above was regenerated under the same plan ID with a new salt: same single append to `Dataset Providers` row 9, 24 private cells, column K (`SERVICE_COVERAGE`) left empty. Public plan SHA-256 `d2053e87b87eb561d7ce07501b8cae9ef91974d714c21c833f5c2c97b2b8d17e`; private payload SHA-256 `ab2d393d129245d8b4e68bb3f24d3a487679ca2f151250cdcbc34bfaa561e770`, delivered privately outside Git.
+
+Source findings that differ from or add to the earlier note:
+
+- The live spec sheet now lists eleven sourcing countries (Mexico, Brazil, Indonesia, China, Thailand, Jordan, Saudi Arabia, Egypt, Denmark, Ukraine, Australia) and says site access, consent and local availability are confirmed per project. The record keeps them as potential capture geography, not service coverage.
+- Claude independently viewed the public reel at 0:19 (file duration 46.53 s, 960 x 540): the overlay reads "place the two bottles on the table" with landmark overlays on both hands. Same limited scope as the Codex observation.
+- Signals are limited to what the pages name: human video, RGB, depth (on request), hand pose (on request) and labels. Motion sensors, whole-body tracking and client-supplied tactile gloves are not mapped to IMU or force; no robot joint states, actions or trajectories.
+- Service modes are custom collection and annotation only. Non-exclusive licensing of common tasks is described in the licence terms, not recorded as an existing-data catalogue.
+- No personal name or contact address is copied from the pages.
+
+Checks: `workbook-plan.mjs check` with the payload, `preflight` against the 09:15:15Z private export (24 to write, 0 conflicts) and `simulate`. On the simulated export, `export-datasets.mjs` keeps 47 resources and 91 quantities, the seven earlier providers are byte-identical, providers become 8; `build-pages.mjs` renders `/datasets/providers/rocknwool/` with the six URLs and the "Not yet verified" sentence; `server/test/data-supply.test.js` and `data-atlas-public.test.js` pass. Preflight must be repeated against a fresh export before writing.
