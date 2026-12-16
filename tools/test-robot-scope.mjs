@@ -99,3 +99,44 @@ test('pages: three entries, filters hidden without JavaScript, links both ways, 
   assert(line.includes('/other-robots/models/bd-spot/'));
   assert(line.includes('/other-robots/cases/#OR-C-GF-SPOT-INSPECTION'));
 });
+
+test('a family-level relation keeps the humanoid class but never links a generation page (GXO/SPANX names Digit only)', () => {
+  const inputs = robotScopeInputs();
+  const s = buildRobotScope(inputs);
+  const gxo = s.entries.find((e) => e.path === '/deployments/agility-digit-gxo-spanx/');
+  assert(gxo.scopes.includes('humanoid'));
+  assert(gxo.class_basis.some((b) => b.basis === 'catalogue_family' && b.evidence === 'documented'));
+  assert(!gxo.class_basis.some((b) => b.basis === 'catalogue_relation'));
+  assert(!gxo.robots.some((r) => r.page?.startsWith('/humanoids/')), 'no Digit generation page is attributed');
+  // Every humanoid page any entry links comes from a model-level relation of one of its own records.
+  const byRecord = new Map(inputs.graphRecords.map((g) => [g.record_id, g]));
+  for (const c of inputs.cases) {
+    const e = s.entries.find((x) => x.entry_id === c.id);
+    const allowed = new Set(c.record_ids.map((id) => byRecord.get(id)).filter((g) => g?.level === 'model').map((g) => inputs.robotPages.get(g.robot)?.path));
+    for (const r of e.robots) if (r.page?.startsWith('/humanoids/')) assert(allowed.has(r.page), `${e.path} links ${r.page} without a model-level relation`);
+  }
+});
+
+test('the reader rejects extra or mistyped fields in every nested structure', () => {
+  const s = buildFromRepository();
+  const at = (fn) => { const x = structuredClone(s); fn(x); return robotScopeProblems(x); };
+  const withRobot = s.entries.findIndex((e) => e.robots.length && e.class_basis.length && e.tasks.length && e.deployment_case);
+  const withOr = s.entries.findIndex((e) => e.other_robots_cases.length);
+  const mutations = {
+    'robots[0].private_notes': (x) => { x.entries[withRobot].robots[0].private_notes = 'x'; },
+    'robots[0].page type': (x) => { x.entries[withRobot].robots[0].page = 5; },
+    'class_basis[0] extra': (x) => { x.entries[withRobot].class_basis[0].note = 'x'; },
+    'tasks[0] extra': (x) => { x.entries[withRobot].tasks[0].note = 'x'; },
+    'status extra': (x) => { x.entries[withRobot].status.note = 'x'; },
+    'deployment_case extra': (x) => { x.entries[withRobot].deployment_case.site = 'x'; },
+    'deployment_case records type': (x) => { x.entries[withRobot].deployment_case.records = '3'; },
+    'other_robots_cases extra': (x) => { x.entries[withOr].other_robots_cases[0].notes = 'x'; },
+    'organisations object': (x) => { x.entries[withRobot].organisations = [{ name: 'x' }]; },
+    'sources extra': (x) => { x.sources[0].internal = 'x'; },
+    'sources missing': (x) => { x.sources.pop(); },
+    'counts extra': (x) => { x.counts.extra = 1; },
+    'unused_classes object': (x) => { x.unused_classes = [{}]; },
+    'first_date free text': (x) => { x.entries[withRobot].first_date = 'soon'; },
+  };
+  for (const [name, fn] of Object.entries(mutations)) assert.notDeepEqual(at(fn), [], name);
+});

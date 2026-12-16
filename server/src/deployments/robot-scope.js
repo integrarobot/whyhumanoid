@@ -22,6 +22,9 @@ export const SCOPES = Object.freeze({ humanoid: 'Humanoids', other: 'Other robot
 export const SCOPE_VIEWS = Object.freeze({ all: 'All robots', humanoid: 'Humanoids', other: 'Other robots' });
 export const BASIS = Object.freeze({
   catalogue_relation: { label: 'A record resolves to a Humanoids catalogue robot', evidence: 'documented' },
+  // The record names a catalogue robot family without its generation: the humanoid class holds, but no generation's
+  // page is linked (Javier, 16 Dec 2026: GXO/SPANX names Digit, not Digit 5).
+  catalogue_family: { label: 'A record names a Humanoids catalogue robot family, generation not stated', evidence: 'documented' },
   programme_family: { label: 'Reviewed programme family (Deployment Programs)', evidence: 'documented' },
   other_robots_case: { label: 'Other Robots atlas case that names this deployment case', evidence: 'documented' },
   reviewed_class: { label: 'Reviewed reading of the robot as recorded', evidence: 'reading' },
@@ -136,12 +139,18 @@ export function buildRobotScope({ cases, deploymentsSnapshot = null, graphRecord
     const families = new Set();
     const robots = [];
     // 1. Humanoids catalogue relations, record by record.
+    // Only a model-level relation links a robot page; a family-level one (version not stated) supports the humanoid class
+    // through its maker's catalogue family and never inherits a generation's page.
     const humanoidRobots = new Map();
+    const familyMakers = new Set();
     for (const id of c.record_ids) {
       const g = graph.get(id);
-      if (g && g.robot !== null && g.robot !== undefined) humanoidRobots.set(g.robot, robotPages.get(g.robot) ?? { path: null, name: null });
+      if (!g || g.robot === null || g.robot === undefined) continue;
+      if (g.level === 'model') humanoidRobots.set(g.robot, robotPages.get(g.robot) ?? { path: null, name: null });
+      else if (g.level === 'family' && g.maker) familyMakers.add(g.maker);
     }
     if (humanoidRobots.size) { bases.push({ scope: 'humanoid', basis: 'catalogue_relation', ref: [...humanoidRobots.keys()].join(', ') }); families.add('humanoid'); }
+    if (familyMakers.size) { bases.push({ scope: 'humanoid', basis: 'catalogue_family', ref: [...familyMakers].join(', ') }); families.add('humanoid'); }
     // 2. Reviewed programme family.
     const p = programmeOf.get(c.id);
     const pf = p ? PROGRAMME_FAMILY[p.family] : null;
@@ -259,29 +268,62 @@ export function filterRobotScope(s, q = {}) {
 }
 
 const ENTRY_KEYS = ['entry_id', 'kind', 'title', 'path', 'deployment_case', 'other_robots_cases', 'organisations', 'robots', 'scopes', 'class_established', 'class_basis', 'families', 'tasks', 'sectors', 'countries', 'status', 'first_date', 'last_date'];
-const exact = (o, ks) => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).sort().join() === [...ks].sort().join();
+const COUNT_KEYS = ['all', 'humanoid', 'other', 'both', 'not_established', 'deployment_cases', 'other_robots_cases', 'linked_other_robots_cases'];
+const SOURCE_IDS = ['deployments', 'other-robots', 'deployment-programs', 'robot-classes'];
+const isObj = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
+const exact = (o, ks) => isObj(o) && Object.keys(o).sort().join() === [...ks].sort().join();
+// Keys are required, optional keys may be absent; nothing else is allowed.
+const shaped = (o, req, opt = []) => isObj(o) && req.every((k) => Object.hasOwn(o, k)) && Object.keys(o).every((k) => req.includes(k) || opt.includes(k));
+const str = (v, max = 2000) => typeof v === 'string' && v.length > 0 && v.length <= max;
+const strOrNull = (v, max = 2000) => v === null || str(v, max);
+const strings = (v, max = 400) => Array.isArray(v) && v.every((x) => str(x, max));
+const isoDate = (v) => v === null || (typeof v === 'string' && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v));
 const safePath = (p) => typeof p === 'string' && /^\/[a-z0-9/#._-]*$/i.test(p) && !p.includes('//');
-// Structural and boundary check of a published snapshot (pages, HTTP and MCP read the same file).
+const sourceOk = (x) => shaped(x, ['id', 'title', 'snapshot', 'path', 'scope'], ['content_sha256']) && SOURCE_IDS.includes(x.id) && str(x.title, 200)
+  && strOrNull(x.snapshot, 40) && (x.path === null || safePath(x.path)) && str(x.scope) && (x.content_sha256 === undefined || /^[a-f0-9]{64}$/.test(x.content_sha256));
+const robotOk = (r) => exact(r, ['name', 'scope', 'families', 'page', 'other_robots_model_id']) && str(r.name, 300)
+  && (r.scope === null || Object.hasOwn(SCOPES, r.scope)) && Array.isArray(r.families) && r.families.every((f) => Object.hasOwn(FAMILY_LABELS, f))
+  && (r.page === null || safePath(r.page)) && strOrNull(r.other_robots_model_id, 80);
+const basisOk = (b) => shaped(b, ['scope', 'basis', 'ref', 'evidence'], ['review_state']) && Object.hasOwn(SCOPES, b.scope) && Object.hasOwn(BASIS, b.basis)
+  && b.evidence === BASIS[b.basis].evidence && str(b.ref, 400) && (b.review_state === undefined || (b.basis === 'reviewed_class' && ['proposed', 'reviewed'].includes(b.review_state)));
+const taskOk = (t) => exact(t, ['key', 'label', 'match']) && Object.hasOwn(TASK_LABELS, t.key) && t.label === TASK_LABELS[t.key] && ['recorded', 'crosswalk', 'other_robots_case'].includes(t.match);
+const statusOk = (x) => exact(x, ['key', 'label', 'as_of', 'as_recorded']) && Object.hasOwn(STATUS_LABELS, x.key) && x.label === STATUS_LABELS[x.key] && isoDate(x.as_of) && strOrNull(x.as_recorded, 200);
+const caseOk = (d, path) => exact(d, ['deployment_id', 'path', 'records', 'sources', 'reported_by']) && str(d.deployment_id, 200) && d.path === path
+  && Number.isInteger(d.records) && d.records >= 0 && Number.isInteger(d.sources) && d.sources >= 0 && str(d.reported_by, 200);
+const orCaseOk = (o) => exact(o, ['case_id', 'title', 'path', 'humanoid_coexistence']) && str(o.case_id, 80) && str(o.title, 300) && safePath(o.path) && str(o.humanoid_coexistence, 80);
+// Structural and boundary check of a published snapshot (pages, HTTP and MCP read the same file): every nested object
+// has exactly its keys and types, so an extra field anywhere is rejected, not only at the top level.
 export function robotScopeProblems(s) {
   const out = [];
-  if (!exact(s, ['version', 'note', 'sources', 'counts', 'entries', 'unused_classes']) || s.version !== ROBOT_SCOPE_VERSION || !Array.isArray(s.entries) || s.entries.length > 5000) return ['Invalid robot scope snapshot'];
+  if (!exact(s, ['version', 'note', 'sources', 'counts', 'entries', 'unused_classes']) || s.version !== ROBOT_SCOPE_VERSION || !str(s.note) || !Array.isArray(s.entries) || s.entries.length > 5000) return ['Invalid robot scope snapshot'];
+  if (!Array.isArray(s.sources) || s.sources.length !== SOURCE_IDS.length || !s.sources.every(sourceOk) || new Set(s.sources.map((x) => x.id)).size !== SOURCE_IDS.length) out.push('Invalid sources');
+  if (!exact(s.counts, COUNT_KEYS) || !COUNT_KEYS.every((k) => Number.isInteger(s.counts[k]) && s.counts[k] >= 0)) out.push('Invalid counts');
+  if (!strings(s.unused_classes)) out.push('Invalid unused classes');
   const ids = new Set();
   for (const e of s.entries) {
-    if (!exact(e, ENTRY_KEYS)) { out.push(`Unexpected entry fields: ${e?.entry_id}`); continue; }
+    if (!exact(e, ENTRY_KEYS)) { out.push(`Unexpected entry fields: ${isObj(e) ? e.entry_id : 'entry'}`); continue; }
+    if (!str(e.entry_id, 200) || !str(e.title, 600)) { out.push('Invalid entry id or title'); continue; }
     if (ids.has(e.entry_id)) out.push(`Duplicate entry ${e.entry_id}`);
     ids.add(e.entry_id);
+    const lists = ['other_robots_cases', 'organisations', 'robots', 'scopes', 'class_basis', 'families', 'tasks', 'sectors', 'countries'];
+    if (lists.some((k) => !Array.isArray(e[k]))) { out.push(`Invalid lists ${e.entry_id}`); continue; }
     if (!['deployment_case', 'other_robots_case'].includes(e.kind)) out.push(`Invalid kind ${e.entry_id}`);
-    if (!safePath(e.path) || e.robots.some((r) => r.page !== null && !safePath(r.page))) out.push(`Invalid path ${e.entry_id}`);
-    if (e.scopes.some((x) => !Object.hasOwn(SCOPES, x)) || e.class_established !== e.scopes.length > 0) out.push(`Invalid scope ${e.entry_id}`);
-    if (e.class_basis.some((b) => !Object.hasOwn(BASIS, b.basis) || b.evidence !== BASIS[b.basis].evidence || !e.scopes.includes(b.scope))) out.push(`Invalid class basis ${e.entry_id}`);
+    if (!safePath(e.path)) out.push(`Invalid path ${e.entry_id}`);
+    if (e.kind === 'deployment_case' ? !caseOk(e.deployment_case, e.path) : e.deployment_case !== null) out.push(`Invalid deployment case ${e.entry_id}`);
+    if (!e.other_robots_cases.every(orCaseOk)) out.push(`Invalid Other Robots case link ${e.entry_id}`);
+    if (!strings(e.organisations, 300) || !strings(e.sectors, 200) || !strings(e.countries, 200)) out.push(`Invalid organisations, sectors or countries ${e.entry_id}`);
+    if (!e.robots.every(robotOk)) out.push(`Invalid robot ${e.entry_id}`);
+    if (typeof e.class_established !== 'boolean' || e.scopes.some((x) => !Object.hasOwn(SCOPES, x)) || e.class_established !== e.scopes.length > 0) out.push(`Invalid scope ${e.entry_id}`);
+    if (!e.class_basis.every(basisOk) || e.class_basis.some((b) => !e.scopes.includes(b.scope))) out.push(`Invalid class basis ${e.entry_id}`);
     if (e.scopes.some((x) => !e.class_basis.some((b) => b.scope === x))) out.push(`Scope without basis ${e.entry_id}`);
     if (e.families.some((f) => !Object.hasOwn(FAMILY_LABELS, f))) out.push(`Invalid family ${e.entry_id}`);
     if (e.families.includes('humanoid') && !e.scopes.includes('humanoid')) out.push(`Humanoid family outside the humanoid scope ${e.entry_id}`);
-    if (e.tasks.some((t) => !Object.hasOwn(TASK_LABELS, t.key) || !['recorded', 'crosswalk', 'other_robots_case'].includes(t.match))) out.push(`Invalid task ${e.entry_id}`);
-    if (!Object.hasOwn(STATUS_LABELS, e.status?.key)) out.push(`Invalid status ${e.entry_id}`);
-    if (e.kind === 'other_robots_case' && (e.deployment_case !== null || e.scopes.join() !== 'other')) out.push(`Invalid atlas entry ${e.entry_id}`);
+    if (!e.tasks.every(taskOk)) out.push(`Invalid task ${e.entry_id}`);
+    if (!statusOk(e.status)) out.push(`Invalid status ${e.entry_id}`);
+    if (!isoDate(e.first_date) || !isoDate(e.last_date)) out.push(`Invalid dates ${e.entry_id}`);
+    if (e.kind === 'other_robots_case' && e.scopes.join() !== 'other') out.push(`Invalid atlas entry ${e.entry_id}`);
   }
-  for (const oc of s.entries.flatMap((e) => e.kind === 'deployment_case' ? e.other_robots_cases : [])) if (ids.has(oc.case_id)) out.push(`Other Robots case ${oc.case_id} counted twice`);
-  if (JSON.stringify(countEntries(s.entries)) !== JSON.stringify(s.counts)) out.push('Counts differ from the entries');
+  for (const oc of s.entries.flatMap((e) => Array.isArray(e?.other_robots_cases) && e.kind === 'deployment_case' ? e.other_robots_cases : [])) if (ids.has(oc?.case_id)) out.push(`Other Robots case ${oc.case_id} counted twice`);
+  if (!out.length && JSON.stringify(countEntries(s.entries)) !== JSON.stringify(s.counts)) out.push('Counts differ from the entries');
   return out;
 }

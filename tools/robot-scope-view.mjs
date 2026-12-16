@@ -109,9 +109,8 @@ ${renderRobotScopeEntries(s, { current: view })}
 <p class="empty" id="rs-empty" hidden>No case matches every filter. Clear a filter to see more.</p>
 </section>
 <section id="by-task" aria-labelledby="rs-task-h"><h2 id="rs-task-h">Compare by task</h2>${taskTable(entries)}</section>
-<section id="for-reports" aria-labelledby="rs-rep-h"><h2 id="rs-rep-h">Using this evidence in a report</h2>
-<p>The <a href="/deployments/#offer">Robot integration diagnostic</a> and the Industrial diversification report read the same cases. For a task, they compare the humanoid cases with the cases of other robots that already do it, and say which relations are documented and which are a reading or a hypothesis. A conceptual workflow or an announced partnership is never reported as a deployment, and a case is never evidence for a model it does not name.</p>
-<p>The same index is public for agents: <code>GET /v1/atlases/deployment-robot-types</code> (optional <code>scope</code>, <code>task</code>, <code>family</code>, <code>sector</code>, <code>country</code> and <code>status</code>) and MCP <code>get_atlas</code> with <code>{"name":"deployment-robot-types"}</code>. See <a href="/agents/#deployment-robot-types">For agents</a>.</p></section>
+<section id="for-reports" aria-labelledby="rs-rep-h"><h2 id="rs-rep-h">How to read this evidence</h2>
+<p>For a task, compare the humanoid cases with the cases of other robots that already do it. Each case says whether its robot type is documented or a reading. A conceptual workflow or an announced partnership is not a deployment, a pilot is not general availability, and a case is evidence only for the model it names, in that case.</p></section>
 <section id="sources-scope" aria-labelledby="rs-src-h"><h2 id="rs-src-h">Where these cases come from</h2><ul>${s.sources.map((x) => `<li><b>${esc(x.title)}</b>${x.snapshot ? ` <span class="dim">(${esc(String(x.snapshot).slice(0, 10))})</span>` : ''}: ${esc(x.scope)}</li>`).join('')}</ul></section>`;
 }
 

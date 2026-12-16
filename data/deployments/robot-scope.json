@@ -73,15 +73,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -92,8 +83,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     },
     {
@@ -163,15 +154,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -181,8 +163,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     },
     {
@@ -255,15 +237,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -273,8 +246,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     },
     {
@@ -332,15 +305,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -350,8 +314,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     }
    ],
@@ -479,15 +443,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Apollo 2 by Apptronik",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/apptronik-apollo-2-7/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -497,8 +452,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "7",
+     "basis": "catalogue_family",
+     "ref": "org_apptronik",
      "evidence": "documented"
     },
     {
@@ -556,15 +511,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Apollo 2 by Apptronik",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/apptronik-apollo-2-7/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -574,8 +520,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "7",
+     "basis": "catalogue_family",
+     "ref": "org_apptronik",
      "evidence": "documented"
     }
    ],
@@ -1788,15 +1734,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Kuavo by Leju",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/leju-kuavo-49/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -1806,8 +1743,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "49",
+     "basis": "catalogue_family",
+     "ref": "mfr_leju",
      "evidence": "documented"
     }
    ],
@@ -2054,15 +1991,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -2072,8 +2000,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     },
     {
@@ -2131,15 +2059,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -2149,8 +2068,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     },
     {
@@ -2433,15 +2352,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Calvin-40 by Wandercraft",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/wandercraft-calvin-40-97/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -2451,8 +2361,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "97",
+     "basis": "catalogue_family",
+     "ref": "mfr_wandercraft",
      "evidence": "documented"
     }
    ],
@@ -3238,15 +3148,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -3256,8 +3157,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     },
     {
@@ -3342,6 +3243,12 @@
      "scope": "humanoid",
      "basis": "catalogue_relation",
      "ref": "7",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "org_apptronik",
      "evidence": "documented"
     },
     {
@@ -4213,15 +4120,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Apollo 2 by Apptronik",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/apptronik-apollo-2-7/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -4231,8 +4129,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "7",
+     "basis": "catalogue_family",
+     "ref": "org_apptronik",
      "evidence": "documented"
     }
    ],
@@ -4438,15 +4336,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "4NE1 (Gen 4 announced) by Neura",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/neura-4ne1-gen-4-announced-58/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -4456,8 +4345,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "58",
+     "basis": "catalogue_family",
+     "ref": "mfr_neura",
      "evidence": "documented"
     }
    ],
@@ -5201,15 +5090,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Apollo 2 by Apptronik",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/apptronik-apollo-2-7/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -5219,8 +5099,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "7",
+     "basis": "catalogue_family",
+     "ref": "org_apptronik",
      "evidence": "documented"
     }
    ],
@@ -5272,15 +5152,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Apollo 2 by Apptronik",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/apptronik-apollo-2-7/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -5290,8 +5161,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "7",
+     "basis": "catalogue_family",
+     "ref": "org_apptronik",
      "evidence": "documented"
     }
    ],
@@ -5363,6 +5234,12 @@
      "scope": "humanoid",
      "basis": "catalogue_relation",
      "ref": "7",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "org_apptronik",
      "evidence": "documented"
     }
    ],
@@ -8020,15 +7897,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -8038,8 +7906,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     },
     {
@@ -11664,15 +11532,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Digit 5 (in development) by Agility",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/agility-digit-5-in-development-6/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -11682,8 +11541,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "6",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
      "evidence": "documented"
     }
    ],

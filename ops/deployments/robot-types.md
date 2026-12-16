@@ -19,6 +19,7 @@ Cada colección declara su procedencia y alcance en `sources`. Los agregados his
 
 ## Reglas
 
+- Una relación del grafo a nivel de familia (versión no indicada) sostiene la clase humanoide (`catalogue_family`) pero nunca enlaza la página de una generación; solo la relación a nivel de modelo enlaza un robot (GXO/SPANX nombra Digit, no Digit 5).
 - Precedencia del tipo de robot: relación de catálogo, familia del programa, caso de Other Robots y, por último, lectura revisada. Las tres primeras se rotulan «documented»; la lectura, «reading». Sin ninguna, «not established», nunca deducido de la prosa.
 - Clasificación por caso, por modelo y por familia son independientes. El programa agrupa casos; no es un emplazamiento.
 - Un caso del atlas con `existing_deployment_url` es el mismo caso: se cuenta una vez.
@@ -29,13 +30,15 @@ Cada colección declara su procedencia y alcance en `sources`. Los agregados his
 
 `GET /v1/atlases/deployment-robot-types` (filtros `scope`, `task`, `family`, `sector`, `country`, `status`; un parámetro desconocido devuelve 400), MCP `get_atlas` con `name=deployment-robot-types` y CLI `atlas deployment-robot-types`. Mismo acceso, cuotas y precios.
 
-## Informes
+## Informes y Planner
 
-En el Robot integration diagnostic y el Industrial diversification report, la comparación por tarea separa relaciones documentadas de lecturas e hipótesis, y cita el caso y su estado tal como consta.
+Implementado: la herramienta `find_other_robots` del asistente de Planner (que también usa la automatización del diagnóstico) devuelve cada caso con los modelos que nombra (`models_named`), su estado, el modo de control y las condiciones tal como constan, y cada modelo con sus casos documentados (`documented_cases`). Un modelo encontrado solo por un caso lleva `match: named_in_documented_case` y conserva sus tareas, capacidades y disponibilidad propias. Pruebas: `server/test/planner-other-robots.test.js`.
+
+No implementado: los informes no leen todavía `data/deployments/robot-scope.json`. La página pública solo explica cómo leer la evidencia y no anuncia funciones de informe.
 
 ## Pruebas
 
-`node --no-warnings tools/export-robot-scope.mjs --check`, `node --no-warnings --test tools/test-robot-scope.mjs` (en CI) y `server/test/deployment-robot-types.test.js`. Revisión de posibles duplicados: `--review`.
+`node --no-warnings tools/export-robot-scope.mjs --check`, `node --no-warnings --test tools/test-robot-scope.mjs` (en CI) y `server/test/deployment-robot-types.test.js` y `server/test/planner-other-robots.test.js`. `robotScopeProblems` valida claves y tipos de todas las estructuras anidadas. Revisión de posibles duplicados: `--review`.
 
 ## Datos nuevos
 
