@@ -1,7 +1,7 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
   "plan_id": "WP-20261216-se3-benchmarks-01",
-  "created_at": "2026-12-16T08:34:48Z",
+  "created_at": "2026-12-16T08:37:09Z",
   "created_by": "Claude",
   "basis": {
     "workbook_modified_time": "2026-12-16T08:13:28.503Z"
@@ -729,7 +729,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -920,7 +920,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -1111,7 +1111,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -1302,7 +1302,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -1493,7 +1493,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -1684,7 +1684,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -1875,7 +1875,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -2066,7 +2066,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -2257,7 +2257,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -2448,7 +2448,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -2639,7 +2639,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -2830,7 +2830,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -3021,7 +3021,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -3212,7 +3212,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -3403,7 +3403,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -3594,7 +3594,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -3785,7 +3785,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -3976,7 +3976,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -4167,7 +4167,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -4358,7 +4358,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -4549,7 +4549,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -4740,7 +4740,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -4931,7 +4931,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -5122,7 +5122,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -5313,7 +5313,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -5504,7 +5504,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -5695,7 +5695,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -5886,7 +5886,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -6077,7 +6077,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -6268,7 +6268,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -6459,7 +6459,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -6650,7 +6650,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -6841,7 +6841,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -7032,7 +7032,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -7223,7 +7223,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -7414,7 +7414,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -7605,7 +7605,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -7796,7 +7796,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -7987,7 +7987,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -8178,7 +8178,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -8369,7 +8369,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -8560,7 +8560,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -8751,7 +8751,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -8942,7 +8942,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -9133,7 +9133,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -9324,7 +9324,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -9515,7 +9515,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -9706,7 +9706,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -9897,7 +9897,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -10088,7 +10088,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -10279,7 +10279,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -10470,7 +10470,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -10661,7 +10661,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -10852,7 +10852,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -11043,7 +11043,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -11234,7 +11234,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -11425,7 +11425,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -11616,7 +11616,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -11807,7 +11807,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -11998,7 +11998,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -12189,7 +12189,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -12380,7 +12380,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -12571,7 +12571,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -12762,7 +12762,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -12953,7 +12953,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -13144,7 +13144,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -13335,7 +13335,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -13526,7 +13526,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -13717,7 +13717,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -13908,7 +13908,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -14099,7 +14099,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -14290,7 +14290,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -14481,7 +14481,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -14672,7 +14672,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -14863,7 +14863,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -15054,7 +15054,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -15245,7 +15245,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -15436,7 +15436,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -15627,7 +15627,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -15818,7 +15818,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -16009,7 +16009,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -16200,7 +16200,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -16391,7 +16391,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -16582,7 +16582,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -16773,7 +16773,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -16964,7 +16964,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -17155,7 +17155,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -17346,7 +17346,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -17537,7 +17537,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -17728,7 +17728,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -17919,7 +17919,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -18110,7 +18110,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -18301,7 +18301,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -18492,7 +18492,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -18683,7 +18683,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -18874,7 +18874,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -19065,7 +19065,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -19256,7 +19256,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -19447,7 +19447,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -19638,7 +19638,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -19829,7 +19829,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -20020,7 +20020,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -20211,7 +20211,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -20402,7 +20402,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -20593,7 +20593,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -20784,7 +20784,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -20975,7 +20975,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -21166,7 +21166,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -21357,7 +21357,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -21548,7 +21548,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -21739,7 +21739,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -21930,7 +21930,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -22121,7 +22121,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -22312,7 +22312,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -22503,7 +22503,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -22694,7 +22694,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -22885,7 +22885,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -23076,7 +23076,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -23267,7 +23267,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -23458,7 +23458,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -23649,7 +23649,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -23840,7 +23840,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -24031,7 +24031,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -24222,7 +24222,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -24413,7 +24413,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -24604,7 +24604,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -24795,7 +24795,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -24986,7 +24986,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -25177,7 +25177,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -25368,7 +25368,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -25559,7 +25559,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -25750,7 +25750,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -25941,7 +25941,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -26132,7 +26132,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -26323,7 +26323,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -26514,7 +26514,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -26705,7 +26705,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -26896,7 +26896,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -27087,7 +27087,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -27278,7 +27278,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -27469,7 +27469,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -27660,7 +27660,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -27851,7 +27851,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -28042,7 +28042,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -28233,7 +28233,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -28424,7 +28424,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -28615,7 +28615,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -28806,7 +28806,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -28997,7 +28997,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -29188,7 +29188,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -29379,7 +29379,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -29570,7 +29570,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -29761,7 +29761,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -29952,7 +29952,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -30143,7 +30143,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -30334,7 +30334,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -30525,7 +30525,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -30716,7 +30716,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -30907,7 +30907,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -31098,7 +31098,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -31289,7 +31289,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -31473,7 +31473,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -31657,7 +31657,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -31841,7 +31841,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -32025,7 +32025,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -32209,7 +32209,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -32393,7 +32393,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -32577,7 +32577,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -32761,7 +32761,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -32945,7 +32945,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -33129,7 +33129,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -33313,7 +33313,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -33497,7 +33497,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -33681,7 +33681,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -33865,7 +33865,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -34049,7 +34049,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -34233,7 +34233,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -34417,7 +34417,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -34601,7 +34601,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -34785,7 +34785,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -34969,7 +34969,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -35153,7 +35153,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -35337,7 +35337,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -35521,7 +35521,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -35705,7 +35705,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -35889,7 +35889,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -36073,7 +36073,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -36257,7 +36257,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -36441,7 +36441,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -36625,7 +36625,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -36809,7 +36809,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
@@ -36993,7 +36993,7 @@
           "column": "X",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
-          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. Why Humanoid? did not rerun these trials."
+          "proposed": "Reported by SE3 Labs, the evaluator and publisher; reproduced from its published episode records. whyhumanoid did not rerun these trials."
         },
         {
           "column": "Y",
