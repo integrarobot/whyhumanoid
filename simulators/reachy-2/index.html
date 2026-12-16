@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Reachy 2 Simulation"}]}</script>
 </head>
 <body>
@@ -46,6 +46,13 @@
 <p class="lede">Pollen Robotics provides a standalone Reachy 2 container. Its launch configuration starts a simulated robot and exposes interfaces to view and program it. The provider documents Gazebo and MuJoCo launch examples. <a href="#source-1" aria-label="Source 1">[1]</a></p>
 <div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="/simulators/labs/reachy/">Run the official Reachy 2 model <span aria-hidden="true">→</span></a></p><p class="simulator-access-note">The local neck experiment runs in MuJoCo. The provider’s full simulation uses a separate container.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>The published image targets linux/amd64. The provider documents Docker and Apple Silicon emulation through Docker Desktop and Rosetta.</li></ul><p><a class="simulator-official" href="https://hub.docker.com/r/pollenrobotics/reachy2" target="_blank" rel="noopener noreferrer">Official Reachy 2 setup <span aria-label="opens in a new tab">↗</span></a></p><p><a href="/simulators/reachy-2/#licence-and-access">Licence and access details</a></p></details></div>
 
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Robot-specific simulation.</strong> Pollen Robotics&#39; simulation package; here, a MuJoCo neck experiment on the official model.</p>
+<h3>Related tools</h3><ul><li>Tested here: <a href="/simulators/mujoco/">MuJoCo</a> · whyhumanoid neck experiment on the official Reachy 2 model · <a href="https://whyhumanoid.com/simulators/labs/reachy/">source</a></li></ul>
+<h3>Experiences</h3><ul><li><a href="/simulators/labs/reachy/">Reachy 2 neck</a> · Physical dynamics · Runs in your browser</li></ul>
+
+<p>In the pathways: <a href="/simulators/pathways/education-contact/">Learn motion and contact</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
 <section id="capabilities"><h2>Capabilities</h2><ul><li>Provides a simulation package for the specific Reachy 2 robot, with Gazebo and MuJoCo options documented by the provider. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>Documents a browser-accessible visualization session, notebooks and a separate control service. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>The related Unity digital twin mirrors the state of a real or fake Reachy 2 and can be treated as a viewer for that stack. <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
 <section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>The published image targets linux/amd64. The provider documents Docker and Apple Silicon emulation through Docker Desktop and Rosetta. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
 <section id="limits"><h2>Limits</h2><ul><li>This package is specific to Reachy 2. The difference between imitation of robot state, visualization and physics execution depends on the chosen launch flags. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Although the image is publicly downloadable, that does not establish redistribution terms for all bundled assets and components. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>

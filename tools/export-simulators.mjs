@@ -2,6 +2,7 @@
 // Generate the public simulator atlas from the native master's Simulators tab.
 // node tools/export-simulators.mjs --from <workbook.json> [--check]
 import { readFileSync, writeFileSync } from 'node:fs';
+import { buildEcosystem, loadEcosystemSource, serializeAtlas, workbenchAdapterIds } from './simulators-ecosystem.mjs';
 
 const headers = ['RECORD_KIND', 'SIMULATOR_ID', 'SLUG', 'NAME', 'TYPE', 'PROVIDERS', 'SUMMARY',
   'RUN_MODE', 'EXPERIENCE_URL', 'REVIEWED_AT', 'PROFILE_JSON', 'FORMER_SOFTWARE_JSON'];
@@ -40,7 +41,10 @@ for (const [index, row] of rows.slice(1).entries()) {
   simulators.push({ ...profile, availability: { mode, path: path || null }, reviewedAt: date });
 }
 if (!simulators.length) throw new Error('The atlas must include a simulator.');
-const out = JSON.stringify({ schemaVersion: 1, reviewedAt: [...dates].sort().at(-1), simulators, resources }, null, 2) + '\n';
+const base = { schemaVersion: 1, reviewedAt: [...dates].sort().at(-1), simulators, resources };
+// The reviewed ecosystem layer (roles, relations, experiences, pathways, recipes) travels with the master records.
+const ecosystem = buildEcosystem(base, loadEcosystemSource(), { workbenchIds: await workbenchAdapterIds(), requirePages: !process.argv.includes('--allow-missing-pages') });
+const out = serializeAtlas({ ...base, ecosystem });
 const atlas = new URL('data/simulators/atlas.json', root);
 if (process.argv.includes('--check')) {
   if (readFileSync(atlas, 'utf8') !== out) throw new Error('The atlas does not match the master.');

@@ -1,0 +1,308 @@
+{
+ "task": "WH-SIMULATORS-ECOSYSTEM-20261216-01",
+ "recordedAt": "2026-12-16T07:42Z",
+ "host": "Claude cloud container, Linux x86-64, no GPU",
+ "runs": [
+  {
+   "id": "robosuite-lift",
+   "script": "simulators/assets/robosuite/lift_scripted.py",
+   "scriptSha256": "14a517aa0087ca6fddf4fdbde83535e9c8383ea63df6d8a6b77e90bcd57ab7c9",
+   "output": "simulators/assets/robosuite/lift-runs.json",
+   "outputSha256": "2c9d0682d2857a75bffb380b6e488ef8fba160a809290942529a7c281d04091d",
+   "producer": {
+    "project": "robosuite",
+    "version": "1.5.2",
+    "physics": "MuJoCo",
+    "mujocoVersion": "3.3.0",
+    "python": "3.13.18",
+    "platform": "Linux x86_64"
+   },
+   "install": "python3.13 -m venv; pip install mujoco==3.3.0 robosuite==1.5.2",
+   "command": "MUJOCO_GL=disable python lift_scripted.py --out lift-runs.json",
+   "repeatability": "two consecutive runs byte-identical (sha256 2c9d0682…4091d); frames identical to the first recording (sha256 959e609a…f7e9a), which lacked the successAtEnd and successFrames summary fields",
+   "failures": [
+    "robosuite 1.5.2 with mujoco 4.1.0: AssertionError in get_joint_qpos_addr at env creation (joint type enum); resolved by pinning mujoco 3.3.0",
+    "Before passing seed to suite.make, placement was not reproducible (np.random.seed has no effect); fixed in the script"
+   ],
+   "results": [
+    {
+     "id": "seed-1-nominal",
+     "seed": 1,
+     "grasp_offset_m": 0.0,
+     "initialCube": [
+      0.0288,
+      0.0277,
+      0.8309
+     ],
+     "succeeded": true,
+     "successStep": 65,
+     "finalCubeLiftM": 0.1858,
+     "steps": 160,
+     "successAtEnd": true,
+     "successFrames": 95
+    },
+    {
+     "id": "seed-2-nominal",
+     "seed": 2,
+     "grasp_offset_m": 0.0,
+     "initialCube": [
+      0.0165,
+      -0.0109,
+      0.8313
+     ],
+     "succeeded": true,
+     "successStep": 64,
+     "finalCubeLiftM": 0.1853,
+     "steps": 160,
+     "successAtEnd": true,
+     "successFrames": 96
+    },
+    {
+     "id": "seed-3-nominal",
+     "seed": 3,
+     "grasp_offset_m": 0.0,
+     "initialCube": [
+      -0.0112,
+      0.0235,
+      0.8319
+     ],
+     "succeeded": true,
+     "successStep": 63,
+     "finalCubeLiftM": 0.1855,
+     "steps": 160,
+     "successAtEnd": true,
+     "successFrames": 97
+    },
+    {
+     "id": "seed-1-high-grasp",
+     "seed": 1,
+     "grasp_offset_m": 0.05,
+     "initialCube": [
+      0.0288,
+      0.0277,
+      0.8309
+     ],
+     "succeeded": false,
+     "successStep": null,
+     "finalCubeLiftM": -0.0102,
+     "steps": 160,
+     "successAtEnd": false,
+     "successFrames": 0
+    },
+    {
+     "id": "seed-2-high-grasp",
+     "seed": 2,
+     "grasp_offset_m": 0.05,
+     "initialCube": [
+      0.0165,
+      -0.0109,
+      0.8313
+     ],
+     "succeeded": false,
+     "successStep": null,
+     "finalCubeLiftM": -0.0102,
+     "steps": 160,
+     "successAtEnd": false,
+     "successFrames": 0
+    },
+    {
+     "id": "seed-3-high-grasp",
+     "seed": 3,
+     "grasp_offset_m": 0.05,
+     "initialCube": [
+      -0.0112,
+      0.0235,
+      0.8319
+     ],
+     "succeeded": false,
+     "successStep": null,
+     "finalCubeLiftM": -0.0102,
+     "steps": 160,
+     "successAtEnd": false,
+     "successFrames": 0
+    }
+   ]
+  },
+  {
+   "id": "maniskill-pickcube",
+   "script": "simulators/assets/maniskill/pickcube_scripted.py",
+   "scriptSha256": "a705d3aca912f5f4e756f0a1b366e582bd829305ae644fe90f925ae28336dde1",
+   "output": "simulators/assets/maniskill/pickcube-runs.json",
+   "outputSha256": "98c81b66064cc855427c42bebff9538476d070639f54f135883a731a04dbd89d",
+   "producer": {
+    "project": "ManiSkill",
+    "version": "3.0.1",
+    "physics": "SAPIEN (PhysX CPU backend)",
+    "sapienVersion": "3.0.3",
+    "python": "3.11.18",
+    "platform": "Linux x86_64"
+   },
+   "install": "uv venv -p python3.11; pip install mani_skill (3.0.1); apt install mesa-vulkan-drivers",
+   "command": "VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json python pickcube_scripted.py --out pickcube-runs.json",
+   "repeatability": "two consecutive runs byte-identical (sha256 98c81b66…bd89d); frames identical to the first recording (sha256 6864eda5…10393), which lacked the successAtEnd and successFrames summary fields",
+   "failures": [
+    "pip install mani_skill on Python 3.13: no mplib==0.1.1 wheel; used Python 3.11",
+    "Without a Vulkan driver: vk::createInstanceUnique ErrorIncompatibleDriver; Mesa lavapipe fixed it; CUDA absent so SAPIEN rendered on CPU"
+   ],
+   "assets": "No ManiSkill asset redistributed; output holds positions, gripper joint values and task flags only",
+   "results": [
+    {
+     "id": "seed-1-nominal",
+     "seed": 1,
+     "grasp_offset_m": 0.0,
+     "initialCube": [
+      0.0515,
+      -0.0441,
+      0.02
+     ],
+     "succeeded": true,
+     "successStep": 29,
+     "finalCubeLiftM": 0.2268,
+     "steps": 100,
+     "successAtEnd": true,
+     "successFrames": 71,
+     "goalAboveInitialCubeM": 0.2263
+    },
+    {
+     "id": "seed-2-nominal",
+     "seed": 2,
+     "grasp_offset_m": 0.0,
+     "initialCube": [
+      0.0229,
+      -0.0238,
+      0.02
+     ],
+     "succeeded": true,
+     "successStep": 23,
+     "finalCubeLiftM": 0.0288,
+     "steps": 100,
+     "successAtEnd": true,
+     "successFrames": 77,
+     "goalAboveInitialCubeM": 0.0287
+    },
+    {
+     "id": "seed-3-nominal",
+     "seed": 3,
+     "grasp_offset_m": 0.0,
+     "initialCube": [
+      -0.0991,
+      -0.0789,
+      0.02
+     ],
+     "succeeded": true,
+     "successStep": 30,
+     "finalCubeLiftM": 0.2222,
+     "steps": 100,
+     "successAtEnd": true,
+     "successFrames": 70,
+     "goalAboveInitialCubeM": 0.2231
+    },
+    {
+     "id": "seed-1-high-grasp",
+     "seed": 1,
+     "grasp_offset_m": 0.05,
+     "initialCube": [
+      0.0515,
+      -0.0441,
+      0.02
+     ],
+     "succeeded": false,
+     "successStep": null,
+     "finalCubeLiftM": 0.0,
+     "steps": 100,
+     "successAtEnd": false,
+     "successFrames": 0,
+     "goalAboveInitialCubeM": 0.2263
+    },
+    {
+     "id": "seed-2-high-grasp",
+     "seed": 2,
+     "grasp_offset_m": 0.05,
+     "initialCube": [
+      0.0229,
+      -0.0238,
+      0.02
+     ],
+     "succeeded": false,
+     "successStep": null,
+     "finalCubeLiftM": 0.0004,
+     "steps": 100,
+     "successAtEnd": false,
+     "successFrames": 0,
+     "goalAboveInitialCubeM": 0.0287
+    },
+    {
+     "id": "seed-3-high-grasp",
+     "seed": 3,
+     "grasp_offset_m": 0.05,
+     "initialCube": [
+      -0.0991,
+      -0.0789,
+      0.02
+     ],
+     "succeeded": false,
+     "successStep": null,
+     "finalCubeLiftM": 0.0,
+     "steps": 100,
+     "successAtEnd": false,
+     "successFrames": 0,
+     "goalAboveInitialCubeM": 0.2231
+    }
+   ]
+  },
+  {
+   "id": "drones-pid",
+   "repo": "https://github.com/learnsyslab/gym-pybullet-drones",
+   "commit": "a997b0528a04472111db0d777d17086ab12e8630",
+   "install": "uv venv -p python3.12; pip install -e . (pybullet 3.2.7 compiled)",
+   "command": "python pid.py --gui False --plot False --duration_sec 4",
+   "result": "960 control iterations at 240 Hz for 3 drones, 4.0 s simulated in 0.7 s wall clock; flight logs written",
+   "failures": [
+    "pip install gym-pybullet-drones: not on PyPI; installed from source"
+   ]
+  },
+  {
+   "id": "dm-control-cartpole",
+   "install": "uv venv -p python3.12; pip install dm_control==1.0.53 (pulled mujoco 4.1.0)",
+   "command": "suite.load('cartpole','swingup',task_kwargs={'random':0}); 200 zero-action steps",
+   "result": "total reward 0.001",
+   "failures": []
+  }
+ ],
+ "notExecuted": [
+  {
+   "id": "robocasa-kitchen",
+   "reason": "about 10 GB kitchen asset download"
+  },
+  {
+   "id": "isaac-lab",
+   "reason": "no NVIDIA GPU; no GPU spend authorised"
+  },
+  {
+   "id": "playground",
+   "reason": "not attempted yet"
+  },
+  {
+   "id": "menagerie",
+   "reason": "desktop viewer"
+  },
+  {
+   "id": "drake",
+   "reason": "not attempted yet"
+  },
+  {
+   "id": "webots",
+   "reason": "desktop application"
+  }
+ ],
+ "reviewNotes": [
+  {
+   "id": "SIM-R01",
+   "raisedBy": "Codex",
+   "at": "2026-12-16T07:37Z",
+   "finding": "ManiSkill seed-2 nominal: success at step 23 but final lift 0.0288 m",
+   "resolution": "Not a script error. PickCube-v1 samples the goal height per seed; seed 2's goal is 0.0287 m above the initial cube, so a small lift satisfies 'within 2.5 cm of the goal and robot static'. The check passes from step 23 to the end (77 of 100 steps). Both scripts now also record successAtEnd and successFrames, and the lab labels a pass held to the end separately from a pass later lost.",
+   "resolvedAt": "2026-12-16T07:42Z"
+  }
+ ]
+}

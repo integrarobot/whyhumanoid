@@ -6,10 +6,11 @@ if (library) {
   const buttons = [...library.querySelectorAll('[data-library-filter]')];
   const normalize = (text) => text.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const text = new Map(cards.map((card) => [card, normalize(card.textContent)]));
+  const role = library.querySelector('[data-library-role]');
   let mode = 'all';
   function filter() {
     const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
-    for (const card of cards) card.hidden = !(mode === 'all' || card.dataset.access === mode) || !words.every((word) => text.get(card).includes(word));
+    for (const card of cards) card.hidden = !(mode === 'all' || card.dataset.access === mode) || (role?.value && !card.dataset.roles?.split(' ').includes(role.value)) || !words.every((word) => text.get(card).includes(word));
     const count = cards.filter((card) => !card.hidden).length;
     library.querySelector('[data-library-count]').textContent = `${count} of ${cards.length} simulators shown`;
     library.querySelector('[data-library-empty]').hidden = count !== 0;
@@ -17,7 +18,8 @@ if (library) {
   }
   for (const button of buttons) button.addEventListener('click', () => { mode = button.dataset.libraryFilter; filter(); });
   search.addEventListener('input', filter);
-  library.querySelector('[data-library-reset]').addEventListener('click', () => { search.value = ''; mode = 'all'; filter(); search.focus(); });
+  role?.addEventListener('change', filter);
+  library.querySelector('[data-library-reset]').addEventListener('click', () => { search.value = ''; if (role) role.value = ''; mode = 'all'; filter(); search.focus(); });
   library.querySelector('[data-library-tools]').hidden = false;
 }
 

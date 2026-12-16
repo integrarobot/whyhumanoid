@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
 <link rel="stylesheet" href="/assets/integrators.css?v=88d81db845">
 <link rel="stylesheet" href="/assets/software.css?v=de22c2cd7e">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Gazebo"}]}</script>
 </head>
 <body>
@@ -49,6 +49,13 @@
 <p class="lede">Gazebo loads a world and robot models from SDF. A server runs simulation systems such as physics and sensors. A separate GUI can display state while plugins and ROS 2 bridges connect controllers and other software. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-3" aria-label="Source 3">[3]</a></p>
 <div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="/simulators/labs/native/?engine=gazebo">Inspect the Gazebo ramp <span aria-hidden="true">→</span></a></p><p class="simulator-access-note">The replay shows Gazebo with DART. Install the native simulator to change the experiment.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Follow the Harmonic install instructions for the host. Use the documented matching ROS release and vendor packages if running a ROS 2 stack.</li><li>The release page lists support for Jetty until May 2031, Harmonic until May 2029 and Ionic until December 2026.</li></ul><p><a class="simulator-official" href="https://gazebosim.org/docs/harmonic/install/" target="_blank" rel="noopener noreferrer">Install Gazebo <span aria-label="opens in a new tab">↗</span></a></p><p><a href="/simulators/gazebo/#licence-and-access">Licence and access details</a></p></details></div>
 
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Simulation environment.</strong> Worlds, sensors, plugins and ROS messaging; its recorded DART ramp run is replayed here.</p>
+
+<h3>Experiences</h3><ul><li><a href="/simulators/labs/native/?engine=genesis">Genesis and Gazebo ramp replays</a> · Physical dynamics · Recorded output / Recorded output</li></ul>
+
+<p>In the pathways: <a href="/simulators/pathways/education-contact/">Learn motion and contact</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
 <section id="capabilities"><h2>Capabilities</h2><ul><li>Supports robot models, articulated movement, scene objects, plugin-based systems and sensor examples for cameras, lidar and contact. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Supports ROS integration through documented package and distribution pairings. <a href="#source-3" aria-label="Source 3">[3]</a></li><li>Harmonic has host and source installation paths, and a server can run separately from the GUI. <a href="#source-4" aria-label="Source 4">[4]</a> <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
 <section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>Follow the Harmonic install instructions for the host. Use the documented matching ROS release and vendor packages if running a ROS 2 stack. <a href="#source-4" aria-label="Source 4">[4]</a> <a href="#source-3" aria-label="Source 3">[3]</a></li><li>The release page lists support for Jetty until May 2031, Harmonic until May 2029 and Ionic until December 2026. <a href="#source-6" aria-label="Source 6">[6]</a></li></ul></section>
 <section id="limits"><h2>Limits</h2><ul><li>Declare the release, physics backend and SDF/plugin versions before comparing runs. Gazebo Classic has a distinct migration path. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>The sensor and ROS bridge behaviour is determined by the model, plugin and distribution used. <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></li></ul></section>
