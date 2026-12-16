@@ -8048,7 +8048,7 @@
       "editions": [
         "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 4,
       "cells": 17,
       "private_cells": 0,
@@ -8057,7 +8057,29 @@
       "basis": "workbook modified 2026-12-16T09:15:15.469Z; preflight 17 cells, 0 conflicts",
       "notes_for_phase_2": "op-001 fills Software E23:F23 (world-model list, first free slot after Veeda at row 22; A:C and H:W untouched); op-002 appends Humanoids row 269 (after Primus P1 at row 268; 11 cells, the rest stay empty, payload deliberately empty); op-003 fills Other Robots A102:C102 (first free slot after Rhosie at row 101; E:G untouched); op-004 updates Other Robots G3 (EDUBOTS Pollen description) with its expected previous value in clear. No private payload.",
       "notes_for_phase_3": "Scoped publication: Software (world-model list), Other Robots and Humanoids (new public id by sync-humanoids). Before exporting, resolve the pre-existing Deployment Updates row 77 prior_revisions failure (du_001d1e35f94e, prior_revisions reference) that makes check-workbook and export-database fail on the current master independently of this plan.",
-      "next": "Codex phase 2 (write and readback), then Claude phase 3"
+      "next": "Reviewed content PR, full exact-head CI, merge and Pages, bounded imports and independent web/API/MCP readback; not yet published.",
+      "written_at": "2026-12-16T14:49:49.761747+00:00",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "cells_written": 17,
+        "cells_checked": 17,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "neighbour_values_unchanged": 240,
+        "formulas_notes_chips_validation_preserved": true,
+        "native_table_ranges_preserved_or_bounded_extended": true,
+        "original_headers_restored_after_native_table_extension": true,
+        "private_source_data_kept_outside_git": true
+      },
+      "independent_readback": {
+        "method": "Fresh complete74tab native export, standard workbook-plan readback and native metadata neighbors. The separately written24cells of the reviewed ROCKnWOOL provider plan were positively attributed from its sealed payload and writer receipt; that explicit independent delta is preserved in the comparison baseline, with authentic before/after exports retained.",
+        "target_differences": 0,
+        "unattributed_changes": 0,
+        "separate_concurrent_cells_preserved": 24,
+        "separate_plan": "WP-20261216-rocknwool-data-provider",
+        "no_other_plan_replayed": true
+      },
+      "prior_history_issue_resolution": "Local full import validated using authentic retained historical Deployments payloads in the private revision cache. No native revision/history field altered; live scoped import must still validate production history."
     },
     {
       "plan_id": "WP-20261216-flexion-fuse-reflect-v15",
@@ -8065,12 +8087,34 @@
       "editions": [
         "source:2026-12-03:flexion-fuse-reflect-v15"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 1,
       "cells": 1,
       "private_cells": 0,
       "scope": "Software C43 description only; existing Flexion resource, no new model/benchmark/deployment. Source-qualified Reflectv1.5/FUSE release and internal8skill800trial scope.",
-      "next": "Codex native before/after and neighbors, then public Software projection, PR/CI/Pages, one bounded Software import and independent live verification."
+      "next": "Reviewed content PR, full exact-head CI, merge and Pages, bounded imports and independent web/API/MCP readback; not yet published.",
+      "public_plan_sha256": "1005140c6c8fe6d1e86e4081c0fab9c8c29c373d57ae2e584322fcfbee1d5c78",
+      "written_at": "2026-12-16T14:49:49.761747+00:00",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "cells_written": 1,
+        "cells_checked": 1,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "neighbour_values_unchanged": 83,
+        "formulas_notes_chips_validation_preserved": true,
+        "native_table_ranges_preserved_or_bounded_extended": true,
+        "original_headers_restored_after_native_table_extension": true,
+        "private_source_data_kept_outside_git": true
+      },
+      "independent_readback": {
+        "method": "Fresh complete74tab native export, standard workbook-plan readback and native metadata neighbors. The separately written24cells of the reviewed ROCKnWOOL provider plan were positively attributed from its sealed payload and writer receipt; that explicit independent delta is preserved in the comparison baseline, with authentic before/after exports retained.",
+        "target_differences": 0,
+        "unattributed_changes": 0,
+        "separate_concurrent_cells_preserved": 24,
+        "separate_plan": "WP-20261216-rocknwool-data-provider",
+        "no_other_plan_replayed": true
+      }
     }
   ]
 }

@@ -804,6 +804,9 @@
     ],
     "265": [
       "primus-robotics-spain-primus-p1-265"
+    ],
+    "266": [
+      "diden-robotics-diden-humanoid-266"
     ]
   },
   "companies": {
@@ -7041,6 +7044,15 @@
         265
       ],
       "organization_ids": []
+    },
+    "mfr_diden_robotics": {
+      "slugs": [
+        "diden-robotics"
+      ],
+      "robots": [
+        266
+      ],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8814,6 +8826,9 @@
     ],
     "edubot|robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills": [
       "milo-robokind"
+    ],
+    "other_robot|hypr.co/blog/meet-roobot-the-worlds-first-robo-courier": [
+      "roobot-hyprlabs"
     ]
   },
   "reports": {
