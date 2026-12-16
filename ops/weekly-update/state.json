@@ -7911,6 +7911,22 @@
       },
       "content": "Published with the Deployments by robot type implementation after the write receipt and the readback; the Other Robots atlas export is scoped so that only this case changes.",
       "rebased_from": "7a1795c7cb0ef2b36e09754298fe03ff3fce1f1c61392f03337600b7824013e2"
+    },
+    {
+      "plan_id": "WP-20261216-se3-benchmarks-01",
+      "plan": "ops/weekly-update/plans/WP-20261216-se3-benchmarks-01.json",
+      "editions": [
+        "source:undated:se3-labs-benchmarks"
+      ],
+      "status": "awaiting_write",
+      "operations": 194,
+      "cells": 4650,
+      "private_cells": 0,
+      "public_plan_sha256": "568988ee5cb12d06ea44341fda40f4aa6efe6b9eb6f4d83a810716dda9e08afb",
+      "request": "WH-SE3-BENCHMARK-20261216-01",
+      "scope": "Benchmarks A41:AE42 (bm-se3-robodojo-real, bm-se3-industrial) and Benchmark Results A4162:Z4353 (192 results: SE3 RoboDojo Real 10 overall + 100 per-task + 50 per-skill; SE3 Industrial 1.0 2 overall + 20 per-task + 10 per-skill). Rows 2 to 40 and 2 to 4161 unchanged. The Benchmark Results grid ends at row 4161: the writer extends grid and native table range by 192 rows before writing. Original RoboDojo, RoboDojo-RC Tier 1 and SET unchanged.",
+      "basis": "Master export 2026-12-16T08:13:28.503Z; its Benchmarks and Benchmark Results reproduce the published atlas exactly (39 resources, 4160 observations).",
+      "content": "After the write receipt and an independent readback: export-benchmarks, benchmark-identity reporter rules for the two new resources, benchmark-events record, pages and site; scoped production import benchmarks with benchmark_ids bm-se3-robodojo-real,bm-se3-industrial after the D1 quota check."
     }
   ]
 }
