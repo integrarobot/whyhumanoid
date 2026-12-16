@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <script type="module" src="./drive.js?v=8852c5fc52"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
 <script type="module" src="/simulators/assets/simulator-workbench.js?v=03633b62c9"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"BamBot B0 drive lab"}]}</script>
@@ -47,7 +47,8 @@
       <h1>Three wheels, any direction</h1>
       <p>Send the same base forward, sideways or into a turn. See how each wheel changes speed and direction as the chassis moves.</p>
     </div>
-    <div class="workbench">
+    <p class="sim-quick" data-sim-quick="bambot"><strong>Quick start:</strong> Press Strafe and Run; watch each wheel&#39;s speed in Results. <a href="#guide-bambot">Full guide</a></p>
+<div class="workbench">
       <div id="viewport" role="img" aria-label="BamBot B0 three-wheel base and its simulated trajectory">
         <p id="view-note">The trajectory marks the position of the chassis.</p>
       </div>
@@ -79,7 +80,21 @@
       <h2>What the model does</h2>
       <p>The three wheel axes and relative mounting positions come from the BamBot B0 base URDF. The command sets an ideal chassis velocity and calculates the corresponding omni-wheel speeds. MuJoCo integrates the chassis and wheel joints. The geometry, mass and speed limits are laboratory parameters. Ground contact, traction and real motor behavior are outside the scope of this model.</p>
       <p><a href="./bambot_v0_base.urdf" download>Download upstream URDF</a> · <a href="./model.xml" download>Download lab model</a> · <a href="https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b">BamBot source</a> · <a href="./BamBot-LICENSE.txt">Apache 2.0 license</a></p>
-    </section></div>
+    </section>
+<section class="sim-guide" id="guide-bambot" data-sim-guide="bambot" aria-labelledby="guide-bambot-title">
+<h2 id="guide-bambot-title">How to use: BamBot drive</h2>
+<p class="sim-guide-purpose">See how three omni-wheels combine to move a base forward, sideways or in a turn. <span class="sim-guide-outcome">You end with: A trajectory and the speed of each wheel for each command.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>In the Task tab press Forward, Strafe, Pivot or Arc.</li><li>Set the Speed scale slider.</li><li>Press Run and watch the chassis path.</li><li>Open Results for position, heading and wheel speeds; press Reset and try another command.</li></ol>
+<p><strong>A first change to compare:</strong> Compare Forward with Strafe at the same Speed scale.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>Live MuJoCo physics of an omni-wheel base, from the BamBot B0 geometry.</dd></div>
+<div><dt>You need</dt><dd>A modern browser with WebGL; phones work.</dd></div>
+<div><dt>Reading the result</dt><dd>Wheel speeds show how much each wheel turns for the chosen chassis motion. Position and heading show where the base ended.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON holds the command, speed scale, joint positions and velocities, and the MuJoCo version.</dd></div>
+<div><dt>Not established</dt><dd>Ideal wheel commands. Ground traction and real motor behaviour are not modelled.</dd></div>
+<div><dt>Next</dt><dd><a href="/simulators/labs/reachy/">Reachy 2 neck</a> · <a href="/simulators/bambot/">BamBot profile</a></dd></div>
+</dl></div></section></div>
 <div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/education-contact/">Learn motion and contact</a>, step 2 of 6. <strong>Next:</strong> <a href="/simulators/labs/reachy/">Reachy 2 neck</a>. <span class="eco-why">Why: Add articulated response on a real robot&#39;s model.</span> <span class="eco-carry">Carry forward: Commands versus outcomes.</span></li><li><strong>Related:</strong> <a href="https://webots.cloud/simulation" target="_blank" rel="noopener noreferrer">Webots: a world in the browser or installed</a>. <span class="eco-why">How does a complete robot world with sensors and a controller run?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

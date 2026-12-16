@@ -12,7 +12,7 @@ if (chooser) {
   const groups = Object.fromEntries([...section.querySelectorAll('[data-chooser-group]')].map((el) => [el.dataset.chooserGroup, el]));
   const labels = (name) => Object.fromEntries([...chooser.elements[name].options].map((o) => [o.value, o.textContent]));
   const L = { goal: labels('goal'), robot: labels('robot'), device: labels('device'), os: labels('os') };
-  const modeLabel = { 'browser-local': 'runs in your browser', 'recorded-output': 'replays recorded output', 'external-session': 'opens a provider session or notebook', read: 'is a study to read', 'local-install': 'installs on your computer' };
+  const modeLabel = { 'browser-local': 'runs in your browser', 'recorded-output': 'replays recorded output', 'external-session': 'opens a provider session or notebook', read: 'is a page to read', 'local-install': 'installs on your computer' };
 
   function routeVerdict(route, item, v) {
     const unmet = [], notes = [];
@@ -48,13 +48,13 @@ if (chooser) {
       const install = ok.find((x) => x.route.mode === 'local-install');
       let group = here && robotFit ? 'now' : install && robotFit ? 'install' : 'blocked';
       const reasons = [`Goal: ${L.goal[v.goal]}`];
-      if (!robotFit) reasons.push(`!recorded for ${data.classes.map((c) => L.robot[c] ?? c).join(', ')}, not ${L.robot[v.robot]}`);
+      if (!robotFit) reasons.push(`!listed for ${data.classes.map((c) => L.robot[c] ?? c).join(', ')}, not ${L.robot[v.robot]}`);
       else if (v.robot !== 'any') reasons.push(`Robot: ${data.classes.includes(v.robot) ? L.robot[v.robot] : 'not robot-specific'}`);
       const best = here ?? install;
       if (best) reasons.push(`It ${modeLabel[best.route.mode]}`, ...best.notes);
       if (group === 'blocked') for (const x of verdicts) for (const u of x.unmet) reasons.push(`!${modeLabel[x.route.mode]}: ${u}`);
       if (group === 'now' && v.pref === 'install' && install) reasons.push('also installs on your computer');
-      if (group === 'install' && v.pref === 'browser') reasons.push('!no browser route recorded');
+      if (group === 'install' && v.pref === 'browser') reasons.push('!no browser route listed');
       const copy = li.cloneNode(true);
       copy.removeAttribute('data-chooser-item');
       const box = copy.querySelector('[data-chooser-reasons]');
@@ -65,7 +65,7 @@ if (chooser) {
     const total = counts.now + counts.install + counts.blocked;
     section.querySelector('[data-chooser-count="blocked"]').textContent = `(${counts.blocked})`;
     section.querySelector('[data-chooser-empty]').hidden = counts.now + counts.install > 0;
-    summary.textContent = `${L.goal[v.goal]} · ${L.robot[v.robot]} · ${L.device[v.device]} · ${L.os[v.os]}: ${counts.now} ready now, ${counts.install} with installation, ${counts.blocked} not with this setup, out of ${total} recorded for this goal.`;
+    summary.textContent = `${L.goal[v.goal]} · ${L.robot[v.robot]} · ${L.device[v.device]} · ${L.os[v.os]}: ${counts.now} open now, ${counts.install} with installation, ${counts.blocked} not with this setup, out of ${total} listed for this goal.`;
     const url = new URL(location.href);
     for (const [k, value] of Object.entries(v)) url.searchParams.set(`setup_${k}`, value);
     history.replaceState(null, '', url);

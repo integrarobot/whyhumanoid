@@ -115,7 +115,7 @@ function start() {
       input.value = target[index];
       form.values[index].textContent = `${target[index].toFixed(2)} m`;
     }
-    setMessage('Target set. Run the solver to move the arm.');
+    setMessage('Target set. Press Run to move the arm.');
     draw();
   }
 

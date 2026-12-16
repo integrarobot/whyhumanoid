@@ -1,0 +1,919 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261216-atlas-hmgma-pilot-01",
+  "created_at": "2026-12-16T17:02:40Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-16T16:58:51.868Z",
+    "native_read": "Claude read a private export of the master at its modified time 2026-12-16T16:58:51.868Z (Drive metadata), after the native capacity preparation reported in the coordination thread: two empty rows appended at the end of Deployments and of Deployment Updates, native tables extended to A1:AU596 and A1:Q136 with their column options and styles, all 593 Deployments records and 133 history rows unchanged. Against the 15:18:43Z export only live market values differ (Humanoids Valuation, Investment prices). Deployments: header plus 593 records, rows 595 and 596 empty; the four existing evidence records at rows 90, 91, 396 and 397. Deployment Updates: header plus 133 rows, rows 135 and 136 empty; the case has four reviewed milestones (du_4affe4958942, du_327cda7301a6, du_8274464072bc, du_e6007fc4f689), one per existing record. Codex reads the targets natively again before writing.",
+    "preconditions": [
+      "Only Deployments rows 595 and 596 and Deployment Updates rows 135 and 136 are written, all into empty cells inside the prepared native tables (A1:AU596 and A1:Q136); the tables are not resized again. If those rows are no longer empty, the plan is rebased, never written over another row.",
+      "the four existing evidence records (Deployments rows 90, 91, 396 and 397) are not touched: every value, including robot_version 'Production version (CES 2026)', task, status, sources and IDs, stays byte for byte.",
+      "The four existing reviewed milestones of the case and every other Deployment Updates row stay unchanged: no correction, supersession or withdrawal.",
+      "Deployment Programs, Deployment Scope, Humanoids, relations aliases and every other tab are not touched; no metric rows.",
+      "The two new milestones are required by the history validator: in a reviewed case every record belongs to exactly one reviewed milestone, so the Deployments rows and the milestones must be written and imported together."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-16:boston-dynamics-x-atlas-hmgma-sequencing-poc",
+      "url": "https://x.com/BostonDynamics/status/2133216674631303508",
+      "title": "Boston Dynamics on X: Atlas end-to-end sequencing proof of concept at HMGMA",
+      "published": "2026-12-16",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:boston-dynamics-techtalk-end-to-end-sequencing-hmgma",
+      "url": "https://bostondynamics.com/webinars/end-to-end-sequencing-at-the-hyundai-metaplant/",
+      "title": "End-to-End Sequencing at HMGMA",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-16",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "atlas-hmgma-sequencing-poc-x",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-12-16:boston-dynamics-x-atlas-hmgma-sequencing-poc",
+      "title": "Atlas end-to-end sequencing proof of concept at HMGMA (X announcement)",
+      "link": "https://x.com/BostonDynamics/status/2133216674631303508",
+      "new_information": "New source-specific evidence record in the existing Hyundai/RMAC case: dated manufacturer announcement (16 Dec 2026) of a completed end-to-end sequencing proof of concept at HMGMA (work ingestion, barcodes, live Orbit reporting, dropped-part recovery). Robot version Not disclosed; status pilot; vendor claim; no metrics; the date is the announcement, not the pilot. Plus its additional_evidence history milestone.",
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-003"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Case /deployments/bd-atlas-hmgma-rmac-2026/ exists with the four existing evidence records, all labelled Production version (CES 2026), and four reviewed milestones; task the existing parts sequencing task reused. No existing record cites this X post or the tech talk, and no other case records the HMGMA end-to-end sequencing proof of concept. Contrast sources, not written: Hyundai's CES 2026 journal names the October 2025 HMGMA pilot as the Atlas prototype, separate from the product; Boston Dynamics 'Enterprise robotics redefined' separates a completed deployment last year from a fleet scheduled to ship to RMAC in 2026; 'Actions and agents for long-horizon work' reports a separate week-long POC with its own figures, not transferred."
+      }
+    },
+    {
+      "item_id": "atlas-hmgma-sequencing-poc-techtalk",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:boston-dynamics-techtalk-end-to-end-sequencing-hmgma",
+      "title": "Tech talk: End-to-End Sequencing at HMGMA",
+      "link": "https://bostondynamics.com/webinars/end-to-end-sequencing-at-the-hyundai-metaplant/",
+      "new_information": "New source-specific evidence record in the same case: undated official tech talk (about 8 minutes) placing the full end-to-end sequencing job at RMAC, contrasting it with a partial job the previous year, and stating that recovered parts go to an operator to inspect for damage and decide their disposition. Same claim identity as the X record; publication date not established; version Not disclosed. Plus its additional_evidence history milestone with no source date.",
+      "outcome": "planned",
+      "ops": [
+        "op-002",
+        "op-004"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Same case and task as item 1; shares one new claim identity with the item 1 record but keeps its own source identity and an empty publication_date."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "atlas-hmgma-sequencing-poc-x",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 595,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "ac86178baffd304ef683c5a2d95528da8d6e4dd2b885d3fca5b659b0a616ba41"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "714e6026707622d2f21276d0cadf7be645d63ac7bec8c0d2c8c31c2c98cceb94"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3b36a570d24017950d670858ae15b89740f473105e19909c4849aa21bd1cf6c"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "31c5717bdae9e8f7eece0ccbbe3023e5b6cc6d8011655dfd541ad675e30db4ca"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "27901bd3a26414b246f2389e9ede51bd85bf889c5ad812e8572e5c635701c101"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dd3247818da09ea782ebbe4f10bf219ca8a211d2ab586059bec8188c6ff72ec6"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a1d67f92d31f5afb2c0af509bc05e28f61d72013587a838a18cfa0c89bbb16de"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c314b705118489397cf73a66be6a450b0faad6616b81cdc735642026393cebb1"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a1a52f65405ccd5c6d1d17cc059eafce27b46e56a1fe494e2f5e3e20639437d1"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8645443626ea5597913a36a3c771f34e824481904cd36083c8737c35b5f71552"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffba1d8ff86fe573839c6ec98c82adf2adcae9309223e59d813d7bc1eec0fd27"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42922b9b19b4463789942b4f76cbe3738b06dd09ff13c4609bf67085b008cde9"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "69b17ee186ab53d08edabd9739cc1c827300363381c3ba7b81df5ae51430ea42"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "601d97b60e2c771102d835374026ed917aff0ce1b84e6ff871ff104faf9de0b2"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c388aa0e6bdca1c218d25d3020ff9fcc6440e533ea202ff6f97694d16d4e157"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a93a5f5a5bcd94cd24ef463194b9b3d811ed551da2ae6b0a80883eb5cb7ca75f"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0515c7c7faf83bcc6ef2d67db02aab606ec3a03f747cb3fa6816237151a15d05"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ac0aaec19ba6c38a20404f63a114cd388c0603fa7095f63ec72ae2b1dd0eee04"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50951e3c00c07015f3d520f9f4251f17e20d7d9e5d1f01177b53d5e0f2bfba0d"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5b005f7e03442c9f0bc14589ecdb40617ab7b10095f866bc84ab8c4b38d35ef0"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f3469b98dd7e5ff7d181147a77fe4f2155620e2f4383791cb1ad14e4f630c11"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ffb2a587a62cfc0db4ad0ba777674e461e5c28af93be5a26e0088226e1b46ef"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2b4939d5493f732fec1721e93d6fd54b963964e5ca3b2457a06e404e95a7b5cf"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b52588a3124840e41401f61cc0f4bc06fb41346ad9170fe97b5eb2a6401ce92f"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8022d9927e38a7dd3f94758599a7a873ad49435320e7725a29ed7c1d71574978"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d2a7351c09afba3d52aa9b1ffc4c119f0d58ce0b86eeeee0b152b5b844a7f68f"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "117d55e0eb696bfe9aa7a404a23ea33cff46c2e59dd4e9f8fd209496009b265c"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "219f327593d69662962dfd5be545e5a3119d9ebc363e39167dc54370199cc464"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1bb0441512ed03cb82b2fa9bf9f947b677563ff6832fb2f384252e2fcf09ce20"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "db97180d85d38757c8692ddbae8061c9720f0b4c83287e7c7144bf05a8309137"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d4cb0bb775b0fa75b88c619ad4fbab067ff3020ae2dc56c6dec9c382aac4100c"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e3f38e3f1a43fa5cdc0ff26d3c5f5572eb02616f93ff474ffe1fa440781190b7"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c27a6e82a73c1015ea74acaafec949583e5135645adb8bbebda5c87fc38b90fd"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4d9855eb4659618a17c0072300381b23ce55f5d0d017a6bbfeca748fb29f8ac9"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23a7bac48611636a7e089858cb7ba20ac5a2dfdfcf5209c8d2921307bebb2c3c"
+        },
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "41013111981cabe0d606c15e5fc012e7748c4b7f7cd8850e6de8357a32448650"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "37045cc157fa131a87074bca1ae0eb9d4d920da3b7ae7f319258e89cbda8b968"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e8fd8a33f19b4a432a0912367d1b086c9cb21c01a26399d9a32e8b49387b8dd"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c9c189cd1b1434b8c0b7526e59f2bc6fb6467f6117a26b7174704477432cfc9a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/BostonDynamics/status/2133216674631303508",
+          "publisher": "Boston Dynamics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "atlas-hmgma-sequencing-poc-techtalk",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 596,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "57e84de3f41d7497ff5a41d54b14293ec7a8b2e9c48b7cbc857c5d43ef7dea69"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7974c0b16ce15f399f231d1e4023f22b3dfd7f52937f94d1f7323fca6c1e1d59"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a5c00bf20efd5674ed6af45120f8bb303182585ab87a0f6c0000501bbf8c4d20"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b7dcd297cc6e7b552cd596b99f5113925d1ad7fc14163eec8ad9b8916688cd33"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "83f06003f838d3585008dba1efb0a39c43dff668ba1d78bdb7a6885dd2e0a54c"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f01021d18d9d4f1d236555b929ee594493b61f3d5d67ff31193a155919013449"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffcd13d57da2821a9c035567128cd9d7d2a0276a1e66e563d34e0b95bad061c0"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "87711194058a9113695e5efa7c2d84268f917d05226bc475a3d3dd01f0f9fc93"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1a3fc57a1ebf10c79f91db504ce67a956fb445b7367ac86ba32b7c2976a0c8d"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e0ab8a22ff7b22584f5df98561c21372e9d19d06b5a2534382e7679ef70d2e5"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d3e1f6dd103d3bc7e7dc2c03c60100a8c53d563392a973ef795c9df9f588bb6"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e8fe86e1b595c323cf53ce23f9d3d9a31dc6b3cc5887ebd5d5632d07995d890"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "57bacdeb4381c4f61054bb9ddafd62a8aee5931169d6af44ff3dd15eff0ceefd"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c34bfc31b6d0a8ddc0340b5f44b6ecfb831bcf7e73cd30b7bbf01e3821921d38"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6c037cf2563070ff978c87bb4e89f8516b22dbbb2e381446a7ec0681868189f9"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a1b46a462c972785bcb54ff568f41ccc75d03717ff802090182b47d3fe48889"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "89c42435b922ae835dd7e3577c8c85fb51c855d8d3f3dab3855031e1c014f498"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a41350e51de85e3c6e8b1333ebd28980a4ae0ca4daac620f4143a58ce41f6e57"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d7a757cf227dbf0aa362ef875bdba368d077318f951fa00b96ac8f46310137f3"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2415f21bcdfa075363a79062e1646a3597e991d1c19aff85120c4a88546ee18b"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "16aa1e1af955f92857a73b04fc0c20a3d10c52c8d80449c221bddcc0579224b6"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1611bdcf83aeb8ec27f9cde3b915e534b334ad3c0eac177d4d5eccae74ce2fd3"
+        },
+        {
+          "column": "X",
+          "header": "workflow_from",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc5fec6a15f71f112d70473228ab3864d035c6175dafe94f10af7d327f16dd51"
+        },
+        {
+          "column": "Y",
+          "header": "workflow_to",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec7249b317d8dfc21a01ed652d4a36bcc5a44fa05f10a5b9dca42f6a80e46bd3"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70de4ff3778e9fa190c0551135e8d14350e679a4a7eef0f2b590e09334ae7992"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4c27a7450123d5f9e243a923c717644a9c44111c4a2491f3dcb47addd34beed2"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2c7d399617ec5fb29f69374ad9a5ce1d0f028bf26b14113ab1861266399c74d8"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bfa9057d99a7cb9a2f4033b05d3be348818a2d579d8ecd950eceb64526a92d73"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7a12afc224809dc6454c9bb0705c95abd21e689a8d10e5b17a1c80172bb76f42"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea9efe485864566458d1175c160cc777df38937a19884fe58a520c9e0604f199"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d641c88269ffa86b25c5ebd507173e3ad70babbcafe01e8626e98d5fdbdb46d"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b2ec49bba15c44720dc7f1e3c9e2502c3d52d086005b0f3fd4cc203a9a5480a1"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "125e4134c91fcd42f31f2e7a00f6b92a83a3f9c62ef175bc17cc5674894527af"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6807f8829b79b32796dd253db6983436964aec092c2c29d1ff8305b4a24b9b78"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6534372485298870ac45eea76189b2962916b333f4f0c726dcd039247b0c5b6d"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f37014028127cf515b549f7509b5cd65eab8ff570bf1e7773a92e87092fe3fd"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "16a928e23a6e4192e467904ce8634af2c037a071d234712fbae57f5a96a14c7d"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "288d3e544c9af631cadf3acf7269be5399072231b38484c0cbbdfee993670384"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b68e3f8e82adbad1d7796fb0af8f9496382d8abc079fc32916641d401c9d5cd5"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c3266fa6833341b5aa3eb7998c64ad1e2e2103681ead105c9ab7827fb657d028"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/webinars/end-to-end-sequencing-at-the-hyundai-metaplant/",
+          "publisher": "Boston Dynamics",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "atlas-hmgma-sequencing-poc-x",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 135,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "85bcf1515284af1afba656632c4a93c700ce66a0ebb681a033ddd5a771a464bf"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c39d958c1854fc93c76da9913dcdc109705a45397aea5d968b21f068ef5c159e"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "023a4680b2c727df659d1571e9a14669314a2393956858a16257ed5205b8e32e"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "950498a2f5f654367c6cef32a85c04645064beee1b31742fdcea8382721bdcda"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b009f3175f49e374b60cf7c991c5de75848a6846241c48c9f7a1df227a6659f"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "43f782e9abffeadc2d03398aeab83224ab26cfaaaf94b91e8125fb7fd49276c0"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95a8446ce8f771bdb98c5fb200abce0e80cb539cc7c51ac5704402035c481821"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eada1e4f50e28051fc85186dae9bc6468177075268f1e095cf62694097b915b5"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "32843282a22ce862ecfe13b1c228a422434488e9a1549b519b9f9053d34b4a03"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fcebc30d798f8f371eddac1fc2094e72f88dbc489d68e80718ef9c5e97dfbec2"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "38e898144fc64baee168bb1cd851f7e2cc764f4f9f196546b6989d1fd354368c"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "19df16adf411a540ad8659a373d7064b5f5728b7152c02a855cf62a1fe7ccc48"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "52e06f8448dee6cd5c33252e4031959556cc5b371cdb4662022934444754b9c0"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "60e34b1298f8a7d158be3e659d32389988158af11c31b60a060ef170d7487313"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2549338159afd289d851e2fe6ce7460b6e6d7ca5a901dbbe8c1814f14731fc81"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/BostonDynamics/status/2133216674631303508",
+          "publisher": "Boston Dynamics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "atlas-hmgma-sequencing-poc-techtalk",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 136,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "dc02e63fa8385518d0c2f93b0188497e49e8b4b65a0fb51f5f73e6252c44e933"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "60415755025dbc515b41cd381c145f78785a87319e224617d88d9bfa2f872dd8"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "989a79cb21559bc4e3778f6eb4bc40d35f3a4885d7ed01eaf8e23d5625bc0df5"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4a1125aa525fee7df72e12a0518cd3db1d6ad0592f315c5de00cf7ef6ebed020"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c122ee840eed81f9cf4541d823d08754cbcb4ad83f8c55cf618a444f94b497ab"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da4d147e6ec1782c730addd688e203ac01b348a27f8b79bb135c855f6da83530"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "903e902698be89e7aa521bdd49a377d445378bac4981192a404023e08fb10cad"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc793b8b773cce3890fb8dfaa8e6df30915a6c1dcab45343beda2173d7bb1172"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f2738fc423d6cc55d9f5feeef9ece931c2ffbb57916d0b8c9b1fd32496215ae7"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2386c8a0530b5469cf53490b3a43488afb66fbaf6592e560ed9525a2f9df95d5"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5316dcda6ce78e4ccfff93697fbe2780448ddf00a19e06e1699059f337eac1aa"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7996d1a78c4598c3168ab27f7b725cc1112f3a8f46f0d2f445ca7de2edd42ecf"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f9b1fd97f835d02352833feec30dcc8d76689e443d4833b6a20af6eef592148"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "386a9f8d9b02d693f6af914aea9363c8183abd5b73e8da35c9cdcb2b8183864c"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d074e34eaab81cf067badb56318d4f2a6eaf4f3462ec16b1d4666fe56dffebf2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/webinars/end-to-end-sequencing-at-the-hyundai-metaplant/",
+          "publisher": "Boston Dynamics",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Unshared file in the private project folder atlas-hmgma-pilot-2026-12-16, outside Git; path and SHA-256 given privately to Codex in the coordination thread.",
+    "cells": 105,
+    "sha256": "75f8794ff922cd7cc80d3e672f89803325565288255080a35e0ae2a3d8d0ff2b"
+  }
+}

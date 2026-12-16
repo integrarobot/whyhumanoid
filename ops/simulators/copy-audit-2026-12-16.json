@@ -1,0 +1,918 @@
+{
+ "schemaVersion": 1,
+ "task": "WH-SIMULATORS-COPY-20261216-01",
+ "baseline": "7e50186cc9092637ffe7a66813c519501061d310",
+ "generatedAt": "2026-12-16",
+ "scope": "Every generated route under /simulators/, every lab embedded in the landing page, and every local file those pages link. Word counts are the main element before and after this change.",
+ "editedScripts": [
+  {
+   "path": "simulators/assets/locomotion-lab.js",
+   "change": "Status text says Run instead of the hidden native button Run policy."
+  },
+  {
+   "path": "simulators/labs/uaibot/reach.js",
+   "change": "Status text says Press Run instead of Run the solver."
+  },
+  {
+   "path": "simulators/assets/simulator-ecosystem.js",
+   "change": "Chooser wording: open now, listed for this goal, page to read. Grouping logic unchanged."
+  }
+ ],
+ "routes": [
+  {
+   "route": "/simulators/abb-robotstudio/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 298,
+   "wordsAfter": 340
+  },
+  {
+   "route": "/simulators/bambot/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 300,
+   "wordsAfter": 335
+  },
+  {
+   "route": "/simulators/builder/",
+   "source": [
+    "tools/simulator-builder-view.mjs",
+    "tools/simulators/builder/releases.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 773,
+   "wordsAfter": 817
+  },
+  {
+   "route": "/simulators/compare/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderLayers)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 659,
+   "wordsAfter": 691
+  },
+  {
+   "route": "/simulators/compare/isaac-sim-vs-genesis/",
+   "source": [
+    "tools/software-view.mjs (renderSoftwareComparison)",
+    "data/simulators/versioned-reviews.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 707,
+   "wordsAfter": 734
+  },
+  {
+   "route": "/simulators/coppeliasim/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 489,
+   "wordsAfter": 523
+  },
+  {
+   "route": "/simulators/dm-control/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 300,
+   "wordsAfter": 334
+  },
+  {
+   "route": "/simulators/drake/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 512,
+   "wordsAfter": 554
+  },
+  {
+   "route": "/simulators/gazebo/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 889,
+   "wordsAfter": 945
+  },
+  {
+   "route": "/simulators/genesis-world/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 936,
+   "wordsAfter": 983
+  },
+  {
+   "route": "/simulators/gym-pybullet-drones/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 326,
+   "wordsAfter": 361
+  },
+  {
+   "route": "/simulators/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorLanding)",
+    "tools/simulators/landing.html",
+    "tools/simulators-ecosystem-view.mjs",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 12804,
+   "wordsAfter": 16626
+  },
+  {
+   "route": "/simulators/isaac-lab/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 414,
+   "wordsAfter": 456
+  },
+  {
+   "route": "/simulators/isaac-sim/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 1017,
+   "wordsAfter": 1071
+  },
+  {
+   "route": "/simulators/labs/asimov-1/",
+   "source": [
+    "tools/simulators/asimov-1.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 1050,
+   "wordsAfter": 1367
+  },
+  {
+   "route": "/simulators/labs/bambot/",
+   "source": [
+    "tools/simulators/bambot.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 220,
+   "wordsAfter": 407
+  },
+  {
+   "route": "/simulators/labs/humanoid-workcell/",
+   "source": [
+    "tools/simulators/humanoid-workcell.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 869,
+   "wordsAfter": 1244
+  },
+  {
+   "route": "/simulators/labs/manipulation-runs/",
+   "source": [
+    "tools/simulators/manipulation-runs.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 399,
+   "wordsAfter": 711
+  },
+  {
+   "route": "/simulators/labs/native/",
+   "source": [
+    "tools/simulators/native.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 188,
+   "wordsAfter": 398
+  },
+  {
+   "route": "/simulators/labs/palletizing-flow/",
+   "source": [
+    "tools/simulators/palletizing-flow.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 492,
+   "wordsAfter": 807
+  },
+  {
+   "route": "/simulators/labs/reachy/",
+   "source": [
+    "tools/simulators/reachy.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 210,
+   "wordsAfter": 409
+  },
+  {
+   "route": "/simulators/labs/rwm-lite/",
+   "source": [
+    "tools/simulators/rwm-lite.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 272,
+   "wordsAfter": 528
+  },
+  {
+   "route": "/simulators/labs/uaibot/",
+   "source": [
+    "tools/simulators/uaibot.html",
+    "tools/simulators-view.mjs (simulatorLabPage)",
+    "tools/simulators/editorial.json",
+    "tools/simulators-ecosystem-view.mjs (renderContinue)"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 224,
+   "wordsAfter": 436
+  },
+  {
+   "route": "/simulators/lucky-engine/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 409,
+   "wordsAfter": 449
+  },
+  {
+   "route": "/simulators/maniskill/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 548,
+   "wordsAfter": 585
+  },
+  {
+   "route": "/simulators/mujoco-menagerie/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 271,
+   "wordsAfter": 315
+  },
+  {
+   "route": "/simulators/mujoco-playground/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 286,
+   "wordsAfter": 325
+  },
+  {
+   "route": "/simulators/mujoco-warp/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 288,
+   "wordsAfter": 324
+  },
+  {
+   "route": "/simulators/mujoco/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 683,
+   "wordsAfter": 731
+  },
+  {
+   "route": "/simulators/newton/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 427,
+   "wordsAfter": 473
+  },
+  {
+   "route": "/simulators/pathways/aerial/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 172,
+   "wordsAfter": 192
+  },
+  {
+   "route": "/simulators/pathways/cell-planning/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 482,
+   "wordsAfter": 538
+  },
+  {
+   "route": "/simulators/pathways/education-contact/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 566,
+   "wordsAfter": 581
+  },
+  {
+   "route": "/simulators/pathways/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 261,
+   "wordsAfter": 508
+  },
+  {
+   "route": "/simulators/pathways/learned-prediction/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 306,
+   "wordsAfter": 321
+  },
+  {
+   "route": "/simulators/pathways/locomotion/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 679,
+   "wordsAfter": 710
+  },
+  {
+   "route": "/simulators/pathways/manipulation/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 578,
+   "wordsAfter": 594
+  },
+  {
+   "route": "/simulators/pathways/process-flow/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 254,
+   "wordsAfter": 325
+  },
+  {
+   "route": "/simulators/pathways/sensors-integration/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderPathway/renderPathwaysIndex)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 451,
+   "wordsAfter": 474
+  },
+  {
+   "route": "/simulators/physx/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 258,
+   "wordsAfter": 289
+  },
+  {
+   "route": "/simulators/pybullet/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 497,
+   "wordsAfter": 536
+  },
+  {
+   "route": "/simulators/reachy-2/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 339,
+   "wordsAfter": 378
+  },
+  {
+   "route": "/simulators/recipes/",
+   "source": [
+    "tools/simulators-ecosystem-view.mjs (renderRecipes)",
+    "tools/simulators/ecosystem.json",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 968,
+   "wordsAfter": 1729
+  },
+  {
+   "route": "/simulators/robocasa/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 349,
+   "wordsAfter": 385
+  },
+  {
+   "route": "/simulators/robosuite/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 459,
+   "wordsAfter": 493
+  },
+  {
+   "route": "/simulators/robotic-world-model/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 426,
+   "wordsAfter": 467
+  },
+  {
+   "route": "/simulators/sapien/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 542,
+   "wordsAfter": 579
+  },
+  {
+   "route": "/simulators/simulink/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 302,
+   "wordsAfter": 339
+  },
+  {
+   "route": "/simulators/uaibot/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 291,
+   "wordsAfter": 325
+  },
+  {
+   "route": "/simulators/unity-robotics/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 250,
+   "wordsAfter": 292
+  },
+  {
+   "route": "/simulators/unreal-engine/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 227,
+   "wordsAfter": 264
+  },
+  {
+   "route": "/simulators/webots/",
+   "source": [
+    "tools/simulators-view.mjs (simulatorProfile)",
+    "data/simulators/atlas.json",
+    "tools/simulators-ecosystem-view.mjs (renderProfileEcosystem)",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "wordsBefore": 512,
+   "wordsAfter": 549
+  }
+ ],
+ "embedded": [
+  {
+   "id": "g1",
+   "anchor": "/simulators/#workcell-planning",
+   "source": [
+    "tools/simulators/humanoid-workcell.html",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Full guide below the lab (purpose, steps with visible labels, first change, result, export, next, limits)."
+  },
+  {
+   "id": "asimov",
+   "anchor": "/simulators/#robot-labs",
+   "source": [
+    "tools/simulators/asimov-1.html",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Full guide below the lab (purpose, steps with visible labels, first change, result, export, next, limits)."
+  },
+  {
+   "id": "physical",
+   "anchor": "/simulators/#task-lab",
+   "source": [
+    "tools/simulators/physical.html",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Full guide below the lab (purpose, steps with visible labels, first change, result, export, next, limits)."
+  },
+  {
+   "id": "guided",
+   "anchor": "/simulators/#guided-task-lab",
+   "source": [
+    "tools/simulators/task-lab.html",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Full guide below the lab (purpose, steps with visible labels, first change, result, export, next, limits)."
+  },
+  {
+   "id": "calvin",
+   "anchor": "/simulators/#humanoid",
+   "source": [
+    "tools/simulators/landing.html",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Full guide below the lab (purpose, steps with visible labels, first change, result, export, next, limits)."
+  },
+  {
+   "id": "ramp",
+   "anchor": "/simulators/#experiment",
+   "source": [
+    "tools/simulators/landing.html",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Full guide below the lab (purpose, steps with visible labels, first change, result, export, next, limits)."
+  },
+  {
+   "id": "newton",
+   "anchor": "/simulators/#newton",
+   "source": [
+    "tools/simulators/landing.html",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Full guide below the lab (purpose, steps with visible labels, first change, result, export, next, limits)."
+  },
+  {
+   "id": "model-explorer",
+   "anchor": "/simulators/#robot-explorer",
+   "source": [
+    "tools/robot-model-explorer-view.mjs",
+    "tools/simulators/editorial.json"
+   ],
+   "verdict": "revised",
+   "change": "Purpose and scope intro above the viewer."
+  }
+ ],
+ "protectedAssets": [
+  {
+   "path": "/assets/whyhumanoid-logo.svg",
+   "bytes": 1002,
+   "sha256": "0b1e73e54c9b8a3c2aa861745cd5634caa03a93e16415617d42184dbe99f1fc4",
+   "outsideSimulators": true
+  },
+  {
+   "path": "/simulators/assets/builder/example-cell.jpg",
+   "bytes": 113264,
+   "sha256": "13cae70378755e606140c967491788e638b6c00d8760e0460c886bb327fac7c8",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/builder/workflow.svg",
+   "bytes": 6052,
+   "sha256": "ab68cf650844cb5bcfa9ba9b6663c686fb5f678a79b312e6a5fb707e9b8aaf02",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/maniskill/pickcube-runs.json",
+   "bytes": 95573,
+   "sha256": "98c81b66064cc855427c42bebff9538476d070639f54f135883a731a04dbd89d",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/maniskill/pickcube_scripted.py",
+   "bytes": 5515,
+   "sha256": "a705d3aca912f5f4e756f0a1b366e582bd829305ae644fe90f925ae28336dde1",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/mujoco-comparison.json",
+   "bytes": 491705,
+   "sha256": "2a9c8d0701eca7f797859c39d89f9e0546fdfe36acab7c31485a6a714ae38db0",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/newton-traces.json",
+   "bytes": 106996,
+   "sha256": "f0ed95d2f6fe627ad5e8bc488f5601656ff1f52e013a52f790728e07b7e1aa53",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/recipes/gym-pybullet-drones-a997b05.constraints.txt",
+   "bytes": 1067,
+   "sha256": "d311fb806342554032a51ab50e008ef7ba95c5b3f4525def31c5c4006f1e07d5",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/recipes/maniskill-3.0.1.constraints.txt",
+   "bytes": 1931,
+   "sha256": "6322a461dc76a3561e997873fc199631ae5dbefb7d5d586c3a2e41d86556a97d",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/recipes/robosuite-1.5.2.constraints.txt",
+   "bytes": 467,
+   "sha256": "98cdf510e8dea508261703a2d77e9a4519ad8a086a5ad7b8628af53ff3bf7f80",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/robosuite/lift-runs.json",
+   "bytes": 140408,
+   "sha256": "2c9d0682d2857a75bffb380b6e488ef8fba160a809290942529a7c281d04091d",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/robosuite/lift_scripted.py",
+   "bytes": 5183,
+   "sha256": "14a517aa0087ca6fddf4fdbde83535e9c8383ea63df6d8a6b77e90bcd57ab7c9",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/robot-labs/asimov-1/HARDWARE-LICENSE.txt",
+   "bytes": 13419,
+   "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/robot-labs/asimov-1/POLICY-LICENSE.txt",
+   "bytes": 1564,
+   "sha256": "8862e981b2b0fdead92b8a9f0adefa8e1d0b9fd190da9567df880c9b5a3c9f3d",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/robot-labs/asimov-1/manifest.json",
+   "bytes": 7265,
+   "sha256": "c3696735311a545f8554a5c4e48f36e6e9b3461c894ff209f5e55c18f18410b5",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/rwm-lite-output.json",
+   "bytes": 6579,
+   "sha256": "5bff8be77394016cc177649adad4c5adabad75672d770e0f1daa67d8e9f8c06f",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/workcell/UNITREE-LICENSE.txt",
+   "bytes": 1558,
+   "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/workcell/humanoid-workcell.blend",
+   "bytes": 10477056,
+   "sha256": "ef8f0cb52da97e12e34d7395aba9c32c938bb708a9e72e66288191f209fb2196",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/workcell/humanoid-workcell.mp4",
+   "bytes": 1896147,
+   "sha256": "48c5ef1fdf599947b6cc13b137d7d84d124a07a1384b3bfb8dbd76289e1d19ed",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/assets/workcell/workcell-source.zip",
+   "bytes": 18923935,
+   "sha256": "2df40407607bcb7a83a56ca70ed33efd28be705d6b49d28513cdaf4e5bf6f0e8",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/builder/robot-simulator-builder-0.1.0.zip",
+   "bytes": 4159207,
+   "sha256": "964c910bada2bc030723a8fdbe124f4507b862ec556a837ebde8f063716a6844",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/builder/robot-simulator-builder-0.1.1.zip",
+   "bytes": 4198086,
+   "sha256": "7621fbcb65d459de1613d592a361ab78e6ae4f49b6d1beab893648544b26f434",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/builder/robot-simulator-builder-0.1.1.zip.sha256",
+   "bytes": 100,
+   "sha256": "6e4d8b695554959e6f230546e7ce5d36995bfdb6d60e52b6738e1078f53f3cbb",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/bambot/BamBot-LICENSE.txt",
+   "bytes": 11324,
+   "sha256": "f16e9d81229a1847d871fae1a7e44de45fd2cfc3ba759e9dc19cd8e679dd416d",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/bambot/bambot_v0_base.urdf",
+   "bytes": 3214,
+   "sha256": "ddb7016f5e73b941a767465874b257f462e09cfeb53d27893928e06236695ede",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/bambot/model.xml",
+   "bytes": 2562,
+   "sha256": "2b07460c0b30d3fd52a6bcd83684bd6f212074c03a3ec11638a7c9a9107168b0",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/native/traces.json",
+   "bytes": 138998,
+   "sha256": "f2949d6eb383fb83724488cc0afb59043d9ef6bddf1bdb290f765e26430cf8da",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/reachy/Pollen-LICENSE.txt",
+   "bytes": 11345,
+   "sha256": "6e82c1c7acf04e67544228844083a21a5bffb8d4a76b9d5066d3cf2c9a917e4b",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/reachy/model-files.json",
+   "bytes": 3835,
+   "sha256": "737786264871549c7902054f05ee50beea7aeadc18df4f3182ca0f72bb9ed3c4",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/rwm-lite/LICENSE-rsl-rl.txt",
+   "bytes": 1632,
+   "sha256": "d96416ef724b3972dd9a8316008b1b51d8972c1be5fd0d38f0b4b1664b125e4e",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/rwm-lite/LICENSE-rwm-lite.txt",
+   "bytes": 11362,
+   "sha256": "ff28cacaef7b9919a0fb905136cf4ccffba5191522bf5d024c4339932c0edc28",
+   "outsideSimulators": false
+  },
+  {
+   "path": "/simulators/labs/uaibot/vendor/UAIbot-LICENSE.md",
+   "bytes": 1063,
+   "sha256": "452ae6ab2d66db46b2017cc4ea5edef7531df7b07860208336512a09d3de51db",
+   "outsideSimulators": false
+  }
+ ],
+ "totals": {
+  "routes": 52,
+  "revised": 52,
+  "wordsBefore": 36429,
+  "wordsAfter": 45147,
+  "protectedAssets": 32,
+  "outsideSimulators": 1
+ }
+}

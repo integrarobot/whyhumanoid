@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Robotic World Model"}]}</script>
 </head>
 <body>
@@ -44,6 +44,7 @@
 <p class="kicker">Learned research simulator</p><h1>Robotic World Model</h1>
 <p class="meta">Robotic Systems Lab, ETH Zurich · Sources reviewed 2026-11-30</p>
 <p class="lede">The published research models learn to predict robot-state transitions from data. Predicted rollouts provide a simulation environment for robust policy optimization and offline model-based reinforcement learning in the tasks studied. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A learned model of robot dynamics that predicts the next state from data.</p><p><strong>Use it for:</strong> Research on model-based reinforcement learning, and on where learned prediction differs from physics.</p><p><strong>Next:</strong> <a href="/simulators/labs/rwm-lite/">Run the RWM-U Lite forecast</a></p></section>
 <div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="/simulators/labs/rwm-lite/">Run the RWM-U Lite forecast <span aria-hidden="true">→</span></a></p><p class="simulator-access-note">Runs the published RWM-U Lite model for ANYmal D. It predicts states rather than integrating a contact-physics model.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Reproduction follows the repository’s instructions and requires the matching task, dependencies and training assets or checkpoint.</li></ul><p><a class="simulator-official" href="https://github.com/leggedrobotics/robotic_world_model_lite/blob/13a798e9d35dabf12c0e6e02977b25ec64dfb2bd/readme.md" target="_blank" rel="noopener noreferrer">Official model and setup <span aria-label="opens in a new tab">↗</span></a></p><p><a href="/simulators/robotic-world-model/#licence-and-access">Licence and access details</a></p></details></div>
 <section id="learned-run"><h2>Forecast eight steps for ANYmal D</h2>
 <p>Recorded on Apple Silicon CPU with PyTorch 2.15.0. The upstream checkpoint at iteration 5000 received 32 history steps. Its 5 recurrent model heads forecast body-frame velocity for the recorded actions. This is one rollout from the source dataset.</p>

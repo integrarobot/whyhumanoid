@@ -70,7 +70,7 @@ if (root) {
       world.setCommand(command()); display(world.sample());
       find('mass').textContent = `${world.massKg.toFixed(3)} kg in this model`;
       find('interface').textContent = `${world.config.inputSize} observations → ${world.config.outputSize} actions · 50 Hz`;
-      status.textContent = 'Asimov is ready. Choose a command and press Run policy to begin.';
+      status.textContent = 'Asimov is ready. Choose a command and press Run to begin.';
       loading.hidden = true;
       root.dataset.state = 'ready'; controls.forEach((c) => { c.disabled = false; }); load.textContent = 'Reload model with settings';
     } catch (e) {
@@ -103,7 +103,7 @@ if (root) {
   retry.addEventListener('click', loadModel);
   find('run').addEventListener('click', () => { if (world) { setPlaying(!playing); status.textContent = playing ? 'Fresh policy inference and physics in this browser.' : 'Paused; measurements preserved.'; } });
   find('step').addEventListener('click', () => { setPlaying(false); try { display(tick()); } catch (e) { error(e); } });
-  find('reset').addEventListener('click', () => { setPlaying(false); world.reset(); world.setCommand(command()); display(world.sample()); status.textContent = 'Initial conditions restored. Press Run policy.'; });
+  find('reset').addEventListener('click', () => { setPlaying(false); world.reset(); world.setCommand(command()); display(world.sample()); status.textContent = 'Initial conditions restored. Press Run.'; });
   for (const name of ['vx', 'vy', 'wz']) find(name).addEventListener('input', () => { updateLabels(); if (world) world.setCommand(command()); });
   for (const name of ['friction', 'force']) find(name).addEventListener('input', () => { updateLabels(); if (name === 'friction') settingsChanged(); });
   find('policy').addEventListener('change', settingsChanged);

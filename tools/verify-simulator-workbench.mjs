@@ -31,6 +31,8 @@ async function inspect(id,{run=true}={}){
   const after=await shell.evaluate(el=>el.simulatorWorkbench.getState().camera);check(JSON.stringify(cameraBefore)!==JSON.stringify(after),`${id}: mouse changes the view`);await action('fit').click();
  }
  if(run){
+  // Reachy's stored trajectory ends about 1 s after Run at 1x on a slow runner, so reading running and then pressing Pause can land after the end and start a new run. Play it at 0.25x so Pause is tested while it is still playing; same assertions, same trajectory.
+  if(id==='reachy')await shell.locator('select[aria-label="Playback speed"]').selectOption('0.25');
   await action('play').waitFor({state:'visible'});await page.waitForFunction(el=>!el.disabled,await action('play').elementHandle(),{timeout:90000});await action('play').click();if(id==='physical')await page.waitForFunction(()=>['running','complete','error'].includes(document.querySelector('[data-physical-lab]').dataset.phyState),null,{timeout:60000});await page.waitForTimeout(500);
   const state=await shell.evaluate(el=>el.simulatorWorkbench.getState());if(state.running){await action('play').click();await page.waitForTimeout(220);check(!await shell.evaluate(el=>el.simulatorWorkbench.getState().running),`${id}: pause stops playback`);}else check(id==='forecast'||id==='uaibot',`${id}: run finishes or enters running state`,state);
   if(await action('step').isEnabled()){await action('step').click();await page.waitForTimeout(250);check(!await shell.evaluate(el=>el.simulatorWorkbench.getState().running),`${id}: step leaves playback paused`);}

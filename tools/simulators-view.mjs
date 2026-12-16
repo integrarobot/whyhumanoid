@@ -4,6 +4,10 @@ import { simulatorAccess, renderSimulatorAccess, renderSimulatorLibrary } from '
 import { simulatorBuilderEntry } from './simulator-builder-view.mjs';
 import { renderTaskEngineButtons, renderTaskEngineDescription } from './task-engine-view.mjs';
 import { renderBuildYourOwn, renderChooser, renderContinue, renderEcosystemNav, renderProfileEcosystem, renderTryALab } from './simulators-ecosystem-view.mjs';
+import { editorial, labIdForPage, pageIntro, renderHero, renderHowItWorks, renderLabGuide, renderLabQuick, renderProfileUse, renderUses } from './simulators-editorial.mjs';
+import { workbenchProfiles } from '../simulators/assets/simulator-workbench-profiles.js';
+
+const editorialFor = (atlas) => editorial({ atlas, profiles: workbenchProfiles });
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -77,6 +81,7 @@ export function simulatorProfile(record, reviewedAt, atlas = null) {
 <p class="kicker">${escape(record.type)}</p><h1>${escape(record.name)}</h1>
 <p class="meta">${escape(record.providers.join(" · "))} · Sources reviewed ${escape(record.reviewedAt ?? reviewedAt)}</p>
 <p class="lede">${fact(record.functioning)}</p>
+${atlas ? renderProfileUse(editorialFor(atlas), record.slug) : ''}
 ${renderSimulatorAccess(record, experimentPaths[record.slug], { expanded: true })}
 ${record.slug === "robotic-world-model" ? learnedRun() : ""}
 ${atlas?.ecosystem ? renderProfileEcosystem(atlas.ecosystem, atlas, record) : ""}
@@ -89,6 +94,7 @@ ${sections.map(([heading, field]) => `<section id="${heading.toLowerCase().repla
 }
 
 export function simulatorLanding(atlas, { explorer = '' } = {}) {
+  const ed = editorialFor(atlas);
   const prototype = read("tools/simulators/landing.html");
   const hero = /<main class="page">([\s\S]*?)<\/main>/.exec(prototype)?.[1];
   if (!hero) throw new Error("Simulators landing source has no main element.");
@@ -109,25 +115,26 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
   const oldExperiments = hero.slice(hero.indexOf('<section id="humanoid"')).replace(/<section id="engines"[\s\S]*?<\/section>/, '')
     .replace('<section id="method"', '</details>\n<section id="method"')
     .replace(/(<button id="(?:humanoid-run|humanoid-compare|run|load-newton)"[^>]*)(>)/g, '$1 data-legacy-start disabled$2')
-    .replace(/(<section id="(humanoid|experiment|newton)"[\s\S]*?)(<\/section>)/g, (all, open, id, close) => `${open}${atlas.ecosystem ? renderContinue(atlas.ecosystem, [{ humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id]], { heading: 'h3' }) : ''}${close}`);
+    .replace(/(<section id="(humanoid|experiment|newton)"[\s\S]*?)(<\/section>)/g, (all, open, id, close) => `${open}${atlas.ecosystem ? renderContinue(atlas.ecosystem, [{ humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id]], { heading: 'h3' }) : ''}${close}\n${renderLabGuide(ed, { humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id], { heading: 'h3' })}`);
   const content = `<div class="page simulators-lab">
-<header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Plan a Unitree G1 workcell, make Asimov walk, then explore all ${atlas.simulators.length} simulators.</p></div></header>
-<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulators</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
+<header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>${renderHero(ed, atlas.simulators.length)}</p></div></header>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulation tools</a><a href="#how-it-works">How it works</a><a href="#business-uses">For companies</a><a href="#guide-g1">G1 guide</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
 <section id="workcell-planning" class="featured-lab" aria-label="Unitree G1 workcell planner"><header class="featured-lab-heading"><h2>Unitree G1 workcell planner</h2></header>
 ${workcell}
+${renderLabGuide(ed, 'g1', { heading: 'h3' })}
 ${atlas.ecosystem ? renderContinue(atlas.ecosystem, ['g1-workcell'], { heading: 'h3' }) : ''}
 </section>
-${atlas.ecosystem ? renderEcosystemNav(atlas.ecosystem) : ''}
-<section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">02 / Walking lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2><p>Choose Walk, press Run policy and try a push.</p></div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
+${atlas.ecosystem ? renderEcosystemNav(atlas.ecosystem, atlas) : ''}
+<section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">02 / Walking lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2>${renderLabQuick(ed, 'asimov')}</div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
 ${featured}
-<p class="featured-footnote">The model loads automatically (about 45 MB); physics waits for Run policy. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p>${extraRobots}${atlas.ecosystem ? renderContinue(atlas.ecosystem, ['asimov'], { heading: 'h3' }) : ''}</section>
+<p class="featured-footnote">The model loads automatically (about 45 MB); physics starts when you press Run. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p>${renderLabGuide(ed, 'asimov', { heading: 'h3' })}${extraRobots}${atlas.ecosystem ? renderContinue(atlas.ecosystem, ['asimov'], { heading: 'h3' }) : ''}</section>
 ${simulatorBuilderEntry()}
-${atlas.ecosystem ? renderBuildYourOwn(atlas.ecosystem) + renderTryALab(atlas.ecosystem, atlas) + renderChooser(atlas.ecosystem, atlas) : ''}
-<section class="method" id="deployment-labs" aria-labelledby="deployment-labs-title"><p class="eyebrow">From deployments to exercises</p><h2 id="deployment-labs-title">What slows down palletizing?</h2><p>Change how quickly a humanoid stacks boxes and how quickly a mobile robot removes pallets. See which step changes deliveries to dispatch in an illustrative two-minute shift.</p><p><a href="/simulators/labs/palletizing-flow/">Run the palletizing flow lab</a> · <a href="/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the pilot in Bor</a></p></section>
+${atlas.ecosystem ? renderBuildYourOwn(atlas.ecosystem) + renderHowItWorks(ed) + renderUses(ed) + renderTryALab(atlas.ecosystem, atlas) + renderChooser(atlas.ecosystem, atlas) : ''}
+<section class="method" id="deployment-labs" aria-labelledby="deployment-labs-title"><p class="eyebrow">From deployments to exercises</p><h2 id="deployment-labs-title">What slows down palletizing?</h2><p>Change how quickly a humanoid stacks boxes and how quickly a mobile robot removes pallets. See which step limits pallets reaching dispatch in an illustrative two-minute shift with invented timings.</p><p><a href="/simulators/labs/palletizing-flow/">Run the palletizing flow lab</a> · <a href="/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the pilot in Bor</a></p></section>
 ${library}
 <section class="more-labs" aria-labelledby="more-labs-title"><p class="eyebrow">Keep experimenting</p><h2 id="more-labs-title">More whyhumanoid labs</h2><p>Open the experiment you want to use. Each lab describes what it calculates.</p>
-<details class="secondary-labs" data-physical-details><summary>MuJoCo &amp; Bullet · physical robot laboratory</summary>${physical}</details>
-<details class="secondary-labs"><summary>Earlier guided task demo · object physics and recorded PyBullet runs</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics.</p>${taskLab}${renderTaskEngineDescription(atlas)}</details>
+<details class="secondary-labs" data-physical-details><summary>MuJoCo &amp; Bullet · physical robot laboratory</summary>${physical}${renderLabGuide(ed, 'physical', { heading: 'h3' })}</details>
+<details class="secondary-labs"><summary>Earlier guided task demo · object physics and recorded PyBullet runs</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics.</p>${taskLab}${renderTaskEngineDescription(atlas)}${renderLabGuide(ed, 'guided', { heading: 'h3' })}</details>
 <details class="secondary-labs" id="more-experiments"><summary>Contact and perturbation experiments · live physics and labelled recordings</summary><p data-legacy-loading role="status">Preparing the additional experiments…</p>
 ${oldExperiments}</section>
 `.replaceAll('./assets/', '/simulators/assets/')
@@ -135,7 +142,7 @@ ${oldExperiments}</section>
   return `${content}
 <section class="method" id="physical-calibration"><h2>Calibrate simulation against physical tests</h2><p><a href="/benchmarks/robobuilder/">RoboBuilder: the same robot in simulation and on a real course</a> shows why a simulated pass needs physical checking, and how failure videos can guide simulator corrections and robot redesigns. Read the protocol, separate test conditions and paired-data limits.</p><p>This is a documented co-design evaluation, separate from the engines and interactive labs above.</p></section>
 <section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · ${(atlas.resources ?? []).map(({ url, name }) => `<a href="${escape(url)}">${escape(name)}</a>`).join(" · ")}</p></section>
-${explorer}
+${explorer.replace('<div class="rme-body">', `${pageIntro(ed, 'explorer')}<div class="rme-body">`)}
 </div>`;
 }
 
@@ -146,8 +153,22 @@ export function simulatorLabPage(name) {
   const [, body] = prototype.match(/<main>([\s\S]*?)<\/main>/) ?? [];
   if (!title || !description || !body) throw new Error(`Invalid ${name} lab page.`);
   const head = prototype.match(/<(?:link rel="stylesheet"[^>]+>|script [^>]+><\/script>)/g)?.join("\n") ?? "";
-  return { title, description, head, body: `<div class="simulator-workbench simulator-${name}">${body.trim()}</div>` };
+  const ed = editorial();
+  const id = labIdForPage(workbenchProfiles, name);
+  // The quick start sits just above the working interface; the full guide follows it. The G1 page keeps its first
+  // screen for the planner, so its guide is below only.
+  const marker = labQuickMarkers[name];
+  let main = body.trim();
+  if (marker) {
+    if (main.split(marker).length !== 2) throw new Error(`Lab ${name}: quick-start marker not found once.`);
+    main = main.replace(marker, `${renderLabQuick(ed, id)}\n${marker}`);
+  }
+  return { title, description, head, body: `<div class="simulator-workbench simulator-${name}">${main}\n${renderLabGuide(ed, id)}</div>` };
 }
+const labQuickMarkers = {
+  'asimov-1': '<section class="locomotion-lab"', uaibot: '<div class="workbench">', bambot: '<div class="workbench">', reachy: '<div class="workbench">',
+  native: '<section class="lab"', 'manipulation-runs': '<section class="lab"', 'rwm-lite': '<section class="panel forecast-panel"', 'palletizing-flow': '<section data-palletizing-lab',
+};
 
 const legacySimulatorNames = new Map([
   ["NVIDIA Isaac Sim", "https://developer.nvidia.com/isaac/sim"],
