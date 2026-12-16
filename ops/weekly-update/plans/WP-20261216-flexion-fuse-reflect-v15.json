@@ -62,7 +62,7 @@
           "column": "C",
           "header": "DESCRIPTION",
           "expected_previous": "Flexion: unified robot foundation model combining command, motion and control, trained in simulation with reinforcement learning and deployable on humanoids, wheeled platforms and arms.",
-          "proposed": "Flexion robot intelligence: Reflect v1.5 (2026-12-03) is powered by FUSE, a simulation reinforcement-learning post-training pipeline. Flexion reports 98% aggregate success across 800 physical trials for eight selected skills (100 trials each); this is in-house task- and condition-specific evidence, not independent validation or customer production reliability. Source: https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning (reviewed 2026-12-16)."
+          "proposed": "Flexion: unified robot foundation model combining command, motion and control, trained in simulation with reinforcement learning and deployable on humanoids, wheeled platforms and arms. Reflect v1.5 (2026-12-03) is powered by FUSE, a simulation reinforcement-learning post-training pipeline. Flexion reports 98% aggregate success across 800 physical trials for eight selected skills (100 trials each); this is in-house task- and condition-specific evidence, not independent validation or customer production reliability. Source: https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning (reviewed 2026-12-16)."
         }
       ],
       "sources": [
@@ -74,5 +74,9 @@
         }
       ]
     }
-  ]
+  ],
+  "unwritten_revision": {
+    "previous_plan_sha256": "9eae859eb9ae191f0c50c79101eecd3a7f320afecb710a5cafaf7a0cff8c492f",
+    "reason": "Retain the entire existing source-qualified classification excerpt verbatim; new release facts extend the existing description, leaving Software enrichment H:W unchanged. No native cell of this plan has been written."
+  }
 }
