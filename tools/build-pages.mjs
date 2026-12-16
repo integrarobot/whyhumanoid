@@ -76,7 +76,7 @@ import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategor
 import { ASSESSMENTS_PATH, assessmentsDescription, readAssessments, renderAssessmentsPage, renderProfileAssessment } from './integrator-assessments-view.mjs';
 import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory, renderSoftwareComparison, renderSoftwareProfile, softwareAtlasExists } from './software-view.mjs';
 import { readExplorer, renderModelExplorer, robotModelExplorerHtml } from './robot-model-explorer-view.mjs';
-import { LAYERS_PATH, PATHWAYS_PATH, RECIPES_PATH, pathwayPath, renderLayers, renderPathway, renderPathwaysIndex, renderRecipes } from './simulators-ecosystem-view.mjs';
+import { LAYERS_PATH, PATHWAYS_PATH, RECIPES_PATH, pathwayPath, renderContinue, renderLayers, renderPathway, renderPathwaysIndex, renderRecipes } from './simulators-ecosystem-view.mjs';
 import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
 import { API_ORIGIN, BROWSER_API } from './build-app.mjs';
@@ -1355,6 +1355,13 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     files.set(`${RECIPES_PATH.slice(1)}index.html`, page({ title: 'Simulator recipes: tested first steps on your computer · whyhumanoid', description: 'Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more, marked tested or not executed.', path: RECIPES_PATH, section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Recipes']])}\n${renderRecipes(eco, atlas)}` }));
     files.set(`${LAYERS_PATH.slice(1)}index.html`, page({ title: 'Simulators: alternatives or complementary layers? · whyhumanoid', description: 'Check whether two robot simulation tools do the same job or work together, from documented relations and roles, before comparing them.', path: LAYERS_PATH, section: 'simulators', head: ecoHead, body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Compare']])}\n${renderLayers(eco, atlas)}` }));
   }
+  // Every dedicated lab ends with where to go next, derived from the same pathway records (SIM-R07).
+  const labContinue = (name) => {
+    if (!eco) return '';
+    const ids = eco.experiences.filter((e) => !e.generated && e.routes.some((r) => r.path?.startsWith(`/simulators/labs/${name}/`))).map((e) => e.id);
+    if (!ids.length) throw new Error(`Simulators lab ${name} has no experience in the ecosystem registry.`);
+    return `\n<div class="page eco-continue-wrap">${renderContinue(eco, ids)}</div>`;
+  };
   for (const name of simulatorLabs) {
     const { title, description, head, body } = simulatorLabPage(name);
     const path = `/simulators/labs/${name}/`;
@@ -1365,7 +1372,7 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     });
     files.set(`simulators/labs/${name}/index.html`, page({
       title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + labHead + simulatorWorkbenchAssets(),
-      body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
+      body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}${labContinue(name)}`,
     }));
   }
 }

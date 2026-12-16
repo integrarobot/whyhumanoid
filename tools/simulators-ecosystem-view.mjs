@@ -57,9 +57,14 @@ ${goals.map((g) => `<h3>${escape(g.label)}</h3><ul class="eco-list">${here.filte
 export function renderChooser(eco, atlas) {
   const opt = (kind, extra = []) => [...extra, ...eco.vocabularies[kind].map((v) => [v.id, v.label])].map(([id, l]) => `<option value="${escape(id)}">${escape(l)}</option>`).join('');
   const cards = eco.experiences.map((e) => {
-    const data = { goals: e.goals, classes: e.robot.classes, mobile: e.mobile, generated: Boolean(e.generated), routes: e.routes.map(({ mode, os, gpu, account }) => ({ mode, os, gpu, account: Boolean(account) })) };
+    const data = { goals: e.goals, classes: e.robot.classes, mobile: e.mobile, generated: Boolean(e.generated), routes: e.routes.map(({ mode, os, gpu, account, note, caveats, testedOs, support }) => ({ mode, os, gpu, account: Boolean(account), ...(note ? { note } : {}), ...(caveats ? { caveats: caveats.map((c) => ({ os: c.os, text: c.text, version: c.version, url: c.source.url })) } : {}), ...(testedOs ? { testedOs } : {}), ...(support ? { support } : {}) })) };
     const req = e.routes.filter((r) => r.mode === 'local-install').map((r) => `${(r.os ?? []).map((o) => label(eco, 'systems', o)).join(', ')} · ${gpuText[r.gpu]}`);
-    return `<li class="eco-option" data-chooser-item='${escape(JSON.stringify(data))}' data-title="${escape(e.title)}"><a href="${escape(e.generated ? e.profile : href(e.routes[0]))}"${e.generated ? '' : external(e.routes[0])}>${escape(e.title)}</a> <span class="eco-mode">${escape(label(eco, 'semanticKinds', e.semanticKind))}</span><span class="eco-reasons" data-chooser-reasons></span><br><span>${escape(e.question)}</span><br><span class="eco-meta">${e.routes.map((r) => escape(label(eco, 'accessModes', r.mode))).join(' · ')}${req.length ? ` · ${escape(req.join('; '))}` : ''} · ${escape(mobileText[e.mobile])}</span></li>`;
+    const support = e.routes.flatMap((r) => [
+      ...(r.testedOs ? [`<span class="eco-support">Tested here on ${escape(r.testedOs.map((o) => label(eco, 'systems', o)).join(', '))}</span>`] : r.support === 'documented' ? ['<span class="eco-support">Documented by the project; not tested here</span>'] : []),
+      ...(r.note ? [`<span class="eco-note">${escape(r.note)}</span>`] : []),
+      ...(r.caveats ?? []).map((c) => `<span class="eco-caveat">${escape(c.os.map((o) => label(eco, 'systems', o)).join(', '))}: ${escape(c.text)} (<a href="${escape(c.source.url)}" rel="noopener">${escape(c.version)}</a>)</span>`),
+    ]);
+    return `<li class="eco-option" data-chooser-item='${escape(JSON.stringify(data))}' data-title="${escape(e.title)}"><a href="${escape(e.generated ? e.profile : href(e.routes[0]))}"${e.generated ? '' : external(e.routes[0])}>${escape(e.title)}</a> <span class="eco-mode">${escape(label(eco, 'semanticKinds', e.semanticKind))}</span><span class="eco-reasons" data-chooser-reasons></span><br><span>${escape(e.question)}</span><br><span class="eco-meta">${e.routes.map((r) => escape(label(eco, 'accessModes', r.mode))).join(' · ')}${req.length ? ` · ${escape(req.join('; '))}` : ''} · ${escape(mobileText[e.mobile])}</span>${support.length ? `<br>${support.join(' ')}` : ''}</li>`;
   });
   return `<section id="find-your-setup" class="eco-section" aria-labelledby="find-your-setup-title"><p class="eyebrow">Find your setup</p><h2 id="find-your-setup-title">What can you do with your equipment?</h2>
 <p>Tell us your goal, robot and equipment. The answer explains each match from the recorded requirements. There is no score: unmet requirements are listed, never hidden.</p>
@@ -162,3 +167,36 @@ ${paths.length ? `<p>In the pathways: ${paths.map((w) => `<a href="${pathwayPath
 
 export const rolesFor = (eco, id) => eco?.projects.find((p) => p.id === id)?.roles ?? [];
 export const roleLabel = (eco, id) => label(eco, 'roles', id);
+
+/** Where to go after an experience: its pathway, the next step and why, from the same records as the pathways. No file
+ *  is converted between steps; a step is a learning sequence. */
+export function renderContinue(eco, ids, { heading = 'h2' } = {}) {
+  const ex = byId(eco.experiences);
+  const link = (e) => { const r = e.generated ? { path: e.profile } : e.routes[0]; return `<a href="${escape(href(r))}"${external(r)}>${escape(e.title)}</a>`; };
+  const items = [];
+  const shown = new Set(ids);
+  for (const id of ids) {
+    const e = ex.get(id);
+    if (!e) throw new Error(`continuation: unknown experience ${id}`);
+    for (const w of eco.workflows) {
+      const i = w.steps.findIndex((s) => s.experienceId === id);
+      if (i < 0) continue;
+      const step = w.steps[i];
+      const next = w.steps[i + 1];
+      const where = `<a href="${pathwayPath(w.id)}">${escape(w.title)}</a>, step ${i + 1} of ${w.steps.length}`;
+      if (next) {
+        shown.add(next.experienceId);
+        items.push(`<li>${where}. <strong>Next:</strong> ${link(ex.get(next.experienceId))}. <span class="eco-why">Why: ${escape(next.why)}</span>${step.carry ? ` <span class="eco-carry">Carry forward: ${escape(step.carry)}</span>` : ''}</li>`);
+      } else items.push(`<li>${where}: the last step of this pathway.</li>`);
+    }
+    for (const nextId of e.next ?? []) {
+      if (shown.has(nextId)) continue;
+      shown.add(nextId);
+      const n = ex.get(nextId);
+      items.push(`<li><strong>Related:</strong> ${link(n)}. <span class="eco-why">${escape(n.question)}</span></li>`);
+      if (items.length >= 4) break;
+    }
+  }
+  if (!items.length) return '';
+  return `<aside class="eco-continue" data-eco-continue aria-label="Continue from here"><${heading}>Continue from here</${heading}><ul>${items.join('')}</ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="${PATHWAYS_PATH}">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside>`;
+}

@@ -22,11 +22,15 @@ if (chooser) {
       if (route.gpu === 'required' && v.device !== 'gpu') unmet.push('needs an NVIDIA GPU');
       if (route.gpu === 'unknown') notes.push('GPU requirement not established');
       if (route.gpu === 'optional' && v.device !== 'gpu') notes.push('runs without a GPU; a GPU is optional');
+      if (route.testedOs) notes.push(route.testedOs.includes(v.os) ? `tested here on ${L.os[v.os]}` : `!tested here only on ${route.testedOs.map((o) => L.os[o]).join(', ')}; on ${L.os[v.os]} follow the project's documentation`);
+      else if (route.support === 'documented') notes.push('documented by the project; not tested here');
+      for (const c of route.caveats ?? []) if (c.os.includes(v.os)) notes.push(`!${L.os[v.os]}: ${c.text} (${c.version})`);
     } else if (v.device === 'phone') {
       if (item.mobile === 'not-supported') unmet.push('needs a computer');
       else if (item.mobile === 'desktop-recommended') notes.push('desktop recommended');
       else if (item.mobile === 'unknown') notes.push('mobile support not established');
     }
+    if (route.note) notes.push(route.note);
     if (route.account) notes.push('needs a provider account');
     return { route, unmet, notes };
   }

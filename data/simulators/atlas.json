@@ -4341,7 +4341,11 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "testedOs": [
+              "linux",
+              "macos"
+            ]
           },
           {
             "mode": "local-install",
@@ -4350,7 +4354,10 @@
             "os": [
               "linux"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "testedOs": [
+              "linux"
+            ]
           }
         ],
         "mobile": "works",
@@ -4641,7 +4648,10 @@
               "linux",
               "macos"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "testedOs": [
+              "linux"
+            ]
           }
         ],
         "mobile": "not-supported",
@@ -4680,7 +4690,10 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "testedOs": [
+              "linux"
+            ]
           },
           {
             "mode": "external-session",
@@ -4953,7 +4966,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -4994,6 +5008,7 @@
               "windows"
             ],
             "gpu": "optional",
+            "support": "documented",
             "note": "CPU-only on macOS"
           }
         ],
@@ -5033,7 +5048,8 @@
               "linux",
               "windows"
             ],
-            "gpu": "required"
+            "gpu": "required",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5073,7 +5089,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "optional"
+            "gpu": "optional",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5113,7 +5130,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5152,7 +5170,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5191,7 +5210,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5231,6 +5251,7 @@
               "windows"
             ],
             "gpu": "none",
+            "support": "documented",
             "note": "Docker image for linux/amd64"
           }
         ],
@@ -5271,6 +5292,7 @@
               "linux"
             ],
             "gpu": "required",
+            "support": "documented",
             "note": "Vulkan 1.3 GPU; macOS builds experimental"
           }
         ],
@@ -5309,6 +5331,7 @@
               "windows"
             ],
             "gpu": "unknown",
+            "support": "documented",
             "account": true
           }
         ],
@@ -5350,6 +5373,7 @@
               "windows"
             ],
             "gpu": "none",
+            "support": "documented",
             "account": true
           }
         ],
@@ -5388,7 +5412,8 @@
             "os": [
               "linux"
             ],
-            "gpu": "unknown"
+            "gpu": "unknown",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5428,7 +5453,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5469,7 +5495,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5508,7 +5535,8 @@
               "linux",
               "macos"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5548,7 +5576,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5586,7 +5615,21 @@
               "linux",
               "windows"
             ],
-            "gpu": "optional"
+            "gpu": "optional",
+            "support": "documented",
+            "caveats": [
+              {
+                "os": [
+                  "windows"
+                ],
+                "text": "ManiSkill documents limited Windows support for SAPIEN-based tasks: CPU simulation and rendering, no GPU simulation.",
+                "version": "ManiSkill documentation (latest), read 2026-12-16",
+                "source": {
+                  "url": "https://maniskill.readthedocs.io/en/latest/user_guide/getting_started/installation.html",
+                  "locator": "System Support paragraph and table; note on macOS Vulkan setup"
+                }
+              }
+            ]
           }
         ],
         "mobile": "not-supported",
@@ -5626,7 +5669,32 @@
               "macos"
             ],
             "gpu": "optional",
-            "note": "Best supported on Linux; GPU simulation needs NVIDIA on Linux"
+            "support": "documented",
+            "note": "Best supported on Linux; GPU simulation needs NVIDIA on Linux",
+            "caveats": [
+              {
+                "os": [
+                  "macos"
+                ],
+                "text": "The installation guide is contradictory for macOS: its text says there is no macOS support, while its table lists CPU simulation and rendering and a separate macOS page exists. Treat macOS as unclear.",
+                "version": "ManiSkill documentation (latest), read 2026-12-16",
+                "source": {
+                  "url": "https://maniskill.readthedocs.io/en/latest/user_guide/getting_started/installation.html",
+                  "locator": "System Support paragraph and table; note on macOS Vulkan setup"
+                }
+              },
+              {
+                "os": [
+                  "windows"
+                ],
+                "text": "Limited support on Windows: CPU simulation and rendering, no GPU simulation.",
+                "version": "ManiSkill documentation (latest), read 2026-12-16",
+                "source": {
+                  "url": "https://maniskill.readthedocs.io/en/latest/user_guide/getting_started/installation.html",
+                  "locator": "System Support paragraph and table; note on macOS Vulkan setup"
+                }
+              }
+            ]
           }
         ],
         "mobile": "not-supported",
@@ -5665,7 +5733,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "unknown"
+            "gpu": "unknown",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5704,7 +5773,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "unknown"
+            "gpu": "unknown",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5743,7 +5813,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "optional"
+            "gpu": "optional",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5782,7 +5853,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5821,7 +5893,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "optional"
+            "gpu": "optional",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5859,7 +5932,8 @@
               "linux",
               "macos"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5898,7 +5972,8 @@
               "linux",
               "windows"
             ],
-            "gpu": "required"
+            "gpu": "required",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5938,7 +6013,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -5978,7 +6054,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "optional"
+            "gpu": "optional",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -6019,7 +6096,8 @@
               "macos",
               "windows"
             ],
-            "gpu": "none"
+            "gpu": "none",
+            "support": "documented"
           }
         ],
         "mobile": "not-supported",
@@ -6058,6 +6136,7 @@
               "windows"
             ],
             "gpu": "required",
+            "support": "documented",
             "note": "CPU path for development only"
           }
         ],
@@ -6077,18 +6156,24 @@
         ],
         "status": "tested",
         "testedAt": "2026-12-16",
-        "environment": "Linux x86-64 CPU, Python 3.13.18, robosuite 1.5.2, MuJoCo 3.3.0",
+        "environment": "Linux x86-64 CPU, Python 3.13.18, robosuite 1.5.2, MuJoCo 3.3.0; full dependency versions in robosuite-1.5.2.constraints.txt",
         "steps": [
           "python -m venv venv && . venv/bin/activate",
-          "pip install \"mujoco==3.3.0\" \"robosuite==1.5.2\"",
+          "curl -O https://whyhumanoid.com/simulators/assets/recipes/robosuite-1.5.2.constraints.txt",
+          "pip install -c robosuite-1.5.2.constraints.txt \"mujoco==3.3.0\" \"robosuite==1.5.2\"",
           "curl -O https://whyhumanoid.com/simulators/assets/robosuite/lift_scripted.py",
           "MUJOCO_GL=disable python lift_scripted.py --out lift-runs.json"
         ],
-        "observed": "Six runs; the three nominal grasps lift the cube about 18.5 cm and pass robosuite's success check, the three high grasps fail. Two consecutive runs produced byte-identical JSON on the same machine.",
+        "observed": "Six runs; the three nominal grasps lift the cube about 18.5 cm and pass robosuite's success check, the three high grasps fail. Two consecutive runs produced byte-identical JSON on the same machine. An independent review run on macOS ARM64 with Python 3.12.16, robosuite 1.5.2 and MuJoCo 3.3.0 gave the same six outcomes and identical frames; only the producer environment differs.",
         "notTested": "Other platforms and MuJoCo versions. With MuJoCo 4.1.0 the environment failed to start.",
         "files": [
           "/simulators/assets/robosuite/lift_scripted.py",
-          "/simulators/assets/robosuite/lift-runs.json"
+          "/simulators/assets/robosuite/lift-runs.json",
+          "/simulators/assets/recipes/robosuite-1.5.2.constraints.txt"
+        ],
+        "testedOs": [
+          "linux",
+          "macos"
         ]
       },
       {
@@ -6101,10 +6186,11 @@
         ],
         "status": "tested",
         "testedAt": "2026-12-16",
-        "environment": "Linux x86-64 CPU without NVIDIA GPU, Python 3.11, ManiSkill 3.0.1, SAPIEN 3.0.3 with Mesa lavapipe Vulkan",
+        "environment": "Linux x86-64 CPU without NVIDIA GPU, Python 3.11.18, ManiSkill 3.0.1, SAPIEN 3.0.3 with Mesa lavapipe Vulkan; full dependency versions in maniskill-3.0.1.constraints.txt. Tested on Linux only.",
         "steps": [
           "python3.11 -m venv venv && . venv/bin/activate",
-          "pip install \"mani_skill==3.0.1\"",
+          "curl -O https://whyhumanoid.com/simulators/assets/recipes/maniskill-3.0.1.constraints.txt",
+          "pip install -c maniskill-3.0.1.constraints.txt \"mani_skill==3.0.1\" \"sapien==3.0.3\"",
           "sudo apt install mesa-vulkan-drivers   # only if no Vulkan driver is present",
           "curl -O https://whyhumanoid.com/simulators/assets/maniskill/pickcube_scripted.py",
           "python pickcube_scripted.py --out pickcube-runs.json"
@@ -6113,7 +6199,11 @@
         "notTested": "GPU simulation, rendering and camera observations. ManiSkill asset terms vary; no asset is redistributed here.",
         "files": [
           "/simulators/assets/maniskill/pickcube_scripted.py",
-          "/simulators/assets/maniskill/pickcube-runs.json"
+          "/simulators/assets/maniskill/pickcube-runs.json",
+          "/simulators/assets/recipes/maniskill-3.0.1.constraints.txt"
+        ],
+        "testedOs": [
+          "linux"
         ]
       },
       {
@@ -6125,16 +6215,23 @@
         ],
         "status": "tested",
         "testedAt": "2026-12-16",
-        "environment": "Linux x86-64 CPU, Python 3.12, pybullet 3.2.7 compiled from source, gym-pybullet-drones 2.2.0 at commit a997b05",
+        "environment": "Linux x86-64 CPU, Python 3.12.3, gym-pybullet-drones 2.2.0 at commit a997b0528a04472111db0d777d17086ab12e8630, pybullet 3.2.7 compiled from source; full dependency versions in gym-pybullet-drones-a997b05.constraints.txt",
         "steps": [
           "git clone https://github.com/learnsyslab/gym-pybullet-drones.git && cd gym-pybullet-drones",
+          "git checkout a997b0528a04472111db0d777d17086ab12e8630",
           "python3.12 -m venv venv && . venv/bin/activate",
-          "pip install -e .   # compiles pybullet; needs a C compiler",
+          "curl -O https://whyhumanoid.com/simulators/assets/recipes/gym-pybullet-drones-a997b05.constraints.txt",
+          "pip install -c gym-pybullet-drones-a997b05.constraints.txt -e .   # compiles pybullet; needs a C compiler",
           "cd gym_pybullet_drones/examples && python pid.py --gui False --plot False --duration_sec 4"
         ],
         "observed": "The example ran 960 steps at 240 Hz for three drones in 0.7 s of wall-clock time and wrote flight logs.",
         "notTested": "GUI, video recording, the reinforcement-learning examples and Betaflight SITL.",
-        "files": []
+        "files": [
+          "/simulators/assets/recipes/gym-pybullet-drones-a997b05.constraints.txt"
+        ],
+        "testedOs": [
+          "linux"
+        ]
       },
       {
         "id": "dm-control-cartpole",
@@ -6153,7 +6250,10 @@
         ],
         "observed": "200 steps with zero action returned a total reward of 0.001: without a controller the pole does not swing up. Replace the zero action with your controller.",
         "notTested": "Rendering backends and the Colab tutorial.",
-        "files": []
+        "files": [],
+        "testedOs": [
+          "linux"
+        ]
       },
       {
         "id": "robocasa-kitchen",
@@ -6165,17 +6265,17 @@
         ],
         "status": "not-executed",
         "testedAt": null,
-        "environment": "As documented by RoboCasa v1.0.1: Python 3.11 conda environment, robosuite master branch",
+        "environment": "Commands from the RoboCasa README at commit 8471065f52d088a0070d310c0d6ed599d099089e (package version 1.0.1; there is no v1.0.1 tag), reviewed on 2026-12-16. That README asks for the robosuite master branch; master was at 5ce6643f3092639d08f7b0f90ed1c6a84f50552c on that day. RoboCasa 1.0.1 checks for MuJoCo 3.3.1, numpy 2.2.5 and robosuite 1.5.2 or later. Not executed.",
         "steps": [
           "conda create -c conda-forge -n robocasa python=3.11 && conda activate robocasa",
-          "git clone https://github.com/ARISE-Initiative/robosuite && cd robosuite && pip install -e . && cd ..",
-          "git clone https://github.com/robocasa/robocasa && cd robocasa && pip install -e .",
+          "git clone https://github.com/ARISE-Initiative/robosuite && cd robosuite && git checkout 5ce6643f3092639d08f7b0f90ed1c6a84f50552c && pip install -e . && cd ..",
+          "git clone https://github.com/robocasa/robocasa && cd robocasa && git checkout 8471065f52d088a0070d310c0d6ed599d099089e && pip install -e .",
           "python -m robocasa.scripts.setup_macros",
           "python -m robocasa.scripts.download_kitchen_assets   # about 10 GB",
           "python -c \"import gymnasium as gym, robocasa; from robocasa.utils.env_utils import run_random_rollouts; env = gym.make('robocasa/PickPlaceCounterToCabinet', split='pretrain', seed=0); run_random_rollouts(env, num_rollouts=1, num_steps=100, video_path='/tmp/test.mp4')\""
         ],
         "observed": null,
-        "blocker": "Not executed here: the kitchen asset download (about 10 GB) exceeds this verification environment's budget. The commands are copied from the RoboCasa README.",
+        "blocker": "Not executed here: the kitchen asset download (about 10 GB) exceeds this verification environment's budget. The commands follow the RoboCasa README at the pinned commit; the robosuite commit is the master branch on the review day, not a combination anyone has tested here.",
         "notTested": "Everything.",
         "files": []
       },
@@ -6383,7 +6483,7 @@
           },
           {
             "experienceId": "manipulation-runs",
-            "why": "Inspect real robosuite and ManiSkill runs where only the cube placement or grasp height changes.",
+            "why": "Inspect recorded runs from two separate stacks, robosuite on MuJoCo and ManiSkill on SAPIEN, where only the cube placement or grasp height changes.",
             "carry": "The run JSON and the script to reproduce it."
           },
           {
@@ -6398,7 +6498,7 @@
           }
         ],
         "unsupported": [
-          "robosuite, RoboCasa and ManiSkill are complementary layers, not interchangeable engines: robosuite and ManiSkill run on different physics (MuJoCo and SAPIEN).",
+          "RoboCasa builds on robosuite, which runs on MuJoCo: that is one stack. ManiSkill on SAPIEN is a separate task-framework stack, a candidate alternative to robosuite rather than a layer of it. The recorded Lift and PickCube runs are different tasks with different success checks, not a shared benchmark.",
           "Recorded runs are not recomputed when you choose another preset."
         ],
         "nextOutside": [

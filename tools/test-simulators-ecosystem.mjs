@@ -82,7 +82,7 @@ test('pathways, recipes, layers and the lab list link only to real routes', () =
     const href = a.getAttribute('href');
     if (/^https:\/\//.test(href) || href.startsWith('#')) continue;
     const url = new URL(href, 'https://whyhumanoid.com');
-    assert.ok(url.pathname.endsWith('/') || /\.(json|py|glb|zip)$/.test(url.pathname), href);
+    assert.ok(url.pathname.endsWith('/') || /\.(json|py|glb|zip|txt)$/.test(url.pathname), href);
     if (url.pathname.endsWith('/')) assert.doesNotThrow(() => read(`${url.pathname.slice(1)}index.html`), href);
   }
   for (const w of atlas.ecosystem.workflows) assert.doesNotThrow(() => read(`${pathwayPath(w.id).slice(1)}index.html`), w.id);

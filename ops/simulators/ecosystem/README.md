@@ -4,7 +4,7 @@ Javier approved it on 16 December 2026: Claude implements, Codex reviews. `/simu
 
 ## Sources and generation
 
-- `data/simulators/atlas.json` is the master projection (`tools/export-simulators.mjs --from <export>`). Its `ecosystem` field is built from the reviewed registry `tools/simulators/ecosystem.json` by `tools/simulators-ecosystem.mjs` (`--check` in CI). API `/v1/atlases/simulators` and MCP `get_atlas name=simulators` serve the same file, so the ecosystem reaches agents without a Worker deploy.
+- `data/simulators/atlas.json` is the master projection (`tools/export-simulators.mjs --from <export>`). Its `ecosystem` field is built from the reviewed registry `tools/simulators/ecosystem.json` by `tools/simulators-ecosystem.mjs` (`--check` in CI). The public JSON `/data/simulators/atlas.json` and MCP `get_atlas name=simulators` (which reads that same published file) carry it, so the ecosystem reaches agents without a Worker deploy. There is no `/v1/atlases/simulators` HTTP route.
 - The eight new identities and the ManiSkill run mode come from the master. They are written natively by Codex through plan `ops/weekly-update/plans/WP-20261216-simulators-ecosystem-01.json`, never by rebuilding the tab.
 - Views: `tools/simulators-ecosystem-view.mjs`, assembled by `tools/simulators-view.mjs` and `tools/build-pages.mjs`. Progressive enhancement: `simulators/assets/simulator-ecosystem.js`. Without JavaScript, every experience, route, pathway and recipe stays listed.
 

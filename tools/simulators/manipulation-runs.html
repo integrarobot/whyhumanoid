@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Replay scripted pick runs recorded with robosuite on MuJoCo and ManiSkill on SAPIEN, change the seed or grasp height, and reproduce them with the published scripts.">
-  <title>Recorded manipulation runs · robosuite and ManiSkill · Why Humanoid?</title>
+  <title>Recorded manipulation runs · robosuite and ManiSkill · whyhumanoid</title>
   <link rel="stylesheet" href="manipulation.css">
   <script type="module" src="manipulation.js"></script>
 </head>
@@ -19,6 +19,7 @@
         <label>Cube placement <select id="seed" disabled></select></label>
         <label>Grasp height <select id="grasp" disabled></select></label>
         <p id="status" role="status">Loading recorded runs…</p>
+        <button id="retry" type="button" hidden>Try again</button>
       </div>
       <figure>
         <canvas id="scene" aria-label="Side view of the gripper and cube, and their heights over time"></canvas>

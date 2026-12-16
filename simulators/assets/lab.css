@@ -824,6 +824,8 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
 .eco-results h3 { margin:24px 0 8px; font-size:var(--fs-card-sub); }
 .eco-reasons { display:block; color:var(--bone-2); font-size:var(--fs-small); }
 .eco-reasons .eco-unmet { color:var(--amber); }
+.eco-support, .eco-note, .eco-caveat { display:inline-block; color:var(--bone-2); font-size:var(--fs-small); margin-right:.6em; }
+.eco-caveat { color:var(--amber); }
 .eco-summary { color:var(--bone); font-size:var(--fs-small); }
 .eco-steps { padding-left:1.4em; display:grid; gap:20px; }
 .eco-card { border:1px solid var(--line-2); padding:16px 18px; background:var(--ink-1); }
@@ -835,6 +837,7 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
 .eco-routes { display:flex; flex-wrap:wrap; gap:8px 18px; }
 .eco-route { min-height:34px; display:inline-flex; gap:8px; align-items:center; }
 .eco-recipe { border-top:1px solid var(--line-2); padding-top:20px; margin-top:28px; }
+.eco-recipe p, .eco-recipe li, .eco-continue li { overflow-wrap:anywhere; }
 .eco-recipe pre { overflow-x:auto; background:var(--ink-1); border:1px solid var(--line-2); padding:12px; font-size:var(--fs-meta); }
 .eco-recipe[data-status="not-executed"] .eco-kind { color:var(--bone-2); }
 .eco-layers { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px 16px; margin:20px 0; }
@@ -844,3 +847,8 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
 .simulator-role-filter select { display:block; min-height:44px; margin-top:6px; padding:8px 10px; background:var(--ink-1); color:var(--bone); border:1px solid var(--line-2); border-radius:0; font:inherit; }
 .simulator-role-filter { max-width: 100%; flex-wrap: wrap; min-width: 0; }
 .simulator-role-filter select { max-width: 100%; min-width: 0; }
+.eco-continue { margin:28px 0 12px; padding:16px 18px; border:1px solid var(--line-2); }
+.eco-continue h2, .eco-continue h3 { margin:0 0 10px; font-size:var(--fs-card-sub); }
+.eco-continue ul { margin:0 0 10px; padding-left:1.2em; display:grid; gap:8px; }
+.eco-continue .eco-why, .eco-continue .eco-carry { color:var(--bone-2); font-size:var(--fs-small); }
+.eco-continue-wrap { padding-top:0; }

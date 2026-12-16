@@ -53,7 +53,7 @@ function draw() {
   context.strokeStyle = "#35332F";
   context.fillStyle = "#C3BEB6";
   context.beginPath(); context.moveTo(sx(-0.25), sz(-0.02)); context.lineTo(sx(0.25), sz(-0.02)); context.stroke();
-  context.fillText("Side view · metres from the cube's start", 20, 16);
+  context.fillText(["Side view · metres from the cube's start", "Side view · metres from cube start", "Side view (m)"].find((t) => context.measureText(t).width <= sideW - 24) ?? "Side view (m)", 20, 16);
   context.beginPath();
   run.frames.slice(0, index + 1).forEach((p, i) => { const x = sx(p.eef[0] - c0[0]), z = sz(p.eef[2] - c0[2]); i ? context.lineTo(x, z) : context.moveTo(x, z); });
   context.strokeStyle = "#FFBA5E"; context.lineWidth = 2; context.stroke(); context.lineWidth = 1;
@@ -65,12 +65,14 @@ function draw() {
   context.beginPath(); context.moveTo(gx - gap, gz - 14); context.lineTo(gx - gap, gz + 4); context.moveTo(gx + gap, gz - 14); context.lineTo(gx + gap, gz + 4); context.moveTo(gx - gap, gz - 14); context.lineTo(gx + gap, gz - 14); context.stroke();
   context.lineWidth = 1;
   // Height chart: gripper and cube height above the cube's start over the whole run, with the current time.
-  const ox = narrow ? 20 : sideW + 30, oy = narrow ? sideH + 10 : 10, cw = (narrow ? width : width - sideW) - 50, ch = (narrow ? height - sideH : height) - 40;
+  const ox = narrow ? 20 : sideW + 30, oy = narrow ? sideH + 10 : 10, cw = (narrow ? width : width - sideW) - 76, ch = (narrow ? height - sideH - 24 : height) - 40; // narrow: keep the legend above the view-control hint
   const last = run.frames.at(-1).t;
   const px = (t) => ox + (t / last) * cw;
   const py = (m) => oy + ch - ((m + 0.05) / 0.4) * ch;
   context.fillStyle = "#C3BEB6";
-  context.fillText("Height above the cube's start (m) over time (s)", ox, oy + 6);
+  // The longest caption that fits the chart's width; nothing is cut at phone widths.
+  const caption = ["Height above the cube's start (m) over time (s)", "Height above cube start (m) vs time (s)", "Height (m) vs time (s)"].find((t) => context.measureText(t).width <= cw + 30) ?? "Height (m) vs time (s)";
+  context.fillText(caption, ox, oy + 6);
   context.strokeStyle = "#35332F";
   for (const m of [0, 0.1, 0.2, 0.3]) { context.beginPath(); context.moveTo(ox, py(m)); context.lineTo(ox + cw, py(m)); context.stroke(); context.fillText(m.toFixed(1), ox + cw + 4, py(m) + 4); }
   for (const [key, colour] of [["eef", "#FFBA5E"], ["cube", "#EAE6DD"]]) {
@@ -99,6 +101,7 @@ function renderTable() {
 
 function selectRun() {
   stop();
+  if (!data) return;
   run = data.runs.find((r) => String(r.seed) === seed.value && String(r.grasp_offset_m) === grasp.value) ?? data.runs[0];
   time.max = String(run.frames.length - 1);
   time.value = "0";
@@ -108,47 +111,87 @@ function selectRun() {
   find("criterion").textContent = data.success;
   find("status").textContent = `Recorded output · ${run.succeeded ? (run.successAtEnd ? "this run passes the task's success check and still passes at the end" : "this run passes the task's success check, then loses it") : "this run never passes the task's success check"}`;
   renderTable();
+  syncUrl();
   draw();
 }
 
-async function selectProducer() {
+// Each load starts from an empty state: nothing from the previous framework can be shown, replayed, downloaded or
+// recorded while another one loads or after it fails. A newer choice makes any older response irrelevant.
+let loadToken = 0;
+const dependent = [seed, grasp, time, play];
+
+function clearState(message) {
   stop();
+  data = undefined;
+  run = undefined;
+  dependent.forEach((c) => { c.disabled = true; });
+  seed.replaceChildren();
+  grasp.replaceChildren();
+  time.max = "0";
+  time.value = "0";
+  time.removeAttribute("aria-valuetext");
+  for (const id of ["provenance", "criterion"]) find(id).textContent = "";
+  for (const id of ["phase", "lift", "opening", "success"]) find(id).textContent = "—";
+  find("time-label").textContent = "0.00 s";
+  find("runs").replaceChildren();
+  find("download").hidden = true;
+  find("retry").hidden = true;
+  if (context) { context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height); }
+  find("status").textContent = message;
+}
+
+function syncUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set("producer", producer.value);
+  if (run) {
+    url.searchParams.set("seed", String(run.seed));
+    if (run.grasp_offset_m) url.searchParams.set("grasp", "high"); else url.searchParams.delete("grasp");
+  }
+  history.replaceState(null, "", url);
+}
+
+async function selectProducer(wanted = {}) {
+  const token = ++loadToken;
   const id = producer.value;
-  find("status").textContent = "Loading recorded runs…";
-  try {
-    if (!loaded[id]) {
+  clearState("Loading recorded runs…");
+  let loadedData = loaded[id];
+  if (!loadedData) {
+    try {
       const response = await fetch(sources[id].url);
       if (!response.ok) throw new Error(String(response.status));
-      loaded[id] = await response.json();
+      loadedData = await response.json();
+      if (!Array.isArray(loadedData?.runs) || !loadedData.runs.length) throw new Error("no runs");
+      loaded[id] = loadedData;
+    } catch {
+      if (token !== loadToken) return;
+      clearState(`The ${sources[id].label} recordings are unavailable. Try again, choose the other framework, or use the download links below.`);
+      find("retry").hidden = false;
+      return;
     }
-  } catch {
-    run = undefined;
-    find("status").textContent = "These recorded runs are unavailable. Download them from the links below or reload the page.";
-    return;
   }
-  data = loaded[id];
-  const keep = [seed.value, grasp.value];
+  if (token !== loadToken) return;
+  data = loadedData;
   seed.replaceChildren(...[...new Set(data.runs.map((r) => r.seed))].map((s) => new Option(`Seed ${s}`, String(s))));
   grasp.replaceChildren(...[...new Set(data.runs.map((r) => r.grasp_offset_m))].map((g) => new Option(g ? `${g * 100} cm too high` : "Nominal", String(g))));
-  if ([...seed.options].some((o) => o.value === keep[0])) seed.value = keep[0];
-  if ([...grasp.options].some((o) => o.value === keep[1])) grasp.value = keep[1];
+  if (wanted.seed && [...seed.options].some((o) => o.value === wanted.seed)) seed.value = wanted.seed;
+  if (wanted.grasp !== undefined && [...grasp.options].some((o) => o.value === wanted.grasp)) grasp.value = wanted.grasp;
   const download = find("download");
   download.href = sources[id].url;
   download.hidden = false;
-  const url = new URL(location.href);
-  url.searchParams.set("producer", id);
-  history.replaceState(null, "", url);
+  dependent.forEach((c) => { c.disabled = false; });
   selectRun();
 }
 
 function togglePlayback() {
   if (animation !== undefined) { stop(); return; }
+  if (!run) return;
   if (Number(time.value) === Number(time.max)) time.value = "0";
   const offset = run.frames[Number(time.value)].t, began = performance.now();
   play.textContent = "Pause run";
   function tick(now) {
     const elapsed = (now - began) / 1000 * playbackSpeed + offset;
     let index = Number(time.value);
+    if (!run) { stop(); return; }
     while (index + 1 < run.frames.length && run.frames[index + 1].t <= elapsed) index += 1;
     time.value = String(index);
     draw();
@@ -160,25 +203,22 @@ function togglePlayback() {
 
 const params = new URLSearchParams(location.search);
 for (const [id, { label }] of Object.entries(sources)) producer.add(new Option(label, id, false, params.get("producer") === id));
-const wantedSeed = params.get("seed"), wantedGrasp = params.get("grasp");
-await selectProducer();
-if (wantedSeed && [...seed.options].some((o) => o.value === wantedSeed)) seed.value = wantedSeed;
-if (wantedGrasp === "high") grasp.value = [...grasp.options].at(-1).value;
-if (data) selectRun();
-[producer, seed, grasp, time, play].forEach((control) => { control.disabled = !data; });
+const initial = { seed: params.get("seed") ?? undefined, grasp: params.get("grasp") === "high" ? "0.05" : undefined };
 producer.disabled = false;
-producer.addEventListener("change", async () => { await selectProducer(); [seed, grasp, time, play].forEach((c) => { c.disabled = !data; }); });
+producer.addEventListener("change", () => { const keep = run ? { seed: String(run.seed), grasp: String(run.grasp_offset_m) } : {}; selectProducer(keep); });
 seed.addEventListener("change", selectRun);
 grasp.addEventListener("change", selectRun);
 time.addEventListener("input", () => { stop(); draw(); });
 play.addEventListener("click", togglePlayback);
+find("retry").addEventListener("click", () => selectProducer(initial));
+await selectProducer(initial);
 canvas.simulatorController = {
   get ready() { return Boolean(run); }, get running() { return animation !== undefined; },
-  play() { if (animation === undefined) togglePlayback(); }, pause: stop,
-  step() { stop(); time.value = String(Math.min(Number(time.max), Number(time.value) + 1)); draw(); },
-  reset() { stop(); time.value = "0"; draw(); },
+  play() { if (run && animation === undefined) togglePlayback(); }, pause: stop,
+  step() { if (!run) return; stop(); time.value = String(Math.min(Number(time.max), Number(time.value) + 1)); draw(); },
+  reset() { if (!run) return; stop(); time.value = "0"; draw(); },
   setSpeed(value) { const active = animation !== undefined; stop(); playbackSpeed = value; if (active) togglePlayback(); },
-  getRecord: () => ({ schemaVersion: 1, mode: "Recorded engine output; no fresh physics", producer: data.producer, task: data.task, controller: data.controller, policy: data.policy, run: { id: run.id, seed: run.seed, grasp_offset_m: run.grasp_offset_m, succeeded: run.succeeded, successStep: run.successStep, successAtEnd: run.successAtEnd, successFrames: run.successFrames }, frame: Number(time.value), frames: run.frames }),
+  getRecord: () => (run && data ? { schemaVersion: 1, mode: "Recorded engine output; no fresh physics", selectedProducer: producer.value, producer: data.producer, task: data.task, controller: data.controller, policy: data.policy, run: { id: run.id, seed: run.seed, grasp_offset_m: run.grasp_offset_m, succeeded: run.succeeded, successStep: run.successStep, successAtEnd: run.successAtEnd, successFrames: run.successFrames }, frame: Number(time.value), frames: run.frames } : null),
 };
 new ResizeObserver(draw).observe(canvas);
 document.querySelector(".lab").setAttribute("aria-busy", "false");

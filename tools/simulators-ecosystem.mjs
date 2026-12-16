@@ -2,7 +2,7 @@
 // Simulators ecosystem layer (WH-SIMULATORS-ECOSYSTEM-20261216-01, Javier, 16 December 2026).
 // The reviewed registry tools/simulators/ecosystem.json adds roles, documented relations, experiences with access
 // routes, goal pathways and tested recipes over the master-derived atlas. It is embedded as `ecosystem` in
-// data/simulators/atlas.json, so the web, /v1/atlases/simulators and MCP get_atlas read the same records.
+// data/simulators/atlas.json, so the web, the public JSON /data/simulators/atlas.json and MCP get_atlas name=simulators read the same records.
 //   node tools/simulators-ecosystem.mjs           rewrite the ecosystem field of the atlas
 //   node tools/simulators-ecosystem.mjs --check   fail if the atlas field differs from the registry
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -58,6 +58,9 @@ export function buildEcosystem(atlas, source = loadEcosystemSource(), { workbenc
     const route = source.setupRoutes?.[s.slug];
     if (!route) fail(`no setup route for ${s.slug}`);
     if (!sets.accessModes.has(route.mode) || !['none', 'optional', 'required', 'unknown'].includes(route.gpu) || !route.os?.every((o) => sets.systems.has(o))) fail(`invalid setup route for ${s.slug}`);
+    for (const c of route.caveats ?? []) {
+      if (!c.os?.length || !c.os.every((o) => sets.systems.has(o)) || !c.text || !c.version || new URL(c.source?.url).protocol !== 'https:' || !c.source.locator) fail(`setup route ${s.slug}: a caveat needs systems, text, a version and an https source with locator`);
+    }
     const access = simulatorAccess(s, null);
     const project = source.projects.find((p) => p.id === s.id);
     setup.push({
@@ -65,7 +68,7 @@ export function buildEcosystem(atlas, source = loadEcosystemSource(), { workbenc
       robot: { name: 'As supported by the project', classes: ['any'] }, goals: project.goals,
       question: `How do I start with ${s.name} on my own equipment?`, change: 'Everything the official environment allows.',
       output: access.description, limits: access.note,
-      routes: [{ mode: route.mode, url: access.setupUrl, label: access.setupLabel, os: route.os, gpu: route.gpu, ...(route.account ? { account: true } : {}), ...(route.note ? { note: route.note } : {}) }],
+      routes: [{ mode: route.mode, url: access.setupUrl, label: access.setupLabel, os: route.os, gpu: route.gpu, support: 'documented', ...(route.account ? { account: true } : {}), ...(route.note ? { note: route.note } : {}), ...(route.caveats ? { caveats: route.caveats } : {}) }],
       mobile: 'not-supported', next: [], profile: `/simulators/${s.slug}/`, generated: true,
     });
   }
@@ -122,14 +125,20 @@ export function buildEcosystem(atlas, source = loadEcosystemSource(), { workbenc
     if (recipeIds.has(r.id) || !exp.has(r.experienceId) || r.projectIds.some((id) => !ids.has(id))) fail(`recipe ${r.id}: duplicate or unknown reference`);
     recipeIds.add(r.id);
     if (!r.steps?.length || !r.environment) fail(`recipe ${r.id}: steps and environment are required`);
-    if (r.status === 'tested') { if (!DATE.test(r.testedAt) || !r.observed) fail(`recipe ${r.id}: a tested recipe needs testedAt and observed output`); }
-    else if (r.status === 'not-executed') { if (r.testedAt !== null || !r.blocker) fail(`recipe ${r.id}: a recipe not executed has no test date and names its blocker`); }
+    if (r.status === 'tested') { if (!DATE.test(r.testedAt) || !r.observed || !r.testedOs?.length || !r.testedOs.every((o) => sets.systems.has(o))) fail(`recipe ${r.id}: a tested recipe needs testedAt, the systems it ran on and observed output`); }
+    else if (r.status === 'not-executed') { if (r.testedAt !== null || r.testedOs || !r.blocker) fail(`recipe ${r.id}: a recipe not executed has no test date and names its blocker`); }
     else fail(`recipe ${r.id}: unknown status`);
     for (const f of r.files) if (!existsSync(new URL(f.slice(1), root))) fail(`recipe ${r.id}: missing file ${f}`);
   }
   for (const e of experiences) for (const r of e.routes) {
     const hash = r.path && new URL(r.path, 'https://x').hash.slice(1);
     if (r.path?.startsWith('/simulators/recipes/') && !recipeIds.has(hash)) fail(`experience ${e.id}: unknown recipe ${hash}`);
+  }
+  // A route to a tested recipe carries the systems it was actually run on; the project's own documentation is not a test.
+  const recipeById = new Map(source.recipes.map((r) => [r.id, r]));
+  for (const e of experiences) for (const r of e.routes) {
+    const recipe = r.path?.startsWith('/simulators/recipes/') && recipeById.get(new URL(r.path, 'https://x').hash.slice(1));
+    if (recipe?.status === 'tested') r.testedOs = recipe.testedOs;
   }
   if (requirePages && missingPages.size) fail(`unpublished pages: ${[...missingPages].join(', ')}`);
   const { setupRoutes, ...rest } = source;

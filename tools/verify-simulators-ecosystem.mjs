@@ -69,7 +69,7 @@ try {
     await page.waitForTimeout(200);
     check(new URL(page.url()).searchParams.has('setup_goal'), 'keyboard: changing the goal updates the shareable URL');
     await page.goto(`${base}/simulators/compare/`);
-    const pairs = [['sim_isaac_lab', 'sim_isaac_sim', /Complementary layers/], ['sim_robosuite', 'sim_maniskill', /alternatives|Different roles/], ['sim_mujoco_menagerie', 'sim_gym_pybullet_drones', /Different jobs|Different roles/]];
+    const pairs = [['sim_isaac_lab', 'sim_isaac_sim', /Complementary layers/], ['sim_robosuite', 'sim_maniskill', /Candidate alternatives/], ['sim_robocasa', 'sim_robosuite', /Complementary layers/], ['sim_mujoco_menagerie', 'sim_gym_pybullet_drones', /Different jobs|Different roles/]];
     for (const [a, b, expected] of pairs) {
       await page.locator('[data-layers] [name="a"]').selectOption(a);
       await page.locator('[data-layers] [name="b"]').focus();
@@ -101,6 +101,87 @@ try {
       check(/never passes/.test(await page.locator('#status').textContent()), `${producer}: the high grasp is shown as a failure`);
     }
     check(errors.length === 0, 'manipulation lab: no script or CSP errors', errors.slice(0, 3));
+    await page.close();
+  }
+
+  // SIM-R05: route notes, version-scoped platform caveats and tested-versus-documented support reach the chooser.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${base}/simulators/?setup_goal=manipulation&setup_robot=arm&setup_device=laptop&setup_os=macos#find-your-setup`);
+    const reasons = await page.locator('[data-chooser-results] .eco-option', { hasText: 'ManiSkill: official setup' }).first().locator('[data-chooser-reasons]').textContent();
+    check(/documented by the project; not tested here/.test(reasons) && /macOS: .*ManiSkill documentation/.test(reasons), 'R05: ManiSkill on macOS shows its documented status and the versioned caveat', reasons);
+    await page.goto(`${base}/simulators/?setup_goal=aerial&setup_robot=any&setup_device=laptop&setup_os=linux#find-your-setup`);
+    const drones = await page.locator('[data-chooser-results] [data-chooser-reasons]').allTextContents();
+    check(drones.some((t) => /tested here on Linux/.test(t)), 'R05: a tested recipe says which system it was tested on', drones.slice(0, 2));
+    const statics = await page.locator('[data-chooser-all] .eco-caveat a[href^="https://"]').count();
+    check(statics >= 1, 'R05: caveats carry their source link without JavaScript too', statics);
+    await page.close();
+  }
+
+  // SIM-R02: a failed switch empties the old state, an initial failure offers recovery, stale responses are ignored.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const lab = `${base}/simulators/labs/manipulation-runs/`;
+    const state = () => page.evaluate(() => ({
+      status: document.querySelector('#status').textContent, retry: !document.querySelector('#retry').hidden,
+      disabled: ['seed', 'grasp', 'play', 'time'].every((id) => document.querySelector(`#${id}`).disabled),
+      record: document.querySelector('#scene')?.simulatorController?.getRecord?.() ?? null,
+      provenance: document.querySelector('#provenance').textContent, rows: document.querySelectorAll('#runs tr').length,
+      seeds: document.querySelector('#seed').options.length,
+    }));
+    await page.route('**/maniskill/pickcube-runs.json', (route) => route.abort());
+    await page.goto(`${lab}?producer=robosuite&seed=1`);
+    await page.waitForFunction(() => !document.querySelector('#play').disabled);
+    await page.locator('#producer').selectOption('maniskill');
+    await page.waitForFunction(() => /unavailable/.test(document.querySelector('#status').textContent));
+    let s = await state();
+    check(s.disabled && s.record === null && !s.provenance && s.rows === 0 && s.seeds === 0 && s.retry, 'R02: a failed switch empties data, state and controls and offers a retry', s);
+    await page.locator('#seed').dispatchEvent('change');
+    s = await state();
+    check(s.record === null && /unavailable/.test(s.status), 'R02: nothing from the previous framework comes back after the failure', s.status);
+    await page.goto(`${lab}?producer=maniskill&seed=2`);
+    await page.waitForFunction(() => /unavailable/.test(document.querySelector('#status').textContent));
+    s = await state();
+    check(s.disabled && s.record === null && s.retry, 'R02: an initial failure leaves the lab empty and recoverable', s);
+    await page.unroute('**/maniskill/pickcube-runs.json');
+    await page.locator('#retry').click();
+    await page.waitForFunction(() => !document.querySelector('#play').disabled);
+    s = await state();
+    check(/ManiSkill/.test(s.provenance) && /SAPIEN/.test(s.provenance) && s.record?.selectedProducer === 'maniskill' && s.record.run.seed === 2 && !s.retry, 'R02: Try again recovers the requested framework and seed', s.provenance);
+    // Slow robosuite, then switch quickly back to ManiSkill: the late response must not overwrite the current choice.
+    await page.goto(`${lab}?producer=maniskill`);
+    await page.waitForFunction(() => !document.querySelector('#play').disabled);
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await page.route('**/robosuite/lift-runs.json', async (route) => { await held; await route.continue(); });
+    await page.locator('#producer').selectOption('robosuite');
+    await page.locator('#producer').selectOption('maniskill');
+    await page.waitForFunction(() => !document.querySelector('#play').disabled);
+    release();
+    await page.waitForTimeout(500);
+    s = await state();
+    check(s.record?.selectedProducer === 'maniskill' && /ManiSkill/.test(s.provenance), 'R02: a late response from an earlier choice is ignored', s.provenance);
+    await page.unroute('**/robosuite/lift-runs.json');
+    await page.locator('#seed').selectOption('3');
+    await page.locator('#grasp').selectOption('0.05');
+    const url = new URL(page.url());
+    check(url.searchParams.get('producer') === 'maniskill' && url.searchParams.get('seed') === '3' && url.searchParams.get('grasp') === 'high', 'R02: framework, seed and grasp are kept in the shareable URL', url.search);
+    await page.close();
+  }
+
+  // SIM-R07: every dedicated lab ends with its pathway and the next step, derived from the shared records.
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    for (const name of ['uaibot', 'bambot', 'reachy', 'rwm-lite', 'native', 'asimov-1', 'humanoid-workcell', 'palletizing-flow', 'manipulation-runs']) {
+      await page.goto(`${base}/simulators/labs/${name}/`, { waitUntil: 'domcontentloaded' });
+      const box = page.locator('[data-eco-continue]');
+      const links = await box.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      check((await box.count()) === 1 && links.some((h) => h.startsWith('/simulators/pathways/')) && links.length >= 3, `R07: ${name} offers its continuation`, links.slice(0, 4));
+    }
+    const uai = await page.goto(`${base}/simulators/labs/uaibot/`).then(() => page.locator('[data-eco-continue]').textContent());
+    check(/BamBot/.test(uai) && /motion/i.test(uai) && /education|contact/i.test(uai), 'R07: UAIbot leads to BamBot, from geometry to motion, within its pathway', uai.slice(0, 160));
+    await page.goto(`${base}/simulators/`, { waitUntil: 'domcontentloaded' });
+    for (const id of ['workcell-planning', 'robot-labs', 'humanoid', 'experiment', 'newton']) check((await page.locator(`#${id} [data-eco-continue]`).count()) === 1, `R07: the ${id} section on Simulators offers its continuation`);
     await page.close();
   }
 
