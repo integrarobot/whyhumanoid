@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Pathways","item":"https://whyhumanoid.com/simulators/pathways/"},{"@type":"ListItem","position":4,"name":"Fly a drone"}]}</script>
 </head>
 <body>
@@ -42,13 +42,14 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <a href="/simulators/pathways/">Pathways</a> <span aria-hidden="true">/</span> <span aria-current="page">Fly a drone</span></nav>
 <article class="entity simulator-profile eco-page"><p class="kicker">Pathway · Fly a drone</p><h1>Fly a drone</h1>
 <p class="lede">How do I control and train a quadcopter in simulation?</p>
+<p class="sim-page-intro">Fly a simulated drone with a classic controller on your own computer.</p>
 <p class="meta">For learners and researchers in aerial control; a side branch of robotics here. Before you start: Python on Linux or macOS and a C compiler.</p>
 <ol class="eco-steps"><li><article class="eco-card" id="exp-recipe-drones" data-experience="recipe-drones">
 <p class="eco-kind">Physical dynamics · Crazyflie 2.x model</p>
 <h3>gym-pybullet-drones: PID flight</h3>
 <p class="eco-why"><strong>Why this step:</strong> Fly three quadcopters with PID control, then try the hover learning examples.</p>
-<dl class="eco-facts"><div><dt>Question</dt><dd>How do PID controllers fly three quadcopters along a trajectory?</dd></div><div><dt>You can change</dt><dd>Number of drones, duration, physics mode, controller example.</dd></div><div><dt>You get</dt><dd>Flight logs and plots in your installation.</dd></div><div><dt>Not established</dt><dd>A quadcopter model, not a humanoid; simulated flight is not real aircraft performance.</dd></div><div><dt>Carry forward</dt><dd>Flight logs and a trained hover policy.</dd></div></dl>
-<p class="eco-routes"><a class="eco-route" data-mode="local-install" href="/simulators/recipes/#drones-pid"><span class="eco-mode">Install and run</span> Follow the tested recipe</a></p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>How do PID controllers fly three quadcopters along a trajectory?</dd></div><div><dt>You can change</dt><dd>Number of drones, duration, physics mode, controller example.</dd></div><div><dt>You get</dt><dd>Flight logs and plots in your installation.</dd></div><div><dt>Not established</dt><dd>A quadcopter model, not a humanoid; simulated flight is not real aircraft performance.</dd></div><div><dt>Carry forward</dt><dd>Flight logs. The learning examples are documented by the project and not tested here.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="local-install" href="/simulators/recipes/#drones-pid"><span class="eco-mode">Install and run</span> Follow the tested setup guide</a></p>
 <p class="eco-meta">Needs a computer · Uses <a href="/simulators/gym-pybullet-drones/">gym-pybullet-drones</a>, <a href="/simulators/pybullet/">PyBullet / Bullet</a></p>
 </article></li></ol>
 <section><h2>Not supported between these steps</h2><ul><li>A Bullet/Ammo demo in the browser would not be an execution of this Python repository.</li></ul></section>

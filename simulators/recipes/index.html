@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulator recipes: tested first steps on your computer · whyhumanoid</title>
-<meta name="description" content="Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more, marked tested or not executed.">
+<title>Simulator setup guides: tested and documented first steps · whyhumanoid</title>
+<meta name="description" content="Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more: where each runs, what to expect, and whether whyhumanoid ran it.">
 <link rel="canonical" href="https://whyhumanoid.com/simulators/recipes/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="whyhumanoid">
 <meta property="og:url" content="https://whyhumanoid.com/simulators/recipes/">
-<meta property="og:title" content="Simulator recipes: tested first steps on your computer · whyhumanoid">
-<meta property="og:description" content="Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more, marked tested or not executed.">
+<meta property="og:title" content="Simulator setup guides: tested and documented first steps · whyhumanoid">
+<meta property="og:description" content="Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more: where each runs, what to expect, and whether whyhumanoid ran it.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Recipes"}]}</script>
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Setup guides"}]}</script>
 </head>
 <body>
 <header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
@@ -39,12 +39,16 @@
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
 <main>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Recipes</span></nav>
-<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Recipes</p><h1>Recipes to run on your computer</h1>
-<p class="lede">Concrete first steps for the original tools. A recipe marked tested was run by whyhumanoid on the stated date and environment; a recipe not executed says why. A documentation review date is not a test date.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Setup guides</span></nav>
+<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Setup guides</p><h1>Setup guides: tested and documented</h1>
+<p class="lede">Concrete first steps for the original tools. A guide marked tested was run by whyhumanoid on the stated date and environment; a guide not executed follows the project's own documentation and says what it needs. A documentation review date is not a test date.</p>
+<p class="sim-page-intro">Commands to run the original tools on your own computer. Four guides were run by whyhumanoid on the stated system and date; six follow the project&#39;s documentation and have not been executed here. Each guide says where it runs and what output to expect.</p>
+<p class="eco-meta">4 tested: <a href="#robosuite-lift">Reproduce the robosuite Lift runs</a> · <a href="#maniskill-pickcube">Reproduce the ManiSkill PickCube runs</a> · <a href="#drones-pid">Fly three drones with PID control</a> · <a href="#dm-control-cartpole">Step the cartpole swing-up task</a>. 6 not executed: <a href="#robocasa-kitchen">Run one RoboCasa kitchen task</a> · <a href="#isaac-lab">Train a locomotion policy with Isaac Lab</a> · <a href="#playground">Install MuJoCo Playground</a> · <a href="#menagerie">Open a Menagerie model in MuJoCo</a> · <a href="#drake">Start the Drake tutorials</a> · <a href="#webots">Install Webots and open a sample world</a>.</p>
 <section id="robosuite-lift" class="eco-recipe" data-status="tested"><h2>Reproduce the robosuite Lift runs</h2>
 <p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/robosuite/">robosuite</a></p>
-<p><strong>Environment:</strong> Linux x86-64 CPU, Python 3.13.18, robosuite 1.5.2, MuJoCo 3.3.0; full dependency versions in robosuite-1.5.2.constraints.txt</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Reproduce the six recorded Lift runs shown in the manipulation lab, on your own computer.</dd></div><div><dt>Where it runs</dt><dd>A terminal on your computer, in a Python virtual environment. CPU only; no GPU or display.</dd></div><div><dt>What you should see</dt><dd>A file lift-runs.json with six runs that you can compare with the published one.</dd></div></dl>
+<p><strong>Tested environment:</strong> Linux x86-64 CPU, Python 3.13.18, robosuite 1.5.2, MuJoCo 3.3.0; full dependency versions in robosuite-1.5.2.constraints.txt</p>
+<p class="eco-meta">Run these commands in a terminal on your computer.</p>
 <pre><code>python -m venv venv &amp;&amp; . venv/bin/activate
 curl -O https://whyhumanoid.com/simulators/assets/recipes/robosuite-1.5.2.constraints.txt
 pip install -c robosuite-1.5.2.constraints.txt &quot;mujoco==3.3.0&quot; &quot;robosuite==1.5.2&quot;
@@ -55,7 +59,9 @@ MUJOCO_GL=disable python lift_scripted.py --out lift-runs.json</code></pre>
 <p><a href="/simulators/assets/robosuite/lift_scripted.py" download>lift_scripted.py</a> · <a href="/simulators/assets/robosuite/lift-runs.json" download>lift-runs.json</a> · <a href="/simulators/assets/recipes/robosuite-1.5.2.constraints.txt" download>robosuite-1.5.2.constraints.txt</a></p></section>
 <section id="maniskill-pickcube" class="eco-recipe" data-status="tested"><h2>Reproduce the ManiSkill PickCube runs</h2>
 <p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/maniskill/">ManiSkill</a>, <a href="/simulators/sapien/">SAPIEN</a></p>
-<p><strong>Environment:</strong> Linux x86-64 CPU without NVIDIA GPU, Python 3.11.18, ManiSkill 3.0.1, SAPIEN 3.0.3 with Mesa lavapipe Vulkan; full dependency versions in maniskill-3.0.1.constraints.txt. Tested on Linux only.</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Reproduce the six recorded PickCube runs shown in the manipulation lab.</dd></div><div><dt>Where it runs</dt><dd>A Linux terminal in a Python 3.11 virtual environment. CPU only; a Vulkan driver is needed.</dd></div><div><dt>What you should see</dt><dd>A file pickcube-runs.json with six runs that you can compare with the published one.</dd></div></dl>
+<p><strong>Tested environment:</strong> Linux x86-64 CPU without NVIDIA GPU, Python 3.11.18, ManiSkill 3.0.1, SAPIEN 3.0.3 with Mesa lavapipe Vulkan; full dependency versions in maniskill-3.0.1.constraints.txt. Tested on Linux only.</p>
+<p class="eco-meta">Run these commands in a terminal on your computer.</p>
 <pre><code>python3.11 -m venv venv &amp;&amp; . venv/bin/activate
 curl -O https://whyhumanoid.com/simulators/assets/recipes/maniskill-3.0.1.constraints.txt
 pip install -c maniskill-3.0.1.constraints.txt &quot;mani_skill==3.0.1&quot; &quot;sapien==3.0.3&quot;
@@ -67,7 +73,9 @@ python pickcube_scripted.py --out pickcube-runs.json</code></pre>
 <p><a href="/simulators/assets/maniskill/pickcube_scripted.py" download>pickcube_scripted.py</a> · <a href="/simulators/assets/maniskill/pickcube-runs.json" download>pickcube-runs.json</a> · <a href="/simulators/assets/recipes/maniskill-3.0.1.constraints.txt" download>maniskill-3.0.1.constraints.txt</a></p></section>
 <section id="drones-pid" class="eco-recipe" data-status="tested"><h2>Fly three drones with PID control</h2>
 <p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/gym-pybullet-drones/">gym-pybullet-drones</a></p>
-<p><strong>Environment:</strong> Linux x86-64 CPU, Python 3.12.3, gym-pybullet-drones 2.2.0 at commit a997b0528a04472111db0d777d17086ab12e8630, pybullet 3.2.7 compiled from source; full dependency versions in gym-pybullet-drones-a997b05.constraints.txt</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Fly three simulated quadcopters with a PID controller and get flight logs.</dd></div><div><dt>Where it runs</dt><dd>A Linux terminal; the install compiles PyBullet, so a C compiler is needed.</dd></div><div><dt>What you should see</dt><dd>960 steps for three drones in under a second, and flight log files.</dd></div></dl>
+<p><strong>Tested environment:</strong> Linux x86-64 CPU, Python 3.12.3, gym-pybullet-drones 2.2.0 at commit a997b0528a04472111db0d777d17086ab12e8630, pybullet 3.2.7 compiled from source; full dependency versions in gym-pybullet-drones-a997b05.constraints.txt</p>
+<p class="eco-meta">Run these commands in a terminal on your computer.</p>
 <pre><code>git clone https://github.com/learnsyslab/gym-pybullet-drones.git &amp;&amp; cd gym-pybullet-drones
 git checkout a997b0528a04472111db0d777d17086ab12e8630
 python3.12 -m venv venv &amp;&amp; . venv/bin/activate
@@ -79,7 +87,9 @@ cd gym_pybullet_drones/examples &amp;&amp; python pid.py --gui False --plot Fals
 <p><a href="/simulators/assets/recipes/gym-pybullet-drones-a997b05.constraints.txt" download>gym-pybullet-drones-a997b05.constraints.txt</a></p></section>
 <section id="dm-control-cartpole" class="eco-recipe" data-status="tested"><h2>Step the cartpole swing-up task</h2>
 <p class="eco-kind">Tested on 2026-12-16 · <a href="/simulators/dm-control/">dm_control</a></p>
-<p><strong>Environment:</strong> Linux x86-64 CPU, Python 3.12, dm_control 1.0.53, MuJoCo 4.1.0</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Load a classic control task and step it, ready to plug in your own controller.</dd></div><div><dt>Where it runs</dt><dd>A terminal on your computer, in a Python virtual environment. CPU only.</dd></div><div><dt>What you should see</dt><dd>A printed total reward near zero: with no controller, the pole does not swing up.</dd></div></dl>
+<p><strong>Tested environment:</strong> Linux x86-64 CPU, Python 3.12, dm_control 1.0.53, MuJoCo 4.1.0</p>
+<p class="eco-meta">Run these commands in a terminal on your computer.</p>
 <pre><code>python -m venv venv &amp;&amp; . venv/bin/activate
 pip install &quot;dm_control==1.0.53&quot;
 MUJOCO_GL=disable python -c &quot;from dm_control import suite; import numpy as np; env = suite.load(&#39;cartpole&#39;, &#39;swingup&#39;, task_kwargs={&#39;random&#39;: 0}); env.reset(); print(sum(env.step(np.zeros(1)).reward for _ in range(200)))&quot;</code></pre>
@@ -88,59 +98,71 @@ MUJOCO_GL=disable python -c &quot;from dm_control import suite; import numpy as 
 </section>
 <section id="robocasa-kitchen" class="eco-recipe" data-status="not-executed"><h2>Run one RoboCasa kitchen task</h2>
 <p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/robocasa/">RoboCasa</a>, <a href="/simulators/robosuite/">robosuite</a></p>
-<p><strong>Environment:</strong> Commands from the RoboCasa README at commit 8471065f52d088a0070d310c0d6ed599d099089e (package version 1.0.1; there is no v1.0.1 tag), reviewed on 2026-12-16. That README asks for the robosuite master branch; master was at 5ce6643f3092639d08f7b0f90ed1c6a84f50552c on that day. RoboCasa 1.0.1 checks for MuJoCo 3.3.1, numpy 2.2.5 and robosuite 1.5.2 or later. Not executed.</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Run one kitchen task with random actions and save a short video.</dd></div><div><dt>Where it runs</dt><dd>A terminal on your computer in a conda environment, with about 10 GB free for kitchen assets.</dd></div><div><dt>What you should see</dt><dd>A video file at /tmp/test.mp4, according to the project&#39;s README.</dd></div></dl>
+<p><strong>Documented environment:</strong> Commands from the RoboCasa README at commit 8471065f52d088a0070d310c0d6ed599d099089e (package version 1.0.1; there is no v1.0.1 tag), reviewed on 2026-12-16. That README asks for the robosuite master branch; master was at 5ce6643f3092639d08f7b0f90ed1c6a84f50552c on that day. RoboCasa 1.0.1 checks for MuJoCo 3.3.1, numpy 2.2.5 and robosuite 1.5.2 or later. Not executed.</p>
+<p class="eco-meta">Run these commands in a terminal on your computer. They have not been run by whyhumanoid.</p>
 <pre><code>conda create -c conda-forge -n robocasa python=3.11 &amp;&amp; conda activate robocasa
 git clone https://github.com/ARISE-Initiative/robosuite &amp;&amp; cd robosuite &amp;&amp; git checkout 5ce6643f3092639d08f7b0f90ed1c6a84f50552c &amp;&amp; pip install -e . &amp;&amp; cd ..
 git clone https://github.com/robocasa/robocasa &amp;&amp; cd robocasa &amp;&amp; git checkout 8471065f52d088a0070d310c0d6ed599d099089e &amp;&amp; pip install -e .
 python -m robocasa.scripts.setup_macros
 python -m robocasa.scripts.download_kitchen_assets   # about 10 GB
 python -c &quot;import gymnasium as gym, robocasa; from robocasa.utils.env_utils import run_random_rollouts; env = gym.make(&#39;robocasa/PickPlaceCounterToCabinet&#39;, split=&#39;pretrain&#39;, seed=0); run_random_rollouts(env, num_rollouts=1, num_steps=100, video_path=&#39;/tmp/test.mp4&#39;)&quot;</code></pre>
-<p><strong>Why not executed:</strong> Not executed here: the kitchen asset download (about 10 GB) exceeds this verification environment&#39;s budget. The commands follow the RoboCasa README at the pinned commit; the robosuite commit is the master branch on the review day, not a combination anyone has tested here.</p>
+<p><strong>Why not executed:</strong> Not executed by whyhumanoid. Running it needs the RoboCasa kitchen assets, about 10 GB to download. The commands follow the RoboCasa README at the pinned commit; the robosuite commit is the master branch on the review day, not a combination anyone has tested here.</p>
 <p><strong>Not tested:</strong> Everything.</p>
 </section>
 <section id="isaac-lab" class="eco-recipe" data-status="not-executed"><h2>Train a locomotion policy with Isaac Lab</h2>
 <p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/isaac-lab/">NVIDIA Isaac Lab</a></p>
-<p><strong>Environment:</strong> Isaac Lab 3.x on 64-bit Linux or Windows with Python 3.12 and an NVIDIA GPU</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Train a locomotion policy with one of Isaac Lab&#39;s shipped tasks.</dd></div><div><dt>Where it runs</dt><dd>A Linux or Windows computer with a supported NVIDIA GPU, following the official guide.</dd></div><div><dt>What you should see</dt><dd>A trained checkpoint; record the release, backend and seed with it.</dd></div></dl>
+<p><strong>Documented environment:</strong> Isaac Lab 3.x on 64-bit Linux or Windows with Python 3.12 and an NVIDIA GPU</p>
+<p class="eco-meta">Run these commands in a terminal on your computer. They have not been run by whyhumanoid.</p>
 <pre><code>Follow the official installation guide for your backend: https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html
 List the shipped environments and pick a locomotion task
 Train with one of the supported RL libraries; record the Isaac Lab release, backend and seed with the checkpoint</code></pre>
-<p><strong>Why not executed:</strong> No NVIDIA GPU is available to whyhumanoid&#39;s verification environment, and no hosting or GPU spend is authorised.</p>
+<p><strong>Why not executed:</strong> Not executed by whyhumanoid. Isaac Lab needs a supported NVIDIA GPU and driver; follow the official installation guide for your backend.</p>
 <p><strong>Not tested:</strong> Everything.</p>
 </section>
 <section id="playground" class="eco-recipe" data-status="not-executed"><h2>Install MuJoCo Playground</h2>
 <p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/mujoco-playground/">MuJoCo Playground</a></p>
-<p><strong>Environment:</strong> playground 1.1.0, Python 3.12 to 3.14</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Install MuJoCo Playground and open its quickstart environments.</dd></div><div><dt>Where it runs</dt><dd>A Python 3.12 or later virtual environment, or the Colab notebook in a browser.</dd></div><div><dt>What you should see</dt><dd>The quickstart notebook running an environment of your choice.</dd></div></dl>
+<p><strong>Documented environment:</strong> playground 1.1.0, Python 3.12 to 3.14</p>
+<p class="eco-meta">Run these commands in a terminal on your computer. They have not been run by whyhumanoid.</p>
 <pre><code>python3.12 -m venv venv &amp;&amp; . venv/bin/activate
 pip install &quot;playground==1.1.0&quot;
 Open the quickstart notebook from the repository and choose an environment</code></pre>
-<p><strong>Why not executed:</strong> Not executed here yet; the Colab quickstart is the documented no-install route.</p>
+<p><strong>Why not executed:</strong> Not executed by whyhumanoid. The project documents a Colab quickstart that runs in a browser without installation.</p>
 <p><strong>Not tested:</strong> Everything.</p>
 </section>
 <section id="menagerie" class="eco-recipe" data-status="not-executed"><h2>Open a Menagerie model in MuJoCo</h2>
 <p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/mujoco-menagerie/">MuJoCo Menagerie</a>, <a href="/simulators/mujoco/">MuJoCo</a></p>
-<p><strong>Environment:</strong> MuJoCo version at or above the model README&#39;s minimum</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Open a real robot&#39;s published model, such as the Unitree G1, in MuJoCo&#39;s viewer.</dd></div><div><dt>Where it runs</dt><dd>A computer with a display, in a Python environment with MuJoCo installed.</dd></div><div><dt>What you should see</dt><dd>A window showing the robot model, which you can move and inspect.</dd></div></dl>
+<p><strong>Documented environment:</strong> MuJoCo version at or above the model README&#39;s minimum</p>
+<p class="eco-meta">Run these commands in a terminal on your computer. They have not been run by whyhumanoid.</p>
 <pre><code>git clone https://github.com/google-deepmind/mujoco_menagerie.git
 pip install mujoco
 python -m mujoco.viewer --mjcf=mujoco_menagerie/unitree_g1/scene.xml
 Read the model&#39;s README and LICENSE before using or redistributing it</code></pre>
-<p><strong>Why not executed:</strong> Requires a desktop viewer; not executed in the headless verification environment.</p>
+<p><strong>Why not executed:</strong> Not executed by whyhumanoid. The MuJoCo viewer needs a computer with a display.</p>
 <p><strong>Not tested:</strong> Everything.</p>
 </section>
 <section id="drake" class="eco-recipe" data-status="not-executed"><h2>Start the Drake tutorials</h2>
 <p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/drake/">Drake</a></p>
-<p><strong>Environment:</strong> As in Drake&#39;s installation guide</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Install Drake and work through the multibody plant tutorial.</dd></div><div><dt>Where it runs</dt><dd>A Linux or macOS computer, following Drake&#39;s installation guide.</dd></div><div><dt>What you should see</dt><dd>The tutorial notebooks running on your computer.</dd></div></dl>
+<p><strong>Documented environment:</strong> As in Drake&#39;s installation guide</p>
+<p class="eco-meta">Run these commands in a terminal on your computer. They have not been run by whyhumanoid.</p>
 <pre><code>pip install drake
 Open the official tutorials from https://drake.mit.edu/ and run the multibody plant introduction</code></pre>
-<p><strong>Why not executed:</strong> Not executed here yet.</p>
+<p><strong>Why not executed:</strong> Not executed by whyhumanoid. Follow Drake&#39;s installation guide for your platform.</p>
 <p><strong>Not tested:</strong> Everything.</p>
 </section>
 <section id="webots" class="eco-recipe" data-status="not-executed"><h2>Install Webots and open a sample world</h2>
 <p class="eco-kind">Not executed by whyhumanoid · <a href="/simulators/webots/">Webots</a></p>
-<p><strong>Environment:</strong> As in the Webots installation guide</p>
+<dl class="sim-terms sim-recipe-intro"><div><dt>What you get</dt><dd>Install Webots, open a sample world and edit its controller.</dd></div><div><dt>Where it runs</dt><dd>A desktop computer with a display: Linux, Windows or macOS.</dd></div><div><dt>What you should see</dt><dd>A running sample world that responds to your edited controller.</dd></div></dl>
+<p><strong>Documented environment:</strong> As in the Webots installation guide</p>
+<p class="eco-meta">Run these commands in a terminal on your computer. They have not been run by whyhumanoid.</p>
 <pre><code>Download Webots for your system from https://cyberbotics.com/
 Open a sample world from the guided tour and run it
 Edit the controller and run it again</code></pre>
-<p><strong>Why not executed:</strong> Desktop application; not executed in the headless verification environment.</p>
+<p><strong>Why not executed:</strong> Not executed by whyhumanoid. Webots is a desktop application that needs a computer with a display.</p>
 <p><strong>Not tested:</strong> Everything.</p>
 </section>
 <p><a href="/simulators/pathways/">Pathways</a> · <a href="/simulators/">Back to Simulators</a></p></article>

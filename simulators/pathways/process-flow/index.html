@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Pathways","item":"https://whyhumanoid.com/simulators/pathways/"},{"@type":"ListItem","position":4,"name":"Study a process flow"}]}</script>
 </head>
 <body>
@@ -42,6 +42,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <a href="/simulators/pathways/">Pathways</a> <span aria-hidden="true">/</span> <span aria-current="page">Study a process flow</span></nav>
 <article class="entity simulator-profile eco-page"><p class="kicker">Pathway · Study a process flow</p><h1>Study a process flow</h1>
 <p class="lede">Which step limits a multi-robot process, under stated assumptions?</p>
+<p class="sim-page-intro">Find the bottleneck of a flow under invented timings, then inspect sampled reach in a demo cell. Neither step validates the cell.</p>
 <p class="meta">For operations teams comparing robot roles in a flow. Before you start: A browser.</p>
 <ol class="eco-steps"><li><article class="eco-card" id="exp-palletizing" data-experience="palletizing">
 <p class="eco-kind">Process model · Humanoid and mobile robot in a flow</p>
@@ -54,8 +55,8 @@
 <li><article class="eco-card" id="exp-g1-workcell" data-experience="g1-workcell">
 <p class="eco-kind">Geometry and kinematics · Unitree G1</p>
 <h3>Unitree G1 workcell planner</h3>
-<p class="eco-why"><strong>Why this step:</strong> Check that the humanoid step is geometrically feasible.</p>
-<dl class="eco-facts"><div><dt>Question</dt><dd>Can a G1 reach every step of this layout within its joint limits and speeds?</dd></div><div><dt>You can change</dt><dd>Layout, task sequence, speed and path settings.</dd></div><div><dt>You get</dt><dd>Reach and joint-limit checks per step, timings, joint table and downloadable files.</dd></div><div><dt>Not established</dt><dd>Geometry and sampled kinematics with OEM geometry and limits. No forces, grasping, balance or validated cycle time.</dd></div><div><dt>Carry forward</dt><dd>Reach results per step.</dd></div></dl>
+<p class="eco-why"><strong>Why this step:</strong> Inspect sampled reach for the humanoid step in a demo layout. A target the solver misses is not proof it is impossible, and a pass does not validate the cell.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>Can a G1 reach every step of this layout within its joint limits and speeds?</dd></div><div><dt>You can change</dt><dd>Fixture positions, bench height, robot position and gripper opening, and playback speed. The five-step sequence itself is fixed; you can view each step but not edit it.</dd></div><div><dt>You get</dt><dd>Reach and joint-limit checks per step, timings, joint table and downloadable files.</dd></div><div><dt>Not established</dt><dd>Geometry and sampled kinematics with OEM geometry and limits. No forces, grasping, balance or validated cycle time.</dd></div><div><dt>Carry forward</dt><dd>Sampled reach results per step, as questions for an engineering check.</dd></div></dl>
 <p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/#workcell-planning"><span class="eco-mode">Runs in your browser</span> Plan on this page</a><a class="eco-route" data-mode="browser-local" href="/simulators/labs/humanoid-workcell/"><span class="eco-mode">Runs in your browser</span> Open the dedicated planner</a></p>
 <p class="eco-meta">Desktop recommended</p>
 </article></li></ol>

@@ -852,3 +852,26 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
 .eco-continue ul { margin:0 0 10px; padding-left:1.2em; display:grid; gap:8px; }
 .eco-continue .eco-why, .eco-continue .eco-carry { color:var(--bone-2); font-size:var(--fs-small); }
 .eco-continue-wrap { padding-top:0; }
+
+/* Editorial guides (WH-SIMULATORS-COPY-20261216-01): quick starts above each lab, full guides below. */
+.sim-quick { max-width:100ch; margin:12px 0 16px; padding:10px 14px; border-left:2px solid var(--amber); color:var(--bone); font-size:var(--fs-small); line-height:1.6; }
+.sim-quick a { white-space:nowrap; }
+.sim-guide { border-top:1px solid var(--line-2); margin:28px 0; padding-top:20px; max-width:120ch; }
+.sim-guide-purpose { color:var(--bone); max-width:90ch; }
+.sim-guide-outcome { display:block; color:var(--bone-2); margin-top:6px; }
+.sim-guide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px 32px; }
+.sim-guide ol { padding-left:1.4em; line-height:1.6; }
+.sim-guide dl, .sim-terms, .sim-use dl { margin:0; display:grid; gap:10px; }
+.sim-guide dt, .sim-terms dt, .sim-use dt { font:500 var(--fs-label)/1.4 var(--f-mono); color:var(--amber-hi); }
+.sim-guide dd, .sim-terms dd, .sim-use dd { margin:2px 0 0; color:var(--bone-2); line-height:1.55; overflow-wrap:anywhere; }
+.sim-explainer, .sim-uses { max-width:120ch; }
+.sim-use-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin:16px 0 24px; }
+.sim-use { border:1px solid var(--line-2); padding:16px; }
+.sim-use h3 { margin:0 0 6px; }
+.sim-use-q { color:var(--bone); }
+.sim-brief { padding-left:1.4em; line-height:1.6; max-width:90ch; }
+.sim-glossary summary, .sim-chooser-help summary { cursor:pointer; min-height:32px; padding:4px 0; }
+.sim-page-intro { max-width:90ch; color:var(--bone); border-left:2px solid var(--amber); padding-left:14px; }
+.sim-use-profile { border:1px solid var(--line-2); padding:16px 18px; margin:20px 0; }
+.sim-recipe-intro { margin:12px 0; }
+@media (max-width:720px) { .sim-guide-grid { grid-template-columns:minmax(0,1fr); } }

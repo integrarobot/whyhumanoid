@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <link rel="stylesheet" href="/simulators/assets/palletizing-flow.css?v=7abb77a4cd">
 <script type="module" src="/simulators/assets/palletizing-flow.js?v=498757ccca"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
 <script type="module" src="/simulators/assets/simulator-workbench.js?v=03633b62c9"></script>
@@ -47,6 +47,7 @@
 <h1>What slows down palletizing?</h1>
 <p class="lede">A humanoid stacks boxes from a conveyor. A mobile robot takes full pallets to dispatch. Change one step at a time and see how many pallets make it out.</p>
 <p class="hint">An illustrative 2D process model with invented timings. The Blender G1 is a visual aid. It does not simulate robot physics, measure performance, or validate safety or ROI.</p>
+<p class="sim-quick" data-sim-quick="palletizing"><strong>Quick start:</strong> Press Stack faster and Run, then Move pallets faster and press Compare outcomes. <a href="#guide-palletizing">Full guide</a></p>
 <section data-palletizing-lab aria-label="Palletizing flow experiment">
 <section class="card" aria-labelledby="try">
 <h2 id="try">Run a two-minute shift</h2>
@@ -97,8 +98,22 @@
 </ul>
 <p>For a real pilot, measure time to fill a pallet, the wait for pickup, arrivals at dispatch and when someone has to step in. <a href="https://whyhumanoid.com/planner/">Plan a robot deployment</a>.</p>
 </section>
-</section></div>
-<div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/cell-planning/">Plan a robot cell</a>, step 3 of 4. <strong>Next:</strong> <a href="/simulators/recipes/#drake">Drake: first multibody tutorial</a>. <span class="eco-why">Why: Move to a dynamics and planning toolbox when forces, contact or optimisation matter.</span> <span class="eco-carry">Carry forward: Which step limits throughput, as a question to measure.</span></li><li><a href="/simulators/pathways/process-flow/">Study a process flow</a>, step 1 of 2. <strong>Next:</strong> <a href="/simulators/#workcell-planning">Unitree G1 workcell planner</a>. <span class="eco-why">Why: Check that the humanoid step is geometrically feasible.</span> <span class="eco-carry">Carry forward: A bottleneck hypothesis to measure on site.</span></li><li><strong>Related:</strong> <a href="/simulators/builder/">Robot Simulator Builder</a>. <span class="eco-why">Can my own robot reach the steps of my own layout?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
+</section>
+<section class="sim-guide" id="guide-palletizing" data-sim-guide="palletizing" aria-labelledby="guide-palletizing-title">
+<h2 id="guide-palletizing-title">How to use: What slows down palletizing?</h2>
+<p class="sim-guide-purpose">See which step limits a simple flow: the humanoid stacking boxes or the mobile robot moving pallets. <span class="sim-guide-outcome">You end with: Pallets dispatched in a two-minute shift for two settings, side by side.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>Choose Baseline and press Run.</li><li>Choose Stack faster, or move the Stacking time per box slider.</li><li>Choose Move pallets faster, or move the AMR cycle slider.</li><li>Press Compare outcomes and open Results.</li><li>Press Export to keep both scenarios.</li></ol>
+<p><strong>A first change to compare:</strong> Change only the AMR cycle and see whether dispatched pallets change.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>A process model with invented timings. No robot physics.</dd></div>
+<div><dt>You need</dt><dd>Any modern browser; phones work.</dd></div>
+<div><dt>Reading the result</dt><dd>Results shows pallets dispatched and where work waited. When one step is the bottleneck, speeding up the other changes little.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON holds both settings, the baseline, the scenario frames and the scope note: invented timings.</dd></div>
+<div><dt>Not established</dt><dd>Invented timings and a 2D model. It does not measure robot performance or validate safety or return on investment.</dd></div>
+<div><dt>Next</dt><dd><a href="/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the pilot in Bor</a> · <a href="/simulators/pathways/process-flow/">Study a process flow pathway</a></dd></div>
+</dl></div></section></div>
+<div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/cell-planning/">Plan a robot cell</a>, step 3 of 4. <strong>Next:</strong> <a href="/simulators/recipes/#drake">Drake: first multibody tutorial</a>. <span class="eco-why">Why: Move to a dynamics and planning toolbox when forces, contact or optimisation matter.</span> <span class="eco-carry">Carry forward: Which step limits throughput, as a question to measure.</span></li><li><a href="/simulators/pathways/process-flow/">Study a process flow</a>, step 1 of 2. <strong>Next:</strong> <a href="/simulators/#workcell-planning">Unitree G1 workcell planner</a>. <span class="eco-why">Why: Inspect sampled reach for the humanoid step in a demo layout. A target the solver misses is not proof it is impossible, and a pass does not validate the cell.</span> <span class="eco-carry">Carry forward: A bottleneck hypothesis to measure on site.</span></li><li><strong>Related:</strong> <a href="/simulators/builder/">Robot Simulator Builder</a>. <span class="eco-why">Can my own robot reach the steps of my own layout?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
