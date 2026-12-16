@@ -1,0 +1,58 @@
+{
+  "id": "WH-20261216-1520-deployments-robot-types",
+  "tarea": "Deployments por tipo de robot (WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01): vistas Humanoids, Other robots y All robots conectadas en los dos sentidos con Other Robots, filtros, recuentos sin duplicados, API/MCP/CLI deployment-robot-types y el caso de Spot con Veho.",
+  "origen": "Javier, encargo del 16/12/2026; implementa Claude, coordina y revisa Codex.",
+  "fecha": "2026-12-16T15:20:29+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Índice data/deployments/robot-scope.json con 219 casos únicos (127 humanoides, 55 otros robots, 2 en ambos, 39 sin tipo establecido; 195 de Deployments, 24 solo del atlas y 2 enlazados), cada uno con la base de su tipo: documentado (relación de catálogo, familia de catálogo, programa o caso de Other Robots) o lectura revisada del nombre registrado.",
+    "Páginas /deployments/all-robots/, /deployments/humanoids/ y /deployments/other-robots/, legibles sin JavaScript, con filtros de tarea, familia, sector, país y estado en la dirección; sección «Deployments by robot type» en /deployments/ y línea de tipo en cada ficha de caso; enlaces de vuelta desde Other Robots.",
+    "API GET /v1/datasets/deployment-robot-types, MCP y CLI con la misma proyección pública y su procedencia; el asistente del Planner (find_other_robots) devuelve la relación caso-modelo sin anunciar funciones de informe.",
+    "Caso nuevo del atlas: Veho y Boston Dynamics Spot, piloto de reparto residencial en el área de Boston (fuente del 15/12/2026), reutilizando OR-M-BD-SPOT; la ruta la mapea inicialmente una persona; la formación y la expansión de 2027 constan como planes, sin cifras.",
+    "Correcciones de la revisión de Javier y Codex: GXO/SPANX nombra Digit sin generación y no enlaza Digit 5 (R1), validador anidado estricto (R2) y relación caso-modelo en find_other_robots (R3)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "All robots",
+      "url": "https://whyhumanoid.com/deployments/all-robots/"
+    },
+    {
+      "etiqueta": "Humanoids",
+      "url": "https://whyhumanoid.com/deployments/humanoids/"
+    },
+    {
+      "etiqueta": "Other robots",
+      "url": "https://whyhumanoid.com/deployments/other-robots/"
+    },
+    {
+      "etiqueta": "Caso Veho en Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/cases/#OR-C-VEHO-SPOT-PARCEL-DELIVERY"
+    },
+    {
+      "etiqueta": "PR 905 (plan)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/905"
+    },
+    {
+      "etiqueta": "PR 907 (implementación)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/907"
+    }
+  ],
+  "despliegue": [
+    "PR 905 (plan acotado A30:S30) fusionado en 97211d11 con autorización de Javier; escritura nativa de Codex en la fila 30 con 0 diferencias, las 29 filas anteriores y las 3 internas intactas.",
+    "PR 907 fusionado en 88b444e6 desde el head 2f2e6935, revisado por Codex; CI 49769135161 en verde y GitHub Pages 49773989219 success (publicación con el commit 2b0b7b86, que contiene la fusión).",
+    "Worker desplegado por Codex con los paquetes de 2f2e6935 preparados según ops/worker-deploy.md: TEST 2013215b-9200-45b1-8ebc-0bca31465278 y producción 0aca3777-091b-4768-909b-59afc51bab57, configuración, bindings, cron y recursos conservados. Sin importación D1."
+  ],
+  "verificaciones": [
+    "Codex en producción: nueve comprobaciones de servicio por entorno correctas y 12 rutas y recursos revisados.",
+    "Web, API y MCP coinciden: 219 casos únicos, 55 en Other robots, 26 casos del atlas y Veho una sola vez; los 19 campos nativos de la fila nueva son exactos y las filas anteriores siguen intactas.",
+    "Antes de la fusión: CI completa, check-public, CSP, pruebas de robot-scope, Other Robots, Planner y deployment-robot-types en verde."
+  ],
+  "pendientes": [
+    "Límite conocido: los generadores de informes (diagnóstico y Planner) aún no consumen automáticamente el índice de tipos de robot; se usa a mano y por la API.",
+    "La revisión visual de las tarjetas (JR-West y las más largas) sigue abierta en PR 919, en borrador y pendiente de la revisión independiente de Codex; este cierre no la da por resuelta.",
+    "Tres lecturas de tipo siguen en estado propuesto (JR-West, Guoda e Instinct, entre otras) y la posible discrepancia de fuente de ZIZAI queda para revisión."
+  ],
+  "siguiente_accion": "Codex revisa PR 919; Javier decide sobre los puntos de fuente de JR-West."
+}

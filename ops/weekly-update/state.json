@@ -7959,7 +7959,7 @@
       "editions": [
         "source:2026-12-15:boston-dynamics-veho-parcel-delivery"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 1,
       "cells": 17,
       "private_cells": 17,
@@ -7971,7 +7971,34 @@
         "channel": "private project folder, delivered to Codex in the coordination thread"
       },
       "content": "Published with the Deployments by robot type implementation after the write receipt and the readback; the Other Robots atlas export is scoped so that only this case changes.",
-      "rebased_from": "7a1795c7cb0ef2b36e09754298fe03ff3fce1f1c61392f03337600b7824013e2"
+      "rebased_from": "7a1795c7cb0ef2b36e09754298fe03ff3fce1f1c61392f03337600b7824013e2",
+      "phase2": {
+        "status": "written_verified",
+        "writer": "Codex native Google Sheets connector",
+        "ops_pr": 905,
+        "ops_merge": "97211d11",
+        "row": "Other Robot Cases A30:S30",
+        "differences": 0,
+        "unexpected_changes": 0,
+        "existing_rows": "29 previous rows and 3 internal rows unchanged",
+        "receipt": "Codex native write receipt, delivered privately in the coordination thread"
+      },
+      "next": "Do not write this plan again. Published and verified on 2026-12-16.",
+      "published": {
+        "implementation_pr": 907,
+        "merge": "88b444e6",
+        "exact_head": "2f2e6935",
+        "ci": "49769135161 success",
+        "pages": "pages build and deployment 49773989219 success",
+        "worker": {
+          "test_version": "2013215b-9200-45b1-8ebc-0bca31465278",
+          "production_version": "0aca3777-091b-4768-909b-59afc51bab57",
+          "deployed_by": "Codex"
+        },
+        "d1_import": "not needed (the Other Robots atlas and the robot-type index are static)",
+        "verified_at": "2026-12-16",
+        "public_checks": "Codex: web, API and MCP agree (219 unique cases, 55 Other robots, 26 atlas cases, Veho once); 19 native fields exact, earlier rows intact"
+      }
     },
     {
       "plan_id": "WP-20261216-se3-benchmarks-01",
