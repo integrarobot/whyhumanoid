@@ -40565,8 +40565,12 @@
     "detected_at": "2026-12-16T09:19:51.320Z",
     "atlas_exported_at": "2026-12-16T09:15:15.469Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-16T09:47:08.000Z",
+   "receipt": {
+    "pages_run": "49767250667",
+    "commit": "9de7cfa54ad71a11e15ce25c113e2261b967eccb",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "benchmark_added",
@@ -41320,8 +41324,12 @@
     "detected_at": "2026-12-16T09:19:51.320Z",
     "atlas_exported_at": "2026-12-16T09:15:15.469Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-16T09:47:08.000Z",
+   "receipt": {
+    "pages_run": "49767250667",
+    "commit": "9de7cfa54ad71a11e15ce25c113e2261b967eccb",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "benchmark_added",

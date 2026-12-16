@@ -7918,7 +7918,7 @@
       "editions": [
         "source:undated:se3-labs-benchmarks"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 194,
       "cells": 4650,
       "private_cells": 0,
@@ -7952,6 +7952,33 @@
         "previous_results_identical": 4160,
         "live_market_changes": "Investment only, not caused by this plan",
         "summary": "ops/benchmarks/se3-2026-12-16/readback-summary.json"
+      },
+      "published": {
+        "pr": 909,
+        "merge_commit": "9de7cfa54ad71a11e15ce25c113e2261b967eccb",
+        "reviewed_head": "705ddd72b0e92aa164b914da0868edfb9baaf251",
+        "ci_run": 49763368632,
+        "pages_run": 49767250667,
+        "pages_completed_at": "2026-12-16T09:47:08Z",
+        "d1_import": {
+          "dry_run": 49763387877,
+          "run": 49764612306,
+          "import_id": "imp_3MY-U2jCjiMVh_Sx",
+          "scope": "benchmarks",
+          "benchmark_ids": [
+            "bm-se3-robodojo-real",
+            "bm-se3-industrial"
+          ],
+          "added": {
+            "benchmarks": 2,
+            "results": 192
+          },
+          "changed": 0,
+          "removed": 0,
+          "snapshot": "2026-12-16T09:31:07Z"
+        },
+        "snapshot": "data/benchmarks/atlas.json exported_at 2026-12-16T09:15:15.469Z (41 resources, 4352 observations)",
+        "events_batch": "wh-se3-benchmark-20261216-01 sealed"
       }
     }
   ]
