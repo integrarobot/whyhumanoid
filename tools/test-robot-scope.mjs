@@ -36,7 +36,7 @@ test('All robots counts each case once; Humanoids and Other robots overlap only 
   assert.equal(humanoid + other - both + none, all);
   assert.equal(s.counts.deployment_cases + s.counts.other_robots_cases, all);
   // GXO: a humanoid Deployments case whose Other Robots case documents the AMRs alongside.
-  const gxo = s.entries.find((e) => e.entry_id === 'dep_agility_digit_gxo_spanx');
+  const gxo = s.entries.find((e) => e.path === '/deployments/agility-digit-gxo-spanx/');
   assert.deepEqual(gxo.scopes, ['humanoid', 'other']);
   assert.equal(gxo.other_robots_cases[0].case_id, 'OR-C-GXO-SPANX-DIGIT-AMR');
   assert(!s.entries.some((e) => e.entry_id === 'OR-C-GXO-SPANX-DIGIT-AMR'));
@@ -45,9 +45,9 @@ test('All robots counts each case once; Humanoids and Other robots overlap only 
 test('a class needs a documented basis or a reviewed reading; a maker alone never decides it', () => {
   const s = buildFromRepository();
   // Midea MIRO: reviewed programme family industrial_robot, not a humanoid by name.
-  assert.deepEqual(s.entries.find((e) => e.entry_id === 'dep_midea_jingzhou_2025').scopes, ['other']);
+  assert.deepEqual(s.entries.find((e) => e.path === '/deployments/midea-jingzhou-2025/').scopes, ['other']);
   // A maker-only record stays without a type.
-  const maker = s.entries.find((e) => e.entry_id === 'dep_robotera_sf_chengdu');
+  const maker = s.entries.find((e) => e.path === '/deployments/robotera-sf-chengdu/');
   assert.deepEqual(maker.scopes, []);
   for (const e of s.entries) for (const b of e.class_basis) assert.equal(b.evidence, b.basis === 'reviewed_class' ? 'reading' : 'documented');
   // An unknown recorded robot is not guessed even if its name resembles a classified one.
@@ -93,7 +93,7 @@ test('pages: three entries, filters hidden without JavaScript, links both ways, 
   assert.equal((other.match(/<li class="dc rs-item"/g) ?? []).length, s.counts.other);
   assert(other.includes('href="/other-robots/cases/#OR-C-WALMART-ZIPLINE-HOME-DELIVERY"'));
   assert.match(other, /Where these cases come from/);
-  const gf = s.entries.find((e) => e.entry_id === 'dep_bd_spot_gf_inspection_program');
+  const gf = s.entries.find((e) => e.path === '/deployments/bd-spot-gf-inspection-program/');
   const line = caseRobotTypeHtml(gf);
   assert(line.includes('/deployments/other-robots/#bd-spot-gf-inspection-program'));
   assert(line.includes('/other-robots/models/bd-spot/'));
