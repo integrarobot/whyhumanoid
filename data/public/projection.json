@@ -1,8 +1,8 @@
 {
  "version": 1,
- "snapshot": "2026-12-15T11:28:22.779Z",
+ "snapshot": "2026-12-16T17:29:00.092Z",
  "totals": {
-  "records": 593,
+  "records": 595,
   "deployments": 195,
   "organisations": 136
  },
@@ -10,14 +10,14 @@
   "min_cell": 3,
   "by_status": {
    "op": 43,
-   "pilot": 266,
+   "pilot": 268,
    "ann": 97,
    "unc": 187
   },
   "by_sector": [
    {
     "key": "automotive_manufacturing",
-    "records": 98
+    "records": 100
    },
    {
     "key": "logistics",
@@ -159,7 +159,7 @@
    },
    {
     "key": "United States",
-    "records": 119
+    "records": 121
    },
    {
     "key": "Germany",
@@ -233,11 +233,11 @@
    },
    {
     "key": "2026",
-    "records": 433
+    "records": 434
    },
    {
     "key": "other",
-    "records": 14
+    "records": 15
    }
   ]
  },
@@ -1898,11 +1898,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 2,
+    "pilot": 4,
     "ann": 2,
     "unc": 0
    },
-   "records": 4,
+   "records": 6,
    "organisation": {
     "company": "org_hyundai_motor_group",
     "name": "Hyundai Motor Group"
@@ -7614,7 +7614,7 @@
    "name": "Boston Dynamics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 32
+    "maker": 34
    },
    "countries": [],
    "robots": [
@@ -7623,10 +7623,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 32,
+    "records": 34,
     "status": {
      "op": 7,
-     "pilot": 2,
+     "pilot": 4,
      "ann": 10,
      "unc": 13
     },
@@ -7689,7 +7689,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 2,
+       "pilot": 4,
        "ann": 2,
        "unc": 0
       },
@@ -7697,7 +7697,7 @@
        2026,
        2026
       ],
-      "records": 4
+      "records": 6
      },
      {
       "name": "GlobalFoundries",
@@ -18106,7 +18106,7 @@
    "name": "Hyundai Motor Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_investor": 4
+    "customer_investor": 6
    },
    "countries": [
     "South Korea"
@@ -18118,10 +18118,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 6,
     "status": {
      "op": 0,
-     "pilot": 2,
+     "pilot": 4,
      "ann": 2,
      "unc": 0
     },
@@ -18144,7 +18144,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 2,
+       "pilot": 4,
        "ann": 2,
        "unc": 0
       },
@@ -18152,7 +18152,7 @@
        2026,
        2026
       ],
-      "records": 4
+      "records": 6
      }
     ]
    },
@@ -18162,9 +18162,9 @@
     "country": "United States",
     "status": "pilot",
     "verification_status": "vendor_reported",
-    "source_publisher": "The Robot Report",
-    "source_url": "https://www.therobotreport.com/boston-dynamics-opens-metaplant-application-center-train-atlas-humanoid-robots/",
-    "publication_date": "2026-09-21"
+    "source_publisher": "Boston Dynamics",
+    "source_url": "https://x.com/BostonDynamics/status/2133216674631303508",
+    "publication_date": "2026-12-16"
    }
   },
   {
@@ -26062,10 +26062,10 @@
    }
   },
   "16": {
-   "records": 7,
+   "records": 9,
    "status": {
     "op": 0,
-    "pilot": 2,
+    "pilot": 4,
     "ann": 5,
     "unc": 0
    },
@@ -26089,7 +26089,7 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 2,
+      "pilot": 4,
       "ann": 2,
       "unc": 0
      },
@@ -26097,7 +26097,7 @@
       2026,
       2026
      ],
-     "records": 4
+     "records": 6
     },
     {
      "name": "GlobalFoundries",
@@ -26125,9 +26125,9 @@
     "country": "United States",
     "status": "pilot",
     "verification_status": "vendor_reported",
-    "source_publisher": "The Robot Report",
-    "source_url": "https://www.therobotreport.com/boston-dynamics-opens-metaplant-application-center-train-atlas-humanoid-robots/",
-    "publication_date": "2026-09-21"
+    "source_publisher": "Boston Dynamics",
+    "source_url": "https://x.com/BostonDynamics/status/2133216674631303508",
+    "publication_date": "2026-12-16"
    }
   },
   "23": {

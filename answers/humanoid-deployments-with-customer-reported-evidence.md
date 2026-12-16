@@ -1,6 +1,6 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-a8e58ebc73b4` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-2960c9fed28a` · Editorial review 2026-12-07 by Claude
 
 41 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 15 to a model line only. Their current status as recorded: 4 in operation, 23 pilot or trial, 9 announced, 5 unconfirmed. Another 40 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
@@ -93,7 +93,7 @@
 
 ## How this answer is derived
 
-- Universe: all 593 public Deployments records in 195 cases (one case per deployment id). 138 records in 81 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 595 public Deployments records in 195 cases (one case per deployment id). 138 records in 81 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.
@@ -102,7 +102,7 @@
 ## Dates
 
 - Humanoids catalogue: 2026-12-16 (catalogue export (snapshot) date)
-- Deployments public records: 2026-12-15 (public preview export date)
+- Deployments public records: 2026-12-16 (public preview export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 
 Records are claims as their sources state them, not facts verified by Why Humanoid?. The canonical URL loads the current page, not an archived copy. [All answers](<https://whyhumanoid.com/answers/>)
