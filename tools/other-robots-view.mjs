@@ -46,6 +46,14 @@ export const OR_PATHS = Object.freeze({
 // Sub-paths reserved for the section: a legacy entry slug can never take one of them.
 export const RESERVED_SLUGS = Object.freeze(['models', 'cases', 'providers', 'archive', 'families', 'workflows', 'tasks']);
 
+// Tasks of the published cases that name the exact model, minus the model's own tasks. Shared by the pages and the
+// home page entry so a task count and a task filter always agree.
+export function caseTasksOfModel(snap, id) {
+  const own = new Set(snap.models.find((x) => x.model_id === id)?.tasks ?? []);
+  return [...new Set(snap.cases.filter((c) => (c.model_ids ?? []).includes(id)).map((c) => c.task))].filter((t) => !own.has(t));
+}
+const modelHasTask = (snap, x, t) => x.tasks.includes(t) || caseTasksOfModel(snap, x.model_id).includes(t);
+
 // The page model. registry: append-only slugs per OR id (tools/permalinks.json other_robot_atlas); legacy: legacy entry
 // pages ({path, name}); companyOfIntegrator: path -> name of the Integrators profile.
 // companyPaths: the company pages that exist (/companies/<slug>/); a maker association needs one of them.
@@ -76,6 +84,9 @@ export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorN
   const byId = new Map([...models.map((m) => [m.model_id, m]), ...cases.map((c) => [c.case_id, c]), ...providers.map((p) => [p.provider_id, p]), ...scenarios.map((s) => [s.scenario_id, s]), ...families.map((f) => [f.id, f])]);
   const m = { snap, models, modelsById, cases, providers, scenarios, families, links: snap.links, byId };
   m.casesOfModel = (id) => cases.filter((c) => (c.model_ids ?? []).includes(id));
+  // Tasks documented by a published case that names this exact model, apart from the model's own tasks (16 Dec 2026):
+  // a pilot makes the model findable under that task, never a maker task, a capability or an availability.
+  m.caseTasksOf = (id) => caseTasksOfModel(snap, id);
   m.providersOfModel = (id) => providers.filter((p) => (p.platforms ?? []).includes(id));
   m.linksOf = (id) => snap.links.filter((l) => l.from_id === id || l.to_id_or_url === id);
   m.inFamily = (fid) => ({
@@ -143,10 +154,11 @@ const dataAttrs = (tasks, families) => ` data-orf-item data-tasks="${esc((tasks 
 function modelCard(m, x) {
   const where = x.kind === 'humanoid' ? '<span class="orx-tag">Humanoids profile</span>' : '';
   const cases = m.casesOfModel(x.model_id).length;
-  return `<li class="orx-card"${dataAttrs(x.tasks, x.families)}>
+  const caseTasks = m.caseTasksOf(x.model_id);
+  return `<li class="orx-card"${dataAttrs([...x.tasks, ...caseTasks], x.families)}>
 <p class="orx-card-k">${esc(x.manufacturer)}${x.version ? ` · ${esc(x.version)}` : ''}</p>
 <h3 class="orx-card-t"><a href="${esc(x.path)}">${esc(x.name)}</a> ${where}</h3>
-<p class="orx-chips">${x.tasks.map((t) => chip(TASKS[t])).join('')}</p>
+<p class="orx-chips">${x.tasks.map((t) => chip(TASKS[t])).join('')}${caseTasks.map((t) => `<span class="orx-chip orx-chip-case" title="Task documented by a case that names this model; not a maker task or availability">${esc(TASKS[t])} · in a case</span>`).join('')}</p>
 <dl class="orx-mini"><dt>Architecture</dt><dd>${x.architecture ? esc(ARCHITECTURES[x.architecture]) : na('Not stated')}</dd><dt>Availability</dt><dd>${x.availability ? esc(AVAILABILITY[x.availability]) : na('Not established')}</dd><dt>Cases here</dt><dd>${cases ? `${cases} with this exact model` : na('None with this exact model')}</dd></dl>
 </li>`;
 }
@@ -158,8 +170,8 @@ function caseItem(m, c, { compact = false } = {}) {
     ? `${esc(hc.note)} ${hc.humanoid_path ? `<a href="${esc(hc.humanoid_path)}">Humanoid profile</a>` : `<span class="dim">Reported humanoid: ${esc(hc.reported_humanoid)}; no exact catalogue page for that generation.</span>`}`
     : hc.kind === 'conceptual' ? `<span class="dim">Conceptual only:</span> ${esc(hc.note ?? '')}` : na('None reported');
   const body = c.existing_deployment_url
-    ? `<p><a href="${esc(c.existing_deployment_url)}">Explore the deployment case and its sources</a></p>`
-    : `<p>${esc(c.description)}</p>`;
+    ? `<p><a href="${esc(c.existing_deployment_url)}">Explore the deployment case and its sources</a> · <a href="${DEPLOYMENTS_OTHER_ROBOTS}#${esc(c.existing_deployment_url.split('/').filter(Boolean).pop())}">In Deployments: Other robots</a></p>`
+    : `<p>${esc(c.description)}</p><p><a href="${DEPLOYMENTS_OTHER_ROBOTS}#${esc(c.case_id)}">In Deployments: Other robots</a></p>`;
   return `<li class="orx-case" id="${esc(c.case_id)}"${dataAttrs([c.task], c.all_families)}>
 <p class="orx-card-k">${statusChip(c.status)} ${esc(SECTORS[c.sector])}${c.country ? ` · ${esc(c.country)}` : ''}${c.reported_date ? ` · reported ${esc(fmtDate(c.reported_date))}` : ''}</p>
 <h3 class="orx-case-t">${esc(c.title)}</h3>
@@ -234,7 +246,10 @@ const READINESS_TEXT = {
   maintenance: 'Agree maintenance, spare parts and response times before the pilot.',
 };
 
+// The Other robots view of Deployments (tools/robot-scope-view.mjs): every case here is listed there, once.
+export const DEPLOYMENTS_OTHER_ROBOTS = '/deployments/other-robots/';
 const relatedNav = `<ul class="orx-rel">
+<li><a href="${DEPLOYMENTS_OTHER_ROBOTS}">Deployments: Other robots</a><span>These cases next to the Deployments cases, by task</span></li>
 <li><a href="/deployments/#economics">Economics and ROI scenarios</a><span>Cost per accepted task, in your own numbers</span></li>
 <li><a href="/deployments/safety/">Safety &amp; Standards</a><span>Standards, evidence and the site risk assessment</span></li>
 <li><a href="/deployments/#agente">AGENTE</a><span>Robot integration diagnostic method</span></li>
@@ -252,7 +267,7 @@ const techNav = `<ul class="orx-rel">
 // ---- Landing.
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export function renderLanding(m, { legacyCounts, head }) {
-  const taskCount = (t) => ({ models: m.models.filter((x) => x.tasks.includes(t)).length, cases: m.cases.filter((c) => c.task === t).length });
+  const taskCount = (t) => ({ models: m.models.filter((x) => modelHasTask(m.snap, x, t)).length, cases: m.cases.filter((c) => c.task === t).length });
   const models = m.models.map((x) => modelCard(m, x));
   const cases = m.cases.map((c) => caseItem(m, c, { compact: true }));
   const providers = m.providers.map((p) => providerItem(m, p, { compact: true }));
@@ -319,6 +334,7 @@ export function renderModelProfile(m, x, { asSection = false } = {}) {
     ['Families', list(x.families, (f) => `<a href="${OR_PATHS.family(f)}">${esc(FAMILIES[f])}</a>`)],
     ['Architecture', x.architecture ? esc(ARCHITECTURES[x.architecture]) : na()],
     ['Tasks', esc(list(x.tasks.map((t) => TASKS[t])))],
+    ...(m.caseTasksOf(x.model_id).length ? [['Tasks in documented cases', `${esc(list(m.caseTasksOf(x.model_id).map((t) => TASKS[t])))} <span class="dim">(from cases that name this model, listed below; not a maker task, capability or availability)</span>`]] : []),
     ['Purposes', x.purposes?.length ? esc(list(x.purposes.map((p) => PURPOSES[p]))) : na()],
     ['Environments', x.environments?.length ? esc(list(x.environments.map((e) => ENVIRONMENTS[e]))) : na()],
     ['Control', x.control_mode ? esc(CONTROL_MODES[x.control_mode]) : na()],
@@ -388,10 +404,10 @@ ${rows.map((r) => relatedSummary(m, r)).join('\n')}
 </section>`;
 }
 
-export function renderModelPage(m, x, { purchases = '' } = {}) {
+export function renderModelPage(m, x, { purchases = '', deployments = '' } = {}) {
   const legacy = x.legacyEntry ? `<p class="note">The earlier Other Robots list records <a href="${esc(x.legacyEntry.path)}">${esc(x.legacyEntry.name)}</a>, which may name the maker, a project or a family rather than this model.</p>` : '';
   return `<header class="orx-head"><p class="kicker">Other Robots · robot model</p><h1>${esc(x.name)} <em>by ${esc(x.manufacturer)}</em></h1>${legacy}</header>
-${purchases ? `${purchases}\n` : ''}${renderModelProfile(m, x)}
+${purchases ? `${purchases}\n` : ''}${renderModelProfile(m, x)}${deployments}
 <p class="orx-back"><a href="${OR_PATHS.models}">All models</a> · <a href="${OR_PATH}">Other Robots</a></p>`;
 }
 
@@ -431,7 +447,7 @@ ${limits(s.limitations)}${sourcesHtml(s.sources)}
 export function homeTasks(snap) {
   return shownTasks(snap).map((k) => [k, TASKS[k]]).map(([k, v]) => ({
     key: k, label: v, text: TASK_TEXT[k], href: `${OR_PATH}?task=${k}#results`,
-    models: snap.models.filter((x) => x.tasks.includes(k)).length,
+    models: snap.models.filter((x) => modelHasTask(snap, x, k)).length,
     cases: snap.cases.filter((c) => c.task === k).length,
   }));
 }
