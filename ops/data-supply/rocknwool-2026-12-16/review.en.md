@@ -1,6 +1,6 @@
 # ROCKnWOOL: one proposed data-provider profile
 
-Task `WH-20261216-ROCKNWOOL`, authorised by Javier on 16 December 2026. **Plan only, pending Claude phase-1 review. No master write or publication.** This does not authorise any other PR or release.
+Task `WH-20261216-ROCKNWOOL`, authorised by Javier on 16 December 2026. **Plan only, Claude phase-1 review and Codex independent checks complete. No master write or publication; exact-head CI and plan merge remain required.** This does not authorise any other PR or release.
 
 ## Destination and identity
 
@@ -34,7 +34,7 @@ No D1 table/import or Worker deployment is required. There is no catalogue row-w
 
 A private simulated export validates the existing provider contract and preserves all 47 resources, 91 quantities and seven previous providers exactly, adding only the proposed eighth provider. The rendered profile includes all four unverified areas and the five source URLs. All 25 provider/Atlas/public-date/HTTP/MCP regression checks pass. The local whole-site public-text guard cannot complete in this sparse checkout because unrelated company pages are absent; complete repository CI must pass before any merge. This is a simulation, not a master readback or a public release.
 
-The Claude CLI reports no authenticated session. A hidden authenticated web session is available, but automatic approval review rejected opening the private Claude project because this task lacks explicit authorisation to access its private content. Do not bypass that rejection. The project workflow assigns research/publication to Claude and native writes/readback to Codex; the scoped review handoff is prepared while this access remains pending.
+The initial private-project access hold was resolved by Javier's explicit authorisation for ROCKnWOOL only. A separate private-file upload was rejected and was not retried: the local payload and proposal stayed local. Claude received only the public PR, supplier URLs and task constraints and independently reconstructed its candidate. The project workflow keeps native writes/readback with Codex and publication preparation with Claude.
 
 ## Claude phase-1 review (16 December 2026)
 
@@ -51,3 +51,7 @@ Record scope:
 - No personal name or contact address is copied from the pages.
 
 Checks: `workbook-plan.mjs check` with the payload, `preflight` against the 09:15:15Z private export (24 to write, 0 conflicts) and `simulate`. On the simulated export, `export-datasets.mjs` keeps 47 resources and 91 quantities, the seven earlier providers are byte-identical, providers become 8; `build-pages.mjs` renders `/datasets/providers/rocknwool/` with the six URLs and the "Not yet verified" sentence; `server/test/data-supply.test.js` and `data-atlas-public.test.js` pass. Preflight must be repeated against a fresh export before writing.
+
+## Codex independent acceptance of the plan
+
+Codex reviewed Claude source commit `911d5f8b5d3cf5e35cd8b20a6f8a74215bc783c6`, verified both incoming artifact SHA-256 values, and checked that all 24 proposed cells match the final record and payload exactly. All 25 provider/Atlas/date/HTTP/MCP regressions pass after incorporation. A separate private simulation preserves the seven earlier providers, 47 resources, 91 quantities and linked-resource count, and renders all four explicit unverified areas and the five source references. The public plan hash is unchanged by this acceptance note. This approves the bounded plan for normal CI and merge, not a master-write receipt or public-release claim. Repeat native preflight after the plan is on main.
