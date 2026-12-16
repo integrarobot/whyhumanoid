@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "note": "Short reviewed card titles for the robot-type views of Deployments (/deployments/{all-robots,humanoids,other-robots}/). Presentation only: the contract title in data/deployments/robot-scope.json, the case page, its records and its search text do not change. Keys are the case paths. A card whose contract title is longer than 90 characters needs one. Every excerpt must appear, case aside, in the case's organisations or robot names as recorded; the title says no more than those words (no reclassification, count of robots or claim that the robots work together). tools/robot-scope-view.mjs (cardTitleProblems) checks them at build time.",
+  "titles": {
+    "/deployments/jrwest-multifunctional-railway-machinery/": { "title": "JR-West · Railway work robots and heavy machinery", "excerpts": ["JR-West", "railway work robot", "heavy machinery"] },
+    "/deployments/ant-guoda-shanghai-trial/": { "title": "Guoda Pharmacy · Leju, Galaxea, Stardust and Ant robots", "excerpts": ["Guoda Pharmacy", "Leju", "Galaxea", "Stardust", "Ant"] },
+    "/deployments/bowintec-uaes-shanghai-2026/": { "title": "UAES · Bowintec BW10-Lite", "excerpts": ["UAES", "Bowintec", "BW10-Lite"] },
+    "/deployments/leju-kuavo-5w-unidentified-wrc/": { "title": "Zhaofeng and undisclosed customers · Leju Kuavo 5-W", "excerpts": ["Zhaofeng", "customers not disclosed", "Leju Kuavo 5-W"] },
+    "/deployments/ubtech-walker-s2-mass-delivery-2025/": { "title": "BYD, Geely Auto and other customers · UBTech Walker S2", "excerpts": ["BYD", "Geely Auto", "UBTech Walker S2"] },
+    "/deployments/ubtech-walker-s2-fangchenggang/": { "title": "Fangchenggang robot centre · Ubtech Walker S2", "excerpts": ["Fangchenggang", "robot centre", "Ubtech Walker S2"] },
+    "/deployments/ubtech-cruzr-y1-fuao-reported/": { "title": "Fuao Weitaike · UBTech Cruzr Y1", "excerpts": ["Fuao Weitaike", "UBTech Cruzr Y1"] },
+    "/deployments/xhumanoid-foton-cummins-beijing/": { "title": "Foton Cummins · X-Humanoid Tien Kung and Tian Yi", "excerpts": ["Foton Cummins", "X-Humanoid", "Tien Kung", "Tian Yi"] },
+    "/deployments/instinct-harmony-castings-grinding/": { "title": "Harmony Castings · Instinct grinding cell", "excerpts": ["Harmony Castings", "Instinct", "grinding cell"] },
+    "/deployments/realman-remote-pharmacy-reported/": { "title": "Undisclosed pharmacy operator · RealMan RealBOT", "excerpts": ["Not disclosed", "pharmacy operator", "RealMan RealBOT"] },
+    "/deployments/ubtech-walker-s1-dongfeng-liuzhou/": { "title": "Dongfeng Liuzhou Motor · Ubtech Walker S1", "excerpts": ["Dongfeng Liuzhou Motor", "Ubtech Walker S1"] },
+    "/deployments/sanctuary-marks-langley/": { "title": "Canadian Tire (Mark's) · Sanctuary AI general-purpose robot", "excerpts": ["Canadian Tire", "Mark's", "Sanctuary AI", "General-purpose robot"] },
+    "/deployments/robros-lotte-global-logistics-2026/": { "title": "Lotte Global Logistics · ROBROS IGRIS-C", "excerpts": ["Lotte Global Logistics", "ROBROS IGRIS-C"] },
+    "/deployments/pi-dandelion-box-assembly-2026/": { "title": "Dandelion Chocolate · Physical Intelligence policy", "excerpts": ["Dandelion Chocolate", "Physical Intelligence", "policy"] },
+    "/deployments/toyota-eley-global-plan-2028/": { "title": "Toyota · ELEY and in-house robots", "excerpts": ["Toyota", "ELEY", "in-house"] },
+    "/deployments/instinct-duraloy-casting-grinding/": { "title": "Duraloy Technologies · Instinct grinding cell", "excerpts": ["Duraloy Technologies", "Instinct", "grinding cell"] }
+  }
+}

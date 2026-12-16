@@ -88,7 +88,7 @@ import { OFFERS_PATH, offersModel, offersPaths, readOffersAtlas, renderOfferPage
 import { marketplaceListingsByRobot, purchaseShortcutLabel, routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { ROBOT_SCOPE_FILE, SCOPE_VIEWS, robotScopePath } from '../server/src/deployments/robot-scope.js';
-import { VIEWS as ROBOT_SCOPE_VIEWS, caseRobotTypeHtml, modelDeploymentsHtml, renderRobotScopePage, renderRobotScopeSection } from './robot-scope-view.mjs';
+import { VIEWS as ROBOT_SCOPE_VIEWS, cardTitleProblems, caseRobotTypeHtml, modelDeploymentsHtml, renderRobotScopePage, renderRobotScopeSection } from './robot-scope-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
 import { companyRoute, declaredMakerRoutes, makerChainProblems, readMakersConfig } from './other-robots-makers.mjs';
@@ -1093,6 +1093,11 @@ function robotScopePages(model) {
   const s = robotScopeSnapshot();
   const out = new Map();
   if (!s) return out;
+  // Reviewed short card titles (presentation only; tools/robot-scope-card-titles.json).
+  const titles = read('tools/robot-scope-card-titles.json');
+  const problems = cardTitleProblems(s, titles);
+  if (problems.length) throw new Error(`robot-type card titles:\n  ${problems.join('\n  ')}`);
+  const ctx = { titles, cases: new Map(model.cases.map((c) => [c.id, c])) };
   for (const view of ROBOT_SCOPE_VIEWS) {
     const path = robotScopePath(view);
     const clash = model.cases.find((k) => casePath(k) === path);
@@ -1102,7 +1107,7 @@ function robotScopePages(model) {
       title: `${SCOPE_VIEWS[view]} deployments: ${n} cases by task, family, sector, country and status · whyhumanoid`,
       description: clip(view === 'other' ? `${n} deployment cases of specialised robots, mobile manipulators, quadrupeds and drones, from Deployments and the Other Robots atlas, linked both ways and filterable by task, family, sector, country and status. Free.` : view === 'humanoid' ? `${n} deployment cases with a humanoid robot, filterable by task, family, sector, country and status, each with the basis of its robot type. Free.` : `All ${n} deployment cases once, humanoid or not, from Deployments and the Other Robots atlas, filterable by task, family, sector, country and status. Free.`),
       path, section: 'deployments', head: robotScopeHead(), tail: `\n<script src="/assets/robot-scope.js?v=${assetVersion('assets/robot-scope.js')}" defer></script>`,
-      body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, SCOPE_VIEWS[view]]])}\n<article class="entity">\n${renderRobotScopePage(s, view)}\n</article>`,
+      body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, SCOPE_VIEWS[view]]])}\n<article class="entity">\n${renderRobotScopePage(s, view, ctx)}\n</article>`,
     }));
   }
   return out;
