@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-1d13e9d40926",
+ "snapshot_id": "answers-60babca47403",
  "inputs": [
   {
    "id": "humanoids",
@@ -2108,20 +2108,20 @@
     }
    ],
    "counts": {
-    "cases_total": 195,
-    "records_total": 595,
-    "customer_records_all": 138,
-    "customer_cases_all": 81,
-    "humanoid_cases": 41,
-    "humanoid_cases_exact": 25,
+    "cases_total": 282,
+    "records_total": 698,
+    "customer_records_all": 199,
+    "customer_cases_all": 133,
+    "humanoid_cases": 42,
+    "humanoid_cases_exact": 26,
     "humanoid_cases_family": 16,
-    "humanoid_customer_records": 65,
-    "humanoid_records_publisher_is_org": 39,
-    "unresolved_cases": 40,
-    "unresolved_records": 70,
+    "humanoid_customer_records": 67,
+    "humanoid_records_publisher_is_org": 40,
+    "unresolved_cases": 91,
+    "unresolved_records": 129,
     "humanoid_status": {
      "op": 4,
-     "pilot": 23,
+     "pilot": 24,
      "ann": 9,
      "unc": 5
     },
@@ -3754,8 +3754,8 @@
     {
      "id": "dep_figure03_bmw_hall52_2026",
      "path": "/deployments/figure03-bmw-hall52-2026/",
-     "records": 3,
-     "records_customer": 1,
+     "records": 4,
+     "records_customer": 2,
      "organisations": [
       {
        "name": "BMW Group (Plant Spartanburg)",
@@ -3810,6 +3810,17 @@
      "customer_sources": [
       {
        "record_id": "rec_figure_bmw03_003",
+       "publisher": "BMW Group",
+       "title": "BMW Group advances the use of Physical AI in production with Figure 03 project in Spartanburg",
+       "url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg",
+       "date": "2026-06-25",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "BMW Group (Plant Spartanburg)",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_figure_bmw03_08ea84",
        "publisher": "BMW Group",
        "title": "BMW Group advances the use of Physical AI in production with Figure 03 project in Spartanburg",
        "url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg",
@@ -4805,6 +4816,74 @@
      "latest_customer_date": "2025-11-04"
     },
     {
+     "id": "dep_series_uri_harvard_campaign",
+     "path": "/deployments/series-uri-harvard-campaign/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Series",
+       "role": "customer_operator",
+       "path": "/companies/series/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2025-10-02",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-10-02",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 138,
+       "name": "G1 by Unitree",
+       "path": "/humanoids/unitree-g1-138/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Unitree Robotics",
+       "model": "G1",
+       "version": "Not disclosed",
+       "text": "Unitree Robotics G1",
+       "catalogue_reference": {
+        "id": 138,
+        "name": "G1 by Unitree",
+        "path": "/humanoids/unitree-g1-138/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_series_uri_harvard_campaign_33e24e",
+       "publisher": "Series",
+       "title": "Series introduces Uri in a college marketing campaign",
+       "url": "https://www.globenewswire.com/news-release/2025/10/02/3160422/0/en/Viral-college-startup-Series-appoints-humanoid-robot-CMO-as-it-takes-over-Harvard-campus.html",
+       "date": "2025-10-02",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Series",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-10-02"
+    },
+    {
      "id": "dep_ubtech_walker_s1_dongfeng_liuzhou",
      "path": "/deployments/ubtech-walker-s1-dongfeng-liuzhou/",
      "records": 2,
@@ -4995,7 +5074,7 @@
     {
      "id": "dep_apptronik_mercedes_berlin_kecskemet",
      "path": "/deployments/apptronik-mercedes-berlin-kecskemet/",
-     "records": 4,
+     "records": 5,
      "records_customer": 1,
      "organisations": [
       {
@@ -5010,9 +5089,13 @@
       "detail": "Pilot",
       "as_of": "2026-11-10",
       "dated": true,
-      "order": "clear",
+      "order": "same_day",
       "tie": false,
       "latest": [
+       {
+        "date": "2026-11-10",
+        "key": "pilot"
+       },
        {
         "date": "2026-11-10",
         "key": "pilot"
@@ -5064,7 +5147,7 @@
       ],
       [
        "partner_reported",
-       1
+       2
       ]
      ],
      "latest_customer_date": "2025-03-18"
@@ -5530,6 +5613,213 @@
    ],
    "unresolved": [
     {
+     "id": "dep_ocado_kroger_frederick",
+     "path": "/deployments/ocado-kroger-frederick/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "The Kroger Co.",
+       "role": "customer_operator",
+       "path": "/companies/kroger/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Unresolved",
+      "as_of": "2026-12-11",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-11",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Automated fulfillment system",
+       "version": "Not disclosed",
+       "text": "Automated fulfillment system",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_ocado_kroger_frederick_ebd447",
+       "publisher": "Kroger",
+       "title": "Kroger Co._November 7, 2026",
+       "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926136547/kr-20261107x10q.htm",
+       "date": "2026-12-11",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_ocado_kroger_frederick_37469d",
+       "publisher": "Kroger",
+       "title": "The Kroger Co. - Kroger Evolves eCommerce Offerings to Improve the Customer Experience, Drive Profitable Sales Growth",
+       "url": "https://ir.kroger.com/news/news-details/2025/Kroger-Evolves-eCommerce-Offerings-to-Improve-the-Customer-Experience-Drive-Profitable-Sales-Growth/default.aspx",
+       "date": "2025-11-18",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-11"
+    },
+    {
+     "id": "dep_ocado_kroger_groveland",
+     "path": "/deployments/ocado-kroger-groveland/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "The Kroger Co.",
+       "role": "customer_operator",
+       "path": "/companies/kroger/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Unresolved",
+      "as_of": "2026-12-11",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-11",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Automated fulfillment system",
+       "version": "Not disclosed",
+       "text": "Automated fulfillment system",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_ocado_kroger_groveland_abbcc0",
+       "publisher": "Kroger",
+       "title": "Kroger Co._November 7, 2026",
+       "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926136547/kr-20261107x10q.htm",
+       "date": "2026-12-11",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_ocado_kroger_groveland_29dfce",
+       "publisher": "Kroger",
+       "title": "The Kroger Co. - Kroger Evolves eCommerce Offerings to Improve the Customer Experience, Drive Profitable Sales Growth",
+       "url": "https://ir.kroger.com/news/news-details/2025/Kroger-Evolves-eCommerce-Offerings-to-Improve-the-Customer-Experience-Drive-Profitable-Sales-Growth/default.aspx",
+       "date": "2025-11-18",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-11"
+    },
+    {
+     "id": "dep_ocado_kroger_pleasant_prairie",
+     "path": "/deployments/ocado-kroger-pleasant-prairie/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "The Kroger Co.",
+       "role": "customer_operator",
+       "path": "/companies/kroger/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Unresolved",
+      "as_of": "2026-12-11",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-11",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Automated fulfillment system",
+       "version": "Not disclosed",
+       "text": "Automated fulfillment system",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_ocado_kroger_pleasant_prairie_dc6e5e",
+       "publisher": "Kroger",
+       "title": "Kroger Co._November 7, 2026",
+       "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926136547/kr-20261107x10q.htm",
+       "date": "2026-12-11",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_ocado_kroger_pleasant_prairie_4fe286",
+       "publisher": "Kroger",
+       "title": "The Kroger Co. - Kroger Evolves eCommerce Offerings to Improve the Customer Experience, Drive Profitable Sales Growth",
+       "url": "https://ir.kroger.com/news/news-details/2025/Kroger-Evolves-eCommerce-Offerings-to-Improve-the-Customer-Experience-Drive-Profitable-Sales-Growth/default.aspx",
+       "date": "2025-11-18",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-11"
+    },
+    {
      "id": "dep_amazon_rivr_austin_delivery_field_test_2026",
      "path": "/deployments/amazon-rivr-austin-delivery-field-test-2026/",
      "records": 3,
@@ -5595,6 +5885,412 @@
       ]
      ],
      "latest_customer_date": "2026-12-07"
+    },
+    {
+     "id": "dep_doordash_dot_chandler",
+     "path": "/deployments/doordash-dot-chandler/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-03",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "Dot",
+       "version": "Not disclosed",
+       "text": "DoorDash Dot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_dot_chandler_8b14f7",
+       "publisher": "DoorDash",
+       "title": "Where Dot Is Now | DoorDash",
+       "url": "https://about.doordash.com/en-us/dot/where-dot-is-now",
+       "date": "2026-12-03",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-03"
+    },
+    {
+     "id": "dep_doordash_dot_gilbert",
+     "path": "/deployments/doordash-dot-gilbert/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-03",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "Dot",
+       "version": "Not disclosed",
+       "text": "DoorDash Dot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_dot_gilbert_a2633a",
+       "publisher": "DoorDash",
+       "title": "Where Dot Is Now | DoorDash",
+       "url": "https://about.doordash.com/en-us/dot/where-dot-is-now",
+       "date": "2026-12-03",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-03"
+    },
+    {
+     "id": "dep_doordash_dot_mesa",
+     "path": "/deployments/doordash-dot-mesa/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-03",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "Dot",
+       "version": "Not disclosed",
+       "text": "DoorDash Dot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_dot_mesa_121a18",
+       "publisher": "DoorDash",
+       "title": "Where Dot Is Now | DoorDash",
+       "url": "https://about.doordash.com/en-us/dot/where-dot-is-now",
+       "date": "2026-12-03",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-03"
+    },
+    {
+     "id": "dep_doordash_dot_phoenix",
+     "path": "/deployments/doordash-dot-phoenix/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-03",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "Dot",
+       "version": "Not disclosed",
+       "text": "DoorDash Dot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_dot_phoenix_912be7",
+       "publisher": "DoorDash",
+       "title": "Where Dot Is Now | DoorDash",
+       "url": "https://about.doordash.com/en-us/dot/where-dot-is-now",
+       "date": "2026-12-03",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-03"
+    },
+    {
+     "id": "dep_doordash_dot_scottsdale",
+     "path": "/deployments/doordash-dot-scottsdale/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-03",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "Dot",
+       "version": "Not disclosed",
+       "text": "DoorDash Dot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_dot_scottsdale_840b82",
+       "publisher": "DoorDash",
+       "title": "Where Dot Is Now | DoorDash",
+       "url": "https://about.doordash.com/en-us/dot/where-dot-is-now",
+       "date": "2026-12-03",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-03"
+    },
+    {
+     "id": "dep_doordash_dot_tempe",
+     "path": "/deployments/doordash-dot-tempe/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-03",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "Dot",
+       "version": "Not disclosed",
+       "text": "DoorDash Dot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_dot_tempe_12a158",
+       "publisher": "DoorDash",
+       "title": "Where Dot Is Now | DoorDash",
+       "url": "https://about.doordash.com/en-us/dot/where-dot-is-now",
+       "date": "2026-12-03",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-03"
+    },
+    {
+     "id": "dep_kroger_store_vision_network",
+     "path": "/deployments/kroger-store-vision-network/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "The Kroger Co.",
+       "role": "customer_operator",
+       "path": "/companies/kroger/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-03",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Computer vision robots",
+       "version": "Not disclosed",
+       "text": "Computer vision robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_kroger_store_vision_network_03b9eb",
+       "publisher": "Kroger",
+       "title": "Kroger Q3 2026 earnings call, corrected transcript",
+       "url": "https://s202.q4cdn.com/463742399/files/content_files/CORRECTED-TRANSCRIPT-The-Kroger-Co-_KR-US__-Q3-2026-Earnings-Call_-3-December-2026-8-00-AM-ET.pdf#page=5",
+       "date": "2026-12-03",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-03"
     },
     {
      "id": "dep_xpeng_iron_stores_plan_2027",
@@ -6362,6 +7058,122 @@
      "latest_customer_date": "2026-11-17"
     },
     {
+     "id": "dep_doordash_dot_fremont",
+     "path": "/deployments/doordash-dot-fremont/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-11-13",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-13",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "Dot",
+       "version": "Not disclosed",
+       "text": "DoorDash Dot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_dot_fremont_453d64",
+       "publisher": "DoorDash",
+       "title": "DoorDash Begins Dot Deliveries in City of Fremont | DoorDash",
+       "url": "https://about.doordash.com/en-us/news/doordash-dot-begins-deliveries-in-fremont",
+       "date": "2026-11-13",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-13"
+    },
+    {
+     "id": "dep_dhl_stretch_network",
+     "path": "/deployments/dhl-stretch-network/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DHL Supply Chain",
+       "role": "customer_operator",
+       "path": "/companies/dhl-supply-chain/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-11-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-09",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Stretch",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Stretch",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_dhl_stretch_network_c2a91f",
+       "publisher": "DHL Supply Chain",
+       "title": "DHL Supply Chain Doubles Down on Digitalization Strategy, Pilots Adaptive Robotics and AI Orchestration - DHL - United States of America",
+       "url": "https://www.dhl.com/us-en/home/press/press-archive/2026/dhl-supply-chain-doubles-down-on-digitalization-strategy-pilots-adaptive-robotics-and-ai-orchestration.html",
+       "date": "2026-11-09",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DHL Supply Chain",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-09"
+    },
+    {
      "id": "dep_tarsbot_aptiv_shanghai",
      "path": "/deployments/tarsbot-aptiv-shanghai/",
      "records": 5,
@@ -6961,6 +7773,64 @@
      "latest_customer_date": "2026-10-07"
     },
     {
+     "id": "dep_doordash_air_northern_california",
+     "path": "/deployments/doordash-air-northern-california/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "manufacturer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-09-30",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-09-30",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "DoorDash",
+       "model": "DoorDash Air",
+       "version": "Not disclosed",
+       "text": "DoorDash DoorDash Air",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_doordash_air_northern_california_7fc23f",
+       "publisher": "DoorDash",
+       "title": "DoorDash Air Unveils Drone Delivery System for Local Businesses | DoorDash",
+       "url": "https://about.doordash.com/en-us/news/doordash-drone-delivery",
+       "date": "2026-09-30",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-09-30"
+    },
+    {
      "id": "dep_agibot_chimelong_spaceship_2026",
      "path": "/deployments/agibot-chimelong-spaceship-2026/",
      "records": 4,
@@ -7110,6 +7980,268 @@
      "latest_customer_date": "2026-09-20"
     },
     {
+     "id": "dep_caterpillar_fieldai_inspection",
+     "path": "/deployments/caterpillar-fieldai-inspection/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Caterpillar",
+       "role": "customer_operator",
+       "path": "/companies/caterpillar/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-09-02",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-09-02",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "FieldAI-enabled inspection robots",
+       "version": "Not disclosed",
+       "text": "FieldAI-enabled inspection robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_caterpillar_fieldai_inspection_d359ce",
+       "publisher": "Caterpillar",
+       "title": "Caterpillar | Caterpillar and FieldAI Advance AI-Powered Industrial Innovation",
+       "url": "https://www.caterpillar.com/en/news/corporate-press-releases/h/caterpillar-and-fieldai-advance-ai-powered-industrial-innovation.html",
+       "date": "2026-09-02",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Caterpillar",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-09-02"
+    },
+    {
+     "id": "dep_pratt_whitney_holt",
+     "path": "/deployments/pratt-whitney-holt/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Pratt & Whitney",
+       "role": "customer_operator",
+       "path": "/companies/pratt-whitney/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-08-24",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-08-24",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Robotic blue light scanning",
+       "version": "Not disclosed",
+       "text": "Robotic blue light scanning",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_pratt_whitney_holt_834c91",
+       "publisher": "RTX",
+       "title": "News | A production boost, powered by hard data | RTX",
+       "url": "https://www.rtx.com/news/2026/08/24/a-production-boost-powered-by-hard-data",
+       "date": "2026-08-24",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Pratt & Whitney",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-08-24"
+    },
+    {
+     "id": "dep_shipbob_midwest_amr",
+     "path": "/deployments/shipbob-midwest-amr/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "ShipBob",
+       "role": "customer_operator",
+       "path": "/companies/shipbob/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-08-04",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-08-04",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Autonomous mobile robots",
+       "version": "Not disclosed",
+       "text": "Autonomous mobile robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_shipbob_midwest_amr_1c8443",
+       "publisher": "ShipBob",
+       "title": "ShipBob Launches First Anthropic-Verified Fulfillment Connector, Anchoring its AI Suite",
+       "url": "https://www.prnewswire.com/news-releases/shipbob-launches-first-anthropic-verified-fulfillment-connector-anchoring-its-ai-suite-302842134.html",
+       "date": "2026-08-04",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "ShipBob",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-08-04"
+    },
+    {
+     "id": "dep_atlas_energy_kodiak_permian",
+     "path": "/deployments/atlas-energy-kodiak-permian/",
+     "records": 3,
+     "records_customer": 3,
+     "organisations": [
+      {
+       "name": "Atlas Energy Solutions",
+       "role": "customer_operator",
+       "path": "/companies/atlas-energy-solutions/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-07-31",
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-07-31",
+        "key": "op"
+       },
+       {
+        "date": "2026-07-31",
+        "key": "op"
+       },
+       {
+        "date": "2026-07-31",
+        "key": "ann"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-07-31: in operation; 2026-07-31: in operation; 2026-07-31: announced); the most advanced is shown. This is a reading rule, not new evidence."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kodiak",
+       "model": "Kodiak-equipped driverless trucks",
+       "version": "Not disclosed",
+       "text": "Kodiak Kodiak-equipped driverless trucks",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_atlas_energy_kodiak_permian_bff2fa",
+       "publisher": "Atlas Energy Solutions and Kodiak",
+       "title": "Atlas Energy Solutions Expands AI-Enabled Digital Transformation of Oilfield Logistics with Kodiak-Powered Driverless Trucks – Fri, 07/31/2026 - 07:00",
+       "url": "https://investors.kodiak.ai/news-releases/news-release-details/atlas-energy-solutions-expands-ai-enabled-digital-transformation",
+       "date": "2026-07-31",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Atlas Energy Solutions",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_atlas_energy_kodiak_permian_cbf9e9",
+       "publisher": "Atlas Energy Solutions and Kodiak",
+       "title": "Atlas Energy Solutions Expands AI-Enabled Digital Transformation of Oilfield Logistics with Kodiak-Powered Driverless Trucks – Fri, 07/31/2026 - 07:00",
+       "url": "https://investors.kodiak.ai/news-releases/news-release-details/atlas-energy-solutions-expands-ai-enabled-digital-transformation",
+       "date": "2026-07-31",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Atlas Energy Solutions",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_atlas_energy_kodiak_permian_c9a11a",
+       "publisher": "Atlas Energy Solutions and Kodiak",
+       "title": "Atlas Energy Solutions Expands AI-Enabled Digital Transformation of Oilfield Logistics with Kodiak-Powered Driverless Trucks – Fri, 07/31/2026 - 07:00",
+       "url": "https://investors.kodiak.ai/news-releases/news-release-details/atlas-energy-solutions-expands-ai-enabled-digital-transformation",
+       "date": "2026-07-31",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "Atlas Energy Solutions",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-07-31"
+    },
+    {
      "id": "dep_dexterity_fedex_tracy",
      "path": "/deployments/dexterity-fedex-tracy/",
      "records": 1,
@@ -7170,8 +8302,8 @@
     {
      "id": "dep_dexterity_fedex_hagerstown",
      "path": "/deployments/dexterity-fedex-hagerstown/",
-     "records": 3,
-     "records_customer": 2,
+     "records": 4,
+     "records_customer": 3,
      "organisations": [
       {
        "name": "FedEx",
@@ -7223,6 +8355,17 @@
       },
       {
        "record_id": "rec_dexterity_fedex_003",
+       "publisher": "FedEx",
+       "title": "FedEx and Dexterity Expand Physical AI Deployment for Autonomous Trailer Loading at Hagerstown Hub",
+       "url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
+       "date": "2026-07-30",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "FedEx",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_dexterity_fedex_53f3f6",
        "publisher": "FedEx",
        "title": "FedEx and Dexterity Expand Physical AI Deployment for Autonomous Trailer Loading at Hagerstown Hub",
        "url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
@@ -7318,6 +8461,64 @@
       ]
      ],
      "latest_customer_date": "2026-06-25"
+    },
+    {
+     "id": "dep_jpmorgan_ripcord_lockbox",
+     "path": "/deployments/jpmorgan-ripcord-lockbox/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "J.P. Morgan Payments",
+       "role": "customer_operator",
+       "path": "/companies/jpmorgan-payments/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-05-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-05-27",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Ripcord",
+       "model": "Lockbox mail automation robot",
+       "version": "Not disclosed",
+       "text": "Ripcord Lockbox mail automation robot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_jpmorgan_ripcord_lockbox_3f0c0b",
+       "publisher": "J.P. Morgan Payments",
+       "title": "How AI & Robotics Are Modernizing Lockbox Processing",
+       "url": "https://www.jpmorgan.com/payments/newsroom/ai-robotics-lockbox-processing",
+       "date": "2026-05-27",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "J.P. Morgan Payments",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-05-27"
     },
     {
      "id": "dep_figure_catalyst_reno",
@@ -7439,6 +8640,122 @@
       ]
      ],
      "latest_customer_date": "2026-04-24"
+    },
+    {
+     "id": "dep_banner_thunderbird_aeos",
+     "path": "/deployments/banner-thunderbird-aeos/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Banner Health",
+       "role": "customer_operator",
+       "path": "/companies/banner-health/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-04-21",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-04-21",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Aesculap",
+       "model": "Aeos Robotic Digital Microscope",
+       "version": "Not disclosed",
+       "text": "Aesculap Aeos Robotic Digital Microscope",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_banner_thunderbird_aeos_696f7f",
+       "publisher": "Banner Health",
+       "title": "Banner using new robotic device for microneurosurgery",
+       "url": "https://www.bannerhealth.com/newsroom/press-releases/banner-using-new-robotic-microscope-for-surgery",
+       "date": "2026-04-21",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Banner Health",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-04-21"
+    },
+    {
+     "id": "dep_medline_symbotic_us_pilot",
+     "path": "/deployments/medline-symbotic-us-pilot/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Medline",
+       "role": "customer_operator",
+       "path": "/companies/medline/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-04-16",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-04-16",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Symbotic",
+       "model": "Warehouse automation system",
+       "version": "Not disclosed",
+       "text": "Symbotic Warehouse automation system",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_medline_symbotic_us_pilot_65468c",
+       "publisher": "Medline",
+       "title": "Medline announces first-in-healthcare AI robotics partnership with Symbotic - Medline Newsroom",
+       "url": "https://newsroom.medline.com/releases/ai-robotics-symbotic/",
+       "date": "2026-04-16",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Medline",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-04-16"
     },
     {
      "id": "dep_toyota_eley_japan_plants",
@@ -7801,6 +9118,238 @@
      "latest_customer_date": "2026-03-19"
     },
     {
+     "id": "dep_kion_gxo_epinoy",
+     "path": "/deployments/kion-gxo-epinoy/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "GXO Logistics",
+       "role": "customer_operator",
+       "path": "/companies/gxo/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-03-18",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "KION Group",
+       "model": "Autonomous industrial truck",
+       "version": "Not disclosed",
+       "text": "KION Group Autonomous industrial truck",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_kion_gxo_epinoy_84f222",
+       "publisher": "GXO Logistics",
+       "title": "GXO Pilots New AI‑Driven Autonomous Vehicle in Warehouse",
+       "url": "https://www.globenewswire.com/news-release/2026/03/18/3258015/0/en/gxo-pilots-new-ai-driven-autonomous-vehicle-in-warehouse-operations.html",
+       "date": "2026-03-18",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "GXO Logistics",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-03-18"
+    },
+    {
+     "id": "dep_dhl_cobot_network",
+     "path": "/deployments/dhl-cobot-network/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DHL Supply Chain",
+       "role": "customer_operator",
+       "path": "/companies/dhl-supply-chain/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-03-16",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-16",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Multiple",
+       "model": "Collaborative robots",
+       "version": "Not disclosed",
+       "text": "Multiple Collaborative robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "several_makers"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_dhl_cobot_network_864d6c",
+       "publisher": "DHL Supply Chain",
+       "title": "DHL Supply Chain Accelerates Automation Deployments With SVT Robotics Softbot® Platform - DHL - United States of America",
+       "url": "https://www.dhl.com/us-en/home/press/press-archive/2026/dhl-supply-chain-accelerates-automation-deployments-with-svt-robotics-softbot-platform.html",
+       "date": "2026-03-16",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DHL Supply Chain",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-03-16"
+    },
+    {
+     "id": "dep_on_lightspray_busan",
+     "path": "/deployments/on-lightspray-busan/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "On",
+       "role": "manufacturer_operator",
+       "path": "/companies/on/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-02-25",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-02-25",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "On",
+       "model": "LightSpray production robots",
+       "version": "Not disclosed",
+       "text": "On LightSpray production robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_on_lightspray_busan_657d64",
+       "publisher": "On",
+       "title": "On Scales LightSpray™ with New South Korea Factory, Unlocking 30-Fold Production Increase",
+       "url": "https://press.on-running.com/-1wgx4h",
+       "date": "2026-02-25",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "On",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-02-25"
+    },
+    {
+     "id": "dep_on_lightspray_zurich",
+     "path": "/deployments/on-lightspray-zurich/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "On",
+       "role": "manufacturer_operator",
+       "path": "/companies/on/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-02-25",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-02-25",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "On",
+       "model": "LightSpray production robots",
+       "version": "Not disclosed",
+       "text": "On LightSpray production robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_on_lightspray_zurich_bdefbe",
+       "publisher": "On",
+       "title": "On Scales LightSpray™ with New South Korea Factory, Unlocking 30-Fold Production Increase",
+       "url": "https://press.on-running.com/-1wgx4h",
+       "date": "2026-02-25",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "On",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-02-25"
+    },
+    {
      "id": "dep_persona_posco_steelworks",
      "path": "/deployments/persona-posco-steelworks/",
      "records": 3,
@@ -8120,6 +9669,253 @@
      "latest_customer_date": "2025-09-17"
     },
     {
+     "id": "dep_amazon_fulfillment_robot_network",
+     "path": "/deployments/amazon-fulfillment-robot-network/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Amazon",
+       "role": "customer_operator",
+       "path": "/companies/amazon/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-06-30",
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2025-06-30",
+        "key": "op"
+       },
+       {
+        "date": "2025-06-30",
+        "key": "ann"
+       }
+      ],
+      "caveat": "The latest sources disagree (2025-06-30: in operation; 2025-06-30: announced); the most advanced is shown. This is a reading rule, not new evidence."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Amazon Robotics",
+       "model": "Mixed robotics fleet",
+       "version": "Not disclosed",
+       "text": "Amazon Robotics Mixed robotics fleet",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_amazon_fulfillment_robot_network_47e441",
+       "publisher": "Amazon",
+       "title": "Amazon deploys over 1 million robots and launches new AI foundation model",
+       "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+       "date": "2025-06-30",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Amazon",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_amazon_fulfillment_robot_network_fedd47",
+       "publisher": "Amazon",
+       "title": "Amazon deploys over 1 million robots and launches new AI foundation model",
+       "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+       "date": "2025-06-30",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Amazon",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-06-30"
+    },
+    {
+     "id": "dep_richtech_adam_las_vegas",
+     "path": "/deployments/richtech-adam-las-vegas/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Richtech Robotics",
+       "role": "manufacturer_operator",
+       "path": "/companies/richtech-robotics/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-06-17",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-06-17",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Richtech Robotics",
+       "model": "ADAM",
+       "version": "Not disclosed",
+       "text": "Richtech Robotics ADAM",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_richtech_adam_las_vegas_2b4b34",
+       "publisher": "Richtech Robotics",
+       "title": "Richtech Robotics’ AI-Driven Robot ADAM Surpasses 16,000 Drinks Served at Flagship Las Vegas Location | Richtech Robotics",
+       "url": "https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-ai-driven-robot-adam-surpasses-16000-drinks",
+       "date": "2025-06-17",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Richtech Robotics",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-06-17"
+    },
+    {
+     "id": "dep_walgreens_brooklyn_park",
+     "path": "/deployments/walgreens-brooklyn-park/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Walgreens",
+       "role": "customer_operator",
+       "path": "/companies/walgreens/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-05-20",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-05-20",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Robotic prescription fulfillment",
+       "version": "Not disclosed",
+       "text": "Robotic prescription fulfillment",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_walgreens_brooklyn_park_9e2eec",
+       "publisher": "Walgreens",
+       "title": "Walgreens Expands Micro-Fulfillment Network with New Facility in Brooklyn Park, Minnesota - Walgreens Corporate Site",
+       "url": "https://corporate.walgreens.com/newsroom/walgreens-expands-micro-fulfillment-network-with-new-facility-in-brooklyn-park-minnesota/",
+       "date": "2025-05-20",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Walgreens",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-05-20"
+    },
+    {
+     "id": "dep_walgreens_microfulfillment_us",
+     "path": "/deployments/walgreens-microfulfillment-us/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Walgreens",
+       "role": "customer_operator",
+       "path": "/companies/walgreens/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-05-20",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-05-20",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Robotic prescription fulfillment",
+       "version": "Not disclosed",
+       "text": "Robotic prescription fulfillment",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_walgreens_microfulfillment_us_a1016d",
+       "publisher": "Walgreens",
+       "title": "Walgreens Expands Micro-Fulfillment Network with New Facility in Brooklyn Park, Minnesota - Walgreens Corporate Site",
+       "url": "https://corporate.walgreens.com/newsroom/walgreens-expands-micro-fulfillment-network-with-new-facility-in-brooklyn-park-minnesota/",
+       "date": "2025-05-20",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Walgreens",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-05-20"
+    },
+    {
      "id": "dep_persona_hdhyundai_shipyards",
      "path": "/deployments/persona-hdhyundai-shipyards/",
      "records": 4,
@@ -8187,6 +9983,180 @@
      "latest_customer_date": "2025-05-08"
     },
     {
+     "id": "dep_coco_doordash_chicago",
+     "path": "/deployments/coco-doordash-chicago/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "customer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-04-10",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-04-10",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Coco Robotics",
+       "model": "Sidewalk delivery robots",
+       "version": "Not disclosed",
+       "text": "Coco Robotics Sidewalk delivery robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_coco_doordash_chicago_87014c",
+       "publisher": "DoorDash",
+       "title": "DoorDash and Coco Expand Global Partnership with U.S. Sidewalk Robot Delivery Launch | DoorDash",
+       "url": "https://about.doordash.com/en-us/news/doordash-and-coco-expand-global-partnership",
+       "date": "2025-04-10",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-04-10"
+    },
+    {
+     "id": "dep_coco_doordash_los_angeles",
+     "path": "/deployments/coco-doordash-los-angeles/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "DoorDash",
+       "role": "customer_operator",
+       "path": "/companies/doordash/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-04-10",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-04-10",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Coco Robotics",
+       "model": "Sidewalk delivery robots",
+       "version": "Not disclosed",
+       "text": "Coco Robotics Sidewalk delivery robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_coco_doordash_los_angeles_b7aed1",
+       "publisher": "DoorDash",
+       "title": "DoorDash and Coco Expand Global Partnership with U.S. Sidewalk Robot Delivery Launch | DoorDash",
+       "url": "https://about.doordash.com/en-us/news/doordash-and-coco-expand-global-partnership",
+       "date": "2025-04-10",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "DoorDash",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-04-10"
+    },
+    {
+     "id": "dep_gm_weld_paint_inspection",
+     "path": "/deployments/gm-weld-paint-inspection/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "General Motors",
+       "role": "customer_operator",
+       "path": "/companies/general-motors/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2025-03-11",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-03-11",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Robotic quality inspection",
+       "version": "Not disclosed",
+       "text": "Robotic quality inspection",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_gm_weld_paint_inspection_589690",
+       "publisher": "General Motors",
+       "title": "Using AI to revolutionize manufacturing at General Motors",
+       "url": "https://news.gm.com/home.detail.html/Pages/topic/us/en/2025/mar/0311-ai.html",
+       "date": "2025-03-11",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "General Motors",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-03-11"
+    },
+    {
      "id": "dep_networkrail_eric_essex_culvert",
      "path": "/deployments/networkrail-eric-essex-culvert/",
      "records": 1,
@@ -8243,6 +10213,122 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2025-03-11"
+    },
+    {
+     "id": "dep_chipotle_autocado_huntington",
+     "path": "/deployments/chipotle-autocado-huntington/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Chipotle Mexican Grill",
+       "role": "customer_operator",
+       "path": "/companies/chipotle/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2024-09-16",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-09-16",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Vebu",
+       "model": "Autocado",
+       "version": "Not disclosed",
+       "text": "Vebu Autocado",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_chipotle_autocado_huntington_bc35ba",
+       "publisher": "Chipotle Mexican Grill",
+       "title": "Chipotle tests Autocado and the Augmented Makeline",
+       "url": "https://newsroom.chipotle.com/2024-09-16-CHIPOTLE-DEBUTS-AUTOCADO-AND-THE-AUGMENTED-MAKELINE-BY-HYPHEN-IN-RESTAURANTS",
+       "date": "2024-09-16",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Chipotle Mexican Grill",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-09-16"
+    },
+    {
+     "id": "dep_chipotle_hyphen_corona_del_mar",
+     "path": "/deployments/chipotle-hyphen-corona-del-mar/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Chipotle Mexican Grill",
+       "role": "customer_operator",
+       "path": "/companies/chipotle/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2024-09-16",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-09-16",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Hyphen",
+       "model": "Augmented Makeline",
+       "version": "Not disclosed",
+       "text": "Hyphen Augmented Makeline",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_chipotle_hyphen_corona_del_mar_7ba006",
+       "publisher": "Chipotle Mexican Grill",
+       "title": "Chipotle tests Autocado and the Augmented Makeline",
+       "url": "https://newsroom.chipotle.com/2024-09-16-CHIPOTLE-DEBUTS-AUTOCADO-AND-THE-AUGMENTED-MAKELINE-BY-HYPHEN-IN-RESTAURANTS",
+       "date": "2024-09-16",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Chipotle Mexican Grill",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2024-09-16"
     },
     {
      "id": "dep_figure_bmw_spartanburg_2024",
@@ -8318,6 +10404,180 @@
      "latest_customer_date": "2024-08-07"
     },
     {
+     "id": "dep_ups_pickle_trailer_unloading",
+     "path": "/deployments/ups-pickle-trailer-unloading/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "UPS",
+       "role": "customer_operator",
+       "path": "/companies/ups/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2023-09-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-09-27",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Pickle Robot",
+       "model": "Trailer unloading system",
+       "version": "Not disclosed",
+       "text": "Pickle Robot Trailer unloading system",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_ups_pickle_trailer_unloading_5b9c82",
+       "publisher": "UPS",
+       "title": "UPS Strengthens Network Capabilities and Employee Experience Through Automation",
+       "url": "https://about.ups.com/us/en/newsroom/press-releases/innovation-driven/ups-strengthens-network-capabilities-and-employee-experience--th.html",
+       "date": "2023-09-27",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "UPS",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-09-27"
+    },
+    {
+     "id": "dep_ups_small_package_sorting",
+     "path": "/deployments/ups-small-package-sorting/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "UPS",
+       "role": "customer_operator",
+       "path": "/companies/ups/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2023-09-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-09-27",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Dexterity, Fortna and Plus One Robotics",
+       "model": "Pick-and-place systems",
+       "version": "Not disclosed",
+       "text": "Dexterity, Fortna and Plus One Robotics Pick-and-place systems",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_ups_small_package_sorting_8e5ba9",
+       "publisher": "UPS",
+       "title": "UPS Strengthens Network Capabilities and Employee Experience Through Automation",
+       "url": "https://about.ups.com/us/en/newsroom/press-releases/innovation-driven/ups-strengthens-network-capabilities-and-employee-experience--th.html",
+       "date": "2023-09-27",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "UPS",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-09-27"
+    },
+    {
+     "id": "dep_starship_george_mason_fairfax",
+     "path": "/deployments/starship-george-mason-fairfax/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "George Mason University",
+       "role": "customer_operator",
+       "path": "/companies/george-mason-university/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2023-01-30",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-01-30",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Starship Technologies",
+       "model": "Campus delivery robots",
+       "version": "Not disclosed",
+       "text": "Starship Technologies Campus delivery robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_starship_george_mason_fairfax_ac7b0a",
+       "publisher": "George Mason University",
+       "title": "Robot Love: Celebrating four years of Starship robot deliveries at Mason | George Mason University",
+       "url": "https://www.gmu.edu/news/2023-01/robot-love-celebrating-four-years-starship-robot-deliveries-mason",
+       "date": "2023-01-30",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "George Mason University",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-01-30"
+    },
+    {
      "id": "dep_1x_eve_everon_security",
      "path": "/deployments/1x-eve-everon-security/",
      "records": 3,
@@ -8383,6 +10643,828 @@
       ]
      ],
      "latest_customer_date": "2023-01-05"
+    },
+    {
+     "id": "dep_chipotle_chippy_fountain_valley",
+     "path": "/deployments/chipotle-chippy-fountain-valley/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Chipotle Mexican Grill",
+       "role": "customer_operator",
+       "path": "/companies/chipotle/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2022-09-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2022-09-27",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Miso Robotics",
+       "model": "Chippy",
+       "version": "Not disclosed",
+       "text": "Miso Robotics Chippy",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_chipotle_chippy_fountain_valley_ec8569",
+       "publisher": "Chipotle Mexican Grill",
+       "title": "CHIPOTLE PILOTS ADVANCED TECHNOLOGY TO ENHANCE THE EMPLOYEE AND GUEST EXPERIENCE - Sep 27, 2022",
+       "url": "https://newsroom.chipotle.com/2022-09-27-CHIPOTLE-PILOTS-ADVANCED-TECHNOLOGY-TO-ENHANCE-THE-EMPLOYEE-AND-GUEST-EXPERIENCE?asPDF=1&ftag=YHF4eb9d17#page=1",
+       "date": "2022-09-27",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Chipotle Mexican Grill",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2022-09-27"
+    },
+    {
+     "id": "dep_geodis_locus_network",
+     "path": "/deployments/geodis-locus-network/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "GEODIS",
+       "role": "customer_operator",
+       "path": "/companies/geodis/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2022-08-25",
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2022-08-25",
+        "key": "op"
+       },
+       {
+        "date": "2022-08-25",
+        "key": "ann"
+       }
+      ],
+      "caveat": "The latest sources disagree (2022-08-25: in operation; 2022-08-25: announced); the most advanced is shown. This is a reading rule, not new evidence."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Locus Robotics",
+       "model": "LocusBots",
+       "version": "Not disclosed",
+       "text": "Locus Robotics LocusBots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_geodis_locus_network_3ed3d4",
+       "publisher": "GEODIS",
+       "title": "GEODIS Signs Expanded Agreement with Locus Robotics to Deploy 1,000 LocusBots at Global Warehouse Sites | GEODIS",
+       "url": "https://geodis.com/in-en/newsroom/geodis-signs-expanded-agreement-locus-robotics-deploy-1000-locusbots-global-warehouse",
+       "date": "2022-08-25",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "GEODIS",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_geodis_locus_network_f22daa",
+       "publisher": "GEODIS",
+       "title": "GEODIS Signs Expanded Agreement with Locus Robotics to Deploy 1,000 LocusBots at Global Warehouse Sites | GEODIS",
+       "url": "https://geodis.com/in-en/newsroom/geodis-signs-expanded-agreement-locus-robotics-deploy-1000-locusbots-global-warehouse",
+       "date": "2022-08-25",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "GEODIS",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2022-08-25"
+    },
+    {
+     "id": "dep_nuro_7eleven_mountain_view",
+     "path": "/deployments/nuro-7eleven-mountain-view/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "7-Eleven, Inc.",
+       "role": "customer_operator",
+       "path": "/companies/7eleven/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2021-12-01",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-12-01",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Nuro",
+       "model": "Converted Prius",
+       "version": "Not disclosed",
+       "text": "Nuro Converted Prius",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_nuro_7eleven_mountain_view_d69a64",
+       "publisher": "7-Eleven",
+       "title": "7-Eleven and Nuro Team Up to Launch First Commercial Autonomous Delivery Service in California",
+       "url": "https://www.prnewswire.com/news-releases/7-eleven-and-nuro-team-up-to-launch-first-commercial-autonomous-delivery-service-in-california-301434880.html",
+       "date": "2021-12-01",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "7-Eleven, Inc.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-12-01"
+    },
+    {
+     "id": "dep_schnucks_tally_network",
+     "path": "/deployments/schnucks-tally-network/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Schnuck Markets",
+       "role": "customer_operator",
+       "path": "/companies/schnucks/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-04-14",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-04-14",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Simbe Robotics",
+       "model": "Tally",
+       "version": "Not disclosed",
+       "text": "Simbe Robotics Tally",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_schnucks_tally_network_25139e",
+       "publisher": "Schnuck Markets and Simbe Robotics",
+       "title": "Schnuck Markets announces chainwide deployment of Tally",
+       "url": "https://www.simberobotics.com/about/newsroom/schnuck-markets-becomes-world-s-first-grocer-to-deploy-intelligence-robots-chainwide",
+       "date": "2021-08-26",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "Schnuck Markets",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2021-08-26"
+    },
+    {
+     "id": "dep_sodexo_kiwibot_gonzaga",
+     "path": "/deployments/sodexo-kiwibot-gonzaga/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Sodexo",
+       "role": "customer_operator",
+       "path": "/companies/sodexo/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2021-08-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-08-09",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kiwibot",
+       "model": "Campus delivery robots",
+       "version": "Not disclosed",
+       "text": "Kiwibot Campus delivery robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_sodexo_kiwibot_gonzaga_129533",
+       "publisher": "Sodexo",
+       "title": "Kiwibot and Sodexo Bring Pioneering Robotic Food Delivery Services to Three University Campuses",
+       "url": "https://us.sodexo.com/newsroom/2021/kiwibot-and-sodexo-food-delivery",
+       "date": "2021-08-09",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Sodexo",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-08-09"
+    },
+    {
+     "id": "dep_sodexo_kiwibot_loyola",
+     "path": "/deployments/sodexo-kiwibot-loyola/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Sodexo",
+       "role": "customer_operator",
+       "path": "/companies/sodexo/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2021-08-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-08-09",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kiwibot",
+       "model": "Campus delivery robots",
+       "version": "Not disclosed",
+       "text": "Kiwibot Campus delivery robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_sodexo_kiwibot_loyola_d6e83e",
+       "publisher": "Sodexo",
+       "title": "Kiwibot and Sodexo Bring Pioneering Robotic Food Delivery Services to Three University Campuses",
+       "url": "https://us.sodexo.com/newsroom/2021/kiwibot-and-sodexo-food-delivery",
+       "date": "2021-08-09",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Sodexo",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-08-09"
+    },
+    {
+     "id": "dep_sodexo_kiwibot_new",
+     "path": "/deployments/sodexo-kiwibot-new/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Sodexo",
+       "role": "customer_operator",
+       "path": "/companies/sodexo/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2021-08-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-08-09",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Kiwibot",
+       "model": "Campus delivery robots",
+       "version": "Not disclosed",
+       "text": "Kiwibot Campus delivery robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_sodexo_kiwibot_new_957594",
+       "publisher": "Sodexo",
+       "title": "Kiwibot and Sodexo Bring Pioneering Robotic Food Delivery Services to Three University Campuses",
+       "url": "https://us.sodexo.com/newsroom/2021/kiwibot-and-sodexo-food-delivery",
+       "date": "2021-08-09",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Sodexo",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-08-09"
+    },
+    {
+     "id": "dep_ocado_kroger_monroe",
+     "path": "/deployments/ocado-kroger-monroe/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "The Kroger Co.",
+       "role": "customer_operator",
+       "path": "/companies/kroger/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2021-04-14",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-04-14",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Ocado",
+       "model": "Grid-based fulfillment robots",
+       "version": "Not disclosed",
+       "text": "Ocado Grid-based fulfillment robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_ocado_kroger_monroe_63f7be",
+       "publisher": "Kroger",
+       "title": "The Kroger Co. - Kroger Delivery Introduces America's First Customer Fulfillment Center",
+       "url": "https://ir.kroger.com/news/news-details/2021/Kroger-Delivery-Introduces-Americas-First-Customer-Fulfillment-Center/default.aspx",
+       "date": "2021-04-14",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-04-14"
+    },
+    {
+     "id": "dep_nuro_dominos_houston",
+     "path": "/deployments/nuro-dominos-houston/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Domino's Pizza",
+       "role": "customer_operator",
+       "path": "/companies/dominos/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2021-04-12",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-04-12",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Nuro",
+       "model": "R2",
+       "version": "Not disclosed",
+       "text": "Nuro R2",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_nuro_dominos_houston_cbe56d",
+       "publisher": "Domino's Pizza",
+       "title": "Domino's® and Nuro Launch Autonomous Pizza Delivery with On-Road Robot | Domino's Pizza",
+       "url": "https://ir.dominos.com/news-releases/news-release-details/dominosr-and-nuro-launch-autonomous-pizza-delivery-road-robot/",
+       "date": "2021-04-12",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Domino's Pizza",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-04-12"
+    },
+    {
+     "id": "dep_target_auto_rebin_network",
+     "path": "/deployments/target-auto-rebin-network/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Target Corporation",
+       "role": "customer_operator",
+       "path": "/companies/target/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2021-03-02",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-03-02",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Auto Re-bin",
+       "version": "Not disclosed",
+       "text": "Auto Re-bin",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_target_auto_rebin_network_ae8cc0",
+       "publisher": "Target",
+       "title": "Q4 2020 Target Corp Earnings Call & 2021 Financial Community Meeting on March 02, 2021 / 2:00PM",
+       "url": "https://corporate.target.com/getmedia/9547368d-abe9-4999-9f02-f3042569254d/TGT-USQ_Transcript_2021-03-02.pdf#page=10",
+       "date": "2021-03-02",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Target Corporation",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-03-02"
+    },
+    {
+     "id": "dep_alphabot_walmart_salem",
+     "path": "/deployments/alphabot-walmart-salem/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Walmart Inc.",
+       "role": "customer_operator",
+       "path": "/companies/walmart/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2020-01-08",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2020-01-08",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Alert Innovation",
+       "model": "Alphabot",
+       "version": "Not disclosed",
+       "text": "Alert Innovation Alphabot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_alphabot_walmart_salem_f2580f",
+       "publisher": "Walmart",
+       "title": "Walmart explains Alphabot grocery fulfillment in Salem",
+       "url": "https://corporate.walmart.com/news/2020/01/08/how-walmarts-alphabot-is-helping-to-revolutionize-online-grocery-pickup-and-delivery",
+       "date": "2020-01-08",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Walmart Inc.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2020-01-08"
+    },
+    {
+     "id": "dep_nuro_kroger_scottsdale",
+     "path": "/deployments/nuro-kroger-scottsdale/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "The Kroger Co.",
+       "role": "customer_operator",
+       "path": "/companies/kroger/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2018-12-18",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2018-12-18",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Nuro",
+       "model": "R1",
+       "version": "Not disclosed",
+       "text": "Nuro R1",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_nuro_kroger_scottsdale_a709aa",
+       "publisher": "Kroger and Nuro",
+       "title": "The Kroger Co. - Nuro and Kroger Launch First-Ever Unmanned Delivery Service for the General Public",
+       "url": "https://ir.kroger.com/news/news-details/2018/Nuro-and-Kroger-Launch-First-Ever-Unmanned-Delivery-Service-for-the-General-Public/default.aspx",
+       "date": "2018-12-18",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "The Kroger Co.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2018-12-18"
+    },
+    {
+     "id": "dep_henn_na_haneda",
+     "path": "/deployments/henn-na-haneda/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Henn na Hotel",
+       "role": "customer_operator",
+       "path": "/companies/henn-na-hotel/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": null,
+      "dated": false,
+      "order": "undated",
+      "tie": false,
+      "latest": [],
+      "caveat": "Every source of this case is undated: its status is the most advanced one recorded, not a current status by date."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Reception robots",
+       "version": "Not disclosed",
+       "text": "Reception robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_henn_na_haneda_acc292",
+       "publisher": "Henn na Hotel",
+       "title": "Hotel Facilities | Henn na Hotel Tokyo Haneda | Official Website",
+       "url": "https://tokyo-haneda.hennnahotel.com/our-hotel/hotel-facilities/",
+       "date": null,
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Henn na Hotel",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": null
+    },
+    {
+     "id": "dep_henn_na_nishikasai",
+     "path": "/deployments/henn-na-nishikasai/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Henn na Hotel",
+       "role": "customer_operator",
+       "path": "/companies/henn-na-hotel/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": null,
+      "dated": false,
+      "order": "undated",
+      "tie": false,
+      "latest": [],
+      "caveat": "Every source of this case is undated: its status is the most advanced one recorded, not a current status by date."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Dinosaur reception robots",
+       "version": "Not disclosed",
+       "text": "Dinosaur reception robots",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_henn_na_nishikasai_1cd4f3",
+       "publisher": "Henn na Hotel",
+       "title": "HOTEL FACILITIES | Henn na Hotel Tokyo Nishikasai | Official Website",
+       "url": "https://tokyo-nishikasai.hennnahotel.com/our-hotel/hotel-facilities/",
+       "date": null,
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Henn na Hotel",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": null
     },
     {
      "id": "dep_humanoid_schaeffler_erlangen_poc_2025",
@@ -8520,11 +11602,64 @@
       ]
      ],
      "latest_customer_date": null
+    },
+    {
+     "id": "dep_zara_marineda_pickup",
+     "path": "/deployments/zara-marineda-pickup/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Inditex (Zara)",
+       "role": "customer_operator",
+       "path": "/companies/inditex/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": null,
+      "dated": false,
+      "order": "undated",
+      "tie": false,
+      "latest": [],
+      "caveat": "Every source of this case is undated: its status is the most advanced one recorded, not a current status by date."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Automated pickup system",
+       "version": "Not disclosed",
+       "text": "Automated pickup system",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_zara_marineda_pickup_a0d752",
+       "publisher": "Inditex",
+       "title": "Inditex, Memoria anual 2017, Nuestros clientes",
+       "url": "https://static.inditex.com/annual_report_2021/es/documentos/memoria-anual-2017.pdf#page=43",
+       "date": null,
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Inditex (Zara)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": null
     }
    ],
-   "short": "41 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 25 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 23 pilot or trial, 9 announced, 5 unconfirmed. Another 40 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 91 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 595 public Deployments records in 195 cases (one case per deployment id). 138 records in 81 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 698 public Deployments records in 282 cases (one case per deployment id). 199 records in 133 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",

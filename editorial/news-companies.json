@@ -645,7 +645,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_serve-robotics",
+          "company": "mfr_serve_robotics",
           "company_path": "/companies/serve-robotics/",
           "relation": "subject"
         }
@@ -1286,7 +1286,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_serve-robotics",
+          "company": "mfr_serve_robotics",
           "company_path": "/companies/serve-robotics/",
           "relation": "subject"
         }
@@ -2861,7 +2861,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_serve-robotics",
+          "company": "mfr_serve_robotics",
           "company_path": "/companies/serve-robotics/",
           "relation": "subject"
         },
@@ -8235,7 +8235,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_serve-robotics",
+          "company": "mfr_serve_robotics",
           "company_path": "/companies/serve-robotics/",
           "relation": "subject",
           "note": "Acquirer"
