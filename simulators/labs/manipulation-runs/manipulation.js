@@ -135,6 +135,7 @@ function clearState(message) {
   find("time-label").textContent = "0.00 s";
   find("runs").replaceChildren();
   find("download").hidden = true;
+  find("download").removeAttribute("href");
   find("retry").hidden = true;
   if (context) { context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height); }
   find("status").textContent = message;
