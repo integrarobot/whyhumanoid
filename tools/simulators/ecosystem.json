@@ -156,8 +156,8 @@
       },
       {
         "id": "documentary",
-        "label": "Documented study",
-        "definition": "A sourced comparison or evaluation to read; nothing runs here."
+        "label": "Guide or study to read",
+        "definition": "An official setup guide, a sourced comparison or an evaluation to read; nothing runs on this site."
       }
     ],
     "accessModes": [
@@ -849,7 +849,7 @@
         "cell-planning"
       ],
       "question": "Can a G1 reach every step of this layout within its joint limits and speeds?",
-      "change": "Layout, task sequence, speed and path settings.",
+      "change": "Fixture positions, bench height, robot position and gripper opening, and playback speed. The five-step sequence itself is fixed; you can view each step but not edit it.",
       "output": "Reach and joint-limit checks per step, timings, joint table and downloadable files.",
       "limits": "Geometry and sampled kinematics with OEM geometry and limits. No forces, grasping, balance or validated cycle time.",
       "routes": [
@@ -1604,7 +1604,7 @@
         {
           "mode": "local-install",
           "path": "/simulators/recipes/#robocasa-kitchen",
-          "label": "Follow the recipe",
+          "label": "Follow the setup guide (not run here)",
           "os": [
             "linux",
             "macos",
@@ -1645,7 +1645,7 @@
         {
           "mode": "local-install",
           "path": "/simulators/recipes/#drones-pid",
-          "label": "Follow the tested recipe",
+          "label": "Follow the tested setup guide",
           "os": [
             "linux",
             "macos"
@@ -1683,7 +1683,7 @@
         {
           "mode": "local-install",
           "path": "/simulators/recipes/#dm-control-cartpole",
-          "label": "Follow the tested recipe",
+          "label": "Follow the tested setup guide",
           "os": [
             "linux",
             "macos",
@@ -1784,7 +1784,7 @@
         {
           "mode": "local-install",
           "path": "/simulators/recipes/#isaac-lab",
-          "label": "Follow the recipe",
+          "label": "Follow the setup guide (not run here)",
           "os": [
             "linux",
             "windows"
@@ -1827,7 +1827,7 @@
         {
           "mode": "local-install",
           "path": "/simulators/recipes/#menagerie",
-          "label": "Follow the recipe",
+          "label": "Follow the setup guide (not run here)",
           "os": [
             "linux",
             "macos",
@@ -1869,7 +1869,7 @@
         {
           "mode": "local-install",
           "path": "/simulators/recipes/#drake",
-          "label": "Follow the recipe",
+          "label": "Follow the setup guide (not run here)",
           "os": [
             "linux",
             "macos"
@@ -2059,7 +2059,7 @@
         "python -c \"import gymnasium as gym, robocasa; from robocasa.utils.env_utils import run_random_rollouts; env = gym.make('robocasa/PickPlaceCounterToCabinet', split='pretrain', seed=0); run_random_rollouts(env, num_rollouts=1, num_steps=100, video_path='/tmp/test.mp4')\""
       ],
       "observed": null,
-      "blocker": "Not executed here: the kitchen asset download (about 10 GB) exceeds this verification environment's budget. The commands follow the RoboCasa README at the pinned commit; the robosuite commit is the master branch on the review day, not a combination anyone has tested here.",
+      "blocker": "Not executed by whyhumanoid. Running it needs the RoboCasa kitchen assets, about 10 GB to download. The commands follow the RoboCasa README at the pinned commit; the robosuite commit is the master branch on the review day, not a combination anyone has tested here.",
       "notTested": "Everything.",
       "files": []
     },
@@ -2079,7 +2079,7 @@
         "Train with one of the supported RL libraries; record the Isaac Lab release, backend and seed with the checkpoint"
       ],
       "observed": null,
-      "blocker": "No NVIDIA GPU is available to whyhumanoid's verification environment, and no hosting or GPU spend is authorised.",
+      "blocker": "Not executed by whyhumanoid. Isaac Lab needs a supported NVIDIA GPU and driver; follow the official installation guide for your backend.",
       "notTested": "Everything.",
       "files": []
     },
@@ -2099,7 +2099,7 @@
         "Open the quickstart notebook from the repository and choose an environment"
       ],
       "observed": null,
-      "blocker": "Not executed here yet; the Colab quickstart is the documented no-install route.",
+      "blocker": "Not executed by whyhumanoid. The project documents a Colab quickstart that runs in a browser without installation.",
       "notTested": "Everything.",
       "files": []
     },
@@ -2121,7 +2121,7 @@
         "Read the model's README and LICENSE before using or redistributing it"
       ],
       "observed": null,
-      "blocker": "Requires a desktop viewer; not executed in the headless verification environment.",
+      "blocker": "Not executed by whyhumanoid. The MuJoCo viewer needs a computer with a display.",
       "notTested": "Everything.",
       "files": []
     },
@@ -2140,7 +2140,7 @@
         "Open the official tutorials from https://drake.mit.edu/ and run the multibody plant introduction"
       ],
       "observed": null,
-      "blocker": "Not executed here yet.",
+      "blocker": "Not executed by whyhumanoid. Follow Drake's installation guide for your platform.",
       "notTested": "Everything.",
       "files": []
     },
@@ -2160,7 +2160,7 @@
         "Edit the controller and run it again"
       ],
       "observed": null,
-      "blocker": "Desktop application; not executed in the headless verification environment.",
+      "blocker": "Not executed by whyhumanoid. Webots is a desktop application that needs a computer with a display.",
       "notTested": "Everything.",
       "files": []
     }
@@ -2171,11 +2171,11 @@
       "goal": "cell-planning",
       "title": "Plan a robot cell",
       "audience": "Integrators and engineers sizing a humanoid or arm cell.",
-      "prerequisites": "A layout and task sequence. A desktop browser.",
+      "prerequisites": "A desktop browser. For your own robot, layout and steps, the Builder runs on your computer.",
       "steps": [
         {
           "experienceId": "g1-workcell",
-          "why": "Check reach, joint limits and speeds for a real humanoid's geometry in a layout.",
+          "why": "Inspect sampled reach, joint limits and joint speeds with the G1's published geometry in a fixed five-step demo layout.",
           "carry": "The step list, layout and exported files."
         },
         {
@@ -2391,8 +2391,8 @@
         },
         {
           "experienceId": "g1-workcell",
-          "why": "Check that the humanoid step is geometrically feasible.",
-          "carry": "Reach results per step."
+          "why": "Inspect sampled reach for the humanoid step in a demo layout. A target the solver misses is not proof it is impossible, and a pass does not validate the cell.",
+          "carry": "Sampled reach results per step, as questions for an engineering check."
         }
       ],
       "unsupported": [
@@ -2413,7 +2413,7 @@
         {
           "experienceId": "recipe-drones",
           "why": "Fly three quadcopters with PID control, then try the hover learning examples.",
-          "carry": "Flight logs and a trained hover policy."
+          "carry": "Flight logs. The learning examples are documented by the project and not tested here."
         }
       ],
       "unsupported": [

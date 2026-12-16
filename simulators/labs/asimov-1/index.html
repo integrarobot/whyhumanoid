@@ -29,9 +29,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=780c2aaaad">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=9d0694b8ae">
-<script type="module" src="/simulators/assets/locomotion-lab.js?v=b6f644a920"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
+<script type="module" src="/simulators/assets/locomotion-lab.js?v=b29ec543da"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
 <script type="module" src="/simulators/assets/simulator-workbench.js?v=03633b62c9"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Asimov 1 locomotion lab"}]}</script>
 </head>
@@ -47,9 +47,10 @@
   <p class="kicker">Open robot experiments · Menlo Research</p>
   <h1>Make Asimov walk</h1>
   <p class="lede">A published neural policy sends joint targets to a source robot model. MuJoCo computes its balance, movement and contacts. Change the command and measure the response.</p>
-  <p>Asimov loads automatically in your browser (about 45 MB). Once the robot appears, choose a command and press Run policy. No account or GPU is required.</p>
+  <p>Asimov loads automatically in your browser (about 45 MB). Once the robot appears, choose a command and press Run. No account or GPU is required.</p>
   <p><a href="#source-guide">Explore the open stack</a> · <a href="#experiment-method">Understand this experiment</a> · <a href="/simulators/#robot-labs">Other simulation labs</a></p>
 </article>
+<p class="sim-quick" data-sim-quick="asimov"><strong>Quick start:</strong> Choose Walk and press Run. Then open Push and press Push for 150 ms while it walks. <a href="#guide-asimov">Full guide</a></p>
 <section class="locomotion-lab" data-locomotion-lab data-state="idle" aria-label="Asimov locomotion experiment">
   <div class="locomotion-scene">
     <div data-loco-preview class="locomotion-preview" aria-busy="false">
@@ -81,7 +82,7 @@
     <p data-loco-interface class="meta">78 → 23 or 45 → 12 · both at 50 Hz</p>
     <label>Contact sliding friction <output data-loco-friction-value>0.60</output><input data-loco-friction type="range" min="0.05" max="1.5" step="0.05" value="0.6"></label>
     <button type="button" data-loco-load class="primary" disabled>Loading Asimov…</button>
-    <p data-loco-status role="status">The robot will appear automatically. The simulation starts when you press Run policy.</p>
+    <p data-loco-status role="status">The robot will appear automatically. The simulation starts when you press Run.</p>
     <h3>Velocity command</h3>
     <label>Forward <output data-loco-vx-value>0.00</output> m/s<input data-loco-vx type="range" min="-0.8" max="0.8" step="0.05" value="0" data-needs-model disabled></label>
     <label>Sideways <output data-loco-vy-value>0.00</output> m/s<input data-loco-vy type="range" min="-0.4" max="0.4" step="0.05" value="0" data-needs-model disabled></label>
@@ -119,7 +120,21 @@
   </tbody></table></div>
   <p>Community experiments offer further candidates: <a href="https://huggingface.co/openhorizon-labs/asimov1-getup-safefall">OpenHorizon get-up and safe-fall</a> uses 375-value observations with history, while <a href="https://huggingface.co/dene33/asimov1-forward-jump">dene33’s forward-jump policy</a> uses a velocity command as a jump trigger. Their authors describe simulation results and explicitly report no physical-robot testing. These policies are external resources, not running modes of this lab.</p>
   <p><a href="/simulators/assets/robot-labs/asimov-1/manifest.json">Versioned model and policy manifest</a> · <a href="/simulators/assets/robot-labs/asimov-1/HARDWARE-LICENSE.txt">Hardware licence</a> · <a href="/simulators/assets/robot-labs/asimov-1/POLICY-LICENSE.txt">Policy licence and attribution</a> · <a href="/simulators/mujoco/">MuJoCo profile</a> · <a href="/simulators/isaac-sim/">Isaac Sim profile</a></p>
-</section></div>
+</section>
+<section class="sim-guide" id="guide-asimov" data-sim-guide="asimov" aria-labelledby="guide-asimov-title">
+<h2 id="guide-asimov-title">How to use: Make Asimov walk</h2>
+<p class="sim-guide-purpose">See how a learned walking policy responds to commands and pushes on an open humanoid model. <span class="sim-guide-outcome">You end with: Runs that differ in one setting, for example walking with and without a push, each with its measured response and an export.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>Wait for the robot to appear, press a command such as Stand or Walk in the Task tab, and press Run.</li><li>Move the Forward, Sideways and Turn sliders in the Task tab while it runs.</li><li>Open the Push tab, set the Force slider and the World direction menu, and press Push for 150 ms.</li><li>Read the Results tab, export the run, then press Reset and repeat with one setting changed.</li><li>Press Export to download the run before you change anything else.</li></ol>
+<p><strong>A first change to compare:</strong> Export a walk with a push, lower Contact sliding friction in the Settings tab, and repeat the same walk and push.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>Live physics: MuJoCo computes balance, contacts and motion in your browser while a published neural policy sends joint targets.</dd></div>
+<div><dt>You need</dt><dd>A computer with WebGL. The model loads automatically, about 45 MB. No account or GPU.</dd></div>
+<div><dt>Reading the result</dt><dd>Results shows pelvis height, base tilt, forward speed, horizontal displacement, peak motor torque and contact points; a run pauses on a fall. A command is a target the robot may not reach: in local baseline runs the 0.2 m/s sideways command did not produce the requested travel.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON records the published policy, command, push, friction, MuJoCo version and the sampled trace of the run.</dd></div>
+<div><dt>Not established</dt><dd>A research policy on a source model. It does not predict the real robot&#39;s walking, stability or safety.</dd></div>
+<div><dt>Next</dt><dd><a href="/simulators/pathways/locomotion/">Make a robot walk pathway</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated Asimov lab</a></dd></div>
+</dl></div></section></div>
 <div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/locomotion/">Make a robot walk</a>, step 1 of 6. <strong>Next:</strong> <a href="/simulators/#humanoid">Humanoid perturbations</a>. <span class="eco-why">Why: See how a simple controller fails under pushes, to understand why policies are trained.</span> <span class="eco-carry">Carry forward: The exported trace and the exact model and policy versions.</span></li><li><strong>Related:</strong> <a href="https://colab.research.google.com/github/google-deepmind/mujoco_playground/blob/main/notebooks/quickstart.ipynb" target="_blank" rel="noopener noreferrer">MuJoCo Playground quickstart</a>. <span class="eco-why">How do current MuJoCo-team environments train and deploy a policy?</span></li><li><strong>Related:</strong> <a href="/simulators/recipes/#isaac-lab">Isaac Lab: train a locomotion policy</a>. <span class="eco-why">How do I train and compare a locomotion policy at scale?</span></li><li><strong>Related:</strong> <a href="/simulators/labs/rwm-lite/">RWM-U Lite forecast</a>. <span class="eco-why">What does a learned world model predict for a quadruped&#39;s next states?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>

@@ -1,0 +1,1527 @@
+{
+  "schemaVersion": 1,
+  "task": "WH-SIMULATORS-COPY-20261216-01",
+  "reviewedAt": "2026-12-16",
+  "scope": "Editorial explanations for /simulators. Technical facts stay in data/simulators/atlas.json and tools/simulators/ecosystem.json; this file only explains how to use them.",
+  "landing": {
+    "hero": "Test a robot idea in your browser before you commit hardware or engineering time: plan a Unitree G1 workcell, make Asimov walk, then compare {count} simulation tools.",
+    "entries": [
+      [
+        "#try-a-lab",
+        "Try a lab",
+        "Run or replay an experiment here, no installation."
+      ],
+      [
+        "#find-your-setup",
+        "Find your setup",
+        "Say your goal, robot and computer; see what fits."
+      ],
+      [
+        "#engines",
+        "Explore tools",
+        "What each of the {count} simulation tools does and needs."
+      ],
+      [
+        "#create-your-own",
+        "Build your own",
+        "Model your own robot, cell and task."
+      ]
+    ],
+    "howItWorks": {
+      "title": "How Simulators works",
+      "intro": "A robot simulation is several pieces working together. Knowing which piece a tool provides tells you what its result can and cannot show.",
+      "blocks": [
+        [
+          "Robot model",
+          "A file that describes the robot's links, joints, limits, masses and shapes. Common formats are URDF (Unified Robot Description Format, used by ROS), MJCF (MuJoCo's format) and USD (Universal Scene Description, used by NVIDIA Omniverse and Isaac Sim). A model is data: it does not move by itself."
+        ],
+        [
+          "Physics engine",
+          "The program that moves the model forward in time. At each small timestep it computes forces, joint constraints and contacts, then the next position and speed. MuJoCo, Bullet, PhysX and Newton are physics engines."
+        ],
+        [
+          "Controller or policy",
+          "What decides the robot's commands from its state. A controller can be a hand-written rule (hold this joint angle), an optimiser or a learned model; a policy is the usual name for the part that maps observations to actions, and it may be learned or not. In the Asimov lab the policy is a published neural network trained with reinforcement learning (RL): trial and error in simulation, rewarded when the robot does the task."
+        ],
+        [
+          "Task",
+          "The goal, the objects and the success check, for example lift a cube above a target height. Task frameworks such as robosuite, ManiSkill and dm_control package robots, scenes and success checks on top of an engine."
+        ],
+        [
+          "Scenario suite and training framework",
+          "A scenario suite (RoboCasa) supplies many scenes and tasks for evaluation. A training framework (Isaac Lab, MuJoCo Playground) runs many simulations, often in parallel on a GPU, to train policies."
+        ],
+        [
+          "Simulation environment",
+          "A complete application with a scene editor, rendering, sensors and connections to robot software, such as Isaac Sim, Gazebo or Webots."
+        ],
+        [
+          "Learned world model",
+          "A neural network trained on recorded robot data that predicts the next state. The RWM-U Lite forecast on this site computes no contact and is fitted to its released data; read its result as a prediction, not as physics."
+        ],
+        [
+          "Process model",
+          "A timed model of steps and queues, such as boxes, pallets and a mobile robot. It shows where work waits, using the timings you give it."
+        ]
+      ],
+      "combine": "Tools stack. RoboCasa supplies kitchen tasks, which run through robosuite, which runs on MuJoCo. Isaac Lab trains policies on top of Isaac Sim or Newton. The Compare page shows which tools are layers you combine and which are alternatives.",
+      "results": [
+        [
+          "Live physics",
+          "The engine computes in your browser now. Change a setting and the result changes."
+        ],
+        [
+          "Recorded output",
+          "A stored run from an engine on our computer. You choose which recorded run to watch and play it back; nothing is recomputed."
+        ],
+        [
+          "Geometry only",
+          "Positions, reach and joint limits, without forces. Useful for layout, silent on grasp and balance."
+        ],
+        [
+          "Seed",
+          "A number that fixes the random choices of a run, such as where a cube starts. With the same seed, setup and software versions, the run starts the same way; another seed gives another start."
+        ],
+        [
+          "Export",
+          "Downloads a JSON file with what that lab records, such as settings, versions and the recorded steps, so someone else can inspect or repeat it. Each lab guide says what its file contains."
+        ],
+        [
+          "Compare one change at a time",
+          "Note or export your first run before you change a setting, then change one thing and compare. A few labs compare for you: the friction lab keeps the previous run on its chart, Calvin's Compare motor inputs runs both motor settings, and the palletizing lab sets your scenario against a fixed baseline."
+        ]
+      ],
+      "glossary": [
+        [
+          "Kinematics",
+          "Where each part of the robot is, given its joint angles. Inverse kinematics finds joint angles that put the hand at a target."
+        ],
+        [
+          "Dynamics",
+          "How forces, masses and contacts change motion over time."
+        ],
+        [
+          "TCP",
+          "Tool centre point: the point on the gripper the planner aims at a target."
+        ],
+        [
+          "Timestep",
+          "The small slice of time the engine advances in one step, for example 2 ms."
+        ],
+        [
+          "Friction coefficient",
+          "A number for how much two surfaces resist sliding. Higher means more grip."
+        ],
+        [
+          "Sim-to-real gap",
+          "The difference between what a simulation predicts and what the real robot does. A simulation can support early choices, such as a software stack or a first layout; claims about hardware, deployment or safety need physical tests."
+        ]
+      ],
+      "flow": [
+        [
+          "Choose",
+          "Pick a goal and your setup in Find your setup, or a pathway, to see which labs and tools fit."
+        ],
+        [
+          "Open a lab",
+          "Open the lab's working interface; every lab has a guide below it, and dedicated lab pages other than the G1 workcell also open with a short quick start."
+        ],
+        [
+          "Change one condition",
+          "Note or export your first run, then change a single setting."
+        ],
+        [
+          "Read and export",
+          "Read the Results tab against the lab's guide, and export the JSON if you need to show or repeat it."
+        ],
+        [
+          "Continue",
+          "Follow the lab's next step, a pathway or a setup guide; or turn the run into a brief for your team."
+        ]
+      ]
+    },
+    "uses": {
+      "title": "How teams use these labs",
+      "intro": "Examples of how a company can use a lab to prepare a decision. They are illustrations of method, not client cases, and none of them proves feasibility, savings, cycle time or safety.",
+      "items": [
+        {
+          "area": "Manufacturing",
+          "question": "Before paying for a detailed engineering study, does a Unitree G1 reach the sampled targets of a bench layout like ours?",
+          "feature": [
+            "Unitree G1 workcell planner",
+            "/simulators/#workcell-planning"
+          ],
+          "artefact": "Sampled reach errors, joint positions and speeds against their limits, and an exported layout and motion file.",
+          "decision": "Whether the layout is worth an integrator's study, and which fixture positions to question first.",
+          "validate": "Collisions, grasp, payload, balance, cycle time and a risk assessment, with the real robot."
+        },
+        {
+          "area": "R&D",
+          "question": "How does a walking or balancing controller respond when we change one thing, such as push force or floor friction?",
+          "feature": [
+            "Make Asimov walk",
+            "/simulators/#robot-labs"
+          ],
+          "artefact": "Pelvis height, base tilt, forward speed and displacement for runs that differ in one setting, each exported as JSON.",
+          "decision": "Which condition to test first on hardware, and what to measure.",
+          "validate": "The same change on the physical robot, with its own controller and firmware."
+        },
+        {
+          "area": "Manipulation",
+          "question": "Why did a grasp fail, and can someone else reproduce the experiment?",
+          "feature": [
+            "Why did this grasp fail?",
+            "/simulators/labs/manipulation-runs/"
+          ],
+          "artefact": "The selected recorded run with gripper opening, cube lift and the framework's success check, plus the script and versions to rerun all six.",
+          "decision": "Whether a failure comes from grasp height or from the setup, and what to change before a learned policy is trained.",
+          "validate": "Real gripper, real objects and lighting; a scripted simulated success says nothing about a real grasp."
+        },
+        {
+          "area": "Operations",
+          "question": "In a palletizing flow, does faster stacking or a faster mobile robot get more pallets out?",
+          "feature": [
+            "What slows down palletizing?",
+            "/simulators/labs/palletizing-flow/"
+          ],
+          "artefact": "Full pallets, pallets at dispatch and waiting time for your scenario next to a fixed baseline, under invented timings, exported as JSON.",
+          "decision": "Which step to measure first on the real line.",
+          "validate": "Measured times from your site; the lab's timings are illustrative."
+        },
+        {
+          "area": "Teaching",
+          "question": "How do I give a class a small, repeatable lesson on reach, motion or friction?",
+          "feature": [
+            "Learn motion and contact pathway",
+            "/simulators/pathways/education-contact/"
+          ],
+          "artefact": "The same lab, settings and exported JSON for every student.",
+          "decision": "Which concept each lesson covers and what students hand in.",
+          "validate": "A physical demonstration where one is available."
+        }
+      ]
+    },
+    "brief": {
+      "title": "Turn a simulation into a brief for your team or integrator",
+      "intro": "A lab result is a starting point for a conversation, not an answer. Write down six things so an engineer can check your work quickly.",
+      "items": [
+        [
+          "Objective",
+          "The task and the question, for example: can a G1 load five connectors into this nest?"
+        ],
+        [
+          "Geometry",
+          "Robot model and version, layout dimensions and what you moved."
+        ],
+        [
+          "Conditions",
+          "Settings you used: forces, friction, speeds, seeds, engine and version."
+        ],
+        [
+          "Assumptions",
+          "What the lab assumed or invented, such as the tool point or the timings."
+        ],
+        [
+          "Trace",
+          "The exported JSON file, so the run can be inspected or repeated."
+        ],
+        [
+          "Open questions",
+          "What the lab does not establish and must be tested: collisions, grasp, payload, safety, real cycle time."
+        ]
+      ],
+      "links": [
+        [
+          "Integrators directory",
+          "/integrators/"
+        ],
+        [
+          "Deployments",
+          "/deployments/"
+        ]
+      ],
+      "close": "Integrators lists who delivers humanoid projects; Deployments shows what has been reported in real sites. Neither page validates your simulation."
+    },
+    "chooser": {
+      "intro": "Choose your goal, the kind of robot, your equipment and your system. The list sorts every lab, guide and official setup into three groups and says why each item is in its group. There is no score.",
+      "inputs": [
+        [
+          "Goal",
+          "What you want to learn or decide."
+        ],
+        [
+          "Robot",
+          "The kind of robot. Any robot shows tools that are not robot-specific too."
+        ],
+        [
+          "Equipment",
+          "A phone, a laptop or a computer with an NVIDIA GPU."
+        ],
+        [
+          "System",
+          "Your operating system; installation guides differ by system."
+        ],
+        [
+          "Preference",
+          "Whether to start in the browser or install software."
+        ]
+      ],
+      "groups": [
+        [
+          "Open now",
+          "Opens without installing anything: labs that run or replay here, pages to read, and provider sessions or notebooks, which may need a provider account."
+        ],
+        [
+          "With installation on your computer",
+          "Software you install, with the tested system or the project's own documentation."
+        ],
+        [
+          "Not with this setup",
+          "The unmet requirement is named, for example: needs a computer or an NVIDIA GPU."
+        ]
+      ],
+      "recover": "If nothing fits, choose Any robot, switch the equipment to a laptop, or open the pathway for your goal."
+    },
+    "try": "Every lab has a full guide below its interface: what to change, how to read the result and what it does not establish. Dedicated lab pages other than the G1 workcell also open with a short quick start. Live labs compute in your browser; recorded labs replay a stored run and never recompute it.",
+    "buildYourOwn": {
+      "title": "For your own robot and cell",
+      "intro": "Three steps from a demo to your own case.",
+      "steps": [
+        [
+          "Inspect sampled reach",
+          "Start with the G1 planner, or the Builder for another arm, to see which sampled targets of your layout the solver reaches."
+        ],
+        [
+          "Inspect the model",
+          "Open the robot's published model in the explorer or MuJoCo Menagerie to check its joints and read its licence."
+        ],
+        [
+          "Move to engineering tools",
+          "When the sampled checks raise no obvious problem, take the layout and open questions to your engineering team or a toolbox such as Drake."
+        ]
+      ]
+    }
+  },
+  "labs": {
+    "g1": {
+      "title": "Unitree G1 workcell planner",
+      "routes": [
+        "/simulators/#workcell-planning",
+        "/simulators/labs/humanoid-workcell/"
+      ],
+      "computes": "Geometry and kinematics: official G1 dimensions and joint limits, with the arms placed by inverse kinematics. No forces or contacts.",
+      "purpose": "Inspect whether a Unitree G1 reaches the sampled targets of a fixed five-step bench task, and see which fixture position breaks reach.",
+      "outcome": "Sampled reach results for your layout: the largest position and tool-axis errors, joint values against their limits, and an exported plan. These are solver outputs to inspect, not a validated cell.",
+      "prerequisites": "A computer or tablet with WebGL. The Blender-built scene loads automatically. No account.",
+      "quick": {
+        "text": "Press Run to play the fixed five-step sequence. Then open Layout, choose Locating nest under Move a fixture and change X position, or drag the nest in the view.",
+        "controls": [
+          "Run",
+          "Layout",
+          "Move a fixture",
+          "X position"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Press Run to play the fixed five-step sequence; Step advances it by one frame. Speed only changes how fast the playback runs, not the robot's speed or the illustrative sequence time.",
+          "controls": [
+            "Run",
+            "Step",
+            "Speed"
+          ]
+        },
+        {
+          "text": "Open the Layout tab, choose a fixture under Move a fixture, then change X position and Y position or drag the fixture in the view.",
+          "controls": [
+            "Layout",
+            "Move a fixture",
+            "X position",
+            "Y position"
+          ]
+        },
+        {
+          "text": "In the Layout tab press Try beyond reach to see a miss on purpose; Compact layout restores the baseline.",
+          "controls": [
+            "Try beyond reach",
+            "Compact layout"
+          ]
+        },
+        {
+          "text": "Open the Results tab for sampled reach errors and the Joints tab for each joint against its limit.",
+          "controls": [
+            "Results",
+            "Joints"
+          ]
+        },
+        {
+          "text": "Press Export layout & motion in the Files tab to keep the plan.",
+          "controls": [
+            "Files",
+            "Export layout & motion"
+          ]
+        }
+      ],
+      "firstChange": "Open the Settings tab, raise Bench height by 5 cm and compare the largest TCP position error before and after.",
+      "output": "Results shows the largest position and tool-axis error over all sampled targets, and whether joint positions and speeds stay inside the official limits. Amber joints are within 5° of a limit. A dashed line marks a target the solver did not reach; a miss is a warning, not proof the target is impossible.",
+      "export": "The JSON plan holds the G1 model revision, all joint limits, your layout and the sampled joint motion. With the source package, an engineer can rebuild the Blender scene for your layout.",
+      "next": [
+        [
+          "Create your own simulator for another robot",
+          "/simulators/builder/"
+        ],
+        [
+          "Plan a robot cell pathway",
+          "/simulators/pathways/cell-planning/"
+        ]
+      ],
+      "limits": "Geometry only, on a fixed sequence you cannot edit here; to change the task steps, use the Builder. Collisions, grasp, payload, balance, real cycle time, process quality and safety are not checked. Timing is illustrative."
+    },
+    "asimov": {
+      "title": "Make Asimov walk",
+      "routes": [
+        "/simulators/#robot-labs",
+        "/simulators/labs/asimov-1/"
+      ],
+      "computes": "Live physics: MuJoCo computes balance, contacts and motion in your browser while a published neural policy sends joint targets.",
+      "purpose": "See how a learned walking policy responds to commands and pushes on an open humanoid model.",
+      "outcome": "Runs that differ in one setting, for example walking with and without a push, each with its measured response and an export.",
+      "prerequisites": "A computer with WebGL. The model loads automatically, about 45 MB. No account or GPU.",
+      "quick": {
+        "text": "Choose Walk and press Run. Then open Push and press Push for 150 ms while it walks.",
+        "controls": [
+          "Walk",
+          "Run",
+          "Push",
+          "Push for 150 ms"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Wait for the robot to appear, press a command such as Stand or Walk in the Task tab, and press Run.",
+          "controls": [
+            "Stand",
+            "Walk",
+            "Run"
+          ]
+        },
+        {
+          "text": "Move the Forward, Sideways and Turn sliders in the Task tab while it runs.",
+          "controls": [
+            "Task",
+            "Forward",
+            "Sideways",
+            "Turn"
+          ]
+        },
+        {
+          "text": "Open the Push tab, set the Force slider and the World direction menu, and press Push for 150 ms.",
+          "controls": [
+            "Push",
+            "Force",
+            "World direction",
+            "Push for 150 ms"
+          ]
+        },
+        {
+          "text": "Read the Results tab, export the run, then press Reset and repeat with one setting changed.",
+          "controls": [
+            "Results",
+            "Reset"
+          ]
+        },
+        {
+          "text": "Press Export to download the run before you change anything else.",
+          "controls": [
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Export a walk with a push, lower Contact sliding friction in the Settings tab, and repeat the same walk and push.",
+      "output": "Results shows pelvis height, base tilt, forward speed, horizontal displacement, peak motor torque and contact points; a run pauses on a fall. A command is a target the robot may not reach: in local baseline runs the 0.2 m/s sideways command did not produce the requested travel.",
+      "export": "The JSON records the published policy, command, push, friction, MuJoCo version and the sampled trace of the run.",
+      "next": [
+        [
+          "Make a robot walk pathway",
+          "/simulators/pathways/locomotion/"
+        ],
+        [
+          "Open the dedicated Asimov lab",
+          "/simulators/labs/asimov-1/"
+        ]
+      ],
+      "limits": "A research policy on a source model. It does not predict the real robot's walking, stability or safety."
+    },
+    "physical": {
+      "title": "Physical robot tasks",
+      "routes": [
+        "/simulators/#task-lab",
+        "/simulators/?physical_engine=bullet#task-lab"
+      ],
+      "computes": "Live physics in MuJoCo or Bullet: the robot body, joints and the object are computed together in your browser.",
+      "purpose": "Pull a wheeled suitcase or pick up an object from the floor with an articulated robot model, and see how mass, friction and gains change the measured outcome.",
+      "outcome": "A measured run under settings you chose, with the engine named, or a dynamics probe when no checked task controller exists for the model.",
+      "prerequisites": "A computer with WebGL. Open the MuJoCo & Bullet section under More whyhumanoid labs.",
+      "quick": {
+        "text": "Choose a Task scene and press Run. If the task is unavailable for the model, open Probe and press Run dynamics probe.",
+        "controls": [
+          "Run",
+          "Probe",
+          "Run dynamics probe"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Engine tab press MuJoCo or Bullet / Ammo; in the Model tab choose the Physical robot model.",
+          "controls": [
+            "Engine",
+            "MuJoCo",
+            "Bullet / Ammo",
+            "Model",
+            "Physical robot model"
+          ]
+        },
+        {
+          "text": "In the Task tab choose Pull a wheeled suitcase or Pick up from the floor. The task runs only for a model with a checked controller.",
+          "controls": [
+            "Task",
+            "Pull a wheeled suitcase",
+            "Pick up from the floor"
+          ]
+        },
+        {
+          "text": "Press Run, or Step 50 ms to advance a little at a time.",
+          "controls": [
+            "Run",
+            "Step 50 ms"
+          ]
+        },
+        {
+          "text": "Press Export to save this run's JSON and note its Results. Then in the Scene tab change Object mass or Floor friction, go back to the Task tab and press Apply settings and reset. This resets the scene without starting it and clears the previous run.",
+          "controls": [
+            "Export",
+            "Results",
+            "Scene",
+            "Object mass",
+            "Floor friction",
+            "Task",
+            "Apply settings and reset"
+          ]
+        },
+        {
+          "text": "Wait until the lab is ready, press Run again, then read Results and press Export for the new run. Compare it with the file or notes you saved: Results shows only the current run.",
+          "controls": [
+            "Run",
+            "Results",
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Export a run and note its Results, double Object mass in the Scene tab, press Apply settings and reset in the Task tab, then press Run again and compare the new export with the saved file.",
+      "output": "Results shows robot mass, base height and tilt, object travel and lift, contacts, hand contacts and the largest motor torque. The dynamics probe holds the initial joint angles and claims no task result.",
+      "export": "The JSON identifies the engine, source revision, conditions, controller, integration step, sampled states and measured outcome.",
+      "next": [
+        [
+          "Manipulate objects pathway",
+          "/simulators/pathways/manipulation/"
+        ],
+        [
+          "Recorded manipulation runs",
+          "/simulators/labs/manipulation-runs/"
+        ]
+      ],
+      "limits": "Simplified scenes and controllers. A simulated pull or pickup is not evidence of real robot capability."
+    },
+    "guided": {
+      "title": "Guided object tasks",
+      "routes": [
+        "/simulators/#guided-task-lab",
+        "/simulators/?engine=pybullet#guided-task-lab"
+      ],
+      "computes": "The robot follows a prescribed path; only the object is simulated live in MuJoCo. Recorded PyBullet tests replay stored native runs.",
+      "purpose": "See how load and force settings change an object task when the robot's motion is fixed, and compare with a recorded PyBullet run.",
+      "outcome": "A measured object outcome under your settings, or the replay of a recorded PyBullet test.",
+      "prerequisites": "A computer with WebGL. Open the earlier guided task demo under More whyhumanoid labs.",
+      "quick": {
+        "text": "Choose 01 Pull a wheeled suitcase and press Run. For a native run, open Model and choose PyBullet under Simulator, then go back to Task and press Load and replay PyBullet test.",
+        "controls": [
+          "01 Pull a wheeled suitcase",
+          "Run",
+          "Model",
+          "Simulator",
+          "Task",
+          "Load and replay PyBullet test"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab choose 01 Pull a wheeled suitcase or 02 Pick up from the floor.",
+          "controls": [
+            "Task",
+            "01 Pull a wheeled suitcase",
+            "02 Pick up from the floor"
+          ]
+        },
+        {
+          "text": "Press Run to compute the object in MuJoCo, or Step 50 ms to advance slowly.",
+          "controls": [
+            "Run",
+            "Step 50 ms"
+          ]
+        },
+        {
+          "text": "Export the run, then change Object mass in the Scene tab or Tow / grip force limit in the Motion tab, and run again.",
+          "controls": [
+            "Export",
+            "Scene",
+            "Object mass",
+            "Motion",
+            "Tow / grip force limit"
+          ]
+        },
+        {
+          "text": "In the Model tab choose PyBullet under Simulator and pick a Recorded PyBullet test; then open the Task tab and press Load and replay PyBullet test.",
+          "controls": [
+            "Model",
+            "Simulator",
+            "Recorded PyBullet test",
+            "Task",
+            "Load and replay PyBullet test"
+          ]
+        }
+      ],
+      "firstChange": "Replay the heavy-load PyBullet test after the standard one and compare object travel.",
+      "output": "Results shows engine time, object height and speed, coupling force, object contacts and target error. The mode line says whether you see live object physics or a recorded run.",
+      "export": "The JSON holds the scene, settings, engine version, raw object measurements and limitations.",
+      "next": [
+        [
+          "Physical robot tasks, where the body is simulated",
+          "/simulators/#task-lab"
+        ]
+      ],
+      "limits": "The illustrated robot does not compute its own body dynamics. Recorded tests change only with a new native run."
+    },
+    "calvin": {
+      "title": "Perturb Calvin",
+      "routes": [
+        "/simulators/#humanoid"
+      ],
+      "computes": "Live MuJoCo dynamics on MuJoCo's example humanoid, drawn as Calvin. The joint controller holds angles.",
+      "purpose": "See how a humanoid body responds to a push to the torso, and compare two ways of driving its motors.",
+      "outcome": "Two runs under the same push, compared by peak tilt and lowest height.",
+      "prerequisites": "A computer with WebGL. Open Contact and perturbation experiments under More whyhumanoid labs.",
+      "quick": {
+        "text": "Press Side push, then Run. Then open Compare and press Compare motor inputs.",
+        "controls": [
+          "Side push",
+          "Run",
+          "Compare",
+          "Compare motor inputs"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab press No push, Side push or Two pushes.",
+          "controls": [
+            "No push",
+            "Side push",
+            "Two pushes"
+          ]
+        },
+        {
+          "text": "In the Push tab set Torso force and Time per push.",
+          "controls": [
+            "Push",
+            "Torso force",
+            "Time per push"
+          ]
+        },
+        {
+          "text": "Press Run and watch the torso height and tilt.",
+          "controls": [
+            "Run"
+          ]
+        },
+        {
+          "text": "Open Compare and press Compare motor inputs to run the held and unheld motor settings with the same push.",
+          "controls": [
+            "Compare",
+            "Compare motor inputs"
+          ]
+        }
+      ],
+      "firstChange": "Run No push first: both modes can fall even without a push, which is your baseline.",
+      "output": "Results lists peak tilt, lowest height, final height and torso displacement for each motor input. The difference between rows is the effect of holding the initial joint angles under this push, in this model.",
+      "export": "The JSON holds the push settings, the motor mode and the recorded torso motion of the run.",
+      "next": [
+        [
+          "Make a robot walk pathway",
+          "/simulators/pathways/locomotion/"
+        ]
+      ],
+      "limits": "An illustrative model, not Wandercraft's Calvin or its controller. It says nothing about the real robot's balance."
+    },
+    "ramp": {
+      "title": "The friction threshold",
+      "routes": [
+        "/simulators/#experiment"
+      ],
+      "computes": "Live MuJoCo physics: a cube on a tilted ramp, 600 steps of 2 ms.",
+      "purpose": "Learn when an object sticks and when it slides, and compare the simulation with the textbook threshold.",
+      "outcome": "Downslope travel for two friction settings, drawn on the same chart.",
+      "prerequisites": "A computer with WebGL. Open Contact and perturbation experiments under More whyhumanoid labs.",
+      "quick": {
+        "text": "Press Slip and Run, then Grip and Run, and compare the two curves.",
+        "controls": [
+          "Slip",
+          "Grip",
+          "Run"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab press Slip, Grip or Near threshold.",
+          "controls": [
+            "Slip",
+            "Grip",
+            "Near threshold"
+          ]
+        },
+        {
+          "text": "Press Run. The chart keeps the previous run.",
+          "controls": [
+            "Run"
+          ]
+        },
+        {
+          "text": "Change the Sliding friction or Ramp angle slider and run again.",
+          "controls": [
+            "Sliding friction",
+            "Ramp angle"
+          ]
+        },
+        {
+          "text": "Press Export to download the run with the scene and engine version.",
+          "controls": [
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Press Near threshold, then raise Sliding friction by 0.05.",
+      "output": "Downslope travel is how far the cube moved along the ramp. The ideal sticking threshold is the tangent of the ramp angle; near it, the engine's contact model decides. The table below the lab shows the same scene in three engines.",
+      "export": "The JSON holds the inputs, MuJoCo version, the scene XML and every recorded step.",
+      "next": [
+        [
+          "Replay the same ramp in Genesis and Gazebo",
+          "/simulators/labs/native/"
+        ],
+        [
+          "Learn motion and contact pathway",
+          "/simulators/pathways/education-contact/"
+        ]
+      ],
+      "limits": "Passive contact only. It gives no estimate of a robot's grip by itself."
+    },
+    "newton": {
+      "title": "Newton contact replay",
+      "routes": [
+        "/simulators/#newton"
+      ],
+      "computes": "Recorded output: Newton 1.1.0 ran on CPU on our computer. Nothing is recomputed in your browser.",
+      "purpose": "Inspect how a dropped object contacts and slides in a second engine, changing only friction.",
+      "outcome": "Four recorded outcomes from the same drop, one per friction preset.",
+      "prerequisites": "Any modern browser. Open Contact and perturbation experiments under More whyhumanoid labs.",
+      "quick": {
+        "text": "Press Load Newton traces, choose a Friction preset and press Run.",
+        "controls": [
+          "Load Newton traces",
+          "Friction preset",
+          "Run"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Press Load Newton traces.",
+          "controls": [
+            "Load Newton traces"
+          ]
+        },
+        {
+          "text": "Choose a value in the Friction preset menu.",
+          "controls": [
+            "Friction preset"
+          ]
+        },
+        {
+          "text": "Press Run to play the recording, or Step to move frame by frame.",
+          "controls": [
+            "Run",
+            "Step"
+          ]
+        },
+        {
+          "text": "Press Export to download the selected recorded run.",
+          "controls": [
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Play the lowest and highest friction presets one after the other.",
+      "output": "Results shows the recorded outcome for the selected preset. Within this recorded scene, only the friction setting differs between presets.",
+      "export": "The JSON is the recorded Newton run, labelled as recorded output.",
+      "next": [
+        [
+          "Predict and contrast pathway",
+          "/simulators/pathways/learned-prediction/"
+        ],
+        [
+          "Newton profile",
+          "/simulators/newton/"
+        ]
+      ],
+      "limits": "A replay. Choosing a preset selects another recording; it does not run Newton again."
+    },
+    "bambot": {
+      "title": "BamBot drive",
+      "routes": [
+        "/simulators/labs/bambot/"
+      ],
+      "computes": "Live MuJoCo physics of an omni-wheel base, from the BamBot B0 geometry.",
+      "purpose": "See how three omni-wheels combine to move a base forward, sideways or in a turn.",
+      "outcome": "A trajectory and the speed of each wheel for each command.",
+      "prerequisites": "A modern browser with WebGL; phones work.",
+      "quick": {
+        "text": "Press Strafe and Run; watch each wheel's speed in Results.",
+        "controls": [
+          "Strafe",
+          "Run",
+          "Results"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab press Forward, Strafe, Pivot or Arc.",
+          "controls": [
+            "Forward",
+            "Strafe",
+            "Pivot",
+            "Arc"
+          ]
+        },
+        {
+          "text": "Set the Speed scale slider.",
+          "controls": [
+            "Speed scale"
+          ]
+        },
+        {
+          "text": "Press Run and watch the chassis path.",
+          "controls": [
+            "Run"
+          ]
+        },
+        {
+          "text": "Open Results for position, heading and wheel speeds; press Reset and try another command.",
+          "controls": [
+            "Results",
+            "Reset"
+          ]
+        }
+      ],
+      "firstChange": "Compare Forward with Strafe at the same Speed scale.",
+      "output": "Wheel speeds show how much each wheel turns for the chosen chassis motion. Position and heading show where the base ended.",
+      "export": "The JSON holds the command, speed scale, joint positions and velocities, and the MuJoCo version.",
+      "next": [
+        [
+          "Reachy 2 neck",
+          "/simulators/labs/reachy/"
+        ],
+        [
+          "BamBot profile",
+          "/simulators/bambot/"
+        ]
+      ],
+      "limits": "Ideal wheel commands. Ground traction and real motor behaviour are not modelled."
+    },
+    "reachy": {
+      "title": "Reachy 2 neck",
+      "routes": [
+        "/simulators/labs/reachy/"
+      ],
+      "computes": "Live MuJoCo physics on Pollen Robotics' official Reachy 2 scene and neck actuator.",
+      "purpose": "See how a real robot's published model and actuator respond to a simple command.",
+      "outcome": "The simulated neck angle over 2.4 s against the 10° target.",
+      "prerequisites": "A computer with WebGL. The model is about 19 MB and loads when you press Run.",
+      "quick": {
+        "text": "Press Run to load the model and turn the head, then press Turn −10° and Run again.",
+        "controls": [
+          "Run",
+          "Turn −10°"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Press Run. The first run loads the full model.",
+          "controls": [
+            "Run"
+          ]
+        },
+        {
+          "text": "In the Task tab press Turn +10° or Turn −10°.",
+          "controls": [
+            "Turn +10°",
+            "Turn −10°"
+          ]
+        },
+        {
+          "text": "Press Run again and read Results.",
+          "controls": [
+            "Run",
+            "Results"
+          ]
+        },
+        {
+          "text": "Press Export to keep the trajectory.",
+          "controls": [
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Run Turn +10° and Turn −10° and compare the position error.",
+      "output": "Joint position is the simulated neck angle; position error is how far it is from the target at the end.",
+      "export": "The JSON holds the target, the joint positions, the trajectory and the MuJoCo version.",
+      "next": [
+        [
+          "The friction threshold",
+          "/simulators/#experiment"
+        ],
+        [
+          "Reachy 2 profile",
+          "/simulators/reachy-2/"
+        ]
+      ],
+      "limits": "The Reachy SDK and hardware calibration are outside this lab."
+    },
+    "uaibot": {
+      "title": "UAIbot arm reach",
+      "routes": [
+        "/simulators/labs/uaibot/"
+      ],
+      "computes": "Geometry: UAIbotJS solves inverse kinematics for a two-joint arm. No forces.",
+      "purpose": "Learn how a solver finds joint angles for a target, and what happens beyond the arm's reach.",
+      "outcome": "A reached target within 2 mm, or a clear failure outside the 1.01 m reach.",
+      "prerequisites": "Any modern browser; phones work.",
+      "quick": {
+        "text": "Press Within reach and Run, then Beyond reach and Run.",
+        "controls": [
+          "Within reach",
+          "Beyond reach",
+          "Run"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab press Within reach, or set the Target X and Target Y sliders. Moving a slider stops the solver, so press Run after each change.",
+          "controls": [
+            "Within reach",
+            "Target X",
+            "Target Y",
+            "Run"
+          ]
+        },
+        {
+          "text": "Press Run and watch the arm iterate.",
+          "controls": [
+            "Run"
+          ]
+        },
+        {
+          "text": "Press Beyond reach and Run again.",
+          "controls": [
+            "Beyond reach",
+            "Run"
+          ]
+        },
+        {
+          "text": "Read position error and iterations in Results.",
+          "controls": [
+            "Results"
+          ]
+        }
+      ],
+      "firstChange": "Move Target X outward a little at a time and press Run after each change, until the solver stops reaching it.",
+      "output": "Position error is the distance between arm tip and target; success means under 2 mm. Iterations is how many solver steps it took.",
+      "export": "The JSON holds the target, joint angles, iterations, error and link lengths.",
+      "next": [
+        [
+          "BamBot drive",
+          "/simulators/labs/bambot/"
+        ],
+        [
+          "Learn motion and contact pathway",
+          "/simulators/pathways/education-contact/"
+        ]
+      ],
+      "limits": "Two joints, no joint limits, forces or contact."
+    },
+    "native": {
+      "title": "When does it slip?",
+      "routes": [
+        "/simulators/labs/native/"
+      ],
+      "computes": "Recorded output from Genesis World and Gazebo, run on our computer. Nothing is recomputed in your browser.",
+      "purpose": "Compare how two other engines treat the same ramp contact as the live MuJoCo lab.",
+      "outcome": "Recorded downslope travel for three friction values in each engine.",
+      "prerequisites": "Any modern browser.",
+      "quick": {
+        "text": "Choose a Simulator and a Sliding friction, then press Run to play the recording.",
+        "controls": [
+          "Simulator",
+          "Sliding friction",
+          "Run"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab choose Genesis World or Gazebo Harmonic in the Simulator menu.",
+          "controls": [
+            "Simulator"
+          ]
+        },
+        {
+          "text": "Choose a value in the Sliding friction menu.",
+          "controls": [
+            "Sliding friction"
+          ]
+        },
+        {
+          "text": "Press Run to play, or Step to move one frame.",
+          "controls": [
+            "Run",
+            "Step"
+          ]
+        },
+        {
+          "text": "Press Export to download the selected recorded run.",
+          "controls": [
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Play friction 0.25 in both simulators and compare downslope displacement.",
+      "output": "Downslope displacement and cube height come from the engine's recorded poses. Each engine uses its own contact model, so small differences are expected.",
+      "export": "Export downloads the selected engine and friction run with the current frame. The separate link below the lab downloads every recorded trace.",
+      "next": [
+        [
+          "Run the same ramp live in MuJoCo",
+          "/simulators/#experiment"
+        ],
+        [
+          "Genesis World profile",
+          "/simulators/genesis-world/"
+        ]
+      ],
+      "limits": "Choosing another setting selects another recording; no physics runs here."
+    },
+    "forecast": {
+      "title": "RWM-U Lite forecast",
+      "routes": [
+        "/simulators/labs/rwm-lite/"
+      ],
+      "computes": "Learned prediction: a published neural network forecasts body velocity. No contact physics is computed.",
+      "purpose": "See what a learned world model predicts, and how far its forecast drifts from the recorded trajectory.",
+      "outcome": "Eight forecast steps next to the reference trajectory, with ensemble disagreement.",
+      "prerequisites": "A computer browser. The first run loads an 8 MB checkpoint.",
+      "quick": {
+        "text": "Choose a Published history and press Run; compare predicted and reference velocity. Velocity axis only changes which component is shown.",
+        "controls": [
+          "Published history",
+          "Run",
+          "Velocity axis"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab choose History A, B or C in the Published history menu.",
+          "controls": [
+            "Published history"
+          ]
+        },
+        {
+          "text": "Press Run to forecast eight steps for that history.",
+          "controls": [
+            "Run"
+          ]
+        },
+        {
+          "text": "Switch the Velocity axis menu to see the forward, sideways or vertical component of the same forecast; it does not run a new one.",
+          "controls": [
+            "Velocity axis"
+          ]
+        },
+        {
+          "text": "Read the table in Results and press Export.",
+          "controls": [
+            "Results",
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Run History A, then History B, and compare the error between predicted and reference velocity.",
+      "output": "Predicted is the model's velocity; Reference is the published trajectory. Ensemble disagreement is the spread between the model's five heads in normalized state units; it is not a calibrated probability of error.",
+      "export": "The JSON holds the history row, the checkpoint hash, the run time and the forecast frames.",
+      "next": [
+        [
+          "Newton contact replay",
+          "/simulators/#newton"
+        ],
+        [
+          "Predict and contrast pathway",
+          "/simulators/pathways/learned-prediction/"
+        ]
+      ],
+      "limits": "Fit to excerpts of its own released dataset. It is not a physics simulator and does not predict new conditions reliably."
+    },
+    "palletizing": {
+      "title": "What slows down palletizing?",
+      "routes": [
+        "/simulators/labs/palletizing-flow/"
+      ],
+      "computes": "A process model with invented timings. No robot physics.",
+      "purpose": "See which step limits a simple flow, the humanoid stacking boxes or the mobile robot moving pallets, against a fixed baseline.",
+      "outcome": "Your scenario next to the fixed Baseline: full pallets, pallets at dispatch and waiting time in a two-minute shift.",
+      "prerequisites": "Any modern browser; phones work.",
+      "quick": {
+        "text": "Press Stack faster: Results sets your scenario against the fixed Baseline. Then press Move pallets faster and compare again; press Run to play the shift.",
+        "controls": [
+          "Stack faster",
+          "Move pallets faster",
+          "Run"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Read the Baseline row in Results: 6 s per box and a 42 s AMR cycle.",
+          "controls": [
+            "Results"
+          ]
+        },
+        {
+          "text": "In the Task tab press Stack faster, or move the Stacking time per box slider; Your scenario updates against the Baseline.",
+          "controls": [
+            "Stack faster",
+            "Stacking time per box"
+          ]
+        },
+        {
+          "text": "Press Move pallets faster, or move the AMR cycle slider, and compare again. Compare outcomes recalculates the current settings.",
+          "controls": [
+            "Move pallets faster",
+            "AMR cycle",
+            "Compare outcomes"
+          ]
+        },
+        {
+          "text": "Press Run to play the shift and see where a full pallet waits.",
+          "controls": [
+            "Run"
+          ]
+        },
+        {
+          "text": "Press Export to keep the baseline and your scenario.",
+          "controls": [
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Change only the AMR cycle and see whether pallets at dispatch change against the Baseline.",
+      "output": "Full pallets counts completed stacks, including those still at the cell or in transit; At dispatch counts pallets delivered; Waiting is time the loading position is blocked. When one step is the bottleneck, speeding up the other changes little.",
+      "export": "The JSON holds your settings, the fixed baseline, your scenario's frames and the scope note: invented timings.",
+      "next": [
+        [
+          "Read the pilot in Bor",
+          "/deployments/ubtech-cruzr-s2-loxxess-bor-2026/"
+        ],
+        [
+          "Study a process flow pathway",
+          "/simulators/pathways/process-flow/"
+        ]
+      ],
+      "limits": "Invented timings and a 2D model. It does not measure robot performance or validate safety or return on investment."
+    },
+    "manipulation": {
+      "title": "Why did this grasp fail?",
+      "routes": [
+        "/simulators/labs/manipulation-runs/"
+      ],
+      "computes": "Recorded output from robosuite on MuJoCo and ManiSkill on SAPIEN, run on our computer. Nothing is recomputed in your browser.",
+      "purpose": "Compare a nominal grasp with one that closes 5 cm too high, and see how each framework's success check judges it.",
+      "outcome": "A recorded success and a recorded failure for the same cube placement.",
+      "prerequisites": "Any modern browser.",
+      "quick": {
+        "text": "Choose Seed 2 in the Cube placement menu and press Run, then set the Grasp height menu to 5 cm too high and press Run again.",
+        "controls": [
+          "Cube placement",
+          "Run",
+          "Grasp height"
+        ]
+      },
+      "steps": [
+        {
+          "text": "In the Task tab choose robosuite or ManiSkill in the Framework menu.",
+          "controls": [
+            "Framework"
+          ]
+        },
+        {
+          "text": "Choose a seed in the Cube placement menu: the seed sets where the cube starts.",
+          "controls": [
+            "Cube placement"
+          ]
+        },
+        {
+          "text": "Press Run to play the recording with the Grasp height menu on Nominal.",
+          "controls": [
+            "Run",
+            "Grasp height"
+          ]
+        },
+        {
+          "text": "Switch the Grasp height menu to 5 cm too high, press Run and compare in Results.",
+          "controls": [
+            "Grasp height",
+            "Results"
+          ]
+        },
+        {
+          "text": "Press Export to download the selected run. The link to all six runs of the framework is under Reproduce it.",
+          "controls": [
+            "Export"
+          ]
+        }
+      ],
+      "firstChange": "Keep the seed and switch only the grasp height.",
+      "output": "Phase, cube lift, gripper opening and the framework's own success check are shown per frame. The table lists all six recorded runs and whether the check still passed at the end.",
+      "export": "Export downloads the selected run: framework, task, controller, run id, seed, grasp offset, success check and its frames. The separate data link downloads all six recorded runs of the framework; the setup guides give the script and versions to reproduce them.",
+      "next": [
+        [
+          "Reproduce the runs on your computer",
+          "/simulators/recipes/#robosuite-lift"
+        ],
+        [
+          "Manipulate objects pathway",
+          "/simulators/pathways/manipulation/"
+        ]
+      ],
+      "limits": "A hand-written script, not a learned policy. Lift and PickCube are different tasks; the frameworks are not ranked. A simulated success is not a real grasp."
+    }
+  },
+  "profiles": {
+    "mujoco": {
+      "role": "The physics engine under most labs on this site, and under robosuite, dm_control and MuJoCo Playground.",
+      "useFor": "Contact-rich robot experiments you want to run fast on an ordinary computer, or in a browser.",
+      "next": [
+        "Run the MuJoCo task lab",
+        "/simulators/#task-lab"
+      ]
+    },
+    "newton": {
+      "role": "A GPU-oriented physics engine on NVIDIA Warp; also a backend for Isaac Lab.",
+      "useFor": "Large or parallel simulations where you plan to use NVIDIA GPUs, or to compare solvers behind one interface.",
+      "next": [
+        "Inspect the recorded Newton run",
+        "/simulators/#newton"
+      ]
+    },
+    "isaac-sim": {
+      "role": "A full simulation application: USD scenes, physics, rendering, simulated sensors and ROS connections.",
+      "useFor": "Teams that need realistic sensors, synthetic training images or a robot software stack in the loop, and have an NVIDIA RTX workstation.",
+      "next": [
+        "Compare Isaac Sim with Genesis World",
+        "/simulators/compare/isaac-sim-vs-genesis/"
+      ]
+    },
+    "genesis-world": {
+      "role": "A Python simulation and rendering stack that runs on CPU, NVIDIA, AMD or Apple Silicon.",
+      "useFor": "Researchers who want to script simulations in Python and inspect or extend the engine.",
+      "next": [
+        "Inspect the recorded Genesis ramp",
+        "/simulators/labs/native/?engine=genesis"
+      ]
+    },
+    "gazebo": {
+      "role": "A simulation environment that loads SDF worlds and runs physics and sensor systems in a server, with ROS 2 bridges.",
+      "useFor": "Testing ROS 2 software, sensors and controllers before they run on a robot. Match the Gazebo release to your ROS release.",
+      "next": [
+        "Integrate sensors and software pathway",
+        "/simulators/pathways/sensors-integration/"
+      ]
+    },
+    "uaibot": {
+      "role": "A teaching tool that shows robot kinematics in interactive 3D.",
+      "useFor": "Classes and self-study on joints, transforms and inverse kinematics.",
+      "next": [
+        "Run the UAIbot reach lab",
+        "/simulators/labs/uaibot/"
+      ]
+    },
+    "bambot": {
+      "role": "Browser scenes of low-cost open robots, linked to their build guides.",
+      "useFor": "Exploring a hobby or teaching robot before building it.",
+      "next": [
+        "Run the BamBot drive lab",
+        "/simulators/labs/bambot/"
+      ]
+    },
+    "reachy-2": {
+      "role": "The official simulator package of a specific robot, Pollen Robotics' Reachy 2.",
+      "useFor": "Programming Reachy 2 against a simulated robot before using the hardware.",
+      "next": [
+        "Run the Reachy 2 neck lab",
+        "/simulators/labs/reachy/"
+      ]
+    },
+    "lucky-engine": {
+      "role": "A desktop scene editor on MuJoCo physics, with a vendor workflow for recording simulation data.",
+      "useFor": "Assembling robot scenes visually and recording data, on Windows or Linux.",
+      "next": [
+        "Lucky Engine: official setup",
+        "https://luckyrobots.com/download"
+      ]
+    },
+    "abb-robotstudio": {
+      "role": "Industrial commissioning: ABB virtual controllers run the real robot programs in a modelled cell.",
+      "useFor": "Checking ABB robot programs and cell layouts before installation. Needs an ABB licence.",
+      "next": [
+        "Plan a robot cell pathway",
+        "/simulators/pathways/cell-planning/"
+      ]
+    },
+    "simulink": {
+      "role": "Engineering simulation of dynamic systems as block diagrams, with robotics toolboxes.",
+      "useFor": "Control design and system models in a MATLAB environment. Needs a MathWorks licence.",
+      "next": [
+        "Simulink: official setup",
+        "https://matlab.mathworks.com/"
+      ]
+    },
+    "robotic-world-model": {
+      "role": "A learned model of robot dynamics that predicts the next state from data.",
+      "useFor": "Research on model-based reinforcement learning, and on where learned prediction differs from physics.",
+      "next": [
+        "Run the RWM-U Lite forecast",
+        "/simulators/labs/rwm-lite/"
+      ]
+    },
+    "webots": {
+      "role": "A desktop simulation environment with a robot and world editor, controllers and sensors.",
+      "useFor": "Teaching and prototyping robot controllers on Linux, Windows or macOS.",
+      "next": [
+        "Webots setup guide",
+        "/simulators/recipes/#webots"
+      ]
+    },
+    "pybullet": {
+      "role": "The Bullet physics engine with a Python interface.",
+      "useFor": "Python scripts that load a model, command joints and step physics, as in many research examples.",
+      "next": [
+        "Run the Bullet physical lab",
+        "/simulators/?physical_engine=bullet#task-lab"
+      ]
+    },
+    "drake": {
+      "role": "A model-based toolbox that combines multibody dynamics, optimization and control.",
+      "useFor": "Engineering teams that need to plan, optimise and analyse a robot's motion as well as simulate it.",
+      "next": [
+        "Drake setup guide",
+        "/simulators/recipes/#drake"
+      ]
+    },
+    "coppeliasim": {
+      "role": "A simulation environment with selectable physics engines and scripting.",
+      "useFor": "Prototyping scenes with several engines. Check licences: the Edu edition excludes companies.",
+      "next": [
+        "CoppeliaSim: official setup",
+        "https://www.coppeliarobotics.com/"
+      ]
+    },
+    "sapien": {
+      "role": "A simulation framework on PhysX for articulated objects; ManiSkill runs on it.",
+      "useFor": "Manipulation research with doors, drawers and other articulated objects.",
+      "next": [
+        "Replay ManiSkill runs on SAPIEN",
+        "/simulators/labs/manipulation-runs/?producer=maniskill"
+      ]
+    },
+    "maniskill": {
+      "role": "A task framework for robot learning on SAPIEN: tasks, observations, actions and success checks.",
+      "useFor": "Training and evaluating manipulation policies, mostly on Linux.",
+      "next": [
+        "Replay ManiSkill PickCube runs",
+        "/simulators/labs/manipulation-runs/?producer=maniskill"
+      ]
+    },
+    "unity-robotics": {
+      "role": "Robot import, simulated sensors and ROS messaging added to the Unity game engine.",
+      "useFor": "Teams already using Unity who want robot scenes and ROS links. Commercial terms apply.",
+      "next": [
+        "Integrate sensors and software pathway",
+        "/simulators/pathways/sensors-integration/"
+      ]
+    },
+    "unreal-engine": {
+      "role": "A game engine whose rendering and physics are used inside robotics simulation platforms.",
+      "useFor": "Photorealistic environments, through a robotics integration you choose. Commercial terms apply.",
+      "next": [
+        "Alternatives or layers?",
+        "/simulators/compare/"
+      ]
+    },
+    "physx": {
+      "role": "NVIDIA's physics SDK, used inside Isaac Sim, SAPIEN and other applications.",
+      "useFor": "Developers building their own simulation application.",
+      "next": [
+        "Alternatives or layers?",
+        "/simulators/compare/"
+      ]
+    },
+    "robosuite": {
+      "role": "A manipulation task framework on MuJoCo: robots, arenas, objects and controllers.",
+      "useFor": "Reproducible arm manipulation experiments; RoboCasa builds on it.",
+      "next": [
+        "Replay robosuite Lift runs",
+        "/simulators/labs/manipulation-runs/?producer=robosuite"
+      ]
+    },
+    "robocasa": {
+      "role": "A scenario suite of kitchen scenes and tasks that runs through robosuite on MuJoCo.",
+      "useFor": "Evaluating household manipulation policies on many everyday tasks.",
+      "next": [
+        "RoboCasa setup guide",
+        "/simulators/recipes/#robocasa-kitchen"
+      ]
+    },
+    "gym-pybullet-drones": {
+      "role": "Quadcopter environments on PyBullet with a standard learning interface.",
+      "useFor": "Learning drone control, from PID controllers to reinforcement learning.",
+      "next": [
+        "Fly three drones with PID control",
+        "/simulators/recipes/#drones-pid"
+      ]
+    },
+    "isaac-lab": {
+      "role": "A training framework for robot learning on NVIDIA GPUs, on top of Isaac Sim or Newton.",
+      "useFor": "Training locomotion or manipulation policies at scale. Needs an NVIDIA GPU.",
+      "next": [
+        "Isaac Lab setup guide",
+        "/simulators/recipes/#isaac-lab"
+      ]
+    },
+    "dm-control": {
+      "role": "DeepMind's control task suite and Python tools on MuJoCo.",
+      "useFor": "Benchmark control tasks for reinforcement learning research and teaching.",
+      "next": [
+        "Step the cartpole task",
+        "/simulators/recipes/#dm-control-cartpole"
+      ]
+    },
+    "mujoco-playground": {
+      "role": "Robot environments and training workflows from the MuJoCo team, on MuJoCo and MuJoCo Warp.",
+      "useFor": "Training locomotion and manipulation policies, starting from a Colab notebook.",
+      "next": [
+        "MuJoCo Playground setup guide",
+        "/simulators/recipes/#playground"
+      ]
+    },
+    "mujoco-menagerie": {
+      "role": "A library of curated robot models for MuJoCo, each with its own licence.",
+      "useFor": "Finding a ready model of a real robot, including the Unitree G1, before building a simulation.",
+      "next": [
+        "Open a Menagerie model",
+        "/simulators/recipes/#menagerie"
+      ]
+    },
+    "mujoco-warp": {
+      "role": "MuJoCo's physics reimplemented to run on NVIDIA GPUs.",
+      "useFor": "Running MuJoCo physics on NVIDIA GPUs, for example many environments for training.",
+      "next": [
+        "Make a robot walk pathway",
+        "/simulators/pathways/locomotion/"
+      ]
+    }
+  },
+  "recipes": {
+    "robosuite-lift": {
+      "outcome": "Reproduce the six recorded Lift runs shown in the manipulation lab, on your own computer.",
+      "where": "A terminal on your computer, in a Python virtual environment. CPU only; no GPU or display.",
+      "expect": "A file lift-runs.json with six runs that you can compare with the published one."
+    },
+    "maniskill-pickcube": {
+      "outcome": "Reproduce the six recorded PickCube runs shown in the manipulation lab.",
+      "where": "A Linux terminal in a Python 3.11 virtual environment. CPU only; a Vulkan driver is needed.",
+      "expect": "A file pickcube-runs.json with six runs that you can compare with the published one."
+    },
+    "drones-pid": {
+      "outcome": "Fly three simulated quadcopters with a PID controller and get flight logs.",
+      "where": "A Linux terminal; the install compiles PyBullet, so a C compiler is needed.",
+      "expect": "A run of 960 steps for three drones, and flight log files. On our Linux test machine it took 0.7 s; your time will differ."
+    },
+    "dm-control-cartpole": {
+      "outcome": "Load a classic control task and step it, ready to plug in your own controller.",
+      "where": "A terminal on your computer, in a Python virtual environment. CPU only.",
+      "expect": "A printed total reward near zero: with no controller, the pole does not swing up."
+    },
+    "robocasa-kitchen": {
+      "outcome": "Run one kitchen task with random actions and save a short video.",
+      "where": "A terminal on your computer in a conda environment, with about 10 GB free for kitchen assets.",
+      "expect": "A video file at /tmp/test.mp4, according to the project's README."
+    },
+    "isaac-lab": {
+      "outcome": "Train a locomotion policy with one of Isaac Lab's shipped tasks.",
+      "where": "A Linux or Windows computer with a supported NVIDIA GPU, following the official guide.",
+      "expect": "A trained checkpoint; record the release, backend and seed with it."
+    },
+    "playground": {
+      "outcome": "Install MuJoCo Playground and open its quickstart environments.",
+      "where": "A Python 3.12 or later virtual environment, or the Colab notebook in a browser.",
+      "expect": "The quickstart notebook running an environment of your choice."
+    },
+    "menagerie": {
+      "outcome": "Open a real robot's published model, such as the Unitree G1, in MuJoCo's viewer.",
+      "where": "A computer with a display, in a Python environment with MuJoCo installed.",
+      "expect": "A window showing the robot model, which you can move and inspect."
+    },
+    "drake": {
+      "outcome": "Install Drake and work through the multibody plant tutorial.",
+      "where": "A Linux or macOS computer, following Drake's installation guide.",
+      "expect": "The tutorial notebooks running on your computer."
+    },
+    "webots": {
+      "outcome": "Install Webots, open a sample world and edit its controller.",
+      "where": "A desktop computer with a display: Linux, Windows or macOS.",
+      "expect": "A running sample world that responds to your edited controller."
+    }
+  },
+  "pathways": {
+    "cell-planning": "From sampled reach in a fixed demo cell to sampled checks of your own layout, then to engineering tools.",
+    "locomotion": "From a walking policy in the browser to training your own on a GPU, and why simulation needs real tests.",
+    "manipulation": "From a live object task to recorded, reproducible grasps and scenario suites.",
+    "education-contact": "Six short lessons from arm reach to friction, each one exportable for a class.",
+    "sensors-integration": "How to pick an environment that connects sensors, ROS 2 and your own software.",
+    "process-flow": "Find the bottleneck of a flow under invented timings, then inspect sampled reach in a demo cell. Neither step validates the cell.",
+    "aerial": "Fly a simulated drone with a classic controller on your own computer.",
+    "learned-prediction": "Compare a learned forecast with recorded physics and with a real course."
+  },
+  "pages": {
+    "pathwaysIndex": "Pick the goal closest to yours. Most pathways start with a lab you can run here; the aerial pathway starts with a setup guide on your computer and the sensors pathway with a comparison to read. Each ends with what you would install or validate next.",
+    "recipes": "Commands to run the original tools on your own computer. Four guides were run by whyhumanoid on the stated system and date; six follow the project's documentation and have not been executed here. Each guide says where it runs and what output to expect.",
+    "compare": "Use this page before choosing between two tools. Pick two below: the answer says whether one builds on the other, whether they do the same job, or whether they serve different goals.",
+    "isaacGenesis": "Read this if you are choosing a full simulation environment for a project. Both are documented here from official sources; neither was installed or benchmarked by whyhumanoid.",
+    "builder": "Use the Builder when the G1 planner is not your robot or your cell. You describe the robot, layout and task to an AI agent on your computer; it builds a scene and a browser simulator that checks reach, joint limits and joint speeds.",
+    "explorer": "Open the published model of a robot to inspect its joints and parts before you build anything with it. The viewer computes the pose from joint angles (kinematics); it does not calculate dynamics, grasp or balance, and it does not validate joint limits or licences."
+  },
+  "nav": {
+    "setupGuides": "Setup guides: tested and documented",
+    "setupGuidesShort": "Setup guides"
+  }
+}

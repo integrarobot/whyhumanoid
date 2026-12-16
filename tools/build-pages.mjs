@@ -77,6 +77,7 @@ import { ASSESSMENTS_PATH, assessmentsDescription, readAssessments, renderAssess
 import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory, renderSoftwareComparison, renderSoftwareProfile, softwareAtlasExists } from './software-view.mjs';
 import { readExplorer, renderModelExplorer, robotModelExplorerHtml } from './robot-model-explorer-view.mjs';
 import { LAYERS_PATH, PATHWAYS_PATH, RECIPES_PATH, pathwayPath, renderContinue, renderLayers, renderPathway, renderPathwaysIndex, renderRecipes } from './simulators-ecosystem-view.mjs';
+import { editorial, pageIntro } from './simulators-editorial.mjs';
 import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
 import { API_ORIGIN, BROWSER_API } from './build-app.mjs';
@@ -1322,7 +1323,7 @@ ${renderSoftwareProfile(p, atlas)}
     const path = movedSoftware.get(from) ?? from;
     const cbody = `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], ['/simulators/#comparison', 'Compare'], [null, cmp.title.split(':')[0]]])}
 <article class="entity sw-compare${movedSoftware.has(from) ? ' simulator-profile' : ''}">
-${renderSoftwareComparison(cmp, movedSoftware.has(from) ? simulatorReviews : allSoftware)}
+${movedSoftware.has(from) ? renderSoftwareComparison(cmp, simulatorReviews).replace('</h1>', `</h1>\n${pageIntro(editorial(), 'isaacGenesis')}`) : renderSoftwareComparison(cmp, allSoftware)}
 </article>`;
     out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · whyhumanoid`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: movedSoftware.has(from) ? 'simulators' : 'software', head: softwareHead() + (movedSoftware.has(from) ? simulatorStyle() : '') }));
   }
@@ -1356,13 +1357,13 @@ function simulatorPages(files) {
     `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n') + simulatorWorkbenchAssets();
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · whyhumanoid',
-    description: 'Plan a Unitree G1 workcell with OEM geometry and joint limits, run published Asimov walking policies and explore the full simulator library.',
+    description: 'Test robot ideas in your browser: plan a Unitree G1 workcell with OEM geometry, run Asimov walking policies, learn how simulators work and how teams use them, and compare every tool.',
     path: '/simulators/', section: 'simulators', body: simulatorLanding(atlas, { explorer: renderModelExplorer(explorerData(), { scriptSrc: `/simulators/assets/model-explorer.js?v=${assetVersion('simulators/assets/model-explorer.js')}` }) }), head: landingHead, wide: true,
   }));
   const builder = simulatorBuilderPage();
   files.set(`${SIMULATOR_BUILDER_PATH.slice(1)}index.html`, page({
     title: builder.title, description: builder.description, path: SIMULATOR_BUILDER_PATH, section: 'simulators', head: simulatorStyle() + builderStyle(),
-    body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Create your own']])}\n${builder.body}`,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Create your own']])}\n${builder.body.replace(/(<p class="lede">[\s\S]*?<\/p>)/, `$1\n${pageIntro(editorial(), 'builder')}`)}`,
   }));
   const software = versionedSimulatorReviews();
   for (const entry of atlas.simulators) {
@@ -1386,7 +1387,7 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     const ecoHead = simulatorStyle() + `<script type="module" src="/simulators/assets/simulator-ecosystem.js?v=${assetVersion('simulators/assets/simulator-ecosystem.js')}"></script>\n`;
     files.set(`${PATHWAYS_PATH.slice(1)}index.html`, page({ title: 'Simulation pathways: from a first experiment to your own tools · whyhumanoid', description: 'Goal pathways through robot simulators: what to run first, why each step follows, what to carry forward and which transitions are not supported.', path: PATHWAYS_PATH, section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Pathways']])}\n${renderPathwaysIndex(eco)}` }));
     for (const w of eco.workflows) files.set(`${pathwayPath(w.id).slice(1)}index.html`, page({ title: `${w.title}: a simulation pathway · whyhumanoid`, description: clip(`${eco.vocabularies.goals.find((g) => g.id === w.goal).question} ${w.steps.length} steps with what each one establishes and what it does not.`), path: pathwayPath(w.id), section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [PATHWAYS_PATH, 'Pathways'], [null, w.title]])}\n${renderPathway(eco, atlas, w)}` }));
-    files.set(`${RECIPES_PATH.slice(1)}index.html`, page({ title: 'Simulator recipes: tested first steps on your computer · whyhumanoid', description: 'Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more, marked tested or not executed.', path: RECIPES_PATH, section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Recipes']])}\n${renderRecipes(eco, atlas)}` }));
+    files.set(`${RECIPES_PATH.slice(1)}index.html`, page({ title: 'Simulator setup guides: tested and documented first steps · whyhumanoid', description: 'Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more: where each runs, what to expect, and whether whyhumanoid ran it.', path: RECIPES_PATH, section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Setup guides']])}\n${renderRecipes(eco, atlas)}` }));
     files.set(`${LAYERS_PATH.slice(1)}index.html`, page({ title: 'Simulators: alternatives or complementary layers? · whyhumanoid', description: 'Check whether two robot simulation tools do the same job or work together, from documented relations and roles, before comparing them.', path: LAYERS_PATH, section: 'simulators', head: ecoHead, body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Compare']])}\n${renderLayers(eco, atlas)}` }));
   }
   // Every dedicated lab ends with where to go next, derived from the same pathway records (SIM-R07).

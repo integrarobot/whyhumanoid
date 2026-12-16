@@ -1,6 +1,8 @@
 // Views over the Simulators ecosystem records (WH-SIMULATORS-ECOSYSTEM-20261216-01). Every view reads the same
 // `ecosystem` object embedded in data/simulators/atlas.json: landing entries, chooser, pathways, recipes, the
 // layer comparison and the profile sections. Static HTML first; JavaScript only reorders and explains.
+import { editorial, landingEntries, pageIntro, pathwayOutcome, renderChooserHelp, renderRecipeIntro, setupGuidesLabel } from './simulators-editorial.mjs';
+const ed = () => editorial();
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const PATHWAYS_PATH = '/simulators/pathways/';
 export const RECIPES_PATH = '/simulators/recipes/';
@@ -37,9 +39,9 @@ ${why ? `<p class="eco-why"><strong>Why this step:</strong> ${escape(why)}</p>` 
 }
 
 /** Compact goal navigation and the four entries, placed before the featured labs. */
-export function renderEcosystemNav(eco) {
-  const entries = [['#try-a-lab', 'Try a lab', 'Experiment now in your browser.'], ['#find-your-setup', 'Find your setup', 'Match your goal, robot and equipment.'], ['#engines', 'Explore tools', 'Every simulator, its role and relations.'], ['#create-your-own', 'Build your own', 'Your robot, your cell, your next tools.']];
-  return `<nav class="eco-entries" aria-label="Ways to use Simulators">${entries.map(([h, t, d]) => `<a href="${h}"><strong>${t}</strong><span>${d}</span></a>`).join('')}</nav>
+export function renderEcosystemNav(eco, atlas) {
+  const entries = landingEntries(ed(), atlas?.simulators.length ?? '');
+  return `<nav class="eco-entries" aria-label="Ways to use Simulators">${entries.map(([h, t, d]) => `<a href="${h}"><strong>${t}</strong><span>${d}</span></a>`).join('')}<a href="#how-it-works"><strong>How it works</strong><span>Models, engines, policies and how to read a result.</span></a><a href="#business-uses"><strong>For companies</strong><span>Example uses and how to brief your team.</span></a></nav>
 <nav class="eco-goals" aria-label="Start from a goal"><span>Start from a goal:</span> ${eco.workflows.map((w) => `<a href="${pathwayPath(w.id)}">${escape(w.title)}</a>`).join('')}</nav>`;
 }
 
@@ -48,9 +50,9 @@ export function renderTryALab(eco, atlas) {
   const here = eco.experiences.filter(runnableHere);
   const goals = eco.vocabularies.goals.filter((g) => here.some((e) => e.goals[0] === g.id));
   return `<section id="try-a-lab" class="eco-section" aria-labelledby="try-a-lab-title"><p class="eyebrow">Try a lab</p><h2 id="try-a-lab-title">${here.length} experiments you can run or replay here</h2>
-<p>Each lab says what it calculates, what you can change and what it does not establish. Recorded output replays a stored run; it is never recomputed.</p>
+<p>${escape(ed().landing.try)}</p>
 ${goals.map((g) => `<h3>${escape(g.label)}</h3><ul class="eco-list">${here.filter((e) => e.goals[0] === g.id).map((e) => `<li><a href="${escape(href(e.routes[0]))}">${escape(e.title)}</a> <span class="eco-mode">${escape(label(eco, 'semanticKinds', e.semanticKind))} · ${escape(label(eco, 'accessModes', e.routes[0].mode))}</span><br><span>${escape(e.question)}</span></li>`).join('')}</ul>`).join('\n')}
-<p><a href="${PATHWAYS_PATH}">Follow a pathway from first experiment to your own tools</a> · <a href="${RECIPES_PATH}">Tested recipes to run on your computer</a></p></section>`;
+<p><a href="${PATHWAYS_PATH}">Follow a pathway from first experiment to your own tools</a> · <a href="${RECIPES_PATH}">${escape(setupGuidesLabel(ed()))}</a></p></section>`;
 }
 
 /** The chooser. Without JavaScript it lists every experience by goal with its requirements. */
@@ -67,7 +69,7 @@ export function renderChooser(eco, atlas) {
     return `<li class="eco-option" data-chooser-item='${escape(JSON.stringify(data))}' data-title="${escape(e.title)}"><a href="${escape(e.generated ? e.profile : href(e.routes[0]))}"${e.generated ? '' : external(e.routes[0])}>${escape(e.title)}</a> <span class="eco-mode">${escape(label(eco, 'semanticKinds', e.semanticKind))}</span><span class="eco-reasons" data-chooser-reasons></span><br><span>${escape(e.question)}</span><br><span class="eco-meta">${e.routes.map((r) => escape(label(eco, 'accessModes', r.mode))).join(' · ')}${req.length ? ` · ${escape(req.join('; '))}` : ''} · ${escape(mobileText[e.mobile])}</span>${support.length ? `<br>${support.join(' ')}` : ''}</li>`;
   });
   return `<section id="find-your-setup" class="eco-section" aria-labelledby="find-your-setup-title"><p class="eyebrow">Find your setup</p><h2 id="find-your-setup-title">What can you do with your equipment?</h2>
-<p>Tell us your goal, robot and equipment. The answer explains each match from the recorded requirements. There is no score: unmet requirements are listed, never hidden.</p>
+${renderChooserHelp(ed())}
 <form class="eco-chooser" data-chooser hidden>
 <label>Goal <select name="goal">${opt('goals')}</select></label>
 <label>Robot <select name="robot">${opt('robotClasses')}</select></label>
@@ -77,27 +79,29 @@ export function renderChooser(eco, atlas) {
 </form>
 <p class="eco-summary" data-chooser-summary role="status" aria-live="polite" hidden></p>
 <div class="eco-results" data-chooser-results hidden>
-<h3>Ready now</h3><ol data-chooser-group="now"></ol>
+<h3>Open now</h3><p class="eco-meta">Labs that run or replay here, pages to read and provider sessions; a provider session may need an account.</p><ol data-chooser-group="now"></ol>
 <h3>With installation on your computer</h3><ol data-chooser-group="install"></ol>
 <details><summary>Not with this setup <span data-chooser-count="blocked"></span></summary><ol data-chooser-group="blocked"></ol></details>
-<p class="eco-empty" data-chooser-empty hidden>Nothing recorded fits this goal and robot. <button type="button" data-chooser-any>Show every robot for this goal</button> or <a href="${PATHWAYS_PATH}">browse the pathways</a>.</p>
+<p class="eco-empty" data-chooser-empty hidden>Nothing listed fits this goal, robot and equipment. <button type="button" data-chooser-any>Show every robot for this goal</button>, switch Equipment to a laptop, or <a href="${PATHWAYS_PATH}">browse the pathways</a>.</p>
 </div>
 <ol class="eco-all" data-chooser-all>${cards.join('\n')}</ol>
-<noscript><p>Every experience and official setup route is listed above with its requirements. Enable JavaScript to filter by goal and equipment.</p></noscript></section>`;
+<noscript><p>Every lab, guide and official setup route is listed above with its requirements. Enable JavaScript to filter by goal and equipment.</p></noscript></section>`;
 }
 
 /** The "Build your own" continuation after the Builder entry. */
 export function renderBuildYourOwn(eco) {
   const ex = byId(eco.experiences);
   const pick = ['g1-workcell', 'model-explorer', 'recipe-menagerie', 'recipe-drake'].map((id) => ex.get(id));
-  return `<section id="build-your-own" class="eco-section eco-compact" aria-labelledby="build-your-own-title"><h2 id="build-your-own-title">For your own robot and cell</h2><ul class="eco-list">${pick.map((e) => `<li><a href="${escape(href(e.routes[0]))}">${escape(e.title)}</a> · ${escape(e.limits)}</li>`).join('')}</ul><p><a href="${pathwayPath('cell-planning')}">The cell planning pathway</a> explains which check each tool supports and what still needs validating.</p></section>`;
+  const b = ed().landing.buildYourOwn;
+  return `<section id="build-your-own" class="eco-section eco-compact" aria-labelledby="build-your-own-title"><h2 id="build-your-own-title">${escape(b.title)}</h2><p>${escape(b.intro)}</p><ol class="sim-brief">${b.steps.map(([t, d]) => `<li><strong>${escape(t)}:</strong> ${escape(d)}</li>`).join('')}</ol><h3>Where to start</h3><ul class="eco-list">${pick.map((e) => `<li><a href="${escape(href(e.routes[0]))}">${escape(e.title)}</a> · ${escape(e.limits)}</li>`).join('')}</ul><p><a href="${pathwayPath('cell-planning')}">The cell planning pathway</a> explains which check each tool supports and what still needs validating.</p></section>`;
 }
 
 export function renderPathwaysIndex(eco) {
   return `<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Pathways</p><h1>Pathways: from a first experiment to your own tools</h1>
-<p class="lede">Each pathway starts with something you can run, says why each step follows and what to carry forward, and names the transitions that are not supported. A pathway is a learning sequence, not an automatic conversion between tools.</p>
-<ul class="eco-list">${eco.workflows.map((w) => `<li><a href="${pathwayPath(w.id)}">${escape(w.title)}</a> · ${escape(w.audience)} ${w.steps.length} steps.<br><span>${escape(eco.vocabularies.goals.find((g) => g.id === w.goal).question)}</span></li>`).join('')}</ul>
-<p><a href="/simulators/#find-your-setup">Find your setup</a> · <a href="${RECIPES_PATH}">Tested recipes</a> · <a href="${LAYERS_PATH}">Alternatives or layers?</a> · <a href="/simulators/">Back to Simulators</a></p></article>`;
+<p class="lede">Each pathway starts with a first step you can open now, says why each step follows and what to carry forward, and names the transitions that are not supported. A pathway is a learning sequence, not an automatic conversion between tools.</p>
+${pageIntro(ed(), 'pathwaysIndex')}
+<ul class="eco-list">${eco.workflows.map((w) => `<li><a href="${pathwayPath(w.id)}">${escape(w.title)}</a> · ${escape(w.audience)} ${w.steps.length} steps.<br><span>${escape(eco.vocabularies.goals.find((g) => g.id === w.goal).question)}</span><br><span class="eco-meta">Starts with: ${(() => { const first = byId(eco.experiences).get(w.steps[0].experienceId); return `${escape(first.title)} (${escape(label(eco, 'accessModes', first.routes[0].mode).toLowerCase())})`; })()}. ${escape(pathwayOutcome(ed(), w.id))}</span></li>`).join('')}</ul>
+<p><a href="/simulators/#find-your-setup">Find your setup</a> · <a href="${RECIPES_PATH}">${escape(setupGuidesLabel(ed()))}</a> · <a href="${LAYERS_PATH}">Alternatives or layers?</a> · <a href="/simulators/">Back to Simulators</a></p></article>`;
 }
 
 export function renderPathway(eco, atlas, w) {
@@ -106,6 +110,7 @@ export function renderPathway(eco, atlas, w) {
   const goal = eco.vocabularies.goals.find((g) => g.id === w.goal);
   return `<article class="entity simulator-profile eco-page"><p class="kicker">Pathway · ${escape(goal.label)}</p><h1>${escape(w.title)}</h1>
 <p class="lede">${escape(goal.question)}</p>
+<p class="sim-page-intro">${escape(pathwayOutcome(ed(), w.id))}</p>
 <p class="meta">For ${escape(w.audience.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase()))}. Before you start: ${escape(w.prerequisites)}</p>
 <ol class="eco-steps">${w.steps.map((s) => `<li>${experienceCard(eco, atlas, ex.get(s.experienceId), { why: s.why, carry: s.carry })}</li>`).join('\n')}</ol>
 <section><h2>Not supported between these steps</h2><ul>${w.unsupported.map((u) => `<li>${escape(u)}</li>`).join('')}</ul></section>
@@ -115,11 +120,15 @@ ${w.nextOutside?.length ? `<section><h2>Continue with</h2><p>${w.nextOutside.map
 
 export function renderRecipes(eco, atlas) {
   const n = names(atlas);
-  return `<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Recipes</p><h1>Recipes to run on your computer</h1>
-<p class="lede">Concrete first steps for the original tools. A recipe marked tested was run by whyhumanoid on the stated date and environment; a recipe not executed says why. A documentation review date is not a test date.</p>
+  return `<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Setup guides</p><h1>Setup guides: tested and documented</h1>
+<p class="lede">Concrete first steps for the original tools. A guide marked tested was run by whyhumanoid on the stated date and environment; a guide not executed follows the project's own documentation and says what it needs. A documentation review date is not a test date.</p>
+${pageIntro(ed(), 'recipes')}
+<p class="eco-meta">${eco.recipes.filter((r) => r.status === 'tested').length} tested: ${eco.recipes.filter((r) => r.status === 'tested').map((r) => `<a href="#${escape(r.id)}">${escape(r.title)}</a>`).join(' · ')}. ${eco.recipes.filter((r) => r.status !== 'tested').length} not executed: ${eco.recipes.filter((r) => r.status !== 'tested').map((r) => `<a href="#${escape(r.id)}">${escape(r.title)}</a>`).join(' · ')}.</p>
 ${eco.recipes.map((r) => `<section id="${escape(r.id)}" class="eco-recipe" data-status="${escape(r.status)}"><h2>${escape(r.title)}</h2>
 <p class="eco-kind">${r.status === 'tested' ? `Tested on ${escape(r.testedAt)}` : 'Not executed by whyhumanoid'} · ${r.projectIds.map((id) => n.get(id)).map((p) => `<a href="${escape(p.path)}">${escape(p.name)}</a>`).join(', ')}</p>
-<p><strong>Environment:</strong> ${escape(r.environment)}</p>
+${renderRecipeIntro(ed(), r.id)}
+<p><strong>${r.status === 'tested' ? 'Tested environment' : 'Documented environment'}:</strong> ${escape(r.environment)}</p>
+<p class="eco-meta">Run these commands in a terminal on your computer${r.status === 'tested' ? '' : '. They have not been run by whyhumanoid'}.</p>
 <pre><code>${r.steps.map(escape).join('\n')}</code></pre>
 ${r.observed ? `<p><strong>Observed:</strong> ${escape(r.observed)}</p>` : ''}${r.blocker ? `<p><strong>Why not executed:</strong> ${escape(r.blocker)}</p>` : ''}
 <p><strong>Not tested:</strong> ${escape(r.notTested)}</p>
@@ -135,6 +144,7 @@ export function renderLayers(eco, atlas) {
   const items = projects.map((p) => ({ id: p.id, name: n.get(p.id).name, roles: p.roles, goals: p.goals }));
   const rels = eco.relations.map((r) => ({ from: r.from, to: r.to, kind: r.kind, scope: r.versionScope, url: r.source.url, locator: r.source.locator }));
   return `<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Compare</p><h1>Alternatives or complementary layers?</h1>
+${pageIntro(ed(), 'compare')}
 <p class="lede">Before comparing two tools, check whether they do the same job. robosuite runs on MuJoCo and RoboCasa runs on robosuite: those are layers you combine, not rivals. Numbers are compared only when a study used the same protocol.</p>
 <form class="eco-layers" data-layers hidden data-items='${escape(JSON.stringify(items))}' data-relations='${escape(JSON.stringify(rels))}' data-roles='${escape(JSON.stringify(Object.fromEntries(eco.vocabularies.roles.map((r) => [r.id, r.label]))))}' data-kinds='${escape(JSON.stringify(Object.fromEntries(kinds.map((k) => [k.id, k.label]))))}' data-goals='${escape(JSON.stringify(Object.fromEntries(eco.vocabularies.goals.map((g) => [g.id, g.label]))))}'>
 <label>First tool <select name="a">${items.map((i) => `<option value="${escape(i.id)}">${escape(i.name)}</option>`).join('')}</select></label>
@@ -160,7 +170,7 @@ export function renderProfileEcosystem(eco, atlas, record) {
 <p><strong>${p.roles.map((r) => escape(label(eco, 'roles', r))).join(' · ')}.</strong> ${escape(p.layer)}</p>
 ${rel.length ? `<h3>Related tools</h3><ul>${rel.map((r) => { const other = n.get(r.from === record.id ? r.to : r.from); const dir = r.from === record.id ? kind(r.kind).label : `${kind(r.kind).label} (from ${n.get(r.from).name})`; return `<li>${escape(dir)}: <a href="${escape(other.path)}">${escape(other.name)}</a> · ${escape(r.versionScope)} · <a href="${escape(r.source.url)}">source</a></li>`; }).join('')}</ul>` : ''}
 ${exps.length ? `<h3>Experiences</h3><ul>${exps.map((e) => `<li><a href="${escape(href(e.routes[0]))}">${escape(e.title)}</a> · ${escape(label(eco, 'semanticKinds', e.semanticKind))} · ${e.routes.map((r) => escape(label(eco, 'accessModes', r.mode))).join(' / ')}</li>`).join('')}</ul>` : ''}
-${recipes.length ? `<h3>Recipes</h3><ul>${recipes.map((r) => `<li><a href="${RECIPES_PATH}#${escape(r.id)}">${escape(r.title)}</a> · ${r.status === 'tested' ? `tested on ${escape(r.testedAt)}` : 'not executed by whyhumanoid'}</li>`).join('')}</ul>` : ''}
+${recipes.length ? `<h3>Setup guides</h3><ul>${recipes.map((r) => `<li><a href="${RECIPES_PATH}#${escape(r.id)}">${escape(r.title)}</a> · ${r.status === 'tested' ? `tested on ${escape(r.testedAt)}` : 'not executed by whyhumanoid'}</li>`).join('')}</ul>` : ''}
 ${paths.length ? `<p>In the pathways: ${paths.map((w) => `<a href="${pathwayPath(w.id)}">${escape(w.title)}</a>`).join(' · ')} · <a href="${LAYERS_PATH}">Alternatives or layers?</a></p>` : `<p><a href="${LAYERS_PATH}">Alternatives or layers?</a></p>`}
 </section>`;
 }
