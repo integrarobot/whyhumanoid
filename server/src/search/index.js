@@ -11,6 +11,7 @@ import { COUNTRY_KEYS, FACETS, FACET_LABELS, SYNONYMS, STOPWORDS, isKnownTag, ta
 import { countriesIn, GEO_ALIASES, REGIONS, geoReasons, integratorInRegion, regionTagSql, reportRegions } from './geo.js';
 import { STATUS_LABELS } from '../public/projection.js';
 import { REPORTS_CATEGORY, matchesTerms, reportSearchDocs } from '../reports/search.js';
+import { providerSearchDocs } from '../data-atlas/search.js';
 import { readerValues } from './display.js';
 import { verificationForRow } from '../verification/snapshot.js';
 
@@ -114,6 +115,9 @@ function describe(datasetId, d) {
       return d.statement
         ? { title: d.statement, subtitle: d.source, names: [d.statement], context: 'limits' }
         : { title: '', subtitle: d.publisher, names: [d.publisher, d.authors], context: 'scope' };
+    case 'dataset-providers':
+      // Published dataset providers (server/src/data-atlas/search.js): the name is the title; the summary is the context.
+      return { title: '', subtitle: '', names: [], context: 'summary' };
     case 'data-space':
       return { title: d.topic || d.record_id, subtitle: join(d.workstream, d.epistemic_status), names: [d.topic, d.record_id], context: 'finding_or_proposal' };
     default: {
@@ -313,7 +317,12 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   for (const doc of publicCompanies) companies.set(doc.row_id, doc);
   // Reports documents join before any filter, count, facet, snippet or page is computed: they are free and the same
   // for both scopes, so they pass the access matrix as they are.
-  const results = [...fromDb.filter(d => d.dataset !== 'companies'), ...companies.values(), ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo)))];
+  // Published dataset providers (16 Dec 2026) join the same way, under Datasets, from the published Data Atlas. A
+  // region term never matches them: collection geography is potential capture, not service coverage. One document per
+  // canonical provider: a D1 row that ever carried the same id is dropped rather than listed twice.
+  const providers = geoTerms.length ? [] : providerSearchDocs().filter((doc) => matchesTerms(doc, textTerms));
+  const providerIds = new Set(providerSearchDocs().map((doc) => doc.row_id));
+  const results = [...fromDb.filter(d => d.dataset !== 'companies' && !(d.dataset === 'datasets' && providerIds.has(d.row_id))), ...companies.values(), ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo))), ...providers];
 
   // Filters: categories and tags. Within one facet any chosen value matches; across facets all must match.
   const byFacet = new Map();
@@ -348,7 +357,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // Snippets from the same scope's values only: the public values of the public rows, or the full values.
   const dataOf = new Map();
   for (const spec of DATASETS) {
-    const ids = slice.filter((x) => x.dataset === spec.id).map((x) => x.row_id);
+    const ids = slice.filter((x) => x.dataset === spec.id && !x.provider).map((x) => x.row_id);
     if (!ids.length) continue;
     const sql = scope === 'full'
       ? `SELECT row_id, data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' AND row_id IN (${ids.map(() => '?').join(', ')})`
@@ -358,6 +367,10 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   }
   for (const doc of slice) if (doc.dataset === 'reports') dataOf.set(`reports|${doc.row_id}`, doc.data);
   const out = slice.map((doc) => {
+    if (doc.provider) {
+      // The provider's limitations and sources are returned whole in `provider`; the snippet only shows where the query matched.
+      return { category: doc.dataset, category_title: CATEGORY_BY_ID.get(doc.dataset).title, id: doc.row_id, kind: doc.provider.kind, title: doc.title, subtitle: doc.subtitle, link: doc.link, tags: [], snippet: snippet('dataset-providers', doc.data, textTerms), provider: doc.provider };
+    }
     const data = readerValues(doc.dataset, dataOf.get(`${doc.dataset}|${doc.row_id}`));
     // Why a geographic term matched: the recorded field and value, with its region.
     const geography = geoTerms.flatMap((g) => geoReasons(doc, g.geo, { data: dataOf.get(`${doc.dataset}|${doc.row_id}`), tagLabel }));
