@@ -166,6 +166,8 @@ jobs:
         run: node --no-warnings tools/verify-planner-procurement.mjs
       - name: Versioned locomotion policies (source hashes, independent ONNX vectors and real browser dynamics)
         run: node --test tools/test-locomotion.mjs tools/test-locomotion-world.mjs tools/test-simulator-library.mjs tools/test-simulator-workbench.mjs && node tools/verify-locomotion.mjs && node tools/verify-simulator-workbench.mjs
+      - name: Simulators ecosystem (registry, pathways, chooser, recipes, recorded manipulation runs; every original profile and adapter kept)
+        run: node --no-warnings tools/simulators-ecosystem.mjs --check && node --no-warnings --test tools/test-simulators-ecosystem.mjs tools/test-task-engines.mjs && node tools/verify-simulators-ecosystem.mjs
       - name: Robot Simulator Builder download (frozen ZIP, page, Simulators entry; real browser, published CSP, keyboard, five widths)
         run: node --test tools/test-simulator-builder.mjs && node tools/verify-simulator-builder.mjs
       - name: Palletizing flow lab in a real browser (published CSP, reference scenarios, controls, two widths, no JavaScript, entry links)

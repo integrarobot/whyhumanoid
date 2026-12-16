@@ -200,6 +200,14 @@
   <url><loc>https://whyhumanoid.com/simulators/unity-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/unreal-engine/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/physx/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/robosuite/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/robocasa/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/gym-pybullet-drones/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/isaac-lab/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/dm-control/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/mujoco-playground/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/mujoco-menagerie/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/mujoco-warp/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/native/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/uaibot/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/bambot/</loc></url>
@@ -208,6 +216,18 @@
   <url><loc>https://whyhumanoid.com/simulators/labs/humanoid-workcell/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/asimov-1/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/palletizing-flow/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/labs/manipulation-runs/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/cell-planning/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/locomotion/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/manipulation/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/education-contact/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/sensors-integration/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/process-flow/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/aerial/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pathways/learned-prediction/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/recipes/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/compare/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/builder/</loc></url>
   <url><loc>https://whyhumanoid.com/integrators/evidence-review/</loc></url>
   <url><loc>https://whyhumanoid.com/answers/</loc></url>

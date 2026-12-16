@@ -1,8 +1,29 @@
 {
  "plan_id": "WP-20261216-se3-benchmarks-01",
  "plan_sha256": "568988ee5cb12d06ea44341fda40f4aa6efe6b9eb6f4d83a810716dda9e08afb",
- "status": "candidate",
- "note": "Simulated from the reviewed plan on the master export of 2026-12-16T08:13:28.503Z. Replaced by the independent readback of the native write before publication.",
+ "status": "verified",
+ "note": "Independent readback by Claude of the native write reported by Codex (receipt 2026-12-16T09:17Z: 4,650 cells written, 0 conflicts, 0 differences). Master exported 2026-12-16T09:15:15.469Z, compared with the basis exported 2026-12-16T08:38:56.977Z. All 4,650 planned cells match; 95 VALUE cells planned as decimal text (for example 16.0) are stored as the equal number (16), which the atlas reads identically. 390 neighbour cells unchanged; no change outside the plan except live market values in Investment.",
+ "master_modified_time": "2026-12-16T09:15:15.469Z",
+ "basis_exported_at": "2026-12-16T08:38:56.977Z",
+ "writer_receipt": {
+  "by": "Codex",
+  "cells_written": 4650,
+  "already_written": 0,
+  "conflicts": 0,
+  "readback_differences": 0,
+  "master_modified_time": "2026-12-16T09:14:23.691Z"
+ },
+ "readback": {
+  "cells_checked": 4650,
+  "exact_matches": 4555,
+  "numerically_equal_formatting": 95,
+  "mismatches": 0,
+  "neighbour_cells_checked": 390,
+  "unexpected_changes": 0,
+  "live_market_changes": {
+   "Investment": 151
+  }
+ },
  "benchmarks": [
   "bm-se3-robodojo-real",
   "bm-se3-industrial"
