@@ -1087,7 +1087,7 @@
     if(q.case_id) {panel.innerHTML=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>This request is managed in your Deployment Planner case: its information comes from the case, with no second form.</p><p><a class="btn" href="#planner/${esc(q.case_id)}/diagnostic">Open the case</a></p>`; return;}
     if(!form) {panel.innerHTML='<p>The form could not be loaded. Please try again.</p>'; return;}
     const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
-    const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within 24 hours of confirmed payment.</p>`;
+    const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within ${q.service==='component-manufacturing-study'?'7 days':'24 hours'} of confirmed payment.</p>`;
     const note=q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '';
     const help=`<p class="lbl">Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>. Estimates, ranges and “Unknown” are welcome: we check whether the information is sufficient before offering payment.</p>`;
     if(!q.editable) {

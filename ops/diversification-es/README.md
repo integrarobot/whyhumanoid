@@ -63,3 +63,13 @@ Todas abiertas y comprobadas el 16/12/2026; la lista completa con fechas está e
 - `node tools/build-diversification-pdf.mjs`: 14 páginas por idioma, sin desbordes; revisión visual de las hojas.
 - `node tools/build-pages.mjs --check`, `node --test tools/test-service-entrances.mjs`, `node --test tools/test-csp.mjs`, `node tools/check-csp.mjs`, `node tools/check-public.mjs`, `node tools/check-public-text.mjs`, `test-seo-metadata.mjs`: en verde.
 - Navegador sin cabeza (servidor local): ambas páginas 200, `lang` correcto, hreflang en/es/x-default, `noindex`, sin desbordamiento horizontal a 390 y 1440 px, sin enlaces de pedido, sin importes en USD, PDF servidos como `application/pdf`.
+
+## Lanzamiento (WH-DIVERSIFICATION-ES-20261216-LAUNCH, 16/12/2026)
+
+Sustituye a lo anterior donde difiera.
+
+- Casos: textos definitivos de Javier en `tools/diversification/casos-es.json` (Codex los escribe), traducción en `casos-en.json`, logotipos originales recibidos de Javier con su procedencia en `tools/diversification/logos/provenance.json`. Fichas A4: `node tools/build-diversification-sheets.mjs --out <dir>` (con `PW_CHROMIUM=/opt/pw-browsers/chromium` en la nube). El casebook anterior (`cases.json`, `casebook-view.mjs`, sus PDF) queda retirado.
+- Puertas (`tools/diversification/offer.mjs`): `scopeRequest` abierta (solicitud privada sin cobro, páginas indexadas y en el sitemap); `eurCheckout`, `sectorReport`, `agent` y `casebookPdf` cerradas. Sin enlace a las fichas en PDF hasta tener el logotipo de Stabilus.
+- Muestra: `assets/diversificacion-industrial-muestra-informe-es.pdf` (8 páginas ficticias, preparada y revisada por Codex; originales en `muestra/`).
+- Servidor (`server/src/orders/`): los pedidos nuevos de `component-manufacturing-study` usan EUR 1.000 y 7 días desde el pago confirmado. Los pedidos ya creados en USD conservan importe, moneda y 24 horas, y uno sin pagar no se cobra a otro precio (`order_terms_changed`). La aprobación y el pago se niegan (`price_mismatch`) mientras el precio configurado en Stripe para el servicio no sea un precio único de EUR 1.000. El diagnóstico y la tesis no cambian.
+- Pendiente de Javier: si 1.000 € es base antes de impuestos o total (no se calcula ningún impuesto); crear el precio EUR en Stripe (test y live) y configurarlo en `REPORT_PRICE_ID_DIVERSIFICATION`; desplegar el Worker tras la revisión de Codex. El formulario de solicitud de la app sigue en inglés.

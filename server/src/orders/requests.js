@@ -3,7 +3,7 @@ import { automaticDiagnostic, enqueueIntake } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { SUPPORT_EMAIL } from '../support.js';
-import { REPORT_SERVICES, REPORT_SERVICES_BY_ID } from './services.js';
+import { REPORT_SERVICES, REPORT_SERVICES_BY_ID, checkReportPrice, deliveryPeriod, reportDeliveryHours, reportPrice } from './services.js';
 import { INTAKE_VERSION, intakeQuestionnaireFor, sectorLabel, validateIntakeAnswers } from './questionnaire.js';
 import { reportCheckoutState } from './orders.js';
 import { recordReview } from '../planner/diagnostic.js';
@@ -124,12 +124,16 @@ export async function reviewRequest({db,config,gateway,mailer,id,action,note,rev
     const sent=await db.prepare("SELECT status FROM notification_outbox WHERE order_id=? AND kind=?").bind(id,`request_operator_v${row.revision}`).first();
     if(sent?.status!=='sent') throw new HttpError(409,'request_email_not_sent');
     if(reportCheckoutState({config,gateway,mailer,service:row.service})!=='ready' || !config.reportPriceIds?.[row.service]) throw new HttpError(503,'report_payment_unavailable');
+    // The payment link is only emailed when the configured Stripe price matches the published terms of the service
+    // (for diversification, a one-time EUR 1,000 price), so the email never promises a price checkout cannot charge.
+    let price; try { price=await gateway.retrievePrice(config.reportPriceIds[row.service]); } catch { throw new HttpError(503,'price_lookup_failed'); }
+    if(checkReportPrice(price,{mode:gateway.mode,service:row.service}).length) throw new HttpError(503,'price_mismatch');
   }
   const customer=(await db.prepare('SELECT email FROM accounts WHERE id=?').bind(row.account_id).first()).email;
   const next=action==='approve'?'approved':action==='reject'?'rejected':'needs_information';
   const service=REPORT_SERVICES_BY_ID.get(row.service).name;
   const body=action==='approve'
-    ? `We have reviewed your information for the ${service} and confirmed that it is sufficient.\n\nYour payment link: ${requestUrl(config,id)}\nSign in with this email address to open the approved request and pay US$1,000. No subscription is required. The report will be emailed within 24 hours of confirmed payment.\n\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`
+    ? `We have reviewed your information for the ${service} and confirmed that it is sufficient.\n\nYour payment link: ${requestUrl(config,id)}\nSign in with this email address to open the approved request and pay ${reportPrice(row.service).display}. No subscription is required. The report will be emailed within ${deliveryPeriod(reportDeliveryHours(row.service))} of confirmed payment.\n\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`
     : `${action==='reject'?'We cannot proceed with this report at present.':'We need more information before we can offer payment.'}\n\n${reason}\n\n${action==='reject'?'Review your request':'Update and resubmit your information'}: ${requestUrl(config,id)}\nNothing has been charged. No report deadline has started.\nQuestions: ${SUPPORT_EMAIL}`;
   const changes=await db.batch([
     db.prepare("UPDATE report_requests SET status=?,draft_json=submitted_json,reviewed_at=?,reviewed_by=?,review_note=?,approved_at=?,approved_revision=?,updated_at=? WHERE id=? AND status='submitted' AND revision=?")

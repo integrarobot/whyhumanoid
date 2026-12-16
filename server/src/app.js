@@ -35,7 +35,7 @@ import { submitContact } from './contact.js';
 import { confirmNewsletter, subscribeNewsletter } from './newsletter/service.js';
 import { disabledNewsletterProvider } from './newsletter/provider.js';
 import { SUPPORT_EMAIL } from './support.js';
-import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
+import { BEFORE_PAYMENT, beforePayment, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
 import { questionnaireFor, intakeQuestionnaireFor } from './orders/questionnaire.js';
 import { companyReport, intakeReady, startRequest, listRequests, getRequest, saveRequest, submitRequest, reviewRequest } from './orders/requests.js';
 import {
@@ -885,7 +885,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
               ...s, price: terms.display, currency: terms.currency.toUpperCase(), unit_amount: terms.unitAmount,
               included_in_subscription: false, subscription_required: false,
               ...(automaticDiagnostic(config,s.id)?{automated:true}:{}),
-              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : BEFORE_PAYMENT,
+              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : beforePayment(s.id),
               limits: thesis ? INVESTMENT_THESIS_LIMITS : (s.delivery ?? REPORT_LIMITS),
               intake_first: !thesis,
               intake_available: !thesis && intakeReady({config, mailer}),

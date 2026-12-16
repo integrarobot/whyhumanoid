@@ -13,7 +13,8 @@ const sha = (t) => createHash('sha256').update(t).digest('hex');
 
 // SHA-256 of the bodies served by main 6dd3190a (before this change), read through the real routes.
 const MAIN = {
-  '/v1/reports/services': 'a0397b606b49c03835863c304c2ae1ae2060492428c11091a7d3af40bb8c0f74',
+  // Changed deliberately on 16 Dec 2026: only the diversification entry (EUR 1,000, 7 days); see planner.test.js.
+  '/v1/reports/services': 'eb4115637b3491e78eae2072f54c9b465f8e46e9534816d74107fc80c8b6ebd2',
   '/v1/reports/questionnaire/component-manufacturing-study?intake=1': '1a64caa00ff4369bd51e5019b3ed311ec9c4735c3526d1dd7656ef8891a0680f',
   '/v1/reports/questionnaire/component-manufacturing-study': '14e2d67929f019e0ae6473e3eec7ed21ff6131183df364c725263777284f99a3',
   '/v1/reports/questionnaire/investment-thesis': '1a66df121dd9cca9113c00dad3cef5ee7351e3c3c761afb82f4071df6f8f7cc5',

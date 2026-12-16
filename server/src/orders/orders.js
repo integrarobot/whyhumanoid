@@ -7,7 +7,7 @@ import { releasePdf } from '../planner/release.js';
 import { requireScopeAcceptance } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
-import { INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, reportDeliveryHours, reportPrice } from './services.js';
+import { INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, deliveryPeriod, reportDeliveryHours, reportPrice } from './services.js';
 import { QUESTIONNAIRE_VERSION, progress, validateAnswers } from './questionnaire.js';
 import { SUPPORT_EMAIL } from '../support.js';
 import { paidStatements } from '../planner/diagnostic.js';
@@ -59,7 +59,7 @@ export function publicOrder(row, { withAnswers = false } = {}) {
     draft_saved_at: row.draft_saved_at,
     submitted_at: row.submitted_at,
     due_at: row.due_at,
-    delivery_hours: reportDeliveryHours(row.service),
+    delivery_hours: reportDeliveryHours(row.service, row.currency),
     due_utc: row.due_at ? fmtUtc(row.due_at) : null,
     due_madrid: row.due_at ? fmtMadrid(row.due_at) : null,
     delivered_at: row.delivered_at,
@@ -120,6 +120,9 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
     .bind(account.accountId, service, ...(approvedRequest ? [approvedRequest.id] : []))
     .first();
   let order = await pending();
+  // An unpaid order created under earlier terms (the USD diversification price before 16 Dec 2026) is never sent to a
+  // checkout in another currency or amount: its stored terms stay as they were and it cannot be paid at the new price.
+  if (order && (order.currency !== price.currency || order.amount !== price.unit_amount)) throw new HttpError(409, 'order_terms_changed');
   if (order?.checkout_session_id) {
     // Ask Stripe what really happened to the stored session before reusing or replacing it (Codex review): a session
     // can be paid while its webhook is still on its way. Never assume unpaid.
@@ -212,7 +215,7 @@ export async function applyReportSession({ db, config, session, now, notify, eve
   const request = order.request_id ? await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(order.request_id).first() : null;
   if (order.request_id && (!request || !['approved','paid'].includes(request.status) || request.approved_revision !== request.revision || !request.approved_at)) return 'information_review_required';
   const paidAt = order.paid_at ?? now;
-  const dueAt = request ? (order.due_at ?? paidAt + reportDeliveryHours(order.service) * 3600) : null;
+  const dueAt = request ? (order.due_at ?? paidAt + reportDeliveryHours(order.service, order.currency) * 3600) : null;
   // The state change and its emails are one transaction (D1 batch): if writing an email fails, the order stays unpaid
   // here, the webhook answers 500 and Stripe redelivers. An order already paid gets any missing email repaired.
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
@@ -232,9 +235,9 @@ export async function applyReportSession({ db, config, session, now, notify, eve
 // The emails of each step, from the stored order (so a repair writes what the original step would have written).
 function paidMessages(order, email, config) {
   const service = REPORT_SERVICES_BY_ID.get(order.service);
-  const hours = reportDeliveryHours(order.service);
+  const hours = reportDeliveryHours(order.service, order.currency);
   if (order.request_id) return [
-    {orderId:order.id,kind:'customer_paid',to:email,subject:`Payment received: ${service.name} is in preparation`,body:`Your company information was approved before payment. Your report will be emailed by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}), within ${hours} hours of confirmed payment.\n\nReview your order: ${config.appUrl}#reports/${order.id}\nQuestions: ${SUPPORT_EMAIL}`},
+    {orderId:order.id,kind:'customer_paid',to:email,subject:`Payment received: ${service.name} is in preparation`,body:`Your company information was approved before payment. Your report will be emailed by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}), within ${deliveryPeriod(hours)} of confirmed payment.\n\nReview your order: ${config.appUrl}#reports/${order.id}\nQuestions: ${SUPPORT_EMAIL}`},
     ...(config.operatorNotifyEmail ? [{orderId:order.id,kind:'operator_paid',to:config.operatorNotifyEmail,subject:`[Why Humanoid?] Approved brief paid: ${order.id}`,body:`${service.name}: the reviewed information is paid and ready for work. Report due by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}).\n\nQueue: ${config.appUrl}#ops/${order.id}`}]:[]),
   ];
   const amount = new Intl.NumberFormat('en-GB', { style: 'currency', currency: order.currency, minimumFractionDigits: 0 }).format(order.amount / 100);
@@ -329,7 +332,7 @@ export async function submitQuestionnaire({ db, config, accountId, orderId, answ
   if (result.error) return { submitted: false, problems: result.problems ?? [{ field: null, problem: result.error }] };
   const json = JSON.stringify(result.answers);
   if (json.length > MAX_ANSWERS_BYTES) throw new HttpError(413, 'answers_too_large');
-  const due = now + reportDeliveryHours(order.service) * 3600;
+  const due = now + reportDeliveryHours(order.service, order.currency) * 3600;
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(accountId).first();
   // One transaction: the submission (answers, form version, submitted_at, due_at) and its two emails. The emails are
   // written only by the request whose submission won (submitted_at = this request's time).

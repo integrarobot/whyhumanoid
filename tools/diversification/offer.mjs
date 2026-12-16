@@ -7,24 +7,40 @@ export const CAMPAIGN_ID = 'WH-DIVERSIFICATION-ES-20261216';
 export const SERVICE_ID = 'component-manufacturing-study';
 
 export const GATES = Object.freeze({
-  // A EUR one-off price for this service, end to end (see ops/diversification-es/eur-handling.md). Not built.
+  // Scope request (Javier, launch 17 Dec 2026): the private company form, with review before any payment. Open.
+  scopeRequest: true,
+  // EUR payment: the server applies EUR 1,000 and 7 days to new orders of this service and refuses approval and checkout
+  // until the configured Stripe price is a one-time EUR 1,000 price. Closed until that price exists (Javier).
   eurCheckout: false,
   // Deliverable 2, the general sector opportunity report: Codex prepares it from the private source.
   sectorReport: false,
   // Deliverable 4, the downloadable decision and execution agent: Codex is responsible for it.
   agent: false,
-  // The 24-hour delivery term for the full package needs a capacity check before it is promised with this package.
-  deliveryCapacity: false,
+  // The ten company sheets as a public PDF: closed until every original logo is in place (Stabilus pending).
+  casebookPdf: false,
+});
+// Delivery term of the package (Javier, revision 3, 16 Dec 2026): seven days from confirmed payment. The live order
+// order flow applies it to new orders of this service (server/src/orders/services.js); earlier USD orders keep 24 hours.
+export const DELIVERY = Object.freeze({
+  days: 7,
+  en: 'We deliver the report within 7 days of confirmed payment.',
+  es: 'Entregamos el informe en 7 días desde la confirmación del pago.',
 });
 export const isOrderable = () => Object.values(GATES).every(Boolean);
+// The public sample of the personalised report (Codex, 16 Dec 2026): 8 fictional pages, in Spanish only.
+export const SAMPLE_PDF = '/assets/diversificacion-industrial-muestra-informe-es.pdf';
 
 export const PATHS = Object.freeze({ en: '/industrial-diversification/', es: '/es/diversificacion-industrial/' });
 export const PDF_PATHS = Object.freeze({
-  en: '/assets/industrial-diversification-ten-european-cases-en.pdf',
-  es: '/assets/diversificacion-industrial-diez-casos-europeos-es.pdf',
+  // The ten case sheets (tools/build-diversification-sheets.mjs), published only once GATES.casebookPdf opens.
+  en: '/assets/industrial-diversification-ten-case-sheets-en.pdf',
+  es: '/assets/diversificacion-industrial-diez-fichas-es.pdf',
 });
 export const ORDER_URL = `/app/#reports?service=${SERVICE_ID}`;
 export const PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: { en: 'EUR 1,000', es: '1.000 €' } });
+
+const DELIVERY_EN = DELIVERY.en;
+const DELIVERY_ES = DELIVERY.es;
 
 const en = {
   lang: 'en',
@@ -39,18 +55,18 @@ const en = {
   priceKicker: 'One package per company',
   priceUnit: 'one-off payment · no subscription',
   priceList: ['Personalised report, about 20 pages', 'General sector opportunity report', 'Decision and execution AI agent', 'Free casebook of ten European cases'],
-  priceNote: 'Each participating company receives its own private package.',
-  notOrderable: 'Ordering this package in euros is not open yet. You can read the free casebook now.',
-  orderCta: 'Start your request',
-  casebookCta: 'Download the free casebook (PDF)',
+  priceNote: `Each participating company receives its own private package. ${DELIVERY_EN}`,
+  notOrderable: 'Requesting is free. We charge nothing until we confirm the scope and that every deliverable is available; payment in euros is not open yet.',
+  orderCta: 'Request the report',
+  casebookCta: 'Download a sample report (Spanish, PDF, 8 pages)',
   jump: [['#deliverables', 'What you receive'], ['#example', 'Worked example'], ['#pathways', 'Company or association'], ['#information', 'Information needed'], ['#questions', 'Questions']],
   deliverablesKicker: 'Four deliverables, one decision',
   deliverablesH2: 'The free cases show what others did. The private package applies it to you.',
   deliverables: [
     { tag: 'Private', title: 'Your personalised report', body: 'About 20 pages that rank your routes into the humanoid supply chain: which part, process or service, for which type of buyer, what you would need to qualify, what a first test would cost in your terms and when to stop. Based on your answers and the evidence we can cite.' },
-    { tag: 'Private', title: 'General sector opportunity report', body: 'A neutral overview of where industrial suppliers across sectors can enter humanoid robotics, which subsystems buy what, and how buyers qualify new suppliers. It gives your team the context behind the ranking in your report.' },
-    { tag: 'Private', title: 'Decision and execution AI agent', body: 'A downloadable agent to help your team work through the plan: skills, templates for recurring tasks, a workflow and installation instructions for your own AI platform. You install and configure it, including any scheduled tasks; compatibility depends on your platform.' },
-    { tag: 'Free for everyone', title: 'Ten European cases', body: 'How Schaeffler, Stabilus, maxon, RLS, igus, Infineon and others moved from their original competence into robotics, with sources, dates, limits and a practical lesson for each.' },
+    { tag: 'Private · in validation', title: 'General sector opportunity report', body: 'A neutral overview of where industrial suppliers across sectors can enter humanoid robotics, which subsystems buy what, and how buyers qualify new suppliers. It gives your team the context behind the ranking in your report.' },
+    { tag: 'Private · in validation', title: 'Decision and execution AI agent', body: 'A downloadable agent to help your team work through the plan: skills, templates for recurring tasks, a workflow and installation instructions for your own AI platform. You install and configure it, including any scheduled tasks; compatibility depends on your platform.' },
+    { tag: 'Free for everyone', title: 'Ten European cases', body: 'How Schaeffler, maxon, HARTING, RLS, Stabilus, igus, FAULHABER, Infineon, STMicroelectronics and Hexagon moved from their original competence into robotics, with sources, dates, limits and a practical test for your factory.' },
   ],
   privateValue: 'The casebook is public context. The value of the package is the private part: your processes, capacity and constraints turned into a ranked, sourced plan your team can act on.',
   exampleKicker: 'Worked example · fictional company',
@@ -82,7 +98,7 @@ const en = {
     'Complete the private company form. English or Spanish answers are fine, and you choose the report language.',
     'We review whether the information is sufficient and ask for anything missing. Nothing is charged at this stage.',
     'Once the information is confirmed, you receive a payment link for the package.',
-    'The personalised PDF report is due within 24 hours of confirmed payment.',
+    DELIVERY_EN,
   ],
   infoKicker: 'Information needed',
   infoH2: 'What we will ask you',
@@ -92,17 +108,19 @@ const en = {
   faq: [
     ['Is this about buying or installing robots?', 'No. It looks at what your company could sell to the robotics supply chain. For using robots in your own operations, see the robot integration diagnostic in <a href="/reports/">Reports</a>.'],
     ['Do I need a subscription?', 'No. The package is a one-off purchase per company.'],
+    ['When will I receive the report?', `${DELIVERY_EN} Payment is requested only after we have reviewed your information.`],
     ['Will you find me customers?', 'No. The report identifies types of buyers and, where public evidence supports it, possible companies to approach. Contacting them and any sale remain your decisions.'],
     ['Why is the casebook free?', 'It is general context from public sources. The package applies the same kind of analysis to your own processes and constraints, privately.'],
     ['Can an association order for its members?', 'Each participating company makes its own request and receives its own private analysis.'],
     ['What do you do with my information?', 'It is used to prepare your report and is visible only to you and the people reviewing your request. See <a href="/privacy/">Privacy</a>.'],
   ],
   finishH2: 'Start with what your factory already does well.',
-  finishP: 'Read the ten cases, then bring us your processes and constraints.',
-  casebookKicker: 'Free download',
+  finishP: 'Read the sample and the ten cases, then tell us about your processes and constraints.',
+  casebookKicker: 'Free cases',
   casebookH2: 'Ten European industrial diversification cases',
-  casebookP: 'From Schaeffler to a Basque humanoid project: original competence, adaptation, named product or partnership, maturity, sources and limits, and a lesson for each case.',
-  casebookTable: ['Company', 'Relation to humanoids'],
+  casebookP: 'Ten European companies, from Schaeffler to Hexagon: what they made, what they changed and what each source shows. We will add the PDF sheets here once their review is finished.',
+  casebookTable: ['Company', 'Case'],
+  sheetsCta: 'Download the ten case sheets (PDF)',
   related: 'See also <a href="/components/">Components</a>, the free catalogue of robot hardware, and <a href="/reports/#report-component-manufacturing-study">the report in Reports</a>.',
 };
 
@@ -119,18 +137,18 @@ const es = {
   priceKicker: 'Un paquete por empresa',
   priceUnit: 'pago único · sin suscripción',
   priceList: ['Informe personalizado de unas 20 páginas', 'Informe general de oportunidades por sector', 'Agente de IA para decidir y ejecutar', 'Casos de diez empresas europeas, gratis'],
-  priceNote: 'Cada empresa participante recibe su propio paquete privado.',
-  notOrderable: 'La contratación de este paquete en euros aún no está abierta. Ya puedes leer gratis los diez casos.',
-  orderCta: 'Empezar la solicitud',
-  casebookCta: 'Descargar los casos gratis (PDF)',
+  priceNote: `Cada empresa participante recibe su propio paquete privado. ${DELIVERY_ES}`,
+  notOrderable: 'Solicitarlo no tiene coste. No cobramos nada hasta confirmar el alcance y la disponibilidad de cada entregable; el pago en euros aún no está abierto.',
+  orderCta: 'Solicitar el informe',
+  casebookCta: 'Descargar una muestra del informe (PDF, 8 páginas)',
   jump: [['#deliverables', 'Qué recibes'], ['#example', 'Ejemplo'], ['#pathways', 'Empresa o asociación'], ['#information', 'Información necesaria'], ['#questions', 'Preguntas']],
   deliverablesKicker: 'Cuatro entregables, una decisión',
   deliverablesH2: 'Los casos gratuitos muestran lo que hicieron otros. El paquete privado lo aplica a tu empresa.',
   deliverables: [
     { tag: 'Privado', title: 'Tu informe personalizado', body: 'Unas 20 páginas que ordenan tus vías de entrada en la cadena de suministro de los humanoides: qué pieza, proceso o servicio, para qué tipo de comprador, qué tendrías que cualificar, cuánto costaría una primera prueba con tus datos y cuándo parar. Basado en tus respuestas y en la evidencia que podemos citar.' },
-    { tag: 'Privado', title: 'Informe general de oportunidades por sector', body: 'Una visión neutral de dónde pueden entrar proveedores industriales de distintos sectores en la robótica humanoide, qué compra cada subsistema y cómo cualifican los compradores a un proveedor nuevo. Da a tu equipo el contexto de la clasificación de tu informe.' },
-    { tag: 'Privado', title: 'Agente de IA para decidir y ejecutar', body: 'Un agente descargable que ayuda a tu equipo a llevar a cabo el plan: habilidades, plantillas de tareas recurrentes, un flujo de trabajo e instrucciones de instalación en tu propia plataforma de IA. Lo instalas y configuras tú, también las tareas programadas; la compatibilidad depende de tu plataforma.' },
-    { tag: 'Gratis para todos', title: 'Diez casos europeos', body: 'Cómo Schaeffler, Stabilus, maxon, RLS, igus, Infineon y otras pasaron de su competencia original a la robótica, con fuentes, fechas, límites y una lección práctica en cada caso.' },
+    { tag: 'Privado · en validación', title: 'Informe general de oportunidades por sector', body: 'Una visión neutral de dónde pueden entrar proveedores industriales de distintos sectores en la robótica humanoide, qué compra cada subsistema y cómo cualifican los compradores a un proveedor nuevo. Da a tu equipo el contexto de la clasificación de tu informe.' },
+    { tag: 'Privado · en validación', title: 'Agente de IA para decidir y ejecutar', body: 'Un agente descargable que ayuda a tu equipo a llevar a cabo el plan: habilidades, plantillas de tareas recurrentes, un flujo de trabajo e instrucciones de instalación en tu propia plataforma de IA. Lo instalas y configuras tú, también las tareas programadas; la compatibilidad depende de tu plataforma.' },
+    { tag: 'Gratis para todos', title: 'Diez casos europeos', body: 'Cómo Schaeffler, maxon, HARTING, RLS, Stabilus, igus, FAULHABER, Infineon, STMicroelectronics y Hexagon pasaron de su competencia original a la robótica, con fuentes, fechas, límites y una prueba práctica para tu fábrica.' },
   ],
   privateValue: 'Los casos son contexto público. El valor del paquete está en la parte privada: tus procesos, tu capacidad y tus límites convertidos en un plan ordenado y con fuentes con el que tu equipo puede actuar.',
   exampleKicker: 'Ejemplo · empresa ficticia',
@@ -162,7 +180,7 @@ const es = {
     'Completa el formulario privado de la empresa. Puedes responder en español o en inglés, y eliges el idioma del informe.',
     'Revisamos si la información es suficiente y te pedimos lo que falte. En esta fase no se cobra nada.',
     'Cuando la información está confirmada, recibes un enlace de pago del paquete.',
-    'El informe personalizado en PDF se entrega en 24 horas desde el pago confirmado.',
+    DELIVERY_ES,
   ],
   infoKicker: 'Información necesaria',
   infoH2: 'Qué te preguntaremos',
@@ -172,17 +190,19 @@ const es = {
   faq: [
     ['¿Se trata de comprar o instalar robots?', 'No. Analiza lo que tu empresa podría vender a la cadena de suministro de la robótica. Para usar robots en tus propias operaciones, consulta el diagnóstico de integración de robots en <a href="/reports/">Reports</a>.'],
     ['¿Necesito una suscripción?', 'No. El paquete es una compra única por empresa.'],
+    ['¿Cuándo recibo el informe?', `${DELIVERY_ES} El pago solo se pide después de revisar tu información.`],
     ['¿Me vais a conseguir clientes?', 'No. El informe identifica tipos de compradores y, cuando la evidencia pública lo respalda, empresas a las que podrías dirigirte. El contacto y cualquier venta son decisiones tuyas.'],
     ['¿Por qué los casos son gratis?', 'Son contexto general a partir de fuentes públicas. El paquete aplica ese tipo de análisis a tus propios procesos y límites, de forma privada.'],
     ['¿Puede una asociación pedirlo para sus socios?', 'Cada empresa participante hace su propia solicitud y recibe su propio análisis privado.'],
     ['¿Qué hacéis con mi información?', 'Se usa para preparar tu informe y solo la ves tú y las personas que revisan tu solicitud. Consulta la <a href="/privacy/">política de privacidad</a> (en inglés).'],
   ],
   finishH2: 'Empieza por lo que tu fábrica ya hace bien.',
-  finishP: 'Lee los diez casos y después cuéntanos tus procesos y tus límites.',
-  casebookKicker: 'Descarga gratuita',
+  finishP: 'Lee la muestra y los diez casos, y después cuéntanos tus procesos y tus límites.',
+  casebookKicker: 'Casos gratuitos',
   casebookH2: 'Diez casos europeos de diversificación industrial',
-  casebookP: 'De Schaeffler a un proyecto vasco de humanoides: competencia original, adaptación, producto o alianza con nombre, madurez, fuentes y límites, y una lección para cada caso.',
-  casebookTable: ['Empresa', 'Relación con los humanoides'],
+  casebookP: 'Diez empresas europeas, de Schaeffler a Hexagon: qué fabricaban, qué han cambiado y qué acredita cada fuente. Añadiremos aquí las fichas en PDF cuando terminemos su revisión.',
+  casebookTable: ['Empresa', 'Caso'],
+  sheetsCta: 'Descargar las diez fichas (PDF)',
   related: 'Consulta también <a href="/components/">Components</a>, el catálogo gratuito de hardware para robots, y <a href="/reports/#report-component-manufacturing-study">el informe en Reports</a> (en inglés).',
 };
 

@@ -1,61 +1,50 @@
-// Validation of the diversification campaign drafts (cases.json and offer.mjs). Pure: no network, no build output.
-import { readFileSync } from 'node:fs';
-import { COPY, GATES, PATHS, PDF_PATHS } from './offer.mjs';
+// Validation of the diversification campaign (casos-es.json, casos-en.json, the logo provenance and offer.mjs). Pure: no
+// network, no build output. casos-es.json holds Javier's final texts (Codex writes the cases); casos-en.json their
+// translation; fecha_prevista is internal and never rendered.
+import { existsSync, readFileSync } from 'node:fs';
+import { COPY, GATES, PATHS, PDF_PATHS, SAMPLE_PDF } from './offer.mjs';
 
 export const LANGS = ['en', 'es'];
-export const RELATIONS = ['documented_component', 'announced_supply', 'offer', 'robot_maker'];
-const TEXT_FIELDS = ['headline', 'competence', 'adaptation', 'product', 'maturity', 'limits', 'lesson', 'country'];
+const TEXT_FIELDS = ['empresa', 'pais', 'titular', 'entrada', 'contexto', 'cambio', 'prueba_propuesta', 'evidencia', 'pregunta'];
 // House style (AGENTS.md): no long dashes and never the word «crucial» in any language version.
-const STYLE = [[/—/, 'em dash'], [/–/, 'en dash'], [/\bcrucial\b/i, 'the word crucial']];
-
-// A company name is one string, or { en, es } where the name carries words to translate.
-export const companyName = (c, lang) => (typeof c.company === 'string' ? c.company : c.company[lang]);
-
-export function loadCases() {
-  return JSON.parse(readFileSync(new URL('./cases.json', import.meta.url), 'utf8'));
-}
-
+const STYLE = [[/\u2014/, 'em dash'], [/\u2013/, 'en dash'], [/\bcrucial\b/i, 'the word crucial']];
+const here = (p) => new URL(p, import.meta.url);
+const styleProblems = (where, t) => STYLE.filter(([re]) => re.test(t)).map(([, what]) => `${where}: ${what}`);
+// Figures, ignoring the thousands separator, so "1.000" and "1,000" or "70 %" and "70%" compare equal.
+const numbers = (t) => (String(t).replace(/(\d)[.,](\d{3})\b/g, '$1$2').match(/\d+(?:[.,]\d+)?/g) ?? []).sort();
 const isHttps = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && !x.username && !x.password; } catch { return false; } };
-const isDate = (d) => d === null || /^\d{4}-\d{2}(-\d{2})?$/.test(d);
-const numbers = (s) => (s.match(/\d[\d.,]*/g) ?? []).map((n) => n.replace(/[.,]/g, '')).filter((n) => n.length > 0).sort();
 
-function styleProblems(where, text) {
-  return STYLE.filter(([re]) => re.test(text)).map(([, label]) => `${where}: ${label}`);
-}
+export const loadCasos = (lang) => JSON.parse(readFileSync(here(`./casos-${lang}.json`), 'utf8'));
+export const loadLogos = () => JSON.parse(readFileSync(here('./logos/provenance.json'), 'utf8'));
+const slug = (empresa) => empresa.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
-// Returns a list of problems; empty means the drafts are internally consistent.
-export function casebookProblems(book = loadCases()) {
+export function casebookProblems(es = loadCasos('es'), en = loadCasos('en'), logos = loadLogos()) {
   const p = [];
-  if (book.contract !== 'wh-diversification-casebook-1') p.push('unknown contract');
-  if (!Array.isArray(book.cases) || book.cases.length !== 10) p.push(`expected ten cases, found ${book.cases?.length}`);
-  if (book.cases?.[0]?.id !== 'schaeffler') p.push('the casebook must open with Schaeffler');
-  if (book.cases?.[0]?.sources?.[0]?.url !== 'https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/') p.push('Schaeffler must cite its humanoid robots page first');
-  for (const rel of RELATIONS) for (const l of LANGS) if (!book.relations?.[rel]?.[l]) p.push(`relation ${rel} lacks ${l}`);
-  const ids = new Set();
-  for (const c of book.cases ?? []) {
-    if (ids.has(c.id)) p.push(`duplicate case ${c.id}`);
-    ids.add(c.id);
-    for (const l of LANGS) if (!companyName(c, l)) p.push(`${c.id}: company name missing in ${l}`);
-    if (!RELATIONS.includes(c.relation)) p.push(`${c.id}: unknown relation ${c.relation}`);
-    for (const f of TEXT_FIELDS) {
-      for (const l of LANGS) {
-        const t = c[f]?.[l];
-        if (typeof t !== 'string' || !t.trim()) p.push(`${c.id}.${f}: missing ${l}`);
-        else p.push(...styleProblems(`${c.id}.${f}.${l}`, t));
-      }
-      // Translation parity: the same figures and dates in both languages.
-      if (c[f]?.en && c[f]?.es && numbers(c[f].en).join() !== numbers(c[f].es).join()) p.push(`${c.id}.${f}: figures differ between en and es`);
+  if (es.length !== 10 || en.length !== 10) p.push(`expected ten cases, got ${es.length} es and ${en.length} en`);
+  if (es[0]?.empresa !== 'Schaeffler') p.push('Schaeffler must open the series');
+  es.forEach((c, i) => {
+    const e = en[i] ?? {};
+    const id = `case ${c.numero}`;
+    if (c.numero !== i + 1 || e.numero !== c.numero || e.empresa !== c.empresa) p.push(`${id}: order or company differs between es and en`);
+    for (const f of TEXT_FIELDS) for (const [l, x] of [['es', c], ['en', e]]) {
+      if (typeof x[f] !== 'string' || !x[f].trim()) p.push(`${id}.${f}: missing ${l}`);
+      else p.push(...styleProblems(`${id}.${f}.${l}`, x[f]));
     }
-    if (!c.sources?.length) p.push(`${c.id}: no sources`);
-    for (const s of c.sources ?? []) {
-      if (!isHttps(s.url)) p.push(`${c.id}: source is not https: ${s.url}`);
-      if (!isDate(s.published)) p.push(`${c.id}: bad publication date ${s.published}`);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(s.checked ?? '')) p.push(`${c.id}: source without check date`);
-      if (!s.publisher || !s.title) p.push(`${c.id}: source without publisher or title`);
-    }
-  }
+    const figures = (x) => numbers([...TEXT_FIELDS.map((f) => x[f]), ...(x.franja ?? [])].join(' ')).join();
+    if (figures(c) !== figures(e)) p.push(`${id}: figures differ between es and en`);
+    if (c.franja?.length !== 3 || e.franja?.length !== 3) p.push(`${id}: the band needs three items in each language`);
+    if (!c.fuentes?.length || JSON.stringify(c.fuentes) !== JSON.stringify(e.fuentes)) p.push(`${id}: sources missing or different`);
+    for (const u of c.fuentes ?? []) if (!isHttps(u)) p.push(`${id}: source is not https: ${u}`);
+    if ('fecha_prevista' in e) p.push(`${id}: fecha_prevista is internal and stays out of the translation`);
+    const logo = logos[slug(c.empresa)];
+    if (!logo) p.push(`${id}: no logo provenance`);
+    else if (!isHttps(logo.source_page) || logo.modified !== false) p.push(`${id}: logo provenance incomplete`);
+  });
   return p;
 }
+
+// Logos still missing as files (provenance recorded, file not yet received).
+export const missingLogos = (logos = loadLogos()) => Object.entries(logos).filter(([, l]) => !existsSync(here(`./logos/${l.file}`))).map(([k]) => k);
 
 export function copyProblems() {
   const p = [];
@@ -73,6 +62,9 @@ export function copyProblems() {
     // The 30-report figure on the live card is unverified and stays out of the campaign pages.
     if (/(more than|más de) 30\b/i.test(all)) p.push(`copy.${l}: unverified report count`);
     if (!PATHS[l] || !PDF_PATHS[l]) p.push(`missing path for ${l}`);
+  }
+  if (!existsSync(new URL(`../..${SAMPLE_PDF}`, import.meta.url))) p.push('the sample PDF is missing');
+  {
   }
   for (const [k, v] of Object.entries(GATES)) if (typeof v !== 'boolean') p.push(`gate ${k} is not boolean`);
   return p;

@@ -19,7 +19,7 @@ import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AG
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
 import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
-import { COPY as DV_COPY, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS } from './diversification/offer.mjs';
+import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
@@ -889,6 +889,8 @@ function serviceHtml(id, { showSamples = false } = {}) {
   if (!sv) return '';
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
   const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
+  // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
+  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company · one-off payment · no subscription required. First submit your company information for review, without payment. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten free cases →</a></p></aside>`;
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
@@ -1775,11 +1777,11 @@ function plannerServicePage() {
 function reportsServicePage() {
   const atlas = renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.length, total: CATEGORIES.length, badge: '' });
   const legacyHashes = [...new Set([...atlas.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))];
-  return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
+  return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic (US$1,000) or an industrial diversification package (EUR 1,000 per company). Source-linked analysis and practical next steps, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
 }
 
-// Industrial diversification campaign pages in English and Spanish (WH-DIVERSIFICATION-ES-20261216, draft): noindex and
-// outside the sitemap, with no order link, until every gate in tools/diversification/offer.mjs is open.
+// Industrial diversification campaign pages in English and Spanish (WH-DIVERSIFICATION-ES-20261216): indexed and in the
+// sitemap once the scope request opens (diversificationIndexable); payment stays closed in the server until EUR exists.
 function diversificationPages() {
   const head = servicesHead() + diversificationReportHead() + `<link rel="stylesheet" href="/assets/diversification-campaign.css?v=${assetVersion('assets/diversification-campaign.css')}">\n`;
   const alternates = { en: DV_PATHS.en, es: DV_PATHS.es, 'x-default': DV_PATHS.en };
@@ -1787,7 +1789,8 @@ function diversificationPages() {
     const t = DV_COPY[lang];
     const path = DV_PATHS[lang];
     const pdf = DV_PDF_PATHS[lang].slice(1);
-    const body = `${crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]])}${diversificationPageBody(lang, { pdfHref: `/${pdf}?v=${assetVersion(pdf)}` })}`;
+    const pdfHref = DV_GATES.casebookPdf ? `/${pdf}?v=${assetVersion(pdf)}` : null;
+    const body = `${crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]])}${diversificationPageBody(lang, { pdfHref, sampleHref: `${DV_SAMPLE_PDF}?v=${assetVersion(DV_SAMPLE_PDF.slice(1))}` })}`;
     return [`${path.slice(1)}index.html`, page({ title: t.title, description: t.description, path, body, head, lang, alternates, noindex: !diversificationIndexable() })];
   });
 }
@@ -1802,7 +1805,7 @@ ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTria
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription is billed annually, with no free trial. Cancel renewal at any time and retain access until the end of the paid year. Existing subscribers retain their contract and currency.</p><p><a href="/planner/#questions">Subscription questions →</a></p></section>
 <section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>${s.id === 'component-manufacturing-study' ? `<details><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}<p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
 </article>`;
-  return page({ title: 'Planner subscription and Reports · whyhumanoid', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
+  return page({ title: 'Planner subscription and Reports · whyhumanoid', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports as one-off services: the integration diagnostic at US$1,000 and the industrial diversification package at EUR 1,000 per company.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
 }
 
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------
@@ -2037,7 +2040,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];

@@ -38,8 +38,22 @@ export const INVESTMENT_THESIS = Object.freeze({
 export const ORDER_SERVICES = Object.freeze([...REPORT_SERVICES, INVESTMENT_THESIS]);
 export const REPORT_SERVICES_BY_ID = new Map(ORDER_SERVICES.map((s) => [s.id, s]));
 
-export const reportPrice = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_PRICE : REPORT_PRICE;
-export const reportDeliveryHours = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_DELIVERY_HOURS : REPORT_DEADLINE_SECONDS / 3600;
+// Industrial diversification package (Javier, 16 Dec 2026): EUR 1,000 per company, one-off, report delivered within
+// 7 days of confirmed payment, after the company information has been reviewed. Only new orders use these terms: an
+// order already created in USD keeps its stored amount, currency and 24-hour deadline. Checkout stays closed (price
+// mismatch) until the configured Stripe price for this service is a one-time EUR 1,000 price. No tax is calculated.
+export const DIVERSIFICATION_ID = 'component-manufacturing-study';
+export const DIVERSIFICATION_PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: 'EUR 1,000' });
+export const DIVERSIFICATION_DELIVERY_HOURS = 7 * 24;
+export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company · one-off payment · no subscription required. First submit your company information for review, without payment. Once we confirm it is sufficient, we email a payment link. We deliver the report within 7 days of confirmed payment.';
+
+export const reportPrice = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_PRICE : id === DIVERSIFICATION_ID ? DIVERSIFICATION_PRICE : REPORT_PRICE;
+// currency: the stored currency of an existing order, so legacy USD diversification orders keep their 24 hours.
+export const reportDeliveryHours = (id, currency) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_DELIVERY_HOURS
+  : id === DIVERSIFICATION_ID && (currency ?? DIVERSIFICATION_PRICE.currency) === DIVERSIFICATION_PRICE.currency ? DIVERSIFICATION_DELIVERY_HOURS
+  : REPORT_DEADLINE_SECONDS / 3600;
+export const deliveryPeriod = (hours) => hours > 24 && hours % 24 === 0 ? `${hours / 24} days` : `${hours} hours`;
+export const beforePayment = (id) => id === DIVERSIFICATION_ID ? DIVERSIFICATION_BEFORE_PAYMENT : BEFORE_PAYMENT;
 
 // Report format shown with the offer.
 export const REPORT_LIMITS = 'A private PDF report.';
