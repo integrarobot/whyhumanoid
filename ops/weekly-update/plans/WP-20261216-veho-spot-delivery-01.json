@@ -1,0 +1,195 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261216-veho-spot-delivery-01",
+  "created_at": "2026-12-16T08:15:00Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T18:30:54.531Z",
+    "native_read": "Codex native read shared with Javier's authorisation (2026-12-16): Other Robot Cases rows 27, 28 and 29 hold internal cases that must be preserved; the first empty row is 30. Codex reads the target again before writing.",
+    "preconditions": [
+      "Only Other Robot Cases row 30 (A30:S30) is written; rows 2-29, including the internal cases in rows 27-29 and their review status, are not touched.",
+      "Other Robot Models row of OR-M-BD-SPOT is not touched: TASKS, AVAILABILITY, CAPABILITIES and COMMERCIAL TERMS stay as they are.",
+      "No Deployments row is planned: the pilot enters through the Other Robots atlas only, so it is counted once."
+    ]
+  },
+  "private_payload": {
+    "delivery": "Unshared file in the private project folder deployments-other-robots-2026-12-16; path and SHA-256 delivered privately to Codex in the coordination thread.",
+    "cells": 17,
+    "sha256": "7dc5a4fdb8fe1abaf85d5cff54c79417057055c14a0283ada7d8f9700eee76cb"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-15:boston-dynamics-veho-parcel-delivery",
+      "url": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/",
+      "title": "Boston Dynamics and Veho Partner to Bring Advanced Robotics to Parcel Delivery",
+      "published": "2026-12-15",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "veho-spot-parcel-delivery",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-12-15:boston-dynamics-veho-parcel-delivery",
+      "title": "Veho: Spot residential parcel delivery pilot",
+      "link": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/",
+      "new_information": "New Other Robots case: pilot of Spot carrying parcels from van to doorstep in Boston-area residential neighborhoods, reported 15 Dec 2026; human-mapped route; training and broader deployment in 2027 are plans; no fleet, productivity, intervention or cost figures.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Spot already exists as Other Robots model OR-M-BD-SPOT (reused, unchanged). Veho has no case in Deployments or Other Robots; Spot's existing cases are GlobalFoundries inspection (Deployments and OR-C-GF-SPOT-INSPECTION) and Shell Rheinland. No other delivery pilot names Veho or Spot (Walmart/Zipline is drones; Amazon/RIVR is another robot and operator)."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "veho-spot-parcel-delivery",
+      "kind": "append_row",
+      "sheet": "Other Robot Cases",
+      "row": 30,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "8ed8ecd170c7fc4b0c764ee537cf1d5d55fec7be088c3ba3affc0dbd3065cd65"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CASE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a58789216b82727c25979449d9f1241389096ce0fd80e93ff6db613e9ff69b56"
+        },
+        {
+          "column": "B",
+          "header": "TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3952fa653b257cd8789b1adcc206cac31e21a2715524ff96b5b9a9e0eda6b2bd"
+        },
+        {
+          "column": "C",
+          "header": "OPERATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9564ef6d8ea8de84c2558dcfdc8267dfc680ba731852c8cc0d2ca6d6bcca9dba"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "13619bb95c4ee3e8769bbb9b75c584b1d6312fdca02272d945a5213602f996fc"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "10e36e0fa1e5728fa8ab30d1161fcc6749ff9273fa03a90a97863793f4eb1a3c"
+        },
+        {
+          "column": "F",
+          "header": "MODEL IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21410a48d20f3d126b58f541ec4be379a112d01830492903cd1ceccba80325b3"
+        },
+        {
+          "column": "G",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f037adc89d3cc565f0c3de0f7ac2b45053377cbf8407175bd6e3ec645821932b"
+        },
+        {
+          "column": "H",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e5970c87666e0b19776759b403ebeadbf0c89c844aef342af70d9b5887fe90e"
+        },
+        {
+          "column": "I",
+          "header": "SECTOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "402346f2a6c78e2dd347892fb8c94cd1227c0f9d2a06e458a245a066aed74194"
+        },
+        {
+          "column": "J",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a68fec8620a92fc10ddc3a0d5c5d3d06ac5393118fad46ab04ce620db27ec985"
+        },
+        {
+          "column": "L",
+          "header": "EVIDENCE ORIGIN",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "34cd7cee13f4c67da46820bb47fc1464ad3f847e07d46b5eda50c2cc56180a68"
+        },
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5de2dc00800f34f1fa7bacdaab6896a4474fd125e581330e8e4a4199a136944"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f4daa38d526fe7c3d478fe310626068373e122539b94f0a3f1cbdec4291b842"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID COEXISTENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e320e3fe85488d63a170dddb033ec3c0a3f0e0652366451717029a7366740b27"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9391f651cd901eca1f414b351797a820c58a57f85e0b0cc072254f2225713da1"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c2008878c1230fd5d085d54c0d29313c49be48ab731533844007b20543b765c"
+        },
+        {
+          "column": "S",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cfb10aed14f1b9ab51410827af1468ee9c5b80b0a439f87a753feac5d88b2413"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/",
+          "publisher": "Boston Dynamics",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
