@@ -82,8 +82,11 @@ function enhance(root, profile) {
   function initial() { const c=controller();if(c?.reset)c.reset();else if(native.reset)native.reset.click();else if(native.timeline){native.timeline.value=native.timeline.min||'0';fire(native.timeline);} refresh(); }
   play.addEventListener('click',run);step.addEventListener('click',next);reset.addEventListener('click',initial);
   speed.addEventListener('change',()=>{ const value=Number(speed.value);if(native.speed){if(![...native.speed.options].some(o=>o.value===speed.value))native.speed.add(new Option(`${value}×`,speed.value));native.speed.value=speed.value;fire(native.speed,'change');}else controller()?.setSpeed?.(value);root.dispatchEvent(new CustomEvent('simulator:speed',{detail:{speed:value}})); });
+  // Export is offered only for a ready experiment with something to export: a hidden or unset native link, a controller
+  // that is not ready or a record that is null never produce a file (SIM-R09).
+  const exportUnavailable=c=>c?.ready===false||(!native.export&&!c?.getRecord)||Boolean(native.export?.disabled)||Boolean(native.export?.hidden)||(native.export?.matches('a')&&!native.export.getAttribute('href'))||(profile.id==='forecast'&&q('#result')?.hidden);
   exportButton.addEventListener('click',()=>{
-    const c=controller();if(native.export)native.export.click();else if(c?.getRecord){const url=URL.createObjectURL(new Blob([JSON.stringify(c.getRecord(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`whyhumanoid-${profile.id}-experiment.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);} });
+    const c=controller();if(exportUnavailable(c))return;if(native.export)native.export.click();else if(c?.getRecord){const record=c.getRecord();if(record==null)return;const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`whyhumanoid-${profile.id}-experiment.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);} });
   let previousFocus, previousOverflow;
   function fullScreen() {
     const expanded=shell.classList.toggle('swb-expanded');
@@ -101,7 +104,7 @@ function enhance(root, profile) {
     reset.disabled=c?.ready===false||(!c?.reset&&!native.reset&&!native.timeline)||Boolean(native.reset?.disabled&&!c?.reset);
     speed.disabled=!native.speed&&!c?.setSpeed;
     speed.title=speed.disabled?'This engine does not expose a playback rate. Its simulation timestep is unchanged.':'Playback rate; the engine timestep stays fixed';
-    exportButton.disabled=(!native.export&&!c?.getRecord)||Boolean(native.export?.disabled)||(profile.id==='forecast'&&q('#result')?.hidden);
+    exportButton.disabled=exportUnavailable(c);
     for(const key of ['3d','side','top','fit']){const unsupported=Boolean(key!=='fit'&&camera()?.views&&!camera().views.includes(key));buttons[key].disabled=!camera()||unsupported;buttons[key].title=unsupported?'This experience has a 2D chart or side projection.':key==='fit'?'Frame the scene · F':`${key.toUpperCase()} view`;}
     step.title=profile.stepLabel||'One engine, solver or recorded step · →';if(step.disabled)step.title='A step is unavailable until this engine or recording is ready.';else if(profile.id==='physical'&&native.play?.disabled)step.title='Advance the dynamics probe by 50 ms; no task result is claimed.';
     if(profile.id==='physical'){const engine=root.physicalLab?.getConfiguration()?.engine;pick('.swb-mode').textContent=['mujoco','bullet'].includes(engine)?`Live physics · ${engine==='bullet'?'Bullet / Ammo':'MuJoCo'}`:'Configuration preview · native runtime required';}

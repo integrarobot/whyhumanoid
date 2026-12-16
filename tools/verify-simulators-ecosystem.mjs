@@ -129,9 +129,23 @@ try {
       provenance: document.querySelector('#provenance').textContent, rows: document.querySelectorAll('#runs tr').length,
       seeds: document.querySelector('#seed').options.length,
     }));
+    // SIM-R09: the shared workbench Export. Its handler is also forced, to prove the guard and not only the disabled state.
+    const exportOutcome = async () => {
+      await page.waitForTimeout(450);
+      const button = page.locator('[data-swb-action="export"]');
+      const disabled = await button.isDisabled();
+      const download = page.waitForEvent('download', { timeout: 1500 }).catch(() => null);
+      await button.evaluate((b) => { b.disabled = false; b.click(); });
+      const file = await download;
+      const json = file ? JSON.parse(readFileSync(await file.path(), 'utf8')) : undefined;
+      return { disabled, downloaded: Boolean(file), json };
+    };
+    const validExport = (o, producer) => !o.disabled && o.downloaded && o.json?.selectedProducer === producer && o.json.mode === 'Recorded engine output; no fresh physics' && Array.isArray(o.json.frames) && o.json.frames.length > 0;
     await page.route('**/maniskill/pickcube-runs.json', (route) => route.abort());
     await page.goto(`${lab}?producer=robosuite&seed=1`);
     await page.waitForFunction(() => !document.querySelector('#play').disabled);
+    let o = await exportOutcome();
+    check(validExport(o, 'robosuite'), 'R09: on load, Export downloads a valid robosuite record', { disabled: o.disabled, downloaded: o.downloaded });
     await page.locator('#producer').selectOption('maniskill');
     await page.waitForFunction(() => /unavailable/.test(document.querySelector('#status').textContent));
     let s = await state();
@@ -139,15 +153,21 @@ try {
     await page.locator('#seed').dispatchEvent('change');
     s = await state();
     check(s.record === null && /unavailable/.test(s.status), 'R02: nothing from the previous framework comes back after the failure', s.status);
+    o = await exportOutcome();
+    check(o.disabled && !o.downloaded && !(await page.locator('#download').getAttribute('href')), 'R09: after a failed switch, Export is disabled, its handler writes no file and the link has no stale address', o);
     await page.goto(`${lab}?producer=maniskill&seed=2`);
     await page.waitForFunction(() => /unavailable/.test(document.querySelector('#status').textContent));
     s = await state();
     check(s.disabled && s.record === null && s.retry, 'R02: an initial failure leaves the lab empty and recoverable', s);
+    o = await exportOutcome();
+    check(o.disabled && !o.downloaded, 'R09: after an initial failure, Export is disabled and writes no file', o);
     await page.unroute('**/maniskill/pickcube-runs.json');
     await page.locator('#retry').click();
     await page.waitForFunction(() => !document.querySelector('#play').disabled);
     s = await state();
     check(/ManiSkill/.test(s.provenance) && /SAPIEN/.test(s.provenance) && s.record?.selectedProducer === 'maniskill' && s.record.run.seed === 2 && !s.retry, 'R02: Try again recovers the requested framework and seed', s.provenance);
+    o = await exportOutcome();
+    check(validExport(o, 'maniskill') && o.json.run.seed === 2, 'R09: after recovery, Export downloads the valid ManiSkill record', { disabled: o.disabled, downloaded: o.downloaded });
     // Slow robosuite, then switch quickly back to ManiSkill: the late response must not overwrite the current choice.
     await page.goto(`${lab}?producer=maniskill`);
     await page.waitForFunction(() => !document.querySelector('#play').disabled);
@@ -161,6 +181,8 @@ try {
     await page.waitForTimeout(500);
     s = await state();
     check(s.record?.selectedProducer === 'maniskill' && /ManiSkill/.test(s.provenance), 'R02: a late response from an earlier choice is ignored', s.provenance);
+    o = await exportOutcome();
+    check(validExport(o, 'maniskill'), 'R09: after a late response, Export still downloads the current ManiSkill record', { disabled: o.disabled, downloaded: o.downloaded });
     await page.unroute('**/robosuite/lift-runs.json');
     await page.locator('#seed').selectOption('3');
     await page.locator('#grasp').selectOption('0.05');
