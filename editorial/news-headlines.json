@@ -3525,6 +3525,126 @@
       "body_sha256": "62bcaed8edca718f70ece3b79cee2f73e9bd64732f010552742adb62deb5114f",
       "flags": [],
       "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/01": {
+      "headline": "OpenAI presents Skydive, and Tutor Intelligence reports using it to run a robot task",
+      "body_sha256": "f35990f23bc988b06b1e95ab131c29547c139a55d336b79797820af005fca053",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/02": {
+      "headline": "Genmo presents Mochi 2 and reports a Unitree G1 completing 21 tasks without teleoperation",
+      "body_sha256": "af9f95fc2849aaedac0b61f4aecbf9ee1196823b6b6f6b0839b45e3f2093964e",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/03": {
+      "headline": "Unitree expands its open-source RobotSkills library for agents",
+      "body_sha256": "8c8665b880454b8fe749bdcd53d2b5e1384fa8ce737ce4ebb8fdc80f5afe79dd",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/04": {
+      "headline": "Generalist says GEN-1.6 beats its predecessor using 1.4% of the pretraining compute",
+      "body_sha256": "0ce3e234cd3fe308c6491a585246618fb955e15d369ef819458538627d6c10fb",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/05": {
+      "headline": "NVIDIA and Robota-RSI agent rises from 31 to 168 successes in 340 simulated trials",
+      "body_sha256": "e5cf00e5fb15d52c0b3b291a9af0db188d5c910df5a7e876af59ddd52c14629d",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/06": {
+      "headline": "Current Robotics releases CurrentDojo; GPT-6.3 Astra completes 66.7% of Unitree G1 attempts",
+      "body_sha256": "e79bc86af22cabea040f42862d7911204cfd7065c89f3dc3d8f39cc0f7ce049d",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/07": {
+      "headline": "First physical-arm AA-Robotics results score GPT-6.3 Astra at 96 and GPT-6.2 Astra at 79",
+      "body_sha256": "472564399dbdd80219520b4c7c53c6b2db48745ad69496067a4d86d3c85a5e8a",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/08": {
+      "headline": "Reflection Robotics presents RM-1 and reports 98.91% success in internal assembly trials",
+      "body_sha256": "9aa0874bb283ecd87b4a231f174afc9380d16de590f042dcaf5b8c3c28793c7a",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/09": {
+      "headline": "RoboForce says RF-0.5 handled 99.1% of 1,430 parts in a 24-hour test",
+      "body_sha256": "5ce92a4942193e2e058d36dcf05cd6ff45d605f964630dfeafdc4567cff63d77",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/10": {
+      "headline": "NVIDIA and FORM-HOI publish 43.6 hours of recordings of people manipulating objects",
+      "body_sha256": "03e9544f616a328b2e66af5d72e8e000929db9e2f7095868e52d0eebc99c04e1",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/11": {
+      "headline": "Instinct Robotics develops a casting-grinding cell and separately announces $8 million",
+      "body_sha256": "400714ca3e8e7a8cffec930f812d25cb9d179439e0c80f1d2be6d46d0621225c",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/12": {
+      "headline": "Neuralink says CONVOY participants used a brain-controlled robotic arm at home",
+      "body_sha256": "d116b23e387539ad9560560219ee545ef5f24455151caaad376c4dfcb16bba84",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/13": {
+      "headline": "Amazon begins small-scale supervised tests of doorstep delivery robots in Austin",
+      "body_sha256": "15ec092d9c8426da929e7364f813a2f361634f7bf290d4911486fd1d788a829a",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/14": {
+      "headline": "Diden Robotics shows its industrial humanoid getting up and carrying 30 kilos",
+      "body_sha256": "b20d593be864d530423d6a24a05b241529f48a96cc538e44a2fb50c69c54a4bc",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/15": {
+      "headline": "HYPRLABS presents Roobot and says it completed its first paid delivery",
+      "body_sha256": "85b7ad4a0e3a5c543470f31d7631c7cd05764186f2a0ee4e9d106797ddaa6bd7",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/16": {
+      "headline": "Black Forest Labs buys mimic robotics; the price is not disclosed",
+      "body_sha256": "5395a6a78821d532435bd4b1e7eda7c40f1e3d3a64132982a49c42794e4498d4",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/17": {
+      "headline": "Noble Machines opens Moby pre-orders and plans to start shipping in the second quarter of 2027",
+      "body_sha256": "2e37aee73881c6ffe155956d17176aaec5c32690f3cb4d220f4fbbb9d7b1c82a",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/18": {
+      "headline": "LG says UL Solutions certified its robot vision-language-action software to UL 3115",
+      "body_sha256": "50a51467ce90e1c4403a12cb3b899d74d00778d75f5bc0a9b16e1084adac9351",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/19": {
+      "headline": "Westmag announces an $80 million Series A for robot actuators and drone motors",
+      "body_sha256": "3370f20490284ef69aa8290faa8851eb103b72cc31a07ee21462dc5a6e501c0d",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar/20": {
+      "headline": "Hugging Face and Pollen Robotics begin shipping the $399 Microduck biped",
+      "body_sha256": "447e8066bcf24eae4f18790e051a29c77a9f78a4f8c2d4244a5582e4b48f08d8",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-16, keeping attribution and evidence limits."
     }
   }
 }

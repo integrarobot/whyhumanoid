@@ -9556,7 +9556,8 @@
     "/datasets/providers/human-archive/",
     "/datasets/providers/humyn-labs/",
     "/datasets/providers/mecka/",
-    "/datasets/providers/toloka/"
+    "/datasets/providers/toloka/",
+    "/datasets/providers/rocknwool/"
   ],
   "wiki": [
     "/wiki/",
@@ -10714,7 +10715,27 @@
     "/news/roundup-2026-12-16-why-humanoid-daily/03/",
     "/news/roundup-2026-12-16-why-humanoid-daily/04/",
     "/news/roundup-2026-12-16-why-humanoid-daily/05/",
-    "/news/roundup-2026-12-16-why-humanoid-daily/06/"
+    "/news/roundup-2026-12-16-why-humanoid-daily/06/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/01/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/02/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/03/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/04/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/05/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/06/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/07/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/08/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/09/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/10/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/11/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/12/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/13/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/14/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/15/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/16/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/17/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/18/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/19/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/20/"
   ],
   "other_robot_atlas": {
     "OR-M-LOCUS-ORIGIN": [
