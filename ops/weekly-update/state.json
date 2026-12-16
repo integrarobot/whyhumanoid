@@ -365,6 +365,36 @@
       "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
       "outcome": "pending_verification",
       "source_status": "The Xiaomi site refuses automated reading (HTTP 403). The unofficial translation stays as the recorded source."
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+      "item": "Diden Robotics Diden Humanoid: company video of a 30 kg lift",
+      "source": "https://x.com/didenrobotics/status/2130181063238648145",
+      "source_date": "2026-12",
+      "found": "2026-12-16",
+      "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
+      "outcome": "pending_verification",
+      "needs": "a rated payload with conditions from a datasheet or specification page before any Payload/carry value; identity row planned as op-002"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+      "item": "LG Electronics VLA model (built on NVIDIA Isaac GR00T 1.7): UL 3115 certification by UL Solutions, software only; CLOiD proof of concept at LG's Tennessee factory",
+      "source": "https://www.lgcorp.com/media/release/30891",
+      "source_date": "2026-12-14",
+      "found": "2026-12-16",
+      "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
+      "outcome": "pending_verification",
+      "needs": "the certifier's listing with certificate identifier and validity before a Safety Evidence certificate row; the certificate does not cover the CLOiD hardware"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+      "item": "Westmag: USD 80M Series A; robot actuators and drone motors made in South San Francisco",
+      "source": "https://www.westmag.com/series-a",
+      "source_date": "2026-12-14",
+      "found": "2026-12-16",
+      "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
+      "outcome": "pending_verification",
+      "needs": "a named actuator product page or datasheet before a Components row (by ID); no robot-maker customer named"
     }
   ],
   "runs": [
@@ -623,6 +653,17 @@
         "WP-20261214-changhong-concept-source-details"
       ],
       "file": "ops/weekly-update/runs/2026-12-14-historical-catalogue.json"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "scheduled",
+      "subject": "Edition of 2026-12-16, news section only: plan of 4 operations (Software world-model list, Humanoids, Other Robots x2), 17 public cells, ready for Codex",
+      "editions": [
+        "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar"
+      ],
+      "result": "awaiting_write",
+      "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
+      "file": "ops/weekly-update/runs/2026-12-16-integrarobot.json"
     }
   ],
   "handoffs": [
@@ -8000,6 +8041,23 @@
         "snapshot": "data/benchmarks/atlas.json exported_at 2026-12-16T09:15:15.469Z (41 resources, 4352 observations)",
         "events_batch": "wh-se3-benchmark-20261216-01 sealed"
       }
+    },
+    {
+      "plan_id": "WP-20261216-integrarobot-expertos-robotica",
+      "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
+      "editions": [
+        "integrarobot:2026-12-16:los-robots-humanoides-van-a-disparar"
+      ],
+      "status": "awaiting_write",
+      "operations": 4,
+      "cells": 17,
+      "private_cells": 0,
+      "public_plan_sha256": "f5a9e62301c83a81767b8c533e8929145c3e217acf607053ba1825f1b5469512",
+      "private_payload": null,
+      "basis": "workbook modified 2026-12-16T09:15:15.469Z; preflight 17 cells, 0 conflicts",
+      "notes_for_phase_2": "op-001 fills Software E23:F23 (world-model list, first free slot after Veeda at row 22; A:C and H:W untouched); op-002 appends Humanoids row 269 (after Primus P1 at row 268; 11 cells, the rest stay empty, payload deliberately empty); op-003 fills Other Robots A102:C102 (first free slot after Rhosie at row 101; E:G untouched); op-004 updates Other Robots G3 (EDUBOTS Pollen description) with its expected previous value in clear. No private payload.",
+      "notes_for_phase_3": "Scoped publication: Software (world-model list), Other Robots and Humanoids (new public id by sync-humanoids). Before exporting, resolve the pre-existing Deployment Updates row 77 prior_revisions failure (du_001d1e35f94e, rec_robotera_chinapost_hz_001) that makes check-workbook and export-database fail on the current master independently of this plan.",
+      "next": "Codex phase 2 (write and readback), then Claude phase 3"
     }
   ]
 }

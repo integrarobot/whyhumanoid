@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-16",
+ "kind": "scheduled (phase 1: research and plan)",
+ "requested_by": "weekly scheduled task, Wednesday 14:00 Europe/Madrid",
+ "result": "awaiting_write",
+ "scope": "news section only of each edition after last_processed_edition (2026-12-09), plus known_pending",
+ "editions": [
+  {
+   "url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+   "title": "Los robots humanoides van a disparar la demanda de expertos en robótica",
+   "published": "2026-12-16 (feed pubDate Wed, 16 Dec 2026 11:01:59 GMT)",
+   "section_processed": "Más noticias de IA Física y robótica: 20 stories under four sub-headings (Modelos y software para robots; Pruebas y datos de entrenamiento; Casos de uso, pilotos y demostraciones; Industria, financiación y producto)",
+   "found_via": "https://www.integrarobot.com/feed (newest item); direct shell access to the host is blocked from this run, the feed was read through the web fetcher"
+  }
+ ],
+ "basis": {
+  "workbook_modified_time": "2026-12-16T09:15:15.469Z",
+  "method": "Drive metadata of the master read at the start of the run (modified 2026-12-16T09:15:15.469Z); the private export taken by the SE3 benchmarks thread at that exact modified time (tools/workbook-xlsx-to-json.py) was used as the basis; it stays outside Git"
+ },
+ "plans": [
+  {
+   "plan_id": "WP-20261216-integrarobot-expertos-robotica",
+   "file": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
+   "sha256": "f5a9e62301c83a81767b8c533e8929145c3e217acf607053ba1825f1b5469512",
+   "operations": 4,
+   "cells": 17,
+   "private_cells": 0,
+   "preflight": "17 cells to write, 0 already written, 0 conflicts"
+  }
+ ],
+ "items": [
+  {
+   "order": 1,
+   "item_id": "openai-skydive",
+   "outcome": "out_of_scope",
+   "ops": []
+  },
+  {
+   "order": 2,
+   "item_id": "genmo-mochi-2",
+   "outcome": "planned",
+   "ops": [
+    "op-001"
+   ]
+  },
+  {
+   "order": 3,
+   "item_id": "unitree-robotskills",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 4,
+   "item_id": "generalist-gen-1-6",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 5,
+   "item_id": "nvidia-robota-rsi",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 6,
+   "item_id": "current-robotics-currentdojo",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 7,
+   "item_id": "artificial-analysis-aa-robotics",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 8,
+   "item_id": "reflection-rm-1",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 9,
+   "item_id": "roboforce-rf-0-5",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 10,
+   "item_id": "nvidia-form-hoi",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 11,
+   "item_id": "instinct-instinctgrind",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 12,
+   "item_id": "neuralink-robotic-arm",
+   "outcome": "out_of_scope",
+   "ops": []
+  },
+  {
+   "order": 13,
+   "item_id": "amazon-rivr-austin",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 14,
+   "item_id": "diden-humanoid",
+   "outcome": "planned",
+   "ops": [
+    "op-002"
+   ]
+  },
+  {
+   "order": 15,
+   "item_id": "hyprlabs-roobot",
+   "outcome": "planned",
+   "ops": [
+    "op-003"
+   ]
+  },
+  {
+   "order": 16,
+   "item_id": "bfl-mimic",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 17,
+   "item_id": "noble-moby",
+   "outcome": "already_incorporated",
+   "ops": []
+  },
+  {
+   "order": 18,
+   "item_id": "lg-ul-3115",
+   "outcome": "pending_verification",
+   "ops": []
+  },
+  {
+   "order": 19,
+   "item_id": "westmag-series-a",
+   "outcome": "pending_verification",
+   "ops": []
+  },
+  {
+   "order": 20,
+   "item_id": "pollen-microduck",
+   "outcome": "planned",
+   "ops": [
+    "op-004"
+   ]
+  }
+ ],
+ "counts": {
+  "planned": 4,
+  "already_incorporated": 11,
+  "out_of_scope": 2,
+  "pending_verification": 2,
+  "pending_decision": 0,
+  "note": "item 14 is planned as an identity row while its 30 kg lift claim stays pending"
+ },
+ "simulation": {
+  "plan_simulate": "passed on a copy of the export",
+  "check_public": "passed (repository unchanged)",
+  "blocked_checks": "check-workbook, export-database and sync-humanoids fail on the unchanged baseline export as well as on the simulated one: Deployment Updates sheet row 77 (du_001d1e35f94e), prior_revisions rec_robotera_chinapost_hz_001 fe32515b9bfd… is not a stored revision of that record. Pre-existing and independent of this plan; it must be resolved (or confirmed as a local-store artefact) before the phase-3 export"
+ },
+ "known_pending_rechecked": "not rechecked in this run; entries unchanged",
+ "next": "Codex, automation 'Incorporar newsletters a Why Humanoid?' (daily 15:00 Europe/Madrid): preflight on the live sheet, write the 17 literal cells, read back and give the receipt. Then Claude: independent readback and publication (phase 3)."
+}
