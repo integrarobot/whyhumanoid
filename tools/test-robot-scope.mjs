@@ -152,11 +152,11 @@ test('cards: reviewed short titles, names as recorded, latest recorded status an
   assert.deepEqual(cardTitleProblems(s, titles), []);
   // A title that says more than the records, or a long card without a reviewed title, is refused.
   const bad = structuredClone(titles);
-  bad.titles.dep_jrwest_multifunctional_railway_machinery = { title: 'JR-West · Humanoid fleet', excerpts: ['JR-West', 'humanoid fleet'] };
+  bad.titles['/deployments/jrwest-multifunctional-railway-machinery/'] = { title: 'JR-West · Humanoid fleet', excerpts: ['JR-West', 'humanoid fleet'] };
   assert(cardTitleProblems(s, bad).some((p) => p.includes('humanoid fleet')));
-  delete bad.titles.dep_ant_guoda_shanghai_trial;
-  assert(cardTitleProblems(s, bad).some((p) => p.startsWith('dep_ant_guoda_shanghai_trial: title of')));
-  assert(s.entries.every((e) => e.title.length <= CARD_TITLE_MAX || titles.titles[e.entry_id]));
+  delete bad.titles['/deployments/ant-guoda-shanghai-trial/'];
+  assert(cardTitleProblems(s, bad).some((p) => p.startsWith('/deployments/ant-guoda-shanghai-trial/: title of')));
+  assert(s.entries.every((e) => e.title.length <= CARD_TITLE_MAX || titles.titles[e.path]));
 
   const rows = JSON.parse(readFileSync(new URL('../data/preview/deployments.json', import.meta.url), 'utf8')).rows;
   const ctx = { titles, cases: new Map(publicCases(rows).map((c) => [c.id, c])) };
@@ -164,19 +164,24 @@ test('cards: reviewed short titles, names as recorded, latest recorded status an
   const card = (id) => { const i = page.indexOf(`id="${id}"`); return page.slice(i, page.indexOf('</li><li class="dc rs-item"', i) + 5); };
   const jr = card('jrwest-multifunctional-railway-machinery');
   assert.match(jr, /<h3 class="dc-h rs-h"><a href="\/deployments\/jrwest-multifunctional-railway-machinery\/">JR-West · Railway work robots and heavy machinery<\/a><\/h3>/);
-  assert.match(jr, /Organisations<\/span> Nishinihon Electric System \(JR-West Group\); West Japan Railway Company \(JR-West\)/);
+  assert.match(jr, /<p class="rs-org">Nishinihon Electric System \(JR-West Group\); West Japan Railway Company \(JR-West\)<\/p>/);
   assert.match(jr, /Latest recorded status/);
-  assert.match(jr, /not every record says this/);
-  assert.match(jr, /Mass-production humanoid railway work robot<\/span> <span class="rs-tags"><span class="rs-ty rs-ty-humanoid">Humanoid/);
-  assert.match(jr, /Announced \(planned or agreed\)/);
+  // The summary lists the names plainly; type, evidence and status by name are in the details.
+  const summary = jr.slice(0, jr.indexOf('<details'));
+  assert.match(summary, /<ul class="rs-names"><li>Multifunctional railway heavy machinery<\/li><li>ZIZAI multifunctional railway heavy machinery<\/li><li>Single-arm heavy-duty railway work robot<\/li><li>Mass-production humanoid railway work robot<\/li><\/ul>/);
+  assert.doesNotMatch(summary.replace(/data-text="[^"]*"/, ''), /no type|Man-Machine Synergy/);
+  assert.match(summary, /different phases \(in operation, operation claimed by the vendor, announced\)/);
+  const detail = jr.slice(jr.indexOf('<details'));
+  assert.match(detail, /<b>Mass-production humanoid railway work robot<\/b> <span class="dim">by<\/span> JR-West; Man-Machine Synergy Effectors; Nippon Signal \(joint development\)<br><span class="dim">Type:<\/span> Humanoid \(reading\) · <span class="dim">Family:<\/span> Humanoids · <span class="dim">Status in its records:<\/span> Announced \(planned or agreed\)/);
+  assert.match(detail, /4 names: Humanoid for 1 name, Other robot for 1 name, no type of its own for 2 names/);
   assert.match(jr, /they do not show these robots working together/);
   // Every original version and source stays, inside a details element that works without JavaScript.
-  assert.match(jr, /<details class="dc-more rs-detail"><summary>All names, versions and sources \(5 records\)/);
+  assert.match(jr, /<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type \(5 records\)/);
   for (const v of ['Original introduced in July 2024; not the new 2026 models', 'Heavy-work single-arm type announced October 2026', 'Mass-production humanoid type announced October 2026', 'JAF Mate']) assert(jr.includes(v), v);
   // The maker string is shown once, not before each model.
-  assert.equal(jr.replace(/data-text="[^"]*"/, '').split('JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)').length - 1, 1 + 5);
+  assert.equal(jr.replace(/data-text="[^"]*"/, '').split('JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)').length - 1, 4 + 5);
   // Search still finds the case by any name as recorded, including the contract title.
-  const e = s.entries.find((x) => x.entry_id === 'dep_jrwest_multifunctional_railway_machinery');
+  const e = s.entries.find((x) => x.path === '/deployments/jrwest-multifunctional-railway-machinery/');
   const text = jr.match(/data-text="([^"]*)"/)[1];
   for (const q of ['zizai', 'nippon signal', 'man-machine synergy effectors', 'nishinihon']) assert(text.includes(q), q);
   assert(text.includes(e.title.toLowerCase().replace(/&/g, '&amp;').replace(/'/g, '&#39;').slice(0, 60)));

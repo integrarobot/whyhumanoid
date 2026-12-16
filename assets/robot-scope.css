@@ -43,3 +43,8 @@ p.rs-lbl{margin:0 0 4px}
 /* The status chip shares the class "op" with the offer boxes of deployments.css; keep it a chip. */
 .rs-item .st.op{display:inline-block;padding:2px 6px;background:none;gap:0}
 .rs-ty-none{border:0;padding:0;font-style:italic}
+/* Summary kept short (review of 16ff7702): the names list is plain; types, statuses and makers by name are in the details. */
+.rs-names{gap:3px}
+.rs-names li{font-size:14.5px}
+.rs-note2{color:var(--bone-3)}
+.rs-byname{list-style:none;padding-left:0}

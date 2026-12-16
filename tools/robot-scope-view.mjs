@@ -53,7 +53,7 @@ const fold = (v) => String(v ?? '').toLowerCase();
 export function cardTitleProblems(s, titles) {
   const out = [];
   const t = titles?.titles ?? {};
-  const byId = new Map(s.entries.map((e) => [e.entry_id, e]));
+  const byId = new Map(s.entries.map((e) => [e.path, e]));
   for (const [id, x] of Object.entries(t)) {
     const e = byId.get(id);
     if (!e) { out.push(`${id}: no such entry`); continue; }
@@ -66,10 +66,10 @@ export function cardTitleProblems(s, titles) {
       else if (!fold(x.title).includes(fold(q).replace(/^not disclosed$/, 'undisclosed').replace(/^customers not disclosed$/, 'undisclosed customers'))) out.push(`${id}: excerpt "${q}" is not used in the title`);
     }
   }
-  for (const e of s.entries) if (e.title.length > CARD_TITLE_MAX && !t[e.entry_id]) out.push(`${e.entry_id}: title of ${e.title.length} characters needs a reviewed card title`);
+  for (const e of s.entries) if (e.title.length > CARD_TITLE_MAX && !t[e.path]) out.push(`${e.path}: title of ${e.title.length} characters needs a reviewed card title`);
   return out;
 }
-const cardTitle = (e, titles) => titles?.titles?.[e.entry_id]?.title ?? e.title;
+const cardTitle = (e, titles) => titles?.titles?.[e.path]?.title ?? e.title;
 
 // The robot name of the contract (server/src/deployments/robot-scope.js): maker and model, without repeating a prefix.
 const nameOf = (m, x) => (m && x && x.toLowerCase().startsWith(m.toLowerCase()) ? x : [m, x].filter(Boolean).join(' ')) || 'Robot not recorded';
@@ -102,57 +102,63 @@ function cardRobots(e, c) {
 function entryItem(e, ctx = {}) {
   const c = e.deployment_case ? ctx.cases?.get(e.deployment_case.deployment_id) : null;
   const names = cardRobots(e, c);
-  const makers = [...new Set(names.filter((x) => !x.linked).map((x) => x.maker ?? ''))];
-  const shared = makers.length === 1 && makers[0] && names.filter((x) => !x.linked).length > 1 ? makers[0] : null;
-  const label = (x) => {
-    const model = shared && x.maker === shared ? (x.model ?? x.name) : x.maker && x.model && !x.model.toLowerCase().startsWith(x.maker.toLowerCase()) ? x.model : x.name;
-    const inner = x.r?.page ? `<a href="${esc(x.r.page)}">${esc(model)}</a>` : esc(model);
-    const maker = !shared && x.maker && model !== x.name ? ` <span class="rs-mk">${esc(x.maker)}</span>` : '';
-    const type = x.r?.scope ? `<span class="rs-ty rs-ty-${esc(x.r.scope)}">${esc(TYPE[x.r.scope])}<span class="dim"> · ${x.evidence === 'documented' ? 'documented' : 'reading'}</span></span>` : '<span class="rs-ty rs-ty-none">no type for this name</span>';
-    const st = x.statuses.length ? `<span class="rs-rst">${esc(x.statuses.join('; '))}</span>` : x.linked ? `<span class="rs-rst dim">${x.r?.page?.startsWith('/humanoids/') ? 'Catalogue robot linked to the case' : 'Model linked to the case'}</span>` : '';
-    return `<li><span class="rs-nm">${inner}${maker}</span> <span class="rs-tags">${type}${st}</span></li>`;
-  };
-  const robotsHtml = names.length ? `${shared ? `<p class="rs-shared"><span class="rs-lbl">Maker as recorded</span> ${esc(shared)}</p>` : ''}<ul class="rs-names">${names.map(label).join('')}</ul>` : '<p class="dim">Robot not recorded</p>';
-
-  // Robot type: what the names in the records say, kept apart from the families and from any claim that they work together.
   const named = names.filter((x) => !x.linked);
-  const n = (sc) => named.filter((x) => x.r?.scope === sc).length;
-  const none = named.filter((x) => !x.r?.scope).length;
-  const caseBases = e.class_basis.filter((b) => b.basis !== 'reviewed_class');
-  const parts = [n('humanoid') ? `Humanoid for ${plural(n('humanoid'), 'name', 'names')}` : '', n('other') ? `Other robot for ${plural(n('other'), 'name', 'names')}` : '', none ? `no type for ${plural(none, 'name', 'names')}` : ''].filter(Boolean);
-  const CASE_BASIS = { catalogue_relation: 'a relation to a Humanoids catalogue robot', catalogue_family: 'a Humanoids catalogue family, generation not stated', programme_family: 'a reviewed programme family', other_robots_case: 'an Other Robots atlas case' };
-  const caseType = caseBases.length ? ` Case type documented by ${esc([...new Set(caseBases.map((b) => CASE_BASIS[b.basis]))].join('; '))}.` : '';
-  const together = e.scopes.length > 1 && !e.other_robots_cases.some((oc) => oc.humanoid_coexistence === 'documented') ? ' The records name more than one robot type under one case; they do not show these robots working together.' : '';
-  const classLine = `<p class="rs-class"><span class="rs-lbl">Robot type</span> ${e.scopes.length ? esc(scopeText(e)) : 'Not established'}${parts.length ? ` <span class="dim">(by name as recorded: ${esc(parts.join(', '))})</span>` : ''}.${caseType}${together}</p>`;
+  const linked = names.filter((x) => x.linked);
+  const makers = [...new Set(named.map((x) => x.maker ?? ''))];
+  const shared = makers.length === 1 && makers[0] && named.length > 1 ? makers[0] : null;
+  // The summary: each name as recorded once, without the shared maker prefix; the rest is in the details.
+  const short = (x) => (shared && x.maker === shared ? (x.model ?? x.name) : x.name);
+  const robotsHtml = named.length ? `<ul class="rs-names">${named.map((x) => `<li>${x.r?.page ? `<a href="${esc(x.r.page)}">${esc(short(x))}</a>` : esc(short(x))}</li>`).join('')}</ul>` : '<p class="dim">Robot not recorded</p>';
 
-  const famKnown = e.families.map((f) => FAMILY_LABELS[f]);
-  const famNone = named.filter((x) => !(x.r?.families?.length)).length;
-  const family = famKnown.length ? `${esc(famKnown.join(', '))}${famNone && named.length > 1 && !caseBases.length ? ` <span class="dim">(not established for ${plural(famNone, 'name', 'names')})</span>` : ''}` : 'Not established';
+  // Robot type, with a short note when the records cover different types or phases. Never a claim that they work together.
+  const statuses = [...new Set(named.flatMap((x) => x.statuses))];
+  const mixedTypes = e.scopes.length > 1 && !e.other_robots_cases.some((oc) => oc.humanoid_coexistence === 'documented');
+  const notes = [
+    mixedTypes ? 'more than one robot type' : '',
+    statuses.length > 1 ? `different phases (${statuses.map((x) => x.replace(/ \(.*\)$/, '').replace(/,.*$/, '').toLowerCase()).join(', ')})` : '',
+  ].filter(Boolean);
+  const note = notes.length ? ` <span class="rs-note2">The records cover ${esc(notes.join(' and '))}${mixedTypes ? '; they do not show these robots working together' : ''}.</span>` : '';
+  const evid = [...new Set(e.class_basis.map((b) => b.evidence))];
+  const typeText = e.scopes.length ? `${esc(scopeText(e))} <span class="dim">(${esc(evid.length > 1 ? 'documented and reading' : evid[0] === 'documented' ? 'documented' : 'reading of the names as recorded')})</span>` : 'Not established from the records';
+  const classLine = `<p class="rs-class"><span class="rs-lbl">Robot type</span> ${typeText}.${note}</p>`;
+
   const task = `${esc(e.tasks.filter((t) => t.match !== 'crosswalk').map((t) => t.label).join('; '))}${e.tasks.some((t) => t.match === 'crosswalk') ? ` <span class="dim">(also under ${esc(e.tasks.filter((t) => t.match === 'crosswalk').map((t) => t.label).join(', '))})</span>` : ''}`;
 
+  // The details keep the rigour: every maker, type, evidence and status by name, each record with its version and
+  // source, and why the case has its robot type.
+  const CASE_BASIS = { catalogue_relation: 'a relation to a Humanoids catalogue robot', catalogue_family: 'a Humanoids catalogue family, generation not stated', programme_family: 'a reviewed programme family', other_robots_case: 'an Other Robots atlas case' };
+  const n = (sc) => named.filter((x) => x.r?.scope === sc).length;
+  const none = named.filter((x) => !x.r?.scope).length;
+  const parts = [n('humanoid') ? `Humanoid for ${plural(n('humanoid'), 'name', 'names')}` : '', n('other') ? `Other robot for ${plural(n('other'), 'name', 'names')}` : '', none ? `no type of its own for ${plural(none, 'name', 'names')}` : ''].filter(Boolean);
+  const caseBases = e.class_basis.filter((b) => b.basis !== 'reviewed_class');
+  const byName = `<p><span class="rs-lbl">By name as recorded</span> ${plural(named.length, 'name', 'names')}${parts.length ? `: ${esc(parts.join(', '))}` : ''}.${caseBases.length ? ` Case type documented by ${esc([...new Set(caseBases.map((b) => CASE_BASIS[b.basis]))].join('; '))}.` : ''}${e.families.length ? ` Family: ${esc(e.families.map((f) => FAMILY_LABELS[f]).join(', '))}.` : ' Family not established.'}</p>`;
+  const nameRow = (x) => `<li><b>${x.r?.page ? `<a href="${esc(x.r.page)}">${esc(x.model ?? x.name)}</a>` : esc(x.model ?? x.name)}</b>${x.maker ? ` <span class="dim">by</span> ${esc(x.maker)}` : ''}<br><span class="dim">Type:</span> ${x.r?.scope ? `${esc(TYPE[x.r.scope])} (${x.evidence === 'documented' ? 'documented' : 'reading'})` : 'none of its own'}${x.r?.families?.length ? ` · <span class="dim">Family:</span> ${esc(x.r.families.map((f) => FAMILY_LABELS[f]).join(', '))}` : ''}${x.statuses.length ? ` · <span class="dim">Status in its records:</span> ${esc(x.statuses.join('; '))}` : ''}${x.linked ? ` · ${x.r?.page?.startsWith('/humanoids/') ? 'catalogue robot linked to the case' : 'model linked to the case'}` : ''}</li>`;
   const bases = e.class_basis.length ? `<ul class="rs-basis">${e.class_basis.map((b) => `<li><span class="rs-ev rs-ev-${esc(b.evidence)}">${b.evidence === 'documented' ? 'Documented' : 'Reading'}</span> ${esc(TYPE[b.scope])}: ${esc(BASIS[b.basis].label)}${b.basis === 'reviewed_class' ? ` <span class="dim">(${esc(String(b.ref).split('|').pop())})</span>` : ''}${b.review_state === 'proposed' ? ' <span class="dim">(proposed, under review)</span>' : ''}</li>`).join('')}</ul>` : '<p class="dim">No documented basis for a robot type yet.</p>';
   const recs = (c?.public_records ?? []).map((r) => `<li><b>${esc(r.robot_model || 'Robot not recorded')}</b>${r.manufacturer ? ` <span class="dim">by</span> ${esc(r.manufacturer)}` : ''}<br><span class="dim">Version:</span> ${esc(r.robot_version || 'Not recorded')} · <span class="dim">Status as recorded:</span> ${esc(statusWords(r.operational_status))}<br><span class="dim">Source:</span> ${r.source_url ? `<a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_title || r.source_url)}</a>` : esc(r.source_title || 'Not recorded')}${r.source_publisher ? `, ${esc(r.source_publisher)}` : ''}${r.publication_date ? ` (${esc(day(r.publication_date))})` : ''}</li>`).join('');
-  const detail = `<details class="dc-more rs-detail"><summary>${c ? `All names, versions and sources (${plural(c.public_records.length, 'record', 'records')})` : 'Names as recorded and robot type basis'}</summary>
-${e.organisations.length ? `<p><span class="rs-lbl">Organisations as recorded</span> ${esc(e.organisations.join('; '))}</p>` : ''}${recs ? `<ol class="rs-recs">${recs}</ol>` : `<ul class="rs-recs">${e.robots.map((r) => `<li>${esc(r.name)}</li>`).join('')}</ul>`}
+  const detail = `<details class="dc-more rs-detail"><summary>${c ? `All names, versions, sources and robot type (${plural(c.public_records.length, 'record', 'records')})` : 'Names as recorded and robot type'}</summary>
+${e.organisations.length ? `<p><span class="rs-lbl">Organisations as recorded</span> ${esc(e.organisations.join('; '))}</p>` : ''}
+<p class="rs-lbl">Robots as named in the records</p><ul class="rs-recs rs-byname">${[...named, ...linked].map(nameRow).join('')}</ul>
+${byName}
+${recs ? `<p class="rs-lbl">Records</p><ol class="rs-recs">${recs}</ol>` : ''}
 <p class="rs-lbl">Why this robot type</p>${bases}</details>`;
 
   const links = [
     e.deployment_case ? `<a href="${esc(e.deployment_case.path)}">Deployments case</a> <span class="dim">(${plural(e.deployment_case.records, 'record', 'records')}, ${plural(e.deployment_case.sources, 'source', 'sources')}, ${esc(e.deployment_case.reported_by.toLowerCase())})</span>` : '',
     ...e.other_robots_cases.map((oc) => `<a href="${esc(oc.path)}">Other Robots case</a>${oc.humanoid_coexistence && oc.humanoid_coexistence !== 'none_reported' ? ` <span class="dim">(humanoids: ${esc(oc.humanoid_coexistence === 'documented' ? 'documented alongside' : 'conceptual only')})</span>` : ''}`),
+    ...linked.filter((x) => x.r?.page).map((x) => `<a href="${esc(x.r.page)}">${esc(x.name)}</a>`),
   ].filter(Boolean).join(' · ');
   const title = cardTitle(e, ctx.titles);
   const text = [...new Set([e.title, title, ...e.organisations, ...e.robots.map((r) => r.name), ...(c?.public_records ?? []).flatMap((r) => [r.manufacturer, r.robot_model, r.robot_version])].filter(Boolean).map((v) => String(v).trim().toLowerCase()))].join(' ');
-  const many = (c?.public_records?.length ?? 0) > 1 && new Set(c.public_records.map((r) => statusWords(r.operational_status))).size > 1;
   return `<li class="dc rs-item" id="${esc(entryAnchor(e))}" data-scopes="${esc(e.scopes.join('|'))}" data-tasks="${esc(e.tasks.map((t) => t.key).join('|'))}" data-families="${esc(e.families.join('|'))}" data-sector="${esc(e.sectors.join('|'))}" data-country="${esc(e.countries.join('|'))}" data-status="${esc(e.status.key)}" data-text="${esc(text)}">
 <h3 class="dc-h rs-h"><a href="${esc(e.path)}">${esc(title)}</a></h3>
-${title !== e.title ? `<p class="rs-org"><span class="rs-lbl">Organisations</span> ${esc(e.organisations.join('; ') || 'Not recorded')}</p>\n` : ''}<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ${esc(e.status.key)}">${esc(e.status.as_recorded ?? e.status.label)}</span> <span class="dim">${e.status.as_of ? `as of ${esc(day(e.status.as_of))}` : 'source date unknown'}${many ? '; not every record says this, see each name' : ''} · ${e.kind === 'deployment_case' ? 'Deployments' : 'Other Robots atlas'}</span></p>
+${title !== e.title ? `<p class="rs-org">${esc(e.organisations.join('; ') || 'Organisation not recorded')}</p>\n` : ''}<p class="dc-s"><span class="rs-lbl">Latest recorded status</span> <span class="st ${esc(e.status.key)}">${esc(e.status.as_recorded ?? e.status.label)}</span> <span class="dim">${e.status.as_of ? `as of ${esc(day(e.status.as_of))}` : 'source date unknown'} · ${e.kind === 'deployment_case' ? 'Deployments' : 'Other Robots atlas'}</span></p>
 <div class="rs-body">
-<div class="rs-robots"><p class="rs-lbl">${names.length > 1 ? 'Robots as named in the records' : 'Robot as named in the records'}</p>${robotsHtml}</div>
+<div class="rs-robots"><p class="rs-lbl">${named.length > 1 ? 'Robots' : 'Robot'}</p>${robotsHtml}</div>
 <dl class="dc-kv rs-facts">
 <div><dt>Task</dt><dd>${task}</dd></div>
-<div><dt>Family</dt><dd>${family}</dd></div>
 <div><dt>Sector</dt><dd>${esc(e.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</dd></div>
 <div><dt>Country</dt><dd>${esc(e.countries.join(', '))}</dd></div>
+<div><dt>Family</dt><dd>${esc(e.families.map((f) => FAMILY_LABELS[f]).join(', ') || 'Not established')}</dd></div>
 </dl>
 </div>
 ${classLine}
