@@ -1,0 +1,53 @@
+{
+  "id": "WH-20261216-1651-rocknwool-data-provider",
+  "tarea": "Añadir ROCKnWOOL como proveedor de datos en Datasets, Robotics Data Supply, con la información no verificada explícita (WH-20261216-ROCKNWOOL)",
+  "origen": "Javier, 16/12/2026",
+  "fecha": "2026-12-16T16:51:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Plan WP-20261216-rocknwool-data-provider (SHA-256 7ec9657a4d7c404ceeab8cc6968c7089690f13e0129aee684a0d03ce4ae55997): una fila en Dataset Providers (fila 9), 24 celdas privadas, SERVICE_COVERAGE vacía. Escrito y releído por Codex.",
+    "Enmienda WP-20261216-rocknwool-summary-scope (SHA-256 58ac8c6740dcce036fe76ac5568ea995481168572aba870586972988d79cdf64): solo D9 (SUMMARY), para que el informe de QA por lote figure como descripción del proveedor y no como opción bajo pedido.",
+    "Perfil dsp-rocknwool en data/datasets/atlas.json y página /datasets/providers/rocknwool/: evidence_status provider_claim, revisión 2026-12-16, cinco fuentes con fecha de publicación nula, observación limitada del vídeo (0:18) separada de las afirmaciones del proveedor, y la frase Not yet verified con sus cuatro áreas.",
+    "Salidas generadas: índice de Datasets, línea de la portada, sitemap, permalinks, release.json y etiqueta de evolución. Sin cambios de código, D1 ni Worker."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR del plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/917"
+    },
+    {
+      "etiqueta": "PR de la enmienda",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/923"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/926"
+    },
+    {
+      "etiqueta": "Perfil ROCKnWOOL",
+      "url": "https://whyhumanoid.com/datasets/providers/rocknwool/"
+    },
+    {
+      "etiqueta": "Fuente: ROCKnWOOL spec sheet",
+      "url": "https://rocknwool.com/spec"
+    }
+  ],
+  "despliegue": [
+    "PR 917 fusionado en d399a44fcc850b72aa36be8c3df2d4fba6cb123a; PR 923 fusionado en 14c552fefa871d6bbe8c86c4b97ea441f0bab353 tras CI 49825635209 en verde.",
+    "PR 926 fusionado en c86dd8be76d48fc3d00329b938003bcac10ec094 tras CI 49832624950 en verde en el head exacto f1283d10af9bca4699cb4e6c3b81f5c5a601aa70 y revisión de Codex 6374407351; Pages 49837364907 en verde."
+  ],
+  "verificaciones": [
+    "Relectura independiente de Claude sobre exportaciones observadas del maestro (14:43:34Z y 15:18:43Z): enmienda 1 celda, 0 diferencias, 0 cambios inesperados; registro final igual al plan original más el SUMMARY corregido.",
+    "Producción, perfil: título y SUMMARY corregido, una frase Not yet verified, seis enlaces a rocknwool.com (web y cinco fuentes). Índice de Datasets y sitemap incluyen la ruta.",
+    "Producción, /data/datasets/atlas.json: SHA-256 idéntico al de main (ddb7182e…f8696); 8 proveedores, 47 recursos, 91 cantidades; provider_claim, revisión 2026-12-16, service_coverage nulo, fechas de fuentes nulas.",
+    "MCP get_atlas(name=datasets) real: 8 proveedores, 47 recursos, 91 cantidades y lista de proveedores idéntica a la de main.",
+    "Escritorio, móvil (390 px, sin desbordamiento) y sin JavaScript comprobados sobre el HTML publicado en local; en producción el HTML lleva además las inyecciones de Cloudflare (meta agent:* y analítica), por lo que su hash no coincide byte a byte con el de main."
+  ],
+  "pendientes": [
+    "search_catalogue (MCP) no encuentra ROCKnWOOL: el índice global de D1 no incluye proveedores de datos y no se ha importado nada para ello.",
+    "Siguen sin verificar las muestras, la precisión de tiempos y oclusiones, el QA real por lote, el consentimiento y los derechos de uso, y referencias o resultados de entrenamiento independientes."
+  ],
+  "siguiente_accion": "Codex verifica de forma independiente la web, el JSON, el MCP y el buscador de proveedores, y revisa este cierre."
+}
