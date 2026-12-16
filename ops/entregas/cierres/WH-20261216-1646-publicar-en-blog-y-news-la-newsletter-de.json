@@ -1,0 +1,53 @@
+{
+  "id": "WH-20261216-1646-publicar-en-blog-y-news-la-newsletter-de",
+  "tarea": "Publicar en Blog y News la newsletter del 16 de diciembre de 2026 («Los robots humanoides van a disparar la demanda de expertos en robótica»), con titulares revisados e historiales de noticias por empresa",
+  "origen": "Encargo de Codex WH-EDITORIAL-WEEKLY-2026-12-16, dentro de la actualización semanal autorizada por Javier",
+  "fecha": "2026-12-16T16:46:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Blog: traducción fiel al inglés del artículo principal (nueve bloques, uno de ellos la cita sobre la paradoja de Jevons), solo texto. Se quitan la imagen de cabecera y las dos líneas horizontales. Tras la revisión de Codex, el subtítulo usa el título inglés de la guía (Humanoid Robots: The Opportunity) y la prosa inglesa escribe whyhumanoid en minúsculas; el original español archivado conserva «Robots Humanoides: la oportunidad» y «Whyhumanoid».",
+    "News: las 20 noticias de Más noticias en su orden original, con los 25 enlaces ordinarios de la edición, emojis, negritas y matices (predicción frente a tareas completadas, simulación frente a resultados físicos, puntos frente a porcentajes, ensayos internos con reintentos, horas de grabación humana, objetivo frente a entregas, certificación solo de software). Los cuatro encabezados temáticos de la fuente quedan como encabezado de nivel 2 al inicio de las noticias 1, 6, 11 y 16, en el original y en la traducción.",
+    "20 titulares revisados ligados al SHA-256 del cuerpo de cada noticia. La fecha original (16 de diciembre de 2026) queda separada de las de obtención, traducción y revisión.",
+    "Historiales por empresa: 20 noticias nuevas (10 con relación y 10 sin empresa en el catálogo, con sus nombres sin resolver listados) y 9 noticias anteriores cuyos nombres ya casan con identidades canónicas (Highlanders con N, Instinct Robotics, Duraloy Technologies, Lingyi iTech, RIVR, Minerva Humanoids con Roger y Sereact), conservando sus relaciones previas. Se rechazan coincidencias falsas: Tokyo (lugar del evento y Universidad de Tokio, no Tokyo Robotics) y los candidatos «Not disclosed». El G1 sin fabricante de FORM-HOI queda sin enlazar.",
+    "Sin cambios en cuerpos, titulares, correcciones, identificadores ni direcciones anteriores. El Daily del 16 de diciembre sigue destacado en /news/ y no se reescribe ni se reenvía."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Artículo en Blog",
+      "url": "https://whyhumanoid.com/blog/nl-2026-12-16-los-robots-humanoides-van-a-disparar/"
+    },
+    {
+      "etiqueta": "Primera noticia",
+      "url": "https://whyhumanoid.com/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/01/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "PR924",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/924"
+    }
+  ],
+  "despliegue": [
+    "PR924, head revisado y aceptado por Codex 4f1dbc2d8418286051a581265a235c219cba31d8: CI 49832153959 correcto; fusión normal fijada al head 912da7703a52e44d31734d82862cde6f9f98dd86.",
+    "Pages 49836099442 de la fusión quedó cancelado al entrar la PR921 (solo registros en ops); el main siguiente 3c854a5daf6a4a102acbe90d73e53844341ec78d incluye la fusión y Pages 49836297847 terminó correcto. Ese es el despliegue efectivo.",
+    "El CI de main 49836105043 (912da770) y 49836302782 (3c854a5d) seguía en curso al redactar este cierre; no se declara correcto aquí.",
+    "Sin cambios en el maestro, el Worker, D1, la API, el MCP, el acceso, la red ni las credenciales. Sin correos ni campañas."
+  ],
+  "verificaciones": [
+    "Fuente: el body_html transportado por Codex tiene el SHA-256 318cb6014ffe35696532f37948693dbee31c714d539c3d311d63fe6a268d6e58; Claude no pudo leer integrarobot.com desde su sesión.",
+    "Locales sobre el head aceptado: editorial, empresas y Daily 75/75; CSP 7/7 y 0 problemas; guardia pública correcta; build-pages --check al día; tienda editorial 124 ediciones listadas, ingeridas y listas; relaciones de empresa 950 noticias, 174 empresas, 0 errores, 0 pendientes de revisión e incremental a 0. Repetir la ingesta y el registro de empresas escribe 0 archivos.",
+    "Comprobación pública de Claude tras Pages 49836297847: los 50 archivos publicados que cambió la PR924 responden HTTP 200 y son idénticos byte a byte al repositorio, una vez quitadas solo las cuatro metaetiquetas agent:* que inyecta el borde en todas las páginas.",
+    "Verificación pública independiente de Codex a las 2026-12-16T15:45:50.104Z: 44 rutas, 1.817 comparaciones de cuerpo completo y 2.077 enlaces de fuente correctos (Blog nuevo, 20 fichas, índices y archivos anuales, alias, caso Humanoid robot frenzy, 15 perfiles de empresa afectados, directorio y Related companies, búsqueda por Jevons y Microduck y Daily del 16 de diciembre intacto). Producción con 124 artículos en Blog y 950 noticias en News.",
+    "Archivo de Integrarobot: 124 URL canónicas con sus fechas y las 7 páginas con paginación por cursor coinciden con el inventario; 123 ediciones históricas responden HTTP 200, 122 con cuerpo y 1 solo de pago con body_html nulo; 19 diferencias de hash solo de marcado, sin cambios sustantivos."
+  ],
+  "pendientes": [
+    "Límites de cobertura declarados por Codex: 28 vistas previas de pago o no disponibles y una edición solo de pago sin body_html no permiten revalidar completo el contenido histórico; no son fallos HTTP.",
+    "10 noticias nuevas quedan sin empresa del catálogo, con sus nombres listados; no se crean empresas ni se escribe en el maestro.",
+    "El aviso de Codex lo aporta Codex en el mismo PR de registros. La entrega a Javier no se acredita aquí."
+  ],
+  "siguiente_accion": "La próxima newsletter sigue el mismo procedimiento: paquete, simulación, ingesta, titulares, evaluación de empresas, PR con revisión del head exacto y verificación pública antes del cierre."
+}
