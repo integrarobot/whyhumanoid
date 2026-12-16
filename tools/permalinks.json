@@ -9541,7 +9541,8 @@
     "/datasets/providers/human-archive/",
     "/datasets/providers/humyn-labs/",
     "/datasets/providers/mecka/",
-    "/datasets/providers/toloka/"
+    "/datasets/providers/toloka/",
+    "/datasets/providers/rocknwool/"
   ],
   "wiki": [
     "/wiki/",
