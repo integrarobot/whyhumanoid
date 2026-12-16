@@ -21,7 +21,7 @@
   {
    "plan_id": "WP-20261216-integrarobot-expertos-robotica",
    "file": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
-   "sha256": "f5a9e62301c83a81767b8c533e8929145c3e217acf607053ba1825f1b5469512",
+   "sha256": "18bc66ac78794db588867957f0da35e383c716ac66e464789a9d03730989799e",
    "operations": 4,
    "cells": 17,
    "private_cells": 0,
@@ -169,7 +169,7 @@
  "simulation": {
   "plan_simulate": "passed on a copy of the export",
   "check_public": "passed (repository unchanged)",
-  "blocked_checks": "check-workbook, export-database and sync-humanoids fail on the unchanged baseline export as well as on the simulated one: Deployment Updates sheet row 77 (du_001d1e35f94e), prior_revisions rec_robotera_chinapost_hz_001 fe32515b9bfd… is not a stored revision of that record. Pre-existing and independent of this plan; it must be resolved (or confirmed as a local-store artefact) before the phase-3 export"
+  "blocked_checks": "check-workbook, export-database and sync-humanoids fail on the unchanged baseline export as well as on the simulated one: Deployment Updates sheet row 77 (du_001d1e35f94e), a prior_revisions reference to a Deployments record is not a stored revision of that record (record id kept out of Git). Pre-existing and independent of this plan; it must be resolved (or confirmed as a local-store artefact) before the phase-3 export"
  },
  "known_pending_rechecked": "not rechecked in this run; entries unchanged",
  "next": "Codex, automation 'Incorporar newsletters a Why Humanoid?' (daily 15:00 Europe/Madrid): preflight on the live sheet, write the 17 literal cells, read back and give the receipt. Then Claude: independent readback and publication (phase 3)."

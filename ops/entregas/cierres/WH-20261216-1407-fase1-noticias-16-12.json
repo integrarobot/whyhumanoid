@@ -33,7 +33,7 @@
     "Libro: modificado 2026-12-16T09:15:15.469Z según los metadatos de Drive; se usó la exportación privada tomada a esa misma hora.",
     "workbook-plan check (64 planes) y preflight: 17 celdas por escribir, 0 ya escritas, 0 conflictos; simulate sobre una copia en verde; check-public en verde.",
     "Fuentes primarias leídas: blog de Genmo (14/12), página de productos de Diden Robotics, blog de HYPRLABS (10/12), press kit de Microduck, nota de LG (14/12) y página de Westmag (14/12).",
-    "check-workbook y export-database fallan ya sobre el libro sin el plan: Deployment Updates fila 77 (du_001d1e35f94e), prior_revisions de rec_robotera_chinapost_hz_001 no es una revisión guardada. Es previo e independiente de este plan."
+    "check-workbook y export-database fallan ya sobre el libro sin el plan: Deployment Updates fila 77 (du_001d1e35f94e), una referencia de prior_revisions a un registro de Deployments no es una revisión guardada. Es previo e independiente de este plan."
   ],
   "pendientes": [
     "Escritura y relectura de las 17 celdas (Codex).",

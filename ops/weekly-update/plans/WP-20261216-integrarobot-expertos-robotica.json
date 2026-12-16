@@ -208,7 +208,7 @@
       "new_information": "Small-scale Austin tests of robots that carry packages to doors.",
       "entity": {
         "exists": true,
-        "where": "Other Robots A96 (RIVR / Amazon delivery robots) and Deployments case dep_amazon_rivr_austin_delivery_field_test_2026"
+        "where": "Other Robots A96 (RIVR / Amazon delivery robots) and the Deployments case of its Austin field test"
       },
       "outcome": "already_incorporated",
       "ops": [],
