@@ -35,7 +35,7 @@
     }
   ],
   "despliegue": [
-    "PR 919 fusionado en a23ea1796ee436a23b760727b01d72f517b38242 desde el head exacto 05defcedab9b592bdd233f4577162c231c057402, aceptado por Javier y Codex; el SHA se comprobó en la operación de fusión.",
+    "PR 919 fusionado en a23ea1796ee436a23b760727b01d72f517b38242 desde el head exacto 05defcedab9b592bdd233f4577162c231c057402, solicitado por Javier, revisado y aceptado por Codex; el SHA se comprobó en la operación de fusión.",
     "CI 49818745666 sobre 05defced. El intento 1 falló en un solo paso ajeno al diff: verify-planner-physics.mjs --extended agotó 180 s esperando #ph-save. El mismo verificador (blob 9c0b77f4) pasó en 9655932d y en ca5b7499 (CI 49819028725), y la diferencia entre ramas solo afecta a presentación y ops. El intento 2 (rerun-failed-jobs, sin commits de código) terminó en success: test 153513236198 y dependency-audit 153513241072.",
     "GitHub Pages 49827831372 success. Sin Worker, D1 ni maestro."
   ],
