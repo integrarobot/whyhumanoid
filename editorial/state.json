@@ -1,6 +1,6 @@
 {
   "note": "Written by tools/editorial.mjs ingest: the last package and the content hash of every edition and original. No clock.",
-  "last_package_sha256": "bffa328a64a0b7de9c1a6f1f8b39bc4e775fff28377e2956874204fc6ff0d673",
+  "last_package_sha256": "9cb6426e7e9d68b2c7dd0c58b8cb43ba39775da91fc0c7915589448e3d1ee772",
   "editions": {
     "nl-2025-01-07-por-que-ahora-asi-entraron-los-llm": "ec28f5d10e462af2fff81a7fc7d417ad91bb7276a3456d5551150b5898472da2",
     "nl-2025-01-10-nvidia-hara-de-pegamento-entre-la": "1e6d40aeb1f692692d3f53dcd6756c338e864e0028c45b991cd86193752abac9",
@@ -125,7 +125,7 @@
     "nl-2026-11-25-why-humanoid": "1b9e81900e5a4a588bb8d83ffc011185d8ed52446b8e4468995e852778d6f5d0",
     "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta": "860b3a3db79cca57093f42166113249b19b9fabf9f015a2a8dd346d168bf61d8",
     "nl-2026-12-09-persona-el-framework-para-involucrar": "a9f414e1fcc99b8298b0bc65ed0a9bbca6a845a48022d178d0d6e54689d8aa76",
-    "nl-2026-12-16-los-robots-humanoides-van-a-disparar": "cfcbd5f635ed58c578d6dd24afe357a5c895c3bb1e0d680e4bcccfe420773ae9"
+    "nl-2026-12-16-los-robots-humanoides-van-a-disparar": "1821bac9df0d569d8bcd8238ab885e44d844a8c90a561a95e23f1cb2f6ffcda1"
   },
   "originals": {
     "nl-2025-01-07-por-que-ahora-asi-entraron-los-llm": "da15644528fdfeecba2745df5ada54058f337296b4b03c30c594f0ba0bd1ae15",
