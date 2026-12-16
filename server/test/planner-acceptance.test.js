@@ -25,10 +25,9 @@ function eventLeaks(history) {
   for (const [i, h] of history.entries()) {
     for (const k of Object.keys(h)) if (!EVENT_KEYS.includes(k)) leaks.push(`${i}: unexpected key ${k}`);
     if (h.item_id !== null && !/^itm_[A-Za-z0-9_-]{6,64}$/.test(h.item_id ?? '')) leaks.push(`${i}: item_id is not an id`);
-    const { item_id, ...rest } = h;
-    const text = JSON.stringify(rest);
-    if (text.includes(PRIVATE)) leaks.push(`${i}: private note`);
-    const other = text.split(PRIVATE).join(''); // the note marker itself contains the word THRESHOLD
+    if (JSON.stringify(h).includes(PRIVATE)) leaks.push(`${i}: private note`); // the whole event, item_id included
+    const { item_id, ...rest } = h; // only a validated id is left out of the numeric and threshold checks
+    const other = JSON.stringify(rest).split(PRIVATE).join(''); // the note marker itself contains the word THRESHOLD
     if (/(^|[^0-9])95([^0-9]|$)/.test(other) || /at_least|threshold|comparator/i.test(other)) leaks.push(`${i}: threshold`);
   }
   return leaks;
@@ -66,8 +65,9 @@ test('event leak check: ids may contain 95; a leaked note, threshold value or th
   assert.deepEqual(eventLeaks([{ ...ok, kind: 'comparator at_least' }]), ['0: threshold']);
   assert.deepEqual(eventLeaks([{ ...ok, threshold: { comparator: 'at_least', value: 95, unit: '%' } }]), ['0: unexpected key threshold', '0: threshold']);
   assert.deepEqual(eventLeaks([{ ...ok, notes: PRIVATE }]), ['0: unexpected key notes', '0: private note']);
-  assert.deepEqual(eventLeaks([{ ...ok, item_id: `itm_x ${PRIVATE}` }]), ['0: item_id is not an id']);
+  assert.deepEqual(eventLeaks([{ ...ok, item_id: `itm_x ${PRIVATE}` }]), ['0: item_id is not an id', '0: private note']);
   assert.deepEqual(eventLeaks([{ ...ok, item_id: 95 }]), ['0: item_id is not an id']);
+  assert.deepEqual(eventLeaks([{ ...ok, item_id: `itm_${PRIVATE}` }]), ['0: private note']); // a well-formed id carrying the note
 });
 
 test('schema-0018 is additive and idempotent, dry run first', async () => {
