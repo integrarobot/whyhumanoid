@@ -7847,7 +7847,7 @@
       "editions": [
         "source:undated:simulators-ecosystem"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 9,
       "cells": 98,
       "private_cells": 98,
@@ -7885,12 +7885,32 @@
         "limitation": "The previous-value comparison covers the Simulators tab only"
       },
       "publication_hold": {
-        "merge_authorised": false,
-        "pages_authorised": false,
+        "merge_authorised": true,
+        "pages_authorised": true,
         "d1_import": "not needed (the Simulators atlas is static)",
-        "reason": "The implementation PR waits for Codex acceptance and full exact-head CI; nothing is published yet."
+        "reason": "Codex approved the exact head c94c3fe5 explicitly (GitHub review 6367575502; review 6367350598 had approved ebcf1236), conditional on full CI, which passed."
       },
-      "next": "Do not write this plan again. Publish with the implementation PR after Codex acceptance and exact-head CI, then verify the web, API and MCP."
+      "next": "Do not write this plan again. Published and verified on 2026-12-16.",
+      "published": {
+        "implementation_pr": 906,
+        "merge": "22baec2815f1d7c1e79926b83d9a5a05248e787d",
+        "exact_head": "c94c3fe5ffea5c6877ed485fd900f4cb93617031",
+        "ci": "49757115053 success",
+        "pages": "pages build and deployment 49760832320 success",
+        "verified_at": "2026-12-16",
+        "public_checks": "Web pages, public JSON /data/simulators/atlas.json and MCP get_atlas name=simulators (29 simulators, 2 resources, ecosystem with 57 experiences, 8 pathways and 10 recipes; MCP copy identical to main)",
+        "d1_import": "not needed (the Simulators atlas is static)",
+        "follow_up_fix": {
+          "issue": "SIM-R09: shared workbench Export downloaded a null record after a failed load",
+          "pr": 912,
+          "exact_head": "6887a88657778f473f0cd70bbcadb97003beb009",
+          "approval": "GitHub review 6368334090",
+          "ci": "49765264483 success",
+          "merge": "06cb5babb81ef9a5f6102db91a3e183d2a9ecd5c",
+          "pages": "pages build and deployment 49768481952 success",
+          "public_acceptance": "GitHub review 6368645524"
+        }
+      }
     },
     {
       "plan_id": "WP-20261216-veho-spot-delivery-01",

@@ -1,0 +1,68 @@
+{
+  "id": "WH-20261216-1013-simulators-ecosistema",
+  "tarea": "Convertir /simulators en un catálogo y espacio de experimentación por objetivos (WH-SIMULATORS-ECOSYSTEM-20261216-01), sin quitar nada de lo existente.",
+  "origen": "Javier, aprobación del 16/12/2026; implementa Claude y revisa Codex.",
+  "fecha": "2026-12-16T10:13:02+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Cuatro vistas sobre registros comunes: Try a lab, Find your setup (objetivo, robot, equipo y sistema, con motivos y requisitos no cumplidos), Explore tools y Build your own.",
+    "Ocho recorridos por objetivo, diez recetas (cuatro probadas, seis sin ejecutar y marcadas así), comparador de alternativas frente a capas y continuación «Continue from here» en cada lab dedicado y en G1, Asimov y las repeticiones.",
+    "Lab de ejecuciones grabadas de manipulación: robosuite Lift y ManiSkill PickCube, scripts, salidas, recibos y hashes; nunca se presentan como física en vivo.",
+    "Maestro: ocho identidades nuevas en Simulators A25:L32 y ManiSkill H21:I21, escritas por Codex con plan acotado (PR 904) y releídas de forma independiente; atlas con 29 simuladores, 2 recursos y el ecosistema.",
+    "Correcciones de la revisión de Codex SIM-R01 a R08: estado del lab, versiones fijadas, capas, salvedades por sistema y versión, gráfico, continuación y acceso real (JSON público y MCP, sin ruta /v1/atlases/simulators).",
+    "Corrección SIM-R09: el Export compartido del workbench ya no se activa ni descarga sin un registro listo (antes un fallo de carga del lab de manipulación producía un JSON null); el enlace de descarga pierde su dirección obsoleta."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulators",
+      "url": "https://whyhumanoid.com/simulators/"
+    },
+    {
+      "etiqueta": "Recorridos",
+      "url": "https://whyhumanoid.com/simulators/pathways/"
+    },
+    {
+      "etiqueta": "Recetas",
+      "url": "https://whyhumanoid.com/simulators/recipes/"
+    },
+    {
+      "etiqueta": "Alternativas o capas",
+      "url": "https://whyhumanoid.com/simulators/compare/"
+    },
+    {
+      "etiqueta": "Lab de manipulación grabada",
+      "url": "https://whyhumanoid.com/simulators/labs/manipulation-runs/"
+    },
+    {
+      "etiqueta": "JSON público",
+      "url": "https://whyhumanoid.com/data/simulators/atlas.json"
+    },
+    {
+      "etiqueta": "PR 906",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/906"
+    },
+    {
+      "etiqueta": "PR 912",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/912"
+    }
+  ],
+  "despliegue": [
+    "PR 904 (plan) fusionado en cf28c45b; PR 906 (implementación) fusionado en 22baec28 desde el head exacto c94c3fe5 aprobado explícitamente por Codex (revisión 6367575502; la 6367350598 aprobó antes ebcf1236).",
+    "CI 49757115053 en verde en ese head; GitHub Pages 49760832320 success. Sin importación D1 ni despliegue de Worker.",
+    "SIM-R09: PR 912 fusionado en 06cb5babb81ef9a5f6102db91a3e183d2a9ecd5c desde el head 6887a886 aprobado por Codex (revisión 6368334090); CI 49765264483 en verde en ese head; GitHub Pages 49768481952 success."
+  ],
+  "verificaciones": [
+    "Escritura nativa de Codex: 98 celdas, 0 diferencias; relectura independiente de Claude desde una descarga propia: 98 celdas, 0 diferencias, 0 cambios inesperados y atlas regenerado idéntico.",
+    "Local en el head final: verificador del ecosistema 107/107 en navegador, workbench 110/110, paletizado correcto, 43 pruebas de Node y comprobaciones de build, CSP, public y plan correctas.",
+    "Producción: páginas de Simulators, recorridos, recetas y labs con su continuación; G1 antes que Asimov; JSON público con el ecosistema; MCP get_atlas simulators idéntico al atlas de main (29 simuladores, 2 recursos, 57 experiencias, 8 recorridos, 10 recetas).",
+    "SIM-R09: en local, verificador del ecosistema 112/112 (cinco regresiones del Export compartido) y workbench 110/110; en producción, aceptación pública de Codex (revisión 6368645524): su regresión separada 18/18 y el verificador 112/112 en https://whyhumanoid.com, JS públicos idénticos a 6887a886, JSON y MCP idénticos al atlas revisado y 42 rutas con HTTP 200."
+  ],
+  "pendientes": [
+    "SIM-R01 (altura de elevación de la semilla 2 en ManiSkill) queda explicado con successAtEnd y successFrames; Codex conserva su propia inspección.",
+    "Enlaces 1, 2 y 6 sin resolver y enlace 4 ambiguo: registrados, sin inventar contenido.",
+    "Seis recetas (RoboCasa, Isaac Lab, MuJoCo Playground, Menagerie, Drake y Webots) siguen sin ejecutar, cada una con su bloqueo registrado; no hay gasto nuevo."
+  ],
+  "siguiente_accion": "Codex contrasta producción y main; Javier revisa el conjunto en /simulators/."
+}
