@@ -8143,6 +8143,45 @@
         "separate_plan": "WP-20261216-rocknwool-data-provider",
         "no_other_plan_replayed": true
       }
+    },
+    {
+      "plan_id": "WP-20261216-atlas-hmgma-pilot-01",
+      "plan": "ops/weekly-update/plans/WP-20261216-atlas-hmgma-pilot-01.json",
+      "editions": [
+        "source:2026-12-16:boston-dynamics-x-atlas-hmgma-sequencing-poc",
+        "source:undated:boston-dynamics-techtalk-end-to-end-sequencing-hmgma"
+      ],
+      "status": "awaiting_write",
+      "operations": 4,
+      "cells": 105,
+      "private_cells": 105,
+      "public_plan_sha256": "140688f47eb31cf0ad2fa50e9d83d6823630f94c1e1ec86c30ecad2c507f7c3b",
+      "request": "WH-20261216-ATLAS-HMGMA-PILOT",
+      "scope": "Two source-specific evidence records appended to the existing case /deployments/bd-atlas-hmgma-rmac-2026/ (Deployments rows 595-596: record 005 for the dated X announcement, record 006 for the undated tech talk; Atlas, robot_version Not disclosed, pilot, proof_of_concept, vendor_claim, vendor_reported, no metrics) and their two additional_evidence milestones (Deployment Updates rows 135-136, du_3e939a86b6e8 and du_91552506f9d8, origin product_update; the talk milestone has no source date). The four existing records, the four existing milestones and every other tab stay unchanged.",
+      "private_payload": {
+        "sha256": "75f8794ff922cd7cc80d3e672f89803325565288255080a35e0ae2a3d8d0ff2b",
+        "channel": "unshared Drive file in Javier's My Drive; ID and SHA-256 delivered privately in the coordination thread"
+      },
+      "phase1_checks": "split, check --private and preflight against the master export at its modified time 2026-12-16T16:58:51.868Z (after the capacity preparation): 105 cells to write, 0 conflicts. Against the 15:18:43Z export only live market values differ. Simulated write changes only the four planned rows; the Deployment Updates validator reports 0 problems with both milestones and 2 coverage failures without them, so the records and milestones go together.",
+      "publication_plan": [
+        "After Codex's receipt: fresh private export, readback with the 16:58:51Z export as --previous (0 unexpected changes besides live market values; the four existing records byte for byte).",
+        "Static: export-database --only deployments (with --history-from for the existing catalogue_correction), export-deployment-updates, build-pages, build-site; audit-deployments 0 differences, check-reserved, verify-site.",
+        "D1, only after checking read/write quota and the import queue and keeping service margin: scope deployments dry run then import (this scope replaces the Deployments table from the master; it must report only the two new records, otherwise stop and report the held or unrelated records as a blocker), then scope deployment-updates dry run then import. Keep the log: run_id, the two publications (first_published_at) and history.review_state feed --add-receipts.",
+        "Release PR with the receipts and review-state ledgers, CI, merge, Pages; verify case page, What changed, robot-type views, /v1/datasets/deployments and deployment-updates (preview and subscriber), MCP get_rows and search, on desktop and mobile: version Not disclosed on the new records, Production version (CES 2026) kept on the old four, pilot/vendor status, source links and the operator-inspection condition."
+      ],
+      "rebased_from": "6c42c2ba1420a64ced2a051b21a6e9f95b95e368de5d075244b85dd7bb7471b1",
+      "preparation": {
+        "by": "native preparation receipt in the coordination thread (capacity only, no evidence written)",
+        "deployments": "two empty rows appended, native table A1:AU596",
+        "deployment_updates": "two empty rows appended, native table A1:Q136",
+        "unchanged": "593 Deployments records and 133 history rows",
+        "workbook_modified_time": "2026-12-16T16:58:51.868Z"
+      },
+      "replaced_unwritten": [
+        "6c42c2ba1420a64ced2a051b21a6e9f95b95e368de5d075244b85dd7bb7471b1",
+        "100a6de20102112b905a7b210b1cffcb8a9a87aef14e13a158e1d0bde37a42e9"
+      ],
+      "replaced_reason": "Never written: rebased on the 16:58:51Z capacity preparation, then created_at and the milestones' recorded_at corrected from a future time to the real preparation time 2026-12-16T17:02:40Z."
     }
   ]
 }
