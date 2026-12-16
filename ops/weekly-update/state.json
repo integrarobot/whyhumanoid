@@ -8058,6 +8058,19 @@
       "notes_for_phase_2": "op-001 fills Software E23:F23 (world-model list, first free slot after Veeda at row 22; A:C and H:W untouched); op-002 appends Humanoids row 269 (after Primus P1 at row 268; 11 cells, the rest stay empty, payload deliberately empty); op-003 fills Other Robots A102:C102 (first free slot after Rhosie at row 101; E:G untouched); op-004 updates Other Robots G3 (EDUBOTS Pollen description) with its expected previous value in clear. No private payload.",
       "notes_for_phase_3": "Scoped publication: Software (world-model list), Other Robots and Humanoids (new public id by sync-humanoids). Before exporting, resolve the pre-existing Deployment Updates row 77 prior_revisions failure (du_001d1e35f94e, prior_revisions reference) that makes check-workbook and export-database fail on the current master independently of this plan.",
       "next": "Codex phase 2 (write and readback), then Claude phase 3"
+    },
+    {
+      "plan_id": "WP-20261216-flexion-fuse-reflect-v15",
+      "plan": "ops/weekly-update/plans/WP-20261216-flexion-fuse-reflect-v15.json",
+      "editions": [
+        "source:2026-12-03:flexion-fuse-reflect-v15"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 1,
+      "private_cells": 0,
+      "scope": "Software C43 description only; existing Flexion resource, no new model/benchmark/deployment. Source-qualified Reflectv1.5/FUSE release and internal8skill800trial scope.",
+      "next": "Codex native before/after and neighbors, then public Software projection, PR/CI/Pages, one bounded Software import and independent live verification."
     }
   ]
 }
