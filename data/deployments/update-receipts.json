@@ -1,5 +1,16 @@
 {
  "version": 1,
  "note": "Append-only ledger of product publication receipts: update_id, first_published_at and import_run, copied from the log of a successful import into the Why Humanoid? database. It records what Why Humanoid? published and when; it is not a source date and does not establish general historical knowledge time.",
- "receipts": []
+ "receipts": [
+  {
+   "update_id": "du_3e939a86b6e8",
+   "first_published_at": "2026-12-16T18:18:14.000Z",
+   "import_run": "imp_9s68PSp_fX5ISVJE"
+  },
+  {
+   "update_id": "du_91552506f9d8",
+   "first_published_at": "2026-12-16T18:18:14.000Z",
+   "import_run": "imp_9s68PSp_fX5ISVJE"
+  }
+ ]
 }

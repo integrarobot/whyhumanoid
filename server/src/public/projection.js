@@ -102,7 +102,10 @@ function aggregates(items) {
 const STATUS_RANK = { operational: 0, pilot: 1, testing: 1, vendor_claimed_operational: 2, planned: 3 };
 const PRIMARY = new Set(['customer_operator', 'manufacturer', 'technology_partner']);
 const VERIFY_RANK = { customer_confirmed: 0, partner_reported: 1, vendor_reported: 2, media_reported: 3 };
-export const EVIDENCE_KEYS = new Set(['organization_name', 'robot_recorded', 'country', 'status', 'verification_status', 'source_publisher', 'source_url', 'publication_date']);
+// match_level (16 Dec 2026): how the chosen record links to a catalogue robot, from the relations graph ('model', 'family'
+// for a record that names only the model line with another or an unstated version, null without a robot link). Public
+// graph information; it labels the card and never changes which record is chosen.
+export const EVIDENCE_KEYS = new Set(['organization_name', 'robot_recorded', 'country', 'status', 'verification_status', 'source_publisher', 'source_url', 'publication_date', 'match_level']);
 function pickEvidence(items, order) {
   const ok = items.filter(({ r }) => /^https?:\/\//.test(String(r.source_url ?? '').trim()) && String(r.verification_status ?? '') !== 'unresolved');
   if (!ok.length) return null;
@@ -111,17 +114,19 @@ function pickEvidence(items, order) {
     PRIMARY.has(String(x.r.source_role ?? '')) ? 0 : 1,
     VERIFY_RANK[String(x.r.verification_status ?? '')] ?? 4,
   ];
-  const best = [...ok].sort((a, b) => {
+  const chosen = [...ok].sort((a, b) => {
     const [x, y] = [rank(a), rank(b)];
     for (let i = 0; i < x.length; i += 1) if (x[i] !== y[i]) return x[i] - y[i];
     const d = String(b.r.publication_date ?? '').localeCompare(String(a.r.publication_date ?? ''));
     return d || order.get(a.r.record_id) - order.get(b.r.record_id);
-  })[0].r;
+  })[0];
+  const best = chosen.r;
   const val = (k) => (has(best[k]) ? String(best[k]).trim() : null);
   return {
     organization_name: val('organization_name'), robot_recorded: recordedRobot(best) || null, country: val('country'), status: statusKey(best.operational_status),
     verification_status: val('verification_status'), source_publisher: val('source_publisher'), source_url: String(best.source_url).match(/https?:\/\/[^\s|,;]+/)[0],
     publication_date: val('publication_date'),
+    match_level: chosen.g?.robot != null && (chosen.g.level === 'model' || chosen.g.level === 'family') ? chosen.g.level : null,
   };
 }
 

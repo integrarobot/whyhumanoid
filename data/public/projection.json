@@ -6750,7 +6750,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "ADT",
     "source_url": "https://news.adt.com/ces/adt-commercial-unveils-evoguard-intelligent-autonomous-security-solutions-brand-at-ces-2023",
-    "publication_date": "2023-01-05"
+    "publication_date": "2023-01-05",
+    "match_level": null
    }
   },
   {
@@ -7098,7 +7099,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Longcheer Technology",
     "source_url": "https://www.longcheer.com/en/col76/303.html",
-    "publication_date": "2026-12-11"
+    "publication_date": "2026-12-11",
+    "match_level": "model"
    }
   },
   {
@@ -7163,7 +7165,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Audi AG",
     "source_url": "https://www.audi.com/en/media-releases/agile-robots-and-audi-to-transform-automotive-logistics-with-mobile-humanoids-supported-by-dassault-systemes-and-nvidia-18390",
-    "publication_date": "2026-10-21"
+    "publication_date": "2026-10-21",
+    "match_level": null
    }
   },
   {
@@ -7346,7 +7349,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GXO Logistics and Agility Robotics",
     "source_url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
-    "publication_date": "2026-10-26"
+    "publication_date": "2026-10-26",
+    "match_level": "family"
    }
   },
   {
@@ -7474,7 +7478,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GXO Logistics",
     "source_url": "https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/",
-    "publication_date": "2026-11-12"
+    "publication_date": "2026-11-12",
+    "match_level": "family"
    }
   },
   {
@@ -7728,7 +7733,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GlobalFoundries",
     "source_url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
-    "publication_date": "2026-11-17"
+    "publication_date": "2026-11-17",
+    "match_level": null
    }
   },
   {
@@ -7908,7 +7914,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Children's Hospital Los Angeles",
     "source_url": "https://www.chla.org/blog/experts/care-innovation/internal-innovation-challenge-encourages-culture-hospital-ingenuity",
-    "publication_date": "2025-04-25"
+    "publication_date": "2025-04-25",
+    "match_level": "model"
    }
   },
   {
@@ -8007,7 +8014,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Le Parisien",
     "source_url": "https://www.leparisien.fr/sciences/il-est-trop-mignon-a-lhopital-ce-robot-aide-les-patients-ages-a-stimuler-leur-memoire-15-10-2026-KUTDNHKDYBA4TEIBXVXYCHP2WQ.php",
-    "publication_date": "2026-10-15"
+    "publication_date": "2026-10-15",
+    "match_level": "model"
    }
   },
   {
@@ -8110,7 +8118,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "EngineAI",
     "source_url": "https://www.engineai.com.cn/about-news-media/61.html",
-    "publication_date": "2026-08-21"
+    "publication_date": "2026-08-21",
+    "match_level": "model"
    }
   },
   {
@@ -8249,7 +8258,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "BMW Group",
     "source_url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg",
-    "publication_date": "2026-06-25"
+    "publication_date": "2026-06-25",
+    "match_level": null
    }
   },
   {
@@ -8333,7 +8343,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Science and Technology Daily",
     "source_url": "https://www.stdaily.com/web/English/2026-06/23/content_535983.html",
-    "publication_date": "2026-06-23"
+    "publication_date": "2026-06-23",
+    "match_level": null
    }
   },
   {
@@ -8398,7 +8409,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "GAC Group",
     "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19182",
-    "publication_date": "2026-08-11"
+    "publication_date": "2026-08-11",
+    "match_level": null
    }
   },
   {
@@ -8464,7 +8476,8 @@
     "verification_status": "media_reported",
     "source_publisher": "DoNews, via 21jingji.com",
     "source_url": "https://m.21jingji.com/article/20260824/herald/e0c205f80e82585b2543c16afa0e6154.html",
-    "publication_date": "2026-08-24"
+    "publication_date": "2026-08-24",
+    "match_level": null
    }
   },
   {
@@ -8715,7 +8728,8 @@
     "verification_status": "media_reported",
     "source_publisher": "CnEVPost",
     "source_url": "https://cnevpost.com/2026/06/24/catl-galbot-scale-humanoid-robots-battery-factories/",
-    "publication_date": "2026-06-24"
+    "publication_date": "2026-06-24",
+    "match_level": null
    }
   },
   {
@@ -8920,7 +8934,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Volvo Cars",
     "source_url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/",
-    "publication_date": "2026-11-26"
+    "publication_date": "2026-11-26",
+    "match_level": "model"
    }
   },
   {
@@ -9082,7 +9097,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Interesting Engineering",
     "source_url": "https://interestingengineering.com/innovation/china-kepler-humanoid-robot-shanghai-plant",
-    "publication_date": "2025-04-28"
+    "publication_date": "2025-04-28",
+    "match_level": "model"
    }
   },
   {
@@ -9347,7 +9363,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Zhejiang Zhaofeng Mechanical & Electronic Co., Ltd.",
     "source_url": "https://www.hzfb.com/news/newsinfo/379.html",
-    "publication_date": "2026-10-16"
+    "publication_date": "2026-10-16",
+    "match_level": "model"
    }
   },
   {
@@ -9423,7 +9440,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LG Electronics",
     "source_url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-earns-world-s-first-ul-3115-certification-for-rob/",
-    "publication_date": "2026-12-14"
+    "publication_date": "2026-12-14",
+    "match_level": "model"
    }
   },
   {
@@ -9536,7 +9554,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sina Tech (A5创业网, sponsored content)",
     "source_url": "https://finance.sina.com.cn/tech/roll/2026-04-23/doc-inhvntey8631617.shtml",
-    "publication_date": "2026-04-23"
+    "publication_date": "2026-04-23",
+    "match_level": null
    }
   },
   {
@@ -9668,7 +9687,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Technical University of Munich",
     "source_url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/making-robots-smarter",
-    "publication_date": "2026-10-21"
+    "publication_date": "2026-10-21",
+    "match_level": "model"
    }
   },
   {
@@ -9753,7 +9773,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Oversonic Robotics (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/oversonic-robotics-signs-humanoid-robots-supply-agreement-with-stmicroelectronics-302647593.html",
-    "publication_date": "2025-12-22"
+    "publication_date": "2025-12-22",
+    "match_level": "model"
    }
   },
   {
@@ -9893,7 +9914,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "SSE Steel Fabrication",
     "source_url": "https://www.sse-la.com/newsroom/state-of-louisiana-and-persona-ai-launch-humanoid-pilot-at-sse-steel-fabrication",
-    "publication_date": "2026-01-22"
+    "publication_date": "2026-01-22",
+    "match_level": null
    }
   },
   {
@@ -10121,7 +10143,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GXO Logistics",
     "source_url": "https://gxo.com/news_article/gxo-partners-with-reflex-robotics-to-deploy-new-warehouse-automation/",
-    "publication_date": "2024-09-18"
+    "publication_date": "2024-09-18",
+    "match_level": "model"
    }
   },
   {
@@ -10311,7 +10334,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "ROBOTERA (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
-    "publication_date": "2026-11-26"
+    "publication_date": "2026-11-26",
+    "match_level": null
    }
   },
   {
@@ -10501,7 +10525,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Byline Network",
     "source_url": "https://byline.network/?p=9004111222622495",
-    "publication_date": "2026-10-07"
+    "publication_date": "2026-10-07",
+    "match_level": null
    }
   },
   {
@@ -10585,7 +10610,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sanctuary AI",
     "source_url": "https://sanctuary.ai/news/sanctuary-ai-deploys-first-humanoid-general-purpose-robot-commercially/",
-    "publication_date": "2023-03-07"
+    "publication_date": "2023-03-07",
+    "match_level": null
    }
   },
   {
@@ -10667,7 +10693,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Spirit AI",
     "source_url": "https://www.spirit-ai.com/en/news/23",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": "model"
    }
   },
   {
@@ -10787,7 +10814,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Tesla",
     "source_url": "https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q2-2024-Update.pdf",
-    "publication_date": "2024-07-23"
+    "publication_date": "2024-07-23",
+    "match_level": "model"
    }
   },
   {
@@ -11004,7 +11032,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Siemens",
     "source_url": "https://news.siemens.com/en-us/humanoids-loading-crates-robot-dogs-sniffing-out-gas-leaks/",
-    "publication_date": "2026-06-24"
+    "publication_date": "2026-06-24",
+    "match_level": "model"
    }
   },
   {
@@ -11483,7 +11512,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LOXXESS",
     "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
-    "publication_date": "2026-12-08"
+    "publication_date": "2026-12-08",
+    "match_level": "model"
    }
   },
   {
@@ -11788,7 +11818,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "VerkehrsRundschau, article by Robin Otto, CEO of ID Logistics Germany",
     "source_url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/was-humanoide-leisten-3936525",
-    "publication_date": "2026-11-24"
+    "publication_date": "2026-11-24",
+    "match_level": "model"
    }
   },
   {
@@ -11902,7 +11933,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Renault Group",
     "source_url": "https://www.renaultgroup.com/en/magazine/technology/calvin-a-new-generation-robot-is-born/",
-    "publication_date": "2026-06-26"
+    "publication_date": "2026-06-26",
+    "match_level": "family"
    }
   },
   {
@@ -12036,7 +12068,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "China Securities Journal, republished by Eastmoney",
     "source_url": "https://finance.eastmoney.com/a/202607143805683760.html",
-    "publication_date": "2026-07-14"
+    "publication_date": "2026-07-14",
+    "match_level": null
    }
   },
   {
@@ -12142,7 +12175,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "XPeng",
     "source_url": "https://www.youtube.com/watch?v=v4_X_7jFZcY",
-    "publication_date": "2026-12-09"
+    "publication_date": "2026-12-09",
+    "match_level": null
    }
   },
   {
@@ -12448,7 +12482,8 @@
     "verification_status": "partner_reported",
     "source_publisher": "CoreWeave",
     "source_url": "https://www.coreweave.com/resources/case-studies/how-walden-robotics-puts-general-purpose-robots-to-work",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": null
    }
   },
   {
@@ -12718,7 +12753,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "ASUS",
     "source_url": "https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot",
-    "publication_date": "2026-11-13"
+    "publication_date": "2026-11-13",
+    "match_level": "model"
    }
   },
   {
@@ -12884,7 +12920,8 @@
     "verification_status": "media_reported",
     "source_publisher": "CyberRobooo on X (footage credited to CASBOT)",
     "source_url": "https://x.com/CyberRobooo/status/2130710099878678750",
-    "publication_date": "2026-12-09"
+    "publication_date": "2026-12-09",
+    "match_level": null
    }
   },
   {
@@ -13531,7 +13568,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Robotics Business News (X-Humanoid CES release)",
     "source_url": "https://www.roboticsbusinessnews.com/news/19/2270/x-humanoid-showcases-fully-autonomous-embodied-tien-kung-robots-at-ces-2026.html",
-    "publication_date": "2026-01-09"
+    "publication_date": "2026-01-09",
+    "match_level": null
    }
   },
   {
@@ -13727,7 +13765,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "CNN Indonesia",
     "source_url": "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
-    "publication_date": "2026-09-07"
+    "publication_date": "2026-09-07",
+    "match_level": null
    }
   },
   {
@@ -14039,7 +14078,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "RealMan WeChat account, republished by gkzhan.com",
     "source_url": "https://www.gkzhan.com/news/detail/194798.html",
-    "publication_date": "2026-08-21"
+    "publication_date": "2026-08-21",
+    "match_level": null
    }
   },
   {
@@ -14102,7 +14142,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "ANYbotics",
     "source_url": "https://www.anybotics.com/news/anymal-autodiagnostics-high-voltage-transmission-rte/",
-    "publication_date": "2023-02-13"
+    "publication_date": "2023-02-13",
+    "match_level": null
    }
   },
   {
@@ -14225,7 +14266,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Automotive News",
     "source_url": "https://www.autonews.com/toyota/an-toyota-honda-humanoid-robots-ai-eley-avatar-1019/",
-    "publication_date": "2026-10-19"
+    "publication_date": "2026-10-19",
+    "match_level": null
    }
   },
   {
@@ -14288,7 +14330,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Symbotic (joint announcement with Walmart)",
     "source_url": "https://ir.symbotic.com/news-releases/news-release-details/walmart-and-symbotic-expand-commercial-agreement-support-supply",
-    "publication_date": "2026-10-29"
+    "publication_date": "2026-10-29",
+    "match_level": null
    }
   },
   {
@@ -14369,7 +14412,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "TARSBOT, via PR Newswire",
     "source_url": "https://www.prnewswire.co.uk/news-releases/tarsbot-and-aptiv-deepen-strategic-collaboration-on-embodied-ai-302939142.html",
-    "publication_date": "2026-11-16"
+    "publication_date": "2026-11-16",
+    "match_level": null
    }
   },
   {
@@ -14437,7 +14481,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Automotive News",
     "source_url": "https://www.autonews.com/toyota/an-toyota-honda-humanoid-robots-ai-eley-avatar-1019/",
-    "publication_date": "2026-10-19"
+    "publication_date": "2026-10-19",
+    "match_level": null
    }
   },
   {
@@ -14536,7 +14581,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Aitu Robotics WeChat account, republished by gkzhan.com",
     "source_url": "https://www.gkzhan.com/news/detail/197614.html",
-    "publication_date": "2026-11-20"
+    "publication_date": "2026-11-20",
+    "match_level": null
    }
   },
   {
@@ -14618,7 +14664,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "X Square Robot",
     "source_url": "https://x2robot.com/blogs/wall-oss-1-en/",
-    "publication_date": "2026-11-23"
+    "publication_date": "2026-11-23",
+    "match_level": null
    }
   },
   {
@@ -14681,7 +14728,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Fraunhofer IML, hosted by IATA",
     "source_url": "https://www.iata.org/contentassets/e28d00ea3ba54be5a9ec5b34347d1c22/20250925_1630_manuel-wehner_approved.pdf",
-    "publication_date": "2025-09-25"
+    "publication_date": "2025-09-25",
+    "match_level": null
    }
   },
   {
@@ -14744,7 +14792,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Tide News (published by Zhejiang Online)",
     "source_url": "https://hangzhou.zjol.com.cn/202607/t20260719_31796102.shtml",
-    "publication_date": "2026-07-19"
+    "publication_date": "2026-07-19",
+    "match_level": null
    }
   },
   {
@@ -14807,7 +14856,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Seoul Economic Daily",
     "source_url": "https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live",
-    "publication_date": "2026-11-25"
+    "publication_date": "2026-11-25",
+    "match_level": null
    }
   },
   {
@@ -14864,7 +14914,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "OakDeer Robotics (XiangLu Robotics)",
     "source_url": "https://flygood.top/site/news_detail/72",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": null
    }
   },
   {
@@ -14957,7 +15008,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Automated Warehouse",
     "source_url": "https://www.automatedwarehouseonline.com/highline-commerce-uses-ultra-robotics-op1-logistics-industry-city/",
-    "publication_date": "2026-07-23"
+    "publication_date": "2026-07-23",
+    "match_level": null
    }
   },
   {
@@ -15018,7 +15070,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sunday Robotics",
     "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
-    "publication_date": "2026-12-03"
+    "publication_date": "2026-12-03",
+    "match_level": null
    }
   },
   {
@@ -15099,7 +15152,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "FedEx",
     "source_url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
-    "publication_date": "2026-07-30"
+    "publication_date": "2026-07-30",
+    "match_level": null
    }
   },
   {
@@ -15181,7 +15235,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Zalando",
     "source_url": "https://corporate.zalando.com/de/technologie/effizienz-der-logistik-zalando-rollt-ki-roboter-von-nomagic-europaweit-aus",
-    "publication_date": "2026-03-19"
+    "publication_date": "2026-03-19",
+    "match_level": null
    }
   },
   {
@@ -15285,7 +15340,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Midea Group",
     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf#page=78",
-    "publication_date": "2026-03-30"
+    "publication_date": "2026-03-30",
+    "match_level": null
    }
   },
   {
@@ -15346,7 +15402,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Reuters",
     "source_url": "https://economictimes.indiatimes.com/tech/technology/chinas-ai2-robotics-hopes-to-go-public-within-two-years/articleshow/123832596.cms",
-    "publication_date": "2025-09-11"
+    "publication_date": "2025-09-11",
+    "match_level": null
    }
   },
   {
@@ -15445,7 +15502,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Bedrock Robotics via PR Newswire",
     "source_url": "https://www.prnewswire.com/news-releases/bedrock-robotics-announces-supervised-autonomy-testing-on-active-construction-sites-in-move-towards-commercialization-302617799.html",
-    "publication_date": "2025-11-18"
+    "publication_date": "2025-11-18",
+    "match_level": null
    }
   },
   {
@@ -15508,7 +15566,8 @@
     "verification_status": "media_reported",
     "source_publisher": "WIRED",
     "source_url": "https://www.wired.com/story/inside-metas-experiments-with-data-center-robots/",
-    "publication_date": "2026-08-28"
+    "publication_date": "2026-08-28",
+    "match_level": null
    }
   },
   {
@@ -15571,7 +15630,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Amazon",
     "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
-    "publication_date": "2026-12-07"
+    "publication_date": "2026-12-07",
+    "match_level": null
    }
   },
   {
@@ -15652,7 +15712,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Instinct Robotics",
     "source_url": "https://www.instinct-robotics.com/duraloy-technologies",
-    "publication_date": "2026-12"
+    "publication_date": "2026-12",
+    "match_level": null
    }
   },
   {
@@ -15716,7 +15777,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Sereact via GlobeNewswire (republished by Via Ritzau)",
     "source_url": "https://via.ritzau.dk/pressemeddelelse/15211824/sereact?publisherId=90446",
-    "publication_date": "2026-10-07"
+    "publication_date": "2026-10-07",
+    "match_level": null
    }
   },
   {
@@ -15797,7 +15859,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "China.com (中华网), company text",
     "source_url": "https://m.tech.china.com/hea/articles/20260618/202606181896636.html",
-    "publication_date": "2026-06-18"
+    "publication_date": "2026-06-18",
+    "match_level": null
    }
   },
   {
@@ -15860,7 +15923,8 @@
     "verification_status": "media_reported",
     "source_publisher": "WIRED",
     "source_url": "https://www.wired.com/story/inside-metas-experiments-with-data-center-robots/",
-    "publication_date": "2026-08-28"
+    "publication_date": "2026-08-28",
+    "match_level": null
    }
   },
   {
@@ -15969,7 +16033,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GXO Logistics and Agility Robotics",
     "source_url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
-    "publication_date": "2026-10-26"
+    "publication_date": "2026-10-26",
+    "match_level": "family"
    }
   },
   {
@@ -16147,7 +16212,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Schaeffler Technologies AG & Co. KG",
     "source_url": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88222851",
-    "publication_date": "2026-10-20"
+    "publication_date": "2026-10-20",
+    "match_level": null
    }
   },
   {
@@ -16214,7 +16280,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Automotive Manufacturing Solutions",
     "source_url": "https://www.automotivemanufacturingsolutions.com/automation/toyota-canada-signs-humanoid-robot-deal-with-agility/2611551",
-    "publication_date": "2026-02-19"
+    "publication_date": "2026-02-19",
+    "match_level": "family"
    }
   },
   {
@@ -16305,7 +16372,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Amazon",
     "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
-    "publication_date": "2026-12-07"
+    "publication_date": "2026-12-07",
+    "match_level": null
    }
   },
   {
@@ -16414,7 +16482,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "BMW Group",
     "source_url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg",
-    "publication_date": "2026-06-25"
+    "publication_date": "2026-06-25",
+    "match_level": null
    }
   },
   {
@@ -16501,7 +16570,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Mercedes-Benz Group",
     "source_url": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html",
-    "publication_date": "2025-03-18"
+    "publication_date": "2025-03-18",
+    "match_level": "family"
    }
   },
   {
@@ -16566,7 +16636,8 @@
     "verification_status": "partner_reported",
     "source_publisher": "SAP",
     "source_url": "https://news.sap.com/2025/11/sap-physical-ai-partnerships-new-robotics-pilots/",
-    "publication_date": "2026-06-18"
+    "publication_date": "2026-06-18",
+    "match_level": "model"
    }
   },
   {
@@ -16633,7 +16704,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Humanoid",
     "source_url": "https://thehumanoid.ai/humanoid-shows-how-robots-will-work-in-tomorrows-factories/",
-    "publication_date": "2026-01-20"
+    "publication_date": "2026-01-20",
+    "match_level": "model"
    }
   },
   {
@@ -16723,7 +16795,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Siemens",
     "source_url": "https://news.siemens.com/en-us/humanoids-loading-crates-robot-dogs-sniffing-out-gas-leaks/",
-    "publication_date": "2026-06-24"
+    "publication_date": "2026-06-24",
+    "match_level": "model"
    }
   },
   {
@@ -16814,7 +16887,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Humanoid",
     "source_url": "https://thehumanoid.ai/humanoid-secures-partnership-with-bosch-following-a-successful-poc/",
-    "publication_date": "2026-05-21"
+    "publication_date": "2026-05-21",
+    "match_level": "model"
    }
   },
   {
@@ -16881,7 +16955,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Longcheer Technology",
     "source_url": "https://www.longcheer.com/en/col76/303.html",
-    "publication_date": "2026-12-11"
+    "publication_date": "2026-12-11",
+    "match_level": "model"
    }
   },
   {
@@ -16948,7 +17023,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Xinhua Daily, xhby.net",
     "source_url": "https://www.xhby.net/content/s6a8c33fee4b0f3986ee8790e.html",
-    "publication_date": "2026-08-24"
+    "publication_date": "2026-08-24",
+    "match_level": null
    }
   },
   {
@@ -17051,7 +17127,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Tide News (published by Zhejiang Online)",
     "source_url": "https://hangzhou.zjol.com.cn/202607/t20260719_31796102.shtml",
-    "publication_date": "2026-07-19"
+    "publication_date": "2026-07-19",
+    "match_level": null
    }
   },
   {
@@ -17137,7 +17214,8 @@
     "verification_status": "media_reported",
     "source_publisher": "CnEVPost",
     "source_url": "https://cnevpost.com/2026/06/24/catl-galbot-scale-humanoid-robots-battery-factories/",
-    "publication_date": "2026-06-24"
+    "publication_date": "2026-06-24",
+    "match_level": null
    }
   },
   {
@@ -17222,7 +17300,8 @@
     "verification_status": "media_reported",
     "source_publisher": "DoNews, via 21jingji.com",
     "source_url": "https://m.21jingji.com/article/20260824/herald/e0c205f80e82585b2543c16afa0e6154.html",
-    "publication_date": "2026-08-24"
+    "publication_date": "2026-08-24",
+    "match_level": null
    }
   },
   {
@@ -17326,7 +17405,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "EngineAI",
     "source_url": "https://www.engineai.com.cn/about-news-media/61.html",
-    "publication_date": "2026-08-21"
+    "publication_date": "2026-08-21",
+    "match_level": "model"
    }
   },
   {
@@ -17411,7 +17491,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Jiemian News",
     "source_url": "https://www.jiemian.com/article/14460835.html",
-    "publication_date": "2026-05-21"
+    "publication_date": "2026-05-21",
+    "match_level": null
    }
   },
   {
@@ -17478,7 +17559,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Network Rail",
     "source_url": "https://www.networkrail.co.uk/stories/inspecting-our-railway-with-the-help-of-robots/",
-    "publication_date": "2025-03-11"
+    "publication_date": "2025-03-11",
+    "match_level": null
    }
   },
   {
@@ -17545,7 +17627,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "ANYbotics",
     "source_url": "https://www.anybotics.com/news/anymal-autodiagnostics-high-voltage-transmission-rte/",
-    "publication_date": "2023-02-13"
+    "publication_date": "2023-02-13",
+    "match_level": null
    }
   },
   {
@@ -17612,7 +17695,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "JR-West Group",
     "source_url": "https://www.westjr.co.jp/global/en/ir/library/annual-report/2024/pdf/jr_west_integrated_report_2024.pdf",
-    "publication_date": "2024"
+    "publication_date": "2024",
+    "match_level": null
    }
   },
   {
@@ -17679,7 +17763,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Renault Group",
     "source_url": "https://www.renaultgroup.com/en/magazine/technology/calvin-a-new-generation-robot-is-born/",
-    "publication_date": "2026-06-26"
+    "publication_date": "2026-06-26",
+    "match_level": "family"
    }
   },
   {
@@ -17746,7 +17831,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Children's Hospital Los Angeles",
     "source_url": "https://www.chla.org/blog/experts/care-innovation/internal-innovation-challenge-encourages-culture-hospital-ingenuity",
-    "publication_date": "2025-04-25"
+    "publication_date": "2025-04-25",
+    "match_level": "model"
    }
   },
   {
@@ -17813,7 +17899,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Northwestern Medicine",
     "source_url": "https://www.linkedin.com/posts/northwestern-medicine_a-day-in-the-life-of-moxi-activity-7274045768468951040-m7tx",
-    "publication_date": "2024-12-15"
+    "publication_date": "2024-12-15",
+    "match_level": "model"
    }
   },
   {
@@ -17896,7 +17983,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "HD Hyundai",
     "source_url": "https://esg.hd.com/en/news/944",
-    "publication_date": "2025-05-08"
+    "publication_date": "2025-05-08",
+    "match_level": null
    }
   },
   {
@@ -17963,7 +18051,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Pilatus Aircraft Ltd",
     "source_url": "https://www.pilatus-aircraft.com/en/news/pilatus-tests-a-humanoid-robot",
-    "publication_date": "2026-10-01"
+    "publication_date": "2026-10-01",
+    "match_level": "model"
    }
   },
   {
@@ -18030,7 +18119,8 @@
     "verification_status": "media_reported",
     "source_publisher": "The Beijing News, company-information section, reprinting Rizhao News",
     "source_url": "https://www.bjnews.com.cn/detail/1791604431129704.html",
-    "publication_date": "2026-10-10"
+    "publication_date": "2026-10-10",
+    "match_level": "model"
    }
   },
   {
@@ -18097,7 +18187,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Agility Robotics",
     "source_url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi",
-    "publication_date": "2026-06-24"
+    "publication_date": "2026-06-24",
+    "match_level": "family"
    }
   },
   {
@@ -18164,7 +18255,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Boston Dynamics",
     "source_url": "https://x.com/BostonDynamics/status/2133216674631303508",
-    "publication_date": "2026-12-16"
+    "publication_date": "2026-12-16",
+    "match_level": "family"
    }
   },
   {
@@ -18229,7 +18321,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Reuters (syndicated by MarketScreener)",
     "source_url": "https://www.marketscreener.com/news/ubtech-agrees-airbus-deal-to-expand-robot-use-in-aviation-manufacturing-ce7e58ddde8bfe2c",
-    "publication_date": "2026-01-21"
+    "publication_date": "2026-01-21",
+    "match_level": "model"
    }
   },
   {
@@ -18296,7 +18389,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "AI Business",
     "source_url": "https://aibusiness.com/robotics/chinese-company-completes-first-mass-humanoid-robot-delivery",
-    "publication_date": "2025-11"
+    "publication_date": "2025-11",
+    "match_level": "model"
    }
   },
   {
@@ -18361,7 +18455,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "1X",
     "source_url": "https://www.businesswire.com/news/home/20251211360340/en",
-    "publication_date": "2025-12-11"
+    "publication_date": "2025-12-11",
+    "match_level": "model"
    }
   },
   {
@@ -18426,7 +18521,8 @@
     "verification_status": "partner_reported",
     "source_publisher": "SAP (Richard Howells)",
     "source_url": "https://www.sap.com/blogs/sap-embodied-ai",
-    "publication_date": "2026-06-08"
+    "publication_date": "2026-06-08",
+    "match_level": "model"
    }
   },
   {
@@ -18489,7 +18585,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Association for Advancing Automation (A3)",
     "source_url": "https://www.automate.org/ai/industry-insights/on-the-job-learning-how-physical-intelligence-is-putting-robots-to-work",
-    "publication_date": "2026-02-26"
+    "publication_date": "2026-02-26",
+    "match_level": null
    }
   },
   {
@@ -18556,7 +18653,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Audi AG",
     "source_url": "https://www.audi.com/en/media-releases/agile-robots-and-audi-to-transform-automotive-logistics-with-mobile-humanoids-supported-by-dassault-systemes-and-nvidia-18390",
-    "publication_date": "2026-10-21"
+    "publication_date": "2026-10-21",
+    "match_level": null
    }
   },
   {
@@ -18623,7 +18721,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Symbotic (joint announcement with Walmart)",
     "source_url": "https://ir.symbotic.com/news-releases/news-release-details/walmart-and-symbotic-expand-commercial-agreement-support-supply",
-    "publication_date": "2026-10-29"
+    "publication_date": "2026-10-29",
+    "match_level": null
    }
   },
   {
@@ -18690,7 +18789,8 @@
     "verification_status": "media_reported",
     "source_publisher": "SFist",
     "source_url": "https://sfist.com/2026/10/30/sf-startup-behind-robo-dog-walkers-wanted-ad-gets-visit-threatening-messages-from-angry-resident/",
-    "publication_date": "2026-10-30"
+    "publication_date": "2026-10-30",
+    "match_level": null
    }
   },
   {
@@ -18755,7 +18855,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Jabil",
     "source_url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx",
-    "publication_date": "2025-02-25"
+    "publication_date": "2025-02-25",
+    "match_level": "family"
    }
   },
   {
@@ -18822,7 +18923,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Catalyst Brands",
     "source_url": "https://corporate.jcpenney.com/2026/05/26/catalyst-brands-taps-figure-ai-for-humanoid-automation/",
-    "publication_date": "2026-05-26"
+    "publication_date": "2026-05-26",
+    "match_level": null
    }
   },
   {
@@ -18889,7 +18991,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Technical University of Munich",
     "source_url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/making-robots-smarter",
-    "publication_date": "2026-10-21"
+    "publication_date": "2026-10-21",
+    "match_level": "model"
    }
   },
   {
@@ -18956,7 +19059,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "UBTECH Robotics",
     "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0430/2025043002530.pdf",
-    "publication_date": "2025-04-30"
+    "publication_date": "2025-04-30",
+    "match_level": "model"
    }
   },
   {
@@ -19048,7 +19152,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GlobalFoundries",
     "source_url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
-    "publication_date": "2026-11-17"
+    "publication_date": "2026-11-17",
+    "match_level": null
    }
   },
   {
@@ -19120,7 +19225,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "NC State College of Agriculture and Life Sciences (CALS Magazine)",
     "source_url": "https://magazine.cals.ncsu.edu/code-to-coop/",
-    "publication_date": "2026-08-25"
+    "publication_date": "2026-08-25",
+    "match_level": "model"
    }
   },
   {
@@ -19205,7 +19311,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "ROBOTERA (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
-    "publication_date": "2026-11-17"
+    "publication_date": "2026-11-17",
+    "match_level": null
    }
   },
   {
@@ -19290,7 +19397,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "ROBOTERA (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
-    "publication_date": "2026-11-26"
+    "publication_date": "2026-11-26",
+    "match_level": null
    }
   },
   {
@@ -19357,7 +19465,8 @@
     "verification_status": "media_reported",
     "source_publisher": "现代物流 (Modern Logistics magazine)",
     "source_url": "http://materialflow.com.cn/zixun/6194.html",
-    "publication_date": "2026-11"
+    "publication_date": "2026-11",
+    "match_level": null
    }
   },
   {
@@ -19424,7 +19533,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Galbot (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/galbot-clinches-gold-medal-at-world-humanoid-robot-games--redefining-autonomous-robotics-in-real-world-applications-302534958.html",
-    "publication_date": "2025-08-20"
+    "publication_date": "2025-08-20",
+    "match_level": "model"
    }
   },
   {
@@ -19491,7 +19601,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Xinhua (新华社)",
     "source_url": "https://www.news.cn/20260612/1cd7eef8b1c74d70b3bfa6f3cb7f1935/c.html",
-    "publication_date": "2026-06-12"
+    "publication_date": "2026-06-12",
+    "match_level": "model"
    }
   },
   {
@@ -19556,7 +19667,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Xinhua (新华社)",
     "source_url": "https://www.news.cn/20260612/1cd7eef8b1c74d70b3bfa6f3cb7f1935/c.html",
-    "publication_date": "2026-06-12"
+    "publication_date": "2026-06-12",
+    "match_level": null
    }
   },
   {
@@ -19641,7 +19753,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "IT之家 (IThome)",
     "source_url": "https://www.ithome.com/0/825/317.htm",
-    "publication_date": "2025-01-17"
+    "publication_date": "2025-01-17",
+    "match_level": "model"
    }
   },
   {
@@ -19726,7 +19839,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "UBTECH (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/unleashing-swarm-intelligence-ubtech-pioneers-the-worlds-first-multi-humanoid-robot-collaborative-training-in-multi-task-multi-scenario-settings-at-zeekr-302389793.html",
-    "publication_date": "2025-03-03"
+    "publication_date": "2025-03-03",
+    "match_level": "model"
    }
   },
   {
@@ -19793,7 +19907,8 @@
     "verification_status": "media_reported",
     "source_publisher": "EyeShenzhen",
     "source_url": "https://www.eyeshenzhen.com/content/2024-10/15/content_31272631.htm",
-    "publication_date": "2024-10-15"
+    "publication_date": "2024-10-15",
+    "match_level": "model"
    }
   },
   {
@@ -19878,7 +19993,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Jiemian News, relaying Liuzhou municipal release",
     "source_url": "https://www.jiemian.com/article/13813806.html",
-    "publication_date": "2025-12-26"
+    "publication_date": "2025-12-26",
+    "match_level": null
    }
   },
   {
@@ -19963,7 +20079,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Xinhua",
     "source_url": "https://www.news.cn/photo/20261017/bf21cb6c7d0e470caabc827788b3bec6/c.html",
-    "publication_date": "2026-10-17"
+    "publication_date": "2026-10-17",
+    "match_level": null
    }
   },
   {
@@ -20030,7 +20147,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Sichuan Daily (Cbgc)",
     "source_url": "https://cbgc.scol.com.cn/news/7319897",
-    "publication_date": "2026-02-26"
+    "publication_date": "2026-02-26",
+    "match_level": "model"
    }
   },
   {
@@ -20097,7 +20215,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "China Daily",
     "source_url": "https://global.chinadaily.com.cn/a/202509/09/WS68bf7e39a3108622abc9f971.html",
-    "publication_date": "2025-09-09"
+    "publication_date": "2025-09-09",
+    "match_level": "model"
    }
   },
   {
@@ -20182,7 +20301,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Robot24",
     "source_url": "https://robot24.com/ubtech-secures-order-for-400-humanoids-from-car-dealer-yongda",
-    "publication_date": "2026-11-13"
+    "publication_date": "2026-11-13",
+    "match_level": null
    }
   },
   {
@@ -20249,7 +20369,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sanctuary AI",
     "source_url": "https://sanctuary.ai/news/sanctuary-ai-deploys-first-humanoid-general-purpose-robot-commercially/",
-    "publication_date": "2023-03-07"
+    "publication_date": "2023-03-07",
+    "match_level": null
    }
   },
   {
@@ -20314,7 +20435,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sanctuary AI",
     "source_url": "https://sanctuary.ai/news/sanctuary-ai-expands-general-purpose-robot-footprint-in-automotive-manufacturing-industry/",
-    "publication_date": "2024-04-11"
+    "publication_date": "2024-04-11",
+    "match_level": "model"
    }
   },
   {
@@ -20381,7 +20503,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Yicai (第一财经)",
     "source_url": "https://www.yicai.com/news/102718732.html",
-    "publication_date": "2025-07-11"
+    "publication_date": "2025-07-11",
+    "match_level": null
    }
   },
   {
@@ -20466,7 +20589,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Sina Tech / IT之家",
     "source_url": "https://finance.sina.com.cn/tech/digi/2025-07-11/doc-inffcpff9009123.shtml",
-    "publication_date": "2025-07-11"
+    "publication_date": "2025-07-11",
+    "match_level": null
    }
   },
   {
@@ -20551,7 +20675,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "TARSBOT, via PR Newswire",
     "source_url": "https://www.prnewswire.co.uk/news-releases/tarsbot-and-aptiv-deepen-strategic-collaboration-on-embodied-ai-302939142.html",
-    "publication_date": "2026-11-16"
+    "publication_date": "2026-11-16",
+    "match_level": null
    }
   },
   {
@@ -20618,7 +20743,8 @@
     "verification_status": "partner_reported",
     "source_publisher": "Accenture",
     "source_url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
-    "publication_date": "2026-04-22"
+    "publication_date": "2026-04-22",
+    "match_level": null
    }
   },
   {
@@ -20685,7 +20811,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Interesting Engineering",
     "source_url": "https://interestingengineering.com/innovation/china-kepler-humanoid-robot-shanghai-plant",
-    "publication_date": "2025-04-28"
+    "publication_date": "2025-04-28",
+    "match_level": "model"
    }
   },
   {
@@ -20770,7 +20897,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Zhejiang Zhaofeng Mechanical & Electronic Co., Ltd.",
     "source_url": "https://www.hzfb.com/news/newsinfo/379.html",
-    "publication_date": "2026-10-16"
+    "publication_date": "2026-10-16",
+    "match_level": "model"
    }
   },
   {
@@ -20837,7 +20965,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "IT之家 (IThome)",
     "source_url": "https://www.ithome.com/0/825/317.htm",
-    "publication_date": "2025-01-17"
+    "publication_date": "2025-01-17",
+    "match_level": "model"
    }
   },
   {
@@ -20904,7 +21033,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "IT之家 (IThome)",
     "source_url": "https://www.ithome.com/0/825/317.htm",
-    "publication_date": "2025-01-17"
+    "publication_date": "2025-01-17",
+    "match_level": "model"
    }
   },
   {
@@ -21007,7 +21137,8 @@
     "verification_status": "media_reported",
     "source_publisher": "X-Humanoid",
     "source_url": "https://www.x-humanoid.com/news-view-328.html",
-    "publication_date": "2026-09-11"
+    "publication_date": "2026-09-11",
+    "match_level": "model"
    }
   },
   {
@@ -21074,7 +21205,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Robotics Business News (X-Humanoid CES release)",
     "source_url": "https://www.roboticsbusinessnews.com/news/19/2270/x-humanoid-showcases-fully-autonomous-embodied-tien-kung-robots-at-ces-2026.html",
-    "publication_date": "2026-01-09"
+    "publication_date": "2026-01-09",
+    "match_level": null
    }
   },
   {
@@ -21159,7 +21291,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Robotics Business News (X-Humanoid CES release)",
     "source_url": "https://www.roboticsbusinessnews.com/news/19/2270/x-humanoid-showcases-fully-autonomous-embodied-tien-kung-robots-at-ces-2026.html",
-    "publication_date": "2026-01-09"
+    "publication_date": "2026-01-09",
+    "match_level": null
    }
   },
   {
@@ -21226,7 +21359,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Bayer China",
     "source_url": "https://www.bayer.com.cn/en/bayer-and-x-humanoid-to-advance-humanoid-robots-and-embodied-intelligence-technologies-in",
-    "publication_date": "2025-11-06"
+    "publication_date": "2025-11-06",
+    "match_level": null
    }
   },
   {
@@ -21293,7 +21427,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Guangming Online (光明网)",
     "source_url": "https://tech.gmw.cn/2026-09/16/content_39003907.htm",
-    "publication_date": "2026-09-16"
+    "publication_date": "2026-09-16",
+    "match_level": "model"
    }
   },
   {
@@ -21360,7 +21495,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Oversonic Robotics (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/oversonic-robotics-signs-humanoid-robots-supply-agreement-with-stmicroelectronics-302647593.html",
-    "publication_date": "2025-12-22"
+    "publication_date": "2025-12-22",
+    "match_level": "model"
    }
   },
   {
@@ -21427,7 +21563,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "GAC Group",
     "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19182",
-    "publication_date": "2026-08-11"
+    "publication_date": "2026-08-11",
+    "match_level": null
    }
   },
   {
@@ -21496,7 +21633,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "CNN Indonesia",
     "source_url": "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
-    "publication_date": "2026-09-07"
+    "publication_date": "2026-09-07",
+    "match_level": null
    }
   },
   {
@@ -21563,7 +21701,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Agility Robotics and AGCO (GlobeNewswire)",
     "source_url": "https://investors.agilityrobotics.com/news-releases/news-release-details/agco-and-agility-robotics-advance-smart-manufacturing-humanoid",
-    "publication_date": "2026-10-20"
+    "publication_date": "2026-10-20",
+    "match_level": "family"
    }
   },
   {
@@ -21630,7 +21769,8 @@
     "verification_status": "media_reported",
     "source_publisher": "The Korea Herald",
     "source_url": "https://www.koreaherald.com/article/10883355",
-    "publication_date": "2026-09-23"
+    "publication_date": "2026-09-23",
+    "match_level": null
    }
   },
   {
@@ -21697,7 +21837,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "SSE Steel Fabrication",
     "source_url": "https://www.sse-la.com/newsroom/state-of-louisiana-and-persona-ai-launch-humanoid-pilot-at-sse-steel-fabrication",
-    "publication_date": "2026-01-22"
+    "publication_date": "2026-01-22",
+    "match_level": null
    }
   },
   {
@@ -21764,7 +21905,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Science and Technology Daily",
     "source_url": "https://www.stdaily.com/web/English/2026-06/23/content_535983.html",
-    "publication_date": "2026-06-23"
+    "publication_date": "2026-06-23",
+    "match_level": null
    }
   },
   {
@@ -21829,7 +21971,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sina Tech (A5创业网, sponsored content)",
     "source_url": "https://finance.sina.com.cn/tech/roll/2026-04-23/doc-inhvntey8631617.shtml",
-    "publication_date": "2026-04-23"
+    "publication_date": "2026-04-23",
+    "match_level": null
    }
   },
   {
@@ -21896,7 +22039,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Le Parisien",
     "source_url": "https://www.leparisien.fr/sciences/il-est-trop-mignon-a-lhopital-ce-robot-aide-les-patients-ages-a-stimuler-leur-memoire-15-10-2026-KUTDNHKDYBA4TEIBXVXYCHP2WQ.php",
-    "publication_date": "2026-10-15"
+    "publication_date": "2026-10-15",
+    "match_level": "model"
    }
   },
   {
@@ -21963,7 +22107,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "ADT",
     "source_url": "https://news.adt.com/ces/adt-commercial-unveils-evoguard-intelligent-autonomous-security-solutions-brand-at-ces-2023",
-    "publication_date": "2023-01-05"
+    "publication_date": "2023-01-05",
+    "match_level": null
    }
   },
   {
@@ -22030,7 +22175,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Aitu Robotics WeChat account, republished by gkzhan.com",
     "source_url": "https://www.gkzhan.com/news/detail/197614.html",
-    "publication_date": "2026-11-20"
+    "publication_date": "2026-11-20",
+    "match_level": null
    }
   },
   {
@@ -22093,7 +22239,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "X Square Robot",
     "source_url": "https://x2robot.com/blogs/wall-oss-1-en/",
-    "publication_date": "2026-11-23"
+    "publication_date": "2026-11-23",
+    "match_level": null
    }
   },
   {
@@ -22160,7 +22307,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "X Square Robot",
     "source_url": "https://x2robot.com/en/news",
-    "publication_date": "2026-11-24"
+    "publication_date": "2026-11-24",
+    "match_level": null
    }
   },
   {
@@ -22227,7 +22375,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Fraunhofer IML, hosted by IATA",
     "source_url": "https://www.iata.org/contentassets/e28d00ea3ba54be5a9ec5b34347d1c22/20250925_1630_manuel-wehner_approved.pdf",
-    "publication_date": "2025-09-25"
+    "publication_date": "2025-09-25",
+    "match_level": null
    }
   },
   {
@@ -22294,7 +22443,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "AGIBOT",
     "source_url": "https://www.agibot.com.cn/news/article-nwygky",
-    "publication_date": "2026-11-28"
+    "publication_date": "2026-11-28",
+    "match_level": null
    }
   },
   {
@@ -22359,7 +22509,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Bleckmann",
     "source_url": "https://www.bleckmann.com/press/bleckmann-humanoid-robots-warehouses",
-    "publication_date": "2026-11-24"
+    "publication_date": "2026-11-24",
+    "match_level": null
    }
   },
   {
@@ -22426,7 +22577,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Volvo Cars",
     "source_url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/",
-    "publication_date": "2026-11-26"
+    "publication_date": "2026-11-26",
+    "match_level": "model"
    }
   },
   {
@@ -22493,7 +22645,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Fill",
     "source_url": "https://www.fill.co.at/de/news-und-events/presse/fill-und-hexagon-robotics-gehen-strategische-partnerschaft-ein",
-    "publication_date": "2026-04-30"
+    "publication_date": "2026-04-30",
+    "match_level": "model"
    }
   },
   {
@@ -22560,7 +22713,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "VerkehrsRundschau, article by Robin Otto, CEO of ID Logistics Germany",
     "source_url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/was-humanoide-leisten-3936525",
-    "publication_date": "2026-11-24"
+    "publication_date": "2026-11-24",
+    "match_level": "model"
    }
   },
   {
@@ -22627,7 +22781,8 @@
     "verification_status": "partner_reported",
     "source_publisher": "ID Logistics",
     "source_url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
-    "publication_date": "2026-11"
+    "publication_date": "2026-11",
+    "match_level": "model"
    }
   },
   {
@@ -22694,7 +22849,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Seoul Economic Daily",
     "source_url": "https://en.sedaily.com/business/2026/11/25/humanoid-robot-hands-surgeon-a-scalpel-in-koreas-first-live",
-    "publication_date": "2026-11-25"
+    "publication_date": "2026-11-25",
+    "match_level": null
    }
   },
   {
@@ -22759,7 +22915,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Motion1",
     "source_url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
-    "publication_date": "2026-11-30"
+    "publication_date": "2026-11-30",
+    "match_level": "model"
    }
   },
   {
@@ -22820,7 +22977,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "OakDeer Robotics (XiangLu Robotics)",
     "source_url": "https://flygood.top/site/news_detail/72",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": null
    }
   },
   {
@@ -22887,7 +23045,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Automated Warehouse",
     "source_url": "https://www.automatedwarehouseonline.com/highline-commerce-uses-ultra-robotics-op1-logistics-industry-city/",
-    "publication_date": "2026-07-23"
+    "publication_date": "2026-07-23",
+    "match_level": null
    }
   },
   {
@@ -22948,7 +23107,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Ultra Robotics",
     "source_url": "https://ultra.tech/",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": null
    }
   },
   {
@@ -23009,7 +23169,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Ultra Robotics",
     "source_url": "https://ultra.tech/",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": null
    }
   },
   {
@@ -23072,7 +23233,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sunday Robotics",
     "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
-    "publication_date": "2026-12-03"
+    "publication_date": "2026-12-03",
+    "match_level": null
    }
   },
   {
@@ -23157,7 +23319,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "FedEx",
     "source_url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
-    "publication_date": "2026-07-30"
+    "publication_date": "2026-07-30",
+    "match_level": null
    }
   },
   {
@@ -23262,7 +23425,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Zalando",
     "source_url": "https://corporate.zalando.com/de/technologie/effizienz-der-logistik-zalando-rollt-ki-roboter-von-nomagic-europaweit-aus",
-    "publication_date": "2026-03-19"
+    "publication_date": "2026-03-19",
+    "match_level": null
    }
   },
   {
@@ -23329,7 +23493,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "AGIBOT",
     "source_url": "https://www.agibot.com/news/newsroom/agibot-signs-agreements-with-macao-and-hengqin-a-au2n43",
-    "publication_date": "2026-12-04"
+    "publication_date": "2026-12-04",
+    "match_level": null
    }
   },
   {
@@ -23396,7 +23561,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "UBTECH",
     "source_url": "https://www.ubtrobot.com/en/about/news/826577556529221",
-    "publication_date": "2026-07-13"
+    "publication_date": "2026-07-13",
+    "match_level": "model"
    }
   },
   {
@@ -23463,7 +23629,8 @@
     "verification_status": "regulator_reported",
     "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
     "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
-    "publication_date": "2026-11-02"
+    "publication_date": "2026-11-02",
+    "match_level": null
    }
   },
   {
@@ -23530,7 +23697,8 @@
     "verification_status": "regulator_reported",
     "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
     "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
-    "publication_date": "2026-11-02"
+    "publication_date": "2026-11-02",
+    "match_level": null
    }
   },
   {
@@ -23597,7 +23765,8 @@
     "verification_status": "regulator_reported",
     "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
     "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
-    "publication_date": "2026-11-02"
+    "publication_date": "2026-11-02",
+    "match_level": null
    }
   },
   {
@@ -23664,7 +23833,8 @@
     "verification_status": "regulator_reported",
     "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
     "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
-    "publication_date": "2026-11-02"
+    "publication_date": "2026-11-02",
+    "match_level": null
    }
   },
   {
@@ -23729,7 +23899,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Reuters",
     "source_url": "https://economictimes.indiatimes.com/tech/technology/chinas-ai2-robotics-hopes-to-go-public-within-two-years/articleshow/123832596.cms",
-    "publication_date": "2025-09-11"
+    "publication_date": "2025-09-11",
+    "match_level": null
    }
   },
   {
@@ -23796,7 +23967,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Bedrock Robotics via PR Newswire",
     "source_url": "https://www.prnewswire.com/news-releases/bedrock-robotics-announces-supervised-autonomy-testing-on-active-construction-sites-in-move-towards-commercialization-302617799.html",
-    "publication_date": "2025-11-18"
+    "publication_date": "2025-11-18",
+    "match_level": null
    }
   },
   {
@@ -23863,7 +24035,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Bedrock Robotics",
     "source_url": "https://www.globenewswire.com/news-release/2026/08/17/3346247/0/en/bedrock-robotics-launches-first-fully-autonomous-excavator-deployments-on-critical-u-s-infrastructure-projects.html",
-    "publication_date": "2026-08-17"
+    "publication_date": "2026-08-17",
+    "match_level": null
    }
   },
   {
@@ -23930,7 +24103,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Bedrock Robotics",
     "source_url": "https://www.globenewswire.com/news-release/2026/08/17/3346247/0/en/bedrock-robotics-launches-first-fully-autonomous-excavator-deployments-on-critical-u-s-infrastructure-projects.html",
-    "publication_date": "2026-08-17"
+    "publication_date": "2026-08-17",
+    "match_level": null
    }
   },
   {
@@ -24015,7 +24189,8 @@
     "verification_status": "media_reported",
     "source_publisher": "WIRED",
     "source_url": "https://www.wired.com/story/inside-metas-experiments-with-data-center-robots/",
-    "publication_date": "2026-08-28"
+    "publication_date": "2026-08-28",
+    "match_level": null
    }
   },
   {
@@ -24082,7 +24257,8 @@
     "verification_status": "media_reported",
     "source_publisher": "IT Home",
     "source_url": "https://www.ithome.com/0/795/720.htm",
-    "publication_date": "2024-09-13"
+    "publication_date": "2024-09-13",
+    "match_level": null
    }
   },
   {
@@ -24149,7 +24325,8 @@
     "verification_status": "regulator_reported",
     "source_publisher": "Haidian District Bureau of Commerce",
     "source_url": "https://open.beijing.gov.cn/html/haidian/gzdt/2026/3/1773632589808.html",
-    "publication_date": "2026-03-16"
+    "publication_date": "2026-03-16",
+    "match_level": "model"
    }
   },
   {
@@ -24234,7 +24411,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Mitsubishi Estate",
     "source_url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
-    "publication_date": "2026-12-02"
+    "publication_date": "2026-12-02",
+    "match_level": null
    }
   },
   {
@@ -24299,7 +24477,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Boston Dynamics",
     "source_url": "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/",
-    "publication_date": "2026-12-02"
+    "publication_date": "2026-12-02",
+    "match_level": null
    }
   },
   {
@@ -24366,7 +24545,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Agility Robotics and Asylon Robotics",
     "source_url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
-    "publication_date": "2026-12-03"
+    "publication_date": "2026-12-03",
+    "match_level": "family"
    }
   },
   {
@@ -24433,7 +24613,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LOXXESS",
     "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
-    "publication_date": "2026-12-08"
+    "publication_date": "2026-12-08",
+    "match_level": "model"
    }
   },
   {
@@ -24518,7 +24699,8 @@
     "verification_status": "media_reported",
     "source_publisher": "CyberRobooo on X (footage credited to CASBOT)",
     "source_url": "https://x.com/CyberRobooo/status/2130710099878678750",
-    "publication_date": "2026-12-09"
+    "publication_date": "2026-12-09",
+    "match_level": null
    }
   },
   {
@@ -24583,7 +24765,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Edaily",
     "source_url": "https://en.edaily.co.kr/news/eda202612085112/",
-    "publication_date": "2026-12-08"
+    "publication_date": "2026-12-08",
+    "match_level": null
    }
   },
   {
@@ -24646,7 +24829,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Xinmin Evening News / Shangguan, republished by Sina",
     "source_url": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
-    "publication_date": "2026-12-10"
+    "publication_date": "2026-12-10",
+    "match_level": "model"
    }
   },
   {
@@ -24713,7 +24897,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "AGIBOT",
     "source_url": "https://www.agibot.com.cn/news/company/article-nbf38d",
-    "publication_date": "2026-12-08"
+    "publication_date": "2026-12-08",
+    "match_level": "model"
    }
   },
   {
@@ -24798,7 +24983,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Novares",
     "source_url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
-    "publication_date": "2026-11-17"
+    "publication_date": "2026-11-17",
+    "match_level": null
    }
   },
   {
@@ -24901,7 +25087,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "West Japan Railway Company (JR-West)",
     "source_url": "https://prtimes.jp/main/html/rd/p/000002408.000095753.html",
-    "publication_date": "2026-10-16"
+    "publication_date": "2026-10-16",
+    "match_level": null
    }
   },
   {
@@ -24964,7 +25151,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Instinct Robotics",
     "source_url": "https://www.instinct-robotics.com/duraloy-technologies",
-    "publication_date": "2026-12"
+    "publication_date": "2026-12",
+    "match_level": null
    }
   },
   {
@@ -25031,7 +25219,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Dajiangliu River / Changjiang Daily, republished by Wuhan Economic Development Zone",
     "source_url": "https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202612/t20261214_2893506.html",
-    "publication_date": "2026-12-14"
+    "publication_date": "2026-12-14",
+    "match_level": null
    }
   },
   {
@@ -25098,7 +25287,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "AHBB | Rede Santa Casa",
     "source_url": "https://pt.linkedin.com/posts/ahbb_inova%C3%A7%C3%A3o-e-tecnologia-na-sa%C3%BAde-p%C3%BAblica-activity-7536052917036998656-9eEN",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": "model"
    }
   },
   {
@@ -25165,7 +25355,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Science and Technology Daily (科技日报)",
     "source_url": "https://www.stdaily.com/web/gdxw/2025-03/25/content_314324.html",
-    "publication_date": "2025-03-25"
+    "publication_date": "2025-03-25",
+    "match_level": "model"
    }
   },
   {
@@ -25232,7 +25423,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Dirk Rossmann GmbH",
     "source_url": "https://unternehmen.rossmann.de/presse/pressemeldung/rossmann-testet-ersten-humanoiden-roboter.html",
-    "publication_date": "2026-03-26"
+    "publication_date": "2026-03-26",
+    "match_level": "model"
    }
   },
   {
@@ -25299,7 +25491,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "The Beijing News (新京报)",
     "source_url": "https://m.bjnews.com.cn/detail/1790598880129653.html",
-    "publication_date": "2026-09-28"
+    "publication_date": "2026-09-28",
+    "match_level": "model"
    }
   },
   {
@@ -25384,7 +25577,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "China.com (中华网), company text",
     "source_url": "https://m.tech.china.com/hea/articles/20260618/202606181896636.html",
-    "publication_date": "2026-06-18"
+    "publication_date": "2026-06-18",
+    "match_level": null
    }
   },
   {
@@ -25451,7 +25645,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Instinct Robotics",
     "source_url": "https://www.instinct-robotics.com/harmony-castings",
-    "publication_date": "2026-12"
+    "publication_date": "2026-12",
+    "match_level": null
    }
   },
   {
@@ -25536,7 +25731,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Byline Network",
     "source_url": "https://byline.network/?p=9004111222622495",
-    "publication_date": "2026-10-07"
+    "publication_date": "2026-10-07",
+    "match_level": null
    }
   },
   {
@@ -25603,7 +25799,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Huxiu",
     "source_url": "https://www.huxiu.com/article/4906047.html",
-    "publication_date": "2026-11-25"
+    "publication_date": "2026-11-25",
+    "match_level": null
    }
   },
   {
@@ -25670,7 +25867,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Huxiu",
     "source_url": "https://www.huxiu.com/article/4906047.html",
-    "publication_date": "2026-11-25"
+    "publication_date": "2026-11-25",
+    "match_level": null
    }
   },
   {
@@ -25737,7 +25935,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Xinhua Finance",
     "source_url": "https://www.cnfin.com/gs-lb/detail/20261121/4498541_1.html",
-    "publication_date": "2026-11-21"
+    "publication_date": "2026-11-21",
+    "match_level": "model"
    }
   }
  ],
@@ -25787,7 +25986,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "1X",
     "source_url": "https://www.businesswire.com/news/home/20251211360340/en",
-    "publication_date": "2025-12-11"
+    "publication_date": "2025-12-11",
+    "match_level": "model"
    }
   },
   "6": {
@@ -25950,7 +26150,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GXO Logistics and Agility Robotics",
     "source_url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
-    "publication_date": "2026-10-26"
+    "publication_date": "2026-10-26",
+    "match_level": "family"
    }
   },
   "7": {
@@ -26058,7 +26259,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GXO Logistics",
     "source_url": "https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/",
-    "publication_date": "2026-11-12"
+    "publication_date": "2026-11-12",
+    "match_level": "family"
    }
   },
   "16": {
@@ -26127,7 +26329,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Boston Dynamics",
     "source_url": "https://x.com/BostonDynamics/status/2133216674631303508",
-    "publication_date": "2026-12-16"
+    "publication_date": "2026-12-16",
+    "match_level": "family"
    }
   },
   "23": {
@@ -26195,7 +26398,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Children's Hospital Los Angeles",
     "source_url": "https://www.chla.org/blog/experts/care-innovation/internal-innovation-challenge-encourages-culture-hospital-ingenuity",
-    "publication_date": "2025-04-25"
+    "publication_date": "2025-04-25",
+    "match_level": "model"
    }
   },
   "26": {
@@ -26245,7 +26449,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Le Parisien",
     "source_url": "https://www.leparisien.fr/sciences/il-est-trop-mignon-a-lhopital-ce-robot-aide-les-patients-ages-a-stimuler-leur-memoire-15-10-2026-KUTDNHKDYBA4TEIBXVXYCHP2WQ.php",
-    "publication_date": "2026-10-15"
+    "publication_date": "2026-10-15",
+    "match_level": "model"
    }
   },
   "30": {
@@ -26295,7 +26500,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Figure AI",
     "source_url": "https://www.figure.ai/news/f-03-at-bmw",
-    "publication_date": "2026-06-30"
+    "publication_date": "2026-06-30",
+    "match_level": "model"
    }
   },
   "35": {
@@ -26437,7 +26643,8 @@
     "verification_status": "regulator_reported",
     "source_publisher": "Haidian District Bureau of Commerce",
     "source_url": "https://open.beijing.gov.cn/html/haidian/gzdt/2026/3/1773632589808.html",
-    "publication_date": "2026-03-16"
+    "publication_date": "2026-03-16",
+    "match_level": "model"
    }
   },
   "40": {
@@ -26563,7 +26770,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Volvo Cars",
     "source_url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/",
-    "publication_date": "2026-11-26"
+    "publication_date": "2026-11-26",
+    "match_level": "model"
    }
   },
   "49": {
@@ -26760,7 +26968,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Zhejiang Zhaofeng Mechanical & Electronic Co., Ltd.",
     "source_url": "https://www.hzfb.com/news/newsinfo/379.html",
-    "publication_date": "2026-10-16"
+    "publication_date": "2026-10-16",
+    "match_level": "model"
    }
   },
   "58": {
@@ -26829,7 +27038,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Technical University of Munich",
     "source_url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/making-robots-smarter",
-    "publication_date": "2026-10-21"
+    "publication_date": "2026-10-21",
+    "match_level": "model"
    }
   },
   "60": {
@@ -26879,7 +27089,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Oversonic Robotics (PR Newswire)",
     "source_url": "https://www.prnewswire.com/news-releases/oversonic-robotics-signs-humanoid-robots-supply-agreement-with-stmicroelectronics-302647593.html",
-    "publication_date": "2025-12-22"
+    "publication_date": "2025-12-22",
+    "match_level": "model"
    }
   },
   "73": {
@@ -26929,7 +27140,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "GXO Logistics",
     "source_url": "https://gxo.com/news_article/gxo-partners-with-reflex-robotics-to-deploy-new-warehouse-automation/",
-    "publication_date": "2024-09-18"
+    "publication_date": "2024-09-18",
+    "match_level": "model"
    }
   },
   "80": {
@@ -26977,7 +27189,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Sanctuary AI",
     "source_url": "https://sanctuary.ai/news/sanctuary-ai-expands-general-purpose-robot-footprint-in-automotive-manufacturing-industry/",
-    "publication_date": "2024-04-11"
+    "publication_date": "2024-04-11",
+    "match_level": "model"
    }
   },
   "83": {
@@ -27028,7 +27241,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Spirit AI",
     "source_url": "https://www.spirit-ai.com/en/news/23",
-    "publication_date": null
+    "publication_date": null,
+    "match_level": "model"
    }
   },
   "86": {
@@ -27078,7 +27292,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Tesla",
     "source_url": "https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q2-2024-Update.pdf",
-    "publication_date": "2024-07-23"
+    "publication_date": "2024-07-23",
+    "match_level": "model"
    }
   },
   "88": {
@@ -27241,7 +27456,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Siemens",
     "source_url": "https://news.siemens.com/en-us/humanoids-loading-crates-robot-dogs-sniffing-out-gas-leaks/",
-    "publication_date": "2026-06-24"
+    "publication_date": "2026-06-24",
+    "match_level": "model"
    }
   },
   "91": {
@@ -27364,7 +27580,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "UBTECH Robotics",
     "source_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0430/2025043002530.pdf",
-    "publication_date": "2025-04-30"
+    "publication_date": "2025-04-30",
+    "match_level": "model"
    }
   },
   "97": {
@@ -27414,7 +27631,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Renault Group",
     "source_url": "https://www.renaultgroup.com/en/magazine/technology/calvin-a-new-generation-robot-is-born/",
-    "publication_date": "2026-06-26"
+    "publication_date": "2026-06-26",
+    "match_level": "family"
    }
   },
   "135": {
@@ -27462,7 +27680,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "ASUS",
     "source_url": "https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot",
-    "publication_date": "2026-11-13"
+    "publication_date": "2026-11-13",
+    "match_level": "model"
    }
   },
   "136": {
@@ -27512,7 +27731,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LG Electronics",
     "source_url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-earns-world-s-first-ul-3115-certification-for-rob/",
-    "publication_date": "2026-12-14"
+    "publication_date": "2026-12-14",
+    "match_level": "model"
    }
   },
   "138": {
@@ -27641,7 +27861,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "VerkehrsRundschau, article by Robin Otto, CEO of ID Logistics Germany",
     "source_url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/was-humanoide-leisten-3936525",
-    "publication_date": "2026-11-24"
+    "publication_date": "2026-11-24",
+    "match_level": "model"
    }
   },
   "139": {
@@ -27691,7 +27912,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Guangming Online (光明网)",
     "source_url": "https://tech.gmw.cn/2026-09/16/content_39003907.htm",
-    "publication_date": "2026-09-16"
+    "publication_date": "2026-09-16",
+    "match_level": "model"
    }
   },
   "142": {
@@ -27855,7 +28077,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Dirk Rossmann GmbH",
     "source_url": "https://unternehmen.rossmann.de/presse/pressemeldung/rossmann-testet-ersten-humanoiden-roboter.html",
-    "publication_date": "2026-03-26"
+    "publication_date": "2026-03-26",
+    "match_level": "model"
    }
   },
   "145": {
@@ -27905,7 +28128,8 @@
     "verification_status": "media_reported",
     "source_publisher": "The Beijing News, company-information section, reprinting Rizhao News",
     "source_url": "https://www.bjnews.com.cn/detail/1791604431129704.html",
-    "publication_date": "2026-10-10"
+    "publication_date": "2026-10-10",
+    "match_level": "model"
    }
   },
   "146": {
@@ -28049,7 +28273,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Longcheer Technology",
     "source_url": "https://www.longcheer.com/en/col76/303.html",
-    "publication_date": "2026-12-11"
+    "publication_date": "2026-12-11",
+    "match_level": "model"
    }
   },
   "151": {
@@ -28117,7 +28342,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "EngineAI",
     "source_url": "https://www.engineai.com.cn/about-news-media/61.html",
-    "publication_date": "2026-08-21"
+    "publication_date": "2026-08-21",
+    "match_level": "model"
    }
   },
   "205": {
@@ -28167,7 +28393,8 @@
     "verification_status": "media_reported",
     "source_publisher": "X-Humanoid",
     "source_url": "https://www.x-humanoid.com/news-view-328.html",
-    "publication_date": "2026-09-11"
+    "publication_date": "2026-09-11",
+    "match_level": "model"
    }
   },
   "215": {
@@ -28217,7 +28444,8 @@
     "verification_status": "vendor_reported",
     "source_publisher": "Interesting Engineering",
     "source_url": "https://interestingengineering.com/innovation/china-kepler-humanoid-robot-shanghai-plant",
-    "publication_date": "2025-04-28"
+    "publication_date": "2025-04-28",
+    "match_level": "model"
    }
   },
   "217": {
@@ -28267,7 +28495,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Mitsubishi Estate",
     "source_url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
-    "publication_date": "2026-12-02"
+    "publication_date": "2026-12-02",
+    "match_level": "model"
    }
   },
   "245": {
@@ -28317,7 +28546,8 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LOXXESS",
     "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
-    "publication_date": "2026-12-08"
+    "publication_date": "2026-12-08",
+    "match_level": "model"
    }
   },
   "256": {
@@ -28385,7 +28615,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Yangcheng Evening News, republished by Sina",
     "source_url": "https://finance.sina.com.cn/wm/2026-08-19/doc-ininvwqs2651500.shtml",
-    "publication_date": "2026-08-19"
+    "publication_date": "2026-08-19",
+    "match_level": "model"
    }
   },
   "257": {
@@ -28435,7 +28666,8 @@
     "verification_status": "media_reported",
     "source_publisher": "Gasgoo",
     "source_url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
-    "publication_date": "2026-10-28"
+    "publication_date": "2026-10-28",
+    "match_level": "model"
    }
   }
  }

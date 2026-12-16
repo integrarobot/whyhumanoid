@@ -291,6 +291,40 @@ test('selected evidence: one record by the fixed rule, allowlisted fields only, 
   assert.ok(!/fx_rec_|fx_dep_/.test(text));
 });
 
+test('selected evidence says how the chosen record links to its robot: model, model line or none; the rule is unchanged', () => {
+  const spec = DATASETS_BY_ID.get('deployments');
+  const mk = (i, over) => { const r = row(i, { organization_id: `org_fx_ml_${i}`, organization_name: `Line Org ${i}`, source_url: `https://example.com/ml/${i}`, verification_status: 'vendor_reported', source_role: 'manufacturer', ...over }); return Object.fromEntries(spec.headers.map((h) => [h, r[h] ?? `fx_${h}_${i}`])); };
+  const pick = (rows) => publicProjection({ graph: buildGraph(compileConfig(config), { rows, entities: [], scope: 'full' }).graph, rows });
+  // Mixed: the newer model-line pilot is chosen by the unchanged rule (latest publication among equal ranks) and is
+  // labelled as the model line, although the robot also has exact-model records.
+  let p = pick([
+    mk(1, { robot_model: 'Strider 5', operational_status: 'pilot', publication_date: '2026-01-01' }),
+    mk(2, { robot_model: 'Strider', robot_version: 'Not disclosed', operational_status: 'pilot', publication_date: '2026-12-16' }),
+  ]);
+  assert.equal(p.robots[1].model_line_only, false);
+  assert.equal(p.robots[1].evidence.source_url, 'https://example.com/ml/2');
+  assert.equal(p.robots[1].evidence.match_level, 'family');
+  // Mixed, the exact model ranks first (operation beats pilot): labelled model.
+  p = pick([
+    mk(1, { robot_model: 'Strider 5', operational_status: 'operational', publication_date: '2025-01-01' }),
+    mk(2, { robot_model: 'Strider', operational_status: 'pilot', publication_date: '2026-12-16' }),
+  ]);
+  assert.equal(p.robots[1].evidence.source_url, 'https://example.com/ml/1');
+  assert.equal(p.robots[1].evidence.match_level, 'model');
+  // The model line named with the model's own version is the model.
+  p = pick([mk(1, { robot_model: 'Strider', robot_version: 'Strider 5', operational_status: 'pilot' })]);
+  assert.equal(p.robots[1].evidence.match_level, 'model');
+  // Model line only.
+  p = pick([mk(1, { robot_model: 'Strider', operational_status: 'pilot' })]);
+  assert.equal(p.robots[1].model_line_only, true);
+  assert.equal(p.robots[1].evidence.match_level, 'family');
+  // No robot link: the company card has a null level.
+  p = pick([mk(1, { robot_model: 'Strider 4X', operational_status: 'pilot' })]);
+  assert.equal(p.companies.find((c) => c.id === 'org_fx_ml_1').evidence.match_level, null);
+  for (const c of p.companies) if (c.evidence) for (const k of Object.keys(c.evidence)) assert.ok(EVIDENCE_KEYS.has(k), `evidence key ${k}`);
+  assert.ok(!/fx_rec_|fx_dep_/.test(JSON.stringify(p)));
+});
+
 test('deployment cases: one per deployment, at its most advanced status by the method order, public fields only', () => {
   const spec = DATASETS_BY_ID.get('deployments');
   // Three deployments: A has an announcement and later an operation; B a vendor claim and a pilot; C only unresolved.

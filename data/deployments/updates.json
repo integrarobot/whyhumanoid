@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-15T11:28:22.779Z",
+ "exported_at": "2026-12-16T17:29:00.092Z",
  "counts": {
-  "updates": 132,
+  "updates": 134,
   "cases": 45,
-  "product_updates": 0,
-  "published": 0,
+  "product_updates": 2,
+  "published": 2,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_BPpxX6i92fT1-p4g",
-  "at": "2026-12-15T12:10:44.000Z",
+  "import_run": "imp_9s68PSp_fX5ISVJE",
+  "at": "2026-12-16T18:18:14.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -947,6 +947,34 @@
    ],
    "origin": "historical_backfill",
    "first_published_at": null
+  },
+  {
+   "update_id": "du_3e939a86b6e8",
+   "deployment_id": "dep_bd_atlas_hmgma_rmac_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_bd_hmgma_005"
+   ],
+   "source_publication_dates": [
+    "2026-12-16"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-16T18:18:14.000Z"
+  },
+  {
+   "update_id": "du_91552506f9d8",
+   "deployment_id": "dep_bd_atlas_hmgma_rmac_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_bd_hmgma_006"
+   ],
+   "source_publication_dates": [],
+   "origin": "product_update",
+   "first_published_at": "2026-12-16T18:18:14.000Z"
   },
   {
    "update_id": "du_393819c9bb7b",
