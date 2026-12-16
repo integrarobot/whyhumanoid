@@ -1,45 +1,45 @@
 # Deployments by robot type
 
-Encargo WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01 (Javier, 16/12/2026). Estado: implementación en revisión; publicación retenida.
+Assignment WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01 (Javier, 16 December 2026). Status: implementation under review; publication on hold.
 
-## Qué es
+## What it is
 
-Tres entradas en Deployments: `/deployments/humanoids/`, `/deployments/other-robots/` y `/deployments/all-robots/`, con filtros por tarea, familia, sector, país y estado, y recuentos sin duplicados. Gratis, estático y legible sin JavaScript (los filtros son una mejora).
+Three entries in Deployments: `/deployments/humanoids/`, `/deployments/other-robots/` and `/deployments/all-robots/`, with filters by task, family, sector, country and status, and counts without duplicates. Free, static and readable without JavaScript (the filters are an enhancement).
 
-## Fuentes y alcance
+## Sources and scope
 
-`data/deployments/robot-scope.json` se genera solo con `node --no-warnings tools/export-robot-scope.mjs` a partir de instantáneas ya publicadas:
+`data/deployments/robot-scope.json` is generated only with `node --no-warnings tools/export-robot-scope.mjs`, from snapshots that are already published:
 
-- casos públicos de Deployments (`data/preview/deployments.json`, solo campos de `fields.js`);
-- casos del atlas Other Robots (`data/other-robots/atlas.json`), con su modelo y familia;
-- programas revisados (`data/deployments/programs.json`), para la familia del programa;
-- lectura revisada `tools/deployment-robot-classes.json` (estado `proposed`) para lo que no establece ninguna relación.
+- public Deployments cases (`data/preview/deployments.json`, fields from `fields.js` only);
+- Other Robots atlas cases (`data/other-robots/atlas.json`), with their model and family;
+- reviewed programmes (`data/deployments/programs.json`), for the programme family;
+- the reviewed reading `tools/deployment-robot-classes.json` (state `proposed`) for what no relation establishes.
 
-Cada colección declara su procedencia y alcance en `sources`. Los agregados históricos de Deployments (gráficos de evolución, recuentos de la portada) cubren solo los casos de Deployments, no los casos del atlas, y la página lo dice.
+Each collection states its provenance and scope in `sources`. The historical Deployments aggregates (evolution charts, home counts) cover Deployments cases only, not the atlas cases, and the page says so.
 
-## Reglas
+## Rules
 
-- Una relación del grafo a nivel de familia (versión no indicada) sostiene la clase humanoide (`catalogue_family`) pero nunca enlaza la página de una generación; solo la relación a nivel de modelo enlaza un robot (GXO/SPANX nombra Digit, no Digit 5).
-- Precedencia del tipo de robot: relación de catálogo, familia del programa, caso de Other Robots y, por último, lectura revisada. Las tres primeras se rotulan «documented»; la lectura, «reading». Sin ninguna, «not established», nunca deducido de la prosa.
-- Clasificación por caso, por modelo y por familia son independientes. El programa agrupa casos; no es un emplazamiento.
-- Un caso del atlas con `existing_deployment_url` es el mismo caso: se cuenta una vez.
-- Las tareas de un caso no cambian las tareas del modelo: en la ficha del modelo aparecen aparte («in a case»). Un piloto no es disponibilidad comercial general.
-- No se copia ni se sirve ningún campo de pago de Deployments.
+- A family-level relation in the graph (version not stated) supports the humanoid class (`catalogue_family`) but never links a generation's page; only a model-level relation links a robot (GXO/SPANX names Digit, not Digit 5).
+- Robot type precedence: catalogue relation, programme family, Other Robots case and, last, the reviewed reading. The first three are labelled "documented"; the reading, "reading". With none, "not established", never inferred from prose.
+- Classification by case, by model and by family are independent. A programme groups cases; it is not a site.
+- An atlas case with `existing_deployment_url` is the same case: it is counted once.
+- A case's tasks do not change the model's tasks: on the model page they appear apart ("in a case"). A pilot is not general commercial availability.
+- No paid Deployments field is copied or served.
 
-## API, MCP y CLI
+## API, MCP and CLI
 
-`GET /v1/atlases/deployment-robot-types` (filtros `scope`, `task`, `family`, `sector`, `country`, `status`; un parámetro desconocido devuelve 400), MCP `get_atlas` con `name=deployment-robot-types` y CLI `atlas deployment-robot-types`. Mismo acceso, cuotas y precios.
+`GET /v1/atlases/deployment-robot-types` (filters `scope`, `task`, `family`, `sector`, `country`, `status`; an unknown parameter returns 400), MCP `get_atlas` with `name=deployment-robot-types` and CLI `atlas deployment-robot-types`. Same access, quotas and prices.
 
-## Informes y Planner
+## Reports and Planner
 
-Implementado: la herramienta `find_other_robots` del asistente de Planner (que también usa la automatización del diagnóstico) devuelve cada caso con los modelos que nombra (`models_named`), su estado, el modo de control y las condiciones tal como constan, y cada modelo con sus casos documentados (`documented_cases`). Un modelo encontrado solo por un caso lleva `match: named_in_documented_case` y conserva sus tareas, capacidades y disponibilidad propias. Pruebas: `server/test/planner-other-robots.test.js`.
+Implemented: the Planner assistant tool `find_other_robots` (also used by the diagnostic automation) returns each case with the models it names (`models_named`), its status, control mode and conditions as reported, and each model with its documented cases (`documented_cases`). A model found only through a case carries `match: named_in_documented_case` and keeps its own tasks, capabilities and availability. Tests: `server/test/planner-other-robots.test.js`.
 
-No implementado: los informes no leen todavía `data/deployments/robot-scope.json`. La página pública solo explica cómo leer la evidencia y no anuncia funciones de informe.
+Not implemented: reports do not read `data/deployments/robot-scope.json` yet. The public page only explains how to read the evidence and does not advertise report features.
 
-## Pruebas
+## Tests
 
-`node --no-warnings tools/export-robot-scope.mjs --check`, `node --no-warnings --test tools/test-robot-scope.mjs` (en CI) y `server/test/deployment-robot-types.test.js` y `server/test/planner-other-robots.test.js`. `robotScopeProblems` valida claves y tipos de todas las estructuras anidadas. Revisión de posibles duplicados: `--review`.
+`node --no-warnings tools/export-robot-scope.mjs --check`, `node --no-warnings --test tools/test-robot-scope.mjs` (in CI), `server/test/deployment-robot-types.test.js` and `server/test/planner-other-robots.test.js`. `robotScopeProblems` validates the keys and types of every nested structure. Possible duplicates review: `--review`.
 
-## Datos nuevos
+## New data
 
-El caso Spot + Veho entra por el plan `WP-20261216-veho-spot-delivery-01` (Other Robot Cases, fila 30). Tras el recibo de escritura de Codex, la exportación del atlas debe cambiar solo ese caso; las filas internas retenidas no se publican.
+The Spot + Veho case enters through plan `WP-20261216-veho-spot-delivery-01` (Other Robot Cases, row 30). After Codex's write receipt, the atlas export must change that case only; held internal rows are not published.
