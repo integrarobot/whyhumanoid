@@ -158,7 +158,7 @@
    ],
    "verdict": "revised",
    "wordsBefore": 12804,
-   "wordsAfter": 16537
+   "wordsAfter": 16626
   },
   {
    "route": "/simulators/isaac-lab/",
@@ -290,7 +290,7 @@
    ],
    "verdict": "revised",
    "wordsBefore": 224,
-   "wordsAfter": 414
+   "wordsAfter": 436
   },
   {
    "route": "/simulators/lucky-engine/",
@@ -911,7 +911,7 @@
   "routes": 52,
   "revised": 52,
   "wordsBefore": 36429,
-  "wordsAfter": 45036,
+  "wordsAfter": 45147,
   "protectedAssets": 32,
   "outsideSimulators": 1
  }

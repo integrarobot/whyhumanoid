@@ -124,7 +124,7 @@
         ],
         [
           "Open a lab",
-          "Open the lab's working interface; dedicated lab pages start with a quick start, and every lab has a guide below it."
+          "Open the lab's working interface; every lab has a guide below it, and dedicated lab pages other than the G1 workcell also open with a short quick start."
         ],
         [
           "Change one condition",
@@ -282,7 +282,7 @@
       ],
       "recover": "If nothing fits, choose Any robot, switch the equipment to a laptop, or open the pathway for your goal."
     },
-    "try": "Every lab has a full guide below its interface: what to change, how to read the result and what it does not establish. Dedicated lab pages also open with a short quick start. Live labs compute in your browser; recorded labs replay a stored run and never recompute it.",
+    "try": "Every lab has a full guide below its interface: what to change, how to read the result and what it does not establish. Dedicated lab pages other than the G1 workcell also open with a short quick start. Live labs compute in your browser; recorded labs replay a stored run and never recompute it.",
     "buildYourOwn": {
       "title": "For your own robot and cell",
       "intro": "Three steps from a demo to your own case.",
@@ -497,23 +497,27 @@
           ]
         },
         {
-          "text": "Export the run, then in the Scene tab change Object mass or Floor friction and press Apply settings and reset.",
+          "text": "Press Export to save this run's JSON and note its Results. Then in the Scene tab change Object mass or Floor friction, go back to the Task tab and press Apply settings and reset. This resets the scene without starting it and clears the previous run.",
           "controls": [
             "Export",
+            "Results",
             "Scene",
             "Object mass",
             "Floor friction",
+            "Task",
             "Apply settings and reset"
           ]
         },
         {
-          "text": "Compare the two runs in the Results tab.",
+          "text": "Wait until the lab is ready, press Run again, then read Results and press Export for the new run. Compare it with the file or notes you saved: Results shows only the current run.",
           "controls": [
-            "Results"
+            "Run",
+            "Results",
+            "Export"
           ]
         }
       ],
-      "firstChange": "Export a run, double Object mass, and keep everything else the same.",
+      "firstChange": "Export a run and note its Results, double Object mass in the Scene tab, press Apply settings and reset in the Task tab, then press Run again and compare the new export with the saved file.",
       "output": "Results shows robot mass, base height and tilt, object travel and lift, contacts, hand contacts and the largest motor torque. The dynamics probe holds the initial joint angles and claims no task result.",
       "export": "The JSON identifies the engine, source revision, conditions, controller, integration step, sampled states and measured outcome.",
       "next": [
@@ -917,11 +921,12 @@
       },
       "steps": [
         {
-          "text": "In the Task tab press Within reach, or set the Target X and Target Y sliders.",
+          "text": "In the Task tab press Within reach, or set the Target X and Target Y sliders. Moving a slider stops the solver, so press Run after each change.",
           "controls": [
             "Within reach",
             "Target X",
-            "Target Y"
+            "Target Y",
+            "Run"
           ]
         },
         {
@@ -944,7 +949,7 @@
           ]
         }
       ],
-      "firstChange": "Move Target X slowly outward until the solver stops reaching it.",
+      "firstChange": "Move Target X outward a little at a time and press Run after each change, until the solver stops reaching it.",
       "output": "Position error is the distance between arm tip and target; success means under 2 mm. Iterations is how many solver steps it took.",
       "export": "The JSON holds the target, joint angles, iterations, error and link lengths.",
       "next": [
