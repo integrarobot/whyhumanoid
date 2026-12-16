@@ -44,8 +44,8 @@
     }
   ],
   "despliegue": [
-    "PR 904 (plan) fusionado en cf28c45b; PR 906 (implementación) fusionado en 22baec28 desde el head exacto c94c3fe5 aceptado por Codex (revisión 6367350598).",
-    "CI 49757115053 en verde en ese head; GitHub Pages desplegado con éxito. Sin importación D1 ni despliegue de Worker."
+    "PR 904 (plan) fusionado en cf28c45b; PR 906 (implementación) fusionado en 22baec28 desde el head exacto c94c3fe5 aprobado explícitamente por Codex (revisión 6367575502; la 6367350598 aprobó antes ebcf1236).",
+    "CI 49757115053 en verde en ese head; GitHub Pages 49760832320 success. Sin importación D1 ni despliegue de Worker."
   ],
   "verificaciones": [
     "Escritura nativa de Codex: 98 celdas, 0 diferencias; relectura independiente de Claude desde una descarga propia: 98 celdas, 0 diferencias, 0 cambios inesperados y atlas regenerado idéntico.",

@@ -7888,7 +7888,7 @@
         "merge_authorised": true,
         "pages_authorised": true,
         "d1_import": "not needed (the Simulators atlas is static)",
-        "reason": "Codex accepted the exact head (GitHub review 6367350598) on the condition of full CI, which passed."
+        "reason": "Codex approved the exact head c94c3fe5 explicitly (GitHub review 6367575502; review 6367350598 had approved ebcf1236), conditional on full CI, which passed."
       },
       "next": "Do not write this plan again. Published and verified on 2026-12-16.",
       "published": {
@@ -7896,7 +7896,7 @@
         "merge": "22baec2815f1d7c1e79926b83d9a5a05248e787d",
         "exact_head": "c94c3fe5ffea5c6877ed485fd900f4cb93617031",
         "ci": "49757115053 success",
-        "pages": "pages build and deployment success",
+        "pages": "pages build and deployment 49760832320 success",
         "verified_at": "2026-12-16",
         "public_checks": "Web pages, public JSON /data/simulators/atlas.json and MCP get_atlas name=simulators (29 simulators, 2 resources, ecosystem with 57 experiences, 8 pathways and 10 recipes; MCP copy identical to main)",
         "d1_import": "not needed (the Simulators atlas is static)"
