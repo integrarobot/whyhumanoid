@@ -6,6 +6,91 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-16-why-humanoid-daily/01": {
+      "content_sha256": "56e9b24a8687ae0959a77634d9ccc4ed01eb026daa36f88cf653b4da0b3366da",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "SE3 Labs"
+      ],
+      "note": "Subject is SE3’s dated benchmark results. Model vendors are context, not announced counterparties; no canonical SE3 company page is in the reviewed public company model."
+    },
+    "roundup-2026-12-16-why-humanoid-daily/02": {
+      "content_sha256": "eb06b941b7c47c0641971f34627378dfc6b2c3e5f5cfe914a452c1b474273638",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138,
+          "note": "Independent MATCHA research uses the named Unitree G1. Unitree is the platform maker, not the research author or a customer operator."
+        }
+      ]
+    },
+    "roundup-2026-12-16-why-humanoid-daily/03": {
+      "content_sha256": "c1a959d2fc1dd09fd02910242d79f0ff7e923f28ec5a8e5147d5c98cf3d85f5d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject",
+          "note": "Named coauthor of the tactile-simulation project."
+        },
+        {
+          "company": "mfr_sharpa",
+          "company_path": "/companies/sharpa/",
+          "relation": "subject",
+          "note": "Named research collaborator and hand hardware maker; no unmentioned hand or humanoid model inferred."
+        }
+      ]
+    },
+    "roundup-2026-12-16-why-humanoid-daily/04": {
+      "content_sha256": "e5f60610daaa66421448a12baad9b887287a189132afd883c780055e1dd0f8d3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Runtime"
+      ],
+      "note": "runtime.si software maker, not Realtime Robotics. No canonical company profile in the current reviewed model."
+    },
+    "roundup-2026-12-16-why-humanoid-daily/05": {
+      "content_sha256": "7b5b68786b03655e8d2ca4bb6bbfadf8303f3a8d641dc43b049b5d97bdcda267",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-16",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Mundane",
+        "Upfront Ventures",
+        "Toyota Ventures",
+        "civ.co"
+      ],
+      "note": "Toyota Ventures is the named investor. Do not assign Toyota parent’s robot company page to a subsidiary merely because a name matcher proposes it."
+    },
+    "roundup-2026-12-16-why-humanoid-daily/06": {
+      "content_sha256": "55ae04ec7c0766b2beac652946a3c485ed79b5feb29546e3b786e24813e728f4",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-16",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_boston_dynamics",
+          "company_path": "/companies/boston-dynamics/",
+          "relation": "subject",
+          "note": "Boston Dynamics provides Spot for the named Veho pilot. Spot is a quadruped; no humanoid model id assigned."
+        }
+      ],
+      "unmatched_names": [
+        "Veho"
+      ]
+    },
     "roundup-2026-12-15-why-humanoid-daily/01": {
       "content_sha256": "a4a6e80e10fe23b423ba0fbd516688a4848f2688d9090194b213ef0b92e5b49d",
       "reviewer": "Codex",
