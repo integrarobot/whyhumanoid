@@ -2,26 +2,26 @@
   "source": {
     "publication": "Integrarobot",
     "listing_url": "https://www.integrarobot.com/archive",
-    "retrieved_on": "2026-12-09",
+    "retrieved_on": "2026-12-16",
     "files": [
       {
-        "name": "persona-original-es.md",
-        "sha256": "c834c7bff56375e44412f77e3fc10a8fae01af3bb8c16ca7de73abddfd15ce7e"
+        "name": "los-robots-humanoides-van-a-disparar.body_html",
+        "sha256": "318cb6014ffe35696532f37948693dbee31c714d539c3d311d63fe6a268d6e58"
       }
     ]
   },
   "pagination": {
     "pages": [
       "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA3LTA4VDEwOjAxOjE4LjIzMjM1MVoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTEwVDEyOjAyOjMxLjQwMTAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAyLTA0VDEwOjM4OjAxLjQ0Njc4MFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTExVDA5OjUyOjQ3Ljk4OTM5OVoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA2LTA0VDEwOjUyOjMxLjg5NTI1OVoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAxLTE1VDExOjAyOjI5Ljg4NjUzMFoifQ%3D%3D"
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA3LTIyVDEwOjAyOjQ3Ljg5MzA1NFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTE3VDExOjU0OjU1LjU4OTAwMFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAyLTExVDExOjAzOjA4LjMwMjMxMFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTE4VDA1OjU3OjI0LjY3NjAwMFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA2LTE4VDEwOjAyOjA3LjEzODQ1N1oifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAxLTI5VDExOjAxOjM0LjE2MzAwMFoifQ%3D%3D"
     ],
     "exhausted": true,
-    "note": "Public archive paginated to exhaustion by Codex on 2026-12-09: 123 editions, exactly one new (PERSONA, 9 December 2026). The cursor URLs read on 2026-12-09 were not transported to this session, so the page list keeps the pages read on 2026-12-02. All 122 historical URLs re-read by Codex on 2026-12-09 at 2-second intervals with zero HTTP errors; this package changes only the new edition."
+    "note": "Public archive API paginated to exhaustion by Codex on 2026-12-16 with cursor pagination ({posts, nextCursor}; the offset parameter is retired): 7 pages, 124 editions, exactly one new beyond the 123 in main 7e50186c (Los robots humanoides van a disparar la demanda de expertos en robótica, 16 December 2026). Codex re-fetched the 123 historical URLs sequentially at 1.5-second spacing: 123 HTTP 200, no HTTP 429; 122 bodies available and one paid edition (vision-y-lenguaje-curso-robots-humanoides) with body_html null. 19 raw body hashes differ from 9 December, but all 19 have identical text, title, subtitle, ordinary source URLs and bold once image anchors are removed, and none has updated_at after 9 December: no substantive historical update was detected. Paid previews and unavailable bodies (28 overall) remain unrevalidated; past originals and translations are kept unchanged. This package changes only the new edition."
   },
   "complete": false,
   "completeness": null,
@@ -884,6 +884,13 @@
       "edition_id": "nl-2026-12-09-persona-el-framework-para-involucrar",
       "source_url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
       "published_on": "2026-12-09",
+      "status": "ingested",
+      "note": null
+    },
+    {
+      "edition_id": "nl-2026-12-16-los-robots-humanoides-van-a-disparar",
+      "source_url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
+      "published_on": "2026-12-16",
       "status": "ingested",
       "note": null
     }
