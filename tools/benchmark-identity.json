@@ -944,6 +944,11 @@
           "benchmark_id": "bm-aa-robotics-real",
           "model": "GPT-6.2 Astra",
           "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-se3-robodojo-real",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
         }
       ]
     },
@@ -1021,6 +1026,16 @@
         },
         {
           "benchmark_id": "bm-embodied-first-exam",
+          "model": "Claude Fable 5.2",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-se3-robodojo-real",
+          "model": "Claude Fable 5.2",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-se3-industrial",
           "model": "Claude Fable 5.2",
           "basis": "same_label"
         }
@@ -1112,6 +1127,11 @@
           "benchmark_id": "bm-currentdojo",
           "model": "Gemini 4 Neon",
           "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-se3-robodojo-real",
+          "model": "Gemini 4 Neon",
+          "basis": "same_label"
         }
       ]
     },
@@ -1123,6 +1143,11 @@
       "aliases": [
         {
           "benchmark_id": "bm-paw",
+          "model": "Gemini 4 Carbon",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-se3-robodojo-real",
           "model": "Gemini 4 Carbon",
           "basis": "same_label"
         }
@@ -1286,6 +1311,16 @@
         },
         {
           "benchmark_id": "bm-aa-robotics-real",
+          "model": "GPT-6.3 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-se3-robodojo-real",
+          "model": "GPT-6.3 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-se3-industrial",
           "model": "GPT-6.3 Astra",
           "basis": "same_label"
         }
@@ -1630,6 +1665,32 @@
       "model_verifiable": true,
       "per_trial_records": null,
       "basis": "Robocurve runs the trials. Conflict of interest is not yet reviewed."
+    },
+    {
+      "id": "rp_se3_robodojo_real",
+      "benchmark_id": "bm-se3-robodojo-real",
+      "source_url_prefix": "https://se3labs.ai/benchmark/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "SE3 Labs",
+      "conflict_of_interest": null,
+      "model_verifiable": true,
+      "per_trial_records": true,
+      "basis": "SE3 Labs runs every configuration on its own station and publishes per-episode records. The fine-tuning data are its own, Dream-1 was fine-tuned by its makers and who fine-tuned π0.5 is not stated, so conflict of interest is not yet reviewed."
+    },
+    {
+      "id": "rp_se3_industrial",
+      "benchmark_id": "bm-se3-industrial",
+      "source_url_prefix": "https://se3labs.ai/benchmark/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "SE3 Labs",
+      "conflict_of_interest": null,
+      "model_verifiable": true,
+      "per_trial_records": true,
+      "basis": "SE3 Labs runs both configurations on its own station and publishes per-episode records. Conflict of interest is not yet reviewed."
     },
     {
       "id": "rp_roboeval",

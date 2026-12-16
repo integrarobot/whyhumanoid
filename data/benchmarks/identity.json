@@ -8,8 +8,8 @@
   "status": "proposed"
  },
  "atlas_snapshot": {
-  "exported_at": "2026-12-15T12:57:45.385Z",
-  "built_at": "2026-12-15T12:59:18.697Z"
+  "exported_at": "2026-12-16T08:13:28.503Z",
+  "built_at": "2026-12-16T08:37:33.215Z"
  },
  "grades": [
   {
@@ -44,18 +44,18 @@
   }
  ],
  "counts": {
-  "results": 4160,
-  "results_resolved": 1179,
-  "results_unresolved": 2981,
-  "model_names": 471,
-  "model_names_resolved": 109,
+  "results": 4352,
+  "results_resolved": 1291,
+  "results_unresolved": 3061,
+  "model_names": 482,
+  "model_names_resolved": 116,
   "families": 13,
   "models": 32,
   "checkpoints": 64,
-  "reporters": 45,
+  "reporters": 47,
   "by_grade": {
    "E1": 123,
-   "E2": 2649,
+   "E2": 2841,
    "E3": 363,
    "E4": 0,
    "E5": 0,
@@ -1002,6 +1002,11 @@
      "benchmark_id": "bm-aa-robotics-real",
      "model": "GPT-6.2 Astra",
      "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-se3-robodojo-real",
+     "model": "GPT-6.2 Astra",
+     "basis": "same_label"
     }
    ]
   },
@@ -1079,6 +1084,16 @@
     },
     {
      "benchmark_id": "bm-embodied-first-exam",
+     "model": "Claude Fable 5.2",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-se3-robodojo-real",
+     "model": "Claude Fable 5.2",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-se3-industrial",
      "model": "Claude Fable 5.2",
      "basis": "same_label"
     }
@@ -1170,6 +1185,11 @@
      "benchmark_id": "bm-currentdojo",
      "model": "Gemini 4 Neon",
      "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-se3-robodojo-real",
+     "model": "Gemini 4 Neon",
+     "basis": "same_label"
     }
    ]
   },
@@ -1181,6 +1201,11 @@
    "aliases": [
     {
      "benchmark_id": "bm-paw",
+     "model": "Gemini 4 Carbon",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-se3-robodojo-real",
      "model": "Gemini 4 Carbon",
      "basis": "same_label"
     }
@@ -1344,6 +1369,16 @@
     },
     {
      "benchmark_id": "bm-aa-robotics-real",
+     "model": "GPT-6.3 Astra",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-se3-robodojo-real",
+     "model": "GPT-6.3 Astra",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-se3-industrial",
      "model": "GPT-6.3 Astra",
      "basis": "same_label"
     }
@@ -1636,6 +1671,28 @@
    "model_verifiable": true,
    "per_trial_records": null,
    "basis": "Robocurve runs the trials. Conflict of interest is not yet reviewed."
+  },
+  {
+   "id": "rp_se3_robodojo_real",
+   "benchmark_id": "bm-se3-robodojo-real",
+   "source_url_prefix": "https://se3labs.ai/benchmark/",
+   "role": "central_evaluator",
+   "evaluator": "SE3 Labs",
+   "conflict_of_interest": null,
+   "model_verifiable": true,
+   "per_trial_records": true,
+   "basis": "SE3 Labs runs every configuration on its own station and publishes per-episode records. The fine-tuning data are its own, Dream-1 was fine-tuned by its makers and who fine-tuned π0.5 is not stated, so conflict of interest is not yet reviewed."
+  },
+  {
+   "id": "rp_se3_industrial",
+   "benchmark_id": "bm-se3-industrial",
+   "source_url_prefix": "https://se3labs.ai/benchmark/",
+   "role": "central_evaluator",
+   "evaluator": "SE3 Labs",
+   "conflict_of_interest": null,
+   "model_verifiable": true,
+   "per_trial_records": true,
+   "basis": "SE3 Labs runs both configurations on its own station and publishes per-episode records. Conflict of interest is not yet reviewed."
   },
   {
    "id": "rp_roboeval",
@@ -30967,6 +31024,1350 @@
    "reporter_id": "rp_humanoiddojo_paper",
    "grade": "E2",
    "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-overall",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-03",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-05",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-13",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-17",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-20",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-21",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-28",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-34",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-35",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-39",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-generalization",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-memory",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-precision",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-long-horizon",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-instruction-conditioned",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-overall",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-03",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-05",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-13",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-17",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-20",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-21",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-28",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-34",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-35",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-39",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-generalization",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-memory",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-precision",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-long-horizon",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-instruction-conditioned",
+   "checkpoint_id": "ck_gpt62_astra_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-overall",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-03",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-05",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-13",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-17",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-20",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-21",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-28",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-34",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-35",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-39",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-generalization",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-memory",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-precision",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-long-horizon",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-instruction-conditioned",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-overall",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-03",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-05",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-13",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-17",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-20",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-21",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-28",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-34",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-35",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-39",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-generalization",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-memory",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-precision",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-long-horizon",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-instruction-conditioned",
+   "checkpoint_id": "ck_gemini4_neon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-overall",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-03",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-05",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-13",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-17",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-20",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-21",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-28",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-34",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-35",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-39",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-generalization",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-memory",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-precision",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-long-horizon",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-instruction-conditioned",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-overall",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-03",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-05",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-13",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-17",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-20",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-21",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-28",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-34",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-35",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-39",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-generalization",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-memory",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-precision",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-long-horizon",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-instruction-conditioned",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-overall",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-03",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-05",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-13",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-17",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-20",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-21",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-28",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-34",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-35",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-39",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-generalization",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-memory",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-precision",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-long-horizon",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-instruction-conditioned",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-overall",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-03",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-05",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-13",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-17",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-20",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-21",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-28",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-34",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-35",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-39",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-generalization",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-memory",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-precision",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-long-horizon",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-instruction-conditioned",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-overall",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-03",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-05",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-13",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-17",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-20",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-21",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-28",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-34",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-35",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-39",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-generalization",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-memory",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-precision",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-long-horizon",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-instruction-conditioned",
+   "checkpoint_id": "ck_gemini4_carbon_api",
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-overall",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-03",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-05",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-13",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-17",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-20",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-21",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-28",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-34",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-35",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-39",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-generalization",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-memory",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-precision",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-long-horizon",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-instruction-conditioned",
+   "checkpoint_id": null,
+   "reporter_id": "rp_se3_robodojo_real",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-overall",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-01",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-02",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-03",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-04",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-05",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-06",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-07",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-08",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-09",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-10",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-pick-and-place",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-instruction-following",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-dynamic-environment",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-precise-manipulation",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-deformable-object-manipulation",
+   "checkpoint_id": "ck_gpt63_astra_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-overall",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-01",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-02",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-03",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-04",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-05",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-06",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-07",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-08",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-09",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-10",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-pick-and-place",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-instruction-following",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-dynamic-environment",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-precise-manipulation",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-deformable-object-manipulation",
+   "checkpoint_id": "ck_claude_fable52_api",
+   "reporter_id": "rp_se3_industrial",
+   "grade": "E2",
+   "grade_reason": "evaluator_independence_not_reviewed"
   }
  ],
  "unresolved_names": [
@@ -31081,6 +32482,11 @@
    "results": 33
   },
   {
+   "benchmark_id": "bm-se3-robodojo-real",
+   "model": "Dream-1",
+   "results": 32
+  },
+  {
    "benchmark_id": "bm-molmospaces",
    "model": "PRTS-Droid",
    "results": 29
@@ -31188,6 +32594,21 @@
   {
    "benchmark_id": "bm-maniskill3",
    "model": "DP",
+   "results": 16
+  },
+  {
+   "benchmark_id": "bm-se3-robodojo-real",
+   "model": "Gemini 4 Hydrogen",
+   "results": 16
+  },
+  {
+   "benchmark_id": "bm-se3-robodojo-real",
+   "model": "MolmoAct2",
+   "results": 16
+  },
+  {
+   "benchmark_id": "bm-se3-robodojo-real",
+   "model": "π0.5",
    "results": 16
   },
   {

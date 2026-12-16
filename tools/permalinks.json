@@ -9692,7 +9692,10 @@
     "/benchmarks/results/currentdojo/",
     "/benchmarks/results/embodied-first-exam/",
     "/benchmarks/results/efe-98/",
-    "/benchmarks/models/md_gpt63_astra/"
+    "/benchmarks/models/md_gpt63_astra/",
+    "/benchmarks/results/se3-robodojo-real/",
+    "/benchmarks/results/se3-robodojo-real/2/",
+    "/benchmarks/results/se3-industrial/"
   ],
   "safety": [
     "/deployments/safety/",
