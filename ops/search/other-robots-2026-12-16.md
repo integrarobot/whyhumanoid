@@ -29,7 +29,7 @@ PR [907](https://github.com/integrarobot/whyhumanoid/pull/907), head `2dba8ae70b
 ## Validation and release boundary
 
 - Before the fix: the new HTTP/MCP regressions failed to find the Boston Dynamics model and unloading cases; the separate Planner model-finder check passed.
-- Search/access/geography/MCP/Other Robots checks: 32 passed before the additional Planner-consumer regression; the final regression and Planner assistant checks passed together (24 tests).
+- Search/access/geography/MCP/Other Robots checks: 33 passed; the regression and Planner assistant checks passed together (24 tests, overlapping with the first command).
 - Existing app DOM verification passed, including canonical Other Robots links and unavailable-source retry. `build-app --check` passes; the generated app HTML changes only its script content hash.
 - A broader local server run passed 725 tests and failed 19 because its sparse checkout omitted unrelated static fixtures/configuration. It is not recorded as a green full suite. Repository CI must run from its complete checkout.
 - The tests exercise HTTP and an official MCP SDK client, prove public/subscriber parity, preserve legacy access and compare the D1 search index before and after the queries without rebuilding it.
