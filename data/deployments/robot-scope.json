@@ -12,8 +12,8 @@
   {
    "id": "other-robots",
    "title": "Other Robots atlas cases",
-   "snapshot": "2026-12-15T15:35:59.881Z",
-   "content_sha256": "f33cb49eb5f15861c22c97963c9ec31b58710cc392685d9df68e832fdb381a5b",
+   "snapshot": "2026-12-16T08:42:00.000Z",
+   "content_sha256": "8c744d472df7c4ca411570e2a242308bb4f06ec8c5d3fca52f1ba24dd13943d1",
    "path": "/data/other-robots/atlas.json",
    "scope": "Published cases of the Other Robot Cases tab. A case that names an existing Deployments case is shown as that case and counted once; the others are added here only and are not part of any Deployments aggregate."
   },
@@ -33,13 +33,13 @@
   }
  ],
  "counts": {
-  "all": 218,
+  "all": 219,
   "humanoid": 127,
-  "other": 54,
+  "other": 55,
   "both": 2,
   "not_established": 39,
   "deployment_cases": 195,
-  "other_robots_cases": 23,
+  "other_robots_cases": 24,
   "linked_other_robots_cases": 2
  },
  "entries": [
@@ -14679,6 +14679,72 @@
    },
    "first_date": "2023-07-03",
    "last_date": "2023-07-03"
+  },
+  {
+   "entry_id": "OR-C-VEHO-SPOT-PARCEL-DELIVERY",
+   "kind": "other_robots_case",
+   "title": "Veho: Spot residential parcel delivery pilot in the Boston area",
+   "path": "/other-robots/cases/#OR-C-VEHO-SPOT-PARCEL-DELIVERY",
+   "deployment_case": null,
+   "other_robots_cases": [
+    {
+     "case_id": "OR-C-VEHO-SPOT-PARCEL-DELIVERY",
+     "path": "/other-robots/cases/#OR-C-VEHO-SPOT-PARCEL-DELIVERY",
+     "title": "Veho: Spot residential parcel delivery pilot in the Boston area",
+     "humanoid_coexistence": "none_reported"
+    }
+   ],
+   "organisations": [
+    "Veho (with Boston Dynamics)"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "other_robots_case",
+     "ref": "OR-C-VEHO-SPOT-PARCEL-DELIVERY",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "legged-inspection",
+    "drones-delivery"
+   ],
+   "tasks": [
+    {
+     "key": "deliver",
+     "label": "Deliver",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-15",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-12-15",
+   "last_date": "2026-12-15"
   }
  ],
  "unused_classes": []

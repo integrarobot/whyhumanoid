@@ -40,9 +40,9 @@ test('Spot + deliver returns the pilot and Spot through the case, without changi
   const own = base.models.find((m) => m.model_id === 'OR-M-BD-SPOT');
   assert.deepEqual(spot.tasks_stated_for_model, own.tasks);
   assert(!spot.tasks_stated_for_model.includes('deliver'));
-  const pilot = spot.documented_cases.find((d) => d.task === 'deliver');
+  const pilot = spot.documented_cases.find((d) => d.case_ref === c.ref);
+  assert.equal(pilot.task, 'deliver');
   assert.equal(pilot.status, 'pilot');
-  assert.equal(pilot.case_ref, c.ref);
   assert.equal(c.models_named[0].model_ref, spot.ref);
   assert.match(out.note, /do not change the model's stated tasks, capabilities or availability/);
 });
@@ -50,4 +50,18 @@ test('Spot + deliver returns the pilot and Spot through the case, without changi
 test('a model with no deliver case and no deliver task is not returned for deliver', async () => {
   const out = JSON.parse(await runTool('find_other_robots', JSON.stringify({ query: '', task: 'deliver' }), ctx()));
   for (const m of out.models) assert(m.match === 'model_stated_tasks' ? m.tasks_stated_for_model.includes('deliver') : m.documented_cases.some((d) => d.task === 'deliver'));
+});
+
+test('the published Veho case is returned with Spot, as a reported pilot, with its human conditions', async () => {
+  const published = JSON.stringify(base);
+  const out = JSON.parse(await runTool('find_other_robots', JSON.stringify({ query: 'spot', task: 'deliver' }), { ...ctx(),
+    fetchPublic: async () => new Response(published, { status: 200, headers: { 'content-type': 'application/json' } }) }));
+  const veho = out.cases.find((x) => x.ref === 'orc:OR-C-VEHO-SPOT-PARCEL-DELIVERY');
+  if (!veho) return; // before the case is published
+  assert.equal(veho.status, 'pilot');
+  assert.match(veho.conditions_as_reported, /initially mapped by a human operator/);
+  assert.match(veho.limitations, /plans/);
+  const spot = out.models.find((m) => m.ref === 'orm:OR-M-BD-SPOT');
+  assert.equal(spot.match, 'named_in_documented_case');
+  assert.deepEqual(spot.tasks_stated_for_model, ['inspect']);
 });

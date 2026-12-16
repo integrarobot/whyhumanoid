@@ -183,7 +183,7 @@ function caseItem(m, c, { compact = false } = {}) {
 <dt>Control</dt><dd>${c.control_mode ? esc(CONTROL_MODES[c.control_mode]) : na()}</dd>
 <dt>With humanoids</dt><dd>${compact ? (hc.kind === 'none_reported' || !hc.kind ? na('None reported') : esc(COEXISTENCE[hc.kind])) : coexist}</dd>
 </dl>
-${compact ? '' : body}${compact ? `<p class="orx-more"><a href="${esc(c.path)}">Case, sources and limits</a></p>` : `${relatedHtml(m, c.case_id, { skip: [c.existing_deployment_url].filter(Boolean), level: 'h4' })}${limits(c.limitations)}${sourcesHtml(c.sources)}`}
+${compact ? '' : body}${compact ? `<p class="orx-more"><a href="${esc(c.path)}">Case, sources and limits</a> · <a href="${DEPLOYMENTS_OTHER_ROBOTS}#${esc(c.existing_deployment_url ? c.existing_deployment_url.split('/').filter(Boolean).pop() : c.case_id)}">In Deployments: Other robots</a></p>` : `${relatedHtml(m, c.case_id, { skip: [c.existing_deployment_url].filter(Boolean), level: 'h4' })}${limits(c.limitations)}${sourcesHtml(c.sources)}`}
 </li>`;
 }
 
