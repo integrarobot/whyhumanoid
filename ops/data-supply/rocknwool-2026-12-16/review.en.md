@@ -38,13 +38,15 @@ The Claude CLI reports no authenticated session. A hidden authenticated web sess
 
 ## Claude phase-1 review (16 December 2026)
 
-Claude re-read the five public pages on 16 December 2026 and prepared the exact record independently; the earlier Codex payload was not available and was not checked. The plan above was regenerated under the same plan ID with a new salt: same single append to `Dataset Providers` row 9, 24 private cells, column K (`SERVICE_COVERAGE`) left empty. Public plan SHA-256 `d2053e87b87eb561d7ce07501b8cae9ef91974d714c21c833f5c2c97b2b8d17e`; private payload SHA-256 `ab2d393d129245d8b4e68bb3f24d3a487679ca2f151250cdcbc34bfaa561e770`, delivered privately outside Git.
+Claude re-read the five public pages on 16 December 2026 and prepared the exact record independently; the earlier Codex payload was not available and was not checked. The plan above was regenerated under the same plan ID and operation with a new salt: one append to `Dataset Providers` row 9, 24 private cells, column K (`SERVICE_COVERAGE`) left empty. Codex reviewed the first candidate and asked for three evidence-scope corrections, applied in this version. Public plan SHA-256 `7ec9657a4d7c404ceeab8cc6968c7089690f13e0129aee684a0d03ce4ae55997`; private payload SHA-256 `6035b9841cf830b371dc63e70e935a54c95c5de0e77189719085261473025de7`, delivered privately outside Git.
 
-Source findings that differ from or add to the earlier note:
+Record scope:
 
-- The live spec sheet now lists eleven sourcing countries (Mexico, Brazil, Indonesia, China, Thailand, Jordan, Saudi Arabia, Egypt, Denmark, Ukraine, Australia) and says site access, consent and local availability are confirmed per project. The record keeps them as potential capture geography, not service coverage.
-- Claude independently viewed the public reel at 0:19 (file duration 46.53 s, 960 x 540): the overlay reads "place the two bottles on the table" with landmark overlays on both hands. Same limited scope as the Codex observation.
-- Signals are limited to what the pages name: human video, RGB, depth (on request), hand pose (on request) and labels. Motion sensors, whole-body tracking and client-supplied tactile gloves are not mapped to IMU or force; no robot joint states, actions or trajectories.
+- Collection geography lists the eleven countries named on the live spec sheet as places where the provider sources workplaces, which it confirms per project. It is potential capture geography, not service coverage.
+- Claude independently viewed the public reel at 0:19 (file duration 46.53 s, 960 x 540): the overlay reads "place the two bottles on the table" with landmark overlays on both hands. Same limited scope as the Codex observation. The 318 figure is labelled steps, not unique tasks, and is provider-reported.
+- Signals are limited to what the pages name: human video, RGB, and as optional on-request supplier offers depth, hand-pose files and labels. No sensor channel was evaluated and the overlays establish no numeric pose accuracy. Motion sensors, whole-body tracking and client-supplied tactile gloves are not mapped to IMU or force; no robot joint states, actions or trajectories.
+- Pricing keeps the supplier-reported billing per accepted hour; applicable rates or a quotation were not verified in the reviewed sources.
+- Sample access states that the 20-step pack was not requested, downloaded or loaded, and that no independent validation of it was established.
 - Service modes are custom collection and annotation only. Non-exclusive licensing of common tasks is described in the licence terms, not recorded as an existing-data catalogue.
 - No personal name or contact address is copied from the pages.
 
