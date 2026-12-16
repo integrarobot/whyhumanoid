@@ -23,7 +23,7 @@
     {
       "edition_id": "source:undated:simulators-ecosystem",
       "url": "https://whyhumanoid.com/simulators/",
-      "title": "Why Humanoid? Simulators ecosystem review (WH-SIMULATORS-ECOSYSTEM-20261216-01)",
+      "title": "whyhumanoid Simulators ecosystem review (WH-SIMULATORS-ECOSYSTEM-20261216-01)",
       "published": null,
       "section": "source",
       "item_count": 9,
@@ -1154,7 +1154,7 @@
         },
         {
           "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/ecosystem/run-receipts-2026-12-16.json",
-          "publisher": "Why Humanoid? run receipt",
+          "publisher": "whyhumanoid run receipt",
           "published": null,
           "publication_date_status": "not_stated",
           "reviewed": "2026-12-16"
