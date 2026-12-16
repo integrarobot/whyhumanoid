@@ -113,13 +113,11 @@ function entryItem(e, ctx = {}) {
   // Robot type, with a short note when the records cover different types or phases. Never a claim that they work together.
   const statuses = [...new Set(named.flatMap((x) => x.statuses))];
   const mixedTypes = e.scopes.length > 1 && !e.other_robots_cases.some((oc) => oc.humanoid_coexistence === 'documented');
-  const notes = [
-    mixedTypes ? 'more than one robot type' : '',
-    statuses.length > 1 ? `different phases (${statuses.map((x) => x.replace(/ \(.*\)$/, '').replace(/,.*$/, '').toLowerCase()).join(', ')})` : '',
-  ].filter(Boolean);
-  const note = notes.length ? ` <span class="rs-note2">The records cover ${esc(notes.join(' and '))}${mixedTypes ? '; they do not show these robots working together' : ''}.</span>` : '';
+  // A short note, only for the conditions present; the full statuses by name are in the details.
+  const notes = [mixedTypes ? 'robot types' : '', statuses.length > 1 ? 'stages' : ''].filter(Boolean);
+  const note = notes.length ? ` <span class="rs-note2">Records cover different ${notes.join(' and ')}${mixedTypes ? '; joint operation is not established' : ''}.</span>` : '';
   const evid = [...new Set(e.class_basis.map((b) => b.evidence))];
-  const typeText = e.scopes.length ? `${esc(scopeText(e))} <span class="dim">(${esc(evid.length > 1 ? 'documented and reading' : evid[0] === 'documented' ? 'documented' : 'reading of the names as recorded')})</span>` : 'Not established from the records';
+  const typeText = e.scopes.length ? `${esc(scopeText(e))} <span class="dim">(${esc(evid.length > 1 ? 'documented and inferred' : evid[0] === 'documented' ? 'documented' : 'inferred from recorded names')})</span>` : 'Not established from the records';
   const classLine = `<p class="rs-class"><span class="rs-lbl">Robot type</span> ${typeText}.${note}</p>`;
 
   const task = `${esc(e.tasks.filter((t) => t.match !== 'crosswalk').map((t) => t.label).join('; '))}${e.tasks.some((t) => t.match === 'crosswalk') ? ` <span class="dim">(also under ${esc(e.tasks.filter((t) => t.match === 'crosswalk').map((t) => t.label).join(', '))})</span>` : ''}`;
@@ -158,7 +156,7 @@ ${title !== e.title ? `<p class="rs-org">${esc(e.organisations.join('; ') || 'Or
 <div><dt>Task</dt><dd>${task}</dd></div>
 <div><dt>Sector</dt><dd>${esc(e.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</dd></div>
 <div><dt>Country</dt><dd>${esc(e.countries.join(', '))}</dd></div>
-<div><dt>Family</dt><dd>${esc(e.families.map((f) => FAMILY_LABELS[f]).join(', ') || 'Not established')}</dd></div>
+<div><dt>Known families</dt><dd>${esc(e.families.map((f) => FAMILY_LABELS[f]).join(', ') || 'Not established')}</dd></div>
 </dl>
 </div>
 ${classLine}

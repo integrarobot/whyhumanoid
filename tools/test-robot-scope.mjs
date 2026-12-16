@@ -170,12 +170,14 @@ test('cards: reviewed short titles, names as recorded, latest recorded status an
   const summary = jr.slice(0, jr.indexOf('<details'));
   assert.match(summary, /<ul class="rs-names"><li>Multifunctional railway heavy machinery<\/li><li>ZIZAI multifunctional railway heavy machinery<\/li><li>Single-arm heavy-duty railway work robot<\/li><li>Mass-production humanoid railway work robot<\/li><\/ul>/);
   assert.doesNotMatch(summary.replace(/data-text="[^"]*"/, ''), /no type|Man-Machine Synergy/);
-  assert.match(summary, /different phases \(in operation, operation claimed by the vendor, announced\)/);
+  assert.match(summary, /Records cover different robot types and stages; joint operation is not established\./);
+  assert.match(summary, /Humanoid and Other robot <span class="dim">\(inferred from recorded names\)<\/span>/);
+  assert.match(summary, /<dt>Known families<\/dt>/);
+  assert.doesNotMatch(summary, /Announced|vendor, unconfirmed/);
   const detail = jr.slice(jr.indexOf('<details'));
   assert.match(detail, /<b>Mass-production humanoid railway work robot<\/b> <span class="dim">by<\/span> JR-West; Man-Machine Synergy Effectors; Nippon Signal \(joint development\)<br><span class="dim">Type:<\/span> Humanoid \(reading\) · <span class="dim">Family:<\/span> Humanoids · <span class="dim">Status in its records:<\/span> Announced \(planned or agreed\)/);
   assert.match(detail, /4 names: Humanoid for 1 name, Other robot for 1 name, no type of its own for 2 names/);
-  assert.match(jr, /they do not show these robots working together/);
-  // Every original version and source stays, inside a details element that works without JavaScript.
+    // Every original version and source stays, inside a details element that works without JavaScript.
   assert.match(jr, /<details class="dc-more rs-detail"><summary>All names, versions, sources and robot type \(5 records\)/);
   for (const v of ['Original introduced in July 2024; not the new 2026 models', 'Heavy-work single-arm type announced October 2026', 'Mass-production humanoid type announced October 2026', 'JAF Mate']) assert(jr.includes(v), v);
   // The maker string is shown once, not before each model.
