@@ -1,0 +1,78 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261216-flexion-fuse-reflect-v15",
+  "created_at": "2026-12-16T14:07:29.479Z",
+  "created_by": "Codex daily source reconciliation",
+  "basis": {
+    "workbook_modified_time": "2026-12-16T09:15:15.469Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-03:flexion-fuse-reflect-v15",
+      "url": "https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning",
+      "title": "FUSE: A New Post-Training Paradigm for Robot Learning",
+      "published": "2026-12-03",
+      "section": "Research release / catalogue reconciliation",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "flexion-fuse-reflect-v15",
+      "edition_id": "source:2026-12-03:flexion-fuse-reflect-v15",
+      "order": 1,
+      "title": "Reflect v1.5 and FUSE",
+      "link": "https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning",
+      "new_information": "December3 release and company-reported in-house physical-robot evaluation scope absent from the existing generic description; eight selected skills100trials each, not general reliability.",
+      "entity": {
+        "exists": true,
+        "where": "Software A43:C43, Flexion https://flexion.ai/; existing entity retained"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "flexion-fuse-reflect-v15",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 43,
+      "header_row": 1,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Flexion"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://flexion.ai/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Flexion: unified robot foundation model combining command, motion and control, trained in simulation with reinforcement learning and deployable on humanoids, wheeled platforms and arms.",
+          "proposed": "Flexion robot intelligence: Reflect v1.5 (2026-12-03) is powered by FUSE, a simulation reinforcement-learning post-training pipeline. Flexion reports 98% aggregate success across 800 physical trials for eight selected skills (100 trials each); this is in-house task- and condition-specific evidence, not independent validation or customer production reliability. Source: https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning (reviewed 2026-12-16)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning",
+          "publisher": "Flexion",
+          "published": "2026-12-03",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
