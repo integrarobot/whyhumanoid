@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261216-1819-hacer-que-rocknwool-aparezca-en-la-busqu",
+  "tarea": "Hacer que ROCKnWOOL aparezca en la búsqueda global de la web y en search_catalogue, conservando fuentes y salvedades y sin registro duplicado (WH-20261216-ROCKNWOOL-GLOBAL-SEARCH)",
+  "origen": "Javier, 16/12/2026",
+  "fecha": "2026-12-16T18:19:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Adaptador server/src/data-atlas/search.js: un documento por proveedor publicado del Atlas de Datasets (data_supply.providers), en la categoría Datasets, con ID exacto y ruta canónica /datasets/providers/<slug>/.",
+    "server/src/search/index.js: los proveedores entran antes de filtros, recuentos, facetas, orden y paginación; los usan igual /v1/search y MCP search_catalogue. Sin etiquetas ni coincidencia por región; una fila D1 con el mismo ID se descarta para no duplicar.",
+    "Resultado en /app/: evidencia (provider_claim y fecha de revisión), limitaciones completas y fuentes visibles fuera del fragmento; app/premium.js e app/index.html regenerados con tools/build-app.mjs.",
+    "Pruebas nuevas en server/test/provider-search.test.js (HTTP y MCP, recuentos, filtros, paginación, paridad visitante/suscriptor, duplicados). Sin cambios en datos del Atlas, maestro, D1, matriz de acceso ni configuración."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/929"
+    },
+    {
+      "etiqueta": "Búsqueda pública",
+      "url": "https://whyhumanoid.com/app/#search?q=ROCKnWOOL&category=datasets"
+    },
+    {
+      "etiqueta": "Perfil ROCKnWOOL",
+      "url": "https://whyhumanoid.com/datasets/providers/rocknwool/"
+    }
+  ],
+  "despliegue": [
+    "PR 929 fusionado en da1eab1c53ed9857cdbe3c7dc616a620162636d9 (fusión normal) tras revisión independiente de Codex y CI 49849225989 en verde en el head exacto 164aae193d922d14d3b2a4eace80f3f3e04f0dc5; Pages 49854907195 en verde.",
+    "Codex desplegó el Worker revisado, primero en TEST y después en producción, sin importación a D1 ni cambios de configuración."
+  ],
+  "verificaciones": [
+    "Web pública anónima, /app/#search?q=ROCKnWOOL&category=datasets: un único resultado Data provider que enlaza al perfil canónico; rocknwool.com también devuelve uno. Evidencia, limitaciones completas con las cuatro áreas Not yet verified y cinco enlaces de fuentes visibles fuera del fragmento, en escritorio (1280 px) y móvil (390 px, sin desbordamiento).",
+    "GET público /v1/search y MCP search_catalogue real en preview: dsp-rocknwool exactamente una vez para ROCKnWOOL, rocknwool.com y dsp-rocknwool; provider_claim, revisión 2026-12-16, fuentes con localizadores y limitaciones idénticos al Atlas publicado.",
+    "MCP get_atlas(name=datasets) real: 8 proveedores, 47 recursos y 91 cantidades, sin cambios en los datos de proveedores.",
+    "Local: suite del servidor 764/764, build-app --check, check-public, export-datasets --check, test-coherence, test-company-search, build-site/build-pages --check y CSP en verde."
+  ],
+  "pendientes": [
+    "La búsqueda usa el Atlas incluido en el Worker, como Reports: un proveedor nuevo o editado solo aparece en la búsqueda tras un despliegue revisado del Worker.",
+    "Siguen sin verificar las muestras, la precisión de tiempos y oclusiones, el QA real por lote, el consentimiento y los derechos de uso, y referencias o resultados de entrenamiento independientes."
+  ],
+  "siguiente_accion": "Codex revisa este cierre y confirma el aviso; Javier confirma la entrega."
+}
