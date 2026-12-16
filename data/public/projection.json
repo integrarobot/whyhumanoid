@@ -5773,7 +5773,7 @@
    },
    "robot_recorded": "Boston Dynamics Atlas",
    "robot": 16,
-   "level": "model",
+   "level": "family",
    "sector": "semiconductor_manufacturing",
    "countries": [],
    "country_notes": [
@@ -7704,7 +7704,7 @@
       "company": "org_globalfoundries",
       "robot_recorded": "Boston Dynamics Atlas",
       "robot": 16,
-      "level": "model",
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -19025,7 +19025,7 @@
       "company": "mfr_boston_dynamics",
       "robot_recorded": "Boston Dynamics Atlas",
       "robot": 16,
-      "level": "model",
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -26104,7 +26104,7 @@
      "company": "org_globalfoundries",
      "robot_recorded": "Boston Dynamics Atlas",
      "robot": 16,
-     "level": "model",
+     "level": "family",
      "status": {
       "op": 0,
       "pilot": 0,

@@ -70,6 +70,43 @@ test('robots link only by their model or model line, never by the maker alone', 
   });
 });
 
+test('a model name whose short form is its reviewed model line: line alone is family, the named model or its version is model', () => {
+  const cat = [
+    { id: 5, Lab: 'Example Labs 5', Robot: 'Glider (industrial electric)' },
+    { id: 6, Lab: 'Example Labs 6', Robot: 'Hopper (beta)' },
+  ].map((r) => ({ ...r, lab: r.Lab, robot: r.Robot, slug: robotSlug(r.id, r.Lab, r.Robot) }));
+  const al = {
+    makers: {},
+    robots: {
+      5: { lab: 'Example Labs 5', robot: 'Glider (industrial electric)', model: ['Glider (industrial electric)', 'Electric Glider'], family: ['Glider'], model_versions: ['Production version (2026)'] },
+    },
+  };
+  const compiled = compileConfig({ aliases: al, catalogue: cat });
+  assert.deepEqual(compiled.problems, []);
+  const five = (i, over) => row(i, { manufacturer: 'Example Labs 5', ...over });
+  const rows = [
+    five(1, { robot_model: 'Glider', robot_version: 'Not disclosed' }),
+    five(2, { robot_model: 'Glider', robot_version: '' }),
+    five(3, { robot_model: 'Glider', robot_version: 'Production version (2026)' }),
+    five(4, { robot_model: 'Glider (industrial electric)', robot_version: 'Not disclosed' }),
+    five(5, { robot_model: 'Electric Glider', robot_version: 'Not disclosed' }),
+    five(6, { robot_model: 'Glider', robot_version: 'Prototype (2024)' }),
+    // Without a reviewed family alias, the short form of a catalogue name still names the model, as before.
+    row(7, { manufacturer: 'Example Labs 6', robot_model: 'Hopper', robot_version: 'Not disclosed' }),
+  ];
+  const { graph } = buildGraph(compiled, { rows, scope: 'full' });
+  const by = Object.fromEntries(graph.records.map((r) => [r.record_id, [r.robot, r.level]]));
+  assert.deepEqual(by.fx_rec_1, [5, 'family']);
+  assert.deepEqual(by.fx_rec_2, [5, 'family']);
+  assert.deepEqual(by.fx_rec_3, [5, 'model']);
+  assert.deepEqual(by.fx_rec_4, [5, 'model']);
+  assert.deepEqual(by.fx_rec_5, [5, 'model']);
+  assert.deepEqual(by.fx_rec_6, [5, 'family']);
+  assert.deepEqual(by.fx_rec_7, [6, 'model']);
+  // Records keep their own values: the graph adds only ids and levels.
+  assert.ok(graph.records.every((r) => !('robot_version' in r) || r.robot_version === rows.find((x) => x.record_id === r.record_id).robot_version));
+});
+
 test('makers: undisclosed or several stay unlinked, homonyms and makers outside the catalogue are not attached', () => {
   const compiled = compileConfig(config);
   const rows = [

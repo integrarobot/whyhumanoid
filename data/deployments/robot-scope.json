@@ -3331,6 +3331,12 @@
     },
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_boston_dynamics",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "programme_family",
      "ref": "dpg_017",
      "evidence": "documented"
@@ -4948,15 +4954,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Atlas (industrial electric) by Boston Dynamics",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/boston-dynamics-atlas-industrial-electric-16/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -4966,8 +4963,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "16",
+     "basis": "catalogue_family",
+     "ref": "mfr_boston_dynamics",
      "evidence": "documented"
     }
    ],

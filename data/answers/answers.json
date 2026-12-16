@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-2960c9fed28a",
+ "snapshot_id": "answers-1d13e9d40926",
  "inputs": [
   {
    "id": "humanoids",
@@ -2113,8 +2113,8 @@
     "customer_records_all": 138,
     "customer_cases_all": 81,
     "humanoid_cases": 41,
-    "humanoid_cases_exact": 26,
-    "humanoid_cases_family": 15,
+    "humanoid_cases_exact": 25,
+    "humanoid_cases_family": 16,
     "humanoid_customer_records": 65,
     "humanoid_records_publisher_is_org": 39,
     "unresolved_cases": 40,
@@ -2742,10 +2742,10 @@
        "id": 16,
        "name": "Atlas by Boston Dynamics",
        "path": "/humanoids/boston-dynamics-atlas-industrial-electric-16/",
-       "level": "model"
+       "level": "family"
       }
      ],
-     "scope": "model",
+     "scope": "family",
      "recorded_robots": [
       {
        "manufacturer": "Boston Dynamics",
@@ -2756,7 +2756,7 @@
         "id": 16,
         "name": "Atlas by Boston Dynamics",
         "path": "/humanoids/boston-dynamics-atlas-industrial-electric-16/",
-        "level": "model"
+        "level": "family"
        }
       }
      ],
@@ -2771,7 +2771,7 @@
        "status_recorded": "planned",
        "publisher_is_organisation": true,
        "organisation": "GlobalFoundries",
-       "robot_level": "model"
+       "robot_level": "family"
       },
       {
        "record_id": "rec_bd_gf_atlas_003",
@@ -2782,7 +2782,7 @@
        "status_recorded": "planned",
        "publisher_is_organisation": true,
        "organisation": "GlobalFoundries",
-       "robot_level": "model"
+       "robot_level": "family"
       }
      ],
      "other_classifications": [
@@ -8522,7 +8522,7 @@
      "latest_customer_date": null
     }
    ],
-   "short": "41 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 15 to a model line only. Their current status as recorded: 4 in operation, 23 pilot or trial, 9 announced, 5 unconfirmed. Another 40 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "41 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 25 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 23 pilot or trial, 9 announced, 5 unconfirmed. Another 40 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
     "Universe: all 595 public Deployments records in 195 cases (one case per deployment id). 138 records in 81 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
