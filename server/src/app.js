@@ -388,6 +388,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         const result = await search(db, { companyDocuments, fetchPublic, scope, q: (p.get('q') ?? '').slice(0, 200), tags: p.get('tags') ?? '', category: p.get('category') ?? '', page: p.get('page') ?? '1' });
         const headers = scope === 'full'
           ? { 'cache-control': 'private, no-store', vary: 'Authorization, Cookie' }
+          : result.incomplete ? { 'cache-control': 'no-store', vary: 'Authorization, Cookie' }
           : { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' };
         return json(200, result, headers);
       },

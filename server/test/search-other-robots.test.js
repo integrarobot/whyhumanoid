@@ -131,7 +131,10 @@ test('missing or invalid atlas is disclosed as incomplete search, without exposi
     for (const body of [null, JSON.stringify({ ...atlas(), private_notes: 'private fictional sentinel' })]) {
       if (body === null) ctx.publicFiles.delete(OTHER_ROBOTS_PATH);
       else ctx.publicFiles.set(OTHER_ROBOTS_PATH, body);
-      const result = await http(ctx, 'Stretch');
+      const response = await ctx.call('GET', '/v1/search?category=other-robots&q=Stretch');
+      assert.equal(response.status, 200);
+      assert.match(response.headers.get('cache-control'), /no-store/, 'a retry must not reuse a cached incomplete response');
+      const result = await response.json();
       assert.equal(result.incomplete, true);
       assert.deepEqual(result.unavailable_sources, [{ category: 'other-robots', error: 'atlas_unavailable' }]);
       assert.doesNotMatch(JSON.stringify(result), /private fictional sentinel|private_notes/);

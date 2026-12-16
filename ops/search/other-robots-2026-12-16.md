@@ -14,7 +14,7 @@ The public MCP `search_catalogue` with category `other-robots` returned the lega
 - Existing model and case IDs become read-time search documents before category/tag filtering, ranking, facets, counts and pagination. No D1 index write or import is needed. The response identifies the snapshot used.
 - Model documents keep their own fields. Cases receive model identity only through their reviewed `model_ids`; family-only cases remain without an exact model. A specific manufacturer/model/version query constrains those identities, so a mention of another generation in a limitation cannot transfer its cases.
 - Results distinguish `model` and `case`, retain the recorded version (including null), and preserve case task and status. Links use the existing canonical page or permalink registry. Matching canonical models replace their covered legacy search listing; a query found only in a legacy field keeps that result. The original legacy records and IDs remain available through `get_rows`.
-- A missing or invalid atlas leaves an explicitly incomplete search. HTTP/MCP and the Planner search consumer preserve that disclosure. The app shows it and does not memoize the failed partial result as a complete search.
+- A missing or invalid atlas leaves an explicitly incomplete search. HTTP/MCP and the Planner search consumer preserve that disclosure. Incomplete HTTP responses use `no-store`; the app shows the warning and does not memoize the partial result as a complete search.
 
 No catalogue snapshot, evidence, case phase, identifier, access rule, migration or import operation changes. No newsletter change.
 

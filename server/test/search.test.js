@@ -79,7 +79,7 @@ test('visitors search every case by its public values, never by a paid value: no
     const { body, headers } = await get(qs);
     assert.equal(body.scope, 'preview');
     assert.equal(body.total, 0, qs);
-    assert.match(headers.get('cache-control'), /public/);
+    assert.match(headers.get('cache-control'), body.incomplete ? /no-store/ : /public/);
     // The request itself is echoed (query, terms, chosen tags with a count of 0): everything else is what was found.
     const { query, terms, active, ...served } = body;
     assert.ok(body.facets.every((f) => f.values.every((v) => !v.active || v.count === 0)), qs);
