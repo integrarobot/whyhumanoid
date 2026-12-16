@@ -1,0 +1,88 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261216-rocknwool-summary-scope",
+  "created_at": "2026-12-16T14:53:55.000Z",
+  "created_by": "Claude; corrective one-cell amendment pending independent Codex review",
+  "basis": {
+    "workbook_modified_time": "2026-12-16T14:43:34.432Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:dsp-rocknwool-summary",
+      "url": "https://rocknwool.com/spec",
+      "title": "ROCKnWOOL summary scope correction",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-16",
+      "section": "Spec sheet Deliverables (QA report) and delivery formats (QA report)",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "dsp-rocknwool-summary",
+      "edition_id": "source:undated:dsp-rocknwool-summary",
+      "order": 1,
+      "title": "Correct ROCKnWOOL summary scope",
+      "link": "https://rocknwool.com/spec",
+      "new_information": "The written summary grouped batch QA reports with optional on-request items; the spec and delivery-format pages describe a QA report with every batch. One-cell correction of D9 only; a supplier promise, not batch QA evidence. The written plan WP-20261216-rocknwool-data-provider stays unchanged.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Dataset Providers row 9, dsp-rocknwool, written by WP-20261216-rocknwool-data-provider (native readback 0 differences at 2026-12-16T14:43:34.432Z)."
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "dsp-rocknwool-summary",
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 9,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "e193bc91b16024305e11a0933e17060665a4b1a4a1f74143e66389190e996341"
+        }
+      },
+      "cells": [
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "private": true,
+          "proposed_hmac": "275f9bdb80209f1be0297961ef5d7463f8bc2da46461a57e0d5096b859fe1b68",
+          "expected_previous_hmac": "b0081bd4a8003dac073e8bcb6994af91827d8c628c31d536cf15a2620d4f51f5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rocknwool.com/spec",
+          "publisher": "ROCKnWOOL",
+          "published": null,
+          "reviewed": "2026-12-16",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-16"
+        },
+        {
+          "url": "https://rocknwool.com/lerobot-dataset-delivery",
+          "publisher": "ROCKnWOOL",
+          "published": null,
+          "reviewed": "2026-12-16",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-16"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private project file outside Git, delivered in the authorised project handoff. No credentials, source exports or workbook identifier in the payload.",
+    "cells": 1,
+    "sha256": "0f8584475094fb2a0a5aa1360e14427d91eaa5055352bfebffbf76fefe299e87"
+  }
+}
