@@ -47,7 +47,7 @@
 <h1>What slows down palletizing?</h1>
 <p class="lede">A humanoid stacks boxes from a conveyor. A mobile robot takes full pallets to dispatch. Change one step at a time and see how many pallets make it out.</p>
 <p class="hint">An illustrative 2D process model with invented timings. The Blender G1 is a visual aid. It does not simulate robot physics, measure performance, or validate safety or ROI.</p>
-<p class="sim-quick" data-sim-quick="palletizing"><strong>Quick start:</strong> Press Stack faster and Run, then Move pallets faster and press Compare outcomes. <a href="#guide-palletizing">Full guide</a></p>
+<p class="sim-quick" data-sim-quick="palletizing"><strong>Quick start:</strong> Press Stack faster: Results sets your scenario against the fixed Baseline. Then press Move pallets faster and compare again; press Run to play the shift. <a href="#guide-palletizing">Full guide</a></p>
 <section data-palletizing-lab aria-label="Palletizing flow experiment">
 <section class="card" aria-labelledby="try">
 <h2 id="try">Run a two-minute shift</h2>
@@ -101,15 +101,15 @@
 </section>
 <section class="sim-guide" id="guide-palletizing" data-sim-guide="palletizing" aria-labelledby="guide-palletizing-title">
 <h2 id="guide-palletizing-title">How to use: What slows down palletizing?</h2>
-<p class="sim-guide-purpose">See which step limits a simple flow: the humanoid stacking boxes or the mobile robot moving pallets. <span class="sim-guide-outcome">You end with: Pallets dispatched in a two-minute shift for two settings, side by side.</span></p>
+<p class="sim-guide-purpose">See which step limits a simple flow, the humanoid stacking boxes or the mobile robot moving pallets, against a fixed baseline. <span class="sim-guide-outcome">You end with: Your scenario next to the fixed Baseline: full pallets, pallets at dispatch and waiting time in a two-minute shift.</span></p>
 <div class="sim-guide-grid">
-<div><h3>Steps</h3><ol><li>Choose Baseline and press Run.</li><li>Choose Stack faster, or move the Stacking time per box slider.</li><li>Choose Move pallets faster, or move the AMR cycle slider.</li><li>Press Compare outcomes and open Results.</li><li>Press Export to keep both scenarios.</li></ol>
-<p><strong>A first change to compare:</strong> Change only the AMR cycle and see whether dispatched pallets change.</p></div>
+<div><h3>Steps</h3><ol><li>Read the Baseline row in Results: 6 s per box and a 42 s AMR cycle.</li><li>In the Task tab press Stack faster, or move the Stacking time per box slider; Your scenario updates against the Baseline.</li><li>Press Move pallets faster, or move the AMR cycle slider, and compare again. Compare outcomes recalculates the current settings.</li><li>Press Run to play the shift and see where a full pallet waits.</li><li>Press Export to keep the baseline and your scenario.</li></ol>
+<p><strong>A first change to compare:</strong> Change only the AMR cycle and see whether pallets at dispatch change against the Baseline.</p></div>
 <dl>
 <div><dt>What it computes</dt><dd>A process model with invented timings. No robot physics.</dd></div>
 <div><dt>You need</dt><dd>Any modern browser; phones work.</dd></div>
-<div><dt>Reading the result</dt><dd>Results shows pallets dispatched and where work waited. When one step is the bottleneck, speeding up the other changes little.</dd></div>
-<div><dt>What Export gives you</dt><dd>The JSON holds both settings, the baseline, the scenario frames and the scope note: invented timings.</dd></div>
+<div><dt>Reading the result</dt><dd>Full pallets counts completed stacks, including those still at the cell or in transit; At dispatch counts pallets delivered; Waiting is time the loading position is blocked. When one step is the bottleneck, speeding up the other changes little.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON holds your settings, the fixed baseline, your scenario&#39;s frames and the scope note: invented timings.</dd></div>
 <div><dt>Not established</dt><dd>Invented timings and a 2D model. It does not measure robot performance or validate safety or return on investment.</dd></div>
 <div><dt>Next</dt><dd><a href="/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the pilot in Bor</a> · <a href="/simulators/pathways/process-flow/">Study a process flow pathway</a></dd></div>
 </dl></div></section></div>

@@ -4,7 +4,7 @@
   "reviewedAt": "2026-12-16",
   "scope": "Editorial explanations for /simulators. Technical facts stay in data/simulators/atlas.json and tools/simulators/ecosystem.json; this file only explains how to use them.",
   "landing": {
-    "hero": "Test a robot idea in your browser before you spend on hardware or engineering time: plan a Unitree G1 workcell, make Asimov walk, then compare {count} simulators.",
+    "hero": "Test a robot idea in your browser before you commit hardware or engineering time: plan a Unitree G1 workcell, make Asimov walk, then compare {count} simulation tools.",
     "entries": [
       [
         "#try-a-lab",
@@ -19,7 +19,7 @@
       [
         "#engines",
         "Explore tools",
-        "What each of the {count} simulators does and needs."
+        "What each of the {count} simulation tools does and needs."
       ],
       [
         "#create-your-own",
@@ -41,15 +41,15 @@
         ],
         [
           "Controller or policy",
-          "What decides the robot's commands. A controller is hand-written (for example, hold this joint angle). A policy is a trained neural network that maps what the robot senses to joint targets. Policies are often trained with reinforcement learning (RL): trial and error in simulation, rewarded when the robot does the task."
+          "What decides the robot's commands from its state. A controller can be a hand-written rule (hold this joint angle), an optimiser or a learned model; a policy is the usual name for the part that maps observations to actions, and it may be learned or not. In the Asimov lab the policy is a published neural network trained with reinforcement learning (RL): trial and error in simulation, rewarded when the robot does the task."
         ],
         [
           "Task",
-          "The goal, the objects and the success check, for example lift a cube 4 cm. Task frameworks such as robosuite, ManiSkill and dm_control package robots, scenes and success checks on top of an engine."
+          "The goal, the objects and the success check, for example lift a cube above a target height. Task frameworks such as robosuite, ManiSkill and dm_control package robots, scenes and success checks on top of an engine."
         ],
         [
           "Scenario suite and training framework",
-          "A scenario suite (RoboCasa) supplies many scenes and tasks for evaluation. A training framework (Isaac Lab, MuJoCo Playground) runs thousands of simulated robots in parallel to train policies."
+          "A scenario suite (RoboCasa) supplies many scenes and tasks for evaluation. A training framework (Isaac Lab, MuJoCo Playground) runs many simulations, often in parallel on a GPU, to train policies."
         ],
         [
           "Simulation environment",
@@ -57,7 +57,7 @@
         ],
         [
           "Learned world model",
-          "A neural network trained on recorded robot data that predicts the next state. It is not a physics engine: no contact is computed, and it is only as good as its data."
+          "A neural network trained on recorded robot data that predicts the next state. The RWM-U Lite forecast on this site computes no contact and is fitted to its released data; read its result as a prediction, not as physics."
         ],
         [
           "Process model",
@@ -72,7 +72,7 @@
         ],
         [
           "Recorded output",
-          "A stored run from an engine on our computer. You choose which recorded run to watch; nothing is recomputed."
+          "A stored run from an engine on our computer. You choose which recorded run to watch and play it back; nothing is recomputed."
         ],
         [
           "Geometry only",
@@ -80,15 +80,15 @@
         ],
         [
           "Seed",
-          "A number that fixes the random choices of a run, such as where a cube starts. Same seed, same start; another seed, another start."
-        ],
-        [
-          "One change at a time",
-          "Most labs keep the previous run visible. Change a single setting and compare, so you know what caused the difference."
+          "A number that fixes the random choices of a run, such as where a cube starts. With the same seed, setup and software versions, the run starts the same way; another seed gives another start."
         ],
         [
           "Export",
-          "Downloads a JSON file with your settings, versions and the recorded steps, so someone else can check or repeat it."
+          "Downloads a JSON file with what that lab records, such as settings, versions and the recorded steps, so someone else can inspect or repeat it. Each lab guide says what its file contains."
+        ],
+        [
+          "Compare one change at a time",
+          "Note or export your first run before you change a setting, then change one thing and compare. A few labs compare for you: the friction lab keeps the previous run on its chart, Calvin's Compare motor inputs runs both motor settings, and the palletizing lab sets your scenario against a fixed baseline."
         ]
       ],
       "glossary": [
@@ -114,7 +114,29 @@
         ],
         [
           "Sim-to-real gap",
-          "The difference between what a simulation predicts and what the real robot does. Every result here needs a physical test before it supports a real decision."
+          "The difference between what a simulation predicts and what the real robot does. A simulation can support early choices, such as a software stack or a first layout; claims about hardware, deployment or safety need physical tests."
+        ]
+      ],
+      "flow": [
+        [
+          "Choose",
+          "Pick a goal and your setup in Find your setup, or a pathway, to see which labs and tools fit."
+        ],
+        [
+          "Open a lab",
+          "Open the lab's working interface; dedicated lab pages start with a quick start, and every lab has a guide below it."
+        ],
+        [
+          "Change one condition",
+          "Note or export your first run, then change a single setting."
+        ],
+        [
+          "Read and export",
+          "Read the Results tab against the lab's guide, and export the JSON if you need to show or repeat it."
+        ],
+        [
+          "Continue",
+          "Follow the lab's next step, a pathway or a setup guide; or turn the run into a brief for your team."
         ]
       ]
     },
@@ -130,7 +152,7 @@
             "/simulators/#workcell-planning"
           ],
           "artefact": "Sampled reach errors, joint positions and speeds against their limits, and an exported layout and motion file.",
-          "decision": "Whether the layout is worth an integrator's study, and which fixtures to move first.",
+          "decision": "Whether the layout is worth an integrator's study, and which fixture positions to question first.",
           "validate": "Collisions, grasp, payload, balance, cycle time and a risk assessment, with the real robot."
         },
         {
@@ -140,7 +162,7 @@
             "Make Asimov walk",
             "/simulators/#robot-labs"
           ],
-          "artefact": "Torso height, tilt and speed over time for two runs that differ in one setting, exported as JSON.",
+          "artefact": "Pelvis height, base tilt, forward speed and displacement for runs that differ in one setting, each exported as JSON.",
           "decision": "Which condition to test first on hardware, and what to measure.",
           "validate": "The same change on the physical robot, with its own controller and firmware."
         },
@@ -151,7 +173,7 @@
             "Why did this grasp fail?",
             "/simulators/labs/manipulation-runs/"
           ],
-          "artefact": "Recorded runs with gripper opening, cube lift and success check, plus the script and versions to rerun them.",
+          "artefact": "The selected recorded run with gripper opening, cube lift and the framework's success check, plus the script and versions to rerun all six.",
           "decision": "Whether a failure comes from grasp height or from the setup, and what to change before a learned policy is trained.",
           "validate": "Real gripper, real objects and lighting; a scripted simulated success says nothing about a real grasp."
         },
@@ -162,7 +184,7 @@
             "What slows down palletizing?",
             "/simulators/labs/palletizing-flow/"
           ],
-          "artefact": "Pallets dispatched and waiting time for two settings, under invented timings, exported as JSON.",
+          "artefact": "Full pallets, pallets at dispatch and waiting time for your scenario next to a fixed baseline, under invented timings, exported as JSON.",
           "decision": "Which step to measure first on the real line.",
           "validate": "Measured times from your site; the lab's timings are illustrative."
         },
@@ -260,22 +282,22 @@
       ],
       "recover": "If nothing fits, choose Any robot, switch the equipment to a laptop, or open the pathway for your goal."
     },
-    "try": "Each lab below opens with a quick start and ends with a full guide: what to change, how to read the result and what it does not establish. Live labs compute in your browser; recorded labs replay a stored run and never recompute it.",
+    "try": "Every lab has a full guide below its interface: what to change, how to read the result and what it does not establish. Dedicated lab pages also open with a short quick start. Live labs compute in your browser; recorded labs replay a stored run and never recompute it.",
     "buildYourOwn": {
       "title": "For your own robot and cell",
       "intro": "Three steps from a demo to your own case.",
       "steps": [
         [
-          "Check reach",
-          "Start with the G1 planner, or the Builder for another arm, to see whether the robot reaches every position of your layout."
+          "Inspect sampled reach",
+          "Start with the G1 planner, or the Builder for another arm, to see which sampled targets of your layout the solver reaches."
         ],
         [
           "Inspect the model",
-          "Open the robot's published model in the explorer or MuJoCo Menagerie to check joints, limits and licence."
+          "Open the robot's published model in the explorer or MuJoCo Menagerie to check its joints and read its licence."
         ],
         [
           "Move to engineering tools",
-          "When geometry holds, move to a physics or optimization toolbox such as Drake with your engineering team."
+          "When the sampled checks raise no obvious problem, take the layout and open questions to your engineering team or a toolbox such as Drake."
         ]
       ]
     }
@@ -289,13 +311,15 @@
       ],
       "computes": "Geometry and kinematics: official G1 dimensions and joint limits, with the arms placed by inverse kinematics. No forces or contacts.",
       "purpose": "Inspect whether a Unitree G1 reaches the sampled targets of a fixed five-step bench task, and see which fixture position breaks reach.",
-      "outcome": "A layout where every sampled target is reached within 2 mm and 1°, joints inside their limits, and an exported plan. A pass does not validate the cell.",
+      "outcome": "Sampled reach results for your layout: the largest position and tool-axis errors, joint values against their limits, and an exported plan. These are solver outputs to inspect, not a validated cell.",
       "prerequisites": "A computer or tablet with WebGL. The Blender-built scene loads automatically. No account.",
       "quick": {
-        "text": "Press Run to play the fixed five-step sequence, then press Move a fixture and move the nest to see where sampled reach fails.",
+        "text": "Press Run to play the fixed five-step sequence. Then open Layout, choose Locating nest under Move a fixture and change X position, or drag the nest in the view.",
         "controls": [
           "Run",
-          "Move a fixture"
+          "Layout",
+          "Move a fixture",
+          "X position"
         ]
       },
       "steps": [
@@ -308,7 +332,7 @@
           ]
         },
         {
-          "text": "Open the Layout tab and press Move a fixture, or change X position and Y position.",
+          "text": "Open the Layout tab, choose a fixture under Move a fixture, then change X position and Y position or drag the fixture in the view.",
           "controls": [
             "Layout",
             "Move a fixture",
@@ -317,14 +341,14 @@
           ]
         },
         {
-          "text": "Press Try beyond reach to see a failure on purpose; Compact layout restores the baseline.",
+          "text": "In the Layout tab press Try beyond reach to see a miss on purpose; Compact layout restores the baseline.",
           "controls": [
             "Try beyond reach",
             "Compact layout"
           ]
         },
         {
-          "text": "Open the Results tab for reach errors and the Joints tab for each joint against its limit.",
+          "text": "Open the Results tab for sampled reach errors and the Joints tab for each joint against its limit.",
           "controls": [
             "Results",
             "Joints"
@@ -338,7 +362,7 @@
           ]
         }
       ],
-      "firstChange": "Raise Bench height by 5 cm and compare the largest TCP position error before and after.",
+      "firstChange": "Open the Settings tab, raise Bench height by 5 cm and compare the largest TCP position error before and after.",
       "output": "Results shows the largest position and tool-axis error over all sampled targets, and whether joint positions and speeds stay inside the official limits. Amber joints are within 5° of a limit. A dashed line marks a target the solver did not reach; a miss is a warning, not proof the target is impossible.",
       "export": "The JSON plan holds the G1 model revision, all joint limits, your layout and the sampled joint motion. With the source package, an engineer can rebuild the Blender scene for your layout.",
       "next": [
@@ -361,7 +385,7 @@
       ],
       "computes": "Live physics: MuJoCo computes balance, contacts and motion in your browser while a published neural policy sends joint targets.",
       "purpose": "See how a learned walking policy responds to commands and pushes on an open humanoid model.",
-      "outcome": "Two comparable runs, for example walking with and without a push, with torso height, speed and tilt recorded.",
+      "outcome": "Runs that differ in one setting, for example walking with and without a push, each with its measured response and an export.",
       "prerequisites": "A computer with WebGL. The model loads automatically, about 45 MB. No account or GPU.",
       "quick": {
         "text": "Choose Walk and press Run. Then open Push and press Push for 150 ms while it walks.",
@@ -374,7 +398,7 @@
       },
       "steps": [
         {
-          "text": "Wait for the robot to appear, choose a command such as Stand or Walk, and press Run.",
+          "text": "Wait for the robot to appear, press a command such as Stand or Walk in the Task tab, and press Run.",
           "controls": [
             "Stand",
             "Walk",
@@ -382,7 +406,7 @@
           ]
         },
         {
-          "text": "Adjust the Forward, Sideways and Turn sliders in the Task tab while it runs.",
+          "text": "Move the Forward, Sideways and Turn sliders in the Task tab while it runs.",
           "controls": [
             "Task",
             "Forward",
@@ -391,7 +415,7 @@
           ]
         },
         {
-          "text": "Open the Push tab, set Force and World direction, and press Push for 150 ms.",
+          "text": "Open the Push tab, set the Force slider and the World direction menu, and press Push for 150 ms.",
           "controls": [
             "Push",
             "Force",
@@ -400,22 +424,22 @@
           ]
         },
         {
-          "text": "Read the Results tab, then press Reset and repeat with one setting changed.",
+          "text": "Read the Results tab, export the run, then press Reset and repeat with one setting changed.",
           "controls": [
             "Results",
             "Reset"
           ]
         },
         {
-          "text": "Press Export to download the run.",
+          "text": "Press Export to download the run before you change anything else.",
           "controls": [
             "Export"
           ]
         }
       ],
-      "firstChange": "Lower the contact sliding friction in the Settings tab and repeat the same walk and push.",
-      "output": "Results reports the robot's speed, height and whether it stayed upright over time. A run that falls under one setting and not another shows sensitivity to that setting in this model.",
-      "export": "The JSON records the policy, command, push, friction, MuJoCo version and the trace of each step.",
+      "firstChange": "Export a walk with a push, lower Contact sliding friction in the Settings tab, and repeat the same walk and push.",
+      "output": "Results shows pelvis height, base tilt, forward speed, horizontal displacement, peak motor torque and contact points; a run pauses on a fall. A command is a target the robot may not reach: in local baseline runs the 0.2 m/s sideways command did not produce the requested travel.",
+      "export": "The JSON records the published policy, command, push, friction, MuJoCo version and the sampled trace of the run.",
       "next": [
         [
           "Make a robot walk pathway",
@@ -435,27 +459,30 @@
         "/simulators/?physical_engine=bullet#task-lab"
       ],
       "computes": "Live physics in MuJoCo or Bullet: the robot body, joints and the object are computed together in your browser.",
-      "purpose": "Pull a wheeled suitcase or pick up an object from the floor with an articulated robot, and see how mass, friction and gains change the outcome.",
-      "outcome": "A run where the task succeeds or fails under settings you chose, with the physics engine named.",
+      "purpose": "Pull a wheeled suitcase or pick up an object from the floor with an articulated robot model, and see how mass, friction and gains change the measured outcome.",
+      "outcome": "A measured run under settings you chose, with the engine named, or a dynamics probe when no checked task controller exists for the model.",
       "prerequisites": "A computer with WebGL. Open the MuJoCo & Bullet section under More whyhumanoid labs.",
       "quick": {
-        "text": "Choose a task scene and press Run. Change Object mass and press Apply settings and reset.",
+        "text": "Choose a Task scene and press Run. If the task is unavailable for the model, open Probe and press Run dynamics probe.",
         "controls": [
           "Run",
-          "Object mass",
-          "Apply settings and reset"
+          "Probe",
+          "Run dynamics probe"
         ]
       },
       "steps": [
         {
-          "text": "In the Engine tab choose MuJoCo, Bullet or Ammo; in the Model tab choose the robot.",
+          "text": "In the Engine tab press MuJoCo or Bullet / Ammo; in the Model tab choose the Physical robot model.",
           "controls": [
             "Engine",
-            "Model"
+            "MuJoCo",
+            "Bullet / Ammo",
+            "Model",
+            "Physical robot model"
           ]
         },
         {
-          "text": "In the Task tab choose Pull a wheeled suitcase or Pick up from the floor.",
+          "text": "In the Task tab choose Pull a wheeled suitcase or Pick up from the floor. The task runs only for a model with a checked controller.",
           "controls": [
             "Task",
             "Pull a wheeled suitcase",
@@ -470,8 +497,9 @@
           ]
         },
         {
-          "text": "In the Scene tab change Object mass or Floor friction, then press Apply settings and reset.",
+          "text": "Export the run, then in the Scene tab change Object mass or Floor friction and press Apply settings and reset.",
           "controls": [
+            "Export",
             "Scene",
             "Object mass",
             "Floor friction",
@@ -479,16 +507,15 @@
           ]
         },
         {
-          "text": "Read the Results tab and press Export to keep the run.",
+          "text": "Compare the two runs in the Results tab.",
           "controls": [
-            "Results",
-            "Export"
+            "Results"
           ]
         }
       ],
-      "firstChange": "Double the object mass and keep everything else the same.",
-      "output": "Results shows whether the task completed, object travel and the forces the grip reached. The Probe tab runs a short dynamics check without claiming a task result.",
-      "export": "The JSON holds the engine, robot model, scene settings and recorded frames.",
+      "firstChange": "Export a run, double Object mass, and keep everything else the same.",
+      "output": "Results shows robot mass, base height and tilt, object travel and lift, contacts, hand contacts and the largest motor torque. The dynamics probe holds the initial joint angles and claims no task result.",
+      "export": "The JSON identifies the engine, source revision, conditions, controller, integration step, sampled states and measured outcome.",
       "next": [
         [
           "Manipulate objects pathway",
@@ -509,13 +536,16 @@
       ],
       "computes": "The robot follows a prescribed path; only the object is simulated live in MuJoCo. Recorded PyBullet tests replay stored native runs.",
       "purpose": "See how load and force settings change an object task when the robot's motion is fixed, and compare with a recorded PyBullet run.",
-      "outcome": "A replay of the object's motion under your settings, or of a recorded PyBullet test.",
+      "outcome": "A measured object outcome under your settings, or the replay of a recorded PyBullet test.",
       "prerequisites": "A computer with WebGL. Open the earlier guided task demo under More whyhumanoid labs.",
       "quick": {
-        "text": "Choose 01 Pull a wheeled suitcase and press Run. To see a native run, choose PyBullet and press Load and replay PyBullet test.",
+        "text": "Choose 01 Pull a wheeled suitcase and press Run. For a native run, open Model and choose PyBullet under Simulator, then go back to Task and press Load and replay PyBullet test.",
         "controls": [
           "01 Pull a wheeled suitcase",
           "Run",
+          "Model",
+          "Simulator",
+          "Task",
           "Load and replay PyBullet test"
         ]
       },
@@ -529,30 +559,36 @@
           ]
         },
         {
-          "text": "Press Run, or Step 50 ms to advance slowly.",
+          "text": "Press Run to compute the object in MuJoCo, or Step 50 ms to advance slowly.",
           "controls": [
             "Run",
             "Step 50 ms"
           ]
         },
         {
-          "text": "Change load or force in the Scene and Motion tabs and run again.",
+          "text": "Export the run, then change Object mass in the Scene tab or Tow / grip force limit in the Motion tab, and run again.",
           "controls": [
+            "Export",
             "Scene",
-            "Motion"
+            "Object mass",
+            "Motion",
+            "Tow / grip force limit"
           ]
         },
         {
-          "text": "In the Model tab choose a recorded PyBullet test and press Load and replay PyBullet test.",
+          "text": "In the Model tab choose PyBullet under Simulator and pick a Recorded PyBullet test; then open the Task tab and press Load and replay PyBullet test.",
           "controls": [
             "Model",
+            "Simulator",
+            "Recorded PyBullet test",
+            "Task",
             "Load and replay PyBullet test"
           ]
         }
       ],
       "firstChange": "Replay the heavy-load PyBullet test after the standard one and compare object travel.",
-      "output": "Results reports object travel and whether the task completed. The status line says whether you see live object physics or a recorded run.",
-      "export": "The JSON holds the task, settings and frames, labelled live or recorded.",
+      "output": "Results shows engine time, object height and speed, coupling force, object contacts and target error. The mode line says whether you see live object physics or a recorded run.",
+      "export": "The JSON holds the scene, settings, engine version, raw object measurements and limitations.",
       "next": [
         [
           "Physical robot tasks, where the body is simulated",
@@ -571,16 +607,17 @@
       "outcome": "Two runs under the same push, compared by peak tilt and lowest height.",
       "prerequisites": "A computer with WebGL. Open Contact and perturbation experiments under More whyhumanoid labs.",
       "quick": {
-        "text": "Choose Side push and press Run. Then press Compare motor inputs.",
+        "text": "Press Side push, then Run. Then open Compare and press Compare motor inputs.",
         "controls": [
           "Side push",
           "Run",
+          "Compare",
           "Compare motor inputs"
         ]
       },
       "steps": [
         {
-          "text": "Choose No push, Side push or Two pushes.",
+          "text": "In the Task tab press No push, Side push or Two pushes.",
           "controls": [
             "No push",
             "Side push",
@@ -602,7 +639,7 @@
           ]
         },
         {
-          "text": "Open Compare and press Compare motor inputs to run both motor settings with the same push.",
+          "text": "Open Compare and press Compare motor inputs to run the held and unheld motor settings with the same push.",
           "controls": [
             "Compare",
             "Compare motor inputs"
@@ -610,8 +647,8 @@
         }
       ],
       "firstChange": "Run No push first: both modes can fall even without a push, which is your baseline.",
-      "output": "Results lists peak tilt, lowest height, final height and torso displacement for each motor input. The difference between rows is the effect of the motor setting under this push.",
-      "export": "The JSON holds the push, force, duration, motor mode and the recorded torso motion.",
+      "output": "Results lists peak tilt, lowest height, final height and torso displacement for each motor input. The difference between rows is the effect of holding the initial joint angles under this push, in this model.",
+      "export": "The JSON holds the push settings, the motor mode and the recorded torso motion of the run.",
       "next": [
         [
           "Make a robot walk pathway",
@@ -639,7 +676,7 @@
       },
       "steps": [
         {
-          "text": "Choose Slip, Grip or Near threshold.",
+          "text": "In the Task tab press Slip, Grip or Near threshold.",
           "controls": [
             "Slip",
             "Grip",
@@ -653,7 +690,7 @@
           ]
         },
         {
-          "text": "Change Sliding friction or Ramp angle and run again.",
+          "text": "Change the Sliding friction or Ramp angle slider and run again.",
           "controls": [
             "Sliding friction",
             "Ramp angle"
@@ -666,7 +703,7 @@
           ]
         }
       ],
-      "firstChange": "Choose Near threshold, then raise Sliding friction by 0.05.",
+      "firstChange": "Press Near threshold, then raise Sliding friction by 0.05.",
       "output": "Downslope travel is how far the cube moved along the ramp. The ideal sticking threshold is the tangent of the ramp angle; near it, the engine's contact model decides. The table below the lab shows the same scene in three engines.",
       "export": "The JSON holds the inputs, MuJoCo version, the scene XML and every recorded step.",
       "next": [
@@ -706,7 +743,7 @@
           ]
         },
         {
-          "text": "Choose a Friction preset.",
+          "text": "Choose a value in the Friction preset menu.",
           "controls": [
             "Friction preset"
           ]
@@ -726,7 +763,7 @@
         }
       ],
       "firstChange": "Play the lowest and highest friction presets one after the other.",
-      "output": "Results shows the measured slide for the selected preset. Differences come only from the recorded friction setting.",
+      "output": "Results shows the recorded outcome for the selected preset. Within this recorded scene, only the friction setting differs between presets.",
       "export": "The JSON is the recorded Newton run, labelled as recorded output.",
       "next": [
         [
@@ -750,15 +787,16 @@
       "outcome": "A trajectory and the speed of each wheel for each command.",
       "prerequisites": "A modern browser with WebGL; phones work.",
       "quick": {
-        "text": "Choose Strafe and press Run; watch each wheel's speed.",
+        "text": "Press Strafe and Run; watch each wheel's speed in Results.",
         "controls": [
           "Strafe",
-          "Run"
+          "Run",
+          "Results"
         ]
       },
       "steps": [
         {
-          "text": "Choose Forward, Strafe, Pivot or Arc.",
+          "text": "In the Task tab press Forward, Strafe, Pivot or Arc.",
           "controls": [
             "Forward",
             "Strafe",
@@ -767,7 +805,7 @@
           ]
         },
         {
-          "text": "Set Speed scale.",
+          "text": "Set the Speed scale slider.",
           "controls": [
             "Speed scale"
           ]
@@ -811,7 +849,7 @@
       "outcome": "The simulated neck angle over 2.4 s against the 10° target.",
       "prerequisites": "A computer with WebGL. The model is about 19 MB and loads when you press Run.",
       "quick": {
-        "text": "Press Run to load the model and turn the head, then Turn −10° and Run again.",
+        "text": "Press Run to load the model and turn the head, then press Turn −10° and Run again.",
         "controls": [
           "Run",
           "Turn −10°"
@@ -825,7 +863,7 @@
           ]
         },
         {
-          "text": "Choose Turn +10° or Turn −10°.",
+          "text": "In the Task tab press Turn +10° or Turn −10°.",
           "controls": [
             "Turn +10°",
             "Turn −10°"
@@ -847,7 +885,7 @@
       ],
       "firstChange": "Run Turn +10° and Turn −10° and compare the position error.",
       "output": "Joint position is the simulated neck angle; position error is how far it is from the target at the end.",
-      "export": "The JSON holds the target, the joint trajectory and the MuJoCo version.",
+      "export": "The JSON holds the target, the joint positions, the trajectory and the MuJoCo version.",
       "next": [
         [
           "The friction threshold",
@@ -879,7 +917,7 @@
       },
       "steps": [
         {
-          "text": "Choose Within reach, or set Target X and Target Y.",
+          "text": "In the Task tab press Within reach, or set the Target X and Target Y sliders.",
           "controls": [
             "Within reach",
             "Target X",
@@ -893,7 +931,7 @@
           ]
         },
         {
-          "text": "Choose Beyond reach and press Run again.",
+          "text": "Press Beyond reach and Run again.",
           "controls": [
             "Beyond reach",
             "Run"
@@ -940,13 +978,13 @@
       },
       "steps": [
         {
-          "text": "Choose Genesis World or Gazebo Harmonic in Simulator.",
+          "text": "In the Task tab choose Genesis World or Gazebo Harmonic in the Simulator menu.",
           "controls": [
             "Simulator"
           ]
         },
         {
-          "text": "Choose a Sliding friction value.",
+          "text": "Choose a value in the Sliding friction menu.",
           "controls": [
             "Sliding friction"
           ]
@@ -959,7 +997,7 @@
           ]
         },
         {
-          "text": "Press Export to download the recorded traces.",
+          "text": "Press Export to download the selected recorded run.",
           "controls": [
             "Export"
           ]
@@ -967,7 +1005,7 @@
       ],
       "firstChange": "Play friction 0.25 in both simulators and compare downslope displacement.",
       "output": "Downslope displacement and cube height come from the engine's recorded poses. Each engine uses its own contact model, so small differences are expected.",
-      "export": "The JSON contains the recorded traces with engine versions.",
+      "export": "Export downloads the selected engine and friction run with the current frame. The separate link below the lab downloads every recorded trace.",
       "next": [
         [
           "Run the same ramp live in MuJoCo",
@@ -990,29 +1028,30 @@
       "outcome": "Eight forecast steps next to the reference trajectory, with ensemble disagreement.",
       "prerequisites": "A computer browser. The first run loads an 8 MB checkpoint.",
       "quick": {
-        "text": "Choose a Published history and press Run; compare predicted and reference velocity.",
+        "text": "Choose a Published history and press Run; compare predicted and reference velocity. Velocity axis only changes which component is shown.",
         "controls": [
           "Published history",
-          "Run"
+          "Run",
+          "Velocity axis"
         ]
       },
       "steps": [
         {
-          "text": "Choose History A, B or C in Published history.",
+          "text": "In the Task tab choose History A, B or C in the Published history menu.",
           "controls": [
             "Published history"
           ]
         },
         {
-          "text": "Choose a Velocity axis.",
+          "text": "Press Run to forecast eight steps for that history.",
           "controls": [
-            "Velocity axis"
+            "Run"
           ]
         },
         {
-          "text": "Press Run to forecast eight steps.",
+          "text": "Switch the Velocity axis menu to see the forward, sideways or vertical component of the same forecast; it does not run a new one.",
           "controls": [
-            "Run"
+            "Velocity axis"
           ]
         },
         {
@@ -1023,9 +1062,9 @@
           ]
         }
       ],
-      "firstChange": "Keep the history and switch the Velocity axis from forward to sideways.",
-      "output": "Predicted is the model's velocity; Reference is the published trajectory. Ensemble disagreement is how much the model's five heads differ: higher means less confident.",
-      "export": "The JSON holds the forecast, the reference and the disagreement for each step.",
+      "firstChange": "Run History A, then History B, and compare the error between predicted and reference velocity.",
+      "output": "Predicted is the model's velocity; Reference is the published trajectory. Ensemble disagreement is the spread between the model's five heads in normalized state units; it is not a calibrated probability of error.",
+      "export": "The JSON holds the history row, the checkpoint hash, the run time and the forecast frames.",
       "next": [
         [
           "Newton contact replay",
@@ -1044,57 +1083,55 @@
         "/simulators/labs/palletizing-flow/"
       ],
       "computes": "A process model with invented timings. No robot physics.",
-      "purpose": "See which step limits a simple flow: the humanoid stacking boxes or the mobile robot moving pallets.",
-      "outcome": "Pallets dispatched in a two-minute shift for two settings, side by side.",
+      "purpose": "See which step limits a simple flow, the humanoid stacking boxes or the mobile robot moving pallets, against a fixed baseline.",
+      "outcome": "Your scenario next to the fixed Baseline: full pallets, pallets at dispatch and waiting time in a two-minute shift.",
       "prerequisites": "Any modern browser; phones work.",
       "quick": {
-        "text": "Press Stack faster and Run, then Move pallets faster and press Compare outcomes.",
+        "text": "Press Stack faster: Results sets your scenario against the fixed Baseline. Then press Move pallets faster and compare again; press Run to play the shift.",
         "controls": [
           "Stack faster",
-          "Run",
           "Move pallets faster",
-          "Compare outcomes"
+          "Run"
         ]
       },
       "steps": [
         {
-          "text": "Choose Baseline and press Run.",
+          "text": "Read the Baseline row in Results: 6 s per box and a 42 s AMR cycle.",
           "controls": [
-            "Baseline",
-            "Run"
+            "Results"
           ]
         },
         {
-          "text": "Choose Stack faster, or move the Stacking time per box slider.",
+          "text": "In the Task tab press Stack faster, or move the Stacking time per box slider; Your scenario updates against the Baseline.",
           "controls": [
             "Stack faster",
             "Stacking time per box"
           ]
         },
         {
-          "text": "Choose Move pallets faster, or move the AMR cycle slider.",
+          "text": "Press Move pallets faster, or move the AMR cycle slider, and compare again. Compare outcomes recalculates the current settings.",
           "controls": [
             "Move pallets faster",
-            "AMR cycle"
+            "AMR cycle",
+            "Compare outcomes"
           ]
         },
         {
-          "text": "Press Compare outcomes and open Results.",
+          "text": "Press Run to play the shift and see where a full pallet waits.",
           "controls": [
-            "Compare outcomes",
-            "Results"
+            "Run"
           ]
         },
         {
-          "text": "Press Export to keep both scenarios.",
+          "text": "Press Export to keep the baseline and your scenario.",
           "controls": [
             "Export"
           ]
         }
       ],
-      "firstChange": "Change only the AMR cycle and see whether dispatched pallets change.",
-      "output": "Results shows pallets dispatched and where work waited. When one step is the bottleneck, speeding up the other changes little.",
-      "export": "The JSON holds both settings, the baseline, the scenario frames and the scope note: invented timings.",
+      "firstChange": "Change only the AMR cycle and see whether pallets at dispatch change against the Baseline.",
+      "output": "Full pallets counts completed stacks, including those still at the cell or in transit; At dispatch counts pallets delivered; Waiting is time the loading position is blocked. When one step is the bottleneck, speeding up the other changes little.",
+      "export": "The JSON holds your settings, the fixed baseline, your scenario's frames and the scope note: invented timings.",
       "next": [
         [
           "Read the pilot in Bor",
@@ -1117,7 +1154,7 @@
       "outcome": "A recorded success and a recorded failure for the same cube placement.",
       "prerequisites": "Any modern browser.",
       "quick": {
-        "text": "Choose Cube placement Seed 2, press Run, then set Grasp height to 5 cm too high and Run again.",
+        "text": "Choose Seed 2 in the Cube placement menu and press Run, then set the Grasp height menu to 5 cm too high and press Run again.",
         "controls": [
           "Cube placement",
           "Run",
@@ -1126,33 +1163,33 @@
       },
       "steps": [
         {
-          "text": "Choose a Framework: robosuite or ManiSkill.",
+          "text": "In the Task tab choose robosuite or ManiSkill in the Framework menu.",
           "controls": [
             "Framework"
           ]
         },
         {
-          "text": "Choose a Cube placement: the seed sets where the cube starts.",
+          "text": "Choose a seed in the Cube placement menu: the seed sets where the cube starts.",
           "controls": [
             "Cube placement"
           ]
         },
         {
-          "text": "Press Run to play the recording with Grasp height Nominal.",
+          "text": "Press Run to play the recording with the Grasp height menu on Nominal.",
           "controls": [
             "Run",
             "Grasp height"
           ]
         },
         {
-          "text": "Switch Grasp height to 5 cm too high and compare in Results.",
+          "text": "Switch the Grasp height menu to 5 cm too high, press Run and compare in Results.",
           "controls": [
             "Grasp height",
             "Results"
           ]
         },
         {
-          "text": "Press Export to download this framework's runs.",
+          "text": "Press Export to download the selected run. The link to all six runs of the framework is under Reproduce it.",
           "controls": [
             "Export"
           ]
@@ -1160,7 +1197,7 @@
       ],
       "firstChange": "Keep the seed and switch only the grasp height.",
       "output": "Phase, cube lift, gripper opening and the framework's own success check are shown per frame. The table lists all six recorded runs and whether the check still passed at the end.",
-      "export": "The JSON contains every recorded run for the selected framework. The recipes give the script and versions to reproduce them.",
+      "export": "Export downloads the selected run: framework, task, controller, run id, seed, grasp offset, success check and its frames. The separate data link downloads all six recorded runs of the framework; the setup guides give the script and versions to reproduce them.",
       "next": [
         [
           "Reproduce the runs on your computer",
@@ -1208,8 +1245,8 @@
       ]
     },
     "gazebo": {
-      "role": "The simulation environment most used with ROS 2: worlds, sensors and plugins in a server.",
-      "useFor": "Testing ROS 2 software, sensors and controllers before they run on a robot.",
+      "role": "A simulation environment that loads SDF worlds and runs physics and sensor systems in a server, with ROS 2 bridges.",
+      "useFor": "Testing ROS 2 software, sensors and controllers before they run on a robot. Match the Gazebo release to your ROS release.",
       "next": [
         "Integrate sensors and software pathway",
         "/simulators/pathways/sensors-integration/"
@@ -1401,7 +1438,7 @@
     },
     "mujoco-warp": {
       "role": "MuJoCo's physics reimplemented to run on NVIDIA GPUs.",
-      "useFor": "Running many MuJoCo simulations in parallel on a GPU, for example for training.",
+      "useFor": "Running MuJoCo physics on NVIDIA GPUs, for example many environments for training.",
       "next": [
         "Make a robot walk pathway",
         "/simulators/pathways/locomotion/"
@@ -1422,7 +1459,7 @@
     "drones-pid": {
       "outcome": "Fly three simulated quadcopters with a PID controller and get flight logs.",
       "where": "A Linux terminal; the install compiles PyBullet, so a C compiler is needed.",
-      "expect": "960 steps for three drones in under a second, and flight log files."
+      "expect": "A run of 960 steps for three drones, and flight log files. On our Linux test machine it took 0.7 s; your time will differ."
     },
     "dm-control-cartpole": {
       "outcome": "Load a classic control task and step it, ready to plug in your own controller.",
@@ -1461,7 +1498,7 @@
     }
   },
   "pathways": {
-    "cell-planning": "From sampled reach in a fixed demo cell to a geometry check of your own layout, then to engineering tools.",
+    "cell-planning": "From sampled reach in a fixed demo cell to sampled checks of your own layout, then to engineering tools.",
     "locomotion": "From a walking policy in the browser to training your own on a GPU, and why simulation needs real tests.",
     "manipulation": "From a live object task to recorded, reproducible grasps and scenario suites.",
     "education-contact": "Six short lessons from arm reach to friction, each one exportable for a class.",
@@ -1471,12 +1508,12 @@
     "learned-prediction": "Compare a learned forecast with recorded physics and with a real course."
   },
   "pages": {
-    "pathwaysIndex": "Pick the goal closest to yours. Every pathway starts with something you can run here and ends with what you would install or validate next.",
+    "pathwaysIndex": "Pick the goal closest to yours. Most pathways start with a lab you can run here; the aerial pathway starts with a setup guide on your computer and the sensors pathway with a comparison to read. Each ends with what you would install or validate next.",
     "recipes": "Commands to run the original tools on your own computer. Four guides were run by whyhumanoid on the stated system and date; six follow the project's documentation and have not been executed here. Each guide says where it runs and what output to expect.",
     "compare": "Use this page before choosing between two tools. Pick two below: the answer says whether one builds on the other, whether they do the same job, or whether they serve different goals.",
     "isaacGenesis": "Read this if you are choosing a full simulation environment for a project. Both are documented here from official sources; neither was installed or benchmarked by whyhumanoid.",
     "builder": "Use the Builder when the G1 planner is not your robot or your cell. You describe the robot, layout and task to an AI agent on your computer; it builds a scene and a browser simulator that checks reach, joint limits and joint speeds.",
-    "explorer": "Open the published model of a robot to inspect its joints and parts before you build anything with it. Viewing a model computes nothing: no physics, grasp or balance."
+    "explorer": "Open the published model of a robot to inspect its joints and parts before you build anything with it. The viewer computes the pose from joint angles (kinematics); it does not calculate dynamics, grasp or balance, and it does not validate joint limits or licences."
   },
   "nav": {
     "setupGuides": "Setup guides: tested and documented",

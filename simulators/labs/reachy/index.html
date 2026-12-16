@@ -48,7 +48,7 @@
       <h1>Give Reachy a heading</h1>
       <p>Run the official Reachy 2 model. Send a ten-degree neck command and watch the simulated head move toward it.</p>
     </div>
-    <p class="sim-quick" data-sim-quick="reachy"><strong>Quick start:</strong> Press Run to load the model and turn the head, then Turn −10° and Run again. <a href="#guide-reachy">Full guide</a></p>
+    <p class="sim-quick" data-sim-quick="reachy"><strong>Quick start:</strong> Press Run to load the model and turn the head, then press Turn −10° and Run again. <a href="#guide-reachy">Full guide</a></p>
 <div class="workbench">
       <div id="viewport" role="img" aria-label="Pollen Robotics Reachy 2 in the official MuJoCo scene">
         <p id="view-note">Press Run to load the full Reachy 2 model.</p>
@@ -86,13 +86,13 @@
 <h2 id="guide-reachy-title">How to use: Reachy 2 neck</h2>
 <p class="sim-guide-purpose">See how a real robot&#39;s published model and actuator respond to a simple command. <span class="sim-guide-outcome">You end with: The simulated neck angle over 2.4 s against the 10° target.</span></p>
 <div class="sim-guide-grid">
-<div><h3>Steps</h3><ol><li>Press Run. The first run loads the full model.</li><li>Choose Turn +10° or Turn −10°.</li><li>Press Run again and read Results.</li><li>Press Export to keep the trajectory.</li></ol>
+<div><h3>Steps</h3><ol><li>Press Run. The first run loads the full model.</li><li>In the Task tab press Turn +10° or Turn −10°.</li><li>Press Run again and read Results.</li><li>Press Export to keep the trajectory.</li></ol>
 <p><strong>A first change to compare:</strong> Run Turn +10° and Turn −10° and compare the position error.</p></div>
 <dl>
 <div><dt>What it computes</dt><dd>Live MuJoCo physics on Pollen Robotics&#39; official Reachy 2 scene and neck actuator.</dd></div>
 <div><dt>You need</dt><dd>A computer with WebGL. The model is about 19 MB and loads when you press Run.</dd></div>
 <div><dt>Reading the result</dt><dd>Joint position is the simulated neck angle; position error is how far it is from the target at the end.</dd></div>
-<div><dt>What Export gives you</dt><dd>The JSON holds the target, the joint trajectory and the MuJoCo version.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON holds the target, the joint positions, the trajectory and the MuJoCo version.</dd></div>
 <div><dt>Not established</dt><dd>The Reachy SDK and hardware calibration are outside this lab.</dd></div>
 <div><dt>Next</dt><dd><a href="/simulators/#experiment">The friction threshold</a> · <a href="/simulators/reachy-2/">Reachy 2 profile</a></dd></div>
 </dl></div></section></div>

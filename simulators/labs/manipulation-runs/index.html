@@ -46,7 +46,7 @@
 <div class="simulator-workbench simulator-manipulation-runs"><p class="eyebrow">Manipulation lab · Recorded native runs</p>
     <h1>Why did this grasp fail?</h1>
     <p class="intro">Two task frameworks ran the same hand-written pick script on a Panda arm. Choose a recorded run, then compare a nominal grasp with one that closes 5 cm too high.</p>
-    <p class="sim-quick" data-sim-quick="manipulation"><strong>Quick start:</strong> Choose Cube placement Seed 2, press Run, then set Grasp height to 5 cm too high and Run again. <a href="#guide-manipulation">Full guide</a></p>
+    <p class="sim-quick" data-sim-quick="manipulation"><strong>Quick start:</strong> Choose Seed 2 in the Cube placement menu and press Run, then set the Grasp height menu to 5 cm too high and press Run again. <a href="#guide-manipulation">Full guide</a></p>
 <section class="lab" aria-label="Recorded manipulation run replay" aria-busy="true">
       <div class="toolbar">
         <label>Framework <select id="producer" disabled></select></label>
@@ -94,13 +94,13 @@
 <h2 id="guide-manipulation-title">How to use: Why did this grasp fail?</h2>
 <p class="sim-guide-purpose">Compare a nominal grasp with one that closes 5 cm too high, and see how each framework&#39;s success check judges it. <span class="sim-guide-outcome">You end with: A recorded success and a recorded failure for the same cube placement.</span></p>
 <div class="sim-guide-grid">
-<div><h3>Steps</h3><ol><li>Choose a Framework: robosuite or ManiSkill.</li><li>Choose a Cube placement: the seed sets where the cube starts.</li><li>Press Run to play the recording with Grasp height Nominal.</li><li>Switch Grasp height to 5 cm too high and compare in Results.</li><li>Press Export to download this framework&#39;s runs.</li></ol>
+<div><h3>Steps</h3><ol><li>In the Task tab choose robosuite or ManiSkill in the Framework menu.</li><li>Choose a seed in the Cube placement menu: the seed sets where the cube starts.</li><li>Press Run to play the recording with the Grasp height menu on Nominal.</li><li>Switch the Grasp height menu to 5 cm too high, press Run and compare in Results.</li><li>Press Export to download the selected run. The link to all six runs of the framework is under Reproduce it.</li></ol>
 <p><strong>A first change to compare:</strong> Keep the seed and switch only the grasp height.</p></div>
 <dl>
 <div><dt>What it computes</dt><dd>Recorded output from robosuite on MuJoCo and ManiSkill on SAPIEN, run on our computer. Nothing is recomputed in your browser.</dd></div>
 <div><dt>You need</dt><dd>Any modern browser.</dd></div>
 <div><dt>Reading the result</dt><dd>Phase, cube lift, gripper opening and the framework&#39;s own success check are shown per frame. The table lists all six recorded runs and whether the check still passed at the end.</dd></div>
-<div><dt>What Export gives you</dt><dd>The JSON contains every recorded run for the selected framework. The recipes give the script and versions to reproduce them.</dd></div>
+<div><dt>What Export gives you</dt><dd>Export downloads the selected run: framework, task, controller, run id, seed, grasp offset, success check and its frames. The separate data link downloads all six recorded runs of the framework; the setup guides give the script and versions to reproduce them.</dd></div>
 <div><dt>Not established</dt><dd>A hand-written script, not a learned policy. Lift and PickCube are different tasks; the frameworks are not ranked. A simulated success is not a real grasp.</dd></div>
 <div><dt>Next</dt><dd><a href="/simulators/recipes/#robosuite-lift">Reproduce the runs on your computer</a> · <a href="/simulators/pathways/manipulation/">Manipulate objects pathway</a></dd></div>
 </dl></div></section></div>

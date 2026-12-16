@@ -98,9 +98,9 @@ export function renderBuildYourOwn(eco) {
 
 export function renderPathwaysIndex(eco) {
   return `<article class="entity simulator-profile eco-page"><p class="kicker">Simulators · Pathways</p><h1>Pathways: from a first experiment to your own tools</h1>
-<p class="lede">Each pathway starts with something you can run, says why each step follows and what to carry forward, and names the transitions that are not supported. A pathway is a learning sequence, not an automatic conversion between tools.</p>
+<p class="lede">Each pathway starts with a first step you can open now, says why each step follows and what to carry forward, and names the transitions that are not supported. A pathway is a learning sequence, not an automatic conversion between tools.</p>
 ${pageIntro(ed(), 'pathwaysIndex')}
-<ul class="eco-list">${eco.workflows.map((w) => `<li><a href="${pathwayPath(w.id)}">${escape(w.title)}</a> · ${escape(w.audience)} ${w.steps.length} steps.<br><span>${escape(eco.vocabularies.goals.find((g) => g.id === w.goal).question)}</span><br><span class="eco-meta">${escape(pathwayOutcome(ed(), w.id))}</span></li>`).join('')}</ul>
+<ul class="eco-list">${eco.workflows.map((w) => `<li><a href="${pathwayPath(w.id)}">${escape(w.title)}</a> · ${escape(w.audience)} ${w.steps.length} steps.<br><span>${escape(eco.vocabularies.goals.find((g) => g.id === w.goal).question)}</span><br><span class="eco-meta">Starts with: ${(() => { const first = byId(eco.experiences).get(w.steps[0].experienceId); return `${escape(first.title)} (${escape(label(eco, 'accessModes', first.routes[0].mode).toLowerCase())})`; })()}. ${escape(pathwayOutcome(ed(), w.id))}</span></li>`).join('')}</ul>
 <p><a href="/simulators/#find-your-setup">Find your setup</a> · <a href="${RECIPES_PATH}">${escape(setupGuidesLabel(ed()))}</a> · <a href="${LAYERS_PATH}">Alternatives or layers?</a> · <a href="/simulators/">Back to Simulators</a></p></article>`;
 }
 

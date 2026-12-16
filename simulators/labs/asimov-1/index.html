@@ -123,15 +123,15 @@
 </section>
 <section class="sim-guide" id="guide-asimov" data-sim-guide="asimov" aria-labelledby="guide-asimov-title">
 <h2 id="guide-asimov-title">How to use: Make Asimov walk</h2>
-<p class="sim-guide-purpose">See how a learned walking policy responds to commands and pushes on an open humanoid model. <span class="sim-guide-outcome">You end with: Two comparable runs, for example walking with and without a push, with torso height, speed and tilt recorded.</span></p>
+<p class="sim-guide-purpose">See how a learned walking policy responds to commands and pushes on an open humanoid model. <span class="sim-guide-outcome">You end with: Runs that differ in one setting, for example walking with and without a push, each with its measured response and an export.</span></p>
 <div class="sim-guide-grid">
-<div><h3>Steps</h3><ol><li>Wait for the robot to appear, choose a command such as Stand or Walk, and press Run.</li><li>Adjust the Forward, Sideways and Turn sliders in the Task tab while it runs.</li><li>Open the Push tab, set Force and World direction, and press Push for 150 ms.</li><li>Read the Results tab, then press Reset and repeat with one setting changed.</li><li>Press Export to download the run.</li></ol>
-<p><strong>A first change to compare:</strong> Lower the contact sliding friction in the Settings tab and repeat the same walk and push.</p></div>
+<div><h3>Steps</h3><ol><li>Wait for the robot to appear, press a command such as Stand or Walk in the Task tab, and press Run.</li><li>Move the Forward, Sideways and Turn sliders in the Task tab while it runs.</li><li>Open the Push tab, set the Force slider and the World direction menu, and press Push for 150 ms.</li><li>Read the Results tab, export the run, then press Reset and repeat with one setting changed.</li><li>Press Export to download the run before you change anything else.</li></ol>
+<p><strong>A first change to compare:</strong> Export a walk with a push, lower Contact sliding friction in the Settings tab, and repeat the same walk and push.</p></div>
 <dl>
 <div><dt>What it computes</dt><dd>Live physics: MuJoCo computes balance, contacts and motion in your browser while a published neural policy sends joint targets.</dd></div>
 <div><dt>You need</dt><dd>A computer with WebGL. The model loads automatically, about 45 MB. No account or GPU.</dd></div>
-<div><dt>Reading the result</dt><dd>Results reports the robot&#39;s speed, height and whether it stayed upright over time. A run that falls under one setting and not another shows sensitivity to that setting in this model.</dd></div>
-<div><dt>What Export gives you</dt><dd>The JSON records the policy, command, push, friction, MuJoCo version and the trace of each step.</dd></div>
+<div><dt>Reading the result</dt><dd>Results shows pelvis height, base tilt, forward speed, horizontal displacement, peak motor torque and contact points; a run pauses on a fall. A command is a target the robot may not reach: in local baseline runs the 0.2 m/s sideways command did not produce the requested travel.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON records the published policy, command, push, friction, MuJoCo version and the sampled trace of the run.</dd></div>
 <div><dt>Not established</dt><dd>A research policy on a source model. It does not predict the real robot&#39;s walking, stability or safety.</dd></div>
 <div><dt>Next</dt><dd><a href="/simulators/pathways/locomotion/">Make a robot walk pathway</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated Asimov lab</a></dd></div>
 </dl></div></section></div>

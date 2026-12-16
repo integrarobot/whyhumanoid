@@ -49,7 +49,7 @@
       <p>RWM-U Lite predicts how the ANYmal D quadruped moves. Choose a recorded history and compare the model's next eight steps with the published trajectory.</p>
     </header>
 
-    <p class="sim-quick" data-sim-quick="forecast"><strong>Quick start:</strong> Choose a Published history and press Run; compare predicted and reference velocity. <a href="#guide-forecast">Full guide</a></p>
+    <p class="sim-quick" data-sim-quick="forecast"><strong>Quick start:</strong> Choose a Published history and press Run; compare predicted and reference velocity. Velocity axis only changes which component is shown. <a href="#guide-forecast">Full guide</a></p>
 <section class="panel forecast-panel" aria-labelledby="experiment">
       <div class="forecast-head">
         <h2 id="experiment">Forecast body velocity</h2>
@@ -100,13 +100,13 @@
 <h2 id="guide-forecast-title">How to use: RWM-U Lite forecast</h2>
 <p class="sim-guide-purpose">See what a learned world model predicts, and how far its forecast drifts from the recorded trajectory. <span class="sim-guide-outcome">You end with: Eight forecast steps next to the reference trajectory, with ensemble disagreement.</span></p>
 <div class="sim-guide-grid">
-<div><h3>Steps</h3><ol><li>Choose History A, B or C in Published history.</li><li>Choose a Velocity axis.</li><li>Press Run to forecast eight steps.</li><li>Read the table in Results and press Export.</li></ol>
-<p><strong>A first change to compare:</strong> Keep the history and switch the Velocity axis from forward to sideways.</p></div>
+<div><h3>Steps</h3><ol><li>In the Task tab choose History A, B or C in the Published history menu.</li><li>Press Run to forecast eight steps for that history.</li><li>Switch the Velocity axis menu to see the forward, sideways or vertical component of the same forecast; it does not run a new one.</li><li>Read the table in Results and press Export.</li></ol>
+<p><strong>A first change to compare:</strong> Run History A, then History B, and compare the error between predicted and reference velocity.</p></div>
 <dl>
 <div><dt>What it computes</dt><dd>Learned prediction: a published neural network forecasts body velocity. No contact physics is computed.</dd></div>
 <div><dt>You need</dt><dd>A computer browser. The first run loads an 8 MB checkpoint.</dd></div>
-<div><dt>Reading the result</dt><dd>Predicted is the model&#39;s velocity; Reference is the published trajectory. Ensemble disagreement is how much the model&#39;s five heads differ: higher means less confident.</dd></div>
-<div><dt>What Export gives you</dt><dd>The JSON holds the forecast, the reference and the disagreement for each step.</dd></div>
+<div><dt>Reading the result</dt><dd>Predicted is the model&#39;s velocity; Reference is the published trajectory. Ensemble disagreement is the spread between the model&#39;s five heads in normalized state units; it is not a calibrated probability of error.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON holds the history row, the checkpoint hash, the run time and the forecast frames.</dd></div>
 <div><dt>Not established</dt><dd>Fit to excerpts of its own released dataset. It is not a physics simulator and does not predict new conditions reliably.</dd></div>
 <div><dt>Next</dt><dd><a href="/simulators/#newton">Newton contact replay</a> · <a href="/simulators/pathways/learned-prediction/">Predict and contrast pathway</a></dd></div>
 </dl></div></section></div>

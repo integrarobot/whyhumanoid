@@ -129,6 +129,7 @@ export function renderHowItWorks(ed) {
   const h = ed.landing.howItWorks;
   const pairs = (items) => `<dl class="sim-terms">${items.map(([t, d]) => `<div><dt>${escape(t)}</dt><dd>${escape(d)}</dd></div>`).join('')}</dl>`;
   return `<section class="method sim-explainer" id="how-it-works" aria-labelledby="how-it-works-title"><p class="eyebrow">Before you choose</p><h2 id="how-it-works-title">${escape(h.title)}</h2>
+<h3>How to use it</h3><ol class="sim-brief">${h.flow.map(([t, d]) => `<li><strong>${escape(t)}:</strong> ${escape(d)}</li>`).join('')}</ol>
 <p>${escape(h.intro)}</p>
 <h3>The building blocks</h3>${pairs(h.blocks)}
 <p>${escape(h.combine)} <a href="/simulators/compare/">Alternatives or layers?</a></p>

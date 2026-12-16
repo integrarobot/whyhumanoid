@@ -5198,7 +5198,7 @@
         ],
         "question": "How do I start with BamBot on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Change wheel commands and drive a small robot using its source joint geometry.",
+        "output": "Choose a chassis motion and speed, and drive a three-wheel base built from its source joint geometry.",
         "limits": "The local experiment uses MuJoCo and an idealised model adapted from the BamBot URDF.",
         "routes": [
           {
@@ -5402,7 +5402,7 @@
         ],
         "question": "How do I start with Robotic World Model on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Change a quadruped’s velocity command and calculate a new eight-step forecast.",
+        "output": "Choose one of three published histories of a quadruped and calculate a new eight-step velocity forecast.",
         "limits": "Runs the published RWM-U Lite model for ANYmal D. It predicts states rather than integrating a contact-physics model.",
         "routes": [
           {
@@ -5921,7 +5921,7 @@
         ],
         "question": "How do I start with gym-pybullet-drones on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Fly quadcopters with PID control and train hover policies on PyBullet.",
+        "output": "Fly quadcopters with PID control on PyBullet; the project also documents hover-policy training.",
         "limits": "Install from source; pybullet compiles beyond Python 3.10. The PID example was tested by whyhumanoid on Linux CPU.",
         "routes": [
           {
