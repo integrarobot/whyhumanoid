@@ -7871,7 +7871,7 @@
       "operations": 194,
       "cells": 4650,
       "private_cells": 0,
-      "public_plan_sha256": "e6cc1c973b2798694e298f24d2c4a27d6a6637433e4cb9c9ba28560585b3c65f",
+      "public_plan_sha256": "55d1077a74283f4d5538e3a11b7d7366c509307e9cfe3890032db792e26f3c14",
       "request": "WH-SE3-BENCHMARK-20261216-01",
       "scope": "Benchmarks A41:AE42 (bm-se3-robodojo-real, bm-se3-industrial) and Benchmark Results A4162:Z4353 (192 results: SE3 RoboDojo Real 10 overall + 100 per-task + 50 per-skill; SE3 Industrial 1.0 2 overall + 20 per-task + 10 per-skill). Rows 2 to 40 and 2 to 4161 unchanged. The Benchmark Results grid ends at row 4161: the writer extends grid and native table range by 192 rows before writing. Original RoboDojo, RoboDojo-RC Tier 1 and SET unchanged.",
       "basis": "Master export 2026-12-16T08:13:28.503Z; its Benchmarks and Benchmark Results reproduce the published atlas exactly (39 resources, 4160 observations).",

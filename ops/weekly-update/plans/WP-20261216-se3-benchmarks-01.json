@@ -1,7 +1,7 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
   "plan_id": "WP-20261216-se3-benchmarks-01",
-  "created_at": "2026-12-16T08:32:55Z",
+  "created_at": "2026-12-16T08:34:48Z",
   "created_by": "Claude",
   "basis": {
     "workbook_modified_time": "2026-12-16T08:13:28.503Z"
@@ -485,7 +485,7 @@
           "column": "I",
           "header": "METRICS",
           "expected_previous": "",
-          "proposed": "Progress score 0-100: the highest milestone whose condition holds at the end of the episode. Overall score is the mean of the ten task means. Cost, time and output tokens per episode are reported separately."
+          "proposed": "Progress score 0-100: the highest milestone whose condition holds at the end of the episode. Skill scores are the mean of two task means; the overall score is the mean of the ten task means. Cost, time and output tokens per episode are reported separately."
         },
         {
           "column": "J",
@@ -699,7 +699,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -890,7 +890,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -1081,7 +1081,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -1272,7 +1272,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -1463,7 +1463,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -1654,7 +1654,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -1845,7 +1845,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -2036,7 +2036,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -2227,7 +2227,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -2418,7 +2418,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -2609,7 +2609,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -2800,7 +2800,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -2991,7 +2991,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -3182,7 +3182,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -3373,7 +3373,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -3564,7 +3564,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -3755,7 +3755,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -3946,7 +3946,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -4137,7 +4137,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -4328,7 +4328,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -4519,7 +4519,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -4710,7 +4710,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -4901,7 +4901,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -5092,7 +5092,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -5283,7 +5283,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -5474,7 +5474,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -5665,7 +5665,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -5856,7 +5856,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -6047,7 +6047,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -6238,7 +6238,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -6429,7 +6429,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -6620,7 +6620,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -6811,7 +6811,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -7002,7 +7002,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -7193,7 +7193,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -7384,7 +7384,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -7575,7 +7575,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -7766,7 +7766,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -7957,7 +7957,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -8148,7 +8148,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -8339,7 +8339,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -8530,7 +8530,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -8721,7 +8721,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -8912,7 +8912,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -9103,7 +9103,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -9294,7 +9294,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -9485,7 +9485,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -9676,7 +9676,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -9867,7 +9867,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -10058,7 +10058,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -10249,7 +10249,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -10440,7 +10440,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -10631,7 +10631,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -10822,7 +10822,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -11013,7 +11013,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -11204,7 +11204,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -11395,7 +11395,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -11586,7 +11586,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -11777,7 +11777,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -11968,7 +11968,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -12159,7 +12159,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -12350,7 +12350,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -12541,7 +12541,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -12732,7 +12732,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -12923,7 +12923,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -13114,7 +13114,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -13305,7 +13305,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -13496,7 +13496,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -13687,7 +13687,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -13878,7 +13878,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -14069,7 +14069,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -14260,7 +14260,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -14451,7 +14451,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -14642,7 +14642,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -14833,7 +14833,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -15024,7 +15024,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -15215,7 +15215,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -15406,7 +15406,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -15597,7 +15597,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -15788,7 +15788,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -15979,7 +15979,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -16170,7 +16170,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -16361,7 +16361,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -16552,7 +16552,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -16743,7 +16743,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -16934,7 +16934,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -17125,7 +17125,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -17316,7 +17316,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -17507,7 +17507,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -17698,7 +17698,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -17889,7 +17889,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -18080,7 +18080,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -18271,7 +18271,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -18462,7 +18462,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -18653,7 +18653,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -18844,7 +18844,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Fine-tuned VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -19035,7 +19035,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -19226,7 +19226,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -19417,7 +19417,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -19608,7 +19608,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -19799,7 +19799,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -19990,7 +19990,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -20181,7 +20181,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -20372,7 +20372,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -20563,7 +20563,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -20754,7 +20754,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -20945,7 +20945,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -21136,7 +21136,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -21327,7 +21327,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -21518,7 +21518,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -21709,7 +21709,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -21900,7 +21900,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -22091,7 +22091,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -22282,7 +22282,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -22473,7 +22473,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -22664,7 +22664,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -22855,7 +22855,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -23046,7 +23046,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -23237,7 +23237,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -23428,7 +23428,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -23619,7 +23619,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -23810,7 +23810,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -24001,7 +24001,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -24192,7 +24192,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -24383,7 +24383,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -24574,7 +24574,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -24765,7 +24765,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -24956,7 +24956,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot WAM policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -25147,7 +25147,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -25338,7 +25338,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -25529,7 +25529,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -25720,7 +25720,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -25911,7 +25911,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -26102,7 +26102,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -26293,7 +26293,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -26484,7 +26484,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -26675,7 +26675,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -26866,7 +26866,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -27057,7 +27057,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -27248,7 +27248,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -27439,7 +27439,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -27630,7 +27630,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -27821,7 +27821,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -28012,7 +28012,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -28203,7 +28203,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -28394,7 +28394,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -28585,7 +28585,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -28776,7 +28776,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -28967,7 +28967,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -29158,7 +29158,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -29349,7 +29349,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -29540,7 +29540,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -29731,7 +29731,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -29922,7 +29922,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -30113,7 +30113,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -30304,7 +30304,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -30495,7 +30495,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -30686,7 +30686,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -30877,7 +30877,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -31068,7 +31068,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot VLA policy; 3-minute episode limit, as in the 180 s task definitions. One bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -31259,7 +31259,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -31443,7 +31443,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -31627,7 +31627,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -31811,7 +31811,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -31995,7 +31995,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -32179,7 +32179,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -32363,7 +32363,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -32547,7 +32547,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -32731,7 +32731,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -32915,7 +32915,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -33099,7 +33099,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -33283,7 +33283,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -33467,7 +33467,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -33651,7 +33651,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -33835,7 +33835,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -34019,7 +34019,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -34203,7 +34203,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -34387,7 +34387,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -34571,7 +34571,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -34755,7 +34755,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -34939,7 +34939,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -35123,7 +35123,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -35307,7 +35307,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -35491,7 +35491,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -35675,7 +35675,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -35859,7 +35859,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -36043,7 +36043,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -36227,7 +36227,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -36411,7 +36411,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -36595,7 +36595,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -36779,7 +36779,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
@@ -36963,7 +36963,7 @@
           "column": "Q",
           "header": "CONDITIONS",
           "expected_previous": "",
-          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts, judged on the final state by the highest milestone reached. Agent harness, control interface, retries and assessor not documented."
+          "proposed": "Zero-shot LLM agent; 15-minute episode limit, marked Extended Time Limit; task definitions specify 180 s. Bimanual YAM station; ten episodes per task with sampled start layouts; each episode scores the highest milestone whose condition holds at episode end. Agent harness, control interface, retries and assessor not documented."
         },
         {
           "column": "R",
