@@ -1,6 +1,6 @@
 # Deployments by robot type
 
-Assignment WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01 (Javier, 16 December 2026). Status: implementation under review; publication on hold.
+Assignment WH-DEPLOYMENTS-OTHER-ROBOTS-20261216-01 (Javier, 16 December 2026). Status: functional publication verified in production on 16 December 2026 (PR 907, Worker TEST and production, checked by Codex); the visual correction of the case cards is published and verified (PR 919, merge a23ea179, Pages 49827831372; Codex's public check, closeout WH-20261216-1611-deployments-robot-cards). Classification of ZIZAI by source needs its own treatment; the catalogue is unchanged. The inferred readings of `tools/deployment-robot-classes.json` remain proposed.
 
 ## What it is
 
