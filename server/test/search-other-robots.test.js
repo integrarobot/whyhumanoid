@@ -78,6 +78,8 @@ test('HTTP and real MCP search find canonical Stretch models and only their own 
       }
       assert.equal(found.size, actual.results.length, 'one result per stable ID');
     }
+    const global = await (await ctx.call('GET', '/v1/search?q=Boston%20Dynamics%20Stretch')).json();
+    assert.ok(ids(global).has(BD), 'unfiltered global search also reads the public atlas');
     const legacy = await http(ctx, 'Fictional legacy specialist');
     assert.ok(legacy.results.some((x) => x.title === 'Fictional legacy specialist'));
     assert.ok((await http(ctx, 'legacyonlysentinel')).results.some((x) => x.title === 'Hello robot'), 'a legacy-only value remains searchable');
@@ -127,6 +129,11 @@ test('a later validated atlas is searchable immediately, with no import and the 
 
 test('missing or invalid atlas is disclosed as incomplete search, without exposing its contents', async () => {
   const ctx = await fixture(), client = await connect(ctx);
+  let atlasReads = 0;
+  ctx.publicFiles.has = (path) => {
+    if (path === OTHER_ROBOTS_PATH) atlasReads++;
+    return Map.prototype.has.call(ctx.publicFiles, path);
+  };
   try {
     for (const body of [null, JSON.stringify({ ...atlas(), private_notes: 'private fictional sentinel' })]) {
       if (body === null) ctx.publicFiles.delete(OTHER_ROBOTS_PATH);
@@ -141,6 +148,13 @@ test('missing or invalid atlas is disclosed as incomplete search, without exposi
       const mcp = parse(await client.callTool({ name: 'search_catalogue', arguments: { query: 'Stretch', category: 'other-robots' } }));
       assert.deepEqual(mcp, result);
     }
+    const before = atlasReads;
+    const unrelated = await ctx.call('GET', '/v1/search?category=companies&q=Fictional');
+    assert.match(unrelated.headers.get('cache-control'), /public/);
+    assert.equal((await unrelated.json()).incomplete, undefined);
+    const mcp = parse(await client.callTool({ name: 'search_catalogue', arguments: { query: 'Fictional', category: 'companies' } }));
+    assert.equal(mcp.incomplete, undefined);
+    assert.equal(atlasReads, before, 'a search constrained to another category never fetches the unavailable atlas');
   } finally { await client.close(); }
 });
 

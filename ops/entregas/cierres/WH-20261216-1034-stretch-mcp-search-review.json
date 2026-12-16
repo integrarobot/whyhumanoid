@@ -7,7 +7,7 @@
   "estado": "bloqueado",
   "ejecuta": "Codex",
   "cambios": [
-    "Corrección preparada en PR 911: el buscador HTTP/MCP incorpora los modelos y casos del atlas público validado, con sus IDs y relaciones exactas, sin reimportación.",
+    "Corrección preparada en PR 911: el buscador HTTP/MCP incorpora los modelos y casos del atlas público validado, con sus IDs y relaciones exactas, sin reimportación. La lectura del atlas se limita a búsqueda global o categoría Other Robots.",
     "La app abre las fichas canónicas y señala resultados incompletos si el atlas falla; la búsqueda de Planner conserva identidad y fase de casos.",
     "Registros antiguos, valores exclusivos de sus fichas, evidencia, fases, accesos y newsletter conservados."
   ],
@@ -27,7 +27,7 @@
   "verificaciones": [
     "Reproducido en MCP público: Stretch encontraba solo Hello Robot y Boston Dynamics Stretch daba cero, aunque el atlas incluía el modelo.",
     "33 comprobaciones de búsqueda/acceso/atlas/HTTP/MCP y 24 de regresiones/asistente de Planner aprobadas, con solapamiento entre ambos conjuntos; comprobación DOM de la app y build-app --check aprobados.",
-    "Parche aplicado sin conflictos sobre PR 907, commit 2dba8ae70bf276186d28cb7ecd746d11db4fa4b4, y 19 pruebas combinadas aprobadas.",
+    "Parche aplicado sin conflictos sobre PR 907, commit ad72e4ebf181bec53be1b33581c6feed4fe875be, y 19 pruebas combinadas aprobadas.",
     "La selección de modelos de Planner se comprobó por separado: ya leía el atlas y encontraba el modelo antes de esta corrección.",
     "Ensayo amplio local: 725 pruebas aprobadas y 19 fallos por recursos estáticos omitidos del checkout reducido. No se declara aprobada la suite completa local."
   ],

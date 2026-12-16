@@ -10,7 +10,7 @@ The public MCP `search_catalogue` with category `other-robots` returned the lega
 
 ## Correction
 
-- HTTP search, MCP search and the Planner global-search tool pass the existing fixed public-resource reader into the shared search function. Its established Other Robots loader validates the full snapshot, references, public boundary, hash, size and deadline.
+- HTTP search, MCP search and the Planner global-search tool pass the existing fixed public-resource reader into the shared search function. Only unfiltered or Other Robots searches fetch this atlas; a query constrained to another category neither waits for it nor reports it as an unavailable source. Its established Other Robots loader validates the full snapshot, references, public boundary, hash, size and deadline.
 - Existing model and case IDs become read-time search documents before category/tag filtering, ranking, facets, counts and pagination. No D1 index write or import is needed. The response identifies the snapshot used.
 - Model documents keep their own fields. Cases receive model identity only through their reviewed `model_ids`; family-only cases remain without an exact model. A specific manufacturer/model/version query constrains those identities, so a mention of another generation in a limitation cannot transfer its cases.
 - Results distinguish `model` and `case`, retain the recorded version (including null), and preserve case task and status. Links use the existing canonical page or permalink registry. Matching canonical models replace their covered legacy search listing; a query found only in a legacy field keeps that result. The original legacy records and IDs remain available through `get_rows`.
@@ -24,7 +24,7 @@ The app's global search calls `/v1/search`; its DOM verification checks the cate
 
 Planner's `find_other_robots` model finder is a different path: it already reads the validated public atlas instead of `search_docs`. It found the Boston Dynamics model before this fix. Its path is tested separately; this change does not replace it or claim that all Planner selectors shared the original defect.
 
-PR [907](https://github.com/integrarobot/whyhumanoid/pull/907), head `2dba8ae70bf276186d28cb7ecd746d11db4fa4b4`, extends robot-type views and Planner case/model evidence. The search patch applied cleanly in a separate checkout of that exact head. Its robot-type/MCP/Planner tests and this regression file passed together (19 tests). This change does not edit its atlas, robot-scope index, view/export tools or import plan. Recheck compatibility if that branch changes before merging.
+PR [907](https://github.com/integrarobot/whyhumanoid/pull/907), head `ad72e4ebf181bec53be1b33581c6feed4fe875be`, extends robot-type views and Planner case/model evidence. The search patch applied cleanly in a separate checkout of that exact head. Its robot-type/MCP/Planner tests and this regression file passed together (19 tests). This change does not edit its atlas, robot-scope index, view/export tools or import plan. The earlier head `2dba8ae70bf276186d28cb7ecd746d11db4fa4b4` also passed the combined checks; recheck any further changes before merging.
 
 ## Validation and release boundary
 

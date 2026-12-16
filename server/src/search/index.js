@@ -279,7 +279,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // The legacy table does not contain the structured models/cases already published in the atlas. Read that same
   // validated resource at query time so a missing model is fixed without importing or rewriting search_docs.
   let structured = { documents: [] }, otherRobotsSnapshot = null, atlasUnavailable = false;
-  if (fetchPublic) {
+  if (fetchPublic && (!cat || cat === 'other-robots')) {
     try {
       const atlas = await readPublicOtherRobots(fetchPublic);
       structured = otherRobotSearchIndex(atlas, q);
