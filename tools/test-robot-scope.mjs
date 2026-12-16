@@ -140,3 +140,46 @@ test('the reader rejects extra or mistyped fields in every nested structure', ()
   };
   for (const [name, fn] of Object.entries(mutations)) assert.notDeepEqual(at(fn), [], name);
 });
+
+// Card review (16 Dec 2026): short reviewed titles, names as recorded with their own statuses, every original name,
+// version and source in a details element, search text unchanged, and no claim that robots of two types work together.
+test('cards: reviewed short titles, names as recorded, latest recorded status and full detail without JavaScript', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { publicCases } = await import('../server/src/public/cases.js');
+  const { cardTitleProblems, CARD_TITLE_MAX } = await import('./robot-scope-view.mjs');
+  const s = buildFromRepository();
+  const titles = JSON.parse(readFileSync(new URL('./robot-scope-card-titles.json', import.meta.url), 'utf8'));
+  assert.deepEqual(cardTitleProblems(s, titles), []);
+  // A title that says more than the records, or a long card without a reviewed title, is refused.
+  const bad = structuredClone(titles);
+  bad.titles.dep_jrwest_multifunctional_railway_machinery = { title: 'JR-West · Humanoid fleet', excerpts: ['JR-West', 'humanoid fleet'] };
+  assert(cardTitleProblems(s, bad).some((p) => p.includes('humanoid fleet')));
+  delete bad.titles.dep_ant_guoda_shanghai_trial;
+  assert(cardTitleProblems(s, bad).some((p) => p.startsWith('dep_ant_guoda_shanghai_trial: title of')));
+  assert(s.entries.every((e) => e.title.length <= CARD_TITLE_MAX || titles.titles[e.entry_id]));
+
+  const rows = JSON.parse(readFileSync(new URL('../data/preview/deployments.json', import.meta.url), 'utf8')).rows;
+  const ctx = { titles, cases: new Map(publicCases(rows).map((c) => [c.id, c])) };
+  const page = renderRobotScopePage(s, 'all', ctx);
+  const card = (id) => { const i = page.indexOf(`id="${id}"`); return page.slice(i, page.indexOf('</li><li class="dc rs-item"', i) + 5); };
+  const jr = card('jrwest-multifunctional-railway-machinery');
+  assert.match(jr, /<h3 class="dc-h rs-h"><a href="\/deployments\/jrwest-multifunctional-railway-machinery\/">JR-West · Railway work robots and heavy machinery<\/a><\/h3>/);
+  assert.match(jr, /Organisations<\/span> Nishinihon Electric System \(JR-West Group\); West Japan Railway Company \(JR-West\)/);
+  assert.match(jr, /Latest recorded status/);
+  assert.match(jr, /not every record says this/);
+  assert.match(jr, /Mass-production humanoid railway work robot<\/span> <span class="rs-tags"><span class="rs-ty rs-ty-humanoid">Humanoid/);
+  assert.match(jr, /Announced \(planned or agreed\)/);
+  assert.match(jr, /they do not show these robots working together/);
+  // Every original version and source stays, inside a details element that works without JavaScript.
+  assert.match(jr, /<details class="dc-more rs-detail"><summary>All names, versions and sources \(5 records\)/);
+  for (const v of ['Original introduced in July 2024; not the new 2026 models', 'Heavy-work single-arm type announced October 2026', 'Mass-production humanoid type announced October 2026', 'JAF Mate']) assert(jr.includes(v), v);
+  // The maker string is shown once, not before each model.
+  assert.equal(jr.replace(/data-text="[^"]*"/, '').split('JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)').length - 1, 1 + 5);
+  // Search still finds the case by any name as recorded, including the contract title.
+  const e = s.entries.find((x) => x.entry_id === 'dep_jrwest_multifunctional_railway_machinery');
+  const text = jr.match(/data-text="([^"]*)"/)[1];
+  for (const q of ['zizai', 'nippon signal', 'man-machine synergy effectors', 'nishinihon']) assert(text.includes(q), q);
+  assert(text.includes(e.title.toLowerCase().replace(/&/g, '&amp;').replace(/'/g, '&#39;').slice(0, 60)));
+  // Only public values reach a card: never a paid Deployments field.
+  for (const f of ['site', 'task_description', 'metrics', 'claim_text', 'notes']) assert(!jr.includes(`data-${f}`));
+});

@@ -18,3 +18,28 @@
 .rs-tasks th,.rs-tasks td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}
 .rs-tasks td{font-variant-numeric:tabular-nums}
 @media (max-width:560px){.rs-entries ul{grid-template-columns:1fr}.rs-n{font-size:24px}}
+/* Case cards (16 Dec 2026 review): short title, organisations apart, the names as recorded as a list next to a compact
+   2x2 of task, family, sector and country; every original name, version, status and source stays in the details. */
+.rs-item .rs-h{font-size:clamp(19px,2.1vw,23px);line-height:1.2;overflow-wrap:anywhere}
+.rs-lbl{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-3);margin:0 6px 0 0}
+p.rs-lbl{margin:0 0 4px}
+.rs-org{margin:0 0 6px;font-size:14px;color:var(--bone-2);overflow-wrap:anywhere}
+.rs-body{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px 28px;align-items:start;margin:4px 0 2px}
+.rs-shared{margin:0 0 4px;font-size:13.5px;color:var(--bone-2);overflow-wrap:anywhere}
+.rs-names{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rs-names li{font-size:14.5px;color:var(--bone);line-height:1.35;overflow-wrap:anywhere}
+.rs-mk{color:var(--bone-3);font-size:13px}
+.rs-tags{display:inline-flex;flex-wrap:wrap;gap:4px 6px;vertical-align:baseline}
+.rs-ty,.rs-rst{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;border:1px solid var(--line-2);color:var(--bone-2)}
+.rs-ty-humanoid{border-color:var(--amber);color:var(--amber-hi)}
+.rs-ty-none{border-style:dashed;color:var(--bone-3)}
+.rs-rst{border-color:transparent;padding-left:0}
+.rs-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.rs-class{margin:8px 0 0;font-size:13.5px;color:var(--bone-2)}
+.rs-detail p{margin:6px 0}
+.rs-recs{margin:6px 0 10px;padding-left:20px;display:grid;gap:8px;font-size:13.5px;overflow-wrap:anywhere}
+@media (max-width:720px){.rs-body{grid-template-columns:1fr}}
+@media (max-width:380px){.rs-facts{grid-template-columns:1fr}}
+/* The status chip shares the class "op" with the offer boxes of deployments.css; keep it a chip. */
+.rs-item .st.op{display:inline-block;padding:2px 6px;background:none;gap:0}
+.rs-ty-none{border:0;padding:0;font-style:italic}
