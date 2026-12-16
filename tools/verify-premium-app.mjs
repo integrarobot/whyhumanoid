@@ -58,7 +58,7 @@ const softwareRows = () => Array.from({ length: 141 }, (_, i) => ({ id: `sw_${i}
 
 // Sessions are an HttpOnly cookie on the site's own origin (security CY-06): the stub models the browser's cookie jar.
 // session: signed in already (cookie present); legacy: an old localStorage token from an earlier app version.
-function app({ accessOverride = null, url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false }) {
+function app({ accessOverride = null, url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false, searchOverride = null }) {
   const calls = [];
   const jar = { signedIn: Boolean(session) };
   // As built by tools/build-app.mjs: the page embeds the public field contract next to the page links.
@@ -96,7 +96,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
       : path === '/v1/relations' ? relationsBody()
       // Deployment case history (1 Dec 2026): two synthetic milestones; subscribers get summaries and a case history.
       : path.startsWith('/v1/datasets/deployment-updates') ? updatesBody(path, Boolean(auth) && active)
-      : path.startsWith('/v1/search?') ? searchBody(new URLSearchParams(path.split('?')[1]), Boolean(auth) && active)
+      : path.startsWith('/v1/search?') ? (searchOverride ?? searchBody)(new URLSearchParams(path.split('?')[1]), Boolean(auth) && active)
       : { rows: [], total_rows: 0, dataset: datasets[1] };
     return { status: path === '/v1/auth/magic-link' ? 202 : body?.error === 'invalid_filter' ? 400 : 200, json: async () => body };
   };
@@ -409,6 +409,38 @@ for (const active of [false, true]) {
   w.location.hash = '#case/fx_dep_1/du_ffffffffffff';
   await wait(300);
   if (!/not in this case's current history/.test(d.body.textContent)) failures.push(`milestone ${active}: an unknown milestone is not explained`);
+  dom.window.close();
+}
+
+// Canonical Other Robots results open their public model page, not an unknown legacy row route.
+{
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 1, pages: 1,
+    results: [{ category: 'other-robots', category_title: 'Other robots', id: 'OR-M-BD-STRETCH',
+      title: 'Boston Dynamics Stretch', subtitle: 'Robot model', link: '/other-robots/models/bd-stretch/', snippet: null }] });
+  const { d, calls, dom } = app({ url: 'https://test.example/#search?q=Boston%20Dynamics%20Stretch&category=other-robots', searchOverride });
+  await wait(300);
+  const request = calls.find((c) => c.path.startsWith('/v1/search?'));
+  if (!request || new URLSearchParams(request.path.split('?')[1]).get('category') !== 'other-robots') failures.push('other robots: category was not sent to global search');
+  if (d.querySelector('.gs-title')?.href !== 'https://whyhumanoid.com/other-robots/models/bd-stretch/') failures.push('other robots: canonical model result opens a legacy route');
+  dom.window.close();
+}
+
+// An unavailable atlas is an incomplete search, not evidence that a robot is absent. A retry must reach the API.
+{
+  let healthy = false;
+  const searchOverride = (params, full) => healthy ? searchBody(params, full) : ({ ...searchBody(params, full),
+    total: 0, results: [], incomplete: true, unavailable_sources: [{ category: 'other-robots', error: 'atlas_unavailable' }] });
+  const { w, d, calls, dom } = app({ url: 'https://test.example/#search?q=Stretch&category=other-robots', searchOverride });
+  await wait(300);
+  if (!/temporarily unavailable/.test(d.querySelector('#db-panel [role="status"]')?.textContent ?? '')) failures.push('other robots: incomplete-search warning missing');
+  if (/No results/.test(d.getElementById('db-panel').textContent)) failures.push('other robots: unavailable source presented as no results');
+  healthy = true;
+  w.location.hash = '#search?q=another';
+  await wait(100);
+  w.location.hash = '#search?q=Stretch&category=other-robots';
+  await wait(250);
+  const attempts = calls.filter((c) => c.path.startsWith('/v1/search?') && new URLSearchParams(c.path.split('?')[1]).get('q') === 'Stretch');
+  if (attempts.length !== 2 || d.querySelectorAll('.gs-res li').length !== 3 || d.querySelector('#db-panel [role="status"]')) failures.push('other robots: retry reused an incomplete cached search');
   dom.window.close();
 }
 

@@ -89,13 +89,17 @@ export async function runTool(name, rawArgs, ctx) {
     if (name === 'search_catalogue') {
       const category = CATEGORY_IDS.includes(args.category) ? args.category : '';
       if (!q && !category) return JSON.stringify({ error: 'query_required' });
-      const r = await search(ctx.db, { scope: ctx.scope, q, category, page: '1' });
+      const r = await search(ctx.db, { fetchPublic: ctx.fetchPublic, scope: ctx.scope, q, category, page: '1' });
       const results = r.results.slice(0, 8).map((x) => {
         const url = x.link.startsWith('/') ? `${site}${x.link}` : https(`${ctx.appUrl}#${x.link}`);
         const ref = ctx.registry.add(`cat:${x.category}/${x.id}`, { kind: 'catalogue_record', title: str(x.title, 160), url });
-        return { ref, category: x.category_title, title: str(x.title, 160), subtitle: str(x.subtitle, 160), snippet: x.snippet ? str(`${x.snippet.label}: ${x.snippet.text}`, 260) : null, url };
+        return { ref, category: x.category_title, title: str(x.title, 160), subtitle: str(x.subtitle, 160), snippet: x.snippet ? str(`${x.snippet.label}: ${x.snippet.text}`, 260) : null, url,
+          ...(x.record_type ? { record_type: x.record_type, identity: x.identity,
+            ...(x.record_type === 'case' ? { task: x.task, case_status: x.case_status } : {}) } : {}) };
       });
-      return bound({ scope: ctx.scope === 'full' ? `all fields (${ctx.fullReason ?? 'data subscription'})` : 'public values only', total: r.total, results, note: 'Records are claims as recorded from public sources, not verified facts.' });
+      return bound({ scope: ctx.scope === 'full' ? `all fields (${ctx.fullReason ?? 'data subscription'})` : 'public values only', total: r.total, results,
+        ...(r.incomplete ? { incomplete: true, unavailable_sources: r.unavailable_sources } : {}),
+        note: 'Records are claims as recorded from public sources, not verified facts.' });
     }
     if (name === 'find_integrators') {
       const country = typeof args.service_country === 'string' ? args.service_country.slice(0, 60).trim().toLowerCase() : '';

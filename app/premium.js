@@ -643,7 +643,7 @@
       if (seq !== searchSeq || parseHash()?.view !== 'search') return;
       if (status !== 200) { panelError('Search is not available right now. Try again in a moment.'); return; }
       data = body;
-      searchMemo.set(key, data);
+      if (!data.incomplete) searchMemo.set(key, data);
       if (searchMemo.size > 60) searchMemo.delete(searchMemo.keys().next().value);
     }
     const visitor = data.scope !== 'full';
@@ -662,14 +662,16 @@
     const openFilters = anyFilter || (window.matchMedia?.('(min-width: 701px)').matches ?? true);
     const filters = cats || facets ? `<details class="gs-filters"${openFilters ? ' open' : ''}><summary>Filters${anyFilter ? ` · ${data.active.length + (data.category ? 1 : 0)} active` : ''}</summary><div class="gs-groups">${cats}${facets}</div></details>` : '';
     const results = data.results.map((r) => `<li><div class="gs-meta"><span class="lbl">${esc(r.category_title)}</span></div><a class="gs-title" href="${r.link.startsWith('/') ? `https://whyhumanoid.com${esc(r.link)}` : `#${esc(r.link)}`}" data-res>${esc(r.title)}</a>${r.subtitle ? `<div class="gs-sub">${esc(r.subtitle)}</div>` : ''}${marked(r.snippet)}</li>`).join('');
-    const none = `<div class="gs-none db-empty"><p>No results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
+    const none = data.incomplete
+      ? '<div class="gs-none db-empty"><p>Some catalogue results are temporarily unavailable. Try again shortly.</p></div>'
+      : `<div class="gs-none db-empty"><p>No results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
     const pager = data.pages > 1
       ? `<nav class="gs-pager" aria-label="Result pages"><button type="button" class="btn ghost" data-page="${data.page - 1}"${data.page <= 1 ? ' disabled' : ''}>Previous</button><span class="lbl">${from}–${to} of ${data.total} · page ${data.page} of ${data.pages}</span><button type="button" class="btn ghost" data-page="${data.page + 1}"${data.page >= data.pages ? ' disabled' : ''}>Next</button></nav>`
       : '';
     panel.innerHTML =
       `<div class="db-panel-head"><div><span class="lbl">Search · ${visitor ? 'free data' : 'every row'}</span><h2 id="gs-head" tabindex="-1">${data.total} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
       `<p class="db-hint">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'Every row and field of every category.'}</p></div></div>` +
-      activeChips + filters +
+      (data.incomplete ? '<p class="db-hint" role="status">Other Robots model and case search is temporarily unavailable. The results below may be incomplete.</p>' : '') + activeChips + filters +
       (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none);
     const memo = scrollMemo.get(key);
     if (memo !== undefined) { window.scrollTo(0, memo); scrollMemo.delete(key); }

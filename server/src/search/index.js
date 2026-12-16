@@ -13,6 +13,8 @@ import { STATUS_LABELS } from '../public/projection.js';
 import { REPORTS_CATEGORY, matchesTerms, reportSearchDocs } from '../reports/search.js';
 import { readerValues } from './display.js';
 import { verificationForRow } from '../verification/snapshot.js';
+import { readPublicOtherRobots } from '../other-robots/public.js';
+import { otherRobotSearchIndex } from './other-robots.js';
 
 export const PAGE_SIZE = 20;
 const MAX_TERMS = 8;
@@ -263,7 +265,7 @@ function snippet(datasetId, data, terms, tagLabels = []) {
 
 // scope must come from the entitlement check. Returns results, facet counts and category counts of the accessible
 // set only.
-export async function search(db, { scope, q = '', tags = '', category = '', page = 1, companyDocuments = companyProfiles.documents }) {
+export async function search(db, { scope, q = '', tags = '', category = '', page = 1, companyDocuments = companyProfiles.documents, fetchPublic = null }) {
   if (scope !== 'full' && scope !== 'preview') throw new Error('search scope required');
   const phrase = norm(q);
   let terms = parseQuery(q);
@@ -273,6 +275,20 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   const active = parseTags(tags);
   const cat = CATEGORY_BY_ID.has(category) ? category : '';
   if (!terms.length && !active.length && !cat) return { scope, query: String(q ?? ''), terms: [], total: 0, page: 1, page_size: PAGE_SIZE, results: [], facets: [], categories: [], active: [] };
+
+  // The legacy table does not contain the structured models/cases already published in the atlas. Read that same
+  // validated resource at query time so a missing model is fixed without importing or rewriting search_docs.
+  let structured = { documents: [] }, otherRobotsSnapshot = null, atlasUnavailable = false;
+  if (fetchPublic) {
+    try {
+      const atlas = await readPublicOtherRobots(fetchPublic);
+      structured = otherRobotSearchIndex(atlas, q);
+      otherRobotsSnapshot = { exported_at: atlas.exported_at, content_sha256: atlas.content_sha256 };
+    } catch (e) {
+      if (e.code !== 'atlas_unavailable') throw e;
+      atlasUnavailable = true;
+    }
+  }
 
   // Use the full Components index in public search immediately, without a workbook re-import.
   // Exclude its old preview documents so counts, facets and results never double-count it.
@@ -313,7 +329,16 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   for (const doc of publicCompanies) companies.set(doc.row_id, doc);
   // Reports documents join before any filter, count, facet, snippet or page is computed: they are free and the same
   // for both scopes, so they pass the access matrix as they are.
-  const results = [...fromDb.filter(d => d.dataset !== 'companies'), ...companies.values(), ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo)))];
+  const structuredMatches = structured.documents.filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => countriesIn(g.geo).some((c) => doc.tags.includes('|site:' + c + '|'))));
+  // Keep legacy-only findings searchable. Suppress a covered directory listing only when this query also finds
+  // one of its canonical models; the old record and every old field remain available through get_rows.
+  const coveredLegacyNames = new Set(structuredMatches.filter((d) => d.record_type === 'model').map((d) => norm(d.legacy_name)).filter(Boolean));
+  const results = [
+    ...fromDb.filter(d => d.dataset !== 'companies' && !(d.dataset === 'other-robots' && coveredLegacyNames.has(norm(d.title)))),
+    ...companies.values(),
+    ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo))),
+    ...structuredMatches,
+  ];
 
   // Filters: categories and tags. Within one facet any chosen value matches; across facets all must match.
   const byFacet = new Map();
@@ -348,7 +373,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // Snippets from the same scope's values only: the public values of the public rows, or the full values.
   const dataOf = new Map();
   for (const spec of DATASETS) {
-    const ids = slice.filter((x) => x.dataset === spec.id).map((x) => x.row_id);
+    const ids = slice.filter((x) => x.dataset === spec.id && !x.data).map((x) => x.row_id);
     if (!ids.length) continue;
     const sql = scope === 'full'
       ? `SELECT row_id, data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' AND row_id IN (${ids.map(() => '?').join(', ')})`
@@ -356,7 +381,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     const rows = (await db.prepare(sql).bind(spec.id, ...ids).all()).results ?? [];
     for (const r of rows) dataOf.set(`${spec.id}|${r.row_id}`, JSON.parse(r.data));
   }
-  for (const doc of slice) if (doc.dataset === 'reports') dataOf.set(`reports|${doc.row_id}`, doc.data);
+  for (const doc of slice) if (doc.data) dataOf.set(`${doc.dataset}|${doc.row_id}`, doc.data);
   const out = slice.map((doc) => {
     const data = readerValues(doc.dataset, dataOf.get(`${doc.dataset}|${doc.row_id}`));
     // Why a geographic term matched: the recorded field and value, with its region.
@@ -370,6 +395,8 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
       title: doc.title,
       subtitle: doc.dataset === 'stocks' && data ? describe('stocks', data).subtitle : doc.subtitle,
       link: doc.link,
+      ...(doc.record_type ? { record_type: doc.record_type, identity: doc.identity,
+        ...(doc.record_type === 'case' ? { task: doc.task, case_status: doc.case_status } : {}) } : {}),
       // Only tags of the current vocabulary: an index written before a vocabulary change (the E0-E5 codes, 27 Nov 2026)
       // may still hold retired tags until the next import.
       tags: doc.tags.split('|').filter(isKnownTag).map((t) => ({ id: t, label: tagLabel(t), facet: FACET_LABELS[t.split(':')[0]] })),
@@ -392,5 +419,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     categories,
     active: active.map((t) => ({ id: t, label: tagLabel(t), facet: FACET_LABELS[t.split(':')[0]] })),
     category: cat || null,
+    ...(otherRobotsSnapshot ? { other_robots_snapshot: otherRobotsSnapshot } : {}),
+    ...(atlasUnavailable ? { incomplete: true, unavailable_sources: [{ category: 'other-robots', error: 'atlas_unavailable' }] } : {}),
   };
 }

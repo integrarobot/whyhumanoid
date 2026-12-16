@@ -136,7 +136,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
       tags: z.string().max(400).optional().describe('Optional comma-separated tag ids from earlier results'),
       page: z.number().int().min(1).max(50).optional().describe('Optional results page, from 1 to 50; default 1'),
     },
-  }, async ({ query, category, tags, page }) => text(await search(db, { companyDocuments, scope: entitled ? 'full' : 'preview', q: query, tags: tags ?? '', category: category ?? '', page: String(page ?? 1) })));
+  }, async ({ query, category, tags, page }) => text(await search(db, { companyDocuments, fetchPublic, scope: entitled ? 'full' : 'preview', q: query, tags: tags ?? '', category: category ?? '', page: String(page ?? 1) })));
 
   server.registerTool('get_rows', {
     ...readOnly('Read rows of a table'),
