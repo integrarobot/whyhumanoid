@@ -1,0 +1,1165 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261216-simulators-ecosystem-01",
+  "created_at": "2026-12-16T07:45:00Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T18:30:54.531Z",
+    "native_read": "Codex native get_spreadsheet_cells of Simulators A1:L24 and empty A25:L32; values file SHA-256 5bec64e84d5be96088d7e39a0c09f5a5a16f44d9e394d9df9fa4ef9852af030e (private, outside Git)",
+    "preconditions": [
+      "Simulators has exactly 24 used rows (header plus 21 simulators and 2 resources); A25:L32 are empty",
+      "A1:L24 keep their positions; only H21 and I21 change among existing cells",
+      "L21 (FORMER_SOFTWARE_JSON of sim_maniskill) stays the literal [] and is not written",
+      "No formulas, validations, chips or native tables in A1:L32 (Codex preflight 2026-12-16)"
+    ],
+    "expected_export": "node tools/export-simulators.mjs --check --from <fresh export> verifies 29 simulator profiles and 2 resources against data/simulators/atlas.json of the implementation PR"
+  },
+  "private_payload": {
+    "delivery": "Unshared file in the private outputs folder of WH-SIMULATORS-ECOSYSTEM-20261216-01; path and SHA-256 delivered privately to Codex in the coordination thread.",
+    "cells": 98,
+    "sha256": "59ee081e06d959c713e5ac035653f5ce99233078370d103695d21b0d31ce83b0"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:simulators-ecosystem",
+      "url": "https://whyhumanoid.com/simulators/",
+      "title": "Why Humanoid? Simulators ecosystem review (WH-SIMULATORS-ECOSYSTEM-20261216-01)",
+      "published": null,
+      "section": "source",
+      "item_count": 9,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-16"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "robosuite",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 1,
+      "title": "robosuite",
+      "link": "https://github.com/ARISE-Initiative/robosuite",
+      "new_information": "New simulator identity sim_robosuite (robosuite), run mode \"Recorded engine output\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "robocasa",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 2,
+      "title": "RoboCasa",
+      "link": "https://github.com/robocasa/robocasa",
+      "new_information": "New simulator identity sim_robocasa (RoboCasa), run mode \"Provider access\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "gym-pybullet-drones",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 3,
+      "title": "gym-pybullet-drones",
+      "link": "https://github.com/learnsyslab/gym-pybullet-drones",
+      "new_information": "New simulator identity sim_gym_pybullet_drones (gym-pybullet-drones), run mode \"Provider access\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-003"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "isaac-lab",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 4,
+      "title": "NVIDIA Isaac Lab",
+      "link": "https://github.com/isaac-sim/IsaacLab",
+      "new_information": "New simulator identity sim_isaac_lab (NVIDIA Isaac Lab), run mode \"Provider access\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-004"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "dm-control",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 5,
+      "title": "dm_control",
+      "link": "https://github.com/google-deepmind/dm_control",
+      "new_information": "New simulator identity sim_dm_control (dm_control), run mode \"Provider access\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-005"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "mujoco-playground",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 6,
+      "title": "MuJoCo Playground",
+      "link": "https://github.com/google-deepmind/mujoco_playground",
+      "new_information": "New simulator identity sim_mujoco_playground (MuJoCo Playground), run mode \"Provider access\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-006"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "mujoco-menagerie",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 7,
+      "title": "MuJoCo Menagerie",
+      "link": "https://github.com/google-deepmind/mujoco_menagerie",
+      "new_information": "New simulator identity sim_mujoco_menagerie (MuJoCo Menagerie), run mode \"Provider access\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-007"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "mujoco-warp",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 8,
+      "title": "MuJoCo Warp",
+      "link": "https://github.com/google-deepmind/mujoco_warp",
+      "new_information": "New simulator identity sim_mujoco_warp (MuJoCo Warp), run mode \"Provider access\", reviewed 2026-12-16.",
+      "outcome": "planned",
+      "ops": [
+        "op-008"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Not in the Simulators tab before this plan."
+      }
+    },
+    {
+      "item_id": "maniskill",
+      "edition_id": "source:undated:simulators-ecosystem",
+      "order": 9,
+      "title": "ManiSkill",
+      "link": "https://github.com/mani-skill/ManiSkill",
+      "new_information": "ManiSkill 3.0.1 PickCube-v1 was run on CPU and its recorded output is replayed at /simulators/labs/manipulation-runs/?producer=maniskill. RUN_MODE and EXPERIENCE_URL change; FORMER_SOFTWARE_JSON (L21) and every other cell stay as they are.",
+      "outcome": "planned",
+      "ops": [
+        "op-009"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 21 (sim_maniskill)."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "robosuite",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 25,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "5facbd9dd94e0ddf798a6ff328a5da2ba996b8dece2a5cb0685c0ebd584e0572"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cebb930172b037051b5b9597711bd93e6e6ae1282a6efae2d9585f4bd8b8b14f"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "255927a1e29bf7617eace91b84458f6f4f11320a9de91cf65fba7d2ebc74a4d7"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06d46a025e8b1f4439937828790e8f7be7a0567c5e69cf4ffad7292956d3fba9"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "47d3b377270f8c1fca85269e687a6bdc5046eb3d65e2ac1dd91dc3bc10c5c269"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3fb9adbacdb43837bc056a371cd16d415acf13d84448052168dd3d36e1fabed4"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0cdfb1e41478bf85d9a31f0e4307a37298f264bb5838a3cf21e73595acf0ccb4"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "828586a7739b8e5a319b2d9c9c99f31b897487f50379d8878961776a3a03fe31"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ceecceed186b142b23e50294635581778ec74ffb1445bf4cd39a7e02e2801c89"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3076dafc93ef0ab97356ca0cf99045b1ca45bc49c9ea2e3c58d4b8d4b981fa9c"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f4edc235926f0bd665c65570529f3b5b50fbbd889850a5773dcb81727dc8fb2f"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "104b5353a559d4d62f09cad4cc89a9c345ab60c6dbe8122f16157644dc952812"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f6fc41d0b1ac20e7b67a12b9daa1d0373ee5693900fdb4813400df8f17d7b85"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/ARISE-Initiative/robosuite",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://github.com/ARISE-Initiative/robosuite/releases/tag/v1.5.0",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "robocasa",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 26,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "fd1be1c2284cf932bc30d3c35cfc989c07458e5af94e1251f129ed6be83eda58"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "944b06b08f10758a82a2f4821464e43c1f1de49e268068966ab98b78c3362021"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c60b9655612ec5fad2022289f089156f4e53a9556762ea402701b11b9908777c"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "519a35d621dbdde0b150548098b04b1900ecce2b1b9aa3abc7b18eff4c8e9447"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "016167299a740c0eb5d08e2353df8089fc22039a11c2c9ecf45f1494b80da9cc"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f83f3ce591eb9d532e90b390700c148ee6843d8d09d1ec36cfb25ec0ff236922"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "28fe1b2a51a40ac247c4f10342e006bda826dee8cda101189f5628afac26cbd2"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7eabe83acd2e5d718f90201837cf897834b09190602f262999ae309a090a3d3a"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a22043dd56c67a43c43201dc3fc2c81f67cefad55113a9f55709f0e41974cd16"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ac2187fbc5d5fb404b7f75a6d9bc8b0894417364d8a32b2b00f3ec68beb744a1"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "798047ff25598ec3cf8bfa9a260ba3a3f6f433047ca2413425c55eddb0af487b"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e8521b798df4ec08ea7d7a7141866be771fc96be97a97a9916111f2c9a92c58f"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c6399b2e73747ca2d1690d302bb84c7afdec9fd7caf9c7eb35fda694b407ddd"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/robocasa/robocasa",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://robocasa.ai/docs/introduction/overview.html",
+          "publisher": "robocasa.ai",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "gym-pybullet-drones",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 27,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "db213b1a8755d5067c0512af2aa24e87ac853c8d75266d038d15f265e7ea89bd"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1b03e03e84bbcacf1400f3659ae2f368759d7f0504ce1a8fb7b0bd3b3c38a4c"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "09820465b127fe0d3cd2661592585b1ed0ea2da870f8e965f7271872b5757592"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5fe743f756c1d217aa7eb78e750ef6673aaf6cd596f5b88307040fa08d90e530"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "01725ee2e73076a4db513ddec04f5f5b2051564aaa3f0d7b73cfff0ef4c37acb"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9d45ec7120de7d82f64ad7ac1b42b3871322421b96c1536fc05fff27a8d04d94"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5fed8bb7a3669e5522f8d92f542293ea207027dda0e563964cc19fad5242752d"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9607be196406051dc5fb96e76621eede47b41bf7ad73ed5ec50bbc3a127fc71f"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b1d3cdfecea2f064b520153752f5d4390c99ce09c2513a0d35da2e3d0b0c27e6"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8703019411d65494f2a21b82bbbfe34a625384cd75534fd9953b1665edbd1558"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4be578fffe8d7becd9ddb61500b35acf4b4e9669425009cb3069390cacfcad74"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4395b28418f260c70df2641553115a3d0d518716376e8b542cabdc61c65a006e"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2200280e5128e1d872be8fa87a9d6f8afe6794b3feca6954dd601ffefa56c6bc"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/learnsyslab/gym-pybullet-drones",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://github.com/learnsyslab/gym-pybullet-drones/blob/main/LICENSE",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "isaac-lab",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 28,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "94dd0c6b2ffdf2af5db733a5cab0c791dd93c2958c4e73f2cee917b1689f5b67"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d977b0c4350b6f3e0061a616241cc1a8b6d5dace09d95ae079e2617a3fd1d07"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68445489675a4058aa9247c84be0b912078494b8b1434fb880dd858e6589aac1"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d93d0d47df927b0a930571d884e66a3d1948141f91779460cbbace8fb8eb2078"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0bc104776c663a90ab340557284e7d11d06299708b6dd55ad7fff2a4baebce38"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d1406b4da7ecf803e097cca28c8110972b69c30a02ee8c8f0ed993b4f7e371a"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0304e8df50102e7d105daa06dddd69aad7d7937d2fa8004ac6049a26f29f017"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "261ceaa60246081ee89949110809521178553536f2362ff4038c76cdc4c7dcc9"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "51729e08a6ddb44b4477c38f7361f1d2dbac986db6cf60a6abaa57c3904fce2a"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "49f869403362d919eda62aee28c79d1419e58f4ed4a2a57665ed95f2fc6cb013"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c4b45e21dd468867630c787779ca3db54893445a3d08b37051532298ca65603"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1340315235880f02f869e2e49b9f3b11a609dd9e47a8e603ac111dbb8a834308"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b79e087d4da898930cbe96476ade25ece147346abd771ed1a5c068cfcf177566"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/isaac-sim/IsaacLab",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html",
+          "publisher": "isaac-sim.github.io",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "dm-control",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 29,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "4e4ac725898df31f17a5f959f50f3e951aa1ebe49b4e8e38d217dbafe4ff0c18"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7df4f31831055dbdaa29f984188bd2215d60f8712b9103ead2200dbaa239c899"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6dd12cb06093abf3c2b2999705c232af9aad80e679de06d992607cbb858a2e43"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8bc4766b88d15f20f2e9a6456cc2ca0164dc2b6328c0b0e4adb152176e7c6407"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b497adacaea93b6b5b1bb3468cefcd141583a2374d3198e64629e8c7b7e52d3"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6281e4585a4d9bf0d5c6b5f5083ea4df5a77ef98cab7981e4315a55adc1ce1b3"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7b032bf941dd6455e489b0aa1e54937d03d878eb42519e4e0a450cd24d018d5c"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bdabffd86c38d80c6060dfd97868147ee10b9068acd0d0a650d26a0b7f7a75a2"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d2ef282ce0d752286d5fc8ea15ea746c77686ef38c1d34b2aefe34c50c4b9f6"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6efa7fa3c8a0d4578053ac8424f42a7bc88c4ad771edfb56bfc21ef8a6dc4816"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae2928947b11555eb69460dbf5658131c6f5c36a013baad1188a590d7a2373e4"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8417a9be65c56da311f0468f4c36d0522900fbe790b60f2ef1df1ff10e25eb8"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a077af937d5a9f2771c512ed9afa5e1d63cc454d8b546600c874a0103863e944"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/google-deepmind/dm_control",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://pypi.org/project/dm-control/",
+          "publisher": "Python Package Index",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "mujoco-playground",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 30,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "313cbce90eb6c658381d363deb55dabaca63d77bc5aad42337185f830a8295a2"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25c6c415584542bc9f296e65599f092fc53503b5ad47c53c297415bd17497d12"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9978c766ddecb919c963e6c6ef4b0bf36ef1d730e41a56b12e7c77e79330771e"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ebb31bf92d2c0250303a683f3b16b6c98296483c941d58842ed888f7e37a195"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f982145b07f83f94d6bd64719a846501dd7f1182548cfbfbadf689a9bbaa4839"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "67069dc0266766c5b8863db7b518f552cb881682a6f9f2840683c7828897b84a"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "afb02d0b83c5bc09f0929be3a528c20905a71f13ede8dcb05d3e2a18cc9aa815"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "154387675d67cbb9ad25e42283b38385fc31687306b764b515e15044b87de810"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "01b8a35edb8d96465d835ad7bf62a984b4e25eaf0d8e95204b44b7df40d38aef"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "074492b297d7509fd6d9707a7418c82babaf453f0be9e7ac26beaa813603c0b9"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d1bdf9374e5f2334f9f0c73090977c5a81f6a349a8c4303e7afe39a9dba8c301"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3057251897ad2c95e7a670ac55a6e982b90f8087686953961ac8e5e8cbbcdf46"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e96a8645e06b95958cbb7e7ca07d234d57e9894d3201b1b353ccf927f805fb01"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/google-deepmind/mujoco_playground",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://pypi.org/project/playground/",
+          "publisher": "Python Package Index",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "mujoco-menagerie",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 31,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "417a473a30a3782fedced344de0a8e148f32fecd3f0bb196c39a7641ac3741df"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af2a80dcb8c503b15a2889ed614086b1e45fe4398b59d98c11697d605f33dcbf"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8aa7676337d5b6d53f891a706279810810303635e1a93f951775cceae6c1951"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b376b660340b5cac2b8f3843991173f3b8932e1dfa8d61c749894d446c880267"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "902037179bab5473b829588e15e3fd27e7627e51bbe685118874b46d845485e5"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b7ca1827edd2aa47b177b5e4b272312242f19ed58f61e50bb463e0d645e9fe5"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e6bc1ce6ce84dcc2a80d6040d5d4e4e263216aa0e1a1fc7c82439aed79e797f2"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b19e98b56b4cb1d8f0f1d8e0507ff38acd636de48f4cd2052c853f9a40c9ba5c"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6dc0aaf79f32345e1c9641c0534f0685857af6a0a06da413504351b5963dae07"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9173cf60b5179191ac71bd0856f05df8da2034ae19077ef90fdeed3aa4bd03e2"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ced5fffa201180a5e1564f5c5cb6cc3aa5365e8b99ef09da36396e7ebb1b90dc"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e5b57196a1b92044f43bdfc2c3419965e778248763f5e7acded766fdd1f03dc"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a894a1a687328d3f9bc522358dc5fc836e62630ecd7279886df66f5a7ce8e433"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/google-deepmind/mujoco_menagerie",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://pypi.org/project/mujoco-menagerie/",
+          "publisher": "Python Package Index",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "mujoco-warp",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 32,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "7146e02aec675419418fb94cb8fb8520d467b82085f3785b3aa2fcac9c69c5c8"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b197b2896bd44d19d26cf9c7557b504362d911a36d554c99534e3e2ad0bd54e5"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e6108ec2cbb855a0a6aeccc8832bfb5f69b01dd4812a770174d1b0efc7d10b8"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "421ee783bc2c6d1fd935da09b9290dfa47c044038f68049c1be521d9108c40f6"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "77668188406a9c2537a04fdb804b955816d68314dc5a26f9f2b6c2f7945a449a"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7dffc55dde2f8baa8b921379bf04f121065e767377121424a52b35858e641d2b"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4601d1cf15030f6e788c4b7528c974701827ad1feeb1b388b87656fc625f0251"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8efa45fdfdd6d8b2178a08b8632f8f6f1dbf67d47dc2511dd29c3be4f8003393"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50721f92bcbea3f789e6f0a1e63493cb137c96e8034e9e9cfdfaf1e3cf523dbb"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "704b23e341348c0786ee81b2c524a37a3e72b4864ed119efb3450a9f63313fd5"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e36b3f2e5ff86de72b3141b29e27f372d75b3a8f7b062b783b4d40fc0a95a3a1"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9673fe5e4ec7e7fadce067a0a931484e09749349082f2562ddfbb76bae3f971f"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "361474807487f173dc33c3056f478318027373d767f1ebd5605e78eff0abdc0a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/google-deepmind/mujoco_warp",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://pypi.org/project/mujoco-warp/",
+          "publisher": "Python Package Index",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "maniskill",
+      "kind": "update_cells",
+      "sheet": "Simulators",
+      "row": 21,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "c69d8c8bd6850c2f6a7424876ac53864fddfce49167a6843db9cc5e8e25a4302"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "private": true,
+          "proposed_hmac": "889c51b37da03db8fde2779dfb107c082a5b27911f747a2600c0779de7e8b429",
+          "expected_previous_hmac": "7b95a159a80f2bdc71bb847f746f4d9401cc51f1f13bf5031609bdf9a6115d9d"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "65a559c3497bf27c75cbb660777bc3ad0aea11c7096bf20a0e74e99c75ca21d3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/mani-skill/ManiSkill",
+          "publisher": "GitHub repository of the project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        },
+        {
+          "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/simulators/ecosystem/run-receipts-2026-12-16.json",
+          "publisher": "Why Humanoid? run receipt",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
