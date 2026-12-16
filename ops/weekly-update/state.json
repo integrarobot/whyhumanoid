@@ -7847,7 +7847,7 @@
       "editions": [
         "source:undated:simulators-ecosystem"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 9,
       "cells": 98,
       "private_cells": 98,
@@ -7859,7 +7859,38 @@
         "sha256": "59ee081e06d959c713e5ac035653f5ce99233078370d103695d21b0d31ce83b0",
         "channel": "Private outputs folder of the task, delivered to Codex in the coordination thread"
       },
-      "content": "Published by the implementation PR of WH-SIMULATORS-ECOSYSTEM-20261216-01 after the write receipt and an independent readback; no D1 import (the Simulators atlas is static)."
+      "content": "Published by the implementation PR of WH-SIMULATORS-ECOSYSTEM-20261216-01 after the write receipt and an independent readback; no D1 import (the Simulators atlas is static).",
+      "written_at": "2026-12-16T08:12:38.448Z",
+      "phase2": {
+        "status": "written_verified",
+        "writer": "Codex native Google Sheets connector",
+        "ops_pr": 904,
+        "ops_merge": "cf28c45b23627db2c771d59dba9d416b4ea27058",
+        "cells_checked": 98,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "existing_cells_changed": "H21:I21 only; A1:L24 kept, L21 unchanged",
+        "formatting": "Row 24 formats copied to the appended rows only; the existing filter range extended to A1:L32 without criteria or sort changes",
+        "receipt": "Codex native write receipt, delivered privately in the task's outputs folder"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "at": "2026-12-16",
+        "method": "Fresh download of the master and an export of its own, compared against the plan and the previous values",
+        "cells_checked": 98,
+        "differences": 0,
+        "neighbour_cells_unchanged": 10,
+        "unexpected_changes": 0,
+        "atlas_regenerated_identical": true,
+        "limitation": "The previous-value comparison covers the Simulators tab only"
+      },
+      "publication_hold": {
+        "merge_authorised": false,
+        "pages_authorised": false,
+        "d1_import": "not needed (the Simulators atlas is static)",
+        "reason": "The implementation PR waits for Codex acceptance and full exact-head CI; nothing is published yet."
+      },
+      "next": "Do not write this plan again. Publish with the implementation PR after Codex acceptance and exact-head CI, then verify the web, API and MCP."
     },
     {
       "plan_id": "WP-20261216-veho-spot-delivery-01",

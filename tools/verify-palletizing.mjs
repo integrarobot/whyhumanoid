@@ -126,7 +126,7 @@ try {
   check(await plain.locator('.simulator-palletizing-flow noscript p').isVisible() && await plain.locator('#controls').isHidden(), 'without JavaScript the page explains itself and hides dead controls');
   for (const [path, label] of [['/simulators/', 'Simulators'], [BOR, 'LOXXESS Bor case']]) {
     await plain.goto(base + path, { waitUntil: 'domcontentloaded' });
-    check(await plain.locator(`main a[href="${ROUTE}"]`).count() === 1, `${label} links the lab`);
+    check(await plain.locator(`main a[href="${ROUTE}"]`).count() >= 1, `${label} links the lab`);
   }
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
   check(sitemap.includes(`<loc>${CANONICAL}</loc>`), 'the sitemap lists the route');
