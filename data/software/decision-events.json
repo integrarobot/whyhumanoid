@@ -123,8 +123,8 @@
     "trigger": "Publication of the specification or code with its licence, or a change of the research preview status."
    },
    "reviewed_at": "2026-12-17",
-   "first_published_at": null,
-   "receipt": null
+   "first_published_at": "2026-12-17T22:55:36.000Z",
+   "receipt": {"pages_run":"50177484850","commit":"405a264cf3c4836395b82d373c4e8912ef39faee","kind":"github_pages_publication"}
   }
  ]
 }
