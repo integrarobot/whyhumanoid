@@ -20,9 +20,9 @@ Three in parallel is not fleet total and is not added to the three additional ro
 
 ## Native reconciliation and validation
 
-Codex wrote and independently re-read four native values: report date, description, sources and limitations. Exact readback differences: zero. All other values across the six Other Robots tabs and the affected cell metadata were preserved. One matching case ID remains. Public counts remain 7 families, 200 models, 26 cases, 53 providers, 105 links and 4 scenarios.
+Codex wrote four native values and performed a fresh native readback: report date, description, sources and limitations. Exact readback differences: zero. All other values across the six Other Robots tabs and the affected cell metadata were preserved. One matching case ID remains. Public counts remain 7 families, 200 models, 26 cases, 53 providers, 105 links and 4 scenarios.
 
-The public snapshot is exported from that fresh native readback. Its source hash is checked by the existing exporter and portable contract. Generated case pages show the dated attribution, both historical public sources and the limits; the compact Stretch model card links to the same case. The real HTTP/MCP public-atlas tests exercise the validated snapshot path. Browser rendering and production re-reading are separate checks; neither is implied by these local results.
+The public snapshot is exported from that fresh native readback. Its source hash is checked by the existing exporter and portable contract. The derived robot-scope snapshot and Deployments pages are regenerated from the same Atlas, as required by the existing CI guard; their case identities and counts do not change. Generated case pages show the dated attribution, both historical public sources and the limits; the compact Stretch model card and Deployments: Other robots entry link to the same case. The real HTTP/MCP public-atlas tests exercise the validated snapshot path. Local browser journeys pass at 390 and 1440 px, with and without JavaScript, and screenshots were inspected. Production re-reading remains a separate release check.
 
 ## Release boundary
 
