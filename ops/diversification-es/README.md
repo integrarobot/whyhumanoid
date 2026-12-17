@@ -73,3 +73,12 @@ Sustituye a lo anterior donde difiera.
 - Muestra: `assets/diversificacion-industrial-muestra-informe-es.pdf` (8 páginas ficticias, preparada y revisada por Codex; originales en `muestra/`).
 - Servidor (`server/src/orders/`): los pedidos nuevos de `component-manufacturing-study` usan EUR 1.000 y 7 días desde el pago confirmado. Los pedidos ya creados en USD conservan importe, moneda y 24 horas, y uno sin pagar no se cobra a otro precio (`order_terms_changed`). La aprobación y el pago se niegan (`price_mismatch`) mientras el precio configurado en Stripe para el servicio no sea un precio único de EUR 1.000. El diagnóstico y la tesis no cambian.
 - Pendiente de Javier: si 1.000 € es base antes de impuestos o total (no se calcula ningún impuesto); crear el precio EUR en Stripe (test y live) y configurarlo en `REPORT_PRICE_ID_DIVERSIFICATION`; desplegar el Worker tras la revisión de Codex. El formulario de solicitud de la app sigue en inglés.
+
+## Revisión del 17/12/2026: impuestos, bloqueo de cobro y recorrido en castellano
+
+- Precio: 1.000 € + impuestos aplicables / EUR 1,000 excluding applicable taxes (Javier, 17/12/2026). No se indica una tasa universal.
+- Bloqueo en servidor: `DIVERSIFICATION_PAYMENT_OPEN = false` en `server/src/orders/services.js`. `reportCheckoutState` devuelve `diversification_payment_closed` para este servicio, de modo que ni la aprobación (sin correo de pago) ni el checkout (ni pedidos heredados) avanzan, aunque el precio EUR esté configurado. Solo un cambio de código revisado lo abre. Pruebas: `server/test/diversification-gate.test.js`.
+- `checkReportPrice` exige además `tax_behavior: 'exclusive'` para diversificación.
+- Condiciones antes de abrir el cobro (no implementadas aquí): validación del paquete (informe sectorial y agente), configuración fiscal revisada por Javier, y comprobar en el webhook el importe base (`amount_subtotal`) separado del total con impuestos; hoy el webhook compara `amount_total` con el importe del pedido y marcaría para revisión un pago con impuestos añadidos.
+- Solicitud en castellano: formulario `2026-12-17.es.1` (`server/src/orders/intake-es.js`), página `/es/diversificacion-industrial/solicitud/` (`tools/diversification/request-view.mjs`, `assets/dv-solicitud.js`), correo de acceso, confirmaciones y correos de revisión en castellano. El formulario inglés y las solicitudes anteriores no cambian (hashes en `server/test/planner-sector.test.js`).
+- Requiere desplegar el Worker (lo hacen Javier o Codex) para que el formulario, los correos y el bloqueo funcionen en producción.

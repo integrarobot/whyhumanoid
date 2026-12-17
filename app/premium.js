@@ -1003,9 +1003,12 @@
     if (!ORD.services) { const { status, data } = await api('/v1/reports/services', { auth: false }); ORD.services = status === 200 ? data : null; }
     return ORD.services;
   }
-  async function formFor(service, intake = false) {
-    const key = service + (intake ? ':intake' : '');
-    if (!ORD.forms[key]) { const { status, data } = await api(`/v1/reports/questionnaire/${service}${intake ? '?intake=1' : ''}`, { auth: false }); if (status === 200) ORD.forms[key] = data; }
+  // A request keeps the form version it was answered with: the Spanish diversification form (17 Dec 2026) is fetched by
+  // its version, so its answers are never shown or validated against the English labels.
+  const SPANISH_FORM = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}\.es\.\d+$/.test(v);
+  async function formFor(service, intake = false, version = null) {
+    const es = intake && SPANISH_FORM(version), key = service + (intake ? ':intake' : '') + (es ? ':' + version : '');
+    if (!ORD.forms[key]) { const { status, data } = await api(`/v1/reports/questionnaire/${service}${intake ? '?intake=1' : ''}${es ? '&version=' + encodeURIComponent(version) : ''}`, { auth: false }); if (status === 200) ORD.forms[key] = data; }
     return ORD.forms[key];
   }
 
@@ -1089,7 +1092,10 @@
     if(ORD.flushing) await ORD.flushing.catch(()=>{});
     const r=await api('/v1/reports/requests/'+encodeURIComponent(id)); if(stale(t)) return;
     if(r.status!==200) {loaded(); panel.innerHTML='<h2 id="db-title">Request not found</h2><p>Sign in with the email address used for this request.</p>'; return;}
-    const q=r.data.request, automation=r.data.automation, form=await formFor(q.service,true); if(stale(t)) return; loaded();
+    const q=r.data.request, automation=r.data.automation;
+    // A Spanish request is continued on the Spanish request page, never in this English view.
+    if(SPANISH_FORM(q.form_version)) { location.replace('/es/diversificacion-industrial/solicitud/#solicitud='+encodeURIComponent(id)); return; }
+    const form=await formFor(q.service,true,q.form_version); if(stale(t)) return; loaded();
     if(q.case_id) {panel.innerHTML=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>This request is managed in your Deployment Planner case: its information comes from the case, with no second form.</p><p><a class="btn" href="#planner/${esc(q.case_id)}/diagnostic">Open the case</a></p>`; return;}
     if(!form) {panel.innerHTML='<p>The form could not be loaded. Please try again.</p>'; return;}
     const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
@@ -1133,7 +1139,7 @@
     mark('ops'); const t=claim('Review company information'),panel=$('db-panel');
     const r=await api('/v1/ops/requests/'+encodeURIComponent(id)); if(stale(t))return; loaded();
     if(r.status!==200){await showMfaGate(panel,r.data.error);return;}
-    const q=r.data.request,form=await formFor(q.service,true);if(stale(t))return;
+    const q=r.data.request,form=await formFor(q.service,true,q.form_version);if(stale(t))return;
     panel.innerHTML=`<p><a href="#ops">Operator queue</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p>${esc(q.account_email)} · ${esc(id)} · ${esc(human(q.status))} · revision ${q.revision}</p>`+requestAnswers(form,q.answers||{})+
       (q.status==='submitted'?'<h3>Information sufficiency review</h3><p>Confirm the business question, actual process or transferable capability, baseline and economics, constraints, evidence and uncertainties, responsible team and test criteria. Ask for missing information before accepting payment.</p><label><input id="review-sufficient" type="checkbox"> I have reviewed this revision and the information is sufficient to produce the report.</label><p><label>Review note / missing information <textarea id="review-note" rows="4" maxlength="2000"></textarea></label></p><div class="row"><button class="btn" data-review="approve" type="button">Approve and email payment link</button><button class="btn ghost" data-review="needs_information" type="button">Request more information</button><button class="btn ghost" data-review="reject" type="button">Decline request</button></div>':`<p>${esc(q.review_note||'')} ${q.order_id?`<a href="#ops/${esc(q.order_id)}">Open paid order</a>`:''}</p>`)+
       `<h3>Email delivery</h3><ul class="ord-list">${(q.outbox||[]).map(m=>`<li>${esc(m.kind)} → ${esc(m.to_email)} · ${esc(m.status)}${m.status!=='sent'?` <button class="btn ghost" data-request-retry="${esc(m.id)}" type="button">Retry</button>`:''}</li>`).join('')}</ul>`;

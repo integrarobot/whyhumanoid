@@ -1,7 +1,7 @@
 // Body of the bilingual industrial diversification service pages (draft, revision 2). Static and readable without
 // JavaScript. Copy lives in offer.mjs and the cases in cases.json; tools/build-pages.mjs wraps the body in the
 // shared layout with the page language and its hreflang alternates.
-import { COPY, GATES, ORDER_URL, PATHS, PDF_PATHS, PRICE, SAMPLE_PDF } from './offer.mjs';
+import { COPY, GATES, ORDER_URLS, PATHS, PDF_PATHS, PRICE, SAMPLE_PDF } from './offer.mjs';
 import { loadSheets } from './sheets-view.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,9 +16,9 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
   // The sample is Spanish only; the ten-sheet PDF is linked only once its gate opens (no button to a missing asset).
   const pdf = button(sampleHref, t.casebookCta, true, ` type="application/pdf" hreflang="es" download`);
   const sheets = GATES.casebookPdf && pdfHref ? button(pdfHref, t.sheetsCta, true, ` type="application/pdf" hreflang="${lang}" download`) : '';
-  const order = GATES.scopeRequest ? `${button(ORDER_URL, t.orderCta)}` : '';
+  const order = GATES.scopeRequest ? `${button(ORDER_URLS[lang], t.orderCta)}` : '';
   const orderNote = `<p class="dv-closed">${esc(t.notOrderable)}</p>`;
-  const rows = cases.map((c) => `<tr><th scope="row">${String(c.numero).padStart(2, '0')} ${esc(c.empresa)}</th><td>${esc(c.titular)}</td></tr>`).join('');
+  const rows = cases.map((c) => `<tr><th scope="row">${String(c.numero).padStart(2, '0')} ${esc(c.empresa)}</th><td>${sheets ? `<a href="${esc(pdfHref)}#page=${c.numero}">${esc(c.titular)}</a>` : esc(c.titular)}</td></tr>`).join('');
   return `<article class="svc-page dv-page" lang="${lang}">
 <p class="dv-lang"><a href="${PATHS[other]}" hreflang="${other}" lang="${other}">${esc(t.other.label)}</a></p>
 <header class="svc-hero"><div><p class="kicker">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1>

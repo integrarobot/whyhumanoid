@@ -223,7 +223,7 @@ export async function setup({
   investmentThesisCheckoutEnabled = false,
   investmentThesisPrice = { ...VALID_REPORT_PRICE, unit_amount: 10000 },
   // Industrial diversification package: a one-time EUR 1,000 price (Javier, 16 Dec 2026).
-  diversificationPrice = { ...VALID_REPORT_PRICE, currency: 'eur' },
+  diversificationPrice = { ...VALID_REPORT_PRICE, currency: 'eur', tax_behavior: 'exclusive' },
   adminToken = null,
   // Generous by default so tests that sign in many accounts are not throttled; the abuse tests pass the real limits.
   loginLimits = { perIp: 10_000, perIpRecipient: 10_000, perRecipient: 10_000, global: 100_000 },

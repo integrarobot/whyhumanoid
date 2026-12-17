@@ -7,7 +7,7 @@ import { releasePdf } from '../planner/release.js';
 import { requireScopeAcceptance } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
-import { INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, deliveryPeriod, reportDeliveryHours, reportPrice } from './services.js';
+import { DIVERSIFICATION_ID, DIVERSIFICATION_PAYMENT_CLOSED, INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, diversificationPaymentOpen, deliveryPeriod, reportDeliveryHours, reportPrice } from './services.js';
 import { QUESTIONNAIRE_VERSION, progress, validateAnswers } from './questionnaire.js';
 import { SUPPORT_EMAIL } from '../support.js';
 import { paidStatements } from '../planner/diagnostic.js';
@@ -25,6 +25,7 @@ const MAX_ANSWERS_BYTES = 120_000;
 // an operator notification address and an operator who can open the queue.
 export function reportCheckoutState({ config, gateway, mailer, service }) {
   if (!config.reportsCheckoutEnabled) return 'reports_checkout_disabled';
+  if (service === DIVERSIFICATION_ID && !diversificationPaymentOpen()) return DIVERSIFICATION_PAYMENT_CLOSED;
   if (service === INVESTMENT_THESIS_ID && !config.investmentThesisCheckoutEnabled) return 'investment_thesis_checkout_disabled';
   if (!mailer?.configured) return 'email_not_configured';
   if (!gateway.webhookConfigured) return 'webhook_not_configured';

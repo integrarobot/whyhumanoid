@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { casebookProblems, copyProblems, loadCasos, loadLogos } from './diversification/model.mjs';
-import { COPY, GATES, ORDER_URL, PATHS, PDF_PATHS, PRICE, SAMPLE_PDF, isOrderable } from './diversification/offer.mjs';
+import { COPY, GATES, ORDER_URLS, PATHS, PDF_PATHS, PRICE, SAMPLE_PDF, isOrderable } from './diversification/offer.mjs';
 import { BEFORE_PAYMENT, DIVERSIFICATION_BEFORE_PAYMENT, DIVERSIFICATION_PRICE, REPORT_PRICE, checkReportPrice, reportDeliveryHours, reportPrice } from '../server/src/orders/services.js';
 
 const root = new URL('../', import.meta.url);
@@ -35,10 +35,11 @@ test('order terms: diversification is EUR 1,000 and 7 days for new orders; the d
   assert.equal(reportPrice('humanoid-adoption-assessment'), REPORT_PRICE);
   assert.equal(reportDeliveryHours('humanoid-adoption-assessment'), 24);
   assert.match(BEFORE_PAYMENT, /^US\$1,000 · one-off payment/);
-  assert.match(DIVERSIFICATION_BEFORE_PAYMENT, /^EUR 1,000 per company · one-off payment.*within 7 days of confirmed payment\.$/);
+  assert.match(DIVERSIFICATION_BEFORE_PAYMENT, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of confirmed payment\.$/);
   const usd = { active: true, type: 'one_time', currency: 'usd', unit_amount: 100000, livemode: false };
   assert.ok(checkReportPrice(usd, { mode: 'test', service: 'component-manufacturing-study' }).length, 'the USD price cannot charge the EUR offer');
-  assert.deepEqual(checkReportPrice({ ...usd, currency: 'eur' }, { mode: 'test', service: 'component-manufacturing-study' }), []);
+  assert.deepEqual(checkReportPrice({ ...usd, currency: 'eur', tax_behavior: 'exclusive' }, { mode: 'test', service: 'component-manufacturing-study' }), []);
+  assert.ok(checkReportPrice({ ...usd, currency: 'eur', tax_behavior: 'inclusive' }, { mode: 'test', service: 'component-manufacturing-study' }).length, 'EUR 1,000 is before taxes: an inclusive price never matches');
 });
 
 test('the pages: request open, payment closed, sample downloadable, no link to a missing asset', () => {
@@ -53,7 +54,8 @@ test('the pages: request open, payment closed, sample downloadable, no link to a
     assert.match(page, /<link rel="alternate" hreflang="es" href="https:\/\/whyhumanoid.com\/es\/diversificacion-industrial\/">/);
     assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
     assert.ok(sitemap.includes(`https://whyhumanoid.com${PATHS[lang]}`));
-    assert.ok(main.includes(`href="${ORDER_URL}"`), 'request link');
+    assert.ok(main.includes(`href="${ORDER_URLS[lang]}"`), 'request link');
+    assert.ok(main.includes(html(PRICE.tax[lang])), 'price before taxes, applicable taxes added');
     assert.ok(main.includes(html(COPY[lang].notOrderable)), 'no charge before scope and availability are confirmed');
     assert.ok(main.includes(`href="${SAMPLE_PDF}?v=`), 'sample link');
     assert.ok(main.includes(PRICE.display[lang]));
@@ -63,8 +65,38 @@ test('the pages: request open, payment closed, sample downloadable, no link to a
     for (const c of loadCasos(lang)) assert.ok(main.includes(html(c.titular)), `${lang}: case ${c.numero}`);
     assert.doesNotMatch(main, /fecha_prevista|2026-12-1[89]|2026-12-2/, 'publication dates stay internal');
   }
+  // Codex visual review of 653168d0: the Spanish page explains directly what is analysed, its example is the sample.
+  assert.doesNotMatch(COPY.es.lede, /^No se trata/);
+  assert.match(COPY.es.exampleIntro, /mismo caso ficticio de la muestra/);
+  assert.ok(COPY.es.example.some(([, v]) => /Taller M-01/.test(v)) && COPY.en.example.some(([, v]) => /Workshop M-01/.test(v)));
   for (const f of ['reports/index.html', 'components/index.html']) {
     const page = read(f);
     assert.ok(page.includes(`href="${PATHS.en}"`) && page.includes(`href="${PATHS.es}"`), `${f} links both pages`);
   }
+});
+
+test('Spanish route: header, footer and request page in Spanish; the form is the server definition; no English journey', async () => {
+  const { DV_ES_FIELDS } = await import('../server/src/orders/intake-es.js');
+  const { REQUEST_PATH_ES } = await import('./diversification/offer.mjs');
+  for (const path of [PATHS.es, REQUEST_PATH_ES]) {
+    const page = read(`${path.slice(1)}index.html`);
+    const chrome = page.slice(0, page.indexOf('<main')) + page.slice(page.indexOf('</main>'));
+    assert.match(page, /<html lang="es">/);
+    for (const en of ['>Categories<', '>Sign in<', '>Reports<', '>About<', '>Contact<', '>Your account<', '>Privacy<', 'Public values as recorded', 'aria-label="Breadcrumb"']) assert.ok(!page.includes(en), `${path}: no English chrome label ${en}`);
+    assert.match(chrome, /aria-label="Categorías del catálogo \(en inglés\)" lang="en"/, 'catalogue links say they are in English');
+    assert.match(chrome, /El catálogo y el resto de secciones están en inglés/);
+    assert.ok(!chrome.includes('href="/app/"'), `${path}: no English app link in the chrome`);
+  }
+  const page = read(`${REQUEST_PATH_ES.slice(1)}index.html`);
+  const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
+  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.match(page, /<script src="\/assets\/dv-solicitud\.js\?v=[0-9a-f]+" defer><\/script>/);
+  for (const f of DV_ES_FIELDS) assert.ok(main.includes(`name="${f.id}"`) && main.includes(html(f.label)), `field ${f.id}`);
+  assert.ok(main.includes(html(PRICE.full.es)));
+  assert.match(main, /no supone ningún cobro/);
+  assert.doesNotMatch(main, /href="\/app\//, 'the request stays on the Spanish page');
+  const js = read('assets/dv-solicitud.js');
+  assert.match(js, /return_to: 'diversificacion-es'/);
+  assert.match(js, /lang: 'es'/);
+  assert.doesNotMatch(js, /reports\/orders|checkout/i, 'the Spanish page never starts a payment');
 });

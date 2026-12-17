@@ -2,6 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,signIn,sendWebhook,OPERATOR_EMAIL,T0,operatorSignIn} from './helpers.js';
 import {intakeQuestionnaireFor} from '../src/orders/questionnaire.js';
+import { setDiversificationPaymentOpenForTests } from '../src/orders/services.js';
+// The diversification payment gate is closed in code; these tests open it in memory to exercise the checks behind it.
+// server/test/diversification-gate.test.js covers the closed gate.
+setDiversificationPaymentOpenForTests(true);
 const services=['humanoid-adoption-assessment','component-manufacturing-study'];
 const full=service=>Object.fromEntries(intakeQuestionnaireFor(service).fields.filter(f=>f.required).map(f=>[f.id,f.kind==='ack'?true:f.kind==='select'?f.options[0][0]:f.kind==='tasks'?['Move containers, 8kg, 100 per hour, current failures unknown']:f.unknown?'Unknown':'Synthetic company information for '+f.id]));
 async function request(ctx,service=services[0],email='requester@example.com') {
@@ -34,7 +38,7 @@ for(const service of services) test(`${service}: information, email, review, pay
   assert.equal(ctx.reportSessions.size,0,'approval sends a stable account link without an expiring Stripe session');
   assert.ok(ctx.mailer.outbox.some(m=>m.subject.startsWith('Payment link ready') && m.text.includes('#requests/'+q.id)));
   const approval=ctx.mailer.outbox.find(m=>m.subject.startsWith('Payment link ready'));
-  assert.match(approval.text,service==='component-manufacturing-study'?/pay EUR 1,000\..*within 7 days of confirmed payment/s:/pay US\$1,000\..*within 24 hours of confirmed payment/s);
+  assert.match(approval.text,service==='component-manufacturing-study'?/pay EUR 1,000 excluding applicable taxes\..*within 7 days of confirmed payment/s:/pay US\$1,000\..*within 24 hours of confirmed payment/s);
   const hours=service==='component-manufacturing-study'?7*24:24;
   assert.equal((await ctx.call('POST',`/v1/reports/requests/${q.id}/draft`,{token:q.session,body:{answers:{company_name:'changed'}}})).status,409);
   const created=await (await checkout(ctx,q)).json(); assert.ok(created.url); assert.equal(ctx.reportSessions.size,1);

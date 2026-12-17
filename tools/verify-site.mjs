@@ -233,7 +233,7 @@ expect(document.querySelector('#cta-h')?.getAttribute('href') === '#humanoids' &
 {
   const mini = document.querySelector('.hero-paths');
   const paths = document.getElementById('paths');
-  expect(Boolean(mini) && /US\$100 per year, billed annually/.test(mini.textContent) && (REPORTS_LIVE_OPEN ? /US\$1,000 or EUR 1,000 per report · one-off, ready to order/ : /not available to order yet/).test(mini.textContent), 'hero: the two paths are missing');
+  expect(Boolean(mini) && /US\$100 per year, billed annually/.test(mini.textContent) && (REPORTS_LIVE_OPEN ? /Integration diagnostic: US\$1,000, one-off, ready to order · Industrial diversification: EUR 1,000 per company, excluding applicable taxes, by request/ : /not available to order yet/).test(mini.textContent), 'hero: the two paths are missing');
   expect(Boolean(paths) && paths.compareDocumentPosition(document.getElementById('categories')) & 4, 'two paths block is not before the categories');
   const data = paths?.querySelector('.p-data')?.textContent ?? '', rep = paths?.querySelector('.p-rep')?.textContent ?? '';
   expect(/US\$100/.test(data) && /billed annually/.test(data) && /no free trial/.test(data) && /not include a personalised recommendation/.test(data), 'data path: price, billing or scope missing');

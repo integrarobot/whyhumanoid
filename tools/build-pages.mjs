@@ -10,6 +10,7 @@ import { tagLabel, tagsFor } from '../server/src/search/vocabulary.js';
 import { nvidiaCompany, loadNvidiaRobotics, renderNvidiaRobotics, nvidiaResearchFeature, nvidiaKeyFacts } from './nvidia-robotics-view.mjs';
 import { renderProgrammes } from './deployment-programs-view.mjs';
 import { readProgrammes } from './deployment-programs.mjs';
+import { REQUEST_DESCRIPTION as DV_REQUEST_DESCRIPTION, REQUEST_PATH_ES as DV_REQUEST_PATH_ES, REQUEST_TITLE as DV_REQUEST_TITLE, requestPageBody } from './diversification/request-view.mjs';
 import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
@@ -454,7 +455,7 @@ function page({ title, description, path, body, type = 'website', noindex = fals
   // BreadcrumbList only where the page shows a breadcrumb, read back from that breadcrumb (tools/structured-data.mjs).
   const trail = visibleCrumbs(body);
   if (trail) head += `${jsonLdScript(breadcrumbList(trail))}\n`;
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="${esc(lang)}">
 <head>
 <meta charset="utf-8">
@@ -488,6 +489,30 @@ ${ANALYTICS}
 </body>
 </html>
 `;
+  return lang === 'es' ? spanishChrome(html) : html;
+}
+// Spanish pages (diversification, 17 Dec 2026): the shared header and footer labels in Spanish. The catalogue and the
+// other sections stay in English and say so; only the labels of these routes change, never the rest of the site.
+const ES_CHROME = [
+  ['<nav class="crumbs" aria-label="Breadcrumb">', '<nav class="crumbs" aria-label="Ruta de navegación">'],
+  ['>Categories<span class="chev"', '>Categorías<span class="chev"'],
+  ['aria-label="Categories">', 'aria-label="Categorías del catálogo (en inglés)" lang="en">'],
+  ['aria-label=" (subscription)" title="Complete data with the subscription"', 'aria-label=" (suscripción)" title="Datos completos con la suscripción"'],
+  ['aria-label="Subscriber area"', 'aria-label="Área de clientes"'],
+  [/<a href="\/reports\/"( aria-current="page")?>Reports<\/a>(?=\s*<a class="session-link")/, '<a href="/reports/"$1 hreflang="en">Informes</a>'],
+  ['<a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>', '<a class="session-link" href="/es/diversificacion-industrial/solicitud/">Entrar</a><button type="button" class="session-exit" hidden>Salir</button>'],
+  ['aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a>', 'aria-label="Sitio (en inglés)" lang="en"><a href="/about/" lang="es">Quiénes somos</a><a href="/answers/" lang="es">Respuestas</a><a href="/contact/" lang="es">Contacto</a>'],
+  ['<a href="/agents/">For agents</a><a href="/method/">Method</a>', '<a href="/agents/" lang="es">Para agentes</a><a href="/method/" lang="es">Método</a>'],
+  ['<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav>', '<nav class="more" aria-label="Más"><a href="/companies/">Empresas</a><a href="/reports/deployment-records/">Registros de despliegues</a><a href="/planner/">Planner</a><a href="/reports/">Informes</a><a href="/es/diversificacion-industrial/solicitud/">Tu solicitud</a><a href="/privacy/">Privacidad</a></nav>'],
+  ['<p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p>', '<p>whyhumanoid, de Integrarobot. El catálogo y el resto de secciones están en inglés: valores públicos tal como constan en la base de datos, con sus fuentes. Instantánea de datos y método en <a href="/" hreflang="en">whyhumanoid.com</a>.</p>'],
+];
+function spanishChrome(html) {
+  let out = html;
+  for (const [en, es] of ES_CHROME) {
+    if (!(en instanceof RegExp ? en.test(out) : out.includes(en))) throw new Error(`Spanish page chrome: shared label not found, update ES_CHROME: ${String(en).slice(0, 80)}`);
+    out = out.replace(en, es);
+  }
+  return out;
 }
 const kv = (pairs) => `<dl class="kv">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
 // Links the integrator views need, from the page model.
@@ -891,7 +916,7 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
   const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
   // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
-  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company · one-off payment · no subscription required. First submit your company information for review, without payment. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten free cases →</a></p></aside>`;
+  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. First submit your company information for review, without payment. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten free cases →</a></p></aside>`;
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
@@ -1793,7 +1818,12 @@ function diversificationPages() {
     const pdfHref = DV_GATES.casebookPdf ? `/${pdf}?v=${assetVersion(pdf)}` : null;
     const body = `${crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]])}${diversificationPageBody(lang, { pdfHref, sampleHref: `${DV_SAMPLE_PDF}?v=${assetVersion(DV_SAMPLE_PDF.slice(1))}` })}`;
     return [`${path.slice(1)}index.html`, page({ title: t.title, description: t.description, path, body, head, lang, alternates, noindex: !diversificationIndexable() })];
-  });
+  }).concat([[`${DV_REQUEST_PATH_ES.slice(1)}index.html`, page({
+    // The Spanish request page: a private form behind sign-in, so it is not indexed.
+    title: DV_REQUEST_TITLE, description: DV_REQUEST_DESCRIPTION, path: DV_REQUEST_PATH_ES, lang: 'es', noindex: true, head: head + '<meta name="referrer" content="no-referrer">\n',
+    body: `${crumbs([['/', 'whyhumanoid'], ['/reports/', 'Informes'], [DV_PATHS.es, 'Diversificación industrial'], [null, 'Solicitud']])}${requestPageBody()}`,
+    tail: `<script src="/assets/dv-solicitud.js?v=${assetVersion('assets/dv-solicitud.js')}" defer></script>`,
+  })]]);
 }
 
 function subscribePage(model) {

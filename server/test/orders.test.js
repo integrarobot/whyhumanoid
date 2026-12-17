@@ -4,6 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, operatorSignIn, sendWebhook, setup as setupBase, signIn, subscriptionEvent } from './helpers.js';
 import { QUESTIONNAIRES, validateAnswers } from '../src/orders/questionnaire.js';
+import { setDiversificationPaymentOpenForTests } from '../src/orders/services.js';
+// The diversification payment gate is closed in code; these tests open it in memory to exercise the checks behind it.
+// server/test/diversification-gate.test.js covers the closed gate.
+setDiversificationPaymentOpenForTests(true);
 
 const INTEGRATION = 'humanoid-adoption-assessment';
 const DIVERSIFICATION = 'component-manufacturing-study';
@@ -68,7 +72,7 @@ test('services expose separate prices, terms and availability without requiring 
   assert.deepEqual(body.services.map((s) => s.checkout_available), [false, false, false]);
   assert.match(body.services[2].before_payment, /US\$100 · one-off.*within 72 hours/);
   assert.match(body.services[0].before_payment, /US\$1,000.*within 24 hours of confirmed payment/);
-  assert.match(body.services[1].before_payment, /^EUR 1,000 per company · one-off.*within 7 days of confirmed payment\.$/);
+  assert.match(body.services[1].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off.*within 7 days of confirmed payment\.$/);
 });
 
 test('diversification: an unpaid order kept from the USD terms is refused, never charged in EUR, and stays as stored', async () => {

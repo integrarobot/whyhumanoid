@@ -41,11 +41,12 @@ export const REPORT_SERVICES_BY_ID = new Map(ORDER_SERVICES.map((s) => [s.id, s]
 // Industrial diversification package (Javier, 16 Dec 2026): EUR 1,000 per company, one-off, report delivered within
 // 7 days of confirmed payment, after the company information has been reviewed. Only new orders use these terms: an
 // order already created in USD keeps its stored amount, currency and 24-hour deadline. Checkout stays closed (price
-// mismatch) until the configured Stripe price for this service is a one-time EUR 1,000 price. No tax is calculated.
+// mismatch) until the configured Stripe price for this service is a one-time EUR 1,000 price exclusive of tax (Javier, 17 Dec 2026: the price is before taxes); payment also stays closed
+// behind DIVERSIFICATION_PAYMENT_OPEN. No tax rate is stated or calculated here.
 export const DIVERSIFICATION_ID = 'component-manufacturing-study';
-export const DIVERSIFICATION_PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: 'EUR 1,000' });
+export const DIVERSIFICATION_PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: 'EUR 1,000', tax: 'excluding applicable taxes' });
 export const DIVERSIFICATION_DELIVERY_HOURS = 7 * 24;
-export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company · one-off payment · no subscription required. First submit your company information for review, without payment. Once we confirm it is sufficient, we email a payment link. We deliver the report within 7 days of confirmed payment.';
+export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company, excluding applicable taxes · one-off payment · no subscription required. First submit your company information for review, without payment. Once we confirm it is sufficient, we email a payment link. We deliver the report within 7 days of confirmed payment.';
 
 export const reportPrice = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_PRICE : id === DIVERSIFICATION_ID ? DIVERSIFICATION_PRICE : REPORT_PRICE;
 // currency: the stored currency of an existing order, so legacy USD diversification orders keep their 24 hours.
@@ -59,6 +60,19 @@ export const beforePayment = (id) => id === DIVERSIFICATION_ID ? DIVERSIFICATION
 export const REPORT_LIMITS = 'A private PDF report.';
 
 // Returns an empty list only when the Stripe price matches the configured service.
+// Diversification payment gate (Codex review of 653168d0, 17 Dec 2026). The package is only paid for once its
+// deliverables are validated, the EUR price is exclusive of tax and the webhook checks the base amount separately from
+// the total. Until a reviewed code change sets this to true, the server refuses approval emails and checkout for this
+// service whatever the configured price; earlier orders and the other reports are untouched.
+export const DIVERSIFICATION_PAYMENT_OPEN = false;
+export const DIVERSIFICATION_PAYMENT_CLOSED = 'diversification_payment_closed';
+// Tests exercise the price, tax and webhook checks behind the gate by opening it in memory. No server module calls the
+// setter (tools/test-diversification and server/test/diversification-gate.test.js check it), so no request, header,
+// environment variable or configuration can open payment.
+let paymentOpen = DIVERSIFICATION_PAYMENT_OPEN;
+export const diversificationPaymentOpen = () => paymentOpen;
+export function setDiversificationPaymentOpenForTests(open) { paymentOpen = open === true; }
+
 export function checkReportPrice(price, { mode, service }) {
   const expected = reportPrice(service);
   const problems = [];
@@ -67,6 +81,7 @@ export function checkReportPrice(price, { mode, service }) {
   if (price.type !== 'one_time') problems.push(`type is ${price.type}, expected one_time`);
   if (price.currency !== expected.currency) problems.push(`currency is ${price.currency}, expected ${expected.currency}`);
   if (price.unit_amount !== expected.unitAmount) problems.push(`unit_amount is ${price.unit_amount}, expected ${expected.unitAmount}`);
+  if (service === DIVERSIFICATION_ID && price.tax_behavior !== 'exclusive') problems.push(`tax_behavior is ${price.tax_behavior}, expected exclusive`);
   if (price.livemode !== (mode === 'live')) problems.push(`price livemode is ${price.livemode}, key mode is ${mode}`);
   return problems;
 }

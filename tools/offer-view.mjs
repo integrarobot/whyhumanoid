@@ -16,8 +16,8 @@ import { DELIVERY as DV_DELIVERY, PATHS as DV_PATHS, PRICE as DV_PRICE } from '.
 // Industrial diversification package (WH-DIVERSIFICATION-ES-20261216, revision 3, draft): EUR 1,000 per company and
 // seven days from confirmed payment. The USD wording before payment (BEFORE_PAYMENT) now names the report it applies to.
 const DIVERSIFICATION_ID = 'component-manufacturing-study';
-export const reportPriceText = (s) => (s.id === DIVERSIFICATION_ID ? `${DV_PRICE.display.en} per company` : 'US$1,000');
-export const DIVERSIFICATION_NOTE = `Industrial diversification package: ${DV_PRICE.display.en} per company, one-off, with review of your information before payment. ${DV_DELIVERY.en} <a href="${DV_PATHS.en}">See the package</a>.`;
+export const reportPriceText = (s) => (s.id === DIVERSIFICATION_ID ? `${DV_PRICE.display.en} per company, ${DV_PRICE.tax.en}` : 'US$1,000');
+export const DIVERSIFICATION_NOTE = `Industrial diversification package: ${DV_PRICE.display.en} per company, ${DV_PRICE.tax.en}, one-off, with review of your information before payment. ${DV_DELIVERY.en} <a href="${DV_PATHS.en}">See the package</a>.`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -61,6 +61,6 @@ ${reports.some((s) => s.id !== DIVERSIFICATION_ID) ? `<p class="op-note">Robot i
 }
 
 // One short line for places where the full block would be repetitive.
-export const offerLine = () => `<p class="offer-line"><a href="/planner/"><b>Planner, data and agent access</b></a>, ${esc(OFFER_PRICE)}, billed annually · <a href="/reports/"><b>Reports prepared for your company</b></a>, US$1,000 for the integration diagnostic and ${esc(DV_PRICE.display.en)} per company for the diversification package, one-off${REPORTS_LIVE_OPEN ? '' : ', not available to order yet'}</p>`;
+export const offerLine = () => `<p class="offer-line"><a href="/planner/"><b>Planner, data and agent access</b></a>, ${esc(OFFER_PRICE)}, billed annually · <a href="/reports/"><b>Reports prepared for your company</b></a>, US$1,000 for the integration diagnostic and ${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)}, for the diversification package, one-off${REPORTS_LIVE_OPEN ? '' : ', not available to order yet'}</p>`;
 export { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL };
 export { SUBSCRIPTION };

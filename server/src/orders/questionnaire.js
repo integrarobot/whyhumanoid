@@ -1,3 +1,4 @@
+import { DIVERSIFICATION_ID as DIVERSIFICATION_ES_SERVICE, DV_ES_FIELDS, DV_ES_INTRO, DV_ES_OUTRO, isSpanishForm } from './intake-es.js';
 // Private questionnaires of the two custom reports (Javier, 25 Nov 2026; fields and acceptance criteria from Codex's
 // launch brief). One definition serves the app form and the server validation, so the browser never decides what is
 // complete. Neutral wording: no named sectors, company examples or supplier tiers. The source UI is English; answers
@@ -237,7 +238,8 @@ export const COMPANY_SECTORS = [
 const COMPANY_SECTOR = { id: 'sector', label: 'Company sector', kind: 'select', required: false, options: COMPANY_SECTORS, section: 'Company and decision',
   hint: 'The nearest broad sector. Describe a more specific or mixed business under the main activity.' };
 const INTAKE_AFTER = { 'humanoid-adoption-assessment': { activity: [COMPANY_SECTOR] } };
-export function intakeQuestionnaireFor(service) {
+export function intakeQuestionnaireFor(service, version = INTAKE_VERSION) {
+  if (isSpanishForm(version)) return service === DIVERSIFICATION_ES_SERVICE ? { version, service, lang: 'es', limits: LIMITS, max_tasks: MAX_TASKS, intro: DV_ES_INTRO, outro: DV_ES_OUTRO, fields: DV_ES_FIELDS } : null;
   if (!INTAKE_EXTRA[service]) return null;
   const after = INTAKE_AFTER[service] ?? {};
   const fields = [...QUESTIONNAIRES[service].filter(f => f.id !== 'acknowledgement').flatMap(f => [{...f, section: sectionFor(f.id, service)}, ...(after[f.id] ?? [])]), ...INTAKE_EXTRA[service], {...ACKNOWLEDGEMENT, section: 'Review and authorisation'}];
@@ -247,6 +249,6 @@ export function intakeQuestionnaireFor(service) {
 // answer as given.
 export const sectorLabel = (v) => COMPANY_SECTORS.find(([k]) => k === v)?.[1] ?? v;
 export function validateIntakeAnswers(service, raw, options = {}) {
-  const form = intakeQuestionnaireFor(service);
+  const form = intakeQuestionnaireFor(service, options.version);
   return form ? validateAnswers(service, raw, {...options, fields: form.fields}) : {error: 'unknown_service'};
 }
