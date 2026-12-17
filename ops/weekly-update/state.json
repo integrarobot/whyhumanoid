@@ -8514,7 +8514,20 @@
           "Investment": 438
         }
       },
-      "scope": "Company demonstration, exact variant unknown. No deployment change. Humanoids row 218 only, existing catalogue id hum_eH-c0gwb0LVP9kYw. The live agent import awaits a new D1 UTC window, fresh quota and a clean humanoids-ids dry run with this ID only. Do not repeat the workbook write."
+      "scope": "Company demonstration, exact variant unknown. No deployment change. Humanoids row 218 only, existing catalogue id hum_eH-c0gwb0LVP9kYw. The live agent import awaits a new D1 UTC window, fresh quota and a clean humanoids-ids dry run with this ID only. Do not repeat the workbook write.",
+      "publication": {
+        "pr": 946,
+        "commit": "89010d552be24e4517f0fbc1d901f273b9c1cd27",
+        "pages": 50162950299,
+        "ci": 50159336160,
+        "web_verified_at": "2026-12-17T22:37:17.558295+01:00",
+        "web_status": "published_verified",
+        "agents_status": "pending_quota",
+        "verified_urls": [
+          "https://whyhumanoid.com/companies/kepler/",
+          "https://whyhumanoid.com/humanoids/kepler-forerunner-k2-215/"
+        ]
+      }
     },
     {
       "plan_id": "WP-20261217-simulators-tools-01",

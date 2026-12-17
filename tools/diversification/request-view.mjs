@@ -7,8 +7,8 @@ import { GATES, PATHS, PRICE, REQUEST_PATH_ES, SAMPLE_PDF } from './offer.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LIMITS = { text: 200, url: 300, paragraph: 4000 };
-export const REQUEST_TITLE = 'Compra y cuestionario del informe de diversificación industrial · whyhumanoid';
-export const REQUEST_DESCRIPTION = 'Tras el pago, completa el cuestionario privado para preparar tu informe de diversificación industrial.';
+export const REQUEST_TITLE = 'Solicitud del informe de diversificación industrial · whyhumanoid';
+export const REQUEST_DESCRIPTION = 'Solicita tu informe de diversificación industrial. Te enviaremos por correo la factura y el cuestionario de tu fábrica.';
 export { REQUEST_PATH_ES };
 
 function field(f) {
@@ -27,11 +27,25 @@ export function requestPageBody() {
   const sections = [...new Set(DV_ES_FIELDS.map((f) => f.section))];
   const groups = sections.map((s) => `<fieldset><legend>${esc(s)}</legend>${DV_ES_FIELDS.filter((f) => f.section === s).map(field).join('')}</fieldset>`).join('');
   return `<article class="svc-page dv-page dv-request" lang="es">
-<header class="dv-request-head"><p class="kicker">Informes · Diversificación industrial</p><h1>Tu informe de diversificación industrial</h1>
-<p class="lede">Tras confirmar el pago, te enviaremos el enlace al cuestionario privado. Accede con el correo que utilizaste para comprar.</p>
-<p>Precio del paquete: <b>${esc(PRICE.full.es)}</b> por empresa, pago único. IVA del 21 % (210 €). Total de 1.210 €. Solo para empresas de la Península y Baleares. Entrega en siete días desde la confirmación del pago. Completa el cuestionario cuanto antes. ${GATES.eurCheckout ? "" : "La compra en línea aún no está disponible."}</p>
-<p class="svc-small"><a href="${PATHS.es}">Volver al paquete</a> · <a href="${esc(SAMPLE_PDF)}" type="application/pdf" download>Descargar la muestra del informe (PDF, 20 páginas)</a></p></header>
-<div id="dv-request" class="dv-request-box" aria-busy="true">
+<header class="dv-request-head"><p class="kicker">Diversificación industrial</p><h1>Solicita el informe para tu empresa</h1>
+<p class="lede">Con estos datos podremos enviarte por correo la factura y el cuestionario acerca de tu fábrica. Así, mientras tu departamento de administración tramita la transferencia, puedes ir completando la información con tus compañeros.</p>
+<p><b>${esc(PRICE.full.es)}</b> por empresa. Con el 21 % de IVA (210 €), el total es de <b>1.210 €</b>. Empezaremos a preparar el informe cuando recibamos el pago y te lo entregaremos en los siete días siguientes.</p></header>
+<div id="dv-inquiry" class="dv-request-box">
+<form id="dv-lead" method="post">
+<div class="dv-pair">
+<label class="dv-field">Persona de contacto<input type="text" name="person" autocomplete="name" maxlength="100" required></label>
+<label class="dv-field">Correo de trabajo<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+<label class="dv-field">Razón social<input type="text" name="company" autocomplete="organization" maxlength="150" required></label>
+<label class="dv-field">NIF de la empresa<input type="text" name="tax" maxlength="15" required></label>
+</div>
+<label class="dv-field">Domicilio fiscal con localidad y provincia<input type="text" name="address" maxlength="250" required></label>
+<label class="dv-field">Código postal<input name="postcode" type="text" autocomplete="billing postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+<label class="dv-field dv-ack"><input type="checkbox" required name="area"> Solicito el informe en nombre de una empresa con domicilio fiscal en la Península o Baleares.</label>
+<p class="svc-small">Usaremos estos datos para gestionar tu solicitud y la facturación. <a href="/privacy/" hreflang="en">Política de privacidad</a> (en inglés).</p>
+<button type="submit" class="svc-button" disabled>Enviar solicitud</button></form>
+<p id="dv-result" tabindex="-1" role="status" aria-live="polite"></p></div>
+<p class="svc-small"><a href="${PATHS.es}">Volver a la descripción del informe</a> · <a href="${esc(SAMPLE_PDF)}" type="application/pdf" download>Descargar la muestra (PDF, 20 páginas)</a></p>
+<div id="dv-request" class="dv-request-box" hidden aria-busy="true">
 <p id="dv-status" role="status" aria-live="polite">Comprobando tu sesión…</p>
 <form id="dv-login" hidden><label for="dv-email">Correo electrónico</label>
 <input id="dv-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="dv-email-help">
@@ -39,17 +53,14 @@ export function requestPageBody() {
 <button type="submit" class="svc-button">Enviarme el enlace de acceso</button></form>
 <button id="dv-confirm" type="button" class="svc-button" hidden>Continuar con el acceso</button>
 <p id="dv-account" hidden></p>
-<div id="dv-area" hidden><label for="dv-postcode">Código postal del domicilio fiscal</label>
-<input id="dv-postcode" inputmode="numeric" autocomplete="billing postal-code" maxlength="5">
-<label><input id="dv-business" type="checkbox"> Confirmo que compro en nombre de una empresa con domicilio fiscal en la España peninsular o en Baleares.</label></div>
-<button id="dv-buy" class="svc-button" type="button" hidden>Pagar 1.210 € con IVA</button>
+
 <form id="dv-form" novalidate hidden>${groups}
 <p class="svc-small">No incluyas información confidencial de terceros. El plazo de siete días se cuenta desde la confirmación del pago.</p>
 <div class="svc-actions"><button type="submit" class="svc-button" id="dv-submit">Enviar cuestionario</button><button type="button" class="svc-button secondary" id="dv-save">Guardar borrador</button></div>
 <p id="dv-form-status" class="dv-form-status" role="status" aria-live="polite"></p></form>
 <button id="dv-signout" type="button" class="dv-link" hidden>Usar otro correo</button>
 </div>
-<noscript><p>Activa JavaScript para entrar con tu correo y enviar el formulario. También puedes escribir a soporte desde la página de <a href="/contact/" hreflang="en">contacto</a> (en inglés).</p></noscript>
-<p class="svc-small">Tus respuestas son privadas: solo las ve tu cuenta y el equipo que revisa la solicitud. <a href="/privacy/" hreflang="en">Privacidad</a> (en inglés).</p>
+<noscript><p>Activa JavaScript para enviar el formulario. También puedes escribir a soporte desde la página de <a href="/contact/" hreflang="en">contacto</a> (en inglés).</p></noscript>
+
 </article>`;
 }

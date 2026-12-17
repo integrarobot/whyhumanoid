@@ -55,10 +55,11 @@ test('the pages: payment gated, individual PDFs, sample downloadable, no link to
     assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
     assert.ok(sitemap.includes(`https://whyhumanoid.com${PATHS[lang]}`));
     const requestTarget = lang === 'es' && GATES.spanishForm ? '/es/diversificacion-industrial/solicitud/' : ORDER_URLS[lang];
-    if(GATES.eurCheckout) assert.ok(main.includes(`href="${requestTarget}"`));
+    if(GATES.spanishForm) assert.ok(main.includes(`href="${requestTarget}"`));
     else assert.ok(!main.includes('>Comprar el informe<'));
     assert.ok(main.includes(html(PRICE.tax[lang])), 'price before taxes, applicable taxes added');
-    assert.equal(main.includes(html(COPY[lang].notOrderable)), !GATES.eurCheckout);
+    assert.match(main,/class="dv-icon"/);
+    assert.ok(main.includes(lang==='es'?'transferencia':'bank transfer'));
     assert.ok(main.includes(`href="${SAMPLE_PDF}?v=`), 'sample link');
     assert.ok(main.includes(PRICE.display[lang]));
     assert.doesNotMatch(main, /US\$|USD/, 'no dollar amount beside the euro offer');
@@ -74,8 +75,8 @@ test('the pages: payment gated, individual PDFs, sample downloadable, no link to
   }
   // Codex visual review of 653168d0: the Spanish page explains directly what is analysed, its example is the sample.
   assert.doesNotMatch(COPY.es.lede, /^No se trata/);
-  assert.match(COPY.es.exampleIntro, /mismo caso ficticio de la muestra/);
-  assert.ok(COPY.es.example.some(([, v]) => /Taller M-01/.test(v)) && COPY.en.example.some(([, v]) => /Workshop M-01/.test(v)));
+  assert.match(COPY.es.exampleIntro, /taller ficticio de Toledo/);
+  assert.ok(COPY.es.example.some(([, v]) => /Mecanizados Valdeoliva/.test(v)) && COPY.en.example.some(([, v]) => /Mecanizados Valdeoliva/.test(v)));
   for (const f of ['reports/index.html', 'components/index.html']) {
     const page = read(f);
     assert.ok(page.includes(`href="${PATHS.en}"`) && page.includes(`href="${PATHS.es}"`), `${f} links both pages`);
@@ -102,10 +103,12 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
   assert.match(page, /<script src="\/assets\/dv-solicitud\.js\?v=[0-9a-f]+" defer><\/script>/);
   for (const f of DV_ES_FIELDS) assert.ok(main.includes(`name="${f.id}"`) && main.includes(html(f.label)), `field ${f.id}`);
   assert.ok(main.includes(html(PRICE.full.es)));
-  assert.match(main, /Tras confirmar el pago/);
+  assert.match(main, /factura y el cuestionario/);
+  assert.doesNotMatch(main,/dv-buy|Pagar 1.210/);
   assert.doesNotMatch(main, /href="\/app\//, 'the request stays on the Spanish page');
   const js = read('assets/dv-solicitud.js');
   assert.match(js, /return_to: 'diversificacion-es'/);
-  assert.match(js, /purchase_es:true/);
+  assert.doesNotMatch(js, /purchase_es|checkout\.stripe/);
+  assert.match(js,/api\('contact'/);
   assert.match(js, /if\(!o.paid_at\)/);
 });
