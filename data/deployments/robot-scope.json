@@ -12,8 +12,8 @@
   {
    "id": "other-robots",
    "title": "Other Robots atlas cases",
-   "snapshot": "2026-12-17T09:46:47.962Z",
-   "content_sha256": "4bf9ba48507c9049fe0ad1a5b06c6f7c2dd94dbb123caba6acff3a8ef4098335",
+   "snapshot": "2026-12-17T10:10:13.641Z",
+   "content_sha256": "2d4fb40ab862122e24e69f3fc72f4ebc348828612646355afc22e0b348edf730",
    "path": "/data/other-robots/atlas.json",
    "scope": "Published cases of the Other Robot Cases tab. A case that names an existing Deployments case is shown as that case and counted once; the others are added here only and are not part of any Deployments aggregate."
   },
