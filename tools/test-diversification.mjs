@@ -54,7 +54,8 @@ test('the pages: request open, payment closed, sample downloadable, no link to a
     assert.match(page, /<link rel="alternate" hreflang="es" href="https:\/\/whyhumanoid.com\/es\/diversificacion-industrial\/">/);
     assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
     assert.ok(sitemap.includes(`https://whyhumanoid.com${PATHS[lang]}`));
-    assert.ok(main.includes(`href="${ORDER_URLS[lang]}"`), 'request link');
+    const requestTarget = lang === 'es' && GATES.spanishForm ? '/es/diversificacion-industrial/solicitud/' : ORDER_URLS[lang];
+    assert.ok(main.includes(`href="${requestTarget}"`), 'request link');
     assert.ok(main.includes(html(PRICE.tax[lang])), 'price before taxes, applicable taxes added');
     assert.ok(main.includes(html(COPY[lang].notOrderable)), 'no charge before scope and availability are confirmed');
     assert.ok(main.includes(`href="${SAMPLE_PDF}?v=`), 'sample link');

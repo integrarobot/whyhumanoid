@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261217-2025-publicar-la-oferta-espanola-y-habilitar",
+  "tarea": "Publicar la oferta española y habilitar solicitudes de diversificación industrial.",
+  "origen": "Javier, 17 de diciembre. Continuación del trabajo de Claude en PR 935.",
+  "fecha": "2026-12-17T20:25:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex y Claude",
+  "cambios": [
+    "Oferta en español e inglés, muestra ficticia y dos ediciones de diez fichas. Solicitud por correo y cuestionario privado español. 1.000 EUR más impuestos, siete días desde el pago confirmado, sin habilitar cobros."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Oferta",
+      "url": "https://whyhumanoid.com/es/diversificacion-industrial/"
+    },
+    {
+      "etiqueta": "Solicitud",
+      "url": "https://whyhumanoid.com/es/diversificacion-industrial/solicitud/"
+    }
+  ],
+  "despliegue": [
+    "PR 935, revisión 3bf5ee971b0af3bd6be8dd75b56433c7946aa150, CI 154584484441 y 154584483769, commit d7ef5e0d151651844d7e724153d225e60cabd0b2, Pages 154600717384.",
+    "Worker test c805238a-7d21-4184-817c-be456e7baf6b y producción 746fb659-e20d-420e-b06b-0df76954ca55."
+  ],
+  "verificaciones": [
+    "25 pruebas locales, CSP, comparación pública de contenido, JS y tres PDF, cuestionario español e importes en ambas API. Acceso visible a 390 y 1440 px, sin enviar correo ni pedido."
+  ],
+  "pendientes": [
+    "Validar informe sectorial, agente, capacidad, impuestos y pago de prueba antes de abrir cobros."
+  ],
+  "siguiente_accion": "Enlazar directamente el formulario publicado como opción principal y mantener la alternativa por correo."
+}

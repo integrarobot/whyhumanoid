@@ -16,7 +16,7 @@ export const GATES = Object.freeze({
   casebookPdf: true,
   // The Spanish request form (server/src/orders/intake-es.js): linked only once the Worker that serves it is deployed
   // and verified; until then the Spanish page asks by email and the form page stays unlinked and noindex.
-  spanishForm: false,
+  spanishForm: true,
 });
 // Delivery term of the package (Javier, revision 3, 16 Dec 2026): seven days from confirmed payment. The live order
 // order flow applies it to new orders of this service (server/src/orders/services.js); earlier USD orders keep 24 hours.
@@ -186,7 +186,7 @@ const es = {
   processKicker: 'Cómo funciona',
   processH2: 'Cómo solicitar tu informe',
   process: [
-    'Cuéntanos por correo qué fabrica tu empresa y qué decisión necesitas tomar. Puedes pedir el informe en español o en inglés.',
+    'Accede al formulario privado con tu correo y cuéntanos qué fabrica tu empresa y qué decisión necesitas tomar. Puedes pedir el informe en español o en inglés.',
     'Revisamos si la información es suficiente y te pedimos lo que falte. En esta fase no se cobra nada.',
     'Cuando hayamos acordado el alcance y la disponibilidad, te confirmaremos el importe con impuestos y la forma de pago.',
     DELIVERY_ES,
