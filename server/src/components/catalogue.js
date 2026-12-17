@@ -57,6 +57,7 @@ export const COMPONENT_CLASSES = Object.freeze({
   gripper: { prefix: 'GRP', label: 'Gripper', metrics: ['stroke', 'grip_force', 'payload', 'closing_time', 'repeatability'] },
   force_torque_sensor: { prefix: 'FTS', label: 'Force-torque sensor', metrics: ['force_range_xy', 'force_range_z', 'torque_range_xy', 'torque_range_z', 'force_resolution', 'torque_resolution', 'overload_capacity', 'sample_rate'] },
   vision_sensor: { prefix: 'VIS', label: 'Vision or depth sensor', metrics: ['depth_range', 'depth_resolution', 'rgb_resolution', 'frame_rate', 'field_of_view', 'baseline', 'depth_accuracy', 'shutter'] },
+  ultrasonic_sensor: { prefix: 'ULS', label: 'Ultrasonic sensor', metrics: [] },
   compute_module: { prefix: 'CMU', label: 'Compute module', metrics: ['ai_performance', 'cpu', 'gpu', 'memory', 'power_range'] },
   motion_controller: { prefix: 'CTL', label: 'Motion controller', metrics: ['control_loop_rate', 'axes'] },
   power_battery: { prefix: 'PWR', label: 'Battery, cell or power part', metrics: ['capacity', 'nominal_voltage', 'chemistry', 'max_discharge_current', 'cycle_life'] },

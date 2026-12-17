@@ -1,0 +1,18 @@
+# Nordic catalogue: disposition of the independent phase-1 review
+
+Reviewed 17 December 2026. Claude produced a read-only phase-1 plan; Codex reopened primary sources and compiled the bounded native proposal. Neither review is a physical robot audit.
+
+- Accepted: a separate `ultrasonic_sensor` class for ADAR One. The existing Components Suppliers page requires an association profile; Sonair must not be added as an unverified association member or misclassified as optical vision.
+- Accepted: additive `cultivate` task for seeding, weeding and crop treatment. No invented industrial-manipulation tag for FarmDroid, and no new robot family or bulk migration.
+- Accepted: Cota, AirForestry and Einride are company/provider entries with no invented model or generation. Their legacy directory entries remain distinct from model records.
+- Accepted: Boozt pilot country and site remain unknown. The Swedish maker’s location does not locate the customer installation.
+- Corrected from the draft research suggestion: the original Nowaste operator release was located and rendered successfully. It is dated 26 January 2024 and identifies installation and initial tests at Tostarp. No February pilot-start date from another supplier is adopted. The 2026 production statement stays attributed to Cognibotics and does not restate an exact configuration.
+- Accepted and independently confirmed in the live product FAQ: FD60 orders are open, with first deliveries announced from early 2027. Orders are not operating units; FD20 deployment claims are not transferred.
+- Confirmed: Nordbo’s Mimic page renders successfully in a headless browser. MTS Tech appears in the maker’s official reseller list; its own page names Genius without a generation. Existing MTS platform and Fermator evidence remain unchanged.
+- Rope Robotics: the historical domain could not be resolved. Keep an EU-sourced historical model/provider record with no official URL; do not manufacture a working corporate website or a company-page chain requiring one.
+- Einride: the current Impressum identifies a German subsidiary. It does not replace the identity of the Swedish-origin group. The Swedish legal-origin reference is a dated/indexed official source, not a revalidation of a current headquarters address.
+- NestAI: defer under the civil-only scope. General logistics/inspection references in institutional announcements do not establish a separately identified civil product or customer. This follows the authorised evidence threshold; no new user decision is required to avoid a forced entry.
+
+The candidate files choose one set of proposal IDs. Alternative keys suggested in the read-only planning narrative were never allocated or written and do not represent duplicate cases.
+
+The private simulation covers 46 record operations and 615 cells after a simulated separator-row preparation. No live preparation, native write, import or publication has taken place. Compatibility, the public plan, fresh native preflight, readback, CI and release approval remain separate gates.

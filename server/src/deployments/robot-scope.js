@@ -51,7 +51,7 @@ const PROGRAMME_FAMILY = Object.freeze({
 });
 export const TASK_LABELS = Object.freeze({
   transport: 'Transport', manipulate: 'Manipulate', clean: 'Clean', inspect: 'Inspect', deliver: 'Deliver',
-  learn: 'Learn and research', interact: 'Guide and interact',
+  learn: 'Learn and research', interact: 'Guide and interact', cultivate: 'Seed, weed and treat crops',
   material_handling: 'Material handling', machine_tending: 'Machine tending', internal_transport: 'Internal transport',
   assembly: 'Assembly', grinding: 'Grinding', not_specified: 'Task not specified in the sources',
 });

@@ -465,3 +465,15 @@ test('linkify keeps an escaped ampersand inside a source address (7 Dec 2026)', 
   assert.ok(html.includes(`href="${u.replace('&', '&amp;')}"`), html);
   assert.ok(html.includes('</a>; checked.'), 'a semicolon after the address still ends it');
 });
+
+test('ultrasonic ranging imports as an acoustic component without optical or tactile measurements', () => {
+  const fixture = row({ name: 'Synthetic acoustic sensor', component_id: 'CMP-ULS-901', family: '3D ultrasonic sensing',
+    component_class: 'ultrasonic_sensor', principle: 'Acoustic detection and ranging',
+    limitations: 'Synthetic manufacturer statement; certification of an integrated machine is not established.' });
+  const imported = normalizeTab(spec, layout([fixture])).rows[0].data;
+  assert.deepEqual(componentProblems([imported]), []);
+  for (const key of ['resolution_count', 'spatial_resolution', 'force_range', 'force_resolution', 'surface', 'durability']) assert.equal(imported[key], null, key);
+  assert.deepEqual(W.FAMILIES.ultrasonic_sensor.metrics, [], 'no optical or cross-technology performance comparison is implied');
+  assert.equal(W.familyOf(imported), 'ultrasonic_sensor');
+  assert.ok(componentProblems([{ ...imported, component_class: 'vision_sensor' }]).some(x => /prefix/.test(x)), 'an acoustic record cannot silently become an optical sensor');
+});

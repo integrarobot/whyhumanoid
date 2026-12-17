@@ -208,3 +208,9 @@ The export does the following:
 - records the six tab titles.
 
 It never writes fixtures. Test rows live in memory in `tools/test-other-robots.mjs`.
+
+## Additive crop-care vocabulary, 17 December 2026
+
+`cultivate` means seeding, weeding and crop treatment. It is an editorial task category, not an autonomy, efficacy or operating-status claim. Crop monitoring may also use `inspect`. All earlier task ids and routes retain their meaning and order. The task appears in the UI only after a published model, case or provider names it.
+
+Publish the compatible Worker before a snapshot containing this task. Compatibility alone publishes no model, case or new source claim.
