@@ -1,0 +1,256 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261217-mhs",
+  "created_at": "2026-12-17T21:21:43.439Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-17T21:13:58.156Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-16:anthropic-arm-model-hardware-standard",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "published": "2026-12-16",
+      "section": "Anthropic announcement",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "model-hardware-standard",
+      "edition_id": "source:2026-12-16:anthropic-arm-model-hardware-standard",
+      "order": 1,
+      "title": "Model Hardware Standard (MHS)",
+      "link": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+      "new_information": "The December announcement adds Arm to the development of MHS, first presented as a research preview in August. Add one Software directory entry and its source-reviewed profile. Keep the preview separate from general availability, preparation for open sourcing separate from a release, and the Universal Robots proof of concept separate from customer deployment.",
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No matching entry in the Software directory or enrichment block. The August research preview was already covered in News (2 September 2026 edition), which is separate from the catalogue."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "model-hardware-standard",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 186,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Model Hardware Standard (MHS)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.anthropic.com/news/model-hardware-standard-research-preview"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Model Hardware Standard (MHS)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.anthropic.com/news/model-hardware-standard-research-preview"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Model Hardware Standard (MHS) lets AI agents discover devices, their capabilities and their commands, with high-level orchestration through MCP, command-line tools and APIs. Anthropic, HHMI Janelia and Arm are developing it as a research preview. Universal Robots reports a proof of concept in which Claude used MHS and PolyScope X to coordinate four cobots."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+          "publisher": "Anthropic",
+          "published": "2026-08-27",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "publisher": "Anthropic",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
+          "publisher": "Arm",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://www.universal-robots.com/blog/testing-agentic-physical-ai-univeral-robots-cobots/",
+          "publisher": "Universal Robots",
+          "published": "2026-08-28",
+          "reviewed": "2026-12-17"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "model-hardware-standard",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 204,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_6cb28339aa5017d9"
+        },
+        "unique": [
+          {
+            "column": "O",
+            "header": "PROFILE_ID",
+            "value": "model-hardware-standard"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_6cb28339aa5017d9"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Model Hardware Standard (MHS)"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.anthropic.com/news/model-hardware-standard-research-preview"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"development\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "framework"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Model Hardware Standard (MHS) lets AI agents discover devices, their capabilities and their commands, with high-level orchestration through MCP, command-line tools and APIs.\",\"reason\":\"The provider describes a common interface for connecting AI agents to programmable hardware, which is a development resource. It is not a robot model, a motion controller or a fleet management product.\",\"canonical\":true,\"access_tags\":[\"provider-system\"],\"profile_resource_type\":\"Hardware interface standard (research preview)\",\"profile_filter_type\":\"framework\",\"profile_task_ids\":[\"development\"],\"profile_classification_source_ids\":[\"preview\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}"
+        },
+        {
+          "column": "O",
+          "header": "PROFILE_ID",
+          "expected_previous": "",
+          "proposed": "model-hardware-standard"
+        },
+        {
+          "column": "P",
+          "header": "PROFILE_NAME",
+          "expected_previous": "",
+          "proposed": "Model Hardware Standard (MHS)"
+        },
+        {
+          "column": "Q",
+          "header": "PROVIDER",
+          "expected_previous": "",
+          "proposed": "Anthropic, HHMI Janelia and Arm"
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "Research preview announced on 27 August 2026, as described in the 16 December 2026 update and reviewed on 17 December 2026. No version number established."
+        },
+        {
+          "column": "S",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "proposed": "Model Hardware Standard (MHS) is a research preview of a common way for AI agents to discover and operate programmable devices. Universal Robots reports a proof of concept in which Claude coordinated four cobots through MHS and PolyScope X."
+        },
+        {
+          "column": "T",
+          "header": "FACTS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"purpose\":[{\"text\":\"MHS lets AI agents discover a device, its capabilities, its driver and its commands. Agents can then orchestrate work at a high level through MCP, a command-line interface and APIs.\",\"kind\":\"documented\",\"source_ids\":[\"preview\"]},{\"text\":\"The December announcements describe discovery of devices over a network.\",\"kind\":\"documented\",\"source_ids\":[\"anthropic-arm\",\"arm\"]}],\"best_for\":[{\"text\":\"Teams following how AI agents may connect to laboratory or robotic equipment can use it as an early reference for interface design.\",\"kind\":\"editorial-inference\",\"source_ids\":[\"preview\",\"universal-robots\"]}],\"requirements\":[{\"text\":\"Confirm preview access, supported devices, drivers and software versions with the provider. The sources reviewed do not establish a general compatibility list.\",\"kind\":\"not-verified\",\"source_ids\":[\"preview\"]}],\"availability\":[{\"text\":\"MHS is a research preview and is not generally available.\",\"kind\":\"documented\",\"source_ids\":[\"preview\"]},{\"text\":\"Anthropic and Arm describe preparation for open sourcing. That does not establish that the code or specification has been released.\",\"kind\":\"provider-claim\",\"source_ids\":[\"anthropic-arm\",\"arm\"]}],\"license\":[{\"text\":\"No licence is established in the sources reviewed. The stated preparation for open sourcing is not a licence.\",\"kind\":\"not-verified\",\"source_ids\":[\"anthropic-arm\",\"arm\"]}],\"evidence\":[{\"text\":\"Anthropic and Arm say MHS is being developed jointly by Anthropic, HHMI Janelia and Arm.\",\"kind\":\"provider-claim\",\"source_ids\":[\"anthropic-arm\",\"arm\"]},{\"text\":\"Universal Robots reports that Claude, through Claude Code, used PolyScope X and MHS to coordinate four cobots in a proof of concept.\",\"kind\":\"provider-claim\",\"source_ids\":[\"universal-robots\"]}],\"limitations\":[{\"text\":\"The four-cobot test does not establish customer availability, the MHS version used or industrial reliability. Autonomous mobile robots were not tested in that demonstration.\",\"kind\":\"not-verified\",\"source_ids\":[\"universal-robots\"]},{\"text\":\"This profile does not assign the test to an exact cobot model, and no humanoid compatibility is established.\",\"kind\":\"not-verified\",\"source_ids\":[\"universal-robots\"]},{\"text\":\"No safety certification is established. Connecting an agent to a device through MHS does not replace a risk assessment of the installation.\",\"kind\":\"not-verified\",\"source_ids\":[\"preview\",\"universal-robots\"]}]}"
+        },
+        {
+          "column": "U",
+          "header": "ROBOT_RELATIONS_JSON",
+          "expected_previous": "",
+          "proposed": "[]"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES_JSON",
+          "expected_previous": "",
+          "proposed": "[{\"id\":\"preview\",\"url\":\"https://www.anthropic.com/news/model-hardware-standard-research-preview\",\"title\":\"Model Hardware Standard research preview\",\"accessed\":\"2026-12-17\",\"locator\":\"Announcement of 27 August 2026, updated 16 December 2026; device discovery, orchestration and preview status\"},{\"id\":\"anthropic-arm\",\"url\":\"https://www.anthropic.com/news/model-hardware-standard-arm\",\"title\":\"Anthropic and Arm on the Model Hardware Standard\",\"accessed\":\"2026-12-17\",\"locator\":\"Announcement of 16 December 2026; joint development, network discovery and preparation for open sourcing\"},{\"id\":\"arm\",\"url\":\"https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard\",\"title\":\"Arm newsroom on the Model Hardware Standard\",\"accessed\":\"2026-12-17\",\"locator\":\"Announcement of 16 December 2026; joint development, network discovery and preparation for open sourcing\"},{\"id\":\"universal-robots\",\"url\":\"https://www.universal-robots.com/blog/testing-agentic-physical-ai-univeral-robots-cobots/\",\"title\":\"Universal Robots on testing agentic physical AI with its cobots\",\"accessed\":\"2026-12-17\",\"locator\":\"Post of 28 August 2026; proof of concept with Claude Code, PolyScope X, MHS and four cobots\"}]"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-17"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+          "publisher": "Anthropic",
+          "published": "2026-08-27",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "publisher": "Anthropic",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
+          "publisher": "Arm",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://www.universal-robots.com/blog/testing-agentic-physical-ai-univeral-robots-cobots/",
+          "publisher": "Universal Robots",
+          "published": "2026-08-28",
+          "reviewed": "2026-12-17"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    }
+  ]
+}
