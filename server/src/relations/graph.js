@@ -93,6 +93,12 @@ export function compileConfig({ aliases, catalogue }) {
       problems.push(`robot alias ${r.id} says ${alias.lab} / ${alias.robot}, the catalogue says ${r.Lab} / ${r.Robot}`);
     }
     const own = NA.test(String(r.Robot ?? '').trim()) || !String(r.Robot ?? '').trim() ? [] : [r.Robot];
+    // A model name's form without its parenthetical note can equal a reviewed family alias ("Atlas (industrial
+    // electric)" -> "Atlas"). That short form is the model line, not the model: it stays out of the model tokens, so a
+    // record naming only the line links at family level unless its version is the model's (16 Dec 2026). The full
+    // named forms of the model and its aliases are kept as they are.
+    const family = new Set((alias?.family ?? []).flatMap(forms));
+    const modelForms = (name) => [...new Set([norm(name), ...(family.has(norm(baseName(name))) ? [] : [norm(baseName(name))])].filter(Boolean))];
     robots.set(r.id, {
       id: r.id,
       lab: r.lab ?? r.Lab,
@@ -101,8 +107,8 @@ export function compileConfig({ aliases, catalogue }) {
       Robot: r.Robot,
       slug: r.slug ?? robotSlug(r.id, r.Lab, r.Robot),
       maker: labMaker.get(r.Lab),
-      model: new Set([...own, ...(alias?.model ?? [])].flatMap(forms)),
-      family: new Set((alias?.family ?? []).flatMap(forms)),
+      model: new Set([...own, ...(alias?.model ?? [])].flatMap(modelForms)),
+      family,
       versions: new Set((alias?.model_versions ?? []).flatMap(forms)),
     });
   }

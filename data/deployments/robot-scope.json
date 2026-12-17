@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-15T11:28:22.779Z",
+   "snapshot": "2026-12-16T18:58:34.963Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 219,
-  "humanoid": 127,
-  "other": 55,
+  "all": 306,
+  "humanoid": 129,
+  "other": 56,
   "both": 2,
-  "not_established": 39,
-  "deployment_cases": 195,
+  "not_established": 123,
+  "deployment_cases": 282,
   "other_robots_cases": 24,
   "linked_other_robots_cases": 2
  },
@@ -2898,7 +2898,7 @@
    "deployment_case": {
     "deployment_id": "dep_figure03_bmw_hall52_2026",
     "path": "/deployments/figure03-bmw-hall52-2026/",
-    "records": 3,
+    "records": 4,
     "sources": 3,
     "reported_by": "Reported by the vendor"
    },
@@ -3201,7 +3201,7 @@
    "deployment_case": {
     "deployment_id": "dep_apptronik_mercedes_berlin_kecskemet",
     "path": "/deployments/apptronik-mercedes-berlin-kecskemet/",
-    "records": 4,
+    "records": 5,
     "sources": 4,
     "reported_by": "Reported by a partner"
    },
@@ -3292,9 +3292,9 @@
    "deployment_case": {
     "deployment_id": "dep_bd_atlas_hmgma_rmac_2026",
     "path": "/deployments/bd-atlas-hmgma-rmac-2026/",
-    "records": 4,
-    "sources": 4,
-    "reported_by": "Reported by the media"
+    "records": 6,
+    "sources": 6,
+    "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -3331,6 +3331,12 @@
     },
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_boston_dynamics",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "programme_family",
      "ref": "dpg_017",
      "evidence": "documented"
@@ -3355,11 +3361,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2026-10-01",
-    "as_recorded": "Testing or demonstration"
+    "as_of": "2026-12-16",
+    "as_recorded": "Pilot"
    },
    "first_date": "2026-09",
-   "last_date": "2026-10-01"
+   "last_date": "2026-12-16"
   },
   {
    "entry_id": "dep_ubtech_walker_s2_airbus_2026",
@@ -4948,15 +4954,6 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
-    },
-    {
-     "name": "Atlas (industrial electric) by Boston Dynamics",
-     "scope": "humanoid",
-     "families": [
-      "humanoid"
-     ],
-     "page": "/humanoids/boston-dynamics-atlas-industrial-electric-16/",
-     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -4966,8 +4963,8 @@
    "class_basis": [
     {
      "scope": "humanoid",
-     "basis": "catalogue_relation",
-     "ref": "16",
+     "basis": "catalogue_family",
+     "ref": "mfr_boston_dynamics",
      "evidence": "documented"
     }
    ],
@@ -9153,7 +9150,7 @@
    "deployment_case": {
     "deployment_id": "dep_apptronik_apollo2_mercedes_sindelfingen_2026",
     "path": "/deployments/apptronik-apollo2-mercedes-sindelfingen-2026/",
-    "records": 1,
+    "records": 2,
     "sources": 1,
     "reported_by": "Reported by a partner"
    },
@@ -9946,7 +9943,7 @@
    "deployment_case": {
     "deployment_id": "dep_dexterity_fedex_hagerstown",
     "path": "/deployments/dexterity-fedex-hagerstown/",
-    "records": 3,
+    "records": 4,
     "sources": 2,
     "reported_by": "Reported by the media"
    },
@@ -11452,7 +11449,7 @@
    "deployment_case": {
     "deployment_id": "dep_bd_stretch_commercial_customer_network_2026",
     "path": "/deployments/bd-stretch-commercial-customer-network-2026/",
-    "records": 6,
+    "records": 7,
     "sources": 2,
     "reported_by": "Reported by the vendor"
    },
@@ -13267,6 +13264,4532 @@
    },
    "first_date": "2026-11-21",
    "last_date": "2026-11-21"
+  },
+  {
+   "entry_id": "dep_bms_medra_protein_lab",
+   "kind": "deployment_case",
+   "title": "Bristol Myers Squibb · Medra Physical AI Scientist",
+   "path": "/deployments/bms-medra-protein-lab/",
+   "deployment_case": {
+    "deployment_id": "dep_bms_medra_protein_lab",
+    "path": "/deployments/bms-medra-protein-lab/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Bristol Myers Squibb"
+   ],
+   "robots": [
+    {
+     "name": "Medra Physical AI Scientist",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-12-08",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-12-08",
+   "last_date": "2026-12-08"
+  },
+  {
+   "entry_id": "dep_dhl_stretch_network",
+   "kind": "deployment_case",
+   "title": "DHL Supply Chain · Boston Dynamics Stretch",
+   "path": "/deployments/dhl-stretch-network/",
+   "deployment_case": {
+    "deployment_id": "dep_dhl_stretch_network",
+    "path": "/deployments/dhl-stretch-network/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DHL Supply Chain"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Stretch",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/bd-stretch/",
+     "other_robots_model_id": "OR-M-BD-STRETCH"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Stretch",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Multiple countries (not named)"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-11-09",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-11-09",
+   "last_date": "2026-11-09"
+  },
+  {
+   "entry_id": "dep_kroger_store_vision_network",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Computer vision robots",
+   "path": "/deployments/kroger-store-vision-network/",
+   "deployment_case": {
+    "deployment_id": "dep_kroger_store_vision_network",
+    "path": "/deployments/kroger-store-vision-network/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Computer vision robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-03",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-03",
+   "last_date": "2026-12-03"
+  },
+  {
+   "entry_id": "dep_agilox_bmw_regensburg",
+   "kind": "deployment_case",
+   "title": "BMW Group (Plant Regensburg) · AGILOX AMRs",
+   "path": "/deployments/agilox-bmw-regensburg/",
+   "deployment_case": {
+    "deployment_id": "dep_agilox_bmw_regensburg",
+    "path": "/deployments/agilox-bmw-regensburg/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "BMW Group (Plant Regensburg)"
+   ],
+   "robots": [
+    {
+     "name": "AGILOX AMRs",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "automotive_manufacturing"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2024-04-05",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2024-04-05",
+   "last_date": "2024-04-05"
+  },
+  {
+   "entry_id": "dep_doordash_air_northern_california",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Air",
+   "path": "/deployments/doordash-air-northern-california/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_air_northern_california",
+    "path": "/deployments/doordash-air-northern-california/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Air",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-09-30",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-09-30",
+   "last_date": "2026-09-30"
+  },
+  {
+   "entry_id": "dep_doordash_dot_fremont",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Dot",
+   "path": "/deployments/doordash-dot-fremont/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_dot_fremont",
+    "path": "/deployments/doordash-dot-fremont/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Dot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-11-13",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-11-13",
+   "last_date": "2026-11-13"
+  },
+  {
+   "entry_id": "dep_on_lightspray_zurich",
+   "kind": "deployment_case",
+   "title": "On · On LightSpray production robots",
+   "path": "/deployments/on-lightspray-zurich/",
+   "deployment_case": {
+    "deployment_id": "dep_on_lightspray_zurich",
+    "path": "/deployments/on-lightspray-zurich/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "On"
+   ],
+   "robots": [
+    {
+     "name": "On LightSpray production robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "footwear_manufacturing"
+   ],
+   "countries": [
+    "Switzerland"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-02-25",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-02-25",
+   "last_date": "2026-02-25"
+  },
+  {
+   "entry_id": "dep_on_lightspray_busan",
+   "kind": "deployment_case",
+   "title": "On · On LightSpray production robots",
+   "path": "/deployments/on-lightspray-busan/",
+   "deployment_case": {
+    "deployment_id": "dep_on_lightspray_busan",
+    "path": "/deployments/on-lightspray-busan/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "On"
+   ],
+   "robots": [
+    {
+     "name": "On LightSpray production robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "footwear_manufacturing"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-02-25",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-02-25",
+   "last_date": "2026-02-25"
+  },
+  {
+   "entry_id": "dep_caterpillar_fieldai_inspection",
+   "kind": "deployment_case",
+   "title": "Caterpillar · FieldAI-enabled inspection robots",
+   "path": "/deployments/caterpillar-fieldai-inspection/",
+   "deployment_case": {
+    "deployment_id": "dep_caterpillar_fieldai_inspection",
+    "path": "/deployments/caterpillar-fieldai-inspection/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Caterpillar"
+   ],
+   "robots": [
+    {
+     "name": "FieldAI-enabled inspection robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "industrial_inspection"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-09-02",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-09-02",
+   "last_date": "2026-09-02"
+  },
+  {
+   "entry_id": "dep_dhl_cobot_network",
+   "kind": "deployment_case",
+   "title": "DHL Supply Chain · Multiple Collaborative robots",
+   "path": "/deployments/dhl-cobot-network/",
+   "deployment_case": {
+    "deployment_id": "dep_dhl_cobot_network",
+    "path": "/deployments/dhl-cobot-network/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DHL Supply Chain"
+   ],
+   "robots": [
+    {
+     "name": "Multiple Collaborative robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Multiple countries (not named)"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-03-16",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-03-16",
+   "last_date": "2026-03-16"
+  },
+  {
+   "entry_id": "dep_shipbob_midwest_amr",
+   "kind": "deployment_case",
+   "title": "ShipBob · Autonomous mobile robots",
+   "path": "/deployments/shipbob-midwest-amr/",
+   "deployment_case": {
+    "deployment_id": "dep_shipbob_midwest_amr",
+    "path": "/deployments/shipbob-midwest-amr/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "ShipBob"
+   ],
+   "robots": [
+    {
+     "name": "Autonomous mobile robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-08-04",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-08-04",
+   "last_date": "2026-08-04"
+  },
+  {
+   "entry_id": "dep_jpmorgan_ripcord_lockbox",
+   "kind": "deployment_case",
+   "title": "J.P. Morgan Payments · Ripcord Lockbox mail automation robot",
+   "path": "/deployments/jpmorgan-ripcord-lockbox/",
+   "deployment_case": {
+    "deployment_id": "dep_jpmorgan_ripcord_lockbox",
+    "path": "/deployments/jpmorgan-ripcord-lockbox/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "J.P. Morgan Payments"
+   ],
+   "robots": [
+    {
+     "name": "Ripcord Lockbox mail automation robot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "financial_services"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-05-27",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-05-27",
+   "last_date": "2026-05-27"
+  },
+  {
+   "entry_id": "dep_exol_atlanta",
+   "kind": "deployment_case",
+   "title": "Exol · Robotic fulfillment system",
+   "path": "/deployments/exol-atlanta/",
+   "deployment_case": {
+    "deployment_id": "dep_exol_atlanta",
+    "path": "/deployments/exol-atlanta/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Exol"
+   ],
+   "robots": [
+    {
+     "name": "Robotic fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-05-14",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-05-14",
+   "last_date": "2026-05-14"
+  },
+  {
+   "entry_id": "dep_exol_california",
+   "kind": "deployment_case",
+   "title": "Exol · Robotic fulfillment system",
+   "path": "/deployments/exol-california/",
+   "deployment_case": {
+    "deployment_id": "dep_exol_california",
+    "path": "/deployments/exol-california/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Exol"
+   ],
+   "robots": [
+    {
+     "name": "Robotic fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-05-14",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-05-14",
+   "last_date": "2026-05-14"
+  },
+  {
+   "entry_id": "dep_amazon_fulfillment_robot_network",
+   "kind": "deployment_case",
+   "title": "Amazon · Amazon Robotics Mixed robotics fleet",
+   "path": "/deployments/amazon-fulfillment-robot-network/",
+   "deployment_case": {
+    "deployment_id": "dep_amazon_fulfillment_robot_network",
+    "path": "/deployments/amazon-fulfillment-robot-network/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Amazon"
+   ],
+   "robots": [
+    {
+     "name": "Amazon Robotics Mixed robotics fleet",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Multiple countries (not named)"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-06-30",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-06-30",
+   "last_date": "2025-06-30"
+  },
+  {
+   "entry_id": "dep_valdres_skog_norway",
+   "kind": "deployment_case",
+   "title": "Valdres Skog · Survey drones",
+   "path": "/deployments/valdres-skog-norway/",
+   "deployment_case": {
+    "deployment_id": "dep_valdres_skog_norway",
+    "path": "/deployments/valdres-skog-norway/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Valdres Skog"
+   ],
+   "robots": [
+    {
+     "name": "Survey drones",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "forestry"
+   ],
+   "countries": [
+    "Norway"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "In operation"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_deep_forestry_survey_trial",
+   "kind": "deployment_case",
+   "title": "Deep Forestry · Deep Forestry Autonomous forest survey drone",
+   "path": "/deployments/deep-forestry-survey-trial/",
+   "deployment_case": {
+    "deployment_id": "dep_deep_forestry_survey_trial",
+    "path": "/deployments/deep-forestry-survey-trial/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Deep Forestry"
+   ],
+   "robots": [
+    {
+     "name": "Deep Forestry Autonomous forest survey drone",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "forestry"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Pilot"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_banner_thunderbird_aeos",
+   "kind": "deployment_case",
+   "title": "Banner Health · Aesculap Aeos Robotic Digital Microscope",
+   "path": "/deployments/banner-thunderbird-aeos/",
+   "deployment_case": {
+    "deployment_id": "dep_banner_thunderbird_aeos",
+    "path": "/deployments/banner-thunderbird-aeos/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Banner Health"
+   ],
+   "robots": [
+    {
+     "name": "Aesculap Aeos Robotic Digital Microscope",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-04-21",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-04-21",
+   "last_date": "2026-04-21"
+  },
+  {
+   "entry_id": "dep_ginkgo_openai_cloud_lab",
+   "kind": "deployment_case",
+   "title": "Ginkgo Bioworks · Ginkgo Bioworks Cloud laboratory automation",
+   "path": "/deployments/ginkgo-openai-cloud-lab/",
+   "deployment_case": {
+    "deployment_id": "dep_ginkgo_openai_cloud_lab",
+    "path": "/deployments/ginkgo-openai-cloud-lab/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Ginkgo Bioworks"
+   ],
+   "robots": [
+    {
+     "name": "Ginkgo Bioworks Cloud laboratory automation",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-02-05",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-02-05",
+   "last_date": "2026-02-05"
+  },
+  {
+   "entry_id": "dep_medline_symbotic_us_pilot",
+   "kind": "deployment_case",
+   "title": "Medline · Symbotic Warehouse automation system",
+   "path": "/deployments/medline-symbotic-us-pilot/",
+   "deployment_case": {
+    "deployment_id": "dep_medline_symbotic_us_pilot",
+    "path": "/deployments/medline-symbotic-us-pilot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Medline"
+   ],
+   "robots": [
+    {
+     "name": "Symbotic Warehouse automation system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-04-16",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-04-16",
+   "last_date": "2026-04-16"
+  },
+  {
+   "entry_id": "dep_schnucks_tally_network",
+   "kind": "deployment_case",
+   "title": "Schnuck Markets · Simbe Robotics Tally",
+   "path": "/deployments/schnucks-tally-network/",
+   "deployment_case": {
+    "deployment_id": "dep_schnucks_tally_network",
+    "path": "/deployments/schnucks-tally-network/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Schnuck Markets"
+   ],
+   "robots": [
+    {
+     "name": "Simbe Robotics Tally",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-04-14",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2021-08-26",
+   "last_date": "2026-04-14"
+  },
+  {
+   "entry_id": "dep_atlas_energy_kodiak_permian",
+   "kind": "deployment_case",
+   "title": "Atlas Energy Solutions · Kodiak-equipped driverless trucks",
+   "path": "/deployments/atlas-energy-kodiak-permian/",
+   "deployment_case": {
+    "deployment_id": "dep_atlas_energy_kodiak_permian",
+    "path": "/deployments/atlas-energy-kodiak-permian/",
+    "records": 3,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Atlas Energy Solutions"
+   ],
+   "robots": [
+    {
+     "name": "Kodiak-equipped driverless trucks",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-07-31",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-07-31",
+   "last_date": "2026-07-31"
+  },
+  {
+   "entry_id": "dep_kion_gxo_epinoy",
+   "kind": "deployment_case",
+   "title": "GXO Logistics · KION Group Autonomous industrial truck",
+   "path": "/deployments/kion-gxo-epinoy/",
+   "deployment_case": {
+    "deployment_id": "dep_kion_gxo_epinoy",
+    "path": "/deployments/kion-gxo-epinoy/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "GXO Logistics"
+   ],
+   "robots": [
+    {
+     "name": "KION Group Autonomous industrial truck",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-03-18",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-03-18",
+   "last_date": "2026-03-18"
+  },
+  {
+   "entry_id": "dep_walgreens_microfulfillment_us",
+   "kind": "deployment_case",
+   "title": "Walgreens · Robotic prescription fulfillment",
+   "path": "/deployments/walgreens-microfulfillment-us/",
+   "deployment_case": {
+    "deployment_id": "dep_walgreens_microfulfillment_us",
+    "path": "/deployments/walgreens-microfulfillment-us/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Walgreens"
+   ],
+   "robots": [
+    {
+     "name": "Robotic prescription fulfillment",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-05-20",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-05-20",
+   "last_date": "2025-05-20"
+  },
+  {
+   "entry_id": "dep_walgreens_brooklyn_park",
+   "kind": "deployment_case",
+   "title": "Walgreens · Robotic prescription fulfillment",
+   "path": "/deployments/walgreens-brooklyn-park/",
+   "deployment_case": {
+    "deployment_id": "dep_walgreens_brooklyn_park",
+    "path": "/deployments/walgreens-brooklyn-park/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Walgreens"
+   ],
+   "robots": [
+    {
+     "name": "Robotic prescription fulfillment",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-05-20",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-05-20",
+   "last_date": "2025-05-20"
+  },
+  {
+   "entry_id": "dep_macys_china_grove",
+   "kind": "deployment_case",
+   "title": "Macy's · Mobile fulfillment robots",
+   "path": "/deployments/macys-china-grove/",
+   "deployment_case": {
+    "deployment_id": "dep_macys_china_grove",
+    "path": "/deployments/macys-china-grove/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Macy's"
+   ],
+   "robots": [
+    {
+     "name": "Mobile fulfillment robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-02-16",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-02-16",
+   "last_date": "2026-02-16"
+  },
+  {
+   "entry_id": "dep_ocado_kroger_monroe",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Ocado Grid-based fulfillment robots",
+   "path": "/deployments/ocado-kroger-monroe/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_monroe",
+    "path": "/deployments/ocado-kroger-monroe/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Ocado Grid-based fulfillment robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2021-04-14",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2021-04-14",
+   "last_date": "2021-04-14"
+  },
+  {
+   "entry_id": "dep_kroger_tally_shelf_scanning",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Simbe Robotics Tally",
+   "path": "/deployments/kroger-tally-shelf-scanning/",
+   "deployment_case": {
+    "deployment_id": "dep_kroger_tally_shelf_scanning",
+    "path": "/deployments/kroger-tally-shelf-scanning/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Simbe Robotics Tally",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_pdm_produce_laserweeder",
+   "kind": "deployment_case",
+   "title": "PDM Produce · Carbon Robotics LaserWeeder G2",
+   "path": "/deployments/pdm-produce-laserweeder/",
+   "deployment_case": {
+    "deployment_id": "dep_pdm_produce_laserweeder",
+    "path": "/deployments/pdm-produce-laserweeder/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "PDM Produce"
+   ],
+   "robots": [
+    {
+     "name": "Carbon Robotics LaserWeeder G2",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_richtech_adam_las_vegas",
+   "kind": "deployment_case",
+   "title": "Richtech Robotics · Richtech Robotics ADAM",
+   "path": "/deployments/richtech-adam-las-vegas/",
+   "deployment_case": {
+    "deployment_id": "dep_richtech_adam_las_vegas",
+    "path": "/deployments/richtech-adam-las-vegas/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Richtech Robotics"
+   ],
+   "robots": [
+    {
+     "name": "Richtech Robotics ADAM",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-06-17",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-06-17",
+   "last_date": "2025-06-17"
+  },
+  {
+   "entry_id": "dep_lilly_nvidia_innovation_lab",
+   "kind": "deployment_case",
+   "title": "Eli Lilly and Company · Planned robotic laboratory systems",
+   "path": "/deployments/lilly-nvidia-innovation-lab/",
+   "deployment_case": {
+    "deployment_id": "dep_lilly_nvidia_innovation_lab",
+    "path": "/deployments/lilly-nvidia-innovation-lab/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Eli Lilly and Company"
+   ],
+   "robots": [
+    {
+     "name": "Planned robotic laboratory systems",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-01-12",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-01-12",
+   "last_date": "2026-01-12"
+  },
+  {
+   "entry_id": "dep_geodis_locus_network",
+   "kind": "deployment_case",
+   "title": "GEODIS · Locus Robotics LocusBots",
+   "path": "/deployments/geodis-locus-network/",
+   "deployment_case": {
+    "deployment_id": "dep_geodis_locus_network",
+    "path": "/deployments/geodis-locus-network/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "GEODIS"
+   ],
+   "robots": [
+    {
+     "name": "Locus Robotics LocusBots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Multiple countries (not named)"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2022-08-25",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2022-08-25",
+   "last_date": "2022-08-25"
+  },
+  {
+   "entry_id": "dep_alphabot_walmart_salem",
+   "kind": "deployment_case",
+   "title": "Walmart Inc. · Alert Innovation Alphabot",
+   "path": "/deployments/alphabot-walmart-salem/",
+   "deployment_case": {
+    "deployment_id": "dep_alphabot_walmart_salem",
+    "path": "/deployments/alphabot-walmart-salem/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Walmart Inc."
+   ],
+   "robots": [
+    {
+     "name": "Alert Innovation Alphabot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2020-01-08",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2020-01-08",
+   "last_date": "2020-01-08"
+  },
+  {
+   "entry_id": "dep_ups_small_package_sorting",
+   "kind": "deployment_case",
+   "title": "UPS · Dexterity, Fortna and Plus One Robotics Pick-and-place systems",
+   "path": "/deployments/ups-small-package-sorting/",
+   "deployment_case": {
+    "deployment_id": "dep_ups_small_package_sorting",
+    "path": "/deployments/ups-small-package-sorting/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "UPS"
+   ],
+   "robots": [
+    {
+     "name": "Dexterity, Fortna and Plus One Robotics Pick-and-place systems",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2023-09-27",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2023-09-27",
+   "last_date": "2023-09-27"
+  },
+  {
+   "entry_id": "dep_ups_pickle_trailer_unloading",
+   "kind": "deployment_case",
+   "title": "UPS · Pickle Robot Trailer unloading system",
+   "path": "/deployments/ups-pickle-trailer-unloading/",
+   "deployment_case": {
+    "deployment_id": "dep_ups_pickle_trailer_unloading",
+    "path": "/deployments/ups-pickle-trailer-unloading/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "UPS"
+   ],
+   "robots": [
+    {
+     "name": "Pickle Robot Trailer unloading system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2023-09-27",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2023-09-27",
+   "last_date": "2023-09-27"
+  },
+  {
+   "entry_id": "dep_zara_marineda_pickup",
+   "kind": "deployment_case",
+   "title": "Inditex (Zara) · Automated pickup system",
+   "path": "/deployments/zara-marineda-pickup/",
+   "deployment_case": {
+    "deployment_id": "dep_zara_marineda_pickup",
+    "path": "/deployments/zara-marineda-pickup/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Inditex (Zara)"
+   ],
+   "robots": [
+    {
+     "name": "Automated pickup system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "In operation"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_lila_sciences_cambridge",
+   "kind": "deployment_case",
+   "title": "Lila Sciences · Lila Sciences AI Science Factories",
+   "path": "/deployments/lila-sciences-cambridge/",
+   "deployment_case": {
+    "deployment_id": "dep_lila_sciences_cambridge",
+    "path": "/deployments/lila-sciences-cambridge/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Lila Sciences"
+   ],
+   "robots": [
+    {
+     "name": "Lila Sciences AI Science Factories",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-10-15",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-10-15",
+   "last_date": "2025-10-15"
+  },
+  {
+   "entry_id": "dep_gm_weld_paint_inspection",
+   "kind": "deployment_case",
+   "title": "General Motors · Robotic quality inspection",
+   "path": "/deployments/gm-weld-paint-inspection/",
+   "deployment_case": {
+    "deployment_id": "dep_gm_weld_paint_inspection",
+    "path": "/deployments/gm-weld-paint-inspection/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "General Motors"
+   ],
+   "robots": [
+    {
+     "name": "Robotic quality inspection",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "industrial_inspection"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-03-11",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-03-11",
+   "last_date": "2025-03-11"
+  },
+  {
+   "entry_id": "dep_series_uri_harvard_campaign",
+   "kind": "deployment_case",
+   "title": "Series · Unitree Robotics G1",
+   "path": "/deployments/series-uri-harvard-campaign/",
+   "deployment_case": {
+    "deployment_id": "dep_series_uri_harvard_campaign",
+    "path": "/deployments/series-uri-harvard-campaign/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Series"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Robotics G1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "G1 by Unitree",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/unitree-g1-138/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "138",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "marketing"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-10-02",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-10-02",
+   "last_date": "2025-10-02"
+  },
+  {
+   "entry_id": "dep_nuro_kroger_scottsdale",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Nuro R1",
+   "path": "/deployments/nuro-kroger-scottsdale/",
+   "deployment_case": {
+    "deployment_id": "dep_nuro_kroger_scottsdale",
+    "path": "/deployments/nuro-kroger-scottsdale/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Nuro R1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2018-12-18",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2018-12-18",
+   "last_date": "2018-12-18"
+  },
+  {
+   "entry_id": "dep_nuro_7eleven_mountain_view",
+   "kind": "deployment_case",
+   "title": "7-Eleven, Inc. · Nuro Converted Prius",
+   "path": "/deployments/nuro-7eleven-mountain-view/",
+   "deployment_case": {
+    "deployment_id": "dep_nuro_7eleven_mountain_view",
+    "path": "/deployments/nuro-7eleven-mountain-view/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "7-Eleven, Inc."
+   ],
+   "robots": [
+    {
+     "name": "Nuro Converted Prius",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2021-12-01",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2021-12-01",
+   "last_date": "2021-12-01"
+  },
+  {
+   "entry_id": "dep_nuro_cvs_houston",
+   "kind": "deployment_case",
+   "title": "CVS Pharmacy · Nuro Autonomous delivery vehicles",
+   "path": "/deployments/nuro-cvs-houston/",
+   "deployment_case": {
+    "deployment_id": "dep_nuro_cvs_houston",
+    "path": "/deployments/nuro-cvs-houston/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "CVS Pharmacy"
+   ],
+   "robots": [
+    {
+     "name": "Nuro Autonomous delivery vehicles",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2020-05-28",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2020-05-28",
+   "last_date": "2020-05-28"
+  },
+  {
+   "entry_id": "dep_nuro_dominos_houston",
+   "kind": "deployment_case",
+   "title": "Domino's Pizza · Nuro R2",
+   "path": "/deployments/nuro-dominos-houston/",
+   "deployment_case": {
+    "deployment_id": "dep_nuro_dominos_houston",
+    "path": "/deployments/nuro-dominos-houston/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Domino's Pizza"
+   ],
+   "robots": [
+    {
+     "name": "Nuro R2",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2021-04-12",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2021-04-12",
+   "last_date": "2021-04-12"
+  },
+  {
+   "entry_id": "dep_white_castle_flippy_pilot",
+   "kind": "deployment_case",
+   "title": "White Castle · Miso Robotics Flippy Fry Station",
+   "path": "/deployments/white-castle-flippy-pilot/",
+   "deployment_case": {
+    "deployment_id": "dep_white_castle_flippy_pilot",
+    "path": "/deployments/white-castle-flippy-pilot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "White Castle"
+   ],
+   "robots": [
+    {
+     "name": "Miso Robotics Flippy Fry Station",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-01-28",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-01-28",
+   "last_date": "2025-01-28"
+  },
+  {
+   "entry_id": "dep_chipotle_autocado_huntington",
+   "kind": "deployment_case",
+   "title": "Chipotle Mexican Grill · Vebu Autocado",
+   "path": "/deployments/chipotle-autocado-huntington/",
+   "deployment_case": {
+    "deployment_id": "dep_chipotle_autocado_huntington",
+    "path": "/deployments/chipotle-autocado-huntington/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Chipotle Mexican Grill"
+   ],
+   "robots": [
+    {
+     "name": "Vebu Autocado",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2024-09-16",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2024-09-16",
+   "last_date": "2024-09-16"
+  },
+  {
+   "entry_id": "dep_chipotle_hyphen_corona_del_mar",
+   "kind": "deployment_case",
+   "title": "Chipotle Mexican Grill · Hyphen Augmented Makeline",
+   "path": "/deployments/chipotle-hyphen-corona-del-mar/",
+   "deployment_case": {
+    "deployment_id": "dep_chipotle_hyphen_corona_del_mar",
+    "path": "/deployments/chipotle-hyphen-corona-del-mar/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Chipotle Mexican Grill"
+   ],
+   "robots": [
+    {
+     "name": "Hyphen Augmented Makeline",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2024-09-16",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2024-09-16",
+   "last_date": "2024-09-16"
+  },
+  {
+   "entry_id": "dep_chipotle_chippy_fountain_valley",
+   "kind": "deployment_case",
+   "title": "Chipotle Mexican Grill · Miso Robotics Chippy",
+   "path": "/deployments/chipotle-chippy-fountain-valley/",
+   "deployment_case": {
+    "deployment_id": "dep_chipotle_chippy_fountain_valley",
+    "path": "/deployments/chipotle-chippy-fountain-valley/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Chipotle Mexican Grill"
+   ],
+   "robots": [
+    {
+     "name": "Miso Robotics Chippy",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2022-09-27",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2022-09-27",
+   "last_date": "2022-09-27"
+  },
+  {
+   "entry_id": "dep_bedrock_capitol_aggregates_field_test",
+   "kind": "deployment_case",
+   "title": "Capitol Aggregates · Bedrock Robotics Retrofitted autonomous equipment",
+   "path": "/deployments/bedrock-capitol-aggregates-field-test/",
+   "deployment_case": {
+    "deployment_id": "dep_bedrock_capitol_aggregates_field_test",
+    "path": "/deployments/bedrock-capitol-aggregates-field-test/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Capitol Aggregates"
+   ],
+   "robots": [
+    {
+     "name": "Bedrock Robotics Retrofitted autonomous equipment",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "construction"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-07-17",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-07-17",
+   "last_date": "2025-07-17"
+  },
+  {
+   "entry_id": "dep_gecko_adnoc_gas_inspection",
+   "kind": "deployment_case",
+   "title": "ADNOC Gas · Gecko Robotics Inspection robots",
+   "path": "/deployments/gecko-adnoc-gas-inspection/",
+   "deployment_case": {
+    "deployment_id": "dep_gecko_adnoc_gas_inspection",
+    "path": "/deployments/gecko-adnoc-gas-inspection/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "ADNOC Gas"
+   ],
+   "robots": [
+    {
+     "name": "Gecko Robotics Inspection robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "industrial_inspection"
+   ],
+   "countries": [
+    "United Arab Emirates"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2025-11-02",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2025-11-02",
+   "last_date": "2025-11-02"
+  },
+  {
+   "entry_id": "dep_coco_wolt_helsinki",
+   "kind": "deployment_case",
+   "title": "Wolt · Coco Robotics Sidewalk delivery robots",
+   "path": "/deployments/coco-wolt-helsinki/",
+   "deployment_case": {
+    "deployment_id": "dep_coco_wolt_helsinki",
+    "path": "/deployments/coco-wolt-helsinki/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Wolt"
+   ],
+   "robots": [
+    {
+     "name": "Coco Robotics Sidewalk delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Finland"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-04-10",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-04-10",
+   "last_date": "2025-04-10"
+  },
+  {
+   "entry_id": "dep_coco_doordash_los_angeles",
+   "kind": "deployment_case",
+   "title": "DoorDash · Coco Robotics Sidewalk delivery robots",
+   "path": "/deployments/coco-doordash-los-angeles/",
+   "deployment_case": {
+    "deployment_id": "dep_coco_doordash_los_angeles",
+    "path": "/deployments/coco-doordash-los-angeles/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "Coco Robotics Sidewalk delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-04-10",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-04-10",
+   "last_date": "2025-04-10"
+  },
+  {
+   "entry_id": "dep_coco_doordash_chicago",
+   "kind": "deployment_case",
+   "title": "DoorDash · Coco Robotics Sidewalk delivery robots",
+   "path": "/deployments/coco-doordash-chicago/",
+   "deployment_case": {
+    "deployment_id": "dep_coco_doordash_chicago",
+    "path": "/deployments/coco-doordash-chicago/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "Coco Robotics Sidewalk delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-04-10",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-04-10",
+   "last_date": "2025-04-10"
+  },
+  {
+   "entry_id": "dep_chef_amys_kitchen",
+   "kind": "deployment_case",
+   "title": "Amy's Kitchen · Chef Robotics Food assembly robots",
+   "path": "/deployments/chef-amys-kitchen/",
+   "deployment_case": {
+    "deployment_id": "dep_chef_amys_kitchen",
+    "path": "/deployments/chef-amys-kitchen/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Amy's Kitchen"
+   ],
+   "robots": [
+    {
+     "name": "Chef Robotics Food assembly robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_serve_uber_koreatown",
+   "kind": "deployment_case",
+   "title": "Uber Eats · Serve Robotics Sidewalk delivery robots",
+   "path": "/deployments/serve-uber-koreatown/",
+   "deployment_case": {
+    "deployment_id": "dep_serve_uber_koreatown",
+    "path": "/deployments/serve-uber-koreatown/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Uber Eats"
+   ],
+   "robots": [
+    {
+     "name": "Serve Robotics Sidewalk delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2024-06-27",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2024-06-27",
+   "last_date": "2024-06-27"
+  },
+  {
+   "entry_id": "dep_serve_us_fleet_2025",
+   "kind": "deployment_case",
+   "title": "Serve Robotics · Serve Robotics Sidewalk delivery fleet",
+   "path": "/deployments/serve-us-fleet-2025/",
+   "deployment_case": {
+    "deployment_id": "dep_serve_us_fleet_2025",
+    "path": "/deployments/serve-us-fleet-2025/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Serve Robotics"
+   ],
+   "robots": [
+    {
+     "name": "Serve Robotics Sidewalk delivery fleet",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-03-11",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-03-11",
+   "last_date": "2026-03-11"
+  },
+  {
+   "entry_id": "dep_moxi_medical_city_dallas",
+   "kind": "deployment_case",
+   "title": "Medical City Healthcare · Diligent Robotics Moxi",
+   "path": "/deployments/moxi-medical-city-dallas/",
+   "deployment_case": {
+    "deployment_id": "dep_moxi_medical_city_dallas",
+    "path": "/deployments/moxi-medical-city-dallas/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Medical City Healthcare"
+   ],
+   "robots": [
+    {
+     "name": "Diligent Robotics Moxi",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Moxi by Diligent",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/diligent-moxi-23/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "23",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2020-12-20",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2020-12-20",
+   "last_date": "2020-12-20"
+  },
+  {
+   "entry_id": "dep_osaro_zenni_novato",
+   "kind": "deployment_case",
+   "title": "Zenni Optical · OSARO Robotic Bagging System",
+   "path": "/deployments/osaro-zenni-novato/",
+   "deployment_case": {
+    "deployment_id": "dep_osaro_zenni_novato",
+    "path": "/deployments/osaro-zenni-novato/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Zenni Optical"
+   ],
+   "robots": [
+    {
+     "name": "OSARO Robotic Bagging System",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2023-08-25",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2023-08-25",
+   "last_date": "2023-08-25"
+  },
+  {
+   "entry_id": "dep_pyka_heinen_us",
+   "kind": "deployment_case",
+   "title": "Heinen Brothers Agra Services · Pyka Pelican Spray",
+   "path": "/deployments/pyka-heinen-us/",
+   "deployment_case": {
+    "deployment_id": "dep_pyka_heinen_us",
+    "path": "/deployments/pyka-heinen-us/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Heinen Brothers Agra Services"
+   ],
+   "robots": [
+    {
+     "name": "Pyka Pelican Spray",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2024-08-08",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2024-08-08",
+   "last_date": "2024-08-08"
+  },
+  {
+   "entry_id": "dep_target_auto_rebin_network",
+   "kind": "deployment_case",
+   "title": "Target Corporation · Auto Re-bin",
+   "path": "/deployments/target-auto-rebin-network/",
+   "deployment_case": {
+    "deployment_id": "dep_target_auto_rebin_network",
+    "path": "/deployments/target-auto-rebin-network/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Target Corporation"
+   ],
+   "robots": [
+    {
+     "name": "Auto Re-bin",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2021-03-02",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2021-03-02",
+   "last_date": "2021-03-02"
+  },
+  {
+   "entry_id": "dep_gatik_walmart_bentonville",
+   "kind": "deployment_case",
+   "title": "Walmart Inc. · Gatik Autonomous box trucks",
+   "path": "/deployments/gatik-walmart-bentonville/",
+   "deployment_case": {
+    "deployment_id": "dep_gatik_walmart_bentonville",
+    "path": "/deployments/gatik-walmart-bentonville/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Walmart Inc."
+   ],
+   "robots": [
+    {
+     "name": "Gatik Autonomous box trucks",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2021-11-08",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2021-11-08",
+   "last_date": "2021-11-08"
+  },
+  {
+   "entry_id": "dep_starship_george_mason_fairfax",
+   "kind": "deployment_case",
+   "title": "George Mason University · Starship Technologies Campus delivery robots",
+   "path": "/deployments/starship-george-mason-fairfax/",
+   "deployment_case": {
+    "deployment_id": "dep_starship_george_mason_fairfax",
+    "path": "/deployments/starship-george-mason-fairfax/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "George Mason University"
+   ],
+   "robots": [
+    {
+     "name": "Starship Technologies Campus delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2023-01-30",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2023-01-30",
+   "last_date": "2023-01-30"
+  },
+  {
+   "entry_id": "dep_bear_servi_hawks_cay",
+   "kind": "deployment_case",
+   "title": "Hawks Cay Resort · Bear Robotics Servi",
+   "path": "/deployments/bear-servi-hawks-cay/",
+   "deployment_case": {
+    "deployment_id": "dep_bear_servi_hawks_cay",
+    "path": "/deployments/bear-servi-hawks-cay/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hawks Cay Resort"
+   ],
+   "robots": [
+    {
+     "name": "Bear Robotics Servi",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "hospitality"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_doordash_dot_phoenix",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Dot",
+   "path": "/deployments/doordash-dot-phoenix/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_dot_phoenix",
+    "path": "/deployments/doordash-dot-phoenix/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Dot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-03",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-03",
+   "last_date": "2026-12-03"
+  },
+  {
+   "entry_id": "dep_doordash_dot_tempe",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Dot",
+   "path": "/deployments/doordash-dot-tempe/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_dot_tempe",
+    "path": "/deployments/doordash-dot-tempe/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Dot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-03",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-03",
+   "last_date": "2026-12-03"
+  },
+  {
+   "entry_id": "dep_doordash_dot_mesa",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Dot",
+   "path": "/deployments/doordash-dot-mesa/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_dot_mesa",
+    "path": "/deployments/doordash-dot-mesa/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Dot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-03",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-03",
+   "last_date": "2026-12-03"
+  },
+  {
+   "entry_id": "dep_doordash_dot_gilbert",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Dot",
+   "path": "/deployments/doordash-dot-gilbert/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_dot_gilbert",
+    "path": "/deployments/doordash-dot-gilbert/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Dot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-03",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-03",
+   "last_date": "2026-12-03"
+  },
+  {
+   "entry_id": "dep_doordash_dot_chandler",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Dot",
+   "path": "/deployments/doordash-dot-chandler/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_dot_chandler",
+    "path": "/deployments/doordash-dot-chandler/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Dot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-03",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-03",
+   "last_date": "2026-12-03"
+  },
+  {
+   "entry_id": "dep_doordash_dot_scottsdale",
+   "kind": "deployment_case",
+   "title": "DoorDash · DoorDash Dot",
+   "path": "/deployments/doordash-dot-scottsdale/",
+   "deployment_case": {
+    "deployment_id": "dep_doordash_dot_scottsdale",
+    "path": "/deployments/doordash-dot-scottsdale/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "DoorDash"
+   ],
+   "robots": [
+    {
+     "name": "DoorDash Dot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-03",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-03",
+   "last_date": "2026-12-03"
+  },
+  {
+   "entry_id": "dep_ocado_kroger_pleasant_prairie",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-pleasant-prairie/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_pleasant_prairie",
+    "path": "/deployments/ocado-kroger-pleasant-prairie/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-11",
+    "as_recorded": "Unresolved"
+   },
+   "first_date": "2025-11-18",
+   "last_date": "2026-12-11"
+  },
+  {
+   "entry_id": "dep_ocado_kroger_frederick",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-frederick/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_frederick",
+    "path": "/deployments/ocado-kroger-frederick/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-11",
+    "as_recorded": "Unresolved"
+   },
+   "first_date": "2025-11-18",
+   "last_date": "2026-12-11"
+  },
+  {
+   "entry_id": "dep_ocado_kroger_groveland",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-groveland/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_groveland",
+    "path": "/deployments/ocado-kroger-groveland/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-11",
+    "as_recorded": "Unresolved"
+   },
+   "first_date": "2025-11-18",
+   "last_date": "2026-12-11"
+  },
+  {
+   "entry_id": "dep_sodexo_kiwibot_new",
+   "kind": "deployment_case",
+   "title": "Sodexo · Kiwibot Campus delivery robots",
+   "path": "/deployments/sodexo-kiwibot-new/",
+   "deployment_case": {
+    "deployment_id": "dep_sodexo_kiwibot_new",
+    "path": "/deployments/sodexo-kiwibot-new/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Sodexo"
+   ],
+   "robots": [
+    {
+     "name": "Kiwibot Campus delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2021-08-09",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2021-08-09",
+   "last_date": "2021-08-09"
+  },
+  {
+   "entry_id": "dep_sodexo_kiwibot_loyola",
+   "kind": "deployment_case",
+   "title": "Sodexo · Kiwibot Campus delivery robots",
+   "path": "/deployments/sodexo-kiwibot-loyola/",
+   "deployment_case": {
+    "deployment_id": "dep_sodexo_kiwibot_loyola",
+    "path": "/deployments/sodexo-kiwibot-loyola/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Sodexo"
+   ],
+   "robots": [
+    {
+     "name": "Kiwibot Campus delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2021-08-09",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2021-08-09",
+   "last_date": "2021-08-09"
+  },
+  {
+   "entry_id": "dep_sodexo_kiwibot_gonzaga",
+   "kind": "deployment_case",
+   "title": "Sodexo · Kiwibot Campus delivery robots",
+   "path": "/deployments/sodexo-kiwibot-gonzaga/",
+   "deployment_case": {
+    "deployment_id": "dep_sodexo_kiwibot_gonzaga",
+    "path": "/deployments/sodexo-kiwibot-gonzaga/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Sodexo"
+   ],
+   "robots": [
+    {
+     "name": "Kiwibot Campus delivery robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2021-08-09",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2021-08-09",
+   "last_date": "2021-08-09"
+  },
+  {
+   "entry_id": "dep_henn_na_nishikasai",
+   "kind": "deployment_case",
+   "title": "Henn na Hotel · Dinosaur reception robots",
+   "path": "/deployments/henn-na-nishikasai/",
+   "deployment_case": {
+    "deployment_id": "dep_henn_na_nishikasai",
+    "path": "/deployments/henn-na-nishikasai/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Henn na Hotel"
+   ],
+   "robots": [
+    {
+     "name": "Dinosaur reception robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "hospitality"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "In operation"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_henn_na_haneda",
+   "kind": "deployment_case",
+   "title": "Henn na Hotel · Reception robots",
+   "path": "/deployments/henn-na-haneda/",
+   "deployment_case": {
+    "deployment_id": "dep_henn_na_haneda",
+    "path": "/deployments/henn-na-haneda/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Henn na Hotel"
+   ],
+   "robots": [
+    {
+     "name": "Reception robots",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "hospitality"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "In operation"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_pratt_whitney_holt",
+   "kind": "deployment_case",
+   "title": "Pratt & Whitney · Robotic blue light scanning",
+   "path": "/deployments/pratt-whitney-holt/",
+   "deployment_case": {
+    "deployment_id": "dep_pratt_whitney_holt",
+    "path": "/deployments/pratt-whitney-holt/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Pratt & Whitney"
+   ],
+   "robots": [
+    {
+     "name": "Robotic blue light scanning",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "industrial_inspection"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-08-24",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-08-24",
+   "last_date": "2026-08-24"
+  },
+  {
+   "entry_id": "dep_nuro_walmart_houston",
+   "kind": "deployment_case",
+   "title": "Walmart Inc. · Nuro Autonomous delivery vehicles",
+   "path": "/deployments/nuro-walmart-houston/",
+   "deployment_case": {
+    "deployment_id": "dep_nuro_walmart_houston",
+    "path": "/deployments/nuro-walmart-houston/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Walmart Inc."
+   ],
+   "robots": [
+    {
+     "name": "Nuro Autonomous delivery vehicles",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2019-12-10",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2019-12-10",
+   "last_date": "2019-12-10"
+  },
+  {
+   "entry_id": "dep_nuro_uber_eats_2022",
+   "kind": "deployment_case",
+   "title": "Uber Eats · Nuro Autonomous delivery vehicles",
+   "path": "/deployments/nuro-uber-eats-2022/",
+   "deployment_case": {
+    "deployment_id": "dep_nuro_uber_eats_2022",
+    "path": "/deployments/nuro-uber-eats-2022/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Uber Eats"
+   ],
+   "robots": [
+    {
+     "name": "Nuro Autonomous delivery vehicles",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2022-09-08",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2022-09-08",
+   "last_date": "2022-09-08"
+  },
+  {
+   "entry_id": "dep_guss_global_orchards",
+   "kind": "deployment_case",
+   "title": "GUSS customers (aggregate cohort) · GUSS Automation Autonomous sprayers",
+   "path": "/deployments/guss-global-orchards/",
+   "deployment_case": {
+    "deployment_id": "dep_guss_global_orchards",
+    "path": "/deployments/guss-global-orchards/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "GUSS customers (aggregate cohort)"
+   ],
+   "robots": [
+    {
+     "name": "GUSS Automation Autonomous sprayers",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "Multiple countries (not named)"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-08-27",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-08-27",
+   "last_date": "2025-08-27"
+  },
+  {
+   "entry_id": "dep_deere_see_spray_2025",
+   "kind": "deployment_case",
+   "title": "See and Spray users (aggregate cohort) · John Deere See & Spray",
+   "path": "/deployments/deere-see-spray-2025/",
+   "deployment_case": {
+    "deployment_id": "dep_deere_see_spray_2025",
+    "path": "/deployments/deere-see-spray-2025/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "See and Spray users (aggregate cohort)"
+   ],
+   "robots": [
+    {
+     "name": "John Deere See & Spray",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-11-28",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-11-28",
+   "last_date": "2025-11-28"
+  },
+  {
+   "entry_id": "dep_dyna_commercial_folding",
+   "kind": "deployment_case",
+   "title": "Dyna commercial customers (unnamed cohort) · Dyna Robotics Paired stationary arms using DYNA-1",
+   "path": "/deployments/dyna-commercial-folding/",
+   "deployment_case": {
+    "deployment_id": "dep_dyna_commercial_folding",
+    "path": "/deployments/dyna-commercial-folding/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Dyna commercial customers (unnamed cohort)"
+   ],
+   "robots": [
+    {
+     "name": "Dyna Robotics Paired stationary arms using DYNA-1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "commercial_services"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-04-29",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-04-29",
+   "last_date": "2025-04-29"
+  },
+  {
+   "entry_id": "dep_ocado_kroger_dallas",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Ocado Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-dallas/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_dallas",
+    "path": "/deployments/ocado-kroger-dallas/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Ocado Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_ocado_kroger_atlanta",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Ocado Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-atlanta/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_atlanta",
+    "path": "/deployments/ocado-kroger-atlanta/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Ocado Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_ocado_kroger_detroit",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Ocado Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-detroit/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_detroit",
+    "path": "/deployments/ocado-kroger-detroit/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Ocado Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_ocado_kroger_denver",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Ocado Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-denver/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_denver",
+    "path": "/deployments/ocado-kroger-denver/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Ocado Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_ocado_kroger_phoenix",
+   "kind": "deployment_case",
+   "title": "The Kroger Co. · Ocado Automated fulfillment system",
+   "path": "/deployments/ocado-kroger-phoenix/",
+   "deployment_case": {
+    "deployment_id": "dep_ocado_kroger_phoenix",
+    "path": "/deployments/ocado-kroger-phoenix/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Kroger Co."
+   ],
+   "robots": [
+    {
+     "name": "Ocado Automated fulfillment system",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": null,
+   "last_date": null
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",
