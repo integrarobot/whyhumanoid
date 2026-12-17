@@ -40,16 +40,22 @@ Commands
   compare-results <res-…> <res-…>  Whether two results may be compared and why; never a ranking (public)
   evidence-events [--benchmark bm-…]
                                    Published changes to benchmark evidence (public)
+  capabilities [operation] [--task text] [--capability cap-…] [--interface id] [--robot ref] [--territory CC]
+               [--since YYYY-MM-DD] [--detail brief|full]
+                                   Robot tasks and agent capabilities: find_capabilities, check_agent_compatibility,
+                                   get_capability_history, assess_task_feasibility or get_relevant_changes; without
+                                   an operation, the accepted values (public). find_capabilities and
+                                   assess_task_feasibility are brief unless you ask for --detail full
   account                          Your access and subscription state (needs a key)
   watchlists list | targets <type> [--query text] | show <wl_id>
              changes <wl_id> [--view since_review|history] [--from d] [--to d] [--limit n] [--cursor c]
              create --name text --criteria type:value[,type:value] [--match any|all]
                                    (criteria types also include benchmark, benchmark_protocol,
-                                   evaluated_configuration and evaluation_task)
+                                   evaluated_configuration, evaluation_task, software_profile and commercial_offer)
              edit <wl_id> [--name text] [--criteria ...] [--match any|all] [--revision n]
              review <wl_id> --token <review_token from changes> | delete <wl_id>
                                    Your private watchlists (needs a key with a watchlist grant: read, or write
-                                   for create, edit, review and delete). Types: company, robot, deployment, sector,
+                                   for create, edit, review and delete). Deployment types: company, robot, deployment, sector,
                                    task_category, country. Reading never marks changes reviewed.
 
 Options
@@ -84,7 +90,7 @@ async function call(base, path, key, { method = 'GET', body: payload } = {}) {
   if (response.status === 403 && /^watchlist_/.test(body.error ?? '')) throw new Error(`${body.detail ?? 'This key has no watchlist access.'} Manage it at https://whyhumanoid.com/app/#keys`);
   if (response.status === 403) throw new Error('This needs an active data subscription: https://whyhumanoid.com/subscribe/');
   if (response.status === 429) throw new Error(`Fair-use limit reached; try again in ${response.headers.get('retry-after') ?? 'a few'} seconds.`);
-  if (!response.ok) throw new Error(`The API answered ${response.status} (${body.error ?? 'error'}${body.detail ? `: ${body.detail}` : ''}). Help: javier@integrarobot.com`);
+  if (!response.ok) throw new Error(`The API answered ${response.status} (${body.error ?? 'error'}${body.detail ? `: ${typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)}` : ''}). Help: javier@integrarobot.com`);
   return body;
 }
 
@@ -167,6 +173,12 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
       for (const k of command === 'evaluations' ? ['benchmark', 'protocol', 'configuration', 'result'] : ['benchmark']) if (opts[k] !== undefined) p.set(k, opts[k]);
       result = await call(api, `/v1/atlases/${command === 'evaluations' ? 'evaluated-configurations' : 'benchmark-evidence-events'}${[...p].length ? `?${p}` : ''}`, key);
     }
+  } else if (command === 'capabilities') {
+    // Robot tasks and agent capabilities (17 Dec 2026): the same service as /v1/capabilities and the MCP tool.
+    const p = new URLSearchParams();
+    if (args[0] !== undefined) p.set('op', args[0]);
+    for (const k of ['task', 'capability', 'interface', 'robot', 'territory', 'since', 'detail']) if (opts[k] !== undefined) p.set(k, opts[k]);
+    result = await call(api, `/v1/capabilities${[...p].length ? `?${p}` : ''}`, key);
   } else if (command === 'watchlists') {
     // Private watchlists (7 Dec 2026): the same routes as the web app; the key needs an explicit watchlist grant.
     if (!key) throw new Error('watchlists needs an API key with a watchlist grant (WHYHUMANOID_API_KEY or --key)');

@@ -15,7 +15,9 @@
 // print, exports and the diagnostic request, gated sections unchanged, 320 to 1440 px; the planning assistant with a
 // scripted provider (no call until asked, disclosure first, checked sources, drafts through the editor, unsaved changes
 // as a labelled draft, case switch, a new conversation during an answer, availability recovery and sign-out, keyboard,
-// live region, placement after the section lead and before the example and controls, 320 to 1440 px); no script errors.
+// live region, placement after the section lead and before the example and controls, 320 to 1440 px); a watchlist opened
+// from the plan (read only on request, new withdrawn offer with its effect, way back, plan unchanged and never sent or
+// stored, another account and sign-out see nothing); no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -44,7 +46,10 @@ const server = createServer(async (req, res) => {
   const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
   if (!['index.html', 'premium.js'].includes(file)) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': file.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' });
-  res.end(readFileSync(`${root}server/public/${file}`));
+  // Keep the synthetic fixture offline. Omit only the static font links and
+  // keep every script and the strict per-request origin checks intact.
+  const source = readFileSync(`${root}server/public/${file}`, 'utf8');
+  res.end(file === 'index.html' ? source.replace(/^<link rel="(?:preconnect|stylesheet)" href="https:\/\/fonts\.(?:googleapis|gstatic)\.com(?:\/[^"]*)?"(?: crossorigin)?>$/gm, '') : source);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 // localhost (not 127.0.0.1) so the browser keeps the session cookie on plain http.
@@ -61,7 +66,7 @@ const { createScriptedProvider, mockAnswer, mockToolCall } = await import('../se
 const { ASSISTANT_DEFAULTS } = await import('../server/src/planner/assistant/budget.js');
 let assistantScript = () => mockAnswer({ answer: 'Default answer.', points: [], proposals: [], missing_information: [] });
 const assistantProvider = createScriptedProvider((body, n, opts) => assistantScript(body, n, opts));
-const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base], operatorEnrollCodeSha256: await sha256Hex(OPERATOR_CODE), plannerAssistant: { ...ASSISTANT_DEFAULTS, enabled: true } }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} }, fetchPublic: async () => new Response('not found', { status: 404 }), assistantProvider });
+const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base], operatorEnrollCodeSha256: await sha256Hex(OPERATOR_CODE), plannerAssistant: { ...ASSISTANT_DEFAULTS, enabled: true } }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} }, fetchPublic: async (path) => (ctx.publicFiles.has(path) ? new Response(ctx.publicFiles.get(path), { headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 })), assistantProvider });
 
 // Seed: a delivered case and a second, free case for the same owner; a free-only owner.
 const A = await deliveredCase(ctx, 'owner@example.com', FIXTURES.agriculture, { sendWebhook, T0, operatorSignIn });
@@ -1311,6 +1316,94 @@ try {
     await page.waitForFunction(() => /No agent has access to this case/.test(document.getElementById('pl-grants')?.textContent || ''));
     check(!(await toolNames()).includes('get_deployment_plan'), 'after revoking in the UI the key has no plan tools');
     check((await ctx.call('GET', `/v1/planner/cases/${A.caseId}`, { token: key })).status === 404, 'after revoking the key cannot read the case');
+  }
+  // A watchlist opened from the plan (17 Dec 2026), with synthetic offers: the lists are read only on request, the plan is
+  // neither sent, stored nor changed, and nothing crosses accounts or survives sign-out.
+  {
+    const { buildOffersSnapshot, readOffers } = await import('../server/src/offers/atlas.js');
+    const { OFFERS_PATH } = await import('../server/src/offers/public.js');
+    const { syntheticRecords, syntheticWorkbook } = await import('./fixtures/commercial-offers/synthetic.mjs');
+    const setOffers = (records) => ctx.publicFiles.set(OFFERS_PATH, JSON.stringify(buildOffersSnapshot(readOffers(syntheticWorkbook(records)), { exportedAt: '2027-02-01T00:00:00.000Z' })));
+    const LIST = 'Supplier offers to follow';
+    setOffers(syntheticRecords());
+    const made = await ctx.call('POST', '/v1/watchlists', { token: A.session, body: { name: LIST, criteria: [{ type: 'commercial_offer', value: 'off_synth_legacy' }] } });
+    check(made.status === 201, 'watchlist: the owner has a list that follows an offer');
+    // The withdrawal was only recorded; now it is published.
+    ctx.setNow(ctx.now() + 60);
+    const published = syntheticRecords();
+    published.offers.find((o) => o.offer_version_id === 'ofv_synth_legacy_v2').first_published_at = new Date(ctx.now() * 1000).toISOString();
+    setOffers(published);
+    ctx.setNow(ctx.now() + 60);
+
+    const planName = (await apiCase(A.caseId)).case.name;
+    const planState = async () => { const v = await apiCase(A.caseId); return JSON.stringify([v.case, v.items, v.history]); };
+    const planBefore = await planState();
+    const wp = await signedIn('owner@example.com', { width: 1280, height: 900 });
+    const calls = [];
+    wp.on('request', (r) => { if (r.url().includes('/v1/watchlists')) calls.push({ method: r.method(), text: `${r.url()} ${r.postData() || ''}` }); });
+    const entryOf = (pg) => pg.locator('#pl-body section.panel').filter({ hasText: 'Follow what could change this plan' });
+    const storage = () => wp.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
+    const choose = async () => { await entryOf(wp).getByRole('button', { name: 'Choose a watchlist' }).click(); await entryOf(wp).locator('a', { hasText: LIST }).waitFor(); };
+
+    await go(wp, `#planner/${A.caseId}`);
+    check(await entryOf(wp).count() === 1 && calls.length === 0, 'watchlist: the plan overview offers it and reads no list until asked');
+    const storedBefore = await storage();
+    await choose();
+    check(calls.length === 1 && calls[0].method === 'GET' && /1 new/.test(await entryOf(wp).textContent()), 'watchlist: choosing reads the lists once and shows one new change');
+    for (const width of [320, 390, 1280]) {
+      await wp.setViewportSize({ width, height: 900 });
+      check((await overflow(wp)) <= 0, `watchlist: the chooser fits at ${width}px`);
+    }
+    await entryOf(wp).locator('a', { hasText: LIST }).click();
+    await wp.waitForSelector('.wl-item');
+    const opened = (await wp.textContent('#db-panel')).replace(/\s+/g, ' ');
+    check(opened.includes(`Opened from your plan “${planName}”. Nothing here changes it`), 'watchlist: the list says which plan it was opened from and that it changes nothing');
+    check(/Offer withdrawn/.test(opened) && /Economics: Revisit the earlier conclusion\./.test(opened) && /Technical fit: Earlier conclusion not affected\./.test(opened), 'watchlist: the withdrawn offer shows its effect on the assessment');
+    check(await wp.locator('.wl-item button, .wl-item input, .wl-item form').count() === 0, 'watchlist: a change has no control to approve or edit the plan');
+    check((await storage()) === storedBefore, 'watchlist: opening it from the plan stores nothing in the browser');
+    if (shots) await wp.screenshot({ path: `${shots}/planner-watchlist-1280.png`, fullPage: true });
+    await wp.click('#wl-review');
+    await wp.waitForFunction(() => /No matching published changes since your last review/.test(document.getElementById('db-panel').textContent));
+    check((await planState()) === planBefore, 'watchlist: reading and reviewing it changes nothing in the plan or its history');
+    await wp.getByRole('link', { name: 'Back to the plan' }).click();
+    await wp.waitForFunction((h) => location.hash === h && /Follow what could change this plan/.test(document.getElementById('pl-body')?.textContent || ''), `#planner/${A.caseId}`);
+    check((await wp.textContent('#db-title')) === planName, 'watchlist: the link goes back to the same plan');
+    await go(wp, '#watchlists');
+    check(!/Opened from your plan/.test(await wp.textContent('#db-panel')), 'watchlist: opened from the navigation, it names no plan');
+
+    // An unreadable source is said in the plan, never shown as nothing new.
+    ctx.publicFiles.delete(OFFERS_PATH);
+    await go(wp, `#planner/${A.caseId}`);
+    await choose();
+    check(/Not available now/.test(await entryOf(wp).textContent()) && !/Nothing new/.test(await entryOf(wp).textContent()), 'watchlist: an unreadable source is shown as not available');
+    setOffers(published);
+    await go(wp, `#planner/${A.caseId}/tasks`);
+    check(await entryOf(wp).count() === 0, 'watchlist: other sections do not repeat it');
+
+    // Another account: its own lists only, and no entry in the locked Options section.
+    const fp = await signedIn('free@example.com', { width: 390, height: 860 });
+    await go(fp, `#planner/${free.caseId}`);
+    await entryOf(fp).getByRole('button', { name: 'Choose a watchlist' }).click();
+    await fp.waitForFunction(() => /You have no watchlists yet/.test(document.getElementById('pl-body').textContent));
+    check(!(await fp.content()).includes(LIST) && (await overflow(fp)) <= 0, 'watchlist: another account sees only its own lists');
+    await go(fp, `#planner/${free.caseId}/options`);
+    check(await entryOf(fp).count() === 0 && await fp.locator('#pl-body .pl-locked').count() === 1, 'watchlist: the locked Options section stays locked');
+    await fp.context().close();
+
+    // From Options the way back keeps the section; sign-out removes the plan and the list.
+    await go(wp, `#planner/${A.caseId}/options`);
+    await choose();
+    await entryOf(wp).locator('a', { hasText: LIST }).click();
+    await wp.waitForSelector('.wl-tabs');
+    check((await wp.getByRole('link', { name: 'Back to the plan' }).getAttribute('href')) === `#planner/${A.caseId}/options`, 'watchlist: opened from Options, the way back is Options');
+    check(calls.every((c) => !c.text.includes(A.caseId) && !c.text.includes(planName) && !c.text.includes(encodeURIComponent(planName))), 'watchlist: no request carries the plan id or name');
+    await wp.click('#signout');
+    await wp.waitForFunction(() => document.getElementById('who').hidden);
+    await wp.waitForTimeout(300);
+    const after = await wp.textContent('body');
+    check(!after.includes(planName) && !after.includes(LIST), 'watchlist: sign-out removes the plan name and the list');
+    await wp.context().close();
+    ctx.publicFiles.delete(OFFERS_PATH);
   }
   // The planning assistant (3 Dec 2026), with a scripted provider on the local server (the browser only talks to this
   // origin): no call while pages open, sections change or autosave runs; the disclosure before the first question; the

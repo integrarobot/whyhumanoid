@@ -10,8 +10,9 @@
 //   a region instead of a country or a value that does not exist is refused, never broadened.
 // - match "any": a change matches when at least one criterion matches; "all": when every criterion matches. A criterion
 //   matches a milestone when one of its records satisfies it (all records of a milestone belong to one case).
-// - Summary coverage: reviewed Deployments case history milestones only (the Deployment Updates tab). Other catalogue
-//   categories have no versioned change stream yet and are never reported as tracked.
+// - Summary coverage: reviewed Deployments case history milestones (the Deployment Updates tab), benchmark evidence
+//   milestones, reviewed software events and commercial offer versions. Other catalogue categories have no versioned
+//   change stream yet and are never reported as tracked.
 // - Matching reads only public values and identities, so it is the same for every account; what an item shows follows
 //   the reader's catalogue access (full or public), and a public item never holds a paid value.
 // - New since review: a product update the server's review ledger has sequenced after the list's review boundary.
@@ -22,25 +23,42 @@ import { CHANGE_TYPE_LABELS, ORIGIN_LABELS, sourceInterval, sourcePeriods } from
 import { CHANGE_CLASSES, CHANGE_KINDS, fingerprint, servedMilestones } from '../benchmarks/events.js';
 import { deploymentCountries, sourcePeriod } from '../public/status.js';
 import { caseSlug } from '../public/cases.js';
+import { SITE } from './impact.js';
+import { offerEntries, offerItemOf, offerTargets } from './offer-events.js';
+import { softwareEntries, softwareItemOf } from './software-events.js';
 
-// Two families of criteria (WH-EVAL3, 7 Dec 2026): Deployments criteria match Deployments case history milestones;
-// benchmark criteria match published benchmark evidence milestones (data/benchmarks/evidence-events.json). A criterion
-// never matches the other family, so "all" across families is refused rather than silently matching nothing.
+// Families of criteria: Deployments criteria match Deployments case history milestones; benchmark criteria (WH-EVAL3)
+// match published benchmark evidence milestones; a software profile (WH-AGENTS P2) matches its reviewed software events and
+// a commercial offer its published versions. A criterion never matches another family, so "all" across families is refused
+// rather than silently matching nothing.
 export const DEPLOYMENT_CRITERIA = Object.freeze(['company', 'robot', 'deployment', 'sector', 'task_category', 'country']);
 export const BENCHMARK_CRITERIA = Object.freeze(['benchmark', 'benchmark_protocol', 'evaluated_configuration', 'evaluation_task']);
-export const CRITERION_TYPES = Object.freeze([...DEPLOYMENT_CRITERIA, ...BENCHMARK_CRITERIA]);
-export const CRITERION_LABELS = Object.freeze({ company: 'Company', robot: 'Robot model', deployment: 'Deployment case', sector: 'Sector', task_category: 'Task category', country: 'Deployment country', benchmark: 'Benchmark', benchmark_protocol: 'Benchmark protocol', evaluated_configuration: 'Evaluated configuration', evaluation_task: 'Benchmark task' });
-const familyOf = (type) => (BENCHMARK_CRITERIA.includes(type) ? 'benchmark' : 'deployment');
+export const CRITERION_TYPES = Object.freeze([...DEPLOYMENT_CRITERIA, ...BENCHMARK_CRITERIA, 'software_profile', 'commercial_offer']);
+export const CRITERION_LABELS = Object.freeze({ company: 'Company', robot: 'Robot model', deployment: 'Deployment case', sector: 'Sector', task_category: 'Task category', country: 'Deployment country', benchmark: 'Benchmark', benchmark_protocol: 'Benchmark protocol', evaluated_configuration: 'Evaluated configuration', evaluation_task: 'Benchmark task', software_profile: 'Software or agent capability', commercial_offer: 'Commercial offer' });
+const familyOf = (type) => (BENCHMARK_CRITERIA.includes(type) ? 'benchmark' : type === 'software_profile' ? 'software' : type === 'commercial_offer' ? 'offer' : 'deployment');
+// The published source each family needs beyond Deployments: its flag in the targets and its bounded 503.
+const SOURCES = Object.freeze({
+  benchmark: { flag: 'evidence', code: 'benchmark_evidence_unavailable', name: 'Benchmark evidence' },
+  software: { flag: 'software', code: 'software_events_unavailable', name: 'Software events' },
+  offer: { flag: 'offers', code: 'commercial_offers_unavailable', name: 'Commercial offers' },
+});
+// The families a (possibly unvalidated) list of criteria refers to, so only the sources it needs are read.
+export const familiesOf = (criteria) => new Set((Array.isArray(criteria) ? criteria : []).map((c) => familyOf(c?.type)));
+// The first source these criteria need that could not be read, or null.
+export function missingSource(criteria, targets) {
+  for (const f of familiesOf(criteria)) if (SOURCES[f] && !targets[SOURCES[f].flag]) return SOURCES[f];
+  return null;
+}
 export const MATCH_MODES = Object.freeze(['any', 'all']);
 export const LIMITS = Object.freeze({ lists: 20, criteria: 25, name: 80, page: { min: 1, max: 50, fallback: 20 }, targets: 50 });
-export const SITE = 'https://whyhumanoid.com';
+export { SITE };
 
 export const COVERAGE = Object.freeze({
   source: 'deployment-updates',
-  sources: ['deployment-updates', 'benchmark-evidence-events'],
-  tracked: 'Reviewed milestones of Deployments case histories (new evidence, stage changes, new tasks or expansions, corroboration, reported results, catalogue corrections and reported pauses or closures), and published benchmark evidence milestones of the Robotics Evaluation Atlas and its evaluated configurations (new coverage, measured changes within one protocol, configuration and task, corrections, revisions and withdrawals).',
-  not_tracked: 'Changes to robot, company, component, software, offer, integrator, dataset, report and news pages are not tracked here yet. Deployments records without a reviewed history milestone, and benchmark text that changes no published record, are not tracked either.',
-  scope_note: 'A summary covers what Why Humanoid? has published. It does not claim that nothing else happened in the industry. Benchmark results are reported by their sources, not replicated; a change is never a ranking, a cause or proof that a robot is ready.',
+  sources: ['deployment-updates', 'benchmark-evidence-events', 'software-decision-events', 'commercial-offer-changes'],
+  tracked: 'Reviewed milestones of Deployments case histories (new evidence, stage changes, new tasks or expansions, corroboration, reported results, catalogue corrections and reported pauses or closures), published benchmark evidence milestones of the Robotics Evaluation Atlas and its evaluated configurations (new coverage, measured changes within one protocol, configuration and task, corrections, revisions and withdrawals), reviewed software, interface and capability events of software profiles, and the recorded versions of commercial offers (new terms, withdrawals).',
+  not_tracked: 'Changes to robot, company, component, integrator, dataset, report and news pages are not tracked here yet. Deployments records without a reviewed history milestone, benchmark text that changes no published record, and software profile edits without a reviewed event are not tracked either.',
+  scope_note: 'A summary covers what whyhumanoid has published. It does not claim that nothing else happened in the industry. Benchmark results are reported by their sources, not replicated; a change is never a ranking, a cause or proof that a robot is ready. A change can reopen a conclusion of your assessment; it never approves one.',
 });
 
 const REGION = /^(europe|europa|european union|eu|ue|asia|africa|áfrica|oceania|oceanía|america|américa|americas|north america|norteamérica|norteamerica|south america|sudamérica|sudamerica|latin america|latinoamérica|latinoamerica|emea|apac|worldwide|global|middle east)$/i;
@@ -62,7 +80,8 @@ const fail = (code, detail, status) => { throw new WatchInputError(code, detail,
 
 // graph: the public ('preview') relations graph, or null. records: the public Deployments rows (DEPLOYMENTS_PUBLIC).
 // Returns the identity index used to validate criteria, offer choices and explain matches.
-export function buildTargets({ graph = null, records = [], events = null } = {}) {
+// software: readSoftwareSource (software-events.js) or null. offers: the offer index of the published snapshot, or null.
+export function buildTargets({ graph = null, records = [], events = null, software = null, offers = null } = {}) {
   const byRecord = new Map();
   for (const r of graph?.records ?? []) if (r?.record_id) byRecord.set(String(r.record_id), r);
   const companies = new Map();
@@ -87,7 +106,7 @@ export function buildTargets({ graph = null, records = [], events = null } = {})
   const protocols = new Map(Object.entries(cat.protocols ?? {}).map(([id, p]) => [id, { id, name: p.name }]));
   const configurations = new Map(Object.entries(cat.configurations ?? {}).map(([id, c]) => [id, { id, name: `${c.name} (${cat.protocols?.[c.protocol_id]?.name ?? c.protocol_id})` }]));
   const evalTasks = new Map(Object.entries(cat.tasks ?? {}).map(([id, t]) => [id, { id, name: `${cat.benchmarks?.[t.benchmark_id]?.name ?? t.benchmark_id}: ${t.task || 'all tasks'}` }]));
-  return { graph: Boolean(graph), evidence: Boolean(events), byRecord, companies, robots, cases, sectors, tasks, countries, benchmarks, protocols, configurations, evalTasks };
+  return { graph: Boolean(graph), evidence: Boolean(events), software: Boolean(software), offers: Boolean(offers), byRecord, companies, robots, cases, sectors, tasks, countries, benchmarks, protocols, configurations, evalTasks, softwareProfiles: software?.profiles ?? new Map(), commercialOffers: offerTargets(offers) };
 }
 
 // The benchmark evidence milestones as watch entries: served view only (withdrawn values already removed). Baseline
@@ -108,13 +127,14 @@ export function benchmarkEntries(eventsFile) {
     benchmark_name: eventsFile.catalogue?.benchmarks?.[m.benchmark_id]?.name ?? m.benchmark_id,
   }));
 }
-// Deployments history model plus benchmark entries: one list for matching, windows and the review ledger.
-export function combineModels(model, eventsFile) {
-  return { ...model, entries: [...model.entries, ...benchmarkEntries(eventsFile)] };
+// Deployments history model plus the other sources' entries: one list for matching, windows and the review ledger.
+export function combineModels(model, eventsFile, { software = null, offers = null } = {}) {
+  return { ...model, entries: [...model.entries, ...benchmarkEntries(eventsFile), ...softwareEntries(software), ...offerEntries(offers)] };
 }
-// The published state the history cursors are bound to: Deployments snapshot and benchmark evidence state together.
-export function combinedSnapshot(snapshot, eventsFile) {
-  return `${String(snapshot ?? '').slice(0, 150)}|be:${eventsFile ? fingerprint(eventsFile.state ?? null) : 'none'}`;
+// The published state the history cursors are bound to: every source read for this request together.
+export function combinedSnapshot(snapshot, eventsFile, { software = null, offers = null } = {}) {
+  const more = software || offers ? `|x:${fingerprint([software?.state ?? null, offers?.snap.content_sha256 ?? null])}` : '';
+  return `${String(snapshot ?? '').slice(0, 150)}|be:${eventsFile ? fingerprint(eventsFile.state ?? null) : 'none'}${more}`;
 }
 
 export const caseUrl = (dep) => `${SITE}/deployments/${caseSlug(dep)}/`;
@@ -125,8 +145,8 @@ function caseName(records) {
   return [org, robot].filter(Boolean).join(' · ') || str(r.deployment_id);
 }
 
-const TARGET_MAP = { company: 'companies', robot: 'robots', deployment: 'cases', sector: 'sectors', task_category: 'tasks', country: 'countries', benchmark: 'benchmarks', benchmark_protocol: 'protocols', evaluated_configuration: 'configurations', evaluation_task: 'evalTasks' };
-const evidenceUnavailable = () => fail('benchmark_evidence_unavailable', 'Benchmark evidence is not available right now; try again later.', 503);
+const TARGET_MAP = { company: 'companies', robot: 'robots', deployment: 'cases', sector: 'sectors', task_category: 'tasks', country: 'countries', benchmark: 'benchmarks', benchmark_protocol: 'protocols', evaluated_configuration: 'configurations', evaluation_task: 'evalTasks', software_profile: 'softwareProfiles', commercial_offer: 'commercialOffers' };
+const needSource = (type, targets) => { const s = missingSource([{ type }], targets); if (s) fail(s.code, `${s.name} cannot be read right now; try again later.`, 503); };
 const keyOf = (type, value) => (['sector', 'task_category', 'country'].includes(type) ? human(value) : str(value));
 
 // Choices for a picker: at most LIMITS.targets, filtered by a case-insensitive substring of the name or id.
@@ -135,7 +155,7 @@ export function findTargets(targets, { type, q = '' } = {}) {
   const query = str(q).toLowerCase();
   if (query.length > 100) fail('invalid_query', 'q is at most 100 characters');
   if ((type === 'company' || type === 'robot') && !targets.graph) fail('identity_index_unavailable', 'Company and robot identities are not available right now.', 503);
-  if (familyOf(type) === 'benchmark' && !targets.evidence) evidenceUnavailable();
+  needSource(type, targets);
   const all = [...targets[TARGET_MAP[type]].values()];
   const hits = all.filter((t) => !query || t.name.toLowerCase().includes(query) || t.id.toLowerCase().includes(query))
     .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
@@ -171,7 +191,7 @@ export function validCriteria(raw, targets) {
     if (typeof value !== 'string' || !value.trim() || value.length > 200 || CONTROL.test(value)) fail('invalid_criteria', `criteria[${i}].value is required plain text of up to 200 characters`);
     if (c.type === 'country' && REGION.test(value.trim())) fail('unsupported_predicate', `criteria[${i}]: "${value.trim()}" is a region. Watchlists match recorded deployment countries only; add each country instead.`);
     if ((c.type === 'company' || c.type === 'robot') && !targets.graph) fail('identity_index_unavailable', 'Company and robot identities are not available right now.', 503);
-    if (familyOf(c.type) === 'benchmark' && !targets.evidence) evidenceUnavailable();
+    needSource(c.type, targets);
     const target = targets[TARGET_MAP[c.type]].get(keyOf(c.type, value));
     if (!target) fail('unknown_target', `criteria[${i}]: no ${CRITERION_LABELS[c.type].toLowerCase()} "${value.trim()}" in the current catalogue. Use GET /v1/watchlists/targets?type=${c.type} to choose one.`);
     out.set(`${c.type}|${target.id}`, { type: c.type, value: target.id, label: target.name });
@@ -179,13 +199,16 @@ export function validCriteria(raw, targets) {
   return [...out.values()].sort((a, b) => CRITERION_TYPES.indexOf(a.type) - CRITERION_TYPES.indexOf(b.type) || a.value.localeCompare(b.value));
 }
 
-// match "all" needs one milestone to satisfy every criterion; Deployments and benchmark milestones are different
-// records, so "all" across the two families could never match and is refused.
+// match "all" needs one change to satisfy every criterion. Changes of different families are different records, and a
+// software event or an offer version belongs to exactly one profile or offer, so these combinations could never match and
+// are refused.
 export function checkCombination(criteria, match) {
-  if (match === 'all' && new Set(criteria.map((c) => familyOf(c.type))).size > 1) fail('incompatible_criteria', 'match "all" cannot combine Deployments criteria (company, robot, deployment, sector, task_category, country) with benchmark criteria (benchmark, benchmark_protocol, evaluated_configuration, evaluation_task): no single change is both. Use match "any", or two lists.');
+  if (match !== 'all') return criteria;
+  const families = familiesOf(criteria);
+  if (families.size > 1) fail('incompatible_criteria', 'match "all" cannot combine Deployments criteria (company, robot, deployment, sector, task_category, country), benchmark criteria (benchmark, benchmark_protocol, evaluated_configuration, evaluation_task), software_profile and commercial_offer with each other: no single change is both. Use match "any", or separate lists.');
+  if (criteria.length > 1 && (families.has('software') || families.has('offer'))) fail('incompatible_criteria', 'match "all" cannot hold two software profiles or two commercial offers: each change belongs to one. Use match "any".');
   return criteria;
 }
-export const hasBenchmarkCriteria = (criteria) => criteria.some((c) => familyOf(c.type) === 'benchmark');
 
 // ---- Matching ---------------------------------------------------------------------------------------------------------
 
@@ -203,7 +226,9 @@ function benchmarkMatch(c, entry) {
 }
 function criterionMatch(c, entry, records, targets) {
   if (entry.kind === 'benchmark') return benchmarkMatch(c, entry);
-  if (familyOf(c.type) === 'benchmark') return null;
+  if (entry.kind === 'software') return c.type === 'software_profile' && entry.profile_id === c.value ? { via: 'software profile', record_ids: [] } : null;
+  if (entry.kind === 'offer') return c.type === 'commercial_offer' && entry.offer_id === c.value ? { via: 'commercial offer', record_ids: [] } : null;
+  if (familyOf(c.type) !== 'deployment') return null;
   const hit = (via, ids) => (ids.length ? { via, record_ids: ids } : null);
   const ids = (pred) => records.filter(pred).map((r) => str(r.record_id));
   switch (c.type) {
@@ -294,8 +319,14 @@ function benchmarkItemOf({ entry, reasons }, { seq, reviewedSeq }) {
 }
 
 // One summary item. scope 'full' adds the subscriber fields; 'public' never reads them (the model holds none).
-export function itemOf({ entry, view, reasons }, { scope, seq = null, reviewedSeq = 0 }) {
+// today: the day an offer's stated validity is read at.
+export function itemOf({ entry, view, reasons }, { scope, seq = null, reviewedSeq = 0, today = null }) {
   if (entry.kind === 'benchmark') return benchmarkItemOf({ entry, reasons }, { seq, reviewedSeq });
+  // Software events and offers are public data, the same for every scope.
+  if (entry.kind === 'software' || entry.kind === 'offer') {
+    const item = entry.kind === 'offer' ? offerItemOf({ entry }, { today }) : softwareItemOf({ entry });
+    return { ...item, new_since_review: seq !== null && seq > reviewedSeq, matched_because: reasons.map((r) => ({ type: r.type, value: r.value, label: r.label, via: r.via, record_ids: r.record_ids })) };
+  }
   const e = entry;
   const recs = view.records;
   const full = scope === 'full';
@@ -401,7 +432,7 @@ export function checkCursor(c, { view, revision, window, snapshot }) {
       || !KEY_TEXT(k.s, 10) || !KEY_TEXT(k.t, 10) || !KEY_TEXT(k.id, 100) || !k.id) bad();
   }
   if (c.r !== revision) fail('watchlist_changed', 'The watchlist criteria changed since this page; start again without a cursor.', 409);
-  if (view === 'history' && c.n !== (snapshot ?? null)) fail('snapshot_changed', 'The published Deployments history changed since this page; start again without a cursor.', 409);
+  if (view === 'history' && c.n !== (snapshot ?? null)) fail('snapshot_changed', 'The published history changed since this page; start again without a cursor.', 409);
   return c;
 }
 
@@ -454,7 +485,7 @@ export function summarise({ matched, seqOf, watchlist, scope, view, window, limi
     const after = cursor ? Number(cursor.s) : 0;
     const rest = unread.filter((m) => m.seq > after);
     const page = rest.slice(0, limit);
-    items = page.map((m) => itemOf(m, { scope, seq: m.seq, reviewedSeq: reviewed }));
+    items = page.map((m) => itemOf(m, { scope, seq: m.seq, reviewedSeq: reviewed, today }));
     if (page.length) token = page.at(-1).seq;
     if (rest.length > limit) next = cursorState({ view, revision: watchlist.revision, seq: page.at(-1).seq });
   } else {
@@ -462,13 +493,13 @@ export function summarise({ matched, seqOf, watchlist, scope, view, window, limi
     total = inside.length;
     const rest = cursor ? inside.filter((m) => histCompare(m.k, cursor.k) > 0) : inside;
     const page = rest.slice(0, limit);
-    items = page.map((m) => ({ ...itemOf(m, { scope, seq: listSeq(seqOf, m.entry, watchlist), reviewedSeq: reviewed }), ...(m.w === 'partial' ? { window_match: 'partial' } : {}) }));
+    items = page.map((m) => ({ ...itemOf(m, { scope, seq: listSeq(seqOf, m.entry, watchlist), reviewedSeq: reviewed, today }), ...(m.w === 'partial' ? { window_match: 'partial' } : {}) }));
     if (rest.length > limit) next = cursorState({ view, revision: watchlist.revision, window, snapshot, key: page.at(-1).k });
   }
   const span = window.from || window.to ? `source dates ${window.from ?? 'from the earliest'} to ${window.to ?? today}` : `all source dates up to ${today}`;
   const empty = view === 'since_review'
     ? `No matching published changes since your last review (as of ${today}). Earlier matching changes are in the history view.`
-    : `No matching published changes in this window (${span}). This covers reviewed Deployments case histories and published benchmark evidence only; it does not mean nothing happened in the industry.`;
+    : `No matching published changes in this window (${span}). This covers the sources listed under coverage only; it does not mean nothing happened in the industry.`;
   return {
     view,
     scope,
