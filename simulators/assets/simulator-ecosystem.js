@@ -130,3 +130,24 @@ if (layers) {
   layers.hidden = false;
   update();
 }
+
+// A step advances one environment. The rate field is the sum over the batch.
+const speed = document.querySelector('[data-sim-speed]');
+if (speed) {
+  const result = document.querySelector('[data-sim-speed-result]');
+  const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+  const factor = (n) => n < 0.01 || n >= 1e12 ? n.toExponential(2) : format.format(n);
+  function calculate() {
+    const [rate, dt, count] = ['rate', 'dt', 'count'].map(k => speed.elements[k].valueAsNumber);
+    const total = rate * (dt / 1000);
+    const mean = total / count;
+    result.textContent = rate > 0 && dt > 0 && Number.isSafeInteger(count) && count > 0 && Number.isFinite(total) && mean > 0
+      ? 'Total ' + factor(total) + '× real time · Average per environment ' + factor(mean) + '× real time'
+      : 'Enter a positive rate and time step, and a whole number of environments greater than zero.';
+  }
+  speed.addEventListener('input', calculate);
+  speed.addEventListener('submit', event => { event.preventDefault(); calculate(); });
+  speed.addEventListener('reset', () => setTimeout(calculate, 0));
+  speed.hidden = false;
+  calculate();
+}

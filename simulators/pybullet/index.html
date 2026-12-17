@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"PyBullet / Bullet"}]}</script>
 </head>
 <body>
@@ -59,7 +59,7 @@
 <section id="limits"><h2>Limits</h2><ul><li>The IK example distinguishes dynamic motor control from directly resetting joint state, which ignores dynamics. A visually successful reach is not a successful physical grasp. <a href="#source-2" aria-label="Source 2">[2]</a></li><li>For a rolling suitcase, build the wheel and handle constraints explicitly. For a floor pickup, define the grasp and balance controller; a general-purpose engine does not supply a validated humanoid task policy. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Native Python execution is not a browser runtime. A JavaScript port or a recorded trajectory needs its own version and execution label. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>The newest tagged Bullet release found on 2026-12-15 is 3.25, published on 2023-01-27. <a href="#source-3" aria-label="Source 3">[3]</a></li></ul></section>
 <section id="licence-and-access"><h2>Licence and access</h2><ul><li>Bullet source uses the permissive zlib licence unless an individual file or directory states otherwise. Robot models and other bundled resources still require their own rights review. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
 <section><h2>Official sources</h2><ol><li id="source-1"><a href="https://github.com/bulletphysics/bullet3">Bullet Physics official repository</a> · README: PyBullet, requirements, licence and example browser usage</li><li id="source-2"><a href="https://github.com/bulletphysics/bullet3/blob/master/examples/pybullet/examples/inverse_kinematics.py">Official PyBullet inverse-kinematics example</a> · URDF load, calculateInverseKinematics, setJointMotorControl2, stepSimulation and resetJointState warning</li><li id="source-3"><a href="https://github.com/bulletphysics/bullet3/releases">Bullet releases</a> · Release 3.25</li></ol></section>
-<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+<p><a href="/simulators/#robotics-tools">Diagnose a failed grasp with 12 tools</a> · <a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
 </article>
 
 </main>

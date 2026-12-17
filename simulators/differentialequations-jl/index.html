@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DifferentialEquations.jl: capabilities, requirements and licence · whyhumanoid</title>
+<meta name="description" content="DifferentialEquations.jl solves equations you supply in Julia. Describe how a state changes over time, set initial values and choose a time span to compute…">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/differentialequations-jl/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/differentialequations-jl/">
+<meta property="og:title" content="DifferentialEquations.jl: capabilities, requirements and licence · whyhumanoid">
+<meta property="og:description" content="DifferentialEquations.jl solves equations you supply in Julia. Describe how a state changes over time, set initial values and choose a time span to compute…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"DifferentialEquations.jl"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">DifferentialEquations.jl</span></nav>
+<article class="entity simulator-profile">
+<p class="kicker">Numerical solvers</p><h1>DifferentialEquations.jl</h1>
+<p class="meta">SciML · Sources reviewed 2026-12-17</p>
+<p class="lede">DifferentialEquations.jl solves equations you supply in Julia. Describe how a state changes over time, set initial values and choose a time span to compute a trajectory. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A Julia library of numerical solvers for differential equations.</p><p><strong>Use it for:</strong> Studying a system you can write as equations, such as a pendulum, motor or suspension.</p><dl class="sim-terms"><div><dt>How to start</dt><dd>Install Julia and the package, solve the introductory example, then replace it with your own small model.</dd></div><div><dt>Why use it</dt><dd>You choose the equations, solver and error tolerance, so each assumption can be inspected.</dd></div><div><dt>Example</dt><dd>Solve a damped pendulum, tighten the tolerance and check whether the peak angle changes.</dd></div><div><dt>Team decision</dt><dd>Whether a small equation model answers the question before you build a full robot scene.</dd></div><div><dt>Limit</dt><dd>An accurate numerical solution can still describe the wrong system. Compare the model with measurements.</dd></div></dl><p><strong>Next:</strong> <a href="/simulators/pathways/education-contact/">Learn motion and contact pathway</a></p></section>
+<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://github.com/SciML/DifferentialEquations.jl" target="_blank" rel="noopener noreferrer">Open DifferentialEquations.jl <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">You supply the equations and any robot model. Requires external access.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Use Julia and DifferentialEquations.jl. Define an ODEProblem and call solve. Check the packages required for other problem types.</li></ul><p><a href="/simulators/differentialequations-jl/#licence-and-access">Licence and access details</a></p></details></div>
+
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Numerical solver.</strong> Differential-equation solvers in Julia for system models you write yourself.</p>
+
+
+
+<p>In the pathways: <a href="/simulators/pathways/education-contact/">Learn motion and contact</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
+<section id="capabilities"><h2>Capabilities</h2><ul><li>Model a motor response as an ordinary differential equation. Change solver tolerances and compare the resulting speed curves at the same times. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
+<section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>Use Julia and DifferentialEquations.jl. Define an ODEProblem and call solve. Check the packages required for other problem types. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
+<section id="limits"><h2>Limits</h2><ul><li>Numerical convergence checks the solution of the equations you chose. Missing friction or saturation can still change the physical response. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
+<section id="licence-and-access"><h2>Licence and access</h2><ul><li>MIT for this package. Check any additional solver dependencies. <a href="#source-3" aria-label="Source 3">[3]</a></li></ul></section>
+<section><h2>Official sources</h2><ol><li id="source-1"><a href="https://github.com/SciML/DifferentialEquations.jl">DifferentialEquations.jl source project</a> · README, features, setup and licence</li><li id="source-2"><a href="https://docs.sciml.ai/DiffEqDocs/stable/getting_started/">SciML tutorial</a> · Defining and solving an ordinary differential equation</li><li id="source-3"><a href="https://github.com/SciML/DifferentialEquations.jl/blob/master/LICENSE.md">Package licence</a> · MIT Expat terms</li></ol></section>
+<p><a href="/simulators/#robotics-tools">Diagnose a failed grasp with 12 tools</a> · <a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+</article>
+
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

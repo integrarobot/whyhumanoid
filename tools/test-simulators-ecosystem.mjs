@@ -32,6 +32,30 @@ test('every original profile, resource and adapter is preserved', async () => {
   assert.deepEqual(adapters, [...ids].sort());
 });
 
+test('the catalogue has 36 tools, including the seven added on 2026-12-17, each with a role, setup route and pathway', () => {
+  const added = {
+    rapier: ['Rapier', 'physics-engine'], lerobot: ['LeRobot', 'learning-framework'], pythonrobotics: ['PythonRobotics', 'teaching-tool'],
+    pinocchio: ['Pinocchio', 'engineering-toolbox'], rerun: ['Rerun', 'telemetry'],
+    'differentialequations-jl': ['DifferentialEquations.jl', 'numerical-solver'], openmodelica: ['OpenModelica', 'engineering-toolbox'],
+  };
+  assert.equal(atlas.simulators.length, 36);
+  assert.equal(new Set(atlas.simulators.map((s) => s.slug)).size, 36);
+  assert.equal(source.projects.length, 38, '36 tools and 2 resources');
+  assert.equal(Object.keys(source.setupRoutes).length, 36);
+  for (const [slug, [name, role]] of Object.entries(added)) {
+    const id = `sim_${slug.replaceAll('-', '_')}`;
+    const record = atlas.simulators.find((s) => s.slug === slug);
+    assert.equal(record?.id, id, slug);
+    assert.equal(record.name, name);
+    assert.deepEqual(record.availability, { mode: 'Provider access', path: null }, slug);
+    assert.ok(source.projects.find((p) => p.id === id).roles.includes(role), `${slug}: ${role}`);
+    assert.ok(source.workflows.some((w) => w.nextOutside?.includes(id)), `${slug}: pathway`);
+    const setup = atlas.ecosystem.experiences.find((e) => e.id === `setup-${slug}`);
+    assert.equal(setup?.routes[0].support, 'documented', slug);
+    assert.ok(!setup.routes.some((r) => ['browser-local', 'recorded-output'].includes(r.mode)), `${slug}: no lab runs here`);
+  }
+});
+
 test('the validator rejects invented links, orphans and false labels', async () => {
   const ids = await workbenchAdapterIds();
   const run = (mutate) => { const s = clone(source); mutate(s); return () => buildEcosystem(atlas, s, { workbenchIds: ids }); };

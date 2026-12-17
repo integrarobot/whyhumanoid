@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "WH-SIMULATORS-COPY-20261216-01",
-  "reviewedAt": "2026-12-16",
+  "reviewedAt": "2026-12-17",
   "scope": "Editorial explanations for /simulators. Technical facts stay in data/simulators/atlas.json and tools/simulators/ecosystem.json; this file only explains how to use them.",
   "landing": {
     "hero": "Test a robot idea in your browser before you commit hardware or engineering time: plan a Unitree G1 workcell, make Asimov walk, then compare {count} simulation tools.",
@@ -1447,6 +1447,111 @@
       "next": [
         "Make a robot walk pathway",
         "/simulators/pathways/locomotion/"
+      ]
+    },
+    "rapier": {
+      "role": "A rigid-body physics library, written in Rust, for use inside your own application.",
+      "useFor": "Developers adding contacts, joints and moving bodies to a custom tool or interactive demo.",
+      "guide": {
+        "how": "Open the provider's 3D demos, then run one small example from the repository before adding your own shapes.",
+        "why": "You control the application around the physics, instead of adopting a complete simulation environment.",
+        "example": "Drop a box on a slope, repeat with one friction value changed, and log its position at each step.",
+        "decision": "Whether your team wants to build and maintain its own simulation application.",
+        "limit": "You must supply the robot model, controller and interface. A stable demo does not validate a robot's contacts."
+      },
+      "next": [
+        "Rapier: official 3D demos",
+        "https://rapier.rs/demos3d/"
+      ]
+    },
+    "lerobot": {
+      "role": "A Python toolkit for robot learning: datasets, policies, training and evaluation.",
+      "useFor": "Teams that want to learn a manipulation task from recorded demonstrations.",
+      "guide": {
+        "how": "Follow the official installation, inspect one published dataset, then run a documented training example before recording your own data.",
+        "why": "Shared dataset and policy tools let you inspect demonstrations and training before you commit to a robot.",
+        "example": "For a pick-and-place task, review several episodes and note camera views, actions, failures and missing object positions.",
+        "decision": "Whether you have a suitable task, enough consistent demonstrations and a way to score success.",
+        "limit": "A trained policy is tied to its robot, cameras and actions. Good training results do not establish success on your robot."
+      },
+      "next": [
+        "Manipulate objects pathway",
+        "/simulators/pathways/manipulation/"
+      ]
+    },
+    "pythonrobotics": {
+      "role": "A collection of readable Python examples of core robotics algorithms.",
+      "useFor": "Learning how localisation, mapping, path planning and path tracking work before choosing a production library.",
+      "guide": {
+        "how": "Clone the repository, install its listed requirements, run one planning script and change a single obstacle.",
+        "why": "Short examples make the algorithm visible, so you can relate each parameter to the plotted result.",
+        "example": "Run two path planners on the same obstacle layout and compare path length and clearance.",
+        "decision": "Which algorithm family to investigate, and what terms to use in a technical specification.",
+        "limit": "The examples simplify robots and sensors. They do not test real-time behaviour, safety or performance on hardware."
+      },
+      "next": [
+        "Learn motion and contact pathway",
+        "/simulators/pathways/education-contact/"
+      ]
+    },
+    "pinocchio": {
+      "role": "A C++ and Python library that computes the kinematics and dynamics of articulated robots.",
+      "useFor": "Engineers writing controllers, planners or analyses that need joint positions, Jacobians or torques from a robot model.",
+      "guide": {
+        "how": "Install the official package, load a URDF you trust, and check one known pose before computing dynamics.",
+        "why": "You get the model calculations directly, without running a complete simulated scene.",
+        "example": "Compute the gravity torques of an arm in three poses, then add a payload to the model and compare.",
+        "decision": "Whether joint torque limits deserve a closer check before you choose a payload or pose.",
+        "limit": "Results depend on the masses and inertias in the model. They do not establish grasp, balance or safe operation."
+      },
+      "next": [
+        "Plan a robot cell pathway",
+        "/simulators/pathways/cell-planning/"
+      ]
+    },
+    "rerun": {
+      "role": "A logging and visualisation tool for images, 3D geometry and signals over time.",
+      "useFor": "Finding out when and why a robot run went wrong by viewing its data on one timeline.",
+      "guide": {
+        "how": "Open the provider's web viewer, then install the SDK and log one image stream and one joint signal with the same timeline.",
+        "why": "Seeing sensor data, commands and measured motion together makes timing problems easier to find.",
+        "example": "For a failed grasp, log camera frames, gripper command and gripper position, then scrub to the moment they diverge.",
+        "decision": "Which signals every test run must record so that another engineer can review a failure.",
+        "limit": "Rerun shows only what you log. It does not compute physics, identify the cause or correct wrong timestamps."
+      },
+      "next": [
+        "Rerun: official web viewer",
+        "https://app.rerun.io/"
+      ]
+    },
+    "differentialequations-jl": {
+      "role": "A Julia library of numerical solvers for differential equations.",
+      "useFor": "Studying a system you can write as equations, such as a pendulum, motor or suspension.",
+      "guide": {
+        "how": "Install Julia and the package, solve the introductory example, then replace it with your own small model.",
+        "why": "You choose the equations, solver and error tolerance, so each assumption can be inspected.",
+        "example": "Solve a damped pendulum, tighten the tolerance and check whether the peak angle changes.",
+        "decision": "Whether a small equation model answers the question before you build a full robot scene.",
+        "limit": "An accurate numerical solution can still describe the wrong system. Compare the model with measurements."
+      },
+      "next": [
+        "Learn motion and contact pathway",
+        "/simulators/pathways/education-contact/"
+      ]
+    },
+    "openmodelica": {
+      "role": "A modelling and simulation environment for systems described in the Modelica language.",
+      "useFor": "Studying how motors, mechanisms, electrical parts and controllers affect each other.",
+      "guide": {
+        "how": "Install OpenModelica, open a small library example in its editor, simulate it and plot one variable.",
+        "why": "Connected components keep the physical assumptions of a whole system visible in one model.",
+        "example": "Model a motor, gearbox and load, then double the load inertia and compare speed and torque.",
+        "decision": "Which component values to request from suppliers or measure before detailed design.",
+        "limit": "Results depend on your parameters and simplifications. It is not a ready-made humanoid simulator."
+      },
+      "next": [
+        "OpenModelica: official repository",
+        "https://github.com/OpenModelica/OpenModelica"
       ]
     }
   },

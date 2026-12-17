@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-16",
+  "reviewedAt": "2026-12-17",
   "simulators": [
     {
       "id": "sim_mujoco",
@@ -431,6 +431,12 @@
             "init",
             "install"
           ]
+        },
+        {
+          "text": "Genesis reports 430,000× real time across 30,000 parallel Franka Panda environments (MJCF, 10 ms step, viewer off, RTX 4090 and 14900K). This is aggregate physics throughput. A single arm, training loop or live viewer has a different timing budget.",
+          "sourceIds": [
+            "parallel043"
+          ]
         }
       ],
       "requirements": [
@@ -485,13 +491,19 @@
           "title": "Genesis World releases",
           "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases",
           "locator": "Release v1.6.0"
+        },
+        {
+          "id": "parallel043",
+          "title": "Genesis 0.4.3 parallel simulation example",
+          "url": "https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/getting_started/parallel_simulation.html",
+          "locator": "Parallel Simulation, final script and performance statement"
         }
       ],
       "availability": {
         "mode": "Recorded engine output",
         "path": "/simulators/labs/native/?engine=genesis"
       },
-      "reviewedAt": "2026-12-15"
+      "reviewedAt": "2026-12-17"
     },
     {
       "id": "sim_gazebo",
@@ -2973,6 +2985,529 @@
         "path": null
       },
       "reviewedAt": "2026-12-16"
+    },
+    {
+      "id": "sim_rapier",
+      "slug": "rapier",
+      "name": "Rapier",
+      "type": "Rigid-body physics engine",
+      "providers": [
+        "Dimforge"
+      ],
+      "aliases": [],
+      "functioning": {
+        "text": "Rapier advances 2D or 3D rigid bodies in a world you define in Rust or JavaScript. Bodies carry motion, colliders define contact shapes and joints constrain movement.",
+        "sourceIds": [
+          "repo",
+          "ref0"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Use a small scene to compare how a change in friction or joint constraints affects motion.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "For repeatable JavaScript runs, keep starting values and the order of object creation identical. Platform-dependent calculations can change the initial state.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Choose a Rust crate for the dimension and precision you need or initialise the JavaScript package before creating the world.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Apache-2.0.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "Rapier source project",
+          "url": "https://github.com/dimforge/rapier",
+          "locator": "README, features, setup and licence"
+        },
+        {
+          "id": "ref0",
+          "url": "https://rapier.rs/docs/user_guides/javascript/determinism/",
+          "title": "Rapier determinism",
+          "locator": "JavaScript guide, initial conditions"
+        },
+        {
+          "id": "ref1",
+          "url": "https://rapier.rs/docs/user_guides/javascript/getting_started_js/",
+          "title": "Rapier for JavaScript",
+          "locator": "Getting started, initialisation"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "sim_lerobot",
+      "slug": "lerobot",
+      "name": "LeRobot",
+      "type": "Robot learning framework",
+      "providers": [
+        "Hugging Face"
+      ],
+      "aliases": [],
+      "functioning": {
+        "text": "LeRobot connects recorded robot observations and actions to a PyTorch training pipeline. A policy learns which action to take from examples.",
+        "sourceIds": [
+          "repo",
+          "ref0"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Inspect episodes, train an imitation policy and evaluate it on a separate set of trials.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A policy trained on one camera layout and action space needs a separate evaluation when the robot, scene or controls change.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Use the Python package and install the extras for your dataset, policy or robot. Recording new physical demonstrations also requires compatible hardware.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Apache-2.0 for the code. Check each dataset and model separately.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "LeRobot source project",
+          "url": "https://github.com/huggingface/lerobot",
+          "locator": "README, features, setup and licence"
+        },
+        {
+          "id": "ref0",
+          "url": "https://huggingface.co/docs/lerobot/en/il_robots",
+          "title": "Imitation learning with LeRobot",
+          "locator": "Record, visualise, train and evaluate"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "sim_pythonrobotics",
+      "slug": "pythonrobotics",
+      "name": "PythonRobotics",
+      "type": "Robotics algorithms and teaching examples",
+      "providers": [
+        "PythonRobotics contributors"
+      ],
+      "aliases": [
+        "Python Robotics"
+      ],
+      "functioning": {
+        "text": "PythonRobotics illustrates how a robot can estimate its position, build a map, plan a path and steer along it with small Python examples.",
+        "sourceIds": [
+          "repo",
+          "ref0"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Compare path planning or tracking algorithms on a fixed example. Inspect how a controller responds to a turn or a change in target speed.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Each example has its own assumptions. A path through a simplified map still needs collision, dynamics and timing checks for a particular robot.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Install Python and the dependencies listed by the project, then run one example from its source directory.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "MIT.",
+          "sourceIds": [
+            "ref1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "PythonRobotics source project",
+          "url": "https://github.com/AtsushiSakai/PythonRobotics",
+          "locator": "README, features, setup and licence"
+        },
+        {
+          "id": "ref0",
+          "url": "https://atsushisakai.github.io/PythonRobotics/",
+          "title": "PythonRobotics documentation",
+          "locator": "Localization, SLAM, path planning and path tracking"
+        },
+        {
+          "id": "ref1",
+          "url": "https://github.com/AtsushiSakai/PythonRobotics/blob/master/LICENSE",
+          "title": "PythonRobotics licence",
+          "locator": "MIT terms"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "sim_pinocchio",
+      "slug": "pinocchio",
+      "name": "Pinocchio",
+      "type": "Kinematics and dynamics library",
+      "providers": [
+        "Stack of Tasks contributors"
+      ],
+      "aliases": [],
+      "functioning": {
+        "text": "Pinocchio uses a robot model and joint states to compute link poses, Jacobians and rigid-body dynamics in C++ or Python.",
+        "sourceIds": [
+          "repo"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Use inverse dynamics to estimate the joint torques for a specified position, velocity and acceleration. A Jacobian maps joint velocities to motion at a frame.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A torque estimate depends on inertias, frame conventions and external forces. Compare it with measurements before sizing a drive.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Install the Python bindings with the pin package or use the C++ library. Supply a model with consistent joint ordering, masses and units.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "BSD-2-Clause.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "Pinocchio source project",
+          "url": "https://github.com/stack-of-tasks/pinocchio",
+          "locator": "README, features, setup and licence"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "sim_rerun",
+      "slug": "rerun",
+      "name": "Rerun",
+      "type": "Robotics data logging and visualisation",
+      "providers": [
+        "Rerun"
+      ],
+      "aliases": [],
+      "functioning": {
+        "text": "Rerun puts sensor data, transforms and time series on a shared timeline. Scrub a recording to see which signals changed before a failed movement.",
+        "sourceIds": [
+          "repo",
+          "ref0"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Compare joint states with camera images or point clouds. The viewer can inspect logged observations from a robot or a simulator.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Timestamps and coordinate frames determine whether signals line up. Measure dropped samples and display latency separately from the logging rate.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Use an SDK to log data or open a compatible recording in the viewer. Start with a public example before connecting a live stream.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "MIT or Apache-2.0 for the open-source SDK. Hosted services have separate terms.",
+          "sourceIds": [
+            "repo"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "Rerun source project",
+          "url": "https://github.com/rerun-io/rerun",
+          "locator": "README, features, setup and licence"
+        },
+        {
+          "id": "ref0",
+          "url": "https://app.rerun.io/",
+          "title": "Rerun web viewer",
+          "locator": "Browser viewer"
+        },
+        {
+          "id": "ref1",
+          "url": "https://huggingface.co/docs/lerobot/en/il_robots",
+          "title": "LeRobot example",
+          "locator": "Logging observations and actions to Rerun"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "sim_differentialequations_jl",
+      "slug": "differentialequations-jl",
+      "name": "DifferentialEquations.jl",
+      "type": "Numerical solvers",
+      "providers": [
+        "SciML"
+      ],
+      "aliases": [
+        "SciML DifferentialEquations"
+      ],
+      "functioning": {
+        "text": "DifferentialEquations.jl solves equations you supply in Julia. Describe how a state changes over time, set initial values and choose a time span to compute a trajectory.",
+        "sourceIds": [
+          "repo",
+          "ref0"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Model a motor response as an ordinary differential equation. Change solver tolerances and compare the resulting speed curves at the same times.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Numerical convergence checks the solution of the equations you chose. Missing friction or saturation can still change the physical response.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Use Julia and DifferentialEquations.jl. Define an ODEProblem and call solve. Check the packages required for other problem types.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "MIT for this package. Check any additional solver dependencies.",
+          "sourceIds": [
+            "ref1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "DifferentialEquations.jl source project",
+          "url": "https://github.com/SciML/DifferentialEquations.jl",
+          "locator": "README, features, setup and licence"
+        },
+        {
+          "id": "ref0",
+          "url": "https://docs.sciml.ai/DiffEqDocs/stable/getting_started/",
+          "title": "SciML tutorial",
+          "locator": "Defining and solving an ordinary differential equation"
+        },
+        {
+          "id": "ref1",
+          "url": "https://github.com/SciML/DifferentialEquations.jl/blob/master/LICENSE.md",
+          "title": "Package licence",
+          "locator": "MIT Expat terms"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "sim_openmodelica",
+      "slug": "openmodelica",
+      "name": "OpenModelica",
+      "type": "Multi-domain system simulation",
+      "providers": [
+        "Open Source Modelica Consortium"
+      ],
+      "aliases": [
+        "OMEdit"
+      ],
+      "functioning": {
+        "text": "OpenModelica simulates systems described by Modelica equations and connected components. OMEdit lets you draw a model, simulate it and plot variables over time.",
+        "sourceIds": [
+          "repo",
+          "ref0"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Connect a motor to a mechanical load, vary inertia and inspect current and speed together.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Check library versions, component parameters and solver settings before comparing tools. An existing Simulink model needs its own migration and validation study.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Install OpenModelica with OMEdit and load the Modelica libraries required by your model.",
+          "sourceIds": [
+            "repo",
+            "ref0"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The distribution offers OSMC-PL or AGPL version 3. Check runtime and third-party library terms separately.",
+          "sourceIds": [
+            "ref1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "repo",
+          "title": "OpenModelica source project",
+          "url": "https://github.com/OpenModelica/OpenModelica",
+          "locator": "README, features, setup and licence"
+        },
+        {
+          "id": "ref0",
+          "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html",
+          "title": "OMEdit user guide",
+          "locator": "Model editing, simulation and plotting"
+        },
+        {
+          "id": "ref1",
+          "url": "https://openmodelica.org/terms-of-service/",
+          "title": "OpenModelica terms",
+          "locator": "Software licensing"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-17"
     }
   ],
   "resources": [
@@ -2991,7 +3526,7 @@
   ],
   "ecosystem": {
     "schemaVersion": 1,
-    "reviewedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
     "task": "WH-SIMULATORS-ECOSYSTEM-20261216-01",
     "scope": "Reviewed editorial layer over the Simulators atlas: roles, documented relations, experiences with their access routes, goal pathways and tested recipes. Catalogue identities and source facts stay in the atlas. A pathway is an editorial learning sequence, not an executable conversion pipeline. Relations are documented links, not tested compatibility unless their kind says so.",
     "vocabularies": {
@@ -3075,6 +3610,16 @@
           "id": "application-demo",
           "label": "Application demo",
           "definition": "A hosted example of one application built on an engine."
+        },
+        {
+          "id": "telemetry",
+          "label": "Telemetry and visualisation",
+          "definition": "Records and displays robot or simulation data over time; it computes no physics."
+        },
+        {
+          "id": "numerical-solver",
+          "label": "Numerical solver",
+          "definition": "Solves equations you supply; robot models, scenes and contact models are up to you."
         }
       ],
       "goals": [
@@ -3213,6 +3758,11 @@
           "id": "contrasted-in",
           "label": "Compared in a study",
           "definition": "A whyhumanoid study compares both for a stated question."
+        },
+        {
+          "id": "logs-to",
+          "label": "Logs to",
+          "definition": "The project documents sending observations and actions to a viewer."
         }
       ],
       "robotClasses": [
@@ -3592,6 +4142,77 @@
         ]
       },
       {
+        "id": "sim_rapier",
+        "roles": [
+          "physics-engine"
+        ],
+        "layer": "A rigid-body physics library for developers to embed in their own application.",
+        "goals": [
+          "education-contact"
+        ]
+      },
+      {
+        "id": "sim_lerobot",
+        "roles": [
+          "learning-framework"
+        ],
+        "layer": "Datasets, policies, training and evaluation for robot learning; physics comes from a separate environment or a real robot.",
+        "goals": [
+          "manipulation"
+        ]
+      },
+      {
+        "id": "sim_pythonrobotics",
+        "roles": [
+          "teaching-tool"
+        ],
+        "layer": "Readable Python examples of navigation, planning and control algorithms on simplified models.",
+        "goals": [
+          "education-contact"
+        ]
+      },
+      {
+        "id": "sim_pinocchio",
+        "roles": [
+          "engineering-toolbox"
+        ],
+        "layer": "Rigid-body algorithms that supply kinematics and dynamics to a controller, planner or analysis you write.",
+        "goals": [
+          "locomotion",
+          "cell-planning"
+        ]
+      },
+      {
+        "id": "sim_rerun",
+        "roles": [
+          "telemetry"
+        ],
+        "layer": "A logging and viewing layer beside a robot or simulator; your code sends it the data.",
+        "goals": [
+          "sensors-integration"
+        ]
+      },
+      {
+        "id": "sim_differentialequations_jl",
+        "roles": [
+          "numerical-solver"
+        ],
+        "layer": "Differential-equation solvers in Julia for system models you write yourself.",
+        "goals": [
+          "education-contact"
+        ]
+      },
+      {
+        "id": "sim_openmodelica",
+        "roles": [
+          "engineering-toolbox"
+        ],
+        "layer": "Equation-based system modelling with Modelica, for example drives, mechanisms and their control.",
+        "goals": [
+          "education-contact"
+        ]
+      },
+      {
         "id": "resource_directory",
         "roles": [
           "directory"
@@ -3820,6 +4441,17 @@
         "source": {
           "url": "https://whyhumanoid.com/simulators/compare/isaac-sim-vs-genesis/",
           "locator": "Comparison scope"
+        }
+      },
+      {
+        "id": "rel-lerobot-rerun",
+        "kind": "logs-to",
+        "from": "sim_lerobot",
+        "to": "sim_rerun",
+        "versionScope": "LeRobot imitation learning example reviewed on 17 December 2026. Logging requires configuration.",
+        "source": {
+          "url": "https://huggingface.co/docs/lerobot/en/il_robots",
+          "locator": "Recording example, log_visualization_data with Rerun"
         }
       }
     ],
@@ -6144,6 +6776,292 @@
         "next": [],
         "profile": "/simulators/mujoco-warp/",
         "generated": true
+      },
+      {
+        "id": "setup-rapier",
+        "adapterId": null,
+        "title": "Rapier: official setup",
+        "semanticKind": "documentary",
+        "projectIds": [
+          "sim_rapier"
+        ],
+        "robot": {
+          "name": "As supported by the project",
+          "classes": [
+            "any"
+          ]
+        },
+        "goals": [
+          "education-contact"
+        ],
+        "question": "How do I start with Rapier on my own equipment?",
+        "change": "Everything the official environment allows.",
+        "output": "Add rigid bodies, joints and contacts to your own application with a physics library written in Rust.",
+        "limits": "Rapier’s official 3D demos open in a browser on the provider’s site. Requires external access.",
+        "routes": [
+          {
+            "mode": "local-install",
+            "url": "https://github.com/dimforge/rapier",
+            "label": "Open Rapier",
+            "os": [
+              "linux",
+              "macos",
+              "windows"
+            ],
+            "gpu": "unknown",
+            "support": "documented",
+            "note": "The provider also hosts 3D demos at rapier.rs/demos3d"
+          }
+        ],
+        "mobile": "not-supported",
+        "next": [],
+        "profile": "/simulators/rapier/",
+        "generated": true
+      },
+      {
+        "id": "setup-lerobot",
+        "adapterId": null,
+        "title": "LeRobot: official setup",
+        "semanticKind": "documentary",
+        "projectIds": [
+          "sim_lerobot"
+        ],
+        "robot": {
+          "name": "As supported by the project",
+          "classes": [
+            "any"
+          ]
+        },
+        "goals": [
+          "manipulation"
+        ],
+        "question": "How do I start with LeRobot on my own equipment?",
+        "change": "Everything the official environment allows.",
+        "output": "Record or load robot datasets, then train and evaluate policies in Python.",
+        "limits": "Each robot or simulated environment has its own setup. Requires external access.",
+        "routes": [
+          {
+            "mode": "local-install",
+            "url": "https://github.com/huggingface/lerobot",
+            "label": "Open LeRobot",
+            "os": [
+              "linux",
+              "macos",
+              "windows"
+            ],
+            "gpu": "unknown",
+            "support": "documented",
+            "note": "Requirements depend on the policy, environment and robot"
+          }
+        ],
+        "mobile": "not-supported",
+        "next": [],
+        "profile": "/simulators/lerobot/",
+        "generated": true
+      },
+      {
+        "id": "setup-pythonrobotics",
+        "adapterId": null,
+        "title": "PythonRobotics: official setup",
+        "semanticKind": "documentary",
+        "projectIds": [
+          "sim_pythonrobotics"
+        ],
+        "robot": {
+          "name": "As supported by the project",
+          "classes": [
+            "any"
+          ]
+        },
+        "goals": [
+          "education-contact"
+        ],
+        "question": "How do I start with PythonRobotics on my own equipment?",
+        "change": "Everything the official environment allows.",
+        "output": "Read and run short Python examples of localisation, mapping, path planning and tracking.",
+        "limits": "The examples use simplified models for teaching. Requires external access.",
+        "routes": [
+          {
+            "mode": "local-install",
+            "url": "https://github.com/AtsushiSakai/PythonRobotics",
+            "label": "Open PythonRobotics",
+            "os": [
+              "linux",
+              "macos",
+              "windows"
+            ],
+            "gpu": "unknown",
+            "support": "documented"
+          }
+        ],
+        "mobile": "not-supported",
+        "next": [],
+        "profile": "/simulators/pythonrobotics/",
+        "generated": true
+      },
+      {
+        "id": "setup-pinocchio",
+        "adapterId": null,
+        "title": "Pinocchio: official setup",
+        "semanticKind": "documentary",
+        "projectIds": [
+          "sim_pinocchio"
+        ],
+        "robot": {
+          "name": "As supported by the project",
+          "classes": [
+            "any"
+          ]
+        },
+        "goals": [
+          "locomotion",
+          "cell-planning"
+        ],
+        "question": "How do I start with Pinocchio on my own equipment?",
+        "change": "Everything the official environment allows.",
+        "output": "Load a robot model and compute its kinematics, dynamics and derivatives in C++ or Python.",
+        "limits": "A library of algorithms, without a scene editor or a finished robot controller. Requires external access.",
+        "routes": [
+          {
+            "mode": "local-install",
+            "url": "https://github.com/stack-of-tasks/pinocchio",
+            "label": "Open Pinocchio",
+            "os": [
+              "linux",
+              "macos",
+              "windows"
+            ],
+            "gpu": "unknown",
+            "support": "documented",
+            "note": "Check which package manager supports your system"
+          }
+        ],
+        "mobile": "not-supported",
+        "next": [],
+        "profile": "/simulators/pinocchio/",
+        "generated": true
+      },
+      {
+        "id": "setup-rerun",
+        "adapterId": null,
+        "title": "Rerun: official setup",
+        "semanticKind": "documentary",
+        "projectIds": [
+          "sim_rerun"
+        ],
+        "robot": {
+          "name": "As supported by the project",
+          "classes": [
+            "any"
+          ]
+        },
+        "goals": [
+          "sensors-integration"
+        ],
+        "question": "How do I start with Rerun on my own equipment?",
+        "change": "Everything the official environment allows.",
+        "output": "Log robot data and inspect images, 3D geometry and signals on one timeline.",
+        "limits": "Rerun displays the data you log. The provider also hosts a web viewer. Requires external access.",
+        "routes": [
+          {
+            "mode": "local-install",
+            "url": "https://github.com/rerun-io/rerun",
+            "label": "Open Rerun",
+            "os": [
+              "linux",
+              "macos",
+              "windows"
+            ],
+            "gpu": "unknown",
+            "support": "documented",
+            "note": "The provider also hosts a web viewer at app.rerun.io"
+          }
+        ],
+        "mobile": "not-supported",
+        "next": [],
+        "profile": "/simulators/rerun/",
+        "generated": true
+      },
+      {
+        "id": "setup-differentialequations-jl",
+        "adapterId": null,
+        "title": "DifferentialEquations.jl: official setup",
+        "semanticKind": "documentary",
+        "projectIds": [
+          "sim_differentialequations_jl"
+        ],
+        "robot": {
+          "name": "As supported by the project",
+          "classes": [
+            "any"
+          ]
+        },
+        "goals": [
+          "education-contact"
+        ],
+        "question": "How do I start with DifferentialEquations.jl on my own equipment?",
+        "change": "Everything the official environment allows.",
+        "output": "Write a system as differential equations and solve it over time in Julia.",
+        "limits": "You supply the equations and any robot model. Requires external access.",
+        "routes": [
+          {
+            "mode": "local-install",
+            "url": "https://github.com/SciML/DifferentialEquations.jl",
+            "label": "Open DifferentialEquations.jl",
+            "os": [
+              "linux",
+              "macos",
+              "windows"
+            ],
+            "gpu": "unknown",
+            "support": "documented",
+            "note": "Needs Julia"
+          }
+        ],
+        "mobile": "not-supported",
+        "next": [],
+        "profile": "/simulators/differentialequations-jl/",
+        "generated": true
+      },
+      {
+        "id": "setup-openmodelica",
+        "adapterId": null,
+        "title": "OpenModelica: official setup",
+        "semanticKind": "documentary",
+        "projectIds": [
+          "sim_openmodelica"
+        ],
+        "robot": {
+          "name": "As supported by the project",
+          "classes": [
+            "any"
+          ]
+        },
+        "goals": [
+          "education-contact"
+        ],
+        "question": "How do I start with OpenModelica on my own equipment?",
+        "change": "Everything the official environment allows.",
+        "output": "Model and simulate mechanical, electrical and control systems with the Modelica language.",
+        "limits": "Start with a component model and supply the parameters for your system. Requires external access.",
+        "routes": [
+          {
+            "mode": "local-install",
+            "url": "https://github.com/OpenModelica/OpenModelica",
+            "label": "Open OpenModelica",
+            "os": [
+              "linux",
+              "windows"
+            ],
+            "gpu": "unknown",
+            "support": "documented",
+            "note": "Check the project's installation page for other systems"
+          }
+        ],
+        "mobile": "not-supported",
+        "next": [],
+        "profile": "/simulators/openmodelica/",
+        "generated": true
       }
     ],
     "recipes": [
@@ -6418,7 +7336,8 @@
           "sim_abb_robotstudio",
           "sim_isaac_sim",
           "sim_coppeliasim",
-          "sim_lucky_engine"
+          "sim_lucky_engine",
+          "sim_pinocchio"
         ]
       },
       {
@@ -6466,7 +7385,8 @@
         "nextOutside": [
           "sim_mujoco_warp",
           "sim_newton",
-          "sim_genesis_world"
+          "sim_genesis_world",
+          "sim_pinocchio"
         ]
       },
       {
@@ -6504,7 +7424,8 @@
         "nextOutside": [
           "sim_isaac_lab",
           "sim_mujoco_playground",
-          "sim_sapien"
+          "sim_sapien",
+          "sim_lerobot"
         ]
       },
       {
@@ -6551,7 +7472,11 @@
         "nextOutside": [
           "sim_webots",
           "sim_simulink",
-          "sim_drake"
+          "sim_drake",
+          "sim_pythonrobotics",
+          "sim_rapier",
+          "sim_differentialequations_jl",
+          "sim_openmodelica"
         ]
       },
       {
@@ -6590,7 +7515,8 @@
           "sim_unreal_engine",
           "sim_coppeliasim",
           "resource_directory",
-          "sim_physx"
+          "sim_physx",
+          "sim_rerun"
         ]
       },
       {

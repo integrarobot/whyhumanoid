@@ -1,0 +1,26 @@
+<section id="robotics-tools" class="eco-section" aria-labelledby="robotics-tools-title">
+<p class="eyebrow">Practical guide · 12 projects</p>
+<h2 id="robotics-tools-title">Why did the gripper miss the part?</h2>
+<p><a href="/simulators/labs/manipulation-runs/?producer=maniskill&amp;seed=2">Open the recorded pick-up experiment</a>. Keep seed 2 and switch from “Nominal” to “5 cm too high”. Watch the height of the cube as the gripper closes and lifts. In these two ManiSkill recordings, only the nominal grasp lifts the cube successfully. Use the difference to choose what to investigate next.</p>
+<ol class="eco-steps">
+<li><strong>Check the motion.</strong> With a robot description such as a URDF, check the joint order, units and tool frame. Use <a href="/simulators/pinocchio/">Pinocchio</a> to estimate joint torques along a known motion or <a href="/simulators/drake/">Drake</a> to plan a trajectory subject to constraints. For a shorter introduction, try a path tracking example in <a href="/simulators/pythonrobotics/">PythonRobotics</a>.</li>
+<li><strong>Isolate the contact.</strong> In <a href="/simulators/mujoco/">MuJoCo</a>, keep the approach fixed and vary friction. Record the first contact and whether the part slips. Choose <a href="/simulators/rapier/">Rapier</a> to build a smaller rigid-body experiment in your own application. Compare simulated forces against measurements before trusting the contact model.</li>
+<li><strong>Choose how to learn.</strong> If you have demonstrations, inspect the actions and camera views in <a href="/simulators/lerobot/">LeRobot</a>. For reinforcement learning trials, explore <a href="/simulators/mujoco-playground/">MuJoCo Playground</a> or <a href="/simulators/isaac-lab/">Isaac Lab</a>. For parallel physics, see <a href="/simulators/genesis-world/">Genesis World</a>. Hold out a set of part positions for evaluation.</li>
+<li><strong>Trace the failure.</strong> In <a href="/simulators/rerun/">Rerun</a>, align the close command, finger position and camera frames by timestamp. If the drive lags, model the motor and load in <a href="/simulators/openmodelica/">OpenModelica</a> or solve your own equations in <a href="/simulators/differentialequations-jl/">DifferentialEquations.jl</a>. Check the predicted delay against a measured trace.</li>
+</ol>
+<p>Pick the step that matches your question. Moving between projects can require model conversion, controller changes and separate installations. Budget for compute, integration and physical tests even when the code is open source.</p>
+<article class="eco-card" id="simulation-speed">
+<p class="eco-kind">Simulation speed calculator</p>
+<h3>What does 430,000× real time mean?</h3>
+<p>The <a href="https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/getting_started/parallel_simulation.html">Genesis 0.4.3 example</a> reports over 43 million physics steps per second across 30,000 Franka Panda environments, with a 10 ms step, an MJCF model, the viewer off, an RTX 4090 and a 14900K CPU.</p>
+<p>Multiply total steps per second by the step duration in seconds. Divide by the number of environments to get the average for one. At 43 million steps, that gives 430,000× in total and about 14.33× per environment.</p>
+<form class="eco-chooser" data-sim-speed hidden>
+<label>Total steps per second<input type="number" name="rate" min="0" step="any" value="43000000" required></label>
+<label>Time step (ms)<input type="number" name="dt" min="0" step="any" value="10" required></label>
+<label>Parallel environments<input type="number" name="count" min="1" step="1" value="30000" required></label>
+<button type="reset">Restore example</button>
+</form>
+<p data-sim-speed-result class="eco-mode" role="status"></p>
+<p class="eco-note">Use a measured total for each batch size. This calculation runs locally and cannot predict hardware performance, training time or display rate. At 500 Hz a logger needs a sample every 2 ms. Check timestamps and gaps in a real recording.</p>
+</article>
+</section>

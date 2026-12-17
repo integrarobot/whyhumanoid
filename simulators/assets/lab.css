@@ -818,7 +818,7 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
 .eco-mode { color:var(--amber-hi); font:500 var(--fs-caption)/1.4 var(--f-mono); }
 .eco-chooser { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); gap:12px 16px; margin:20px 0; }
 .eco-chooser label, .eco-layers label { display:grid; min-width:0; gap:6px; font-size:var(--fs-small); color:var(--bone-2); }
-.eco-chooser select, .eco-layers select { min-height:44px; padding:8px 10px; background:var(--ink-1); color:var(--bone); border:1px solid var(--line-2); border-radius:0; font:inherit; width:100%; min-width:0; max-width:100%; }
+.eco-chooser input, .eco-chooser select, .eco-layers select { min-height:44px; padding:8px 10px; background:var(--ink-1); color:var(--bone); border:1px solid var(--line-2); border-radius:0; font:inherit; width:100%; min-width:0; max-width:100%; }
 .eco-chooser[hidden], .eco-results[hidden], .eco-summary[hidden], .eco-layers[hidden], .eco-verdict[hidden], .eco-empty[hidden], .eco-all[hidden], .eco-option[hidden] { display:none; }
 .eco-results ol, .eco-all { padding-left:1.3em; display:grid; gap:12px; }
 .eco-results h3 { margin:24px 0 8px; font-size:var(--fs-card-sub); }
@@ -875,3 +875,10 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
 .sim-use-profile { border:1px solid var(--line-2); padding:16px 18px; margin:20px 0; }
 .sim-recipe-intro { margin:12px 0; }
 @media (max-width:720px) { .sim-guide-grid { grid-template-columns:minmax(0,1fr); } }
+
+#robotics-tools, #simulation-speed { scroll-margin-top: 8rem; }
+#robotics-tools .eco-steps { grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr)); gap: 1.25rem 3rem; }
+#robotics-tools li { overflow-wrap: anywhere; }
+#simulation-speed .eco-chooser { align-items: end; }
+#simulation-speed button { min-height: 44px; }
+#simulation-speed [role="status"] { font-size: var(--fs-small); overflow-wrap: anywhere; }

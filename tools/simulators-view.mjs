@@ -89,7 +89,7 @@ ${sections.map(([heading, field]) => `<section id="${heading.toLowerCase().repla
     `<li>${fact(value)}</li>`).join("")}</ul></section>`).join("\n")}
 <section><h2>Official sources</h2><ol>${record.sources.map(({ title, url, locator }, index) =>
     `<li id="source-${index + 1}"><a href="${escape(url)}">${escape(title)}</a> · ${escape(locator)}</li>`).join("")}</ol></section>
-<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+<p><a href="/simulators/#robotics-tools">Diagnose a failed grasp with 12 tools</a> · <a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
 </article>`;
 }
 
@@ -118,7 +118,7 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
     .replace(/(<section id="(humanoid|experiment|newton)"[\s\S]*?)(<\/section>)/g, (all, open, id, close) => `${open}${atlas.ecosystem ? renderContinue(atlas.ecosystem, [{ humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id]], { heading: 'h3' }) : ''}${close}\n${renderLabGuide(ed, { humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id], { heading: 'h3' })}`);
   const content = `<div class="page simulators-lab">
 <header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>${renderHero(ed, atlas.simulators.length)}</p></div></header>
-<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulation tools</a><a href="#how-it-works">How it works</a><a href="#business-uses">For companies</a><a href="#guide-g1">G1 guide</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulation tools</a><a href="#robotics-tools">12 tools for a grasp</a><a href="#how-it-works">How it works</a><a href="#business-uses">For companies</a><a href="#guide-g1">G1 guide</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
 <section id="workcell-planning" class="featured-lab" aria-label="Unitree G1 workcell planner"><header class="featured-lab-heading"><h2>Unitree G1 workcell planner</h2></header>
 ${workcell}
 ${renderLabGuide(ed, 'g1', { heading: 'h3' })}
@@ -129,6 +129,7 @@ ${atlas.ecosystem ? renderEcosystemNav(atlas.ecosystem, atlas) : ''}
 ${featured}
 <p class="featured-footnote">The model loads automatically (about 45 MB); physics starts when you press Run. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p>${renderLabGuide(ed, 'asimov', { heading: 'h3' })}${extraRobots}${atlas.ecosystem ? renderContinue(atlas.ecosystem, ['asimov'], { heading: 'h3' }) : ''}</section>
 ${simulatorBuilderEntry()}
+${read("tools/simulators/robotics-tools.html")}
 ${atlas.ecosystem ? renderBuildYourOwn(atlas.ecosystem) + renderHowItWorks(ed) + renderUses(ed) + renderTryALab(atlas.ecosystem, atlas) + renderChooser(atlas.ecosystem, atlas) : ''}
 <section class="method" id="deployment-labs" aria-labelledby="deployment-labs-title"><p class="eyebrow">From deployments to exercises</p><h2 id="deployment-labs-title">What slows down palletizing?</h2><p>Change how quickly a humanoid stacks boxes and how quickly a mobile robot removes pallets. See which step limits pallets reaching dispatch in an illustrative two-minute shift with invented timings.</p><p><a href="/simulators/labs/palletizing-flow/">Run the palletizing flow lab</a> · <a href="/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the pilot in Bor</a></p></section>
 ${library}

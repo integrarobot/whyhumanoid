@@ -30,6 +30,13 @@ const access = {
   'unity-robotics': ['Engine setup', 'Import robots, connect ROS and build robot simulation scenes in Unity.', 'provider', 'Open Unity robotics setup', 'Requires a compatible Unity installation and the packages specified by the official robotics project.'],
   'unreal-engine': ['Engine setup', 'Build rendered robot environments with an engine and robotics integration.', 'provider', 'Open Unreal Engine setup', 'Install Unreal Engine through the official setup guide. Robotics simulation also needs an appropriate robot integration and assets.', 'https://dev.epicgames.com/documentation/en-us/unreal-engine/installing-unreal-engine'],
   physx: ['SDK setup', 'Develop rigid-body and articulation simulations with NVIDIA’s physics SDK.', 'provider', 'Open PhysX SDK access', 'PhysX is an SDK. Use the official implementation and examples in a compatible development environment.'],
+  rapier: ['Provider demos or install', 'Add rigid bodies, joints and contacts to your own application with a physics library written in Rust.', 'repo', 'Open Rapier', 'Rapier’s official 3D demos open in a browser on the provider’s site. Requires external access.'],
+  lerobot: ['Install to run', 'Record or load robot datasets, then train and evaluate policies in Python.', 'repo', 'Open LeRobot', 'Each robot or simulated environment has its own setup. Requires external access.'],
+  pythonrobotics: ['Install to run', 'Read and run short Python examples of localisation, mapping, path planning and tracking.', 'repo', 'Open PythonRobotics', 'The examples use simplified models for teaching. Requires external access.'],
+  pinocchio: ['Install to run', 'Load a robot model and compute its kinematics, dynamics and derivatives in C++ or Python.', 'repo', 'Open Pinocchio', 'A library of algorithms, without a scene editor or a finished robot controller. Requires external access.'],
+  rerun: ['Provider viewer or install', 'Log robot data and inspect images, 3D geometry and signals on one timeline.', 'repo', 'Open Rerun', 'Rerun displays the data you log. The provider also hosts a web viewer. Requires external access.'],
+  'differentialequations-jl': ['Install to run', 'Write a system as differential equations and solve it over time in Julia.', 'repo', 'Open DifferentialEquations.jl', 'You supply the equations and any robot model. Requires external access.'],
+  openmodelica: ['Install to run', 'Model and simulate mechanical, electrical and control systems with the Modelica language.', 'repo', 'Open OpenModelica', 'Start with a component model and supply the parameters for your system. Requires external access.'],
 };
 
 export function simulatorAccess(record, runtime) {

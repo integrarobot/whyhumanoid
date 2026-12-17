@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17",
+  "scope": "Additional profiles with practical guidance, setup, sources, example, use and limitations. Extends the December 16 audit.",
+  "routes": [
+    {
+      "route": "/simulators/rapier/",
+      "source": [
+        "tools/simulators-view.mjs",
+        "data/simulators/atlas.json",
+        "tools/simulators/editorial.json",
+        "tools/simulator-access-view.mjs"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/lerobot/",
+      "source": [
+        "tools/simulators-view.mjs",
+        "data/simulators/atlas.json",
+        "tools/simulators/editorial.json",
+        "tools/simulator-access-view.mjs"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/pythonrobotics/",
+      "source": [
+        "tools/simulators-view.mjs",
+        "data/simulators/atlas.json",
+        "tools/simulators/editorial.json",
+        "tools/simulator-access-view.mjs"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/pinocchio/",
+      "source": [
+        "tools/simulators-view.mjs",
+        "data/simulators/atlas.json",
+        "tools/simulators/editorial.json",
+        "tools/simulator-access-view.mjs"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/rerun/",
+      "source": [
+        "tools/simulators-view.mjs",
+        "data/simulators/atlas.json",
+        "tools/simulators/editorial.json",
+        "tools/simulator-access-view.mjs"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/differentialequations-jl/",
+      "source": [
+        "tools/simulators-view.mjs",
+        "data/simulators/atlas.json",
+        "tools/simulators/editorial.json",
+        "tools/simulator-access-view.mjs"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/openmodelica/",
+      "source": [
+        "tools/simulators-view.mjs",
+        "data/simulators/atlas.json",
+        "tools/simulators/editorial.json",
+        "tools/simulator-access-view.mjs"
+      ],
+      "verdict": "added"
+    }
+  ]
+}
