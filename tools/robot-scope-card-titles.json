@@ -2,6 +2,7 @@
   "version": 1,
   "note": "Short reviewed card titles for the robot-type views of Deployments (/deployments/{all-robots,humanoids,other-robots}/). Presentation only: the contract title in data/deployments/robot-scope.json, the case page, its records and its search text do not change. Keys are the case paths. A card whose contract title is longer than 90 characters needs one. Every excerpt must appear, case aside, in the case's organisations or robot names as recorded; the title says no more than those words (no reclassification, count of robots or claim that the robots work together). tools/robot-scope-view.mjs (cardTitleProblems) checks them at build time.",
   "titles": {
+    "/deployments/dyna-commercial-folding/": { "title": "Dyna commercial customers · Dyna Robotics DYNA-1", "excerpts": ["Dyna commercial customers", "Dyna Robotics", "DYNA-1"] },
     "/deployments/jrwest-multifunctional-railway-machinery/": { "title": "JR-West · Railway work robots and heavy machinery", "excerpts": ["JR-West", "railway work robot", "heavy machinery"] },
     "/deployments/ant-guoda-shanghai-trial/": { "title": "Guoda Pharmacy · Leju, Galaxea, Stardust and Ant robots", "excerpts": ["Guoda Pharmacy", "Leju", "Galaxea", "Stardust", "Ant"] },
     "/deployments/bowintec-uaes-shanghai-2026/": { "title": "UAES · Bowintec BW10-Lite", "excerpts": ["UAES", "Bowintec", "BW10-Lite"] },
