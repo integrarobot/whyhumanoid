@@ -140,7 +140,7 @@ jobs:
       - name: NVIDIA and Tesla research maps, public links and source scope
         run: node --no-warnings --test tools/test-nvidia-robotics.mjs tools/test-tesla-robotics.mjs
       - name: Company search and populated key facts across the public profiles
-        run: node --no-warnings --test tools/test-company-search.mjs tools/test-company-key-facts.mjs
+        run: node --no-warnings --test tools/test-company-search.mjs tools/test-home-search.mjs tools/test-company-key-facts.mjs
       - name: Deployment Scope source links (HTTP label, escaping) in the rendered app
         run: node --no-warnings --test tools/test-deployment-scope-source.mjs
       - name: API tests
