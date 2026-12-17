@@ -17,7 +17,7 @@
     },
     {
       "etiqueta": "CI del contenido",
-      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/50025456039"
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/50026406198"
     },
     {
       "etiqueta": "Destino público, actualización aún pendiente",
@@ -29,7 +29,7 @@
   ],
   "verificaciones": [
     "Cero diferencias en la relectura; 53 celdas vecinas y los demás valores de las seis pestañas intactos. Se mantienen los 26 casos publicados.",
-    "33 pruebas existentes aprobadas, guardas y generadores correctos; recorrido local Stretch-caso comprobado a 390 y 1440 píxeles, con y sin JavaScript, sin desbordamientos."
+    "41 pruebas existentes aprobadas, guardas y generadores correctos; recorridos locales desde Stretch y Deployments al caso comprobados a 390 y 1440 píxeles, con y sin JavaScript, sin desbordamientos."
   ],
   "pendientes": [
     "Revisión independiente y controles ordinarios de CI y aprobación antes de publicar; después, lectura real de la web y el Atlas MCP."
