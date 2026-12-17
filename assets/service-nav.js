@@ -5,6 +5,8 @@
 
   const signOut = header.querySelector('.session-exit');
   const notice = header.querySelector('.session-status');
+  // Spanish pages (17 Dec 2026) keep these labels in Spanish.
+  const es = document.documentElement.lang === 'es';
   const measure = () => {
     const height = Math.ceil(header.getBoundingClientRect().height);
     document.documentElement.style.setProperty('--site-header-height', `${height}px`);
@@ -18,7 +20,7 @@
     method, cache: 'no-store', credentials: 'same-origin', redirect: 'error',
   });
   function showSession(signedIn) {
-    signIn.textContent = signedIn ? 'Your account' : 'Sign in';
+    signIn.textContent = es ? (signedIn ? 'Tu solicitud' : 'Entrar') : (signedIn ? 'Your account' : 'Sign in');
     signOut.hidden = !signedIn;
   }
   let checking = false;
@@ -44,7 +46,7 @@
       if (!response.ok && response.status !== 401) throw new Error('Sign-out failed');
       window.location.reload();
     } catch {
-      notice.textContent = 'Sign-out could not be completed. Try again.';
+      notice.textContent = es ? 'No se ha podido cerrar la sesión. Inténtalo de nuevo.' : 'Sign-out could not be completed. Try again.';
       notice.hidden = false;
       signOut.disabled = false;
     }

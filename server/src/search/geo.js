@@ -40,7 +40,7 @@ export const COUNTRY_GEO = Object.freeze({
   denmark: ['europe', 'eu'], austria: ['europe', 'eu'], belgium: ['europe', 'eu'], portugal: ['europe', 'eu'], ireland: ['europe', 'eu'],
   malta: ['europe', 'eu'],
   china: ['asia'], japan: ['asia'], south_korea: ['asia'], taiwan: ['asia'], hong_kong: ['asia'], singapore: ['asia'],
-  vietnam: ['asia'], india: ['asia'], malaysia: ['asia'], indonesia: ['asia'], israel: ['asia'], turkiye: ['asia'],
+  vietnam: ['asia'], india: ['asia'], malaysia: ['asia'], indonesia: ['asia'], israel: ['asia'], turkiye: ['asia'], united_arab_emirates: ['asia'],
   australia: ['oceania'], south_africa: ['africa'],
 });
 

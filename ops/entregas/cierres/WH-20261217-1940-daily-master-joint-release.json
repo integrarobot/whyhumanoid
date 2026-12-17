@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261217-1940-daily-master-joint-release",
+  "tarea": "Revisar el maestro completo y completar la publicación pendiente de Atlas/HMGMA y AIM.",
+  "origen": "Rutina diaria del maestro solicitada por Javier.",
+  "fecha": "2026-12-17T19:40:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicación del PR934 ya autorizado y revisado, sin repetir ninguna escritura o importación: dos evidencias Atlas y103evidencias AIM.",
+    "74pestañas/cabeceras nativas contrastadas;5501diferencias de negocio atribuidas a lotes existentes y856financieras separadas.",
+    "Desbloqueada la publicación mediante GitHub, conservando el foco del usuario y los estados editoriales."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación conjunta",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/934"
+    },
+    {
+      "etiqueta": "Atlas/HMGMA",
+      "url": "https://whyhumanoid.com/deployments/bd-atlas-hmgma-rmac-2026/"
+    }
+  ],
+  "despliegue": [
+    "Head f184f450f90db93e9fd879b1d9c7e293acbcb81d; CI49888393002 completo y correcto antes de fusión.",
+    "Merge02b75407e6861982569e9d80604b27d341b27961; Pages50128183215 correcto.",
+    "Importaciones y Worker previos de sus propietarios reutilizados; cero nuevas escrituras Sheets, importaciones o despliegues Worker por esta revisión."
+  ],
+  "verificaciones": [
+    "Ocho recursos públicos exactos contra el head revisado, solo normalización conocida de Cloudflare.",
+    "168campos de13filas leídos mediante MCP: seis evidencias Atlas, seis hitos y un registro ADNOC.",
+    "Fuente nativa actual idéntica por campo a la exportación auténtica del propietario en Deployments e historial; la única diferencia de negocio posterior son cuatro celdas Other Robot Cases13 de Haldensleben.",
+    "Cuota fresca previa:919607lecturas y1519escrituras de cuenta; sin barridos D1 completos."
+  ],
+  "pendientes": [
+    "Haldensleben: cuatro celdas escritas por su propietario, publicación pendiente de revisión en su hilo.",
+    "Búsqueda dinámica por país de Emiratos: la modificación de vocabulario aún no acredita despliegue o recuperación del índice; mantener el seguimiento específico.",
+    "FaunaLab, consistencia de propiedad Fauna/Amazon y otras propuestas mantienen sus decisiones de catálogo; no se atribuye incorporación por aparecer en News."
+  ],
+  "siguiente_accion": "Continuar la rutina diaria desde el maestro y la cola actual; reutilizar los recibos de los propietarios, sin repetir los lotes publicados."
+}

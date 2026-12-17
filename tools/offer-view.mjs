@@ -11,6 +11,13 @@ import { SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 import { SUPPORT_EMAIL } from '../server/src/support.js';
+import { DELIVERY as DV_DELIVERY, PATHS as DV_PATHS, PRICE as DV_PRICE } from './diversification/offer.mjs';
+
+// Industrial diversification package (WH-DIVERSIFICATION-ES-20261216, revision 3, draft): EUR 1,000 per company and
+// seven days from confirmed payment. The USD wording before payment (BEFORE_PAYMENT) now names the report it applies to.
+const DIVERSIFICATION_ID = 'component-manufacturing-study';
+export const reportPriceText = (s) => (s.id === DIVERSIFICATION_ID ? `${DV_PRICE.display.en} per company, ${DV_PRICE.tax.en}` : 'US$1,000');
+export const DIVERSIFICATION_NOTE = `Industrial diversification package: ${DV_PRICE.display.en} per company, ${DV_PRICE.tax.en}, one-off, with review of your information before payment. ${DV_DELIVERY.en} <a href="${DV_PATHS.en}">See the package</a>.`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -44,9 +51,9 @@ ${subscriptionBenefitsHtml()}
 <article class="op op-reports" aria-labelledby="${esc(id)}-b">
 <p class="op-k">Reports · Let us do the research</p>
 <h3 class="op-t" id="${esc(id)}-b">Your question, our analysis.</h3>
-<p class="op-price"><b>US$1,000</b> per report <span>one-off payment · no subscription needed</span></p>
-<ul class="op-list">${reports.map((s) => `<li><b>${esc(s.name)}</b>: ${esc(s.summary)}</li>`).join('')}</ul>
-<p class="op-note"><b>${esc(BEFORE_PAYMENT)}</b> ${esc(REPORT_LIMITS)} Not included in the subscription.</p>
+<p class="op-price">${reports.map((s) => `<b>${esc(reportPriceText(s))}</b> ${s.id === DIVERSIFICATION_ID ? 'industrial diversification' : 'integration diagnostic'}`).join(' · ')} <span>one-off payment · no subscription needed</span></p>
+<ul class="op-list">${reports.map((s) => `<li><b>${esc(s.name)}</b> (${esc(reportPriceText(s))}): ${esc(s.summary)}</li>`).join('')}</ul>
+${reports.some((s) => s.id !== DIVERSIFICATION_ID) ? `<p class="op-note">Robot integration diagnostic: <b>${esc(BEFORE_PAYMENT)}</b> ${esc(REPORT_LIMITS)} Not included in the subscription.</p>` : ''}${reports.some((s) => s.id === DIVERSIFICATION_ID) ? `<p class="op-note">${DIVERSIFICATION_NOTE}</p>` : ''}
 <p class="op-act">${REPORTS_LIVE_OPEN ? '<a class="op-btn" href="/reports/">Explore Reports</a>' : '<span class="op-na">Not available to order yet</span>'} <a class="op-link" href="/reports/#process">How reports work</a></p>
 </article>
 </div>
@@ -54,6 +61,6 @@ ${subscriptionBenefitsHtml()}
 }
 
 // One short line for places where the full block would be repetitive.
-export const offerLine = () => `<p class="offer-line"><a href="/planner/"><b>Planner, data and agent access</b></a>, ${esc(OFFER_PRICE)}, billed annually · <a href="/reports/"><b>Reports prepared for your company</b></a>, US$1,000 each, one-off${REPORTS_LIVE_OPEN ? '' : ', not available to order yet'}</p>`;
+export const offerLine = () => `<p class="offer-line"><a href="/planner/"><b>Planner, data and agent access</b></a>, ${esc(OFFER_PRICE)}, billed annually · <a href="/reports/"><b>Reports prepared for your company</b></a>, US$1,000 for the integration diagnostic and ${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)}, for the diversification package, one-off${REPORTS_LIVE_OPEN ? '' : ', not available to order yet'}</p>`;
 export { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL };
 export { SUBSCRIPTION };

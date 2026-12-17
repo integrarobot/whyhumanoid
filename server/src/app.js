@@ -35,8 +35,9 @@ import { submitContact } from './contact.js';
 import { confirmNewsletter, subscribeNewsletter } from './newsletter/service.js';
 import { disabledNewsletterProvider } from './newsletter/provider.js';
 import { SUPPORT_EMAIL } from './support.js';
-import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
+import { BEFORE_PAYMENT, beforePayment, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
 import { questionnaireFor, intakeQuestionnaireFor } from './orders/questionnaire.js';
+import { DV_ES_PAGE, INTAKE_VERSION_DV_ES } from './orders/intake-es.js';
 import { companyReport, intakeReady, startRequest, listRequests, getRequest, saveRequest, submitRequest, reviewRequest } from './orders/requests.js';
 import {
   deliverOutbox, getOrder, listOrders, operatorOrder, operatorQueue, operatorUpdate, reconcileOrder, reportCheckoutState,
@@ -542,7 +543,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         const email = normaliseEmail(body.email);
         const loginUrl = body.return_to === INVESTMENT_THESIS_ID
           ? `${config.appUrl}?service=${INVESTMENT_THESIS_ID}`
-          : body.return_to === 'community' ? `${new URL(config.appUrl).origin}/community/` : config.premiumUrl;
+          : body.return_to === 'community' ? `${new URL(config.appUrl).origin}/community/`
+          : body.return_to === 'diversificacion-es' ? `${new URL(config.appUrl).origin}${DV_ES_PAGE}` : config.premiumUrl;
+        // A Spanish request (17 Dec 2026) gets its sign-in email in Spanish and returns to the Spanish request page.
+        const spanish = body.return_to === 'diversificacion-es';
         if (!mailer.configured) throw new HttpError(503, 'email_not_configured');
         if (!(await loginRecipientBudget(db, ip, email, now, limits, Math.min(config.loginTtlSeconds ?? 900, 900)))) return json(202, { sent: true });
         const token = await createLoginToken(db, email, now, {
@@ -551,11 +555,14 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         });
         await mailer.send({
           to: email,
-          subject: 'Your Why Humanoid? sign-in link',
-          text:
-            `Sign in to Why Humanoid? Premium:\n\n${loginUrl}#login=${token}\n\n` +
-            'The link works once and expires in 15 minutes. If you did not ask for it, ignore this email.\n\n' +
-            `Help: ${SUPPORT_EMAIL}`,
+          subject: spanish ? 'Tu enlace de acceso a Why Humanoid?' : 'Your Why Humanoid? sign-in link',
+          text: spanish
+            ? `Entra en Why Humanoid? para continuar tu solicitud del informe de diversificación industrial:\n\n${loginUrl}#login=${token}\n\n` +
+              'El enlace funciona una vez y caduca en 15 minutos. Si no lo has pedido, ignora este correo.\n\n' +
+              `Ayuda: ${SUPPORT_EMAIL}`
+            : `Sign in to Why Humanoid? Premium:\n\n${loginUrl}#login=${token}\n\n` +
+              'The link works once and expires in 15 minutes. If you did not ask for it, ignore this email.\n\n' +
+              `Help: ${SUPPORT_EMAIL}`,
         });
         // Same answer whether or not the address has an account.
         return json(202, { sent: true });
@@ -885,7 +892,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
               ...s, price: terms.display, currency: terms.currency.toUpperCase(), unit_amount: terms.unitAmount,
               included_in_subscription: false, subscription_required: false,
               ...(automaticDiagnostic(config,s.id)?{automated:true}:{}),
-              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : BEFORE_PAYMENT,
+              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : beforePayment(s.id),
               limits: thesis ? INVESTMENT_THESIS_LIMITS : (s.delivery ?? REPORT_LIMITS),
               intake_first: !thesis,
               intake_available: !thesis && intakeReady({config, mailer}),
@@ -903,7 +910,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'GET',
       /^\/v1\/reports\/questionnaire\/([a-z0-9-]+)$/,
       async (request, _now, match) => {
-        const q = new URL(request.url).searchParams.get('intake') === '1' ? intakeQuestionnaireFor(match[1]) : questionnaireFor(match[1]);
+        const params = new URL(request.url).searchParams;
+        // The Spanish diversification form (17 Dec 2026): ?lang=es or its exact version. Anything else is the English form.
+        const version = params.get('lang') === 'es' ? INTAKE_VERSION_DV_ES : params.get('version') === INTAKE_VERSION_DV_ES ? INTAKE_VERSION_DV_ES : undefined;
+        const q = params.get('intake') === '1' ? intakeQuestionnaireFor(match[1], version) : questionnaireFor(match[1]);
         if (!q) throw new HttpError(404, 'unknown_service');
         return json(200, q, { 'cache-control': 'public, max-age=300' });
       },
@@ -965,7 +975,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // Information-first requests: company forms are private but need no payment or subscription.
     ['POST', /^\/v1\/reports\/requests$/, async (request,now) => {
       const account=await requireSession(request,now),body=await readJson(request);
-      return privateJson(200,{request:await startRequest({db,config,mailer,account,service:String(body.service??''),now})});
+      return privateJson(200,{request:await startRequest({db,config,mailer,account,service:String(body.service??''),now,lang:body.lang==='es'?'es':null})});
     }],
     ['GET', /^\/v1\/reports\/requests$/, async (request,now) => {
       const account=await requireSession(request,now);

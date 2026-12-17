@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<title>01 · Schaeffler · De los rodamientos a las articulaciones de los humanoides</title>
+<!-- Plantilla editable de la ficha 01 (revisión 4, borrador). Fotos: coloca actuador.jpg y taicang.jpg junto a este
+     archivo. Los huecos son 16:9 y muestran la foto entera, sin recorte (object-fit: contain). Tipos de letra de
+     Google Fonts: abre el archivo con conexión o instala Instrument Serif, Instrument Sans y JetBrains Mono. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif&family=JetBrains+Mono&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink: #0b0c0e; --paper: #eae6dd; --amber: #f0a23b; --muted: #a8a9a3; --line: #343638; --panel: #17191b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #2a2c2e; color: var(--paper); font-family: 'Instrument Sans', sans-serif; }
+a { color: var(--amber); text-decoration: none; }
+.sheet { position: relative; display: flex; flex-direction: column; width: 210mm; height: 297mm; margin: 0 auto;
+  padding: 0 14mm 20mm; overflow: hidden; background: var(--ink); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.head { display: flex; align-items: center; justify-content: space-between; margin: 0 -14mm; padding: 0 14mm; height: 20mm;
+  background: #fff; border-bottom: 1.6mm solid var(--amber); }
+.head img { height: 7mm; }
+.head .meta { color: var(--ink); font: 8pt 'JetBrains Mono', monospace; letter-spacing: .06em; text-align: right; }
+.kicker { margin: 5mm 0 1.5mm; color: var(--amber); font: 8pt 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: 0 0 3mm; font: 400 27pt/1.05 'Instrument Serif', serif; }
+h2 { margin: 0 0 1.2mm; color: var(--amber); font: 400 7.6pt 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+p { margin: 0 0 1.6mm; font: 9.2pt/1.42 'Instrument Sans', sans-serif; }
+.lead { margin-bottom: 4mm; font: 400 13pt/1.28 'Instrument Serif', serif; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+.row + .row { margin-top: 4mm; }
+figure { margin: 0; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--panel); border: 1px solid var(--line); }
+.frame::before { content: attr(data-file); position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--muted); font: 8pt 'JetBrains Mono', monospace; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--panel); }
+figcaption { margin-top: 1.2mm; color: var(--muted); font: 7pt 'JetBrains Mono', monospace; }
+.band { display: grid; grid-template-columns: repeat(3, 1fr); margin: 4mm -14mm 0; padding: 3.5mm 14mm 3mm; background: var(--panel);
+  border-block: 1px solid var(--line); }
+.band .title { grid-column: 1 / -1; }
+.band div.n { padding-right: 3mm; }
+.band div.n + div.n { padding-left: 3.5mm; border-left: 1px solid var(--line); }
+.band b { display: block; color: var(--amber); font: 400 22pt/1 'Instrument Serif', serif; }
+.band span { display: block; margin-top: 1mm; color: var(--paper); font: 8pt/1.3 'Instrument Sans', sans-serif; }
+.band .note { grid-column: 1 / -1; margin: 2.5mm 0 0; color: var(--muted); font: 7.6pt/1.4 'JetBrains Mono', monospace; }
+.sources { margin-top: auto; padding-top: 3mm; }
+.sources ol { margin: 0; padding-left: 4.5mm; color: var(--muted); font: 6.8pt/1.4 'JetBrains Mono', monospace; }
+.sources li { overflow-wrap: anywhere; }
+.foot { position: absolute; left: 14mm; right: 14mm; bottom: 6mm; display: flex; align-items: center; gap: 3mm; padding-top: 2.5mm;
+  border-top: 1px solid var(--line); color: var(--muted); font: 7pt 'JetBrains Mono', monospace; }
+.foot img { width: 6mm; height: 6mm; }
+.foot span:last-child { margin-left: auto; }
+@media print { html, body { background: var(--ink); } }
+</style>
+</head>
+<body>
+<section class="sheet" id="caso-01">
+  <header class="head"><img src="logo-schaeffler.png" alt="Logotipo de Schaeffler"><div class="meta">01 / 10 · Alemania</div></header>
+  <p class="kicker">Diversificación industrial</p>
+  <h1>De los rodamientos a las articulaciones de los humanoides</h1>
+  <p class="lead">En Taicang, seis humanoides trabajan en cinco estaciones para montar articulaciones de otros robots. El fabricante alemán Schaeffler vende actuadores a empresas de robótica y prueba los robots de sus clientes en sus fábricas.</p>
+
+  <div class="row">
+    <figure>
+      <div class="frame" data-file="actuador.jpg · 16:9"><img src="actuador.jpg" alt="Actuador de Schaeffler para robots humanoides" onerror="this.remove()"></div>
+      <figcaption>Image: Schaeffler</figcaption>
+    </figure>
+    <div>
+      <h2>El producto</h2>
+      <p>Schaeffler ha integrado el rodamiento en el rotor del motor eléctrico. Según la empresa, esta decisión reduce el espacio de montaje cerca de un 20 % y ahorra hasta 500 gramos por unidad.</p>
+      <p>Su plataforma reúne motor, electrónica de potencia, sensor de posición y reductor armónico o planetario de dos etapas. Recibió el premio Hermes en Hannover en abril de 2026.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>Humanoid</h2>
+      <p>En enero de 2026 pactó el suministro de actuadores con reductor armónico. Un eje hueco permite pasar el cableado por el interior del brazo. En mayo acordaron una primera fase en dos plantas alemanas.</p>
+    </div>
+    <div>
+      <h2>Hexagon</h2>
+      <p>En 2025, AEON cargó, descargó e inspeccionó piezas en una estación con varias máquinas. En abril de 2026, ambas empresas acordaron el suministro de actuadores y anunciaron un plan para incorporar al menos 1.000 AEON hasta 2032.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>Taicang</h2>
+      <p>En octubre de 2026 abrió un centro de 7.500 m² con una línea de montaje de actuadores lineales y rotativos. Los robots clasifican y unen piezas, inspeccionan, etiquetan y embalan.</p>
+      <p>Un gemelo digital replica el proceso y permite probar cambios.</p>
+    </div>
+    <figure>
+      <div class="frame" data-file="taicang.jpg · 16:9"><img src="taicang.jpg" alt="Centro de Schaeffler en Taicang" onerror="this.remove()"></div>
+      <figcaption>Image: Schaeffler</figcaption>
+    </figure>
+  </div>
+
+  <div class="band">
+    <h2 class="title">Resultados al 3T 2026, según Schaeffler</h2>
+    <div class="n"><b>400 M€</b><span>en cartera de pedidos de robótica humanoide</span></div>
+    <div class="n"><b>83</b><span>pedidos de muestras desde enero</span></div>
+    <div class="n"><b>3</b><span>nuevos pedidos de producción en el trimestre</span></div>
+    <p class="note">La cartera es distinta de las ventas y excluye lanzamientos ligados a alianzas anunciadas. Fuente: Schaeffler Factbook, p. 51.</p>
+  </div>
+
+  <div class="sources">
+    <h2>Fuentes</h2>
+    <ol>
+      <li>Schaeffler Factbook, resultados del 3T 2026, p. 51. [enlace por añadir]</li>
+      <li><a href="https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159810">schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159810</a></li>
+      <li><a href="https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/">schaeffler.com/en/technology-innovation/technology/humanoid-robots</a></li>
+      <li><a href="https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry">hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry</a></li>
+      <li>Premio Hermes (abril de 2026), fase con Humanoid (mayo), acuerdo con Hexagon (abril de 2026) y centro de Taicang (octubre de 2026). [enlaces por añadir]</li>
+    </ol>
+  </div>
+
+  <footer class="foot"><img src="whyhumanoid-logo.svg" alt="Why Humanoid?"><span>whyhumanoid.com · Diez casos europeos de diversificación industrial</span><span>Caso independiente, sin patrocinio.</span></footer>
+</section>
+</body>
+</html>
