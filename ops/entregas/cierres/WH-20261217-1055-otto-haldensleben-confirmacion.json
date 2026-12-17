@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261217-1055-otto-haldensleben-confirmacion",
+  "tarea": "Actualizar el caso existente de Stretch en Haldensleben con la confirmación atribuida de Otto Group del 17 de diciembre (WH-20261217-OTTO-HALDENSLEBEN)",
+  "origen": "Encargo editorial autorizado por Javier",
+  "fecha": "2026-12-17T10:55:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Cuatro celdas del maestro escritas y releídas; confirmación no pública citada con permiso y separada de las fuentes históricas de 2024 y 2025.",
+    "PR 936 preparado sin duplicar caso ni alterar estado, modelo, otros registros, D1 o PR 911."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR de contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/936"
+    },
+    {
+      "etiqueta": "CI del contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/50025456039"
+    },
+    {
+      "etiqueta": "Destino público, actualización aún pendiente",
+      "url": "https://whyhumanoid.com/other-robots/cases/#OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH"
+    }
+  ],
+  "despliegue": [
+    "No aplica: PR 936 sin fusionar; la confirmación nueva todavía no está publicada ni verificada públicamente."
+  ],
+  "verificaciones": [
+    "Cero diferencias en la relectura; 53 celdas vecinas y los demás valores de las seis pestañas intactos. Se mantienen los 26 casos publicados.",
+    "33 pruebas existentes aprobadas, guardas y generadores correctos; recorrido local Stretch-caso comprobado a 390 y 1440 píxeles, con y sin JavaScript, sin desbordamientos."
+  ],
+  "pendientes": [
+    "Revisión independiente y controles ordinarios de CI y aprobación antes de publicar; después, lectura real de la web y el Atlas MCP."
+  ],
+  "siguiente_accion": "El revisor autorizado valida el PR 936; tras la aprobación y CI, se publica por el flujo habitual y Codex verifica web y MCP. Sin importación D1."
+}
