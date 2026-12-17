@@ -209,6 +209,13 @@
   <url><loc>https://whyhumanoid.com/simulators/mujoco-playground/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/mujoco-menagerie/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/mujoco-warp/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/rapier/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/lerobot/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pythonrobotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/pinocchio/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/rerun/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/differentialequations-jl/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/openmodelica/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/native/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/uaibot/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/bambot/</loc></url>

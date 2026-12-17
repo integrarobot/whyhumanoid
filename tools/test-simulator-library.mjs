@@ -51,6 +51,13 @@ test('every simulator has an honest launch mode, explicit prerequisites and a pr
     profile.window.close();
   }
   assert.equal(window.document.querySelectorAll('[data-simulator]').length, atlas.simulators.length);
+  assert.equal(atlas.simulators.length, 36);
+  const added = { rapier: 'dimforge/rapier', lerobot: 'huggingface/lerobot', pythonrobotics: 'AtsushiSakai/PythonRobotics', pinocchio: 'stack-of-tasks/pinocchio', rerun: 'rerun-io/rerun', 'differentialequations-jl': 'SciML/DifferentialEquations.jl', openmodelica: 'OpenModelica/OpenModelica' };
+  for (const [slug, repository] of Object.entries(added)) {
+    const a = simulatorAccess(atlas.simulators.find((s) => s.slug === slug), experimentPaths[slug]);
+    assert.equal(a.mode, 'external', slug);
+    assert.equal(a.setupUrl, `https://github.com/${repository}`, slug);
+  }
   assert.throws(() => simulatorAccess({ ...atlas.simulators[0], slug: 'unreviewed-engine' }), /Missing reviewed/);
   window.close();
 });
@@ -89,4 +96,28 @@ test('existing physical model and task query URLs open the deferred laboratory w
     assert.equal(window.document.querySelector('details').open, true, query);
     window.close();
   }
+});
+
+test('the grasp guide links all twelve projects and distinguishes aggregate from individual speed', () => {
+  const dom = new JSDOM(simulatorLanding(atlas), {url: 'https://whyhumanoid.com/simulators/', runScripts: 'outside-only'});
+  const doc = dom.window.document;
+  const guide = doc.querySelector('#robotics-tools');
+  const slugs = [...guide.querySelectorAll('a')].map(a=>a.getAttribute('href')).filter(x=>/^\/simulators\/[a-z-]+\/$/.test(x));
+  assert.equal(new Set(slugs).size, 12);
+  for (const href of slugs) assert.ok(atlas.simulators.some(s => href === '/simulators/' + s.slug + '/'));
+  const box = doc.querySelector('[data-sim-speed]');
+  const out = doc.querySelector('[data-sim-speed-result]');
+  dom.window.eval(readFileSync(new URL('../simulators/assets/simulator-ecosystem.js', import.meta.url), 'utf8'));
+  assert.equal(box.hidden, false);
+  assert.match(out.textContent, /430,000×.*14.33×/);
+  const set = (rate, dt, count) => {
+    Object.assign(box.elements.rate, {value: rate});
+    box.elements.dt.value = dt;
+    box.elements.count.value = count;
+    box.dispatchEvent(new dom.window.Event('input'));
+    return out.textContent;
+  };
+  assert.match(set(2000, 2, 4), /Total 4×.*1×/);
+  for (const args of [[1,1,0],[1,1,1.5],['',2,1],[1,-1,1]]) assert.match(set(...args), /Enter a positive/);
+  dom.window.close();
 });

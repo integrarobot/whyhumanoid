@@ -28,6 +28,8 @@ const labSources = {
 const workbenchLabels = ['Run', 'Pause', 'Step', 'Reset', 'Export', 'Speed', '3D', 'Side', 'Top', 'Fit', 'Full screen', 'Info', 'Sideways', 'Turn'];
 // Native buttons the workbench hides behind Run, Step, Reset and Export. Instructions must never name them.
 export const HIDDEN_NATIVE_LABELS = ['Run policy', 'Play sequence', 'Next step', 'Run solver', 'Reset arm', 'Run drive', 'Play run', 'Play trace', 'Run physics', 'Run experiment', 'Run physical task', 'Run task in MuJoCo', 'Load model (19 MB)', 'Run forecast', 'Download forecast JSON', 'Reset pose', 'Export JSON'];
+// Optional practical help on a profile. A profile that has a guide must fill every field.
+export const PROFILE_GUIDE_FIELDS = [['how', 'How to start'], ['why', 'Why use it'], ['example', 'Example'], ['decision', 'Team decision'], ['limit', 'Limit']];
 const banned = [/—/, /\bcrucial\b/i, /\bguarantee/i, /\bcertif(y|ied)\b/i, /\bROI\b/, /\bproven\b/i];
 
 const plain = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
@@ -76,6 +78,7 @@ export function editorialProblems(ed, { atlas, profiles }) {
   const roles = new Set();
   for (const [slug, p] of Object.entries(ed.profiles)) {
     if (!p.role || !p.useFor || p.next?.length !== 2) problems.push(`profiles.${slug}: role, useFor and next are required`);
+    if (p.guide) for (const [field] of PROFILE_GUIDE_FIELDS) if (!p.guide[field]) problems.push(`profiles.${slug}: guide.${field} is required`);
     if (roles.has(p.role)) problems.push(`profiles.${slug}: role repeats another profile`);
     roles.add(p.role);
   }
@@ -162,7 +165,7 @@ export function renderChooserHelp(ed) {
 // ---- Profiles, recipes, pathways, pages ----
 export function renderProfileUse(ed, slug) {
   const p = ed.profiles[slug];
-  return `<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> ${escape(p.role)}</p><p><strong>Use it for:</strong> ${escape(p.useFor)}</p><p><strong>Next:</strong> ${link(p.next)}</p></section>`;
+  return `<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> ${escape(p.role)}</p><p><strong>Use it for:</strong> ${escape(p.useFor)}</p>${p.guide ? `<dl class="sim-terms">${PROFILE_GUIDE_FIELDS.map(([field, name]) => `<div><dt>${name}</dt><dd>${escape(p.guide[field])}</dd></div>`).join('')}</dl>` : ''}<p><strong>Next:</strong> ${link(p.next)}</p></section>`;
 }
 
 export function renderRecipeIntro(ed, id) {

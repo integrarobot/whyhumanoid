@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { editorialLinks, editorialProblems, HIDDEN_NATIVE_LABELS } from './simulators-editorial.mjs';
+import { editorialLinks, editorialProblems, HIDDEN_NATIVE_LABELS, PROFILE_GUIDE_FIELDS, renderProfileUse } from './simulators-editorial.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -12,9 +12,25 @@ const { workbenchProfiles: profiles } = await import(new URL('simulators/assets/
 const atlas = JSON.parse(read('data/simulators/atlas.json'));
 const ed = () => JSON.parse(read('tools/simulators/editorial.json'));
 const audit = JSON.parse(read('ops/simulators/copy-audit-2026-12-16.json'));
+// Retain the December 16 audit and its asset hashes as an immutable baseline.
+audit.routes.push(...JSON.parse(read('ops/simulators/copy-audit-2026-12-17.json')).routes);
 
 test('the overlay covers every lab adapter, profile, setup guide and pathway with valid controls', () => {
   assert.deepEqual(editorialProblems(ed(), { atlas, profiles }), []);
+});
+
+test('36 profiles have help and the seven added on 2026-12-17 have a complete practical guide', () => {
+  const e = ed();
+  assert.equal(Object.keys(e.profiles).length, 36);
+  for (const slug of ['rapier', 'lerobot', 'pythonrobotics', 'pinocchio', 'rerun', 'differentialequations-jl', 'openmodelica']) {
+    const html = renderProfileUse(e, slug);
+    for (const [field, label] of PROFILE_GUIDE_FIELDS) {
+      assert.ok(e.profiles[slug].guide?.[field], `${slug}: ${field}`);
+      assert.ok(html.includes(`<dt>${label}</dt>`), `${slug}: ${label} is rendered`);
+    }
+  }
+  delete e.profiles.rerun.guide.limit;
+  assert.match(editorialProblems(e, { atlas, profiles }).join('\n'), /profiles\.rerun: guide\.limit is required/);
 });
 
 test('the validator rejects hidden native buttons, invented controls, missing coverage and house-style breaks', () => {

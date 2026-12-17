@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-16",
+  "reviewedAt": "2026-12-17",
   "task": "WH-SIMULATORS-ECOSYSTEM-20261216-01",
   "scope": "Reviewed editorial layer over the Simulators atlas: roles, documented relations, experiences with their access routes, goal pathways and tested recipes. Catalogue identities and source facts stay in the atlas. A pathway is an editorial learning sequence, not an executable conversion pipeline. Relations are documented links, not tested compatibility unless their kind says so.",
   "vocabularies": {
@@ -84,6 +84,16 @@
         "id": "application-demo",
         "label": "Application demo",
         "definition": "A hosted example of one application built on an engine."
+      },
+      {
+        "id": "telemetry",
+        "label": "Telemetry and visualisation",
+        "definition": "Records and displays robot or simulation data over time; it computes no physics."
+      },
+      {
+        "id": "numerical-solver",
+        "label": "Numerical solver",
+        "definition": "Solves equations you supply; robot models, scenes and contact models are up to you."
       }
     ],
     "goals": [
@@ -222,6 +232,11 @@
         "id": "contrasted-in",
         "label": "Compared in a study",
         "definition": "A whyhumanoid study compares both for a stated question."
+      },
+      {
+        "id": "logs-to",
+        "label": "Logs to",
+        "definition": "The project documents sending observations and actions to a viewer."
       }
     ],
     "robotClasses": [
@@ -601,6 +616,77 @@
       ]
     },
     {
+      "id": "sim_rapier",
+      "roles": [
+        "physics-engine"
+      ],
+      "layer": "A rigid-body physics library for developers to embed in their own application.",
+      "goals": [
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_lerobot",
+      "roles": [
+        "learning-framework"
+      ],
+      "layer": "Datasets, policies, training and evaluation for robot learning; physics comes from a separate environment or a real robot.",
+      "goals": [
+        "manipulation"
+      ]
+    },
+    {
+      "id": "sim_pythonrobotics",
+      "roles": [
+        "teaching-tool"
+      ],
+      "layer": "Readable Python examples of navigation, planning and control algorithms on simplified models.",
+      "goals": [
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_pinocchio",
+      "roles": [
+        "engineering-toolbox"
+      ],
+      "layer": "Rigid-body algorithms that supply kinematics and dynamics to a controller, planner or analysis you write.",
+      "goals": [
+        "locomotion",
+        "cell-planning"
+      ]
+    },
+    {
+      "id": "sim_rerun",
+      "roles": [
+        "telemetry"
+      ],
+      "layer": "A logging and viewing layer beside a robot or simulator; your code sends it the data.",
+      "goals": [
+        "sensors-integration"
+      ]
+    },
+    {
+      "id": "sim_differentialequations_jl",
+      "roles": [
+        "numerical-solver"
+      ],
+      "layer": "Differential-equation solvers in Julia for system models you write yourself.",
+      "goals": [
+        "education-contact"
+      ]
+    },
+    {
+      "id": "sim_openmodelica",
+      "roles": [
+        "engineering-toolbox"
+      ],
+      "layer": "Equation-based system modelling with Modelica, for example drives, mechanisms and their control.",
+      "goals": [
+        "education-contact"
+      ]
+    },
+    {
       "id": "resource_directory",
       "roles": [
         "directory"
@@ -829,6 +915,17 @@
       "source": {
         "url": "https://whyhumanoid.com/simulators/compare/isaac-sim-vs-genesis/",
         "locator": "Comparison scope"
+      }
+    },
+    {
+      "id": "rel-lerobot-rerun",
+      "kind": "logs-to",
+      "from": "sim_lerobot",
+      "to": "sim_rerun",
+      "versionScope": "LeRobot imitation learning example reviewed on 17 December 2026. Logging requires configuration.",
+      "source": {
+        "url": "https://huggingface.co/docs/lerobot/en/il_robots",
+        "locator": "Recording example, log_visualization_data with Rerun"
       }
     }
   ],
@@ -2202,7 +2299,8 @@
         "sim_abb_robotstudio",
         "sim_isaac_sim",
         "sim_coppeliasim",
-        "sim_lucky_engine"
+        "sim_lucky_engine",
+        "sim_pinocchio"
       ]
     },
     {
@@ -2250,7 +2348,8 @@
       "nextOutside": [
         "sim_mujoco_warp",
         "sim_newton",
-        "sim_genesis_world"
+        "sim_genesis_world",
+        "sim_pinocchio"
       ]
     },
     {
@@ -2288,7 +2387,8 @@
       "nextOutside": [
         "sim_isaac_lab",
         "sim_mujoco_playground",
-        "sim_sapien"
+        "sim_sapien",
+        "sim_lerobot"
       ]
     },
     {
@@ -2335,7 +2435,11 @@
       "nextOutside": [
         "sim_webots",
         "sim_simulink",
-        "sim_drake"
+        "sim_drake",
+        "sim_pythonrobotics",
+        "sim_rapier",
+        "sim_differentialequations_jl",
+        "sim_openmodelica"
       ]
     },
     {
@@ -2374,7 +2478,8 @@
         "sim_unreal_engine",
         "sim_coppeliasim",
         "resource_directory",
-        "sim_physx"
+        "sim_physx",
+        "sim_rerun"
       ]
     },
     {
@@ -2783,6 +2888,74 @@
       ],
       "gpu": "required",
       "note": "CPU path for development only"
+    },
+    "rapier": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown",
+      "note": "The provider also hosts 3D demos at rapier.rs/demos3d"
+    },
+    "lerobot": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown",
+      "note": "Requirements depend on the policy, environment and robot"
+    },
+    "pythonrobotics": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown"
+    },
+    "pinocchio": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown",
+      "note": "Check which package manager supports your system"
+    },
+    "rerun": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown",
+      "note": "The provider also hosts a web viewer at app.rerun.io"
+    },
+    "differentialequations-jl": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "gpu": "unknown",
+      "note": "Needs Julia"
+    },
+    "openmodelica": {
+      "mode": "local-install",
+      "os": [
+        "linux",
+        "windows"
+      ],
+      "gpu": "unknown",
+      "note": "Check the project's installation page for other systems"
     }
   }
 }
