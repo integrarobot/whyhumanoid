@@ -31,6 +31,15 @@
 .sw-pc-l .dim{font-size:12px}
 .sw-cmp{border-color:color-mix(in srgb,var(--amber) 45%,transparent)}
 
+/* ---- robot tasks and agent capabilities (#capabilities) ---- */
+.cap-card{border:1px solid var(--line-2);background:var(--ink-1);padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;scroll-margin-top:80px}
+.cap-card .eyebrow{margin:0}
+.cap-card h4{margin:0;font-family:var(--f-serif);font-weight:400;font-size:var(--fs-card-sub);letter-spacing:0;text-transform:none;line-height:1.15}
+.cap-card p{margin:0;font-size:14px;color:var(--bone-2);line-height:1.5;overflow-wrap:anywhere}
+#capabilities details h4,#capabilities details h5{margin:14px 0 6px;font-size:13px}
+#capabilities summary{cursor:pointer;min-height:32px;display:list-item;padding:6px 0}
+#capabilities summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+
 /* ---- tags ---- */
 .sw-tags{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0;padding:0}
 .sw-tags li{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;padding:2px 6px;border:1px solid var(--line-2);color:var(--bone-2)}

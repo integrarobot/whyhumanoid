@@ -162,7 +162,7 @@ function method(atlas) {
 </section>`;
 }
 
-export function renderSoftwareCategory(atlas, { index, total, badgeHtml }) {
+export function renderSoftwareCategory(atlas, { index, total, badgeHtml, capabilitiesHtml = '' }) {
   const v = vocab(atlas);
   const n = atlas.counts;
   return `<div class="atlas software">
@@ -177,10 +177,11 @@ export function renderSoftwareCategory(atlas, { index, total, badgeHtml }) {
 <div><dt>Simulators</dt><dd><a href="/simulators/">Explore</a></dd></div>
 </dl>
 <p class="ip-caveat"><b>Tasks and types are an editorial reading of each catalogue description, not a verification.</b> ${n.profiles} resources have a source-reviewed profile with a source for every statement; citations are not independent performance tests. Entries with no task or type established stay listed as such.</p>
-<nav class="views" aria-label="Sections"><a href="#tasks">By task</a><a href="#profiles">Source-reviewed profiles</a><a href="/simulators/#comparison">Simulators</a><a href="#explore">All entries</a><a href="#method">How to read this</a></nav>
+<nav class="views" aria-label="Sections"><a href="#tasks">By task</a><a href="#profiles">Source-reviewed profiles</a>${capabilitiesHtml ? '<a href="#capabilities">Robot tasks and agents</a>' : ''}<a href="/simulators/#comparison">Simulators</a><a href="#explore">All entries</a><a href="#method">How to read this</a></nav>
 </header>
 ${taskSection(atlas, v)}
 ${profilesSection(atlas, v)}
+${capabilitiesHtml}
 ${atlas.comparisons.length ? compareSection(atlas) : ""}
 ${explorer(atlas, v)}
 ${method(atlas)}

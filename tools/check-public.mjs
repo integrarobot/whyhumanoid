@@ -107,7 +107,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 if (tracked.includes(COMPONENT_SUPPLIERS_FILE)) for (const problem of supplierSnapshotProblems(readSuppliers())) fail(COMPONENT_SUPPLIERS_FILE, problem);
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/benchmarks/configurations.json', 'data/benchmarks/evidence-events.json', 'data/benchmarks/identity.json', 'data/benchmarks/model-evidence.json', 'data/benchmarks/source-archives.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, COMPONENT_SUPPLIERS_FILE, 'data/integrators/decision-assessments.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/robots/history.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/simulators/robot-labs.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/components/actuation-supply-chain.json', 'data/components/tactile-sensing-supply-chain.json', 'data/components/battery-supply-chain.json', 'data/components/force-torque-sensing-supply-chain.json', 'data/components/power-electronics-motor-control-supply-chain.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', 'data/companies/tesla-robotics.json', 'data/companies/search.json', PROGRAMS_FILE, ROBOT_SCOPE_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ANSWERS_JSON, ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/benchmarks/configurations.json', 'data/benchmarks/evidence-events.json', 'data/benchmarks/identity.json', 'data/benchmarks/model-evidence.json', 'data/benchmarks/source-archives.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, COMPONENT_SUPPLIERS_FILE, 'data/integrators/decision-assessments.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/robots/history.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/capabilities/relations.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/software/decision-events.json','data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/simulators/robot-labs.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/components/actuation-supply-chain.json', 'data/components/tactile-sensing-supply-chain.json', 'data/components/battery-supply-chain.json', 'data/components/force-torque-sensing-supply-chain.json', 'data/components/power-electronics-motor-control-supply-chain.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', 'data/companies/tesla-robotics.json', 'data/companies/search.json', PROGRAMS_FILE, ROBOT_SCOPE_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ANSWERS_JSON, ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -327,6 +327,32 @@ if (existsSync(new URL('data/commercial-offers/atlas.json', root))) {
   const offers = read('data/commercial-offers/atlas.json');
   for (const problem of checkOffersSnapshot(JSON.parse(offers))) fail('data/commercial-offers/atlas.json', problem);
   if (/docs\.google|drive\.google|sheets\.google|spreadsheets\/d\//i.test(offers)) fail('data/commercial-offers/atlas.json', 'carries a private workbook or Drive link');
+}
+// Robot tasks and agent capabilities (17 Dec 2026): exact public fields, dated https sources and references by id only
+// (server/src/capabilities/contract.js). The references are resolved by tools/capabilities.mjs --check.
+{
+  const { capabilityProblems } = await import('../server/src/capabilities/contract.js');
+  for (const problem of capabilityProblems(JSON.parse(read('data/capabilities/relations.json')))) fail('data/capabilities/relations.json', problem);
+}
+// Reviewed software events (17 Dec 2026): the closed contract of server/src/watchlists/software-events.js (exact fields,
+// https sources, receipts only on product updates), and no private value inside its free text. An event whose profile is
+// not published yet is valid: the service withholds it until the profile is in the Software atlas.
+{
+  const { softwareEventsProblems } = await import('../server/src/watchlists/software-events.js');
+  const file = 'data/software/decision-events.json';
+  const text = read(file);
+  for (const problem of softwareEventsProblems(JSON.parse(text))) fail(file, problem);
+  for (const [pattern, what] of [
+    [/(?:docs|drive|sheets)\.google\.com|\/spreadsheets\/d\//i, 'a private workbook or Drive link'],
+    [/[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}\b/i, 'an email address'],
+    [/\b(?:case|itm|wl|req|ord|moa|cus|sub)_[A-Za-z0-9_-]{6,}/, 'a plan, watchlist, order or account id'],
+    [/\b(?:whk|who|whsec|sk|rk)_[A-Za-z0-9_-]{6,}/, 'a credential'],
+    [/\b(?:10|127)(?:\.\d{1,3}){3}\b|\b192\.168(?:\.\d{1,3}){2}\b|\b172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}\b|\blocalhost\b|\b[\w-]+\.(?:local|lan|internal)\b/i, 'a private device or network address'],
+  ]) {
+    if (pattern.test(text)) fail(file, `carries ${what}`);
+    const relations = 'data/capabilities/relations.json';
+    if (pattern.test(read(relations))) fail(relations, `carries ${what}`);
+  }
 }
 // Rule 11 (Components, 23 Nov 2026): the coverage file holds counts and component ids only, and the public Components
 // rows (every product and the related software at their public fields) never carry the research workbook link, the

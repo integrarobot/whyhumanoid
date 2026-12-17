@@ -1,0 +1,506 @@
+{
+  "contract": "whyhumanoid/capabilities@1",
+  "title": "Robot tasks and agent capabilities",
+  "note": "Reviewed relations between tasks, robots, agent interfaces and commercial offers. Catalogue records are referenced by id and read from their own published data. Statements say what a source reports on a date; they are not tests by whyhumanoid. What the reviewed sources do not settle is listed as unknown.",
+  "reviewed_at": "2026-12-17",
+  "baseline": {
+    "recorded_at": "2026-12-17",
+    "note": "Everything entered in the first review is history. Only entries in updates, each with its publication time, are product updates."
+  },
+  "sources": [
+    {
+      "id": "bd-orbit-data",
+      "url": "https://bostondynamics.com/blog/breaking-down-data-silos-in-the-physical-world/",
+      "title": "Breaking down data silos in the physical world",
+      "publisher": "Boston Dynamics",
+      "published_at": null,
+      "updated_at": "2026-11-16",
+      "checked_at": "2026-12-17",
+      "locator": "Passages on connecting Orbit data with site systems and on agents starting Spot missions",
+      "scope": "Manufacturer description of Orbit and Spot integrations; customers and sites are not named"
+    },
+    {
+      "id": "bd-spot-gemini",
+      "url": "https://bostondynamics.com/blog/tools-for-your-to-do-list-with-spot-and-gemini-robotics",
+      "title": "Tools for your to-do list with Spot and Gemini Robotics",
+      "publisher": "Boston Dynamics",
+      "published_at": null,
+      "updated_at": null,
+      "checked_at": "2026-12-17",
+      "locator": "Description of the demonstration that connects Gemini Robotics with Spot through the Spot SDK",
+      "scope": "Experimental demonstration on Spot by the manufacturer"
+    },
+    {
+      "id": "bd-stretch-next-gen",
+      "url": "https://bostondynamics.com/news/boston-dynamics-launches-next-generation-stretch-robot/",
+      "title": "Boston Dynamics launches next-generation Stretch robot",
+      "publisher": "Boston Dynamics",
+      "published_at": "2026-11-03",
+      "updated_at": null,
+      "checked_at": "2026-12-17",
+      "locator": "Launch announcement, passage on software upgrades",
+      "scope": "Manufacturer claim about the next-generation Stretch only"
+    },
+    {
+      "id": "anthropic-mhs-preview",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+      "title": "Model Hardware Standard research preview",
+      "publisher": "Anthropic",
+      "published_at": "2026-08-27",
+      "updated_at": "2026-12-16",
+      "checked_at": "2026-12-17",
+      "locator": "Device discovery, orchestration and preview status",
+      "scope": "Provider description of a research preview"
+    },
+    {
+      "id": "anthropic-mhs-arm",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "title": "Anthropic and Arm on the Model Hardware Standard",
+      "publisher": "Anthropic",
+      "published_at": "2026-12-16",
+      "updated_at": null,
+      "checked_at": "2026-12-17",
+      "locator": "Joint development, network discovery and preparation for open sourcing",
+      "scope": "Provider announcement; not evidence of a release"
+    },
+    {
+      "id": "arm-mhs",
+      "url": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
+      "title": "Arm newsroom on the Model Hardware Standard",
+      "publisher": "Arm",
+      "published_at": "2026-12-16",
+      "updated_at": null,
+      "checked_at": "2026-12-17",
+      "locator": "Joint development, network discovery and preparation for open sourcing",
+      "scope": "Partner announcement; not evidence of a release"
+    },
+    {
+      "id": "ur-mhs-poc",
+      "url": "https://www.universal-robots.com/blog/testing-agentic-physical-ai-univeral-robots-cobots/",
+      "title": "Universal Robots on testing agentic physical AI with its cobots",
+      "publisher": "Universal Robots",
+      "published_at": "2026-08-28",
+      "updated_at": null,
+      "checked_at": "2026-12-17",
+      "locator": "Proof of concept with Claude Code, PolyScope X, MHS and four cobots",
+      "scope": "Manufacturer report of its own proof of concept"
+    }
+  ],
+  "interfaces": [
+    { "id": "orbit", "name": "Boston Dynamics Orbit", "provider": "Boston Dynamics", "software_profile": null },
+    { "id": "spot-sdk-gemini", "name": "Spot SDK with Gemini Robotics", "provider": "Boston Dynamics", "software_profile": null },
+    { "id": "mhs", "name": "Model Hardware Standard (MHS)", "provider": "Anthropic, HHMI Janelia and Arm", "software_profile": "model-hardware-standard" },
+    { "id": "unitree-robotskills", "name": "Unitree RobotSkills", "provider": "Unitree Robotics", "software_profile": "unitree-robotskills" }
+  ],
+  "tasks": [
+    {
+      "id": "task_industrial_inspection_rounds_v1",
+      "label": "Industrial inspection rounds",
+      "label_es": "Rondas de inspección industrial",
+      "phrases": ["industrial inspection rounds", "rondas de inspección industrial"],
+      "summary": "Repeat agreed routes through a facility and collect readings or images of its equipment.",
+      "validation": [
+        "Walk the real route with the quoted configuration and record completed, repeated and missed inspection points.",
+        "Agree what counts as an accepted reading, who reviews it and what happens when one is missed.",
+        "If an agent starts missions, test approval, refusal, stop and loss of connection before any unattended round."
+      ],
+      "next_checks": [
+        { "id": "ask-territory", "text": "Ask each supplier in writing whether it sells, leases and supports the robot at your site.", "closes": ["unk-spot-territory", "unk-anymal-territory"] },
+        { "id": "ask-agent-control", "text": "Ask Boston Dynamics which Orbit version and permission let an agent start a mission, and whether a lease includes them.", "closes": ["unk-orbit-permission", "unk-orbit-version", "unk-orbit-lease"] },
+        { "id": "ask-acceptance-cost", "text": "Request a quotation with acceptance terms, installation, software, service and staffing as separate lines.", "closes": ["unk-spot-acceptance-cost", "unk-anymal-acceptance-cost"] },
+        { "id": "ask-anymal-agent", "text": "Ask ANYbotics which interface, if any, lets an external agent start a mission on ANYmal X.", "closes": ["unk-anymal-agent"] }
+      ]
+    },
+    {
+      "id": "task_multi_cobot_coordination_v1",
+      "label": "Multi-cobot coordination",
+      "label_es": "Coordinación de varios cobots",
+      "phrases": ["multi cobot coordination", "coordinate several cobots", "coordinación de varios cobots", "coordinar varios cobots"],
+      "summary": "Have one agent plan and sequence the work of several collaborative arms.",
+      "validation": [
+        "Reproduce the sequence in simulation first, then on one arm at reduced speed, then on the full cell.",
+        "Record every agent command, who approved it, and how the cell reacts to a wrong or late command.",
+        "Complete the risk assessment of the actual cell. The standard does not replace it."
+      ],
+      "next_checks": [
+        { "id": "ask-mhs-access", "text": "Ask Anthropic for preview access terms, the current version and the list of supported devices.", "closes": ["unk-mhs-availability", "unk-mhs-version", "unk-mhs-licence"] },
+        { "id": "ask-ur-models", "text": "Ask Universal Robots which cobot models and PolyScope X version it used, and what it measured.", "closes": ["unk-mhs-robot-models", "unk-mhs-reliability"] },
+        { "id": "ask-mhs-safety", "text": "Have the integrator assess the cell with agent commands included.", "closes": ["unk-mhs-safety"] }
+      ]
+    },
+    {
+      "id": "task_container_unloading_v1",
+      "label": "Container unloading",
+      "label_es": "Descarga de contenedores",
+      "phrases": ["container unloading", "unloading containers", "descarga de contenedores", "descargar contenedores"],
+      "summary": "Take loose cartons out of a container or trailer and place them on a conveyor.",
+      "validation": [
+        "Test with your own cartons, including damaged, wet, heavy and badly stacked ones.",
+        "Measure accepted cartons per robot over full shifts, with stops and container changes included.",
+        "Record how often a person steps in, for how long and why."
+      ],
+      "next_checks": [
+        { "id": "ask-stretch-site", "text": "Ask for a site survey that covers cartons, dock, conveyor and the hardware generation offered.", "closes": ["unk-stretch-transfer", "unk-stretch-generation"] },
+        { "id": "ask-stretch-economics", "text": "Ask for installation and yearly running costs separately, and count your own staff time.", "closes": ["unk-stretch-economics"] },
+        { "id": "ask-stretch-upgrades", "text": "Ask which Stretch units receive the announced upgrades, when and at what price.", "closes": ["unk-stretch-ng-eligibility"] }
+      ]
+    },
+    {
+      "id": "task_robot_skill_development_v1",
+      "label": "Robot skill development",
+      "label_es": "Desarrollo de habilidades para robots",
+      "phrases": ["robot skill development", "robot skill library", "desarrollo de habilidades para robots", "biblioteca de habilidades para robots"],
+      "summary": "Give an agent reusable robot skills that it can call, adapt and test.",
+      "validation": [
+        "Read the dependencies and licence of each skill before running it.",
+        "Test each skill on your exact robot, without edits or cuts, and record failures.",
+        "Keep a person at the stop control while a skill is new."
+      ],
+      "next_checks": [
+        { "id": "check-skill-hardware", "text": "Check whether the skill you need has been validated end to end on your robot model.", "closes": ["unk-skills-validation", "unk-skills-transfer"] },
+        { "id": "check-skill-permissions", "text": "Review what each skill may command and where a person must approve it.", "closes": ["unk-skills-permission"] }
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "cap-spot-inspection-rounds",
+      "task_id": "task_industrial_inspection_rounds_v1",
+      "kind": "robot_task",
+      "title": "Spot: autonomous inspection rounds",
+      "summary": "Spot is in reported use for industrial inspection, and it can be bought or leased on enquiry. No reviewed offer establishes supply in a specific country.",
+      "interface_id": null,
+      "robot_scope": { "kind": "catalogue_model", "refs": ["other_robot_model:OR-M-BD-SPOT"], "names": ["Spot"], "manufacturer": "Boston Dynamics", "note": "The records identify Spot without a hardware revision." },
+      "evidence_stage": "reported_operation",
+      "refs": [
+        { "ref": "other_robot_model:OR-M-BD-SPOT", "role": "robot", "reviewed": "2026-12-15", "pending": false },
+        { "ref": "other_robot_family:legged-inspection", "role": "robot_family", "reviewed": null, "pending": false },
+        { "ref": "other_robot_case:OR-C-GF-SPOT-INSPECTION", "role": "case", "reviewed": "2026-11-17", "pending": false },
+        { "ref": "offer:off_boston_dynamics_spot_purchase", "role": "offer", "reviewed": "ofv_boston_dynamics_spot_purchase_v1", "pending": false },
+        { "ref": "offer:off_boston_dynamics_spot_lease", "role": "offer", "reviewed": "ofv_boston_dynamics_spot_lease_v1", "pending": false }
+      ],
+      "claims": [
+        { "id": "clm-spot-missions", "kind": "provider_statement", "text": "Boston Dynamics describes autonomous inspection missions, manual control and remote operation for Spot.", "source_id": null, "record": "other_robot_model:OR-M-BD-SPOT", "as_of": { "date": "2026-12-01", "basis": "record_checked" } },
+        { "id": "clm-spot-gf", "kind": "operator_statement", "text": "GlobalFoundries and Boston Dynamics report Spot in operation for inspection.", "source_id": null, "record": "other_robot_case:OR-C-GF-SPOT-INSPECTION", "as_of": { "date": "2026-11-17", "basis": "record_reported" } }
+      ],
+      "actions": [
+        { "text": "Run a defined inspection mission.", "claim_ids": ["clm-spot-missions"] }
+      ],
+      "observations": [],
+      "permission": { "status": "not_applicable", "text": "This entry describes the robot's own missions, not control by an external agent.", "claim_ids": [] },
+      "enabled_version": { "status": "not_established", "text": "The records do not name a hardware revision or software version.", "claim_ids": [] },
+      "commercial": { "status": "stated", "text": "Purchase and lease are available on enquiry. The linked offers hold the terms.", "ref_ids": ["offer:off_boston_dynamics_spot_purchase", "offer:off_boston_dynamics_spot_lease"], "claim_ids": [] },
+      "dependencies": [],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Whether a mission recorded at one site can be reused at another is not stated.", "claim_ids": [] },
+        "licence": { "status": "not_established", "text": "Software licence terms are set in each order.", "claim_ids": [] }
+      },
+      "human_work": { "status": "not_established", "text": "Who supervises, charges and recovers the robot, and for how long, is not quantified.", "claim_ids": [] },
+      "economics": {
+        "installation": { "status": "not_established", "text": "No installation price is published.", "claim_ids": [] },
+        "runtime": { "status": "not_established", "text": "No running cost is published.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-spot-territory", "topic": "territory", "text": "Neither offer states the countries it covers, so supply and support in Spain or any other country are not established." },
+        { "id": "unk-spot-acceptance-cost", "topic": "cost", "text": "The offers state no price, minimum term or acceptance criteria. Total cost cannot be estimated." }
+      ]
+    },
+    {
+      "id": "cap-orbit-agent-missions",
+      "task_id": "task_industrial_inspection_rounds_v1",
+      "kind": "agent_interface",
+      "title": "Orbit: site data and starting Spot missions",
+      "summary": "Boston Dynamics describes connecting Orbit data with other systems and starting Spot missions from them. How an agent is authorised is not established.",
+      "interface_id": "orbit",
+      "robot_scope": { "kind": "catalogue_model", "refs": ["other_robot_model:OR-M-BD-SPOT"], "names": ["Spot"], "manufacturer": "Boston Dynamics", "note": "Spot only. Nothing here applies to ANYmal." },
+      "evidence_stage": "provider_described",
+      "refs": [
+        { "ref": "other_robot_model:OR-M-BD-SPOT", "role": "robot", "reviewed": "2026-12-15", "pending": false },
+        { "ref": "offer:off_boston_dynamics_spot_lease", "role": "offer_inclusion_unknown", "reviewed": "ofv_boston_dynamics_spot_lease_v1", "pending": false },
+        { "ref": "offer:off_boston_dynamics_spot_purchase", "role": "offer_inclusion_unknown", "reviewed": "ofv_boston_dynamics_spot_purchase_v1", "pending": false }
+      ],
+      "claims": [
+        { "id": "clm-orbit-data", "kind": "provider_statement", "text": "Boston Dynamics describes combining Orbit data from Spot with data from other site systems.", "source_id": "bd-orbit-data", "record": null, "as_of": { "date": "2026-11-16", "basis": "source_updated" } },
+        { "id": "clm-orbit-mission", "kind": "provider_statement", "text": "Boston Dynamics describes starting Spot missions from connected systems and agents.", "source_id": "bd-orbit-data", "record": null, "as_of": { "date": "2026-11-16", "basis": "source_updated" } }
+      ],
+      "actions": [
+        { "text": "Start a Spot mission.", "claim_ids": ["clm-orbit-mission"] }
+      ],
+      "observations": [
+        { "text": "Read inspection data gathered by Spot and held in Orbit.", "claim_ids": ["clm-orbit-data"] }
+      ],
+      "permission": { "status": "not_established", "text": "The post does not set out which permission an agent needs or whether a person must approve a mission. Starting a mission is not direct control of the robot's movement.", "claim_ids": [] },
+      "enabled_version": { "status": "not_established", "text": "The Orbit version or edition that enables this is not established.", "claim_ids": [] },
+      "commercial": { "status": "not_established", "text": "The reviewed Spot offers do not say whether Orbit or agent access is included.", "ref_ids": [], "claim_ids": [] },
+      "dependencies": [
+        { "text": "Spot connected to Orbit.", "claim_ids": ["clm-orbit-data"] }
+      ],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Reuse of the same integration at another site or with another robot brand is not established.", "claim_ids": [] },
+        "licence": { "status": "not_established", "text": "Licence terms for agent access are not established.", "claim_ids": [] }
+      },
+      "human_work": { "status": "not_established", "text": "The work of building, approving and supervising the integration is not quantified.", "claim_ids": [] },
+      "economics": {
+        "installation": { "status": "not_established", "text": "Integration cost is not published.", "claim_ids": [] },
+        "runtime": { "status": "not_established", "text": "Orbit, model usage and support costs are not published.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-orbit-permission", "topic": "permission", "text": "Whether an agent can control Spot directly, and who grants that permission, is not established." },
+        { "id": "unk-orbit-version", "topic": "version", "text": "The software version or edition that enables agent-started missions is not established." },
+        { "id": "unk-orbit-lease", "topic": "commercial", "text": "Whether a Spot lease or purchase includes Orbit and agent access is not established." }
+      ]
+    },
+    {
+      "id": "cap-spot-gemini-demo",
+      "task_id": "task_industrial_inspection_rounds_v1",
+      "kind": "agent_interface",
+      "title": "Spot SDK and Gemini Robotics: experimental demo",
+      "summary": "A manufacturer demonstration of a model working with Spot through its SDK. It is separate from the Orbit integrations and is not a product offer.",
+      "interface_id": "spot-sdk-gemini",
+      "robot_scope": { "kind": "catalogue_model", "refs": ["other_robot_model:OR-M-BD-SPOT"], "names": ["Spot"], "manufacturer": "Boston Dynamics", "note": "The Spot used in the demonstration only." },
+      "evidence_stage": "experimental_demo",
+      "refs": [
+        { "ref": "other_robot_model:OR-M-BD-SPOT", "role": "robot", "reviewed": "2026-12-15", "pending": false }
+      ],
+      "claims": [
+        { "id": "clm-spot-gemini", "kind": "experimental_demo", "text": "Boston Dynamics shows Gemini Robotics using Spot through the Spot SDK in an experimental demonstration.", "source_id": "bd-spot-gemini", "record": null, "as_of": { "date": "2026-12-17", "basis": "source_checked" } }
+      ],
+      "actions": [
+        { "text": "Call Spot functions through the SDK, as shown in the demonstration.", "claim_ids": ["clm-spot-gemini"] }
+      ],
+      "observations": [],
+      "permission": { "status": "not_established", "text": "The safeguards and approvals needed outside the demonstration are not established.", "claim_ids": [] },
+      "enabled_version": { "status": "not_established", "text": "No supported SDK and model combination for customers is established.", "claim_ids": [] },
+      "commercial": { "status": "not_established", "text": "No commercial offer of this demonstration was reviewed.", "ref_ids": [], "claim_ids": [] },
+      "dependencies": [
+        { "text": "A Spot robot, the Spot SDK and Gemini Robotics.", "claim_ids": ["clm-spot-gemini"] }
+      ],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Transfer to inspection rounds at a customer site is not established.", "claim_ids": [] },
+        "licence": { "status": "not_established", "text": "Terms for using this combination are not established here.", "claim_ids": [] }
+      },
+      "human_work": { "status": "not_established", "text": "Human help during the demonstration is not quantified.", "claim_ids": [] },
+      "economics": {
+        "installation": { "status": "not_established", "text": "Development and integration cost is not stated.", "claim_ids": [] },
+        "runtime": { "status": "not_established", "text": "Model usage cost is not stated.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-spot-gemini-reliability", "topic": "reliability", "text": "Success rate, failures and conditions are not established for industrial inspection." }
+      ]
+    },
+    {
+      "id": "cap-anymal-x-inspection-rounds",
+      "task_id": "task_industrial_inspection_rounds_v1",
+      "kind": "robot_task",
+      "title": "ANYmal X: autonomous inspection rounds",
+      "summary": "ANYbotics describes autonomous inspection and has announced first customer deliveries. Purchase and RaaS are on enquiry. No external agent control was reviewed.",
+      "interface_id": null,
+      "robot_scope": { "kind": "catalogue_model", "refs": ["other_robot_model:OR-M-ANYBOTICS-ANYMAL-X"], "names": ["ANYmal X"], "manufacturer": "ANYbotics", "note": "ANYmal X only. Other ANYmal generations are separate robots." },
+      "evidence_stage": "provider_described",
+      "refs": [
+        { "ref": "other_robot_model:OR-M-ANYBOTICS-ANYMAL-X", "role": "robot", "reviewed": "2026-12-15", "pending": false },
+        { "ref": "other_robot_family:legged-inspection", "role": "robot_family", "reviewed": null, "pending": false },
+        { "ref": "other_robot_case:OR-C-ANYMAL-X-FIRST-DELIVERIES", "role": "case", "reviewed": "2026-10-27", "pending": false },
+        { "ref": "offer:off_anybotics_anymal_x_purchase", "role": "offer", "reviewed": "ofv_anybotics_anymal_x_purchase_v1", "pending": false },
+        { "ref": "offer:off_anybotics_anymal_x_raas", "role": "offer", "reviewed": "ofv_anybotics_anymal_x_raas_v1", "pending": false }
+      ],
+      "claims": [
+        { "id": "clm-anymal-autonomy", "kind": "provider_statement", "text": "ANYbotics describes on-board navigation, planning and docking, with visual, thermal and acoustic inspection.", "source_id": null, "record": "other_robot_model:OR-M-ANYBOTICS-ANYMAL-X", "as_of": { "date": "2026-12-01", "basis": "record_checked" } },
+        { "id": "clm-anymal-deliveries", "kind": "provider_statement", "text": "ANYbotics announces the first customer deliveries of ANYmal X. Operation at those customers is not confirmed.", "source_id": null, "record": "other_robot_case:OR-C-ANYMAL-X-FIRST-DELIVERIES", "as_of": { "date": "2026-10-27", "basis": "record_reported" } }
+      ],
+      "actions": [
+        { "text": "Run an autonomous inspection round.", "claim_ids": ["clm-anymal-autonomy"] }
+      ],
+      "observations": [
+        { "text": "Collect visual, thermal and acoustic readings.", "claim_ids": ["clm-anymal-autonomy"] }
+      ],
+      "permission": { "status": "not_applicable", "text": "This entry describes the robot's own missions, not control by an external agent.", "claim_ids": [] },
+      "enabled_version": { "status": "not_established", "text": "The offers leave generation and configuration to the quotation.", "claim_ids": [] },
+      "commercial": { "status": "stated", "text": "Purchase and RaaS are available on enquiry. The linked offers hold the terms.", "ref_ids": ["offer:off_anybotics_anymal_x_purchase", "offer:off_anybotics_anymal_x_raas"], "claim_ids": [] },
+      "dependencies": [],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Reuse of missions between sites is not established.", "claim_ids": [] },
+        "licence": { "status": "not_established", "text": "Software licence terms are not stated in the reviewed offers.", "claim_ids": [] }
+      },
+      "human_work": { "status": "not_established", "text": "Supervision and recovery work is not quantified.", "claim_ids": [] },
+      "economics": {
+        "installation": { "status": "not_established", "text": "No installation price is published.", "claim_ids": [] },
+        "runtime": { "status": "not_established", "text": "No RaaS tariff or running cost is published.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-anymal-territory", "topic": "territory", "text": "Neither offer states the countries it covers, so supply and support in Spain or any other country are not established." },
+        { "id": "unk-anymal-acceptance-cost", "topic": "cost", "text": "The offers state no price, minimum term or acceptance criteria. Total cost cannot be estimated." },
+        { "id": "unk-anymal-agent", "topic": "permission", "text": "No reviewed source establishes that an external agent can start missions on ANYmal X. The Orbit and Gemini statements concern Spot." }
+      ]
+    },
+    {
+      "id": "cap-mhs-multi-cobot",
+      "task_id": "task_multi_cobot_coordination_v1",
+      "kind": "agent_interface",
+      "title": "MHS: one agent, four cobots",
+      "summary": "Universal Robots reports a proof of concept in which Claude, through Claude Code, coordinated four cobots with PolyScope X and MHS.",
+      "interface_id": "mhs",
+      "robot_scope": { "kind": "not_identified", "refs": [], "names": [], "manufacturer": "Universal Robots", "note": "Four Universal Robots cobots. This review assigns no exact model." },
+      "evidence_stage": "proof_of_concept",
+      "refs": [
+        { "ref": "software_profile:model-hardware-standard", "role": "software_profile", "reviewed": "2026-12-17", "pending": false }
+      ],
+      "claims": [
+        { "id": "clm-mhs-discovery", "kind": "provider_statement", "text": "Anthropic describes MHS as a way for agents to discover a device's capabilities, driver and commands, and to orchestrate work through MCP, a CLI and APIs.", "source_id": "anthropic-mhs-preview", "record": null, "as_of": { "date": "2026-08-27", "basis": "source_published" } },
+        { "id": "clm-mhs-four-cobots", "kind": "proof_of_concept", "text": "Universal Robots reports that Claude, through Claude Code, used PolyScope X and MHS to coordinate four cobots in a proof of concept.", "source_id": "ur-mhs-poc", "record": null, "as_of": { "date": "2026-08-28", "basis": "source_published" } },
+        { "id": "clm-mhs-preview", "kind": "provider_statement", "text": "MHS is a research preview and is not generally available.", "source_id": "anthropic-mhs-preview", "record": null, "as_of": { "date": "2026-12-16", "basis": "source_updated" } },
+        { "id": "clm-mhs-arm", "kind": "provider_statement", "text": "Anthropic says it is developing MHS with HHMI Janelia and Arm, with discovery of devices over a network.", "source_id": "anthropic-mhs-arm", "record": null, "as_of": { "date": "2026-12-16", "basis": "source_published" } },
+        { "id": "clm-mhs-open-source-plan", "kind": "plan", "text": "Arm describes preparation for open sourcing MHS. That is a plan, not a release.", "source_id": "arm-mhs", "record": null, "as_of": { "date": "2026-12-16", "basis": "source_published" } }
+      ],
+      "actions": [
+        { "text": "Send high-level commands to several cobots, as in the proof of concept.", "claim_ids": ["clm-mhs-four-cobots"] }
+      ],
+      "observations": [
+        { "text": "Discover devices, their capabilities and their commands.", "claim_ids": ["clm-mhs-discovery", "clm-mhs-arm"] }
+      ],
+      "permission": { "status": "not_established", "text": "The approvals and limits on agent commands in a customer cell are not established.", "claim_ids": [] },
+      "enabled_version": { "status": "not_established", "text": "The MHS version used in the proof of concept is not established.", "claim_ids": [] },
+      "commercial": { "status": "stated", "text": "Research preview, not generally available.", "ref_ids": [], "claim_ids": ["clm-mhs-preview"] },
+      "dependencies": [
+        { "text": "Claude Code, PolyScope X, MHS and compatible cobots, as used in the proof of concept.", "claim_ids": ["clm-mhs-four-cobots"] }
+      ],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Use with other robots is not established. Mobile robots were not tested in this demonstration.", "claim_ids": [] },
+        "licence": { "status": "not_established", "text": "No licence is established. Preparation for open sourcing is not a licence.", "claim_ids": [] }
+      },
+      "human_work": { "status": "not_established", "text": "Setup, supervision and correction by people are not quantified.", "claim_ids": [] },
+      "economics": {
+        "installation": { "status": "not_established", "text": "Driver and cell integration cost is not stated.", "claim_ids": [] },
+        "runtime": { "status": "not_established", "text": "Model usage and support costs are not stated.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-mhs-availability", "topic": "availability", "text": "Whether a customer can obtain this setup is not established." },
+        { "id": "unk-mhs-version", "topic": "version", "text": "The MHS version used is not established." },
+        { "id": "unk-mhs-robot-models", "topic": "robot_identity", "text": "This review does not establish the exact cobot models." },
+        { "id": "unk-mhs-reliability", "topic": "reliability", "text": "Industrial reliability is not established." },
+        { "id": "unk-mhs-safety", "topic": "safety", "text": "No safety certification is established." },
+        { "id": "unk-mhs-licence", "topic": "licence", "text": "No licence or public release is established." }
+      ]
+    },
+    {
+      "id": "cap-stretch-container-unloading",
+      "task_id": "task_container_unloading_v1",
+      "kind": "robot_task",
+      "title": "Stretch: container unloading at Haldensleben",
+      "summary": "Otto Group reports Stretch unloading sea containers at one German site, with people handling exceptions. The evidence belongs to that site.",
+      "interface_id": null,
+      "robot_scope": { "kind": "catalogue_model", "refs": ["other_robot_model:OR-M-BD-STRETCH"], "names": ["Stretch"], "manufacturer": "Boston Dynamics", "note": "The case does not state a hardware generation." },
+      "evidence_stage": "reported_operation",
+      "refs": [
+        { "ref": "other_robot_model:OR-M-BD-STRETCH", "role": "robot", "reviewed": "2026-12-01", "pending": false },
+        { "ref": "other_robot_case:OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH", "role": "case", "reviewed": "2026-12-17", "pending": false },
+        { "ref": "other_robot_family:transport-logistics", "role": "robot_family", "reviewed": null, "pending": false },
+        { "ref": "other_robot_family:mobile-manipulators", "role": "robot_family", "reviewed": null, "pending": false }
+      ],
+      "claims": [
+        { "id": "clm-stretch-figure", "kind": "historical_figure", "text": "Otto Group's 2025 figure was 550 packages per hour per robot, as clarified on 17 December 2026. That clarification is not publicly accessible. It is not a current rate and cannot be multiplied by the number of robots.", "source_id": null, "record": "other_robot_case:OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH", "as_of": { "date": "2025-09-19", "basis": "record_source_published" } },
+        { "id": "clm-stretch-human-work", "kind": "operator_statement", "text": "Otto Group says employees resolve network or conveyor exceptions and provide the next container.", "source_id": null, "record": "other_robot_case:OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH", "as_of": { "date": "2025-09-19", "basis": "record_source_published" } },
+        { "id": "clm-stretch-commissioning", "kind": "operator_statement", "text": "Otto Group reports about two weeks to commission the robots it added in 2025.", "source_id": null, "record": "other_robot_case:OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH", "as_of": { "date": "2025-09-19", "basis": "record_source_published" } },
+        { "id": "clm-stretch-operation", "kind": "operator_statement", "text": "On 17 December 2026 Otto Group confirmed directly to Integrarobot that three Stretch robots were unloading ocean freight containers at Haldensleben. The generation is unspecified. The confirmation is not publicly accessible or independently audited.", "source_id": null, "record": "other_robot_case:OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH", "as_of": { "date": "2026-12-17", "basis": "record_reported" } },
+        { "id": "clm-stretch-plan", "kind": "plan", "text": "Otto Group said directly that it plans to add more Stretch robots in 2027, without a quantity. They are not installed robots, and the statement is not publicly accessible.", "source_id": null, "record": "other_robot_case:OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH", "as_of": { "date": "2026-12-17", "basis": "record_reported" } }
+      ],
+      "actions": [
+        { "text": "Unload standard inbound cartons from a container.", "claim_ids": ["clm-stretch-operation"] }
+      ],
+      "observations": [],
+      "permission": { "status": "not_applicable", "text": "This entry describes the robot's own work, not control by an external agent.", "claim_ids": [] },
+      "enabled_version": { "status": "not_established", "text": "The case does not name a hardware generation or software version.", "claim_ids": [] },
+      "commercial": { "status": "not_established", "text": "No reviewed commercial offer is linked to this task. The robot record holds the maker's sales information.", "ref_ids": [], "claim_ids": [] },
+      "dependencies": [],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Transfer to other cartons, docks or sites is not established.", "claim_ids": [] },
+        "licence": { "status": "not_established", "text": "Software licence terms are not stated.", "claim_ids": [] }
+      },
+      "human_work": { "status": "stated", "text": "People resolve exceptions and bring the next container. How often is not quantified.", "claim_ids": ["clm-stretch-human-work"] },
+      "economics": {
+        "installation": { "status": "stated", "text": "About two weeks to commission the robots added in 2025. No cost is stated.", "claim_ids": ["clm-stretch-commissioning"] },
+        "runtime": { "status": "not_established", "text": "No running cost is stated.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-stretch-transfer", "topic": "installation", "text": "Performance with your cartons, dock and conveyor is not established." },
+        { "id": "unk-stretch-generation", "topic": "version", "text": "The hardware generation at Haldensleben is not established." },
+        { "id": "unk-stretch-economics", "topic": "cost", "text": "Site costs, savings and payback are not established." }
+      ]
+    },
+    {
+      "id": "cap-stretch-next-gen-upgrades",
+      "task_id": "task_container_unloading_v1",
+      "kind": "product_claim",
+      "title": "Next-generation Stretch: software upgrade claim",
+      "summary": "Boston Dynamics makes a claim about software upgrades in its November 2026 launch. It is not evidence about Haldensleben or earlier robots.",
+      "interface_id": null,
+      "robot_scope": { "kind": "named_by_source", "refs": [], "names": ["Next-generation Stretch", "Stretch Gen 2"], "manufacturer": "Boston Dynamics", "note": "Not linked to the catalogue's Stretch record, which does not state a generation." },
+      "evidence_stage": "announced",
+      "refs": [],
+      "claims": [
+        { "id": "clm-stretch-ng-upgrades", "kind": "provider_statement", "text": "Boston Dynamics says software updates can improve box detection, motion planning, picking and world modelling on Stretch Gen 2. That does not establish an update or a measured gain at Haldensleben.", "source_id": "bd-stretch-next-gen", "record": null, "as_of": { "date": "2026-11-03", "basis": "source_published" } }
+      ],
+      "actions": [],
+      "observations": [],
+      "permission": { "status": "not_applicable", "text": "The claim does not concern control by an external agent.", "claim_ids": [] },
+      "enabled_version": { "status": "not_established", "text": "The software versions involved are not established here.", "claim_ids": [] },
+      "commercial": { "status": "not_established", "text": "Price and delivery terms were not reviewed.", "ref_ids": [], "claim_ids": [] },
+      "dependencies": [],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Transfer of features to earlier robots is not established.", "claim_ids": [] },
+        "licence": { "status": "not_established", "text": "Upgrade terms are not established.", "claim_ids": [] }
+      },
+      "human_work": { "status": "not_established", "text": "The effect on human work is not established.", "claim_ids": [] },
+      "economics": {
+        "installation": { "status": "not_established", "text": "No installation cost was reviewed.", "claim_ids": [] },
+        "runtime": { "status": "not_established", "text": "No upgrade price or running cost was reviewed.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-stretch-ng-eligibility", "topic": "version", "text": "Which robots receive the upgrades, when and on what terms is not established." }
+      ]
+    },
+    {
+      "id": "cap-unitree-robotskills",
+      "task_id": "task_robot_skill_development_v1",
+      "kind": "skill_library",
+      "title": "Unitree RobotSkills: reusable agent skills",
+      "summary": "A public library of skills that an agent can call on named Unitree robots. Some skills still lack end-to-end validation on hardware.",
+      "interface_id": "unitree-robotskills",
+      "robot_scope": { "kind": "named_by_source", "refs": [], "names": ["G1-D", "R1-D", "R1-7a"], "manufacturer": "Unitree Robotics", "note": "Only these names. Other G1 or R1 versions are not covered." },
+      "evidence_stage": "source_code_available",
+      "refs": [
+        { "ref": "software_profile:unitree-robotskills", "role": "software_profile", "reviewed": "2026-12-14", "pending": false }
+      ],
+      "claims": [
+        { "id": "clm-skills-library", "kind": "provider_statement", "text": "Unitree publishes agent skills and code tools for the G1-D, R1-D and R1-7a.", "source_id": null, "record": "software_profile:unitree-robotskills", "as_of": { "date": "2026-12-14", "basis": "record_checked" } },
+        { "id": "clm-skills-limits", "kind": "provider_statement", "text": "Six household skills for the R1-D lack end-to-end hardware validation, and the demonstration videos are edited.", "source_id": null, "record": "software_profile:unitree-robotskills", "as_of": { "date": "2026-12-14", "basis": "record_checked" } },
+        { "id": "clm-skills-licence", "kind": "provider_statement", "text": "The repository code uses Apache-2.0. Bundled third-party parts keep their own licences.", "source_id": null, "record": "software_profile:unitree-robotskills", "as_of": { "date": "2026-12-14", "basis": "record_checked" } }
+      ],
+      "actions": [
+        { "text": "Call a robot skill from an agent.", "claim_ids": ["clm-skills-library"] }
+      ],
+      "observations": [],
+      "permission": { "status": "not_established", "text": "Approval and stop rules for each skill are not established in this review.", "claim_ids": [] },
+      "enabled_version": { "status": "stated", "text": "The linked profile covers one repository revision. Check the profile before using another.", "claim_ids": ["clm-skills-library"] },
+      "commercial": { "status": "stated", "text": "Public source code. No commercial support was reviewed.", "ref_ids": [], "claim_ids": ["clm-skills-licence"] },
+      "dependencies": [
+        { "text": "A named robot, an agent harness and the dependencies of each skill.", "claim_ids": ["clm-skills-library"] }
+      ],
+      "portability": {
+        "skill": { "status": "not_established", "text": "Use on robots outside the named models is not established.", "claim_ids": [] },
+        "licence": { "status": "stated", "text": "Apache-2.0 for the repository code, with separate licences for third-party parts.", "claim_ids": ["clm-skills-licence"] }
+      },
+      "human_work": { "status": "not_established", "text": "Adaptation, testing and supervision are not quantified.", "claim_ids": [] },
+      "economics": {
+        "installation": { "status": "not_established", "text": "Robot, setup and adaptation costs are not part of the profile.", "claim_ids": [] },
+        "runtime": { "status": "not_established", "text": "Model and computing costs are not stated.", "claim_ids": [] }
+      },
+      "unknowns": [
+        { "id": "unk-skills-validation", "topic": "reliability", "text": "Reliability without edits, over repeated runs, is not established." },
+        { "id": "unk-skills-transfer", "topic": "robot_identity", "text": "Use on any other Unitree robot is not established." },
+        { "id": "unk-skills-permission", "topic": "permission", "text": "What each skill may do without human approval is not established." }
+      ]
+    }
+  ],
+  "updates": []
+}

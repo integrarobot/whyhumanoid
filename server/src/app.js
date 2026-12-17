@@ -85,6 +85,7 @@ import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
 import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
 import { watchlistRoutes } from './watchlists/routes.js';
 import { runWatchlistSchema, validWatchlistSchemaRequest } from './watchlists/schema.js';
+import { capabilitiesHttp } from './capabilities/public.js';
 
 const MAX_API_KEYS = 5;
 
@@ -340,6 +341,13 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       if ([...url.searchParams].length) throw new OfferInputError('unsupported_parameter', 'this route takes no parameters');
       return getOffer(ix, match[1]);
     })],
+    // Robot tasks and agent capabilities (17 Dec 2026): five read-only operations over one reviewed relation file and the
+    // published records it references, the same as the MCP tool robot_capabilities (server/src/capabilities/).
+    ['GET', /^\/v1\/capabilities$/, async (request, now, _match, url) => {
+      if (request.headers.has('authorization')) await requireAuth(request, now);
+      const { status, body } = await capabilitiesHttp(fetchPublic, url.searchParams);
+      return json(status, body, { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+    }],
     ['GET', /^\/v1\/evidence\/contract$/, async (request, now) => {
       if (request.headers.has('authorization') && !await authed(request,now)) throw new HttpError(401,'authentication_required');
       return privateJson(200, await evidenceContract(db));
