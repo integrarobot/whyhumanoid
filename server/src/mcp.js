@@ -43,6 +43,7 @@ import { registerAcceptanceTools } from './planner/acceptance/mcp.js';
 import { plannerModel } from './planner/routes.js';
 import { agentPlan, planGaps } from './planner/export.js';
 import { registerWatchlistTools } from './watchlists/mcp.js';
+import { registerCapabilityTool } from './capabilities/mcp.js';
 import { CONFIGURATIONS_PATH, EVENTS_PATH, EvaluationInputError, answerEvaluations, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
 
 // Published public snapshots that are not database tables.
@@ -316,6 +317,9 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
       offset: z.number().int().min(0).max(100000).optional().describe('Changes to skip before returning; default 0'),
     },
   }, async (args) => offerTool((ix) => offerChanges(ix, drop(args))));
+
+  // Robot tasks and agent capabilities (17 Dec 2026): the same service as GET /v1/capabilities.
+  registerCapabilityTool(server, { fetchPublic, readOnly });
 
   server.registerTool('get_relations', {
     ...readOnly('Read the relations graph'),

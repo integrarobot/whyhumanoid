@@ -3,6 +3,7 @@ import { CATEGORIES } from '../server/src/access/matrix.js';
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { loadWiki } from './wiki-model.mjs';
 import { wikiLlmsEntries } from './wiki-view.mjs';
+import { capabilitiesGuide } from './capabilities-view.mjs';
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const registry = readJson('../ops/mcp-registry/server.json');
@@ -95,6 +96,7 @@ ${entries(CATEGORIES.map((category) => ({ ...category, summary: summaries[catego
 ${evaluationsGuide(site, api)}
 ${decisionGuide(site)}
 ${dataSupplyGuide(site, api)}
+${capabilitiesGuide(site, api)}
 ## Additional public collections
 
 ${entries(additional)}
@@ -209,13 +211,18 @@ ${fence}
 
 MCP: \`find_offers\`, \`get_offer\`, \`compare_offers\` and \`offer_changes\`, the same deterministic service; \`get_atlas\` with \`{"name":"commercial-offers"}\` returns the whole snapshot with its \`content_sha256\`. Parameters are strict: an unknown one is an error. \`compare_offers\` returns technical fit, commercial eligibility, validity at \`as_of\` and economics separately. \`supplier_charges.subtotal\` is what the provider bills, shown only when \`charge_comparability\` holds (task supplied and matching, complete charges, one currency and tax basis, known minimum commitments, same acceptance units, valid offers). What the customer keeps doing is listed in \`customer_retained_costs\` as not modelled, never zero; \`total_customer_cost\` is always \`null\` and \`decision_comparability\` always false in this version. There is no ranking and no winner. Tasks are reviewed task ids (\`task_<slug>_v<n>\`); different ids are different tasks. A connected client that cached its tool list before these tools existed must refresh it (reconnect or call tools/list); the server lists them for everyone.
 
+${capabilitiesGuide(site, api)}
 ## Watchlists
 
-Private, account-owned lists that follow companies, catalogue robot models, Deployments cases, sectors, task categories and deployment countries, and benchmarks, benchmark protocols, evaluated configurations and benchmark tasks (\`match\` any or all; all cannot mix the two families), with a source-linked summary of matching changes. Coverage: reviewed Deployments case history milestones and published benchmark evidence milestones (a product update counts from its publication receipt); other pages are not tracked yet. An API key has no watchlist access until the owner grants \`read\` or \`write\` under [API keys](${site}/app/#keys); OAuth connections ask for \`watchlists:read\` or \`watchlists:write\`. MCP tools: \`list_watchlists\`, \`find_watch_targets\`, \`get_watchlist_changes\`, and with write access \`create_watchlist\`, \`update_watchlist\`, \`mark_watchlist_reviewed\` and \`delete_watchlist\`. Reading never marks changes reviewed: review with the \`review_token\` of a \`since_review\` page, which covers that page and earlier ones only. Changes published before a list existed, and historical backfill, are history, never new.
+Private, account-owned lists that follow companies, catalogue robot models, Deployments cases, sectors, task categories, deployment countries, benchmarks, benchmark protocols, evaluated configurations and benchmark tasks, exact software profiles (\`software_profile\`, including agent interfaces) and exact commercial offers (\`commercial_offer\`), with a source-linked summary of matching changes. \`match\` is any or all; all cannot mix Deployments, benchmark, software and offer criteria, or hold two software profiles or two offers. Coverage: reviewed Deployments case history milestones, published benchmark evidence milestones, reviewed software events and recorded commercial offer versions. Other pages, and software profile edits without a reviewed event, are not tracked yet. An API key has no watchlist access until the owner grants \`read\` or \`write\` under [API keys](${site}/app/#keys); OAuth connections ask for \`watchlists:read\` or \`watchlists:write\`. MCP tools: \`list_watchlists\`, \`find_watch_targets\`, \`get_watchlist_changes\`, and with write access \`create_watchlist\`, \`update_watchlist\`, \`mark_watchlist_reviewed\` and \`delete_watchlist\`. Reading never marks changes reviewed: review with the \`review_token\` of a \`since_review\` page, which covers that page and earlier ones only. Changes published before a list existed, historical backfill and entries without a known publication time are history, never new.
+
+Software and offer items add \`decision_impact\`: each affected decision with \`revisit\`, \`recheck\`, \`hold\` or \`no_change\` and a reason, plus \`missing_evidence\` and \`next_check\`. Read \`publication.state\` before calling something new, and keep source, review, recording and publication dates apart. A withdrawn offer reopens the economics and the commercial route; earlier versions and technical evidence stay in history. Impact is guidance: it approves nothing, edits no plan, notifies nobody and never connects to a device. Ask the owner before changing a plan. A watchlist grant gives no access to a private Planner project, and a project grant gives none to watchlists. If a followed source cannot be read, the changes request returns HTTP 503 (\`software_events_unavailable\`, \`commercial_offers_unavailable\` or \`benchmark_evidence_unavailable\`); do not report that as no changes.
 
 ${fence}sh
 curl -fsS -H 'Authorization: Bearer YOUR_API_KEY' '${api}/v1/watchlists'
 curl -fsS -H 'Authorization: Bearer YOUR_API_KEY' '${api}/v1/watchlists/targets?type=company&q=agility'
+curl -fsS -H 'Authorization: Bearer YOUR_API_KEY' '${api}/v1/watchlists/targets?type=software_profile&q=unitree'
+curl -fsS -H 'Authorization: Bearer YOUR_API_KEY' '${api}/v1/watchlists/targets?type=commercial_offer&q=anymal'
 ${fence}
 
 ## Attribute verification

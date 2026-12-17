@@ -13,9 +13,11 @@ import { base64url, hmacSha256Hex, newId, randomToken } from '../crypto.js';
 import { loadHistoryModel } from '../deployments/service.js';
 import { readGraph } from '../relations/store.js';
 import { readEvidenceEvents } from '../benchmarks/public.js';
+import { readOfferIndex } from '../offers/public.js';
+import { readSoftwareSource } from './software-events.js';
 import {
   COVERAGE, CRITERION_LABELS, LIMITS, MATCH_MODES, WatchInputError, buildTargets, checkCombination, combineModels, combinedSnapshot,
-  findTargets, followedWithoutHistory, hasBenchmarkCriteria,
+  familiesOf, findTargets, followedWithoutHistory, missingSource,
   checkCursor, matchEntries, pageLimit, parseReviewToken, summarise, unreadOf, validCriteria, validMatch, validName, windowOf,
 } from './model.js';
 
@@ -61,18 +63,30 @@ export function reviewerOf(account) {
 // ---- Context: history model, identities, ledger -------------------------------------------------------------------------
 
 // Benchmark evidence (WH-EVAL3) is read from the validated public snapshot. When it cannot be read, Deployments-only
-// lists keep working, and a list that follows benchmark criteria is refused (503), never shown as "no changes".
-export async function loadContext(db, scope, fetchPublic = null) {
+// lists keep working, and a list that follows benchmark criteria is refused (503), never shown as "no changes". Software
+// events and commercial offers (WH-AGENTS P2) follow the same rule.
+// Every call that syncs the ledger reads every source, so a publication is sequenced when it is first served and not when
+// somebody starts to follow it: adding a criterion later never turns an old publication into a new one. criteria (only
+// their types are read) bind the history cursors to the sources this list uses. ledger: false reads only those.
+export async function loadContext(db, scope, fetchPublic = null, criteria = [], { ledger = true } = {}) {
   const { model, snapshot } = await loadHistoryModel(db, scope);
   const raw = await readGraph(db, 'preview').catch((e) => { if (missingTable(e)) return null; throw e; });
   const graph = raw ? JSON.parse(raw) : null;
-  let events = null;
-  try { events = fetchPublic ? await readEvidenceEvents(fetchPublic) : null; } catch { events = null; }
-  const targets = buildTargets({ graph, records: [...model.records.values()], events });
-  return { model: combineModels(model, events), snapshot: combinedSnapshot(snapshot, events), deploymentSnapshot: snapshot, targets, scope, events };
+  const need = familiesOf(criteria);
+  const source = async (family, read) => {
+    if (!fetchPublic || !(ledger || need.has(family))) return null;
+    try { return await read(fetchPublic); } catch { return null; }
+  };
+  const [events, software, offers] = await Promise.all([source('benchmark', readEvidenceEvents), source('software', readSoftwareSource), source('offer', readOfferIndex)]);
+  const targets = buildTargets({ graph, records: [...model.records.values()], events, software, offers });
+  const bound = { software: need.has('software') ? software : null, offers: need.has('offer') ? offers : null };
+  return { model: combineModels(model, events, { software, offers }), snapshot: combinedSnapshot(snapshot, events, bound), deploymentSnapshot: snapshot, targets, scope, events };
 }
-const evidenceUnavailable = () => Object.assign(new HttpError(503, 'benchmark_evidence_unavailable'), { body: { detail: 'This list follows benchmark evidence, which cannot be read right now. Nothing is shown rather than an incomplete summary; try again later.' } });
-const needEvidence = (ctx, criteria) => { if (hasBenchmarkCriteria(criteria) && !ctx.targets.evidence) throw evidenceUnavailable(); };
+const criteriaOf = (row) => JSON.parse(row.criteria_json);
+const needSources = (ctx, criteria) => {
+  const s = missingSource(criteria, ctx.targets);
+  if (s) throw Object.assign(new HttpError(503, s.code), { body: { detail: `This list follows a source that cannot be read right now (${s.name.toLowerCase()}). Nothing is shown rather than an incomplete summary; try again later.` } });
+};
 
 // The review ledger gives every served product update one sequence number, in the order the service first sees it
 // (several new ones at once: by product publication time, then id). Historical backfill never enters it. Rows are only
@@ -167,7 +181,8 @@ async function ownRow(db, accountId, id) {
   return row;
 }
 const counts = (ctx, row, seqOf) => {
-  if (hasBenchmarkCriteria(JSON.parse(row.criteria_json)) && !ctx.targets.evidence) return { matched: null, since_review: null, unavailable: 'benchmark_evidence_unavailable' };
+  const missing = missingSource(criteriaOf(row), ctx.targets);
+  if (missing) return { matched: null, since_review: null, unavailable: missing.code };
   const matched = matchEntries(ctx.model, asList(row), ctx.targets);
   return { matched: matched.length, since_review: unreadOf(matched, seqOf, row).length };
 };
@@ -175,14 +190,14 @@ const counts = (ctx, row, seqOf) => {
 export async function listWatchlists(db, account, { scope, now, fetchPublic = null }) {
   const rows = await ownRows(db, account.accountId);
   if (!rows.length) return { watchlists: [], limit: LIMITS.lists, coverage: COVERAGE, policy: POLICY };
-  const ctx = await loadContext(db, scope, fetchPublic);
+  const ctx = await loadContext(db, scope, fetchPublic, rows.flatMap(criteriaOf));
   const { seqOf } = await syncLedger(db, ctx.model, now);
   return { watchlists: rows.map((r) => ({ ...rowView(r), counts: counts(ctx, r, seqOf) })), limit: LIMITS.lists, coverage: COVERAGE, policy: POLICY };
 }
 
 export async function getWatchlist(db, account, id, { scope, now, fetchPublic = null }) {
   const row = await ownRow(db, account.accountId, id);
-  const ctx = await loadContext(db, scope, fetchPublic);
+  const ctx = await loadContext(db, scope, fetchPublic, criteriaOf(row));
   const { seqOf } = await syncLedger(db, ctx.model, now);
   return { watchlist: { ...rowView(row), counts: counts(ctx, row, seqOf) }, coverage: { ...COVERAGE, followed_without_history: followedWithoutHistory(ctx.model, asList(row), ctx.targets) } };
 }
@@ -191,7 +206,7 @@ export async function createWatchlist(db, account, body, { scope, now, fetchPubl
   const b = body ?? {};
   const unknown = Object.keys(b).filter((k) => !['name', 'match', 'criteria'].includes(k));
   if (unknown.length) throw inputError(new WatchInputError('invalid_watchlist', `unsupported fields: ${unknown.join(', ')}`));
-  const ctx = await loadContext(db, scope, fetchPublic);
+  const ctx = await loadContext(db, scope, fetchPublic, b.criteria);
   let name; let match; let criteria;
   try { name = validName(b.name); match = validMatch(b.match); criteria = checkCombination(validCriteria(b.criteria, ctx.targets), match); } catch (e) { throw inputError(e); }
   const existing = await ownRows(db, account.accountId);
@@ -210,7 +225,7 @@ export async function updateWatchlist(db, account, id, body, { scope, now, fetch
   const unknown = Object.keys(b).filter((k) => !['name', 'match', 'criteria', 'revision'].includes(k));
   if (unknown.length) throw inputError(new WatchInputError('invalid_watchlist', `unsupported fields: ${unknown.join(', ')}`));
   if ('revision' in b && b.revision !== Number(row.revision)) throw Object.assign(new HttpError(409, 'watchlist_changed'), { body: { detail: 'The list changed since you read it. Read it again, then edit.', revision: Number(row.revision) } });
-  const ctx = ('criteria' in b || 'match' in b) ? await loadContext(db, scope, fetchPublic) : null;
+  const ctx = ('criteria' in b || 'match' in b) ? await loadContext(db, scope, fetchPublic, b.criteria) : null;
   let name = row.name; let match = row.match_mode; let criteria = row.criteria_json;
   try {
     if ('name' in b) name = validName(b.name);
@@ -249,12 +264,13 @@ export async function watchlistChanges(db, account, id, params, { scope, now, fe
     window = windowOf({ from: p.from, to: p.to }, today);
     limit = pageLimit(p.limit);
   } catch (e) { throw inputError(e); }
-  const ctx = await loadContext(db, scope, fetchPublic);
+  const list = asList(row);
+  const ctx = await loadContext(db, scope, fetchPublic, list.criteria);
+  // An unreadable source is a 503 before the cursor is checked: the cursor is not stale, the source is missing.
+  needSources(ctx, list.criteria);
   try {
     cursor = await readCursor(row, p.cursor, { view, revision: Number(row.revision), window, snapshot: ctx.snapshot ?? null });
   } catch (e) { throw inputError(e); }
-  const list = asList(row);
-  needEvidence(ctx, list.criteria);
   const { seqOf } = await syncLedger(db, ctx.model, now);
   const matched = matchEntries(ctx.model, list, ctx.targets);
   const body = summarise({ matched, seqOf, watchlist: list, scope, view, window, limit, cursor, today, snapshot: ctx.snapshot ?? null });
@@ -264,7 +280,7 @@ export async function watchlistChanges(db, account, id, params, { scope, now, fe
     watchlist: rowView(row),
     ...body,
     access_note: scope === 'full' ? 'Full Deployments detail (your data access).' : 'Public Deployments fields. Milestone summaries, limitations, event dates and corrections come with the Deployments data subscription.',
-    coverage: { ...COVERAGE, followed_without_history: followedWithoutHistory(ctx.model, list, ctx.targets), identity_index: ctx.targets.graph ? 'available' : 'unavailable', benchmark_evidence: ctx.targets.evidence ? 'available' : 'unavailable' },
+    coverage: { ...COVERAGE, followed_without_history: followedWithoutHistory(ctx.model, list, ctx.targets), identity_index: ctx.targets.graph ? 'available' : 'unavailable', benchmark_evidence: ctx.targets.evidence ? 'available' : 'unavailable', software_events: ctx.targets.software ? 'available' : 'unavailable', commercial_offers: ctx.targets.offers ? 'available' : 'unavailable' },
     snapshot: ctx.deploymentSnapshot ?? null,
     generated_at: iso(now),
   };
@@ -296,7 +312,7 @@ export async function markReviewed(db, account, id, body, { now, scope, fetchPub
 // ---- Targets and agent grants -----------------------------------------------------------------------------------------
 
 export async function watchTargets(db, { type, q }, { fetchPublic = null } = {}) {
-  const ctx = await loadContext(db, 'public', fetchPublic);
+  const ctx = await loadContext(db, 'public', fetchPublic, [{ type }], { ledger: false });
   try { return findTargets(ctx.targets, { type, q }); } catch (e) { throw inputError(e); }
 }
 

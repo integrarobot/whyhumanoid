@@ -46,6 +46,30 @@ Read the [data provider profiles](https://whyhumanoid.com/datasets/#data-supply)
 Profiles keep provider IDs, services, capture methods, signals, tasks, access conditions, sources with field-level support, review dates and exact linked resource IDs. Provider capabilities are claims, not tested performance, guaranteed availability or quotations. Signals may belong to different configurations. Null means unknown; collection geography is distinct from service coverage. `data_supply.counts.providers` counts organisations separately from `counts.resources`; do not add them as independent corpora or infer named buyers from technical fit.
 
 
+## Robot tasks and agent capabilities
+
+Check what is documented for a robot task or an agent interface. MCP `robot_capabilities` with `op`, or `GET https://whyhumanoid-premium.javier-198.workers.dev/v1/capabilities?op=…`; CLI `node whyhumanoid.mjs capabilities <operation>`. Public, read-only, no key needed. Reviewed tasks: https://whyhumanoid.com/software/#capabilities.
+
+- `find_capabilities` (`task`; `interface`; `robot`; `detail`): Documented robot capabilities and agent interfaces, filtered by task, interface or robot.
+- `check_agent_compatibility` (`interface`, required; `robot`, required): What is documented for one agent interface on one robot: actions, observations, permission, version and gaps.
+- `get_capability_history` (`capability`, required): Dated claims of one capability (baseline history), separate from dated product updates.
+- `assess_task_feasibility` (`task`, required; `robot`; `territory`; `detail`): Evidence, requirements, offers, gaps, validation and next checks for one task. Never a verdict.
+- `get_relevant_changes` (`since`, required; `task`; `capability`): Product updates and offer changes published since a date, apart from source dates already in the baseline.
+
+Example: `{"op":"assess_task_feasibility","task":"rondas de inspección industrial","territory":"ES"}`. Tasks match an exact id or a reviewed English or Spanish phrase. Call the route without parameters for every accepted value. Unsupported values and unknown parameters return an error, never a guess.
+
+`find_capabilities` and `assess_task_feasibility` answer in brief by default. Add `detail=full` (CLI `--detail full`) for every field; `detail=brief` is the same as the default. The other operations have a single, complete answer and do not take `detail`.
+
+### Model Hardware Standard (MHS)
+
+- Compatibility: `{"op":"check_agent_compatibility","interface":"mhs","robot":"Universal Robots"}`, or https://whyhumanoid-premium.javier-198.workers.dev/v1/capabilities?op=check_agent_compatibility&interface=mhs&robot=Universal+Robots
+- MHS entry, brief: `{"op":"find_capabilities","interface":"mhs"}`, or https://whyhumanoid-premium.javier-198.workers.dev/v1/capabilities?op=find_capabilities&interface=mhs
+- MHS entry, full: `{"op":"find_capabilities","interface":"mhs","detail":"full"}`, or https://whyhumanoid-premium.javier-198.workers.dev/v1/capabilities?op=find_capabilities&interface=mhs&detail=full
+
+The source names the manufacturer but no exact model: `status` is `model_not_identified_by_source`, `compatibility_established` is `false` and nothing transfers to a specific model.
+
+Read `evidence_stage` before using a claim: a demonstration or proof of concept is not operation, and an offer is not local availability. `actions` and `observations` are separate, and `permission` and `enabled_version` say when they are not established. `feasibility` is always `not_established`, `compatibility_established` always `false` and `total_customer_cost` always `null`. `baseline` claims are history; `product_updates` and `offer_changes` carry their publication time. The service never controls a robot.
+
 ## Additional public collections
 
 - [Manufacturing capacity and production](https://whyhumanoid.com/companies/#manufacturing-coverage): Source-linked claims by manufacturer, facility and model: stated capacity, reported production and shipments, cadence and targets kept separate. Public HTTP /v1/atlases/manufacturing and MCP get_atlas with name manufacturing return the same dated claims, original units, qualifiers and limitations.

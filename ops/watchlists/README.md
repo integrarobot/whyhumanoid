@@ -42,18 +42,61 @@ A criterion is `{ "type", "value" }`. Values are chosen from `GET /v1/watchlists
 | `benchmark_protocol` | protocol id `bp-…` | lists that protocol (an adaptation is never its parent: following `bp-robodojo` never matches RoboDojo-RC) |
 | `evaluated_configuration` | configuration id `cfg-…` | lists that configuration |
 | `evaluation_task` | task key `<bm-id>|<task scope>` | lists that benchmark task |
+| `software_profile` | published software profile id, for example `unitree-robotskills` | (reviewed software event) is about that exact profile |
+| `commercial_offer` | offer id `off_…` | (offer version) belongs to that offer |
 
 Benchmark criteria (WH-EVAL3, 7 Dec 2026) take their targets only from the published `data/benchmarks/evidence-events.json` catalogue (`server/src/benchmarks/events.js`). They match benchmark evidence milestones only, and Deployments criteria match Deployments milestones only.
 
-- `match: "any"` (default): at least one criterion matches. `match: "all"`: every criterion matches (each through any record of the same milestone). `all` across the two families is refused with 400 `incompatible_criteria` (no milestone is both); a mixed `any` list keeps its Deployments and benchmark items in one review ledger.
+- `match: "any"` (default): at least one criterion matches. `match: "all"`: every criterion matches (each through any record of the same milestone). `all` across the four families (Deployments, benchmark, software, offers), or with two software profiles or two offers, is refused with 400 `incompatible_criteria` (no change is both); a mixed `any` list keeps all its items in one review ledger.
 - Refused, never broadened: unknown types (`unsupported_predicate`), regions instead of countries (`unsupported_predicate`), values that do not exist in the current catalogue (`unknown_target`). No substring, name or topical matching; knowing only the maker never matches a robot model; a family-level link is not a model.
 - One milestone matched by several criteria is one item with several `matched_because` reasons. Distinct milestones stay distinct.
 
 ## Coverage
 
-Summaries cover **reviewed milestones of Deployments case histories** (the Deployment Updates tab, `server/src/deployments/history.js`), with the same withholding as every reader: draft, withdrawn and review-held milestones are never served. Every response repeats the coverage and lists `followed_without_history` criteria. They also cover **published benchmark evidence milestones** (`data/benchmarks/evidence-events.json`, read with the bounded validated reader of `server/src/benchmarks/public.js`): coverage expansion, measured change (same protocol, measure, task, model and recorded configuration factors; ordered only with equal denominators and no unknown factor), correction, revision and withdrawal. Baseline milestones are history. A product-update milestone enters the review ledger only once its batch carries a publication receipt (`node tools/benchmark-events.mjs seal`). Served values follow the current snapshot, so a withdrawn observation or measured change disappears on the next read. If the events file cannot be read, a list with benchmark criteria answers 503 `benchmark_evidence_unavailable` (counts `null`), never "no changes"; Deployments-only lists are unaffected. Robot, company, component, software, offer, integrator, dataset, report and news pages have no versioned change stream yet and are never reported as tracked.
+Summaries cover **reviewed milestones of Deployments case histories** (the Deployment Updates tab, `server/src/deployments/history.js`), with the same withholding as every reader: draft, withdrawn and review-held milestones are never served. Every response repeats the coverage and lists `followed_without_history` criteria. They also cover **published benchmark evidence milestones** (`data/benchmarks/evidence-events.json`, read with the bounded validated reader of `server/src/benchmarks/public.js`): coverage expansion, measured change (same protocol, measure, task, model and recorded configuration factors; ordered only with equal denominators and no unknown factor), correction, revision and withdrawal. Baseline milestones are history. A product-update milestone enters the review ledger only once its batch carries a publication receipt (`node tools/benchmark-events.mjs seal`). Served values follow the current snapshot, so a withdrawn observation or measured change disappears on the next read. If the events file cannot be read, a list with benchmark criteria answers 503 `benchmark_evidence_unavailable` (counts `null`), never "no changes"; Deployments-only lists are unaffected. Software events and commercial offers are covered as described in the next section. Robot, company, component, integrator, dataset, report and news pages have no versioned change stream yet and are never reported as tracked.
 
 At 7 December 2026 production serves 72 milestones, all `historical_backfill`, and no product-update receipt. A new list therefore shows that history and an honest empty "since your last review" view. No production event is created to test notifications.
+
+## Software events and commercial offers (WH-AGENTS P2, 17 December 2026)
+
+Both are public data, identical for every scope. No migration: they use the existing lists, ledger, tokens and grants.
+
+**Commercial offers** (`offer-events.js`) reuse `offerChanges` over the published `data/commercial-offers/atlas.json`: one item per immutable offer version, compared with the previous one (terms, charges, responsibilities).
+
+| `publication.state` | Meaning | Can be new |
+| --- | --- | --- |
+| `published` | `first_published_at` is known | yes |
+| `recorded_only` | only `recorded_at` is known | no, history |
+| `unknown` | neither is known | no, history |
+
+**Software events** (`software-events.js`) come from `data/software/decision-events.json`, contract `software-decision-events/1`, append-only:
+
+- `event_id` is `se_<profile_id>_r<n>`. Revisions are contiguous and each supersedes the previous one.
+- Each event states the prior and new claim, public sources, at least one point of missing evidence, the affected decisions and the next check.
+- `baseline` is material already in the catalogue when tracking began. It is history and can never carry a receipt.
+- `product_update` is new material. It stays history (`not_published`) until it is sealed with a publication receipt. Source and review dates never stand in for that time.
+- An event whose profile is not in the published Software atlas is withheld.
+
+Seal only after the event and its profile are verified live on Pages. `publishedAt` is the verified publication time:
+
+```
+node --input-type=module -e '
+import { readFileSync, writeFileSync } from "node:fs";
+import { sealSoftwareEvent } from "./server/src/watchlists/software-events.js";
+const [eventId, publishedAt, pagesRun, commit] = process.argv.slice(1);
+const p = "data/software/decision-events.json";
+writeFileSync(p, JSON.stringify(sealSoftwareEvent(JSON.parse(readFileSync(p, "utf8")), { eventId, publishedAt, pagesRun, commit }), null, 1) + "\n");
+' <event_id> <ISO UTC> <pages run id> <commit sha>
+```
+
+**Decision impact** (`impact.js`): each item lists the decisions it can affect with `revisit`, `recheck`, `hold` or `no_change` and a reason. It approves nothing, changes no plan and sends nothing.
+
+- A withdrawn or unavailable offer sets `economics` and `commercial_route` to `revisit` and `technical_fit` to `no_change`. Earlier versions and their evidence stay in history.
+- A new offer version reopens only the decisions fed by the terms that changed.
+
+**Failures.** If a source cannot be read, the lists that need it answer 503 `software_events_unavailable` or `commercial_offers_unavailable`, with `null` counts. Other lists and their cursors keep working. Every call that syncs the ledger reads all sources, so following something late does not make a publication from before the last review look new.
+
+**From a plan.** Overview, and Options when the Planner is open, offer "Choose a watchlist". The lists are read only on that click. The plan name and address stay in the page's memory for the "Back to the plan" link, tied to the signed-in account. Nothing about the plan is sent or stored, and neither the plan nor its sharing changes.
 
 ## Items
 
@@ -85,6 +128,7 @@ Web app: **Watchlists** in the account navigation (`/app/#watchlists`, one list 
 
 - `cd server && node --test test/watchlists.test.js` (in `npm test`): schema, grants, ownership, validation, matching, baseline, pagination, signed review tokens and cursors (forged, altered, cross-list, stale snapshot), filter edits, redaction, withholding, CSRF, MCP parity.
 - `cd server && node --test test/watchlists-benchmarks.test.js` (in `npm test`): benchmark targets, baseline and unsealed batches as history, sealing, exact protocol/configuration/task matching without lineage inheritance, mixed lists through one ledger with pagination and stale cursors, `incompatible_criteria`, withdrawal on the next read, unavailable evidence as 503, MCP parity.
+- `cd server && node --test test/watchlists-decisions.test.js` (in `npm test`): withdrawn, repriced and technically changed offers, publication states, software baseline, withholding and seal, event contract, mixed criteria, replay, late follow, failed sources, private access, MCP parity.
 - `node tools/verify-watchlists.mjs [--shots <dir>]` (real browser against a local server with synthetic data; `WH_CHROMIUM=<path>` to use an installed Chromium): create, edit by an agent through MCP, reload, new items, review, read-only and revoked grants, error and empty states, public-scope redaction, delete, keyboard focus, 320, 390 and 1280 px.
 
 ## Release

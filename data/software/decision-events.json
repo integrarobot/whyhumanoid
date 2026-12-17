@@ -1,0 +1,130 @@
+{
+ "contract": "software-decision-events/1",
+ "note": "Reviewed software, interface and capability events linked to exact software profiles. Baseline events are history. A product update counts as newly published only once it has a publication receipt. Source dates, review dates and the publication time are different dates.",
+ "events": [
+  {
+   "event_id": "se_unitree-robotskills_r1",
+   "profile_id": "unitree-robotskills",
+   "revision": 1,
+   "supersedes_event_id": null,
+   "origin": "baseline",
+   "change_kind": "capability",
+   "version_scope": "Repository README at 8385ad7 (12 December 2026), compared with the 11 December 2026 version",
+   "prior_claim": {
+    "text": "The 11 December 2026 version listed 10 skills and 8 task types.",
+    "kind": "documented",
+    "source_ids": ["readme-11-december"]
+   },
+   "new_claim": {
+    "text": "The 12 December 2026 README lists 18 skills and 15 task types. Six R1-D household skills still lack end-to-end validation on hardware.",
+    "kind": "documented",
+    "source_ids": ["readme-12-december"]
+   },
+   "sources": [
+    {
+     "id": "readme-11-december",
+     "url": "https://github.com/unitreerobotics/unitree_robotskills/blob/ee11abbb6970f969efb1207e960459f137c91d41/README.md",
+     "title": "Unitree RobotSkills README, 11 December 2026 revision",
+     "publisher": "Unitree Robotics",
+     "published": "2026-12-11",
+     "checked_at": "2026-12-11",
+     "locator": "Pinned revision; skills list"
+    },
+    {
+     "id": "readme-12-december",
+     "url": "https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29",
+     "title": "Unitree RobotSkills README and licence, 12 December 2026 revision",
+     "publisher": "Unitree Robotics",
+     "published": "2026-12-12",
+     "checked_at": "2026-12-14",
+     "locator": "Highlights, skills validation note, demonstration editing note and licence"
+    }
+   ],
+   "missing_evidence": [
+    "End-to-end hardware validation of six R1-D household skills",
+    "Success rates and intervention counts from an independent test",
+    "Evidence of reliable operation at a customer site"
+   ],
+   "impact": [
+    { "decision": "technical_fit", "action": "recheck", "reason": "Check whether the skill for your task is listed for your exact robot and whether it has been validated on hardware. A longer list is not proof of reliability." },
+    { "decision": "integration", "action": "recheck", "reason": "Each skill states its own robot, setup and dependencies. Pin the repository revision you assess." },
+    { "decision": "economics", "action": "no_change", "reason": "No cost, cycle time or intervention rate was published." }
+   ],
+   "next_check": {
+    "on": null,
+    "trigger": "A repository revision that documents hardware validation of the six R1-D household skills, or measured results."
+   },
+   "reviewed_at": "2026-12-14",
+   "first_published_at": null,
+   "receipt": null
+  },
+  {
+   "event_id": "se_model-hardware-standard_r1",
+   "profile_id": "model-hardware-standard",
+   "revision": 1,
+   "supersedes_event_id": null,
+   "origin": "product_update",
+   "change_kind": "interface",
+   "version_scope": "Research preview, as described on 16 December 2026. No version number established.",
+   "prior_claim": {
+    "text": "Announced on 27 August 2026 as a research preview of a common way for AI agents to discover programmable devices, their capabilities and their commands.",
+    "kind": "documented",
+    "source_ids": ["preview"]
+   },
+   "new_claim": {
+    "text": "On 16 December 2026 Anthropic and Arm said Arm had joined the development. It is still a research preview, and open sourcing is planned, not completed.",
+    "kind": "provider-claim",
+    "source_ids": ["anthropic-arm", "arm"]
+   },
+   "sources": [
+    {
+     "id": "preview",
+     "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+     "title": "Model Hardware Standard research preview",
+     "publisher": "Anthropic",
+     "published": "2026-08-27",
+     "checked_at": "2026-12-17",
+     "locator": "Device discovery, orchestration and preview status"
+    },
+    {
+     "id": "anthropic-arm",
+     "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+     "title": "Advancing the Model Hardware Standard with Arm",
+     "publisher": "Anthropic",
+     "published": "2026-12-16",
+     "checked_at": "2026-12-17",
+     "locator": "Joint development, network discovery and preparation for open sourcing"
+    },
+    {
+     "id": "arm",
+     "url": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
+     "title": "Arm newsroom on the Model Hardware Standard",
+     "publisher": "Arm",
+     "published": "2026-12-16",
+     "checked_at": "2026-12-17",
+     "locator": "Joint development, network discovery and preparation for open sourcing"
+    }
+   ],
+   "missing_evidence": [
+    "A public specification or code release, and its date",
+    "A licence",
+    "A version number and a list of supported devices and drivers",
+    "Compatibility with a named humanoid",
+    "A safety certification"
+   ],
+   "impact": [
+    { "decision": "integration", "action": "hold", "reason": "Do not make a deployment depend on this interface while it is a research preview. Keep an integration route that works without it." },
+    { "decision": "availability", "action": "hold", "reason": "Planned open sourcing is not a release. Confirm preview access and terms with the provider." },
+    { "decision": "safety", "action": "no_change", "reason": "An agent interface does not replace the risk assessment of the installation." },
+    { "decision": "economics", "action": "no_change", "reason": "No price, licence cost or measured integration saving was published." }
+   ],
+   "next_check": {
+    "on": null,
+    "trigger": "Publication of the specification or code with its licence, or a change of the research preview status."
+   },
+   "reviewed_at": "2026-12-17",
+   "first_published_at": null,
+   "receipt": null
+  }
+ ]
+}
