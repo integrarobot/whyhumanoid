@@ -1,6 +1,6 @@
 {
  "note": "Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.",
- "snapshot": "2026-12-16T14:43:34.432Z",
+ "snapshot": "2026-12-17T21:47:20.979Z",
  "headers": [
   "ENRICHMENT_ID",
   "CATALOGUE_LIST",
@@ -3385,6 +3385,24 @@
    "[]",
    "[{\"id\": \"readme\", \"url\": \"https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29\", \"title\": \"Unitree RobotSkills README and licence\", \"accessed\": \"2026-12-14\", \"locator\": \"Highlights, skills validation note, demonstration editing note and licence\"}]",
    "2026-12-14"
+  ],
+  [
+   "swe_6cb28339aa5017d9",
+   "software",
+   "Model Hardware Standard (MHS)",
+   "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "[\"development\"]",
+   "framework",
+   "{\"kind\":\"catalogue-description\",\"excerpt\":\"Model Hardware Standard (MHS) lets AI agents discover devices, their capabilities and their commands, with high-level orchestration through MCP, command-line tools and APIs.\",\"reason\":\"The provider describes a common interface for connecting AI agents to programmable hardware, which is a development resource. It is not a robot model, a motion controller or a fleet management product.\",\"canonical\":true,\"access_tags\":[\"provider-system\"],\"profile_resource_type\":\"Hardware interface standard (research preview)\",\"profile_filter_type\":\"framework\",\"profile_task_ids\":[\"development\"],\"profile_classification_source_ids\":[\"preview\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}",
+   "model-hardware-standard",
+   "Model Hardware Standard (MHS)",
+   "Anthropic, HHMI Janelia and Arm",
+   "Research preview announced on 27 August 2026, as described in the 16 December 2026 update and reviewed on 17 December 2026. No version number established.",
+   "Model Hardware Standard (MHS) is a research preview of a common way for AI agents to discover and operate programmable devices. Universal Robots reports a proof of concept in which Claude coordinated four cobots through MHS and PolyScope X.",
+   "{\"purpose\":[{\"text\":\"MHS lets AI agents discover a device, its capabilities, its driver and its commands. Agents can then orchestrate work at a high level through MCP, a command-line interface and APIs.\",\"kind\":\"documented\",\"source_ids\":[\"preview\"]},{\"text\":\"The December announcements describe discovery of devices over a network.\",\"kind\":\"documented\",\"source_ids\":[\"anthropic-arm\",\"arm\"]}],\"best_for\":[{\"text\":\"Teams following how AI agents may connect to laboratory or robotic equipment can use it as an early reference for interface design.\",\"kind\":\"editorial-inference\",\"source_ids\":[\"preview\",\"universal-robots\"]}],\"requirements\":[{\"text\":\"Confirm preview access, supported devices, drivers and software versions with the provider. The sources reviewed do not establish a general compatibility list.\",\"kind\":\"not-verified\",\"source_ids\":[\"preview\"]}],\"availability\":[{\"text\":\"MHS is a research preview and is not generally available.\",\"kind\":\"documented\",\"source_ids\":[\"preview\"]},{\"text\":\"Anthropic and Arm describe preparation for open sourcing. That does not establish that the code or specification has been released.\",\"kind\":\"provider-claim\",\"source_ids\":[\"anthropic-arm\",\"arm\"]}],\"license\":[{\"text\":\"No licence is established in the sources reviewed. The stated preparation for open sourcing is not a licence.\",\"kind\":\"not-verified\",\"source_ids\":[\"anthropic-arm\",\"arm\"]}],\"evidence\":[{\"text\":\"Anthropic and Arm say MHS is being developed jointly by Anthropic, HHMI Janelia and Arm.\",\"kind\":\"provider-claim\",\"source_ids\":[\"anthropic-arm\",\"arm\"]},{\"text\":\"Universal Robots reports that Claude, through Claude Code, used PolyScope X and MHS to coordinate four cobots in a proof of concept.\",\"kind\":\"provider-claim\",\"source_ids\":[\"universal-robots\"]}],\"limitations\":[{\"text\":\"The four-cobot test does not establish customer availability, the MHS version used or industrial reliability. Autonomous mobile robots were not tested in that demonstration.\",\"kind\":\"not-verified\",\"source_ids\":[\"universal-robots\"]},{\"text\":\"This profile does not assign the test to an exact cobot model, and no humanoid compatibility is established.\",\"kind\":\"not-verified\",\"source_ids\":[\"universal-robots\"]},{\"text\":\"No safety certification is established. Connecting an agent to a device through MHS does not replace a risk assessment of the installation.\",\"kind\":\"not-verified\",\"source_ids\":[\"preview\",\"universal-robots\"]}]}",
+   "[]",
+   "[{\"id\":\"preview\",\"url\":\"https://www.anthropic.com/news/model-hardware-standard-research-preview\",\"title\":\"Model Hardware Standard research preview\",\"accessed\":\"2026-12-17\",\"locator\":\"Announcement of 27 August 2026, updated 16 December 2026; device discovery, orchestration and preview status\"},{\"id\":\"anthropic-arm\",\"url\":\"https://www.anthropic.com/news/model-hardware-standard-arm\",\"title\":\"Anthropic and Arm on the Model Hardware Standard\",\"accessed\":\"2026-12-17\",\"locator\":\"Announcement of 16 December 2026; joint development, network discovery and preparation for open sourcing\"},{\"id\":\"arm\",\"url\":\"https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard\",\"title\":\"Arm newsroom on the Model Hardware Standard\",\"accessed\":\"2026-12-17\",\"locator\":\"Announcement of 16 December 2026; joint development, network discovery and preparation for open sourcing\"},{\"id\":\"universal-robots\",\"url\":\"https://www.universal-robots.com/blog/testing-agentic-physical-ai-univeral-robots-cobots/\",\"title\":\"Universal Robots on testing agentic physical AI with its cobots\",\"accessed\":\"2026-12-17\",\"locator\":\"Post of 28 August 2026; proof of concept with Claude Code, PolyScope X, MHS and four cobots\"}]",
+   "2026-12-17"
   ]
  ]
 }

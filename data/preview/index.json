@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-16T14:43:34.432Z",
+   "snapshot": "2026-12-17T21:47:20.979Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 199,
-   "canonical_entries": 196,
+   "entries_total": 200,
+   "canonical_entries": 197,
    "memberships": 3,
-   "source_rows_total": 178,
-   "preview_entries": 199,
-   "preview_source_rows": 178,
+   "source_rows_total": 179,
+   "preview_entries": 200,
+   "preview_source_rows": 179,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 178,
+    "software": 179,
     "world_model": 21
    },
    "reconciliation": {
-    "source_entries": 205,
-    "rows": 199,
-    "entries": 196,
+    "source_entries": 206,
+    "rows": 200,
+    "entries": 197,
     "excluded": [
      {
       "sheet_row": 110,
