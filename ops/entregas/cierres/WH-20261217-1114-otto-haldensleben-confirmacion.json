@@ -1,14 +1,15 @@
 {
-  "id": "WH-20261217-1055-otto-haldensleben-confirmacion",
-  "tarea": "Actualizar el caso existente de Stretch en Haldensleben con la confirmación atribuida de Otto Group del 17 de diciembre (WH-20261217-OTTO-HALDENSLEBEN)",
+  "id": "WH-20261217-1114-otto-haldensleben-confirmacion",
+  "tarea": "Actualizar el caso existente de Stretch en Haldensleben con la confirmación y aclaración atribuidas de Otto Group del 17 de diciembre (WH-20261217-OTTO-HALDENSLEBEN)",
   "origen": "Encargo editorial autorizado por Javier",
-  "fecha": "2026-12-17T10:55:50+01:00",
+  "fecha": "2026-12-17T11:14:35+01:00",
   "zona": "Europe/Madrid",
   "estado": "bloqueado",
   "ejecuta": "codex",
   "cambios": [
-    "Cuatro celdas del maestro escritas y releídas; confirmación no pública citada con permiso y separada de las fuentes históricas de 2024 y 2025.",
-    "PR 936 preparado sin duplicar caso ni alterar estado, modelo, otros registros, D1 o PR 911."
+    "Cuatro celdas distintas del maestro escritas y releídas; descripción y limitaciones revisadas después con la aclaración del mismo caso. Confirmaciones no públicas citadas con permiso, separadas de las fuentes históricas de 2024 y 2025.",
+    "Tres Stretch en uso en Haldensleben a 17 de diciembre; más unidades en 2027 como plan sin cantidad ni fecha más precisa. Los 550 paquetes/h por robot se identifican como dato histórico declarado para 2025, sin tratarlos como cadencia actual ni multiplicarlos por tres.",
+    "PR 936 actualizado sin duplicar caso ni alterar estado, modelo, otros registros, D1 o PR 911."
   ],
   "urls": [
     {
@@ -17,7 +18,7 @@
     },
     {
       "etiqueta": "CI del contenido",
-      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/50026406198"
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/50028926589"
     },
     {
       "etiqueta": "Destino público, actualización aún pendiente",
@@ -28,7 +29,7 @@
     "No aplica: PR 936 sin fusionar; la confirmación nueva todavía no está publicada ni verificada públicamente."
   ],
   "verificaciones": [
-    "Cero diferencias en la relectura; 53 celdas vecinas y los demás valores de las seis pestañas intactos. Se mantienen los 26 casos publicados.",
+    "Cero diferencias en ambas relecturas nativas; las demás celdas y los metadatos de las seis pestañas intactos. Se mantienen los 26 casos publicados.",
     "41 pruebas existentes aprobadas, guardas y generadores correctos; recorridos locales desde Stretch y Deployments al caso comprobados a 390 y 1440 píxeles, con y sin JavaScript, sin desbordamientos."
   ],
   "pendientes": [
