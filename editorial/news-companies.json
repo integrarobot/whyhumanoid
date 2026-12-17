@@ -6,6 +6,150 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-17-why-humanoid-daily/01": {
+      "content_sha256": "0b807c6c4c63d2680ca52c1b537e217ff95af20640bf2f25aed6338de00d8245",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Persim Labs",
+        "Spark Capital",
+        "Abstract",
+        "Sunflower",
+        "Ardent"
+      ],
+      "note": "Named organisations have no unambiguous canonical company match in the reviewed current public company model. Software/research records are separate from company identity."
+    },
+    "roundup-2026-12-17-why-humanoid-daily/02": {
+      "content_sha256": "57bbf7bceec4aabdfbfbcda618397baf69572fa631f56bd80d78c53fb21bf3c1",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "InSpatio"
+      ],
+      "note": "Named organisations have no unambiguous canonical company match in the reviewed current public company model. Software/research records are separate from company identity."
+    },
+    "roundup-2026-12-17-why-humanoid-daily/03": {
+      "content_sha256": "485704d6677e7c5cd452b5877a948a888e6a8658195d47b4a2317aa12d30df32",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_amazon",
+          "company_path": "/companies/amazon/",
+          "relation": "subject",
+          "note": "Amazon Frontier AI & Robotics is the named Amazon research team issuing Ora; this is not Agility or another Amazon-backed manufacturer."
+        }
+      ]
+    },
+    "roundup-2026-12-17-why-humanoid-daily/04": {
+      "content_sha256": "3e554179dd7759c31210b346a3090c8be32ee56817aa3c431fd0efc449158b24",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "BitRobot",
+        "Grounded SI"
+      ],
+      "note": "Named organisations have no unambiguous canonical company match in the reviewed current public company model. Software/research records are separate from company identity."
+    },
+    "roundup-2026-12-17-why-humanoid-daily/05": {
+      "content_sha256": "b36f5441405e6fa385ceb255a2c4c1d6e0ac9a42ef39e827412fe235790d3f8c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Physical Intelligence"
+      ],
+      "note": "Physical Intelligence is not Physical Robotics. Reject the generic Physical name proposal; no canonical Physical Intelligence company profile exists in this reviewed company model."
+    },
+    "roundup-2026-12-17-why-humanoid-daily/06": {
+      "content_sha256": "5f53a00d54dfdb2c436f526d4ddce054d03b5952d2783bfd79ec466d7abf2847",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Neocambrian AI",
+        "AgileX"
+      ],
+      "note": "Named organisations have no unambiguous canonical company match in the reviewed current public company model. Software/research records are separate from company identity."
+    },
+    "roundup-2026-12-17-why-humanoid-daily/07": {
+      "content_sha256": "42fde9eab64e0a4fdfb35af0fd6ed0937a89697a507ce39c72e136d44abf3768",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "cmp_carnegie-mellon-university",
+          "company_path": "/companies/carnegie-mellon-university/",
+          "relation": "subject",
+          "note": "Named university affiliation of the Optimist authors, confirmed on original project page."
+        }
+      ],
+      "unmatched_names": [
+        "Toyota Research Institute"
+      ],
+      "note": "Toyota Research Institute is the named research collaborator; do not assign its identity automatically to the Toyota parent company page."
+    },
+    "roundup-2026-12-17-why-humanoid-daily/08": {
+      "content_sha256": "d834df2c4e93b9b4431dcf826a4fa4ab7611a32c076107d05198335787db8be4",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Ixian Robotics",
+        "a16z American Dynamism",
+        "Accel"
+      ],
+      "note": "Named organisations have no unambiguous canonical company match in the reviewed current public company model. Software/research records are separate from company identity."
+    },
+    "roundup-2026-12-17-why-humanoid-daily/09": {
+      "content_sha256": "39b54985ef1bbce7fa0266ca9ebb1c43c0fab6db4ab50bb0d965bc1381e76b5e",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_abb",
+          "company_path": "/companies/abb/",
+          "relation": "subject",
+          "note": "ABB is the named OmniCore RobotDriver library issuer. No unnamed robot/controller generation inferred."
+        }
+      ]
+    },
+    "roundup-2026-12-17-why-humanoid-daily/10": {
+      "content_sha256": "1421f281ec2bca03a7f50fc10a62165a3eca6657007248238048f1e0635d74dc",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_boston_dynamics",
+          "company_path": "/companies/boston-dynamics/",
+          "relation": "subject",
+          "note": "Issuer of newly shared Atlas workflow details; no robot id assigned because version and trial date are unknown."
+        },
+        {
+          "company": "lst_hyundai-motor",
+          "company_path": "/companies/hyundai-motor/",
+          "relation": "participant",
+          "note": "Named factory operator in Georgia. Prototype history and future plans remain separate; no new dated pilot inferred."
+        }
+      ]
+    },
+    "roundup-2026-12-17-why-humanoid-daily/11": {
+      "content_sha256": "2f9656534db27fa9e58303312c967d9c60ce9eda38bb0d356e95b87d036af7da",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-17",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Rerun"
+      ],
+      "note": "Named organisations have no unambiguous canonical company match in the reviewed current public company model. Software/research records are separate from company identity."
+    },
     "nl-2026-12-16-los-robots-humanoides-van-a-disparar/01": {
       "content_sha256": "c3249dc5536f723746771eb38fa583ba21df7b1024585ce95fcc852f2a7c2a5c",
       "reviewer": "Claude",
