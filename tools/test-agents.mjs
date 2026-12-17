@@ -24,6 +24,7 @@ const CLI = fileURLToPath(new URL('agents/whyhumanoid.mjs', root));
 const ctx = await setup();
 for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators', 'other-robots', 'commercial-offers', 'software']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
 ctx.publicFiles.set('/data/companies/manufacturing.json', await readFile(new URL('data/companies/manufacturing.json', root), 'utf8'));
+ctx.publicFiles.set('/data/capabilities/relations.json', await readFile(new URL('data/capabilities/relations.json', root), 'utf8'));
 const server = createServer(async (req, res) => {
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -102,9 +103,36 @@ test('CLI and MCP: the same reviewed software profile, with exact-id selection a
   assert.equal(empty.code, 0, empty.err); assert.deepEqual(JSON.parse(empty.out).profiles, []);
 });
 
+test('CLI, HTTP and MCP: the same task assessment, accepted values and plain errors, without a key', async () => {
+  const args = { op: 'assess_task_feasibility', task: 'rondas de inspección industrial', territory: 'ES' };
+  const http = await (await ctx.call('GET', `/v1/capabilities?${new URLSearchParams(args)}`)).json();
+  const result = await cli(['capabilities', args.op, '--task', args.task, '--territory', args.territory]);
+  assert.equal(result.code, 0, result.err);
+  assert.deepEqual(JSON.parse(result.out), http);
+  assert.equal(http.feasibility, 'not_established');
+  assert.equal(http.detail, 'brief');
+  const fullHttp = await (await ctx.call('GET', `/v1/capabilities?${new URLSearchParams({ ...args, detail: 'full' })}`)).json();
+  const fullCli = await cli(['capabilities', args.op, '--task', args.task, '--territory', args.territory, '--detail', 'full']);
+  assert.equal(fullCli.code, 0, fullCli.err);
+  assert.deepEqual(JSON.parse(fullCli.out), fullHttp);
+  assert.ok(JSON.stringify(http).length < JSON.stringify(fullHttp).length);
+  const c = await mcp();
+  try {
+    assert.deepEqual(json(await c.callTool({ name: 'robot_capabilities', arguments: args })), http);
+    assert.deepEqual(json(await c.callTool({ name: 'robot_capabilities', arguments: { ...args, detail: 'full' } })), fullHttp);
+  } finally { await c.close(); }
+  const values = await cli(['capabilities']);
+  assert.equal(values.code, 0, values.err);
+  assert.equal(JSON.parse(values.out).operations.length, 5);
+  const bad = await cli(['capabilities', 'assess_task_feasibility', '--task', 'inspection']);
+  assert.notEqual(bad.code, 0);
+  assert.match(bad.err, /unsupported_task/);
+  assert.ok(!bad.err.includes('[object Object]'));
+});
+
 // What directories read from tools/list (25 Nov 2026): the seven tools, each with its title and the read-only
 // annotations, the same for visitors and subscribers.
-test('MCP tools/list: fourteen read-only tools with their titles and annotations, for visitors and subscribers', async () => {
+test('MCP tools/list: fifteen read-only tools with their titles and annotations, for visitors and subscribers', async () => {
   const expected = {
     list_categories: 'List categories',
     search_catalogue: 'Search the catalogue',
@@ -117,6 +145,7 @@ test('MCP tools/list: fourteen read-only tools with their titles and annotations
     get_offer: 'Read one commercial offer',
     compare_offers: 'Compare commercial offers',
     offer_changes: 'Commercial offer changes',
+    robot_capabilities: 'Check robot tasks and agent capabilities',
     get_evaluated_configurations: 'Read evaluated configurations',
     compare_evaluated_results: 'Compare two evaluated results',
     benchmark_evidence_events: 'Benchmark evidence changes',

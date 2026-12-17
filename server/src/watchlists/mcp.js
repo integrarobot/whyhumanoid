@@ -19,8 +19,8 @@ const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true,
 const WRITE = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
 const id = z.string().regex(/^wl_[A-Za-z0-9_-]{6,64}$/).describe('Watchlist id, from list_watchlists');
 const criterion = z.object({
-  type: z.enum(CRITERION_TYPES).describe('Deployments: company, robot (catalogue robot model), deployment (case), sector, task_category or country (deployment country). Benchmark evidence: benchmark, benchmark_protocol, evaluated_configuration or evaluation_task. match all cannot mix the two families.'),
-  value: z.string().max(200).describe('The id from find_watch_targets (companies, robots, cases, benchmarks, protocols, configurations and benchmark tasks) or the exact recorded value (sectors, task categories, countries). Regions are not accepted.'),
+  type: z.enum(CRITERION_TYPES).describe('Deployments: company, robot (catalogue robot model), deployment (case), sector, task_category or country (deployment country). Benchmark evidence: benchmark, benchmark_protocol, evaluated_configuration or evaluation_task. Software, agent interfaces and capabilities: software_profile. Offers: commercial_offer. match all cannot mix these four families.'),
+  value: z.string().max(200).describe('The id from find_watch_targets (companies, robots, cases, benchmarks, protocols, configurations, benchmark tasks, software profiles and commercial offers) or the exact recorded value (sectors, task categories, countries). Regions are not accepted.'),
 }).strict();
 
 // scope: 'full' or 'public' content for this connection (the catalogue access decision).
@@ -32,14 +32,14 @@ export async function registerWatchlistTools(server, { db, account, now, scope, 
   const tool = (name, title, annotations, description, inputSchema, fn) => server.registerTool(name, { title, annotations: { title, ...annotations }, description, inputSchema }, run(fn));
 
   tool('list_watchlists', 'List my watchlists', READ,
-    `Your saved watchlists (at most ${LIMITS.lists}), with their criteria, match rule, review state and counts of matched and unread changes. Coverage: reviewed Deployments case history milestones and published benchmark evidence milestones. Reading never marks anything reviewed.`,
+    `Your saved watchlists (at most ${LIMITS.lists}), with their criteria, match rule, review state and counts of matched and unread changes. Coverage: reviewed Deployments case history milestones, published benchmark evidence milestones, reviewed software events and commercial offer versions. Reading never marks anything reviewed.`,
     {}, () => listWatchlists(db, account, o));
   tool('find_watch_targets', 'Find things to follow', READ,
-    'Choices for a watchlist criterion, from public catalogue values: companies and robot models (stable ids from the Deployments relations graph), deployment cases, sectors, task categories and deployment countries; benchmarks, benchmark protocols, evaluated configurations and benchmark tasks (ids from the published benchmark evidence). Use the returned id as the criterion value.',
+    'Choices for a watchlist criterion, from public catalogue values: companies and robot models (stable ids from the Deployments relations graph), deployment cases, sectors, task categories and deployment countries; benchmarks, benchmark protocols, evaluated configurations and benchmark tasks (ids from the published benchmark evidence); software profiles and commercial offers (exact published ids). Use the returned id as the criterion value.',
     { type: z.enum(CRITERION_TYPES), query: z.string().max(100).optional().describe('Optional text to filter names') },
     ({ type, query }) => watchTargets(db, { type, q: query ?? '' }, { fetchPublic }));
   tool('get_watchlist_changes', 'Read watchlist changes', READ,
-    'Matched changes of one watchlist. view since_review (default): changes published after your last explicit review, oldest first, with a review_token for the page. view history: every matched milestone including historical backfill, newest source date first, optional from/to on source publication dates. Each item says what changed, its sources and dates, its evidence status and why it matched. Never marks anything reviewed.',
+    'Matched changes of one watchlist. view since_review (default): changes published after your last explicit review, oldest first, with a review_token for the page. view history: every matched milestone including historical backfill, newest source date first, optional from/to on source publication dates. Each item says what changed, its sources and dates, its evidence status and why it matched. Software and offer items add decision_impact (which conclusions of an assessment to revisit, recheck, hold or leave), missing_evidence and next_check; a withdrawn offer reopens the economics and keeps earlier technical evidence. Impact is guidance: it approves nothing and changes no plan. Never marks anything reviewed.',
     {
       watchlist_id: id,
       view: z.enum(['since_review', 'history']).optional(),

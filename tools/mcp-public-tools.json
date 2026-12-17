@@ -651,6 +651,81 @@
     }
   },
   {
+    "name": "robot_capabilities",
+    "title": "Check robot tasks and agent capabilities",
+    "description": "Evidence about robot tasks and what software agents can do with named robots, from reviewed sources and published catalogue records. Operations: find_capabilities (optional task, interface, robot), check_agent_compatibility (interface and robot), get_capability_history (capability), assess_task_feasibility (task; optional robot, territory) and get_relevant_changes (since; optional task, capability). Covers four tasks: industrial inspection rounds, multi-cobot coordination, container unloading and robot skill development. Tasks match exact ids or reviewed English and Spanish phrases. Answers separate actions from observations, demonstrations from operation and offers, and list permissions, versions, human work, costs and other unknowns with next checks. find_capabilities and assess_task_feasibility answer in brief by default; detail=full returns every field. For the Model Hardware Standard use check_agent_compatibility with interface mhs and robot Universal Robots: its source names the manufacturer, not the models. Feasibility and compatibility are never certified. It reads published data only and never controls a robot. Same as GET /v1/capabilities.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "find_capabilities",
+            "check_agent_compatibility",
+            "get_capability_history",
+            "assess_task_feasibility",
+            "get_relevant_changes"
+          ],
+          "description": "Operation to run"
+        },
+        "task": {
+          "description": "Task id task_<slug>_v<n>, or its exact reviewed phrase in English or Spanish, e.g. container unloading, rondas de inspección industrial",
+          "type": "string",
+          "maxLength": 100
+        },
+        "capability": {
+          "description": "Capability id cap-..., from find_capabilities",
+          "type": "string",
+          "maxLength": 100
+        },
+        "interface": {
+          "description": "Agent interface id: orbit, spot-sdk-gemini, mhs or unitree-robotskills",
+          "type": "string",
+          "maxLength": 100
+        },
+        "robot": {
+          "description": "other_robot_model:OR-M-... or the exact robot name, e.g. Spot, ANYmal X, G1-D; check_agent_compatibility also takes the manufacturer Universal Robots",
+          "type": "string",
+          "maxLength": 100
+        },
+        "territory": {
+          "description": "ISO 3166-1 alpha-2 country code, e.g. ES; assess_task_feasibility only",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "since": {
+          "description": "Earliest publication date, YYYY-MM-DD; get_relevant_changes only",
+          "type": "string",
+          "maxLength": 10
+        },
+        "detail": {
+          "description": "brief (default) or full; find_capabilities and assess_task_feasibility only",
+          "type": "string",
+          "enum": [
+            "brief",
+            "full"
+          ]
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Check robot tasks and agent capabilities",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
     "name": "get_relations",
     "title": "Read the relations graph",
     "description": "Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Subscribers get the full deployments graph; others the graph built from public values.",

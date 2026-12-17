@@ -120,6 +120,8 @@ jobs:
         run: node --no-warnings tools/export-other-robots.mjs --check && node --no-warnings --test tools/test-other-robots.mjs tools/test-nav-icons.mjs && node --no-warnings tools/export-robot-scope.mjs --check && node --no-warnings --test tools/test-robot-scope.mjs
       - name: Commercial offers (four optional tabs, contract 1.0.0, versions, references, sources; no unknown price as zero; comparisons without totals unless complete)
         run: node --no-warnings tools/export-offers.mjs --check && node --no-warnings --test tools/test-offers.mjs
+      - name: Robot tasks and agent capabilities (dated sources, published references and pages, explicit unknowns; Software and For agents sections)
+        run: node --no-warnings tools/capabilities.mjs --check && node --no-warnings --test tools/test-capabilities.mjs
       - name: Actuation supply chain pilot (four optional tabs, evidence distinctions, published product references, sources; page, entry links and passport back links)
         run: node --no-warnings tools/export-actuation-supply-chain.mjs --check && node --no-warnings --test tools/test-actuation.mjs
       - name: Tactile sensing supply chain pilot (three optional tabs, two frozen reference designs, revisions, licences, conditions, evidence distinctions; page, entry links and passport back links)
