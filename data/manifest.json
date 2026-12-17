@@ -8,7 +8,7 @@
   "verified_import": {
     "environment": "workbook export",
     "snapshot": "2026-12-16T14:43:34.432Z",
-    "import_run": "workbook export of 2026-12-16T14:43:34.432Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kepler family evidence only, refreshed 2026-12-17T21:13:58.156Z from the workbook using the backend importer in memory (WP-20261217-kepler-astra).",
     "updated": [
       {
         "id": 1,
@@ -5610,12 +5610,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "916346001fbe92133f9df97d38626e0ddcff050dd402f69f7a019a7c1cb7a92e",
-      "bytes": 759757
+      "sha256": "c4a268d5ef84d1095337a70c83295cfe2b24afe22f57aa55360e1e25a86d002c",
+      "bytes": 760571
     },
     "humanoids-catalogue.csv": {
-      "sha256": "d2efd995fdd11cd826f91a255f1ac850fa0f6fcdf6dea2231131f8edc0811fdc",
-      "bytes": 572857
+      "sha256": "e6010fb042160def07c66ee1fe33dfabffb20a475b67d74206272bd97d059fe9",
+      "bytes": 573667
     }
   }
 }

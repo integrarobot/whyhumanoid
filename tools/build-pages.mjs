@@ -784,6 +784,18 @@ function companySummary(c) {
 }
 // Never publish an empty summary or definition list, including companies without a humanoid catalogue row.
 export const keyFacts = (pairs, links) => (pairs.length || links.length ? `<section><h2>Key facts</h2>${pairs.length ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
+// A family-level demonstration, separate from both deployment evidence and product specifications.
+function keplerAssembly(c) {
+  if (c.path !== '/companies/kepler/') return '';
+  const family = c.robotList.find(rb => rb.record.id === 215);
+  const note = family?.record.Software?.split('\n').find(line => line.startsWith('Bumblebee family demonstration (17 December 2026).'));
+  const video = family?.facet.chk.urls.find(url => url.includes('activity-7539259030532370432-'));
+  if (!note || !video) return '';
+  return `<section id="assembly-demonstration"><h2>Kepler’s assembly demonstration with GPT-6.3 Astra</h2>
+<p>${esc(note)}</p>
+<p class="meta">${ext(video, 'Watch the Kepler Robotics demonstration ↗')} · No customer site was identified.</p></section>`;
+}
+
 function companyPage(c, model) {
   const summary = teslaCompany(c) ? loadTeslaRobotics().summary : nvidiaCompany(c) ? loadNvidiaRobotics().summary : companySummary(c);
   const manufacturingHtml = renderManufacturing(c, readManufacturing(), { maker: c.robotList.length > 0 || Boolean(c.orMaker) });
@@ -831,7 +843,7 @@ ${keyFacts([
     ...(e ? [['Identity record', `${esc(e.canonical_name || c.name)}${nz(e.entity_type) ? ` · ${esc(human(e.entity_type))}` : ''}${nz(e.reviewed_at) ? ` · reviewed ${esc(e.reviewed_at)}` : ''}`]] : []),
   ], [...links, ...(sources.length ? ['<a href="#company-sources">Sources ↓</a>'] : [])])}
 </div></div>
-${teslaCompany(c) ? renderTeslaRobotics() : ''}${nvidiaCompany(c) ? renderNvidiaRobotics(model) : ''}${manufacturingHtml ? `${manufacturingHtml}\n` : ''}${renderCompanyNews(c, news)}
+${keplerAssembly(c)}${teslaCompany(c) ? renderTeslaRobotics() : ''}${nvidiaCompany(c) ? renderNvidiaRobotics(model) : ''}${manufacturingHtml ? `${manufacturingHtml}\n` : ''}${renderCompanyNews(c, news)}
 ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); return `<section><h2>Listing</h2>${kv([
     ['Ticker', text(l.ticker)], ['Exchange', text(l.exchange)], ['Country as recorded', text(l.country)],
     ...(x?.segment ? [['Segment as recorded', esc(x.segment)]] : []),
