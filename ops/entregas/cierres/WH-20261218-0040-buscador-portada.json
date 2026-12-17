@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261218-0040-buscador-portada",
+  "tarea": "Simplificar el buscador de portada y mostrar directamente los resultados.",
+  "origen": "Javier, 17 de diciembre de 2026.",
+  "fecha": "2026-12-18T00:40:38+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code y Codex",
+  "cambios": [
+    "Intro y Search consultan el catálogo. Las coincidencias preceden a las categorías plegadas. Una única ficha de Software muestra su descripción y su fuente.",
+    "Si falla el servicio, se pueden buscar nombres públicos de humanoides, empresas y software. Esta vista indica su alcance parcial."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "LatentWorlds",
+      "url": "https://whyhumanoid.com/app/#search?q=LatentWorlds"
+    },
+    {
+      "etiqueta": "Buscador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/951"
+    },
+    {
+      "etiqueta": "Respaldo",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/956"
+    }
+  ],
+  "despliegue": [
+    "PR 951, e6dff286, CI 50165753277, fusión fdeb4788 y Pages 50169541364.",
+    "PR 956, 9780c265, CI 50178376811, fusión d290ca7e y Pages 50184870686. Los dos scripts públicos coinciden con la versión revisada."
+  ],
+  "verificaciones": [
+    "12 pruebas de búsqueda y 746 controles de navegación. Búsqueda completa en pruebas locales con la API pública antes de la incidencia.",
+    "Con HTTP 500 del servicio, LatentWorlds apareció directamente en producción a 320, 390 y 1366 píxeles. Probados también Unitree y un nombre inexistente."
+  ],
+  "pendientes": [
+    "Al registrar la entrega, la búsqueda completa dependía de la recuperación de la base de datos."
+  ],
+  "siguiente_accion": "Codex repetirá la consulta pública tras la renovación de la cuota diaria."
+}
