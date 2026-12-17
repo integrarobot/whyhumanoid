@@ -85,7 +85,10 @@
       wanted = null;
     }
     const r = await api('reports/requests', { service: SERVICE, lang: 'es' });
-    if (r.status === 200 && r.data.request) render(r.data.request); else say(failure(r));
+    if (r.status !== 200 || !r.data.request) { say(failure(r)); return; }
+    // A server without the Spanish form answers with the English one: never show Spanish questions it would not accept.
+    if (!/\.es\.\d+$/.test(r.data.request.form_version || '')) { say('Tu solicitud usa el formulario en inglés. Escríbenos a javier@integrarobot.com y te responderemos por correo en castellano.'); return; }
+    render(r.data.request);
   }
   async function refresh() {
     root.setAttribute('aria-busy', 'true');

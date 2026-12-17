@@ -61,6 +61,10 @@ test('the pages: request open, payment closed, sample downloadable, no link to a
     assert.ok(main.includes(PRICE.display[lang]));
     assert.doesNotMatch(main, /US\$|USD/, 'no dollar amount beside the euro offer');
     for (const href of main.match(/href="\/assets\/[^"?]+/g) ?? []) assert.ok(existsSync(new URL(href.slice(7), root)), `${lang}: ${href} exists`);
+    assert.ok(main.includes('id="request"') && main.includes('mailto:javier@integrarobot.com?subject='));
+    assert.ok(main.includes(lang==='es'?'impuestos aplicables':'applicable taxes'));
+    assert.ok(!main.includes('/app/#reports?service=component-manufacturing-study'));
+    if (GATES.casebookPdf) for(let i=1;i<=10;i++) assert.ok(main.includes('#page='+i+'"'));
     if (!GATES.casebookPdf) assert.ok(!main.includes(PDF_PATHS[lang]), 'no casebook PDF link before the sheets are complete');
     for (const c of loadCasos(lang)) assert.ok(main.includes(html(c.titular)), `${lang}: case ${c.numero}`);
     assert.doesNotMatch(main, /fecha_prevista|2026-12-1[89]|2026-12-2/, 'publication dates stay internal');
@@ -85,8 +89,10 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
     for (const en of ['>Categories<', '>Sign in<', '>Reports<', '>About<', '>Contact<', '>Your account<', '>Privacy<', 'Public values as recorded', 'aria-label="Breadcrumb"']) assert.ok(!page.includes(en), `${path}: no English chrome label ${en}`);
     assert.match(chrome, /aria-label="Categorías del catálogo \(en inglés\)" lang="en"/, 'catalogue links say they are in English');
     assert.match(chrome, /El catálogo y el resto de secciones están en inglés/);
-    assert.ok(!chrome.includes('href="/app/"'), `${path}: no English app link in the chrome`);
+    if (GATES.spanishForm) assert.ok(!chrome.includes('href="/app/"'), `${path}: no English app link in the chrome`);
+    else assert.ok(!chrome.includes(`href="${REQUEST_PATH_ES}"`), `${path}: the form page stays unlinked`);
   }
+  if (!GATES.spanishForm) assert.ok(!read(`${PATHS.es.slice(1)}index.html`).includes(`href="${REQUEST_PATH_ES}"`), 'the form page stays unlinked until its Worker is deployed');
   const page = read(`${REQUEST_PATH_ES.slice(1)}index.html`);
   const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
   assert.match(page, /<meta name="robots" content="noindex">/);

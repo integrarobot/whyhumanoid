@@ -24,6 +24,7 @@ const MAX_ANSWERS_BYTES = 120_000;
 // Fulfilment and recovery must work before anyone can pay (Codex review, 25 Nov 2026): email delivery, signed webhooks,
 // an operator notification address and an operator who can open the queue.
 export function reportCheckoutState({ config, gateway, mailer, service }) {
+  if (service === 'component-manufacturing-study' && config.diversificationReady !== true) return 'diversification_not_ready';
   if (!config.reportsCheckoutEnabled) return 'reports_checkout_disabled';
   if (service === DIVERSIFICATION_ID && !diversificationPaymentOpen()) return DIVERSIFICATION_PAYMENT_CLOSED;
   if (service === INVESTMENT_THESIS_ID && !config.investmentThesisCheckoutEnabled) return 'investment_thesis_checkout_disabled';

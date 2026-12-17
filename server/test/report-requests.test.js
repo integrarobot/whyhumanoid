@@ -113,3 +113,10 @@ test('component-manufacturing-study: approval is refused while the configured pr
   assert.equal((await get(ctx,q)).status,'submitted');
   assert.ok(!ctx.mailer.outbox.some(m=>m.subject.startsWith('Payment link ready')));
 });
+
+test('diversification stays closed without explicit readiness, even with a valid EUR price',async()=>{
+  const {reportCheckoutState}=await import('../src/orders/orders.js');
+  const service='component-manufacturing-study';
+  assert.equal(reportCheckoutState({config:{reportsCheckoutEnabled:true},service}),'diversification_not_ready');
+  assert.equal(reportCheckoutState({config:{reportsCheckoutEnabled:true,diversificationReady:false},service}),'diversification_not_ready');
+});
