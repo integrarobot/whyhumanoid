@@ -1,4 +1,6 @@
 import { PROGRAMS_API_PATH, readPublicProgrammes } from './deployments/programs-public.js';
+import { ROBOT_SCOPE_API_PATH, readPublicRobotScope } from './deployments/robot-scope-public.js';
+import { FILTER_KEYS as ROBOT_SCOPE_FILTERS, filterRobotScope } from './deployments/robot-scope.js';
 import { DEPLOYMENT_DATA_PILOT, DEPLOYMENT_DATA_PILOT_ATLAS } from './deployments/data-pilot.js';
 import { filterProgrammes } from './deployments/programs.js';
 import { activateCommunity, communityState } from './community/access.js';
@@ -33,8 +35,9 @@ import { submitContact } from './contact.js';
 import { confirmNewsletter, subscribeNewsletter } from './newsletter/service.js';
 import { disabledNewsletterProvider } from './newsletter/provider.js';
 import { SUPPORT_EMAIL } from './support.js';
-import { BEFORE_PAYMENT, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
+import { BEFORE_PAYMENT, beforePayment, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
 import { questionnaireFor, intakeQuestionnaireFor } from './orders/questionnaire.js';
+import { DV_ES_PAGE, INTAKE_VERSION_DV_ES } from './orders/intake-es.js';
 import { companyReport, intakeReady, startRequest, listRequests, getRequest, saveRequest, submitRequest, reviewRequest } from './orders/requests.js';
 import {
   deliverOutbox, getOrder, listOrders, operatorOrder, operatorQueue, operatorUpdate, reconcileOrder, reportCheckoutState,
@@ -52,7 +55,7 @@ import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
-import { COMPARE_API_PATH, CONFIGURATIONS_API_PATH, EVENTS_API_PATH, EvaluationInputError, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
+import { COMPARE_API_PATH, CONFIGURATIONS_API_PATH, EVENTS_API_PATH, EvaluationInputError, answerEvaluations, compareEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { SOFTWARE_API_PATH, readPublicSoftware } from './catalogue/software-public.js';
 import { DATASETS_API_PATH, readPublicDatasets } from './data-atlas/public.js';
@@ -226,11 +229,11 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   const routes = [
     ['GET', /^\/v1\/atlases$/, async (request, now) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
-      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'actuation-supply-chain', title: 'Actuation supply chain: permanent-magnet motor and geared transmission branches', access: 'public', path: ACTUATION_API_PATH, collections: ['branches', 'nodes', 'relations', 'metrics'], parameters: ['node', 'component'] }, { id: 'tactile-sensing-supply-chain', title: 'Tactile sensing supply chain: DIGIT optical and AnySkin magnetic reference designs', access: 'public', path: TACTILE_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'battery-supply-chain', title: 'Battery supply chain: an illustrative cell-to-pack architecture and the TI TIDA-010208 BMS reference design', access: 'public', path: BATTERY_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'force-torque-sensing-supply-chain', title: 'Force/torque sensing supply chain: the ATI silicon-strain-gauge family architecture and the DAQ F/T system of manual 9620-05-DAQ-25, Figure 2.1', access: 'public', path: FORCE_TORQUE_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'power-electronics-motor-control-supply-chain', title: 'Power electronics and motor control supply chain: the ST EVSPIN32G4 three-phase motor-drive evaluation board as UM2850 Rev 1 documents it', access: 'public', path: POWER_ELECTRONICS_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'datasets', title: 'Robot learning resources and source-reviewed data suppliers', access: 'public', path: DATASETS_API_PATH, collections: ['resources', 'quantities', 'data_supply.providers'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }, { id: 'evaluated-configurations', title: 'Benchmark protocols, evaluated configurations and source contrasts', access: 'public', path: CONFIGURATIONS_API_PATH, collections: ['protocols', 'configurations', 'comparisons', 'results'], parameters: ['benchmark', 'protocol', 'configuration', 'result'], compare: COMPARE_API_PATH }, { id: 'benchmark-evidence-events', title: 'Published changes to benchmark evidence', access: 'public', path: EVENTS_API_PATH, collections: ['milestones'], parameters: ['benchmark'] }, DEPLOYMENT_DATA_PILOT_ATLAS] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'actuation-supply-chain', title: 'Actuation supply chain: permanent-magnet motor and geared transmission branches', access: 'public', path: ACTUATION_API_PATH, collections: ['branches', 'nodes', 'relations', 'metrics'], parameters: ['node', 'component'] }, { id: 'tactile-sensing-supply-chain', title: 'Tactile sensing supply chain: DIGIT optical and AnySkin magnetic reference designs', access: 'public', path: TACTILE_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'battery-supply-chain', title: 'Battery supply chain: an illustrative cell-to-pack architecture and the TI TIDA-010208 BMS reference design', access: 'public', path: BATTERY_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'force-torque-sensing-supply-chain', title: 'Force/torque sensing supply chain: the ATI silicon-strain-gauge family architecture and the DAQ F/T system of manual 9620-05-DAQ-25, Figure 2.1', access: 'public', path: FORCE_TORQUE_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'power-electronics-motor-control-supply-chain', title: 'Power electronics and motor control supply chain: the ST EVSPIN32G4 three-phase motor-drive evaluation board as UM2850 Rev 1 documents it', access: 'public', path: POWER_ELECTRONICS_API_PATH, collections: ['branches', 'nodes', 'relations'], parameters: ['node', 'component'] }, { id: 'datasets', title: 'Robot learning resources and source-reviewed data suppliers', access: 'public', path: DATASETS_API_PATH, collections: ['resources', 'quantities', 'data_supply.providers'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }, { id: 'deployment-robot-types', title: 'Deployments and Other Robots cases by robot type (humanoid, other, both or not established)', access: 'public', path: ROBOT_SCOPE_API_PATH, collections: ['sources', 'entries'], parameters: [...ROBOT_SCOPE_FILTERS] }, { id: 'evaluated-configurations', title: 'Benchmark protocols, evaluated configurations and source contrasts', access: 'public', path: CONFIGURATIONS_API_PATH, collections: ['protocols', 'configurations', 'comparisons', 'results'], parameters: ['benchmark', 'protocol', 'configuration', 'result'], compare: COMPARE_API_PATH }, { id: 'benchmark-evidence-events', title: 'Published changes to benchmark evidence', access: 'public', path: EVENTS_API_PATH, collections: ['milestones'], parameters: ['benchmark'] }, DEPLOYMENT_DATA_PILOT_ATLAS] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
     // Evaluated configurations (WH-EVAL3, 7 Dec 2026): the validated public snapshot, one optional filter; comparisons
     // explain whether two results may be compared and never rank or attribute a cause the source does not isolate.
-    ['GET', new RegExp(`^${CONFIGURATIONS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => queryEvaluations(await readEvaluations(fetchPublic), singleParams(url)))],
+    ['GET', new RegExp(`^${CONFIGURATIONS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => answerEvaluations(fetchPublic, singleParams(url)))],
     ['GET', new RegExp(`^${COMPARE_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => {
       const p = singleParams(url);
       if (Object.keys(p).some((k) => !['a', 'b'].includes(k))) throw new EvaluationInputError('unsupported_parameter', 'use a and b (result ids)');
@@ -265,6 +268,16 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       const snapshot = await readPublicProgrammes(fetchPublic);
       let result;
       try { result = filterProgrammes(snapshot, Object.fromEntries(pairs)); } catch { throw new HttpError(400, 'unsupported_atlas_parameters'); }
+      return json(200, result, { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+    }],
+    ['GET', /^\/v1\/atlases\/deployment-robot-types$/, async (request, now, _match, url) => {
+      if (request.headers.has('authorization')) await requireAuth(request, now);
+      const pairs = [...url.searchParams];
+      if (pairs.some(([key]) => !ROBOT_SCOPE_FILTERS.includes(key)) || new Set(pairs.map(([k]) => k)).size !== pairs.length) throw new HttpError(400, 'unsupported_atlas_parameters');
+      const snapshot = await readPublicRobotScope(fetchPublic);
+      if (!pairs.length) return json(200, snapshot, { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+      let result;
+      try { result = filterRobotScope(snapshot, Object.fromEntries(pairs)); } catch { throw new HttpError(400, 'unsupported_atlas_parameters'); }
       return json(200, result, { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
     }],
     ['GET', /^\/v1\/atlases\/deployment-data-pilot$/, async (request, now, _match, url) => {
@@ -531,7 +544,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         const email = normaliseEmail(body.email);
         const loginUrl = body.return_to === INVESTMENT_THESIS_ID
           ? `${config.appUrl}?service=${INVESTMENT_THESIS_ID}`
-          : body.return_to === 'community' ? `${new URL(config.appUrl).origin}/community/` : config.premiumUrl;
+          : body.return_to === 'community' ? `${new URL(config.appUrl).origin}/community/`
+          : body.return_to === 'diversificacion-es' ? `${new URL(config.appUrl).origin}${DV_ES_PAGE}` : config.premiumUrl;
+        // A Spanish request (17 Dec 2026) gets its sign-in email in Spanish and returns to the Spanish request page.
+        const spanish = body.return_to === 'diversificacion-es';
         if (!mailer.configured) throw new HttpError(503, 'email_not_configured');
         if (!(await loginRecipientBudget(db, ip, email, now, limits, Math.min(config.loginTtlSeconds ?? 900, 900)))) return json(202, { sent: true });
         const token = await createLoginToken(db, email, now, {
@@ -540,11 +556,14 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         });
         await mailer.send({
           to: email,
-          subject: 'Your Why Humanoid? sign-in link',
-          text:
-            `Sign in to Why Humanoid? Premium:\n\n${loginUrl}#login=${token}\n\n` +
-            'The link works once and expires in 15 minutes. If you did not ask for it, ignore this email.\n\n' +
-            `Help: ${SUPPORT_EMAIL}`,
+          subject: spanish ? 'Tu enlace de acceso a Why Humanoid?' : 'Your Why Humanoid? sign-in link',
+          text: spanish
+            ? `Entra en Why Humanoid? para continuar tu solicitud del informe de diversificación industrial:\n\n${loginUrl}#login=${token}\n\n` +
+              'El enlace funciona una vez y caduca en 15 minutos. Si no lo has pedido, ignora este correo.\n\n' +
+              `Ayuda: ${SUPPORT_EMAIL}`
+            : `Sign in to Why Humanoid? Premium:\n\n${loginUrl}#login=${token}\n\n` +
+              'The link works once and expires in 15 minutes. If you did not ask for it, ignore this email.\n\n' +
+              `Help: ${SUPPORT_EMAIL}`,
         });
         // Same answer whether or not the address has an account.
         return json(202, { sent: true });
@@ -874,11 +893,12 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
               ...s, price: terms.display, currency: terms.currency.toUpperCase(), unit_amount: terms.unitAmount,
               included_in_subscription: false, subscription_required: false,
               ...(automaticDiagnostic(config,s.id)?{automated:true}:{}),
-              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : BEFORE_PAYMENT,
+              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : beforePayment(s.id),
               limits: thesis ? INVESTMENT_THESIS_LIMITS : (s.delivery ?? REPORT_LIMITS),
-              intake_first: !thesis,
-              intake_available: !thesis && intakeReady({config, mailer}),
+              intake_first: !thesis && s.id !== 'component-manufacturing-study',
+              intake_available: !thesis && s.id !== 'component-manufacturing-study' && intakeReady({config, mailer}),
               checkout_available: thesis && reportCheckoutState({ config, gateway, mailer, service: s.id }) === 'ready' && Boolean(config.reportPriceIds?.[s.id]),
+              ...(s.id === "component-manufacturing-study" && reportCheckoutState({config,gateway,mailer,service:s.id,purchaseEs:true}) === "ready" ? { purchase_es_available:true } : {}),
             };
           }),
           before_payment: BEFORE_PAYMENT,
@@ -892,7 +912,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'GET',
       /^\/v1\/reports\/questionnaire\/([a-z0-9-]+)$/,
       async (request, _now, match) => {
-        const q = new URL(request.url).searchParams.get('intake') === '1' ? intakeQuestionnaireFor(match[1]) : questionnaireFor(match[1]);
+        const params = new URL(request.url).searchParams;
+        // The Spanish diversification form (17 Dec 2026): ?lang=es or its exact version. Anything else is the English form.
+        const version = params.get('lang') === 'es' ? INTAKE_VERSION_DV_ES : params.get('version') === INTAKE_VERSION_DV_ES ? INTAKE_VERSION_DV_ES : undefined;
+        const q = params.get('intake') === '1' ? intakeQuestionnaireFor(match[1], version) : questionnaireFor(match[1]);
         if (!q) throw new HttpError(404, 'unknown_service');
         return json(200, q, { 'cache-control': 'public, max-age=300' });
       },
@@ -903,7 +926,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       async (request, now) => {
         const account = await requireSession(request, now);
         const body = await readJson(request);
-        return privateJson(200, await startReportCheckout({ db, config, gateway, mailer, notify: flushOutbox, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, service: String(body.service ?? ''), requestId: typeof body.request_id === 'string' ? body.request_id : null, now, appUrl: config.appUrl }));
+        return privateJson(200, await startReportCheckout({ db, config, gateway, mailer, notify: flushOutbox, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, service: String(body.service ?? ''), billingEs: body.billing_es, purchaseEs: body.purchase_es === true, requestId: typeof body.request_id === 'string' ? body.request_id : null, now, appUrl: config.appUrl }));
       },
     ],
     [
@@ -954,7 +977,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // Information-first requests: company forms are private but need no payment or subscription.
     ['POST', /^\/v1\/reports\/requests$/, async (request,now) => {
       const account=await requireSession(request,now),body=await readJson(request);
-      return privateJson(200,{request:await startRequest({db,config,mailer,account,service:String(body.service??''),now})});
+      return privateJson(200,{request:await startRequest({db,config,mailer,account,service:String(body.service??''),now,lang:body.lang==='es'?'es':null})});
     }],
     ['GET', /^\/v1\/reports\/requests$/, async (request,now) => {
       const account=await requireSession(request,now);

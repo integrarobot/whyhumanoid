@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261217-2014-daily-enviada-y-publicada",
+  "tarea": "Publicar en News la edición de whyhumanoid del17 de diciembre desde su copia realmente enviada.",
+  "origen": "Automatización comprobar-why-humanoid-daily e instrucciones permanentes de Javier.",
+  "fecha": "2026-12-17T20:14:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Once piezas publicadas arriba de News con texto, orden y fuentes exactos respecto al correo.",
+    "Seis noticias del16 archivadas y950direcciones anteriores conservadas.",
+    "Once asociaciones revisadas: cuatro noticias vinculadas y siete sin coincidencia canónica; rechazos de Physical Robotics/Physical Intelligence y Toyota/TRI; Atlas sin versión asignada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición del17",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-17/"
+    },
+    {
+      "etiqueta": "PR938",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/938"
+    }
+  ],
+  "despliegue": [
+    "PR938 head321696d241cd8e1b025759cb34518974b6044bdc, CI50129353972 correcta.",
+    "Fusión5fb652ad694309389d5759ba5cc4a7935e8e52f4, Pages50134958641 correcto.",
+    "Producción comprobada20:14Madrid; ejecución de la comprobación observada19:34Madrid, posterior al check-in de la tarde."
+  ],
+  "verificaciones": [
+    "Resend sent14:00:33Madrid, misma copia congelada; no acredita recepción individual.",
+    "64 pruebas focalizadas y controles de construcción, editorial, empresas, CSP y datos públicos correctos.",
+    "390/1440px con y sin JavaScript: once textos y fuentes exactos, sin duplicación ni desbordamientos.",
+    "950direcciones anteriores preservadas, seis noticias del16 archivadas y19URLs200.",
+    "Conflictos de tres páginas de empresas resueltos regenerando sobre el main de Atlas/AIM; mismo PR y diff propio24archivos editoriales. Sin escritura de catálogo, Worker, D1, contactos o reenvío."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las comprobaciones existentes y distinguir el envío puntual del correo de esta recuperación tardía de la web."
+}

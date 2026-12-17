@@ -1,0 +1,89 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261217-kepler-astra",
+  "created_at": "2026-12-17T20:53:20.754Z",
+  "created_by": "Codex, source review requested by Javier",
+  "basis": {
+    "workbook_modified_time": "2026-12-17T10:10:13.641Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-17:kepler-astra",
+      "url": "https://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj",
+      "title": "Kepler Robotics Integrates GPT-6.3 Astra",
+      "published": "2026-12-17",
+      "section": "Company announcement",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "kepler-astra",
+      "edition_id": "source:2026-12-17:kepler-astra",
+      "order": 1,
+      "title": "Kepler Bumblebee assembly demonstration",
+      "link": "https://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj",
+      "new_information": "Bumblebee family demonstration (17 December 2026). Kepler reports integrating GPT-6.3 Astra alongside Kepler-IRSI-5.0, OmniVTLA and OmniTac. It reports 8 seconds for an assembly step previously taking 16, without someone holding the part in place. A person still supplies rings in the video. The workstation also changed. Kepler did not identify the exact robot version or isolate the model's contribution.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 218. Kepler identifies the Bumblebee family by hashtag. Its K2 Bumblebee release is already cited. No assignment to a variant or customer."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "kepler-astra",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 218,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Forerunner K2"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "Web",
+            "value": "https://www.gotokepler.com/productDetailK2"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "Nebula system: simulation, modular motion/vision/voice functions, visual programming, multi-robot collaboration, online debugging, OTA; hierarchical end-to-end embodied AI",
+          "proposed": "Nebula system: simulation, modular motion/vision/voice functions, visual programming, multi-robot collaboration, online debugging, OTA; hierarchical end-to-end embodied AI\nBumblebee family demonstration (17 December 2026). Kepler reports integrating GPT-6.3 Astra alongside Kepler-IRSI-5.0, OmniVTLA and OmniTac. It reports 8 seconds for an assembly step previously taking 16, without someone holding the part in place. A person still supplies rings in the video. The workstation also changed. Kepler did not identify the exact robot version or isolate the model's contribution."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-11-19 | New row: Forerunner K2 specifications from official product page and company release; funding: see company row 49\nhttps://www.gotokepler.com/productDetailK2\nhttps://www.prnewswire.com/news-releases/kepler-k2-bumblebee-debuts-at-icra-2025-captivating-attendees-302471503.html\n2026-12-03 | Introduction-date review | 2024-10 | Kepler Robotics / PRNewswire | Forerunner K2 debut at GITEX GLOBAL 2024 | https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html | Scope: Earlier issuer release 21 October 2024 explicitly records K2 launch at GITEX starting 14 October. ICRA 2025 is a later demonstration, not the first K2 introduction. Generic K2 family record, not a separately named 2025 revision.",
+          "proposed": "2026-11-19 | New row: Forerunner K2 specifications from official product page and company release; funding: see company row 49\nhttps://www.gotokepler.com/productDetailK2\nhttps://www.prnewswire.com/news-releases/kepler-k2-bumblebee-debuts-at-icra-2025-captivating-attendees-302471503.html\n2026-12-03 | Introduction-date review | 2024-10 | Kepler Robotics / PRNewswire | Forerunner K2 debut at GITEX GLOBAL 2024 | https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html | Scope: Earlier issuer release 21 October 2024 explicitly records K2 launch at GITEX starting 14 October. ICRA 2025 is a later demonstration, not the first K2 introduction. Generic K2 family record, not a separately named 2025 revision.\n2026-12-17 | Kepler Robotics | Bumblebee assembly demonstration only. The figures are vendor claims. No customer site, trial count or roll-out across K2 versions disclosed.\nhttps://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj\nhttps://embodied-ai.eetrend.com/content/2026-12/2e41bdb7-760b-4f87-9d1c-af98084f924d-100606751.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj",
+          "publisher": "Kepler Robotics",
+          "published": "2026-12-17",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://embodied-ai.eetrend.com/content/2026-12/2e41bdb7-760b-4f87-9d1c-af98084f924d-100606751.html",
+          "publisher": "EETREND, reproducing Kepler",
+          "published": "2026-12-17",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    }
+  ]
+}

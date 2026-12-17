@@ -804,6 +804,9 @@
     ],
     "265": [
       "primus-robotics-spain-primus-p1-265"
+    ],
+    "266": [
+      "diden-robotics-diden-humanoid-266"
     ]
   },
   "companies": {
@@ -5468,7 +5471,9 @@
       "robots": [
         197
       ],
-      "organization_ids": []
+      "organization_ids": [
+        "org_richtech_robotics"
+      ]
     },
     "mfr_roboscience": {
       "slugs": [
@@ -7041,6 +7046,666 @@
         265
       ],
       "organization_ids": []
+    },
+    "mfr_diden_robotics": {
+      "slugs": [
+        "diden-robotics"
+      ],
+      "robots": [
+        266
+      ],
+      "organization_ids": []
+    },
+    "org_7eleven": {
+      "slugs": [
+        "7eleven"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_7eleven"
+      ]
+    },
+    "org_adnoc_gas": {
+      "slugs": [
+        "adnoc-gas"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_adnoc_gas"
+      ]
+    },
+    "mfr_aesculap": {
+      "slugs": [
+        "aesculap"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_agilox": {
+      "slugs": [
+        "agilox"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_alert_innovation": {
+      "slugs": [
+        "alert-innovation"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_amazon_robotics": {
+      "slugs": [
+        "amazon-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_amys_kitchen": {
+      "slugs": [
+        "amys-kitchen"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_amys_kitchen"
+      ]
+    },
+    "org_atlas_energy_solutions": {
+      "slugs": [
+        "atlas-energy-solutions"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_atlas_energy_solutions"
+      ]
+    },
+    "org_banner_health": {
+      "slugs": [
+        "banner-health"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_banner_health"
+      ]
+    },
+    "mfr_bear_robotics": {
+      "slugs": [
+        "bear-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_bristol_myers_squibb": {
+      "slugs": [
+        "bristol-myers-squibb"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_bristol_myers_squibb"
+      ]
+    },
+    "org_capitol_aggregates": {
+      "slugs": [
+        "capitol-aggregates"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_capitol_aggregates"
+      ]
+    },
+    "mfr_carbon_robotics": {
+      "slugs": [
+        "carbon-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_caterpillar": {
+      "slugs": [
+        "caterpillar"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_caterpillar"
+      ]
+    },
+    "mfr_chef_robotics": {
+      "slugs": [
+        "chef-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_chipotle": {
+      "slugs": [
+        "chipotle"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_chipotle"
+      ]
+    },
+    "mfr_coco_robotics": {
+      "slugs": [
+        "coco-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_cvs_pharmacy": {
+      "slugs": [
+        "cvs-pharmacy"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_cvs_pharmacy"
+      ]
+    },
+    "mfr_deep_forestry": {
+      "slugs": [
+        "deep-forestry"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_deep_forestry"
+      ]
+    },
+    "mfr_dexterity_fortna_and_plus_one_robotics": {
+      "slugs": [
+        "dexterity-fortna-and-plus-one-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_dhl_supply_chain": {
+      "slugs": [
+        "dhl-supply-chain"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_dhl_supply_chain"
+      ]
+    },
+    "org_dominos": {
+      "slugs": [
+        "dominos"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_dominos"
+      ]
+    },
+    "mfr_doordash": {
+      "slugs": [
+        "doordash"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_doordash"
+      ]
+    },
+    "org_dyna_customer_cohort": {
+      "slugs": [
+        "dyna-customer-cohort"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_dyna_customer_cohort"
+      ]
+    },
+    "mfr_dyna_robotics": {
+      "slugs": [
+        "dyna-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_eli_lilly": {
+      "slugs": [
+        "eli-lilly"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_eli_lilly"
+      ]
+    },
+    "org_exol": {
+      "slugs": [
+        "exol"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_exol"
+      ]
+    },
+    "mfr_gatik": {
+      "slugs": [
+        "gatik"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_gecko_robotics": {
+      "slugs": [
+        "gecko-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_general_motors": {
+      "slugs": [
+        "general-motors"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_general_motors"
+      ]
+    },
+    "org_geodis": {
+      "slugs": [
+        "geodis"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_geodis"
+      ]
+    },
+    "org_george_mason_university": {
+      "slugs": [
+        "george-mason-university"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_george_mason_university"
+      ]
+    },
+    "mfr_ginkgo_bioworks": {
+      "slugs": [
+        "ginkgo-bioworks"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ginkgo_bioworks"
+      ]
+    },
+    "mfr_guss_automation": {
+      "slugs": [
+        "guss-automation"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_guss_growers": {
+      "slugs": [
+        "guss-growers"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_guss_growers"
+      ]
+    },
+    "org_hawks_cay_resort": {
+      "slugs": [
+        "hawks-cay-resort"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hawks_cay_resort"
+      ]
+    },
+    "org_heinen_brothers": {
+      "slugs": [
+        "heinen-brothers"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_heinen_brothers"
+      ]
+    },
+    "org_henn_na_hotel": {
+      "slugs": [
+        "henn-na-hotel"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_henn_na_hotel"
+      ]
+    },
+    "mfr_hyphen": {
+      "slugs": [
+        "hyphen"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_inditex": {
+      "slugs": [
+        "inditex"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_inditex"
+      ]
+    },
+    "org_jpmorgan_payments": {
+      "slugs": [
+        "jpmorgan-payments"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_jpmorgan_payments"
+      ]
+    },
+    "mfr_john_deere": {
+      "slugs": [
+        "john-deere"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_kion_group": {
+      "slugs": [
+        "kion-group"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_kiwibot": {
+      "slugs": [
+        "kiwibot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_kodiak": {
+      "slugs": [
+        "kodiak"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_lila_sciences": {
+      "slugs": [
+        "lila-sciences"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lila_sciences"
+      ]
+    },
+    "mfr_locus_robotics": {
+      "slugs": [
+        "locus-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_macys": {
+      "slugs": [
+        "macys"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_macys"
+      ]
+    },
+    "org_medical_city_healthcare": {
+      "slugs": [
+        "medical-city-healthcare"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_medical_city_healthcare"
+      ]
+    },
+    "org_medline": {
+      "slugs": [
+        "medline"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_medline"
+      ]
+    },
+    "mfr_medra": {
+      "slugs": [
+        "medra"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_miso_robotics": {
+      "slugs": [
+        "miso-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_nuro": {
+      "slugs": [
+        "nuro"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_ocado": {
+      "slugs": [
+        "ocado"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_on": {
+      "slugs": [
+        "on"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_on_running"
+      ]
+    },
+    "mfr_osaro": {
+      "slugs": [
+        "osaro"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_pdm_produce": {
+      "slugs": [
+        "pdm-produce"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_pdm_produce"
+      ]
+    },
+    "mfr_pickle_robot": {
+      "slugs": [
+        "pickle-robot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_pratt_whitney": {
+      "slugs": [
+        "pratt-whitney"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_pratt_whitney"
+      ]
+    },
+    "mfr_pyka": {
+      "slugs": [
+        "pyka"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_ripcord": {
+      "slugs": [
+        "ripcord"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_schnucks": {
+      "slugs": [
+        "schnucks"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_schnucks"
+      ]
+    },
+    "org_see_spray_users": {
+      "slugs": [
+        "see-spray-users"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_see_spray_users"
+      ]
+    },
+    "org_series": {
+      "slugs": [
+        "series"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_series"
+      ]
+    },
+    "mfr_serve_robotics": {
+      "slugs": [
+        "serve-robotics"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_serve_robotics"
+      ]
+    },
+    "org_shipbob": {
+      "slugs": [
+        "shipbob"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_shipbob"
+      ]
+    },
+    "mfr_simbe_robotics": {
+      "slugs": [
+        "simbe-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_sodexo": {
+      "slugs": [
+        "sodexo"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sodexo"
+      ]
+    },
+    "mfr_starship_technologies": {
+      "slugs": [
+        "starship-technologies"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_target": {
+      "slugs": [
+        "target"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_target"
+      ]
+    },
+    "org_kroger": {
+      "slugs": [
+        "kroger"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_kroger"
+      ]
+    },
+    "org_uber_eats": {
+      "slugs": [
+        "uber-eats"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_uber_eats"
+      ]
+    },
+    "org_ups": {
+      "slugs": [
+        "ups"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ups"
+      ]
+    },
+    "org_valdres_skog": {
+      "slugs": [
+        "valdres-skog"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_valdres_skog"
+      ]
+    },
+    "mfr_vebu": {
+      "slugs": [
+        "vebu"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_walgreens": {
+      "slugs": [
+        "walgreens"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_walgreens"
+      ]
+    },
+    "org_white_castle": {
+      "slugs": [
+        "white-castle"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_white_castle"
+      ]
+    },
+    "org_wolt": {
+      "slugs": [
+        "wolt"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_wolt"
+      ]
+    },
+    "org_zenni_optical": {
+      "slugs": [
+        "zenni-optical"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_zenni_optical"
+      ]
     }
   },
   "other_robots": {
@@ -8814,6 +9479,9 @@
     ],
     "edubot|robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills": [
       "milo-robokind"
+    ],
+    "other_robot|hypr.co/blog/meet-roobot-the-worlds-first-robo-courier": [
+      "roobot-hyprlabs"
     ]
   },
   "reports": {
@@ -9475,6 +10143,267 @@
     ],
     "dep_agibot_g2_lens_technology_phone_test_2026": [
       "agibot-g2-lens-technology-phone-test-2026"
+    ],
+    "dep_bms_medra_protein_lab": [
+      "bms-medra-protein-lab"
+    ],
+    "dep_dhl_stretch_network": [
+      "dhl-stretch-network"
+    ],
+    "dep_kroger_store_vision_network": [
+      "kroger-store-vision-network"
+    ],
+    "dep_agilox_bmw_regensburg": [
+      "agilox-bmw-regensburg"
+    ],
+    "dep_doordash_air_northern_california": [
+      "doordash-air-northern-california"
+    ],
+    "dep_doordash_dot_fremont": [
+      "doordash-dot-fremont"
+    ],
+    "dep_on_lightspray_zurich": [
+      "on-lightspray-zurich"
+    ],
+    "dep_on_lightspray_busan": [
+      "on-lightspray-busan"
+    ],
+    "dep_caterpillar_fieldai_inspection": [
+      "caterpillar-fieldai-inspection"
+    ],
+    "dep_dhl_cobot_network": [
+      "dhl-cobot-network"
+    ],
+    "dep_shipbob_midwest_amr": [
+      "shipbob-midwest-amr"
+    ],
+    "dep_jpmorgan_ripcord_lockbox": [
+      "jpmorgan-ripcord-lockbox"
+    ],
+    "dep_exol_atlanta": [
+      "exol-atlanta"
+    ],
+    "dep_exol_california": [
+      "exol-california"
+    ],
+    "dep_amazon_fulfillment_robot_network": [
+      "amazon-fulfillment-robot-network"
+    ],
+    "dep_valdres_skog_norway": [
+      "valdres-skog-norway"
+    ],
+    "dep_deep_forestry_survey_trial": [
+      "deep-forestry-survey-trial"
+    ],
+    "dep_banner_thunderbird_aeos": [
+      "banner-thunderbird-aeos"
+    ],
+    "dep_ginkgo_openai_cloud_lab": [
+      "ginkgo-openai-cloud-lab"
+    ],
+    "dep_medline_symbotic_us_pilot": [
+      "medline-symbotic-us-pilot"
+    ],
+    "dep_schnucks_tally_network": [
+      "schnucks-tally-network"
+    ],
+    "dep_atlas_energy_kodiak_permian": [
+      "atlas-energy-kodiak-permian"
+    ],
+    "dep_kion_gxo_epinoy": [
+      "kion-gxo-epinoy"
+    ],
+    "dep_walgreens_microfulfillment_us": [
+      "walgreens-microfulfillment-us"
+    ],
+    "dep_walgreens_brooklyn_park": [
+      "walgreens-brooklyn-park"
+    ],
+    "dep_macys_china_grove": [
+      "macys-china-grove"
+    ],
+    "dep_ocado_kroger_monroe": [
+      "ocado-kroger-monroe"
+    ],
+    "dep_kroger_tally_shelf_scanning": [
+      "kroger-tally-shelf-scanning"
+    ],
+    "dep_pdm_produce_laserweeder": [
+      "pdm-produce-laserweeder"
+    ],
+    "dep_richtech_adam_las_vegas": [
+      "richtech-adam-las-vegas"
+    ],
+    "dep_lilly_nvidia_innovation_lab": [
+      "lilly-nvidia-innovation-lab"
+    ],
+    "dep_geodis_locus_network": [
+      "geodis-locus-network"
+    ],
+    "dep_alphabot_walmart_salem": [
+      "alphabot-walmart-salem"
+    ],
+    "dep_ups_small_package_sorting": [
+      "ups-small-package-sorting"
+    ],
+    "dep_ups_pickle_trailer_unloading": [
+      "ups-pickle-trailer-unloading"
+    ],
+    "dep_zara_marineda_pickup": [
+      "zara-marineda-pickup"
+    ],
+    "dep_lila_sciences_cambridge": [
+      "lila-sciences-cambridge"
+    ],
+    "dep_gm_weld_paint_inspection": [
+      "gm-weld-paint-inspection"
+    ],
+    "dep_series_uri_harvard_campaign": [
+      "series-uri-harvard-campaign"
+    ],
+    "dep_nuro_kroger_scottsdale": [
+      "nuro-kroger-scottsdale"
+    ],
+    "dep_nuro_7eleven_mountain_view": [
+      "nuro-7eleven-mountain-view"
+    ],
+    "dep_nuro_cvs_houston": [
+      "nuro-cvs-houston"
+    ],
+    "dep_nuro_dominos_houston": [
+      "nuro-dominos-houston"
+    ],
+    "dep_white_castle_flippy_pilot": [
+      "white-castle-flippy-pilot"
+    ],
+    "dep_chipotle_autocado_huntington": [
+      "chipotle-autocado-huntington"
+    ],
+    "dep_chipotle_hyphen_corona_del_mar": [
+      "chipotle-hyphen-corona-del-mar"
+    ],
+    "dep_chipotle_chippy_fountain_valley": [
+      "chipotle-chippy-fountain-valley"
+    ],
+    "dep_bedrock_capitol_aggregates_field_test": [
+      "bedrock-capitol-aggregates-field-test"
+    ],
+    "dep_gecko_adnoc_gas_inspection": [
+      "gecko-adnoc-gas-inspection"
+    ],
+    "dep_coco_wolt_helsinki": [
+      "coco-wolt-helsinki"
+    ],
+    "dep_coco_doordash_los_angeles": [
+      "coco-doordash-los-angeles"
+    ],
+    "dep_coco_doordash_chicago": [
+      "coco-doordash-chicago"
+    ],
+    "dep_chef_amys_kitchen": [
+      "chef-amys-kitchen"
+    ],
+    "dep_serve_uber_koreatown": [
+      "serve-uber-koreatown"
+    ],
+    "dep_serve_us_fleet_2025": [
+      "serve-us-fleet-2025"
+    ],
+    "dep_moxi_medical_city_dallas": [
+      "moxi-medical-city-dallas"
+    ],
+    "dep_osaro_zenni_novato": [
+      "osaro-zenni-novato"
+    ],
+    "dep_pyka_heinen_us": [
+      "pyka-heinen-us"
+    ],
+    "dep_target_auto_rebin_network": [
+      "target-auto-rebin-network"
+    ],
+    "dep_gatik_walmart_bentonville": [
+      "gatik-walmart-bentonville"
+    ],
+    "dep_starship_george_mason_fairfax": [
+      "starship-george-mason-fairfax"
+    ],
+    "dep_bear_servi_hawks_cay": [
+      "bear-servi-hawks-cay"
+    ],
+    "dep_doordash_dot_phoenix": [
+      "doordash-dot-phoenix"
+    ],
+    "dep_doordash_dot_tempe": [
+      "doordash-dot-tempe"
+    ],
+    "dep_doordash_dot_mesa": [
+      "doordash-dot-mesa"
+    ],
+    "dep_doordash_dot_gilbert": [
+      "doordash-dot-gilbert"
+    ],
+    "dep_doordash_dot_chandler": [
+      "doordash-dot-chandler"
+    ],
+    "dep_doordash_dot_scottsdale": [
+      "doordash-dot-scottsdale"
+    ],
+    "dep_ocado_kroger_pleasant_prairie": [
+      "ocado-kroger-pleasant-prairie"
+    ],
+    "dep_ocado_kroger_frederick": [
+      "ocado-kroger-frederick"
+    ],
+    "dep_ocado_kroger_groveland": [
+      "ocado-kroger-groveland"
+    ],
+    "dep_sodexo_kiwibot_new": [
+      "sodexo-kiwibot-new"
+    ],
+    "dep_sodexo_kiwibot_loyola": [
+      "sodexo-kiwibot-loyola"
+    ],
+    "dep_sodexo_kiwibot_gonzaga": [
+      "sodexo-kiwibot-gonzaga"
+    ],
+    "dep_henn_na_nishikasai": [
+      "henn-na-nishikasai"
+    ],
+    "dep_henn_na_haneda": [
+      "henn-na-haneda"
+    ],
+    "dep_pratt_whitney_holt": [
+      "pratt-whitney-holt"
+    ],
+    "dep_nuro_walmart_houston": [
+      "nuro-walmart-houston"
+    ],
+    "dep_nuro_uber_eats_2022": [
+      "nuro-uber-eats-2022"
+    ],
+    "dep_guss_global_orchards": [
+      "guss-global-orchards"
+    ],
+    "dep_deere_see_spray_2025": [
+      "deere-see-spray-2025"
+    ],
+    "dep_dyna_commercial_folding": [
+      "dyna-commercial-folding"
+    ],
+    "dep_ocado_kroger_dallas": [
+      "ocado-kroger-dallas"
+    ],
+    "dep_ocado_kroger_atlanta": [
+      "ocado-kroger-atlanta"
+    ],
+    "dep_ocado_kroger_detroit": [
+      "ocado-kroger-detroit"
+    ],
+    "dep_ocado_kroger_denver": [
+      "ocado-kroger-denver"
+    ],
+    "dep_ocado_kroger_phoenix": [
+      "ocado-kroger-phoenix"
     ]
   },
   "software": [
@@ -9541,7 +10470,8 @@
     "/datasets/providers/human-archive/",
     "/datasets/providers/humyn-labs/",
     "/datasets/providers/mecka/",
-    "/datasets/providers/toloka/"
+    "/datasets/providers/toloka/",
+    "/datasets/providers/rocknwool/"
   ],
   "wiki": [
     "/wiki/",
@@ -9692,7 +10622,10 @@
     "/benchmarks/results/currentdojo/",
     "/benchmarks/results/embodied-first-exam/",
     "/benchmarks/results/efe-98/",
-    "/benchmarks/models/md_gpt63_astra/"
+    "/benchmarks/models/md_gpt63_astra/",
+    "/benchmarks/results/se3-robodojo-real/",
+    "/benchmarks/results/se3-robodojo-real/2/",
+    "/benchmarks/results/se3-industrial/"
   ],
   "safety": [
     "/deployments/safety/",
@@ -9701,6 +10634,11 @@
     "/deployments/safety/aimoga/",
     "/deployments/safety/oversonic/",
     "/deployments/safety/unitree/"
+  ],
+  "deployment_robot_types": [
+    "/deployments/all-robots/",
+    "/deployments/humanoids/",
+    "/deployments/other-robots/"
   ],
   "investment": [
     "/investment/etf-overlap/2026-12-02/",
@@ -10685,7 +11623,44 @@
     "/news/roundup-2026-12-15-why-humanoid-daily/06/",
     "/news/roundup-2026-12-15-why-humanoid-daily/07/",
     "/news/roundup-2026-12-15-why-humanoid-daily/08/",
-    "/news/roundup-2026-12-15-why-humanoid-daily/09/"
+    "/news/roundup-2026-12-15-why-humanoid-daily/09/",
+    "/news/roundup-2026-12-16-why-humanoid-daily/01/",
+    "/news/roundup-2026-12-16-why-humanoid-daily/02/",
+    "/news/roundup-2026-12-16-why-humanoid-daily/03/",
+    "/news/roundup-2026-12-16-why-humanoid-daily/04/",
+    "/news/roundup-2026-12-16-why-humanoid-daily/05/",
+    "/news/roundup-2026-12-16-why-humanoid-daily/06/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/01/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/02/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/03/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/04/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/05/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/06/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/07/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/08/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/09/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/10/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/11/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/12/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/13/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/14/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/15/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/16/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/17/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/18/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/19/",
+    "/news/nl-2026-12-16-los-robots-humanoides-van-a-disparar/20/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/01/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/02/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/03/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/04/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/05/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/06/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/07/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/08/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/09/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/10/",
+    "/news/roundup-2026-12-17-why-humanoid-daily/11/"
   ],
   "other_robot_atlas": {
     "OR-M-LOCUS-ORIGIN": [

@@ -1,0 +1,58 @@
+{
+  "id": "WH-20261216-1049-se3-robodojo-real-industrial",
+  "tarea": "Añadir SE3 RoboDojo Real y SE3 Industrial 1.0 con su leaderboard numérico completo al Robotics Evaluation Atlas (WH-SE3-BENCHMARK-20261216-01)",
+  "origen": "Javier, 16/12/2026",
+  "fecha": "2026-12-16T10:49:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Plan WP-20261216-se3-benchmarks-01 (SHA-256 568988ee5cb12d06ea44341fda40f4aa6efe6b9eb6f4d83a810716dda9e08afb): 194 append_row, 4.650 celdas públicas en Benchmarks (filas 41 y 42) y Benchmark Results (filas 4162 a 4353).",
+    "Benchmarks bm-se3-robodojo-real y bm-se3-industrial, distintos de RoboDojo original, RoboDojo-RC Tier 1 y SET, que no cambian.",
+    "192 resultados de progreso medio por hitos (0-100), reproducidos desde los registros por episodio publicados: RoboDojo Real 10 totales, 100 por tarea y 50 por habilidad; Industrial 2, 20 y 10. 64 grupos de comparabilidad separados por ajuste y límite de tiempo (zero-shot 15 min, zero-shot 3 min, fine-tuned 3 min).",
+    "Limitaciones visibles: progreso por hitos y no tasa de éxito; el indicador binario success no siempre coincide con el hito 100 (GPT-6.3 Astra Max Fast: 55 frente a 58) y falta en Fable 5.2 High Fast; límites de 15 y 3 minutos frente a 180 s en las definiciones; arnés, interfaz de control, reintentos y evaluador no documentados.",
+    "Identidad: reglas de reportero rp_se3_robodojo_real y rp_se3_industrial (central_evaluator, conflicto de interés sin revisar, E2) y alias same_label para cinco modelos de API; lote de eventos wh-se3-benchmark-20261216-01; model-evidence, evolution, release, páginas /benchmarks/results/se3-robodojo-real/ y /benchmarks/results/se3-industrial/, permalinks y sitemap."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR del plan",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/908"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/909"
+    },
+    {
+      "etiqueta": "Resultados SE3 RoboDojo Real",
+      "url": "https://whyhumanoid.com/benchmarks/results/se3-robodojo-real/"
+    },
+    {
+      "etiqueta": "Resultados SE3 Industrial",
+      "url": "https://whyhumanoid.com/benchmarks/results/se3-industrial/"
+    },
+    {
+      "etiqueta": "Fuente: SE3 Labs Benchmarks",
+      "url": "https://se3labs.ai/benchmark/"
+    }
+  ],
+  "despliegue": [
+    "PR 908 (plan) fusionado en b7eb6e315e50f1a6e076258db5548e0315428968 tras CI 49757515593 en el head exacto 3b5a9aa8.",
+    "PR 909 fusionado en 9de7cfa54ad71a11e15ce25c113e2261b967eccb desde el head revisado 705ddd72b0e92aa164b914da0868edfb9baaf251; CI 49763368632 en verde; Pages 49767250667 terminado con éxito a las 09:47:08Z.",
+    "Importación de producción benchmarks con benchmark_ids=bm-se3-robodojo-real,bm-se3-industrial: dry-run 49763387877 y aplicación 49764612306 (imp_3MY-U2jCjiMVh_Sx): 2 + 192 añadidos, 0 cambiados o eliminados, 388 documentos de búsqueda, 0 avisos, snapshot 2026-12-16T09:31:07Z. Cuota D1 a las 09:28:16Z: 368.598 lecturas y 309 escrituras del día (comprobación del coordinador).",
+    "Lote de eventos wh-se3-benchmark-20261216-01 (2 hitos) sellado con Pages 49767250667, commit 9de7cfa5 y published_at 2026-12-16T09:47:08Z."
+  ],
+  "verificaciones": [
+    "Recibo de escritura nativa de Codex: 4.650 celdas, 0 ya escritas, 0 conflictos, 0 diferencias en la relectura; tablas Benchmarks A1:AE42 y Benchmark Results A1:Z4353; maestro modificado 09:14:23.691Z.",
+    "Relectura independiente de Claude sobre el maestro modificado 09:15:15.469Z frente a la base 08:38:56.977Z: 4.650 celdas, 0 diferencias (95 VALUE en texto decimal guardados como el mismo número), 390 celdas vecinas sin cambios, 4.160 resultados previos idénticos, 0 cambios inesperados salvo valores de mercado en vivo de Investment.",
+    "Head 705ddd72: export-benchmarks, check-benchmark-results, check-public, CSP, publication, identidad, eventos, model-evidence, export-evaluations, workbook-plan y server npm test 752/752 en verde; atlas idéntico campo a campo al candidato revisado 9327be22 salvo sellos de tiempo (revisión independiente del coordinador).",
+    "Web en producción: /data/benchmarks/atlas.json con 41 recursos y 4.352 observaciones (192 SE3), exported_at 09:15:15.469Z; /benchmarks/, /benchmarks/results/se3-robodojo-real/ (páginas 1 y 2) y /benchmarks/results/se3-industrial/ responden 200; evidence-events publica el lote.",
+    "API y MCP en producción (verificación independiente del coordinador): get_rows devuelve los dos recursos SE3 y las 192 observaciones, snapshot 09:31:07Z, con todos los campos públicos, valores y denominadores iguales al head revisado.",
+    "Aceptación pública del coordinador Codex (09:50Z): Pages 49767250667 con todos los trabajos en verde; el atlas público es byte a byte el del head 705ddd72; get_atlas benchmarks por MCP igual campo a campo (41/4.352, los 39/4.160 previos sin cambios); páginas agregada, RoboDojo Real 1 y 2 e Industrial con HTTP 200 y contenido igual salvo la inserción de Cloudflare; navegador a 1280, 1440 y 390 px: 41 enlaces, fichas SE3 con protocolo y limitaciones, filtros 160 RoboDojo Real y 32 Industrial sin filas de otras suites, paginación 100+60, sin desbordamiento ni errores de consola."
+  ],
+  "pendientes": [
+    "Revisión del conflicto de interés de SE3 Labs para un grado superior a E2.",
+    "Dream-1, MolmoAct2, Gemini 4 Hydrogen y π0.5 afinado quedan sin checkpoint resuelto en la identidad.",
+    "Fecha de publicación del leaderboard y etiqueta de versión de RoboDojo Real no establecidas en la fuente."
+  ],
+  "siguiente_accion": "Ninguna en esta entrega; Codex y Javier confirman el aviso y la entrega."
+}

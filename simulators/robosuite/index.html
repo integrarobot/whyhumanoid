@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>robosuite: capabilities, requirements and licence · whyhumanoid</title>
+<meta name="description" content="robosuite builds robot manipulation environments on the MuJoCo physics engine. A task combines a robot model, an arena and objects; a controller converts…">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/robosuite/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/robosuite/">
+<meta property="og:title" content="robosuite: capabilities, requirements and licence · whyhumanoid">
+<meta property="og:description" content="robosuite builds robot manipulation environments on the MuJoCo physics engine. A task combines a robot model, an arena and objects; a controller converts…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"robosuite"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">robosuite</span></nav>
+<article class="entity simulator-profile">
+<p class="kicker">Robot learning task and controller framework</p><h1>robosuite</h1>
+<p class="meta">ARISE Initiative · Sources reviewed 2026-12-16</p>
+<p class="lede">robosuite builds robot manipulation environments on the MuJoCo physics engine. A task combines a robot model, an arena and objects; a controller converts each action into joint commands before MuJoCo advances the simulation. <a href="#source-1" aria-label="Source 1">[1]</a></p>
+<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A manipulation task framework on MuJoCo: robots, arenas, objects and controllers.</p><p><strong>Use it for:</strong> Reproducible arm manipulation experiments; RoboCasa builds on it.</p><p><strong>Next:</strong> <a href="/simulators/labs/manipulation-runs/?producer=robosuite">Replay robosuite Lift runs</a></p></section>
+<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="/simulators/labs/manipulation-runs/?producer=robosuite">Replay robosuite Lift runs <span aria-hidden="true">→</span></a></p><p class="simulator-access-note">The replay shows robosuite 1.5.2 output with MuJoCo 3.3.0 on CPU. Install both to compute new runs.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Python package on PyPI; release 1.5.2 (24 December 2025) requires MuJoCo 3.3.0 or later.</li><li>whyhumanoid ran the state-based Lift task on a Linux x86-64 CPU without a GPU or renderer.</li></ul><p><a class="simulator-official" href="https://pypi.org/project/robosuite/" target="_blank" rel="noopener noreferrer">Install robosuite <span aria-label="opens in a new tab">↗</span></a></p><p><a href="/simulators/robosuite/#licence-and-access">Licence and access details</a></p></details></div>
+
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Task and controller framework.</strong> Manipulation tasks and controllers on MuJoCo; the base of RoboCasa. A recorded Lift run is replayed here.</p>
+<h3>Related tools</h3><ul><li>Built on: <a href="/simulators/mujoco/">MuJoCo</a> · robosuite 1.4 and later use the official MuJoCo Python bindings · <a href="https://github.com/ARISE-Initiative/robosuite">source</a></li><li>Built on (from RoboCasa): <a href="/simulators/robocasa/">RoboCasa</a> · RoboCasa 0.2 and later on robosuite 1.5; installation uses robosuite&#39;s master branch · <a href="https://github.com/robocasa/robocasa">source</a></li><li>Tested here: <a href="/simulators/mujoco/">MuJoCo</a> · robosuite 1.5.2 with MuJoCo 3.3.0, Panda Lift, OSC_POSE; failed to start with MuJoCo 4.1.0 · <a href="https://whyhumanoid.com/simulators/labs/manipulation-runs/">source</a></li></ul>
+<h3>Experiences</h3><ul><li><a href="/simulators/labs/manipulation-runs/">Recorded manipulation runs: robosuite and ManiSkill</a> · Physical dynamics · Recorded output / Install and run / Install and run</li><li><a href="/simulators/recipes/#robocasa-kitchen">RoboCasa: one kitchen task</a> · Physical dynamics · Install and run</li></ul>
+<h3>Setup guides</h3><ul><li><a href="/simulators/recipes/#robosuite-lift">Reproduce the robosuite Lift runs</a> · tested on 2026-12-16</li><li><a href="/simulators/recipes/#robocasa-kitchen">Run one RoboCasa kitchen task</a> · not executed by whyhumanoid</li></ul>
+<p>In the pathways: <a href="/simulators/pathways/manipulation/">Manipulate objects</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
+<section id="capabilities"><h2>Capabilities</h2><ul><li>Provides standardised manipulation tasks, procedural generation of environments from robots, arenas and parameterised objects, and controllers including joint velocity, inverse kinematics, operational space and whole-body control. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>Version 1.5 added diverse embodiments including humanoids, custom robot composition, composite controllers, more teleoperation devices and photorealistic rendering. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Includes utilities for collecting and replaying human demonstrations, with multimodal observations such as proprioception, physical states, RGB and depth. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>Python package on PyPI; release 1.5.2 (24 December 2025) requires MuJoCo 3.3.0 or later. <a href="#source-3" aria-label="Source 3">[3]</a></li><li>whyhumanoid ran the state-based Lift task on a Linux x86-64 CPU without a GPU or renderer. <a href="#source-5" aria-label="Source 5">[5]</a></li></ul></section>
+<section id="limits"><h2>Limits</h2><ul><li>Additional robot models live in the separate robosuite_models repository; without it, some robots are unavailable. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-5" aria-label="Source 5">[5]</a></li><li>Version 1.5.2 failed to start a Panda Lift environment with MuJoCo 4.1.0 in a whyhumanoid test on 16 December 2026; it ran with MuJoCo 3.3.0. Pin both versions. <a href="#source-5" aria-label="Source 5">[5]</a></li></ul></section>
+<section id="licence-and-access"><h2>Licence and access</h2><ul><li>The project is released under the MIT licence. Extra robot models in robosuite_models and other assets keep their own terms. <a href="#source-4" aria-label="Source 4">[4]</a></li></ul></section>
+<section><h2>Official sources</h2><ol><li id="source-1"><a href="https://github.com/ARISE-Initiative/robosuite">robosuite source project</a> · Overview, latest updates and highlighted features</li><li id="source-2"><a href="https://github.com/ARISE-Initiative/robosuite/releases/tag/v1.5.0">robosuite v1.5.0 release notes</a> · Release summary</li><li id="source-3"><a href="https://pypi.org/project/robosuite/">robosuite on PyPI</a> · Release 1.5.2 and dependencies</li><li id="source-4"><a href="https://github.com/ARISE-Initiative/robosuite/blob/master/LICENSE">robosuite licence</a> · MIT License</li><li id="source-5"><a href="https://whyhumanoid.com/simulators/labs/manipulation-runs/">whyhumanoid recorded robosuite Lift runs</a> · Producer, versions and reproduction script</li></ol></section>
+<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+</article>
+
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

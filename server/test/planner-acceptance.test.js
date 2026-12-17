@@ -17,6 +17,21 @@ const configurations = () => read('data/benchmarks/configurations.json');
 const SET_A = 'res-set-bottle-astra-20261125-success';
 const RC_C = 'res-robodojo-rc-tier1-astra-codex-20261122-mean';
 const PRIVATE = 'PRIVATE_THRESHOLD_NOTE_7f3a';
+// Event summaries must not carry the owner's private note or threshold. Random server ids (item_id, base64url) can
+// contain any digit pair, so the numeric check reads every field except a well-formed id; ids are checked for shape.
+const EVENT_KEYS = ['revision', 'at', 'actor', 'kind', 'summary', 'item_id'];
+function eventLeaks(history) {
+  const leaks = [];
+  for (const [i, h] of history.entries()) {
+    for (const k of Object.keys(h)) if (!EVENT_KEYS.includes(k)) leaks.push(`${i}: unexpected key ${k}`);
+    if (h.item_id !== null && !/^itm_[A-Za-z0-9_-]{6,64}$/.test(h.item_id ?? '')) leaks.push(`${i}: item_id is not an id`);
+    if (JSON.stringify(h).includes(PRIVATE)) leaks.push(`${i}: private note`); // the whole event, item_id included
+    const { item_id, ...rest } = h; // only a validated id is left out of the numeric and threshold checks
+    const other = JSON.stringify(rest).split(PRIVATE).join(''); // the note marker itself contains the word THRESHOLD
+    if (/(^|[^0-9])95([^0-9]|$)/.test(other) || /at_least|threshold|comparator/i.test(other)) leaks.push(`${i}: threshold`);
+  }
+  return leaks;
+}
 const base = (id) => `/v1/planner/cases/${id}/acceptance-trials`;
 const json = async (r) => ({ status: r.status, body: await r.json() });
 const parse = (r) => JSON.parse(r.content[0].text);
@@ -40,6 +55,20 @@ async function agent(ctx, o, scopes) {
   await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), { fetch: async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: { ...Object.fromEntries(new Headers(init.headers).entries()), authorization: `Bearer ${k.api_key}` } }) }));
   return { key: k.api_key, client, grantId };
 }
+
+test('event leak check: ids may contain 95; a leaked note, threshold value or threshold field is caught', () => {
+  const ok = { revision: 1, at: 1800000000, actor: 'owner', kind: 'acceptance_trial_created', summary: 'Acceptance-trial draft started from a published benchmark result. Not an acceptance.', item_id: 'itm_95AAAM1qbIK2MwBD' };
+  assert.deepEqual(eventLeaks([ok, { ...ok, item_id: null }]), []);
+  assert.deepEqual(eventLeaks([{ ...ok, summary: `Note: ${PRIVATE}` }]), ['0: private note']);
+  assert.deepEqual(eventLeaks([{ ...ok, summary: 'Threshold at least 95 %' }]), ['0: threshold']);
+  assert.deepEqual(eventLeaks([{ ...ok, summary: 'value 95' }]), ['0: threshold']);
+  assert.deepEqual(eventLeaks([{ ...ok, kind: 'comparator at_least' }]), ['0: threshold']);
+  assert.deepEqual(eventLeaks([{ ...ok, threshold: { comparator: 'at_least', value: 95, unit: '%' } }]), ['0: unexpected key threshold', '0: threshold']);
+  assert.deepEqual(eventLeaks([{ ...ok, notes: PRIVATE }]), ['0: unexpected key notes', '0: private note']);
+  assert.deepEqual(eventLeaks([{ ...ok, item_id: `itm_x ${PRIVATE}` }]), ['0: item_id is not an id', '0: private note']);
+  assert.deepEqual(eventLeaks([{ ...ok, item_id: 95 }]), ['0: item_id is not an id']);
+  assert.deepEqual(eventLeaks([{ ...ok, item_id: `itm_${PRIVATE}` }]), ['0: private note']); // a well-formed id carrying the note
+});
 
 test('schema-0018 is additive and idempotent, dry run first', async () => {
   const ctx = await setup();
@@ -97,7 +126,7 @@ test('owner: one draft per case and task, evidence resolved and frozen by the se
   // Private content stays out of the case's event summaries.
   const history = (await json(await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: o.session }))).body.history;
   assert.ok(history.some((h) => h.kind === 'acceptance_trial_created'));
-  assert.ok(!JSON.stringify(history).includes(PRIVATE) && !JSON.stringify(history).includes('95'), 'no threshold or note in events');
+  assert.deepEqual(eventLeaks(history), [], 'no threshold or note in events');
   // Another account cannot read it.
   const stranger = await signIn(ctx, 'stranger@example.com');
   assert.equal((await ctx.call('GET', base(o.caseId), { token: stranger.session })).status, 404);

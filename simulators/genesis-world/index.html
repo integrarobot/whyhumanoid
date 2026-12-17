@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
 <style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
 <link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
-<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
 <link rel="stylesheet" href="/assets/integrators.css?v=88d81db845">
 <link rel="stylesheet" href="/assets/software.css?v=de22c2cd7e">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Genesis World"}]}</script>
 </head>
 <body>
@@ -47,8 +47,16 @@
 <p class="kicker">Simulation environment</p><h1>Genesis World</h1>
 <p class="meta">Genesis World contributors · Genesis AI · Sources reviewed 2026-12-15</p>
 <p class="lede">Genesis World exposes a unified multiphysics simulation and rendering stack through Python. Its Quadrants compiler targets different compute backends. The simulation updates scene state across its configured solvers, and Nyx provides a photorealistic rendering option. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A Python simulation and rendering stack that runs on CPU, NVIDIA, AMD or Apple Silicon.</p><p><strong>Use it for:</strong> Researchers who want to script simulations in Python and inspect or extend the engine.</p><p><strong>Next:</strong> <a href="/simulators/labs/native/?engine=genesis">Inspect the recorded Genesis ramp</a></p></section>
 <div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="/simulators/labs/native/?engine=genesis">Inspect the Genesis ramp <span aria-hidden="true">→</span></a></p><p class="simulator-access-note">The replay shows genuine CPU output. Install Genesis to calculate new experiments.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Install platform-compatible PyTorch and the genesis-world package. Current documentation lists Linux, macOS and Windows, with CPU, NVIDIA, AMD and Apple Silicon options.</li><li>Newest release found on 2026-12-15: Genesis World v1.6.0 (2026-12-15).</li></ul><p><a class="simulator-official" href="https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html" target="_blank" rel="noopener noreferrer">Install Genesis World <span aria-label="opens in a new tab">↗</span></a></p><p><a href="/simulators/genesis-world/#licence-and-access">Licence and access details</a></p></details></div>
 
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Simulation environment · Physics engine.</strong> A platform combining physics, rendering and learning environments; its recorded ramp run is replayed here.</p>
+<h3>Related tools</h3><ul><li>Compared in a study (from NVIDIA Isaac Sim): <a href="/simulators/isaac-sim/">NVIDIA Isaac Sim</a> · Versions named in the comparison · <a href="https://whyhumanoid.com/simulators/compare/isaac-sim-vs-genesis/">source</a></li></ul>
+<h3>Experiences</h3><ul><li><a href="/simulators/labs/native/?engine=genesis">Genesis and Gazebo ramp replays</a> · Physical dynamics · Recorded output / Recorded output</li><li><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · Guide or study to read · Read</li></ul>
+
+<p>In the pathways: <a href="/simulators/pathways/locomotion/">Make a robot walk</a> · <a href="/simulators/pathways/education-contact/">Learn motion and contact</a> · <a href="/simulators/pathways/sensors-integration/">Integrate sensors and software</a> · <a href="/simulators/pathways/learned-prediction/">Predict and contrast</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
 <section id="capabilities"><h2>Capabilities</h2><ul><li>Supports physics and rendering in a Python scene API for robotics and embodied AI workflows. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li><li>Documents CPU and multiple GPU backends, along with precision, seed and reproducibility settings. <a href="#source-4" aria-label="Source 4">[4]</a> <a href="#source-3" aria-label="Source 3">[3]</a></li><li>Documents rigid-body and soft-body solver configuration, with availability depending on the chosen device and features. <a href="#source-3" aria-label="Source 3">[3]</a> <a href="#source-4" aria-label="Source 4">[4]</a></li></ul></section>
 <section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>Install platform-compatible PyTorch and the genesis-world package. Current documentation lists Linux, macOS and Windows, with CPU, NVIDIA, AMD and Apple Silicon options. <a href="#source-3" aria-label="Source 3">[3]</a></li><li>Newest release found on 2026-12-15: Genesis World v1.6.0 (2026-12-15). <a href="#source-5" aria-label="Source 5">[5]</a></li></ul></section>
 <section id="limits"><h2>Limits</h2><ul><li>Select a backend and feature set explicitly when comparing results. A CPU run does not establish GPU throughput. <a href="#source-4" aria-label="Source 4">[4]</a> <a href="#source-3" aria-label="Source 3">[3]</a></li><li>Pin the Python package and its documentation version for reproducibility. An optimized scene using a particular renderer or solver is evidence only for the selected configuration. <a href="#source-4" aria-label="Source 4">[4]</a> <a href="#source-3" aria-label="Source 3">[3]</a></li></ul></section>

@@ -39,7 +39,9 @@ import { homeTasks } from './other-robots-view.mjs';
 import { categoryIcon, taskIcon } from './icons.mjs';
 import { publication, humanoidSummary } from './publication.mjs';
 import { renderDailySignup } from './daily-signup-view.mjs';
-import { subscriptionBenefitsHtml, SUBSCRIPTION_NOTE } from './offer-view.mjs';
+import { subscriptionBenefitsHtml, SUBSCRIPTION_NOTE, reportPriceText, DIVERSIFICATION_NOTE } from './offer-view.mjs';
+import { PRICE as DV_PRICE } from './diversification/offer.mjs';
+const DV_PRICE_EN = DV_PRICE.display.en;
 import { applyHomeLayout, homeFeatured } from './home-layout-view.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
@@ -326,7 +328,7 @@ export function renderCategories(data) {
     reports: reportsAtlas.snapshot?.exported_at ? `data snapshot of ${dmy(reportsAtlas.snapshot.exported_at)}` : null,
   };
   const items = CATEGORIES.map((c) => `<li data-public-metric="${c.id}">${categoryIcon(c.id, { size: 32 })}<div class="nd-b"><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</div></li>`).join('');
-  const reportsList = SERVICES.map((sv) => `<li><b>${escHtml(sv.name)}</b> (${sv.category === 'deployments' ? 'Deployments' : 'Components'}): ${escHtml(sv.summary)}</li>`).join('');
+  const reportsList = SERVICES.map((sv) => `<li><b>${escHtml(sv.name)}</b> (${sv.category === 'deployments' ? 'Deployments' : 'Components'}, ${escHtml(reportPriceText(sv))}): ${escHtml(sv.summary)}</li>`).join('');
   return `<!-- categories:start -->
     ${PATHS_CSS}
     ${NAV_CSS}
@@ -339,9 +341,10 @@ export function renderCategories(data) {
           <p class="pn">${SUBSCRIPTION_NOTE}</p>
           <p class="pa">${CHECKOUT_OPEN ? '<a class="btn primary" href="/planner/">Explore Planner</a>' : '<span class="soon">New subscriptions open soon</span>'} <a href="/planner/">What the subscription includes</a></p></article>
         <article class="path p-rep"><p class="lbl hi">Reports · Let us do the research</p><h3>Your question, our analysis.</h3>
-          <p class="pp"><b>US$1,000</b> per report · one-off payment · no subscription needed</p>
+          <p class="pp"><b>US$1,000</b> integration diagnostic · <b>${escHtml(DV_PRICE_EN)}</b> per company, ${escHtml(DV_PRICE.tax.en)}, for industrial diversification · one-off payment · no subscription needed</p>
           <ul>${reportsList}</ul>
-          <p class="pn">${escHtml(BEFORE_PAYMENT)} Not included in the subscription.</p>
+          <p class="pn">Robot integration diagnostic: ${escHtml(BEFORE_PAYMENT)} Not included in the subscription.</p>
+          <p class="pn">${DIVERSIFICATION_NOTE}</p>
           <p class="pa">${REPORTS_LIVE_OPEN ? '<a class="btn primary" href="/reports/">Explore Reports</a>' : '<span class="soon">Not available to order yet</span>'} <a href="/reports/#process">How reports work</a></p></article>
       </div>
     </section>
@@ -358,7 +361,7 @@ ${renderExploreByTask()}
 export function renderPathsMini() {
   return `<!-- paths-mini:start --><div class="hero-paths" aria-label="Two ways to go further">
           <a class="hp hp-data" href="#paths"><span class="lbl hi">Full data access</span><b>Use the evidence to make your own decisions.</b><span>US$100 per year, billed annually${CHECKOUT_OPEN ? '' : ' · opening soon'}</span></a>
-          <a class="hp hp-rep" href="#paths"><span class="lbl hi">Custom company reports</span><b>Our expertise, applied to your company’s decisions.</b><span>US$1,000 per report · one-off${REPORTS_LIVE_OPEN ? ', ready to order' : ' · not available to order yet'}</span></a>
+          <a class="hp hp-rep" href="#paths"><span class="lbl hi">Custom company reports</span><b>Our expertise, applied to your company’s decisions.</b><span>Integration diagnostic: US$1,000, one-off${REPORTS_LIVE_OPEN ? ', ready to order' : ', not available to order yet'} · Industrial diversification: ${escHtml(DV_PRICE_EN)} per company, ${escHtml(DV_PRICE.tax.en)}, by request</span></a>
         </div><style>.hero-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:14px 0 18px}.hp{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--amber);box-shadow:inset 3px 0 0 var(--amber);background:var(--ink-1) var(--panel-pattern);text-decoration:none;color:var(--bone-2);font-size:13px;line-height:1.35}.hp b{color:var(--bone);font-weight:600;font-size:14px}.hp:hover,.hp:focus-visible{border-color:var(--amber-hi);background-color:var(--ink-2);box-shadow:inset 3px 0 0 var(--amber-hi)}</style><!-- paths-mini:end -->`;
 }
 // The home footer's help line (Codex, 25 Nov 2026): the one public support address, as on every other page.

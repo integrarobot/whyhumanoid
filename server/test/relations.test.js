@@ -70,6 +70,43 @@ test('robots link only by their model or model line, never by the maker alone', 
   });
 });
 
+test('a model name whose short form is its reviewed model line: line alone is family, the named model or its version is model', () => {
+  const cat = [
+    { id: 5, Lab: 'Example Labs 5', Robot: 'Glider (industrial electric)' },
+    { id: 6, Lab: 'Example Labs 6', Robot: 'Hopper (beta)' },
+  ].map((r) => ({ ...r, lab: r.Lab, robot: r.Robot, slug: robotSlug(r.id, r.Lab, r.Robot) }));
+  const al = {
+    makers: {},
+    robots: {
+      5: { lab: 'Example Labs 5', robot: 'Glider (industrial electric)', model: ['Glider (industrial electric)', 'Electric Glider'], family: ['Glider'], model_versions: ['Production version (2026)'] },
+    },
+  };
+  const compiled = compileConfig({ aliases: al, catalogue: cat });
+  assert.deepEqual(compiled.problems, []);
+  const five = (i, over) => row(i, { manufacturer: 'Example Labs 5', ...over });
+  const rows = [
+    five(1, { robot_model: 'Glider', robot_version: 'Not disclosed' }),
+    five(2, { robot_model: 'Glider', robot_version: '' }),
+    five(3, { robot_model: 'Glider', robot_version: 'Production version (2026)' }),
+    five(4, { robot_model: 'Glider (industrial electric)', robot_version: 'Not disclosed' }),
+    five(5, { robot_model: 'Electric Glider', robot_version: 'Not disclosed' }),
+    five(6, { robot_model: 'Glider', robot_version: 'Prototype (2024)' }),
+    // Without a reviewed family alias, the short form of a catalogue name still names the model, as before.
+    row(7, { manufacturer: 'Example Labs 6', robot_model: 'Hopper', robot_version: 'Not disclosed' }),
+  ];
+  const { graph } = buildGraph(compiled, { rows, scope: 'full' });
+  const by = Object.fromEntries(graph.records.map((r) => [r.record_id, [r.robot, r.level]]));
+  assert.deepEqual(by.fx_rec_1, [5, 'family']);
+  assert.deepEqual(by.fx_rec_2, [5, 'family']);
+  assert.deepEqual(by.fx_rec_3, [5, 'model']);
+  assert.deepEqual(by.fx_rec_4, [5, 'model']);
+  assert.deepEqual(by.fx_rec_5, [5, 'model']);
+  assert.deepEqual(by.fx_rec_6, [5, 'family']);
+  assert.deepEqual(by.fx_rec_7, [6, 'model']);
+  // Records keep their own values: the graph adds only ids and levels.
+  assert.ok(graph.records.every((r) => !('robot_version' in r) || r.robot_version === rows.find((x) => x.record_id === r.record_id).robot_version));
+});
+
 test('makers: undisclosed or several stay unlinked, homonyms and makers outside the catalogue are not attached', () => {
   const compiled = compileConfig(config);
   const rows = [
@@ -252,6 +289,40 @@ test('selected evidence: one record by the fixed rule, allowlisted fields only, 
   const text = JSON.stringify(e);
   for (const f of ['claim_text', 'open_questions_notes', 'confidence', 'integration_dependencies', 'claim_id', 'task_id', 'source_id']) assert.ok(!text.includes(`fx_${f}_`), f);
   assert.ok(!/fx_rec_|fx_dep_/.test(text));
+});
+
+test('selected evidence says how the chosen record links to its robot: model, model line or none; the rule is unchanged', () => {
+  const spec = DATASETS_BY_ID.get('deployments');
+  const mk = (i, over) => { const r = row(i, { organization_id: `org_fx_ml_${i}`, organization_name: `Line Org ${i}`, source_url: `https://example.com/ml/${i}`, verification_status: 'vendor_reported', source_role: 'manufacturer', ...over }); return Object.fromEntries(spec.headers.map((h) => [h, r[h] ?? `fx_${h}_${i}`])); };
+  const pick = (rows) => publicProjection({ graph: buildGraph(compileConfig(config), { rows, entities: [], scope: 'full' }).graph, rows });
+  // Mixed: the newer model-line pilot is chosen by the unchanged rule (latest publication among equal ranks) and is
+  // labelled as the model line, although the robot also has exact-model records.
+  let p = pick([
+    mk(1, { robot_model: 'Strider 5', operational_status: 'pilot', publication_date: '2026-01-01' }),
+    mk(2, { robot_model: 'Strider', robot_version: 'Not disclosed', operational_status: 'pilot', publication_date: '2026-12-16' }),
+  ]);
+  assert.equal(p.robots[1].model_line_only, false);
+  assert.equal(p.robots[1].evidence.source_url, 'https://example.com/ml/2');
+  assert.equal(p.robots[1].evidence.match_level, 'family');
+  // Mixed, the exact model ranks first (operation beats pilot): labelled model.
+  p = pick([
+    mk(1, { robot_model: 'Strider 5', operational_status: 'operational', publication_date: '2025-01-01' }),
+    mk(2, { robot_model: 'Strider', operational_status: 'pilot', publication_date: '2026-12-16' }),
+  ]);
+  assert.equal(p.robots[1].evidence.source_url, 'https://example.com/ml/1');
+  assert.equal(p.robots[1].evidence.match_level, 'model');
+  // The model line named with the model's own version is the model.
+  p = pick([mk(1, { robot_model: 'Strider', robot_version: 'Strider 5', operational_status: 'pilot' })]);
+  assert.equal(p.robots[1].evidence.match_level, 'model');
+  // Model line only.
+  p = pick([mk(1, { robot_model: 'Strider', operational_status: 'pilot' })]);
+  assert.equal(p.robots[1].model_line_only, true);
+  assert.equal(p.robots[1].evidence.match_level, 'family');
+  // No robot link: the company card has a null level.
+  p = pick([mk(1, { robot_model: 'Strider 4X', operational_status: 'pilot' })]);
+  assert.equal(p.companies.find((c) => c.id === 'org_fx_ml_1').evidence.match_level, null);
+  for (const c of p.companies) if (c.evidence) for (const k of Object.keys(c.evidence)) assert.ok(EVIDENCE_KEYS.has(k), `evidence key ${k}`);
+  assert.ok(!/fx_rec_|fx_dep_/.test(JSON.stringify(p)));
 });
 
 test('deployment cases: one per deployment, at its most advanced status by the method order, public fields only', () => {

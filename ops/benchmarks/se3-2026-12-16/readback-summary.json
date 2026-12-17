@@ -1,0 +1,611 @@
+{
+ "plan_id": "WP-20261216-se3-benchmarks-01",
+ "plan_sha256": "568988ee5cb12d06ea44341fda40f4aa6efe6b9eb6f4d83a810716dda9e08afb",
+ "status": "verified",
+ "note": "Independent readback by Claude of the native write reported by Codex (receipt 2026-12-16T09:17Z: 4,650 cells written, 0 conflicts, 0 differences). Master exported 2026-12-16T09:15:15.469Z, compared with the basis exported 2026-12-16T08:38:56.977Z. All 4,650 planned cells match; 95 VALUE cells planned as decimal text (for example 16.0) are stored as the equal number (16), which the atlas reads identically. 390 neighbour cells unchanged; no change outside the plan except live market values in Investment.",
+ "master_modified_time": "2026-12-16T09:15:15.469Z",
+ "basis_exported_at": "2026-12-16T08:38:56.977Z",
+ "writer_receipt": {
+  "by": "Codex",
+  "cells_written": 4650,
+  "already_written": 0,
+  "conflicts": 0,
+  "readback_differences": 0,
+  "master_modified_time": "2026-12-16T09:14:23.691Z"
+ },
+ "readback": {
+  "cells_checked": 4650,
+  "exact_matches": 4555,
+  "numerically_equal_formatting": 95,
+  "mismatches": 0,
+  "neighbour_cells_checked": 390,
+  "unexpected_changes": 0,
+  "live_market_changes": {
+   "Investment": 151
+  }
+ },
+ "benchmarks": [
+  "bm-se3-robodojo-real",
+  "bm-se3-industrial"
+ ],
+ "results": 192,
+ "previous_results_identical": 4160,
+ "records": [
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-3-astra-max-fast-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-gpt-6-2-astra-max-fast-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-fable-5-2-high-fast-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-neon-xhigh-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-overall"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-03"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-05"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-13"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-17"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-20"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-21"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-28"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-34"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-35"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-task-39"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-ft-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-overall"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-03"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-05"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-13"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-17"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-20"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-21"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-28"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-34"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-35"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-task-39"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-pi0-5-ft-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-hydrogen-high-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-dream-1-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-gemini-4-carbon-high-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-overall"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-03"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-05"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-13"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-17"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-20"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-21"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-28"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-34"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-35"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-task-39"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-generalization"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-memory"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-precision"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-long-horizon"
+  },
+  {
+   "id": "res-se3-rdr-molmoact2-zs-skill-instruction-conditioned"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-overall"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-01"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-02"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-03"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-04"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-05"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-06"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-07"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-08"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-09"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-task-10"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-pick-and-place"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-instruction-following"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-dynamic-environment"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-precise-manipulation"
+  },
+  {
+   "id": "res-se3-ind-gpt-6-3-astra-max-fast-zs-skill-deformable-object-manipulation"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-overall"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-01"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-02"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-03"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-04"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-05"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-06"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-07"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-08"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-09"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-task-10"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-pick-and-place"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-instruction-following"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-dynamic-environment"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-precise-manipulation"
+  },
+  {
+   "id": "res-se3-ind-fable-5-2-max-fast-zs-skill-deformable-object-manipulation"
+  }
+ ]
+}

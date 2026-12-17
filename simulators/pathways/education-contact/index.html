@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn motion and contact: a simulation pathway · whyhumanoid</title>
+<meta name="description" content="How do kinematics, control, contact and friction behave, step by step? 6 steps with what each one establishes and what it does not.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/pathways/education-contact/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/pathways/education-contact/">
+<meta property="og:title" content="Learn motion and contact: a simulation pathway · whyhumanoid">
+<meta property="og:description" content="How do kinematics, control, contact and friction behave, step by step? 6 steps with what each one establishes and what it does not.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Pathways","item":"https://whyhumanoid.com/simulators/pathways/"},{"@type":"ListItem","position":4,"name":"Learn motion and contact"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <a href="/simulators/pathways/">Pathways</a> <span aria-hidden="true">/</span> <span aria-current="page">Learn motion and contact</span></nav>
+<article class="entity simulator-profile eco-page"><p class="kicker">Pathway · Learn motion and contact</p><h1>Learn motion and contact</h1>
+<p class="lede">How do kinematics, control, contact and friction behave, step by step?</p>
+<p class="sim-page-intro">Six short lessons from arm reach to friction, each one exportable for a class.</p>
+<p class="meta">For teachers and students. Before you start: A browser; most steps work on a tablet.</p>
+<ol class="eco-steps"><li><article class="eco-card" id="exp-uaibot" data-experience="uaibot">
+<p class="eco-kind">Geometry and kinematics · Two-joint arm</p>
+<h3>UAIbot arm reach</h3>
+<p class="eco-why"><strong>Why this step:</strong> Start with geometry: what a two-joint arm can reach.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>Which targets can a two-joint arm reach, and what happens beyond its reach?</dd></div><div><dt>You can change</dt><dd>Target position and presets.</dd></div><div><dt>You get</dt><dd>Joint solution and reach status.</dd></div><div><dt>Not established</dt><dd>Kinematics only; no forces or contact.</dd></div><div><dt>Carry forward</dt><dd>The idea of a workspace.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/labs/uaibot/"><span class="eco-mode">Runs in your browser</span> Run the reach lab</a></p>
+<p class="eco-meta">Works on phones and tablets · Uses <a href="/simulators/uaibot/">UAIbot</a></p>
+</article></li>
+<li><article class="eco-card" id="exp-bambot" data-experience="bambot">
+<p class="eco-kind">Physical dynamics · BamBot</p>
+<h3>BamBot drive</h3>
+<p class="eco-why"><strong>Why this step:</strong> Add motion: wheel commands become movement.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>How do wheel commands turn into motion of a small robot?</dd></div><div><dt>You can change</dt><dd>Wheel command presets and values.</dd></div><div><dt>You get</dt><dd>Live MuJoCo motion and metrics.</dd></div><div><dt>Not established</dt><dd>Idealised model adapted from the BamBot URDF.</dd></div><div><dt>Carry forward</dt><dd>Commands versus outcomes.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/labs/bambot/"><span class="eco-mode">Runs in your browser</span> Run the drive lab</a></p>
+<p class="eco-meta">Works on phones and tablets · Uses <a href="/simulators/bambot/">BamBot</a>, <a href="/simulators/mujoco/">MuJoCo</a></p>
+</article></li>
+<li><article class="eco-card" id="exp-reachy" data-experience="reachy">
+<p class="eco-kind">Physical dynamics · Reachy 2 (Pollen Robotics)</p>
+<h3>Reachy 2 neck</h3>
+<p class="eco-why"><strong>Why this step:</strong> Add articulated response on a real robot&#39;s model.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>How does an articulated neck respond to a target?</dd></div><div><dt>You can change</dt><dd>Neck target presets and values.</dd></div><div><dt>You get</dt><dd>Live MuJoCo response and metrics.</dd></div><div><dt>Not established</dt><dd>Neck experiment on the official model, not the provider&#39;s full simulation container.</dd></div><div><dt>Carry forward</dt><dd>Targets, gains and settling.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/labs/reachy/"><span class="eco-mode">Runs in your browser</span> Run the neck lab</a></p>
+<p class="eco-meta">Works on phones and tablets · Uses <a href="/simulators/reachy-2/">Reachy 2 Simulation</a>, <a href="/simulators/mujoco/">MuJoCo</a></p>
+</article></li>
+<li><article class="eco-card" id="exp-ramp" data-experience="ramp">
+<p class="eco-kind">Physical dynamics · Block on a ramp</p>
+<h3>Contact and friction threshold</h3>
+<p class="eco-why"><strong>Why this step:</strong> Add contact: when does friction stop holding?</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>At what slope and friction does a block start to slide?</dd></div><div><dt>You can change</dt><dd>Slope, friction and presets.</dd></div><div><dt>You get</dt><dd>Live MuJoCo telemetry, two runs plotted and export.</dd></div><div><dt>Not established</dt><dd>Different solver settings are not accuracy against hardware.</dd></div><div><dt>Carry forward</dt><dd>Two exported runs to compare.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/#experiment"><span class="eco-mode">Runs in your browser</span> Run on this page</a></p>
+<p class="eco-meta">Desktop recommended · Uses <a href="/simulators/mujoco/">MuJoCo</a></p>
+</article></li>
+<li><article class="eco-card" id="exp-native" data-experience="native">
+<p class="eco-kind">Physical dynamics · Block on a ramp</p>
+<h3>Genesis and Gazebo ramp replays</h3>
+<p class="eco-why"><strong>Why this step:</strong> Compare the same question in recorded native engines.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>How does friction change a block&#39;s motion on a ramp in two native engines?</dd></div><div><dt>You can change</dt><dd>Choose among recorded friction settings and engines.</dd></div><div><dt>You get</dt><dd>Recorded engine output, timeline and download.</dd></div><div><dt>Not established</dt><dd>Fixed recorded inputs from native CPU runs (Genesis; Gazebo with DART). Nothing is recomputed.</dd></div><div><dt>Carry forward</dt><dd>Why solver settings matter.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="recorded-output" href="/simulators/labs/native/?engine=genesis"><span class="eco-mode">Recorded output</span> Replay Genesis</a><a class="eco-route" data-mode="recorded-output" href="/simulators/labs/native/?engine=gazebo"><span class="eco-mode">Recorded output</span> Replay Gazebo</a></p>
+<p class="eco-meta">Works on phones and tablets · Uses <a href="/simulators/genesis-world/">Genesis World</a>, <a href="/simulators/gazebo/">Gazebo</a></p>
+</article></li>
+<li><article class="eco-card" id="exp-recipe-dm-control" data-experience="recipe-dm-control">
+<p class="eco-kind">Physical dynamics · Cartpole</p>
+<h3>dm_control: cartpole swing-up</h3>
+<p class="eco-why"><strong>Why this step:</strong> Meet a standard control task with observations, actions and rewards.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>What does a standard control task expose: observations, actions and rewards?</dd></div><div><dt>You can change</dt><dd>Task, seed and your controller.</dd></div><div><dt>You get</dt><dd>Time steps with observations and rewards; optional rendering.</dd></div><div><dt>Not established</dt><dd>A classic control benchmark, not a robot product model.</dd></div><div><dt>Carry forward</dt><dd>A first controller to write.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="local-install" href="/simulators/recipes/#dm-control-cartpole"><span class="eco-mode">Install and run</span> Follow the tested setup guide</a><a class="eco-route" data-mode="external-session" href="https://colab.research.google.com/github/google-deepmind/dm_control/blob/main/tutorial.ipynb" target="_blank" rel="noopener noreferrer"><span class="eco-mode">Provider session or notebook</span> Open the official Colab tutorial <span aria-label="opens in a new tab">↗</span></a></p>
+<p class="eco-meta">Needs a computer · Uses <a href="/simulators/dm-control/">dm_control</a>, <a href="/simulators/mujoco/">MuJoCo</a></p>
+</article></li></ol>
+<section><h2>Not supported between these steps</h2><ul><li>Different engines&#39; ramp results are not a ranking of accuracy.</li></ul></section>
+<section><h2>Continue with</h2><p><a href="/simulators/webots/">Webots</a> · <a href="/simulators/simulink/">Simulink</a> · <a href="/simulators/drake/">Drake</a></p></section>
+<p><a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a> · <a href="/simulators/">Back to Simulators</a></p></article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

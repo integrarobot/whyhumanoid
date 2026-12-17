@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261209-1711-editorial-persona-publicada",
+  "tarea": "Publicar en Blog y News la newsletter PERSONA del 9 de diciembre de 2026, con titulares revisados e historiales de noticias por empresa",
+  "origen": "Encargo de Codex WH-EDITORIAL-WEEKLY-2026-12-09, dentro de la actualización semanal autorizada por Javier",
+  "fecha": "2026-12-09T17:11:43+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code: traducción, paquete, titulares, evaluación de empresas, construcción y PR; Codex: revisión del head exacto y verificación pública independiente",
+  "cambios": [
+    "Blog: traducción fiel al inglés del artículo principal de PERSONA, solo texto. Se quitan la imagen de cabecera, el bloque para compartir y su leyenda, y las líneas horizontales; PERSONA y AGENTE conservan su identidad en español, sin acrónimo inglés inventado.",
+    "News: las 20 noticias de Más noticias en su orden original, con todos los enlaces, emojis, negritas y matices. Los cuatro encabezados temáticos de la fuente quedan visibles como encabezado de nivel 2 al inicio de las noticias 1, 6, 11 y 16, en el original y en la traducción; no son noticias ni añaden entradas.",
+    "20 titulares revisados ligados al SHA-256 del cuerpo de cada noticia. La fecha original (9 de diciembre de 2026) queda separada de las de obtención, traducción y revisión.",
+    "Historiales por empresa: 20 noticias nuevas (10 con relación, 9 sin empresa en el catálogo y 1 de mercado sin empresa concreta) y 16 noticias anteriores cuyos nombres ya casan con identidades canónicas existentes, conservando sus relaciones previas. Carnegie Mellon queda enlazada en la noticia de MIT con la fuente primaria leída por Codex. Se rechazan coincidencias falsas (Tokyo, Ultra Robotics, Vega de Dexmate, Digit Robotics, Physical Robotics y Robotechnik).",
+    "La prueba de presentación de los archivos de News distingue un encabezado de la propia fuente dentro del cuerpo de un encabezado generado, que sigue prohibido; una línea en el contrato de presentación lo documenta.",
+    "Sin cambios en cuerpos, titulares, correcciones, identificadores ni direcciones anteriores. El Daily del 9 de diciembre sigue destacado en /news/ y no se reescribe ni se reenvía."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Artículo en Blog",
+      "url": "https://whyhumanoid.com/blog/nl-2026-12-09-persona-el-framework-para-involucrar/"
+    },
+    {
+      "etiqueta": "Primera noticia",
+      "url": "https://whyhumanoid.com/news/nl-2026-12-09-persona-el-framework-para-involucrar/01/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "PR709",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/709"
+    }
+  ],
+  "despliegue": [
+    "PR709, head revisado y aceptado por Codex 1471c1700951df24c214e87b4739dada9aa11b89: CI 48339822731 correcto; fusión normal fijada al head 0e705465551f2964fb3392d43fd7a9faebf032bd.",
+    "Pages 48343133893 correcto; CI de main 48343135789 correcto (completado a las 16:11:17 UTC).",
+    "Sin cambios en el maestro, el Worker, D1, la API, el MCP, el acceso, la red ni las credenciales. Sin correos ni campañas."
+  ],
+  "verificaciones": [
+    "Locales sobre el head fusionado: editorial 33/33, empresas 18/18, Daily 17/17 y 5/5, Reports 22/22; tienda editorial 123 ediciones listadas, ingeridas y listas; relaciones de empresa 875 noticias, 162 empresas, 0 errores y 0 pendientes de revisión; guardia pública, entradas de publicación, cobertura de imágenes y CSP sin problemas. Repetir la simulación del paquete escribe 0 archivos.",
+    "Codex revisó el head exacto: traducción fiel del artículo y de las 20 noticias frente al original completo; 214 archivos de fuentes anteriores idénticos; 798 titulares anteriores sin cambios; solo cambian las 16 evaluaciones históricas previstas.",
+    "Verificación pública de Codex a las 2026-12-09T16:04:38Z: 61 rutas correctas (Blog nuevo, 20 fichas, índices y archivos anuales, alias, Daily del 9 de diciembre, 32 perfiles de empresa afectados y directorio); 1.690 comparaciones de cuerpo completo y 1.830 enlaces de fuente iguales al head aceptado, con negritas, encabezados, fechas, búsqueda, Related companies e historiales. Blog 123 y News 875; sin imágenes ni «Image: Image».",
+    "Instantáneas históricas de la API: 122 sin fallos HTTP; 51 comparables con el 2 de diciembre presentan 31 diferencias de hash solo de marcado, sin cambios sustantivos de texto, título, subtítulo, enlaces ni negritas."
+  ],
+  "pendientes": [
+    "Límites de cobertura declarados por Codex: 28 vistas previas de pago y 71 primeras capturas de la API no permiten una verificación completa del contenido histórico; no son fallos HTTP.",
+    "El aviso de Codex lo aporta Codex en el mismo PR de registros. La entrega a Javier no se acredita aquí."
+  ],
+  "siguiente_accion": "La próxima newsletter sigue el mismo procedimiento: paquete, simulación, ingesta, titulares, evaluación de empresas, PR con revisión del head exacto y verificación pública antes del cierre."
+}

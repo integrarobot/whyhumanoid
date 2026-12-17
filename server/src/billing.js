@@ -51,14 +51,23 @@ export function createStripeGateway({ secretKey, webhookSecret }) {
     },
     // A custom report (25 Nov 2026): a one-off payment for one stored order. No subscription data, no customer link to
     // the data subscription, no tax settings (the charge is the price, as for the subscription).
-    async createReportCheckoutSession({ priceId, orderId, accountId, service, email, customerId, expiresAt, successUrl, cancelUrl, idempotencyKey }) {
+    async createReportCheckoutSession({ purchaseEs = false, priceId, orderId, accountId, service, email, customerId, expiresAt, successUrl, cancelUrl, idempotencyKey }) {
       const metadata = { wh_order_id: orderId, wh_account_id: accountId, wh_service: service };
+      let rate;
+      if (purchaseEs) {
+        const rates = await stripe.taxRates.list({active:true,limit:100});
+        rate = rates.data.find(r=>r.country==='ES' && r.percentage===21 && !r.inclusive && r.display_name==='IVA' && r.tax_type==='vat' && !r.state);
+        if (!rate) rate = await stripe.taxRates.create({display_name:'IVA',country:'ES',jurisdiction:'España',percentage:21,inclusive:false,tax_type:'vat'},
+          {idempotencyKey:'whyhumanoid-diversificacion-es-iva-21-v1'});
+      }
       const session = await stripe.checkout.sessions.create(
         {
           mode: 'payment',
-          line_items: [{ price: priceId, quantity: 1 }],
+          line_items: [{ price: priceId, quantity: 1, ...(purchaseEs ? {tax_rates:[rate.id]} : {}) }],
           client_reference_id: accountId,
           ...(customerId ? { customer: customerId } : { customer_email: email }),
+          ...(purchaseEs ? { locale:'es', billing_address_collection:'required', tax_id_collection:{enabled:true},
+            invoice_creation:{enabled:true}, ...(customerId ? {customer_update:{address:'auto',name:'auto'}} : {}) } : {}),
           metadata,
           payment_intent_data: { metadata },
           // Fixed expiry: the server cancels an unpaid order only after this time (server/src/orders/orders.js).
@@ -68,6 +77,7 @@ export function createStripeGateway({ secretKey, webhookSecret }) {
         },
         { idempotencyKey },
       );
+      if (purchaseEs && (session.amount_subtotal !== 100000 || session.total_details?.amount_tax !== 21000 || session.amount_total !== 121000)) throw new Error('Unexpected Spanish checkout total');
       return { id: session.id, url: session.url };
     },
     retrieveCheckoutSession(sessionId) {

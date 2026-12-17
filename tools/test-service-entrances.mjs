@@ -1,3 +1,4 @@
+import { isOrderable as dvOrderable } from './diversification/offer.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -55,6 +56,16 @@ test('published prices and service-specific entry links retain their existing co
   assert.equal(REPORT_PRICE.unitAmount, 100000); assert.equal(INVESTMENT_THESIS_PRICE.unitAmount, 10000);
   for (const service of REPORT_SERVICES) {
     const card = reports.getElementById(`report-${service.id}`);
+    if (service.id === 'component-manufacturing-study') {
+      // Revision 3 of WH-DIVERSIFICATION-ES-20261216 (draft): EUR 1,000 per company and seven days; until EUR
+      // ordering opens the card leads to the package page and never to the USD checkout.
+      assert.match(card.textContent, /EUR 1,000/);
+      assert.doesNotMatch(card.textContent, /US\$|more than 30/);
+      assert.match(card.textContent, /within 7 days of confirmed payment/);
+      assert.equal(Boolean(card.querySelector(`a[href="/app/#reports?service=${service.id}"]`)), dvOrderable());
+      assert.ok(card.querySelector('a[href="/industrial-diversification/"]'));
+      continue;
+    }
     assert.match(card.textContent, /US\$1,000/);
     assert.ok(card.querySelector(`a[href="/app/#reports?service=${service.id}"]`));
   }

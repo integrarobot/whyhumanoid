@@ -41,7 +41,9 @@ async function subscriber(ctx) {
 }
 
 // Results from the synthetic database only: Reports documents come from the real public atlas bundled with the Worker.
-const dbTotal = (body) => body.total - (body.categories.find((c) => c.id === 'reports')?.count ?? 0);
+// Rows of the synthetic database only: Reports and published dataset providers come from public atlases (both on one
+// page for the small totals counted here).
+const dbTotal = (body) => body.total - (body.categories.find((c) => c.id === 'reports')?.count ?? 0) - body.results.filter((r) => r.kind === 'dataset_provider').length;
 
 test('normalisation folds case, accents and punctuation; the map points back to the original text', () => {
   assert.equal(norm('Logística  EE. UU.'), 'logistica ee uu');

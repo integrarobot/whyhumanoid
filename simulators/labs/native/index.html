@@ -24,15 +24,15 @@
 <link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
 <style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
 <link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
-<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <link rel="stylesheet" href="native.css?v=fccb67b569">
 <script type="module" src="native.js?v=f4e6e92da8"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
-<script type="module" src="/simulators/assets/simulator-workbench.js?v=fb95dad122"></script>
+<script type="module" src="/simulators/assets/simulator-workbench.js?v=03633b62c9"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Contact trace replay"}]}</script>
 </head>
 <body>
@@ -46,7 +46,8 @@
 <div class="simulator-workbench simulator-native"><p class="eyebrow">Contact lab · Recorded runs</p>
     <h1>When does it slip?</h1>
     <p class="intro">Choose a solver and a recorded friction setting. Scrub through the physics output to see when the cube sticks and when it slides.</p>
-    <section class="lab" aria-label="Contact experiment replay" aria-busy="true">
+    <p class="sim-quick" data-sim-quick="native"><strong>Quick start:</strong> Choose a Simulator and a Sliding friction, then press Run to play the recording. <a href="#guide-native">Full guide</a></p>
+<section class="lab" aria-label="Contact experiment replay" aria-busy="true">
       <div class="toolbar">
         <label>Simulator <select id="engine" disabled></select></label>
         <label>Sliding friction <select id="friction" disabled></select></label>
@@ -69,7 +70,22 @@
     </section>
     <p class="method">The replay draws the engine's recorded cube poses. Every run uses the same starting geometry, gravity and timestep. Each solver applies its own contact model.</p>
     <a id="download" href="traces.json" download hidden>Download recorded traces (JSON)</a>
-    <noscript><p>Enable JavaScript to use the replay. The simulator catalogue is available from the navigation link above.</p></noscript></div>
+    <noscript><p>Enable JavaScript to use the replay. The simulator catalogue is available from the navigation link above.</p></noscript>
+<section class="sim-guide" id="guide-native" data-sim-guide="native" aria-labelledby="guide-native-title">
+<h2 id="guide-native-title">How to use: When does it slip?</h2>
+<p class="sim-guide-purpose">Compare how two other engines treat the same ramp contact as the live MuJoCo lab. <span class="sim-guide-outcome">You end with: Recorded downslope travel for three friction values in each engine.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>In the Task tab choose Genesis World or Gazebo Harmonic in the Simulator menu.</li><li>Choose a value in the Sliding friction menu.</li><li>Press Run to play, or Step to move one frame.</li><li>Press Export to download the selected recorded run.</li></ol>
+<p><strong>A first change to compare:</strong> Play friction 0.25 in both simulators and compare downslope displacement.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>Recorded output from Genesis World and Gazebo, run on our computer. Nothing is recomputed in your browser.</dd></div>
+<div><dt>You need</dt><dd>Any modern browser.</dd></div>
+<div><dt>Reading the result</dt><dd>Downslope displacement and cube height come from the engine&#39;s recorded poses. Each engine uses its own contact model, so small differences are expected.</dd></div>
+<div><dt>What Export gives you</dt><dd>Export downloads the selected engine and friction run with the current frame. The separate link below the lab downloads every recorded trace.</dd></div>
+<div><dt>Not established</dt><dd>Choosing another setting selects another recording; no physics runs here.</dd></div>
+<div><dt>Next</dt><dd><a href="/simulators/#experiment">Run the same ramp live in MuJoCo</a> · <a href="/simulators/genesis-world/">Genesis World profile</a></dd></div>
+</dl></div></section></div>
+<div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/education-contact/">Learn motion and contact</a>, step 5 of 6. <strong>Next:</strong> <a href="/simulators/recipes/#dm-control-cartpole">dm_control: cartpole swing-up</a>. <span class="eco-why">Why: Meet a standard control task with observations, actions and rewards.</span> <span class="eco-carry">Carry forward: Why solver settings matter.</span></li><li><strong>Related:</strong> <a href="/simulators/#experiment">Contact and friction threshold</a>. <span class="eco-why">At what slope and friction does a block start to slide?</span></li><li><strong>Related:</strong> <a href="/simulators/#newton">Newton contact replay</a>. <span class="eco-why">How do four friction conditions change a drop and slide in Newton?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>

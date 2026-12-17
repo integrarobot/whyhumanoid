@@ -801,3 +801,77 @@ body:has(.simulators-lab, .simulator-workbench, .simulator-profile) > :is(.top, 
     border-top: 1px solid var(--line-2);
   }
 }
+/* Ecosystem views (16 December 2026): entries, goals, chooser, pathways, recipes and layers. */
+.eco-entries { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; margin:20px 0 0; background:var(--line-2); border:1px solid var(--line-2); }
+.eco-entries a { display:flex; flex-direction:column; gap:4px; padding:14px 16px; background:var(--ink-0); text-decoration:none; min-height:44px; }
+.eco-entries a:hover, .eco-entries a:focus-visible { background:var(--ink-1); }
+.eco-entries strong { color:var(--amber-hi); font:500 var(--fs-control)/1.3 var(--f-mono); }
+.eco-entries span { color:var(--bone-2); font-size:var(--fs-small); }
+.eco-goals { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; padding:14px 0 22px; border-bottom:1px solid var(--line-2); font-size:var(--fs-small); }
+.eco-goals span { color:var(--bone-2); }
+.eco-goals a { text-underline-offset:5px; min-height:24px; }
+.eco-section { border-top:1px solid var(--line-2); padding-top:32px; margin:40px 0; }
+.eco-section.eco-compact { border-top:0; padding-top:0; margin-top:8px; }
+.eco-list { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px 28px; }
+.eco-list li { line-height:1.5; }
+.eco-list li > span:not(.eco-mode), .eco-meta { color:var(--bone-2); font-size:var(--fs-small); }
+.eco-mode { color:var(--amber-hi); font:500 var(--fs-caption)/1.4 var(--f-mono); }
+.eco-chooser { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); gap:12px 16px; margin:20px 0; }
+.eco-chooser label, .eco-layers label { display:grid; min-width:0; gap:6px; font-size:var(--fs-small); color:var(--bone-2); }
+.eco-chooser select, .eco-layers select { min-height:44px; padding:8px 10px; background:var(--ink-1); color:var(--bone); border:1px solid var(--line-2); border-radius:0; font:inherit; width:100%; min-width:0; max-width:100%; }
+.eco-chooser[hidden], .eco-results[hidden], .eco-summary[hidden], .eco-layers[hidden], .eco-verdict[hidden], .eco-empty[hidden], .eco-all[hidden], .eco-option[hidden] { display:none; }
+.eco-results ol, .eco-all { padding-left:1.3em; display:grid; gap:12px; }
+.eco-results h3 { margin:24px 0 8px; font-size:var(--fs-card-sub); }
+.eco-reasons { display:block; color:var(--bone-2); font-size:var(--fs-small); }
+.eco-reasons .eco-unmet { color:var(--amber); }
+.eco-support, .eco-note, .eco-caveat { display:inline-block; color:var(--bone-2); font-size:var(--fs-small); margin-right:.6em; }
+.eco-caveat { color:var(--amber); }
+.eco-summary { color:var(--bone); font-size:var(--fs-small); }
+.eco-steps { padding-left:1.4em; display:grid; gap:20px; }
+.eco-card { border:1px solid var(--line-2); padding:16px 18px; background:var(--ink-1); }
+.eco-card h2, .eco-card h3 { margin:4px 0 8px; border:0; padding:0; }
+.eco-kind { margin:0; color:var(--amber-hi); font:500 var(--fs-label)/1.4 var(--f-mono); }
+.eco-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px 20px; margin:10px 0; }
+.eco-facts dt { color:var(--bone-2); font-size:var(--fs-meta); }
+.eco-facts dd { margin:2px 0 0; }
+.eco-routes { display:flex; flex-wrap:wrap; gap:8px 18px; }
+.eco-route { min-height:34px; display:inline-flex; gap:8px; align-items:center; }
+.eco-recipe { border-top:1px solid var(--line-2); padding-top:20px; margin-top:28px; }
+.eco-recipe p, .eco-recipe li, .eco-continue li { overflow-wrap:anywhere; }
+.eco-recipe pre { overflow-x:auto; background:var(--ink-1); border:1px solid var(--line-2); padding:12px; font-size:var(--fs-meta); }
+.eco-recipe[data-status="not-executed"] .eco-kind { color:var(--bone-2); }
+.eco-layers { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px 16px; margin:20px 0; }
+.eco-verdict { border-left:2px solid var(--amber); padding:10px 16px; background:var(--ink-1); }
+.simulators-lab .engine .simulator-roles { margin:6px 0 0; color:var(--bone-2); font:500 var(--fs-caption)/1.4 var(--f-mono); }
+.simulator-role-filter { display:block; font-size:var(--fs-small); color:var(--bone-2); }
+.simulator-role-filter select { display:block; min-height:44px; margin-top:6px; padding:8px 10px; background:var(--ink-1); color:var(--bone); border:1px solid var(--line-2); border-radius:0; font:inherit; }
+.simulator-role-filter { max-width: 100%; flex-wrap: wrap; min-width: 0; }
+.simulator-role-filter select { max-width: 100%; min-width: 0; }
+.eco-continue { margin:28px 0 12px; padding:16px 18px; border:1px solid var(--line-2); }
+.eco-continue h2, .eco-continue h3 { margin:0 0 10px; font-size:var(--fs-card-sub); }
+.eco-continue ul { margin:0 0 10px; padding-left:1.2em; display:grid; gap:8px; }
+.eco-continue .eco-why, .eco-continue .eco-carry { color:var(--bone-2); font-size:var(--fs-small); }
+.eco-continue-wrap { padding-top:0; }
+
+/* Editorial guides (WH-SIMULATORS-COPY-20261216-01): quick starts above each lab, full guides below. */
+.sim-quick { max-width:100ch; margin:12px 0 16px; padding:10px 14px; border-left:2px solid var(--amber); color:var(--bone); font-size:var(--fs-small); line-height:1.6; }
+.sim-quick a { white-space:nowrap; }
+.sim-guide { border-top:1px solid var(--line-2); margin:28px 0; padding-top:20px; max-width:120ch; }
+.sim-guide-purpose { color:var(--bone); max-width:90ch; }
+.sim-guide-outcome { display:block; color:var(--bone-2); margin-top:6px; }
+.sim-guide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px 32px; }
+.sim-guide ol { padding-left:1.4em; line-height:1.6; }
+.sim-guide dl, .sim-terms, .sim-use dl { margin:0; display:grid; gap:10px; }
+.sim-guide dt, .sim-terms dt, .sim-use dt { font:500 var(--fs-label)/1.4 var(--f-mono); color:var(--amber-hi); }
+.sim-guide dd, .sim-terms dd, .sim-use dd { margin:2px 0 0; color:var(--bone-2); line-height:1.55; overflow-wrap:anywhere; }
+.sim-explainer, .sim-uses { max-width:120ch; }
+.sim-use-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin:16px 0 24px; }
+.sim-use { border:1px solid var(--line-2); padding:16px; }
+.sim-use h3 { margin:0 0 6px; }
+.sim-use-q { color:var(--bone); }
+.sim-brief { padding-left:1.4em; line-height:1.6; max-width:90ch; }
+.sim-glossary summary, .sim-chooser-help summary { cursor:pointer; min-height:32px; padding:4px 0; }
+.sim-page-intro { max-width:90ch; color:var(--bone); border-left:2px solid var(--amber); padding-left:14px; }
+.sim-use-profile { border:1px solid var(--line-2); padding:16px 18px; margin:20px 0; }
+.sim-recipe-intro { margin:12px 0; }
+@media (max-width:720px) { .sim-guide-grid { grid-template-columns:minmax(0,1fr); } }

@@ -11,10 +11,12 @@ import { COUNTRY_KEYS, FACETS, FACET_LABELS, SYNONYMS, STOPWORDS, isKnownTag, ta
 import { countriesIn, GEO_ALIASES, REGIONS, geoReasons, integratorInRegion, regionTagSql, reportRegions } from './geo.js';
 import { STATUS_LABELS } from '../public/projection.js';
 import { REPORTS_CATEGORY, matchesTerms, reportSearchDocs } from '../reports/search.js';
+import { providerSearchDocs } from '../data-atlas/search.js';
 import { readerValues } from './display.js';
 import { verificationForRow } from '../verification/snapshot.js';
 import { readPublicOtherRobots } from '../other-robots/public.js';
 import { otherRobotSearchIndex } from './other-robots.js';
+import { explicitGeneration, identitySql, matchesIdentity, subjectSql, versionSql } from './identity.js';
 
 export const PAGE_SIZE = 20;
 const MAX_TERMS = 8;
@@ -116,6 +118,9 @@ function describe(datasetId, d) {
       return d.statement
         ? { title: d.statement, subtitle: d.source, names: [d.statement], context: 'limits' }
         : { title: '', subtitle: d.publisher, names: [d.publisher, d.authors], context: 'scope' };
+    case 'dataset-providers':
+      // Published dataset providers (server/src/data-atlas/search.js): the name is the title; the summary is the context.
+      return { title: '', subtitle: '', names: [], context: 'summary' };
     case 'data-space':
       return { title: d.topic || d.record_id, subtitle: join(d.workstream, d.epistemic_status), names: [d.topic, d.record_id], context: 'finding_or_proposal' };
     default: {
@@ -279,10 +284,13 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // The legacy table does not contain the structured models/cases already published in the atlas. Read that same
   // validated resource at query time so a missing model is fixed without importing or rewriting search_docs.
   let structured = { documents: [] }, otherRobotsSnapshot = null, atlasUnavailable = false;
+  // An explicit version ("Stretch Gen 2") must be named as such by a result, in every source (identity.js).
+  let identity = explicitGeneration(q);
   if (fetchPublic && (!cat || cat === 'other-robots')) {
     try {
       const atlas = await readPublicOtherRobots(fetchPublic);
-      structured = otherRobotSearchIndex(atlas, q);
+      structured = otherRobotSearchIndex(atlas, q, identity);
+      identity = structured.identity;
       otherRobotsSnapshot = { exported_at: atlas.exported_at, content_sha256: atlas.content_sha256 };
     } catch (e) {
       if (e.code !== 'atlas_unavailable') throw e;
@@ -303,9 +311,12 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     where.push(`(dataset NOT IN (${gated.map(() => '?').join(', ')}) OR (dataset IN (${listed.map(() => '?').join(', ')}) AND row_id IN (SELECT row_id FROM premium_rows WHERE premium_rows.dataset = search_docs.dataset AND visibility = 'customer' AND preview_data IS NOT NULL)))`);
     params.push(...gated, ...listed);
   }
+  // What this scope may search, before any query word: also the set in which an exact version is looked up below.
+  const accessible = { where: [...where], params: [...params] };
   // Geographic terms: the integrators whose stated service coverage is in the region (free, the same in both scopes).
   const geoTerms = terms.filter((t) => t.geo);
-  const textTerms = terms.filter((t) => !t.geo);
+  // The words of an explicit generation are matched together with the name they qualify, never one by one.
+  const textTerms = terms.filter((t) => !t.geo && !identity?.tokens.has(t.word));
   let integratorRows = [];
   if (geoTerms.length) integratorRows = ((await db.prepare("SELECT row_id, data FROM premium_rows WHERE dataset = 'integrators' AND visibility = 'customer'").all()).results ?? []).map((r) => ({ id: r.row_id, data: JSON.parse(r.data) }));
   for (const g of geoTerms) where.push(regionTagSql(g.geo, integratorRows.filter((r) => integratorInRegion(r.data, g.geo)).map((r) => r.id)));
@@ -314,6 +325,12 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     // Words match from their start ("tend" finds "tending", not "attending"); words of up to 3 characters match whole.
     params.push(...t.alts.map((a) => (a.length <= 3 ? `% ${likeEscape(a)} %` : `% ${likeEscape(a)}%`)));
   }
+  if (identity) {
+    const condition = identitySql(identity);
+    where.push(condition.sql);
+    params.push(...condition.params);
+  }
+  const matchesQuery = (doc) => matchesTerms(doc, textTerms) && (!identity || matchesIdentity(doc, identity));
   const { results: fromDb = [] } = await db
     .prepare(`SELECT dataset, row_id, position, title, subtitle, names, tags, link FROM search_docs WHERE ${where.join(' AND ')}`)
     .bind(...params)
@@ -323,22 +340,49 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // D1 companies outside the current public-page snapshot retain their existing discovery behaviour.
   const profilesById = new Map(companyDocuments.map(d => [d.row_id, d]));
   const publicCompanies = companyDocuments.filter(doc =>
-    matchesTerms(doc, textTerms) &&
+    matchesQuery(doc) &&
     geoTerms.every(g => countriesIn(g.geo).some(c => doc.tags.includes('|hq:' + c + '|') || doc.tags.includes('|site:' + c + '|'))));
   const companies = new Map(fromDb.filter(d => d.dataset === 'companies').map(d => [d.row_id, { ...d, link: profilesById.get(d.row_id)?.link || d.link }]));
   for (const doc of publicCompanies) companies.set(doc.row_id, doc);
   // Reports documents join before any filter, count, facet, snippet or page is computed: they are free and the same
   // for both scopes, so they pass the access matrix as they are.
+  // Published dataset providers (16 Dec 2026) join the same way, under Datasets, from the published Data Atlas. A
+  // region term never matches them: collection geography is potential capture, not service coverage. One document per
+  // canonical provider: a D1 row that ever carried the same id is dropped rather than listed twice.
+  const providers = geoTerms.length ? [] : providerSearchDocs().filter(matchesQuery);
+  const providerIds = new Set(providerSearchDocs().map((doc) => doc.row_id));
+  // Atlas models and cases were already limited to the requested model or version when their documents were built.
   const structuredMatches = structured.documents.filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => countriesIn(g.geo).some((c) => doc.tags.includes('|site:' + c + '|'))));
   // Keep legacy-only findings searchable. Suppress a covered directory listing only when this query also finds
   // one of its canonical models; the old record and every old field remain available through get_rows.
   const coveredLegacyNames = new Set(structuredMatches.filter((d) => d.record_type === 'model').map((d) => norm(d.legacy_name)).filter(Boolean));
   const results = [
-    ...fromDb.filter(d => d.dataset !== 'companies' && !(d.dataset === 'other-robots' && coveredLegacyNames.has(norm(d.title)))),
+    ...fromDb.filter(d => d.dataset !== 'companies' &&
+      !(d.dataset === 'datasets' && providerIds.has(d.row_id)) &&
+      !(d.dataset === 'other-robots' && coveredLegacyNames.has(norm(d.title)))),
     ...companies.values(),
-    ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo))),
+    ...reportSearchDocs().filter((doc) => matchesQuery(doc) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo))),
+    ...providers,
     ...structuredMatches,
   ];
+
+  // An exact version that no record names is a stated gap, never another version's result. Only said when every source
+  // was read and the name itself is known; looked up without the other query words, so "Proxie Gen 2 unloading" with
+  // no match does not claim that Proxie Gen 2 is missing.
+  let identityGap = null;
+  if (identity && otherRobotsSnapshot && !structured.exact.length) {
+    const version = versionSql(identity), subject = subjectSql(identity);
+    const row = await db
+      .prepare(`SELECT COUNT(*) AS named, COALESCE(SUM(CASE WHEN ${version.sql} THEN 1 ELSE 0 END), 0) AS exact FROM search_docs WHERE ${[...accessible.where, subject.sql].join(' AND ')}`)
+      .bind(...version.params, ...accessible.params, ...subject.params)
+      .first();
+    if (!row.exact && (structured.known.length || row.named)) identityGap = {
+      requested: identity.requested,
+      status: 'exact_version_not_recorded',
+      known_models: structured.known.slice(0, 10),
+      note: 'No catalogue record names this exact version. Known models are listed as recorded, not as equivalents; any results only mention the phrase.',
+    };
+  }
 
   // Filters: categories and tags. Within one facet any chosen value matches; across facets all must match.
   const byFacet = new Map();
@@ -373,6 +417,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // Snippets from the same scope's values only: the public values of the public rows, or the full values.
   const dataOf = new Map();
   for (const spec of DATASETS) {
+    // Dataset providers and atlas models and cases carry their own public values.
     const ids = slice.filter((x) => x.dataset === spec.id && !x.data).map((x) => x.row_id);
     if (!ids.length) continue;
     const sql = scope === 'full'
@@ -383,6 +428,10 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   }
   for (const doc of slice) if (doc.data) dataOf.set(`${doc.dataset}|${doc.row_id}`, doc.data);
   const out = slice.map((doc) => {
+    if (doc.provider) {
+      // The provider's limitations and sources are returned whole in `provider`; the snippet only shows where the query matched.
+      return { category: doc.dataset, category_title: CATEGORY_BY_ID.get(doc.dataset).title, id: doc.row_id, kind: doc.provider.kind, title: doc.title, subtitle: doc.subtitle, link: doc.link, tags: [], snippet: snippet('dataset-providers', doc.data, textTerms), provider: doc.provider };
+    }
     const data = readerValues(doc.dataset, dataOf.get(`${doc.dataset}|${doc.row_id}`));
     // Why a geographic term matched: the recorded field and value, with its region.
     const geography = geoTerms.flatMap((g) => geoReasons(doc, g.geo, { data: dataOf.get(`${doc.dataset}|${doc.row_id}`), tagLabel }));
@@ -419,6 +468,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     categories,
     active: active.map((t) => ({ id: t, label: tagLabel(t), facet: FACET_LABELS[t.split(':')[0]] })),
     category: cat || null,
+    ...(identityGap ? { identity_gap: identityGap } : {}),
     ...(otherRobotsSnapshot ? { other_robots_snapshot: otherRobotsSnapshot } : {}),
     ...(atlasUnavailable ? { incomplete: true, unavailable_sources: [{ category: 'other-robots', error: 'atlas_unavailable' }] } : {}),
   };

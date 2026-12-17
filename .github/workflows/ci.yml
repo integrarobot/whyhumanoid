@@ -117,7 +117,7 @@ jobs:
       - name: Deployment case history (optional Deployment Updates tab; public projection only, append-only receipts; absent until its first reviewed export)
         run: node --no-warnings tools/export-deployment-updates.mjs --check
       - name: Other Robots atlas (six optional tabs, strict JSON cells, vocabularies, references, sources; valid before its first export) and the icon-led task, family and category navigation
-        run: node --no-warnings tools/export-other-robots.mjs --check && node --no-warnings --test tools/test-other-robots.mjs tools/test-nav-icons.mjs
+        run: node --no-warnings tools/export-other-robots.mjs --check && node --no-warnings --test tools/test-other-robots.mjs tools/test-nav-icons.mjs && node --no-warnings tools/export-robot-scope.mjs --check && node --no-warnings --test tools/test-robot-scope.mjs
       - name: Commercial offers (four optional tabs, contract 1.0.0, versions, references, sources; no unknown price as zero; comparisons without totals unless complete)
         run: node --no-warnings tools/export-offers.mjs --check && node --no-warnings --test tools/test-offers.mjs
       - name: Actuation supply chain pilot (four optional tabs, evidence distinctions, published product references, sources; page, entry links and passport back links)
@@ -132,6 +132,8 @@ jobs:
         run: node --no-warnings tools/export-power-electronics-supply-chain.mjs --check && node --no-warnings --test tools/test-power-electronics.mjs
       - name: Robot and company pages, sitemap and 404 are the build of public inputs; every Deployments case page has a distinct title from public values
         run: node tools/build-pages.mjs --check && node tools/export-public.mjs --check && node --no-warnings --test tools/test-deployment-titles.mjs
+      - name: Industrial diversification campaign drafts (ten sourced cases in parity, bilingual pages gated until EUR checkout and deliverables exist, casebook PDFs current)
+        run: node --no-warnings --test tools/test-diversification.mjs
       - name: Headless render of the page; sitemap lastmod policy and JSON-LD (test-seo-metadata)
         working-directory: tools
         run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-history-mobile.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-benchmark-explorer.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs test-robot-hardware.mjs test-robot-history.mjs test-anatomy.mjs test-deployment-updates.mjs test-robot-model-explorer.mjs test-seo-metadata.mjs
@@ -166,6 +168,8 @@ jobs:
         run: node --no-warnings tools/verify-planner-procurement.mjs
       - name: Versioned locomotion policies (source hashes, independent ONNX vectors and real browser dynamics)
         run: node --test tools/test-locomotion.mjs tools/test-locomotion-world.mjs tools/test-simulator-library.mjs tools/test-simulator-workbench.mjs && node tools/verify-locomotion.mjs && node tools/verify-simulator-workbench.mjs
+      - name: Simulators ecosystem (registry, pathways, chooser, recipes, recorded manipulation runs; every original profile and adapter kept)
+        run: node --no-warnings tools/simulators-ecosystem.mjs --check && node --no-warnings --test tools/test-simulators-ecosystem.mjs tools/test-simulators-editorial.mjs tools/test-task-engines.mjs && node tools/verify-simulators-ecosystem.mjs
       - name: Robot Simulator Builder download (frozen ZIP, page, Simulators entry; real browser, published CSP, keyboard, five widths)
         run: node --test tools/test-simulator-builder.mjs && node tools/verify-simulator-builder.mjs
       - name: Palletizing flow lab in a real browser (published CSP, reference scenarios, controls, two widths, no JavaScript, entry links)

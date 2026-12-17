@@ -661,7 +661,18 @@
     const facets = data.facets.map((f) => `<div class="gs-group" role="group" aria-label="${esc(f.label)}"><span class="lbl">${esc(f.label)}</span>${f.values.map((v) => `<button type="button" class="gs-chip" data-tag="${esc(v.id)}" aria-pressed="${v.active}">${esc(v.label)} <span class="n">${v.count}</span></button>`).join('')}</div>`).join('');
     const openFilters = anyFilter || (window.matchMedia?.('(min-width: 701px)').matches ?? true);
     const filters = cats || facets ? `<details class="gs-filters"${openFilters ? ' open' : ''}><summary>Filters${anyFilter ? ` · ${data.active.length + (data.category ? 1 : 0)} active` : ''}</summary><div class="gs-groups">${cats}${facets}</div></details>` : '';
-    const results = data.results.map((r) => `<li><div class="gs-meta"><span class="lbl">${esc(r.category_title)}</span></div><a class="gs-title" href="${r.link.startsWith('/') ? `https://whyhumanoid.com${esc(r.link)}` : `#${esc(r.link)}`}" data-res>${esc(r.title)}</a>${r.subtitle ? `<div class="gs-sub">${esc(r.subtitle)}</div>` : ''}${marked(r.snippet)}</li>`).join('');
+    // A published dataset provider (16 Dec 2026) shows its evidence status, review date, full limitations and sources
+    // with the result, never only inside a cut snippet.
+    const providerBlock = (p) => !p ? '' :
+      `<div class="gs-prov"><p class="gs-warn"><span class="lbl">Evidence</span> ${esc(p.evidence_label)} · reviewed ${esc(p.reviewed_at)}</p>` +
+      `<p class="gs-lim"><span class="lbl">Limitations</span> ${esc(p.limitations)}</p>` +
+      `<p class="gs-src"><span class="lbl">Sources</span> ${p.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a>`).join(' · ')}</p></div>`;
+    const results = data.results.map((r) => `<li><div class="gs-meta"><span class="lbl">${esc(r.category_title)}</span>${r.provider ? '<span class="lbl">Data provider</span>' : ''}</div><a class="gs-title" href="${r.link.startsWith('/') ? `https://whyhumanoid.com${esc(r.link)}` : `#${esc(r.link)}`}" data-res>${esc(r.title)}</a>${r.subtitle ? `<div class="gs-sub">${esc(r.subtitle)}</div>` : ''}${marked(r.snippet)}${providerBlock(r.provider)}</li>`).join('');
+    // An exact robot version the catalogue does not record: say so, with the models it does record under that name.
+    const gap = data.identity_gap;
+    const gapNote = gap
+      ? `<p class="db-hint" role="status" data-identity-gap>No catalogue record names the exact version “${esc(gap.requested)}”.${gap.known_models.length ? ` Recorded models with that name: ${gap.known_models.map((m) => esc(`${m.manufacturer} ${m.name}`)).join('; ')}.` : ''}${data.total ? ' The results below only mention it.' : ''}</p>`
+      : '';
     const none = data.incomplete
       ? '<div class="gs-none db-empty"><p>Some catalogue results are temporarily unavailable. Try again shortly.</p></div>'
       : `<div class="gs-none db-empty"><p>No results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
@@ -671,7 +682,7 @@
     panel.innerHTML =
       `<div class="db-panel-head"><div><span class="lbl">Search · ${visitor ? 'free data' : 'every row'}</span><h2 id="gs-head" tabindex="-1">${data.total} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
       `<p class="db-hint">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'Every row and field of every category.'}</p></div></div>` +
-      (data.incomplete ? '<p class="db-hint" role="status">Other Robots model and case search is temporarily unavailable. The results below may be incomplete.</p>' : '') + activeChips + filters +
+      (data.incomplete ? '<p class="db-hint" role="status">Other Robots model and case search is temporarily unavailable. The results below may be incomplete.</p>' : '') + gapNote + activeChips + filters +
       (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none);
     const memo = scrollMemo.get(key);
     if (memo !== undefined) { window.scrollTo(0, memo); scrollMemo.delete(key); }
@@ -999,9 +1010,12 @@
     if (!ORD.services) { const { status, data } = await api('/v1/reports/services', { auth: false }); ORD.services = status === 200 ? data : null; }
     return ORD.services;
   }
-  async function formFor(service, intake = false) {
-    const key = service + (intake ? ':intake' : '');
-    if (!ORD.forms[key]) { const { status, data } = await api(`/v1/reports/questionnaire/${service}${intake ? '?intake=1' : ''}`, { auth: false }); if (status === 200) ORD.forms[key] = data; }
+  // A request keeps the form version it was answered with: the Spanish diversification form (17 Dec 2026) is fetched by
+  // its version, so its answers are never shown or validated against the English labels.
+  const SPANISH_FORM = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}\.es\.\d+$/.test(v);
+  async function formFor(service, intake = false, version = null) {
+    const es = intake && SPANISH_FORM(version), key = service + (intake ? ':intake' : '') + (es ? ':' + version : '');
+    if (!ORD.forms[key]) { const { status, data } = await api(`/v1/reports/questionnaire/${service}${intake ? '?intake=1' : ''}${es ? '&version=' + encodeURIComponent(version) : ''}`, { auth: false }); if (status === 200) ORD.forms[key] = data; }
     return ORD.forms[key];
   }
 
@@ -1085,11 +1099,14 @@
     if(ORD.flushing) await ORD.flushing.catch(()=>{});
     const r=await api('/v1/reports/requests/'+encodeURIComponent(id)); if(stale(t)) return;
     if(r.status!==200) {loaded(); panel.innerHTML='<h2 id="db-title">Request not found</h2><p>Sign in with the email address used for this request.</p>'; return;}
-    const q=r.data.request, automation=r.data.automation, form=await formFor(q.service,true); if(stale(t)) return; loaded();
+    const q=r.data.request, automation=r.data.automation;
+    // A Spanish request is continued on the Spanish request page, never in this English view.
+    if(SPANISH_FORM(q.form_version)) { location.replace('/es/diversificacion-industrial/solicitud/#solicitud='+encodeURIComponent(id)); return; }
+    const form=await formFor(q.service,true,q.form_version); if(stale(t)) return; loaded();
     if(q.case_id) {panel.innerHTML=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>This request is managed in your Deployment Planner case: its information comes from the case, with no second form.</p><p><a class="btn" href="#planner/${esc(q.case_id)}/diagnostic">Open the case</a></p>`; return;}
     if(!form) {panel.innerHTML='<p>The form could not be loaded. Please try again.</p>'; return;}
     const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
-    const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within 24 hours of confirmed payment.</p>`;
+    const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within ${q.service==='component-manufacturing-study'?'7 days':'24 hours'} of confirmed payment.</p>`;
     const note=q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '';
     const help=`<p class="lbl">Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>. Estimates, ranges and “Unknown” are welcome: we check whether the information is sufficient before offering payment.</p>`;
     if(!q.editable) {
@@ -1129,7 +1146,7 @@
     mark('ops'); const t=claim('Review company information'),panel=$('db-panel');
     const r=await api('/v1/ops/requests/'+encodeURIComponent(id)); if(stale(t))return; loaded();
     if(r.status!==200){await showMfaGate(panel,r.data.error);return;}
-    const q=r.data.request,form=await formFor(q.service,true);if(stale(t))return;
+    const q=r.data.request,form=await formFor(q.service,true,q.form_version);if(stale(t))return;
     panel.innerHTML=`<p><a href="#ops">Operator queue</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p>${esc(q.account_email)} · ${esc(id)} · ${esc(human(q.status))} · revision ${q.revision}</p>`+requestAnswers(form,q.answers||{})+
       (q.status==='submitted'?'<h3>Information sufficiency review</h3><p>Confirm the business question, actual process or transferable capability, baseline and economics, constraints, evidence and uncertainties, responsible team and test criteria. Ask for missing information before accepting payment.</p><label><input id="review-sufficient" type="checkbox"> I have reviewed this revision and the information is sufficient to produce the report.</label><p><label>Review note / missing information <textarea id="review-note" rows="4" maxlength="2000"></textarea></label></p><div class="row"><button class="btn" data-review="approve" type="button">Approve and email payment link</button><button class="btn ghost" data-review="needs_information" type="button">Request more information</button><button class="btn ghost" data-review="reject" type="button">Decline request</button></div>':`<p>${esc(q.review_note||'')} ${q.order_id?`<a href="#ops/${esc(q.order_id)}">Open paid order</a>`:''}</p>`)+
       `<h3>Email delivery</h3><ul class="ord-list">${(q.outbox||[]).map(m=>`<li>${esc(m.kind)} → ${esc(m.to_email)} · ${esc(m.status)}${m.status!=='sent'?` <button class="btn ghost" data-request-retry="${esc(m.id)}" type="button">Retry</button>`:''}</li>`).join('')}</ul>`;

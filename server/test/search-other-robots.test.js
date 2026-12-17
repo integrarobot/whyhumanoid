@@ -158,6 +158,137 @@ test('missing or invalid atlas is disclosed as incomplete search, without exposi
   } finally { await client.close(); }
 });
 
+test('a case is found by its published site, by HTTP and MCP, in its category and in the global search', async () => {
+  const ctx = await fixture(), client = await connect(ctx);
+  try {
+    for (const [query, id] of [
+      ['Haldensleben', HERMES],
+      ['Falset', 'OR-C-FERMATOR-FALSET-MIR1200'],
+      ['Milwaukie', 'OR-C-BOBS-RED-MILL-UR20'],
+      ['Sengkang General Hospital', 'OR-C-SKH-MIR250-HOSPITAL-LOGISTICS'],
+    ]) {
+      const actual = await http(ctx, query);
+      const hit = actual.results.find((x) => x.id === id);
+      assert.ok(hit, query);
+      assert.equal(hit.record_type, 'case');
+      assert.equal(hit.link, `/other-robots/cases/#${id}`);
+      assert.equal(actual.identity_gap, undefined);
+      assert.deepEqual(parse(await client.callTool({ name: 'search_catalogue', arguments: { query, category: 'other-robots' } })), actual, query);
+      const global = await (await ctx.call('GET', '/v1/search?q=' + encodeURIComponent(query))).json();
+      assert.ok(ids(global).has(id), `${query}: global`);
+    }
+    // The only field that names this town is the site.
+    assert.equal((await http(ctx, 'Milwaukie')).results[0].snippet.field, 'site');
+    // A case without a reviewed model names none, although its text mentions one.
+    const sengkang = (await http(ctx, 'Sengkang')).results.find((x) => x.record_type === 'case');
+    assert.deepEqual(sengkang.identity.model_ids, []);
+  } finally { await client.close(); }
+});
+
+test('counts and pages cover the atlas and the legacy directory once each', async () => {
+  const ctx = await fixture();
+  const get = async (page) => (await ctx.call('GET', `/v1/search?category=other-robots&page=${page}`)).json();
+  const first = await get(1), seen = [];
+  for (let page = 1; page <= first.pages; page += 1) seen.push(...(await get(page)).results.map((x) => x.id));
+  assert.equal(seen.length, first.total);
+  assert.equal(new Set(seen).size, seen.length);
+  assert.equal(first.categories.find((c) => c.id === 'other-robots').count, first.total);
+  for (const x of [...atlas().models.map((m) => m.model_id), ...atlas().cases.map((c) => c.case_id)]) assert.ok(seen.includes(x), x);
+});
+
+// A humanoid whose text mentions "stretch" and whose own name is another robot's "Gen 2", and a paid field that names
+// the requested version: the two ways a version could be answered wrongly or leaked.
+async function versionFixture() {
+  const workbook = fixtureWorkbook();
+  const humanoids = DATASETS_BY_ID.get('humanoids');
+  const optimus = { Lab: 'Tesla', Robot: 'Optimus Gen 2', Web: 'https://example.com/optimus', 'Buyer checks': 'Fictional: check how far the arms stretch' };
+  workbook[humanoids.tab].push(humanoids.headers.map((h) => optimus[h] ?? 'Not disclosed'));
+  const deployments = DATASETS_BY_ID.get('deployments');
+  workbook[deployments.tab][1][deployments.headers.indexOf('task_description')] = 'Fictional paidsentinel: Stretch Gen 2 trial';
+  const ctx = await setup({ workbook });
+  ctx.publicFiles.set(OTHER_ROBOTS_PATH, JSON.stringify(atlas()));
+  const get = async (q, { category = '', token } = {}) => {
+    const r = await ctx.call('GET', `/v1/search?category=${category}&q=${encodeURIComponent(q)}`, { token });
+    assert.equal(r.status, 200);
+    return r.json();
+  };
+  return { ctx, get };
+}
+const OPTIMUS = 'Optimus Gen 2 by Tesla';
+const titles = (r) => r.results.map((x) => x.title);
+
+test('an unrecorded exact version is a stated gap, never another robot, maker or version', async () => {
+  const { ctx, get } = await versionFixture();
+  for (const query of ['Stretch Gen 2', 'stretch gen2', 'Stretch generation 2', 'second-generation Stretch', 'Stretch 2nd generation', 'Stretch segunda generación', 'Stretch 2']) {
+    const r = await get(query);
+    assert.equal(r.total, 0, query);
+    assert.equal(r.identity_gap.status, 'exact_version_not_recorded', query);
+    assert.deepEqual(new Set(r.identity_gap.known_models.map((m) => m.model_id)), new Set([BD, HELLO3, HELLO4]), query);
+    assert.equal(r.identity_gap.known_models.find((m) => m.model_id === BD).version, null, 'no inferred generation');
+  }
+  // A named maker keeps the gap to its own robots, and a model number is not read as a generation.
+  const bd = await get('Boston Dynamics Stretch 3');
+  assert.equal(bd.total, 0);
+  assert.deepEqual(bd.identity_gap.known_models.map((m) => m.model_id), [BD]);
+  assert.equal((await get('Hello Robot Stretch Gen 3')).total, 0);
+  // This case's limitations mention "X10 Gen 2" precisely to say that it is not evidence for it.
+  const x10 = await get('Skydio X10 Gen 2', { category: 'other-robots' });
+  assert.equal(x10.total, 0);
+  assert.deepEqual(x10.identity_gap.known_models.map((m) => m.model_id), ['OR-M-SKYDIO-X10']);
+  // MCP and the Planner state the same gap.
+  const client = await connect(ctx);
+  try {
+    const mcp = parse(await client.callTool({ name: 'search_catalogue', arguments: { query: 'Stretch Gen 2' } }));
+    assert.deepEqual(mcp, await get('Stretch Gen 2'));
+  } finally { await client.close(); }
+  const planner = JSON.parse(await runTool('search_catalogue', JSON.stringify({ query: 'Stretch Gen 2', category: '' }), {
+    db: ctx.db, scope: 'preview', registry: createRegistry(), siteOrigin: 'https://whyhumanoid.com', appUrl: 'https://whyhumanoid.com/app/',
+    fetchPublic: async (path) => new Response(ctx.publicFiles.get(path), { headers: { 'content-type': 'application/json' } }),
+  }));
+  assert.equal(planner.identity_gap.requested, 'stretch gen 2');
+});
+
+test('recorded exact versions are still found, and unrelated words never turn one into a gap', async () => {
+  const { get } = await versionFixture();
+  for (const query of ['Optimus Gen 2', 'Tesla Optimus Gen 2', 'Tesla Gen 2', 'Gen 2 Optimus', 'second generation Optimus']) {
+    const r = await get(query);
+    assert.ok(titles(r).includes(OPTIMUS), query);
+    assert.equal(r.identity_gap, undefined, query);
+  }
+  assert.ok(!titles(await get('Optimus Gen 9')).includes(OPTIMUS));
+  assert.equal((await get('Optimus Gen 9')).identity_gap.requested, 'optimus gen 9');
+  for (const [query, id] of [['Proxie Gen 2', 'OR-M-COBOT-PROXIE-GEN2'], ['CyberDog second generation', 'OR-M-XIAOMI-CYBERDOG2'], ['Serve Gen 3', 'OR-M-SERVE-GEN3'], ['CyberDog 2', 'OR-M-XIAOMI-CYBERDOG2'], ['Stretch 4', HELLO4]]) {
+    const r = await get(query, { category: 'other-robots' });
+    assert.deepEqual(r.results.filter((x) => x.record_type === 'model').map((x) => x.id), [id], query);
+    assert.equal(r.identity_gap, undefined, query);
+  }
+  const gap = (await get('Proxie Gen 3')).identity_gap;
+  assert.deepEqual(gap.known_models.map((m) => m.model_id), ['OR-M-COBOT-PROXIE-GEN2']);
+  const none = await get('Proxie Gen 2 fictionalabsentword');
+  assert.equal(none.total, 0);
+  assert.equal(none.identity_gap, undefined, 'the version is recorded; only the other word is missing');
+});
+
+test('version search respects access, an unread atlas and an unrelated category', async () => {
+  const { ctx, get } = await versionFixture();
+  const account = await signIn(ctx);
+  await sendWebhook(ctx, subscriptionEvent({ accountId: account.accountId }));
+  const preview = await get('Stretch Gen 2'), full = await get('Stretch Gen 2', { token: account.session });
+  assert.equal(preview.total, 0);
+  assert.doesNotMatch(JSON.stringify(preview), /paidsentinel/);
+  assert.deepEqual(full.results.map((x) => x.category), ['deployments'], 'the exact phrase of a subscriber field is a mention');
+  assert.deepEqual(full.identity_gap, preview.identity_gap, 'a mention does not identify a record');
+
+  // Not looked up: no false match, no gap claimed and nothing fetched.
+  ctx.publicFiles.delete(OTHER_ROBOTS_PATH);
+  const unrelated = await get('Stretch Gen 2', { category: 'humanoids' });
+  assert.deepEqual([unrelated.total, unrelated.identity_gap, unrelated.incomplete], [0, undefined, undefined]);
+  const unavailable = await get('Stretch Gen 2');
+  assert.equal(unavailable.incomplete, true);
+  assert.equal(unavailable.identity_gap, undefined, 'an unread source cannot establish a gap');
+  assert.ok(!titles(unavailable).includes(OPTIMUS));
+});
+
 test('Planner global-search consumer preserves exact identities, case phase and unavailable-source disclosure', async () => {
   const fixtureCtx = await fixture();
   const ctx = { db: fixtureCtx.db, scope: 'preview', registry: createRegistry(),

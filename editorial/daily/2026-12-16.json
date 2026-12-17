@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "source_digest": "07d9ce9f5531f169643a0fc444a5db1ace85986cb2bca57665892fcdb914edb5",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-16",
+    "edition_id": "wh-daily-2026-12-16",
+    "subject": "Robot models meet the moving-conveyor test",
+    "preheader": "SE3’s industrial tests, simulated touch, Runtime Desktop, Mundane funding, Spot delivery and our expanded Simulators.",
+    "review": {
+      "reviewed_at": "2026-12-16T12:05:40+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Today’s briefing follows robot capabilities from controlled tests to an early delivery pilot. SE3’s industrial results expose a gap on moving conveyors; NVIDIA and Sharpa test simulated touch on real hardware. Also inside: switching humanoid controllers, Runtime Desktop and new funding for Mundane. Finish by finding a simulation setup in our expanded tools section.",
+    "glance": [
+      "Benchmarks: Astra leads SE3’s industrial test; neither model completes the moving-conveyor tasks.",
+      "Research: detailed simulated touch transfers to a real hand; MATCHA combines motion controllers on a G1.",
+      "Industry: Runtime Desktop, Mundane’s funding round and a Spot parcel-delivery pilot with Veho."
+    ],
+    "product_update": {
+      "title": "Find the right simulation setup for your robot",
+      "summary": "Our expanded Simulators section now helps you choose tools by goal, robot, hardware and operating system. Follow eight learning pathways, compare alternatives and complementary tools, and explore ten setup recipes, with four marked tested and six clearly labelled not yet executed. A new manipulation lab lets you compare recorded successful and failed grasps from robosuite and ManiSkill, then download the scripts and run data. Those displays replay recorded simulations; they do not run new physics in your browser.",
+      "url": "https://whyhumanoid.com/simulators/",
+      "link_label": "Find your simulation setup"
+    },
+    "lead": {
+      "id": "daily-2026-12-16-01",
+      "title": "SE3’s industrial robot test exposes a moving-conveyor problem",
+      "summary": "SE3 Labs reported new industrial benchmark results on December 15: GPT-6.3 Astra achieved a 50% full-task success rate, compared with 22% for Fable 5.2. The published runs cover ten physical tasks, with ten attempts per task for each model, without task-specific examples. Both models used an extended budget of up to 15 minutes per attempt; the task documentation normally specifies three minutes. Neither completed either moving-conveyor task: taking packages off the belt into a box, or flipping packages on the belt. The team also identifies speed as an unresolved problem. Separately, Astra leads SE3’s RoboDojo Real leaderboard with 77.5 progress points. That score awards partial progress and is not a 77.5% task-completion rate. The industrial results show where these model-controlled robots still struggle under test conditions; they do not establish factory-ready throughput or reliability.",
+      "sources": [
+        "https://se3labs.ai/benchmark/",
+        "https://docs.se3labs.ai/tasks/se3-industrial-1-0/",
+        "https://x.com/paigeinsf/status/2132944983296721120",
+        "https://x.com/paigeinsf/status/2132945097243443563"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-16-02",
+        "title": "MATCHA switches motion controllers mid-task on a Unitree G1",
+        "summary": "MATCHA selects between pretrained motion controllers as a task changes, choosing which runs and where it resumes the reference motion. In the December 14 research release, the authors report 28 completed physical G1 runs out of 30 across ten motion sequences, versus 14 out of 30 for a hand-written switching baseline. Demonstrations combine stairs, carrying and precise wrist movements. The setup did not perceive the box or door: these are controlled lab experiments, separate from the project’s simulation results.",
+        "sources": [
+          "https://matcha-humanoid.github.io/",
+          "https://arxiv.org/html/2612.22832v1"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-16-03",
+        "title": "NVIDIA and Sharpa transfer simulated touch to a real robot hand",
+        "summary": "NVIDIA and Sharpa’s tactile-simulation project links the simulated fingertip’s deformation to the same contact model that drives its physics. On a real Sharpa hand, a policy trained in simulation seated a Lego piece in 16 of 20 attempts with detailed touch maps, versus 1 of 20 without tactile feedback. Both variants also used a wrist camera and joint feedback. The December 14 announcement builds on Newton 1.9, released December 10; this small, task-specific experiment does not establish general dexterity.",
+        "sources": [
+          "https://tactilesim.github.io/",
+          "https://github.com/newton-physics/newton/releases/tag/v1.9.0"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-16-04",
+        "title": "Runtime introduces Desktop for developing robot skills in simulation",
+        "summary": "Runtime introduced Desktop on December 15, extending the robot-use agent we covered last week with a named desktop application. The company says users can describe a task, then write, debug and refine a control policy in simulation before deploying it to a physical robot. Its public website offers a waitlist. The announcement does not establish general availability or how reliably the workflow transfers to customer installations.",
+        "sources": [
+          "https://x.com/runtimesi/status/2132868290481717710",
+          "https://runtime.si/"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-16-05",
+        "title": "Mundane closes a round led by Upfront Ventures",
+        "summary": "Mundane says it closed a funding round led by Upfront Ventures, with Toyota Ventures joining as a new investor and civ.co increasing its investment. The December 15 announcement gives no amount, stage or valuation. Mundane is developing robots that skilled workers control remotely through an exoskeleton with force feedback. The company describes a path from human-operated work to greater automation; the financing announcement is not evidence of a new autonomous deployment.",
+        "sources": [
+          "https://x.com/mundanebot/status/2132883394770173975",
+          "https://mundane.co/technology"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-16-06",
+        "title": "Spot and Veho begin a doorstep-delivery pilot near Boston",
+        "summary": "Boston Dynamics and Veho announced on December 15 that residential delivery tests are already underway around Boston. Spot carries packages from the vehicle to the doorstep along paths initially mapped by a human, working alongside delivery drivers. The companies expect driver training to begin in early 2027 and broader deployment later that year. They do not disclose the robot count, intervention rate, measured productivity or costs, so the pilot’s expected economic benefits remain to be demonstrated.",
+        "sources": [
+          "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/"
+        ],
+        "topic": "deployments"
+      }
+    ]
+  }
+}

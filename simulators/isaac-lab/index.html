@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NVIDIA Isaac Lab: capabilities, requirements and licence · whyhumanoid</title>
+<meta name="description" content="Isaac Lab is a GPU-accelerated framework for robot learning workflows such as reinforcement learning, imitation learning and post-training. It runs physics…">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/isaac-lab/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/isaac-lab/">
+<meta property="og:title" content="NVIDIA Isaac Lab: capabilities, requirements and licence · whyhumanoid">
+<meta property="og:description" content="Isaac Lab is a GPU-accelerated framework for robot learning workflows such as reinforcement learning, imitation learning and post-training. It runs physics…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"NVIDIA Isaac Lab"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">NVIDIA Isaac Lab</span></nav>
+<article class="entity simulator-profile">
+<p class="kicker">Robot learning framework</p><h1>NVIDIA Isaac Lab</h1>
+<p class="meta">NVIDIA · Sources reviewed 2026-12-16</p>
+<p class="lede">Isaac Lab is a GPU-accelerated framework for robot learning workflows such as reinforcement learning, imitation learning and post-training. It runs physics and rendering through a selected backend: Newton, OVRTX, OVPhysX or NVIDIA Isaac Sim. <a href="#source-1" aria-label="Source 1">[1]</a></p>
+<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A training framework for robot learning on NVIDIA GPUs, on top of Isaac Sim or Newton.</p><p><strong>Use it for:</strong> Training locomotion or manipulation policies at scale. Needs an NVIDIA GPU.</p><p><strong>Next:</strong> <a href="/simulators/recipes/#isaac-lab">Isaac Lab setup guide</a></p></section>
+<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html" target="_blank" rel="noopener noreferrer">Open Isaac Lab installation <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">Needs an NVIDIA GPU. Choose a backend (Newton, OVRTX, OVPhysX or Isaac Sim) and record it with each result.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>The README for Isaac Lab 3.1.0 lists Python 3.12 on 64-bit Linux and Windows. Workflows that use Isaac Sim on the main branch target Isaac Sim 6.2.</li><li>Designed for NVIDIA GPU acceleration; check the installation guide for the driver and hardware of the chosen backend.</li></ul><p><a href="/simulators/isaac-lab/#licence-and-access">Licence and access details</a></p></details></div>
+
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Robot learning framework.</strong> GPU robot-learning workflows over a selectable backend: Newton, OVRTX, OVPhysX or Isaac Sim.</p>
+<h3>Related tools</h3><ul><li>Can use as backend: <a href="/simulators/isaac-sim/">NVIDIA Isaac Sim</a> · Isaac Lab 3.x: one of several backends; 2.x releases required Isaac Sim · <a href="https://github.com/isaac-sim/IsaacLab">source</a></li><li>Can use as backend: <a href="/simulators/newton/">Newton</a> · Isaac Lab 3.x Kit-less Newton workflows · <a href="https://github.com/isaac-sim/IsaacLab">source</a></li></ul>
+<h3>Experiences</h3><ul><li><a href="/simulators/recipes/#isaac-lab">Isaac Lab: train a locomotion policy</a> · Physical dynamics · Install and run</li></ul>
+<h3>Setup guides</h3><ul><li><a href="/simulators/recipes/#isaac-lab">Train a locomotion policy with Isaac Lab</a> · not executed by whyhumanoid</li></ul>
+<p>In the pathways: <a href="/simulators/pathways/locomotion/">Make a robot walk</a> · <a href="/simulators/pathways/manipulation/">Manipulate objects</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
+<section id="capabilities"><h2>Capabilities</h2><ul><li>Ships more than 16 robot models and more than 30 ready-to-train environments for RL frameworks such as RSL RL, SKRL, RL Games and Stable Baselines, including multi-agent RL. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>Simulates rigid bodies, articulated systems and deformable objects, with camera, IMU, contact and ray-caster sensors. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>The README for Isaac Lab 3.1.0 lists Python 3.12 on 64-bit Linux and Windows. Workflows that use Isaac Sim on the main branch target Isaac Sim 6.2. <a href="#source-1" aria-label="Source 1">[1]</a></li><li>Designed for NVIDIA GPU acceleration; check the installation guide for the driver and hardware of the chosen backend. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
+<section id="limits"><h2>Limits</h2><ul><li>Isaac Lab is distinct from Isaac Sim. Earlier 2.x releases depended on Isaac Sim; current releases support several backends, and Kit-less Newton workflows do not require Isaac Sim. Record the Isaac Lab release and backend for each result. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section id="licence-and-access"><h2>Licence and access</h2><ul><li>The framework is BSD-3-Clause and the isaaclab_mimic extension Apache-2.0. Workflows using Isaac Sim include proprietary components, and unlisted assets fall under the Isaac Sim licence. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section><h2>Official sources</h2><ol><li id="source-1"><a href="https://github.com/isaac-sim/IsaacLab">Isaac Lab source project</a> · Overview, key features, Isaac Sim compatibility and license</li><li id="source-2"><a href="https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html">Isaac Lab installation</a> · Installation options and requirements</li><li id="source-3"><a href="https://arxiv.org/abs/2511.04831">Isaac Lab paper</a> · Abstract</li></ol></section>
+<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+</article>
+
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

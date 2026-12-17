@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/diligent-moxi-23/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-16. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Ask which generation is supplied: Moxi 2.0, unveiled in October 2025, uses NVIDI
 
 - [Children's Hospital Los Angeles](https://whyhumanoid.com/deployments/diligent-moxi-chla/)
 - [Northwestern Medicine](https://whyhumanoid.com/deployments/diligent-moxi-northwestern-memorial/)
+- [Medical City Healthcare](https://whyhumanoid.com/deployments/moxi-medical-city-dallas/)
 
 ## Sources and checks
 

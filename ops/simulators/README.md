@@ -1,5 +1,9 @@
 # Simulators implementation handoff
 
+## Ecosystem by goal, 16 December 2026
+
+Four views, goal pathways, a chooser, layer comparison, recipes and recorded manipulation runs over the same records. Contract and verification: [ecosystem/README.md](ecosystem/README.md).
+
 ## Landing page and reviewed access, 14 December 2026
 
 The full Asimov locomotion lab is the first interactive section on `/simulators/`, using the same source markup and runtime as its dedicated page. The engine library follows immediately. All catalogue entries have an explicit action, execution mode, prerequisites and official setup route in `tools/simulator-access-view.mjs`. Browser computation, recorded native output and provider environments remain distinct. The web presentation does not alter the master atlas or claim that all native engines are hosted here. Search and access filters are progressive enhancement; without JavaScript all links and profiles remain visible.

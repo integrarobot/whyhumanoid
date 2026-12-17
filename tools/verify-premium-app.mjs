@@ -444,6 +444,18 @@ for (const active of [false, true]) {
   dom.window.close();
 }
 
+// An exact version the catalogue does not record is stated as a gap, with the recorded models and escaped values.
+{
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 0, pages: 1, results: [],
+    identity_gap: { requested: 'stretch gen 2', status: 'exact_version_not_recorded', note: '',
+      known_models: [{ model_id: 'OR-M-BD-STRETCH', manufacturer: 'Boston Dynamics', name: 'Stretch', version: null }, { model_id: 'fx', manufacturer: 'Fictional', name: '<b>Stretch</b>', version: null }] } });
+  const { d, dom } = app({ url: 'https://test.example/#search?q=Stretch%20Gen%202', searchOverride });
+  await wait(300);
+  const note = d.querySelector('[data-identity-gap]');
+  if (!/exact version “stretch gen 2”.*Boston Dynamics Stretch/.test(note?.textContent ?? '') || note.querySelector('b')) failures.push('other robots: unrecorded exact version not stated or not escaped');
+  dom.window.close();
+}
+
 if (failures.length) {
   console.error(`Premium app check FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);

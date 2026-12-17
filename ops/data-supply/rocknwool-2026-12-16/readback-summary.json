@@ -1,0 +1,18 @@
+{
+  "task": "WH-20261216-ROCKNWOOL",
+  "provider_id": "dsp-rocknwool",
+  "public_path": "/datasets/providers/rocknwool/",
+  "master_modified_time": "2026-12-16T15:18:43.016Z",
+  "plans": [
+    {"plan_id": "WP-20261216-rocknwool-data-provider", "public_plan_sha256": "7ec9657a4d7c404ceeab8cc6968c7089690f13e0129aee684a0d03ce4ae55997", "merged_in": "d399a44fcc850b72aa36be8c3df2d4fba6cb123a", "cells": 24},
+    {"plan_id": "WP-20261216-rocknwool-summary-scope", "public_plan_sha256": "58ac8c6740dcce036fe76ac5568ea995481168572aba870586972988d79cdf64", "merged_in": "14c552fefa871d6bbe8c86c4b97ea441f0bab353", "cells": 1}
+  ],
+  "claude_independent_readback": {
+    "baseline": "observed read-only export downloaded by Claude at master modified time 2026-12-16T14:43:34.432Z (not a reconstructed baseline)",
+    "final": "observed read-only export downloaded by Claude at master modified time 2026-12-16T15:18:43.016Z",
+    "amendment_readback": {"cells_checked": 1, "differences": 0, "neighbour_cells_checked": 24, "unexpected_changes": 0, "live_market_numeric_changes_outside_task": {"Humanoids": 2, "Investment": 596}},
+    "final_record": "24 populated fields equal the original plan values except SUMMARY, which equals the amendment value; SERVICE_COVERAGE empty; dsp-rocknwool present once",
+    "preserved": {"previous_providers_identical": 7, "resources": 47, "quantities": 91, "providers_after": 8}
+  },
+  "not_done": ["D1 import", "Worker deployment", "Flexion publication", "contacts or sample requests"]
+}

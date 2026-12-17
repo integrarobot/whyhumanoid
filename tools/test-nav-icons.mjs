@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { CATEGORY_ICONS, FAMILY_ICONS, TASK_ICONS, categoryIcon, familyIcon, taskIcon } from './icons.mjs';
 import { FAMILIES, SCENARIO_STATUS, SECTORS, TASKS } from '../server/src/other-robots/atlas.js';
 import { CATEGORIES } from '../server/src/access/matrix.js';
-import { homeTasks, otherRobotsModel } from './other-robots-view.mjs';
+import { caseTasksOfModel, homeTasks, otherRobotsModel } from './other-robots-view.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -46,7 +46,9 @@ test('Other Robots landing: an open task strip, no boxed task or family cards', 
   assert.ok(!/class="orx-tasks"|class="orx-fams"/.test(landing), 'the earlier boxed grids are gone from the landing');
   assert.match(tasks, /<ul class="orx-taskstrip">/);
   for (const k of m.tasks) {
-    const n = { models: m.models.filter((x) => x.tasks.includes(k)).length, cases: m.cases.filter((c) => c.task === k).length };
+    // Models count by their own stated tasks or a documented case that names them for the task (16 Dec 2026), the same
+    // set the task filter shows; a case task is labelled on the card and never becomes a model task.
+    const n = { models: m.models.filter((x) => x.tasks.includes(k) || caseTasksOfModel(snap, x.model_id).includes(k)).length, cases: m.cases.filter((c) => c.task === k).length };
     const words = `${n.models} model${n.models === 1 ? '' : 's'} · ${n.cases} case${n.cases === 1 ? '' : 's'}`;
     assert.ok(tasks.includes(`<a href="?task=${k}#results" data-orf-pick="${k}">${taskIcon(k, { size: 44, cls: 'orx-ti' })}<span class="orx-task-t">${esc(TASKS[k])}</span>`), `task ${k}: link, hook, icon and visible label`);
     assert.ok(tasks.includes(`<span class="orx-task-n">${words}</span>`), `task ${k}: exact counts`);
@@ -122,5 +124,7 @@ test('home: Browse the catalogue is an icon-led directory keeping label, summary
   // The two offers stay above, untouched in kind.
   assert.ok(home.indexOf('id="paths"') < home.indexOf('id="explore-by-task"') && home.indexOf('id="explore-by-task"') < home.indexOf('id="categories"'));
   assert.match(home, /US\$100<\/b> per year/);
-  assert.match(home, /US\$1,000<\/b> per report/);
+  // Each report with its own price (16 Dec 2026): the diagnostic in USD, the diversification package in EUR.
+  assert.match(home, /US\$1,000<\/b> integration diagnostic/);
+  assert.match(home, /Industrial diversification report<\/b> \(Components, EUR 1,000 per company, excluding applicable taxes\)/);
 });

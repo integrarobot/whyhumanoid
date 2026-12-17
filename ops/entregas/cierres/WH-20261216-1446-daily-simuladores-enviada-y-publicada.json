@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261216-1446-daily-simuladores-enviada-y-publicada",
+  "tarea": "Publicar en News la edición de whyhumanoid del16 de diciembre con las novedades del ecosistema de Simulators del correo enviado.",
+  "origen": "Automatización comprobar-why-humanoid-daily e instrucciones permanentes de Javier.",
+  "fecha": "2026-12-16T14:46:22+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Seis noticias y la sección What’s new in whyhumanoid sobre las nuevas herramientas de Simulators enviadas y publicadas con el texto exacto.",
+    "Edición del16 arriba de News; nueve noticias del15 en el archivo, sin perder direcciones.",
+    "Seis asociaciones editoriales revisadas: tres noticias vinculadas y tres sin coincidencia canónica. Unitree como plataforma usada; Toyota Ventures no asignada a Toyota."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición del16 y novedades de producto",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-16/#product-update"
+    },
+    {
+      "etiqueta": "Publicación PR915",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/915"
+    }
+  ],
+  "despliegue": [
+    "PR915, head revisado90c594ef7d0dab10ca0010e3a758ee3ef2f76540, CI49805916266 correcta.",
+    "Fusiónbbe1f1f969f978f812b6c05026bdc53b3207b163; Pages49810092422 correcto.",
+    "Producción comprobada el16 de diciembre a14:45Madrid."
+  ],
+  "verificaciones": [
+    "Resend informa sent a14:00:39Madrid para la misma copia congelada; no acredita recepción en buzón.",
+    "64 pruebas focalizadas y controles editorial, de empresas, construcción, CSP y datos públicos correctos.",
+    "A390 y1440px con y sin JavaScript: textos, titulares, orden, fuentes y los cuatro campos del bloque Simulators exactos.",
+    "924direcciones anteriores conservadas,18URLs200 y ausencia de desbordamientos o duplicación de la edición destacada.",
+    "El plan operativo concurrente de main se conserva sin alterar el head revisado; ninguna escritura de catálogo, Worker, D1, contactos o reenvío desde esta tarea."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las comprobaciones laborables existentes; la pieza de Simulators ya enviada no se repite en otra edición."
+}

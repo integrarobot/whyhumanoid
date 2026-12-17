@@ -2,6 +2,7 @@
 // SYNTHETIC snapshot built from tools/fixtures/commercial-offers (never published).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { buildOffersSnapshot, contentHash, readOffers, snapshotContent } from '../src/offers/atlas.js';
@@ -72,6 +73,30 @@ test('HTTP: find, get, compare and changes over the snapshot, with strict parame
   assert.equal(changes.body.versions_without_publication_time, snap.offers.length);
   ctx.publicFiles.delete(OFFERS_PATH);
   assert.equal((await get('/v1/offers')).status, 503);
+});
+
+test('a reviewed task phrase gives the same answer over HTTP and MCP as the shared service', async () => {
+  const ctx = await setup();
+  const raw = readFileSync(new URL('../../data/commercial-offers/atlas.json', import.meta.url), 'utf8');
+  ctx.publicFiles.set(OFFERS_PATH, raw);
+  const ix = offerIndex(JSON.parse(raw));
+  const base = { territory: 'ES', as_of: '2026-12-17' };
+  const byId = findOffers(ix, { ...base, task: 'task_industrial_inspection_rounds_v1' });
+  assert.ok(byId.total > 0);
+  const client = await connect(ctx);
+  try {
+    for (const q of ['rondas de inspección industrial', 'industrial inspection rounds']) for (const parameter of ['q', 'task']) {
+      const args = { ...base, [parameter]: q };
+      const http = await ctx.call('GET', `/v1/offers?${new URLSearchParams(args)}`);
+      assert.equal(http.status, 200);
+      const body = await http.json();
+      assert.deepEqual(body.offers, byId.offers);
+      assert.deepEqual(body, findOffers(ix, args));
+      assert.deepEqual(parse(await client.callTool({ name: 'find_offers', arguments: args })), body);
+    }
+    assert.equal((await ctx.call('GET', '/v1/offers?task=inspection')).status, 400);
+    assert.equal(parse(await client.callTool({ name: 'find_offers', arguments: { task: 'inspection' } })).error, 'invalid_parameter');
+  } finally { await client.close(); }
 });
 
 test('MCP: four offer tools with the same answers as HTTP; invalid input is an error result', async () => {

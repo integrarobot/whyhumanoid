@@ -10,6 +10,7 @@ import { tagLabel, tagsFor } from '../server/src/search/vocabulary.js';
 import { nvidiaCompany, loadNvidiaRobotics, renderNvidiaRobotics, nvidiaResearchFeature, nvidiaKeyFacts } from './nvidia-robotics-view.mjs';
 import { renderProgrammes } from './deployment-programs-view.mjs';
 import { readProgrammes } from './deployment-programs.mjs';
+import { REQUEST_DESCRIPTION as DV_REQUEST_DESCRIPTION, REQUEST_PATH_ES as DV_REQUEST_PATH_ES, REQUEST_TITLE as DV_REQUEST_TITLE, requestPageBody } from './diversification/request-view.mjs';
 import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
@@ -17,7 +18,9 @@ import { renderPlannerGuide } from './planner-guide-view.mjs';
 import { SIMULATOR_BUILDER_PATH, SIMULATOR_BUILDER_STYLE, simulatorBuilderPage } from './simulator-builder-view.mjs';
 import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AGENTS_PATH } from './planner-agents-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
-import { plannerServiceBody, reportsServiceBody, diversificationReportDetails } from './services-view.mjs';
+import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
+import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
+import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
@@ -76,6 +79,8 @@ import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategor
 import { ASSESSMENTS_PATH, assessmentsDescription, readAssessments, renderAssessmentsPage, renderProfileAssessment } from './integrator-assessments-view.mjs';
 import { comparisonPath, profilePath, readSoftwareAtlas, renderSoftwareCategory, renderSoftwareComparison, renderSoftwareProfile, softwareAtlasExists } from './software-view.mjs';
 import { readExplorer, renderModelExplorer, robotModelExplorerHtml } from './robot-model-explorer-view.mjs';
+import { LAYERS_PATH, PATHWAYS_PATH, RECIPES_PATH, pathwayPath, renderContinue, renderLayers, renderPathway, renderPathwaysIndex, renderRecipes } from './simulators-ecosystem-view.mjs';
+import { editorial, pageIntro } from './simulators-editorial.mjs';
 import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
 import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
 import { API_ORIGIN, BROWSER_API } from './build-app.mjs';
@@ -86,6 +91,8 @@ import { renderEvolutionSection } from './evolution-view.mjs';
 import { OFFERS_PATH, offersModel, offersPaths, readOffersAtlas, renderOfferPage, renderOffersIndex } from './offers-view.mjs';
 import { marketplaceListingsByRobot, purchaseShortcutLabel, routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
+import { ROBOT_SCOPE_FILE, SCOPE_VIEWS, robotScopePath } from '../server/src/deployments/robot-scope.js';
+import { VIEWS as ROBOT_SCOPE_VIEWS, cardTitleProblems, caseRobotTypeHtml, modelDeploymentsHtml, renderRobotScopePage, renderRobotScopeSection } from './robot-scope-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
 import { companyRoute, declaredMakerRoutes, makerChainProblems, readMakersConfig } from './other-robots-makers.mjs';
@@ -443,20 +450,20 @@ export function publicModel(registry = readRegistry(), opts = {}) {
 // The ten categories, in the confirmed order, on every page.
 const nav = (section) => CATEGORIES.map((c) => `<a href="${c.path}"${c.id === section ? ' aria-current="page"' : ''}>${esc(c.label)}${c.access === 'subscription' ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap';
-function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '' }) {
+function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '', lang = 'en', alternates = null }) {
   const url = SITE + path;
   // BreadcrumbList only where the page shows a breadcrumb, read back from that breadcrumb (tools/structured-data.mjs).
   const trail = visibleCrumbs(body);
   if (trail) head += `${jsonLdScript(breadcrumbList(trail))}\n`;
-  return `<!doctype html>
-<html lang="en">
+  const html = `<!doctype html>
+<html lang="${esc(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}${refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}">\n` : ''}<meta name="theme-color" content="#0B0C0E">
+${alternates ? Object.entries(alternates).map(([l, p]) => `<link rel="alternate" hreflang="${esc(l)}" href="${esc(SITE + p)}">\n`).join('') : ''}${noindex ? '<meta name="robots" content="noindex">\n' : ''}${refresh ? `<meta http-equiv="refresh" content="0; url=${esc(refresh)}">\n` : ''}<meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="whyhumanoid">
 <meta property="og:url" content="${esc(url)}">
@@ -482,6 +489,30 @@ ${ANALYTICS}
 </body>
 </html>
 `;
+  return lang === 'es' ? spanishChrome(html) : html;
+}
+// Spanish pages (diversification, 17 Dec 2026): the shared header and footer labels in Spanish. The catalogue and the
+// other sections stay in English and say so; only the labels of these routes change, never the rest of the site.
+const ES_CHROME = [
+  ['<nav class="crumbs" aria-label="Breadcrumb">', '<nav class="crumbs" aria-label="Ruta de navegación">'],
+  ['>Categories<span class="chev"', '>Categorías<span class="chev"'],
+  ['aria-label="Categories">', 'aria-label="Categorías del catálogo (en inglés)" lang="en">'],
+  ['aria-label=" (subscription)" title="Complete data with the subscription"', 'aria-label=" (suscripción)" title="Datos completos con la suscripción"'],
+  ['aria-label="Subscriber area"', 'aria-label="Área de clientes"'],
+  [/<a href="\/reports\/"( aria-current="page")?>Reports<\/a>(?=\s*<a class="session-link")/, '<a href="/reports/"$1 hreflang="en">Informes</a>'],
+  ['<a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>', (DV_GATES.spanishForm ? '<a class="session-link" href="/es/diversificacion-industrial/solicitud/">Entrar</a>' : '<a class="session-link" href="/app/" hreflang="en">Entrar</a>') + '<button type="button" class="session-exit" hidden>Salir</button>'],
+  ['aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a>', 'aria-label="Sitio (en inglés)" lang="en"><a href="/about/" lang="es">Quiénes somos</a><a href="/answers/" lang="es">Respuestas</a><a href="/contact/" lang="es">Contacto</a>'],
+  ['<a href="/agents/">For agents</a><a href="/method/">Method</a>', '<a href="/agents/" lang="es">Para agentes</a><a href="/method/" lang="es">Método</a>'],
+  ['<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav>', `<nav class="more" aria-label="Más"><a href="/companies/">Empresas</a><a href="/reports/deployment-records/">Registros de despliegues</a><a href="/planner/">Planner</a><a href="/reports/">Informes</a>${DV_GATES.spanishForm ? '<a href="/es/diversificacion-industrial/solicitud/">Tu solicitud</a>' : '<a href="/app/" hreflang="en">Tu cuenta</a>'}<a href="/privacy/">Privacidad</a></nav>`],
+  ['<p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p>', '<p>whyhumanoid, de Integrarobot. El catálogo y el resto de secciones están en inglés: valores públicos tal como constan en la base de datos, con sus fuentes. Instantánea de datos y método en <a href="/" hreflang="en">whyhumanoid.com</a>.</p>'],
+];
+function spanishChrome(html) {
+  let out = html;
+  for (const [en, es] of ES_CHROME) {
+    if (!(en instanceof RegExp ? en.test(out) : out.includes(en))) throw new Error(`Spanish page chrome: shared label not found, update ES_CHROME: ${String(en).slice(0, 80)}`);
+    out = out.replace(en, es);
+  }
+  return out;
 }
 const kv = (pairs) => `<dl class="kv">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
 // Links the integrator views need, from the page model.
@@ -503,11 +534,15 @@ const statusText = (st) => STATUS_KEYS_ORDER.filter((k) => st[k]).map((k) => `${
 const STATUS_KEYS_ORDER = ['op', 'pilot', 'ann', 'unc'];
 const yearsText = (y) => (y ? (y[0] === y[1] ? String(y[0]) : `${y[0]} to ${y[1]}`) : 'not recorded');
 // One selected record per robot and company (approved split, phase 2), with the fields the projection allows.
-function evidenceHtml(e) {
+// A record linked to its catalogue robot only by the model line (match_level 'family', 16 Dec 2026) says so on the card:
+// its source does not identify this catalogue version, so nothing on the card is to be read as that version's.
+function evidenceHtml(e, { robotPage = false } = {}) {
   if (!e) return '';
+  const line = e.match_level === 'family';
+  const lineNote = line ? `<p class="key">This record names the model line only. Its source does not identify the version, so it is not evidence about ${robotPage ? 'this catalogue version' : 'a specific catalogue version'}.</p>\n` : '';
   const facts = [nz(e.verification_status) ? esc(REVIEW_LABELS[e.verification_status] ?? human(e.verification_status)) : '', `${ext(e.source_url, `${e.source_publisher || 'Source'} ↗`)}${nz(e.publication_date) ? `, published ${esc(e.publication_date)}` : ''}`].filter(Boolean);
-  return `<section><h2>Selected evidence</h2><article class="dep"><header><p><b>${esc(e.organization_name || 'Organisation not recorded')}</b> <span class="dim">· robot as recorded: ${esc(e.robot_recorded || 'not recorded')}${nz(e.country) ? ` · ${esc(e.country)}` : ''}</span></p></header><ul><li><span class="st ${e.status}">${STATUS_LABEL[e.status]}</span><p class="facts">${facts.join(' · ')}</p></li></ul></article>
-<p class="key">One record chosen by a fixed rule (<a href="/method/">method</a>): the most advanced status as recorded, then a primary source, then customer confirmation, then the latest publication. It is one claim as recorded, not verification.</p></section>`;
+  return `<section><h2>Selected evidence</h2><article class="dep"><header><p><b>${esc(e.organization_name || 'Organisation not recorded')}</b> <span class="dim">· robot as recorded: ${esc(e.robot_recorded || 'not recorded')}${line ? ' (model line, version not identified)' : ''}${nz(e.country) ? ` · ${esc(e.country)}` : ''}</span></p></header><ul><li><span class="st ${e.status}">${STATUS_LABEL[e.status]}</span><p class="facts">${facts.join(' · ')}</p></li></ul></article>
+${lineNote}<p class="key">One record chosen by a fixed rule (<a href="/method/">method</a>): the most advanced status as recorded, then a primary source, then customer confirmation, then the latest publication. It is one claim as recorded, not verification.</p></section>`;
 }
 
 // A summary of the projection (counts and counterparts only) and its table of counterparts.
@@ -611,7 +646,7 @@ ${renderRobotHistory(robotHistory(rb))}<section><h2>Market</h2>${kv(MARKET_FIELD
 ${renderRobotRoutes(routes)}
 ${purchases ? `${purchases}\n` : ''}<section><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
 <section><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
-${evidenceHtml(rb.summary?.evidence)}
+${evidenceHtml(rb.summary?.evidence, { robotPage: true })}
 ${casesHtml(rb.cases, model.caseLinks, { heading: 'Deployment cases that name this robot' })}
 ${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x) => x.id === rb.id)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name this robot', intro: `Providers in the Integrators category whose platform cell names ${rb.name}.` })}${rb.path==='/humanoids/unitree-g1-138/'?`<section class="card" id="measured-benchmark"><h2>Measured benchmark evidence</h2><p>Fraunhofer IPA reports tests on a G1 EDU-4 delivered in May 2025, firmware 1.04 and Dex3-1 hands: up to 169 minutes standing still and 109 minutes with mixed standing and walking; collision force exceeded 500 N. These are configuration-specific reported measurements, not generic G1 specifications, an exact force measurement or a safety certification. Repetition counts are not disclosed.</p><p><a href="/benchmarks/results/fraunhofer-humanoid/">Measured results, conditions and primary source</a> · <a href="/benchmarks/#evidence-expansion">Physical AI evidence explorer</a></p></section>`:''}${robotHardwareHtml(rb, model)}${robotModelExplorerHtml(explorerData(), rb.path, rb.lab)}${robotSafetyHtml(safetySnapshot(), rb.path)}${rb.cases.length ? `<p class="cta"><a href="${APP}#robot/${rb.id}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
 <section><h2>Sources and checks</h2>${kv([['Last checked', text(chk.date)], ['Checks recorded', chk.statements.length ? esc(chk.statements.join('; ')) : '<span class="na">Not recorded</span>'], ['Model identity', text(r['Model checked'])]])}${sourceNotes ? `<h3>Source updates and scope</h3><ul class="sources">${sourceNotes}</ul>` : ''}${sources ? `<ul class="sources">${sources}</ul>` : '<p class="na">No linked sources.</p>'}</section>
@@ -883,7 +918,9 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const sv = SERVICES.find((x) => x.id === id);
   if (!sv) return '';
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
-  const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : '';
+  const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
+  // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
+  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. Complete the private questionnaire after payment. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
@@ -1079,6 +1116,37 @@ const historySnapshot = () => (historyCache ??= existsSync(new URL('data/deploym
 const historyHead = () => `<link rel="stylesheet" href="/assets/deployment-updates.css?v=${assetVersion('assets/deployment-updates.css')}">\n`;
 const historyTail = () => `\n<script src="/assets/deployment-updates.js?v=${assetVersion('assets/deployment-updates.js')}" defer></script>`;
 
+// Deployments by robot type (16 Dec 2026): the three entries and their pages, from data/deployments/robot-scope.json
+// (tools/export-robot-scope.mjs). Without the snapshot, the pages are exactly as before.
+let robotScopeCache;
+const robotScopeSnapshot = () => (robotScopeCache ??= existsSync(new URL(ROBOT_SCOPE_FILE, root)) ? read(ROBOT_SCOPE_FILE) : null);
+const robotScopeEntry = (() => { let m; return (id) => { const s = robotScopeSnapshot(); if (!s) return null; m ??= new Map(s.entries.map((e) => [e.entry_id, e])); return m.get(id) ?? null; }; })();
+const robotScopePaths = () => (robotScopeSnapshot() ? ROBOT_SCOPE_VIEWS.map(robotScopePath) : []);
+const robotScopeHead = () => `<link rel="stylesheet" href="/assets/adoption-summary.css?v=${assetVersion('assets/adoption-summary.css')}">\n<link rel="stylesheet" href="/assets/deployments.css?v=${assetVersion('assets/deployments.css')}">\n<link rel="stylesheet" href="/assets/robot-scope.css?v=${assetVersion('assets/robot-scope.css')}">\n`;
+function robotScopePages(model) {
+  const s = robotScopeSnapshot();
+  const out = new Map();
+  if (!s) return out;
+  // Reviewed short card titles (presentation only; tools/robot-scope-card-titles.json).
+  const titles = read('tools/robot-scope-card-titles.json');
+  const problems = cardTitleProblems(s, titles);
+  if (problems.length) throw new Error(`robot-type card titles:\n  ${problems.join('\n  ')}`);
+  const ctx = { titles, cases: new Map(model.cases.map((c) => [c.id, c])) };
+  for (const view of ROBOT_SCOPE_VIEWS) {
+    const path = robotScopePath(view);
+    const clash = model.cases.find((k) => casePath(k) === path);
+    if (clash) throw new Error(`deployment case ${clash.id} would take ${path}`);
+    const n = view === 'all' ? s.counts.all : s.counts[view];
+    out.set(`${path.slice(1)}index.html`, page({
+      title: `${SCOPE_VIEWS[view]} deployments: ${n} cases by task, family, sector, country and status · whyhumanoid`,
+      description: clip(view === 'other' ? `${n} deployment cases of specialised robots, mobile manipulators, quadrupeds and drones, from Deployments and the Other Robots atlas, linked both ways and filterable by task, family, sector, country and status. Free.` : view === 'humanoid' ? `${n} deployment cases with a humanoid robot, filterable by task, family, sector, country and status, each with the basis of its robot type. Free.` : `All ${n} deployment cases once, humanoid or not, from Deployments and the Other Robots atlas, filterable by task, family, sector, country and status. Free.`),
+      path, section: 'deployments', head: robotScopeHead(), tail: `\n<script src="/assets/robot-scope.js?v=${assetVersion('assets/robot-scope.js')}" defer></script>`,
+      body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, SCOPE_VIEWS[view]]])}\n<article class="entity">\n${renderRobotScopePage(s, view, ctx)}\n</article>`,
+    }));
+  }
+  return out;
+}
+
 // Robot economics guide and calculator (1 Dec 2026), on the Deployments category page only (tools/economics-view.mjs).
 const economicsHead = () => `<link rel="stylesheet" href="/assets/economics.css?v=${assetVersion('assets/economics.css')}">\n`;
 const economicsTail = () => `\n<script src="/assets/economics-core.js?v=${assetVersion('assets/economics-core.js')}" defer></script>\n<script src="/assets/economics.js?v=${assetVersion('assets/economics.js')}" defer></script>`;
@@ -1091,10 +1159,11 @@ function deploymentsCategory(model) {
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
     dataPilot: renderDeploymentDataPilot(model.cases),
     documentation: renderDocumentDeploymentEntry(),
+    robotTypes: robotScopeSnapshot() ? renderRobotScopeSection(robotScopeSnapshot()) : '',
     offersPath: offersFor(model) ? OFFERS_PATH : null,
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · whyhumanoid', head: `<link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/deployment-data-pilot.css?v=${assetVersion('assets/deployment-data-pilot.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
+    title: 'Deployments: every robot deployment case, with status and sources · whyhumanoid', head: `<link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}${robotScopeSnapshot() ? `<link rel="stylesheet" href="/assets/robot-scope.css?v=${assetVersion('assets/robot-scope.css')}">\n` : ''}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/deployment-data-pilot.css?v=${assetVersion('assets/deployment-data-pilot.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
   });
 }
 function casePages(model) {
@@ -1106,7 +1175,7 @@ function casePages(model) {
     const name = `${k.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Deployment case'}`;
     const body = `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, name]])}
 <article class="entity">
-${renderCasePage(k, model.caseLinks, { historyLine: caseHistoryLine(historySnapshot(), history, k.id) })}
+${renderCasePage(k, model.caseLinks, { historyLine: caseHistoryLine(historySnapshot(), history, k.id) + caseRobotTypeHtml(robotScopeEntry(k.id)) })}
 ${offerLine()}
 <p class="meta">Public summary of ${k.records} Deployments record${k.records === 1 ? '' : 's'}, snapshot ${esc(String(model.depSnapshot).slice(0, 10))}. <a href="/deployments/">All cases</a>.</p>
 </article>`;
@@ -1287,7 +1356,7 @@ ${renderSoftwareProfile(p, atlas)}
     const path = movedSoftware.get(from) ?? from;
     const cbody = `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], ['/simulators/#comparison', 'Compare'], [null, cmp.title.split(':')[0]]])}
 <article class="entity sw-compare${movedSoftware.has(from) ? ' simulator-profile' : ''}">
-${renderSoftwareComparison(cmp, movedSoftware.has(from) ? simulatorReviews : allSoftware)}
+${movedSoftware.has(from) ? renderSoftwareComparison(cmp, simulatorReviews).replace('</h1>', `</h1>\n${pageIntro(editorial(), 'isaacGenesis')}`) : renderSoftwareComparison(cmp, allSoftware)}
 </article>`;
     out.set(`${path.slice(1)}index.html`, page({ title: `${cmp.title} · whyhumanoid`, description: clip(`${cmp.scope} Criterion by criterion, each cell with its official source, and a selection test to run yourself.`), path, body: cbody, section: movedSoftware.has(from) ? 'simulators' : 'software', head: softwareHead() + (movedSoftware.has(from) ? simulatorStyle() : '') }));
   }
@@ -1317,17 +1386,17 @@ function simulatorPages(files) {
   const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">`;
   const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">`).join('\n');
   const physicalAssets = `<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=${assetVersion('simulators/assets/physical-lab.css')}">\n`;
-  const landingHead = simulatorStyle() + builderStyle() + `<link rel="stylesheet" href="/simulators/assets/workcell/workcell.css?v=3.0.0">\n<script type="module" src="/simulators/assets/workcell/workcell.js?v=3.0.0"></script>\n` + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
+  const landingHead = simulatorStyle() + builderStyle() + `<link rel="stylesheet" href="/simulators/assets/workcell/workcell.css?v=3.0.0">\n<script type="module" src="/simulators/assets/workcell/workcell.js?v=3.0.0"></script>\n` + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs', 'simulator-ecosystem'].map((name) =>
     `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n') + simulatorWorkbenchAssets();
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · whyhumanoid',
-    description: 'Plan a Unitree G1 workcell with OEM geometry and joint limits, run published Asimov walking policies and explore the full simulator library.',
+    description: 'Test robot ideas in your browser: plan a Unitree G1 workcell with OEM geometry, run Asimov walking policies, learn how simulators work and how teams use them, and compare every tool.',
     path: '/simulators/', section: 'simulators', body: simulatorLanding(atlas, { explorer: renderModelExplorer(explorerData(), { scriptSrc: `/simulators/assets/model-explorer.js?v=${assetVersion('simulators/assets/model-explorer.js')}` }) }), head: landingHead, wide: true,
   }));
   const builder = simulatorBuilderPage();
   files.set(`${SIMULATOR_BUILDER_PATH.slice(1)}index.html`, page({
     title: builder.title, description: builder.description, path: SIMULATOR_BUILDER_PATH, section: 'simulators', head: simulatorStyle() + builderStyle(),
-    body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Create your own']])}\n${builder.body}`,
+    body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Create your own']])}\n${builder.body.replace(/(<p class="lede">[\s\S]*?<\/p>)/, `$1\n${pageIntro(editorial(), 'builder')}`)}`,
   }));
   const software = versionedSimulatorReviews();
   for (const entry of atlas.simulators) {
@@ -1342,10 +1411,25 @@ ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 �
       title: `${entry.name}: capabilities, requirements and licence · whyhumanoid`,
       description: clip(entry.functioning.text), path, section: 'simulators',
       body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, entry.name]])}
-${simulatorProfile(entry, atlas.reviewedAt)}
+${simulatorProfile(entry, atlas.reviewedAt, atlas)}
 ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     }));
   }
+  const eco = atlas.ecosystem;
+  if (eco) {
+    const ecoHead = simulatorStyle() + `<script type="module" src="/simulators/assets/simulator-ecosystem.js?v=${assetVersion('simulators/assets/simulator-ecosystem.js')}"></script>\n`;
+    files.set(`${PATHWAYS_PATH.slice(1)}index.html`, page({ title: 'Simulation pathways: from a first experiment to your own tools · whyhumanoid', description: 'Goal pathways through robot simulators: what to run first, why each step follows, what to carry forward and which transitions are not supported.', path: PATHWAYS_PATH, section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Pathways']])}\n${renderPathwaysIndex(eco)}` }));
+    for (const w of eco.workflows) files.set(`${pathwayPath(w.id).slice(1)}index.html`, page({ title: `${w.title}: a simulation pathway · whyhumanoid`, description: clip(`${eco.vocabularies.goals.find((g) => g.id === w.goal).question} ${w.steps.length} steps with what each one establishes and what it does not.`), path: pathwayPath(w.id), section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [PATHWAYS_PATH, 'Pathways'], [null, w.title]])}\n${renderPathway(eco, atlas, w)}` }));
+    files.set(`${RECIPES_PATH.slice(1)}index.html`, page({ title: 'Simulator setup guides: tested and documented first steps · whyhumanoid', description: 'Versioned first steps for robosuite, ManiSkill, RoboCasa, gym-pybullet-drones, dm_control, Isaac Lab and more: where each runs, what to expect, and whether whyhumanoid ran it.', path: RECIPES_PATH, section: 'simulators', head: simulatorStyle(), body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Setup guides']])}\n${renderRecipes(eco, atlas)}` }));
+    files.set(`${LAYERS_PATH.slice(1)}index.html`, page({ title: 'Simulators: alternatives or complementary layers? · whyhumanoid', description: 'Check whether two robot simulation tools do the same job or work together, from documented relations and roles, before comparing them.', path: LAYERS_PATH, section: 'simulators', head: ecoHead, body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, 'Compare']])}\n${renderLayers(eco, atlas)}` }));
+  }
+  // Every dedicated lab ends with where to go next, derived from the same pathway records (SIM-R07).
+  const labContinue = (name) => {
+    if (!eco) return '';
+    const ids = eco.experiences.filter((e) => !e.generated && e.routes.some((r) => r.path?.startsWith(`/simulators/labs/${name}/`))).map((e) => e.id);
+    if (!ids.length) throw new Error(`Simulators lab ${name} has no experience in the ecosystem registry.`);
+    return `\n<div class="page eco-continue-wrap">${renderContinue(eco, ids)}</div>`;
+  };
   for (const name of simulatorLabs) {
     const { title, description, head, body } = simulatorLabPage(name);
     const path = `/simulators/labs/${name}/`;
@@ -1356,7 +1440,7 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
     });
     files.set(`simulators/labs/${name}/index.html`, page({
       title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + labHead + simulatorWorkbenchAssets(),
-      body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
+      body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}${labContinue(name)}`,
     }));
   }
 }
@@ -1646,7 +1730,7 @@ function otherRobotsAtlasPages(model) {
   wrap(OR_PATHS.providers, [[null, 'Providers']], 'Other Robots providers: makers, integrators and services', `${m.providers.length} providers of specialised robots by role, platform and territory as their sources state them.`, renderProvidersPage(m));
   for (const x of m.models.filter((y) => y.kind === 'page')) {
     const purchases = renderPurchaseOptions(marketplaceListings(x.model_id));
-    wrap(x.path, [[OR_PATHS.models, 'Models'], [null, x.name]], `${x.name} by ${x.manufacturer}: tasks, cases and sources`, `${x.name} by ${x.manufacturer}: ${x.tasks.map((t) => t).join(', ')}; architecture, control, availability, cases and providers as the sources state them.`, `${renderModelPage(m, x, { purchases })}${offerLinksHtml(model, { robot: { kind: 'other_robot_model', id: x.model_id } })}`, 'article', purchases ? routesHead() : '');
+    wrap(x.path, [[OR_PATHS.models, 'Models'], [null, x.name]], `${x.name} by ${x.manufacturer}: tasks, cases and sources`, `${x.name} by ${x.manufacturer}: ${x.tasks.map((t) => t).join(', ')}; architecture, control, availability, cases and providers as the sources state them.`, `${renderModelPage(m, x, { purchases, deployments: robotScopeSnapshot() ? modelDeploymentsHtml(robotScopeSnapshot(), x.model_id, { name: x.name }) : '' })}${offerLinksHtml(model, { robot: { kind: 'other_robot_model', id: x.model_id } })}`, 'article', purchases ? routesHead() : '');
   }
   for (const sc of m.scenarios) wrap(sc.path, [[`${OR_PATH}#workflows`, 'Workflows'], [null, sc.title]], `${sc.title}: ${sc.status} workflow`, `${sc.title}: task, robot or person, handoff, exception and oversight, step by step. ${sc.status === 'conceptual' ? 'A conceptual workflow, not a documented deployment.' : 'Documented by a related case.'}`, renderWorkflow(m, sc), 'article');
   return out;
@@ -1723,7 +1807,27 @@ function plannerServicePage() {
 function reportsServicePage() {
   const atlas = renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.length, total: CATEGORIES.length, badge: '' });
   const legacyHashes = [...new Set([...atlas.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))];
-  return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
+  return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic (US$1,000) or an industrial diversification package (EUR 1,000 per company). Source-linked analysis and practical next steps, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
+}
+
+// Industrial diversification campaign pages in English and Spanish (WH-DIVERSIFICATION-ES-20261216): indexed and in the
+// sitemap once the scope request opens (diversificationIndexable); payment stays closed in the server until EUR exists.
+function diversificationPages() {
+  const head = servicesHead() + diversificationReportHead() + `<link rel="stylesheet" href="/assets/diversification-campaign.css?v=${assetVersion('assets/diversification-campaign.css')}">\n`;
+  const alternates = { en: DV_PATHS.en, es: DV_PATHS.es, 'x-default': DV_PATHS.en };
+  return ['en', 'es'].map((lang) => {
+    const t = DV_COPY[lang];
+    const path = DV_PATHS[lang];
+    const pdf = DV_PDF_PATHS[lang].slice(1);
+    const pdfHref = DV_GATES.casebookPdf ? `/${pdf}?v=${assetVersion(pdf)}` : null;
+    const body = `${crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]])}${diversificationPageBody(lang, { pdfHref, sampleHref: `${DV_SAMPLE_PDF}?v=${assetVersion(DV_SAMPLE_PDF.slice(1))}` })}`;
+    return [`${path.slice(1)}index.html`, page({ title: t.title, description: t.description, path, body, head, lang, alternates, noindex: !diversificationIndexable() })];
+  }).concat([[`${DV_REQUEST_PATH_ES.slice(1)}index.html`, page({
+    // The Spanish request page: a private form behind sign-in, so it is not indexed.
+    title: DV_REQUEST_TITLE, description: DV_REQUEST_DESCRIPTION, path: DV_REQUEST_PATH_ES, lang: 'es', noindex: true, head: head + '<meta name="referrer" content="no-referrer">\n',
+    body: `${crumbs([['/', 'whyhumanoid'], ['/reports/', 'Informes'], [DV_PATHS.es, 'Diversificación industrial'], [null, 'Solicitud']])}${requestPageBody()}`,
+    tail: `<script src="/assets/dv-solicitud.js?v=${assetVersion('assets/dv-solicitud.js')}" defer></script>`,
+  })]]);
 }
 
 function subscribePage(model) {
@@ -1736,7 +1840,7 @@ ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTria
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription is billed annually, with no free trial. Cancel renewal at any time and retain access until the end of the paid year. Existing subscribers retain their contract and currency.</p><p><a href="/planner/#questions">Subscription questions →</a></p></section>
 <section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>${s.id === 'component-manufacturing-study' ? `<details><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}<p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
 </article>`;
-  return page({ title: 'Planner subscription and Reports · whyhumanoid', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
+  return page({ title: 'Planner subscription and Reports · whyhumanoid', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports as one-off services: the integration diagnostic at US$1,000 and the industrial diversification package at EUR 1,000 per company.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
 }
 
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------
@@ -1760,6 +1864,7 @@ ${code(`# Tables and what your access reads from each\ncurl ${API_ORIGIN}/v1/dat
 <section id="deployment-programmes-api"><h2>Deployment programme progress</h2><p>The <a href="/deployments/#programmes">programme matrix</a>, <code>GET /v1/atlases/deployment-programs</code> and MCP <code>get_atlas</code> with <code>name=deployment-programs</code> use the same reviewed grouping. Filter with program, family and phase. Resolve public evidence IDs with Deployments get_rows for source links and attribution. A closed case may coexist with a new pilot; planned expansion is not operating capacity. Full case details keep their subscription permissions.</p></section><section id="software-profiles"><h2>Reviewed software and model profiles</h2><p>Read the same reviewed profiles as the <a href="/software/#profiles">Software pages</a>: <code>GET /v1/atlases/software</code>, or MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;software&quot;,&quot;profile&quot;:&quot;helix-02&quot;}</code>. Other pilot IDs are <code>openvla</code> and <code>v-jepa-2</code>. Omit <code>profile</code> for all reviewed profiles; HTTP accepts <code>?profile=openvla</code>.</p><p>Profiles retain version, requirements, access and licence scope, attributed facts, robot relationships, sources and review date. The result has <code>snapshot</code>, <code>total</code> (all reviewed profiles) and <code>profiles</code>; an unknown valid ID returns an empty list. A demonstration does not establish deployment reliability. Robot evidence for V-JEPA 2 applies to its action-conditioned 2-AC variant. The basic Software directory remains available through <code>get_rows</code>. Invalid or unavailable profile data returns <code>atlas_unavailable</code>; refresh tools/list or reconnect clients with an older schema.</p></section>
 <section id="deployment-data-pilot"><h2>Deployment data pilot</h2><p>Read the <a href="/deployments/#deployment-data">six public cases</a> with MCP <code>get_atlas</code> and <code>{&quot;name&quot;:&quot;deployment-data-pilot&quot;}</code>, or with <code>GET /v1/atlases/deployment-data-pilot</code>. Each case includes its evidence status, sources, what is documented and what remains open. The response includes all six cases and links to their web cards. No API key is required.</p></section>
 <section id="manufacturing"><h2>Manufacturing capacity and production</h2><p>Read the same dated claims as the <a href="/companies/#manufacturing-coverage">company profiles</a>: <code>GET /v1/atlases/manufacturing</code>, or MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;manufacturing&quot;}</code>. The full snapshot includes <code>version</code>, <code>exported_at</code> and <code>claims</code>, without filters or pagination.</p><p>Match companies by <code>company_id</code> and <code>company_path</code>. Each claim keeps its metric, value, qualifier, original unit, period, factory and model scope, source, dates and limitations. <code>capacity</code> is stated capability; <code>production_total</code>, <code>production_period</code> and <code>production_rate</code> report production. <code>shipments_period</code> reports deliveries. <code>capacity_target</code>, <code>production_target</code>, <code>shipments_target</code> and <code>cycle_time_target</code> are plans, never achieved output. Cycle time is a stated cadence, not sustained production.</p><p>These are attributed source claims, not independently audited results. Never annualise rates, sum capacities or assign a mixed factory's capacity to one model. Missing quantities remain null and undated sources stay explicit. <code>unverified_claim</code> remains unsubstantiated; an identity record is not a manufacturing quantity. Invalid or unavailable source content returns <code>atlas_unavailable</code>. Reconnect an existing MCP client to refresh its tool schema.</p></section>
+<section id="deployment-robot-types"><h2>Deployments by robot type</h2><p>Every Deployments case and every Other Robots atlas case once, as humanoid, other robot, both or type not established. Each case lists the basis of its type: documented (a Humanoids catalogue relation, a reviewed programme family or an Other Robots case that names it) or a reading of the robot as recorded. <code>GET /v1/atlases/deployment-robot-types</code> and MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;deployment-robot-types&quot;}</code> return the same snapshot; the optional filters <code>scope</code> (all, humanoid, other), <code>task</code>, <code>family</code>, <code>sector</code>, <code>country</code> and <code>status</code> return the matching cases with their counts. CLI: <code>node whyhumanoid.mjs atlas deployment-robot-types</code>.</p><p>Its <code>sources</code> say where each collection comes from and what it covers. The Deployments aggregates (adoption, status and operation counts) cover the Deployments cases only, never the cases that come only from the Other Robots atlas. Public fields only; the paid detail of a Deployments case stays with the subscription. Pages: <a href="/deployments/all-robots/">All robots</a>, <a href="/deployments/humanoids/">Humanoids</a>, <a href="/deployments/other-robots/">Other robots</a>.</p></section>
 <section id="other-robots"><h2>Structured Other Robots</h2><p>Read the models, cases, providers, links, families and workflows with their sources and limitations. The same public snapshot serves the website, <code>GET /v1/atlases/other-robots</code> and MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;other-robots&quot;}</code>. Its version, export date, counts and content hash travel with the data.</p><p>The full snapshot is returned without search filters or pagination. The legacy <code>other-robots</code> table stays separate. A family-only case does not establish an exact model, and a conceptual workflow is not a deployment. An unavailable or invalid snapshot returns <code>atlas_unavailable</code>; reconnect an existing MCP client to refresh its schema.</p></section>
 <section id="commercial-offers"><h2>Commercial offers: purchase, rental, RaaS and services</h2>
 <p>Read the <a href="/offers/">commercial offers</a> without an account or API key. Each offer keeps its conditions, charges, responsibilities, territory basis, sources with checked dates, gaps and version history. Equipment purchase, equipment rental, RaaS and robot-delivered services are separate acquisition modes. RaaS does not imply that the provider operates the robot; a documented project country does not establish service coverage.</p>
@@ -1778,7 +1883,7 @@ ${code(`{\n  "mcpServers": {\n    "whyhumanoid": {\n      "type": "http",\n     
 ${code(`# Public fields, newest source first\ncurl "${API_ORIGIN}/v1/datasets/deployment-updates/preview?basis=source&from=2025&to=2025-06"\n\n# Every field and one case's history (subscription)\ncurl "${API_ORIGIN}/v1/datasets/deployment-updates?deployment_id=DEPLOYMENT_ID" -H "Authorization: Bearer YOUR_API_KEY"\n\n# MCP: get_rows {"table":"deployment-updates","basis":"product"}`)}</section>
 <section id="watchlists"><h2>Watchlists</h2><p>Your private watchlists follow companies, catalogue robot models, Deployments cases, sectors, task categories and deployment countries, and benchmarks, benchmark protocols, evaluated configurations and benchmark tasks, and summarise the matching changes with their sources. They cover reviewed Deployments case history milestones and published benchmark evidence milestones; <code>match=all</code> cannot combine the two families; other catalogue pages are not tracked yet, and an empty summary means no matching published change, not that nothing happened. The same lists and review state are read in the <a href="/app/#watchlists">app</a>, over HTTP and in MCP.</p><p>An API key has no watchlist access until you grant it <strong>read</strong> or <strong>write</strong> under <a href="/app/#keys">API keys</a>; existing keys keep exactly their earlier rights. OAuth connections ask for <code>watchlists:read</code> or <code>watchlists:write</code> when you approve them. Routes: <code>GET</code> and <code>POST /v1/watchlists</code>, <code>GET</code>, <code>PATCH</code> and <code>DELETE /v1/watchlists/&lt;id&gt;</code>, <code>GET /v1/watchlists/&lt;id&gt;/changes</code> (<code>view=since_review</code> or <code>history</code>, <code>from</code>, <code>to</code>, <code>limit</code>, <code>cursor</code>), <code>POST /v1/watchlists/&lt;id&gt;/review</code> and <code>GET /v1/watchlists/targets?type=…</code>. MCP tools: <code>list_watchlists</code>, <code>find_watch_targets</code>, <code>get_watchlist_changes</code>, and with write access <code>create_watchlist</code>, <code>update_watchlist</code>, <code>mark_watchlist_reviewed</code> and <code>delete_watchlist</code>. CLI: <code>node whyhumanoid.mjs watchlists list</code>.</p><p>Reading never marks anything reviewed. A <code>since_review</code> page returns a <code>review_token</code>; reviewing with it covers that page and earlier ones only, so later pages and new publications stay unread for every client. Changes already published when a list is created, and historical backfill, are history, never new. What each change shows follows your data access: full Deployments detail with the subscription, public fields otherwise.</p></section>
 <section id="evidence"><h2>Evidence checks</h2><p><a href="/evidence/">Run a source-linked evidence check</a>. POST a structured operation to <code>/v1/evidence/query</code>, or call MCP <code>query_evidence</code> with a <code>request</code> object. Example: <code>{&quot;operation&quot;:&quot;aggregate&quot;,&quot;metrics&quot;:[&quot;cases&quot;,&quot;records&quot;]}</code>. Read <a href="${esc(API_ORIGIN)}/v1/evidence/contract">the contract and current values</a> for allowed filters, dimensions and operations.</p><p>Cases are distinct deployment IDs; records are distinct evidence IDs. Latest means source publication time, never historical catalogue knowledge. Version transfer, dated delivery and autonomy, repeated task performance, and historical deployment knowledge return typed evidence gaps when the public projection cannot establish them. These checks always use public fields, including for subscribers. Unsupported requests return <code>not_evaluated</code>; no SQL or general free-text questions are accepted.</p></section><section id="cli"><h2>Command-line tool</h2><p>One JavaScript file with no dependencies (Node.js 18 or later). Read it before you run it: <a href="/agents/whyhumanoid.mjs">whyhumanoid.mjs</a>.</p>
-${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHUMANOID_API_KEY=YOUR_API_KEY   # optional: public data needs no key\nnode whyhumanoid.mjs categories\nnode whyhumanoid.mjs search pallet --category deployments\nnode whyhumanoid.mjs rows deployments --limit 5\nnode whyhumanoid.mjs atlas reports\nnode whyhumanoid.mjs atlas simulators\nnode whyhumanoid.mjs atlas other-robots\nnode whyhumanoid.mjs atlas manufacturing\nnode whyhumanoid.mjs account`)}
+${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHUMANOID_API_KEY=YOUR_API_KEY   # optional: public data needs no key\nnode whyhumanoid.mjs categories\nnode whyhumanoid.mjs search pallet --category deployments\nnode whyhumanoid.mjs rows deployments --limit 5\nnode whyhumanoid.mjs atlas reports\nnode whyhumanoid.mjs atlas simulators\nnode whyhumanoid.mjs atlas other-robots\nnode whyhumanoid.mjs atlas deployment-robot-types\nnode whyhumanoid.mjs atlas manufacturing\nnode whyhumanoid.mjs account`)}
 <p>Output is JSON. Run <code>node whyhumanoid.mjs --help</code> for every option.</p></section>
 <section id="planner"><h2>Connect your planning agent</h2><p>Lead a project for your own company or a client. Each connection is limited to the project and permissions you choose. An agent can prepare drafts, including acceptance-trial drafts started from a published benchmark result, transfer authorised photos and videos and request the report. A draft never accepts or validates a task. Requesting the report never makes a payment.</p><ol><li><a href="/app/#planner">Open the Planner</a> and create your client project. An active Planner right is required for these private agent tools.</li><li>Where your ChatGPT or Claude account supports custom remote MCP connections, add <code>https://whyhumanoid-premium.javier-198.workers.dev/mcp/planner</code> and choose OAuth authentication. The server provides discovery and client registration.</li><li>Follow the Why Humanoid? sign-in screen. Choose one project and separately allow reading, draft editing, media transfer or requesting the report. Approve only a connection you started and recognise the displayed callback host. Revoke access later under Agent access or the project's Export and agent access section.</li><li>Give your agent the project link, brief and files you want to use. Ask it to read the project and schema, keep unknowns open and prepare a draft. Use Refresh saved project to see its work in an already open Planner, then review the information before requesting the report.</li></ol><p>ChatGPT hosts supporting native file inputs can pass the actual attachment to the project file tool. Where your client cannot transfer attachments, including Claude custom connectors, upload photos and short videos in the project web form. A custom connection does not grant access to every file or conversation in your AI account. The same saved project is used for the report request.</p><p><a href="/agents/planner-intake.md">Technical guide and upload protocol (Markdown)</a>. Clients with explicit Bearer-key settings can continue to use <code>/mcp</code> and the per-project key grants.</p></section>
 <section><h2>Good to know</h2><p>Records are claims as their sources state them, not verified facts; missing values stay missing. Custom company reports are ordered by people, in <a href="/subscribe/#reports">the app</a>, not through these tools.</p></section>
@@ -1970,10 +2075,10 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -2068,6 +2173,7 @@ export function buildPages(registry = readRegistry()) {
     files.set(f, contents);
   }
   for (const [f, html] of safetyPages(model)) files.set(f, html);
+  for (const [f, html] of robotScopePages(model)) { if (files.has(f)) throw new Error(`Robot type page conflicts with ${f}`); files.set(f, html); }
   files.set('components/index.html', componentsCategory(model));
   if (model.cm.suppliers?.suppliers.length) files.set('components/suppliers/index.html', page({
     title: 'Component suppliers: ÁNIMA members and their offerings · whyhumanoid',
@@ -2105,6 +2211,7 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
   files.set('research/index.html', reportsCategory(model));
   files.set('reports/index.html', reportsServicePage());
+  for (const [f, html] of diversificationPages()) files.set(f, html);
   files.set('planner/index.html', plannerServicePage());
   for (const r of REPORTS) files.set(`${reportPath(r).slice(1)}index.html`, externalReportPage(r));
   files.set('subscribe/index.html', subscribePage(model));
@@ -2155,6 +2262,8 @@ export function buildPages(registry = readRegistry()) {
   // Benchmark results pages (1 Dec 2026) join the same list: a page that the pagination no longer needs points to the index.
   next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE])];
   next.safety = [...new Set([...(registry.safety ?? []), ...safetyPaths(safetySnapshot())])];
+  // Deployments by robot type (16 Dec 2026): append-only.
+  if (registry.deployment_robot_types || robotScopePaths().length) next.deployment_robot_types = [...new Set([...(registry.deployment_robot_types ?? []), ...robotScopePaths()])];
   // Investment archive pages (ETF Holdings & Overlap: the two-fund archive, the history page and every dated four-fund
   // cut, once a four-fund snapshot is current): append-only.
   if (registry.investment || etfArchivePaths().length) next.investment = [...new Set([...(registry.investment ?? []), ...etfArchivePaths()])];

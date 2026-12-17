@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261217-2120-haldens-country-publicacion",
+  "tarea": "Terminar Haldensleben y la búsqueda por país, con verificación web y de agentes.",
+  "origen": "Encargo expreso de Javier, 17 de diciembre de 2026.",
+  "fecha": "2026-12-17T21:20:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicada la confirmación de Otto Group: tres Stretch en Haldensleben; 550 paquetes/h por robot como dato histórico de 2025 y ampliación de 2027 como plan.",
+    "Recuperada la búsqueda de Emiratos en español, inglés y Asia, con sede y emplazamiento diferenciados.",
+    "Reutilizado el servidor ya publicado por el propietario del PR 935; cero escrituras nuevas en Sheets y cero despliegues Worker por esta entrega."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Haldensleben",
+      "url": "https://whyhumanoid.com/other-robots/cases/#OR-C-OTTO-GROUP-HALDENSLEBEN-STRETCH"
+    },
+    {
+      "etiqueta": "Búsqueda por país",
+      "url": "https://whyhumanoid.com/app/#search?q=ADNOC%20Gas%20Emiratos%20%C3%81rabes%20Unidos"
+    },
+    {
+      "etiqueta": "Publicación de contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/936"
+    }
+  ],
+  "despliegue": [
+    "Head 25197ebe322147d15a5e38155eff289b573ad9d5, CI 50140261507; merge f8b72733e88f46fb7e3b0a6c58e95d452e6e41b6. Pages 50145622847 correcto en sucesor 81f4e96f, árbol íntegramente idéntico.",
+    "Worker activo 3bf5ee97, CI 50132832958; TEST c805238a y PROD 746fb659 reutilizados, configuración y 43/46 bindings conservados.",
+    "Simulación 50147059166: seis actualizaciones de búsqueda y cero bajas. El intento 50147609708 fue cancelado durante la petición; no existe recibo final del runner. Índice actualizado observado y simulación posterior 50148266410 con cero diferencias; no se repitió la aplicación."
+  ],
+  "verificaciones": [
+    "Nueve recursos públicos exactos; caso MCP exacto en sus 18 campos y huella del atlas.",
+    "Nueve controles HTTP/MCP por entorno, ocho controles finales de país en API y dos consultas reales mediante el conector MCP.",
+    "Web real a 390 y 1440 píxeles: Haldensleben con/sin JavaScript y búsqueda con filtro de país, sin desbordamientos.",
+    "698 evidencias, 33 entidades y 15 relaciones fuente e historial sin cambios; grafo conserva 218 coincidencias de modelo y 53 de familia. Los 2.333 documentos de búsqueda, en ambas vistas, quedan sin diferencias.",
+    "Acceso público comprobado en vivo; ambas vistas y separación de acceso comprobadas mediante simulaciones y pruebas locales. No se afirma una sesión real de suscriptor. El aviso preexistente sigue en 1; el workflow solo expone su cuenta."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener la revisión diaria del maestro completo; reutilizar estos recibos sin repetir celdas, despliegues ni importaciones."
+}

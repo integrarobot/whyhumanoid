@@ -24,15 +24,15 @@
 <link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
 <style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
 <link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
-<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
-<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
 <link rel="stylesheet" href="forecast.css?v=5892ed342d">
 <script type="module" src="app.mjs?v=411785b047"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
-<script type="module" src="/simulators/assets/simulator-workbench.js?v=fb95dad122"></script>
+<script type="module" src="/simulators/assets/simulator-workbench.js?v=03633b62c9"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"RWM-U Lite lab"}]}</script>
 </head>
 <body>
@@ -49,7 +49,8 @@
       <p>RWM-U Lite predicts how the ANYmal D quadruped moves. Choose a recorded history and compare the model's next eight steps with the published trajectory.</p>
     </header>
 
-    <section class="panel forecast-panel" aria-labelledby="experiment">
+    <p class="sim-quick" data-sim-quick="forecast"><strong>Quick start:</strong> Choose a Published history and press Run; compare predicted and reference velocity. Velocity axis only changes which component is shown. <a href="#guide-forecast">Full guide</a></p>
+<section class="panel forecast-panel" aria-labelledby="experiment">
       <div class="forecast-head">
         <h2 id="experiment">Forecast body velocity</h2>
         <span class="status-tag">Runs in your browser</span>
@@ -94,7 +95,22 @@
       <p>Each run warms the recurrent model with 32 recorded steps and feeds its predictions back for the next eight. It uses ETH Zürich’s published flat-ground ANYmal D checkpoint at iteration 5,000. The disagreement in the table sums the standard deviation across the five heads in normalized state units. These experiments show the model’s fit to the selected excerpts in its released dataset.</p>
       <p><a href="/simulators/robotic-world-model/#learned-run">Inspect the recorded Python comparison</a></p>
       <p><a href="https://github.com/leggedrobotics/robotic_world_model_lite/tree/13a798e9d35dabf12c0e6e02977b25ec64dfb2bd">RWM-U Lite checkpoint and data</a> · <a href="https://github.com/leggedrobotics/rsl_rl_rwm/tree/18eebcdd7145284c8d5eed5d8ed1a4b96c649693">Inference algorithm</a> · <a href="LICENSE-rwm-lite.txt">Apache 2.0</a> · <a href="LICENSE-rsl-rl.txt">BSD 3-Clause</a></p>
-    </section></div>
+    </section>
+<section class="sim-guide" id="guide-forecast" data-sim-guide="forecast" aria-labelledby="guide-forecast-title">
+<h2 id="guide-forecast-title">How to use: RWM-U Lite forecast</h2>
+<p class="sim-guide-purpose">See what a learned world model predicts, and how far its forecast drifts from the recorded trajectory. <span class="sim-guide-outcome">You end with: Eight forecast steps next to the reference trajectory, with ensemble disagreement.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>In the Task tab choose History A, B or C in the Published history menu.</li><li>Press Run to forecast eight steps for that history.</li><li>Switch the Velocity axis menu to see the forward, sideways or vertical component of the same forecast; it does not run a new one.</li><li>Read the table in Results and press Export.</li></ol>
+<p><strong>A first change to compare:</strong> Run History A, then History B, and compare the error between predicted and reference velocity.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>Learned prediction: a published neural network forecasts body velocity. No contact physics is computed.</dd></div>
+<div><dt>You need</dt><dd>A computer browser. The first run loads an 8 MB checkpoint.</dd></div>
+<div><dt>Reading the result</dt><dd>Predicted is the model&#39;s velocity; Reference is the published trajectory. Ensemble disagreement is the spread between the model&#39;s five heads in normalized state units; it is not a calibrated probability of error.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON holds the history row, the checkpoint hash, the run time and the forecast frames.</dd></div>
+<div><dt>Not established</dt><dd>Fit to excerpts of its own released dataset. It is not a physics simulator and does not predict new conditions reliably.</dd></div>
+<div><dt>Next</dt><dd><a href="/simulators/#newton">Newton contact replay</a> · <a href="/simulators/pathways/learned-prediction/">Predict and contrast pathway</a></dd></div>
+</dl></div></section></div>
+<div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/learned-prediction/">Predict and contrast</a>, step 1 of 3. <strong>Next:</strong> <a href="/simulators/#newton">Newton contact replay</a>. <span class="eco-why">Why: Contrast with an engine that integrates contact.</span> <span class="eco-carry">Carry forward: Forecast error over eight steps.</span></li><li><strong>Related:</strong> <a href="/benchmarks/robobuilder/">RoboBuilder: simulation against a real course</a>. <span class="eco-why">Why does a simulated pass need physical checking?</span></li><li><strong>Related:</strong> <a href="/simulators/#robot-labs">Make Asimov walk</a>. <span class="eco-why">How does a published walking policy respond to commands and pushes on its source model?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
 </main>
 <script src="/assets/nav.js?v=b04ddeb126" defer></script>
 <script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>

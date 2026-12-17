@@ -218,10 +218,13 @@ export async function setup({
   price = VALID_PRICE,
   workbook = null,
   reportsCheckoutEnabled = true,
+  diversificationReady = true,
   reportPriceIds = REPORT_PRICES,
   reportPrice = VALID_REPORT_PRICE,
   investmentThesisCheckoutEnabled = false,
   investmentThesisPrice = { ...VALID_REPORT_PRICE, unit_amount: 10000 },
+  // Industrial diversification package: a one-time EUR 1,000 price (Javier, 16 Dec 2026).
+  diversificationPrice = { ...VALID_REPORT_PRICE, currency: 'eur', tax_behavior: 'exclusive' },
   adminToken = null,
   // Generous by default so tests that sign in many accounts are not throttled; the abuse tests pass the real limits.
   loginLimits = { perIp: 10_000, perIpRecipient: 10_000, perRecipient: 10_000, global: 100_000 },
@@ -252,6 +255,7 @@ export async function setup({
   gateway.retrievePrice = async (id) => {
     priceLookups.push(id);
     if (id === reportPriceIds['investment-thesis']) return { ...investmentThesisPrice, id };
+    if (id === reportPriceIds['component-manufacturing-study']) return diversificationPrice ? { ...diversificationPrice, id } : Promise.reject(new Error('No such price'));
     if (Object.values(REPORT_PRICES).includes(id)) return reportPrice ? { ...reportPrice, id } : Promise.reject(new Error('No such price'));
     return price ? { ...price, id } : Promise.reject(new Error('No such price'));
   };
@@ -264,7 +268,7 @@ export async function setup({
     if (byKey.has(args.idempotencyKey)) return byKey.get(args.idempotencyKey);
     sessionSeq += 1;
     const id = `cs_test_report_${sessionSeq}`;
-    reportSessions.set(id, { id, object: 'checkout.session', mode: 'payment', status: 'open', payment_status: 'unpaid', amount_total: args.service === 'investment-thesis' ? 10000 : 100000, currency: 'usd', livemode: false, client_reference_id: args.accountId, metadata: { wh_order_id: args.orderId, wh_account_id: args.accountId, wh_service: args.service }, payment_intent: null, args });
+    reportSessions.set(id, { id, object: 'checkout.session', mode: 'payment', status: 'open', payment_status: 'unpaid', amount_total: args.service === 'investment-thesis' ? 10000 : 100000, currency: args.service === 'component-manufacturing-study' ? 'eur' : 'usd', livemode: false, client_reference_id: args.accountId, metadata: { wh_order_id: args.orderId, wh_account_id: args.accountId, wh_service: args.service }, payment_intent: null, args });
     const result = { id, url: `https://checkout.stripe.com/c/pay/${id}` };
     byKey.set(args.idempotencyKey, result);
     return result;
@@ -291,6 +295,8 @@ export async function setup({
     sessionTtlSeconds: 30 * 24 * 3600,
     appUrl: 'https://whyhumanoid.com/app/',
     reportsCheckoutEnabled,
+    diversificationReady,
+    diversificationEsPrice: diversificationReady ? REPORT_PRICES["component-manufacturing-study"] : null,
     investmentThesisCheckoutEnabled,
     reportPriceIds,
     operatorEmails: [OPERATOR_EMAIL],

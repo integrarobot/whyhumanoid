@@ -128,8 +128,10 @@ test('dated benchmark additions preserve the historical measurements and keep la
   assert.deepEqual(snapshotProblems(published), []);
   const later = published.results.filter(r=>r.checked_at==='2026-12-14');
   assert.equal(later.length,878);
-  const previousResults=published.results.filter(r=>r.checked_at!=='2026-12-14');
-  const previousBenchmarks=published.benchmarks.filter(b=>!['bm-currentdojo','bm-embodied-first-exam','bm-efe-98'].includes(b.id)).map(b=>({...b,observations:previousResults.filter(r=>r.benchmark_id===b.id).length}));
+  // 16 Dec 2026: the SE3 additions (bm-se3-robodojo-real, bm-se3-industrial) are later than this regression.
+  const se3=new Set(['bm-se3-robodojo-real','bm-se3-industrial']);
+  const previousResults=published.results.filter(r=>r.checked_at!=='2026-12-14'&&!se3.has(r.benchmark_id));
+  const previousBenchmarks=published.benchmarks.filter(b=>!['bm-currentdojo','bm-embodied-first-exam','bm-efe-98'].includes(b.id)&&!se3.has(b.id)).map(b=>({...b,observations:previousResults.filter(r=>r.benchmark_id===b.id).length}));
   const fullAtlas={...published,benchmarks:previousBenchmarks,results:previousResults,counts:{...published.counts,resources:previousBenchmarks.length,resources_with_results:new Set(previousResults.map(r=>r.benchmark_id)).size,observations:previousResults.length,resources_awaiting_results:previousBenchmarks.filter(b=>!b.observations).length}};
   const batch=JSON.parse(readFileSync(new URL('../../ops/benchmarks/expansion-2026-12-11/native-readback.json',import.meta.url),'utf8'));
   const resultIds=new Set(batch.results.map(r=>r[0])),benchmarkIds=new Set(batch.benchmarks.map(r=>r[3]));
@@ -315,7 +317,8 @@ test('AA-Sim preserves 307 historical observations and separately adds three Sol
 
 test('14 December evidence keeps physical bodies, simulation subsets and historical protocol versions separate',()=>{
  const a=JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json',import.meta.url),'utf8'));
- assert.deepEqual([a.counts.resources,a.counts.resources_with_results,a.counts.observations,a.counts.resources_awaiting_results],[39,39,4160,0]);
+ assert.deepEqual([a.counts.resources,a.counts.resources_with_results,a.counts.observations,a.counts.resources_awaiting_results],[41,41,4352,0]);
+ assert.equal(a.results.filter(r=>r.benchmark_id==='bm-se3-robodojo-real').length,160);assert.equal(a.results.filter(r=>r.benchmark_id==='bm-se3-industrial').length,32);
  const current=a.results.filter(r=>r.benchmark_id==='bm-currentdojo');assert.equal(current.length,76);
  assert.equal(current.find(r=>r.model==='GPT-6.3 Astra'&&r.track==='Whole-body humanoid'&&r.metric==='Full task success rate').value,66.67);
  assert.equal(current.find(r=>r.model==='GPT-6.3 Astra'&&r.track==='Whole-body humanoid'&&r.metric==='Mean model-call latency').value,13.14);

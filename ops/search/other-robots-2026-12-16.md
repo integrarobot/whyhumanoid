@@ -18,6 +18,12 @@ The public MCP `search_catalogue` with category `other-robots` returned the lega
 
 No catalogue snapshot, evidence, case phase, identifier, access rule, migration or import operation changes. No newsletter change.
 
+## Sites and exact versions (WH-AGENTS-20261217)
+
+- A case's published `site` is now searchable: Haldensleben, Falset, Milwaukie and Sengkang General Hospital each find their case.
+- A query that states a generation (`Stretch Gen 2`) or a numbered model of an atlas family (`Stretch 2`) is matched as one identity (`server/src/search/identity.js`). A result must name that version, or hold the exact phrase as text; separate words no longer match another robot's `Gen 2`. A model number is never read as a generation.
+- When every source was read and no record names the version, the response carries `identity_gap` with the requested version and the recorded models of that name, not as equivalents. HTTP, MCP, the Planner search tool and the app state it. An unavailable atlas or an unrelated category never claims a gap.
+
 ## Separate consumer checks
 
 The app's global search calls `/v1/search`; its DOM verification checks the category parameter, canonical model link and incomplete-result recovery. This is a local DOM check, not a production browser acceptance.

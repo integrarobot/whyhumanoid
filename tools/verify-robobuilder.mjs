@@ -53,7 +53,9 @@ try {
     for (const from of ['/benchmarks/', '/datasets/#ds-robobuilder', '/simulators/#physical-calibration']) {
       await page.goto(base + from, { waitUntil: 'domcontentloaded' });
       // Data passports may be inside native disclosure widgets. Open the containing disclosure, preserving filters.
-      const link = page.locator('a[href="/benchmarks/robobuilder/"]').first();
+      // On Simulators the calibration section is the entry under test; the same link also appears in the hidden no-script chooser list.
+      const scope = from.endsWith('#physical-calibration') ? '#physical-calibration ' : '';
+      const link = page.locator(`${scope}a[href="/benchmarks/robobuilder/"]`).first();
       await link.evaluate((a) => { for (let p = a.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; });
       await link.click();
       await page.waitForURL('**/benchmarks/robobuilder/');

@@ -1,0 +1,386 @@
+{
+ "contract": "whyhumanoid/deployment-robot-classes@1",
+ "note": "Reviewed reading of the robot exactly as a Deployments record names it (manufacturer and model cells, public fields). Used only when no documented basis exists: a Humanoids catalogue relation, a reviewed programme family or an Other Robots case. A maker alone never decides a class; robots not listed stay 'class not established'. Proposals carry review_state proposed until Codex reviews them.",
+ "proposed_by": "Claude",
+ "proposed_on": "2026-12-16",
+ "entries": [
+  {
+   "manufacturer": "Boston Dynamics",
+   "model": "Spot",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-BD-SPOT",
+   "basis": "Recorded model is Boston Dynamics Spot, the quadruped published as an Other Robots model.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Boston Dynamics",
+   "model": "Stretch",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": "OR-M-BD-STRETCH",
+   "basis": "Recorded model is Boston Dynamics Stretch, the case-handling mobile manipulator published as an Other Robots model.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "ANYbotics",
+   "model": "ANYmal",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "Recorded robot is an ANYmal quadruped; the generation is not recorded, so no exact Other Robots model is linked.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "Eric (Unitree quadruped; model not disclosed)",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The record names a Unitree quadruped; the model is not disclosed.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "Quadruped (model not disclosed)",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The record names a Unitree quadruped; the model is not disclosed.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "RIVR (Amazon)",
+   "model": "Delivery robot (model not disclosed)",
+   "class": "other",
+   "family": "drones-delivery",
+   "other_robots_model_id": null,
+   "basis": "The record names a delivery robot; the model is not disclosed.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "ABB",
+   "model": "Four-wheel mobile robot with lift and six-axis arm (model not disclosed)",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": null,
+   "basis": "The record describes a wheeled base with a lift and a six-axis arm.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Dexterity",
+   "model": "Dexterity trailer loader (Mech not named for this site)",
+   "class": "other",
+   "family": null,
+   "other_robots_model_id": null,
+   "basis": "The record names a trailer-loading robot; the model is not named for this site, so no family is assigned.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Instinct Robotics",
+   "model": "Instinct robotic grinding cell (model not disclosed)",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The record names a robotic grinding cell.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Instinct Robotics",
+   "model": "Instinct robotic grinding cell with InstinctGrind (hardware model not disclosed)",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The record names a robotic grinding cell.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Symbotic",
+   "model": "Symbotic automation systems (program-level)",
+   "class": "other",
+   "family": null,
+   "other_robots_model_id": null,
+   "basis": "The record names warehouse automation systems at programme level; no family is assigned.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "OakDeer Robotics (XiangLu Robotics)",
+   "model": "Meishanshi cooking robot",
+   "class": "other",
+   "family": null,
+   "other_robots_model_id": null,
+   "basis": "The record names a cooking robot; no family is assigned.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Fraunhofer IML",
+   "model": "evoBOT",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": null,
+   "basis": "evoBOT is recorded as a prototype; Fraunhofer IML describes it as a wheeled mobile robot with two arms, not a humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+   "model": "Single-arm heavy-duty railway work robot",
+   "class": "other",
+   "family": null,
+   "other_robots_model_id": null,
+   "basis": "The record names a single-arm heavy-duty railway work robot.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Bedrock Robotics",
+   "model": "Bedrock Operator-equipped excavator",
+   "class": "other",
+   "family": "construction-machinery",
+   "other_robots_model_id": null,
+   "basis": "The record names an excavator fitted with Bedrock Operator; the reviewed programme of the same maker is construction machinery.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+   "model": "Mass-production humanoid railway work robot",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Unnamed bipedal humanoid",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Unspecified humanoid",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Xiaolan (wheeled humanoid; hardware model unconfirmed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says wheeled humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Agile Robots",
+   "model": "Mobile humanoid (model not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Ant Group (Robbyant / Lingbo Technology)",
+   "model": "Wheeled humanoid (model not identified by the reporter)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says wheeled humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Figure AI",
+   "model": "Humanoid (model not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Figure AI",
+   "model": "Figure 02",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "Figure 02 is Figure AI's bipedal humanoid; the catalogue lists a later generation only.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Humanoid",
+   "model": "HMND 01 pre-alpha",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "HMND 01 is the humanoid of the company Humanoid; this pre-alpha is not in the catalogue.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Persona AI",
+   "model": "Welding humanoid (model not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "ROBROS",
+   "model": "AI bipedal humanoid (model not named in this source)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "ROBROS",
+   "model": "IGRIS-C",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "IGRIS-C is ROBROS's humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Multiple / not disclosed",
+   "model": "Humanoid systems",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "Humanoid (model not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "G1-D",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "G1-D is a variant of the Unitree G1 humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Xiaomi",
+   "model": "Full-size humanoid (model not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded robot name says humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Leju",
+   "model": "Kuavo 5",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "Kuavo is Leju's humanoid line; Kuavo 5 is not in the catalogue.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "XPeng",
+   "model": "IRON",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "IRON is XPeng's humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Xpeng",
+   "model": "IRON",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "IRON is XPeng's humanoid (maker spelled Xpeng in the record).",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Ubtech",
+   "model": "Walker S",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "Walker S is UBTECH's humanoid line.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Fourier",
+   "model": "GRx series",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "GRx is Fourier's humanoid series.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "X-Humanoid",
+   "model": "Tien Kung",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "Tien Kung is X-Humanoid's humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "1X",
+   "model": "EVE",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "EVE is 1X's wheeled humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "AGIBOT",
+   "model": "Genie G2",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "Genie G2 is AgiBot's wheeled humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Agibot",
+   "model": "A2-W",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The record names the Expedition A2-W, AgiBot's wheeled humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Galbot",
+   "model": "Galbot S1",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "Galbot S1 is Galbot's wheeled humanoid.",
+   "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Sanctuary AI",
+   "model": "General-purpose robot (5th generation, pre-Phoenix)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "Sanctuary AI's general-purpose robots are humanoids; this generation precedes Phoenix.",
+   "review_state": "proposed"
+  }
+ ]
+}

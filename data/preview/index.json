@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-15T11:28:22.779Z",
+   "snapshot": "2026-12-16T18:58:34.963Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 593,
-   "source_rows_total": 593,
-   "preview_entries": 593,
-   "preview_source_rows": 593,
+   "entries_total": 698,
+   "source_rows_total": 698,
+   "preview_entries": 698,
+   "preview_source_rows": 698,
    "fields": [
     "record_id",
     "organization_id",
@@ -281,14 +281,14 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-15T12:57:45.385Z",
+   "snapshot": "2026-12-16T14:43:34.432Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 198,
-   "canonical_entries": 195,
+   "entries_total": 199,
+   "canonical_entries": 196,
    "memberships": 3,
    "source_rows_total": 178,
-   "preview_entries": 198,
+   "preview_entries": 199,
    "preview_source_rows": 178,
    "fields": [
     "list",
@@ -309,12 +309,12 @@
    "public": "all",
    "lists": {
     "software": 178,
-    "world_model": 20
+    "world_model": 21
    },
    "reconciliation": {
-    "source_entries": 204,
-    "rows": 198,
-    "entries": 195,
+    "source_entries": 205,
+    "rows": 199,
+    "entries": 196,
     "excluded": [
      {
       "sheet_row": 110,
@@ -1295,12 +1295,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-15T15:35:59.881Z",
+   "snapshot": "2026-12-16T14:43:34.432Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 581,
+   "entries_total": 582,
    "source_rows_total": 489,
-   "preview_entries": 581,
+   "preview_entries": 582,
    "preview_source_rows": 489,
    "fields": [
     "list",
@@ -1319,12 +1319,12 @@
    "public": "all",
    "lists": {
     "edubot": 489,
-    "other_robot": 92
+    "other_robot": 93
    },
    "reconciliation": {
-    "source_entries": 581,
-    "rows": 581,
-    "entries": 581,
+    "source_entries": 582,
+    "rows": 582,
+    "entries": 582,
     "excluded": [],
     "merged": [],
     "memberships": [],

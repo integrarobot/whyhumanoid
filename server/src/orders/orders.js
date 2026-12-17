@@ -3,11 +3,15 @@
 // (session id, account, service, mode, amount and currency, paid). The questionnaire is private to the account; the
 // final submit is atomic and fixes submitted_at and due_at once. Every email goes through the durable outbox.
 
+import { PAID_ES_FIELDS, PAID_ES_VERSION } from './intake-es.js';
+const isPaidEs = o => o.service === DIVERSIFICATION_ID && o.form_version === PAID_ES_VERSION && !o.request_id;
+const formUrl = (base,id) => new URL('/es/diversificacion-industrial/solicitud/#pedido='+encodeURIComponent(id),base).href;
+const optionsFor = (o,final) => isPaidEs(o) ? {final,fields:PAID_ES_FIELDS} : {final};
 import { releasePdf } from '../planner/release.js';
 import { requireScopeAcceptance } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
-import { INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, reportDeliveryHours, reportPrice } from './services.js';
+import { DIVERSIFICATION_ID, DIVERSIFICATION_PAYMENT_CLOSED, INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, diversificationPaymentOpen, deliveryPeriod, reportDeliveryHours, reportPrice } from './services.js';
 import { QUESTIONNAIRE_VERSION, progress, validateAnswers } from './questionnaire.js';
 import { SUPPORT_EMAIL } from '../support.js';
 import { paidStatements } from '../planner/diagnostic.js';
@@ -23,8 +27,10 @@ const MAX_ANSWERS_BYTES = 120_000;
 // Report checkout state for a service: 'ready' or the reason it is closed. Never falls back to another price.
 // Fulfilment and recovery must work before anyone can pay (Codex review, 25 Nov 2026): email delivery, signed webhooks,
 // an operator notification address and an operator who can open the queue.
-export function reportCheckoutState({ config, gateway, mailer, service }) {
+export function reportCheckoutState({ config, gateway, mailer, service, purchaseEs = false }) {
+  if (service === 'component-manufacturing-study' && (purchaseEs ? !config.diversificationEsPrice : config.diversificationReady !== true)) return 'diversification_not_ready';
   if (!config.reportsCheckoutEnabled) return 'reports_checkout_disabled';
+  if (service === DIVERSIFICATION_ID && !purchaseEs && !diversificationPaymentOpen()) return DIVERSIFICATION_PAYMENT_CLOSED;
   if (service === INVESTMENT_THESIS_ID && !config.investmentThesisCheckoutEnabled) return 'investment_thesis_checkout_disabled';
   if (!mailer?.configured) return 'email_not_configured';
   if (!gateway.webhookConfigured) return 'webhook_not_configured';
@@ -48,7 +54,7 @@ export function publicOrder(row, { withAnswers = false } = {}) {
   return {
     id: row.id,
     request_id: row.request_id ?? null,
-    deadline_trigger: row.request_id ? 'payment' : 'questionnaire',
+    deadline_trigger: row.request_id || isPaidEs(row) ? 'payment' : 'questionnaire',
     service: row.service,
     service_name: service?.name ?? row.service,
     status: row.status,
@@ -59,11 +65,11 @@ export function publicOrder(row, { withAnswers = false } = {}) {
     draft_saved_at: row.draft_saved_at,
     submitted_at: row.submitted_at,
     due_at: row.due_at,
-    delivery_hours: reportDeliveryHours(row.service),
+    delivery_hours: reportDeliveryHours(row.service, row.currency),
     due_utc: row.due_at ? fmtUtc(row.due_at) : null,
     due_madrid: row.due_at ? fmtMadrid(row.due_at) : null,
     delivered_at: row.delivered_at,
-    progress: progress(row.service, submitted ?? draft),
+    progress: progress(row.service, submitted ?? draft, isPaidEs(row) ? PAID_ES_FIELDS : undefined),
     ...(withAnswers ? { form_version: row.form_version, answers: submitted ?? draft, submitted: Boolean(submitted) } : {}),
   };
 }
@@ -86,11 +92,14 @@ export async function getOrder(db, accountId, orderId) {
 
 // Creates (or reuses) the order and its Checkout Session. The amount, currency and return addresses come from the
 // server; the client sends only the service id.
-export async function startReportCheckout({ db, config, gateway, mailer, account, service, requestId = null, now, appUrl, notify }) {
+export async function startReportCheckout({ db, config, gateway, mailer, account, service, requestId = null, purchaseEs = false, billingEs, now, appUrl, notify }) {
   if (!REPORT_SERVICES_BY_ID.has(service)) throw new HttpError(400, 'unknown_service');
   let approvedRequest = null;
-  const legacyOnly = service !== INVESTMENT_THESIS_ID && !requestId;
-  if (service !== INVESTMENT_THESIS_ID) {
+  const direct = purchaseEs && service === DIVERSIFICATION_ID && !requestId;
+  if (direct && (billingEs?.company !== true || typeof billingEs.postcode !== 'string' ||
+      !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(billingEs.postcode))) throw new HttpError(400, 'outside_es_business_area');
+  const legacyOnly = !direct && service !== INVESTMENT_THESIS_ID && !requestId;
+  if (!direct && service !== INVESTMENT_THESIS_ID) {
     if (requestId) {
       approvedRequest = await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(requestId).first();
       if (!approvedRequest || approvedRequest.account_id !== account.accountId || approvedRequest.service !== service) throw new HttpError(404, 'request_not_found');
@@ -103,9 +112,9 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
       if (!legacy) throw new HttpError(409, 'information_review_required');
     }
   }
-  const state = reportCheckoutState({ config, gateway, mailer, service });
+  const state = reportCheckoutState({ config, gateway, mailer, service, purchaseEs: direct });
   if (state !== 'ready') throw new HttpError(503, state);
-  const priceId = priceIdFor(config, service);
+  const priceId = direct ? config.diversificationEsPrice : priceIdFor(config, service);
   if (!priceId) throw new HttpError(503, 'report_price_not_configured');
   let price;
   try { price = await gateway.retrievePrice(priceId); } catch { throw new HttpError(503, 'price_lookup_failed'); }
@@ -120,6 +129,10 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
     .bind(account.accountId, service, ...(approvedRequest ? [approvedRequest.id] : []))
     .first();
   let order = await pending();
+  // An unpaid order created under earlier terms (the USD diversification price before 16 Dec 2026) is never sent to a
+  // checkout in another currency or amount: its stored terms stay as they were and it cannot be paid at the new price.
+  if (order && direct !== isPaidEs(order)) throw new HttpError(409, 'order_terms_changed');
+  if (order && (order.currency !== price.currency || order.amount !== price.unit_amount)) throw new HttpError(409, 'order_terms_changed');
   if (order?.checkout_session_id) {
     // Ask Stripe what really happened to the stored session before reusing or replacing it (Codex review): a session
     // can be paid while its webhook is still on its way. Never assume unpaid.
@@ -151,7 +164,7 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
     await db
       .prepare(`INSERT OR IGNORE INTO report_orders (id, account_id, service, status, mode, price_id, amount, currency, created_at, updated_at, request_id, submitted_json, submitted_at, form_version)
                 VALUES (?, ?, ?, 'pending_payment', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(newId('ord'), account.accountId, service, gateway.mode, priceId, terms.unitAmount, terms.currency, now, now, approvedRequest?.id ?? null, approvedRequest?.submitted_json ?? null, approvedRequest?.submitted_at ?? null, approvedRequest?.form_version ?? null)
+      .bind(newId('ord'), account.accountId, service, gateway.mode, priceId, terms.unitAmount, terms.currency, now, now, approvedRequest?.id ?? null, approvedRequest?.submitted_json ?? null, approvedRequest?.submitted_at ?? null, direct ? PAID_ES_VERSION : approvedRequest?.form_version ?? null)
       .run();
     // Whoever inserted, every concurrent request now reads the same single unpaid order.
     order = await pending();
@@ -161,6 +174,7 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
   let session;
   try {
     session = await gateway.createReportCheckoutSession({
+      purchaseEs: isPaidEs(order),
       priceId: order.price_id,
       orderId: order.id,
       accountId: account.accountId,
@@ -168,8 +182,8 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
       email: account.email,
       customerId: account.stripeCustomerId ?? null,
       expiresAt: order.created_at + CHECKOUT_TTL,
-      successUrl: `${appUrl}?report_checkout=success&order=${order.id}#reports`,
-      cancelUrl: `${appUrl}?report_checkout=cancelled&order=${order.id}#reports`,
+      successUrl: direct ? formUrl(appUrl,order.id) : `${appUrl}?report_checkout=success&order=${order.id}#reports`,
+      cancelUrl: direct ? new URL('/es/diversificacion-industrial/',appUrl).href : `${appUrl}?report_checkout=cancelled&order=${order.id}#reports`,
       idempotencyKey: `report-checkout-${order.id}`,
     });
   } catch {
@@ -196,7 +210,9 @@ export async function applyReportSession({ db, config, session, now, notify, eve
     (session.client_reference_id ?? session.metadata?.wh_account_id) !== order.account_id ||
     session.metadata?.wh_service !== order.service ||
     Boolean(session.livemode) !== (order.mode === 'live') ||
-    session.amount_total !== order.amount ||
+    (isPaidEs(order) ? (session.amount_subtotal !== order.amount ||
+      session.total_details?.amount_tax !== 21000 || session.amount_total !== 121000)
+      : session.amount_total !== order.amount) ||
     String(session.currency ?? '').toLowerCase() !== order.currency;
   if (mismatch) return 'order_mismatch';
   if (session.status === 'expired') {
@@ -212,7 +228,7 @@ export async function applyReportSession({ db, config, session, now, notify, eve
   const request = order.request_id ? await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(order.request_id).first() : null;
   if (order.request_id && (!request || !['approved','paid'].includes(request.status) || request.approved_revision !== request.revision || !request.approved_at)) return 'information_review_required';
   const paidAt = order.paid_at ?? now;
-  const dueAt = request ? (order.due_at ?? paidAt + reportDeliveryHours(order.service) * 3600) : null;
+  const dueAt = request || isPaidEs(order) ? (order.due_at ?? paidAt + reportDeliveryHours(order.service, order.currency) * 3600) : null;
   // The state change and its emails are one transaction (D1 batch): if writing an email fails, the order stays unpaid
   // here, the webhook answers 500 and Stripe redelivers. An order already paid gets any missing email repaired.
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
@@ -232,12 +248,17 @@ export async function applyReportSession({ db, config, session, now, notify, eve
 // The emails of each step, from the stored order (so a repair writes what the original step would have written).
 function paidMessages(order, email, config) {
   const service = REPORT_SERVICES_BY_ID.get(order.service);
-  const hours = reportDeliveryHours(order.service);
+  const hours = reportDeliveryHours(order.service, order.currency);
   if (order.request_id) return [
-    {orderId:order.id,kind:'customer_paid',to:email,subject:`Payment received: ${service.name} is in preparation`,body:`Your company information was approved before payment. Your report will be emailed by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}), within ${hours} hours of confirmed payment.\n\nReview your order: ${config.appUrl}#reports/${order.id}\nQuestions: ${SUPPORT_EMAIL}`},
+    {orderId:order.id,kind:'customer_paid',to:email,subject:`Payment received: ${service.name} is in preparation`,body:`Your company information was approved before payment. Your report will be emailed by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}), within ${deliveryPeriod(hours)} of confirmed payment.\n\nReview your order: ${config.appUrl}#reports/${order.id}\nQuestions: ${SUPPORT_EMAIL}`},
     ...(config.operatorNotifyEmail ? [{orderId:order.id,kind:'operator_paid',to:config.operatorNotifyEmail,subject:`[Why Humanoid?] Approved brief paid: ${order.id}`,body:`${service.name}: the reviewed information is paid and ready for work. Report due by ${fmtUtc(order.due_at)} (${fmtMadrid(order.due_at)}).\n\nQueue: ${config.appUrl}#ops/${order.id}`}]:[]),
   ];
   const amount = new Intl.NumberFormat('en-GB', { style: 'currency', currency: order.currency, minimumFractionDigits: 0 }).format(order.amount / 100);
+  if (isPaidEs(order)) return [
+    {orderId:order.id,kind:'customer_paid',to:email,subject:'Pago confirmado · Completa el cuestionario de tu empresa',
+    body:`Hemos recibido el pago del informe de diversificación industrial. Abre el formulario privado con esta dirección de correo:\n\n${formUrl(config.appUrl,order.id)}\n\nCompleta los datos cuanto antes para que podamos preparar tu informe. El plazo de siete días empieza con el pago y termina el ${new Date(order.due_at*1000).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})} (hora de Madrid).\nPedido ${order.id}`},
+    ...(config.operatorNotifyEmail ? [{orderId:order.id,kind:'operator_paid',to:config.operatorNotifyEmail,subject:'Diversificación pagada · '+order.id,body:'Pendiente de cuestionario. Entrega antes de '+fmtUtc(order.due_at)+'. '+config.appUrl+'#ops'}]:[])
+  ];
   const brief = order.service === INVESTMENT_THESIS_ID ? 'for the company you want researched' : 'about your company';
   return [
     { orderId: order.id, kind: 'customer_paid', to: email,
@@ -255,6 +276,10 @@ function paidMessages(order, email, config) {
 function submittedMessages(order, email, config) {
   const service = REPORT_SERVICES_BY_ID.get(order.service);
   const [at, due] = [order.submitted_at, order.due_at];
+  if(isPaidEs(order)) return [
+    {orderId:order.id,kind:'customer_submitted',to:email,subject:'Cuestionario recibido · Informe de diversificación industrial',body:`Hemos recibido tu información. Te enviaremos el informe antes del ${new Date(due*1000).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})} (hora de Madrid).\n${formUrl(config.appUrl,order.id)}`},
+    ...(config.operatorNotifyEmail ? [{orderId:order.id,kind:'operator_submitted',to:config.operatorNotifyEmail,subject:'Preparar informe · '+order.id,body:`Cuestionario recibido. Entrega antes de ${fmtUtc(due)}. ${config.appUrl}#ops/${order.id}`}]:[])
+  ];
   return [
     { orderId: order.id, kind: 'customer_submitted', to: email,
       subject: `Questionnaire received: your ${service.name} is due by ${fmtUtc(due)}`,
@@ -304,13 +329,13 @@ export async function reconcileOrder({ db, config, gateway, accountId, orderId, 
 export async function saveDraft({ db, accountId, orderId, answers, now }) {
   const order = await ownOrder(db, accountId, orderId);
   if (!OPEN_STATUSES.includes(order.status)) throw new HttpError(409, order.status === 'pending_payment' ? 'payment_not_confirmed' : 'questionnaire_closed');
-  const result = validateAnswers(order.service, answers, { final: false });
+  const result = validateAnswers(order.service, answers, optionsFor(order,false));
   if (result.error === 'unknown_service' || result.error === 'invalid_answers' && !result.answers) throw new HttpError(400, result.error);
   if (result.problems?.length) return { saved: false, problems: result.problems };
   const json = JSON.stringify(result.answers);
   if (json.length > MAX_ANSWERS_BYTES) throw new HttpError(413, 'answers_too_large');
   await db.prepare("UPDATE report_orders SET draft_json = ?, draft_saved_at = ?, updated_at = ? WHERE id = ? AND status = 'awaiting_questionnaire'").bind(json, now, now, orderId).run();
-  return { saved: true, draft_saved_at: now, progress: progress(order.service, result.answers) };
+  return { saved: true, draft_saved_at: now, progress: progress(order.service, result.answers, isPaidEs(order) ? PAID_ES_FIELDS : undefined) };
 }
 
 // The final submit. Validates everything on the server, then one conditional UPDATE moves the order from
@@ -325,18 +350,18 @@ export async function submitQuestionnaire({ db, config, accountId, orderId, answ
     return { submitted: true, already: true, order: publicOrder(order, { withAnswers: true }) };
   }
   if (order.status !== 'awaiting_questionnaire') throw new HttpError(409, order.status === 'pending_payment' ? 'payment_not_confirmed' : 'questionnaire_closed');
-  const result = validateAnswers(order.service, answers, { final: true });
+  const result = validateAnswers(order.service, answers, optionsFor(order,true));
   if (result.error) return { submitted: false, problems: result.problems ?? [{ field: null, problem: result.error }] };
   const json = JSON.stringify(result.answers);
   if (json.length > MAX_ANSWERS_BYTES) throw new HttpError(413, 'answers_too_large');
-  const due = now + reportDeliveryHours(order.service) * 3600;
+  const due = isPaidEs(order) ? order.due_at : now + reportDeliveryHours(order.service, order.currency) * 3600;
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(accountId).first();
   // One transaction: the submission (answers, form version, submitted_at, due_at) and its two emails. The emails are
   // written only by the request whose submission won (submitted_at = this request's time).
   const results = await db.batch([
     db.prepare(`UPDATE report_orders SET status = 'awaiting_report', submitted_json = ?, form_version = ?, submitted_at = ?, due_at = ?, draft_json = ?, draft_saved_at = ?, updated_at = ?
                  WHERE id = ? AND status = 'awaiting_questionnaire' AND submitted_at IS NULL`)
-      .bind(json, QUESTIONNAIRE_VERSION, now, due, json, now, now, orderId),
+      .bind(json, isPaidEs(order) ? PAID_ES_VERSION : QUESTIONNAIRE_VERSION, now, due, json, now, now, orderId),
     ...submittedMessages({ ...order, submitted_at: now, due_at: due }, account.email, config).map((m) => outboxStatement(db, now, m, 'submitted_at = ?', [now])),
   ]);
   const row = await db.prepare('SELECT * FROM report_orders WHERE id = ?').bind(orderId).first();

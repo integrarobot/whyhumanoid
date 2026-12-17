@@ -3,6 +3,7 @@
 import registry from '../../../tools/permalinks.json' with { type: 'json' };
 import { CASE_STATUS, CONTROL_MODES, FAMILIES, TASKS } from '../other-robots/contract.js';
 import { norm } from './normalize.js';
+import { numberedModel, textStates } from './identity.js';
 import { tagsFor } from './vocabulary.js';
 
 const text = (xs) => xs.filter((x) => x !== null && x !== undefined && String(x).trim()).join(' · ');
@@ -24,9 +25,42 @@ function requestedModels(models, phrase) {
   return longest ? new Set(matches.filter((m) => m.length === longest).map((m) => m.id)) : null;
 }
 
-export function otherRobotSearchIndex(atlas, phrase) {
+// An explicit version ("Stretch Gen 2", "Stretch 2") selects only models recorded as that version, by name or by the
+// version field. exact is empty when the atlas records none; known then lists the models that do carry the name, so a
+// gap can be stated without offering another version, or another maker's robot, as the one asked for.
+function requestedVersion(models, phrase, generation) {
+  const query = ' ' + norm(phrase) + ' ';
+  const words = (...xs) => ' ' + norm(xs.filter(Boolean).join(' ')) + ' ';
+  const makers = [...new Set(models.map((m) => norm(m.manufacturer)))].filter((n) => n && query.includes(' ' + n + ' '));
+  const candidates = makers.length ? models.filter((m) => makers.some((n) => words(m.manufacturer).includes(' ' + n + ' '))) : models;
+  if (generation) {
+    const subject = ' ' + generation.subject + ' ';
+    return {
+      identity: generation,
+      exact: candidates.filter((m) => words(m.name, m.manufacturer).includes(subject) && textStates(words(m.name, m.version), generation)),
+      known: candidates.filter((m) => words(m.name).includes(subject)),
+    };
+  }
+  const families = [...new Set(models.map((m) => /^(.+) \d$/.exec(norm(m.name))?.[1]).filter(Boolean))].sort((a, b) => b.length - a.length);
+  for (const family of families) {
+    const at = query.indexOf(' ' + family + ' ');
+    const number = at < 0 ? null : /^(\d) /.exec(query.slice(at + family.length + 2))?.[1];
+    if (!number) continue;
+    const exact = candidates.filter((m) => norm(m.name) === family + ' ' + number);
+    return {
+      identity: numberedModel(family, number, exact.length > 0), exact,
+      known: candidates.filter((m) => (norm(m.name) + ' ').startsWith(family + ' ')),
+    };
+  }
+  return null;
+}
+
+// generation: the explicit generation of the query (identity.js), or null. The returned identity is that generation or
+// the numbered model the atlas recognises, and applies to every other source of the search too.
+export function otherRobotSearchIndex(atlas, phrase, generation = null) {
   const byId = new Map(atlas.models.map((m) => [m.model_id, m]));
-  const requested = requestedModels(atlas.models, phrase);
+  const version = requestedVersion(atlas.models, phrase, generation);
+  const requested = version ? new Set(version.exact.map((m) => m.model_id)) : requestedModels(atlas.models, phrase);
   const documents = [];
   const add = (doc, names, data, tags) => documents.push({
     dataset: 'other-robots', position: documents.length, ...doc, data,
@@ -52,7 +86,7 @@ export function otherRobotSearchIndex(atlas, phrase) {
     if (requested && !c.model_ids.some((id) => requested.has(id))) continue;
     const models = c.model_ids.map((id) => byId.get(id));
     const data = {
-      name: c.title, operator: c.operator, models: models.map(modelName).join('; '),
+      name: c.title, operator: c.operator, site: c.site ?? '', models: models.map(modelName).join('; '),
       task: TASKS[c.task] ?? c.task, sector: c.sector, country: c.country ?? '',
       status: CASE_STATUS[c.status], control_mode: CONTROL_MODES[c.control_mode] ?? '',
       reported_date: c.reported_date ?? '', description: c.description, limitations: c.limitations,
@@ -63,5 +97,5 @@ export function otherRobotSearchIndex(atlas, phrase) {
     [c.title, c.operator, c.case_id, ...models.flatMap((m) => [m.name, m.manufacturer, modelName(m)])], data,
     [...tagsFor('other-robots', { list: 'other_robot' }), ...tagsFor('deployments', { country: c.country })]);
   }
-  return { documents };
+  return { documents, identity: version?.identity ?? null, exact: (version?.exact ?? []).map(identity), known: (version?.known ?? []).map(identity) };
 }

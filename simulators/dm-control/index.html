@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dm_control: capabilities, requirements and licence · whyhumanoid</title>
+<meta name="description" content="dm_control provides Python bindings to MuJoCo, a suite of reinforcement learning environments and tools to compose MuJoCo models and tasks. MuJoCo computes…">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/dm-control/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/dm-control/">
+<meta property="og:title" content="dm_control: capabilities, requirements and licence · whyhumanoid">
+<meta property="og:description" content="dm_control provides Python bindings to MuJoCo, a suite of reinforcement learning environments and tools to compose MuJoCo models and tasks. MuJoCo computes…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=47b1003536">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"dm_control"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">dm_control</span></nav>
+<article class="entity simulator-profile">
+<p class="kicker">Control task suite and tools</p><h1>dm_control</h1>
+<p class="meta">Google DeepMind · Sources reviewed 2026-12-16</p>
+<p class="lede">dm_control provides Python bindings to MuJoCo, a suite of reinforcement learning environments and tools to compose MuJoCo models and tasks. MuJoCo computes the physics; dm_control defines tasks, observations and rewards. <a href="#source-1" aria-label="Source 1">[1]</a></p>
+<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> DeepMind&#39;s control task suite and Python tools on MuJoCo.</p><p><strong>Use it for:</strong> Benchmark control tasks for reinforcement learning research and teaching.</p><p><strong>Next:</strong> <a href="/simulators/recipes/#dm-control-cartpole">Step the cartpole task</a></p></section>
+<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://github.com/google-deepmind/dm_control" target="_blank" rel="noopener noreferrer">Open dm_control <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">Install with pip; the cartpole swing-up task was tested by whyhumanoid on Linux CPU. A Colab tutorial needs no installation.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Install from PyPI with pip install dm_control. Release 1.0.53 (1 December 2026) requires Python 3.9 or later; whyhumanoid ran the cartpole swing-up task with it and MuJoCo 4.1.0 on Linux CPU on 16 December 2026.</li></ul><p><a href="/simulators/dm-control/#licence-and-access">Licence and access details</a></p></details></div>
+
+<section id="ecosystem"><h2>Role in the ecosystem</h2>
+<p><strong>Task and controller framework.</strong> DeepMind&#39;s control tasks and MJCF tools on MuJoCo; a classic first reinforcement-learning suite.</p>
+<h3>Related tools</h3><ul><li>Built on: <a href="/simulators/mujoco/">MuJoCo</a> · dm_control 1.x · <a href="https://github.com/google-deepmind/dm_control">source</a></li></ul>
+<h3>Experiences</h3><ul><li><a href="/simulators/recipes/#dm-control-cartpole">dm_control: cartpole swing-up</a> · Physical dynamics · Install and run / Provider session or notebook</li></ul>
+<h3>Setup guides</h3><ul><li><a href="/simulators/recipes/#dm-control-cartpole">Step the cartpole swing-up task</a> · tested on 2026-12-16</li></ul>
+<p>In the pathways: <a href="/simulators/pathways/education-contact/">Learn motion and contact</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
+</section>
+<section id="capabilities"><h2>Capabilities</h2><ul><li>Core components: dm_control.mujoco bindings, the dm_control.suite environments and an interactive viewer; mjcf, composer and locomotion libraries for building more complex tasks, including multi-agent soccer. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section id="runtime-requirements"><h2>Runtime requirements</h2><ul><li>Install from PyPI with pip install dm_control. Release 1.0.53 (1 December 2026) requires Python 3.9 or later; whyhumanoid ran the cartpole swing-up task with it and MuJoCo 4.1.0 on Linux CPU on 16 December 2026. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a> <a href="#source-3" aria-label="Source 3">[3]</a></li></ul></section>
+<section id="limits"><h2>Limits</h2><ul><li>It cannot be installed in editable mode, and rendering needs one of the EGL, GLFW or OSMesa OpenGL backends. <a href="#source-1" aria-label="Source 1">[1]</a></li></ul></section>
+<section id="licence-and-access"><h2>Licence and access</h2><ul><li>Apache-2.0 according to the package metadata. <a href="#source-2" aria-label="Source 2">[2]</a></li></ul></section>
+<section><h2>Official sources</h2><ol><li id="source-1"><a href="https://github.com/google-deepmind/dm_control">dm_control source project</a> · Overview, installation, versioning and rendering</li><li id="source-2"><a href="https://pypi.org/project/dm-control/">dm_control on PyPI</a> · Release 1.0.53 and license</li><li id="source-3"><a href="https://whyhumanoid.com/simulators/recipes/">whyhumanoid tested recipes</a> · dm_control cartpole swing-up</li></ol></section>
+<p><a href="/simulators/#engines">Back to the simulator library</a> · <a href="/simulators/#comparison">See the contact experiment</a></p>
+</article>
+
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -2,6 +2,7 @@ import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { REPORTS_LIVE_OPEN, REPORT_PRICE, REPORT_SERVICES, INVESTMENT_THESIS, INVESTMENT_THESIS_PRICE } from '../server/src/orders/services.js';
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { categoryIcon } from './icons.mjs';
+import { isOrderable as dvOrderable, DELIVERY as DV_DELIVERY, PATHS as DV_PATHS, PRICE as DV_PRICE } from './diversification/offer.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const action = (href, label, secondary = false) => `<a class="svc-button${secondary ? ' secondary' : ''}" href="${href}">${label}</a>`;
@@ -31,6 +32,9 @@ function integrationDiagnosticDetails() {
 <p class="report-example"><strong>Fictional example.</strong> For palletising, the diagnostic compares ways to build an accepted pallet, identifies what needs testing with your formats and defines what a supplier trial must demonstrate. <a href="#report-samples-title">See the executive and technical sample reports.</a></p>`;
 }
 
+// Links to the dedicated diversification pages and the free casebook (WH-DIVERSIFICATION-ES-20261216, draft).
+export const diversificationCampaignLinks = () => `<p class="report-campaign"><a href="${DV_PATHS.en}">What a factory could supply to humanoid robotics, with ten European cases →</a> · <a href="${DV_PATHS.es}" hreflang="es" lang="es">Leer en español</a></p>`;
+
 export function diversificationReportDetails() {
   const rows = [
     ['components', 'Where you could enter', 'A ranked shortlist based on technical fit, evidence of demand, access to buyers and the effort to adapt.'],
@@ -41,7 +45,7 @@ export function diversificationReportDetails() {
   return `<p>Find out where your company could supply the robotics industry. We match your processes, materials, equipment and quality systems to the requirements of specific robot components, subsystems and manufacturing services.</p>
 ${reportContents(diversificationCoverage, rows)}
 <p class="report-example"><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
-<p><strong>We have prepared more than 30 diversification reports for automotive suppliers.</strong></p>`;
+${diversificationCampaignLinks()}`;
 }
 
 export function plannerServiceBody() {
@@ -70,6 +74,10 @@ export function plannerServiceBody() {
 </article>`;
 }
 
+// The diversification package (revision 3, draft) is priced in euros. Until EUR ordering opens (GATES in
+// tools/diversification/offer.mjs) its cards send visitors to the package page, never to the USD checkout.
+const diversificationCardAction = () => (dvOrderable() ? action(`/app/#reports?service=component-manufacturing-study`, 'Start your request') : `${action(DV_PATHS.en, 'See the package and ten case studies')}<p class="svc-small">Available to businesses in mainland Spain and the Balearic Islands.</p>`);
+
 export function reportsServiceBody({ samples, legacyHashes }) {
   const cards = REPORT_SERVICES.map(service => {
     const diagnostic = service.id === 'humanoid-adoption-assessment';
@@ -81,19 +89,19 @@ export function reportsServiceBody({ samples, legacyHashes }) {
 <p class="kicker">${diagnostic ? 'Robot deployment' : 'Industrial opportunity'}</p>
 <h3>${esc(service.name)}</h3>
 <p>${esc(summary)}</p>
-<p class="svc-report-price">${REPORT_PRICE.display} <span>one-off · no subscription required</span></p>
-<ul>${diagnostic ? '<li>Private PDF and populated Planner for the same project</li><li>Business, technical or mixed audience</li><li>AI assessment, then you agree the scope before payment</li>' : '<li>Private company-specific PDF</li><li>Capabilities, opportunities and qualification gaps</li><li>Company questionnaire and review before payment</li>'}</ul>
-<p>PDF due within 24 hours of confirmed payment.</p>
+<p class="svc-report-price">${diagnostic ? REPORT_PRICE.display : DV_PRICE.display.en} <span>${diagnostic ? 'one-off · no subscription required' : `per company · ${DV_PRICE.tax.en} · one-off · no subscription required`}</span></p>
+<ul>${diagnostic ? '<li>Private PDF and populated Planner for the same project</li><li>Business, technical or mixed audience</li><li>AI assessment, then you agree the scope before payment</li>' : '<li>Personalised report</li><li>General sector opportunity report and decision AI agent</li><li>Private questionnaire after payment</li>'}</ul>
+<p>${diagnostic ? 'PDF due within 24 hours of confirmed payment.' : esc(DV_DELIVERY.en)}</p>
 <details class="svc-report-details" open><summary>${diagnostic ? diagnosticCoverage : diversificationCoverage}</summary>${details}</details>
-${REPORTS_LIVE_OPEN ? action(`/app/#reports?service=${service.id}`, 'Start your request') : '<p>Not available to order yet.</p>'}
+${diagnostic ? (REPORTS_LIVE_OPEN ? action(`/app/#reports?service=${service.id}`, 'Start your request') : '<p>Not available to order yet.</p>') : diversificationCardAction()}
 </article>`;
   }).join('');
   return `<article class="svc-page">
-<header class="svc-hero"><div><p class="kicker">Reports · Research prepared for your company</p><h1>Your question.<br>Our analysis.</h1><p class="lede">Tell us what your company needs to decide. We research the options, check the sources and turn the findings into a report with practical next steps.</p><p>You provide the context. We prepare the analysis, with the evidence, assumptions and gaps made clear.</p><div class="svc-actions">${action('#report-options', 'Choose your report')}${action('/app/#reports', 'Open your reports', true)}</div><p class="svc-small">Already started a request or ordered a report? Sign in to continue or view your delivery.</p></div><aside class="svc-price"><p class="kicker">Company reports</p><p class="svc-amount">${REPORT_PRICE.display}</p><p>Per report · one-off payment</p><ul><li>Company-specific scope</li><li>Source-linked conclusions</li><li>Actions and questions to validate</li></ul><p class="svc-small">No subscription required. Read the scope and payment conditions for the report you choose before ordering.</p><a href="#process">How the service works ↓</a></aside></header>
+<header class="svc-hero"><div><p class="kicker">Reports · Research prepared for your company</p><h1>Your question.<br>Our analysis.</h1><p class="lede">Tell us what your company needs to decide. We research the options, check the sources and turn the findings into a report with practical next steps.</p><p>You provide the context. We prepare the analysis, with the evidence, assumptions and gaps made clear.</p><div class="svc-actions">${action('#report-options', 'Choose your report')}${action('/app/#reports', 'Open your reports', true)}</div><p class="svc-small">Already started a request or ordered a report? Sign in to continue or view your delivery.</p></div><aside class="svc-price"><p class="kicker">Company reports</p><p class="svc-amount">${REPORT_PRICE.display}</p><p>Integration diagnostic · one-off payment</p><p><b>${DV_PRICE.display.en}</b> · industrial diversification package, per company, ${DV_PRICE.tax.en}</p><ul><li>Company-specific scope</li><li>Source-linked conclusions</li><li>Actions and questions to validate</li></ul><p class="svc-small">No subscription required. Read the scope and payment conditions for the report you choose before ordering.</p><a href="#process">How the service works ↓</a></aside></header>
 <nav class="svc-jump" aria-label="Reports page"><a href="#report-options">Choose a report</a><a href="#deliverables">What you receive</a><a href="#process">How it works</a><a href="#report-questions">Questions</a></nav>
 <section id="report-options"><p class="kicker">Two company decisions</p><h2>What would you like us to investigate?</h2><div class="svc-grid two">${cards}</div></section>
 <section id="deliverables"><p class="kicker">A decision you can work with</p><h2>Understand the options and the next step.</h2><div class="svc-grid"><div><h3>A company-specific answer</h3><p>Research shaped around your tasks, capabilities, constraints and the decision agreed in your brief.</p></div><div><h3>Evidence and its limits</h3><p>Sources behind the conclusions, alternatives worth considering and explicit gaps where information is missing.</p></div><div><h3>A practical way forward</h3><p>Priorities, preparation, responsibilities and what to validate before committing to a deployment or new industrial activity.</p></div><div><h3>A private delivery</h3><p>A PDF you can share with your team. The integration diagnostic also delivers a populated Planner so you can continue the project.</p></div></div>${samples}</section>
-<section id="process"><p class="kicker">From your brief to the report</p><h2>Provide the context. We do the research.</h2><ol class="svc-steps"><li><b>Start your request.</b> Choose a report and describe your company and question in the private form.</li><li><b>Clarify and agree the scope.</b> Answer any missing questions and review what the report will cover before paying.</li><li><b>Confirm the order.</b> Company reports cost ${REPORT_PRICE.display}, as a one-off payment. No subscription is required.</li><li><b>Receive your analysis.</b> Your PDF is due within 24 hours of confirmed payment. Continue from the report and, for integration, its populated Planner.</li></ol><p class="svc-small">The integration diagnostic uses AI for the assessment, research, report and source checks, with clarification and scope acceptance in the form. It requires no meeting. The industrial diversification report follows its company questionnaire and review workflow.</p></section>
+<section id="process"><p class="kicker">From your brief to the report</p><h2>Provide the context. We do the research.</h2><ol class="svc-steps"><li><b>Start your request.</b> Choose a report. For diversification you receive your questionnaire after payment.</li><li><b>Clarify and agree the scope.</b> For integration, review what the report will cover before paying.</li><li><b>Confirm the order.</b> The integration diagnostic costs ${REPORT_PRICE.display} and the industrial diversification package ${DV_PRICE.display.en} per company, ${DV_PRICE.tax.en}, as one-off payments. No subscription is required.</li><li><b>Receive your analysis.</b> The integration diagnostic PDF is due within 24 hours of confirmed payment, with its populated Planner. ${DV_DELIVERY.en.replace('the report', 'the diversification report')}</li></ol><p class="svc-small">The integration diagnostic uses AI for the assessment, research, report and source checks, with clarification and scope acceptance in the form. It requires no meeting. The industrial diversification report follows its company questionnaire and review workflow.</p></section>
 <section class="svc-other"><p class="kicker">Listed-company research</p><h2>${esc(INVESTMENT_THESIS.name)}</h2><p>${esc(INVESTMENT_THESIS.summary)}</p><p><b>${INVESTMENT_THESIS_PRICE.display}</b> · one-off payment. After payment, submit a private brief; PDF delivery within 72 hours of the completed brief. General company research, excluding personalised investment recommendations.</p>${action('/app/#reports?service=investment-thesis', 'Request an investment thesis', true)}</section>
 <section id="report-questions" class="svc-faq"><h2>Before you order</h2>${faq('Do I need the Planner subscription?', 'No. Reports are separate one-off purchases. The integration diagnostic includes its populated Planner for the delivered case; it does not include the annual catalogue subscription.')}${faq('Can I see an example?', 'The fictional palletising samples above show business and technical versions of the same case. They illustrate the deliverable rather than promising the same outcome for another company.')}${faq('Does the report include buying or installing a robot?', 'The report supports the decision and planning work. Equipment, integration, site work, trials and deployment are separate activities to agree with suppliers and your team.')}${faq('How do I return to a request or a delivery?', 'Use <a href="/app/#reports">Open your reports</a> and sign in with the email used for your request. Your integration report and its populated Planner remain connected to the same case.')}</section>
 <section class="svc-finish"><div><h2>Bring us the decision you need to make.</h2><p>Start with your context. Review the scope before committing to the report.</p></div><div class="svc-actions">${action('#report-options', 'Choose your report')}${action('/app/#reports', 'Open your reports', true)}</div></section>
