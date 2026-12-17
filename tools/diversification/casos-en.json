@@ -1,0 +1,203 @@
+[
+  {
+    "numero": 1,
+    "empresa": "Schaeffler",
+    "pais": "Germany",
+    "titular": "From bearings to humanoid robotics",
+    "entrada": "Where do the cables go in an arm that rotates? Schaeffler leaves space at the centre of the actuator. A hollow shaft lets the wiring run inside the joint.",
+    "contexto": "In January 2026 the German company announced an agreement to supply actuators to the British company Humanoid. It also agreed to buy robots for its own factories. These are two separate deals.",
+    "franja": [
+      "Machining and winding",
+      "Actuator with harmonic reducer",
+      "Supply agreement"
+    ],
+    "cambio": "Schaeffler combines processes it already masters to make an assembly that moves shoulders and arms. The design has to transmit enough torque without adding too much weight.",
+    "prueba_propuesta": "A machine shop could start with the shaft. I would ask the actuator maker for the pass-through diameter of the cable harness, the tolerances and the expected batch size before quoting a sample.",
+    "evidencia": "The agreement names the buyer. The volume of parts delivered is not yet known.",
+    "pregunta": "Which part of that joint could you make and measure today?",
+    "fuentes": [
+      "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159810",
+      "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/"
+    ]
+  },
+  {
+    "numero": 2,
+    "empresa": "maxon",
+    "pais": "Switzerland",
+    "titular": "A finger motor can sit in the forearm",
+    "entrada": "Close your hand and notice how your forearm moves. In ALLEX, the WIRobotics robot, part of the force that reaches the fingers is also generated far from them.",
+    "contexto": "Swiss company maxon supplies precision motors. WIRobotics combines them with its own reducers and spreads the effort between the forearm and the palm.",
+    "franja": [
+      "20 joints per hand",
+      "15 active degrees of freedom",
+      "6 high-power actuators in the forearm"
+    ],
+    "cambio": "The smaller actuators in the palm handle the fine movements. The choice of motor also depends on the heat it generates when working alongside the others.",
+    "prueba_propuesta": "I would suggest that a hand designer compare two motors inside the same housing. I would repeat the grasp of a part and measure temperature and force at the end of each cycle.",
+    "evidencia": "maxon documents the integration in ALLEX, a research platform.",
+    "pregunta": "How much force does the motor hold after a hundred grasps?",
+    "fuentes": [
+      "https://store-prd.maxongroup.com/en/knowledge-and-support/blog/allex-a-new-paradigm-in-humanoid-robotics-288628"
+    ]
+  },
+  {
+    "numero": 3,
+    "empresa": "HARTING",
+    "pais": "Germany",
+    "titular": "The cable has to bend at the elbow too",
+    "entrada": "To connect two parts of a robot, you need to know how they move. Every turn of the joint twists the cable again and can end up interrupting the signal.",
+    "contexto": "HARTING brings its experience in industrial connectors to the inside of humanoids. It proposes compact connections and harnesses that can be tested before they are installed.",
+    "franja": [
+      "ix Industrial for data",
+      "T1 Industrial for a single wire pair",
+      "har-flex for boards"
+    ],
+    "cambio": "According to HARTING, its ix Industrial data connector is 70 % smaller than the usual RJ45. The space freed up also matters when the assembly is taken apart.",
+    "prueba_propuesta": "A cable assembly maker can ask the integrator for the joint's range of motion. With a full-scale mock-up it would measure signal failures and the time it takes to replace the harness.",
+    "evidencia": "The company presents a range for humanoids. The product page does not name a buyer.",
+    "pregunta": "Can the cable be changed without taking the whole arm apart?",
+    "fuentes": [
+      "https://www.harting.com/en-DE/robotics/humanoid-robots"
+    ]
+  },
+  {
+    "numero": 4,
+    "empresa": "RLS",
+    "pais": "Slovenia",
+    "titular": "How REEM-C measures knee rotation",
+    "entrada": "With every step, the REEM-C robot needs to estimate the position of its legs. Slovenian company RLS makes the magnetic sensors that help the control system do it.",
+    "contexto": "PAL Robotics, in Barcelona, had to measure joint rotation in a tight space. It chose technologies that RLS also develops for industrial automation.",
+    "franja": [
+      "REEM-C by PAL Robotics",
+      "AksIM and Orbis to measure rotation",
+      "Knee, wrist and elbow"
+    ],
+    "cambio": "An encoder turns rotation into a signal. The controller uses that measurement together with other data to adjust movement and keep balance.",
+    "prueba_propuesta": "A sensor supplier could ask the design team for the free space and the permissible error. It would then compare the reading of the mounted sensor with that of a reference standard.",
+    "evidencia": "Renishaw documents the integration in a research biped. The study gives no order figures.",
+    "pregunta": "What accuracy does the sensor keep once mounted?",
+    "fuentes": [
+      "https://www.renishaw.com/resourcecentre/download/case-study-pal-robotics-integrates-encoder-technology-into-biped-humanoid-to-achieve-balance--100333?userLanguage=tr#page=1"
+    ]
+  },
+  {
+    "numero": 5,
+    "empresa": "Stabilus",
+    "pais": "Germany",
+    "titular": "From automotive actuators to robot joints",
+    "entrada": "Stabilus has already made millions of electromechanical actuators for the automotive industry. To move into humanoid joints, it has partnered with Synapticon.",
+    "contexto": "The July 2026 agreement divides the work. Stabilus handles mechanical design, purchasing, assembly and manufacturing. Its partner contributes electronics, sensors and control software.",
+    "franja": [
+      "2021 • Stake in Synapticon",
+      "2026 • Industrial agreement",
+      "2027 • Short runs planned in Europe"
+    ],
+    "cambio": "The partners expect to expand capacity in North America from 2028, depending on demand. First they will have to make the assembly manufacturable and testable in a repeatable way.",
+    "prueba_propuesta": "Before setting up a line, an SME can agree with its partner on what each will test and who answers if the assembly fails. A pre-series run makes it possible to measure the cost of that coordination.",
+    "evidencia": "The production dates are the partners' forecasts. The volume experience comes from the automotive industry.",
+    "pregunta": "Which part of the actuator would it make sense to develop with a partner?",
+    "fuentes": [
+      "https://www.ir.stabilus.com/news/stabilus-se-and-synapticon-enter-into-strategic-partnership-for-the-joint-production-of-integrated-actuators/724bc562-dc20-4596-a12a-4351842c3b54"
+    ]
+  },
+  {
+    "numero": 6,
+    "empresa": "igus",
+    "pais": "Germany",
+    "titular": "From engineering plastics to a two-armed robot",
+    "entrada": "A company that makes bearings can end up selling a hand. In the igus hand, the finger joints move on plain bearings that work without additional lubrication.",
+    "contexto": "The German company offers the hand as a gripper for its ReBeL arm. It also supplies the flange, cables and control needed to connect it.",
+    "franja": [
+      "ReBeL • Compatible arm",
+      "0-REBEL-HAND • Part number",
+      "DIO • Control by digital signals"
+    ],
+    "cambio": "By selling the whole set, igus takes on part of the integration work. Users can test how an anthropomorphic hand picks up objects with an arm they already own.",
+    "prueba_propuesta": "A maker of wear parts could start with a single finger. It would propose that an integrator repeat the grasp of objects of different weights and measure the play at the end.",
+    "evidencia": "It is a catalogue accessory for a robot arm. Its product page does not show supply to a bipedal humanoid.",
+    "pregunta": "Could you validate the part on a robot that already exists?",
+    "fuentes": [
+      "https://www.igus.eu/product/0-REBEL-HAND"
+    ]
+  },
+  {
+    "numero": 7,
+    "empresa": "FAULHABER",
+    "pais": "Germany",
+    "titular": "The motors that move ergoCub’s neck",
+    "entrada": "The designers of ergoCub had very little space to move the robot's head. With FAULHABER's external-rotor motors they were able to replace the neck's cable mechanism.",
+    "contexto": "In the same robot's forearm they did keep the cables to open and close the fingers. Another group of motors moves the wrist.",
+    "franja": [
+      "BXTH • Neck motors",
+      "Fingers • Cable drive",
+      "Wrist • Parallel mechanism"
+    ],
+    "cambio": "The German company adapts its compact drives to the space of each joint. In the neck, one of the advantages was getting enough torque in the available volume.",
+    "prueba_propuesta": "A motor supplier can compare the two solutions with the design team. It would keep the load and the stroke the same and measure the space taken up, the temperature and the accuracy.",
+    "evidencia": "The manufacturer describes a research application in ergoCub. It does not publish series volumes.",
+    "pregunta": "Which mechanism could be simplified if the motor fitted closer?",
+    "fuentes": [
+      "https://www.faulhaber.com/en/motion/human-robot-collaboration/"
+    ]
+  },
+  {
+    "numero": 8,
+    "empresa": "Infineon",
+    "pais": "Germany",
+    "titular": "The electronics inside a robot joint",
+    "entrada": "How can a designer evaluate a component they have not yet mounted? Infineon offers a digital representation of its behaviour so that the team can simulate the movement.",
+    "contexto": "In March 2026 the German company expanded its collaboration with NVIDIA. It brings its experience in power semiconductors and motor control to the environment where robots are trained and tested.",
+    "franja": [
+      "Smart actuators",
+      "Selected sensors",
+      "Isaac Sim and Isaac Lab"
+    ],
+    "cambio": "The manufacturer can join the project while designs are still being compared. For the simulation to be useful, the engineer needs to know under which conditions it reproduces the part's response well.",
+    "prueba_propuesta": "A supplier could give its customer a torque-speed curve together with a sample. It would repeat the same movement in the simulator and on the test bench to measure the error.",
+    "evidencia": "The collaboration shows the simulation work. The announcement does not quantify actuator orders.",
+    "pregunta": "What data about your part does the designer lack today to simulate it?",
+    "fuentes": [
+      "https://www.infineon.com/press-release/2026/infxx202603-073"
+    ]
+  },
+  {
+    "numero": 9,
+    "empresa": "STMicroelectronics",
+    "pais": "Switzerland",
+    "titular": "Two ways to measure depth with one camera",
+    "entrada": "To calculate distances, a robot can compare the images from two cameras. Before it can do so, it needs to receive both images on time and know which instant each one belongs to.",
+    "contexto": "STMicroelectronics contributes imaging, depth and motion technology to a Leopard Imaging stereo camera. Integration with NVIDIA makes it easier for developers to work with that data.",
+    "franja": [
+      "ST • Sensor technology",
+      "Leopard Imaging • Stereo camera",
+      "NVIDIA • Holoscan Sensor Bridge"
+    ],
+    "cambio": "ST adds to its chip offering a way to test them inside a system. It also announced a model of its inertial measurement unit for Isaac Sim. These are two separate resources.",
+    "prueba_propuesta": "A module maker can prepare a test with a part that moves at a known speed. It would measure the distance error and the delay with which each reading arrives.",
+    "evidencia": "ST announced resources available to developers. The camera does not imply orders for a specific humanoid model.",
+    "pregunta": "How long does it take a customer to get the first reliable measurement?",
+    "fuentes": [
+      "https://newsroom.st.com/media-center/press-item.html/t4764.html"
+    ]
+  },
+  {
+    "numero": 10,
+    "empresa": "Hexagon",
+    "pais": "Sweden",
+    "titular": "From measuring parts to building the robot that inspects them",
+    "entrada": "Hexagon has taken the broadest step in this series. It has brought its experience in metrology and sensors together in AEON, a humanoid that can move around an industrial plant.",
+    "contexto": "In June 2025 it presented the robot and announced trials with Schaeffler and Pilatus. The planned tasks included part inspection, machine tending and capturing data about the surroundings.",
+    "franja": [
+      "AEON • Industrial humanoid",
+      "Schaeffler • Trial partner",
+      "Pilatus • Trial partner"
+    ],
+    "cambio": "Measuring from a fixed position and measuring after moving are different problems. The robot has to locate the part and position the sensors so that the measurement can be repeated.",
+    "prueba_propuesta": "A metrology supplier could compare mobile inspection of a reference part with inspection at a fixed station. It would measure the spread of the results and the total time of each operation.",
+    "evidencia": "The launch announcement documents planned pilots. It does not allow the saving per inspection to be calculated.",
+    "pregunta": "What would the plant gain if the measuring equipment went to the part?",
+    "fuentes": [
+      "https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry"
+    ]
+  }
+]

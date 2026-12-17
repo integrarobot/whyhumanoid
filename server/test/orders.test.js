@@ -4,6 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, operatorSignIn, sendWebhook, setup as setupBase, signIn, subscriptionEvent } from './helpers.js';
 import { QUESTIONNAIRES, validateAnswers } from '../src/orders/questionnaire.js';
+import { setDiversificationPaymentOpenForTests } from '../src/orders/services.js';
+// The diversification payment gate is closed in code; these tests open it in memory to exercise the checks behind it.
+// server/test/diversification-gate.test.js covers the closed gate.
+setDiversificationPaymentOpenForTests(true);
 
 const INTEGRATION = 'humanoid-adoption-assessment';
 const DIVERSIFICATION = 'component-manufacturing-study';
@@ -20,7 +24,7 @@ async function setup(opts) {
       const key=account?.id+service;
       if(account && !seen.has(key)) {
         seen.add(key);
-        await ctx.db.prepare("INSERT INTO report_orders(id,account_id,service,status,mode,price_id,amount,currency,created_at,updated_at) VALUES(?,?,?,'pending_payment','test',?,100000,'usd',?,?)").bind('ord_legacy_'+Math.random().toString(36).slice(2),account.id,service,REPORT_PRICES[service],T0,T0).run();
+        await ctx.db.prepare("INSERT INTO report_orders(id,account_id,service,status,mode,price_id,amount,currency,created_at,updated_at) VALUES(?,?,?,'pending_payment','test',?,100000,?,?,?)").bind('ord_legacy_'+Math.random().toString(36).slice(2),account.id,service,REPORT_PRICES[service],service===DIVERSIFICATION?'eur':'usd',T0,T0).run();
       }
     }
     return original(method,path,args);
@@ -60,13 +64,37 @@ test('services expose separate prices, terms and availability without requiring 
   const body = await (await ctx.call('GET', '/v1/reports/services')).json();
   assert.deepEqual(body.services.map((s) => [s.id, s.name, s.unit_amount, s.currency, s.subscription_required, s.included_in_subscription]), [
     [INTEGRATION, 'Robot integration diagnostic', 100000, 'USD', false, false],
-    [DIVERSIFICATION, 'Industrial diversification report', 100000, 'USD', false, false],
+    [DIVERSIFICATION, 'Industrial diversification report', 100000, 'EUR', false, false],
     ['investment-thesis', 'Investment thesis on demand', 10000, 'USD', false, false],
   ]);
   assert.match(body.before_payment, /First submit your company information for review, without payment/);
   assert.equal(body.support_email, 'javier@integrarobot.com');
   assert.deepEqual(body.services.map((s) => s.checkout_available), [false, false, false]);
   assert.match(body.services[2].before_payment, /US\$100 · one-off.*within 72 hours/);
+  assert.match(body.services[0].before_payment, /US\$1,000.*within 24 hours of confirmed payment/);
+  assert.match(body.services[1].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off.*within 7 days of confirmed payment\.$/);
+});
+
+test('diversification: an unpaid order kept from the USD terms is refused, never charged in EUR, and stays as stored', async () => {
+  const ctx = await setupBase();
+  const { session } = await signIn(ctx);
+  const account = await ctx.db.prepare('SELECT id FROM accounts WHERE email=?').bind('buyer@example.com').first();
+  await ctx.db.prepare("INSERT INTO report_orders(id,account_id,service,status,mode,price_id,amount,currency,created_at,updated_at) VALUES('ord_usd_legacy',?,?,'pending_payment','test',?,100000,'usd',?,?)").bind(account.id, DIVERSIFICATION, REPORT_PRICES[DIVERSIFICATION], T0, T0).run();
+  const res = await ctx.call('POST', '/v1/reports/orders', { token: session, body: { service: DIVERSIFICATION } });
+  assert.equal(res.status, 409);
+  assert.equal((await res.json()).error, 'order_terms_changed');
+  assert.equal(ctx.reportSessions.size, 0);
+  const row = await ctx.db.prepare("SELECT status, amount, currency FROM report_orders WHERE id='ord_usd_legacy'").first();
+  assert.deepEqual({ ...row }, { status: 'pending_payment', amount: 100000, currency: 'usd' });
+});
+
+test('diversification: checkout stays closed while the configured price is still the USD one', async () => {
+  const ctx = await setup({ diversificationPrice: { object: 'price', active: true, type: 'one_time', currency: 'usd', unit_amount: 100000, livemode: false } });
+  const { session } = await signIn(ctx);
+  const res = await ctx.call('POST', '/v1/reports/orders', { token: session, body: { service: DIVERSIFICATION } });
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).error, 'price_mismatch');
+  assert.equal(ctx.reportSessions.size, 0);
 });
 
 test('checkout: needs a session (not an API key or nothing), the exact one-off price, and is reused, not doubled', async () => {

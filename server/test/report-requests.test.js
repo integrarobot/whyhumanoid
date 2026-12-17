@@ -2,6 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,signIn,sendWebhook,OPERATOR_EMAIL,T0,operatorSignIn} from './helpers.js';
 import {intakeQuestionnaireFor} from '../src/orders/questionnaire.js';
+import { setDiversificationPaymentOpenForTests } from '../src/orders/services.js';
+// The diversification payment gate is closed in code; these tests open it in memory to exercise the checks behind it.
+// server/test/diversification-gate.test.js covers the closed gate.
+setDiversificationPaymentOpenForTests(true);
 const services=['humanoid-adoption-assessment','component-manufacturing-study'];
 const full=service=>Object.fromEntries(intakeQuestionnaireFor(service).fields.filter(f=>f.required).map(f=>[f.id,f.kind==='ack'?true:f.kind==='select'?f.options[0][0]:f.kind==='tasks'?['Move containers, 8kg, 100 per hour, current failures unknown']:f.unknown?'Unknown':'Synthetic company information for '+f.id]));
 async function request(ctx,service=services[0],email='requester@example.com') {
@@ -33,6 +37,9 @@ for(const service of services) test(`${service}: information, email, review, pay
   assert.equal((await review(ctx,q,operator)).status,200);
   assert.equal(ctx.reportSessions.size,0,'approval sends a stable account link without an expiring Stripe session');
   assert.ok(ctx.mailer.outbox.some(m=>m.subject.startsWith('Payment link ready') && m.text.includes('#requests/'+q.id)));
+  const approval=ctx.mailer.outbox.find(m=>m.subject.startsWith('Payment link ready'));
+  assert.match(approval.text,service==='component-manufacturing-study'?/pay EUR 1,000 excluding applicable taxes\..*within 7 days of confirmed payment/s:/pay US\$1,000\..*within 24 hours of confirmed payment/s);
+  const hours=service==='component-manufacturing-study'?7*24:24;
   assert.equal((await ctx.call('POST',`/v1/reports/requests/${q.id}/draft`,{token:q.session,body:{answers:{company_name:'changed'}}})).status,409);
   const created=await (await checkout(ctx,q)).json(); assert.ok(created.url); assert.equal(ctx.reportSessions.size,1);
   assert.equal((await (await checkout(ctx,q)).json()).order_id,created.order_id);
@@ -42,10 +49,10 @@ for(const service of services) test(`${service}: information, email, review, pay
   assert.equal((await (await sendWebhook(ctx,hook)).json()).outcome,'order_paid');
   const order=await (await ctx.call('GET','/v1/reports/orders/'+created.order_id,{token:q.session})).json();
   assert.equal(order.order.status,'awaiting_report'); assert.equal(order.order.request_id,q.id);
-  assert.equal(order.order.due_at,T0+200+24*3600);assert.equal(order.order.deadline_trigger,'payment');
+  assert.equal(order.order.due_at,T0+200+hours*3600);assert.equal(order.order.deadline_trigger,'payment');
   assert.deepEqual(order.order.answers,q.answers); assert.equal((await get(ctx,q)).status,'paid');
   ctx.setNow(T0+1000);await sendWebhook(ctx,{...hook,id:'evt_paid_repeat'});
-  assert.equal((await ctx.db.prepare('SELECT due_at FROM report_orders WHERE id=?').bind(created.order_id).first()).due_at,T0+200+24*3600);
+  assert.equal((await ctx.db.prepare('SELECT due_at FROM report_orders WHERE id=?').bind(created.order_id).first()).due_at,T0+200+hours*3600);
   assert.equal((await (await checkout(ctx,q)).json()).already_paid,true);
   assert.equal((await ctx.call('POST',`/v1/reports/orders/${created.order_id}/submit`,{token:q.session,body:{answers:q.answers}})).status,409);
 });
@@ -95,4 +102,21 @@ test('approved payment retries expire safely and concurrent clicks share a singl
  const next=await(await checkout(ctx,q)).json();assert.notEqual(next.order_id,bodies[0].order_id);assert.equal(ctx.reportSessions.size,2);
  assert.equal((await get(ctx,q)).status,'approved');
  const old=await ctx.db.prepare('SELECT status FROM report_orders WHERE id=?').bind(bodies[0].order_id).first();assert.equal(old.status,'cancelled');
+});
+
+test('component-manufacturing-study: approval is refused while the configured price is still USD, and no payment email is sent',async()=>{
+  const ctx=await setup({diversificationPrice:{object:'price',active:true,type:'one_time',currency:'usd',unit_amount:100000,livemode:false}}),q=await request(ctx,'component-manufacturing-study');
+  assert.equal((await submit(ctx,q)).status,200);
+  const operator=await reviewer(ctx);
+  const res=await review(ctx,q,operator);
+  assert.equal(res.status,503); assert.equal((await res.json()).error,'price_mismatch');
+  assert.equal((await get(ctx,q)).status,'submitted');
+  assert.ok(!ctx.mailer.outbox.some(m=>m.subject.startsWith('Payment link ready')));
+});
+
+test('diversification stays closed without explicit readiness, even with a valid EUR price',async()=>{
+  const {reportCheckoutState}=await import('../src/orders/orders.js');
+  const service='component-manufacturing-study';
+  assert.equal(reportCheckoutState({config:{reportsCheckoutEnabled:true},service}),'diversification_not_ready');
+  assert.equal(reportCheckoutState({config:{reportsCheckoutEnabled:true,diversificationReady:false},service}),'diversification_not_ready');
 });
