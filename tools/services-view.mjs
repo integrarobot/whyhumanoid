@@ -76,7 +76,7 @@ export function plannerServiceBody() {
 
 // The diversification package (revision 3, draft) is priced in euros. Until EUR ordering opens (GATES in
 // tools/diversification/offer.mjs) its cards send visitors to the package page, never to the USD checkout.
-const diversificationCardAction = () => (dvOrderable() ? action(`/app/#reports?service=component-manufacturing-study`, 'Start your request') : `${action(DV_PATHS.en, 'See the package and ten case studies')}<p class="svc-small">Ordering in euros opens soon.</p>`);
+const diversificationCardAction = () => (dvOrderable() ? action(`/app/#reports?service=component-manufacturing-study`, 'Start your request') : `${action(DV_PATHS.en, 'See the package and ten case studies')}<p class="svc-small">Available to businesses in mainland Spain and the Balearic Islands.</p>`);
 
 export function reportsServiceBody({ samples, legacyHashes }) {
   const cards = REPORT_SERVICES.map(service => {

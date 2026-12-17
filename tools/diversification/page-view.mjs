@@ -18,7 +18,7 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
   // The sample is Spanish only; the ten-sheet PDF is linked only once its gate opens (no button to a missing asset).
   const pdf = button(sampleHref, t.casebookCta, GATES.eurCheckout, ` type="application/pdf" hreflang="es" download`);
   const order = GATES.eurCheckout ? button(orderUrl(lang), t.orderCta) : '';
-  const orderNote = GATES.eurCheckout ? '' : `<p class="svc-small">${esc(t.notOrderable)}</p>`;
+  const orderNote = GATES.eurCheckout ? '<p class="svc-small">'+(lang==='es'?'Solo para empresas de la Península y Baleares. IVA del 21 % (210 €). Total con IVA incluido, 1.210 €.':'Only for businesses in mainland Spain and the Balearic Islands. EUR 1,210 including 21% VAT. Checkout in Spanish.')+'</p>' : `<p class="svc-small">${esc(t.notOrderable)}</p>`;
   const rows = cases.map((c,i) => `<a class="dv-sheet" href="/assets/industrial-cases/${slugs[i]}-${lang}.pdf" type="application/pdf" download><img loading="lazy" src="/assets/industrial-cases/${slugs[i]}.webp" width="82" height="116" alt=""><span><b>${esc(c.empresa)}</b>${esc(c.titular)}<small>↓ PDF · ${es?'1 página':'1 page'}</small></span></a>`).join('');
   const gallery = [1,4,15,18].map((n,i)=>`<a href="${esc(sampleHref)}#page=${n}"><img src="/assets/industrial-cases/muestra-${n}.webp" width="224" height="317" alt="" loading="lazy"><b>${String(n).padStart(2,'0')} / ${(es?['Decisión','Pieza','Costes','Plan de acción']:['Decision','Part','Costs','Action plan'])[i]}</b></a>`).join('');
   return `<article class="svc-page dv-page" lang="${lang}">

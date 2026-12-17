@@ -27,10 +27,10 @@ const MAX_ANSWERS_BYTES = 120_000;
 // Report checkout state for a service: 'ready' or the reason it is closed. Never falls back to another price.
 // Fulfilment and recovery must work before anyone can pay (Codex review, 25 Nov 2026): email delivery, signed webhooks,
 // an operator notification address and an operator who can open the queue.
-export function reportCheckoutState({ config, gateway, mailer, service }) {
-  if (service === 'component-manufacturing-study' && config.diversificationReady !== true) return 'diversification_not_ready';
+export function reportCheckoutState({ config, gateway, mailer, service, purchaseEs = false }) {
+  if (service === 'component-manufacturing-study' && (purchaseEs ? !config.diversificationEsPrice : config.diversificationReady !== true)) return 'diversification_not_ready';
   if (!config.reportsCheckoutEnabled) return 'reports_checkout_disabled';
-  if (service === DIVERSIFICATION_ID && !diversificationPaymentOpen()) return DIVERSIFICATION_PAYMENT_CLOSED;
+  if (service === DIVERSIFICATION_ID && !purchaseEs && !diversificationPaymentOpen()) return DIVERSIFICATION_PAYMENT_CLOSED;
   if (service === INVESTMENT_THESIS_ID && !config.investmentThesisCheckoutEnabled) return 'investment_thesis_checkout_disabled';
   if (!mailer?.configured) return 'email_not_configured';
   if (!gateway.webhookConfigured) return 'webhook_not_configured';
@@ -54,7 +54,7 @@ export function publicOrder(row, { withAnswers = false } = {}) {
   return {
     id: row.id,
     request_id: row.request_id ?? null,
-    deadline_trigger: row.request_id ? 'payment' : 'questionnaire',
+    deadline_trigger: row.request_id || isPaidEs(row) ? 'payment' : 'questionnaire',
     service: row.service,
     service_name: service?.name ?? row.service,
     status: row.status,
@@ -92,10 +92,12 @@ export async function getOrder(db, accountId, orderId) {
 
 // Creates (or reuses) the order and its Checkout Session. The amount, currency and return addresses come from the
 // server; the client sends only the service id.
-export async function startReportCheckout({ db, config, gateway, mailer, account, service, requestId = null, purchaseEs = false, now, appUrl, notify }) {
+export async function startReportCheckout({ db, config, gateway, mailer, account, service, requestId = null, purchaseEs = false, billingEs, now, appUrl, notify }) {
   if (!REPORT_SERVICES_BY_ID.has(service)) throw new HttpError(400, 'unknown_service');
   let approvedRequest = null;
   const direct = purchaseEs && service === DIVERSIFICATION_ID && !requestId;
+  if (direct && (billingEs?.company !== true || typeof billingEs.postcode !== 'string' ||
+      !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(billingEs.postcode))) throw new HttpError(400, 'outside_es_business_area');
   const legacyOnly = !direct && service !== INVESTMENT_THESIS_ID && !requestId;
   if (!direct && service !== INVESTMENT_THESIS_ID) {
     if (requestId) {
@@ -110,9 +112,9 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
       if (!legacy) throw new HttpError(409, 'information_review_required');
     }
   }
-  const state = reportCheckoutState({ config, gateway, mailer, service });
+  const state = reportCheckoutState({ config, gateway, mailer, service, purchaseEs: direct });
   if (state !== 'ready') throw new HttpError(503, state);
-  const priceId = priceIdFor(config, service);
+  const priceId = direct ? config.diversificationEsPrice : priceIdFor(config, service);
   if (!priceId) throw new HttpError(503, 'report_price_not_configured');
   let price;
   try { price = await gateway.retrievePrice(priceId); } catch { throw new HttpError(503, 'price_lookup_failed'); }
@@ -209,8 +211,7 @@ export async function applyReportSession({ db, config, session, now, notify, eve
     session.metadata?.wh_service !== order.service ||
     Boolean(session.livemode) !== (order.mode === 'live') ||
     (isPaidEs(order) ? (session.amount_subtotal !== order.amount ||
-      session.automatic_tax?.status !== 'complete' || !Number.isSafeInteger(session.total_details?.amount_tax) ||
-      session.total_details.amount_tax < 0 || session.amount_total !== order.amount + session.total_details.amount_tax)
+      session.total_details?.amount_tax !== 21000 || session.amount_total !== 121000)
       : session.amount_total !== order.amount) ||
     String(session.currency ?? '').toLowerCase() !== order.currency;
   if (mismatch) return 'order_mismatch';
@@ -227,7 +228,7 @@ export async function applyReportSession({ db, config, session, now, notify, eve
   const request = order.request_id ? await db.prepare('SELECT * FROM report_requests WHERE id = ?').bind(order.request_id).first() : null;
   if (order.request_id && (!request || !['approved','paid'].includes(request.status) || request.approved_revision !== request.revision || !request.approved_at)) return 'information_review_required';
   const paidAt = order.paid_at ?? now;
-  const dueAt = request ? (order.due_at ?? paidAt + reportDeliveryHours(order.service, order.currency) * 3600) : null;
+  const dueAt = request || isPaidEs(order) ? (order.due_at ?? paidAt + reportDeliveryHours(order.service, order.currency) * 3600) : null;
   // The state change and its emails are one transaction (D1 batch): if writing an email fails, the order stays unpaid
   // here, the webhook answers 500 and Stripe redelivers. An order already paid gets any missing email repaired.
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(order.account_id).first();
@@ -255,8 +256,8 @@ function paidMessages(order, email, config) {
   const amount = new Intl.NumberFormat('en-GB', { style: 'currency', currency: order.currency, minimumFractionDigits: 0 }).format(order.amount / 100);
   if (isPaidEs(order)) return [
     {orderId:order.id,kind:'customer_paid',to:email,subject:'Pago confirmado · Completa el cuestionario de tu empresa',
-    body:`Hemos recibido el pago del informe de diversificación industrial. Abre el formulario privado con esta dirección de correo:\n\n${formUrl(config.appUrl,order.id)}\n\nPodrás guardar un borrador. Recibirás el informe en los siete días siguientes al envío del formulario completo.\nPedido ${order.id}`},
-    ...(config.operatorNotifyEmail ? [{orderId:order.id,kind:'operator_paid',to:config.operatorNotifyEmail,subject:'Diversificación pagada · '+order.id,body:'Pendiente de cuestionario. '+config.appUrl+'#ops'}]:[])
+    body:`Hemos recibido el pago del informe de diversificación industrial. Abre el formulario privado con esta dirección de correo:\n\n${formUrl(config.appUrl,order.id)}\n\nCompleta los datos cuanto antes para que podamos preparar tu informe. El plazo de siete días empieza con el pago y termina el ${new Date(order.due_at*1000).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})} (hora de Madrid).\nPedido ${order.id}`},
+    ...(config.operatorNotifyEmail ? [{orderId:order.id,kind:'operator_paid',to:config.operatorNotifyEmail,subject:'Diversificación pagada · '+order.id,body:'Pendiente de cuestionario. Entrega antes de '+fmtUtc(order.due_at)+'. '+config.appUrl+'#ops'}]:[])
   ];
   const brief = order.service === INVESTMENT_THESIS_ID ? 'for the company you want researched' : 'about your company';
   return [
@@ -353,7 +354,7 @@ export async function submitQuestionnaire({ db, config, accountId, orderId, answ
   if (result.error) return { submitted: false, problems: result.problems ?? [{ field: null, problem: result.error }] };
   const json = JSON.stringify(result.answers);
   if (json.length > MAX_ANSWERS_BYTES) throw new HttpError(413, 'answers_too_large');
-  const due = now + reportDeliveryHours(order.service, order.currency) * 3600;
+  const due = isPaidEs(order) ? order.due_at : now + reportDeliveryHours(order.service, order.currency) * 3600;
   const account = await db.prepare('SELECT email FROM accounts WHERE id = ?').bind(accountId).first();
   // One transaction: the submission (answers, form version, submitted_at, due_at) and its two emails. The emails are
   // written only by the request whose submission won (submitted_at = this request's time).

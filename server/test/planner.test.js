@@ -233,5 +233,5 @@ test('the integration diagnostic offer names both outputs; the other services an
   assert.equal(limits, 'A private PDF report.');
   assert.match(before, /^US\$1,000 · one-off payment · no subscription required\. First submit your company information for review/);
   assert.deepEqual(services.map((s) => [s.id, s.unit_amount, s.currency]), [['humanoid-adoption-assessment', 100000, 'USD'], ['component-manufacturing-study', 100000, 'EUR'], ['investment-thesis', 10000, 'USD']]);
-  assert.match(byId['component-manufacturing-study'].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of receiving your completed questionnaire\.$/);
+  assert.match(byId['component-manufacturing-study'].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of confirmed payment\.$/);
 });

@@ -35,7 +35,7 @@ test('order terms: diversification is EUR 1,000 and 7 days for new orders; the d
   assert.equal(reportPrice('humanoid-adoption-assessment'), REPORT_PRICE);
   assert.equal(reportDeliveryHours('humanoid-adoption-assessment'), 24);
   assert.match(BEFORE_PAYMENT, /^US\$1,000 · one-off payment/);
-  assert.match(DIVERSIFICATION_BEFORE_PAYMENT, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of receiving your completed questionnaire\.$/);
+  assert.match(DIVERSIFICATION_BEFORE_PAYMENT, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of confirmed payment\.$/);
   const usd = { active: true, type: 'one_time', currency: 'usd', unit_amount: 100000, livemode: false };
   assert.ok(checkReportPrice(usd, { mode: 'test', service: 'component-manufacturing-study' }).length, 'the USD price cannot charge the EUR offer');
   assert.deepEqual(checkReportPrice({ ...usd, currency: 'eur', tax_behavior: 'exclusive' }, { mode: 'test', service: 'component-manufacturing-study' }), []);
@@ -58,7 +58,7 @@ test('the pages: payment gated, individual PDFs, sample downloadable, no link to
     if(GATES.eurCheckout) assert.ok(main.includes(`href="${requestTarget}"`));
     else assert.ok(!main.includes('>Comprar el informe<'));
     assert.ok(main.includes(html(PRICE.tax[lang])), 'price before taxes, applicable taxes added');
-    assert.ok(main.includes(html(COPY[lang].notOrderable)), 'no charge before scope and availability are confirmed');
+    assert.equal(main.includes(html(COPY[lang].notOrderable)), !GATES.eurCheckout);
     assert.ok(main.includes(`href="${SAMPLE_PDF}?v=`), 'sample link');
     assert.ok(main.includes(PRICE.display[lang]));
     assert.doesNotMatch(main, /US\$|USD/, 'no dollar amount beside the euro offer');

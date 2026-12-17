@@ -29,7 +29,7 @@ export function requestPageBody() {
   return `<article class="svc-page dv-page dv-request" lang="es">
 <header class="dv-request-head"><p class="kicker">Informes · Diversificación industrial</p><h1>Tu informe de diversificación industrial</h1>
 <p class="lede">Tras confirmar el pago, te enviaremos el enlace al cuestionario privado. Accede con el correo que utilizaste para comprar.</p>
-<p>Precio del paquete: <b>${esc(PRICE.full.es)}</b> por empresa, pago único. ${GATES.eurCheckout ? "" : "La compra en línea aún no está disponible."}</p>
+<p>Precio del paquete: <b>${esc(PRICE.full.es)}</b> por empresa, pago único. IVA del 21 % (210 €). Total de 1.210 €. Solo para empresas de la Península y Baleares. Entrega en siete días desde la confirmación del pago. Completa el cuestionario cuanto antes. ${GATES.eurCheckout ? "" : "La compra en línea aún no está disponible."}</p>
 <p class="svc-small"><a href="${PATHS.es}">Volver al paquete</a> · <a href="${esc(SAMPLE_PDF)}" type="application/pdf" download>Descargar la muestra del informe (PDF, 20 páginas)</a></p></header>
 <div id="dv-request" class="dv-request-box" aria-busy="true">
 <p id="dv-status" role="status" aria-live="polite">Comprobando tu sesión…</p>
@@ -39,9 +39,12 @@ export function requestPageBody() {
 <button type="submit" class="svc-button">Enviarme el enlace de acceso</button></form>
 <button id="dv-confirm" type="button" class="svc-button" hidden>Continuar con el acceso</button>
 <p id="dv-account" hidden></p>
-<button id="dv-buy" class="svc-button" type="button" hidden>Continuar al pago</button>
+<div id="dv-area" hidden><label for="dv-postcode">Código postal del domicilio fiscal</label>
+<input id="dv-postcode" inputmode="numeric" autocomplete="billing postal-code" maxlength="5">
+<label><input id="dv-business" type="checkbox"> Confirmo que compro en nombre de una empresa con domicilio fiscal en la España peninsular o en Baleares.</label></div>
+<button id="dv-buy" class="svc-button" type="button" hidden>Pagar 1.210 € con IVA</button>
 <form id="dv-form" novalidate hidden>${groups}
-<p class="svc-small">No incluyas información confidencial de terceros. La entrega se cuenta desde la recepción del cuestionario completo.</p>
+<p class="svc-small">No incluyas información confidencial de terceros. El plazo de siete días se cuenta desde la confirmación del pago.</p>
 <div class="svc-actions"><button type="submit" class="svc-button" id="dv-submit">Enviar cuestionario</button><button type="button" class="svc-button secondary" id="dv-save">Guardar borrador</button></div>
 <p id="dv-form-status" class="dv-form-status" role="status" aria-live="polite"></p></form>
 <button id="dv-signout" type="button" class="dv-link" hidden>Usar otro correo</button>

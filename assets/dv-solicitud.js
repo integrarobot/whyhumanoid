@@ -22,7 +22,7 @@
     for(const el of fields()) el.disabled=!editable;
     $('submit').hidden=$('save').hidden=!editable;
     form.hidden=false;
-    say(editable?'Pago confirmado. Completa los datos de tu planta.':'Cuestionario recibido. Fecha de entrega: '+new Date(o.due_at*1000).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+' (Madrid).');
+    say((editable?'Pago confirmado. Completa ya los datos de tu planta. ':'Cuestionario recibido. ')+'Fecha de entrega: '+new Date(o.due_at*1000).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+' (Madrid).');
     note('Pedido '+o.id);
   }
   if (pending) history.replaceState(null, '', location.pathname + (wanted ? '#solicitud=' + encodeURIComponent(wanted) : ''));
@@ -110,12 +110,12 @@
     if(open){ orderId=open.id; return load(); }
     const services=await api('reports/services');
     const active=services.data.services?.some(s=>s.id===SERVICE && s.purchase_es_available);
-    $('buy').hidden=!active;
+    $('area').hidden=$('buy').hidden=!active;
     say(active?'Continúa a Stripe para ver el total y confirmar el pago.':'La compra aún no está disponible. Si ya tienes un pedido, utiliza el enlace de tu correo.');
   }
   async function refresh() {
     root.setAttribute('aria-busy', 'true');
-    for (const id of ['buy', 'login', 'confirm', 'account', 'form', 'signout']) $(id).hidden = true;
+    for (const id of ['area', 'buy', 'login', 'confirm', 'account', 'form', 'signout']) $(id).hidden = true;
     if (pending) { $('confirm').hidden = false; say('Pulsa para confirmar tu acceso.'); root.setAttribute('aria-busy', 'false'); return; }
     const me = await api('me');
     if (me.status === 401) { $('login').hidden = false; say('Entra con tu correo para abrir tu solicitud privada. No necesitas suscripción.'); }
@@ -130,7 +130,9 @@
   }
   async function busy(button, action) { button.disabled = true; try { await action(); } finally { button.disabled = false; } }
   $('buy').addEventListener('click',()=>busy($('buy'),async()=>{
-    const r=await api('reports/orders',{service:SERVICE,purchase_es:true});
+    const billing_es={postcode:$('postcode').value.trim(),company:$('business').checked};
+    if(!billing_es.company || !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(billing_es.postcode)) return say('Comprueba el código postal y confirma que compras para una empresa de la Península o Baleares.');
+    const r=await api('reports/orders',{service:SERVICE,purchase_es:true,billing_es});
     if(r.status===200 && /^https:\/\/checkout\.stripe\.com\//.test(r.data.url)) location.assign(r.data.url);
     else say(failure(r));
   }));

@@ -61,7 +61,7 @@ test('published prices and service-specific entry links retain their existing co
       // ordering opens the card leads to the package page and never to the USD checkout.
       assert.match(card.textContent, /EUR 1,000/);
       assert.doesNotMatch(card.textContent, /US\$|more than 30/);
-      assert.match(card.textContent, /within 7 days of receiving your completed questionnaire/);
+      assert.match(card.textContent, /within 7 days of confirmed payment/);
       assert.equal(Boolean(card.querySelector(`a[href="/app/#reports?service=${service.id}"]`)), dvOrderable());
       assert.ok(card.querySelector('a[href="/industrial-diversification/"]'));
       continue;

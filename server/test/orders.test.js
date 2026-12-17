@@ -72,7 +72,7 @@ test('services expose separate prices, terms and availability without requiring 
   assert.deepEqual(body.services.map((s) => s.checkout_available), [false, false, false]);
   assert.match(body.services[2].before_payment, /US\$100 · one-off.*within 72 hours/);
   assert.match(body.services[0].before_payment, /US\$1,000.*within 24 hours of confirmed payment/);
-  assert.match(body.services[1].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off.*within 7 days of receiving your completed questionnaire\.$/);
+  assert.match(body.services[1].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off.*within 7 days of confirmed payment\.$/);
 });
 
 test('diversification: an unpaid order kept from the USD terms is refused, never charged in EUR, and stays as stored', async () => {
@@ -538,10 +538,12 @@ test('investment thesis: verified payment opens the company brief and a repeat s
   assert.equal(repeated.already, true);
   assert.equal(repeated.order.due_at, submitted.order.due_at);
 });
-test('Spanish purchase: verified tax-inclusive total, one email, private brief, deadline on submission', async()=>{
+test('Spanish purchase: verified tax-inclusive total, one email, private brief, deadline on payment', async()=>{
  const ctx=await setupBase();
  const {session:token}=await signIn(ctx,'planta@example.com');
- const create=()=>ctx.call('POST','/v1/reports/orders',{token,body:{service:DIVERSIFICATION,purchase_es:true}});
+ const create=(postcode='07001',company=true)=>ctx.call('POST','/v1/reports/orders',{token,body:{service:DIVERSIFICATION,purchase_es:true,billing_es:{postcode,company}}});
+ for(const cp of ['00000','35001','38000','51001','52001','abc']) assert.equal((await create(cp)).status,400);
+ assert.equal((await create('28001',false)).status,400);
  const {order_id:id}=await (await create()).json();
  assert.ok(id);
  assert.equal((await (await create()).json()).order_id,id);
@@ -550,13 +552,13 @@ test('Spanish purchase: verified tax-inclusive total, one email, private brief, 
  const path='/v1/reports/orders/'+id;
  const submit=(answers)=>ctx.call('POST',path+'/submit',{token,body:{answers}});
  assert.equal((await submit({})).status,409);
- const receipt={amount_subtotal:100000,amount_total:121000,total_details:{amount_tax:21000},automatic_tax:{status:'complete'}};
+ const receipt={amount_subtotal:100000,amount_total:121000,total_details:{amount_tax:21000}};
  const hook=async(k,override)=> (await sendWebhook(ctx,sessionEvent(ctx,session.id,{id:'evt_es_'+k,override}))).json();
  assert.equal((await hook(1,{...receipt,amount_total:120000})).outcome,'order_mismatch');
  assert.equal((await hook(2,receipt)).outcome,'order_paid');
  await hook(3,receipt);
  const read=async()=> (await (await ctx.call('GET',path,{token})).json()).order;
- assert.equal((await read()).due_at,null);
+ const initial=await read(); assert.equal(initial.due_at-initial.paid_at,7*86400);
  assert.equal(ctx.mailer.outbox.filter(m=>m.text.includes('#pedido='+id)).length,1);
  assert.equal((await submit({})).status,422);
  const {PAID_ES_FIELDS}=await import('../src/orders/intake-es.js');
@@ -564,6 +566,6 @@ test('Spanish purchase: verified tax-inclusive total, one email, private brief, 
  const result=await (await submit(answers)).json();
  assert.equal(result.submitted,true,JSON.stringify(result.problems));
  const order=await read();
- assert.equal(order.due_at-order.submitted_at,7*86400);
+ assert.equal(order.due_at,initial.due_at);
  assert.equal((await (await submit(answers)).json()).already,true);
 });

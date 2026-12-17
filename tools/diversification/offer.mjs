@@ -7,7 +7,7 @@ export const GATES = Object.freeze({
   scopeRequest: true,
   // EUR payment: the server applies EUR 1,000 and 7 days to new orders of this service and refuses approval and checkout
   // until the configured Stripe price is a one-time EUR 1,000 price. Closed until that price exists (Javier).
-  eurCheckout: false,
+  eurCheckout: true,
   // Deliverable 2, the general sector opportunity report: Codex prepares it from the private source.
   sectorReport: false,
   // Deliverable 4, the downloadable decision and execution agent: Codex is responsible for it.
@@ -22,11 +22,11 @@ export const GATES = Object.freeze({
 // order flow applies it to new orders of this service (server/src/orders/services.js); earlier USD orders keep 24 hours.
 export const DELIVERY = Object.freeze({
   days: 7,
-  en: 'We deliver the report within 7 days of receiving your completed questionnaire.',
-  es: 'Entregamos el informe en 7 días desde que recibimos el formulario completo.',
+  en: 'We deliver the report within 7 days of confirmed payment.',
+  es: 'Entregamos el informe en 7 días desde la confirmación del pago.',
 });
 export const isOrderable = () => Object.values(GATES).every(Boolean);
-// The public sample of the personalised report (Codex, 16 Dec 2026): 8 fictional pages, in Spanish only.
+// The public sample of the personalised report (Codex, 16 Dec 2026): 20 fictional pages, in Spanish only.
 export const SAMPLE_PDF = '/assets/diversificacion-industrial-muestra-informe-es.pdf';
 
 export const PATHS = Object.freeze({ en: '/industrial-diversification/', es: '/es/diversificacion-industrial/' });
@@ -39,7 +39,7 @@ export const PDF_PATHS = Object.freeze({
 export const REQUEST_PATH_ES = '/es/diversificacion-industrial/solicitud/';
 // Codex, 17 Dec 2026: requests go by email (#request on each page) until the Worker with the Spanish form is deployed
 // and checked; GATES.spanishForm then points the Spanish page at its own form. The English app is never linked.
-export const ORDER_URL = '#request';
+export const ORDER_URL = REQUEST_PATH_ES;
 export const ORDER_URLS = Object.freeze({ en: ORDER_URL, es: ORDER_URL });
 export const orderUrl = (lang) => (lang === 'es' && GATES.spanishForm ? REQUEST_PATH_ES : ORDER_URLS[lang]);
 // Javier, 17 Dec 2026: EUR 1,000 is the price before taxes. Applicable taxes are added on top; no universal rate is

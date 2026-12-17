@@ -897,7 +897,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
               intake_first: !thesis && s.id !== 'component-manufacturing-study',
               intake_available: !thesis && s.id !== 'component-manufacturing-study' && intakeReady({config, mailer}),
               checkout_available: thesis && reportCheckoutState({ config, gateway, mailer, service: s.id }) === 'ready' && Boolean(config.reportPriceIds?.[s.id]),
-              ...(s.id === "component-manufacturing-study" && reportCheckoutState({config,gateway,mailer,service:s.id}) === "ready" ? { purchase_es_available:true } : {}),
+              ...(s.id === "component-manufacturing-study" && reportCheckoutState({config,gateway,mailer,service:s.id,purchaseEs:true}) === "ready" ? { purchase_es_available:true } : {}),
             };
           }),
           before_payment: BEFORE_PAYMENT,
@@ -925,7 +925,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       async (request, now) => {
         const account = await requireSession(request, now);
         const body = await readJson(request);
-        return privateJson(200, await startReportCheckout({ db, config, gateway, mailer, notify: flushOutbox, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, service: String(body.service ?? ''), purchaseEs: body.purchase_es === true, requestId: typeof body.request_id === 'string' ? body.request_id : null, now, appUrl: config.appUrl }));
+        return privateJson(200, await startReportCheckout({ db, config, gateway, mailer, notify: flushOutbox, account: { ...account, stripeCustomerId: await customerOf(account.accountId) }, service: String(body.service ?? ''), billingEs: body.billing_es, purchaseEs: body.purchase_es === true, requestId: typeof body.request_id === 'string' ? body.request_id : null, now, appUrl: config.appUrl }));
       },
     ],
     [

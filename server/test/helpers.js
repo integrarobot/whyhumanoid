@@ -296,6 +296,7 @@ export async function setup({
     appUrl: 'https://whyhumanoid.com/app/',
     reportsCheckoutEnabled,
     diversificationReady,
+    diversificationEsPrice: diversificationReady ? REPORT_PRICES["component-manufacturing-study"] : null,
     investmentThesisCheckoutEnabled,
     reportPriceIds,
     operatorEmails: [OPERATOR_EMAIL],
