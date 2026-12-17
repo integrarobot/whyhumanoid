@@ -15,4 +15,6 @@ Reviewed 17 December 2026. Claude produced a read-only phase-1 plan; Codex reope
 
 The candidate files choose one set of proposal IDs. Alternative keys suggested in the read-only planning narrative were never allocated or written and do not represent duplicate cases.
 
+A fresh bounded native reread after rebasing found that the concurrent MHS work had already occupied the first proposed Software positions. The Nordic proposals were moved to the next free list and enrichment slots. The private simulation now preserves every existing Software entry, including MHS, as well as Trener/Acteris. No MHS row, evidence or plan is changed.
+
 The private simulation covers 46 record operations and 615 cells after a simulated separator-row preparation. No live preparation, native write, import or publication has taken place. Compatibility, the public plan, fresh native preflight, readback, CI and release approval remain separate gates.
