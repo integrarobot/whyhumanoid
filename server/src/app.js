@@ -55,7 +55,7 @@ import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
-import { COMPARE_API_PATH, CONFIGURATIONS_API_PATH, EVENTS_API_PATH, EvaluationInputError, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
+import { COMPARE_API_PATH, CONFIGURATIONS_API_PATH, EVENTS_API_PATH, EvaluationInputError, answerEvaluations, compareEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { SOFTWARE_API_PATH, readPublicSoftware } from './catalogue/software-public.js';
 import { DATASETS_API_PATH, readPublicDatasets } from './data-atlas/public.js';
@@ -233,7 +233,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     }],
     // Evaluated configurations (WH-EVAL3, 7 Dec 2026): the validated public snapshot, one optional filter; comparisons
     // explain whether two results may be compared and never rank or attribute a cause the source does not isolate.
-    ['GET', new RegExp(`^${CONFIGURATIONS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => queryEvaluations(await readEvaluations(fetchPublic), singleParams(url)))],
+    ['GET', new RegExp(`^${CONFIGURATIONS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => answerEvaluations(fetchPublic, singleParams(url)))],
     ['GET', new RegExp(`^${COMPARE_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => {
       const p = singleParams(url);
       if (Object.keys(p).some((k) => !['a', 'b'].includes(k))) throw new EvaluationInputError('unsupported_parameter', 'use a and b (result ids)');
@@ -398,9 +398,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       async (request, now, _match, url) => {
         const scope = await searchScope(request, now);
         const p = url.searchParams;
-        const result = await search(db, { companyDocuments, scope, q: (p.get('q') ?? '').slice(0, 200), tags: p.get('tags') ?? '', category: p.get('category') ?? '', page: p.get('page') ?? '1' });
+        const result = await search(db, { companyDocuments, fetchPublic, scope, q: (p.get('q') ?? '').slice(0, 200), tags: p.get('tags') ?? '', category: p.get('category') ?? '', page: p.get('page') ?? '1' });
         const headers = scope === 'full'
           ? { 'cache-control': 'private, no-store', vary: 'Authorization, Cookie' }
+          : result.incomplete ? { 'cache-control': 'no-store', vary: 'Authorization, Cookie' }
           : { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' };
         return json(200, result, headers);
       },

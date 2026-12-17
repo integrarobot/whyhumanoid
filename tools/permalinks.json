@@ -10458,7 +10458,8 @@
     "/software/diffusion-policy/",
     "/software/gmr/",
     "/software/alias-robotics-ris/",
-    "/software/unitree-robotskills/"
+    "/software/unitree-robotskills/",
+    "/software/model-hardware-standard/"
   ],
   "component_suppliers": [
     "/components/suppliers/"

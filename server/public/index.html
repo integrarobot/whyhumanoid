@@ -118,8 +118,22 @@ input[type=email],input[type=search]{flex:1 1 240px;min-width:0;background:var(-
 .gs-bar input{flex:none;width:100%}
 .gs-bar .hint{flex-basis:100%;margin:0;color:var(--bone-3);font-size:12.5px}
 .gs-bar kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line-2);padding:0 5px}
+/* Search view (17 Dec 2026): a compact box, the hits right under it, then the category list and the account panel. */
+#gs-form{scroll-margin-top:calc(var(--head-h, 56px) + 16px)}
+main.searching{padding-top:16px}
+.searching .gs-bar{flex-wrap:nowrap;align-items:stretch;gap:8px;padding:0;margin:0 0 10px;border:0;background:none}
+.searching .gs-bar label{flex:1 1 auto}
+.searching .gs-bar label .lbl,.searching .gs-bar .hint{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.searching .gs-bar input,.searching .gs-bar .btn{min-height:44px}
+.searching .layout{margin:0 0 24px;gap:28px}
+.gs-head{margin:0 0 8px;font:500 15px/1.4 var(--f-sans);color:var(--bone-2);overflow-wrap:anywhere}
+.gs-head:focus{outline:none}
+#gs-browse > summary{cursor:pointer;color:var(--bone-2);padding:10px 0}
+.gs-desc a{color:var(--amber)}
+.gs-note{margin:18px 0 0;font-size:13px;max-width:72ch}
+.gs-res .gs-desc{margin:6px 0 0;color:var(--bone-2);font-size:14.5px;max-width:80ch;overflow-wrap:anywhere}
 .gs-groups{display:grid;gap:10px;margin:0 0 14px}
-.gs-filters{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px}
+.gs-filters{border:1px solid var(--line);padding:4px 12px;margin:0 0 8px}
 .gs-filters > summary{cursor:pointer;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--bone-2);min-height:32px;display:flex;align-items:center}
 .gs-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .gs-group > .lbl{flex:0 0 100%;margin-top:6px}
@@ -132,7 +146,7 @@ input[type=email],input[type=search]{flex:1 1 240px;min-width:0;background:var(-
 .gs-active .gs-chip{color:var(--amber);border-color:var(--amber-2);background:var(--amber-3)}
 .gs-res{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .gs-res li{padding:12px 4px;border-bottom:1px solid var(--line)}
-.gs-res .gs-title{font-size:16px;font-weight:560;text-decoration:none;color:var(--bone)}
+.gs-res .gs-title{font-size:20px;font-weight:560;text-decoration:none;color:var(--amber);overflow-wrap:anywhere}
 .gs-res .gs-title:hover,.gs-res .gs-title:focus-visible{color:var(--amber);text-decoration:underline}
 .gs-res .gs-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:3px}
 .gs-res .gs-sub{color:var(--bone-3);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
@@ -144,7 +158,7 @@ input[type=email],input[type=search]{flex:1 1 240px;min-width:0;background:var(-
 .gs-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
 .gs-pager button[disabled]{opacity:.4;cursor:default}
 .gs-try{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-@media (max-width:700px){.gs-res .gs-title{font-size:15px}}
+@media (max-width:700px){.gs-res .gs-title{font-size:18px}}
 .db-kv{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:8px 18px;margin:0}
 .db-kv dt{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--bone-3)}
 .db-kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -484,15 +498,15 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
 
   <form id="gs-form" class="gs-bar" role="search" aria-label="Search the database">
     <label for="gs-q"><span class="lbl">Search every category</span>
-      <input id="gs-q" type="search" autocomplete="off" spellcheck="false" placeholder="Robot, company, place, sector or task" aria-describedby="gs-hint"></label>
+      <input id="gs-q" type="search" maxlength="200" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Robot, company, task" aria-describedby="gs-hint"></label>
     <button class="btn" type="submit">Search</button>
-    <button type="button" id="gs-jump" class="btn ghost" hidden></button>
     <p class="hint" id="gs-hint">Names, aliases and every field, in English or Spanish. Press <kbd>/</kbd> to search from anywhere.</p>
   </form>
 
   <div class="layout">
     <nav class="db-index" id="db-index" aria-label="Categories"></nav>
     <section id="db-panel" aria-live="polite"></section>
+    <details id="gs-browse" hidden><summary>Browse categories</summary></details>
   </div>
 </main>
 <script src="premium.js"></script>

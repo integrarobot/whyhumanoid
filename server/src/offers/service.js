@@ -3,6 +3,7 @@
 // value is an error, never ignored. Nothing here ranks offers or picks a winner: comparisons return technical fit,
 // commercial eligibility and economic comparability separately, and an unknown never becomes an exclusion or a zero.
 import { ACTIVITIES, BILLING_PERIODS, BILLING_UNITS, CHARGE_KINDS, COUNTRY_CODES, INCLUSION, MATERIAL_ACTIVITIES, MODALITIES, MODEL_SCOPES, OFFER_STATUS, PARTY_ROLES, PRICE_STATUS, TASK_REF, TERRITORY_BASIS, TERRITORY_REGIONS, ID, taskLabel } from './contract.js';
+import { taskForPhrase } from './task-aliases.js';
 
 export const FIND_LIMIT = Object.freeze({ default: 20, max: 50 });
 export const COMPARE_SIZE = Object.freeze({ min: 2, max: 4 });
@@ -128,7 +129,20 @@ export function findOffers(ix, params = {}) {
   onlyKeys(params, 'find');
   const q = params.q === undefined ? undefined : String(params.q).trim();
   if (q !== undefined && q.length > 100) fail('invalid_parameter', 'q is at most 100 characters');
-  const task = taskParam(params.task);
+  // A reviewed exact phrase (task-aliases.js, English or Spanish) names its task, in task or as the whole of q. Anything
+  // else keeps its meaning: an unknown task is an error and any other q is a text search. A phrase in q resolves only to
+  // a task of this snapshot, and every other filter still applies.
+  const resolutions = [];
+  const resolved = (parameter, phrase, ref) => { resolutions.push({ parameter, phrase, task_ref: ref, label: taskLabel(ref), method: 'reviewed_exact_phrase' }); return ref; };
+  const namedTask = typeof params.task === 'string' && !TASK_REF.test(params.task) ? taskForPhrase(params.task) : null;
+  const task = namedTask ? resolved('task', params.task, namedTask) : taskParam(params.task);
+  const snapshotTasks = new Set([...ix.offers.keys()].map((id) => currentVersion(ix, id).task_ref).filter(Boolean));
+  const qNamed = q ? taskForPhrase(q) : null;
+  const qTask = qNamed && snapshotTasks.has(qNamed) ? resolved('q', q, qNamed) : null;
+  const textMatch = (v) => {
+    const hay = norm([v.title, v.provider_name, v.task_description, v.sector, v.environment, v.deliverable, v.modality_label, v.configuration_notes].join(' '));
+    return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+  };
   const modality = vocabParam(params.modality, MODALITIES, 'modality');
   const status = vocabParam(params.status, OFFER_STATUS, 'status');
   const operation = vocabParam(params.operation, PARTY_ROLES, 'operation');
@@ -148,6 +162,8 @@ export function findOffers(ix, params = {}) {
     const v = currentVersion(ix, id);
     if (!includeWithdrawn && v.offer_status === 'withdrawn') { excluded.withdrawn += 1; continue; }
     if (task && v.task_ref !== task) continue;
+    // An offer without a reviewed task is never assigned one: it stays only if its own text holds every word.
+    if (qTask && v.task_ref !== qTask && !(v.task_ref === null && textMatch(v))) continue;
     if (modality && v.modality !== modality) continue;
     if (status && v.offer_status !== status) continue;
     if (provider && v.provider_ref !== provider) continue;
@@ -157,14 +173,12 @@ export function findOffers(ix, params = {}) {
     if (territory) { tm = territoryMatch(v, territory); if (tm === 'outside_stated_territory') { excluded.outside_stated_territory += 1; continue; } }
     let mm = null;
     if (model) { mm = modelMatch(v, model); if (!mm || mm === 'hardware_not_disclosed') { excluded.model_not_listed += 1; continue; } }
-    if (q) {
-      const hay = norm([v.title, v.provider_name, v.task_description, v.sector, v.environment, v.deliverable, v.modality_label, v.configuration_notes].join(' '));
-      if (!q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) continue;
-    }
+    if (q && !qTask && !textMatch(v)) continue;
     rows.push({ ...offerSummary(ix, v), validity: validityAt(v, asOf), ...(territory ? { territory_match: tm } : {}), ...(model ? { model_match: mm } : {}) });
   }
-  const tasks = [...new Set([...ix.offers.keys()].map((id) => currentVersion(ix, id).task_ref).filter(Boolean))].sort().map((t) => ({ task_ref: t, label: taskLabel(t) }));
+  const tasks = [...snapshotTasks].sort().map((t) => ({ task_ref: t, label: taskLabel(t) }));
   return {
+    ...(resolutions.length ? { task_resolution: resolutions } : {}),
     total: rows.length,
     limit,
     offset,
