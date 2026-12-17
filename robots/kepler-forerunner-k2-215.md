@@ -21,7 +21,7 @@ Catalogue snapshot: 2026-12-16. Catalogue entries report what their sources say.
 - **Degrees of freedom and grippers**: 52 (Development versions): 6 per leg, 7 per arm, 11-DoF tactile dexterous hand each; Basic version 30 DoF without dexterous hands
 - **Sensors and compute**: Pure vision system, auditory sensor, flexible tactile sensors (25 contact points per finger), 6-axis F/T sensor per wrist, inertial sensors; 100 TOPS GPU (Development versions); &gt;80 integrated sensors (company release)
 - **Battery and charging**: 1-hour charge; 8 h endurance (company)
-- **Software**: Nebula system: simulation, modular motion/vision/voice functions, visual programming, multi-robot collaboration, online debugging, OTA; hierarchical end-to-end embodied AI
+- **Software**: Nebula system: simulation, modular motion/vision/voice functions, visual programming, multi-robot collaboration, online debugging, OTA; hierarchical end-to-end embodied AI Bumblebee family demonstration (17 December 2026). Kepler reports integrating GPT-6.3 Astra alongside Kepler-IRSI-5.0, OmniVTLA and OmniTac. It reports 8 seconds for an assembly step previously taking 16, without someone holding the part in place. A person still supplies rings in the video. The workstation also changed. Kepler did not identify the exact robot version or isolate the model's contribution.
 - **Voice**: Auditory sensor + speaker; voice functions in Nebula system
 - **Clothed**: Not disclosed
 - **Autonomy and supervision**: Hierarchical end-to-end embodied AI; executes task sequences autonomously in structured environments (company)
@@ -54,9 +54,12 @@ Catalogue snapshot: 2026-12-16. Catalogue entries report what their sources say.
 - **Checks recorded**: New row: Forerunner K2 specifications from official product page and company release
 - **Model identity**: Forerunner K2 (Basic, Bipedal Development and Wheeled Development versions), gotokepler.com/productDetailK2 accessed 2026-11-19
 - 2026-12-03 | Introduction-date review | 2024-10 | Kepler Robotics / PRNewswire | Forerunner K2 debut at GITEX GLOBAL 2024 | https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html | Scope: Earlier issuer release 21 October 2024 explicitly records K2 launch at GITEX starting 14 October. ICRA 2025 is a later demonstration, not the first K2 introduction. Generic K2 family record, not a separately named 2025 revision.
+- 2026-12-17 | Kepler Robotics | Bumblebee assembly demonstration only. The figures are vendor claims. No customer site, trial count or roll-out across K2 versions disclosed.
 - <https://www.gotokepler.com/productDetailK2>
 - <https://www.prnewswire.com/news-releases/kepler-k2-bumblebee-debuts-at-icra-2025-captivating-attendees-302471503.html>
 - <https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html>
+- <https://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj>
+- <https://embodied-ai.eetrend.com/content/2026-12/2e41bdb7-760b-4f87-9d1c-af98084f924d-100606751.html>
 
 ## Per-attribute verification
 
