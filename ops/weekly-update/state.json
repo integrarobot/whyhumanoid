@@ -8528,6 +8528,38 @@
           "https://whyhumanoid.com/humanoids/kepler-forerunner-k2-215/"
         ]
       }
+    },
+    {
+      "plan_id": "WP-20261217-mhs",
+      "plan": "ops/weekly-update/plans/WP-20261217-mhs.json",
+      "editions": [
+        "source:2026-12-16:anthropic-arm-model-hardware-standard"
+      ],
+      "status": "written",
+      "operations": 2,
+      "cells": 19,
+      "private_cells": 0,
+      "public_plan_sha256": "9498dba0c3506b55ca5862f12c3b32917ebad6dc8ac0c65b5e1477a1ed5d40ee",
+      "write_receipt": {
+        "plan_merge": "deb1dbc9aefba458e5a693a0fdb14965b1379d1e",
+        "cells_written": 19,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "neighbours_unchanged": true,
+        "workbook_modified_time": "2026-12-17T21:47:20.979Z"
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261217-mhs",
+        "public_plan_sha256": "9498dba0c3506b55ca5862f12c3b32917ebad6dc8ac0c65b5e1477a1ed5d40ee",
+        "private_payload_sha256": null,
+        "cells_checked": 19,
+        "differences": 0,
+        "neighbour_cells_checked": 27,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "scope": "Model Hardware Standard (MHS), research preview. Software A186:C186 and H204:W204 only. Agent index import requires fresh quota and a clean scoped software dry run. Do not repeat the workbook write."
     }
   ]
 }
