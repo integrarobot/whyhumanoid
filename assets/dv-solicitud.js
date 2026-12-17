@@ -9,6 +9,35 @@
   const params = () => new URLSearchParams(location.hash.slice(1));
   let pending = params().get('login');
   let wanted = params().get('solicitud');
+  const lead=$('lead'), result=$('result'), submit=lead.querySelector('button');
+  if(!pending && !wanted && !params().get('pedido')){
+    submit.disabled=false;
+    lead.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(submit.disabled)return;
+      const data=new FormData(lead);
+      const fields=['person','email','company','tax','address','postcode'].map(k=>String(data.get(k)||'').trim());
+      const [name,email,company,tax,address,postcode]=fields;
+      const report=text=>{result.textContent=text; result.focus()};
+      if(fields.some(v=>!v))return report('Completa los datos de contacto y facturación.');
+      if(!/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(postcode)||!data.has('area'))return report('Comprueba el código postal. El servicio está disponible para empresas de la Península y Baleares.');
+      submit.disabled=true;
+      result.textContent='Enviando la solicitud…';
+      const response=await api('contact',{name,email,subject:'Solicitud de informe de diversificación industrial · '+company.slice(0,60),
+        message:['Solicitud de factura y cuestionario por correo.','Razón social: '+company,'NIF: '+tax,'Domicilio fiscal: '+address,'Código postal: '+postcode,'Empresa de Península o Baleares. Pago por transferencia. Base 1.000 €, IVA 210 €, total 1.210 €.'].join('\n')});
+      if(response.status===200 && response.data.ok===true){
+        lead.hidden=true;
+        report('Hemos recibido tu solicitud. Te enviaremos la factura, los datos para hacer la transferencia y el cuestionario de tu fábrica a '+email+'.');
+      }else{
+        submit.disabled=false;
+        report(response.status===429?'Has alcanzado el límite de solicitudes. Inténtalo más tarde.':'No hemos podido confirmar el envío. Conservamos los datos en esta pantalla para que puedas volver a intentarlo.');
+      }
+    });
+    return;
+  }
+  $('inquiry').hidden=true;
+  root.hidden=false;
+  document.querySelector('.dv-request-head').hidden=true;
   let current = null;
   let orderId = params().get('pedido');
   const orderPath = () => 'reports/orders/'+encodeURIComponent(orderId);
@@ -108,14 +137,11 @@
     if(r.status!==200){say(failure(r));return}
     const open=r.data.orders.find(o=>o.service===SERVICE && o.currency==='EUR' && !o.request_id && o.status==='awaiting_questionnaire');
     if(open){ orderId=open.id; return load(); }
-    const services=await api('reports/services');
-    const active=services.data.services?.some(s=>s.id===SERVICE && s.purchase_es_available);
-    $('area').hidden=$('buy').hidden=!active;
-    say(active?'Continúa a Stripe para ver el total y confirmar el pago.':'La compra aún no está disponible. Si ya tienes un pedido, utiliza el enlace de tu correo.');
+    say('No hay cuestionarios pendientes en esta cuenta.');
   }
   async function refresh() {
     root.setAttribute('aria-busy', 'true');
-    for (const id of ['area', 'buy', 'login', 'confirm', 'account', 'form', 'signout']) $(id).hidden = true;
+    for (const id of ['login', 'confirm', 'account', 'form', 'signout']) $(id).hidden = true;
     if (pending) { $('confirm').hidden = false; say('Pulsa para confirmar tu acceso.'); root.setAttribute('aria-busy', 'false'); return; }
     const me = await api('me');
     if (me.status === 401) { $('login').hidden = false; say('Entra con tu correo para abrir tu solicitud privada. No necesitas suscripción.'); }
@@ -129,13 +155,6 @@
     root.setAttribute('aria-busy', 'false');
   }
   async function busy(button, action) { button.disabled = true; try { await action(); } finally { button.disabled = false; } }
-  $('buy').addEventListener('click',()=>busy($('buy'),async()=>{
-    const billing_es={postcode:$('postcode').value.trim(),company:$('business').checked};
-    if(!billing_es.company || !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(billing_es.postcode)) return say('Comprueba el código postal y confirma que compras para una empresa de la Península o Baleares.');
-    const r=await api('reports/orders',{service:SERVICE,purchase_es:true,billing_es});
-    if(r.status===200 && /^https:\/\/checkout\.stripe\.com\//.test(r.data.url)) location.assign(r.data.url);
-    else say(failure(r));
-  }));
   $('login').addEventListener('submit', (e) => {
     e.preventDefault(); const b = $('login').querySelector('button');
     busy(b, async () => { const r = await api('auth/magic-link', { email: $('email').value, return_to: 'diversificacion-es' }); say(r.status === 202 ? 'Revisa tu correo: te hemos enviado el enlace de acceso. Funciona una vez y caduca en 15 minutos.' : failure(r)); });

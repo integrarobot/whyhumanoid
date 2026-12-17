@@ -16,11 +16,18 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
   const slugs = 'schaeffler maxon harting rls stabilus igus faulhaber infineon st hexagon'.split(' ');
   const button = (href, label, secondary = false, attrs = '') => `<a class="svc-button${secondary ? ' secondary' : ''}" href="${esc(href)}"${attrs}>${esc(label)}</a>`;
   // The sample is Spanish only; the ten-sheet PDF is linked only once its gate opens (no button to a missing asset).
-  const pdf = button(sampleHref, t.casebookCta, GATES.eurCheckout, ` type="application/pdf" hreflang="es" download`);
-  const order = GATES.eurCheckout ? button(orderUrl(lang), t.orderCta) : '';
-  const orderNote = GATES.eurCheckout ? '<p class="svc-small">'+(lang==='es'?'Solo para empresas de la Península y Baleares. IVA del 21 % (210 €). Total con IVA incluido, 1.210 €.':'Only for businesses in mainland Spain and the Balearic Islands. EUR 1,210 including 21% VAT. Checkout in Spanish.')+'</p>' : `<p class="svc-small">${esc(t.notOrderable)}</p>`;
+  const pdf = button(sampleHref, t.casebookCta, GATES.spanishForm, ` type="application/pdf" hreflang="es" download`);
+  const order = GATES.spanishForm ? button(orderUrl(lang), t.orderCta) : '';
+  const orderNote = GATES.spanishForm ? '<p class="svc-small">'+(lang==='es'?'Solo para empresas de la Península y Baleares. IVA del 21 % (210 €). Total con IVA incluido, 1.210 €.':'Only for businesses in mainland Spain and the Balearic Islands. EUR 1,210 including 21% VAT. Invoice and bank transfer. Request form in Spanish.')+'</p>' : `<p class="svc-small">${esc(t.notOrderable)}</p>`;
+  const paths=[
+    'M12 1V5M12 19V23M1 12H5M19 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
+    'M9 4H5V22H19V4H15M9 2H15V6H9ZM8 10L9 11L11 9M13 10H16M8 16L9 17L11 15M13 16H16',
+    'M6 5H18M5 7L11 18M19 7L13 18M6 6L10 10M18 6L14 10M12 13V18M6 5a2 2 0 1 1-4 0a2 2 0 1 1 4 0M22 5a2 2 0 1 1-4 0a2 2 0 1 1 4 0M14 20a2 2 0 1 1-4 0a2 2 0 1 1 4 0M14 11a2 2 0 1 1-4 0a2 2 0 1 1 4 0',
+    'M2 3V21H22M6 15L11 10L14 13L21 5M16 5H21V10'
+  ];
+  const icon=i=>`<svg class="dv-icon" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i%4]}"/></svg>`;
   const rows = cases.map((c,i) => `<a class="dv-sheet" href="/assets/industrial-cases/${slugs[i]}-${lang}.pdf" type="application/pdf" download><img loading="lazy" src="/assets/industrial-cases/${slugs[i]}.webp" width="82" height="116" alt=""><span><b>${esc(c.empresa)}</b>${esc(c.titular)}<small>↓ PDF · ${es?'1 página':'1 page'}</small></span></a>`).join('');
-  const gallery = [1,4,15,18].map((n,i)=>`<a href="${esc(sampleHref)}#page=${n}"><img src="/assets/industrial-cases/muestra-${n}.webp" width="224" height="317" alt="" loading="lazy"><b>${String(n).padStart(2,'0')} / ${(es?['Decisión','Pieza','Costes','Plan de acción']:['Decision','Part','Costs','Action plan'])[i]}</b></a>`).join('');
+  const gallery = [1,4,15,18].map((n,i)=>`<a href="${esc(sampleHref)}#page=${n}"><img src="/assets/industrial-cases/muestra-${n}.webp" width="224" height="317" alt="" loading="lazy"><b>${String(n).padStart(2,'0')} / ${(es?['La fábrica','La pieza','Los costes','El plan de trabajo']:['Decision','Part','Costs','Action plan'])[i]}</b></a>`).join('');
   return `<article class="svc-page dv-page" lang="${lang}">
 <p class="dv-lang"><a href="${PATHS[other]}" hreflang="${other}" lang="${other}">${esc(t.other.label)}</a></p>
 <header class="svc-hero"><div><p class="kicker dv-question">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1>
@@ -30,10 +37,10 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
 <div class="dv-gallery">${gallery}</div>
 <nav class="svc-jump" aria-label="${esc(t.kicker)}">${t.jump.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
 <section id="deliverables"><p class="kicker">${esc(t.deliverablesKicker)}</p><h2>${esc(t.deliverablesH2)}</h2>
-<div class="svc-grid">${t.deliverables.map((d, i) => `<div class="dv-deliverable${i === 3 ? ' dv-profiles' : ''}"><span class="svc-number">0${i + 1}</span><p class="dv-tag">${esc(d.tag)}</p><h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>${i === 3 ? `<p><a href="#casebook">${esc(t.casebookH2)}</a></p>` : ''}</div>`).join('')}</div>
+<div class="svc-grid">${t.deliverables.map((d, i) => `<div class="dv-deliverable${i === 3 ? ' dv-profiles' : ''}">${icon(i)}<p class="dv-tag">${esc(d.tag)}</p><h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>${i === 3 ? `<p><a href="#casebook">${esc(t.casebookH2)}</a></p>` : ''}</div>`).join('')}</div>
 <p class="report-example">${esc(t.privateValue)}</p></section>
 <section id="example"><p class="kicker">${esc(t.exampleKicker)}</p><h2>${esc(t.exampleH2)}</h2><p class="svc-small">${esc(t.exampleIntro)}</p><div class="svc-actions">${pdf}</div>
-<ol class="dv-flow">${t.example.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol>
+<ol class="dv-flow">${t.example.map(([k, v],i) => `<li><b>${icon(i)}${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol>
 <h3>${esc(t.planH3)}</h3><ol class="svc-steps">${t.plan.map(([k, v]) => `<li><b>${esc(k)}.</b> ${esc(v)}</li>`).join('')}</ol></section>
 <section id="pathways"><p class="kicker">${esc(t.pathwaysKicker)}</p><h2>${esc(t.pathwaysH2)}</h2><div class="svc-grid two">${t.pathways.map((x) => `<div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></div>`).join('')}</div></section>
 <section id="process"><p class="kicker">${esc(t.processKicker)}</p><h2>${esc(t.processH2)}</h2><ol class="svc-steps">${t.process.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>

@@ -54,7 +54,7 @@ export function configFromEnv(env) {
     // replaced by the subscription price. Report checkout needs REPORTS_CHECKOUT_ENABLED=true, and live mode also
     // REPORTS_LIVE_OPEN in server/src/orders/services.js.
     reportsCheckoutEnabled: env.REPORTS_CHECKOUT_ENABLED === 'true',
-    diversificationEsPrice: env.DIVERSIFICATION_ES_PRICE_ID || null,
+    diversificationEsPrice: null, // Invoice and bank transfer only. Existing orders can still be reconciled.
     diversificationReady: env.DIVERSIFICATION_READY === 'true',
     investmentThesisCheckoutEnabled: env.INVESTMENT_THESIS_CHECKOUT_ENABLED === 'true',
     reportPriceIds: {
