@@ -109,7 +109,6 @@ export function applyHomeLayout(html, data, version) {
   const sheet = `<link rel="stylesheet" href="/assets/home-layout.css?v=${version}">`;
   html = html.replace(/<link rel="stylesheet" href="\/assets\/home-layout\.css[^\"]*">\s*/g, '');
   html = html.replace('</head>', `${sheet}\n</head>`);
-  html = html.replace('Search humanoids', 'Search selected humanoids');
   for (const [id, content] of [['humanoids', renderHumanoids(data)], ['countries', renderAtlas(data)], ['database', renderDatabase(data)]]) {
     const section = new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`);
     if (!section.test(html)) throw new Error(`Home layout missing ${id}`);
