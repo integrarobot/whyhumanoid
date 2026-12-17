@@ -655,14 +655,113 @@
     const li = $('db-panel').querySelector('.gs-res li');
     const text = await softwareDescription(id);
     if (!text || seq !== searchSeq || !li?.isConnected) return; // another search or view took its place meanwhile
+    const p = publicDescription(text);
+    const snip = li.querySelector('.gs-snip');
+    if (snip) snip.replaceWith(p); else li.append(p);
+  }
+  // Outage fallback (17 Dec 2026). Only when the search service itself fails (no answer or 5xx; never 401/403, never a
+  // valid empty answer) and only for an unfiltered query: a small, labelled name search over public files the site
+  // already ships, read only then. A file is kept in memory only once it has loaded; a failed one is asked again next
+  // time. Names only, public pages only, exact words (no stemming), no totals, nothing stored with the normal search.
+  let searchDown = false;
+  const FALLBACK_LIMIT = 12;
+  const FALLBACK_KINDS = ['Company', 'Humanoid robot', 'Software'];
+  const siteFiles = {};
+  const siteJson = (path) => (siteFiles[path] ??= fetch(path, { credentials: 'omit' })
+    .then((res) => (res.status === 200 ? res.json() : null)).catch(() => null)
+    .then((data) => { if (!data || typeof data !== 'object') { delete siteFiles[path]; return null; } return data; }));
+  const nameWords = (v) => String(v ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // 0: a name is the query; 1: every query word is a word of a name; -1: no match.
+  const nameRank = (qw, names) => {
+    let best = -1;
+    for (const n of names) {
+      const w = nameWords(n);
+      if (!w.length) continue;
+      if (w.join(' ') === qw.join(' ')) return 0;
+      if (qw.every((x) => w.includes(x))) best = 1;
+    }
+    return best;
+  };
+  const fbNode = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const fbLink = (href, text) => { const a = fbNode('a', '', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  async function searchFallback(s, seq) {
+    const panel = $('db-panel');
+    panel.setAttribute('aria-busy', 'true');
+    const [sw, cat, pages, proj] = await Promise.all(['/data/preview/software.json', '/data/humanoids-catalogue.json', '/data/pages.json', '/data/public/projection.json'].map(siteJson));
+    if (seq !== searchSeq || state.current !== 'search' || parseHash()?.view !== 'search') return; // a newer search or view
+    panel.removeAttribute('aria-busy');
+    searchDown = true;
+    const qw = nameWords(s.q);
+    const read = { robots: Array.isArray(cat?.records) && Boolean(pages?.robots), companies: Array.isArray(proj?.companies), software: Array.isArray(sw?.rows) };
+    const found = [], seen = new Set();
+    const add = (key, hit) => { if (hit.rank < 0 || seen.has(key)) return; seen.add(key); found.push(hit); };
+    if (qw.length && read.robots) for (const r of cat.records) {
+      const path = pages.robots[String(r?.id)];
+      if (!nz(r?.Robot) || typeof path !== 'string' || !/^\/(?:humanoids|robots)\/[a-z0-9-]+\/$/.test(path)) continue;
+      add(`r|${path}`, { rank: nameRank(qw, [r.Robot, `${r.Lab ?? ''} ${r.Robot}`]), kind: 'Humanoid robot', title: nz(r.Lab) ? `${r.Robot} by ${r.Lab}` : String(r.Robot), href: `https://whyhumanoid.com${path}` });
+    }
+    if (qw.length && read.companies) for (const c of proj.companies) {
+      const path = PAGES.companies?.[c?.id];
+      if (!nz(c?.name) || typeof path !== 'string' || !/^\/companies\/[a-z0-9-]+\/$/.test(path)) continue;
+      add(`c|${path}`, { rank: nameRank(qw, [c.name]), kind: 'Company', title: String(c.name), href: `https://whyhumanoid.com${path}` });
+    }
+    if (qw.length && read.software) for (const r of sw.rows) {
+      if (r?.canonical === false || !nz(r?.name)) continue; // a membership row is the same entry in a second list
+      const url = /^https:\/\/[^\s]+$/i.test(String(r.url ?? '')) ? String(r.url) : '';
+      add(`s|${String(r.name).toLowerCase()}|${url}`, { rank: nameRank(qw, [r.name]), kind: 'Software', title: String(r.name), source: url, desc: nz(r.description) ? String(r.description) : '' });
+    }
+    found.sort((a, b) => a.rank - b.rank || FALLBACK_KINDS.indexOf(a.kind) - FALLBACK_KINDS.indexOf(b.kind) || a.title.localeCompare(b.title));
+    const head = fbNode('h2', 'gs-head', `Limited name search for “${s.q.trim()}”`);
+    head.id = 'gs-head';
+    head.tabIndex = -1;
+    const out = [head];
+    if (found.length) {
+      const ol = fbNode('ol', 'gs-res gs-limited');
+      for (const f of found.slice(0, FALLBACK_LIMIT)) {
+        const li = fbNode('li'), meta = fbNode('div', 'gs-meta');
+        meta.append(fbNode('span', 'lbl', f.kind));
+        li.append(meta);
+        if (f.href) li.append(Object.assign(fbLink(f.href, f.title), { className: 'gs-title' }));
+        else li.append(fbNode('strong', 'gs-title', f.title));
+        if (f.desc) li.append(publicDescription(f.desc));
+        if (f.source && ![...li.querySelectorAll('a')].some((a) => a.href === f.source)) {
+          const src = fbNode('p', 'gs-src');
+          let host = f.source;
+          try { host = new URL(f.source).hostname.replace(/^www\./, ''); } catch { /* keep the address */ }
+          src.append(fbNode('span', 'lbl', 'Source'), ' ', fbLink(f.source, host));
+          li.append(src);
+        }
+        ol.append(li);
+      }
+      out.push(ol);
+    } else {
+      const none = fbNode('div', 'gs-none db-empty');
+      none.append(fbNode('p', '', Object.values(read).some(Boolean) ? `No matching name found in the available lists.` : 'Search is not available right now. Try again in a moment.'));
+      out.push(none);
+    }
+    const note = fbNode('p', 'db-hint gs-note gs-outage',
+      'Full search is temporarily unavailable. Only public humanoid, company and software names are included.' +
+      (found.length > FALLBACK_LIMIT ? ` Showing the first ${FALLBACK_LIMIT} matches. Add a word to narrow the results.` : '') +
+      (Object.values(read).every(Boolean) ? '' : ' Some of these lists could not be read just now, so matches may be missing.') + ' ');
+    const retry = fbNode('button', 'btn ghost', 'Try full search again');
+    retry.type = 'button';
+    retry.dataset.retry = '';
+    note.append(retry);
+    out.push(note);
+    panel.replaceChildren(...out);
+  }
+  $('db-panel').addEventListener('click', (e) => {
+    if (state.current !== 'search' || !e.target.closest('[data-retry]')) return;
+    renderSearch(currentSearch(), { reveal: true }).then(() => $('gs-head')?.focus({ preventScroll: true }));
+  });
+  function publicDescription(text) {
     const p = document.createElement('p');
     p.className = 'gs-desc';
     p.innerHTML = fmt(text);
     for (const source of p.querySelectorAll('a')) {
       if (source.hostname) source.textContent = source.hostname.replace(/^www\./, '');
     }
-    const snip = li.querySelector('.gs-snip');
-    if (snip) snip.replaceWith(p); else li.append(p);
+    return p;
   }
   const marked = (snip) => {
     if (!snip) return '';
@@ -702,7 +801,13 @@
       if (seq !== searchSeq) return;
       panel.removeAttribute('aria-busy');
       if (parseHash()?.view !== 'search') return;
-      if (status !== 200) { panelError('Search is not available right now. Try again in a moment.'); return; }
+      if (status !== 200) {
+        // The service is down (no answer or 5xx), not a refusal: an unfiltered query gets the limited name search.
+        if ((status === 0 || status >= 500) && s.q.trim() && !s.tags.length && !s.category && s.page === 1) return searchFallback(s, seq);
+        panelError('Search is not available right now. Try again in a moment.');
+        return;
+      }
+      searchDown = false;
       data = body;
       if (!data.incomplete) searchMemo.set(key, data);
       if (searchMemo.size > 60) searchMemo.delete(searchMemo.keys().next().value);
@@ -4757,8 +4862,9 @@
     placeSearch();
     if (parseHash()?.view === 'search') $('gs-q').value = parseHash().q;
     const [list, plan] = await Promise.all([api('/v1/datasets', { auth: false }), api('/v1/billing/plan', { auth: false })]);
-    if (list.status !== 200) return notice(`The service is not available right now. Please try again in a few minutes, or write to ${SUPPORT}.`, true);
-    state.datasets = list.data.datasets;
+    // A direct search (#search or /app/?q=) still runs without the category list: it has its own outage fallback.
+    if (list.status !== 200 && parseHash()?.view !== 'search') return notice(`The service is not available right now. Please try again in a few minutes, or write to ${SUPPORT}.`, true);
+    state.datasets = list.status === 200 && Array.isArray(list.data.datasets) ? list.data.datasets : [];
     state.plan = plan.status === 200 ? plan.data : null;
     if (state.plan) $('price').textContent = state.plan.plan.price;
     if (!parseHash()) history.replaceState(null, '', location.pathname + location.search + '#deployments');
@@ -4771,7 +4877,8 @@
     // A case or milestone link opened directly (a new tab or a reload) lands on its target, below the header.
     if (['case', 'updates'].includes(parseHash()?.view)) revealRoute();
     // Entry counts in the category list, from the public previews (cached by the API for 5 minutes).
-    state.datasets.filter((d) => d.id !== 'humanoids' && !cache[d.id] && !(d.id === 'software' && softwareRows)).forEach((d) => api(`/v1/datasets/${d.id}/preview`, { auth: false }).then(({ status, data }) => {
+    // Not while a direct search is on its outage fallback: the previews depend on the same service.
+    state.datasets.filter((d) => !(searchDown && parseHash()?.view === 'search') && d.id !== 'humanoids' && !cache[d.id] && !(d.id === 'software' && softwareRows)).forEach((d) => api(`/v1/datasets/${d.id}/preview`, { auth: false }).then(({ status, data }) => {
       if (status !== 200) return;
       // Entries, not rows: a directory's topical memberships (a world model that is also a software entry) count once.
       totals[d.id] = data.entries ?? data.total_rows;
