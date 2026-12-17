@@ -1,0 +1,1053 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261217-simulators-tools-01",
+  "created_at": "2026-12-17T22:01:36Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-17T21:47:20.979Z",
+    "scope": "Simulators only. Native rows 1 to 32 match the published atlas. Append seven profiles and add the conditions of the parallel simulation example to Genesis."
+  },
+  "private_payload": {
+    "delivery": "Private task directory outside Git, retained by the native writer.",
+    "cells": 79,
+    "sha256": "6fe3359bdb257514cadaeb3f87837fc9fcf02445271b6480e81d6d0f5b6cb085"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:simulators-tools",
+      "url": "https://whyhumanoid.com/simulators/",
+      "title": "Robotics simulation and engineering tools",
+      "published": null,
+      "section": "source",
+      "item_count": 12,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-17"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "genesis-world",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 1,
+      "title": "Genesis World",
+      "link": "https://github.com/Genesis-Embodied-AI/genesis-world",
+      "new_information": "Genesis reports 430,000× real time across 30,000 parallel Franka Panda environments (MJCF, 10 ms step, viewer off, RTX 4090 and 14900K). This is aggregate physics throughput. A single arm, training loop or live viewer has a different timing budget.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 5"
+      }
+    },
+    {
+      "item_id": "mujoco",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 2,
+      "title": "MuJoCo",
+      "link": "https://github.com/google-deepmind/mujoco",
+      "new_information": "MuJoCo advances a multibody model in time. An MJCF model defines bodies, joints, actuators, contact geometry and sensors. The engine computes forces and constraints before integrating the next state.",
+      "outcome": "already_incorporated",
+      "reason": "Existing profile. Included in the new workflow guide.",
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 2"
+      }
+    },
+    {
+      "item_id": "mujoco-playground",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 3,
+      "title": "MuJoCo Playground",
+      "link": "https://github.com/google-deepmind/mujoco_playground",
+      "new_information": "MuJoCo Playground is a suite of robot environments, reinforcement learning tasks and hardware workflows from the MuJoCo team, built on reaf-sim, MuJoCo and MuJoCo Warp.",
+      "outcome": "already_incorporated",
+      "reason": "Existing profile. Included in the new workflow guide.",
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 30"
+      }
+    },
+    {
+      "item_id": "isaac-lab",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 4,
+      "title": "NVIDIA Isaac Lab",
+      "link": "https://github.com/isaac-sim/IsaacLab",
+      "new_information": "Isaac Lab is a GPU-accelerated framework for robot learning workflows such as reinforcement learning, imitation learning and post-training. It runs physics and rendering through a selected backend: Newton, OVRTX, OVPhysX or NVIDIA Isaac Sim.",
+      "outcome": "already_incorporated",
+      "reason": "Existing profile. Included in the new workflow guide.",
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 28"
+      }
+    },
+    {
+      "item_id": "rapier",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 5,
+      "title": "Rapier",
+      "link": "https://github.com/dimforge/rapier",
+      "new_information": "Rapier advances 2D or 3D rigid bodies in a world you define in Rust or JavaScript. Bodies carry motion, colliders define contact shapes and joints constrain movement.",
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No profile in Simulators."
+      }
+    },
+    {
+      "item_id": "lerobot",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 6,
+      "title": "LeRobot",
+      "link": "https://github.com/huggingface/lerobot",
+      "new_information": "LeRobot connects recorded robot observations and actions to a PyTorch training pipeline. A policy learns which action to take from examples.",
+      "outcome": "planned",
+      "ops": [
+        "op-003"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No profile in Simulators."
+      }
+    },
+    {
+      "item_id": "pythonrobotics",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 7,
+      "title": "PythonRobotics",
+      "link": "https://github.com/AtsushiSakai/PythonRobotics",
+      "new_information": "PythonRobotics illustrates how a robot can estimate its position, build a map, plan a path and steer along it with small Python examples.",
+      "outcome": "planned",
+      "ops": [
+        "op-004"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No profile in Simulators."
+      }
+    },
+    {
+      "item_id": "drake",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 8,
+      "title": "Drake",
+      "link": "https://github.com/RobotLocomotion/drake",
+      "new_information": "Drake connects multibody dynamics, mathematical optimization and control in a C++ and Python toolbox. It exposes the structure of the model and its equations for planning and analysis alongside simulation.",
+      "outcome": "already_incorporated",
+      "reason": "Existing profile. Included in the new workflow guide.",
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 18"
+      }
+    },
+    {
+      "item_id": "pinocchio",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 9,
+      "title": "Pinocchio",
+      "link": "https://github.com/stack-of-tasks/pinocchio",
+      "new_information": "Pinocchio uses a robot model and joint states to compute link poses, Jacobians and rigid-body dynamics in C++ or Python.",
+      "outcome": "planned",
+      "ops": [
+        "op-005"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No profile in Simulators."
+      }
+    },
+    {
+      "item_id": "rerun",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 10,
+      "title": "Rerun",
+      "link": "https://github.com/rerun-io/rerun",
+      "new_information": "Rerun puts sensor data, transforms and time series on a shared timeline. Scrub a recording to see which signals changed before a failed movement.",
+      "outcome": "planned",
+      "ops": [
+        "op-006"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No profile in Simulators."
+      }
+    },
+    {
+      "item_id": "differentialequations-jl",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 11,
+      "title": "DifferentialEquations.jl",
+      "link": "https://github.com/SciML/DifferentialEquations.jl",
+      "new_information": "DifferentialEquations.jl solves equations you supply in Julia. Describe how a state changes over time, set initial values and choose a time span to compute a trajectory.",
+      "outcome": "planned",
+      "ops": [
+        "op-007"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No profile in Simulators."
+      }
+    },
+    {
+      "item_id": "openmodelica",
+      "edition_id": "source:undated:simulators-tools",
+      "order": 12,
+      "title": "OpenModelica",
+      "link": "https://github.com/OpenModelica/OpenModelica",
+      "new_information": "OpenModelica simulates systems described by Modelica equations and connected components. OMEdit lets you draw a model, simulate it and plot variables over time.",
+      "outcome": "planned",
+      "ops": [
+        "op-008"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "No profile in Simulators."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "genesis-world",
+      "kind": "update_cells",
+      "sheet": "Simulators",
+      "row": 5,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "b6b54b7b3506f2c8d79843a0e2373247c06893404325508c7778f9d91fcd47f1"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "0c220530a0ff6840e2dbbb6eb63dc895fe521883daea6a5888467d04fc34d454",
+          "expected_previous_hmac": "5c067569ed651e98dadca084b3e4be1ccb9e6cd9cecdb5262317b82ce5548f20"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "private": true,
+          "proposed_hmac": "85d8e2a51cac356e256ec7d991f64a71e2891c4559ed46d23327e7ae7b7bd2fc",
+          "expected_previous_hmac": "76a6f35209475ee6fde0d05e23bf6e15b35649910ed74f661e0ea766351ec864"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/getting_started/parallel_simulation.html",
+          "publisher": "Genesis World contributors",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "rapier",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 33,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "d9f4ad1085c84266e86cb471a0ee6970970156b736c48d8fb3cb0dae1939d3ed"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "24d23ad401995f31cc9bfee8c44da1112f834a2436ecda360e9c44dcdf66b709"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bab851cd5fe76ae5591664f35b07440483b7e394cf6cc93d9108a13571afaca9"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "63780343f446c7e0005b6ed1979db753d175d8b4d71e6256f5b6a28e852ed2a6"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "72f893e2fdae4880885fe29bcac3bc3be2c3e0159022c2cf0abc7c2501120ef3"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "55664ea42a063453f6b1631a0cc27a5c491cfc3b07cbe072e7dcdbda59828774"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23e408f3bf2ad28318a8dc6319b0f320bee253c40e7f89e6d48cb3ed22a6e63f"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f932dad4828a271326f042a8d62071b72c404c595c1443925e97f9043695371a"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "10f55cacc85a8ca27efb3ff60e4309e1234547c41dc9eba7d547fddbd922b9aa"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6958b308526a734de8d68fe77e627a276f3e5a19a3c3a923a4de3987e946514"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e858db3248f2a4ca426e9f186dd678b48d3e580f34915928ba78e146c4ed353"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8fca2a5e684c7eb5c475f9d635ce6f5fd502227fa71d45ec3442e4015d75ab2a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/dimforge/rapier",
+          "publisher": "Dimforge",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://rapier.rs/docs/user_guides/javascript/determinism/",
+          "publisher": "Dimforge",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://rapier.rs/docs/user_guides/javascript/getting_started_js/",
+          "publisher": "Dimforge",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "lerobot",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 34,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "3769b92fb181761fa9745ff9e1d6396dcacaf326db210f3f844af91f3a0836c1"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "522976b9f82b88a65be9f00c06278317d0caad90ec5a0cc8163449279bf9c7f1"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "613158bd793d0fd1231909a32c2cee78590e9f416ff16ba3a07e1ac71f3e7723"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23cb3fb0448adca0f6e8f6c57028a4b29b38c814e33fce67f3d2873259ef62f8"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3c51e1ee14ae3b5ebd09c5472ae6a0d80eda3fde9fbe7abb0606fc6b58c65547"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "880fabb943602388e5764accf20799d1bb3c3444481701c9079b7408b886cba3"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cda092c718a65f4cdc38e972eabacb077c860f12ecb01bef2e87f8a9d39c6c10"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f5c7e5ec4d741acad3e30dc794e9fc14d65e9fa9a2a998375124e664c5bcbf7"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "20b8f4296ea60aecd689b89c8ee10551e8638cd56d865de4bc669a44254644cb"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3aeb0f52b35bc73ca14a15204267b71670e45c86a50b0e2c08a16036d1142cb6"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd595040248c2fe4c4a4ac3c0af87218ef0953261baf0b39a090a56c1e4aedd6"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c490f3f63da07a365cf73b21752f0e4c69cf1c9247cd7f4ac21b0af7e55d432"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/huggingface/lerobot",
+          "publisher": "Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://huggingface.co/docs/lerobot/en/il_robots",
+          "publisher": "Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "pythonrobotics",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 35,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "b03720218a30f01ac020d731b5dd3c71907acbd79ad494a89ef8e4602762cf3a"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2b0286fdb5bd3c977f300149a748a86d0bf8e3c69daf38709c901fb85a2bc562"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "44c3e662471d8468806fe32632f30c5680015db7418b3a462e588ed70ec56608"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1802bcd7bd6fc6274ce4e3940700b70ebdf44919d0436b1317bd4e232430cfdb"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d887f2955bf14f3c29889e22867c9c4da3117c2ad88544a92b0c6bff756eef78"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dcfdbaf8a078c0fd7961703fa2eed2bbe76511f4b454ccc03010cb22c2a8d772"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3fc48ecfd3833a7f8fa84dd7442fe58d5e2c3bc8b082232f1f1ae53cae9247f"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cb26be87c393929e789313ff20342c7f191c51357230c11b2d466bb563b02968"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "45e347c94757137165a79dd6a23f595e69918cacb764494d944312b5e9a1ec90"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a9539cd523afe77c9bdd95ffaa441b7e052b82b7b203d9a94d38f0e5a93e6577"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25560657d24ce961584ffb2da1bf5c7a318987c840b47829925a4570e8c28850"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e8df5e7a6b4b836a5d9fe45e8df32760e70f53aa24d3efa5fa081949ee79461"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/AtsushiSakai/PythonRobotics",
+          "publisher": "PythonRobotics contributors",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://atsushisakai.github.io/PythonRobotics/",
+          "publisher": "PythonRobotics contributors",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/AtsushiSakai/PythonRobotics/blob/master/LICENSE",
+          "publisher": "PythonRobotics contributors",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "pinocchio",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 36,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "9b3bebab0953b3c70935a54e9a02e9b753e3747039b2f5adf2f1f52bdf48e26e"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f38a538038730da188864b01d1fa243ba3dfb794427d61ae06aa52ddc5624584"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f163d0f077d7ab7bef471962686e7e4bb8d4dd78619971a510987228a0f791e6"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6692cdd32173e66c7747e2cb6bb45daaab918dabd7ba0c7c1e50a34ddd85ff8"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "45eebe026c5222ae826bbaf2cc547e753b9719a736febafae9bc02920f1e711f"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c07cf245702e1b97f62347ad28d7332071ba7410d6bf28f5d9105b9cee5bf6a4"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5d68c0737740e05919c13abeac80c0116b5a51be9ebe2101236a952d23fa74b1"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e10bd16062a578e004a56b84d40bed52503d5a455d1aa4baae874a0d4fd25cd0"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c29221630e5800a10386acdd3f820ec932ff5171522fa86b0d3c5d7292339536"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "69629a9a2d3092a1295c0026628ac2daa706ac18b515ca2837275c17baced6ff"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a020f1925174021b67f58f48bffc791176503d158d53fffd358aa62ea4a3356e"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa888c1fae0e6a37fc0589d25ceba3819cf64e8791583f209e6edf461e4505a9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/stack-of-tasks/pinocchio",
+          "publisher": "Stack of Tasks contributors",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "rerun",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 37,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "c1610bfe99ce9d7fcb9e406c2c2af3bde32a34ceea56f96617a4ce03a659d5a5"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bfe310044f37013c21afa1b3331b70af7c9687e007fe0a36b6bae37e39b11967"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "43106336f0384b4b34b4e2575dad84fe4724d90396902df6aceb21f1f054a5d7"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "644070411f6bbfc196ecb8cba339a7d3192d58901dc5cb6d464bdfdd3c1a35a4"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6be0c084ad138401c105864e9eaa975d2335dd86e18759ae0511e9b3b2f778ad"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e057fabe35f3e5eb4031427185bdb4e7f459cd96b407f36c3b76ae0639209b6d"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4dcfe1aceb363a7b80b42fc5d7849b18e96d1cd963e518f93401144cc1141c99"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e613c66c6cc2d9dbf801d37ccf62588bac81b7c088102ed35fb851c3ec9ed93"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af94a853ddf1cf7d8983e647aaaabdeb29ce71ecad2ef70cb243816c033ae714"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d745bbfbbe7d182604dc51e0962de083271a3c1ab336c78e6d105ac10daeaf90"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "756951939c424ccffc07995aa320e7c3ee0b4b898c1a1f85d3fd959387a5e877"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "22ee9285f480522ffeae395bd1466e2424a038b8e92b3a31f5ce44113b9b4f15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/rerun-io/rerun",
+          "publisher": "Rerun",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://app.rerun.io/",
+          "publisher": "Rerun",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://huggingface.co/docs/lerobot/en/il_robots",
+          "publisher": "Rerun",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "differentialequations-jl",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 38,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "56854ae2ac53ef96df7ce05c8ef51283595378c2cfd957a89f843e0020e3e1a3"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0daa1cbcbfd9a92b59a1d5d12c13a602f18a1ff5541d00e24590645eb99ba1e7"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d72512f32d8f70a0aa4b86555da5fee2590bb9846c7e767d0d939f6300a5b8cd"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b49c33e0552c5382bd3f402a2a3663a12cd7babf8698dd30f88ed2ae82250254"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e697545c083dbcc1f696b469066b925771975b00b9cc3ad91edcea954ffa3c20"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58c404480318bb3d8a265d04e946b1ef682a49aa721cf0f1d652e6b8c14555ca"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e24141f0a8cc2a4035e8eeb9fc8eb9f957d6c1dc08735944b91e858228834500"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "89ce510757ca6840b9a6f965fa928019c47390f58566ed87a67882e70cccbbc9"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d13c07d9b6b022f98021687fb7ecb1592e4bb2208724cf5480689f8571724262"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa09e8da0ddfecda1ee1515d31847a0f35b6f27195d6928b653d9837e03d7cc6"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a47696c2fd9eca6bcf5c77569bce9a8c0334ee6780f28a620c7da2fecb1fc3de"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d37c038053723ed1bc6ebacc84a07308b32c3fd381cbc7ef52d124a813be8d6b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/SciML/DifferentialEquations.jl",
+          "publisher": "SciML",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://docs.sciml.ai/DiffEqDocs/stable/getting_started/",
+          "publisher": "SciML",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/SciML/DifferentialEquations.jl/blob/master/LICENSE.md",
+          "publisher": "SciML",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "openmodelica",
+      "kind": "append_row",
+      "sheet": "Simulators",
+      "row": 39,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "f3f6dc982b58211aacfad6e5570c49b31f030e4fd5f5e15facac2352345b0830"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "RECORD_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f21ee3bc81c6943be7bf9e95c3e7ef679d6b2f326593a711a1e640912de466bc"
+        },
+        {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bcdab61a13db19fe3cb8a404b6637209b552d99f5619dec2a667a2d8d1cffe56"
+        },
+        {
+          "column": "C",
+          "header": "SLUG",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b185e5a7a0d8f859873cc2db04f3cb27fcabe0d8e1a66f2230aadc9059d0b1f0"
+        },
+        {
+          "column": "D",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d61c050ca63c4e8ff0a8821c506e8303fa44acde4a794f17f8384cbdf5949ef1"
+        },
+        {
+          "column": "E",
+          "header": "TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a9630f5f0c08185137d6c010074ec6ecf88dd6715b9481f24c12b6ab9709ed1"
+        },
+        {
+          "column": "F",
+          "header": "PROVIDERS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "921da024980220fc6df12a916edff1685f7031e4a52192bd9885753b346bb184"
+        },
+        {
+          "column": "G",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6437c82dd96e2c99f9982a1b277fcc12492a6b824b76c172201d4ddde776fcbf"
+        },
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b79e8185f3854c702180eb764a9bc176ef0eafb24a4bda96c3bc3effed920c3"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d49ee681752978e5ebd351df169485b9ceeb968f75b5ca545ee7f26906016b5d"
+        },
+        {
+          "column": "K",
+          "header": "PROFILE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "60ea8c0e6678e99a02d18de80f93d699c9c269bc734bb67dd431df5093ecee95"
+        },
+        {
+          "column": "L",
+          "header": "FORMER_SOFTWARE_JSON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "45f129152ea8111dd2e65627eb85d3fc6b889488d4062ea8e49c467cbebb2a21"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/OpenModelica/OpenModelica",
+          "publisher": "Open Source Modelica Consortium",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html",
+          "publisher": "Open Source Modelica Consortium",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        },
+        {
+          "url": "https://openmodelica.org/terms-of-service/",
+          "publisher": "Open Source Modelica Consortium",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-17"
+        }
+      ]
+    }
+  ]
+}

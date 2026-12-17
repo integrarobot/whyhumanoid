@@ -8363,6 +8363,23 @@
       "published_at": "2026-12-16T17:11:27.858129+00:00"
     },
     {
+      "plan_id": "WP-20261217-simulators-tools-01",
+      "plan": "ops/weekly-update/plans/WP-20261217-simulators-tools-01.json",
+      "editions": [
+        "source:undated:simulators-tools"
+      ],
+      "status": "awaiting_write",
+      "operations": 8,
+      "cells": 79,
+      "private_cells": 79,
+      "public_plan_sha256": "76372076404fb68eaa790e12e4baa0ff6994d748eb81d2fafc515e0484a5c9da",
+      "scope": "Simulators only. Native rows 1 to 32 match the published atlas. Append seven profiles and add the conditions of the parallel simulation example to Genesis.",
+      "private_payload": {
+        "sha256": "6fe3359bdb257514cadaeb3f87837fc9fcf02445271b6480e81d6d0f5b6cb085",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      }
+    },
+    {
       "plan_id": "WP-20261216-flexion-fuse-reflect-v15",
       "plan": "ops/weekly-update/plans/WP-20261216-flexion-fuse-reflect-v15.json",
       "editions": [
