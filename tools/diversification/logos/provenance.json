@@ -1,0 +1,112 @@
+{
+  "schaeffler": {
+    "company": "Schaeffler",
+    "file": "schaeffler.png",
+    "height_mm": 12,
+    "source_page": "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+    "received_as": "7bc01ad1f56e1365.png",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "maxon": {
+    "company": "maxon",
+    "file": "maxon.svg",
+    "height_mm": 15,
+    "source_page": "https://www.maxongroup.com/en/contact",
+    "received_as": "9d018f5599d00473.svg",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "harting": {
+    "company": "HARTING",
+    "file": "harting.svg",
+    "height_mm": 30,
+    "source_page": "https://www.harting.com/en-DE/robotics/humanoid-robots",
+    "received_as": "2888a0b5439d116b.svg",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "rls": {
+    "company": "RLS",
+    "file": "rls.svg",
+    "height_mm": 20,
+    "source_page": "https://www.rls.si/eng/about-us",
+    "received_as": "6ff48f0e5c931d5e.svg",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "stabilus": {
+    "company": "Stabilus",
+    "file": "stabilus.png",
+    "height_mm": 16,
+    "source_page": "https://www.stabilus.com",
+    "received_as": "logo-stabilus-sl.webp, converted losslessly to PNG",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-17",
+    "modified": false,
+    "note": "Original supplied by Javier Martín, no visual edits."
+  },
+  "igus": {
+    "company": "igus",
+    "file": "igus.svg",
+    "height_mm": 24,
+    "source_page": "https://www.igus.eu/company/location",
+    "received_as": "SVG vectorial naranja pegado por Javier (sustituye a 0e18d8ea2500400a.svg, que era el lema motion plastics)",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "faulhaber": {
+    "company": "FAULHABER",
+    "file": "faulhaber.svg",
+    "height_mm": 9,
+    "source_page": "https://www.faulhaber.com/en/motion/human-robot-collaboration/",
+    "received_as": "9c7312908d0704a5.svg",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "infineon": {
+    "company": "Infineon",
+    "file": "infineon.svg",
+    "height_mm": 24,
+    "source_page": "https://www.infineon.com/press-release/2026/infxx202603-073",
+    "received_as": "725bb52f662b406f.svg",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "stmicroelectronics": {
+    "company": "STMicroelectronics",
+    "file": "stmicroelectronics.svg",
+    "height_mm": 15,
+    "source_page": "https://www.st.com",
+    "received_as": "dadf2a16a2b32761.svg",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  },
+  "hexagon": {
+    "company": "Hexagon",
+    "file": "hexagon.png",
+    "height_mm": 26,
+    "source_page": "https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry",
+    "received_as": "7b07e17776679cee.png",
+    "obtained_by": "Javier Martín, desde la web oficial de la empresa",
+    "received_at": "2026-12-16",
+    "modified": false,
+    "note": "Archivo original sin recrear ni retocar; se muestra a escala proporcional sobre fondo blanco."
+  }
+}

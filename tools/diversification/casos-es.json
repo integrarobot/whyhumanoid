@@ -1,0 +1,213 @@
+[
+  {
+    "numero": 1,
+    "fecha_prevista": "2026-12-18",
+    "empresa": "Schaeffler",
+    "pais": "Alemania",
+    "titular": "De los rodamientos a la robótica humanoide",
+    "entrada": "¿Por dónde pasan los cables de un brazo que gira? Schaeffler deja espacio en el centro del actuador. Un eje hueco permite llevar el cableado por dentro de la articulación.",
+    "contexto": "En enero de 2026 la empresa alemana anunció un acuerdo para suministrar actuadores a la británica Humanoid. También acordó comprar robots para sus propias fábricas. Son dos operaciones distintas.",
+    "franja": [
+      "Mecanizado y bobinado",
+      "Actuador con reductor armónico",
+      "Acuerdo de suministro"
+    ],
+    "cambio": "Schaeffler combina procesos que ya domina para fabricar un conjunto que mueve hombros y brazos. El diseño debe transmitir suficiente par sin añadir demasiado peso.",
+    "prueba_propuesta": "Un taller podría empezar con el eje. Pediría al fabricante del actuador el diámetro de paso del mazo de cables, las tolerancias y el lote previsto antes de cotizar una muestra.",
+    "evidencia": "El acuerdo identifica al comprador. Queda por conocer el volumen de piezas entregadas.",
+    "pregunta": "¿Qué pieza de esa articulación podríais fabricar y medir hoy?",
+    "fuentes": [
+      "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159810",
+      "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/"
+    ]
+  },
+  {
+    "numero": 2,
+    "fecha_prevista": "2026-12-19",
+    "empresa": "maxon",
+    "pais": "Suiza",
+    "titular": "El motor de un dedo puede ir en el antebrazo",
+    "entrada": "Cierra la mano y fíjate en cómo se mueve tu antebrazo. En ALLEX, el robot de WIRobotics, parte de la fuerza que llega a los dedos también se genera lejos de ellos.",
+    "contexto": "La suiza maxon aporta motores de precisión. WIRobotics los combina con reductores propios y distribuye el esfuerzo entre el antebrazo y la palma.",
+    "franja": [
+      "20 articulaciones por mano",
+      "15 grados de libertad activos",
+      "6 actuadores de alta potencia en el antebrazo"
+    ],
+    "cambio": "Los actuadores más pequeños de la palma se ocupan de los movimientos finos. La elección del motor depende también del calor que genera al trabajar junto a los demás.",
+    "prueba_propuesta": "A un diseñador de manos le propondría comparar dos motores dentro de la misma carcasa. Repetiría el agarre de una pieza y mediría temperatura y fuerza al final de cada ciclo.",
+    "evidencia": "maxon documenta la integración en ALLEX, una plataforma de investigación.",
+    "pregunta": "¿Cuánta fuerza mantiene el motor después de cien agarres?",
+    "fuentes": [
+      "https://store-prd.maxongroup.com/en/knowledge-and-support/blog/allex-a-new-paradigm-in-humanoid-robotics-288628"
+    ]
+  },
+  {
+    "numero": 3,
+    "fecha_prevista": "2026-12-20",
+    "empresa": "HARTING",
+    "pais": "Alemania",
+    "titular": "El cable también tiene que doblar el codo",
+    "entrada": "Para conectar dos piezas de un robot hay que saber cómo se mueven. Cada giro de la articulación vuelve a retorcer el cable y puede acabar interrumpiendo la señal.",
+    "contexto": "HARTING lleva su experiencia en conectores industriales al interior de los humanoides. Propone conexiones compactas y mazos que se pueden probar antes de instalarlos.",
+    "franja": [
+      "ix Industrial para datos",
+      "T1 Industrial para un par de hilos",
+      "har-flex para placas"
+    ],
+    "cambio": "Según HARTING, su conector de datos ix Industrial es un 70 % más pequeño que el RJ45 habitual. El espacio que queda libre también cuenta al desmontar el conjunto.",
+    "prueba_propuesta": "Un fabricante de cableado puede pedir al integrador el recorrido de la articulación. Con una maqueta a escala real mediría los fallos de señal y el tiempo que se tarda en sustituir el mazo.",
+    "evidencia": "La empresa presenta una gama para humanoides. La ficha no identifica un comprador.",
+    "pregunta": "¿Se puede cambiar el cable sin desmontar todo el brazo?",
+    "fuentes": [
+      "https://www.harting.com/en-DE/robotics/humanoid-robots"
+    ]
+  },
+  {
+    "numero": 4,
+    "fecha_prevista": "2026-12-21",
+    "empresa": "RLS",
+    "pais": "Eslovenia",
+    "titular": "Cómo mide REEM-C el giro de la rodilla",
+    "entrada": "En cada paso, el robot REEM-C necesita estimar la posición de sus piernas. La empresa eslovena RLS fabrica los sensores magnéticos que ayudan al sistema de control a hacerlo.",
+    "contexto": "PAL Robotics, en Barcelona, tenía que medir el giro de las articulaciones en un espacio reducido. Eligió tecnologías que RLS también desarrolla para la automatización industrial.",
+    "franja": [
+      "REEM-C de PAL Robotics",
+      "AksIM y Orbis para medir el giro",
+      "Rodilla, muñeca y codo"
+    ],
+    "cambio": "Un codificador convierte el giro en una señal. El controlador utiliza esa medida junto con otros datos para ajustar el movimiento y mantener el equilibrio.",
+    "prueba_propuesta": "Un proveedor de sensores podría pedir al equipo de diseño el espacio libre y el error admisible. Después compararía la lectura del sensor montado con la de un patrón de referencia.",
+    "evidencia": "Renishaw documenta la integración en un bípedo de investigación. El estudio no da cifras de pedidos.",
+    "pregunta": "¿Qué precisión conserva el sensor una vez montado?",
+    "fuentes": [
+      "https://www.renishaw.com/resourcecentre/download/case-study-pal-robotics-integrates-encoder-technology-into-biped-humanoid-to-achieve-balance--100333?userLanguage=tr#page=1"
+    ]
+  },
+  {
+    "numero": 5,
+    "fecha_prevista": "2026-12-22",
+    "empresa": "Stabilus",
+    "pais": "Alemania",
+    "titular": "Del automóvil a las articulaciones del robot",
+    "entrada": "Stabilus ya ha fabricado millones de actuadores electromecánicos para automoción. Para entrar en las articulaciones de los humanoides se ha asociado con Synapticon.",
+    "contexto": "El acuerdo de julio de 2026 reparte el trabajo. Stabilus se ocupa del diseño mecánico, las compras, el montaje y la fabricación. Su socio aporta electrónica, sensores y software de control.",
+    "franja": [
+      "2021 • Entrada en el capital de Synapticon",
+      "2026 • Acuerdo industrial",
+      "2027 • Series cortas previstas en Europa"
+    ],
+    "cambio": "Los socios prevén ampliar capacidad en Norteamérica a partir de 2028 según la demanda. Primero tendrán que conseguir que el conjunto pueda fabricarse y probarse de forma repetible.",
+    "prueba_propuesta": "Antes de montar una línea, una pyme puede acordar con su socio qué ensayará cada uno y quién responderá si falla el conjunto. Una preserie permite medir el coste de esa coordinación.",
+    "evidencia": "Las fechas de producción son previsiones de los socios. La experiencia en volumen procede del automóvil.",
+    "pregunta": "¿Qué parte del actuador tendría sentido desarrollar con un socio?",
+    "fuentes": [
+      "https://www.ir.stabilus.com/news/stabilus-se-and-synapticon-enter-into-strategic-partnership-for-the-joint-production-of-integrated-actuators/724bc562-dc20-4596-a12a-4351842c3b54"
+    ]
+  },
+  {
+    "numero": 6,
+    "fecha_prevista": "2026-12-23",
+    "empresa": "igus",
+    "pais": "Alemania",
+    "titular": "De los plásticos técnicos al robot de dos brazos",
+    "entrada": "Una empresa que fabrica cojinetes puede acabar vendiendo una mano. En la de igus, las articulaciones de los dedos se mueven sobre cojinetes de fricción que funcionan sin lubricación adicional.",
+    "contexto": "La compañía alemana ofrece la mano como una pinza para su brazo ReBeL. Suministra también la brida, los cables y el control necesarios para conectarla.",
+    "franja": [
+      "ReBeL • Brazo compatible",
+      "0-REBEL-HAND • Referencia",
+      "DIO • Control por señales digitales"
+    ],
+    "cambio": "Al vender el conjunto, igus resuelve parte del trabajo de integración. El usuario puede ensayar cómo coge objetos una mano antropomórfica con un brazo que ya tiene.",
+    "prueba_propuesta": "Un fabricante de piezas de desgaste podría empezar por un solo dedo. Propondría a un integrador repetir el agarre de objetos de distintos pesos y medir la holgura al terminar.",
+    "evidencia": "Es un accesorio de catálogo para un brazo robótico. Su ficha no acredita suministro a un humanoide bípedo.",
+    "pregunta": "¿Podríais validar la pieza en un robot que ya existe?",
+    "fuentes": [
+      "https://www.igus.eu/product/0-REBEL-HAND"
+    ]
+  },
+  {
+    "numero": 7,
+    "fecha_prevista": "2026-12-24",
+    "empresa": "FAULHABER",
+    "pais": "Alemania",
+    "titular": "Los motores que mueven el cuello de ergoCub",
+    "entrada": "Los diseñadores de ergoCub tenían muy poco espacio para mover la cabeza del robot. Con los motores de rotor externo de FAULHABER pudieron sustituir el mecanismo de cables del cuello.",
+    "contexto": "En el antebrazo del mismo robot sí mantuvieron los cables para abrir y cerrar los dedos. Otro grupo de motores mueve la muñeca.",
+    "franja": [
+      "BXTH • Motores del cuello",
+      "Dedos • Tracción por cable",
+      "Muñeca • Mecanismo paralelo"
+    ],
+    "cambio": "La empresa alemana adapta sus accionamientos compactos al espacio de cada articulación. En el cuello, una de las ventajas fue conseguir suficiente par en el volumen disponible.",
+    "prueba_propuesta": "Un proveedor de motores puede comparar las dos soluciones con el equipo de diseño. Mantendría la carga y el recorrido y mediría el espacio ocupado, la temperatura y la precisión.",
+    "evidencia": "El fabricante describe una aplicación de investigación en ergoCub. No publica volúmenes de serie.",
+    "pregunta": "¿Qué mecanismo se podría simplificar si el motor cupiera más cerca?",
+    "fuentes": [
+      "https://www.faulhaber.com/en/motion/human-robot-collaboration/"
+    ]
+  },
+  {
+    "numero": 8,
+    "fecha_prevista": "2026-12-25",
+    "empresa": "Infineon",
+    "pais": "Alemania",
+    "titular": "La electrónica que cabe en una articulación",
+    "entrada": "¿Cómo puede un diseñador evaluar un componente que todavía no ha montado? Infineon ofrece una representación digital de su comportamiento para que el equipo pueda simular el movimiento.",
+    "contexto": "En marzo de 2026 la empresa alemana amplió su colaboración con NVIDIA. Lleva su experiencia en semiconductores de potencia y control de motores al entorno en el que se entrenan y prueban robots.",
+    "franja": [
+      "Actuadores inteligentes",
+      "Sensores seleccionados",
+      "Isaac Sim e Isaac Lab"
+    ],
+    "cambio": "El fabricante puede entrar en el proyecto cuando todavía se comparan diseños. Para que la simulación sirva, el ingeniero necesita saber en qué condiciones reproduce bien la respuesta de la pieza.",
+    "prueba_propuesta": "Un proveedor podría entregar a su cliente una curva de par y velocidad junto con una muestra. Repetiría el mismo movimiento en el simulador y en el banco de ensayo para medir el error.",
+    "evidencia": "La colaboración acredita el trabajo de simulación. El anuncio no cuantifica pedidos de actuadores.",
+    "pregunta": "¿Qué dato de vuestra pieza le falta hoy al diseñador para simularla?",
+    "fuentes": [
+      "https://www.infineon.com/press-release/2026/infxx202603-073"
+    ]
+  },
+  {
+    "numero": 9,
+    "fecha_prevista": "2026-12-26",
+    "empresa": "STMicroelectronics",
+    "pais": "Suiza",
+    "titular": "Los sensores que dan profundidad a una cámara",
+    "entrada": "Para calcular distancias, un robot puede comparar las imágenes de dos cámaras. Antes de hacerlo necesita recibir ambas imágenes a tiempo y saber a qué instante corresponde cada una.",
+    "contexto": "STMicroelectronics aporta tecnología de imagen, profundidad y movimiento a una cámara estéreo de Leopard Imaging. La integración con NVIDIA facilita que los desarrolladores trabajen con esos datos.",
+    "franja": [
+      "ST • Tecnología de sensores",
+      "Leopard Imaging • Cámara estéreo",
+      "NVIDIA • Holoscan Sensor Bridge"
+    ],
+    "cambio": "ST suma a su oferta de chips una vía para probarlos dentro de un sistema. También anunció un modelo de su unidad de medición inercial para Isaac Sim. Son dos recursos distintos.",
+    "prueba_propuesta": "Un fabricante de módulos puede preparar una prueba con una pieza que se desplaza a velocidad conocida. Mediría el error de distancia y el retraso con el que llega cada lectura.",
+    "evidencia": "ST anunció recursos disponibles para desarrolladores. La cámara no implica pedidos de un modelo concreto de humanoide.",
+    "pregunta": "¿Cuánto tarda un cliente en obtener la primera medida fiable?",
+    "fuentes": [
+      "https://newsroom.st.com/media-center/press-item.html/t4764.html"
+    ]
+  },
+  {
+    "numero": 10,
+    "fecha_prevista": "2026-12-27",
+    "empresa": "Hexagon",
+    "pais": "Suecia",
+    "titular": "De medir piezas a fabricar el robot que las inspecciona",
+    "entrada": "Hexagon ha dado el paso más amplio de esta serie. Ha reunido su experiencia en metrología y sensores en AEON, un humanoide que puede desplazarse por una planta industrial.",
+    "contexto": "En junio de 2025 presentó el robot y anunció pruebas con Schaeffler y Pilatus. Entre las tareas previstas figuraban la inspección de piezas, la atención a máquinas y la captura de datos del entorno.",
+    "franja": [
+      "AEON • Humanoide industrial",
+      "Schaeffler • Socio de pruebas",
+      "Pilatus • Socio de pruebas"
+    ],
+    "cambio": "Medir desde una posición fija y hacerlo después de desplazarse son problemas distintos. El robot tiene que localizar la pieza y situar los sensores de forma que la medición se pueda repetir.",
+    "prueba_propuesta": "Un proveedor de metrología podría comparar la inspección móvil de una pieza patrón con la de un puesto fijo. Mediría la dispersión de los resultados y el tiempo total de cada operación.",
+    "evidencia": "El anuncio de lanzamiento documenta pilotos previstos. No permite calcular el ahorro por inspección.",
+    "pregunta": "¿Qué ganaría la planta si el equipo de medición fuese hasta la pieza?",
+    "fuentes": [
+      "https://hexagon.com/about/news-media/press-releases/2340225/hexagon-launches-aeon-a-humanoid-built-for-industry"
+    ]
+  }
+]
