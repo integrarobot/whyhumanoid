@@ -703,7 +703,7 @@
       if (parseHash()?.view !== 'search') return;
       if (status !== 200) { panelError('Search is not available right now. Try again in a moment.'); return; }
       data = body;
-      searchMemo.set(key, data);
+      if (!data.incomplete) searchMemo.set(key, data);
       if (searchMemo.size > 60) searchMemo.delete(searchMemo.keys().next().value);
     }
     const visitor = data.scope !== 'full';
@@ -730,13 +730,39 @@
       `<p class="gs-lim"><span class="lbl">Limitations</span> ${esc(p.limitations)}</p>` +
       `<p class="gs-src"><span class="lbl">Sources</span> ${p.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a>`).join(' · ')}</p></div>`;
     const results = data.results.map((r) => `<li><div class="gs-meta"><span class="lbl">${esc(r.category_title)}</span>${r.provider ? '<span class="lbl">Data provider</span>' : ''}</div><a class="gs-title" href="${r.link.startsWith('/') ? `https://whyhumanoid.com${esc(r.link)}` : `#${esc(r.link)}`}" data-res>${esc(r.title)}</a>${r.subtitle ? `<div class="gs-sub">${esc(r.subtitle)}</div>` : ''}${marked(r.snippet)}${providerBlock(r.provider)}</li>`).join('');
-    const none = `<div class="gs-none db-empty"><p>${anyFilter ? 'Remove a filter or try' : 'Try'} a shorter name or a different keyword.</p></div>`;
+    // A source that could not be read makes the search incomplete: never "no results", and never kept in memory.
+    const partial = data.incomplete
+      ? '<p class="db-hint" role="status" data-incomplete>Other Robots model and case search is temporarily unavailable. The results below may be incomplete.</p>'
+      : '';
+    // An exact robot version the catalogue does not record: say so, with the models it does record under that name.
+    // A recorded model links to its profile only when this answer carries that model's own result with a site path.
+    const gap = data.identity_gap;
+    const profiles = new Map(data.results
+      .filter((r) => r.record_type === 'model' && r.identity?.model_id && /^\/(?:other-robots\/models|humanoids|robots)\/[a-z0-9-]+\/$/.test(r.link ?? ''))
+      .map((r) => [r.identity.model_id, r.link]));
+    const knownModel = (m) => {
+      const name = esc([m.manufacturer, m.name].filter(Boolean).join(' '));
+      const link = profiles.get(m.model_id);
+      return link ? `<a href="https://whyhumanoid.com${esc(link)}">${name}</a>` : name;
+    };
+    const known = gap?.known_models ?? [];
+    const gapNote = gap
+      ? `<p class="db-hint" role="status" data-identity-gap>No catalogue record names the exact version “${esc(gap.requested)}”.${known.length ? ` Recorded models with that name: ${known.map(knownModel).join('; ')}.` : ''}${data.total ? ' The results below only mention it.' : ''}</p>`
+      : '';
+    const none = data.incomplete
+      ? '<div class="gs-none db-empty"><p>Some catalogue results are temporarily unavailable. Try again shortly.</p></div>'
+      : gap && known.length
+        ? `<div class="gs-none db-empty"><p>${anyFilter ? 'Remove a filter or search' : 'Search'} for a recorded model name, or try a different keyword.</p></div>`
+        : `<div class="gs-none db-empty"><p>${anyFilter ? 'Remove a filter or try' : 'Try'} a shorter name or a different keyword.</p></div>`;
+    const heading = !data.total && data.incomplete
+      ? `Search incomplete${s.q ? ` for “${esc(s.q)}”` : ''}`
+      : `${data.total || 'No'} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}`;
     const pager = data.pages > 1
       ? `<nav class="gs-pager" aria-label="Result pages"><button type="button" class="btn ghost" data-page="${data.page - 1}"${data.page <= 1 ? ' disabled' : ''}>Previous</button><span class="lbl">${from}–${to} of ${data.total} · page ${data.page} of ${data.pages}</span><button type="button" class="btn ghost" data-page="${data.page + 1}"${data.page >= data.pages ? ' disabled' : ''}>Next</button></nav>`
       : '';
     panel.innerHTML =
-      `<h2 id="gs-head" class="gs-head" tabindex="-1">${data.total || 'No'} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
-      activeChips + filters +
+      `<h2 id="gs-head" class="gs-head" tabindex="-1">${heading}</h2>` +
+      partial + gapNote + activeChips + filters +
       (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none) +
       `<p class="db-hint gs-note">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'You search every row and field of every category.'}</p>`;
     if (memo) { window.scrollTo(0, memo.y); scrollMemo.delete(key); } else if (reveal) revealSearch();

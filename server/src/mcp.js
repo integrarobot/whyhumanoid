@@ -43,7 +43,7 @@ import { registerAcceptanceTools } from './planner/acceptance/mcp.js';
 import { plannerModel } from './planner/routes.js';
 import { agentPlan, planGaps } from './planner/export.js';
 import { registerWatchlistTools } from './watchlists/mcp.js';
-import { CONFIGURATIONS_PATH, EVENTS_PATH, EvaluationInputError, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
+import { CONFIGURATIONS_PATH, EVENTS_PATH, EvaluationInputError, answerEvaluations, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
 
 // Published public snapshots that are not database tables.
 export const ATLASES = Object.freeze({
@@ -139,7 +139,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
       tags: z.string().max(400).optional().describe('Optional comma-separated tag ids from earlier results'),
       page: z.number().int().min(1).max(50).optional().describe('Optional results page, from 1 to 50; default 1'),
     },
-  }, async ({ query, category, tags, page }) => text(await search(db, { companyDocuments, scope: entitled ? 'full' : 'preview', q: query, tags: tags ?? '', category: category ?? '', page: String(page ?? 1) })));
+  }, async ({ query, category, tags, page }) => text(await search(db, { companyDocuments, fetchPublic, scope: entitled ? 'full' : 'preview', q: query, tags: tags ?? '', category: category ?? '', page: String(page ?? 1) })));
 
   server.registerTool('get_rows', {
     ...readOnly('Read rows of a table'),
@@ -238,14 +238,14 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
   // Evaluated configurations (WH-EVAL3, 7 Dec 2026): the same validated snapshot and service as the HTTP routes.
   server.registerTool('get_evaluated_configurations', {
     ...readOnly('Read evaluated configurations'),
-    description: 'Agent roles (code generation, policy training, online orchestration, action production; development and runtime separate) and eight operating dependencies per configuration where documented; verification methods (assessor, signal, criterion, metric and denominator, attempt policy, retry budget and scope, time window, preparation and reset, verdict quality); and derived metrics computed from a reviewed partition of source counts with formula, numerator, denominator and population (a pooled count is never one agent\'s). Also: benchmark protocols (with lineage: an adaptation is never its original), the evaluated configurations behind published results (robot/embodiment, hands/grippers, sensors, model/policy, reasoning settings, harness/runtime, tools/controller, adaptation/practice, time budget, model-call budget, task/objects; each with basis source_stated, not_established or not_applicable, its locator and missing reason) and reviewed source contrasts. Run date, source publication date, checked date and product publication are separate. A not_established factor is unknown, never equal and never zero. At most one filter. Public for everyone; same as GET /v1/atlases/evaluated-configurations.',
+    description: 'Agent roles (code generation, policy training, online orchestration, action production; development and runtime separate) and eight operating dependencies per configuration where documented; verification methods (assessor, signal, criterion, metric and denominator, attempt policy, retry budget and scope, time window, preparation and reset, verdict quality); and derived metrics computed from a reviewed partition of source counts with formula, numerator, denominator and population (a pooled count is never one agent\'s). Also: benchmark protocols (with lineage: an adaptation is never its original), the evaluated configurations behind published results (robot/embodiment, hands/grippers, sensors, model/policy, reasoning settings, harness/runtime, tools/controller, adaptation/practice, time budget, model-call budget, task/objects; each with basis source_stated, not_established or not_applicable, its locator and missing reason) and reviewed source contrasts. Run date, source publication date, checked date and product publication are separate. A not_established factor is unknown, never equal and never zero. A published benchmark without curated configurations returns coverage_gap (code no_curated_configuration_snapshot) with empty lists, which is not a zero result. At most one filter. Public for everyone; same as GET /v1/atlases/evaluated-configurations.',
     inputSchema: {
       benchmark: z.string().max(90).optional().describe('Benchmark id bm-...'),
       protocol: z.string().max(90).optional().describe('Protocol id bp-...'),
       configuration: z.string().max(90).optional().describe('Configuration id cfg-...'),
       result: z.string().max(130).optional().describe('Result id res-...'),
     },
-  }, async (args) => evaluationTool(async () => queryEvaluations(await readEvaluations(fetchPublic), drop(args))));
+  }, async (args) => evaluationTool(async () => answerEvaluations(fetchPublic, drop(args))));
   server.registerTool('compare_evaluated_results', {
     ...readOnly('Compare two evaluated results'),
     description: 'Whether two published results may be compared, and on what terms: not_comparable (different protocol, measure, task scope or comparability group, with reasons), comparable_measure_configuration_unknown, comparable_measure_verification_unknown (assessor, attempt policy, retry budget or denominator not known to match; a different verifier, retry policy or denominator is not_comparable), source_contrast (a source shows both, but it is not a controlled comparison), comparable_within_scope, or controlled_comparison only when a reviewed single-factor isolation holds and nothing else differs or is unknown. Lists the differing and unknown factors. Never a ranking, a cause the source does not isolate, transfer to another robot or readiness. Progress is not completion; preference is not success. Same as GET /v1/evaluations/compare.',
@@ -271,8 +271,8 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
     ...readOnly('Find commercial offers'),
     description: 'Ways to obtain a robot or a robot-delivered result, as their sources state them: equipment purchase, rental, RaaS and robotized services, each with its provider, task, territory basis and price status. Filters are strict and bounded; results are ordered by offer id, never ranked. territory_match separates stated coverage from documented project countries and not established. Public for everyone.',
     inputSchema: {
-      q: z.string().max(100).optional().describe('Words that must all appear in the title, provider, task, sector, environment or deliverable'),
-      task: z.string().max(80).optional().describe('Reviewed task id task_<slug>_v<n>; each result lists the task ids present (tasks)'),
+      q: z.string().max(100).optional().describe('Words that must all appear in the title, provider, task, sector, environment or deliverable. If the whole text is a reviewed task phrase in English or Spanish (e.g. industrial inspection rounds, rondas de inspección industrial), it selects that task instead and task_resolution says so'),
+      task: z.string().max(80).optional().describe('Reviewed task id task_<slug>_v<n>, or its exact reviewed phrase in English or Spanish; each result lists the task ids present (tasks)'),
       modality: z.enum(Object.keys(MODALITIES)).optional().describe(`Acquisition mode: ${Object.keys(MODALITIES).join(', ')}`),
       territory: z.string().length(2).optional().describe('ISO 3166-1 alpha-2 country code; offers outside a stated territory are counted in excluded'),
       provider: z.string().max(220).optional().describe('provider_ref: other_provider:OR-P-..., integrator:int_... or organisation_url:https://...'),

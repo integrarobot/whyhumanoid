@@ -58,7 +58,7 @@ const softwareRows = () => Array.from({ length: 141 }, (_, i) => ({ id: `sw_${i}
 
 // Sessions are an HttpOnly cookie on the site's own origin (security CY-06): the stub models the browser's cookie jar.
 // session: signed in already (cookie present); legacy: an old localStorage token from an earlier app version.
-function app({ accessOverride = null, url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false }) {
+function app({ accessOverride = null, url, active, session, legacy = null, oldApi = false, loginDestination, logoutDelay = 0, logoutFails = false, searchOverride = null }) {
   const calls = [];
   const jar = { signedIn: Boolean(session) };
   // As built by tools/build-app.mjs: the page embeds the public field contract next to the page links.
@@ -96,7 +96,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
       : path === '/v1/relations' ? relationsBody()
       // Deployment case history (1 Dec 2026): two synthetic milestones; subscribers get summaries and a case history.
       : path.startsWith('/v1/datasets/deployment-updates') ? updatesBody(path, Boolean(auth) && active)
-      : path.startsWith('/v1/search?') ? searchBody(new URLSearchParams(path.split('?')[1]), Boolean(auth) && active)
+      : path.startsWith('/v1/search?') ? (searchOverride ?? searchBody)(new URLSearchParams(path.split('?')[1]), Boolean(auth) && active)
       : { rows: [], total_rows: 0, dataset: datasets[1] };
     return { status: path === '/v1/auth/magic-link' ? 202 : body?.error === 'invalid_filter' ? 400 : 200, json: async () => body };
   };
@@ -420,6 +420,83 @@ for (const active of [false, true]) {
   w.location.hash = '#case/fx_dep_1/du_ffffffffffff';
   await wait(300);
   if (!/not in this case's current history/.test(d.body.textContent)) failures.push(`milestone ${active}: an unknown milestone is not explained`);
+  dom.window.close();
+}
+
+// Canonical Other Robots results open their public model page, not an unknown legacy row route.
+{
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 1, pages: 1,
+    results: [{ category: 'other-robots', category_title: 'Other robots', id: 'OR-M-BD-STRETCH',
+      title: 'Boston Dynamics Stretch', subtitle: 'Robot model', link: '/other-robots/models/bd-stretch/', snippet: null }] });
+  const { d, calls, dom } = app({ url: 'https://test.example/#search?q=Boston%20Dynamics%20Stretch&category=other-robots', searchOverride });
+  await wait(300);
+  const request = calls.find((c) => c.path.startsWith('/v1/search?'));
+  if (!request || new URLSearchParams(request.path.split('?')[1]).get('category') !== 'other-robots') failures.push('other robots: category was not sent to global search');
+  if (d.querySelector('.gs-title')?.href !== 'https://whyhumanoid.com/other-robots/models/bd-stretch/') failures.push('other robots: canonical model result opens a legacy route');
+  dom.window.close();
+}
+
+// An unavailable atlas is an incomplete search, not evidence that a robot is absent. A retry must reach the API.
+{
+  let healthy = false;
+  const searchOverride = (params, full) => healthy ? searchBody(params, full) : ({ ...searchBody(params, full),
+    total: 0, results: [], incomplete: true, unavailable_sources: [{ category: 'other-robots', error: 'atlas_unavailable' }] });
+  const { w, d, calls, dom } = app({ url: 'https://test.example/#search?q=Stretch&category=other-robots', searchOverride });
+  await wait(300);
+  if (!/temporarily unavailable/.test(d.querySelector('#db-panel [role="status"]')?.textContent ?? '')) failures.push('other robots: incomplete-search warning missing');
+  if (/No results/.test(d.getElementById('db-panel').textContent)) failures.push('other robots: unavailable source presented as no results');
+  healthy = true;
+  w.location.hash = '#search?q=another';
+  await wait(100);
+  w.location.hash = '#search?q=Stretch&category=other-robots';
+  await wait(250);
+  const attempts = calls.filter((c) => c.path.startsWith('/v1/search?') && new URLSearchParams(c.path.split('?')[1]).get('q') === 'Stretch');
+  if (attempts.length !== 2 || d.querySelectorAll('.gs-res li').length !== 3 || d.querySelector('#db-panel [role="status"]')) failures.push('other robots: retry reused an incomplete cached search');
+  dom.window.close();
+}
+
+// An exact version the catalogue does not record is stated as a gap, with the recorded models and escaped values.
+{
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 0, pages: 1, results: [],
+    identity_gap: { requested: 'stretch gen 2', status: 'exact_version_not_recorded', note: '',
+      known_models: [{ model_id: 'OR-M-BD-STRETCH', manufacturer: 'Boston Dynamics', name: 'Stretch', version: null }, { model_id: 'fx', manufacturer: 'Fictional', name: '<b>Stretch</b>', version: null }] } });
+  const { d, dom } = app({ url: 'https://test.example/#search?q=Stretch%20Gen%202', searchOverride });
+  await wait(300);
+  const note = d.querySelector('[data-identity-gap]');
+  if (!/exact version “stretch gen 2”.*Boston Dynamics Stretch/.test(note?.textContent ?? '') || note.querySelector('b')) failures.push('other robots: unrecorded exact version not stated or not escaped');
+  if (note?.querySelector('a')) failures.push('other robots: a known model is linked without its own profile result');
+  if (!d.querySelector('.gs-none') || /shorter name/.test(d.querySelector('.gs-none')?.textContent ?? '')) failures.push('other robots: empty state ignores the recorded models of the gap');
+  dom.window.close();
+}
+
+// The same gap from the home page's search (/app/?q=): stated with the results, a recorded model linked only to its own
+// site profile from this answer, an unsafe link left as text.
+{
+  const model = (id, name, link) => ({ category: 'other-robots', category_title: 'Other robots', id, title: `Boston Dynamics ${name}`, subtitle: 'Robot model', link, snippet: null,
+    record_type: 'model', identity: { model_id: id, manufacturer: 'Boston Dynamics', name, version: null } });
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 2, pages: 1,
+    results: [model('OR-M-BD-STRETCH', 'Stretch', '/other-robots/models/bd-stretch/'), model('OR-M-BD-X', 'Stretch X', 'javascript:alert(1)')],
+    identity_gap: { requested: 'stretch gen 2', status: 'exact_version_not_recorded', note: '',
+      known_models: [{ model_id: 'OR-M-BD-STRETCH', manufacturer: 'Boston Dynamics', name: 'Stretch', version: null }, { model_id: 'OR-M-BD-X', manufacturer: 'Boston Dynamics', name: 'Stretch X', version: null }] } });
+  const { w, d, dom } = app({ url: 'https://test.example/app/?q=Stretch%20Gen%202', searchOverride });
+  await wait(300);
+  const note = d.querySelector('[data-identity-gap]');
+  const links = [...(note?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+  if (!w.location.hash.startsWith('#search?q=Stretch')) failures.push(`home search: ?q= did not open the search (${w.location.hash})`);
+  if (!note || !/results below only mention it/.test(note.textContent)) failures.push('home search: the identity gap is not stated with the results');
+  if (links.length !== 1 || links[0] !== 'https://whyhumanoid.com/other-robots/models/bd-stretch/') failures.push(`home search: known model links not limited to safe profiles (${links.join(', ')})`);
+  if (!/^2 results for “Stretch Gen 2”/.test(d.getElementById('gs-head')?.textContent ?? '')) failures.push('home search: result count missing with a gap');
+  dom.window.close();
+}
+
+// An incomplete search from the home page says so in its heading, never "No results", and keeps the gap claim out.
+{
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 0, results: [], incomplete: true,
+    unavailable_sources: [{ category: 'other-robots', error: 'atlas_unavailable' }] });
+  const { d, dom } = app({ url: 'https://test.example/app/?q=Stretch', searchOverride });
+  await wait(300);
+  const text = d.getElementById('db-panel').textContent;
+  if (!/^Search incomplete for “Stretch”/.test(d.getElementById('gs-head')?.textContent ?? '') || /No results/.test(text) || !d.querySelector('[data-incomplete]') || d.querySelector('[data-identity-gap]')) failures.push('home search: an incomplete search is presented as no results');
   dom.window.close();
 }
 

@@ -95,6 +95,38 @@ test('HTTP and a real MCP client return the same answers; discovery lists both a
   } finally { await c.close(); }
 });
 
+test('a published benchmark without curated configurations is the same coverage gap over HTTP and MCP', async () => {
+  const ctx = await setup();
+  ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(configurations()));
+  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(events()));
+  const url = (id) => `/v1/atlases/evaluated-configurations?benchmark=${id}`;
+  const c = await connect(ctx);
+  const tool = (benchmark) => c.callTool({ name: 'get_evaluated_configurations', arguments: { benchmark } });
+  try {
+    const res = await ctx.call('GET', url('bm-se3-robodojo-real'));
+    assert.equal(res.status, 200);
+    const gap = await res.json();
+    assert.equal(gap.coverage_gap.code, 'no_curated_configuration_snapshot');
+    const viaMcp = await tool('bm-se3-robodojo-real');
+    assert.ok(!viaMcp.isError);
+    assert.deepEqual(parse(viaMcp), gap);
+    for (const [id, status, error] of [['bm-does-not-exist', 404, 'not_found'], ['se3', 400, 'invalid_id']]) {
+      const http = await ctx.call('GET', url(id));
+      assert.equal(http.status, status);
+      const body = await http.json();
+      assert.equal(body.error, error);
+      const r = await tool(id);
+      assert.equal(r.isError, true);
+      assert.deepEqual(parse(r), body);
+    }
+    ctx.publicFiles.delete(EVENTS_PATH);
+    assert.equal((await ctx.call('GET', url('bm-se3-robodojo-real'))).status, 503);
+    const down = await tool('bm-se3-robodojo-real');
+    assert.equal(down.isError, true);
+    assert.deepEqual(parse(down), { error: 'atlas_unavailable' });
+  } finally { await c.close(); }
+});
+
 // Table-driven shape regression (Codex 7491451970): every container of both snapshots is closed and every field typed.
 // For each distinct path of the published files, three mutation classes: an extra private key in each object container,
 // an object carrying a sentinel in place of each scalar or list, and a sentinel object appended to each list. The

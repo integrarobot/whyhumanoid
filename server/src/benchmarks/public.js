@@ -103,6 +103,43 @@ export function queryEvaluations(snapshot, params = {}) {
   };
 }
 
+// The answer HTTP and MCP share. A benchmark filter the snapshot does not cover is looked up in the benchmark index of the
+// validated evidence-events file (id and name of every published Atlas benchmark; far smaller than the Atlas itself). A
+// published benchmark gets an explicit coverage gap; an unpublished one stays not_found. If the index cannot be read the
+// answer is 503, because then neither can be said.
+export async function answerEvaluations(fetchPublic, params = {}) {
+  const snapshot = await readEvaluations(fetchPublic);
+  try { return queryEvaluations(snapshot, params); } catch (e) {
+    if (!(e instanceof EvaluationInputError) || e.code !== 'not_found' || !params.benchmark) throw e;
+    const id = String(params.benchmark);
+    const { benchmarks } = (await readEvidenceEvents(fetchPublic)).catalogue;
+    if (!Object.hasOwn(benchmarks, id)) throw e;
+    return coverageGap(snapshot, { id, name: benchmarks[id].name });
+  }
+}
+// The usual filtered shape with empty lists, and the reason they are empty. No factor, protocol or value is inferred.
+function coverageGap(snapshot, benchmark) {
+  return {
+    contract: snapshot.contract,
+    note: snapshot.note,
+    snapshot: snapshot.snapshot,
+    vocabulary: snapshot.vocabulary,
+    filter: { benchmark: benchmark.id },
+    coverage_gap: {
+      code: 'no_curated_configuration_snapshot',
+      benchmark,
+      detail: 'This benchmark is published in the Robotics Evaluation Atlas, but its protocol, evaluated configurations and comparisons are not curated in this snapshot. The empty lists mean not documented here: not zero, and not that the benchmark has no published results.',
+      benchmark_source: { atlas: 'benchmarks', path: '/data/benchmarks/atlas.json', page: '/benchmarks/' },
+    },
+    protocols: [],
+    configurations: [],
+    comparisons: [],
+    results: [],
+    verification_methods: [],
+    derived_metrics: [],
+  };
+}
+
 export function compareEvaluations(snapshot, a, b) {
   for (const x of [a, b]) if (typeof x !== 'string' || !ID.result.test(x)) throw new EvaluationInputError('invalid_id', 'a and b are result ids');
   try { return { ...compareResults(snapshot, a, b), snapshot: snapshot.snapshot }; } catch (e) {

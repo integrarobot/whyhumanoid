@@ -285,7 +285,7 @@
   {
     "name": "get_evaluated_configurations",
     "title": "Read evaluated configurations",
-    "description": "Agent roles (code generation, policy training, online orchestration, action production; development and runtime separate) and eight operating dependencies per configuration where documented; verification methods (assessor, signal, criterion, metric and denominator, attempt policy, retry budget and scope, time window, preparation and reset, verdict quality); and derived metrics computed from a reviewed partition of source counts with formula, numerator, denominator and population (a pooled count is never one agent's). Also: benchmark protocols (with lineage: an adaptation is never its original), the evaluated configurations behind published results (robot/embodiment, hands/grippers, sensors, model/policy, reasoning settings, harness/runtime, tools/controller, adaptation/practice, time budget, model-call budget, task/objects; each with basis source_stated, not_established or not_applicable, its locator and missing reason) and reviewed source contrasts. Run date, source publication date, checked date and product publication are separate. A not_established factor is unknown, never equal and never zero. At most one filter. Public for everyone; same as GET /v1/atlases/evaluated-configurations.",
+    "description": "Agent roles (code generation, policy training, online orchestration, action production; development and runtime separate) and eight operating dependencies per configuration where documented; verification methods (assessor, signal, criterion, metric and denominator, attempt policy, retry budget and scope, time window, preparation and reset, verdict quality); and derived metrics computed from a reviewed partition of source counts with formula, numerator, denominator and population (a pooled count is never one agent's). Also: benchmark protocols (with lineage: an adaptation is never its original), the evaluated configurations behind published results (robot/embodiment, hands/grippers, sensors, model/policy, reasoning settings, harness/runtime, tools/controller, adaptation/practice, time budget, model-call budget, task/objects; each with basis source_stated, not_established or not_applicable, its locator and missing reason) and reviewed source contrasts. Run date, source publication date, checked date and product publication are separate. A not_established factor is unknown, never equal and never zero. A published benchmark without curated configurations returns coverage_gap (code no_curated_configuration_snapshot) with empty lists, which is not a zero result. At most one filter. Public for everyone; same as GET /v1/atlases/evaluated-configurations.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -393,12 +393,12 @@
       "type": "object",
       "properties": {
         "q": {
-          "description": "Words that must all appear in the title, provider, task, sector, environment or deliverable",
+          "description": "Words that must all appear in the title, provider, task, sector, environment or deliverable. If the whole text is a reviewed task phrase in English or Spanish (e.g. industrial inspection rounds, rondas de inspección industrial), it selects that task instead and task_resolution says so",
           "type": "string",
           "maxLength": 100
         },
         "task": {
-          "description": "Reviewed task id task_<slug>_v<n>; each result lists the task ids present (tasks)",
+          "description": "Reviewed task id task_<slug>_v<n>, or its exact reviewed phrase in English or Spanish; each result lists the task ids present (tasks)",
           "type": "string",
           "maxLength": 80
         },
