@@ -46,7 +46,7 @@ export const REPORT_SERVICES_BY_ID = new Map(ORDER_SERVICES.map((s) => [s.id, s]
 export const DIVERSIFICATION_ID = 'component-manufacturing-study';
 export const DIVERSIFICATION_PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: 'EUR 1,000', tax: 'excluding applicable taxes' });
 export const DIVERSIFICATION_DELIVERY_HOURS = 7 * 24;
-export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company, excluding applicable taxes · one-off payment · no subscription required. First submit your company information for review, without payment. Once we confirm it is sufficient, we email a payment link. We deliver the report within 7 days of confirmed payment.';
+export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company, excluding applicable taxes · one-off payment · no subscription required. After payment we email your private questionnaire. We deliver the report within 7 days of receiving your completed questionnaire.';
 
 export const reportPrice = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_PRICE : id === DIVERSIFICATION_ID ? DIVERSIFICATION_PRICE : REPORT_PRICE;
 // currency: the stored currency of an existing order, so legacy USD diversification orders keep their 24 hours.

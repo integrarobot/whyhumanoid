@@ -13,27 +13,24 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
   const cases = loadSheets(lang);
   const other = t.other.lang;
   const es = lang === 'es';
-  const address = 'javier@integrarobot.com';
-  const subject = es ? 'Solicitud de informe de diversificación industrial' : 'Industrial diversification report request';
-  const fields = es ? ['Empresa y web', 'Qué fabricamos', 'Qué decisión queremos tomar', 'Idioma del informe'] : ['Company and website', 'What we make', 'Decision we need to take', 'Report language'];
-  const draft = fields.map(label => label + ': ').join('\r\n\r\n');
-  const contact = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft)}`;
+  const slugs = 'schaeffler maxon harting rls stabilus igus faulhaber infineon st hexagon'.split(' ');
   const button = (href, label, secondary = false, attrs = '') => `<a class="svc-button${secondary ? ' secondary' : ''}" href="${esc(href)}"${attrs}>${esc(label)}</a>`;
   // The sample is Spanish only; the ten-sheet PDF is linked only once its gate opens (no button to a missing asset).
-  const pdf = button(sampleHref, t.casebookCta, true, ` type="application/pdf" hreflang="es" download`);
-  const sheets = GATES.casebookPdf && pdfHref ? button(pdfHref, t.sheetsCta, true, ` type="application/pdf" hreflang="${lang}" download`) : '';
-  const order = GATES.scopeRequest ? `${button(orderUrl(lang), t.orderCta)}` : '';
-  const orderNote = `<p class="dv-closed">${esc(t.notOrderable)}</p>`;
-  const rows = cases.map((c) => `<tr><th scope="row">${String(c.numero).padStart(2, '0')} ${esc(c.empresa)}</th><td>${sheets ? `<a href="${esc(pdfHref)}#page=${c.numero}">${esc(c.titular)}</a>` : esc(c.titular)}</td></tr>`).join('');
+  const pdf = button(sampleHref, t.casebookCta, GATES.eurCheckout, ` type="application/pdf" hreflang="es" download`);
+  const order = GATES.eurCheckout ? button(orderUrl(lang), t.orderCta) : '';
+  const orderNote = GATES.eurCheckout ? '' : `<p class="svc-small">${esc(t.notOrderable)}</p>`;
+  const rows = cases.map((c,i) => `<a class="dv-sheet" href="/assets/industrial-cases/${slugs[i]}-${lang}.pdf" type="application/pdf" download><img loading="lazy" src="/assets/industrial-cases/${slugs[i]}.webp" width="82" height="116" alt=""><span><b>${esc(c.empresa)}</b>${esc(c.titular)}<small>↓ PDF · ${es?'1 página':'1 page'}</small></span></a>`).join('');
+  const gallery = [1,4,15,18].map((n,i)=>`<a href="${esc(sampleHref)}#page=${n}"><img src="/assets/industrial-cases/muestra-${n}.webp" width="224" height="317" alt="" loading="lazy"><b>${String(n).padStart(2,'0')} / ${(es?['Decisión','Pieza','Costes','Plan de acción']:['Decision','Part','Costs','Action plan'])[i]}</b></a>`).join('');
   return `<article class="svc-page dv-page" lang="${lang}">
 <p class="dv-lang"><a href="${PATHS[other]}" hreflang="${other}" lang="${other}">${esc(t.other.label)}</a></p>
-<header class="svc-hero"><div><p class="kicker">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1>
+<header class="svc-hero"><div><p class="kicker dv-question">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1>
 <p class="lede">${esc(t.lede)}</p><p>${esc(t.intro)}</p>
 <div class="svc-actions">${order}${pdf}</div><p><a href="#casebook">${esc(t.casebookH2)} ↓</a></p>${orderNote}</div>
-<aside class="svc-price"><p class="kicker">${esc(t.priceKicker)}</p><p class="svc-amount">${esc(PRICE.display[lang])}</p><p>${esc(t.priceUnit)}</p><ul>${t.priceList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.priceNote)}</p></aside></header>
+<aside class="svc-price"><p class="kicker">${esc(t.priceKicker)}</p><p class="svc-amount">${esc(PRICE.display[lang])}</p><p>${esc(t.priceUnit)}</p><ul>${t.priceList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.priceNote)}</p><a class="dv-feature" href="/assets/industrial-cases/schaeffler-${lang}.pdf"><img src="/assets/industrial-cases/actuador.webp" width="118" height="82" alt=""><span><small>SCHAEFFLER · PDF ↗</small>${es?'De los rodamientos al actuador de un robot':'From bearings to a robot actuator'}</span></a></aside></header>
+<div class="dv-gallery">${gallery}</div>
 <nav class="svc-jump" aria-label="${esc(t.kicker)}">${t.jump.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
 <section id="deliverables"><p class="kicker">${esc(t.deliverablesKicker)}</p><h2>${esc(t.deliverablesH2)}</h2>
-<div class="svc-grid">${t.deliverables.map((d, i) => `<div class="dv-deliverable${i === 3 ? ' dv-free' : ''}"><span class="svc-number">0${i + 1}</span><p class="dv-tag">${esc(d.tag)}</p><h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>${i === 3 ? `<p><a href="#casebook">${esc(t.casebookH2)}</a></p>` : ''}</div>`).join('')}</div>
+<div class="svc-grid">${t.deliverables.map((d, i) => `<div class="dv-deliverable${i === 3 ? ' dv-profiles' : ''}"><span class="svc-number">0${i + 1}</span><p class="dv-tag">${esc(d.tag)}</p><h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>${i === 3 ? `<p><a href="#casebook">${esc(t.casebookH2)}</a></p>` : ''}</div>`).join('')}</div>
 <p class="report-example">${esc(t.privateValue)}</p></section>
 <section id="example"><p class="kicker">${esc(t.exampleKicker)}</p><h2>${esc(t.exampleH2)}</h2><p class="svc-small">${esc(t.exampleIntro)}</p><div class="svc-actions">${pdf}</div>
 <ol class="dv-flow">${t.example.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol>
@@ -42,15 +39,9 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
 <section id="process"><p class="kicker">${esc(t.processKicker)}</p><h2>${esc(t.processH2)}</h2><ol class="svc-steps">${t.process.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
 <section id="information"><p class="kicker">${esc(t.infoKicker)}</p><h2>${esc(t.infoH2)}</h2><ul class="dv-info">${t.info.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.infoNote)}</p></section>
 <section id="casebook"><p class="kicker">${esc(t.casebookKicker)}</p><h2>${esc(t.casebookH2)}</h2><p>${esc(t.casebookP)}</p>
-<table class="report-contents dv-cases"><thead><tr><th scope="col">${esc(t.casebookTable[0])}</th><th scope="col">${esc(t.casebookTable[1])}</th></tr></thead><tbody>${rows}</tbody></table>
-${sheets ? `<div class="svc-actions">${sheets}</div>` : ''}</section>
+<div class="dv-sheets">${rows}</div></section>
 <section id="questions" class="svc-faq"><h2>${esc(t.faqH2)}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${trusted(a)}</p></details>`).join('')}</section>
-<section id="request" class="svc-finish"><div><h2>${es && GATES.spanishForm ? '¿Prefieres escribirnos por correo?' : esc(t.orderCta)}</h2>
-<p>${es ? 'Al abrir el correo encontrarás cuatro apartados. Cuéntanos qué fabrica tu empresa y qué te gustaría averiguar. Para este primer contacto basta con información pública.' : 'The email draft has four prompts. Tell us what your company makes and what you want to find out. Please share only public information at this stage.'}</p>
-<ul>${fields.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-<p>${es ? 'Si usas el correo en el navegador, puedes escribir directamente a' : 'If you use webmail, email us directly at'} <a href="mailto:${address}">${address}</a>.</p></div>
-<div class="svc-actions">${es && GATES.spanishForm ? button(orderUrl(lang), 'Abrir el formulario privado') : ''}${button(contact, es ? 'Preparar el correo' : 'Open email draft')}</div>
-<p class="svc-small">${es ? 'Revisa el borrador y envíalo desde tu cuenta de correo. Te responderemos por esa misma vía.' : 'Review and send the draft from your email account. We will reply by email.'}</p>${orderNote}</section>
+<section id="request" class="svc-finish"><h2>${esc(t.finishH2)}</h2><div class="svc-actions">${order}${pdf}</div>${orderNote}</section>
 <aside class="svc-cross"><p>${trusted(t.related)}</p></aside>
 </article>`;
 }
