@@ -4,7 +4,7 @@
     "fecha_prevista": "2026-12-18",
     "empresa": "Schaeffler",
     "pais": "Alemania",
-    "titular": "De los rodamientos al hombro de un humanoide",
+    "titular": "De los rodamientos a la robótica humanoide",
     "entrada": "¿Por dónde pasan los cables de un brazo que gira? Schaeffler deja espacio en el centro del actuador. Un eje hueco permite llevar el cableado por dentro de la articulación.",
     "contexto": "En enero de 2026 la empresa alemana anunció un acuerdo para suministrar actuadores a la británica Humanoid. También acordó comprar robots para sus propias fábricas. Son dos operaciones distintas.",
     "franja": [
@@ -68,7 +68,7 @@
     "fecha_prevista": "2026-12-21",
     "empresa": "RLS",
     "pais": "Eslovenia",
-    "titular": "Para caminar hay que saber cuánto gira la rodilla",
+    "titular": "Cómo mide REEM-C el giro de la rodilla",
     "entrada": "En cada paso, el robot REEM-C necesita estimar la posición de sus piernas. La empresa eslovena RLS fabrica los sensores magnéticos que ayudan al sistema de control a hacerlo.",
     "contexto": "PAL Robotics, en Barcelona, tenía que medir el giro de las articulaciones en un espacio reducido. Eligió tecnologías que RLS también desarrolla para la automatización industrial.",
     "franja": [
@@ -89,7 +89,7 @@
     "fecha_prevista": "2026-12-22",
     "empresa": "Stabilus",
     "pais": "Alemania",
-    "titular": "Del automóvil a las articulaciones de un robot",
+    "titular": "Del automóvil a las articulaciones del robot",
     "entrada": "Stabilus ya ha fabricado millones de actuadores electromecánicos para automoción. Para entrar en las articulaciones de los humanoides se ha asociado con Synapticon.",
     "contexto": "El acuerdo de julio de 2026 reparte el trabajo. Stabilus se ocupa del diseño mecánico, las compras, el montaje y la fabricación. Su socio aporta electrónica, sensores y software de control.",
     "franja": [
@@ -110,7 +110,7 @@
     "fecha_prevista": "2026-12-23",
     "empresa": "igus",
     "pais": "Alemania",
-    "titular": "Una mano robótica para probar en un brazo",
+    "titular": "De los plásticos técnicos al robot de dos brazos",
     "entrada": "Una empresa que fabrica cojinetes puede acabar vendiendo una mano. En la de igus, las articulaciones de los dedos se mueven sobre cojinetes de fricción que funcionan sin lubricación adicional.",
     "contexto": "La compañía alemana ofrece la mano como una pinza para su brazo ReBeL. Suministra también la brida, los cables y el control necesarios para conectarla.",
     "franja": [
@@ -131,7 +131,7 @@
     "fecha_prevista": "2026-12-24",
     "empresa": "FAULHABER",
     "pais": "Alemania",
-    "titular": "Cuándo cabe un motor en el cuello de un robot",
+    "titular": "Los motores que mueven el cuello de ergoCub",
     "entrada": "Los diseñadores de ergoCub tenían muy poco espacio para mover la cabeza del robot. Con los motores de rotor externo de FAULHABER pudieron sustituir el mecanismo de cables del cuello.",
     "contexto": "En el antebrazo del mismo robot sí mantuvieron los cables para abrir y cerrar los dedos. Otro grupo de motores mueve la muñeca.",
     "franja": [
@@ -152,7 +152,7 @@
     "fecha_prevista": "2026-12-25",
     "empresa": "Infineon",
     "pais": "Alemania",
-    "titular": "Probar un actuador antes de comprarlo",
+    "titular": "La electrónica que cabe en una articulación",
     "entrada": "¿Cómo puede un diseñador evaluar un componente que todavía no ha montado? Infineon ofrece una representación digital de su comportamiento para que el equipo pueda simular el movimiento.",
     "contexto": "En marzo de 2026 la empresa alemana amplió su colaboración con NVIDIA. Lleva su experiencia en semiconductores de potencia y control de motores al entorno en el que se entrenan y prueban robots.",
     "franja": [
@@ -173,7 +173,7 @@
     "fecha_prevista": "2026-12-26",
     "empresa": "STMicroelectronics",
     "pais": "Suiza",
-    "titular": "El camino de un sensor hasta la cámara del robot",
+    "titular": "Los sensores que dan profundidad a una cámara",
     "entrada": "Para calcular distancias, un robot puede comparar las imágenes de dos cámaras. Antes de hacerlo necesita recibir ambas imágenes a tiempo y saber a qué instante corresponde cada una.",
     "contexto": "STMicroelectronics aporta tecnología de imagen, profundidad y movimiento a una cámara estéreo de Leopard Imaging. La integración con NVIDIA facilita que los desarrolladores trabajen con esos datos.",
     "franja": [

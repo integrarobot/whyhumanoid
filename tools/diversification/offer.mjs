@@ -1,8 +1,4 @@
-// Industrial diversification campaign, revision 2 (WH-DIVERSIFICATION-ES-20261216, Javier, 16 Dec 2026): one package
-// per company at EUR 1,000, one-off, with four deliverables. DRAFT for Codex review. Nothing here changes the live
-// service: the order form, the review before payment, the USD Stripe price and the 24-hour term stay in
-// server/src/orders/. While a gate below is false the pages carry no order link, are noindex and stay outside the
-// sitemap, so no visitor is sent to the USD checkout from a EUR price and no unfinished deliverable is offered.
+// Scope requests by email. No purchase or payment is initiated on these pages.
 export const CAMPAIGN_ID = 'WH-DIVERSIFICATION-ES-20261216';
 export const SERVICE_ID = 'component-manufacturing-study';
 
@@ -16,8 +12,8 @@ export const GATES = Object.freeze({
   sectorReport: false,
   // Deliverable 4, the downloadable decision and execution agent: Codex is responsible for it.
   agent: false,
-  // The ten company sheets as a public PDF: closed until every original logo is in place (Stabilus pending).
-  casebookPdf: false,
+  // The ten company sheets as a public PDF: the two reviewed, illustrated editions.
+  casebookPdf: true,
 });
 // Delivery term of the package (Javier, revision 3, 16 Dec 2026): seven days from confirmed payment. The live order
 // order flow applies it to new orders of this service (server/src/orders/services.js); earlier USD orders keep 24 hours.
@@ -32,11 +28,11 @@ export const SAMPLE_PDF = '/assets/diversificacion-industrial-muestra-informe-es
 
 export const PATHS = Object.freeze({ en: '/industrial-diversification/', es: '/es/diversificacion-industrial/' });
 export const PDF_PATHS = Object.freeze({
-  // The ten case sheets (tools/build-diversification-sheets.mjs), published only once GATES.casebookPdf opens.
+  // The reviewed illustrated casebooks, published only once GATES.casebookPdf opens.
   en: '/assets/industrial-diversification-ten-case-sheets-en.pdf',
   es: '/assets/diversificacion-industrial-diez-fichas-es.pdf',
 });
-export const ORDER_URL = `/app/#reports?service=${SERVICE_ID}`;
+export const ORDER_URL = '#request';
 export const PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: { en: 'EUR 1,000', es: '1.000 €' } });
 
 const DELIVERY_EN = DELIVERY.en;
@@ -45,7 +41,7 @@ const DELIVERY_ES = DELIVERY.es;
 const en = {
   lang: 'en',
   title: 'Industrial diversification report: what your factory could supply to humanoid robotics · whyhumanoid',
-  description: 'Find out which of your parts, processes or services could supply companies that build humanoid robots, what you would need to prove, and how to test it. EUR 1,000 per company, one-off.',
+  description: 'Find out which of your parts, processes or services could supply companies that build humanoid robots, what you would need to prove, and how to test it. EUR 1,000 per company before tax, paid once.',
   crumbs: ['Reports', 'Industrial diversification'],
   other: { label: 'Leer en español', lang: 'es' },
   kicker: 'Reports · Industrial diversification',
@@ -53,25 +49,25 @@ const en = {
   lede: 'This is not about buying robots. It is about finding which of your parts, processes or services could be sold to the companies that build them, and what you would have to prove before investing.',
   intro: 'Robot makers and their component suppliers need machined and moulded parts, assemblies, cabling, electronics, inspection and testing. We compare what your company already does with what those buyers ask for, and rank the routes that are worth testing first.',
   priceKicker: 'One package per company',
-  priceUnit: 'one-off payment · no subscription',
+  priceUnit: '+ applicable taxes · one payment per company',
   priceList: ['Personalised report, about 20 pages', 'General sector opportunity report', 'Decision and execution AI agent', 'Free casebook of ten European cases'],
   priceNote: `Each participating company receives its own private package. ${DELIVERY_EN}`,
-  notOrderable: 'Requesting is free. We charge nothing until we confirm the scope and that every deliverable is available; payment in euros is not open yet.',
+  notOrderable: 'There is no charge for enquiries. We will confirm scope, availability and the total including applicable taxes by email before requesting payment.',
   orderCta: 'Request the report',
   casebookCta: 'Download a sample report (Spanish, PDF, 8 pages)',
   jump: [['#deliverables', 'What you receive'], ['#example', 'Worked example'], ['#pathways', 'Company or association'], ['#information', 'Information needed'], ['#questions', 'Questions']],
   deliverablesKicker: 'Four deliverables, one decision',
-  deliverablesH2: 'The free cases show what others did. The private package applies it to you.',
+  deliverablesH2: 'What you receive and how to use it',
   deliverables: [
     { tag: 'Private', title: 'Your personalised report', body: 'About 20 pages that rank your routes into the humanoid supply chain: which part, process or service, for which type of buyer, what you would need to qualify, what a first test would cost in your terms and when to stop. Based on your answers and the evidence we can cite.' },
     { tag: 'Private · in validation', title: 'General sector opportunity report', body: 'A neutral overview of where industrial suppliers across sectors can enter humanoid robotics, which subsystems buy what, and how buyers qualify new suppliers. It gives your team the context behind the ranking in your report.' },
     { tag: 'Private · in validation', title: 'Decision and execution AI agent', body: 'A downloadable agent to help your team work through the plan: skills, templates for recurring tasks, a workflow and installation instructions for your own AI platform. You install and configure it, including any scheduled tasks; compatibility depends on your platform.' },
-    { tag: 'Free for everyone', title: 'Ten European cases', body: 'How Schaeffler, maxon, HARTING, RLS, Stabilus, igus, FAULHABER, Infineon, STMicroelectronics and Hexagon moved from their original competence into robotics, with sources, dates, limits and a practical test for your factory.' },
+    { tag: 'Free for everyone', title: 'Ten European cases', body: 'How Schaeffler, maxon, HARTING, RLS, Stabilus, igus, FAULHABER, Infineon, STMicroelectronics and Hexagon moved from their original competence into robotics, with dates, sources and the status of each project.' },
   ],
   privateValue: 'The casebook is public context. The value of the package is the private part: your processes, capacity and constraints turned into a ranked, sourced plan your team can act on.',
   exampleKicker: 'Worked example · fictional company',
   exampleH2: 'From an existing process to a first test',
-  exampleIntro: 'This example is invented to show the reasoning. The company, the part and the figures are illustrative, not a result for any real company.',
+  exampleIntro: 'This fictional example looks at housings and flanges. Download the sample report to see how the same method applies to a different part, an aluminium cover.',
   example: [
     ['Existing process', 'A 60-person machining company turns and mills aluminium and steel parts for automotive, with in-house dimensional inspection.'],
     ['Possible part', 'Machined aluminium housings and output flanges for robot joint actuators, where bearing seats and concentricity matter.'],
@@ -93,11 +89,11 @@ const en = {
     { title: 'Through an association', body: 'An industry association can tell its members about the service. Each participating company makes its own request and receives its own independent, private analysis. Members\' information is not shared with the association or with other members. This page does not offer group packages or collective terms.' },
   ],
   processKicker: 'How it works',
-  processH2: 'Your information first. Payment only after review.',
+  processH2: 'How to request your report',
   process: [
-    'Complete the private company form. English or Spanish answers are fine, and you choose the report language.',
+    'Email us what your company makes and which decision you need to take. You can request the report in English or Spanish.',
     'We review whether the information is sufficient and ask for anything missing. Nothing is charged at this stage.',
-    'Once the information is confirmed, you receive a payment link for the package.',
+    'After agreeing on the scope and availability, we will confirm the total including taxes and explain how to pay.',
     DELIVERY_EN,
   ],
   infoKicker: 'Information needed',
@@ -117,8 +113,8 @@ const en = {
   finishH2: 'Start with what your factory already does well.',
   finishP: 'Read the sample and the ten cases, then tell us about your processes and constraints.',
   casebookKicker: 'Free cases',
-  casebookH2: 'Ten European industrial diversification cases',
-  casebookP: 'Ten European companies, from Schaeffler to Hexagon: what they made, what they changed and what each source shows. We will add the PDF sheets here once their review is finished.',
+  casebookH2: 'Ten European companies moving into robotics',
+  casebookP: 'Discover how manufacturers of motors, plastics, connectors and sensors, among others, are contributing to the development of humanoid robots. Each case takes you through a company’s work and links to the original sources so you can explore it in more detail.',
   casebookTable: ['Company', 'Case'],
   sheetsCta: 'Download the ten case sheets (PDF)',
   related: 'See also <a href="/components/">Components</a>, the free catalogue of robot hardware, and <a href="/reports/#report-component-manufacturing-study">the report in Reports</a>.',
@@ -127,33 +123,33 @@ const en = {
 const es = {
   lang: 'es',
   title: 'Informe de diversificación industrial: qué podría suministrar tu fábrica a la robótica humanoide · whyhumanoid',
-  description: 'Descubre qué piezas, procesos o servicios de tu empresa podrían suministrar a quienes fabrican robots humanoides, qué tendrías que demostrar y cómo probarlo. 1.000 € por empresa, pago único.',
+  description: 'Descubre qué piezas, procesos o servicios de tu empresa podrían suministrar a quienes fabrican robots humanoides, qué tendrías que demostrar y cómo probarlo. 1.000 € por empresa antes de impuestos, en un solo pago.',
   crumbs: ['Reports', 'Diversificación industrial'],
   other: { label: 'Read in English', lang: 'en' },
   kicker: 'Informes · Diversificación industrial',
   h1: '¿Qué podría suministrar tu fábrica a la robótica humanoide?',
-  lede: 'No se trata de comprar robots. Se trata de averiguar qué piezas, procesos o servicios de tu empresa podrían venderse a quienes los fabrican, y qué tendrías que demostrar antes de invertir.',
+  lede: 'Si tu empresa ya mecaniza piezas, inyecta plásticos o fabrica componentes electrónicos, es posible que tenga parte de lo que necesita para trabajar con un fabricante de robots humanoides.',
   intro: 'Los fabricantes de robots y sus proveedores de componentes necesitan piezas mecanizadas e inyectadas, conjuntos montados, cableado, electrónica, inspección y ensayos. Comparamos lo que tu empresa ya hace con lo que piden esos compradores y ordenamos las vías que merece la pena probar primero.',
   priceKicker: 'Un paquete por empresa',
-  priceUnit: 'pago único · sin suscripción',
+  priceUnit: '+ impuestos aplicables · pago único por empresa',
   priceList: ['Informe personalizado de unas 20 páginas', 'Informe general de oportunidades por sector', 'Agente de IA para decidir y ejecutar', 'Casos de diez empresas europeas, gratis'],
   priceNote: `Cada empresa participante recibe su propio paquete privado. ${DELIVERY_ES}`,
-  notOrderable: 'Solicitarlo no tiene coste. No cobramos nada hasta confirmar el alcance y la disponibilidad de cada entregable; el pago en euros aún no está abierto.',
+  notOrderable: 'La solicitud es gratuita. Antes de pedirte el pago, te confirmaremos por correo el alcance, la disponibilidad y el importe con los impuestos aplicables.',
   orderCta: 'Solicitar el informe',
   casebookCta: 'Descargar una muestra del informe (PDF, 8 páginas)',
   jump: [['#deliverables', 'Qué recibes'], ['#example', 'Ejemplo'], ['#pathways', 'Empresa o asociación'], ['#information', 'Información necesaria'], ['#questions', 'Preguntas']],
   deliverablesKicker: 'Cuatro entregables, una decisión',
-  deliverablesH2: 'Los casos gratuitos muestran lo que hicieron otros. El paquete privado lo aplica a tu empresa.',
+  deliverablesH2: 'Qué vas a recibir y cómo puedes utilizarlo',
   deliverables: [
     { tag: 'Privado', title: 'Tu informe personalizado', body: 'Unas 20 páginas que ordenan tus vías de entrada en la cadena de suministro de los humanoides: qué pieza, proceso o servicio, para qué tipo de comprador, qué tendrías que cualificar, cuánto costaría una primera prueba con tus datos y cuándo parar. Basado en tus respuestas y en la evidencia que podemos citar.' },
     { tag: 'Privado · en validación', title: 'Informe general de oportunidades por sector', body: 'Una visión neutral de dónde pueden entrar proveedores industriales de distintos sectores en la robótica humanoide, qué compra cada subsistema y cómo cualifican los compradores a un proveedor nuevo. Da a tu equipo el contexto de la clasificación de tu informe.' },
     { tag: 'Privado · en validación', title: 'Agente de IA para decidir y ejecutar', body: 'Un agente descargable que ayuda a tu equipo a llevar a cabo el plan: habilidades, plantillas de tareas recurrentes, un flujo de trabajo e instrucciones de instalación en tu propia plataforma de IA. Lo instalas y configuras tú, también las tareas programadas; la compatibilidad depende de tu plataforma.' },
-    { tag: 'Gratis para todos', title: 'Diez casos europeos', body: 'Cómo Schaeffler, maxon, HARTING, RLS, Stabilus, igus, FAULHABER, Infineon, STMicroelectronics y Hexagon pasaron de su competencia original a la robótica, con fuentes, fechas, límites y una prueba práctica para tu fábrica.' },
+    { tag: 'Gratis para todos', title: 'Diez casos europeos', body: 'Cómo Schaeffler, maxon, HARTING, RLS, Stabilus, igus, FAULHABER, Infineon, STMicroelectronics y Hexagon pasaron de su competencia original a la robótica, con fechas, fuentes y el estado de cada proyecto.' },
   ],
   privateValue: 'Los casos son contexto público. El valor del paquete está en la parte privada: tus procesos, tu capacidad y tus límites convertidos en un plan ordenado y con fuentes con el que tu equipo puede actuar.',
   exampleKicker: 'Ejemplo · empresa ficticia',
   exampleH2: 'De un proceso que ya tienes a una primera prueba',
-  exampleIntro: 'Este ejemplo es inventado para mostrar el razonamiento. La empresa, la pieza y las cifras son ilustrativas, no un resultado de ninguna empresa real.',
+  exampleIntro: 'En este ejemplo ficticio analizamos las carcasas y las bridas de un actuador. Si descargas el informe de muestra, podrás ver cómo se aplica el mismo método a otra pieza, una tapa de aluminio.',
   example: [
     ['Proceso actual', 'Una empresa de mecanizado de 60 personas tornea y fresa piezas de aluminio y acero para automoción, con control dimensional propio.'],
     ['Pieza posible', 'Carcasas y bridas de salida de aluminio mecanizado para actuadores de articulación, donde importan los asientos de rodamiento y la concentricidad.'],
@@ -175,11 +171,11 @@ const es = {
     { title: 'A través de una asociación', body: 'Una asociación sectorial puede dar a conocer el servicio a sus socios. Cada empresa participante hace su propia solicitud y recibe su propio análisis, independiente y privado. La información de cada socio no se comparte con la asociación ni con otros socios. Esta página no ofrece paquetes de grupo ni condiciones colectivas.' },
   ],
   processKicker: 'Cómo funciona',
-  processH2: 'Primero tu información. El pago, solo después de revisarla.',
+  processH2: 'Cómo solicitar tu informe',
   process: [
-    'Completa el formulario privado de la empresa. Puedes responder en español o en inglés, y eliges el idioma del informe.',
+    'Cuéntanos por correo qué fabrica tu empresa y qué decisión necesitas tomar. Puedes pedir el informe en español o en inglés.',
     'Revisamos si la información es suficiente y te pedimos lo que falte. En esta fase no se cobra nada.',
-    'Cuando la información está confirmada, recibes un enlace de pago del paquete.',
+    'Cuando hayamos acordado el alcance y la disponibilidad, te confirmaremos el importe con impuestos y la forma de pago.',
     DELIVERY_ES,
   ],
   infoKicker: 'Información necesaria',
@@ -199,8 +195,8 @@ const es = {
   finishH2: 'Empieza por lo que tu fábrica ya hace bien.',
   finishP: 'Lee la muestra y los diez casos, y después cuéntanos tus procesos y tus límites.',
   casebookKicker: 'Casos gratuitos',
-  casebookH2: 'Diez casos europeos de diversificación industrial',
-  casebookP: 'Diez empresas europeas, de Schaeffler a Hexagon: qué fabricaban, qué han cambiado y qué acredita cada fuente. Añadiremos aquí las fichas en PDF cuando terminemos su revisión.',
+  casebookH2: 'Diez empresas europeas que apuestan por la robótica',
+  casebookP: 'Descubre qué están aportando los fabricantes de motores, plásticos, conectores y sensores, entre otros, al desarrollo de los robots humanoides. A través de estas fichas podrás conocer el caso y ampliar información con las fuentes originales.',
   casebookTable: ['Empresa', 'Caso'],
   sheetsCta: 'Descargar las diez fichas (PDF)',
   related: 'Consulta también <a href="/components/">Components</a>, el catálogo gratuito de hardware para robots, y <a href="/reports/#report-component-manufacturing-study">el informe en Reports</a> (en inglés).',

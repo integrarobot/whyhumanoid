@@ -59,6 +59,10 @@ test('the pages: request open, payment closed, sample downloadable, no link to a
     assert.ok(main.includes(PRICE.display[lang]));
     assert.doesNotMatch(main, /US\$|USD/, 'no dollar amount beside the euro offer');
     for (const href of main.match(/href="\/assets\/[^"?]+/g) ?? []) assert.ok(existsSync(new URL(href.slice(7), root)), `${lang}: ${href} exists`);
+    assert.ok(main.includes('id="request"') && main.includes('mailto:javier@integrarobot.com?subject='));
+    assert.ok(main.includes(lang==='es'?'impuestos aplicables':'applicable taxes'));
+    assert.ok(!main.includes('/app/#reports?service=component-manufacturing-study'));
+    if (GATES.casebookPdf) for(let i=1;i<=10;i++) assert.ok(main.includes('#page='+i+'"'));
     if (!GATES.casebookPdf) assert.ok(!main.includes(PDF_PATHS[lang]), 'no casebook PDF link before the sheets are complete');
     for (const c of loadCasos(lang)) assert.ok(main.includes(html(c.titular)), `${lang}: case ${c.numero}`);
     assert.doesNotMatch(main, /fecha_prevista|2026-12-1[89]|2026-12-2/, 'publication dates stay internal');

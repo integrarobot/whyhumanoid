@@ -3,7 +3,7 @@
     "numero": 1,
     "empresa": "Schaeffler",
     "pais": "Germany",
-    "titular": "From bearings to a humanoid's shoulder",
+    "titular": "From bearings to humanoid robotics",
     "entrada": "Where do the cables go in an arm that rotates? Schaeffler leaves space at the centre of the actuator. A hollow shaft lets the wiring run inside the joint.",
     "contexto": "In January 2026 the German company announced an agreement to supply actuators to the British company Humanoid. It also agreed to buy robots for its own factories. These are two separate deals.",
     "franja": [
@@ -24,7 +24,7 @@
     "numero": 2,
     "empresa": "maxon",
     "pais": "Switzerland",
-    "titular": "A finger's motor can sit in the forearm",
+    "titular": "A finger motor can sit in the forearm",
     "entrada": "Close your hand and notice how your forearm moves. In ALLEX, the WIRobotics robot, part of the force that reaches the fingers is also generated far from them.",
     "contexto": "Swiss company maxon supplies precision motors. WIRobotics combines them with its own reducers and spreads the effort between the forearm and the palm.",
     "franja": [
@@ -44,7 +44,7 @@
     "numero": 3,
     "empresa": "HARTING",
     "pais": "Germany",
-    "titular": "The cable has to bend the elbow too",
+    "titular": "The cable has to bend at the elbow too",
     "entrada": "To connect two parts of a robot, you need to know how they move. Every turn of the joint twists the cable again and can end up interrupting the signal.",
     "contexto": "HARTING brings its experience in industrial connectors to the inside of humanoids. It proposes compact connections and harnesses that can be tested before they are installed.",
     "franja": [
@@ -64,7 +64,7 @@
     "numero": 4,
     "empresa": "RLS",
     "pais": "Slovenia",
-    "titular": "To walk, a robot has to know how far the knee turns",
+    "titular": "How REEM-C measures knee rotation",
     "entrada": "With every step, the REEM-C robot needs to estimate the position of its legs. Slovenian company RLS makes the magnetic sensors that help the control system do it.",
     "contexto": "PAL Robotics, in Barcelona, had to measure joint rotation in a tight space. It chose technologies that RLS also develops for industrial automation.",
     "franja": [
@@ -84,7 +84,7 @@
     "numero": 5,
     "empresa": "Stabilus",
     "pais": "Germany",
-    "titular": "From the car to a robot's joints",
+    "titular": "From automotive actuators to robot joints",
     "entrada": "Stabilus has already made millions of electromechanical actuators for the automotive industry. To move into humanoid joints, it has partnered with Synapticon.",
     "contexto": "The July 2026 agreement divides the work. Stabilus handles mechanical design, purchasing, assembly and manufacturing. Its partner contributes electronics, sensors and control software.",
     "franja": [
@@ -104,7 +104,7 @@
     "numero": 6,
     "empresa": "igus",
     "pais": "Germany",
-    "titular": "A robotic hand to try on an arm",
+    "titular": "From engineering plastics to a two-armed robot",
     "entrada": "A company that makes bearings can end up selling a hand. In the igus hand, the finger joints move on plain bearings that work without additional lubrication.",
     "contexto": "The German company offers the hand as a gripper for its ReBeL arm. It also supplies the flange, cables and control needed to connect it.",
     "franja": [
@@ -124,7 +124,7 @@
     "numero": 7,
     "empresa": "FAULHABER",
     "pais": "Germany",
-    "titular": "When a motor fits in a robot's neck",
+    "titular": "The motors that move ergoCub’s neck",
     "entrada": "The designers of ergoCub had very little space to move the robot's head. With FAULHABER's external-rotor motors they were able to replace the neck's cable mechanism.",
     "contexto": "In the same robot's forearm they did keep the cables to open and close the fingers. Another group of motors moves the wrist.",
     "franja": [
@@ -144,7 +144,7 @@
     "numero": 8,
     "empresa": "Infineon",
     "pais": "Germany",
-    "titular": "Testing an actuator before buying it",
+    "titular": "The electronics inside a robot joint",
     "entrada": "How can a designer evaluate a component they have not yet mounted? Infineon offers a digital representation of its behaviour so that the team can simulate the movement.",
     "contexto": "In March 2026 the German company expanded its collaboration with NVIDIA. It brings its experience in power semiconductors and motor control to the environment where robots are trained and tested.",
     "franja": [
@@ -164,7 +164,7 @@
     "numero": 9,
     "empresa": "STMicroelectronics",
     "pais": "Switzerland",
-    "titular": "A sensor's path to the robot's camera",
+    "titular": "Two ways to measure depth with one camera",
     "entrada": "To calculate distances, a robot can compare the images from two cameras. Before it can do so, it needs to receive both images on time and know which instant each one belongs to.",
     "contexto": "STMicroelectronics contributes imaging, depth and motion technology to a Leopard Imaging stereo camera. Integration with NVIDIA makes it easier for developers to work with that data.",
     "franja": [

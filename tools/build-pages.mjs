@@ -1792,7 +1792,15 @@ function diversificationPages() {
     const pdf = DV_PDF_PATHS[lang].slice(1);
     const pdfHref = DV_GATES.casebookPdf ? `/${pdf}?v=${assetVersion(pdf)}` : null;
     const body = `${crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]])}${diversificationPageBody(lang, { pdfHref, sampleHref: `${DV_SAMPLE_PDF}?v=${assetVersion(DV_SAMPLE_PDF.slice(1))}` })}`;
-    return [`${path.slice(1)}index.html`, page({ title: t.title, description: t.description, path, body, head, lang, alternates, noindex: !diversificationIndexable() })];
+    let doc = page({ title: t.title, description: t.description, path, body, head, lang, alternates, noindex: !diversificationIndexable() });
+    if (lang === 'es') {
+      doc = doc.replace('hidden>Categories<', 'hidden>Categorías<').replace('aria-label="Categories"', 'aria-label="Categorías"')
+        .replace('>Sign in<', '>Acceder<').replace('>Sign out<', '>Cerrar sesión<')
+        .replace('>Your account<', '>Tu cuenta<').replace('>Privacy<', '>Privacidad<')
+        .replace('>Companies<', '>Empresas<').replace('>Deployment records<', '>Despliegues<')
+        .replace('whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on', 'whyhumanoid es un proyecto de Integrarobot. Consulta las fuentes y la metodología en');
+    }
+    return [`${path.slice(1)}index.html`, doc];
   });
 }
 
