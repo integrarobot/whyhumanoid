@@ -53,3 +53,17 @@ export function dvEsReviewEmail({ config, id, action, reason, price, period, sup
 }
 export const dvEsPrice = (price) => `${(price.unitAmount / 100).toLocaleString('de-DE')} € + impuestos aplicables`;
 export const dvEsPeriod = (hours) => (hours > 24 && hours % 24 === 0 ? `${hours / 24} días` : `${hours} horas`);
+// A new version keeps earlier requests and their stored answers intact.
+export const PAID_ES_VERSION = 'dv-paid.es.1';
+export const PAID_ES_FIELDS = Object.freeze([
+  ...DV_ES_FIELDS.slice(0,-1),
+  ...[
+    ['experience','¿Qué sectores atendéis y qué experiencia tenéis adaptando productos a otros mercados?'],
+    ['position','¿Qué suministráis directamente al fabricante y qué piezas o servicios aportáis a otros proveedores?'],
+    ['plant','¿Cuántas personas trabajan en la planta? ¿Qué capacidad libre, lotes y plazos manejáis?'],
+    ['controls','¿Qué tolerancias podéis comprobar, con qué medios y qué registros de trazabilidad conserváis?'],
+    ['engineering','¿Qué recursos propios tenéis para diseño, prototipos, ensayos e I+D?'],
+    ['partnerships','¿Qué proveedores, socios o contactos en robótica podrían participar? ¿Qué os falta?']
+  ].map(([id,label])=>({id,label,section:'Capacidad industrial y experiencia',kind:'paragraph',required:true,hint:'Si no dispones del dato, indica qué queda por confirmar.'})),
+  DV_ES_FIELDS.at(-1)
+]);

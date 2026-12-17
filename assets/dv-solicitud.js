@@ -1,6 +1,4 @@
-// Spanish request page of the industrial diversification package (17 Dec 2026). Signs in with an emailed link, loads
-// or starts the private request in Spanish, saves drafts and submits for review. The server validates everything and
-// keeps payment closed; this page never charges and never sends the visitor to the English app.
+// Account-bound checkout and paid industrial brief. Existing pre-payment requests remain readable.
 (() => {
   'use strict';
   const SERVICE = 'component-manufacturing-study';
@@ -12,6 +10,21 @@
   let pending = params().get('login');
   let wanted = params().get('solicitud');
   let current = null;
+  let orderId = params().get('pedido');
+  const orderPath = () => 'reports/orders/'+encodeURIComponent(orderId);
+  function renderOrder(o) {
+    if(o.service!==SERVICE || o.form_version!=='dv-paid.es.1') { say('Comprueba el enlace del pedido.'); return; }
+    if(!o.paid_at){ say('El pago no se ha confirmado. Actualiza la página para volver a comprobarlo.'); return; }
+    current = o; orderId=o.id;
+    history.replaceState(null,'',location.pathname+'#pedido='+encodeURIComponent(o.id));
+    const editable=o.status==='awaiting_questionnaire';
+    fill(o.answers);
+    for(const el of fields()) el.disabled=!editable;
+    $('submit').hidden=$('save').hidden=!editable;
+    form.hidden=false;
+    say((editable?'Pago confirmado. Completa ya los datos de tu planta. ':'Cuestionario recibido. ')+'Fecha de entrega: '+new Date(o.due_at*1000).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+' (Madrid).');
+    note('Pedido '+o.id);
+  }
   if (pending) history.replaceState(null, '', location.pathname + (wanted ? '#solicitud=' + encodeURIComponent(wanted) : ''));
   const say = (text) => { $('status').textContent = text; };
   const note = (text) => { $('form-status').textContent = text; };
@@ -75,24 +88,34 @@
     note(request.review_note ? 'Nota de la revisión: ' + request.review_note : 'Solicitud ' + request.id + ' · revisión ' + request.revision + '.');
   }
   async function load() {
+    if(orderId) {
+      const r=await api(orderPath()+'/reconcile',{});
+      if(r.status===200 && r.data.order) renderOrder(r.data.order);
+      else say('No hemos encontrado el pedido en esta cuenta. Comprueba el correo de compra.');
+      return;
+    }
     if (wanted) {
       const r = await api('reports/requests/' + encodeURIComponent(wanted));
       if (r.status === 200 && r.data.request) {
         if (!/\.es\.\d+$/.test(r.data.request.form_version || '')) { say('Esta solicitud se hizo en inglés. Ábrela en tu cuenta.'); $('account').innerHTML = '<a href="/app/#requests/' + encodeURIComponent(wanted) + '" hreflang="en">Abrir la solicitud en tu cuenta (en inglés)</a>'; return; }
+        for(const group of form.querySelectorAll('fieldset')) if(group.querySelector('[name="experience"]')) group.remove();
         render(r.data.request); return;
       }
       if (r.status !== 404) { say(failure(r)); return; }
       wanted = null;
     }
-    const r = await api('reports/requests', { service: SERVICE, lang: 'es' });
-    if (r.status !== 200 || !r.data.request) { say(failure(r)); return; }
-    // A server without the Spanish form answers with the English one: never show Spanish questions it would not accept.
-    if (!/\.es\.\d+$/.test(r.data.request.form_version || '')) { say('Tu solicitud usa el formulario en inglés. Escríbenos a javier@integrarobot.com y te responderemos por correo en castellano.'); return; }
-    render(r.data.request);
+    const r=await api('reports/orders');
+    if(r.status!==200){say(failure(r));return}
+    const open=r.data.orders.find(o=>o.service===SERVICE && o.currency==='EUR' && !o.request_id && o.status==='awaiting_questionnaire');
+    if(open){ orderId=open.id; return load(); }
+    const services=await api('reports/services');
+    const active=services.data.services?.some(s=>s.id===SERVICE && s.purchase_es_available);
+    $('area').hidden=$('buy').hidden=!active;
+    say(active?'Continúa a Stripe para ver el total y confirmar el pago.':'La compra aún no está disponible. Si ya tienes un pedido, utiliza el enlace de tu correo.');
   }
   async function refresh() {
     root.setAttribute('aria-busy', 'true');
-    for (const id of ['login', 'confirm', 'account', 'form', 'signout']) $(id).hidden = true;
+    for (const id of ['area', 'buy', 'login', 'confirm', 'account', 'form', 'signout']) $(id).hidden = true;
     if (pending) { $('confirm').hidden = false; say('Pulsa para confirmar tu acceso.'); root.setAttribute('aria-busy', 'false'); return; }
     const me = await api('me');
     if (me.status === 401) { $('login').hidden = false; say('Entra con tu correo para abrir tu solicitud privada. No necesitas suscripción.'); }
@@ -106,6 +129,13 @@
     root.setAttribute('aria-busy', 'false');
   }
   async function busy(button, action) { button.disabled = true; try { await action(); } finally { button.disabled = false; } }
+  $('buy').addEventListener('click',()=>busy($('buy'),async()=>{
+    const billing_es={postcode:$('postcode').value.trim(),company:$('business').checked};
+    if(!billing_es.company || !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(billing_es.postcode)) return say('Comprueba el código postal y confirma que compras para una empresa de la Península o Baleares.');
+    const r=await api('reports/orders',{service:SERVICE,purchase_es:true,billing_es});
+    if(r.status===200 && /^https:\/\/checkout\.stripe\.com\//.test(r.data.url)) location.assign(r.data.url);
+    else say(failure(r));
+  }));
   $('login').addEventListener('submit', (e) => {
     e.preventDefault(); const b = $('login').querySelector('button');
     busy(b, async () => { const r = await api('auth/magic-link', { email: $('email').value, return_to: 'diversificacion-es' }); say(r.status === 202 ? 'Revisa tu correo: te hemos enviado el enlace de acceso. Funciona una vez y caduca en 15 minutos.' : failure(r)); });
@@ -118,7 +148,7 @@
   }));
   $('save').addEventListener('click', () => busy($('save'), async () => {
     if (!current) return;
-    const r = await api('reports/requests/' + encodeURIComponent(current.id) + '/draft', { answers: read() });
+    const r = await api((orderId?orderPath():'reports/requests/' + encodeURIComponent(current.id)) + '/draft', { answers: read() });
     if (r.status === 200 && r.data.saved) { clearProblems(); note('Borrador guardado.'); }
     else if (r.status === 200) showProblems(r.data.problems); else note(failure(r));
   }));
@@ -126,7 +156,8 @@
     e.preventDefault();
     busy($('submit'), async () => {
       if (!current) return;
-      const r = await api('reports/requests/' + encodeURIComponent(current.id) + '/submit', { answers: read() });
+      const r = await api((orderId?orderPath():'reports/requests/' + encodeURIComponent(current.id)) + '/submit', { answers: read() });
+      if(orderId && r.status===200 && r.data.order){ clearProblems();renderOrder(r.data.order);return; }
       if (r.status === 200 && r.data.request) { clearProblems(); render(r.data.request); $('status').focus?.(); }
       else if (r.status === 422) showProblems(r.data.problems); else note(failure(r));
     });

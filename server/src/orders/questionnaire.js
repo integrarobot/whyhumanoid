@@ -156,8 +156,8 @@ export function validateAnswers(service, raw, { final = false, fields = QUESTION
 }
 
 // Progress for the app: required fields answered out of required fields.
-export function progress(service, answers) {
-  const required = flat(QUESTIONNAIRES[service] ?? []).filter((f) => f.required);
+export function progress(service, answers, fields = QUESTIONNAIRES[service] ?? []) {
+  const required = flat(fields).filter((f) => f.required);
   const done = required.filter((f) => {
     const v = answers?.[f.id];
     return f.kind === 'ack' ? v === true : Array.isArray(v) ? v.length > 0 : Boolean(String(v ?? '').trim());

@@ -42,7 +42,7 @@ test('order terms: diversification is EUR 1,000 and 7 days for new orders; the d
   assert.ok(checkReportPrice({ ...usd, currency: 'eur', tax_behavior: 'inclusive' }, { mode: 'test', service: 'component-manufacturing-study' }).length, 'EUR 1,000 is before taxes: an inclusive price never matches');
 });
 
-test('the pages: request open, payment closed, sample downloadable, no link to a missing asset', () => {
+test('the pages: payment gated, individual PDFs, sample downloadable, no link to a missing asset', () => {
   assert.equal(GATES.scopeRequest, true);
   assert.equal(isOrderable(), false, 'payment stays closed until EUR checkout, the sector report and the agent exist');
   assert.ok(existsSync(new URL(SAMPLE_PDF.slice(1), root)));
@@ -55,17 +55,19 @@ test('the pages: request open, payment closed, sample downloadable, no link to a
     assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
     assert.ok(sitemap.includes(`https://whyhumanoid.com${PATHS[lang]}`));
     const requestTarget = lang === 'es' && GATES.spanishForm ? '/es/diversificacion-industrial/solicitud/' : ORDER_URLS[lang];
-    assert.ok(main.includes(`href="${requestTarget}"`), 'request link');
+    if(GATES.eurCheckout) assert.ok(main.includes(`href="${requestTarget}"`));
+    else assert.ok(!main.includes('>Comprar el informe<'));
     assert.ok(main.includes(html(PRICE.tax[lang])), 'price before taxes, applicable taxes added');
-    assert.ok(main.includes(html(COPY[lang].notOrderable)), 'no charge before scope and availability are confirmed');
+    assert.equal(main.includes(html(COPY[lang].notOrderable)), !GATES.eurCheckout);
     assert.ok(main.includes(`href="${SAMPLE_PDF}?v=`), 'sample link');
     assert.ok(main.includes(PRICE.display[lang]));
     assert.doesNotMatch(main, /US\$|USD/, 'no dollar amount beside the euro offer');
     for (const href of main.match(/href="\/assets\/[^"?]+/g) ?? []) assert.ok(existsSync(new URL(href.slice(7), root)), `${lang}: ${href} exists`);
-    assert.ok(main.includes('id="request"') && main.includes('mailto:javier@integrarobot.com?subject='));
-    assert.ok(main.includes(lang==='es'?'impuestos aplicables':'applicable taxes'));
+    assert.doesNotMatch(main,/mailto:|gratis|gratuit|\bfree\b/i);
+    assert.equal((main.match(/class="dv-sheet" href="\/assets\/industrial-cases\/[a-z]+-(es|en)\.pdf"/g)||[]).length,10);
+    assert.ok(main.includes(lang==='es'?'IVA no incluido':'applicable taxes'));
     assert.ok(!main.includes('/app/#reports?service=component-manufacturing-study'));
-    if (GATES.casebookPdf) for(let i=1;i<=10;i++) assert.ok(main.includes('#page='+i+'"'));
+    assert.doesNotMatch(main, /-diez-fichas-es\.pdf|ten-case-sheets-en\.pdf/);
     if (!GATES.casebookPdf) assert.ok(!main.includes(PDF_PATHS[lang]), 'no casebook PDF link before the sheets are complete');
     for (const c of loadCasos(lang)) assert.ok(main.includes(html(c.titular)), `${lang}: case ${c.numero}`);
     assert.doesNotMatch(main, /fecha_prevista|2026-12-1[89]|2026-12-2/, 'publication dates stay internal');
@@ -100,10 +102,10 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
   assert.match(page, /<script src="\/assets\/dv-solicitud\.js\?v=[0-9a-f]+" defer><\/script>/);
   for (const f of DV_ES_FIELDS) assert.ok(main.includes(`name="${f.id}"`) && main.includes(html(f.label)), `field ${f.id}`);
   assert.ok(main.includes(html(PRICE.full.es)));
-  assert.match(main, /no supone ningún cobro/);
+  assert.match(main, /Tras confirmar el pago/);
   assert.doesNotMatch(main, /href="\/app\//, 'the request stays on the Spanish page');
   const js = read('assets/dv-solicitud.js');
   assert.match(js, /return_to: 'diversificacion-es'/);
-  assert.match(js, /lang: 'es'/);
-  assert.doesNotMatch(js, /reports\/orders|checkout/i, 'the Spanish page never starts a payment');
+  assert.match(js, /purchase_es:true/);
+  assert.match(js, /if\(!o.paid_at\)/);
 });
