@@ -1,6 +1,6 @@
 {
  "version": 1,
- "release_id": "1bcca45d4829a3bf39fb6c2241a21a134bd89610844afbf68bee74ce1cfa87e2",
+ "release_id": "efee43d19f8b99f852c6c1ba6b14d454a1b5f6e35edf7aae639039a48665728f",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
@@ -12,7 +12,7 @@
   "benchmarks": "35532972b975a8bbc75988121c8c92a028cc6e7c8a6a02e2a5b9366ec86441b6",
   "reports": "c22e864e088a29bc598be38cff05fe728722784cd98a3f8848601ddf9351be35",
   "software": "4811a6040255a7d902b5a45b14e2bab0a8811c17235730ad57b805de0440c7de",
-  "simulators": "ebffdeec78c228f9b5a84f45df21fe4f2f026a1f36e45914264516d1f1ef74ca",
+  "simulators": "1b2b2e92999f1c2decc692121f172a921a7c636974b59479710ffd211a8f7129",
   "index": "03f94972e10f02144225b64429f0c3eb9d4792231e834eab68b3e24e8de7eeb6",
   "otherRobots": "d797695badf07b6e0ea74a72662ae2fd9d898b36895c9cf4c9032adcfdf458f3",
   "offers": "a51b5d19488f964c2f72d7be1ac1d484855697df1e42c0a7314c3ce039fa97b7"
@@ -23,7 +23,7 @@
   "components": 391,
   "integrators": 70,
   "software": 196,
-  "simulators": 29,
+  "simulators": 36,
   "datasets": 47,
   "benchmarks": 41,
   "investment": 277,
