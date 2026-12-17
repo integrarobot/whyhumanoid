@@ -8480,6 +8480,54 @@
         "100a6de20102112b905a7b210b1cffcb8a9a87aef14e13a158e1d0bde37a42e9"
       ],
       "replaced_reason": "Never written: rebased on the 16:58:51Z capacity preparation, then created_at and the milestones' recorded_at corrected from a future time to the real preparation time 2026-12-16T17:02:40Z."
+    },
+    {
+      "plan_id": "WP-20261217-kepler-astra",
+      "plan": "ops/weekly-update/plans/WP-20261217-kepler-astra.json",
+      "editions": [
+        "source:2026-12-17:kepler-astra"
+      ],
+      "status": "written",
+      "operations": 1,
+      "cells": 2,
+      "private_cells": 0,
+      "public_plan_sha256": "2ccb0eeef1c080effc1a3d0cc585eccf3da24e28ea9606b4b9f37bf83939dd0e",
+      "write_receipt": {
+        "plan_merge": "5fe0dbb81a4a351e74ad19bf25c6b9665fee7065",
+        "cells_written": 2,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "neighbours_unchanged": true,
+        "workbook_modified_time": "2026-12-17T21:13:58.156Z"
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261217-kepler-astra",
+        "public_plan_sha256": "2ccb0eeef1c080effc1a3d0cc585eccf3da24e28ea9606b4b9f37bf83939dd0e",
+        "private_payload_sha256": null,
+        "cells_checked": 2,
+        "differences": 0,
+        "neighbour_cells_checked": 30,
+        "unexpected_changes": 0,
+        "live_market_changes": {
+          "Humanoids": 1,
+          "Investment": 438
+        }
+      },
+      "scope": "Company demonstration, exact variant unknown. No deployment change. Humanoids row 218 only, existing catalogue id hum_eH-c0gwb0LVP9kYw. The live agent import awaits a new D1 UTC window, fresh quota and a clean humanoids-ids dry run with this ID only. Do not repeat the workbook write.",
+      "publication": {
+        "pr": 946,
+        "commit": "89010d552be24e4517f0fbc1d901f273b9c1cd27",
+        "pages": 50162950299,
+        "ci": 50159336160,
+        "web_verified_at": "2026-12-17T22:37:17.558295+01:00",
+        "web_status": "published_verified",
+        "agents_status": "pending_quota",
+        "verified_urls": [
+          "https://whyhumanoid.com/companies/kepler/",
+          "https://whyhumanoid.com/humanoids/kepler-forerunner-k2-215/"
+        ]
+      }
     }
   ]
 }

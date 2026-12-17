@@ -500,7 +500,7 @@ const ES_CHROME = [
   ['aria-label=" (subscription)" title="Complete data with the subscription"', 'aria-label=" (suscripción)" title="Datos completos con la suscripción"'],
   ['aria-label="Subscriber area"', 'aria-label="Área de clientes"'],
   [/<a href="\/reports\/"( aria-current="page")?>Reports<\/a>(?=\s*<a class="session-link")/, '<a href="/reports/"$1 hreflang="en">Informes</a>'],
-  ['<a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>', (DV_GATES.spanishForm ? '<a class="session-link" href="/es/diversificacion-industrial/solicitud/">Entrar</a>' : '<a class="session-link" href="/app/" hreflang="en">Entrar</a>') + '<button type="button" class="session-exit" hidden>Salir</button>'],
+  ['<a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>', (DV_GATES.spanishForm ? '<a class="session-link" href="/es/diversificacion-industrial/solicitud/">Solicitar informe</a>' : '<a class="session-link" href="/app/" hreflang="en">Entrar</a>') + '<button type="button" class="session-exit" hidden>Salir</button>'],
   ['aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a>', 'aria-label="Sitio (en inglés)" lang="en"><a href="/about/" lang="es">Quiénes somos</a><a href="/answers/" lang="es">Respuestas</a><a href="/contact/" lang="es">Contacto</a>'],
   ['<a href="/agents/">For agents</a><a href="/method/">Method</a>', '<a href="/agents/" lang="es">Para agentes</a><a href="/method/" lang="es">Método</a>'],
   ['<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav>', `<nav class="more" aria-label="Más"><a href="/companies/">Empresas</a><a href="/reports/deployment-records/">Registros de despliegues</a><a href="/planner/">Planner</a><a href="/reports/">Informes</a>${DV_GATES.spanishForm ? '<a href="/es/diversificacion-industrial/solicitud/">Tu solicitud</a>' : '<a href="/app/" hreflang="en">Tu cuenta</a>'}<a href="/privacy/">Privacidad</a></nav>`],
@@ -784,6 +784,18 @@ function companySummary(c) {
 }
 // Never publish an empty summary or definition list, including companies without a humanoid catalogue row.
 export const keyFacts = (pairs, links) => (pairs.length || links.length ? `<section><h2>Key facts</h2>${pairs.length ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
+// A family-level demonstration, separate from both deployment evidence and product specifications.
+function keplerAssembly(c) {
+  if (c.path !== '/companies/kepler/') return '';
+  const family = c.robotList.find(rb => rb.record.id === 215);
+  const note = family?.record.Software?.split('\n').find(line => line.startsWith('Bumblebee family demonstration (17 December 2026).'));
+  const video = family?.facet.chk.urls.find(url => url.includes('activity-7539259030532370432-'));
+  if (!note || !video) return '';
+  return `<section id="assembly-demonstration"><h2>Kepler’s assembly demonstration with GPT-6.3 Astra</h2>
+<p>${esc(note)}</p>
+<p class="meta">${ext(video, 'Watch the Kepler Robotics demonstration ↗')} · No customer site was identified.</p></section>`;
+}
+
 function companyPage(c, model) {
   const summary = teslaCompany(c) ? loadTeslaRobotics().summary : nvidiaCompany(c) ? loadNvidiaRobotics().summary : companySummary(c);
   const manufacturingHtml = renderManufacturing(c, readManufacturing(), { maker: c.robotList.length > 0 || Boolean(c.orMaker) });
@@ -831,7 +843,7 @@ ${keyFacts([
     ...(e ? [['Identity record', `${esc(e.canonical_name || c.name)}${nz(e.entity_type) ? ` · ${esc(human(e.entity_type))}` : ''}${nz(e.reviewed_at) ? ` · reviewed ${esc(e.reviewed_at)}` : ''}`]] : []),
   ], [...links, ...(sources.length ? ['<a href="#company-sources">Sources ↓</a>'] : [])])}
 </div></div>
-${teslaCompany(c) ? renderTeslaRobotics() : ''}${nvidiaCompany(c) ? renderNvidiaRobotics(model) : ''}${manufacturingHtml ? `${manufacturingHtml}\n` : ''}${renderCompanyNews(c, news)}
+${keplerAssembly(c)}${teslaCompany(c) ? renderTeslaRobotics() : ''}${nvidiaCompany(c) ? renderNvidiaRobotics(model) : ''}${manufacturingHtml ? `${manufacturingHtml}\n` : ''}${renderCompanyNews(c, news)}
 ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); return `<section><h2>Listing</h2>${kv([
     ['Ticker', text(l.ticker)], ['Exchange', text(l.exchange)], ['Country as recorded', text(l.country)],
     ...(x?.segment ? [['Segment as recorded', esc(x.segment)]] : []),
@@ -920,7 +932,7 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
   const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
   // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
-  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. Complete the private questionnaire after payment. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
+  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the invoice and questionnaire before you pay by bank transfer. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {

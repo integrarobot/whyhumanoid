@@ -26,6 +26,7 @@ test('every canonical company has a meaningful summary; links and data resolve w
     try {
       const doc = dom.window.document, section = doc.querySelector('.co-facts section');
       assert(section, c.path);
+      if (c.path !== '/companies/kepler/') assert.equal(doc.querySelector('#assembly-demonstration'), null, c.path);
       assert(section.querySelector('dt, a[href]'), c.path);
       for (const dl of section.querySelectorAll('dl')) assert(dl.querySelector('dt') && dl.querySelector('dd')?.textContent.trim(), c.path);
       for (const dd of section.querySelectorAll('dd')) assert(dd.textContent.trim(), c.path);
@@ -67,5 +68,21 @@ test('reviewed engineering company identity has its own sourced profile without 
     assert(text.includes('2026-12-10'));
     assert(!text.includes('No complete robot, component SKU'));
     assert(!/javier@|identity_scope|source_rows/.test(text));
+  } finally { dom.window.close(); }
+});
+
+test('Kepler assembly evidence stays separate from the SAIC-GM deployment', () => {
+  const dom = page(model.companies.find(c => c.path === '/companies/kepler/'));
+  try {
+    const doc = dom.window.document;
+    const demo = doc.querySelector('#assembly-demonstration');
+    assert.match(demo.textContent, /Kepler reports integrating GPT-6\.3 Astra/);
+    assert.match(demo.textContent, /did not identify the exact robot version/);
+    assert.match(demo.textContent, /No customer site was identified/);
+    assert(demo.querySelector('a[href*="7539259030532370432"]'));
+    assert.doesNotMatch(demo.textContent, /SAIC-GM/);
+    const family = readFileSync(new URL('humanoids/kepler-forerunner-k2-215/index.html', root), 'utf8');
+    assert.match(family, /Kepler reports integrating GPT-6\.3 Astra[^<]*did not identify the exact robot version/);
+    assert.doesNotMatch(doc.querySelector('#deployment-records').textContent, /Astra/);
   } finally { dom.window.close(); }
 });

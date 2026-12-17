@@ -2,7 +2,7 @@
 // Verified build: renders index.html headlessly (jsdom, no network) and checks what a visitor gets.
 //   - the page runs without script errors
 //   - every record of the free Humanoids catalogue is rendered, and the hero shows that total
-//   - search and filters work on the visible rows
+//   - the one search form opens the global search; the filters of the selected robots work on the visible rows
 //   - the notice says the catalogue is free and the rest of the database is open (decision of 16 Nov 2026)
 //   - access (24 Nov 2026): the 12 other tabs show their public rows (data/preview): free tabs in full, Deployments and
 //     Components in every row at their public fields, counted-only tabs none; the two paths sit at the top of the page;
@@ -114,24 +114,37 @@ expect(
 );
 expect(/uncertain|duplicate identities/i.test(text('#a-rows')), 'FAQ does not explain separately classified entries');
 
-const search = document.querySelector('input[type="search"]');
-expect(Boolean(search), 'no search box');
+// One search on the home page (17 Dec 2026): a real form to the global search, with its button; it never filters the
+// ten selected robots, which keep their own filters.
+const search = document.querySelector('#home-search');
+expect(Boolean(search), 'no search form');
 if (search) {
-  const data = JSON.parse(document.getElementById('data').textContent);
-  const target = data.models.find(m => m.id === featuredIds[0]).robot;
-  search.value = target;
-  search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  await new Promise((r) => setTimeout(r, 400));
-  const shown = rows();
-  expect(shown >= 1 && shown < manifest.record_count, `search "${target}" shows ${shown} rows`);
-  search.value = 'zzzz-no-such-robot';
-  search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  await new Promise((r) => setTimeout(r, 400));
-  expect(rows() === 0, 'search for a missing robot still shows rows');
-  search.value = '';
-  search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  await new Promise((r) => setTimeout(r, 400));
-  expect(rows() === 10, 'clearing search does not restore the ten selected robots');
+  const input = search.querySelector('#q');
+  const submit = (value) => { input.value = value; const e = new dom.window.Event('submit', { bubbles: true, cancelable: true }); search.dispatchEvent(e); return !e.defaultPrevented; };
+  expect(search.getAttribute('action') === '/app/' && search.getAttribute('method') === 'get' && input?.name === 'q', 'the search form does not open /app/?q=');
+  expect(search.querySelector('button[type="submit"]')?.textContent.trim() === 'Search', 'no visible Search button');
+  expect(document.querySelector('label[for="q"]')?.textContent.trim() === 'Search every category', 'the search box has no label');
+  expect(document.querySelectorAll('.hero input[type="search"]').length === 1 && !document.querySelector('#q-all, #cta-search'), 'a second search is still in the hero');
+  input.value = 'zzzz-no-such-robot';
+  input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 200));
+  expect(rows() === 10, 'typing in the global search filters the selected robots');
+  expect(!document.querySelector('#q-clear').hidden, 'no Clear button while there are words');
+  document.querySelector('#q-clear').click();
+  expect(input.value === '' && document.querySelector('#q-clear').hidden && document.activeElement === input, 'Clear does not empty the box and keep the focus');
+  document.activeElement.blur();
+  document.body.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true }));
+  expect(document.activeElement === input, 'the / shortcut does not reach the search box');
+  expect(submit('  LatentWorlds ') && input.value === 'LatentWorlds', 'the form does not send the trimmed words');
+  expect(!submit('   '), 'an empty search is sent');
+  input.value = '';
+  input.blur();
+  const country = document.querySelector('#f-country');
+  country.value = 'none';
+  country.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  expect(rows() < 10 && !document.querySelector('#reset').hidden, 'the filters of the selected robots do not work');
+  document.querySelector('#reset').click();
+  expect(rows() === 10, 'clearing the filters does not restore the ten selected robots');
 }
 
 // The homepage dossier links to the reviewed options on the robot's permanent page.

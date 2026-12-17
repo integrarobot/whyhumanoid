@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261217-2237-kepler-astra",
+  "tarea": "Incluir la demostración de Kepler en la cola del 18 de diciembre y actualizar su información en whyhumanoid.",
+  "origen": "Petición de Javier del 17 de diciembre de 2026.",
+  "fecha": "2026-12-17T22:37:55+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Noticia verificada para la edición del 18 de diciembre, sin envío anticipado.",
+    "Ficha de Kepler y nota de la familia K2 actualizadas con el vídeo y el alcance de los datos del fabricante. Sin cambios en el K1 ni en la prueba de SAIC-GM."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Kepler",
+      "url": "https://whyhumanoid.com/companies/kepler/"
+    },
+    {
+      "etiqueta": "Familia K2",
+      "url": "https://whyhumanoid.com/humanoids/kepler-forerunner-k2-215/"
+    }
+  ],
+  "despliegue": [
+    "Plan PR945 y publicación PR946. CI 50159336160, fusión 89010d552b y Pages 50162950299 correctos."
+  ],
+  "verificaciones": [
+    "Dos celdas del maestro releídas, 30 vecinas intactas y cero cambios imprevistos en 74 pestañas.",
+    "Seis recursos públicos cotejados y ocho vistas correctas a 390 y 1440 píxeles con y sin JavaScript."
+  ],
+  "pendientes": [
+    "Solo API y MCP pendientes por el límite diario de lecturas de D1. No se lanzó ninguna importación."
+  ],
+  "siguiente_accion": "Tras el reinicio UTC, verificar cuota y comprobar la fila de Kepler. Si sigue pendiente, simular e importar solo el ID de la familia K2 y verificar API y MCP. Conservar el maestro y el envío ordinario."
+}

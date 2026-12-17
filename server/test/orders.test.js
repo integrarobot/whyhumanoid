@@ -538,8 +538,15 @@ test('investment thesis: verified payment opens the company brief and a repeat s
   assert.equal(repeated.already, true);
   assert.equal(repeated.order.due_at, submitted.order.due_at);
 });
-test('Spanish purchase: verified tax-inclusive total, one email, private brief, deadline on payment', async()=>{
+test('Spanish requests use invoices only, even when the previous price exists',async()=>{
  const ctx=await setupBase();
+ const {session:token}=await signIn(ctx,'empresa@example.com');
+ const res=await ctx.call('POST','/v1/reports/orders',{token,body:{service:DIVERSIFICATION,purchase_es:true,billing_es:{postcode:'28001',company:true}}});
+ assert.equal(res.status,503);
+ assert.equal(ctx.reportSessions.size,0);
+});
+test('Historical Spanish purchase: verified tax-inclusive total, one email, private brief, deadline on payment', async()=>{
+ const ctx=await setupBase({legacySpanishFixture:true});
  const {session:token}=await signIn(ctx,'planta@example.com');
  const create=(postcode='07001',company=true)=>ctx.call('POST','/v1/reports/orders',{token,body:{service:DIVERSIFICATION,purchase_es:true,billing_es:{postcode,company}}});
  for(const cp of ['00000','35001','38000','51001','52001','abc']) assert.equal((await create(cp)).status,400);

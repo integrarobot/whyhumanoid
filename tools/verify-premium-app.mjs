@@ -233,12 +233,19 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   if (!sc.length || sc.some((c) => c.auth)) failures.push('search: visitor search missing or sent with a session');
   if (d.querySelectorAll('.gs-res li').length !== 3) failures.push('search: visitor results not shown');
   if (!/Free search covers/.test(d.getElementById('db-panel').textContent)) failures.push('search: free-data note missing for visitors');
-  if (d.getElementById('gs-jump').hidden || !/^3 results below/.test(d.getElementById('gs-jump').textContent)) failures.push('search: result count under the search box missing');
+  if (!/^3 results for “totes”/.test(d.getElementById('gs-head').textContent) || /results? below/.test(d.querySelector('main').textContent)) failures.push('search: result count missing, or a way down to the results is still offered');
+  // The hits come right after the search box: no category list, account panel, subscription note or open filters before.
+  const order = ['gs-form', 'db-panel', 'db-index', 'access'].map((id) => d.getElementById(id));
+  if (order.some((n, i) => i && !(order[i - 1].compareDocumentPosition(n) & w.Node.DOCUMENT_POSITION_FOLLOWING))) failures.push('search: something comes before the results');
+  if (!(d.querySelector('.gs-res').compareDocumentPosition(d.querySelector('.gs-note')) & w.Node.DOCUMENT_POSITION_FOLLOWING)) failures.push('search: the subscription note comes before the results');
+  if (!d.querySelector('.gs-filters') || d.querySelector('.gs-filters').open) failures.push('search: filters missing or open by default');
   if (d.querySelector('.gs-snip mark')?.textContent !== 'totes' || d.querySelector('.gs-snip b')) failures.push('search: snippet not highlighted or not escaped');
+  d.querySelector('.gs-filters').open = true;
   d.querySelector('[data-tag="sector:automotive"]').click();
   await wait(200);
   if (!decodeURIComponent(w.location.hash).includes('tags=sector:automotive')) failures.push('search: tag chip did not update the address');
   if (!d.querySelector('[data-rm-tag="sector:automotive"]')) failures.push('search: active chip missing');
+  if (!d.querySelector('.gs-filters').open) failures.push('search: choosing a filter closed the filters');
   d.querySelector('[data-clear]').click();
   await wait(200);
   if (w.location.hash.includes('tags=')) failures.push('search: clear all did not remove the filters');
@@ -249,6 +256,10 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   w.history.back();
   await wait(300);
   if (!w.location.hash.startsWith('#search?q=totes') || d.querySelectorAll('.gs-res li').length !== 3) failures.push(`search: Back did not restore the previous search (${w.location.hash})`);
+  // Any other view gets its usual order back.
+  w.location.hash = '#software';
+  await wait(300);
+  if (!(d.getElementById('access').compareDocumentPosition(d.getElementById('gs-form')) & w.Node.DOCUMENT_POSITION_FOLLOWING) || !(d.getElementById('db-index').compareDocumentPosition(d.getElementById('db-panel')) & w.Node.DOCUMENT_POSITION_FOLLOWING)) failures.push('search: leaving it did not restore the order of the page');
   dom.window.close();
 }
 {
@@ -453,6 +464,39 @@ for (const active of [false, true]) {
   await wait(300);
   const note = d.querySelector('[data-identity-gap]');
   if (!/exact version “stretch gen 2”.*Boston Dynamics Stretch/.test(note?.textContent ?? '') || note.querySelector('b')) failures.push('other robots: unrecorded exact version not stated or not escaped');
+  if (note?.querySelector('a')) failures.push('other robots: a known model is linked without its own profile result');
+  if (!d.querySelector('.gs-none') || /shorter name/.test(d.querySelector('.gs-none')?.textContent ?? '')) failures.push('other robots: empty state ignores the recorded models of the gap');
+  dom.window.close();
+}
+
+// The same gap from the home page's search (/app/?q=): stated with the results, a recorded model linked only to its own
+// site profile from this answer, an unsafe link left as text.
+{
+  const model = (id, name, link) => ({ category: 'other-robots', category_title: 'Other robots', id, title: `Boston Dynamics ${name}`, subtitle: 'Robot model', link, snippet: null,
+    record_type: 'model', identity: { model_id: id, manufacturer: 'Boston Dynamics', name, version: null } });
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 2, pages: 1,
+    results: [model('OR-M-BD-STRETCH', 'Stretch', '/other-robots/models/bd-stretch/'), model('OR-M-BD-X', 'Stretch X', 'javascript:alert(1)')],
+    identity_gap: { requested: 'stretch gen 2', status: 'exact_version_not_recorded', note: '',
+      known_models: [{ model_id: 'OR-M-BD-STRETCH', manufacturer: 'Boston Dynamics', name: 'Stretch', version: null }, { model_id: 'OR-M-BD-X', manufacturer: 'Boston Dynamics', name: 'Stretch X', version: null }] } });
+  const { w, d, dom } = app({ url: 'https://test.example/app/?q=Stretch%20Gen%202', searchOverride });
+  await wait(300);
+  const note = d.querySelector('[data-identity-gap]');
+  const links = [...(note?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+  if (!w.location.hash.startsWith('#search?q=Stretch')) failures.push(`home search: ?q= did not open the search (${w.location.hash})`);
+  if (!note || !/results below only mention it/.test(note.textContent)) failures.push('home search: the identity gap is not stated with the results');
+  if (links.length !== 1 || links[0] !== 'https://whyhumanoid.com/other-robots/models/bd-stretch/') failures.push(`home search: known model links not limited to safe profiles (${links.join(', ')})`);
+  if (!/^2 results for “Stretch Gen 2”/.test(d.getElementById('gs-head')?.textContent ?? '')) failures.push('home search: result count missing with a gap');
+  dom.window.close();
+}
+
+// An incomplete search from the home page says so in its heading, never "No results", and keeps the gap claim out.
+{
+  const searchOverride = (params, full) => ({ ...searchBody(params, full), total: 0, results: [], incomplete: true,
+    unavailable_sources: [{ category: 'other-robots', error: 'atlas_unavailable' }] });
+  const { d, dom } = app({ url: 'https://test.example/app/?q=Stretch', searchOverride });
+  await wait(300);
+  const text = d.getElementById('db-panel').textContent;
+  if (!/^Search incomplete for “Stretch”/.test(d.getElementById('gs-head')?.textContent ?? '') || /No results/.test(text) || !d.querySelector('[data-incomplete]') || d.querySelector('[data-identity-gap]')) failures.push('home search: an incomplete search is presented as no results');
   dom.window.close();
 }
 
