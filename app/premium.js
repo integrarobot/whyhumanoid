@@ -70,9 +70,10 @@
   function renderAccess() {
     const me = state.me;
     const view = parseHash()?.view;
+    placeSearch();
     const planner = ['planner', 'opsPlanner'].includes(view);
     const reports = ['reports', 'order', 'request'].includes(view) || planner;
-    document.title = planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
+    document.title = view === 'search' ? 'Search · whyhumanoid' : planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
     $('acc-anon-title').textContent = planner ? 'Deployment Planner' : reports ? 'Request a company report' : 'The full Why Humanoid? database';
     $('access-data-copy').hidden = reports;
     $('access-report-copy').hidden = !reports;
@@ -145,7 +146,21 @@
     ['Companies', ['stocks', 'integrators', 'entities']],
     ['Data space', ['data-space']],
   ];
+  // The search view (17 Dec 2026) is the search box and its hits; the account panel and the category list follow them.
+  // The nodes are moved, not reordered with CSS, so reading and Tab order match what is seen.
+  function placeSearch() {
+    const on = parseHash()?.view === 'search';
+    const layout = document.querySelector('.layout');
+    document.querySelector('main').classList.toggle('searching', on);
+    if (on === (layout.nextElementSibling === $('access'))) return;
+    const browse = $('gs-browse');
+    browse.hidden = !on;
+    browse.open = false;
+    if (on) { layout.after($('access')); browse.append($('db-index')); }
+    else { $('gs-form').before($('access')); layout.prepend($('db-index')); }
+  }
   function renderIndex() {
+    placeSearch();
     const by = Object.fromEntries(state.datasets.map((d) => [d.id, d]));
     const known = new Set(GROUPS.flatMap((g) => g[1]));
     const groups = GROUPS.concat([['More', state.datasets.map((d) => d.id).filter((id) => !known.has(id))]]);
@@ -605,9 +620,49 @@
     return `search${qs ? `?${qs}` : ''}`;
   }
   const currentSearch = () => (parseHash()?.view === 'search' ? parseHash() : { q: '', tags: [], category: '', page: 1 });
-  function goSearch(s, pushEntry) {
+  const searchKey = (s) => `${full() ? 'full' : 'preview'}|${searchHash(s)}`;
+  function goSearch(s, pushEntry, how) {
     setHash(searchHash(s), pushEntry);
-    return renderSearch(s);
+    if (how?.reveal) scrollMemo.delete(searchKey(s));
+    return renderSearch(s, how);
+  }
+  // The search box right below the sticky header, with the first hits under it.
+  // Measured now: the header may have just wrapped (the Sign in link arrives with the account answer).
+  const revealSearch = () => { setHeadHeight(); $('gs-form').scrollIntoView({ block: 'start' }); };
+  // A lone Software hit shows its catalogue description (public data), read by its exact id: the snippet of a match in a
+  // URL says nothing about the tool. Kept in memory; a failed request is asked again next time.
+  let softwareRows = null;
+  async function softwareDescription(id) {
+    let rows = cache.software?.rows;
+    if (!rows) {
+      softwareRows ??= api('/v1/datasets/software/preview', { auth: false }).then(({ status, data }) => {
+        if (status !== 200 || !Array.isArray(data?.rows)) return null;
+        totals.software = data.entries ?? data.total_rows;
+        const count = document.querySelector('[data-n="software"]');
+        if (count) count.textContent = totals.software;
+        return data.rows;
+      });
+      rows = await softwareRows;
+      if (!rows) { softwareRows = null; return ''; }
+    }
+    const text = rows.find((r) => String(r.id) === id)?.description;
+    return nz(text) ? String(text) : '';
+  }
+  async function describeLoneHit(data, seq) {
+    const r = data.results[0];
+    const id = data.total === 1 && data.results.length === 1 && r.category === 'software' ? /^software\/(.+)$/.exec(r.link)?.[1] : null;
+    if (!id) return;
+    const li = $('db-panel').querySelector('.gs-res li');
+    const text = await softwareDescription(id);
+    if (!text || seq !== searchSeq || !li?.isConnected) return; // another search or view took its place meanwhile
+    const p = document.createElement('p');
+    p.className = 'gs-desc';
+    p.innerHTML = fmt(text);
+    for (const source of p.querySelectorAll('a')) {
+      if (source.hostname) source.textContent = source.hostname.replace(/^www\./, '');
+    }
+    const snip = li.querySelector('.gs-snip');
+    if (snip) snip.replaceWith(p); else li.append(p);
   }
   const marked = (snip) => {
     if (!snip) return '';
@@ -616,31 +671,37 @@
     return `<p class="gs-snip"><span class="lbl">${esc(snip.label)}</span> ${out + esc(snip.text.slice(at))}</p>`;
   };
   const TRY = ['BMW', 'Figure 02', 'logistics Germany', 'almacén', 'machine tending', 'Agility'];
-  async function renderSearch(s) {
+  // how: reveal brings the search box and the first hits into view; keepFilters leaves the filters as the reader had them.
+  async function renderSearch(s, { reveal = false, keepFilters = false } = {}) {
+    // Every render takes a turn, also one served from memory: an older answer arriving later never replaces it.
+    const seq = ++searchSeq;
     state.current = 'search';
-    $('gs-jump').hidden = true;
+    document.title = 'Search · whyhumanoid';
     renderIndex();
     if (dlg && dlg.open) closeDlg();
     const input = $('gs-q');
     if (document.activeElement !== input) input.value = s.q;
     const panel = $('db-panel');
-    const freeNote = 'Free search covers every free category in full and the public fields of every Deployments case. Subscribers search every field.';
+    panel.removeAttribute('aria-busy');
+    const freeNote = 'Free search covers all categories, including public summaries of deployments.';
     if (!s.q.trim() && !s.tags.length && !s.category) {
       panel.innerHTML = `<div class="db-panel-head"><div><h2>Search the database</h2><p>Robots, companies, deployments, tasks, places and sectors across every category, with names, aliases and every field. Spanish words such as almacén, logística or EE. UU. work too.</p>` +
         `<p class="db-hint">${full() ? 'You search every row of every category.' : `${freeNote} <b>Subscribers search every row.</b>`}</p></div></div>` +
         `<div class="gs-try"><span class="lbl">Try</span>${TRY.map((t) => `<a class="gs-chip" href="#${esc(searchHash({ q: t, tags: [], category: '', page: 1 }))}">${esc(t)}</a>`).join('')}</div>`;
+      if (reveal) revealSearch();
       return;
     }
-    const key = `${full() ? 'full' : 'preview'}|${searchHash(s)}`;
+    const key = searchKey(s);
     let data = searchMemo.get(key);
+    if (reveal && !scrollMemo.has(key)) revealSearch();
     if (!data) {
-      const seq = ++searchSeq;
       panel.setAttribute('aria-busy', 'true');
       if (!panel.querySelector('.gs-res, .gs-none')) panel.innerHTML = '<p class="db-empty">Searching…</p>';
       const qs = new URLSearchParams({ q: s.q, tags: s.tags.join(','), category: s.category, page: String(s.page) });
       const { status, data: body } = await api(`/v1/search?${qs}`);
+      if (seq !== searchSeq) return;
       panel.removeAttribute('aria-busy');
-      if (seq !== searchSeq || parseHash()?.view !== 'search') return;
+      if (parseHash()?.view !== 'search') return;
       if (status !== 200) { panelError('Search is not available right now. Try again in a moment.'); return; }
       data = body;
       searchMemo.set(key, data);
@@ -659,8 +720,10 @@
       ? `<div class="gs-group" role="group" aria-label="Category"><span class="lbl">Category</span>${data.categories.map((c) => `<button type="button" class="gs-chip" data-cat="${esc(c.id)}" aria-pressed="${c.active}">${esc(c.title)} <span class="n">${c.count}</span></button>`).join('')}</div>`
       : '';
     const facets = data.facets.map((f) => `<div class="gs-group" role="group" aria-label="${esc(f.label)}"><span class="lbl">${esc(f.label)}</span>${f.values.map((v) => `<button type="button" class="gs-chip" data-tag="${esc(v.id)}" aria-pressed="${v.active}">${esc(v.label)} <span class="n">${v.count}</span></button>`).join('')}</div>`).join('');
-    const openFilters = anyFilter || (window.matchMedia?.('(min-width: 701px)').matches ?? true);
-    const filters = cats || facets ? `<details class="gs-filters"${openFilters ? ' open' : ''}><summary>Filters${anyFilter ? ` · ${data.active.length + (data.category ? 1 : 0)} active` : ''}</summary><div class="gs-groups">${cats}${facets}</div></details>` : '';
+    // Closed by default, so the hits come first; open while the reader works in them, and as they were on Back.
+    const memo = scrollMemo.get(key);
+    const openFilters = memo?.filters || (keepFilters && panel.querySelector('.gs-filters')?.open);
+    const filters = (data.total > 1 || anyFilter) && (cats || facets) ? `<details class="gs-filters"${openFilters ? ' open' : ''}><summary>Filters${anyFilter ? ` · ${data.active.length + (data.category ? 1 : 0)} active` : ''}</summary><div class="gs-groups">${cats}${facets}</div></details>` : '';
     // A published dataset provider (16 Dec 2026) shows its evidence status, review date, full limitations and sources
     // with the result, never only inside a cut snippet.
     const providerBlock = (p) => !p ? '' :
@@ -668,21 +731,17 @@
       `<p class="gs-lim"><span class="lbl">Limitations</span> ${esc(p.limitations)}</p>` +
       `<p class="gs-src"><span class="lbl">Sources</span> ${p.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.title)}</a>`).join(' · ')}</p></div>`;
     const results = data.results.map((r) => `<li><div class="gs-meta"><span class="lbl">${esc(r.category_title)}</span>${r.provider ? '<span class="lbl">Data provider</span>' : ''}</div><a class="gs-title" href="${r.link.startsWith('/') ? `https://whyhumanoid.com${esc(r.link)}` : `#${esc(r.link)}`}" data-res>${esc(r.title)}</a>${r.subtitle ? `<div class="gs-sub">${esc(r.subtitle)}</div>` : ''}${marked(r.snippet)}${providerBlock(r.provider)}</li>`).join('');
-    const none = `<div class="gs-none db-empty"><p>No results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
+    const none = `<div class="gs-none db-empty"><p>${anyFilter ? 'Remove a filter or try' : 'Try'} a shorter name or a different keyword.</p></div>`;
     const pager = data.pages > 1
       ? `<nav class="gs-pager" aria-label="Result pages"><button type="button" class="btn ghost" data-page="${data.page - 1}"${data.page <= 1 ? ' disabled' : ''}>Previous</button><span class="lbl">${from}–${to} of ${data.total} · page ${data.page} of ${data.pages}</span><button type="button" class="btn ghost" data-page="${data.page + 1}"${data.page >= data.pages ? ' disabled' : ''}>Next</button></nav>`
       : '';
     panel.innerHTML =
-      `<div class="db-panel-head"><div><span class="lbl">Search · ${visitor ? 'free data' : 'every row'}</span><h2 id="gs-head" tabindex="-1">${data.total} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
-      `<p class="db-hint">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'Every row and field of every category.'}</p></div></div>` +
+      `<h2 id="gs-head" class="gs-head" tabindex="-1">${data.total || 'No'} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
       activeChips + filters +
-      (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none);
-    const memo = scrollMemo.get(key);
-    if (memo !== undefined) { window.scrollTo(0, memo); scrollMemo.delete(key); }
-    // Under the search box: how many results there are, and a way down to them (they sit below the categories).
-    const jump = $('gs-jump');
-    jump.textContent = `${data.total} result${data.total === 1 ? '' : 's'} below ↓`;
-    jump.hidden = false;
+      (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none) +
+      `<p class="db-hint gs-note">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'You search every row and field of every category.'}</p>`;
+    if (memo) { window.scrollTo(0, memo.y); scrollMemo.delete(key); } else if (reveal) revealSearch();
+    if (data.total === 1) describeLoneHit(data, seq);
   }
   $('db-panel').addEventListener('click', (e) => {
     if (state.current !== 'search') return;
@@ -690,7 +749,7 @@
     const el = e.target.closest('[data-tag],[data-cat],[data-rm-tag],[data-rm-cat],[data-clear],[data-page],[data-res],[data-access]');
     if (!el) return;
     if (el.hasAttribute('data-access')) { $('access').scrollIntoView({ block: 'start' }); ($('email').offsetParent ? $('email') : $('checkout')).focus({ preventScroll: true }); return; }
-    if (el.hasAttribute('data-res')) { scrollMemo.set(`${full() ? 'full' : 'preview'}|${searchHash(s)}`, window.scrollY); return; }
+    if (el.hasAttribute('data-res')) { scrollMemo.set(searchKey(s), { y: window.scrollY, filters: Boolean($('db-panel').querySelector('.gs-filters')?.open) }); return; }
     e.preventDefault();
     if (el.dataset.tag) { const t = el.dataset.tag; s.tags = s.tags.includes(t) ? s.tags.filter((x) => x !== t) : [...s.tags, t]; s.page = 1; }
     else if (el.dataset.cat) { s.category = s.category === el.dataset.cat ? '' : el.dataset.cat; s.page = 1; }
@@ -699,11 +758,11 @@
     else if (el.hasAttribute('data-clear')) { s.tags = []; s.category = ''; s.page = 1; }
     else if (el.dataset.page) {
       s.page = Number(el.dataset.page);
-      goSearch(s, true).then(() => { $('db-panel').scrollIntoView({ block: 'start' }); $('gs-head')?.focus({ preventScroll: true }); });
+      goSearch(s, true, { reveal: true }).then(() => $('gs-head')?.focus({ preventScroll: true }));
       return;
     }
     const focusKey = el.dataset.tag || el.dataset.cat;
-    goSearch(s, true).then(() => {
+    goSearch(s, true, { keepFilters: true }).then(() => {
       // Keep the keyboard where it was: on the same chip, or on the search box when the chip went away.
       const again = focusKey && $('db-panel').querySelector(`[data-tag="${CSS.escape(focusKey)}"],[data-cat="${CSS.escape(focusKey)}"]`);
       (again || $('gs-q')).focus({ preventScroll: true });
@@ -713,9 +772,11 @@
     e.preventDefault();
     clearTimeout(typing);
     const s = currentSearch();
-    goSearch({ ...s, q: $('gs-q').value.trim(), page: 1 }, true).then(() => $('db-panel').scrollIntoView({ block: 'start' }));
+    goSearch({ ...s, q: $('gs-q').value.trim(), page: 1 }, true, { reveal: true }).then(() => {
+      // On a touch screen the keyboard would cover the hits: leave the box, for the result count.
+      if (window.matchMedia?.('(pointer: coarse)').matches) $('gs-head')?.focus({ preventScroll: true });
+    });
   });
-  $('gs-jump').addEventListener('click', () => { $('db-panel').scrollIntoView({ block: 'start' }); $('gs-head')?.focus({ preventScroll: true }); });
   $('gs-q').addEventListener('input', () => {
     clearTimeout(typing);
     typing = setTimeout(() => {
@@ -723,7 +784,7 @@
       const s = currentSearch();
       const q = $('gs-q').value.trim();
       if (!onSearch && !q) return;
-      goSearch({ ...s, q, page: 1 }, !onSearch);
+      goSearch({ ...s, q, page: 1 }, !onSearch, { reveal: true });
     }, 300);
   });
   document.addEventListener('keydown', (e) => {
@@ -815,7 +876,7 @@
     if (r.view === 'robot') await showRobot(r.id);
     else if (r.view === 'company') await showCompany(r.id);
     else if (r.view === 'record') await showRecord(r.dataset, r.id);
-    else if (r.view === 'search') await renderSearch(r);
+    else if (r.view === 'search') await renderSearch(r, { reveal: !force });
     else if (r.view === 'reports') await showReports(r.service);
     else if (r.view === 'order') await showOrder(r.id);
     else if (r.view === 'request') await showRequest(r.id);
@@ -829,7 +890,6 @@
     else if (r.view === 'watchlists') await showWatchlists(r.id);
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
-    if (r.view !== 'search') $('gs-jump').hidden = true;
   }
 
   // ---- Deployment case history (1 Dec 2026, ops/deployments/history-contract.md) ---------------------------------------
@@ -4608,6 +4668,9 @@
     }
     // The home page's search form sends /app/?q=...: open the search with it.
     if (params.has('q') && !location.hash) history.replaceState(null, '', `${location.pathname}#${searchHash({ q: params.get('q').trim(), tags: [], category: '', page: 1 })}`);
+    // A direct search shows its box and words at once, before the service answers.
+    placeSearch();
+    if (parseHash()?.view === 'search') $('gs-q').value = parseHash().q;
     const [list, plan] = await Promise.all([api('/v1/datasets', { auth: false }), api('/v1/billing/plan', { auth: false })]);
     if (list.status !== 200) return notice(`The service is not available right now. Please try again in a few minutes, or write to ${SUPPORT}.`, true);
     state.datasets = list.data.datasets;
@@ -4618,11 +4681,12 @@
     await refresh();
     if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();
     // A robot or company link opened directly lands on its view, below the account panel.
-    if (['robot', 'company'].includes(parseHash()?.view) || (parseHash()?.view === 'search' && location.hash.includes('='))) $('db-panel').scrollIntoView({ block: 'start' });
+    if (parseHash()?.view === 'search') revealSearch();
+    if (['robot', 'company'].includes(parseHash()?.view)) $('db-panel').scrollIntoView({ block: 'start' });
     // A case or milestone link opened directly (a new tab or a reload) lands on its target, below the header.
     if (['case', 'updates'].includes(parseHash()?.view)) revealRoute();
     // Entry counts in the category list, from the public previews (cached by the API for 5 minutes).
-    state.datasets.filter((d) => d.id !== 'humanoids' && !cache[d.id]).forEach((d) => api(`/v1/datasets/${d.id}/preview`, { auth: false }).then(({ status, data }) => {
+    state.datasets.filter((d) => d.id !== 'humanoids' && !cache[d.id] && !(d.id === 'software' && softwareRows)).forEach((d) => api(`/v1/datasets/${d.id}/preview`, { auth: false }).then(({ status, data }) => {
       if (status !== 200) return;
       // Entries, not rows: a directory's topical memberships (a world model that is also a software entry) count once.
       totals[d.id] = data.entries ?? data.total_rows;
@@ -4693,7 +4757,7 @@
     $('email').focus({ preventScroll: true });
   });
   $('signout').addEventListener('click', () => signOut());
-  $('db-index').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); setHash(a.dataset.id, true); show(a.dataset.id); });
+  $('db-index').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); const below = parseHash()?.view === 'search'; setHash(a.dataset.id, true); show(a.dataset.id); if (below) { renderAccess(); $('db-panel').scrollIntoView({ block: 'start' }); } });
   // Relation links are plain #links: each click is a history entry, so Back returns to the previous view.
   // The case history views reveal their own target (a milestone, else the panel) below the header; nothing scrolls after.
   const go = () => render().then(() => { const view = parseHash()?.view; if (['reports', 'order', 'request'].includes(view)) scrollToReport(); else if (['case', 'updates'].includes(view)) revealRoute(); else if (!['dataset', 'search'].includes(view)) $('db-panel').scrollIntoView({ block: 'start' }); });

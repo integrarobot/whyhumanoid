@@ -2,7 +2,7 @@
 // Mobile and responsive check in a real browser (Playwright), read-only: it only loads public pages.
 //   node tools/verify-mobile.mjs [--base https://whyhumanoid.com] [--shots <dir>]
 // Find first (Javier, 23 and 25 Nov 2026):
-//   - home: title, intro, search, the primary browse action, and search-all come before the two paths and
+//   - home: title, intro, global search and the primary browse action come before the two paths and
 //     the statistics; on phones the search field and the primary action sit in the first viewport (320 x 640: the
 //     search field at least); the Why Humanoid? Daily band comes after the two paths and right before the statistics
 //     (2 Dec 2026);
@@ -10,7 +10,7 @@
 //     an explicit Categories button (aria-expanded, aria-controls) that opens all categories with 44 px targets; keyboard
 //     (Enter, Tab, Escape returns focus), click outside, focus leaving and choosing a link close it;
 //   - no horizontal page overflow at any size, with the menu open or closed;
-//   - journeys: menu -> Deployments -> Back; local search "Atlas"; NEO dossier -> permanent page -> Back; the evolution
+//   - journeys: menu -> Deployments -> Back; search form with "Atlas"; NEO dossier -> permanent page -> Back; the evolution
 //     carousel is not covered by the closed header; the two offers keep the full width.
 import { createRequire } from 'node:module';
 
@@ -165,13 +165,16 @@ for (const [w, h] of [[390, 844], [1366, 900]]) {
     check(new URL(p.url()).pathname === '/method/', `${w}: generated header menu -> Research -> Back to Method`);
     await p.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   }
-  // Local search.
+  // One search: its button is visible beside the box, and typing leaves the selected robots alone.
+  const rowCount = () => p.evaluate(() => [...document.querySelectorAll('#rows .row')].filter((r) => r.offsetParent !== null).length);
+  const before = await rowCount();
   await p.fill('#q', 'Atlas');
   await p.waitForTimeout(400);
-  const rows = await p.evaluate(() => [...document.querySelectorAll('#humanoids .row, .rows .row')].filter((r) => r.offsetParent !== null).length);
-  check(rows >= 1 && rows < 50, `${w}: search "Atlas" filters the catalogue (${rows} rows)`);
+  check(before > 0 && await rowCount() === before, `${w}: the global search does not filter the selected robots (${before} rows)`);
+  const sb = await p.locator('#home-search button[type=submit]').boundingBox(), qb = await p.locator('#q').boundingBox();
+  check(sb && qb && sb.x + sb.width <= w && sb.height >= 44 && sb.x > qb.x && Math.abs(sb.y + sb.height / 2 - qb.y - qb.height / 2) < 4, `${w}: the Search button sits beside the box`);
+  await p.fill('#q', '');
   // NEO dossier -> permanent page -> Back.
-  await p.fill('#q', 'NEO');
   await p.locator('#rows .row').filter({ has: p.getByText('NEO', { exact: true }) }).first().click();
   await p.waitForTimeout(500);
   const dossierOpen = await p.evaluate(() => /NEO/.test(document.querySelector('.dossier')?.textContent || ''));

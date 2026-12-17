@@ -233,12 +233,19 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   if (!sc.length || sc.some((c) => c.auth)) failures.push('search: visitor search missing or sent with a session');
   if (d.querySelectorAll('.gs-res li').length !== 3) failures.push('search: visitor results not shown');
   if (!/Free search covers/.test(d.getElementById('db-panel').textContent)) failures.push('search: free-data note missing for visitors');
-  if (d.getElementById('gs-jump').hidden || !/^3 results below/.test(d.getElementById('gs-jump').textContent)) failures.push('search: result count under the search box missing');
+  if (!/^3 results for “totes”/.test(d.getElementById('gs-head').textContent) || /results? below/.test(d.querySelector('main').textContent)) failures.push('search: result count missing, or a way down to the results is still offered');
+  // The hits come right after the search box: no category list, account panel, subscription note or open filters before.
+  const order = ['gs-form', 'db-panel', 'db-index', 'access'].map((id) => d.getElementById(id));
+  if (order.some((n, i) => i && !(order[i - 1].compareDocumentPosition(n) & w.Node.DOCUMENT_POSITION_FOLLOWING))) failures.push('search: something comes before the results');
+  if (!(d.querySelector('.gs-res').compareDocumentPosition(d.querySelector('.gs-note')) & w.Node.DOCUMENT_POSITION_FOLLOWING)) failures.push('search: the subscription note comes before the results');
+  if (!d.querySelector('.gs-filters') || d.querySelector('.gs-filters').open) failures.push('search: filters missing or open by default');
   if (d.querySelector('.gs-snip mark')?.textContent !== 'totes' || d.querySelector('.gs-snip b')) failures.push('search: snippet not highlighted or not escaped');
+  d.querySelector('.gs-filters').open = true;
   d.querySelector('[data-tag="sector:automotive"]').click();
   await wait(200);
   if (!decodeURIComponent(w.location.hash).includes('tags=sector:automotive')) failures.push('search: tag chip did not update the address');
   if (!d.querySelector('[data-rm-tag="sector:automotive"]')) failures.push('search: active chip missing');
+  if (!d.querySelector('.gs-filters').open) failures.push('search: choosing a filter closed the filters');
   d.querySelector('[data-clear]').click();
   await wait(200);
   if (w.location.hash.includes('tags=')) failures.push('search: clear all did not remove the filters');
@@ -249,6 +256,10 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   w.history.back();
   await wait(300);
   if (!w.location.hash.startsWith('#search?q=totes') || d.querySelectorAll('.gs-res li').length !== 3) failures.push(`search: Back did not restore the previous search (${w.location.hash})`);
+  // Any other view gets its usual order back.
+  w.location.hash = '#software';
+  await wait(300);
+  if (!(d.getElementById('access').compareDocumentPosition(d.getElementById('gs-form')) & w.Node.DOCUMENT_POSITION_FOLLOWING) || !(d.getElementById('db-index').compareDocumentPosition(d.getElementById('db-panel')) & w.Node.DOCUMENT_POSITION_FOLLOWING)) failures.push('search: leaving it did not restore the order of the page');
   dom.window.close();
 }
 {

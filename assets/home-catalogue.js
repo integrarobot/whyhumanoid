@@ -20,7 +20,7 @@
 
   const robotName = m => isNA(m.robot) || m.robot === 'Unnamed' ? 'Undisclosed model' : m.robot;
   const slugOf = m => 'r-' + (m.lab + '-' + robotName(m)).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '-' + m.id;
-  MODELS.forEach(m => { m.slug = slugOf(m); const pr = PRESENT[m.id]; m.name = DATA.shortNames?.[m.id] || pr?.name || robotName(m); m.hay = [m.lab, m.name, pr?.name, robotName(m), F(m,'Country'), m.c.join(' '), F(m,'Software'), F(m,'Platform / mobility'), F(m,'Model checked')].join(' ').toLowerCase(); });
+  MODELS.forEach(m => { m.slug = slugOf(m); const pr = PRESENT[m.id]; m.name = DATA.shortNames?.[m.id] || pr?.name || robotName(m); });
   const byId = new Map(MODELS.map(m => [m.id, m]));
   const bySlug = new Map(MODELS.map(m => [m.slug, m]));
   const FEATURED = DATA.homeFeatured.map(item => byId.get(item.id));
@@ -28,11 +28,10 @@
   const featuredOrder = new Map(FEATURED.map((m, i) => [m.id, i]));
 
   // Estado
-  const st = { q: '', mob: 'all', country: 'all', ver: 'all', sort: 'featured', sel: null };
+  const st = { mob: 'all', country: 'all', ver: 'all', sort: 'featured', sel: null };
   const MOBS = ['Bipedal', 'Wheeled', 'Bipedal or wheeled', 'Torso or arms', 'DIY or open', 'Software or other', 'No data'];
 
   function match(m) {
-    if (st.q) { const terms = st.q.toLowerCase().split(/\s+/).filter(Boolean); if (!terms.every(t => m.hay.includes(t))) return false; }
     if (st.mob !== 'all' && m.mob !== st.mob) return false;
     if (st.country === 'none' && m.c.length) return false;
     if (st.country !== 'all' && st.country !== 'none' && !m.c.includes(st.country)) return false;
@@ -134,9 +133,8 @@
     $('#count').hidden = list.length === FEATURED.length;
     $('#count').textContent = list.length === FEATURED.length ? '' : `${list.length} of ${FEATURED.length} selected robots`;
     $('#empty').hidden = list.length > 0;
-    const filtered = st.q || st.mob !== 'all' || st.country !== 'all' || st.ver !== 'all' || st.sort !== 'featured';
+    const filtered = st.mob !== 'all' || st.country !== 'all' || st.ver !== 'all' || st.sort !== 'featured';
     $('#reset').hidden = !filtered;
-    $('#q-clear').hidden = !st.q;
     document.querySelectorAll('#f-mob .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.mob === st.mob));
     document.querySelectorAll('#bars .bar').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === st.country));
     renderChart();
@@ -372,24 +370,23 @@
   }
 
   // Eventos
-  let qT;
-  $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { st.q = e.target.value.trim(); renderRows(); }, 90); });
-  // The same words in the global search of the full database app (visitors search the free data there).
-  $('#q').addEventListener('input', e => { const v = e.target.value.trim(); $('#q-all').href = v ? `/app/#search?${new URLSearchParams({ q: v })}` : '/app/#search'; });
-  $('#q').addEventListener('keydown', e => {
-    if (e.key === 'Enter') { const first = sorted(FEATURED.filter(match))[0]; if (first) select(first.id, { scroll: true }); }
-    if (e.key === 'Escape') { e.target.value = ''; st.q = ''; renderRows(); }
-  });
-  $('#q-clear').addEventListener('click', () => { $('#q').value = ''; st.q = ''; renderRows(); $('#q').focus(); });
+  // One search (17 Dec 2026): the form sends the words to the global search of the app (/app/?q=), over every category.
+  // It never filters the selected robots below, which keep their own filters.
+  const q = $('#q'), syncClear = () => { $('#q-clear').hidden = !q.value; };
+  q.addEventListener('input', syncClear);
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; syncClear(); } });
+  $('#q-clear').addEventListener('click', () => { q.value = ''; syncClear(); q.focus(); });
+  $('#home-search').addEventListener('submit', e => { q.value = q.value.trim(); syncClear(); if (!q.value) { e.preventDefault(); q.focus(); } });
+  window.addEventListener('pageshow', syncClear); // Back can bring the typed words back
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && !/input|select|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); }
+    if (e.key === '/' && !/input|select|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
     if (e.key === 'Escape' && $('#dossier').classList.contains('open')) closeSheet();
   });
   $('#f-mob').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.mob = b.dataset.mob; renderRows(); });
   $('#f-country').addEventListener('change', e => { st.country = e.target.value; renderRows(); });
   $('#f-ver').addEventListener('change', e => { st.ver = e.target.value; renderRows(); });
   $('#f-sort').addEventListener('change', e => { st.sort = e.target.value; renderRows(); });
-  function resetAll() { st.q = ''; st.mob = 'all'; st.country = 'all'; st.ver = 'all'; st.sort = 'featured'; $('#q').value = ''; $('#f-country').value = 'all'; $('#f-ver').value = 'all'; $('#f-sort').value = 'featured'; renderRows(); }
+  function resetAll() { st.mob = 'all'; st.country = 'all'; st.ver = 'all'; st.sort = 'featured'; $('#f-country').value = 'all'; $('#f-ver').value = 'all'; $('#f-sort').value = 'featured'; renderRows(); }
   $('#reset').addEventListener('click', resetAll);
   $('#empty-reset').addEventListener('click', resetAll);
   $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) select(+b.dataset.id); });
