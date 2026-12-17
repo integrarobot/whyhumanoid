@@ -45,11 +45,11 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
 <table class="report-contents dv-cases"><thead><tr><th scope="col">${esc(t.casebookTable[0])}</th><th scope="col">${esc(t.casebookTable[1])}</th></tr></thead><tbody>${rows}</tbody></table>
 ${sheets ? `<div class="svc-actions">${sheets}</div>` : ''}</section>
 <section id="questions" class="svc-faq"><h2>${esc(t.faqH2)}</h2>${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${trusted(a)}</p></details>`).join('')}</section>
-<section id="request" class="svc-finish"><div><h2>${esc(t.orderCta)}</h2>
+<section id="request" class="svc-finish"><div><h2>${es && GATES.spanishForm ? '¿Prefieres escribirnos por correo?' : esc(t.orderCta)}</h2>
 <p>${es ? 'Al abrir el correo encontrarás cuatro apartados. Cuéntanos qué fabrica tu empresa y qué te gustaría averiguar. Para este primer contacto basta con información pública.' : 'The email draft has four prompts. Tell us what your company makes and what you want to find out. Please share only public information at this stage.'}</p>
 <ul>${fields.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
 <p>${es ? 'Si usas el correo en el navegador, puedes escribir directamente a' : 'If you use webmail, email us directly at'} <a href="mailto:${address}">${address}</a>.</p></div>
-<div class="svc-actions">${button(contact, es ? 'Preparar el correo' : 'Open email draft')}</div>
+<div class="svc-actions">${es && GATES.spanishForm ? button(orderUrl(lang), 'Abrir el formulario privado') : ''}${button(contact, es ? 'Preparar el correo' : 'Open email draft')}</div>
 <p class="svc-small">${es ? 'Revisa el borrador y envíalo desde tu cuenta de correo. Te responderemos por esa misma vía.' : 'Review and send the draft from your email account. We will reply by email.'}</p>${orderNote}</section>
 <aside class="svc-cross"><p>${trusted(t.related)}</p></aside>
 </article>`;
