@@ -8368,7 +8368,7 @@
       "editions": [
         "source:undated:simulators-tools"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 8,
       "cells": 79,
       "private_cells": 79,
@@ -8377,6 +8377,50 @@
       "private_payload": {
         "sha256": "6fe3359bdb257514cadaeb3f87837fc9fcf02445271b6480e81d6d0f5b6cb085",
         "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261217-simulators-tools-01",
+        "public_plan_sha256": "76372076404fb68eaa790e12e4baa0ff6994d748eb81d2fafc515e0484a5c9da",
+        "private_payload_sha256": "6fe3359bdb257514cadaeb3f87837fc9fcf02445271b6480e81d6d0f5b6cb085",
+        "cells_checked": 79,
+        "differences": 0,
+        "neighbour_cells_checked": 17,
+        "unexpected_changes": 0,
+        "live_market_changes": {
+          "Investment": 1
+        },
+        "plan_merge": "a7d2b7a5f7ad1dcb7a6b3cc9e9fe91bddb107fd1",
+        "plan_pr": 953,
+        "ci": 50174468911,
+        "workbook_modified_time": "2026-12-17T23:07:22.624Z",
+        "cells_written": 79,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. Matched across 74 tabs, including unchanged neighbours. One live market field moved.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261217-simulators-tools-01",
+        "public_plan_sha256": "76372076404fb68eaa790e12e4baa0ff6994d748eb81d2fafc515e0484a5c9da",
+        "private_payload_sha256": "6fe3359bdb257514cadaeb3f87837fc9fcf02445271b6480e81d6d0f5b6cb085",
+        "cells_checked": 79,
+        "differences": 0,
+        "neighbour_cells_checked": 17,
+        "unexpected_changes": 0,
+        "live_market_changes": {
+          "Investment": 1
+        }
+      },
+      "publication": {
+        "pr": 954,
+        "commit": "455279fb7f2ab8f5146c1e02e6e9c87acb0734c9",
+        "ci": 50180110941,
+        "pages": 50185616488,
+        "checked_at": "2026-12-17T23:44:51.348Z",
+        "verified_routes": 59,
+        "public_atlas_sha256": "e4aaa15ed86047c47f73fabc9c85dbec121725cb07a9a849b93db1e24f06c55d",
+        "scope": "Static Simulators atlas and public MCP. No D1 import."
       }
     },
     {

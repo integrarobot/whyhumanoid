@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261218-0045-simuladores-herramientas",
+  "tarea": "Incorporar a Simulators los doce proyectos de física, robótica y control propuestos por Javier.",
+  "origen": "Javier, 17 de diciembre de 2026.",
+  "fecha": "2026-12-18T00:45:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Simulators pasa de 29 a 36 herramientas con Rapier, LeRobot, PythonRobotics, Pinocchio, Rerun, DifferentialEquations.jl y OpenModelica.",
+    "La guía reúne los doce proyectos alrededor de dos agarres grabados. La calculadora explica los 430.000× de Genesis y los 14,33× de media por entorno."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Guía de agarre",
+      "url": "https://whyhumanoid.com/simulators/#robotics-tools"
+    },
+    {
+      "etiqueta": "Calculadora",
+      "url": "https://whyhumanoid.com/simulators/#simulation-speed"
+    },
+    {
+      "etiqueta": "Ensayos de ManiSkill",
+      "url": "https://whyhumanoid.com/simulators/labs/manipulation-runs/?producer=maniskill&seed=2"
+    }
+  ],
+  "despliegue": [
+    "Plan #953 con CI 50174468911. Web #954 con CI 50180110941, fusión 455279fb7f2ab8f5146c1e02e6e9c87acb0734c9 y Pages 50185616488."
+  ],
+  "verificaciones": [
+    "79 celdas del maestro releídas sin diferencias. Coinciden las 59 páginas, el catálogo público y MCP.",
+    "172 comprobaciones de navegador superadas. Se verificaron la portada, el mapa web y nueve archivos públicos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Publicación verificada. No se requiere ninguna acción de Javier."
+}
