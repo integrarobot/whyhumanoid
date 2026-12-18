@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261218-1108-informes-despliegue-es-en",
+  "tarea": "Venta de informes de despliegue de robots en español e inglés",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-18T11:08:59+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Dos páginas con la plantilla de diversificación, muestra de 20 páginas y diez fichas en cada idioma.",
+    "Simulador de inversión, consulta comercial y acceso al diagnóstico con sus condiciones vigentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/"
+    },
+    {
+      "etiqueta": "PR 980",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/980"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en 1b629c2158. Fusión a9d58d7032. Pages 50272665496 completado."
+  ],
+  "verificaciones": [
+    "59 comprobaciones públicas, incluidos 24 PDF, y ocho pruebas de navegador entre 320 y 1440 píxeles."
+  ],
+  "pendientes": [
+    "El envío de consultas se simuló. No se tramitaron pedidos ni cobros reales."
+  ],
+  "siguiente_accion": "Usar la muestra en el idioma del cliente para preparar su primera prueba."
+}
