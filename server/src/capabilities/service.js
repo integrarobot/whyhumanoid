@@ -180,6 +180,22 @@ function otherInterfaceLeads(file, q) {
   } : {};
 }
 
+// The territory count and the listed offers are different populations (18 Dec 2026). The count is the catalogue search
+// for the task across all models (no robot filter, withdrawn removed first); the list is the offers linked to the
+// selected entries, not filtered by territory. The overlap is decided per offer id with the same rule as the count:
+// current version, not withdrawn, same task_ref and a stated territory that leaves out the code. Coverage that is not
+// established is never outside.
+function territoryPopulations(live, t, code, offers) {
+  const inCount = (o) => { const v = currentVersion(live.offers, refId(o.ref)); return Boolean(v) && v.offer_status !== 'withdrawn' && v.task_ref === t.id && territoryMatch(v, code) === 'outside_stated_territory'; };
+  const overlap = offers.filter(inCount).map((o) => o.ref);
+  const n = offers.length;
+  return {
+    count_scope: { search: 'catalogue_task', task_ref: t.id, models: 'all', robot_filter_applied: false, withdrawn: 'removed' },
+    linked_offers: { shown: n, coverage_not_established: offers.filter((o) => ['project_country_only', 'not_established'].includes(o.territory_match)).length, also_in_count: overlap.length, also_in_count_refs: overlap },
+    meaning: `For ${code} the task-wide count covers all models. Of ${n} linked offer${n === 1 ? '' : 's'} shown, ${overlap.length} ${overlap.length === 1 ? 'is' : 'are'} in that count. Unknown coverage is never an exclusion.`,
+  };
+}
+
 const RUN = {
   find_capabilities(file, live, q) {
     return { total: q.selected.length, capabilities: q.selected.map((c) => capabilityView(file, live, c)), supported_tasks: taskList(file), note: 'In review order, not ranked. The evidence stage says what is documented, not how well it works.' };
@@ -257,7 +273,7 @@ const RUN = {
       candidates,
       requirements,
       offers,
-      ...(territory ? { territory: { code: territory, offers_excluded_by_stated_territory: found.excluded.outside_stated_territory } } : {}),
+      ...(territory ? { territory: { code: territory, offers_excluded_by_stated_territory: found.excluded.outside_stated_territory, ...territoryPopulations(live, t, territory, offers) } } : {}),
       gaps,
       validation: t.validation,
       next_checks: t.next_checks.map((c) => ({ ...c, closes: c.closes.filter((u) => open.has(u)) })).filter((c) => c.closes.length),
