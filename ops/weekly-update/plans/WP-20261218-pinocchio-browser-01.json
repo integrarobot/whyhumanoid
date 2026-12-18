@@ -1,0 +1,94 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-pinocchio-browser-01",
+  "created_at": "2026-12-18T05:53:09Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-17T23:07:22.624Z",
+    "scope": "Simulators only. Set the Pinocchio browser launch route and review date. Keep the profile identifier and all other fields."
+  },
+  "private_payload": {
+    "delivery": "Private task directory outside Git, retained by the native writer.",
+    "cells": 3,
+    "sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:pinocchio-browser",
+      "url": "https://whyhumanoid.com/simulators/",
+      "title": "Pinocchio in the browser",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "pinocchio",
+      "edition_id": "source:undated:pinocchio-browser",
+      "order": 1,
+      "title": "Pinocchio",
+      "link": "https://github.com/Mostafasaad1/pinocchio-js",
+      "new_information": "Compute gravitational compensation torques for a two-link arm using the community WebAssembly port of Pinocchio.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 36"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "pinocchio",
+      "kind": "update_cells",
+      "sheet": "Simulators",
+      "row": 36,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "34c3dffcc56d3423dd672022dd23ea37a1ea86a64e218949dd304e236c79f316"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "private": true,
+          "proposed_hmac": "cd2c0b71413c6a49646263dbaf97f775651918669ca722921bd53cf202adcf62",
+          "expected_previous_hmac": "f062635f513bf6f75f876721a05722dac59c6808776184474751111ca6b8c36f"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0cb85da983c580230aa9914a412f204f22dccf0c551ab6775b16edc59bc5b581"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "dc8cc71f8c7d0322cf5ebcea99fb13c803acb9b7673c3acdf8dde75e97053197",
+          "expected_previous_hmac": "643074e711f3fff5f388379c510a7f443e7e1eda2954753660036eec5f841fb7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Mostafasaad1/pinocchio-js",
+          "publisher": "Pinocchio-js contributors",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}
