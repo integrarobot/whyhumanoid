@@ -1,0 +1,61 @@
+/* Components manufacturing evidence: compact, dark, native controls. */
+.cmf-sum { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; margin: .5rem 0; padding: 0; }
+.cmf-sum b { font-size: 1.25em; margin-right: .25rem; }
+.cmf-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1rem; margin: .75rem 0; }
+.cmf-filter label { display: flex; flex-direction: column; gap: .2rem; font-size: .85em; min-width: 10rem; flex: 1 1 10rem; }
+.cmf-filter input, .cmf-filter select, .cmf-filter button { color-scheme: dark; background: var(--ink-1); color: inherit; border: 1px solid var(--line-2); border-radius: 4px; padding: .35rem .5rem; font: inherit; max-width: 100%; }
+.cmf-filter button { cursor: pointer; flex: 0 0 auto; }
+.cmf-filter select:focus-visible, .cmf-filter button:focus-visible, .cmf summary:focus-visible, .cmf-prod summary:focus-visible, .cmf-same summary:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+.cmf-list { display: grid; gap: .4rem; }
+.cmf-maker { border: 1px solid var(--line-2); border-radius: 6px; padding: .4rem .75rem; }
+.cmf-maker > summary, .cmf-more > summary { cursor: pointer; }
+.cmf-name { font-weight: 600; }
+.cmf-card { border-top: 1px solid var(--line-2); padding: .6rem 0; }
+.cmf-card-h { margin: 0 0 .3rem; }
+.cmf-scope { display: inline-block; font-size: .75em; font-weight: 600; letter-spacing: .02em; padding: .1rem .45rem; border-radius: 999px; border: 1px solid currentColor; vertical-align: middle; }
+.cmf-scope-model { color: var(--accent, var(--bone)); }
+.cmf-scope-family { color: var(--bone-2); }
+.cmf-scope-company { color: var(--bone-3); }
+.cmf-kv { margin: .3rem 0; }
+.cmf-prods { margin: .3rem 0; overflow-wrap: anywhere; }
+.cmf-src { margin: .1rem 0 0; padding-left: 1.1rem; font-size: .9em; overflow-wrap: anywhere; }
+.cmf-more { margin: .4rem 0; }
+.cmf-more ul { margin: .2rem 0 .4rem; padding-left: 1.1rem; }
+.cmf-empty { font-style: italic; }
+@media (max-width: 600px) {
+  .cmf-filter label { min-width: 100%; }
+  .cmf-maker { padding: .4rem .5rem; }
+}
+
+.cmf [hidden]{display:none!important}
+.cmf{scroll-margin-top:7rem;margin:2.5rem 0}
+.cmf .fine,.cmf-prod .fine,.cmf-same .fine{font-size:14px;color:var(--bone-3)}
+.cmf-filter input,.cmf-filter select{min-width:0;width:100%;height:42px}
+.cmf-filter label:last-of-type{flex-grow:2}
+.cmf-filter button{height:42px}
+.cmf-maker summary .fine{margin-left:.5em}
+.cmf-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmf-maker[open]{grid-column:1/-1}
+.cmf-maker{min-width:0;overflow-wrap:anywhere;padding:.8rem 1rem}
+.cmf .cmf-maker[open]>.cmf-card{margin-top:.75rem}
+.cmf .cmf-kv{display:grid}
+.cmf .sec-h p{max-width:62ch}
+.cmf-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.4rem 0}
+.cmf-examples p{font-size:15px;color:var(--bone-2);margin:.35rem 0}
+.cmf-examples a{font-weight:600}
+@media(max-width:780px){.cmf-list,.cmf-examples{grid-template-columns:1fr}.cmf-maker summary .fine{display:block;margin-left:1.45em}}
+.cmf .cmf-maker summary .fine{display:inline;font-size:13px;margin:0 0 0 .45rem}
+.cmf .cmf-maker summary{line-height:1.55}
+.cmf .cmf-maker{padding:.58rem .8rem}
+.cmf .cmf-maker[open]{background:var(--ink-1);border-color:var(--amber)}
+.cmf .cmf-maker summary:hover,.cmf-examples a,.cmf-scope-model{color:var(--amber-hi)}
+.cmf .cmf-sum b{font-family:var(--f-mono);color:var(--amber-hi)}
+.cmf .cmf-sum{font-size:14px}
+.cmf .cmf-filter label{color:var(--bone-2)}
+.cmf .cmf-filter input,.cmf .cmf-filter select{color:var(--bone)}
+.cmf .cmf-list{align-items:start}
+.cmf-examples{border-top:1px solid var(--line);padding-top:1.25rem}
+@media(max-width:780px){.cmf .cmf-maker summary .fine{display:block;margin-left:1.4em}}
+.cmf-examples ul{padding:0;margin:.6rem 0;list-style:none}
+.cmf-examples li{font-size:14px;line-height:1.75;font-variant-numeric:tabular-nums}
+.cmf-examples li a{color:var(--bone);font-weight:500}
