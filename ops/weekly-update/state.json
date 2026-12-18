@@ -8927,6 +8927,58 @@
         "cells_checked": 312,
         "differences": 0
       }
+    },
+    {
+      "plan_id": "WP-20261218-robot-evidence",
+      "plan": "ops/weekly-update/plans/WP-20261218-robot-evidence.json",
+      "editions": [
+        "source:2026-12-11:lento-1",
+        "source:undated:molinx-neso",
+        "source:2026-12-14:gravity-foresight",
+        "source:undated:leap-os",
+        "source:2026-12-15:ash-droid-so101",
+        "source:2026-12-14:xrzero-g1",
+        "source:2026-12-15:mwa-coffee",
+        "source:undated:neso-18k",
+        "source:undated:xrzero-g1-preview",
+        "source:undated:aktoria",
+        "source:2026-12-15:kuavo-lixing",
+        "source:2026-12-15:digit-5-commercial",
+        "source:undated:or-m-anyware-pixmo",
+        "source:2026-12-17:or-m-airob-brio",
+        "source:undated:or-m-deep-robotics-p50",
+        "source:2026-12-16:or-m-hakuou-autofork-walkie",
+        "source:2026-12-15:or-c-saddle-creek-modesto-pixmo"
+      ],
+      "status": "written",
+      "operations": 25,
+      "cells": 237,
+      "private_cells": 105,
+      "public_plan_sha256": "be7158d66d269b4a3da8541eaee4ba4b9f36c0e5a155c560256ddd84b0390d4a",
+      "private_payload": {
+        "sha256": "097ffdc6e0290ff87548c7d19571fb7b2ab05f3a23ccbe4b72f74027b42f7507",
+        "channel": "Private local writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_merge": "e019dc33bd7c54f1db3c31e6ed187825d399c6b2",
+        "cells_written": 237,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "neighbours_unchanged": true,
+        "workbook_modified_time": "2026-12-18T10:30:00.096Z"
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-robot-evidence",
+        "public_plan_sha256": "be7158d66d269b4a3da8541eaee4ba4b9f36c0e5a155c560256ddd84b0390d4a",
+        "private_payload_sha256": "097ffdc6e0290ff87548c7d19571fb7b2ab05f3a23ccbe4b72f74027b42f7507",
+        "cells_checked": 237,
+        "differences": 0,
+        "neighbour_cells_checked": 356,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "scope": "Seven software entries, two datasets, one data provider, four robot models, one linked provider, one case and updates to Digit 5 and Kuavo. No changes to the deployment graph, ledgers or access. Verify the scoped imports and the public site separately. Do not repeat the workbook write."
     }
   ]
 }

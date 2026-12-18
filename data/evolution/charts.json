@@ -2525,13 +2525,13 @@
    "path": "/datasets/",
    "type": "lanes",
    "title": "Dated papers and announcements of robot learning data resources",
-   "subtitle": "33 of 47 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
-   "meaning": "Each data resource is placed at the date of its associated paper or official announcement, as the source states it. So far every dated resource uses the first arXiv submission (v1) of its paper, checked against the arXiv history, with the link between resource and paper taken from the official project page, repository or abstract. This is not the date the data was released or became available, and not how its volume grew: current figures may come from later versions. Each date keeps its own meaning: first arxiv submission (v1) of the associated paper; official announcement or project page.",
+   "subtitle": "34 of 49 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
+   "meaning": "Each point dates one source for a resource. The chart distinguishes first arxiv submission (v1) of the associated paper and official announcement or project page. These dates do not establish when the data became available or how much was collected.",
    "unit": "resources",
    "precision": "day",
    "domain": {
     "start": "2021-01-01",
-    "end": "2026-12-15"
+    "end": "2026-12-18"
    },
    "rows": [
     {
@@ -3083,49 +3083,66 @@
      "href": "https://arxiv.org/abs/2612.15683",
      "external": true,
      "t": "2026-12-09"
+    },
+    {
+     "id": "ds-xrzero-g1-preview",
+     "label": "XRZero-G1 Data Preview 100h",
+     "row": "human",
+     "date": "2026-12-14",
+     "precision": "day",
+     "x": "2026-12-14",
+     "reveal": "2026-12-14",
+     "note": "Official announcement. Date of the preview announcement only.",
+     "meaning": "official_announcement",
+     "checked_at": "2026-12-18",
+     "from": "master",
+     "href": "https://github.com/X-Square-Robot/XRZero-G1",
+     "external": true,
+     "t": "2026-12-14"
     }
    ],
    "final": {
-    "papers": 33,
+    "papers": 31,
+    "resources": 34,
     "by_row": {
      "robot": 9,
-     "human": 10,
+     "human": 11,
      "synthetic": 8,
      "assets": 1,
      "mixed": 5
     }
    },
-   "summary": "33 dated resources from 2021 to 2026: 9 robot-recorded, 10 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 5 mixed origins. Collections overlap: their sizes are never added.",
+   "summary": "34 dated resources from 2021 to 2026: 9 robot-recorded, 11 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 5 mixed origins. Collections overlap: their sizes are never added.",
    "coverage": {
-    "included": 33,
-    "total": 47,
+    "included": 34,
+    "total": 49,
     "unit": "resources",
     "excluded": [
      {
       "reason": "Resources without a checked date yet",
-      "count": 14
+      "count": 15
      }
     ],
     "note": "Several papers have later versions; current figures are not dated back to v1. A date is the first arXiv submission of the associated paper unless its row says otherwise; where a paper or announcement came earlier, the row says so."
    },
    "status": "partial",
-   "status_note": "Partial: 33 of 47 resources dated; 14 undated. Release and availability dates are not established.",
+   "status_note": "Partial: 34 of 49 resources dated; 15 undated. Release and availability dates are not established.",
    "sources": [
     {
-     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-10 and 2026-12-14 and 2026-12-15",
+     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-14 and 2026-12-15",
      "url": "https://arxiv.org/"
     },
     {
-     "label": "Robot Learning Data Atlas, snapshot 2026-12-16",
+     "label": "Robot Learning Data Atlas, snapshot 2026-12-18",
      "url": "/data/datasets/atlas.json"
     }
    ],
    "table": {
     "head": [
-     "First submitted",
+     "Source date",
      "Resource",
      "Origin",
-     "Paper and notes"
+     "Source and notes"
     ],
     "rows": [
      [
@@ -3325,6 +3342,12 @@
       "FORM-HOI",
       "Human observation and motion",
       "arXiv 2612.15683. Paper v1 date; not collection, release or preview-availability date."
+     ],
+     [
+      "2026-12-14",
+      "XRZero-G1 Data Preview 100h",
+      "Human observation and motion",
+      "Official announcement. Date of the preview announcement only."
      ]
     ]
    }

@@ -459,13 +459,29 @@ export function renderReportsAtlas(atlas, c) {
 <div><dt>Original estimates</dt><dd>${n.original_estimates}</dd></div>
 </dl>
 <p class="prov">${n.reports_checked} of ${n.reports} originals checked page by page; ${plural(n.reports_unreachable, 'original')} could not be reached. ${n.repeated_estimates} estimates are repeated across reports and drawn once. Findings are the reports’ claims as stated, not facts verified by Why Humanoid?.</p>
-<nav class="views" aria-label="Atlas views"><a href="#coverage">Coverage</a><a href="#themes">Themes</a><a href="#findings">All findings</a><a href="#reports">Reports</a><a href="#method">Method</a></nav>
+<nav class="views" aria-label="Atlas views"><a href="#coverage">Coverage</a><a href="#themes">Themes</a><a href="#findings">All findings</a><a href="#reports">Reports</a><a href="#robot-evidence">Field evidence</a><a href="#method">Method</a></nav>
 </header>
 <section class="atlas-sec rp-land" id="themes" aria-labelledby="themes-h"><div class="sec-h"><p class="eyebrow">Seven questions</p><h2 id="themes-h">Start from a question</h2></div>${themeCards(m)}</section>
 ${coverageMatrix(m)}
 ${atlas.vocabulary.themes.map((t, i) => themeSection(m, t, i)).join('\n')}
 ${findingsTable(m)}
 ${reportCards(m)}
+<section class="atlas-sec" id="robot-evidence" aria-labelledby="robot-evidence-h">
+<div class="sec-h"><p class="eyebrow">Field evidence · 18 December 2026</p><h2 id="robot-evidence-h">How close is a robot to regular use?</h2></div>
+<p class="ask">A manufacturer can raise money, order parts and show a working prototype well before a customer accepts a system. These examples help distinguish those stages. They are separate from the report estimates above.</p>
+<div class="rp-evidence">
+<h3>Which hardware did the test cover?</h3>
+<p><a href="https://www.ithome.com/1/041/665.htm">Reporting on the full-body Noetix X-Head 1</a> puts 30 active degrees of freedom in the head and neck. The number says little about locomotion. <a href="https://www.ti5robot.com/index/news/detail?id=151">Ti5 lists rated torque up to 100 N·m across its PG planetary joint family</a> and a peak of up to 3.3 times rated torque. Ask for the exact module, load cycle and thermal limits before sizing a hip or knee joint.</p>
+<p>The <a href="https://www.samr.gov.cn/xw/sj/art/2026/art_b7d2b3db7ce642debcbc6d2970a57129.html">Chinese market regulator’s notice on GB/T 48541-2026</a> describes a 20-character identifier with manufacturer, product and serial fields, effective 1 February 2027. A unit identifier can help link maintenance records to the machine tested. Record its software version separately.</p>
+<h3>Has a buyer committed to production?</h3>
+<p><a href="https://www.eetrend.com/content/2026-12/fd68a2d1-adff-4717-812c-f493cebd868c-100606673.html">Kepler’s reported memorandum</a> concerns integrated actuators for an unnamed North American industrial robot manufacturer. <a href="https://www.asiae.co.kr/en/article/stock-disclosure/2026121708463992546">Samkee reported a follow-on order</a> for humanoid upper-body frames. Neither account gives a verifiable number of finished robots shipped. The next evidence to seek is customer acceptance of a specified production lot.</p>
+<h3>Where did the work take place?</h3>
+<p><a href="https://en.sedaily.com/business/2026/12/15/robots-learn-veteran-skills-verify-automation-in-a-day">Carbon Six’s Changwon hub</a> has ten verification stations and four demonstration lines for trying manufacturing tasks. For a test with your parts, record operator time and failed attempts. At <a href="https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml">Lixing’s roller workshop</a>, a reporter saw Kuavo robots handling parts while an operator collected data with VR equipment. That observation leaves the amount of human assistance open.</p>
+<p>For a named operational example, <a href="https://www.mmh.com/article/anyware_robotics_and_saddle_creek_deploy_multi_task_robotic_platform_for_receiving">Saddle Creek in Modesto</a> uses two <a href="/other-robots/models/anyware-pixmo/">Pixmo robots</a> for unloading and palletising. A cumulative weight handled cannot answer how many cases a robot processes per staffed hour.</p>
+<h3>What does the funding pay for?</h3>
+<p><a href="https://www.einpresswire.com/article/962597332/aktoria-robotics-raises-6-million-seed-led-by-accel-to-collect-the-robot-data-that-s-hardest-to-get">Aktoria announced a $6 million seed round</a> for its teleoperation data business. <a href="/datasets/providers/aktoria/">Review its data services</a> for a specific training task. <a href="https://prtimes.jp/main/html/rd/p/000000043.000128340.html">Hakuou reported ¥600 million in Series A financing</a> for AutoFork development, manufacturing and support. <a href="https://www.businesstimes.com.sg/companies-markets/singapore-robot-maker-lionsbot-raises-us84-4-million-germanys-freudenberg-physical-ai-push">The Business Times reported US$84.4 million from Freudenberg for LionsBot</a>, including further development of cleaning robots.</p>
+<p>In waste sorting, <a href="https://www.startupticker.ch/en/news/grip-robotics-raises-3-million-pre-seed-funding-to-automate-waste-sorting">Grip raised $3 million in pre-seed funding</a> for robotic separation of contaminants in organic waste. <a href="https://prtimes.com/main/html/rd/p/000000004.000187244.html">Orboh announced ¥60 million from Incubate Fund</a> and describes using operator demonstrations to automate industrial waste sorting. Assess each system against the material mix, missed picks, contamination after sorting and labour per tonne. The financing figures provide none of those measurements.</p>
+</div></section>
 ${methodSection(m)}
 <aside class="rp-panel" id="rp-panel" aria-label="Finding passport" hidden><div class="rp-panel-in"><button type="button" class="rp-close" aria-label="Close the passport">×</button><div id="rp-panel-body" tabindex="-1"></div></div></aside>`;
 }

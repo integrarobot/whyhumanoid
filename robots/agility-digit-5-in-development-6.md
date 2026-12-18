@@ -28,7 +28,7 @@ certifications/CE still planned
 
 ## Market
 
-- **Price and availability**: Early access planned H1 2027; general availability planned late 2027
+- **Price and availability**: Early access planned H1 2027; general availability planned late 2027. Agility scheduled the first public in-person demonstration for 6 January 2027 at CES in Las Vegas. On 16 December it reiterated more than $300 million in multiyear Digit 5 orders subject to milestones. The figure describes conditional commitments, not deliveries or recognised revenue.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -67,12 +67,16 @@ certifications/CE still planned
 - 2026-11-19 | Added: Careers | https://www.agilityrobotics.com/
 - 2026-11-26 | Nasdaq common stock AGLT trading since 2026-11-05; completed combination gross capital checked; historical transaction valuation is not market capitalization | https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt
 - 2026-12-03 | Introduction-date review | 2026-09-15 | Agility Robotics | Digit 5 unveiling | https://www.prnewswire.com/news-releases/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale-302878540.html | Scope: Issuer release and SEC registration both explicitly date this generation; 2027 availability is separate.
+- 2026-12-18 | Agility Robotics | Digit 5 public demonstration and commercial update | https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027
 - <https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi>
 - <https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale>
 - <https://www.agilityrobotics.com/solutions>
 - <https://www.agilityrobotics.com/>
 - <https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt>
 - <https://www.prnewswire.com/news-releases/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale-302878540.html>
+- <https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027>
+- <https://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-highlights-growing-commercial-momentum-and>
+- <https://stockanalysis.com/stocks/aglt/transcripts/839654-investor-update/>
 
 ## Per-attribute verification
 

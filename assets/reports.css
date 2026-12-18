@@ -284,3 +284,9 @@
 
 /* visually hidden labels inside scrollers stay inside them */
 .atlas-page .scroll,.rp-chart-scroll,.rp-tv,.rp-fig{position:relative}
+
+/* Sourced field notes are outside the counts and charts for report estimates. */
+.rp-evidence{max-width:76ch;color:var(--bone-2);font-size:16px;line-height:1.6}
+.rp-evidence h3{margin:1.7em 0 .45em;color:var(--bone);font-size:1.17em;line-height:1.25}
+.rp-evidence p{margin:0 0 .9em}
+.rp-evidence a{text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}

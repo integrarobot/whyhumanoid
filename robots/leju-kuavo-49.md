@@ -24,6 +24,7 @@ Kuavo is a family: height, weight, speed and battery here match the KUAVO 4 Pro 
 - **Software**: KaihongOS / open-source Hongmeng humanoid stack
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Report from Lixing’s roller workshop in Rugao, December 2026. Kuavo units moved, picked and placed parts while an operator collected data with VR equipment. The report does not identify a variant, how often operators intervened or whether production continued without supervision.
 
 ## Market
 
@@ -65,12 +66,14 @@ Kuavo is a family: height, weight, speed and battery here match the KUAVO 4 Pro 
 - 2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
 - 2026-12-03 | Introduction-date review | 2023-12 | Leju Robotics prospectus | Kuavo family public launch | https://pdf.dfcfw.com/pdf/H2\_AN202605191822449150\_1.pdf#page=118 | Scope: Issuer prospectus printed page 118 explicitly dates Kuavo3 launch December 2023; latest Kuavo5 October 2025 is separate. Corrects inherited 2025 family date.
 - 2026-12-15 | Updated: Price / availability, Power (hours), Walk (km/h), Buyer checks | https://www.tmtpost.com/7996915.html ; https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
+- 2026-12-18 | Shanghai Securities News via Sina | Kuavo at Lixing in Rugao | https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml
 - <https://www.lejurobot.com/en>
 - <https://www.yicai.com/news/102873861.html>
 - <https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html>
 - <https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/>
 - <https://pdf.dfcfw.com/pdf/H2_AN202605191822449150_1.pdf#page=118>
 - <https://www.tmtpost.com/7996915.html>
+- <https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml>
 
 ## Per-attribute verification
 
