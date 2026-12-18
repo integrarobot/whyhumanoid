@@ -163,7 +163,9 @@ function modelCard(m, x) {
 </li>`;
 }
 
-function caseItem(m, c, { compact = false } = {}) {
+// showId: the stable case ID as plain, selectable text (full cards of /other-robots/cases/ only). The card already
+// wraps long values (assets/other-robots.css: .orx-case overflow-wrap, .orx-mini dd min-width), so it never overflows.
+function caseItem(m, c, { compact = false, showId = false } = {}) {
   const models = (c.model_ids ?? []).map((id) => m.modelsById.get(id)).filter(Boolean);
   const hc = c.humanoid_coexistence ?? {};
   const coexist = hc.kind === 'documented'
@@ -176,7 +178,7 @@ function caseItem(m, c, { compact = false } = {}) {
 <p class="orx-card-k">${statusChip(c.status)} ${esc(SECTORS[c.sector])}${c.country ? ` · ${esc(c.country)}` : ''}${c.reported_date ? ` · reported ${esc(fmtDate(c.reported_date))}` : ''}</p>
 <h3 class="orx-case-t">${esc(c.title)}</h3>
 <dl class="orx-mini">
-<dt>Operator</dt><dd>${esc(c.operator)}${c.site ? `, ${esc(c.site)}` : ''}</dd>
+${showId && !compact ? `<dt>Case ID</dt><dd><code class="orx-case-id" translate="no">${esc(c.case_id)}</code></dd>\n` : ''}<dt>Operator</dt><dd>${esc(c.operator)}${c.site ? `, ${esc(c.site)}` : ''}</dd>
 <dt>Robot</dt><dd>${models.length ? models.map((x) => `<a href="${esc(x.path)}">${esc(x.manufacturer)} ${esc(x.name)}</a>`).join(', ') : `${na('Exact model or generation not linked in this atlas')} <span class="dim">(${esc(list(c.all_families.map((f) => FAMILIES[f])))})</span>`}</dd>
 <dt>Task</dt><dd>${esc(TASKS[c.task])}</dd>
 <dt>Reported by</dt><dd>${esc(EVIDENCE_ORIGIN[c.evidence_origin])}</dd>
@@ -418,7 +420,7 @@ export function renderModelsDirectory(m) {
 }
 export function renderCasesPage(m) {
   return `<header class="orx-head"><p class="kicker">Other Robots</p><h1>Real cases</h1><p class="lede">${m.cases.length} cases from public sources, each with its status, who reports it and its limits. A case that does not name the exact model stays with its family.</p></header>
-<section class="orx-sec" data-orf>${filterBar('cases', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('cases', 'Cases', m.cases.map((c) => caseItem(m, c)), 'No case matches this task and family yet.')}</section>
+<section class="orx-sec" data-orf>${filterBar('cases', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('cases', 'Cases', m.cases.map((c) => caseItem(m, c, { showId: true })), 'No case matches this task and family yet.')}</section>
 <p class="orx-back"><a href="${OR_PATH}">Other Robots</a></p>`;
 }
 export function renderProvidersPage(m) {

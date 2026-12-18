@@ -1,3 +1,4 @@
+import { campaignLinks } from './deployment-report/offer.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { REPORTS_LIVE_OPEN, REPORT_PRICE, REPORT_SERVICES, INVESTMENT_THESIS, INVESTMENT_THESIS_PRICE } from '../server/src/orders/services.js';
 import { USAGE_LIMITS } from '../server/src/usage.js';
@@ -93,6 +94,7 @@ export function reportsServiceBody({ samples, legacyHashes }) {
 <p class="svc-report-price">${diagnostic ? REPORT_PRICE.display : DV_PRICE.display.en} <span>${diagnostic ? 'one-off · no subscription required' : `per company · ${DV_PRICE.tax.en} · one-off · no subscription required`}</span></p>
 <ul>${diagnostic ? '<li>Private PDF and populated Planner for the same project</li><li>Business, technical or mixed audience</li><li>AI assessment, then you agree the scope before payment</li>' : '<li>Personalised report</li><li>General sector opportunity report and decision AI agent</li><li>Questionnaire by email, invoice on receipt of your answers</li>'}</ul>
 <p>${diagnostic ? 'PDF due within 24 hours of confirmed payment.' : esc(DV_DELIVERY.en)}</p>
+${diagnostic ? campaignLinks() : ''}
 <details class="svc-report-details" open><summary>${diagnostic ? diagnosticCoverage : diversificationCoverage}</summary>${details}</details>
 ${diagnostic ? (REPORTS_LIVE_OPEN ? action(`/app/#reports?service=${service.id}`, 'Start your request') : '<p>Not available to order yet.</p>') : diversificationCardAction()}
 </article>`;

@@ -19,6 +19,34 @@ const day = x => { const t = Date.parse(`${x}T00:00:00Z`); return /^\d{4}-\d{2}-
 const https = x => { try { const u = new URL(x); return u.protocol === 'https:' && !u.username && !u.password && !/^(docs|drive)\.google\.com$/.test(u.hostname); } catch { return false; } };
 const identity = x => x.toLowerCase().replace(/[^a-z0-9]/g, '');
 export const productRows = () => read('data/preview/hardware.json').rows;
+// A supplier is an association listing only with association provenance. Otherwise it may be published
+// solely as a documented potential custom supplier: first-party sources, explicit scope, no product claims.
+export const POTENTIAL_SCOPE = 'Potential supplier for humanoid robots.';
+export const POTENTIAL_LABEL = 'Potential supplier for humanoids';
+export const POTENTIAL_MIN_SOURCES = 2;
+const bareHost = u => new URL(u).hostname.toLowerCase().replace(/\.$/, '').replace(/^www\./, '');
+function firstParty(url, website) {
+  try {
+    const host = bareHost(url), site = bareHost(website);
+    return !!site && (host === site || host.endsWith(`.${site}`));
+  } catch {
+    return false;
+  }
+}
+export const supplierBasis = r => (Array.isArray(r?.sources) ? r.sources : []).some(s => s?.kind === 'association_profile') ? 'association' : 'potential';
+export const supplierCounts = snap => { const list = snap?.suppliers ?? []; const potential = list.filter(r => supplierBasis(r) === 'potential').length; return { total: list.length, association: list.length - potential, potential }; };
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function potentialProblems(r, at, sources) {
+  const problems = [];
+  if (!String(r.humanoid_scope ?? '').startsWith(POTENTIAL_SCOPE)) return [`${at}: association provenance required, or a potential supplier scope starting "${POTENTIAL_SCOPE}"`];
+  if (r.offering_kind !== 'custom_manufacturing') problems.push(`${at}: a potential supplier must offer custom_manufacturing`);
+  if (r.named_products?.length || r.component_ids?.length) problems.push(`${at}: a potential supplier must not list named products or component IDs`);
+  if (sources.some(s => s?.kind !== 'manufacturer_webpage')) problems.push(`${at}: a potential supplier may cite only manufacturer webpages`);
+  if (sources.some(s => !https(s?.url) || !firstParty(s.url, r.website))) problems.push(`${at}: potential supplier sources must be on the supplier website`);
+  const distinct = new Set(sources.filter(s => https(s?.url) && firstParty(s.url, r.website)).map(s => { const u = new URL(s.url); return bareHost(s.url) + u.pathname.replace(/\/$/, ''); }));
+  if (distinct.size < POTENTIAL_MIN_SOURCES) problems.push(`${at}: a potential supplier needs at least ${POTENTIAL_MIN_SOURCES} distinct first-party sources`);
+  return problems;
+}
 
 export function supplierProblems(rows, products = productRows()) {
   const problems = [], ids = new Set(), names = new Set(), components = new Set(products.map(r => r.component_id));
@@ -48,7 +76,8 @@ export function supplierProblems(rows, products = productRows()) {
       if (!https(s.url)) problems.push(`${at}: source must be public https`);
       if (!s.title?.trim() || !s.locator?.trim() || !['association_profile', 'manufacturer_webpage'].includes(s.kind)) problems.push(`${at}: source provenance incomplete`);
     }
-    if (!sources.some(s => s?.kind === 'association_profile')) problems.push(`${at}: association provenance required`);
+    if (supplierBasis(r) === 'association') { if (String(r.humanoid_scope ?? '').startsWith(POTENTIAL_SCOPE)) problems.push(`${at}: an association listing cannot be labelled a potential supplier`); }
+    else problems.push(...potentialProblems(r, at, sources));
     if (r.named_products?.length && !sources.some(s => s?.kind === 'manufacturer_webpage')) problems.push(`${at}: named products require a manufacturer source`);
     if (/@|(?:spreadsheet|sheet)_?id|sediment:\/\//i.test(JSON.stringify(r))) problems.push(`${at}: private or contact data is not allowed`);
   }
@@ -78,14 +107,34 @@ export function snapshotProblems(snap, products = productRows()) {
 }
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 export const supplierAnchor = r => r.supplier_id.replace(/^csp_/, '').replace(/_/g, '-');
+const basisLabel = r => supplierBasis(r) === 'potential' ? POTENTIAL_LABEL : '';
+function cohort({ association, potential }, directory = false) {
+  const source = directory ? '<a href="https://anima-humanoides.es/asociados">ÁNIMA’s directory</a>' : 'ÁNIMA’s directory';
+  return [
+    association ? `${plural(association, 'component manufacturer', 'component manufacturers')} from ${source}` : '',
+    potential ? `${plural(potential, 'potential supplier', 'potential suppliers')} of custom parts for humanoid robots identified through manufacturer sources` : '',
+  ].filter(Boolean).join(' and ');
+}
+export function supplierPageMeta(snap) {
+  return {
+    title: 'Component supplier directory · whyhumanoid',
+    description: `Explore ${cohort(supplierCounts(snap))}. Compare capabilities, sources and evidence limits.`,
+  };
+}
 export function renderSupplierSummary(snap) {
   if (!snap?.suppliers.length) return '';
-  return `<section class="atlas-sec cs-suppliers" id="suppliers" aria-labelledby="suppliers-h"><div class="sec-h"><h2 id="suppliers-h">Component suppliers</h2><p>${snap.suppliers.length} companies listed by ÁNIMA as component manufacturers, with their documented component ranges, custom manufacturing and engineering offers. Supplier profiles are counted separately from hardware products.</p></div><p><a class="cs-directory-link" href="${PAGE}">Explore all ${snap.suppliers.length} suppliers and their sources →</a></p><ul class="cs-supplier-index">${snap.suppliers.map(r => `<li><a href="${PAGE}#${supplierAnchor(r)}">${esc(r.name)}</a><span>${esc(r.areas.map(a => AREAS[a]).join(' · '))}</span></li>`).join('')}</ul></section>`;
+  const c = supplierCounts(snap);
+  return `<section class="atlas-sec cs-suppliers" id="suppliers" aria-labelledby="suppliers-h"><div class="sec-h"><h2 id="suppliers-h">Component suppliers</h2><p>Explore ${cohort(c)}. Supplier profiles are counted separately from hardware products.</p></div><p><a class="cs-directory-link" href="${PAGE}">Explore all ${c.total} supplier profiles and their sources →</a></p><ul class="cs-supplier-index">${snap.suppliers.map(r => `<li><a href="${PAGE}#${supplierAnchor(r)}">${esc(r.name)}</a><span>${esc([r.areas.map(a => AREAS[a]).join(' · '), basisLabel(r)].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></section>`;
 }
 export function renderSupplierDirectory(snap, products = productRows()) {
   const problems = snapshotProblems(snap, products); if (problems.length) throw new Error(problems.join('\n'));
   const byId = new Map(products.map(r => [r.component_id, r]));
-  return `<header class="cx-head"><p class="kicker">Components · Supplier directory</p><h1>Component suppliers</h1><p class="lede">Find the companies behind the building blocks.</p><p class="ask">${snap.suppliers.length} companies classified as component manufacturers in <a href="https://anima-humanoides.es/asociados">ÁNIMA’s public directory</a>, reviewed on ${esc(snap.suppliers.map(r => r.reviewed_at).sort().at(-1))}. Their offerings range from named component families to parts manufactured to drawing and product engineering.</p><p class="cx-access">Membership establishes the association listing. It does not establish a supply contract, a qualified robot integration or independently tested performance. Confirm the exact part, specification, suitability, availability and commercial terms with its supplier.</p><p><a href="/components/#catalogue">Explore the hardware product catalogue</a> · Supplier profiles are separate from product counts.</p></header><nav class="cs-jump" aria-label="Supplier index">${snap.suppliers.map(r => `<a href="#${supplierAnchor(r)}">${esc(r.name)}</a>`).join('')}</nav><div class="cs-supplier-cards">${snap.suppliers.map(r => `<article class="cs-supplier-card" id="${supplierAnchor(r)}"><p class="kicker">${esc(KINDS[r.offering_kind])}</p><h2>${esc(r.name)}</h2><p class="cs-areas">${esc(r.areas.map(a => AREAS[a]).join(' · '))}</p><p>${esc(r.offering)}</p>${r.named_products.length ? `<p><b>Named ranges:</b> ${esc(r.named_products.join('; '))}.</p>` : ''}<dl><dt>Humanoid evidence</dt><dd>${esc(r.humanoid_scope)}</dd><dt>What remains open</dt><dd>${esc(r.limitations)}</dd></dl>${r.component_ids.length ? `<p><b>Products already in this catalogue:</b> ${r.component_ids.map(id => `<a href="/components/${id.toLowerCase()}/">${esc(byId.get(id).name)}</a>`).join(' · ')}</p>` : ''}<p><a href="${esc(r.website)}" rel="noopener noreferrer">${esc(r.name)} official website ↗</a></p><details><summary>Sources · reviewed ${esc(r.reviewed_at)}</summary><ul>${r.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a> · ${esc(s.locator)}${s.kind === 'association_profile' ? ' · association profile' : ' · manufacturer source'}</li>`).join('')}</ul></details></article>`).join('')}</div>`;
+  const c = supplierCounts(snap);
+  const caveats = [
+    c.association ? 'An association listing does not establish a supply contract, a qualified robot integration or independently tested performance.' : '',
+    c.potential ? 'Potential suppliers describe capabilities that may suit humanoid robots. Their profiles show possible applications based on manufacturer sources.' : '',
+  ].filter(Boolean).join(' ');
+  return `<header class="cx-head"><p class="kicker">Components · Supplier directory</p><h1>Component suppliers</h1><p class="lede">Find the companies behind the building blocks.</p><p class="ask">This directory covers ${cohort(c, true)}. Each profile includes sources and a review date.</p><p class="cx-access">${caveats} Confirm the exact part, specification, suitability, availability and commercial terms with its supplier.</p><p><a href="/components/#catalogue">Explore the hardware product catalogue</a> · Supplier profiles are separate from product counts.</p></header><nav class="cs-jump" aria-label="Supplier index">${snap.suppliers.map(r => `<a href="#${supplierAnchor(r)}">${esc(r.name)}${basisLabel(r) ? ` <small>(${esc(basisLabel(r))})</small>` : ''}</a>`).join('')}</nav><div class="cs-supplier-cards">${snap.suppliers.map(r => `<article class="cs-supplier-card" id="${supplierAnchor(r)}"><p class="kicker">${esc([KINDS[r.offering_kind], basisLabel(r)].filter(Boolean).join(' · '))}</p><h2>${esc(r.name)}</h2><p class="cs-areas">${esc(r.areas.map(a => AREAS[a]).join(' · '))}</p><p>${basisLabel(r) ? '<b>From the manufacturer’s website</b><br>' : ''}${esc(r.offering)}</p>${r.named_products.length ? `<p><b>Named ranges:</b> ${esc(r.named_products.join('; '))}.</p>` : ''}<dl><dt>${basisLabel(r) ? 'Possible humanoid application' : 'Humanoid evidence'}</dt><dd>${esc(r.humanoid_scope)}</dd><dt>What remains open</dt><dd>${esc(r.limitations)}</dd></dl>${r.component_ids.length ? `<p><b>Products already in this catalogue:</b> ${r.component_ids.map(id => `<a href="/components/${id.toLowerCase()}/">${esc(byId.get(id).name)}</a>`).join(' · ')}</p>` : ''}<p><a href="${esc(r.website)}" rel="noopener noreferrer">${esc(r.name)} official website ↗</a></p><details><summary>Sources · reviewed ${esc(r.reviewed_at)}</summary><ul>${r.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a> · ${esc(s.locator)}${s.kind === 'association_profile' ? ' · association profile' : ' · manufacturer source'}</li>`).join('')}</ul></details></article>`).join('')}</div>`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {

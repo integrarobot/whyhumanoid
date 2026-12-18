@@ -1,0 +1,233 @@
+[
+  {
+    "id": "gxo",
+    "name": "GXO",
+    "model": "Agility Robotics · Digit",
+    "source": "GXO · 2024",
+    "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/",
+    "es": [
+      "Despliegue comercial",
+      "De un robot móvil a una cinta",
+      "En el almacén que gestiona para SPANX en Georgia, GXO probó a Digit para retirar cubetas de robots móviles y colocarlas en una cinta. Tras el piloto contrató el servicio de robótica por varios años.",
+      "El trabajo difícil está en la entrega. Si la cubeta llega girada o la cinta está ocupada, el robot necesita saber cuándo esperar y a quién avisar.",
+      "Reproduce tres llegadas seguidas con la cinta ocupada. Cuenta cubetas entregadas, minutos de espera y avisos que requieren ayuda.",
+      "Pide al proveedor que separe la cuota de servicio del coste de resolver los atascos en tu turno."
+    ],
+    "en": [
+      "Commercial deployment",
+      "From a mobile robot to a conveyor",
+      "At the Georgia warehouse it operates for SPANX, GXO tested Digit moving totes from mobile robots to a conveyor. A multi-year robotics service agreement followed the pilot.",
+      "The handoff matters. A skewed tote or a busy conveyor changes when the robot can move and who has to intervene.",
+      "Replay three consecutive arrivals while the conveyor is busy. Count completed transfers, minutes waiting and calls for help.",
+      "Ask the supplier to separate the service fee from the cost of clearing jams on your shift."
+    ],
+    "extra": "https://investors.gxo.com/news-releases/news-release-details/gxo-receives-sdce-2024-supply-chain-projects-award-industry/"
+  },
+  {
+    "id": "bmw",
+    "name": "BMW Group",
+    "model": "Figure 02 · Spartanburg",
+    "source": "BMW Group · 2026 · p. 4",
+    "url": "https://www.press.bmwgroup.com/global/article/attachment/T0455864EN/644966#page=4",
+    "es": [
+      "Piloto en producción",
+      "Colocar la chapa antes de soldar",
+      "BMW atribuye a Figure 02 la manipulación de más de 90.000 piezas en diez meses de piloto en Spartanburg. El robot retiraba y posicionaba chapa para la soldadura.",
+      "La soldadura la hacía otro equipo. Una pieza que llega a tiempo pero mal asentada sigue siendo un fallo para la línea.",
+      "Ensaya variaciones de posición con el útil de la planta. Registra las piezas aceptadas a la primera y cada corrección manual.",
+      "Pide los criterios que usa la estación siguiente para dar por buena una pieza. El volumen acumulado no indica la tasa de rechazo."
+    ],
+    "en": [
+      "Production pilot",
+      "Positioning sheet metal before welding",
+      "BMW credits Figure 02 with handling over 90,000 components in a ten-month pilot in Spartanburg. The robot picked and positioned sheet metal for welding.",
+      "Other equipment performed the weld. A part that arrives on time but sits incorrectly in the fixture is still a failure for the line.",
+      "Test position variation with the plant fixture. Record first-pass acceptance and each manual correction.",
+      "Ask how the next station accepts a part. Cumulative volume alone cannot tell you the reject rate."
+    ]
+  },
+  {
+    "id": "bobs",
+    "name": "Bob’s Red Mill",
+    "model": "Columbia/Okura · miniPAL+ · UR20",
+    "source": "Universal Robots",
+    "url": "https://www.universal-robots.com/case-stories/bobs-red-mill/",
+    "es": [
+      "Caso del proveedor",
+      "Paletizar cajas de alimentos",
+      "Universal Robots documenta la instalación de un sistema miniPAL+ de Columbia/Okura con un brazo UR20 en Bob’s Red Mill. El conjunto incorpora detección de presencia y protecciones.",
+      "Comprar un brazo deja por resolver el agarre de la caja, el cambio de palé y el espacio disponible. El presupuesto debe cubrir el conjunto.",
+      "Entrega al integrador cajas llenas de varios lotes. Ensaya la esquina más alejada de la última capa y cronometra un cambio de palé.",
+      "Exige un plano con las zonas de acceso y una prueba con la caja que más se deforma."
+    ],
+    "en": [
+      "Supplier case study",
+      "Stacking cases of food",
+      "Universal Robots documents the installation of a Columbia/Okura miniPAL+ system with a UR20 arm at Bob’s Red Mill. The package includes area sensing and guarding.",
+      "An arm alone leaves carton gripping, pallet exchange and floor space unresolved. The quote needs to cover the entire cell.",
+      "Give the integrator filled cartons from different batches. Test the far corner of the top layer and time a pallet change.",
+      "Ask for a drawing showing access areas and a test with the carton most prone to deformation."
+    ]
+  },
+  {
+    "id": "unilever",
+    "name": "Unilever",
+    "model": "Universal Robots · UR10",
+    "source": "Universal Robots",
+    "url": "https://www.universal-robots.com/case-stories/unilever/",
+    "es": [
+      "Caso del proveedor",
+      "Cambiar el patrón del palé",
+      "En la planta de té de Katowice, Unilever empleó brazos UR10 para colocar cajas en palés siguiendo patrones definidos para los distintos formatos, según Universal Robots.",
+      "Cuando cambia el producto, también cambian la secuencia, la orientación y la estabilidad de la carga. Importa cuánto tarda el equipo en recuperar el ritmo.",
+      "Alterna dos referencias durante un turno. Mide desde la última caja buena de una hasta la primera buena de la siguiente.",
+      "Pide que sea tu encargado de turno quien haga el cambio durante la prueba y registra la ayuda que necesita."
+    ],
+    "en": [
+      "Supplier case study",
+      "Switching pallet patterns",
+      "At its tea facility in Katowice, Unilever used UR10 arms to stack cases in predefined patterns for different formats, according to Universal Robots.",
+      "A new product changes sequence, orientation and load stability. How quickly the team recovers its pace matters.",
+      "Alternate two products during a shift. Time the interval between the last good case of one and the first good case of the next.",
+      "Have your shift lead run the changeover during the trial and record the assistance required."
+    ]
+  },
+  {
+    "id": "dhl",
+    "name": "DHL",
+    "model": "Boston Dynamics · Stretch",
+    "source": "DHL Group · 2025",
+    "url": "https://group.dhl.com/en/media-relations/press-releases/2025/dhl-group-signs-mou-with-boston-dynamics-and-accelerates-cross-business-automation-strategy.html",
+    "es": [
+      "Uso comunicado",
+      "Descargar contenedores",
+      "DHL describe el uso de Stretch para descargar cajas de contenedores. El acuerdo posterior para ampliar la flota expresa una intención de compra y despliegue futuro.",
+      "Una caja deformada puede cambiar el ritmo de toda la descarga. El muelle también depende de la capacidad de la cinta para evacuar las cajas.",
+      "Compara dos cargas con mezclas distintas de tamaños. Cuenta cajas intactas por hora de muelle ocupado, incluidas las interrupciones.",
+      "Solicita el registro de cajas que se dejan para las personas y el tiempo necesario para terminar el contenedor."
+    ],
+    "en": [
+      "Reported use",
+      "Unloading containers",
+      "DHL describes using Stretch to unload cartons from containers. A subsequent agreement to expand the fleet concerns future deployments.",
+      "A crushed box can change the pace of an entire unloading job. Dock performance also depends on the takeaway conveyor keeping up.",
+      "Compare two loads with different size mixes. Count intact cases per occupied dock hour, including interruptions.",
+      "Ask for a log of cartons left for people and the time it takes to finish the container."
+    ]
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "model": "Proteus",
+    "source": "Amazon",
+    "url": "https://www.aboutamazon.com/news/operations/amazon-proteus-robot-europe-investment-employee-support",
+    "es": [
+      "Uso comunicado",
+      "Mover carros por el muelle",
+      "Amazon describe cómo la primera generación de Proteus transporta carros en las zonas de muelles de sus centros logísticos estadounidenses.",
+      "El carro puede llegar antes y quedarse esperando. Lo que importa es que el muelle lo reciba en el momento previsto y que el equipo pueda seguir trabajando.",
+      "Marca la hora de petición, recogida y entrega en las franjas de mayor tráfico. Anota los recorridos vacíos y las esperas.",
+      "Compara el tiempo completo del servicio con el del traslado actual, incluida la devolución del carro."
+    ],
+    "en": [
+      "Reported use",
+      "Moving carts around the dock",
+      "Amazon describes the original generation of Proteus moving carts in dock areas at US fulfilment centres.",
+      "An early cart can still end up waiting. The relevant outcome is a delivery the dock can accept on schedule while staff keep working.",
+      "Record request, pickup and handoff times during peak traffic. Track empty runs and queues.",
+      "Compare end-to-end service time with the existing method, including the return journey."
+    ]
+  },
+  {
+    "id": "ikea",
+    "name": "IKEA",
+    "model": "Ingka Group · Verity",
+    "source": "Ingka Group · 2023",
+    "url": "https://www.ingka.com/newsroom/one-hundred-drones-now-used-across-ikea-retail-for-stock-inventory/",
+    "es": [
+      "Uso comunicado",
+      "Contar existencias en altura",
+      "Ingka comunicó en marzo de 2023 el uso de cien drones autónomos para inventario en tiendas IKEA. El sistema se desarrolló con Verity.",
+      "Una lectura tiene valor cuando permite corregir una discrepancia. Las etiquetas ocultas o deterioradas dejan trabajo de comprobación.",
+      "Haz un recuento independiente en una muestra de ubicaciones altas y bajas. Registra lecturas erróneas, huecos sin leer y tiempo de revisión.",
+      "Pregunta quién resuelve las diferencias antes de actualizar las existencias en el sistema."
+    ],
+    "en": [
+      "Reported use",
+      "Counting stock at height",
+      "In March 2023 Ingka reported using one hundred autonomous drones for inventory in IKEA stores. The system was developed with Verity.",
+      "A reading creates value when it helps resolve a discrepancy. Obscured or damaged labels still need attention.",
+      "Independently count a sample of high and low locations. Track incorrect reads, missed slots and review time.",
+      "Ask who resolves discrepancies before stock records are updated."
+    ]
+  },
+  {
+    "id": "michelin",
+    "name": "Michelin",
+    "model": "Boston Dynamics · Spot",
+    "source": "Boston Dynamics",
+    "url": "https://bostondynamics.com/case-studies/spot-at-michelin/",
+    "es": [
+      "Caso del proveedor",
+      "Inspeccionar motores en marcha",
+      "En un caso publicado por Boston Dynamics, el equipo de fiabilidad de Michelin explica cómo Spot detectó anomalías térmicas en motores durante sus rondas de inspección.",
+      "Entre una alarma y una avería evitada hay un diagnóstico y una intervención de mantenimiento. Valorar cada aviso como una avería evitada inflaría el ahorro.",
+      "Compara rutas equivalentes con el historial de mantenimiento. Anota alarmas confirmadas, falsos avisos y tiempo de revisión.",
+      "Define quién comprueba la alerta y en qué condiciones abre una orden de trabajo."
+    ],
+    "en": [
+      "Supplier case study",
+      "Inspecting running motors",
+      "In a case published by Boston Dynamics, Michelin’s reliability team describes Spot finding thermal anomalies on motors during inspection rounds.",
+      "An alert still requires diagnosis and maintenance work. Counting each alert as a prevented breakdown would overstate savings.",
+      "Compare equivalent routes with maintenance records. Track confirmed alerts, false alarms and time spent reviewing them.",
+      "Define who verifies an alert and when it should trigger a work order."
+    ]
+  },
+  {
+    "id": "seat",
+    "name": "SEAT Componentes",
+    "model": "Universal Robots · Barcelona",
+    "source": "Universal Robots",
+    "url": "https://www.universal-robots.com/case-stories/seat-componentes/",
+    "es": [
+      "Caso del proveedor",
+      "Descargar engranajes mecanizados",
+      "La planta de cajas de cambio de SEAT utilizó robots colaborativos para descargar piezas mecanizadas y colocarlas en bandejas, según el caso de Universal Robots.",
+      "Cuando cambia la referencia pueden variar tanto la pieza como su apoyo en la bandeja. La facilidad de ajuste condiciona el tamaño de lote rentable.",
+      "Pide al equipo que cambie de referencia y vuelva a la anterior. Mide las piezas descartadas y los minutos de máquina parada.",
+      "Incluye las bandejas y el cambio de herramienta en la oferta, junto con la formación de mantenimiento."
+    ],
+    "en": [
+      "Supplier case study",
+      "Unloading machined gears",
+      "SEAT’s gearbox plant used collaborative robots to unload machined parts and place them on trays, according to Universal Robots.",
+      "A product change can alter both the part and its position in the tray. Setup effort affects the smallest economical batch.",
+      "Have staff switch products and then switch back. Count rejected parts and machine downtime.",
+      "Include trays, tool changes and maintenance training in the quote."
+    ]
+  },
+  {
+    "id": "walmart",
+    "name": "Walmart",
+    "model": "Symbotic · Brooksville",
+    "source": "Walmart · 2021",
+    "url": "https://corporate.walmart.com/news/2021/07/14/chain-reaction-were-partnering-with-symbotic-to-bring-high-tech-automation-to-our-supply-chain",
+    "es": [
+      "Prueba en un centro",
+      "Preparar palés para las tiendas",
+      "Walmart describe pruebas en su centro de Brooksville, Florida, con un sistema de Symbotic que clasifica, almacena y recupera mercancía y prepara palés.",
+      "El palé sale de un almacén y alguien lo deshace en la tienda. Ahorrar minutos en origen puede añadir trabajo en destino si las cajas llegan desordenadas.",
+      "Sigue pedidos hasta la reposición en tienda. Registra daños, cajas reordenadas y tiempo de descarga por departamento.",
+      "Acuerda el criterio de aceptación con el responsable de tienda antes de cerrar las especificaciones del almacén."
+    ],
+    "en": [
+      "Site trial",
+      "Building pallets for stores",
+      "Walmart describes trials in Brooksville, Florida, with a Symbotic system that sorts, stores and retrieves goods and builds pallets.",
+      "People at the store unpack what the warehouse ships. Saving minutes at origin can add work at the destination if cases arrive out of sequence.",
+      "Follow orders through shelf replenishment. Record damage, cases that need resorting and unloading time by department.",
+      "Agree acceptance criteria with the store manager before finalising the warehouse specification."
+    ]
+  }
+]

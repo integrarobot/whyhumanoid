@@ -88,7 +88,12 @@ for (const width of [320, 390, 768, 1440]) {
   check(JSON.stringify(await p.locator('[data-orf-pick]').evaluateAll((a) => a.map((x) => x.getAttribute('data-orf-pick')))) === JSON.stringify(m.tasks), `landing: the task tiles are the published tasks (${m.tasks.join(', ')})`);
   for (const t of m.tasks) {
     await p.locator(`[data-orf-pick="${t}"]`).click();
-    const want = { models: m.models.filter((x) => x.tasks.includes(t)).length, cases: m.cases.filter((c) => c.task === t).length, providers: m.providers.filter((x) => m.tasksOfProvider(x).includes(t)).length };
+    // Check the actual model links, including case-only tasks solely from exact model references.
+    const named = new Set(snap.cases.filter(c => c.task === t).flatMap(c => c.model_ids ?? []));
+    const expected = m.models.filter(x => x.tasks.includes(t) || named.has(x.model_id)).map(x => x.path).sort();
+    const links = await p.locator('#results [data-orf-group="models"] [data-orf-item]:not([hidden]) h3 a').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')).sort());
+    check(JSON.stringify(links) === JSON.stringify(expected), `task ${t}: only listed and exact-case models`);
+    const want = { models: expected.length, cases: m.cases.filter((c) => c.task === t).length, providers: m.providers.filter((x) => m.tasksOfProvider(x).includes(t)).length };
     const got = { models: await visible('models'), cases: await visible('cases'), providers: await visible('providers') };
     check(JSON.stringify(want) === JSON.stringify(got), `task ${t}: ${JSON.stringify(got)} shown, ${JSON.stringify(want)} in the snapshot`);
     check(new URL(p.url()).searchParams.get('task') === t, `task ${t}: kept in the address`);
@@ -163,6 +168,8 @@ for (const width of [320, 390, 768, 1440]) {
   for (const c of m.cases) {
     const text = (await p.locator(`[id="${c.case_id}"]`).textContent()).replace(/\s+/g, " ");
     const status = (await p.locator(`[id="${c.case_id}"] .orx-card-k .orx-chip`).first().textContent()).trim();
+    const visibleId = p.locator(`[id="${c.case_id}"] .orx-case-id`);
+    check(await visibleId.count() === 1 && await visibleId.isVisible() && await visibleId.innerText() === c.case_id, `${c.case_id}: readable stable ID without JavaScript`);
     check(text.includes(snap.cases.find((x) => x.case_id === c.case_id).title), `${c.case_id}: listed without JavaScript`);
     check(/^(announced|pilot|operation reported|research|unconfirmed)$/i.test(status), `${c.case_id}: status visible`);
     // Test the displayed status, not a substring of sourced prose such as "in operational unloading".
