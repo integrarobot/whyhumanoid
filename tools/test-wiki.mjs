@@ -200,16 +200,13 @@ test('articles: lead, infobox, contents, sections, see also, numbered references
     assert.ok(d.querySelector('.wiki-date').textContent.includes(`Content checked ${a.reviewedOn}.`));
   }
   assert.equal(concept, 121, 'every contextual concept link is rendered');
-  // The seed source is not cited by any article; the main page shows it with its access note, verbatim.
+  // Keep the editorial seed in the historical packet only, outside the public index and article citations.
   const index = dom('/wiki/');
   const seed = model.sources.find((s) => s.id === model.seedSourceId);
-  assert.ok(index.querySelector(`.wiki-seed a[href="${seed.url}"]`));
-  assert.ok(index.querySelector('.wiki-seed').textContent.includes(seed.accessNote));
-  allSources.add(seed.id);
-  assert.equal(allSources.size, 146, 'all 146 sources reach a reader');
-  // The seed belongs to the first collection's history: the main page says so and it supports no later article.
-  assert.match(index.querySelector('.wiki-seed').textContent, /first collection/i);
-  assert.match(index.querySelector('.wiki-seed').textContent, /does not support the articles added later/);
+  assert.equal(index.querySelector('.wiki-seed'), null);
+  assert.ok(!index.body.textContent.includes(seed.accessNote));
+  assert.ok(!index.querySelector(`a[href="${seed.url}"]`));
+  assert.deepEqual(allSources, new Set(model.sources.filter((s) => s.id !== seed.id).map((s) => s.id)));
   for (const slug of [...NEW_SLUGS, ...GLOSSARY_SLUGS]) assert.ok(!JSON.stringify(model.articles.find((a) => a.slug === slug)).includes(`"${model.seedSourceId}"`), `${slug} does not cite the seed`);
   // Actuation schematics only on the first collection's articles; no drive-train drawing on a sensing or learning page.
   for (const a of model.articles) assert.equal(Boolean(dom(articlePath(a.slug)).querySelector('.wiki-diagram')), FIRST_SLUGS.includes(a.slug), `${a.slug}: schematic`);
