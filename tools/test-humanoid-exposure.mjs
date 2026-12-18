@@ -1,4 +1,4 @@
-// Documented Humanoid Exposure (Javier, 3 Dec 2026): the reviewed reading, its validator, the section on the 12 company
+// Documented Humanoid Exposure (Javier, 3 Dec 2026): the reviewed reading, its validator, the section on the 16 company
 // profiles and the comparator summary on /investment/.
 //   node --no-warnings --test tools/test-humanoid-exposure.mjs
 import { test } from 'node:test';
@@ -12,7 +12,7 @@ const x = readExposure();
 const ix = exposureIndex(x);
 const desk = JSON.parse(read('data/investment/desk.json'));
 const deskKeys = new Set(desk.securities.map((s) => s.key));
-const SLUGS = { 'NASDAQ:AGLT': 'agility-robotics', 'ETR:SHA0': 'schaeffler', 'NASDAQ:TSLA': 'tesla', 'HKG:9880': 'ubtech', 'NASDAQ:NVDA': 'nvidia', 'KRX:005380': 'hyundai-motor', 'STO:HEXA-B': 'hexagon', 'NYSE:GXO': 'gxo', 'NYSE:JBL': 'jabil', 'NASDAQ:GOOGL': 'alphabet', 'NYSE:DE': 'deere-and-co', 'NYSE:XPEV': 'xpeng' };
+const SLUGS = { 'NASDAQ:AGLT': 'agility-robotics', 'ETR:SHA0': 'schaeffler', 'NASDAQ:TSLA': 'tesla', 'HKG:9880': 'ubtech', 'NASDAQ:NVDA': 'nvidia', 'KRX:005380': 'hyundai-motor', 'STO:HEXA-B': 'hexagon', 'NYSE:GXO': 'gxo', 'NYSE:JBL': 'jabil', 'NASDAQ:GOOGL': 'alphabet', 'NYSE:DE': 'deere-and-co', 'NYSE:XPEV': 'xpeng', 'SHA:688836': 'unitree', 'ETR:SIE': 'siemens', 'HKG:1810': 'xiaomi', 'BIT:STMMI': 'stmicro' };
 const section = (html) => {
   const at = html.indexOf('<section id="humanoid-exposure"');
   return at < 0 ? '' : html.slice(at, html.indexOf('</section>', at) + 10);
@@ -21,16 +21,16 @@ const inlineSummary = (html) => JSON.parse(html.match(/<script type="application
 // Operational figures left out at review (3 Dec 2026): fleet and tote counts and the planned unit count.
 const OMITTED = [/100,000/, /three Digit/i, /1,000 planned/, /at least 1,000/];
 
-test('data: exactly the 12 reviewed securities with their slugs, 17 relationships, 16 sources, reviewed 2026-12-03', () => {
+test('data: exactly the 16 reviewed securities with their slugs, 22 relationships, 21 sources, reviewed 2026-12-18', () => {
   assert.deepEqual(exposureProblems(x), []);
   assert.deepEqual(Object.keys(x.securities), EXPOSURE_SECURITIES);
   assert.deepEqual(Object.fromEntries(Object.entries(x.securities).map(([k, s]) => [k, s.slug])), SLUGS);
   for (const k of EXPOSURE_SECURITIES) assert.ok(deskKeys.has(k), `${k} is a listed security of the desk`);
-  assert.equal(x.relationships.length, 17);
-  assert.deepEqual(x.relationships.map((r) => r.id), Array.from({ length: 17 }, (_, i) => i + 1));
-  assert.deepEqual(x.sources.map((s) => s.key), 'ABCDEFGHIJKLMNOP'.split(''));
-  assert.equal(x.reviewed_on, '2026-12-03');
-  assert.deepEqual(Object.values(x.securities).map((s) => s.relationships.length), [2, 3, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1]);
+  assert.equal(x.relationships.length, 22);
+  assert.deepEqual(x.relationships.map((r) => r.id), Array.from({ length: 22 }, (_, i) => i + 1));
+  assert.deepEqual(x.sources.map((s) => s.key), 'ABCDEFGHIJKLMNOPQRSTU'.split(''));
+  assert.equal(x.reviewed_on, '2026-12-18');
+  assert.deepEqual(Object.values(x.securities).map((s) => s.relationships.length), [2, 3, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 2]);
   assert.deepEqual([...new Set(x.relationships.map((r) => r.role))].sort(), [...ROLES].sort(), 'every role of the vocabulary is used');
 });
 
@@ -43,7 +43,7 @@ test('data: every source key resolves to a dated https source, and every source 
     assert.match(s.date, /^\d{4}-\d{2}-\d{2}$/);
     cited.add(k);
   }
-  assert.equal(cited.size, 16);
+  assert.equal(cited.size, 21);
   assert.deepEqual(x.relationships.find((r) => r.id === 3).sources, ['B', 'C']);
   assert.deepEqual(x.relationships.find((r) => r.id === 17).sources, ['O', 'P']);
 });
@@ -61,7 +61,7 @@ test('data: disclosed figures kept with their caveats; operational counts left o
   assert.match(r(11).stage, /further sites planned for 2027/);
   const raw = read('data/investment/humanoid-exposure.json');
   for (const p of OMITTED) assert.doesNotMatch(raw, p);
-  assert.deepEqual(x.relationships.filter((y) => y.economic_scope === null).map((y) => y.id), [1, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 17]);
+  assert.deepEqual(x.relationships.filter((y) => y.economic_scope === null).map((y) => y.id), [1, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22]);
 });
 
 test('validator: rejects extra fields, unresolved sources, http URLs and wrong counts', () => {
@@ -71,14 +71,14 @@ test('validator: rejects extra fields, unresolved sources, http URLs and wrong c
   assert.ok(bad((y) => { y.relationships[0].sources = ['Z']; }).some((p) => /source Z does not resolve/.test(p)));
   assert.ok(bad((y) => { y.sources[0].url = 'http://www.sec.gov/'; }).some((p) => /https URL/.test(p)));
   assert.ok(bad((y) => { y.sources[0].url = 'https://user:pw@example.com/'; }).some((p) => /https URL/.test(p)));
-  assert.ok(bad((y) => { y.relationships.pop(); }).some((p) => /17 relationships required/.test(p)));
+  assert.ok(bad((y) => { y.relationships.pop(); }).some((p) => /22 relationships required/.test(p)));
   assert.ok(bad((y) => { delete y.securities['NYSE:DE']; }).some((p) => /securities must be exactly/.test(p)));
   assert.ok(bad((y) => { y.relationships[0].role = 'partner'; }).some((p) => /outside the vocabulary/.test(p)));
   assert.ok(bad((y) => { y.relationships[0].stage_group = 'verified'; }).some((p) => /outside the vocabulary/.test(p)));
   assert.ok(bad((y) => { y.reviewed_on = '2026-12-04'; }).some((p) => /reviewed_on/.test(p)));
 });
 
-test('profiles: each of the 12 has the section with one card per relationship, dated sources and the reported-status note', () => {
+test('profiles: each of the 16 has the section with one card per relationship, dated sources and the reported-status note', () => {
   for (const [key, slug] of Object.entries(SLUGS)) {
     const html = read(`companies/${slug}/index.html`);
     const sec = section(html);
@@ -140,9 +140,9 @@ test('comparator: the inline summary is the reviewed reading, with role and stag
     assert.deepEqual(sec.items.map((i) => i[4]), x.securities[key].relationships, `${key}: card ids`);
     for (const i of sec.items) assert.ok(read(`companies/${SLUGS[key]}/index.html`).includes(`id="humanoid-exposure-${i[4]}"`), `${key}: card ${i[4]} exists`);
   }
-  assert.equal(Object.values(sum.securities).flatMap((s) => s.items).filter((i) => i[2] === null).length, 12);
+  assert.equal(Object.values(sum.securities).flatMap((s) => s.items).filter((i) => i[2] === null).length, 17);
   assert.match(read('assets/investment.js'), /'not disclosed in the cited source\.'/);
-  assert.match(html, /Documented humanoid exposure: reviewed for 12 of the 277 companies on 2026-12-03/);
+  assert.match(html, /Documented humanoid exposure: reviewed for 16 of the 277 companies as of 2026-12-18/);
   const block = html.match(/<script type="application\/json" id="inv-exposure">[^<]*<\/script>/)[0];
   for (const p of OMITTED) assert.doesNotMatch(block, p);
   const js = read('assets/investment.js');

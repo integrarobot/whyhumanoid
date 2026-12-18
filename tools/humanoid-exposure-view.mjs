@@ -24,7 +24,7 @@ export function renderHumanoidExposure(exposure, key) {
 ${r.limits ? `<dt>Limits stated</dt><dd>${esc(r.limits)}</dd>\n` : ''}<dt>${r.sources.length === 1 ? 'Source' : 'Sources'}</dt><dd>${r.sources.map((k) => sourceLink(ix.src.get(k))).join('<br>')}</dd>
 </dl></li>`;
   return `<section id="humanoid-exposure" aria-labelledby="humanoid-exposure-h"><h2 id="humanoid-exposure-h">Documented Humanoid Exposure <span class="dim">(${rels.length})</span></h2>
-<p class="key">Statuses are as reported by the cited sources: not verified, no score. Reviewed ${esc(exposure.reviewed_on)}.</p>
+<p class="key">Statuses are as reported by the cited sources: not verified, no score. Reviewed ${esc(rels.every(r => r.id <= 17) ? '2026-12-03' : exposure.reviewed_on)}.</p>
 <ul class="theses exposure">${rels.map(card).join('\n')}</ul>
 <p class="key">Each relationship as its dated source states it. Where a source gives no figure, the economic scope reads “${esc(NOT_DISCLOSED)}”; nothing is estimated. Compare listed companies in the <a href="/investment/#comparator">company comparator</a>.</p>
 </section>`;

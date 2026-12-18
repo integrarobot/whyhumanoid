@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Documented Humanoid Exposure (Javier, 3 Dec 2026): the reviewed public reading of how 12 listed companies relate to
-// humanoid robots, keyed by exact security (data/investment/humanoid-exposure.json, reviewed 2026-12-03). Each
+// Documented Humanoid Exposure (Javier, 3 Dec 2026): the reviewed public reading of how 16 listed companies relate to
+// humanoid robots, keyed by exact security (data/investment/humanoid-exposure.json, reviewed 2026-12-18). Each
 // relationship carries its role, programme or counterparty, stage as the source reports it, the economic scope the
 // source discloses (null when it discloses none) and its dated sources. Statuses are as reported: not verified, no
 // score. Rendered on each company profile (#humanoid-exposure) and as a compact summary in the /investment/ comparator.
@@ -12,9 +12,9 @@ const root = new URL('../', import.meta.url);
 export const EXPOSURE_FILE = 'data/investment/humanoid-exposure.json';
 export const readExposure = (file = new URL(EXPOSURE_FILE, root)) => JSON.parse(readFileSync(file, 'utf8'));
 
-export const EXPOSURE_SECURITIES = ['NASDAQ:AGLT', 'ETR:SHA0', 'NASDAQ:TSLA', 'HKG:9880', 'NASDAQ:NVDA', 'KRX:005380', 'STO:HEXA-B', 'NYSE:GXO', 'NYSE:JBL', 'NASDAQ:GOOGL', 'NYSE:DE', 'NYSE:XPEV'];
-export const EXPOSURE_RELATIONSHIPS = 17;
-export const EXPOSURE_SOURCES = 16;
+export const EXPOSURE_SECURITIES = ['NASDAQ:AGLT', 'ETR:SHA0', 'NASDAQ:TSLA', 'HKG:9880', 'NASDAQ:NVDA', 'KRX:005380', 'STO:HEXA-B', 'NYSE:GXO', 'NYSE:JBL', 'NASDAQ:GOOGL', 'NYSE:DE', 'NYSE:XPEV', 'SHA:688836', 'ETR:SIE', 'HKG:1810', 'BIT:STMMI'];
+export const EXPOSURE_RELATIONSHIPS = 22;
+export const EXPOSURE_SOURCES = 21;
 export const ROLES = ['manufacturer', 'minority investor', 'investor', 'customer/operator', 'component supplier', 'technology supplier', 'manufacturing partner'];
 // The comparator keeps the stage distinctions of the sources: each relationship's stage, as reported, in one group.
 export const STAGE_GROUPS = {
@@ -41,7 +41,7 @@ export function exposureProblems(x) {
   if (!x || typeof x !== 'object') return ['not an object'];
   if (!same(Object.keys(x), TOP)) p.push(`top-level fields must be exactly ${TOP.join(', ')}`);
   if (x.schema_version !== 1) p.push('schema_version must be 1');
-  if (x.reviewed_on !== '2026-12-03') p.push('reviewed_on must be 2026-12-03');
+  if (x.reviewed_on !== '2026-12-18') p.push('reviewed_on must be 2026-12-18');
   if (!text(x.title) || !text(x.note)) p.push('title and note are required');
   const secs = x.securities ?? {};
   if (!same(Object.keys(secs), EXPOSURE_SECURITIES)) p.push(`securities must be exactly ${EXPOSURE_SECURITIES.join(', ')}`);
@@ -108,5 +108,5 @@ export const exposureSummaryJson = (x) => JSON.stringify(exposureSummary(x)).rep
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const problems = exposureProblems(readExposure());
   if (problems.length) { console.error(`Documented Humanoid Exposure is invalid:\n- ${problems.join('\n- ')}`); process.exit(1); }
-  console.log(`humanoid exposure ok: ${EXPOSURE_SECURITIES.length} securities, ${EXPOSURE_RELATIONSHIPS} relationships, ${EXPOSURE_SOURCES} sources, reviewed 2026-12-03`);
+  console.log(`humanoid exposure ok: ${EXPOSURE_SECURITIES.length} securities, ${EXPOSURE_RELATIONSHIPS} relationships, ${EXPOSURE_SOURCES} sources, reviewed 2026-12-18`);
 }

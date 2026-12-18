@@ -151,7 +151,7 @@ function comparatorHtml(total, fundamentals, exposure = readExposure()) {
 <p class="inv-cmp-nojs">The comparator needs JavaScript. The directory below lists every company.</p>
 <p class="dim" id="cmp-hint" hidden>Choose up to three of the ${total} listed companies. Type a name, ticker, ISIN or exchange, or open the full list; each company can be in one slot only.</p>
 <p class="dim inv-cmp-method">Revenue: latest full fiscal year, not trailing twelve months, for ${covered} of the ${total} companies (${bySec} from SEC filings, ${covered - bySec} from annual reports), in the reporting currency and never converted; checked on ${esc(fundamentals?.as_of ?? '')}, not real time. Market cap and P/E: TradingView, with its own currencies and periods. <a href="/method/#comparator">Method</a>.</p>
-<p class="dim inv-cmp-method">Documented humanoid exposure: reviewed for ${EXPOSURE_SECURITIES.length} of the ${total} companies on ${esc(exposure.reviewed_on)}, with each relationship's role and stage as its cited sources report them: not verified, no score. Other companies read “Not yet reviewed”.</p>
+<p class="dim inv-cmp-method">Documented humanoid exposure: reviewed for ${EXPOSURE_SECURITIES.length} of the ${total} companies as of ${esc(exposure.reviewed_on)}, with each relationship's role and stage as its cited sources report them: not verified, no score. Other companies read “Not yet reviewed”.</p>
 <script type="application/json" id="inv-fundamentals">${fundamentalsJson(fundamentals)}</script>
 <script type="application/json" id="inv-exposure">${exposureSummaryJson(exposure)}</script>
 <div class="inv-cmp-slots" hidden>${Array.from({ length: COMPARATOR_SLOTS }, (_, k) => slot(k + 1)).join('')}</div>
