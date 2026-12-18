@@ -54,9 +54,17 @@ for (const width of [1280,390]) {
   await page.locator('#rr-close').click();
   assert(!await page.locator('#rr-stage canvas').count() && !failures.length,JSON.stringify(failures));
   for (const suffix of ['grips.rrd','re_viewer_bg.wasm.gz'])assert(files.some(([p,status])=>p.endsWith(suffix)&&[200,206].includes(status)),suffix);
+  // The production CDN returns 416 on suffix probes larger than these small files.
+  const samplesFetched = new Set();
+  page.on('request', req => {
+    if (!req.url().includes('/lerobot/datasets/')) return;
+    if (req.headers().range) failures.push('Unexpected partial request for ' + req.url());
+    if (req.url().endsWith('.parquet')) samplesFetched.add(req.url());
+  });
   await page.goto(base+"/simulators/lerobot/#episodes",{waitUntil:"domcontentloaded"});
   await page.locator("#lr-display").waitFor({timeout:20000});
   await page.locator(`#episodes [data-frame="90"]`).click();
+  assert(samplesFetched.size===2,'Expected two full Parquet downloads');
   const heights=await page.locator("#lr-trials strong").allTextContents();
   assert(heights.join(",")==="179.53 mm,-0.07 mm",heights.join(","));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),"reader overflow");
