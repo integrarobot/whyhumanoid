@@ -1,0 +1,183 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-prismier-component-supplier",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-18T06:42:36.683Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:prismier-component-supplier",
+      "url": "https://prismier.com/",
+      "title": "Prismier custom manufacturing",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18",
+      "section": "Prototype to production",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "csp-prismier",
+      "edition_id": "source:undated:prismier-component-supplier",
+      "order": 1,
+      "title": "Prismier as a potential supplier of custom parts",
+      "link": "https://prismier.com/",
+      "new_information": "Potential humanoid supplier. Documented CNC work on a competition robot through sponsorship. No confirmed humanoid contract or association affiliation inferred.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No matching name or domain in Component Suppliers"
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "csp-prismier",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 25,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "b27c56988ae18e740aa84a378bd0f9c8f29539c56b30468005ee94c366b41ea5"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "9622277c4515c87770a0e748a72bcd7a9ad489e5c04e7ca3993f87325b69d90e"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bf3317bcbfeaadb2233f237e89941fee9e751a982e013d9a2f72a522c12aff13"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81fb602db79bf5db125c110fb605f1ed40ad5a7de276c541762f970068e68a4d"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80d8f18b472c8c825c5bfc26d6048193668755f64c297f953767d59679b0f706"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b45130b3567d0161ecd24229bdd337ad67209849155fe2a6577f712fa1bcd61"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f38f5f2c667d76f8ad452bab6f96ef6d172e4fd8530e326e9e5eeca896de4cc"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "421aed3207146fd60e31d8fe325b828d78421472fba2fe018755a57026ca8f0d"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "034f27262eba9d155e33ad59169f66b426c2608023894491804b9df0677f4edf"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5d24a016da989e4e675730b357c289f70ddced5e9b209014d5fd15209f9174f9"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "91997a33dadaa6526bd68b37d6e460da4110618d5f1765dc03bbe0eecdf20e5a"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25ae6b05cb1750c85159e8d17741b70cb983d2ca1fd4a6acce600c97688fa315"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "808a588e4f86616cdc425dc6bf036c41a8acbb8f1b47c5b2d849386d9341cdd5"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7d54decb8e4170ead34bd3d7b983db1b8896a582af317304551638e051d5cea1"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ef4f5d8833f0eac2a925c84ff03b53990cb2ac90c07fb2926453c9eb5f9642a7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://prismier.com/",
+          "publisher": "Prismier",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-18"
+        },
+        {
+          "url": "https://prismier.com/industry/industrial-equipment/",
+          "publisher": "Prismier",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-18"
+        },
+        {
+          "url": "https://prismier.com/interview-with-botsfc-team-member-paul-gancitano/",
+          "publisher": "Prismier",
+          "published": "2020-09-30",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private writer payload retained locally outside Git in the authorised workspace.",
+    "cells": 13,
+    "sha256": "e83b927b0e46469c654259ab36fa01dd920ddbebfeef32d731ff5ec8184c7fcf"
+  },
+  "created_at": "2026-12-18T09:14:42.227Z"
+}

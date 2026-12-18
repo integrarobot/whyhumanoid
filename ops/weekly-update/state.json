@@ -8890,6 +8890,19 @@
         "public_atlas_sha256": "c84c7563cdecf3ff4c3e021051becfbaa2b68677c88ed38517e4c780b1707435",
         "scope": "Static Simulators atlas and public MCP. No D1 import."
       }
+    },
+    {
+      "plan_id": "WP-20261218-prismier-component-supplier",
+      "plan": "ops/weekly-update/plans/WP-20261218-prismier-component-supplier.json",
+      "editions": [
+        "source:undated:prismier-component-supplier"
+      ],
+      "status": "awaiting_write",
+      "private_payload": {
+        "sha256": "e83b927b0e46469c654259ab36fa01dd920ddbebfeef32d731ff5ec8184c7fcf",
+        "channel": "Private local writer payload outside Git"
+      },
+      "next": "Codex to verify the plan on main and append one potential supplier in Component Suppliers after validating the updated reader. Publish only the static supplier projection after readback. No hardware rows, association listing or production import."
     }
   ]
 }
