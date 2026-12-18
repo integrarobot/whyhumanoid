@@ -124,7 +124,7 @@ test('home: Browse the catalogue is an icon-led directory keeping label, summary
   // The two offers stay above, untouched in kind.
   assert.ok(home.indexOf('id="paths"') < home.indexOf('id="explore-by-task"') && home.indexOf('id="explore-by-task"') < home.indexOf('id="categories"'));
   assert.match(home, /US\$100<\/b> per year/);
-  // Each report with its own price (16 Dec 2026): the diagnostic in USD, the diversification package in EUR.
-  assert.match(home, /US\$1,000<\/b> integration diagnostic/);
+  // Each report with its own price (16 Dec 2026): the diagnostic in EUR, the diversification package in EUR.
+  assert.match(home, /EUR 1,000 plus VAT<\/b> integration diagnostic/);
   assert.match(home, /Industrial diversification report<\/b> \(Components, EUR 1,000 per company, excluding applicable taxes\)/);
 });

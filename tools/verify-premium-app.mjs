@@ -90,7 +90,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
       // A directory tab: 141 rows, 138 canonical entries (3 world-model rows are memberships of software entries).
       : path.startsWith('/v1/datasets/software/preview') ? { rows: softwareRows(), total_rows: 141, entries: 138, preview_rows: 'all', public_fields: null, dataset: datasets[2] }
       : path.startsWith('/v1/datasets/software?') ? { rows: softwareRows(), total: 141, entries: 138, dataset: datasets[2] }
-      : path === '/v1/reports/services' ? { services: ['humanoid-adoption-assessment', 'component-manufacturing-study'].map((id) => ({ id, name: id, summary: 'A report for your company.', price: 'US$1,000', intake_first: true, intake_available: true, checkout_available: false })), before_payment: 'One-off payment. No subscription required.', limits: 'Private PDF.' }
+      : path === '/v1/reports/services' ? { services: ['humanoid-adoption-assessment', 'component-manufacturing-study'].map((id) => ({ id, name: id, summary: 'A report for your company.', price: 'EUR 1,000', intake_first: false, intake_available: false, checkout_available: false, payment_method:'bank_transfer', request_url:id.startsWith('humanoid')?'/robot-deployment-report/':'/industrial-diversification/', request_url_es:id.startsWith('humanoid')?'/es/despliegue-de-robots/':'/es/diversificacion-industrial/' })), before_payment: 'One-off payment. No subscription required.', limits: 'Private PDF.' }
       : path === '/v1/reports/orders' ? { orders: [] }
       : path === '/v1/reports/requests' ? { requests: [] }
       : path === '/v1/relations' ? relationsBody()
@@ -312,11 +312,10 @@ for (const session of [null, 'whs_fake']) {
   if (!d.getElementById('access-data-copy').hidden || !d.getElementById('gs-form').hidden || !d.getElementById('db-index').hidden) failures.push('reports: subscription introduction, search or category index remains visible');
   if (d.querySelectorAll('.ord-card').length !== 2) failures.push('reports: report choices missing');
   if (session) {
-    if (!d.getElementById('access').hidden || d.querySelectorAll('.intake-start').length !== 2) failures.push('reports: signed-in visitor does not land on the report purchase choices');
+    if (!d.getElementById('access').hidden || d.querySelectorAll('.ord-card a.btn').length !== 2) failures.push('reports: signed-in visitor does not land on the report purchase choices');
   } else {
     if (d.getElementById('access').hidden || d.getElementById('access-report-copy').hidden || d.getElementById('acc-anon-title').textContent !== 'Request a company report') failures.push('reports: anonymous sign-in is not report-specific');
-    d.querySelector('[data-report-signin]').click();
-    if (d.activeElement !== d.getElementById('email')) failures.push('reports: sign-in action does not focus the email field');
+    if (d.querySelector('.intake-start, .ord-buy') || !d.querySelector('.ord-card a[href="https://whyhumanoid.com/robot-deployment-report/"]') || !d.querySelector('.ord-card a[href="https://whyhumanoid.com/es/despliegue-de-robots/"]')) failures.push('reports: missing transfer links or card action still available');
     d.getElementById('email').value = 'a@example.com';
     d.getElementById('signin-form').dispatchEvent(new w.Event('submit', { cancelable: true }));
     await wait(100);
@@ -334,7 +333,7 @@ for (const session of [null, 'whs_fake']) {
   if (w.location.hash !== '#reports' || d.getElementById('confirm-login').hidden || calls.some((c) => c.path.includes('redeem'))) failures.push('reports: email return loses the report route or redeems before the confirmation click');
   d.getElementById('confirm-login-btn').click();
   await wait(300);
-  if (w.location.hash !== '#reports' || !d.getElementById('access').hidden || d.querySelectorAll('.intake-start').length !== 2) failures.push('reports: confirming sign-in does not return to ordering');
+  if (w.location.hash !== '#reports' || !d.getElementById('access').hidden || d.querySelectorAll('.ord-card a.btn').length !== 2) failures.push('reports: confirming sign-in does not return to ordering');
   if (w.localStorage.getItem('wh_report_login_return')) failures.push('reports: consumed return destination remains in storage');
   dom.window.close();
 }

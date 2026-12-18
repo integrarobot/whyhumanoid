@@ -958,7 +958,7 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
   // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
   if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the questionnaire and invoice you for payment by bank transfer once we receive your answers. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
-  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
+  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="${sv.delivery ? deploymentPaths.en : '/reports/'}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
   return `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
@@ -1191,7 +1191,10 @@ function deploymentsCategory(model) {
   const c = CATEGORIES_BY_ID.get('deployments');
   const body = renderDeploymentsCategory({
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
-    head: categoryHead(c, model), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
+    head: categoryHead(c, model, `<aside class="note" aria-label="Robot deployment report">
+<strong>Which robot could handle your task?</strong> Get a shortlist of robots and integrators, a cost comparison and a pilot plan for your site. US$1,000 one-off. No subscription required.
+<div class="cta"><a href="/app/#reports?service=humanoid-adoption-assessment">Request a robot deployment report</a> <a href="/robot-deployment-report/">See what’s included and 10 examples</a></div>
+</aside>`), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
     dataPilot: renderDeploymentDataPilot(model.cases),
@@ -1234,7 +1237,7 @@ ${renderComponentsCategory(cm, { index: CATEGORIES.indexOf(c) + 1, total: CATEGO
 ${serviceHtml(c.service)}`;
   return catPage(c, model, body, `Components: the building blocks of embodied intelligence. All ${cm.total} hardware products, grouped by function from perception and hands to motion, compute, energy and materials, listed free with maker, status and sources; full technical passports, technical filters and comparisons are free.`, {
     title: 'Components: the building blocks of embodied intelligence · whyhumanoid',
-    head: `${componentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
+    head: `${componentsHead()}<link rel="stylesheet" href="/assets/components-report.css?v=${assetVersion('assets/components-report.css')}"><link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     // The anatomy section (tools/anatomy-view.mjs): a module that loads three.js only on this page.
     tail: `${componentsTail()}\n<script type="module" src="/assets/anatomy.js?v=${assetVersion('assets/anatomy.js')}"></script>`,
     wide: true,
@@ -1849,7 +1852,7 @@ function plannerServicePage() {
 function reportsServicePage() {
   const atlas = renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.length, total: CATEGORIES.length, badge: '' });
   const legacyHashes = [...new Set([...atlas.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))];
-  return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic (US$1,000) or an industrial diversification package (EUR 1,000 per company). Source-linked analysis and practical next steps, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
+  return page({ title: 'Reports · Company-specific robotics research · whyhumanoid', description: 'Commission a robot integration diagnostic or an industrial diversification package for EUR 1,000 plus VAT per company, by bank transfer. Source-linked analysis and practical next steps, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'whyhumanoid'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
 }
 
 // Industrial diversification campaign pages in English and Spanish (WH-DIVERSIFICATION-ES-20261216): indexed and in the
@@ -1882,7 +1885,7 @@ ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTria
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription is billed annually, with no free trial. Cancel renewal at any time and retain access until the end of the paid year. Existing subscribers retain their contract and currency.</p><p><a href="/planner/#questions">Subscription questions →</a></p></section>
 <section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>${s.id === 'component-manufacturing-study' ? `<details><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}<p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
 </article>`;
-  return page({ title: 'Planner subscription and Reports · whyhumanoid', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports as one-off services: the integration diagnostic at US$1,000 and the industrial diversification package at EUR 1,000 per company.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
+  return page({ title: 'Planner subscription and Reports · whyhumanoid', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports as one-off services: the integration diagnostic and the industrial diversification package at EUR 1,000 plus VAT per company.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
 }
 
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------

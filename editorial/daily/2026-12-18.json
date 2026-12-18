@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "source_digest": "5f3a422d135afccf328385aea127371c1321bd2c684014fc986c0e0a138de91c",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-18",
+    "edition_id": "wh-daily-2026-12-18",
+    "subject": "Amazon tests FAR-1; Atlas reports results at Hyundai",
+    "preheader": "Robot manipulation, new training data, touch sensors and China’s standards roadmap. Plus our new Humanoid Skills Lab.",
+    "review": {
+      "reviewed_at": "2026-12-18T12:06:17.244+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Today’s briefing follows robot manipulation from training data to physical tests. Amazon leads with a multi-hour evaluation; Atlas’s full report adds the human-assistance figures missing from yesterday’s workflow coverage. We also have a new simulation lab for you to try.",
+    "glance": [
+      "Physical tests: Amazon’s four-station run and Atlas’s assisted sequencing results.",
+      "Tools and parts: human-held training data, Unitree’s G1 dataset, tactile sensors and Arm’s MHS update.",
+      "On whyhumanoid: compare recorded G1 trials and compute new experiments in the Humanoid Skills Lab."
+    ],
+    "product_update": {
+      "title": "Test pickup, carrying and delivery in the Humanoid Skills Lab",
+      "summary": "Test whether a simulated G1 can pick up a box, carry it and leave it upright inside a target zone. Our new Humanoid Skills Lab lets you compare recorded runs, compute new MuJoCo simulations in your browser, vary starting conditions and export results. You can also run reproducible batches and compare a sideways push with a control. These are simulation experiments, not measures of factory reliability.",
+      "url": "https://whyhumanoid.com/simulators/labs/humanoid-skills/",
+      "link_label": "Try the Humanoid Skills Lab"
+    },
+    "lead": {
+      "id": "daily-2026-12-18-01",
+      "title": "Amazon tests FAR-1 Manipulation on more than 1,000 products",
+      "summary": "Amazon’s December 16 report describes four robot stations running the same FAR-1 Manipulation policy in parallel for almost four hours. The robots picked products from cluttered bins, turned them to find their barcodes, scanned them and sorted them. Only 14 of the 1,089 test barcodes had appeared in training. People still replenished bins and repaired equipment when needed. This is a company-run research evaluation, rather than a warehouse production result. It is separate from the Ora weights covered yesterday and from the earlier FAR-1 navigation release.",
+      "sources": [
+        "https://far.amazon/blog/far-1-manipulation/"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-18-02",
+        "title": "Markov previews M1 for dexterous manipulation across robots",
+        "summary": "Markov Robotics introduced M1 Preview on December 17. The company says it trained the model on less than 100 hours of data and used one model across different robot bodies. Its presentation highlights following text or visual cues, learning from demonstrations and correcting mistakes. No independently replicated comparison or customer deployment was verified.",
+        "sources": [
+          "https://x.com/markovrobotics/status/2133652271082967119"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-18-03",
+        "title": "XRZero-G1 turns human-held gripper recordings into robot skills",
+        "summary": "X Square Robot’s December 17 explainer describes a head-worn tracker and two handheld grippers for recording whole-body tasks without a robot at the collection site. In its four-task tactile test, touch raised mean success from 67.5% to 80%, over ten trials per task and condition. The 100-hour data preview was released on December 14. Robot-free target-task training does not mean the underlying model never used robot data.",
+        "sources": [
+          "https://x2robot.com/en/news/6b2351c8e5402af5743f67d9",
+          "https://github.com/X-Square-Robot/XRZero-G1"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-18-04",
+        "title": "Unitree releases over 300 hours of G1 whole-body demonstrations",
+        "summary": "Unitree’s UnifoLM-WBT-Dataset V3.0 contains a company-reported 25,760 episodes across 213 tasks and eight environments. The December 17 release combines four camera views, whole-body state and human motion references in LeRobot v3.0 format, using three hand or gripper configurations. These are training demonstrations, not hours of autonomous work. Check the dataset’s terms before commercial use.",
+        "sources": [
+          "https://huggingface.co/blog/unitreerobotics/unifolm-wbt-smpl-dataset-v30"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-18-05",
+        "title": "Kepler reports a faster assembly step with GPT-6.3 Astra",
+        "summary": "Kepler says an assembly operation fell from 16 to 8 seconds after integrating GPT-6.3 Astra, with the robot fitting rings without someone holding them in place. The comparison is a company demonstration. A person still supplies rings in the video, and changes to the workstation make it difficult to isolate the model’s contribution.",
+        "sources": [
+          "https://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-18-06",
+        "title": "Agility reports eight deployment agreements and a larger pipeline",
+        "summary": "Agility’s December 16 business update puts its customer-access pipeline at 40 customers and prospects, up from 30 in October, with agreements signed for eight new facility deployments in 2026. Two additional GXO sites and an AGCO factory are expected to start in 2027. Its more than $300 million of multi-year Digit 5 orders remain subject to contractual milestones and product specifications.",
+        "sources": [
+          "https://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-highlights-growing-commercial-momentum-and"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-18-07",
+        "title": "Orboh raises ¥60 million for industrial waste-sorting robots",
+        "summary": "Japan’s Orboh announced a ¥60 million pre-seed round from a fund managed by Incubate Fund on December 17. The money will support robot development, on-site waste-sorting trials and hiring. Its approach combines teleoperated data collection with imitation learning; the announcement does not provide a measured sorting success rate.",
+        "sources": [
+          "https://prtimes.com/main/html/rd/p/000000004.000187244.html"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-18-08",
+        "title": "Atlas at Hyundai: completion included human assistance",
+        "summary": "Following yesterday’s workflow coverage, Boston Dynamics’ full report adds results from a week-long sequencing test in a factory-like cell at Hyundai’s Georgia plant. It reports 98% end-to-end part sequence completion, including assisted sequences, with a person intervening roughly every 20 minutes, mostly through spoken prompts. The company says Atlas still needs to work about twice as fast for production. The trial’s exact dates and hardware variant remain unspecified.",
+        "sources": [
+          "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-18-09",
+        "title": "Weekend reading: seven ways to give a robot a sense of touch",
+        "summary": "Sam Padilla and Chris Paxton’s new It Can Think! essay compares seven tactile sensing approaches, from cameras watching soft gel to sensors that detect vibration. It explains their trade-offs in resolution, response, durability and cost. Sharpa’s W02, introduced in September, illustrates the combination of optical fingertips and electronic skin; this is a new overview, not a new hand launch.",
+        "sources": [
+          "https://itcanthink.substack.com/p/tactile-sensing-in-robotics"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-18-10",
+        "title": "Arm expands MHS from individual devices to networks",
+        "summary": "Anthropic, Arm and HHMI Janelia described the next stage of the Model Hardware Standard on December 16. Arm contributed networking and device-access controls; Universal Robots has demonstrated agents writing robot programs through MHS. The specification remains in research preview, with open sourcing still planned. This extends the MHS work covered in September, rather than launching a new standard from scratch.",
+        "sources": [
+          "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-18-11",
+        "title": "RomoDynamics launches ROMOMO and EDU actuator modules",
+        "summary": "RomoDynamics announced eight planetary actuator modules: four ROMOMO models and four EDU models for research and prototyping. It quotes 30–160 N·m of peak torque for ROMOMO, with integrated motors, gearboxes, encoders and drivers. CAN FD is available; EtherCAT for selected models is a future update. Mechanical files and Isaac Sim and MuJoCo support accompany the December 17 launch.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/inside-the-muscles-behind-a-720-humanoid-corkscrew-romodynamics-launches-romomo-high-performance-planetary-actuators-302970901.html"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-18-12",
+        "title": "Trina Twins senses the vibrations of a slipping object",
+        "summary": "Upbeat Technology announced a 20 × 20 mm module combining a MEMS vibration sensor and a RISC-V AI processor for local slip detection in robotic fingers. The company says Trina Twins modules are available to purchase and plans demonstrations at CES in January. Its December 17 announcement supplies no measured end-to-end slip-response latency or price.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/upbeat-technology-debuts-trina-twins-at-ces-2027-to-help-humanoid-robots-detect-slip-before-objects-fall-302969989.html"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-18-13",
+        "title": "China publishes its 2026 humanoid standards roadmap",
+        "summary": "Nine Chinese authorities published a humanoid standards guide on December 18, signed on December 10. Its six areas cover foundations, AI and computing, components, complete systems, applications, and safety and ethics. The target is at least 100 key standards and more than 200 organisations promoting or implementing them by 2028. These are roadmap targets, not 100 standards already in force.",
+        "sources": [
+          "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_776d86618fbe4ee7a7965e5df7793a4c.html"
+        ],
+        "topic": "policy"
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { diagnosticTransferOnly } from '../orders/services.js';
 // Custom report orders (25 Nov 2026). The order exists on the server before checkout, bound to one signed-in account
 // and one service; payment is accepted only from a verified Stripe Checkout Session that matches the stored order
 // (session id, account, service, mode, amount and currency, paid). The questionnaire is private to the account; the
@@ -11,7 +12,7 @@ import { releasePdf } from '../planner/release.js';
 import { requireScopeAcceptance } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
-import { DIVERSIFICATION_ID, DIVERSIFICATION_PAYMENT_CLOSED, INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, diversificationPaymentOpen, deliveryPeriod, reportDeliveryHours, reportPrice } from './services.js';
+import { DIVERSIFICATION_ID, DIVERSIFICATION_PAYMENT_CLOSED, INVESTMENT_THESIS_ID, REPORT_SERVICES_BY_ID, REPORTS_LIVE_OPEN, checkReportPrice, diversificationPaymentOpen, deliveryPeriod, reportDeliveryHours, cardPrice } from './services.js';
 import { QUESTIONNAIRE_VERSION, progress, validateAnswers } from './questionnaire.js';
 import { SUPPORT_EMAIL } from '../support.js';
 import { paidStatements } from '../planner/diagnostic.js';
@@ -28,6 +29,7 @@ const MAX_ANSWERS_BYTES = 120_000;
 // Fulfilment and recovery must work before anyone can pay (Codex review, 25 Nov 2026): email delivery, signed webhooks,
 // an operator notification address and an operator who can open the queue.
 export function reportCheckoutState({ config, gateway, mailer, service, purchaseEs = false }) {
+  if (diagnosticTransferOnly(config, service)) return 'diagnostic_bank_transfer_only';
   if (service === 'component-manufacturing-study' && (purchaseEs ? !config.diversificationEsPrice : config.diversificationReady !== true)) return 'diversification_not_ready';
   if (!config.reportsCheckoutEnabled) return 'reports_checkout_disabled';
   if (service === DIVERSIFICATION_ID && !purchaseEs && !diversificationPaymentOpen()) return DIVERSIFICATION_PAYMENT_CLOSED;
@@ -98,6 +100,7 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
   const direct = purchaseEs && service === DIVERSIFICATION_ID && !requestId;
   if (direct && (billingEs?.company !== true || typeof billingEs.postcode !== 'string' ||
       !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(billingEs.postcode))) throw new HttpError(400, 'outside_es_business_area');
+  if (!requestId && diagnosticTransferOnly(config, service)) throw new HttpError(409, 'diagnostic_bank_transfer_only');
   const legacyOnly = !direct && service !== INVESTMENT_THESIS_ID && !requestId;
   if (!direct && service !== INVESTMENT_THESIS_ID) {
     if (requestId) {
@@ -160,7 +163,7 @@ export async function startReportCheckout({ db, config, gateway, mailer, account
   }
   if (!order) {
     if (legacyOnly) throw new HttpError(409, 'information_review_required');
-    const terms = reportPrice(service);
+    const terms = cardPrice(service);
     await db
       .prepare(`INSERT OR IGNORE INTO report_orders (id, account_id, service, status, mode, price_id, amount, currency, created_at, updated_at, request_id, submitted_json, submitted_at, form_version)
                 VALUES (?, ?, ?, 'pending_payment', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)

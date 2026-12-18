@@ -131,13 +131,13 @@ export const DATASET_ACCESS = Object.freeze({
 });
 
 // Custom company reports (Javier, 24 Nov 2026; ordering flow 25 Nov 2026): Integrarobot's analysis applied to one
-// company's decision, US$1,000 each as a one-off payment, separate from the subscription in both directions and with no
+// company's decision, EUR 1,000 each as a one-off payment, separate from the subscription in both directions and with no
 // subscription prerequisite. Names, summaries and the switch that opens live ordering (REPORTS_LIVE_OPEN) live in
 // server/src/orders/services.js; until it is true the site says "Not available to order yet". The ids are kept from
 // 23 Nov 2026 (stable anchors).
 export const SERVICES = Object.freeze(REPORT_SERVICES.map((s) => Object.freeze({
   id: s.id, category: s.category, name: s.name, summary: s.summary, ...(s.delivery ? { delivery: s.delivery } : {}),
-  price: 'US$1,000', status: REPORTS_LIVE_OPEN ? 'available' : 'not_available', included_in_subscription: false, orderable: REPORTS_LIVE_OPEN,
+  price: 'EUR 1,000', status: REPORTS_LIVE_OPEN ? 'available' : 'not_available', included_in_subscription: false, orderable: REPORTS_LIVE_OPEN,
 })));
 
 export const CATEGORIES_BY_ID = new Map(CATEGORIES.map((c) => [c.id, c]));

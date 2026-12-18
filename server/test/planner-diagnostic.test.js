@@ -2,7 +2,7 @@
 // flow, payment of the approved revision only, and the pending Planner right linked once per order (synthetic data).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { setup, signIn, sendWebhook, operatorSignIn, T0 } from './helpers.js';
+import { setupLegacyDiagnostic as setup, signIn, sendWebhook, operatorSignIn, T0 } from './helpers.js';
 import { FIXTURES, ownerWithCase, getCase, write } from './planner-fixtures.js';
 
 const diag = (ctx, o, path = '', body) => ctx.call(body === undefined && path === '' ? 'GET' : 'POST', `/v1/planner/cases/${o.caseId}/diagnostic${path}`, { token: o.session, body });

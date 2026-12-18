@@ -38,7 +38,7 @@ import { SUPPORT_EMAIL } from './support.js';
 import { BEFORE_PAYMENT, beforePayment, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_ID, INVESTMENT_THESIS_LIMITS, ORDER_SERVICES, REPORT_LIMITS, reportPrice } from './orders/services.js';
 import { questionnaireFor, intakeQuestionnaireFor } from './orders/questionnaire.js';
 import { DV_ES_PAGE, INTAKE_VERSION_DV_ES } from './orders/intake-es.js';
-import { companyReport, intakeReady, startRequest, listRequests, getRequest, saveRequest, submitRequest, reviewRequest } from './orders/requests.js';
+import { companyReport, startRequest, listRequests, getRequest, saveRequest, submitRequest, reviewRequest } from './orders/requests.js';
 import {
   deliverOutbox, getOrder, listOrders, operatorOrder, operatorQueue, operatorUpdate, reconcileOrder, reportCheckoutState,
   saveDraft, startReportCheckout, submitQuestionnaire,
@@ -80,7 +80,7 @@ import { runProcurementSchema, validProcurementSchemaRequest } from './planner/p
 import { acceptanceRoutes } from './planner/acceptance/routes.js';
 import { runAcceptanceSchema, validAcceptanceSchemaRequest } from './planner/acceptance/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
-import { automationView,acceptScope,automaticDiagnostic } from './reports/automation.js';
+import { automationView,acceptScope } from './reports/automation.js';
 import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
 import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
 import { watchlistRoutes } from './watchlists/routes.js';
@@ -887,7 +887,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
-    // ---- Custom reports (25 Nov 2026): two one-off US$1,000 services, no subscription needed or granted.
+    // ---- Custom reports (25 Nov 2026): one-off services, no subscription needed or granted.
     [
       'GET',
       /^\/v1\/reports\/services$/,
@@ -900,11 +900,15 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
             return {
               ...s, price: terms.display, currency: terms.currency.toUpperCase(), unit_amount: terms.unitAmount,
               included_in_subscription: false, subscription_required: false,
-              ...(automaticDiagnostic(config,s.id)?{automated:true}:{}),
-              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : automaticDiagnostic(config,s.id) ? 'US$1,000, one-off. Submit your private form for an AI assessment, answer any clarification in the form, read and accept the scope, then pay. Your AI-generated PDF and populated Planner are delivered together within 24 hours of confirmed payment. No meetings or subscription.' : beforePayment(s.id),
+              ...(!thesis ? {
+                payment_method: 'bank_transfer', delivery_hours: 168, delivery_from: 'completed_questionnaire',
+                request_url: s.id === 'component-manufacturing-study' ? '/industrial-diversification/' : '/robot-deployment-report/',
+                request_url_es: s.id === 'component-manufacturing-study' ? '/es/diversificacion-industrial/' : '/es/despliegue-de-robots/',
+              } : {}),
+              before_payment: thesis ? INVESTMENT_THESIS_BEFORE_PAYMENT : beforePayment(s.id),
               limits: thesis ? INVESTMENT_THESIS_LIMITS : (s.delivery ?? REPORT_LIMITS),
-              intake_first: !thesis && s.id !== 'component-manufacturing-study',
-              intake_available: !thesis && s.id !== 'component-manufacturing-study' && intakeReady({config, mailer}),
+              intake_first: false,
+              intake_available: false,
               checkout_available: thesis && reportCheckoutState({ config, gateway, mailer, service: s.id }) === 'ready' && Boolean(config.reportPriceIds?.[s.id]),
               ...(s.id === "component-manufacturing-study" && reportCheckoutState({config,gateway,mailer,service:s.id,purchaseEs:true}) === "ready" ? { purchase_es_available:true } : {}),
             };

@@ -1,3 +1,4 @@
+import { diagnosticTransferOnly } from '../orders/services.js';
 // The Robot integration diagnostic requested from a Planner case (2 Dec 2026). One shared intake: the request's answers
 // are derived from the case (its context, tasks, requirements and answered analyst questions), never typed into a
 // second form, and checked with the same intake validation as any request. The existing information-first flow is
@@ -85,6 +86,7 @@ export async function diagnosticView(db, account, caseId, config = null, now = 0
   }
   return {
     delivered_release: request&&!request.order_id?null:(await db.prepare("SELECT id FROM planner_releases WHERE case_id=? AND status='issued' AND (? IS NULL OR order_id=?) ORDER BY issued_at DESC LIMIT 1").bind(caseId,request?.order_id??null,request?.order_id??null).first())?.id??null,
+    ...(diagnosticTransferOnly(config, DIAGNOSTIC_SERVICE) ? { payment_method:'bank_transfer', request_url:'/robot-deployment-report/' } : {}),
     case_revision: row.revision,
     request: request ? { ...requestView(request, { answers: true }), case_revision: request.case_revision } : null,
     other_open_request: open && open.case_id !== caseId ? { id: open.id, status: open.status, case_id: open.case_id ?? null } : null,
@@ -97,6 +99,7 @@ export async function diagnosticView(db, account, caseId, config = null, now = 0
 // Planner is linked, and what it holds fills empty context fields and, when the case has no tasks, its tasks: nothing is
 // lost and there is one editable intake from then on.
 export async function startDiagnostic(db, { config, mailer }, account, caseId, now) {
+  if (diagnosticTransferOnly(config, DIAGNOSTIC_SERVICE)) throw new HttpError(409, 'diagnostic_bank_transfer_only');
   const row = await findCase(db, caseId, account.accountId);
   if (row.archived_at) throw new HttpError(409, 'case_archived');
   if (!intakeReady({ config, mailer })) throw new HttpError(503, 'requests_unavailable');
@@ -140,6 +143,7 @@ export async function startDiagnostic(db, { config, mailer }, account, caseId, n
 // and the history entry all require the guard, so a concurrent case edit leaves no partial write (409, retry cleanly).
 // Notifications are sent only after the transaction won. The request then follows the existing review flow unchanged.
 export async function submitDiagnostic(db, { config, notify }, account, caseId, body, now) {
+  if (diagnosticTransferOnly(config, DIAGNOSTIC_SERVICE)) throw new HttpError(409, 'diagnostic_bank_transfer_only');
   const row = await findCase(db, caseId, account.accountId);
   if (!Number.isInteger(body?.revision)) throw new HttpError(400, 'revision_required');
   if (row.revision !== body.revision) throw conflict(row.revision);

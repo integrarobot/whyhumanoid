@@ -1,10 +1,12 @@
 export const REPORTS_LIVE_OPEN = true;
 
-export const REPORT_PRICE = Object.freeze({ currency: 'usd', unitAmount: 100000, display: 'US$1,000' });
+export const DIAGNOSTIC_ID = 'humanoid-adoption-assessment';
+// Historical card orders keep their stored currency and deadline.
+const LEGACY_CARD_PRICE = Object.freeze({ currency: 'usd', unitAmount: 100000, display: 'US$1,000' });
 export const REPORT_DEADLINE_SECONDS = 24 * 3600;
 
 // Shown before payment, wherever a report can be ordered.
-export const BEFORE_PAYMENT = 'US$1,000 · one-off payment · no subscription required. First submit your company information for review, without payment. Once we confirm it is sufficient, we email a payment link. Your PDF report is due within 24 hours of confirmed payment.';
+export const BEFORE_PAYMENT = 'EUR 1,000 plus VAT per company · one-off payment by bank transfer · no subscription required. We email the questionnaire and invoice you when you return it. We deliver within 7 days of receiving your completed questionnaire. Businesses with a tax address in mainland Spain or the Balearic Islands can use the form. Other businesses can also order by contacting us first.';
 
 export const INVESTMENT_THESIS_ID = 'investment-thesis';
 export const INVESTMENT_THESIS_PRICE = Object.freeze({ currency: 'usd', unitAmount: 10000, display: 'US$100' });
@@ -38,20 +40,19 @@ export const INVESTMENT_THESIS = Object.freeze({
 export const ORDER_SERVICES = Object.freeze([...REPORT_SERVICES, INVESTMENT_THESIS]);
 export const REPORT_SERVICES_BY_ID = new Map(ORDER_SERVICES.map((s) => [s.id, s]));
 
-// Industrial diversification package (Javier, 16 Dec 2026): EUR 1,000 per company, one-off, report delivered within
-// 7 days of confirmed payment, after the company information has been reviewed. Only new orders use these terms: an
-// order already created in USD keeps its stored amount, currency and 24-hour deadline. Checkout stays closed (price
-// mismatch) until the configured Stripe price for this service is a one-time EUR 1,000 price exclusive of tax (Javier, 17 Dec 2026: the price is before taxes); payment also stays closed
-// behind DIVERSIFICATION_PAYMENT_OPEN. No tax rate is stated or calculated here.
+// New company reports are invoiced by bank transfer on receipt of the completed questionnaire.
 export const DIVERSIFICATION_ID = 'component-manufacturing-study';
 export const DIVERSIFICATION_PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: 'EUR 1,000', tax: 'excluding applicable taxes' });
 export const DIVERSIFICATION_DELIVERY_HOURS = 7 * 24;
 export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company, excluding applicable taxes · one-off payment · no subscription required. Only for businesses in mainland Spain and the Balearic Islands. We email a questionnaire first. Once we receive your answers we start work and invoice you for payment by bank transfer. We deliver the report within 7 days of receiving your completed questionnaire.';
 
+export const REPORT_PRICE = DIVERSIFICATION_PRICE;
+export const diagnosticTransferOnly = (config, id) => id === DIAGNOSTIC_ID && config?.legacyDiagnosticFixture !== true;
 export const reportPrice = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_PRICE : id === DIVERSIFICATION_ID ? DIVERSIFICATION_PRICE : REPORT_PRICE;
-// currency: the stored currency of an existing order, so legacy USD diversification orders keep their 24 hours.
+export const cardPrice = id => id === DIAGNOSTIC_ID ? LEGACY_CARD_PRICE : reportPrice(id);
+// The historical order pipeline always uses the stored currency.
 export const reportDeliveryHours = (id, currency) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_DELIVERY_HOURS
-  : id === DIVERSIFICATION_ID && (currency ?? DIVERSIFICATION_PRICE.currency) === DIVERSIFICATION_PRICE.currency ? DIVERSIFICATION_DELIVERY_HOURS
+  : (id === DIVERSIFICATION_ID || id === DIAGNOSTIC_ID) && (currency ?? DIVERSIFICATION_PRICE.currency) === DIVERSIFICATION_PRICE.currency ? DIVERSIFICATION_DELIVERY_HOURS
   : REPORT_DEADLINE_SECONDS / 3600;
 export const deliveryPeriod = (hours) => hours > 24 && hours % 24 === 0 ? `${hours / 24} days` : `${hours} hours`;
 export const beforePayment = (id) => id === DIVERSIFICATION_ID ? DIVERSIFICATION_BEFORE_PAYMENT : BEFORE_PAYMENT;
@@ -74,7 +75,7 @@ export const diversificationPaymentOpen = () => paymentOpen;
 export function setDiversificationPaymentOpenForTests(open) { paymentOpen = open === true; }
 
 export function checkReportPrice(price, { mode, service }) {
-  const expected = reportPrice(service);
+  const expected = cardPrice(service);
   const problems = [];
   if (!price) return ['price not found'];
   if (price.active !== true) problems.push('price is not active');

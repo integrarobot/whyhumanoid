@@ -3,7 +3,7 @@
 // earlier requests keep their definition (planner-sector.test.js hashes the English bodies).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { setup, signIn, operatorSignIn, fromSite } from './helpers.js';
+import { setupLegacyDiagnostic as setup, signIn, operatorSignIn, fromSite } from './helpers.js';
 import { intakeQuestionnaireFor } from '../src/orders/questionnaire.js';
 import { INTAKE_VERSION_DV_ES } from '../src/orders/intake-es.js';
 import { setDiversificationPaymentOpenForTests } from '../src/orders/services.js';
