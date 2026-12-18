@@ -6,6 +6,65 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-18-humanoid-robots/01": {
+      "content_sha256": "ceda6351fa5bdd023c655f74ba09fc507e9ef4f2843f971a60ba233c65819cbb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Hanjin",
+        "GS E&C"
+      ]
+    },
+    "roundup-2026-12-18-humanoid-robots/02": {
+      "content_sha256": "3664df3c59cca7a82a60d6a5c13fbbdaab00695f5a1a8be94da193e5fa3aaabc",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_agility_robotics",
+          "company_path": "/companies/agility-robotics/",
+          "relation": "subject",
+          "robot": 6
+        }
+      ]
+    },
+    "roundup-2026-12-18-humanoid-robots/03": {
+      "content_sha256": "ee1b4ae859f676883b24c3d74d22e788f186097c393af96817672c7e994e3506",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_robotis",
+          "company_path": "/companies/robotis/",
+          "relation": "platform_used",
+          "note": "The university documents the use of AI Sapiens in an opening demonstration."
+        }
+      ]
+    },
+    "roundup-2026-12-18-humanoid-robots/04": {
+      "content_sha256": "27a049a6370e731ef3f07e704cc5869e572ab36f0197e07c21678f3918e0350b",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Zoomlion",
+        "ZValley"
+      ],
+      "note": "The platform is attributed to ZValley and its parent Zoomlion."
+    },
+    "roundup-2026-12-18-humanoid-robots/05": {
+      "content_sha256": "68e0e2c0ce7cbf7bc21629e1d29a71aeccdec785a8de9f58c0c272f2b1e9e792",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "LG Display"
+      ],
+      "note": "The release is from LG Display. The LG robotics profile concerns a different catalogue identity."
+    },
     "roundup-2026-12-17-why-humanoid-daily/01": {
       "content_sha256": "0b807c6c4c63d2680ca52c1b537e217ff95af20640bf2f25aed6338de00d8245",
       "reviewer": "Codex",
