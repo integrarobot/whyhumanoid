@@ -5,7 +5,7 @@
   "modelSha256": "c1d677dbb29f5b3c5f1ae33db5c9eececa1cc65cbbe427782ca0501afbc36f60",
   "policySha256": "81ff0c36cbb4b3254dd09fbc203bfa8af5a8aa4726799c2937899755b4122db5",
   "engineSha256": "e54c699c90e0a014110fcea749387b96228d52c3992b64e8487c7db04d2a959d",
-  "codeSha256": "e32745d3f0f6f5c168d1375381c3e6dd2af0fdbf3b0566dd8d86cfaa5c503103",
+  "codeSha256": "44921a4aff6faadd87bdc7cf7455975b56d5b85af210d0f7c4103679eedfeed5",
   "source": {
     "repository": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation",
     "commit": "9c0213de26f92fa924fbf69497fc701f750b394c"
@@ -52,11 +52,11 @@
     "code": [
       {
         "path": "simulators/assets/humanoid-skills-core.js",
-        "sha256": "435dc2c7764bec16fe9c17da01d83f9f249406b25d90f95f1cae19b38ebd69f4"
+        "sha256": "bf1ac75961f9860618c645ae52c3ea73e1c19bab9f44c04d14c624afb04fbb92"
       },
       {
         "path": "simulators/assets/humanoid-skills-sim.js",
-        "sha256": "ac6a9d1e0acb19fe273359fa993c092ad68f4c68a85a88e8da8b413107c08ff0"
+        "sha256": "3a51ba2000ae30471b5b428e272411ebe64bfe92e4d3ea16c81098346a85a3ae"
       },
       {
         "path": "simulators/assets/physical-g1.js",
@@ -68,7 +68,7 @@
       },
       {
         "path": "ops/simulators/humanoid-skills/run.mjs",
-        "sha256": "61f3041ef7ac4939d70e81159dc28290e875dc619e6e894373b1b97d0202302b"
+        "sha256": "e3cbeb17f8200d9ea965c6fc857f38c43941f7010109311b3001776da4f4d0ac"
       }
     ]
   }

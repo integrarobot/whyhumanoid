@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Humanoid Skills Lab: pick up, carry and deliver · Why Humanoid?</title>
-<meta name="description" content="A Unitree G1 picks up a free box, carries it and puts it down, computed by MuJoCo in your browser. Compare two runs on one clock, check delivery criteria step by step, run seeded batches and a push test, and export every run.">
+<meta name="description" content="A Unitree G1 tries to pick up a free box, carry it and put it down, computed by MuJoCo in your browser. Compare two runs on one clock, check delivery criteria step by step, run seeded batches and a push test, and export every run.">
 <link rel="canonical" href="https://whyhumanoid.com/simulators/labs/humanoid-skills/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="whyhumanoid">
 <meta property="og:url" content="https://whyhumanoid.com/simulators/labs/humanoid-skills/">
 <meta property="og:title" content="Humanoid Skills Lab: pick up, carry and deliver · Why Humanoid?">
-<meta property="og:description" content="A Unitree G1 picks up a free box, carries it and puts it down, computed by MuJoCo in your browser. Compare two runs on one clock, check delivery criteria step by step, run seeded batches and a push test, and export every run.">
+<meta property="og:description" content="A Unitree G1 tries to pick up a free box, carry it and put it down, computed by MuJoCo in your browser. Compare two runs on one clock, check delivery criteria step by step, run seeded batches and a push test, and export every run.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -30,9 +30,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
-<link rel="stylesheet" href="/simulators/assets/humanoid-skills/skills.css?v=de2ec40aa1">
-<script type="module" src="/simulators/assets/humanoid-skills/skills.js?v=5f98e1e46a"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
-<script type="module" src="/simulators/assets/simulator-workbench.js?v=03633b62c9"></script>
+<link rel="stylesheet" href="/simulators/assets/humanoid-skills/skills.css?v=8ff3486787">
+<script type="module" src="/simulators/assets/humanoid-skills/skills.js?v=07a5bf0fe5"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
+<script type="module" src="/simulators/assets/simulator-workbench.js?v=63717d1bb3"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Humanoid Skills Lab: pick up, carry and deliver"}]}</script>
 </head>
 <body>
@@ -47,7 +47,7 @@
 <header class="hsl-intro">
     <p class="eyebrow">Unitree G1 · free box · MuJoCo 4.0.1 in your browser</p>
     <h1 id="hsl-title">Humanoid Skills Lab: pick up, carry and deliver</h1>
-    <p class="hsl-lede">The same trained policy picks up the box in every run. Whether the box then arrives upright and inside the target zone depends on where it started. Start with two recorded runs, then compute your own.</p>
+    <p class="hsl-lede">In all five recorded runs the same trained policy picks up the box; whether it then arrives upright and inside the target zone depends on where it started. Pickup is not guaranteed either: in our seeded batch of 100 varied starts it failed in 7. Start with two recorded runs, then compute your own.</p>
     <p class="hsl-boundary">A simulation of one published research policy. It is not a measure of industrial reliability or safety.</p>
 </header>
 <p class="sim-quick" data-sim-quick="skills"><strong>Quick start:</strong> Press Play the recorded comparison. Then open Fresh run and press Run simulation. <a href="#guide-skills">Full guide</a></p>
@@ -151,13 +151,13 @@
 <figcaption>Box tilt from the recorded 50 Hz traces; a dot marks the release. Tilt is the angle between the box's up axis and vertical. The table above lists the same values.</figcaption></figure>
 <figure><svg viewBox="0 0 720 450" role="img" aria-labelledby="hsl-top-title"><title id="hsl-top-title">Top view of the final box footprints and the target zone.</title><rect x="59.0" y="74.5" width="306.5" height="306.5" fill="none" stroke="#e6b578" stroke-width="2" stroke-dasharray="6 4"/><text x="59.0" y="69.5" fill="#e6b578" font-size="11">Target zone</text><polygon points="112.5,274.3 236.9,292.2 247.8,216.4 123.5,198.5" fill="#3987e5" fill-opacity=".25" stroke="#3987e5" stroke-width="2"><title>X −10 cm: final footprint, inside the zone (margin 0.087 m)</title></polygon><text x="184.2" y="241.3" fill="#ddd6cc" font-size="11">X −10 cm</text><polygon points="140.3,280.6 265.7,288.7 270.6,212.3 145.3,204.1" fill="#d95926" fill-opacity=".25" stroke="#d95926" stroke-width="2"><title>X −5 cm: final footprint, inside the zone (margin 0.133 m)</title></polygon><text x="209.5" y="242.4" fill="#ddd6cc" font-size="11">X −5 cm</text><polygon points="152.6,280.9 277.8,290.7 291.1,119.6 291.1,119.6 165.9,109.8 152.6,280.9" fill="#199e70" fill-opacity=".25" stroke="#199e70" stroke-width="2"><title>X 0 cm: final footprint, inside the zone (margin 0.058 m)</title></polygon><text x="225.9" y="196.2" fill="#ddd6cc" font-size="11">X 0 cm</text><polygon points="158.5,289.0 282.9,307.3 307.8,137.5 307.8,137.5 183.5,119.2 158.5,289.0" fill="#c98500" fill-opacity=".25" stroke="#c98500" stroke-width="2"><title>X +5 cm: final footprint, inside the zone (margin 0.073 m)</title></polygon><text x="237.2" y="209.2" fill="#ddd6cc" font-size="11">X +5 cm</text><polygon points="161.8,227.1 284.8,252.5 319.5,84.4 319.5,84.4 196.5,59.0 161.8,227.1" fill="#d55181" fill-opacity=".25" stroke="#d55181" stroke-width="2"><title>X +10 cm: final footprint, outside the zone (margin -0.025 m)</title></polygon><text x="244.7" y="151.8" fill="#ddd6cc" font-size="11">X +10 cm</text></svg>
 <figcaption>Top view at the end of each run (world X to the right, Y up). Each outline is the box's eight corners projected on the floor, the same footprint the delivery criterion checks.</figcaption></figure>
-<p class="hsl-small">Model c1d677dbb29f…, policy 81ff0c36cbb4…, engine e54c699c90e0… (MuJoCo 4.0.1), code e32745d3f0f6…, scoring humanoid-skills-core/1.0.0. A negative zone margin means part of the footprint is outside. These are simulated results of one research policy, not a measure of industrial reliability or safety.</p>
+<p class="hsl-small">Model c1d677dbb29f…, policy 81ff0c36cbb4…, engine e54c699c90e0… (MuJoCo 4.0.1), code 44921a4aff6f…, scoring humanoid-skills-core/1.0.0. A negative zone margin means part of the footprint is outside. These are simulated results of one research policy, not a measure of industrial reliability or safety.</p>
 </section>
 <section class="sim-guide" id="guide-skills" data-sim-guide="skills" aria-labelledby="guide-skills-title">
 <h2 id="guide-skills-title">How to use: Pick up, carry and deliver a box with the G1</h2>
 <p class="sim-guide-purpose">See why a humanoid that picks up a box can still fail to deliver it, and test how the starting position, mass and friction change the outcome. <span class="sim-guide-outcome">You end with: Two runs on one clock with separate pickup and delivery criteria, each failure with its time and evidence, plus seeded batches, a push test and exports you can check.</span></p>
 <div class="sim-guide-grid">
-<div><h3>Steps</h3><ol><li>Press Play the recorded comparison, or Run in the transport bar, and watch both runs on one clock. Use Jump to release A and Jump to release B in the Compare tab to see each box as the hands open.</li><li>Open the Results tab and read pickup and delivery separately. Each failed criterion has a Jump button to the moment it failed.</li><li>Open Fresh run, change the box offset, mass or friction, and press Run simulation. Set the zone and tilt tolerance in the Target tab first if you want a different goal.</li><li>Open Batch, press Show sampled inputs to see what the seed draws, then Quick test or Run batch. Use Recompute in 3D on any row to replay it.</li><li>Open Push and press Run push test to compare a pushed run with a control run, then use Files to download and check any run.</li></ol>
+<div><h3>Steps</h3><ol><li>Press Play the recorded comparison, or Replay in the transport bar, and watch both runs on one clock. Use Jump to release A and Jump to release B in the Compare tab to see each box as the hands open.</li><li>Open the Results tab and read pickup and delivery separately. Each failed criterion has a Jump button to the moment it failed.</li><li>Open Fresh run, change the box offset, mass or friction, and press Run simulation. Set the zone and tilt tolerance in the Target tab first if you want a different goal.</li><li>Open Batch, press Show sampled inputs to see what the seed draws, then Quick test or Run batch. Use Recompute in 3D on any row to replay it.</li><li>Open Push and press Run push test to compare a pushed run with a control run, then use Files to download and check any run.</li></ol>
 <p><strong>A first change to compare:</strong> Run X −5 cm and X 0 cm with everything else unchanged: both lift the box, only one usually puts it down upright inside the zone.</p></div>
 <dl>
 <div><dt>What it computes</dt><dd>Live physics: MuJoCo computes the G1, the free box and every contact in your browser at 1 ms steps, while a published depth policy sends motor torques. Delivery is scored at every step against the target you set.</dd></div>

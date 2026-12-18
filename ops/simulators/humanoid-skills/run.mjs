@@ -80,7 +80,16 @@ if (command === 'case') {
   if (process.argv.includes('--check')) {
     const saved = JSON.parse(readFileSync(PROVENANCE, 'utf8'));
     if (core.stableStringify(saved) !== core.stableStringify(p)) { console.error('humanoid-skills provenance.json is stale; run: node --no-warnings ops/simulators/humanoid-skills/run.mjs provenance'); process.exit(1); }
-    console.log('humanoid-skills provenance is current.');
+    // The published preset and the static results must come from this exact code, model, policy and engine.
+    const expect = { modelSha256: p.modelSha256, policySha256: p.policySha256, engineSha256: p.engineSha256, codeSha256: p.codeSha256, engineVersion: core.ENGINE_VERSION };
+    try {
+      const preset = JSON.parse(readFileSync(PRESET, 'utf8'));
+      if (preset.schema !== 'whyhumanoid.humanoid-skills.preset' || preset.runs?.length !== 5) throw new Error('not the five-position preset');
+      for (const r of preset.runs) core.readExport(r, { provenance: expect });
+    } catch (error) { console.error(`humanoid-skills preset is stale or invalid (${error.message}); run: node --no-warnings ops/simulators/humanoid-skills/run.mjs preset`); process.exit(1); }
+    const page = new URL('simulators/labs/humanoid-skills/index.html', root);
+    if (!existsSync(page) || !readFileSync(page, 'utf8').includes(`code ${p.codeSha256.slice(0, 12)}`)) { console.error('The generated lab page does not carry the current code hash; rebuild with tools/build-pages.mjs.'); process.exit(1); }
+    console.log('humanoid-skills provenance, preset and static results are current.');
   } else { mkdirSync(new URL('.', PROVENANCE), { recursive: true }); writeFileSync(PROVENANCE, `${JSON.stringify(p, null, 2)}\n`); console.log(`Wrote ${fileURLToPath(PROVENANCE)}`); }
 } else if (command === 'preset') {
   const provenance = computeProvenance(), offsets = [-10, -5, 0, 5, 10];
