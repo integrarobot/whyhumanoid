@@ -777,7 +777,7 @@
     "location": "LINAK headquarters and main production are in Guderup, Denmark. Other plants: Louisville, USA (1999), Prešov, Slovakia (2008), Chonburi, Thailand, Dongguan, China (moved from Shenzhen in 2026, Chinese market only) and Sønderborg, Denmark (steel lifting-column profiles). LINAK does not say which plant builds the LA25.",
     "process": "LA25 is a compact linear actuator, here the 24 V, 3 mm pitch variant per the catalogue. Confirm the operating envelope for this variant before ordering. No LA25-specific process or end-of-line test is published. The Sønderborg profiles plant is described as largely automated with robotics.",
     "capacity": "Over 90% of Danish production is exported. The 2026 Dongguan move adds much more production space and warehousing, without figures. No group or LA25 capacity, output or shipment figure is published (checked 2026-12-18).",
-    "checks": "Ask which plant ships the LA25 to your region and whether several plants are qualified. Request the end-of-line scope (current, speed, end stop). Check the 20% duty cycle and +5 to +40 C limit against humanoid duty. Ask approvals per variant, lead time, MOQ, and distributor or direct supply.",
+    "checks": "Confirm plant, current, speed and end-stop tests. Page 6 specifies up to 20% duty (4 min on, 16 min off) and full performance at +5 to +40 °C. The wider ambient operating range does not guarantee full performance. Request derating data for the intended cycle.",
     "reviewed": "2026-12-18",
     "sources": [
       {
@@ -1036,7 +1036,7 @@
     "location": "Reported legal entity: Shanghai Lingkong Technology Co., Ltd. (上海瓴控科技), Shanghai, per the maker's Alibaba storefront and a third-party wiki, not confirmed by a licence. No factory address has been verified. The distributor hosting the catalogue is not established as the manufacturer.",
     "process": "No maker-published process or test description is verified. The catalogue read is a copy hosted by distributor Faradyi, and the distributor is not a confirmed manufacturer. In-house versus outsourced stator winding, rotor assembly, encoders, driver boards and planetary gearheads is unknown. The planetary gear type comes from a third party.",
     "capacity": "No dated capacity, output or shipment figure from the maker or any primary source as of 2026-12-18.",
-    "checks": "Get the catalogue and a declaration of conformity directly from the maker. Confirm legal entity, business licence and factory address. Ask whether stator, rotor, encoder, driver board and the i6 to i36 gearheads are made in-house. Request test reports, certifications and dated capacity. Verify Faradyi and Eriksen authorisation and the firmware or catalogue revision.",
+    "checks": "Get the catalogue and a declaration of conformity directly from the maker. Confirm legal entity, business licence and factory address. Ask whether stator, rotor, encoder, driver board and the i6 to i36 gearheads are made in-house. Request test reports, certifications and dated capacity. Verify distributor authorisation and the firmware or catalogue revision.",
     "reviewed": "2026-12-18",
     "sources": [
       {
