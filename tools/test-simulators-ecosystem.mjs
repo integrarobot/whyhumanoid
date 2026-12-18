@@ -47,8 +47,8 @@ test('the catalogue has 36 tools, including the seven added on 2026-12-17, each 
     const record = atlas.simulators.find((s) => s.slug === slug);
     assert.equal(record?.id, id, slug);
     assert.equal(record.name, name);
-    const local = ['rapier','pythonrobotics','pinocchio'].includes(slug);
-    assert.deepEqual(record.availability, local ? {mode:'Runs in browser',path:'/simulators/labs/'+slug+'/'} : { mode: 'Provider access', path: null }, slug);
+    const local = ['rapier','pythonrobotics','pinocchio','lerobot','rerun'].includes(slug);
+    assert.deepEqual(record.availability, local ? {mode:'Runs in browser',path:({rerun:'/simulators/rerun/#viewer',lerobot:'/simulators/lerobot/#episodes'})[slug] ?? '/simulators/labs/'+slug+'/'} : { mode: 'Provider access', path: null }, slug);
     if(local) assert.ok(atlas.ecosystem.experiences.some(e=>e.projectIds.includes(id)&&e.routes.some(r=>r.path===record.availability.path&&r.mode==='browser-local')));
     assert.ok(source.projects.find((p) => p.id === id).roles.includes(role), `${slug}: ${role}`);
     assert.ok(source.workflows.some((w) => w.nextOutside?.includes(id)), `${slug}: pathway`);

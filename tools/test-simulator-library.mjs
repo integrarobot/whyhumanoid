@@ -55,7 +55,7 @@ test('every simulator has an honest launch mode, explicit prerequisites and a pr
   const added = { rapier: 'dimforge/rapier', lerobot: 'huggingface/lerobot', pythonrobotics: 'AtsushiSakai/PythonRobotics', pinocchio: 'stack-of-tasks/pinocchio', rerun: 'rerun-io/rerun', 'differentialequations-jl': 'SciML/DifferentialEquations.jl', openmodelica: 'OpenModelica/OpenModelica' };
   for (const [slug, repository] of Object.entries(added)) {
     const a = simulatorAccess(atlas.simulators.find((s) => s.slug === slug), experimentPaths[slug]);
-    assert.equal(a.mode, ['rapier','pythonrobotics','pinocchio'].includes(slug) ? 'browser' : 'external', slug);
+    assert.equal(a.mode, ['rapier','pythonrobotics','pinocchio','lerobot','rerun'].includes(slug) ? 'browser' : 'external', slug);
     assert.equal(a.setupUrl, `https://github.com/${repository}`, slug);
   }
   assert.throws(() => simulatorAccess({ ...atlas.simulators[0], slug: 'unreviewed-engine' }), /Missing reviewed/);
@@ -167,5 +167,25 @@ test('Pinocchio gravity torques agree with the static moments of both links and 
       const shoulder=elbow-9.81*(.2+(.8+p.mass)*.4)*Math.cos(a);
       assert.ok(Math.abs(tau[0]-shoulder)<1e-8 && Math.abs(tau[1]-elbow)<1e-8);
     }
+  }
+});
+
+test('the local grip readers keep the pinned viewer, recording and episode data together', async () => {
+  const {createHash}=await import('node:crypto');
+  const root=new URL('../',import.meta.url);
+  const files=JSON.parse(readFileSync(new URL('ops/simulators/grip-viewers-2026-12-18.json',root))).sha256;
+  for(const [path,digest] of Object.entries(files)) {
+    assert.equal(createHash('sha256').update(readFileSync(new URL(path,root))).digest('hex'),digest,path);
+  }
+  const {LeRobotDataset}=await import('../simulators/assets/lerobot/reader.js');
+  const base=new URL('simulators/assets/lerobot/',root);
+  const dataset=new LeRobotDataset('whyhumanoid/grips',{endpoint:base.href,fetch:async url=>new Response(readFileSync(new URL(url)))});
+  const episodes=await dataset.episodes();
+  assert.equal(episodes.length,2);
+  for(const episode of episodes){
+    const frames=await dataset.frames(episode);
+    assert.equal(frames.length,91);
+    assert.equal(frames.series.action[0].at(-1),180);
+    assert.equal(frames.series['observation.state'][0].at(-1).toFixed(2),episode.index===0?'179.53':'-0.07');
   }
 });

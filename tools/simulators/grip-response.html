@@ -1,0 +1,17 @@
+<section class="rr-panel" id="response" aria-labelledby="response-title">
+<h2 id="response-title">How quickly does the gripper reach its target force?</h2>
+<p>Try a simple actuator model. A pad starts at zero force and approaches its target gradually. Adjust the response time to see how much force is available when the lift starts.</p>
+<p><strong>Analytical preview by whyhumanoid.</strong> The browser evaluates the formula below. Run the generated source separately in OpenModelica or Julia to compare your solver with this result.</p>
+<div id="response-lab" hidden>
+<label>Target force per pad <output id="force-value"></output><input type="range" min="1" max="30" value="10" id="force"></label>
+<label>Time constant <output id="tau-value"></output><input type="range" min="10" max="500" step="10" value="100" id="tau"></label>
+<label>Delay before lifting <output id="delay-value"></output><input type="range" min="10" max="1000" step="10" value="200" id="delay"></label>
+<p id="response-result" role="status"></p>
+<meter min="0" max="1" id="response-meter" aria-label="Fraction of target force reached"></meter>
+<div class="rr-actions"><button type="button" id="response-reset">Reset</button><button type="button" id="response-save">Download example</button></div>
+<pre><code id="response-code"></code></pre>
+</div>
+<p>The model uses F(t) = target × (1 − exp(−t / τ)). After one time constant τ, the pad reaches about 63% of its target. The model omits contact, slip and actuator saturation. To see the effect of friction, <a href="/simulators/labs/rapier/">try the separate Rapier experiment</a>.</p>
+<p>Copy the Modelica model into the <a href="https://playground.openmodelica.org/latest/simulator/index.html">OpenModelica simulator</a> and choose Run, or run the Julia script with <a href="https://docs.sciml.ai/DiffEqDocs/stable/getting_started/">DifferentialEquations.jl installed</a>. Compare the final force in newtons.</p>
+<noscript>Enable JavaScript to adjust the values and generate the source code.</noscript>
+</section>

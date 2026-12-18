@@ -1,0 +1,17 @@
+<section id="viewer" class="rr-panel" aria-labelledby="rr-title">
+<h2 id="rr-title">Replay two Rapier grips in Rerun</h2>
+<p>Both grippers try to lift a 500 g cube with 10 N per jaw. The orange cube has a friction coefficient of 0.65 and the turquoise one has 0.08. Pause at the top and compare their height gains in millimetres. Each chart has its own scale.</p>
+<p><strong>Recorded simulation</strong> · Three seconds sampled at 30 Hz. The Rerun viewer runs here. To change the forces and calculate a new grip, <a href="/simulators/labs/rapier/">run Rapier</a>.</p>
+<div class="rr-actions"><button type="button" id="rr-open" hidden>Load Rerun viewer · 19 MB</button>
+<a href="/simulators/assets/rerun/grips.rrd" download>Download the recording (.rrd)</a></div>
+<p role="status" id="rr-status">Requires JavaScript and WebGL 2. A larger screen makes the timeline easier to use.</p>
+<div id="rr-controls" class="rr-actions" hidden>
+<button type="button" data-rr-seek="0">Start</button>
+<button type="button" data-rr-seek="1.5">Midpoint</button>
+<button type="button" data-rr-seek="3">End</button>
+<button type="button" id="rr-play">Replay</button>
+<button type="button" id="rr-close">Close viewer</button>
+</div>
+<div id="rr-stage" hidden></div>
+<p><small>Rerun Web Viewer 0.47.0 · <a href="/simulators/assets/rerun/LICENSE-MIT.txt">MIT licence</a> · <a href="https://app.rerun.io/">Provider’s web viewer</a></small></p>
+</section>

@@ -3129,10 +3129,10 @@
         }
       ],
       "availability": {
-        "mode": "Provider access",
-        "path": null
+        "mode": "Runs in browser",
+        "path": "/simulators/lerobot/#episodes"
       },
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "sim_pythonrobotics",
@@ -3346,10 +3346,10 @@
         }
       ],
       "availability": {
-        "mode": "Provider access",
-        "path": null
+        "mode": "Runs in browser",
+        "path": "/simulators/rerun/#viewer"
       },
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "sim_differentialequations_jl",
@@ -5600,7 +5600,9 @@
         "mobile": "works",
         "next": [
           "manipulation-runs",
-          "ramp"
+          "ramp",
+          "rerun-viewer",
+          "lerobot-viewer"
         ]
       },
       {
@@ -5670,6 +5672,76 @@
         "next": [
           "rapier",
           "uaibot"
+        ]
+      },
+      {
+        "id": "rerun-viewer",
+        "adapterId": null,
+        "title": "Rerun grip replay",
+        "semanticKind": "view-only",
+        "projectIds": [
+          "sim_rerun"
+        ],
+        "robot": {
+          "name": "Parallel gripper",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "sensors-integration",
+          "manipulation"
+        ],
+        "question": "What changes when only the contact friction differs between recorded grips?",
+        "change": "Time, camera angle and chart view.",
+        "output": "Two 3D grips and their height curves from recorded Rapier trials.",
+        "limits": "Recorded samples at 30 Hz. WebGL 2 is required. The viewer does not rerun the physics.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/rerun/#viewer",
+            "label": "Replay the grips"
+          }
+        ],
+        "mobile": "desktop-recommended",
+        "next": [
+          "rapier",
+          "lerobot-viewer"
+        ]
+      },
+      {
+        "id": "lerobot-viewer",
+        "adapterId": null,
+        "title": "LeRobot episode reader",
+        "semanticKind": "view-only",
+        "projectIds": [
+          "sim_lerobot"
+        ],
+        "robot": {
+          "name": "Parallel gripper",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "sensors-integration",
+          "manipulation"
+        ],
+        "question": "What changes when only the contact friction differs between recorded grips?",
+        "change": "Frame index and playback position.",
+        "output": "The commanded lift, cube displacement and pad forces from two recorded Rapier episodes.",
+        "limits": "Two simulated examples for the JavaScript reader. Use the Python tools for training.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/lerobot/#episodes",
+            "label": "Inspect the episodes"
+          }
+        ],
+        "mobile": "works",
+        "next": [
+          "rapier",
+          "rerun-viewer"
         ]
       },
       {
@@ -6944,8 +7016,8 @@
         ],
         "question": "How do I start with LeRobot on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Record or load robot datasets, then train and evaluate policies in Python.",
-        "limits": "Each robot or simulated environment has its own setup. Requires external access.",
+        "output": "Inspect the commands and observations in two recorded gripper episodes.",
+        "limits": "The Hugging Face JavaScript reader runs here. Policy training requires a separate Python environment.",
         "routes": [
           {
             "mode": "local-install",
@@ -7067,8 +7139,8 @@
         ],
         "question": "How do I start with Rerun on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Log robot data and inspect images, 3D geometry and signals on one timeline.",
-        "limits": "Rerun displays the data you log. The provider also hosts a web viewer. Requires external access.",
+        "output": "Replay two grips in 3D and inspect their height charts on a shared timeline.",
+        "limits": "The viewer runs here on recorded Rapier data. Logging new trials requires the SDK.",
         "routes": [
           {
             "mode": "local-install",

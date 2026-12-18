@@ -30,7 +30,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"OpenModelica"}]}</script>
+<link rel="stylesheet" href="/simulators/assets/rerun/viewer.css?v=9e6cf49341">
+<script type="module" src="/simulators/assets/grip-response.js?v=413c7a42cb"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"OpenModelica"}]}</script>
 </head>
 <body>
 <header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
@@ -46,7 +47,23 @@
 <p class="lede">OpenModelica simulates systems described by Modelica equations and connected components. OMEdit lets you draw a model, simulate it and plot variables over time. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
 <section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A modelling and simulation environment for systems described in the Modelica language.</p><p><strong>Use it for:</strong> Studying how motors, mechanisms, electrical parts and controllers affect each other.</p><dl class="sim-terms"><div><dt>How to start</dt><dd>In the external OpenModelica playground, open Simulator, run a small example and plot a variable. Use the desktop installation for features missing from the web build.</dd></div><div><dt>Why use it</dt><dd>Connected components keep the physical assumptions of a whole system visible in one model.</dd></div><div><dt>Example</dt><dd>Model a motor, gearbox and load, then double the load inertia and compare speed and torque.</dd></div><div><dt>Team decision</dt><dd>Which component values to request from suppliers or measure before detailed design.</dd></div><div><dt>Limit</dt><dd>Results depend on your parameters and simplifications. It is not a ready-made humanoid simulator.</dd></div></dl><p><strong>Next:</strong> <a href="https://playground.openmodelica.org/latest/" rel="noopener">Try the official OpenModelica web playground (external)</a></p></section>
 <div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://github.com/OpenModelica/OpenModelica" target="_blank" rel="noopener noreferrer">Open OpenModelica <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">The official web playground runs a subset of OpenModelica externally. See the full profile for a link.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Install OpenModelica with OMEdit and load the Modelica libraries required by your model.</li></ul><p><a href="/simulators/openmodelica/#licence-and-access">Licence and access details</a></p></details></div>
-
+<section class="rr-panel" id="response" aria-labelledby="response-title">
+<h2 id="response-title">How quickly does the gripper reach its target force?</h2>
+<p>Try a simple actuator model. A pad starts at zero force and approaches its target gradually. Adjust the response time to see how much force is available when the lift starts.</p>
+<p><strong>Analytical preview by whyhumanoid.</strong> The browser evaluates the formula below. Run the generated source separately in OpenModelica or Julia to compare your solver with this result.</p>
+<div id="response-lab" hidden>
+<label>Target force per pad <output id="force-value"></output><input type="range" min="1" max="30" value="10" id="force"></label>
+<label>Time constant <output id="tau-value"></output><input type="range" min="10" max="500" step="10" value="100" id="tau"></label>
+<label>Delay before lifting <output id="delay-value"></output><input type="range" min="10" max="1000" step="10" value="200" id="delay"></label>
+<p id="response-result" role="status"></p>
+<meter min="0" max="1" id="response-meter" aria-label="Fraction of target force reached"></meter>
+<div class="rr-actions"><button type="button" id="response-reset">Reset</button><button type="button" id="response-save">Download example</button></div>
+<pre><code id="response-code"></code></pre>
+</div>
+<p>The model uses F(t) = target × (1 − exp(−t / τ)). After one time constant τ, the pad reaches about 63% of its target. The model omits contact, slip and actuator saturation. To see the effect of friction, <a href="/simulators/labs/rapier/">try the separate Rapier experiment</a>.</p>
+<p>Copy the Modelica model into the <a href="https://playground.openmodelica.org/latest/simulator/index.html">OpenModelica simulator</a> and choose Run, or run the Julia script with <a href="https://docs.sciml.ai/DiffEqDocs/stable/getting_started/">DifferentialEquations.jl installed</a>. Compare the final force in newtons.</p>
+<noscript>Enable JavaScript to adjust the values and generate the source code.</noscript>
+</section>
 <section id="ecosystem"><h2>Role in the ecosystem</h2>
 <p><strong>Engineering and control toolbox.</strong> Equation-based system modelling with Modelica, for example drives, mechanisms and their control.</p>
 

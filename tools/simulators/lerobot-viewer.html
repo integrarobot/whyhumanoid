@@ -1,0 +1,15 @@
+<section id="episodes" class="rr-panel" aria-labelledby="lr-title">
+<h2 id="lr-title">Read two LeRobot episodes</h2>
+<p>When a gripper moves up by 180 mm, how far does the cube move? Drag the time slider to compare the same command with firm and slippery contacts. Look for the frame where the pads lose contact.</p>
+<p id="lr-status" role="status">JavaScript loads two local Parquet files with the Hugging Face LeRobot reader.</p>
+<div id="lr-display" hidden>
+<label for="lr-frame">Frame <output id="lr-time" for="lr-frame"></output></label>
+<input id="lr-frame" type="range" min="0" max="90" value="45">
+<div class="rr-actions"><button type="button" data-frame="0">Start</button><button type="button" data-frame="30">Begin lift</button><button type="button" data-frame="90">End</button><button type="button" id="lr-play">Play</button></div>
+<div class="lr-track"><span>Target lift</span><strong id="lr-goal"></strong><meter id="lr-command" min="0" max="180" aria-label="Target lift in millimetres"></meter></div>
+<div id="lr-trials"></div>
+</div>
+<p><strong>What the data means.</strong> The action is the commanded rise of the gripper. The state is the cube’s change in height. Each pad force is the normal contact impulse divided by the last physics step. Values just below zero for height reflect a small amount of settling on the table.</p>
+<p>These simulated episodes use the LeRobot v2.1 layout for inspection. They come from the <a href="/simulators/labs/rapier/">Rapier grip test</a>. <a href="/simulators/rerun/#viewer">Replay the same trials in 3D</a>. Training a policy requires the Python tools and a suitable training dataset.</p>
+<p><small><a href="https://huggingface.co/docs/huggingface.js/lerobot/README">Hugging Face LeRobot reader</a> · <a href="/simulators/assets/lerobot/LICENCES.txt">Licences</a> · Download Parquet files for <a href="/simulators/assets/lerobot/datasets/whyhumanoid/grips/resolve/main/data/chunk-000/episode_000000.parquet" download>firm</a> and <a href="/simulators/assets/lerobot/datasets/whyhumanoid/grips/resolve/main/data/chunk-000/episode_000001.parquet" download>slippery</a> grips.</small></p>
+</section>
