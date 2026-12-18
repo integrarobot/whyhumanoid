@@ -8897,12 +8897,12 @@
       "editions": [
         "source:undated:prismier-component-supplier"
       ],
-      "status": "written",
+      "status": "published",
       "private_payload": {
         "sha256": "e83b927b0e46469c654259ab36fa01dd920ddbebfeef32d731ff5ec8184c7fcf",
         "channel": "Private local writer payload outside Git"
       },
-      "next": "Verify static supplier pages after deployment. No product import or API change.",
+      "next": "Verified in production. No further write or import needed.",
       "write_receipt": {
         "main_commit": "2dd80facd90ebe0ca0225ee8fac4ea84d40eb508",
         "public_plan_sha256": "c724825513f862d6312cc9f156d31fbf1b16aba195c606572ab262b05392bdd8",
@@ -8926,6 +8926,23 @@
         "columns": 13,
         "cells_checked": 312,
         "differences": 0
+      },
+      "publication": {
+        "pr": 979,
+        "commit": "315c1173f242338f842fe81c323512106a981059",
+        "ci_run": 50268173326,
+        "pages_run": 50272209916,
+        "verified_at": "2026-12-18T10:05:53.831981+00:00",
+        "url": "https://whyhumanoid.com/components/suppliers/#prismier",
+        "supplier_id": "csp_prismier",
+        "supplier_profiles": 24,
+        "previous_profiles_preserved": 23,
+        "hardware_products_preserved": 391,
+        "files_verified": 14,
+        "browser_checks": 1281,
+        "snapshot_sha256": "2a1c59a61449e8d5b14b60aa87d2b332f6aa0fc75c785824b0ea8c1eaf802838",
+        "import_required": false,
+        "scope": "Static web profile of a potential custom supplier. No confirmed humanoid customer, hardware product or association listing inferred."
       }
     }
   ]
