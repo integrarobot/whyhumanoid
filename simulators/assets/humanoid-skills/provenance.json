@@ -1,0 +1,75 @@
+{
+  "schema": "whyhumanoid.humanoid-skills.provenance",
+  "schemaVersion": 1,
+  "coreVersion": "humanoid-skills-core/1.0.0",
+  "modelSha256": "c1d677dbb29f5b3c5f1ae33db5c9eececa1cc65cbbe427782ca0501afbc36f60",
+  "policySha256": "81ff0c36cbb4b3254dd09fbc203bfa8af5a8aa4726799c2937899755b4122db5",
+  "engineSha256": "e54c699c90e0a014110fcea749387b96228d52c3992b64e8487c7db04d2a959d",
+  "codeSha256": "e32745d3f0f6f5c168d1375381c3e6dd2af0fdbf3b0566dd8d86cfaa5c503103",
+  "source": {
+    "repository": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation",
+    "commit": "9c0213de26f92fa924fbf69497fc701f750b394c"
+  },
+  "files": {
+    "model": [
+      {
+        "path": "simulators/assets/physical-models/g1_box/manifest.json",
+        "sha256": "3b9a6e6c39552c5fb98a9f91d1c6dcb454c97dc1885ee937053116d6336505c1"
+      },
+      {
+        "path": "simulators/assets/physical-models/g1_box/g1_29dof_dummyhands.xml",
+        "sha256": "ab0c2698408504c1bd03d855155b779f0c3c8d4f284d0f5c56615f987b74165a"
+      },
+      {
+        "path": "simulators/assets/physical-models/g1_box/ground_box.xml",
+        "sha256": "d88522c8f105bc916619e9b5ce98b58004899533044793b1c762e98783f27630"
+      }
+    ],
+    "policy": [
+      {
+        "path": "simulators/assets/physical-controllers/g1-lsy-box.f32",
+        "sha256": "9c4195487fb86d0051e012131120a5ead0e4309fb3d587ee5701decd326f8555"
+      },
+      {
+        "path": "simulators/assets/physical-controllers/g1-lsy-box.json",
+        "sha256": "2052f6ad5ab4fa71e6aa398bf5b495448bfacc6800b2868f649667be5434f5b1"
+      },
+      {
+        "path": "simulators/assets/physical-controllers/g1-lsy-motion.json",
+        "sha256": "3fa14fccc78fb4813806d1a2ec1d5b68987b6e2666922cfb7f696392fe4e0a85"
+      }
+    ],
+    "engine": [
+      {
+        "path": "simulators/assets/vendor/mujoco/mujoco.wasm",
+        "sha256": "904645316cfe464162473b063550e9c0f5c15e06fba77a7b9dd6fdd1c47b3f7c"
+      },
+      {
+        "path": "simulators/assets/vendor/mujoco/mujoco.js",
+        "sha256": "6ab204c4c51d0a5f68a5c96e56f607314551b7b1e2770603d84c7a1318e70070"
+      }
+    ],
+    "code": [
+      {
+        "path": "simulators/assets/humanoid-skills-core.js",
+        "sha256": "435dc2c7764bec16fe9c17da01d83f9f249406b25d90f95f1cae19b38ebd69f4"
+      },
+      {
+        "path": "simulators/assets/humanoid-skills-sim.js",
+        "sha256": "ac6a9d1e0acb19fe273359fa993c092ad68f4c68a85a88e8da8b413107c08ff0"
+      },
+      {
+        "path": "simulators/assets/physical-g1.js",
+        "sha256": "072ebf314557783c8643ce8f6a0b431e8e8927ccb31e256d854f2ed0a66d20be"
+      },
+      {
+        "path": "simulators/assets/physical-controllers.js",
+        "sha256": "86397f8bf38c4fe45d96f31c579a56ef6ad783ae6bd5a6128b88ef55746b5d40"
+      },
+      {
+        "path": "ops/simulators/humanoid-skills/run.mjs",
+        "sha256": "61f3041ef7ac4939d70e81159dc28290e875dc619e6e894373b1b97d0202302b"
+      }
+    ]
+  }
+}
