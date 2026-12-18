@@ -59,3 +59,8 @@ All 17 candidates have been assessed. Sixteen have bounded proposals; NestAI is 
 ## Preparation and publication paths
 
 The matching weekly-update handoff is awaiting_preparation; [preparation-handoff.json](preparation-handoff.json) gives the conditional row frame, exact layout preparation and mandatory native receipt/rebase. No write is approved. Future publication paths are recorded there: software-other-robots for the two legacy directories, component-links-products for CMP-ULS-001 only, and the separate static Other Robots Atlas export. D1 dry-run/quota checks apply to future imports; no preparation, import or release runs in this correction. [Review resolution](review-resolution.en.md).
+
+
+## Authorised incorporation status, 18 December 2026
+
+Native preparation and readback are complete and the same unwritten plan is now rebased and awaiting_write. See preparation-handoff.json and native-preparation-receipt.json. Content write, import and publication remain pending their normal gates; NestAI is excluded. The earlier conditional-preparation paragraph is historical.

@@ -47,5 +47,7 @@
     "native_write_performed": false,
     "d1_import_performed": false,
     "publication_performed": false
-  }
+  },
+  "record_kind": "historical_offline_review_before_authorised_native_preparation",
+  "superseding_preparation_receipt": "ops/nordics-catalogue-2026-12-17/native-preparation-receipt.json"
 }

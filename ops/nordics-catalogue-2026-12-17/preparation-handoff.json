@@ -88,9 +88,10 @@
     },
     "rebase": {
       "performed": true,
-      "required": false,
+      "required": true,
       "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
-      "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f"
+      "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
+      "remaining": false
     },
     "pre_write_gates": [
       "Exact public plan in main after same-head successful CI and independent review",
@@ -104,7 +105,7 @@
     "Software/legacy Other Robots: export the five Software entries/profiles and three legacy company entries from the same reviewed export. The existing software-other-robots D1 scope is narrower than newsletter-catalogue. Require its dry_run to show only this batch and a real UTC quota/import-queue check before one authorised import; stop on unrelated deltas.",
     "Sonair only: export-database --only hardware --add-ids CMP-ULS-001 and export-components --add-ids CMP-ULS-001; review the maker/classification dependencies and export-component-links. Future D1 scope component-links-products, component_ids CMP-ULS-001, dry_run first and real UTC quota/queue check. Never full components or all.",
     "Structured Other Robots: tools/export-other-robots.mjs --from <fresh-reviewed-private-export> --exported-at <ISO>, explicit reviewed maker entries, then build-pages and build-site; require export checks, normal reviewed CI and Pages, then live profiles/name-alias search/API-MCP checks. This is a static Atlas path, not an Other Robots D1 import or a claim that a static export consumes D1 quota.",
-    "Compatible Worker and normal release gates must precede data using ultrasonic_sensor or cultivate. No release, import, native receipt or live verification is asserted by this PR."
+    "Compatible Worker and normal release gates must precede data using ultrasonic_sensor or cultivate. The native preparation receipt is included; no content-write receipt, release, import or live candidate verification is asserted."
   ],
   "review_confirmations": "ops/nordics-catalogue-2026-12-17/review-confirmations.json",
   "next": "Complete same-head independent public-plan review and CI, merge the existing plan PR, then perform a fresh bounded native preflight/write/readback. Publication remains the next phase of this same plan, not a second candidate lot.",
