@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-17",
+  "reviewedAt": "2026-12-18",
   "simulators": [
     {
       "id": "sim_mujoco",
@@ -3058,10 +3058,10 @@
         }
       ],
       "availability": {
-        "mode": "Provider access",
-        "path": null
+        "mode": "Runs in browser",
+        "path": "/simulators/labs/rapier/"
       },
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "sim_lerobot",
@@ -3129,10 +3129,10 @@
         }
       ],
       "availability": {
-        "mode": "Provider access",
-        "path": null
+        "mode": "Runs in browser",
+        "path": "/simulators/lerobot/#episodes"
       },
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "sim_pythonrobotics",
@@ -3208,10 +3208,10 @@
         }
       ],
       "availability": {
-        "mode": "Provider access",
-        "path": null
+        "mode": "Runs in browser",
+        "path": "/simulators/labs/pythonrobotics/"
       },
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "sim_pinocchio",
@@ -3269,10 +3269,10 @@
         }
       ],
       "availability": {
-        "mode": "Provider access",
-        "path": null
+        "mode": "Runs in browser",
+        "path": "/simulators/labs/pinocchio/"
       },
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "sim_rerun",
@@ -3346,10 +3346,10 @@
         }
       ],
       "availability": {
-        "mode": "Provider access",
-        "path": null
+        "mode": "Runs in browser",
+        "path": "/simulators/rerun/#viewer"
       },
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-18"
     },
     {
       "id": "sim_differentialequations_jl",
@@ -3526,7 +3526,7 @@
   ],
   "ecosystem": {
     "schemaVersion": 1,
-    "reviewedAt": "2026-12-17",
+    "reviewedAt": "2026-12-18",
     "task": "WH-SIMULATORS-ECOSYSTEM-20261216-01",
     "scope": "Reviewed editorial layer over the Simulators atlas: roles, documented relations, experiences with their access routes, goal pathways and tested recipes. Catalogue identities and source facts stay in the atlas. A pathway is an editorial learning sequence, not an executable conversion pipeline. Relations are documented links, not tested compatibility unless their kind says so.",
     "vocabularies": {
@@ -4685,7 +4685,8 @@
         "mobile": "works",
         "next": [
           "reachy",
-          "recipe-webots"
+          "recipe-webots",
+          "pythonrobotics"
         ]
       },
       {
@@ -4754,7 +4755,8 @@
         "mobile": "works",
         "next": [
           "bambot",
-          "ramp"
+          "ramp",
+          "pinocchio"
         ]
       },
       {
@@ -5031,7 +5033,8 @@
         "next": [
           "recipe-robocasa",
           "physical",
-          "resource-pick-and-place"
+          "resource-pick-and-place",
+          "rapier"
         ]
       },
       {
@@ -5598,6 +5601,182 @@
         "mobile": "unknown",
         "next": [
           "setup-gazebo"
+        ]
+      },
+      {
+        "id": "rapier",
+        "adapterId": "rapier",
+        "title": "Rapier grip test",
+        "semanticKind": "physical-dynamics",
+        "projectIds": [
+          "sim_rapier"
+        ],
+        "robot": {
+          "name": "Parallel gripper",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "manipulation",
+          "education-contact"
+        ],
+        "question": "Will the gripper hold the cube during a 180 mm lift?",
+        "change": "Cube mass, contact friction, closing force and grasp height.",
+        "output": "Centre height gained and number of loaded contacts during a three-second trial.",
+        "limits": "A rigid cube, guided jaws and a programmed lift. The model omits pad deformation, sensing and actuator limits beyond the closing force.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/labs/rapier/",
+            "label": "Run Rapier grip test"
+          }
+        ],
+        "mobile": "works",
+        "next": [
+          "manipulation-runs",
+          "ramp",
+          "rerun-viewer",
+          "lerobot-viewer"
+        ]
+      },
+      {
+        "id": "pythonrobotics",
+        "adapterId": "pythonrobotics",
+        "title": "PythonRobotics route planner",
+        "semanticKind": "geometry-kinematics",
+        "projectIds": [
+          "sim_pythonrobotics"
+        ],
+        "robot": {
+          "name": "Mobile robot",
+          "classes": [
+            "mobile"
+          ]
+        },
+        "goals": [
+          "education-contact"
+        ],
+        "question": "How wide must the opening be for this robot to find a route?",
+        "change": "Robot radius, number of open cells and door location.",
+        "output": "Route length, grid nodes and whether the planner found a path.",
+        "limits": "An eight-neighbour grid with point obstacles and sampled clearance. It does not check swept geometry between nodes, turning limits or moving people.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/labs/pythonrobotics/",
+            "label": "Run PythonRobotics route planner"
+          }
+        ],
+        "mobile": "works",
+        "next": [
+          "bambot",
+          "palletizing"
+        ]
+      },
+      {
+        "id": "pinocchio",
+        "adapterId": "pinocchio",
+        "title": "Pinocchio arm torque",
+        "semanticKind": "physical-dynamics",
+        "projectIds": [
+          "sim_pinocchio"
+        ],
+        "robot": {
+          "name": "Two-link arm",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "manipulation",
+          "education-contact"
+        ],
+        "question": "What torque holds the payload at this reach?",
+        "change": "Payload and two target angles.",
+        "output": "Shoulder and elbow gravity compensation in N·m at 91 poses.",
+        "limits": "Independent static poses. No acceleration, friction, motor sizing or safety margin.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/labs/pinocchio/",
+            "label": "Calculate holding torque"
+          }
+        ],
+        "mobile": "works",
+        "next": [
+          "rapier",
+          "uaibot"
+        ]
+      },
+      {
+        "id": "rerun-viewer",
+        "adapterId": null,
+        "title": "Rerun grip replay",
+        "semanticKind": "view-only",
+        "projectIds": [
+          "sim_rerun"
+        ],
+        "robot": {
+          "name": "Parallel gripper",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "sensors-integration",
+          "manipulation"
+        ],
+        "question": "What changes when only the contact friction differs between recorded grips?",
+        "change": "Time, camera angle and chart view.",
+        "output": "Two 3D grips and their height curves from recorded Rapier trials.",
+        "limits": "Recorded samples at 30 Hz. WebGL 2 is required. The viewer does not rerun the physics.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/rerun/#viewer",
+            "label": "Replay the grips"
+          }
+        ],
+        "mobile": "desktop-recommended",
+        "next": [
+          "rapier",
+          "lerobot-viewer"
+        ]
+      },
+      {
+        "id": "lerobot-viewer",
+        "adapterId": null,
+        "title": "LeRobot episode reader",
+        "semanticKind": "view-only",
+        "projectIds": [
+          "sim_lerobot"
+        ],
+        "robot": {
+          "name": "Parallel gripper",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "sensors-integration",
+          "manipulation"
+        ],
+        "question": "What changes when only the contact friction differs between recorded grips?",
+        "change": "Frame index and playback position.",
+        "output": "The commanded lift, cube displacement and pad forces from two recorded Rapier episodes.",
+        "limits": "Two simulated examples for the JavaScript reader. Use the Python tools for training.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/lerobot/#episodes",
+            "label": "Inspect the episodes"
+          }
+        ],
+        "mobile": "works",
+        "next": [
+          "rapier",
+          "rerun-viewer"
         ]
       },
       {
@@ -6831,13 +7010,13 @@
         ],
         "question": "How do I start with Rapier on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Add rigid bodies, joints and contacts to your own application with a physics library written in Rust.",
-        "limits": "Rapier’s official 3D demos open in a browser on the provider’s site. Requires external access.",
+        "output": "Will the gripper hold the cube during a 180 mm lift?",
+        "limits": "The grip test runs Rapier locally. Install the full library to build a different model.",
         "routes": [
           {
             "mode": "local-install",
             "url": "https://github.com/dimforge/rapier",
-            "label": "Open Rapier",
+            "label": "Open Rapier source",
             "os": [
               "linux",
               "macos",
@@ -6872,8 +7051,8 @@
         ],
         "question": "How do I start with LeRobot on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Record or load robot datasets, then train and evaluate policies in Python.",
-        "limits": "Each robot or simulated environment has its own setup. Requires external access.",
+        "output": "Inspect the commands and observations in two recorded gripper episodes.",
+        "limits": "The Hugging Face JavaScript reader runs here. Policy training requires a separate Python environment.",
         "routes": [
           {
             "mode": "local-install",
@@ -6913,13 +7092,13 @@
         ],
         "question": "How do I start with PythonRobotics on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Read and run short Python examples of localisation, mapping, path planning and tracking.",
-        "limits": "The examples use simplified models for teaching. Requires external access.",
+        "output": "How wide must the opening be for this robot to find a route?",
+        "limits": "This lab runs the PythonRobotics A* example in MicroPython. Install the project for its other algorithms.",
         "routes": [
           {
             "mode": "local-install",
             "url": "https://github.com/AtsushiSakai/PythonRobotics",
-            "label": "Open PythonRobotics",
+            "label": "Open PythonRobotics source",
             "os": [
               "linux",
               "macos",
@@ -6954,13 +7133,13 @@
         ],
         "question": "How do I start with Pinocchio on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Load a robot model and compute its kinematics, dynamics and derivatives in C++ or Python.",
-        "limits": "A library of algorithms, without a scene editor or a finished robot controller. Requires external access.",
+        "output": "Explore how payload and reach affect holding torque in a two-link arm.",
+        "limits": "The lab uses pinocchio-js, a community WebAssembly port. The C++ and Python distribution is separate.",
         "routes": [
           {
             "mode": "local-install",
             "url": "https://github.com/stack-of-tasks/pinocchio",
-            "label": "Open Pinocchio",
+            "label": "Open Pinocchio source",
             "os": [
               "linux",
               "macos",
@@ -6995,8 +7174,8 @@
         ],
         "question": "How do I start with Rerun on my own equipment?",
         "change": "Everything the official environment allows.",
-        "output": "Log robot data and inspect images, 3D geometry and signals on one timeline.",
-        "limits": "Rerun displays the data you log. The provider also hosts a web viewer. Requires external access.",
+        "output": "Replay two grips in 3D and inspect their height charts on a shared timeline.",
+        "limits": "The viewer runs here on recorded Rapier data. Logging new trials requires the SDK.",
         "routes": [
           {
             "mode": "local-install",
@@ -7078,7 +7257,7 @@
         "question": "How do I start with OpenModelica on my own equipment?",
         "change": "Everything the official environment allows.",
         "output": "Model and simulate mechanical, electrical and control systems with the Modelica language.",
-        "limits": "Start with a component model and supply the parameters for your system. Requires external access.",
+        "limits": "The official web playground runs a subset of OpenModelica externally. See the full profile for a link.",
         "routes": [
           {
             "mode": "local-install",
@@ -7437,6 +7616,16 @@
             "carry": "Which parameters matter, from the exported results."
           },
           {
+            "experienceId": "pinocchio",
+            "why": "Estimate how reach affects the static joint loads before looking at grip.",
+            "carry": "Keep the payload mass constant when comparing poses."
+          },
+          {
+            "experienceId": "rapier",
+            "why": "Test how much friction the gripper needs to lift the cube.",
+            "carry": "Take the minimum grip that worked in this model to a physical test with measured materials."
+          },
+          {
             "experienceId": "manipulation-runs",
             "why": "Inspect recorded runs from two separate stacks, robosuite on MuJoCo and ManiSkill on SAPIEN, where only the cube placement or grasp height changes.",
             "carry": "The run JSON and the script to reproduce it."
@@ -7474,6 +7663,11 @@
             "experienceId": "uaibot",
             "why": "Start with geometry: what a two-joint arm can reach.",
             "carry": "The idea of a workspace."
+          },
+          {
+            "experienceId": "pythonrobotics",
+            "why": "Calculate a path through an opening before testing the drive.",
+            "carry": "Keep the route length and required clearance for a drive test."
           },
           {
             "experienceId": "bambot",

@@ -1,4 +1,4 @@
-import { workbenchProfiles as profiles } from './simulator-workbench-profiles.js?v=3.0.0';
+import { workbenchProfiles as profiles } from './simulator-workbench-profiles.js?v=3.1.0';
 
 const seen = new WeakSet();
 const button = (text, name, title = text) => { const b=document.createElement('button'); b.type='button'; b.textContent=text; b.dataset.swbAction=name; b.title=title; return b; };
@@ -30,7 +30,7 @@ function enhance(root, profile) {
     shell.dataset.panel=id; window.dispatchEvent(new Event('resize')); root.dispatchEvent(new CustomEvent('simulator:panel',{detail:{panel:id}}));
   }
   if(!groups.some(g=>g.id==='info'))groups.push({id:'info',label:'Info',nodes:[]});
-  const help=document.createElement('p');help.textContent='Mouse: drag to orbit, wheel to zoom, Shift/right drag to pan. Double-click or Fit restores the view. With the viewer focused: Space '+(profile.playLabel?profile.playLabel.toLowerCase()+'s':'runs')+'/pauses, → steps, R resets, F fits. Playback speed changes presentation rate; the engine timestep stays fixed. Disabled controls do not apply or are not ready.';groups.find(g=>g.id==='info').nodes.push(help);
+  const help=document.createElement('p');help.textContent=['rapier','pythonrobotics','pinocchio'].includes(profile.id)?'Run plays the trial. Changing a setting computes a new trial. Pause and Step inspect individual samples. Export saves the full calculation. Playback speed only changes how fast you see the result.':'Mouse: drag to orbit, wheel to zoom, Shift/right drag to pan. Double-click or Fit restores the view. With the viewer focused: Space '+(profile.playLabel?profile.playLabel.toLowerCase()+'s':'runs')+'/pauses, → steps, R resets, F fits. Playback speed changes presentation rate; the engine timestep stays fixed. Disabled controls do not apply or are not ready.';groups.find(g=>g.id==='info').nodes.push(help);
   for(const group of groups) {
     if(!group.nodes.length) continue;
     const panel=document.createElement('div'), tab=button(group.label,'panel');

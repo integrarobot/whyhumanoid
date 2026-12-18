@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manipulate objects: a simulation pathway · whyhumanoid</title>
-<meta name="description" content="How do I start a reproducible pick or place experiment and vary it? 4 steps with what each one establishes and what it does not.">
+<meta name="description" content="How do I start a reproducible pick or place experiment and vary it? 6 steps with what each one establishes and what it does not.">
 <link rel="canonical" href="https://whyhumanoid.com/simulators/pathways/manipulation/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="whyhumanoid">
 <meta property="og:url" content="https://whyhumanoid.com/simulators/pathways/manipulation/">
 <meta property="og:title" content="Manipulate objects: a simulation pathway · whyhumanoid">
-<meta property="og:description" content="How do I start a reproducible pick or place experiment and vary it? 4 steps with what each one establishes and what it does not.">
+<meta property="og:description" content="How do I start a reproducible pick or place experiment and vary it? 6 steps with what each one establishes and what it does not.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -51,6 +51,22 @@
 <dl class="eco-facts"><div><dt>Question</dt><dd>How do load, friction and controller gains change a transport or pickup task?</dd></div><div><dt>You can change</dt><dd>Engine (MuJoCo or Bullet/Ammo), model, task, scene, gains and probe.</dd></div><div><dt>You get</dt><dd>Live physics, measured results, timeline and export.</dd></div><div><dt>Not established</dt><dd>Only reviewed robot, task and controller configurations. Bullet runs through Ammo/WASM here; Python PyBullet runs are separate recordings.</dd></div><div><dt>Carry forward</dt><dd>Which parameters matter, from the exported results.</dd></div></dl>
 <p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/#task-lab"><span class="eco-mode">Runs in your browser</span> Run with MuJoCo</a><a class="eco-route" data-mode="browser-local" href="/simulators/?physical_engine=bullet#task-lab"><span class="eco-mode">Runs in your browser</span> Run with Bullet / Ammo</a></p>
 <p class="eco-meta">Desktop recommended · Uses <a href="/simulators/mujoco/">MuJoCo</a>, <a href="/simulators/pybullet/">PyBullet / Bullet</a></p>
+</article></li>
+<li><article class="eco-card" id="exp-pinocchio" data-experience="pinocchio">
+<p class="eco-kind">Physical dynamics · Two-link arm</p>
+<h3>Pinocchio arm torque</h3>
+<p class="eco-why"><strong>Why this step:</strong> Estimate how reach affects the static joint loads before looking at grip.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>What torque holds the payload at this reach?</dd></div><div><dt>You can change</dt><dd>Payload and two target angles.</dd></div><div><dt>You get</dt><dd>Shoulder and elbow gravity compensation in N·m at 91 poses.</dd></div><div><dt>Not established</dt><dd>Independent static poses. No acceleration, friction, motor sizing or safety margin.</dd></div><div><dt>Carry forward</dt><dd>Keep the payload mass constant when comparing poses.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/labs/pinocchio/"><span class="eco-mode">Runs in your browser</span> Calculate holding torque</a></p>
+<p class="eco-meta">Works on phones and tablets · Uses <a href="/simulators/pinocchio/">Pinocchio</a></p>
+</article></li>
+<li><article class="eco-card" id="exp-rapier" data-experience="rapier">
+<p class="eco-kind">Physical dynamics · Parallel gripper</p>
+<h3>Rapier grip test</h3>
+<p class="eco-why"><strong>Why this step:</strong> Test how much friction the gripper needs to lift the cube.</p>
+<dl class="eco-facts"><div><dt>Question</dt><dd>Will the gripper hold the cube during a 180 mm lift?</dd></div><div><dt>You can change</dt><dd>Cube mass, contact friction, closing force and grasp height.</dd></div><div><dt>You get</dt><dd>Centre height gained and number of loaded contacts during a three-second trial.</dd></div><div><dt>Not established</dt><dd>A rigid cube, guided jaws and a programmed lift. The model omits pad deformation, sensing and actuator limits beyond the closing force.</dd></div><div><dt>Carry forward</dt><dd>Take the minimum grip that worked in this model to a physical test with measured materials.</dd></div></dl>
+<p class="eco-routes"><a class="eco-route" data-mode="browser-local" href="/simulators/labs/rapier/"><span class="eco-mode">Runs in your browser</span> Run Rapier grip test</a></p>
+<p class="eco-meta">Works on phones and tablets · Uses <a href="/simulators/rapier/">Rapier</a></p>
 </article></li>
 <li><article class="eco-card" id="exp-manipulation-runs" data-experience="manipulation-runs">
 <p class="eco-kind">Physical dynamics · Franka Panda arm</p>

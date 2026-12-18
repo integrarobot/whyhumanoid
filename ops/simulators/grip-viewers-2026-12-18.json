@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-18",
+  "dependencies": [
+    {
+      "name": "@rerun-io/web-viewer",
+      "version": "0.47.0",
+      "url": "https://registry.npmjs.org/@rerun-io/web-viewer/-/web-viewer-0.47.0.tgz",
+      "integrity": "sha512-t9Ym9kywB21qYlD1pF63veFR96uuyL+sWieFLzVYeGVtXA8HfGi1rocIoYNBack/2M/QrsoQWjo39/PWTL7lgw==",
+      "licence": "MIT"
+    },
+    {
+      "name": "@huggingface/lerobot",
+      "version": "0.0.14",
+      "url": "https://registry.npmjs.org/@huggingface/lerobot/-/lerobot-0.0.14.tgz",
+      "integrity": "sha512-Ozal1BtyBl7o2jKQVcqf7f8Is+fpNdMmE9mmkQ4gu2aD2V56YYVWGp/J26f0Gtc30bmEo26Hlt5hd6/vh07QXg==",
+      "licence": "MIT"
+    },
+    {
+      "name": "hyparquet",
+      "version": "1.35.2",
+      "url": "https://registry.npmjs.org/hyparquet/-/hyparquet-1.35.2.tgz",
+      "integrity": "sha512-ujMaGyAjBYrwtncVc51/E28vpKoSiAi2Cy6XT6XGb1Ghm2Dn/AIr/za4NOrLz2zMyudS61r9sPHdIbhqzsNr1A==",
+      "licence": "MIT"
+    },
+    {
+      "name": "fzstd",
+      "version": "0.1.1",
+      "url": "https://registry.npmjs.org/fzstd/-/fzstd-0.1.1.tgz",
+      "integrity": "sha512-dkuVSOKKwh3eas5VkJy1AW1vFpet8TA/fGmVA5krThl8YcOVE/8ZIoEA1+U1vEn5ckxxhLirSdY837azmbaNHA==",
+      "licence": "MIT"
+    }
+  ],
+  "sha256": {
+    "simulators/assets/rerun/LICENSE-MIT.txt": "7d3db59468f92d70f176170deacf8ac6858b6d78010a30ae01eba42bac302940",
+    "simulators/assets/rerun/grips.rrd": "4670914b5f02fd01cb47bf090b2ea4d4e0d1b203b46095f21e114237af8e29c2",
+    "simulators/assets/rerun/index.js": "580ac917cf7b3032dfc43c9696c041ee077d7f8e446e2eac3b1857635c4832b0",
+    "simulators/assets/rerun/re_viewer.js": "b6b8196521237886d33fb536111f6db676ad2c102675d65b5c7206535397e90f",
+    "simulators/assets/rerun/re_viewer_bg.wasm.gz": "015e79226cb1d58dd27a616e1dd606b8425d7ec0cb9770e5abd374506f04c0b9",
+    "simulators/assets/rerun/viewer.css": "9e6cf493417fddf2a3bee275369a45823d8ad3ff07008de5a2bcec70ec942076",
+    "simulators/assets/rerun/viewer.js": "a6203811b3bb431d7db4537ed713b2165f7a5a68ecd1a5fac3d73e1c9ec20a97",
+    "simulators/assets/lerobot/LICENCES.txt": "620c17999cec3d10bdf6b26639820d10c31ad43dce262c871d2ac67bcaf2c765",
+    "simulators/assets/lerobot/datasets/whyhumanoid/grips/resolve/main/data/chunk-000/episode_000000.parquet": "c8b86872e8b00df20adbbce118adc4324b4f8f22951357f3607a24ff33f6cd8e",
+    "simulators/assets/lerobot/datasets/whyhumanoid/grips/resolve/main/data/chunk-000/episode_000001.parquet": "8d88cb37dace7edde19bc6a412aeb04a59897c428fdb20551cb7a19c2a5c8929",
+    "simulators/assets/lerobot/datasets/whyhumanoid/grips/resolve/main/meta/episodes.jsonl": "678e098bd1b9cf740fd2bdc9f457757bb72657c9ec4c9a051f2388dadbb66cef",
+    "simulators/assets/lerobot/datasets/whyhumanoid/grips/resolve/main/meta/info.json": "59f8e987c4d3cf9a859fbf6c7a6a547ed7066db0550da7d85e6aca5643cf563c",
+    "simulators/assets/lerobot/datasets/whyhumanoid/grips/resolve/main/meta/tasks.jsonl": "7440299f56665b37bfdbbc37a2371a34023d5abf34a43dd0fe671fe692b3ff0a",
+    "simulators/assets/lerobot/reader.js": "68c017d024f53558e6aba189a0b302593c7e46e196e03f34968cefb4ff67a829",
+    "simulators/assets/lerobot/viewer.js": "00fca22d01c54ba9884bf28aeb1bda7883b8aa0b82589103404392e7e608898f",
+    "simulators/assets/grip-response.js": "413c7a42cb56359c5ac7a253d99ef138b7c6f7e9a7e469f8cbb8963b5f0b4516"
+  }
+}
