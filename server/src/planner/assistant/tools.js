@@ -46,7 +46,7 @@ export const TOOL_DEFS = Object.freeze([
     description: 'Non-humanoid robot models (mobile robots, cobots, cleaning, inspection, etc.) and documented cases from the Other Robots atlas, with sources and limitations. Use it to consider whether another robot class fits better than a humanoid.',
     parameters: { type: 'object', additionalProperties: false, required: ['query', 'task'], properties: {
       query: { type: 'string', description: 'Words matched against model, manufacturer, family, task and environment; empty for any' },
-      task: { type: 'string', enum: ['', 'transport', 'manipulate', 'deliver', 'clean', 'inspect', 'interact', 'learn'], description: 'Task family of the atlas; empty string for any' },
+      task: { type: 'string', enum: ['', 'transport', 'manipulate', 'deliver', 'clean', 'inspect', 'interact', 'learn', 'cultivate'], description: 'Task family of the atlas; empty string for any' },
     } },
   },
   {

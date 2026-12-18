@@ -15,6 +15,8 @@ import { ASSISTANT_DEFAULTS, assistantConfigFromEnv, estimateTokens, reserveCall
 import { ASSISTANT_SCHEMA, runAssistantSchema } from '../src/planner/assistant/schema.js';
 import { migrationStatements, normaliseSql } from '../src/planner/schema.js';
 import { readableRefs } from '../src/planner/assistant/service.js';
+import { TOOL_DEFS } from '../src/planner/assistant/tools.js';
+import { TASKS } from '../src/other-robots/contract.js';
 
 const ON = (over = {}) => ({ ...ASSISTANT_DEFAULTS, enabled: true, ...over });
 const ROOT = new URL('../../', import.meta.url);
@@ -599,4 +601,11 @@ test('readable references preserve identifiers ending in hyphens before removing
  const registry={refs:new Map([['int:provider-',{title:'Example provider'}]])};
  assert.equal(readableRefs('Use itm_ending-- and pev_ending- in case_ending-. Contact int:provider-.',registry,view), 'Use “Inspect a station” and “Authorised scene” in “Client project”. Contact “Example provider”.');
  assert.equal(readableRefs('Unknown itm_unknown-- and int:unknown.',registry,view), 'Unknown -- and.');
+});
+
+
+test('Other Robots tool task filter follows the reviewed Atlas vocabulary', () => {
+  const values = TOOL_DEFS.find(t => t.name === 'find_other_robots').parameters.properties.task.enum;
+  assert.equal(values.filter(x => x === '').length, 1);
+  assert.deepEqual(values.filter(Boolean).sort(), Object.keys(TASKS).sort());
 });

@@ -1,0 +1,63 @@
+{
+  "plan_id": "WP-20261217-nordics-catalogue",
+  "status": "native_preparation_verified",
+  "prepared_at": "2026-12-18T11:52:17.398100+00:00",
+  "basis_modified_time": "2026-12-18T11:48:58.897Z",
+  "native_tabs_compared": 74,
+  "unexpected_literal_or_underlying_formula_differences": 0,
+  "captured_native_metadata_differences": 0,
+  "range_insert": {
+    "sheet": "Components",
+    "columns": "A:AS",
+    "row": 443,
+    "rows": 1,
+    "shift": "down within columns only",
+    "new_product_slot": 443,
+    "preserved_separator": 444,
+    "notes_heading": 445,
+    "related_software_heading": 473,
+    "related_software_header": 474,
+    "related_software_entry": 475,
+    "old_rows_preserved": true,
+    "table_range": "A1:AS443"
+  },
+  "grid_capacity": [
+    {
+      "sheet": "Other Robot Models",
+      "before": 205,
+      "after": 213,
+      "table_range": "A1:V213"
+    },
+    {
+      "sheet": "Other Robot Links",
+      "before": 106,
+      "after": 116,
+      "table_range": "A1:I116"
+    }
+  ],
+  "formula_recalculations": {
+    "count": 268,
+    "columns": [
+      "CHANGE_PCT",
+      "CURRENCY",
+      "DATA_DELAY_MIN",
+      "LAST_TRADE",
+      "MARKET_CAP",
+      "PRICE",
+      "QUOTE_STATUS"
+    ],
+    "underlying_expressions_identical": true,
+    "note": "Private preparation audit only. Currency and loading/status transitions exceed the strict workbook-plan live-value exception; they are not silently allowed by plan readback. Re-export a fresh prepared baseline before any content write."
+  },
+  "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
+  "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
+  "operations": 46,
+  "cells": 615,
+  "preflight_problems": 0,
+  "simulated_readback_differences": 0,
+  "unexpected_simulated_changes": 0,
+  "native_content_write_performed": false,
+  "publication_performed": false,
+  "native_visual_review": "Pending final verification; metadata readback completed.",
+  "scope": "Preparation/rebase receipt only, not a content-write/readback receipt or publication. Salt, payload, workbook/file identifiers, native cell values and correspondence excluded."
+}

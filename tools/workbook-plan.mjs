@@ -23,6 +23,8 @@ import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DATASETS } from '../server/src/datasets.js';
+import { normalizeTab } from '../server/src/import/normalize.js';
+import { componentProblems } from '../server/src/components/catalogue.js';
 import { isRepeatedHeader, isSectionHeading, sectionLabel } from '../server/src/catalogue/directory.js';
 
 export const CONTRACT = 'whyhumanoid/workbook-plan@1';
@@ -32,7 +34,8 @@ export const OUTCOMES = ['planned', 'already_incorporated', 'out_of_scope', 'pen
 export const PLANS_DIR = new URL('../ops/weekly-update/plans/', import.meta.url);
 
 // Values may be written in clear only in the free tabs, and there never in internal columns. Every other tab (paid,
-// counted-only or not imported: Deployments, Components, Clean Entities, Reports...) travels as HMACs only.
+// counted-only or not imported: Deployments, Clean Entities, Reports...) travels as HMACs only.
+// Components is free in the current access matrix; its ordinary product cells travel in clear.
 export const PUBLIC_SHEETS = new Set(DATASETS.filter((d) => d.access === 'free').map((d) => d.tab));
 export const PRIVATE_COLUMNS = { Datasets: new Set(['RELATED_BENCHMARK_URL', 'CLASSIFICATION_NOTE', 'ATTACHMENT_REF']) };
 // The thesis columns of Investment repeat the text of Investment Theses and are in no approved view (server/src/datasets.js).
@@ -294,6 +297,36 @@ export function slotProblems(exportData, op, { after = false } = {}) {
   return [];
 }
 
+// Only a plan touching Components pays for this strict product/notes/software check. Error text is fixed:
+// an invalid layout may otherwise turn an unpublished note into a parser error containing its value.
+function componentsLayoutProblems(rows, stage) {
+  try {
+    const [products, software] = ['hardware', 'component-software'].map((id) =>
+      normalizeTab(DATASETS.find((d) => d.id === id), rows).rows.map((r) => r.data));
+    if (componentProblems(products, software).length) throw new Error('invalid component data');
+    return [];
+  } catch {
+    const action = stage === 'written'
+      ? 'stop publication and investigate against the original before-write receipt; never rebase a written plan.'
+      : 'preserve the blank separator, validate a prepared basis and rebase the unwritten plan before writing.';
+    return [`Components: ${stage} product/notes/software layout or product data is invalid; ${action}`];
+  }
+}
+function componentsPreviewProblems(plan, exportData, value) {
+  const operations = plan.operations.filter((op) => op.sheet === 'Components');
+  if (!operations.length || !Array.isArray(exportData.Components)) return [];
+  const rows = structuredClone(exportData.Components);
+  for (const op of operations) {
+    while (rows.length < op.row) rows.push([]);
+    for (const c of op.cells) {
+      const v = value(op, c.column, 'proposed', c);
+      if (v === undefined) return []; // The ordinary preflight already reports missing private values.
+      rows[op.row - 1][colIndex(c.column)] = v;
+    }
+  }
+  return componentsLayoutProblems(rows, 'simulated');
+}
+
 export function preflight(plan, exportData, payload = null, workbookUrl = null) {
   const value = resolver(plan, payload, workbookUrl);
   const cells = [];
@@ -333,6 +366,7 @@ export function preflight(plan, exportData, payload = null, workbookUrl = null) 
       }
     }
   }
+  problems.push(...componentsPreviewProblems(plan, exportData, value));
   const count = (s) => cells.filter((x) => x === s).length;
   return { problems, cells: cells.length, pending: count('pending'), applied: count('applied'), conflicts: count('conflict'), unverifiable: count('unverifiable') };
 }
@@ -402,6 +436,7 @@ export function readback(plan, exportData, payload = null, previous = null, work
       }
     }
   }
+  if (plan.operations.some((op) => op.sheet === 'Components')) differences.push(...componentsLayoutProblems(exportData.Components, 'written'));
   return { checked, differences, neighbours, unexpected, live, compared: Boolean(previous) };
 }
 
@@ -519,6 +554,8 @@ function main() {
       if (r.differences.length || r.unexpected.length) fail([...r.differences, ...r.unexpected.slice(0, 50).map((c) => `${c}: changed outside the plan`), ...(r.unexpected.length > 50 ? [`(and ${r.unexpected.length - 50} more)`] : [])]);
     } else {
       if (!arg('--out')) fail(['--out is required']);
+      const checked = preflight(plan, exportData, payload, workbookUrl);
+      if (checked.problems.length) fail(checked.problems);
       writeFileSync(arg('--out'), JSON.stringify(simulate(plan, exportData, payload, workbookUrl)));
       console.log(`Simulated ${plan.plan_id} on a copy of the export: ${arg('--out')} (private, outside Git).`);
     }

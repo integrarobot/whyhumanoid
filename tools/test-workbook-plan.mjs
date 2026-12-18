@@ -2,11 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isPrivateCell, WORKBOOK_TOKEN, preflight, readback, simulate, splitDraft, validatePlan, validatePayload } from './workbook-plan.mjs';
+import { colLetters, isPrivateCell, WORKBOOK_TOKEN, preflight, readback, simulate, splitDraft, validatePlan, validatePayload } from './workbook-plan.mjs';
+import { COMPONENT_HEADERS, COMPONENT_FIELDS, componentBlocks } from '../server/src/components/catalogue.js';
 
 const exportBefore = () => ({
   Software: [['SOFTWARE', 'URL', 'DESCRIPTION', '', 'WORLD MODEL', 'URL'], ['Fx Existing', 'https://example.com/existing', 'An existing entry'], ['', '', '', '', 'Fx World', 'https://example.com/world']],
@@ -284,4 +285,102 @@ test('a private cell may link to the workbook itself without any plan or payload
   at.proposed = real(3);
   const literal = splitDraft(d);
   assert.ok(validatePayload(literal.plan, literal.payload).some((x) => /Google/.test(x)));
+});
+
+
+const acousticRow = (id, name, extra = {}) => COMPONENT_FIELDS.map((f) => ({
+  no: '1', name, group: 'Commercial', component_id: id, family: '3D ultrasonic sensing',
+  component_class: 'ultrasonic_sensor', sources: 'Synthetic source\nhttps://example.com/sensor',
+  ...extra,
+})[f] ?? '');
+const componentsBasis = () => ({ Components: [
+  [...COMPONENT_HEADERS], acousticRow('CMP-ULS-900', 'Synthetic existing sensor'), [],
+  ['CATALOGUE NOTES', '', 'FX-NOTE-CONTENT-DO-NOT-PRINT'], ['Synthetic note', '', 'FX-NOTE-CONTENT-DO-NOT-PRINT'], [],
+  ['RELATED SOFTWARE'], [...COMPONENT_HEADERS],
+  acousticRow('CMP-TAC-903', 'Synthetic related simulator', { group: 'Software (simulator)', component_class: '', family: 'Tactile simulator (software)' }),
+] });
+const componentsPlan = () => {
+  const d = draft();
+  d.editions[0].item_count = 1;
+  d.items = [{ ...d.items[0], ops: ['op-001'] }];
+  const values = acousticRow('CMP-ULS-901', 'Synthetic appended sensor', { no: '2' });
+  d.operations = [{ ...d.operations[0], kind: 'append_row', sheet: 'Components', row: 3,
+    record: { key: { column: 'AF', header: 'Component ID', value: 'CMP-ULS-901' } },
+    cells: COMPONENT_HEADERS.map((header, i) => ({ column: colLetters(i), header, expected_previous: '', proposed: values[i] })),
+  }];
+  delete d.operations[0].group_expected;
+  return splitDraft(d, 'a'.repeat(64));
+};
+
+test('Components free access is preserved while other tabs and internal columns retain HMAC protection', () => {
+  assert.equal(isPrivateCell('Components', 'Sensor'), false);
+  assert.equal(isPrivateCell('Deployments', 'site_name'), true);
+  assert.equal(isPrivateCell('Datasets', 'CLASSIFICATION_NOTE'), true);
+  const { plan } = componentsPlan();
+  assert.deepEqual(validatePlan(plan), []);
+  assert.ok(plan.operations[0].cells.every(c => c.proposed !== undefined && !c.private));
+});
+
+test('Components preflight refuses consuming the only separator before any native write', () => {
+  const { plan, payload } = componentsPlan();
+  const before = componentsBasis(); const unchanged = structuredClone(before);
+  const check = preflight(plan, before, payload);
+  assert.ok(check.problems.some(p => /Components: simulated.*blank separator/.test(p)));
+  assert.ok(!JSON.stringify(check).includes('FX-NOTE-CONTENT-DO-NOT-PRINT'), 'invalid note values must not enter diagnostics');
+  assert.deepEqual(before, unchanged, 'preflight does not prepare or change its input');
+  const unsafe = simulate(plan, before, payload); // Deliberately mechanical: readback must reject this too.
+  assert.ok(readback(plan, unsafe, payload, before).differences.some(p => /Components: written.*never rebase a written plan/.test(p)));
+});
+
+test('Components accepts the same append on a prepared basis and validates product data as well as layout', () => {
+  const { plan, payload } = componentsPlan();
+  const before = componentsBasis(); before.Components.splice(2, 0, []); // Synthetic preparation only.
+  assert.deepEqual(preflight(plan, before, payload).problems, []);
+  const after = simulate(plan, before, payload);
+  assert.equal(componentBlocks(after.Components).main.length, 2);
+  assert.equal(componentBlocks(after.Components).notes.length, 1);
+  assert.equal(componentBlocks(after.Components).software.length, 1);
+  const receipt = readback(plan, after, payload, before);
+  assert.deepEqual(receipt.differences, []); assert.deepEqual(receipt.unexpected, []);
+  const wrong = structuredClone(plan);
+  wrong.operations[0].cells.find(c => c.header === 'COMPONENT_CLASS').proposed = 'vision_sensor';
+  assert.ok(preflight(wrong, before, payload).problems.some(p => /product data is invalid/.test(p)), 'a preserved layout alone does not approve an invalid class/prefix');
+});
+
+test('an unrelated plan does not import or validate an untouched Components tab', () => {
+  const { plan, payload } = split();
+  const before = { ...exportBefore(), Components: [['Malformed unrelated fixture']] };
+  assert.deepEqual(preflight(plan, before, payload).problems, []);
+});
+
+
+test('CLI simulate does not save a Components snapshot that would consume the separator', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'wh-components-separator-'));
+  const cli = fileURLToPath(new URL('./workbook-plan.mjs', import.meta.url));
+  const { plan } = componentsPlan();
+  const before = componentsBasis();
+  writeFileSync(join(dir, 'plan.json'), JSON.stringify(plan));
+  writeFileSync(join(dir, 'before.json'), JSON.stringify(before));
+  const run = (input, output) => spawnSync(process.execPath, [cli, 'simulate', join(dir, 'plan.json'), '--from', join(dir, input), '--out', join(dir, output)], { encoding: 'utf8' });
+  const bad = run('before.json', 'unsafe.json');
+  assert.notEqual(bad.status, 0); assert.match(bad.stderr, /blank separator/);
+  assert.equal(existsSync(join(dir, 'unsafe.json')), false);
+  assert.ok(!bad.stderr.includes('FX-NOTE-CONTENT-DO-NOT-PRINT'));
+  before.Components.splice(2, 0, []);
+  writeFileSync(join(dir, 'prepared.json'), JSON.stringify(before));
+  const ok = run('prepared.json', 'safe.json');
+  assert.equal(ok.status, 0, ok.stderr); assert.equal(existsSync(join(dir, 'safe.json')), true);
+});
+
+
+test('Components preflight and readback reject a software marker swallowed by the notes block', () => {
+  const { plan, payload } = componentsPlan();
+  const before = componentsBasis(); before.Components.splice(2, 0, []);
+  let at = before.Components.findIndex(r => /^RELATED SOFTWARE/.test(String(r[0] ?? '')));
+  while (before.Components[at - 1].every(v => String(v ?? '').trim() === '')) { before.Components.splice(at - 1, 1); at -= 1; }
+  const check = preflight(plan, before, payload);
+  assert.ok(check.problems.some(p => /Components: simulated/.test(p)));
+  assert.ok(!JSON.stringify(check).includes('FX-NOTE-CONTENT-DO-NOT-PRINT'));
+  const after = simulate(plan, before, payload);
+  assert.ok(readback(plan, after, payload, before).differences.some(p => /Components: written/.test(p)));
 });

@@ -89,6 +89,7 @@ export const TASKS = Object.freeze({
   learn: 'Learn and research',
   // Added 1 Dec 2026 for guide, reception and companion robots; the six earlier task ids and their links stay valid.
   interact: 'Guide and interact',
+  cultivate: 'Seed, weed and treat crops',
 });
 export const ARCHITECTURES = Object.freeze({
   fixed_arm: 'Fixed robot arm',

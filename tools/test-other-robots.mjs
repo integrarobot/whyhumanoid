@@ -195,7 +195,7 @@ test('underwater ROVs (1 Dec 2026): a later family is optional until a record na
 test('task interact (1 Dec 2026): added after the six earlier tasks, whose ids and links stay valid', async () => {
   const { TASKS } = await import('../server/src/other-robots/atlas.js');
   const { homeTasks } = await import('./other-robots-view.mjs');
-  assert.deepEqual(Object.keys(TASKS), ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact']);
+  assert.deepEqual(Object.keys(TASKS), ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact', 'cultivate']);
   assert.equal(TASKS.interact, 'Guide and interact');
   const six = ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn'];
   // Without a published record naming it, the new task is not offered; the six earlier tasks always are.
@@ -566,4 +566,21 @@ test('maker companies: a declared entry builds one page; a collision with an exi
   assert.throws(() => publicModel(undefined, { makers: makers(), orSnapshot: noLink }), /needs exactly one documented related_page/);
   // The committed (empty or reviewed) file builds the published site unchanged.
   assert.ok(publicModel().companies.every((x) => !x.id.startsWith('orm_') || x.orMaker));
+});
+
+test('crop care has its own validated task and is offered only for a published matching record', async () => {
+  const { otherRobotsModel, renderLanding, homeTasks } = await import('./other-robots-view.mjs');
+  const before = homeTasks({ models: [], cases: [], providers: [] });
+  assert.ok(!before.some(x => x.key === 'cultivate'));
+  const rows = syntheticRows();
+  rows.models[1].TASKS = J(['cultivate']);
+  rows.models[1].ENVIRONMENTS = J(['agriculture']);
+  const snap = otherRobotsFromExport(workbookOf(rows), { exportedAt: '2026-12-17T12:00:00.000Z', refs });
+  const model = otherRobotsModel(snap);
+  const html = renderLanding(model, { legacyCounts: { other: 0, edu: 0, total: 0 }, head: '' });
+  assert.match(html, /data-orf-pick="cultivate"/);
+  assert.match(html, /<option value="cultivate">Seed, weed and treat crops<\/option>/);
+  assert.match(html, /care for crops/);
+  assert.doesNotMatch(html, /undefined/);
+  has(edit(r => { r.models[1].TASKS = J(['unverified-harvest-autonomy']); }), /unknown TASKS/);
 });

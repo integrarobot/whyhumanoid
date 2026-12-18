@@ -234,6 +234,7 @@ const TASK_TEXT = {
   deliver: 'Bring items to people, rooms or doors.',
   learn: 'Teach, research and prototype.',
   interact: 'Greet, guide and answer people in shops, venues and public spaces.',
+  cultivate: 'Seed, weed and care for crops, including crop treatment.',
 };
 const READINESS_TEXT = {
   process_measurement: 'Measure the current task first: volumes, times, variation and errors, so a scenario has a baseline.',

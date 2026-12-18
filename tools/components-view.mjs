@@ -206,8 +206,8 @@ function head(cm, c) {
 // The five functional areas of the explorer (27 Nov 2026, Javier via Codex): each groups families of the reviewed
 // vocabulary (W.FAMILIES); counts come from the catalogue's coverage counts at build time, never from a list here.
 export const EXPLORER_AREAS = Object.freeze([
-  { key: 'perception', label: 'Perception', sub: 'Vision and depth sensors', families: ['vision_sensor'],
-    text: 'Cameras and depth sensors that let the robot see its surroundings and the objects it handles.' },
+  { key: 'perception', label: 'Perception', sub: 'Vision, depth and ultrasonic sensors', families: ['vision_sensor', 'ultrasonic_sensor'],
+    text: 'Cameras, depth sensors and acoustic sensors that detect the surroundings and nearby objects.' },
   { key: 'manipulation', label: 'Manipulation and touch', sub: 'Hands, grippers and tactile sensors', families: ['dexterous_hand', 'gripper', 'tactile_sensor', 'tactile_hand'],
     text: 'Hands and grippers that hold and use objects, and the tactile sensors that feel contact.' },
   { key: 'motion', label: 'Motion and feedback', sub: 'Actuators, reducers, bearings, encoders, force-torque sensing and controllers', families: ['actuator', 'motor_drive', 'reducer', 'bearing', 'encoder', 'force_torque_sensor', 'motion_controller'],
@@ -223,7 +223,7 @@ export const EXPLORER_AREAS = Object.freeze([
 // a block without entries is shown as not yet catalogued, never with a number. Icons are decorative outline drawings.
 export const SUPPLY_BLOCKS = Object.freeze([
   { key: 'perception', label: 'Perception & feedback', purpose: 'See the scene. Sense contact. Measure motion.',
-    families: { vision_sensor: 'Vision & depth', tactile_sensor: 'Tactile sensors', force_torque_sensor: 'Force & torque', encoder: 'Encoders', strain_sensor: 'Strain sensors', temperature_sensor: 'Temperature sensors' },
+    families: { vision_sensor: 'Vision & depth', ultrasonic_sensor: 'Ultrasonic sensors', tactile_sensor: 'Tactile sensors', force_torque_sensor: 'Force & torque', encoder: 'Encoders', strain_sensor: 'Strain sensors', temperature_sensor: 'Temperature sensors' },
     icon: '<path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16Z"/><circle cx="16" cy="16" r="4"/>' },
   { key: 'manipulation', label: 'Hands & manipulation', purpose: 'Turn contact into a useful grasp.',
     families: { dexterous_hand: 'Dexterous hands', tactile_hand: 'Tactile robotic hands', gripper: 'Grippers & fingers' },

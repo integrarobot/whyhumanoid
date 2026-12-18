@@ -47,6 +47,7 @@
     gripper: { label: 'Gripper', plural: 'Grippers', metrics: ['stroke', 'grip_force', 'payload', 'closing_time', 'repeatability'] },
     force_torque_sensor: { label: 'Force-torque sensor', plural: 'Force-torque sensors', metrics: ['force_range_xy', 'force_range_z', 'torque_range_xy', 'torque_range_z', 'force_resolution', 'torque_resolution', 'overload_capacity', 'sample_rate'] },
     vision_sensor: { label: 'Vision or depth sensor', plural: 'Vision and depth sensors', metrics: ['depth_range', 'depth_resolution', 'rgb_resolution', 'frame_rate', 'field_of_view', 'baseline', 'depth_accuracy', 'shutter'] },
+    ultrasonic_sensor: { label: 'Ultrasonic sensor', plural: 'Ultrasonic sensors', metrics: [] },
     compute_module: { label: 'Compute module', plural: 'Compute modules', metrics: ['ai_performance', 'cpu', 'gpu', 'memory', 'power_range'] },
     motion_controller: { label: 'Motion controller', plural: 'Motion controllers', metrics: ['control_loop_rate', 'axes'] },
     power_battery: { label: 'Battery, cell or power part', plural: 'Batteries, cells and power parts', metrics: ['capacity', 'nominal_voltage', 'chemistry', 'max_discharge_current', 'cycle_life'],
@@ -67,7 +68,7 @@
     fluid_component: { label: 'Fluid-handling component', plural: 'Fluid-handling components', metrics: [] },
     structural_part: { label: 'Structural or enclosure part', plural: 'Structural and enclosure parts', metrics: [] }
   };
-  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'screw', 'bearing', 'encoder', 'force_torque_sensor', 'strain_sensor', 'temperature_sensor', 'vision_sensor', 'compute_module', 'motion_controller', 'industrial_gateway', 'power_battery', 'connector', 'fluid_component', 'structural_part', 'material', 'thermal_material', 'heater'];
+  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'screw', 'bearing', 'encoder', 'force_torque_sensor', 'strain_sensor', 'temperature_sensor', 'vision_sensor', 'ultrasonic_sensor', 'compute_module', 'motion_controller', 'industrial_gateway', 'power_battery', 'connector', 'fluid_component', 'structural_part', 'material', 'thermal_material', 'heater'];
   var LEGACY_FAMILY = { 'Tactile sensor': 'tactile_sensor', 'Tactile robotic hand': 'tactile_hand' };
   var familyOf = function (r) {
     if (r && r.component_class && FAMILIES[r.component_class]) return r.component_class;

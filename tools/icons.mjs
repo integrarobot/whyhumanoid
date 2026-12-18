@@ -35,6 +35,8 @@ export const TASK_ICONS = Object.freeze({
   learn: p('M24 13c-5-4-12-4-18-2v27c6-2 13-2 18 2 5-4 12-4 18-2V11c-6-2-13-2-18 2z') + p('M24 13v27') + p('M11 18h8M11 24h8M29 18h8M29 24h8'),
   // A person with two speech bubbles.
   interact: c(14, 21, 5) + p('M4 42c0-7 4-12 10-12s10 5 10 12') + p('M26 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 4v-4h-3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z') + p('M30 11h8M30 14h5') + p('M31 26h11a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2v4l-4-4h-5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z') + p('M34 30h5'),
+  // Seedling and soil: agricultural crop care, not warehouse material handling.
+  cultivate: p('M6 40h36M24 40V20') + p('M24 29C13 29 9 23 9 15c10 0 15 5 15 14M24 23C24 13 30 8 40 8c0 10-6 15-16 15'),
 });
 
 export const FAMILY_ICONS = Object.freeze({

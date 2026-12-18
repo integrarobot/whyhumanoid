@@ -57,6 +57,7 @@ export const COMPONENT_CLASSES = Object.freeze({
   gripper: { prefix: 'GRP', label: 'Gripper', metrics: ['stroke', 'grip_force', 'payload', 'closing_time', 'repeatability'] },
   force_torque_sensor: { prefix: 'FTS', label: 'Force-torque sensor', metrics: ['force_range_xy', 'force_range_z', 'torque_range_xy', 'torque_range_z', 'force_resolution', 'torque_resolution', 'overload_capacity', 'sample_rate'] },
   vision_sensor: { prefix: 'VIS', label: 'Vision or depth sensor', metrics: ['depth_range', 'depth_resolution', 'rgb_resolution', 'frame_rate', 'field_of_view', 'baseline', 'depth_accuracy', 'shutter'] },
+  ultrasonic_sensor: { prefix: 'ULS', label: 'Ultrasonic sensor', metrics: [] },
   compute_module: { prefix: 'CMU', label: 'Compute module', metrics: ['ai_performance', 'cpu', 'gpu', 'memory', 'power_range'] },
   motion_controller: { prefix: 'CTL', label: 'Motion controller', metrics: ['control_loop_rate', 'axes'] },
   power_battery: { prefix: 'PWR', label: 'Battery, cell or power part', metrics: ['capacity', 'nominal_voltage', 'chemistry', 'max_discharge_current', 'cycle_life'] },
@@ -139,7 +140,10 @@ export function componentBlocks(values) {
   const header = values[0] ?? [];
   const main = [];
   let i = 1;
-  for (; i < values.length && !isEmptyRow(values[i]); i += 1) main.push({ sheetRow: i + 1, row: values[i] });
+  for (; i < values.length && !isEmptyRow(values[i]); i += 1) {
+    if (/^(?:CATALOGUE NOTES|RELATED SOFTWARE)\b/i.test(first(values[i]))) throw new ComponentsLayoutError('Components: a blank separator is required before the notes or related software block');
+    main.push({ sheetRow: i + 1, row: values[i] });
+  }
   const notes = [];
   const software = [];
   let softwareHeader = null;
@@ -147,7 +151,10 @@ export function componentBlocks(values) {
     const row = values[i];
     if (isEmptyRow(row)) { i += 1; continue; }
     if (/^CATALOGUE NOTES\b/i.test(first(row))) {
-      for (i += 1; i < values.length && !isEmptyRow(values[i]); i += 1) notes.push({ sheetRow: i + 1, label: first(values[i]) });
+      for (i += 1; i < values.length && !isEmptyRow(values[i]); i += 1) {
+        if (/^RELATED SOFTWARE\b/i.test(first(values[i]))) throw new ComponentsLayoutError('Components: a blank separator is required before the related software block');
+        notes.push({ sheetRow: i + 1, label: first(values[i]) });
+      }
       continue;
     }
     if (/^RELATED SOFTWARE\b/i.test(first(row))) {
