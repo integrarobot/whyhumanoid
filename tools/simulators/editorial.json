@@ -1214,6 +1214,165 @@
         ]
       ],
       "limits": "A hand-written script, not a learned policy. Lift and PickCube are different tasks; the frameworks are not ranked. A simulated success is not a real grasp."
+    },
+    "rapier": {
+      "title": "Rapier grip test",
+      "routes": [
+        "/simulators/labs/rapier/"
+      ],
+      "computes": "Rapier 3D calculates rigid-body contact and motion locally.",
+      "purpose": "Will the gripper hold the cube during a 180 mm lift?",
+      "outcome": "Centre height gained and number of loaded contacts during a three-second trial.",
+      "prerequisites": "JavaScript and WebAssembly. WebGL 2 enables 3D. A side view is available without it.",
+      "quick": {
+        "text": "Press Firm grip, then Slippery to compare two surfaces.",
+        "controls": [
+          "Firm grip",
+          "Slippery"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Press Firm grip, then Slippery to compare two surfaces.",
+          "controls": [
+            "Firm grip",
+            "Slippery"
+          ]
+        },
+        {
+          "text": "Try Heavy load and watch what changes.",
+          "controls": [
+            "Heavy load"
+          ]
+        },
+        {
+          "text": "Open Results to compare trials. Press Reset to restore the starting values.",
+          "controls": [
+            "Results",
+            "Reset"
+          ]
+        }
+      ],
+      "firstChange": "Lower the friction and repeat with the same force and cube mass.",
+      "output": "The cube must rise at least 160 mm and keep both fingers in contact over the final half second. Compare the final height with the peak to spot a slip.",
+      "export": "The JSON contains the settings and all 721 samples with cube poses and normal forces in newtons.",
+      "next": [
+        [
+          "Rapier grip test profile",
+          "/simulators/rapier/"
+        ],
+        [
+          "More experiments",
+          "/simulators/#robotics-tools"
+        ]
+      ],
+      "limits": "A rigid cube, guided jaws and a programmed lift. The model omits pad deformation, sensing and actuator limits beyond the closing force."
+    },
+    "pythonrobotics": {
+      "title": "PythonRobotics route planner",
+      "routes": [
+        "/simulators/labs/pythonrobotics/"
+      ],
+      "computes": "MicroPython executes the PythonRobotics A* algorithm locally.",
+      "purpose": "How wide must the opening be for this robot to find a route?",
+      "outcome": "Route length, grid nodes and whether the planner found a path.",
+      "prerequisites": "JavaScript and WebAssembly. No Python installation needed.",
+      "quick": {
+        "text": "Press Direct, then Detour to compare two routes.",
+        "controls": [
+          "Direct",
+          "Detour"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Press Direct, then Detour to compare two routes.",
+          "controls": [
+            "Direct",
+            "Detour"
+          ]
+        },
+        {
+          "text": "Try Blocked and watch what changes.",
+          "controls": [
+            "Blocked"
+          ]
+        },
+        {
+          "text": "Open Results to compare trials. Press Reset to restore the starting values.",
+          "controls": [
+            "Results",
+            "Reset"
+          ]
+        }
+      ],
+      "firstChange": "Move the door away from the straight line between A and B.",
+      "output": "Each cell spans one metre. The shaded region is the exclusion radius around each obstacle point. A path can become longer or disappear as the radius grows.",
+      "export": "The JSON contains the settings and the obstacles and ordered route coordinates. An empty route means the search failed.",
+      "next": [
+        [
+          "PythonRobotics route planner profile",
+          "/simulators/pythonrobotics/"
+        ],
+        [
+          "More experiments",
+          "/simulators/#robotics-tools"
+        ]
+      ],
+      "limits": "An eight-neighbour grid with point obstacles and sampled clearance. It does not check swept geometry between nodes, turning limits or moving people."
+    },
+    "pinocchio": {
+      "title": "Pinocchio arm torque",
+      "routes": [
+        "/simulators/labs/pinocchio/"
+      ],
+      "computes": "The community port pinocchio-js computes gravitational compensation in WebAssembly.",
+      "purpose": "What torque holds the payload at this reach?",
+      "outcome": "Shoulder and elbow gravity compensation in N·m at 91 poses.",
+      "prerequisites": "JavaScript and WebAssembly SIMD.",
+      "quick": {
+        "text": "Choose Heavy, then Fold to compare the same 2 kg load at two reaches.",
+        "controls": [
+          "Heavy",
+          "Fold"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Choose Heavy, then Fold to compare the same 2 kg load at two reaches.",
+          "controls": [
+            "Heavy",
+            "Fold"
+          ]
+        },
+        {
+          "text": "Select Upright and watch the effect of bringing the weight over the base.",
+          "controls": [
+            "Upright"
+          ]
+        },
+        {
+          "text": "Compare the final torques in Results. Use Step to examine a single pose.",
+          "controls": [
+            "Results",
+            "Step"
+          ]
+        }
+      ],
+      "firstChange": "Change the payload at fixed angles, then change the angles with a fixed payload.",
+      "output": "A longer horizontal lever arm usually needs more holding torque. S and E are absolute values for shoulder and elbow.",
+      "export": "JSON with settings, both angles in radians and signed torques about the positive Y axis for all poses.",
+      "next": [
+        [
+          "Gripper contact",
+          "/simulators/labs/rapier/"
+        ],
+        [
+          "Pinocchio profile",
+          "/simulators/pinocchio/"
+        ]
+      ],
+      "limits": "Independent static poses. No acceleration, friction, motor sizing or safety margin."
     }
   },
   "profiles": {
@@ -1453,15 +1612,15 @@
       "role": "A rigid-body physics library, written in Rust, for use inside your own application.",
       "useFor": "Developers adding contacts, joints and moving bodies to a custom tool or interactive demo.",
       "guide": {
-        "how": "Open the provider's 3D demos, then run one small example from the repository before adding your own shapes.",
+        "how": "Press Firm grip, then Slippery to compare two surfaces. The lab runs here in the browser.",
         "why": "You control the application around the physics, instead of adopting a complete simulation environment.",
-        "example": "Drop a box on a slope, repeat with one friction value changed, and log its position at each step.",
+        "example": "Test how much friction the gripper needs to lift the cube.",
         "decision": "Whether your team wants to build and maintain its own simulation application.",
-        "limit": "You must supply the robot model, controller and interface. A stable demo does not validate a robot's contacts."
+        "limit": "A rigid cube, guided jaws and a programmed lift. The model omits pad deformation, sensing and actuator limits beyond the closing force."
       },
       "next": [
-        "Rapier: official 3D demos",
-        "https://rapier.rs/demos3d/"
+        "Run Rapier grip test",
+        "/simulators/labs/rapier/"
       ]
     },
     "lerobot": {
@@ -1475,38 +1634,38 @@
         "limit": "A trained policy is tied to its robot, cameras and actions. Good training results do not establish success on your robot."
       },
       "next": [
-        "Manipulate objects pathway",
-        "/simulators/pathways/manipulation/"
+        "Explore a LeRobot dataset on Hugging Face (external)",
+        "https://huggingface.co/spaces/lerobot/visualize_dataset"
       ]
     },
     "pythonrobotics": {
       "role": "A collection of readable Python examples of core robotics algorithms.",
       "useFor": "Learning how localisation, mapping, path planning and path tracking work before choosing a production library.",
       "guide": {
-        "how": "Clone the repository, install its listed requirements, run one planning script and change a single obstacle.",
+        "how": "Press Direct, then Detour to compare two routes. The lab runs here in the browser.",
         "why": "Short examples make the algorithm visible, so you can relate each parameter to the plotted result.",
-        "example": "Run two path planners on the same obstacle layout and compare path length and clearance.",
+        "example": "Calculate a path through an opening before testing the drive.",
         "decision": "Which algorithm family to investigate, and what terms to use in a technical specification.",
-        "limit": "The examples simplify robots and sensors. They do not test real-time behaviour, safety or performance on hardware."
+        "limit": "An eight-neighbour grid with point obstacles and sampled clearance. It does not check swept geometry between nodes, turning limits or moving people."
       },
       "next": [
-        "Learn motion and contact pathway",
-        "/simulators/pathways/education-contact/"
+        "Run PythonRobotics route planner",
+        "/simulators/labs/pythonrobotics/"
       ]
     },
     "pinocchio": {
       "role": "A C++ and Python library that computes the kinematics and dynamics of articulated robots.",
       "useFor": "Engineers writing controllers, planners or analyses that need joint positions, Jacobians or torques from a robot model.",
       "guide": {
-        "how": "Install the official package, load a URDF you trust, and check one known pose before computing dynamics.",
+        "how": "Choose Heavy, then Fold to compare the same 2 kg load at two reaches. This example uses a community browser port.",
         "why": "You get the model calculations directly, without running a complete simulated scene.",
-        "example": "Compute the gravity torques of an arm in three poses, then add a payload to the model and compare.",
+        "example": "What torque holds the payload at this reach?",
         "decision": "Whether joint torque limits deserve a closer check before you choose a payload or pose.",
-        "limit": "Results depend on the masses and inertias in the model. They do not establish grasp, balance or safe operation."
+        "limit": "Independent static poses. No acceleration, friction, motor sizing or safety margin."
       },
       "next": [
-        "Plan a robot cell pathway",
-        "/simulators/pathways/cell-planning/"
+        "Calculate holding torque",
+        "/simulators/labs/pinocchio/"
       ]
     },
     "rerun": {
@@ -1543,15 +1702,15 @@
       "role": "A modelling and simulation environment for systems described in the Modelica language.",
       "useFor": "Studying how motors, mechanisms, electrical parts and controllers affect each other.",
       "guide": {
-        "how": "Install OpenModelica, open a small library example in its editor, simulate it and plot one variable.",
+        "how": "In the external OpenModelica playground, open Simulator, run a small example and plot a variable. Use the desktop installation for features missing from the web build.",
         "why": "Connected components keep the physical assumptions of a whole system visible in one model.",
         "example": "Model a motor, gearbox and load, then double the load inertia and compare speed and torque.",
         "decision": "Which component values to request from suppliers or measure before detailed design.",
         "limit": "Results depend on your parameters and simplifications. It is not a ready-made humanoid simulator."
       },
       "next": [
-        "OpenModelica: official repository",
-        "https://github.com/OpenModelica/OpenModelica"
+        "Try the official OpenModelica web playground (external)",
+        "https://playground.openmodelica.org/latest/"
       ]
     }
   },

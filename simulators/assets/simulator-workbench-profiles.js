@@ -27,5 +27,8 @@ export const workbenchProfiles = [
     panels:[['task','Task',['.presets','#controls','#compare']],['metrics','Results',['section.card:has(#results-title)']],['info','Info',['section.card:has(#sources-title)','#settings-help','#try']]]},
   {id:'manipulation',root:'.simulator-manipulation-runs .lab',title:'Manipulation · Recorded runs',mode:'Recorded CPU output · robosuite and ManiSkill · no fresh physics',view:'figure',status:'#status',time:'#time-label',play:'#play',toggle:true,timeline:'#time',export:'#download',
     panels:[['task','Task',['.toolbar','.controls']],['metrics','Results',['.telemetry','.runs-table']]]},
+  {id:'rapier',root:'[data-browser-lab="rapier"]',title:'Rapier grip test',mode:'Rapier 3D · live physics',view:'.bl-view',status:'[data-status]',time:'[data-time]',timeline:'[data-timeline]',panels:[['task','Task',['.bl-task']],['metrics','Results',['.bl-results']],['info','Info',['.bl-info']]]},
+  {id:'pythonrobotics',root:'[data-browser-lab="pythonrobotics"]',title:'PythonRobotics route planner',mode:'A* · live Python',view:'.bl-view',status:'[data-status]',time:'[data-time]',timeline:'[data-timeline]',panels:[['task','Task',['.bl-task']],['metrics','Results',['.bl-results']],['info','Info',['.bl-info']]]},
+  {id:'pinocchio',root:'[data-browser-lab="pinocchio"]',title:'Pinocchio arm torque',mode:'Pinocchio-js · static torque',view:'.bl-view',status:'[data-status]',time:'[data-time]',timeline:'[data-timeline]',panels:[['task','Task',['.bl-task']],['metrics','Results',['.bl-results']],['info','Info',['.bl-info']]]},
 ];
-export const workbenchLabPages = ['native','uaibot','bambot','reachy','rwm-lite','humanoid-workcell','asimov-1','palletizing-flow','manipulation-runs'];
+export const workbenchLabPages = ['native','uaibot','bambot','reachy','rwm-lite','humanoid-workcell','asimov-1','palletizing-flow','manipulation-runs','rapier','pythonrobotics','pinocchio'];

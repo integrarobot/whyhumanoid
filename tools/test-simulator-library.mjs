@@ -55,7 +55,7 @@ test('every simulator has an honest launch mode, explicit prerequisites and a pr
   const added = { rapier: 'dimforge/rapier', lerobot: 'huggingface/lerobot', pythonrobotics: 'AtsushiSakai/PythonRobotics', pinocchio: 'stack-of-tasks/pinocchio', rerun: 'rerun-io/rerun', 'differentialequations-jl': 'SciML/DifferentialEquations.jl', openmodelica: 'OpenModelica/OpenModelica' };
   for (const [slug, repository] of Object.entries(added)) {
     const a = simulatorAccess(atlas.simulators.find((s) => s.slug === slug), experimentPaths[slug]);
-    assert.equal(a.mode, 'external', slug);
+    assert.equal(a.mode, ['rapier','pythonrobotics','pinocchio'].includes(slug) ? 'browser' : 'external', slug);
     assert.equal(a.setupUrl, `https://github.com/${repository}`, slug);
   }
   assert.throws(() => simulatorAccess({ ...atlas.simulators[0], slug: 'unreviewed-engine' }), /Missing reviewed/);
@@ -120,4 +120,52 @@ test('the grasp guide links all twelve projects and distinguishes aggregate from
   assert.match(set(2000, 2, 4), /Total 4×.*1×/);
   for (const args of [[1,1,0],[1,1,1.5],['',2,1],[1,-1,1]]) assert.match(set(...args), /Enter a positive/);
   dom.window.close();
+});
+
+test('actual Rapier 3D contacts lift the loose cube, lose it on a slippery surface and respond to more force',async()=>{
+  const {init,simulate}=await import('../simulators/assets/rapier/physics.js');
+  assert.equal(await init(),'0.21.0');
+  const normal=simulate();
+  assert.equal(normal.frames.length,721);
+  assert.ok(normal.held && normal.end>175 && normal.end<181);
+  assert.ok(normal.frames.at(-1).contacts.every(n=>Math.abs(n-10)<.2));
+  for (const p of [{friction:.08},{mass:2},{offset:75},{force:1}]) {
+    const trial=simulate(p);
+    assert.ok(!trial.held && trial.end<2,JSON.stringify(p));
+  }
+  assert.ok(simulate({mass:2,force:25}).held);
+  assert.throws(()=>simulate({mass:Infinity}), RangeError);
+});
+
+test('the upstream PythonRobotics planner runs in WebAssembly and reports a detour and a blocked route', async()=>{
+  const {loadMicroPython}=await import('../simulators/assets/vendor/micropython/micropython.mjs');
+  const {presets,solve}=await import('../simulators/assets/pythonrobotics/route.js');
+  const mp=await loadMicroPython({heapSize:2*1024*1024,stdout:()=>{}});
+  mp.runPython(readFileSync(new URL('../simulators/assets/pythonrobotics/astar.py',import.meta.url),'utf8'));
+  const planner=mp.globals.get('solve_lab');
+  const [direct,detour,blocked]=presets.map(p=>solve(p,planner));
+  assert.equal(direct.metres,18);
+  assert.ok(detour.metres>21 && detour.metres<22);
+  for(const path of [direct,detour]){
+    assert.deepEqual(path.route[0],[3,8]);assert.deepEqual(path.route.at(-1),[21,8]);
+    for(const [x,y] of path.route)assert.ok(path.walls.every(([a,b])=>Math.hypot(a-x,b-y)>path.params.radius));
+  }
+  assert.deepEqual(blocked.route,[]);
+  assert.deepEqual(solve({...presets[0],gap:0},planner).route,[]);
+});
+
+test('Pinocchio gravity torques agree with the static moments of both links and the load at every pose',async()=>{
+  const {createRequire}=await import('node:module');
+  const pin=await createRequire(import.meta.url)('../simulators/assets/vendor/pinocchio/pinocchio.js')();
+  const {presets,calculate}=await import('../simulators/assets/pinocchio/torque.js');
+  const samples=[...presets,{mass:0,shoulder:10,elbow:90},{mass:3,shoulder:90,elbow:120}];
+  for(const p of samples){
+    const trial=calculate(pin,p);
+    assert.equal(trial.frames.length,91);
+    for(const {a,b,tau} of trial.frames){
+      const elbow=-9.81*(.8*.15+p.mass*.30)*Math.cos(a+b);
+      const shoulder=elbow-9.81*(.2+(.8+p.mass)*.4)*Math.cos(a);
+      assert.ok(Math.abs(tau[0]-shoulder)<1e-8 && Math.abs(tau[1]-elbow)<1e-8);
+    }
+  }
 });

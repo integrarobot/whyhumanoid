@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-18",
+  "dependencies": {
+    "rapier": {
+      "name": "@dimforge/rapier3d-compat",
+      "version": "0.21.0",
+      "url": "https://registry.npmjs.org/@dimforge/rapier3d-compat/-/rapier3d-compat-0.21.0.tgz",
+      "integrity": "sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA==",
+      "licence": "Apache-2.0"
+    },
+    "pinocchio": {
+      "name": "pinocchio-js",
+      "version": "1.4.0",
+      "url": "https://registry.npmjs.org/pinocchio-js/-/pinocchio-js-1.4.0.tgz",
+      "integrity": "sha512-huIIYevkesDF25/guZOlWcSg++Pv9w/KT+pQGsmUTYawXZY/bAkaIMSzj+IibnhL8hIkrVhneNihXt45QO2dxQ==",
+      "licence": "BSD-2-Clause"
+    },
+    "micropython": {
+      "name": "@micropython/micropython-webassembly-pyscript",
+      "version": "1.29.0-6",
+      "url": "https://registry.npmjs.org/@micropython/micropython-webassembly-pyscript/-/micropython-webassembly-pyscript-1.29.0-6.tgz",
+      "integrity": "sha512-kLwGPJFsLY/2aUPmzZxpvauFSmKc0SlJWVvvEttULR0poVQ6W9HV//1fUJyxrGWAxCVDw9aYqJ0LAog0ZLjYVA==",
+      "licence": "MIT"
+    },
+    "pythonrobotics": {
+      "url": "https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/AStar/a_star.py",
+      "originalSha256": "387293061a8509557bb80a02a0f279b0b2b4629c0189db661a93fee5d9e0b74a",
+      "licence": "MIT",
+      "changes": "Remove plotting and example main, replace hypot with the equivalent square root for a bounded grid and add a fixed JSON bridge. Return an empty path for a failed search."
+    }
+  },
+  "sha256": {
+    "simulators/assets/vendor/rapier/LICENSE": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519",
+    "simulators/assets/vendor/rapier/rapier.mjs": "02dc6a4e2fffc013bab08fbb44fa68f501d8303615e9afe4c7d89ad4eedda0d0",
+    "simulators/assets/vendor/pinocchio/LICENSE": "5649b999df05e6b8d5919263a1579faccba3aa2fc180dc8369e25c07ac2abcf0",
+    "simulators/assets/vendor/pinocchio/PINOCCHIO-LICENSE.txt": "65b81e23a8e20d7c9d28239bbe9c9afc8d72dccd18833a4d443f0ed9e71738ce",
+    "simulators/assets/vendor/pinocchio/pinocchio.js": "8ee458fd162960273c992049d296870e4bb7ccab0c0ca5294781370da6e60330",
+    "simulators/assets/vendor/pinocchio/pinocchio.wasm": "4885b32d846cdddebe7719ea911b504f45e783a57bc2076621ca6584ce54a0fa",
+    "simulators/assets/vendor/micropython/LICENSE": "80d3459978572b5bbb1dd274a98b01a625aeff467588ad69cefdf7eb607c1306",
+    "simulators/assets/vendor/micropython/micropython.mjs": "26cc7a99064a16518ab9a695e848efb248bfce504aee56ae73b2af35f3dcbf8b",
+    "simulators/assets/vendor/micropython/micropython.wasm": "d5913c9327072e71d3e7a2e9384ea326f7d784bcc2f50a01b602c52bd2bdcafd",
+    "simulators/assets/pythonrobotics/LICENSE": "ca6f10832a25c1cd07fa62872458ca336a6ea83ee2f2236216086bd7a5bbf264",
+    "simulators/assets/pythonrobotics/astar.py": "639cc062bee655aae066029fc6e2326e3ded4df868f9ed012bbd4f22dc4551e1",
+    "simulators/assets/pythonrobotics/lab.js": "ce9a8a677e8b677033d6d37273d5b0a43e540b7f47cafe6156123a0d7f90298e",
+    "simulators/assets/pythonrobotics/route.js": "c4d15b8a5ff41e1ce85cead391bb7e2a296e4f94e85dd7f4d340168b833954b4",
+    "simulators/assets/rapier/lab.js": "55f3bd3bcbf15cff65e917a17a9a00cf5b5eb47a679225bd22fa18383031a58c",
+    "simulators/assets/rapier/physics.js": "05daf753f9af3ce714ad2373bde7414cac7bb8fe1725f88433dfca1c0fd88a74",
+    "simulators/assets/rapier/view.js": "fcf25ea90868739667837eea8979c348c74062d31359baec806d485579e32ea3",
+    "simulators/assets/pinocchio/lab.js": "fadf5062d510e63b804e09b65dd1264c58010b18d5d57921126c7a4578af2f97",
+    "simulators/assets/pinocchio/torque.js": "46229ce39456e9fdae74d993df8e7ad7248d6cf5436e0534e897bb74540913f0",
+    "simulators/assets/browser-labs.js": "973fcb81d28482d1ea51006e54446e67d545bc6220ca753fd26c70ad185e02a1",
+    "simulators/assets/browser-labs.css": "f1e54ac3b0cca9ce08eccad66e9001747fa1031dbe68f49c7ec9ee022fd15f48"
+  }
+}

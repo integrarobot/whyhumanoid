@@ -48,6 +48,9 @@ export const versionedSimulatorReviews = () => JSON.parse(read("data/simulators/
 
 export const simulatorPath = (slug) => `/simulators/${slug}/`;
 export const experimentPaths = {
+  pinocchio: ["/simulators/labs/pinocchio/", "Run the arm torque test", "Runs in your browser"],
+  pythonrobotics: ["/simulators/labs/pythonrobotics/", "Run the PythonRobotics route planner", "Runs in your browser"],
+  rapier: ["/simulators/labs/rapier/", "Run the Rapier grip test", "Runs in your browser"],
   mujoco: ["/simulators/#task-lab", "Run the MuJoCo task lab", "Runs in your browser"],
   pybullet: ["/simulators/?physical_engine=bullet#task-lab", "Run the Bullet physical lab", "Bullet / Ammo computes in your browser; PyBullet recordings are separate"],
   newton: ["/simulators/#newton", "Inspect Newton CPU output", "Recorded CPU run"],
@@ -167,6 +170,9 @@ export function simulatorLabPage(name) {
   return { title, description, head, body: `<div class="simulator-workbench simulator-${name}">${main}\n${renderLabGuide(ed, id)}</div>` };
 }
 const labQuickMarkers = {
+  pinocchio: '<section class="bl-lab"',
+  pythonrobotics: '<section class="bl-lab"',
+  rapier: '<section class="bl-lab"',
   'asimov-1': '<section class="locomotion-lab"', uaibot: '<div class="workbench">', bambot: '<div class="workbench">', reachy: '<div class="workbench">',
   native: '<section class="lab"', 'manipulation-runs': '<section class="lab"', 'rwm-lite': '<section class="panel forecast-panel"', 'palletizing-flow': '<section data-palletizing-lab',
 };

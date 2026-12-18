@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-17",
+  "reviewedAt": "2026-12-18",
   "task": "WH-SIMULATORS-ECOSYSTEM-20261216-01",
   "scope": "Reviewed editorial layer over the Simulators atlas: roles, documented relations, experiences with their access routes, goal pathways and tested recipes. Catalogue identities and source facts stay in the atlas. A pathway is an editorial learning sequence, not an executable conversion pipeline. Relations are documented links, not tested compatibility unless their kind says so.",
   "vocabularies": {
@@ -1124,7 +1124,8 @@
       "mobile": "works",
       "next": [
         "reachy",
-        "recipe-webots"
+        "recipe-webots",
+        "pythonrobotics"
       ]
     },
     {
@@ -1193,7 +1194,8 @@
       "mobile": "works",
       "next": [
         "bambot",
-        "ramp"
+        "ramp",
+        "pinocchio"
       ]
     },
     {
@@ -1463,7 +1465,8 @@
       "next": [
         "recipe-robocasa",
         "physical",
-        "resource-pick-and-place"
+        "resource-pick-and-place",
+        "rapier"
       ]
     },
     {
@@ -2025,6 +2028,110 @@
       "next": [
         "setup-gazebo"
       ]
+    },
+    {
+      "id": "rapier",
+      "adapterId": "rapier",
+      "title": "Rapier grip test",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_rapier"
+      ],
+      "robot": {
+        "name": "Parallel gripper",
+        "classes": [
+          "arm"
+        ]
+      },
+      "goals": [
+        "manipulation",
+        "education-contact"
+      ],
+      "question": "Will the gripper hold the cube during a 180 mm lift?",
+      "change": "Cube mass, contact friction, closing force and grasp height.",
+      "output": "Centre height gained and number of loaded contacts during a three-second trial.",
+      "limits": "A rigid cube, guided jaws and a programmed lift. The model omits pad deformation, sensing and actuator limits beyond the closing force.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/rapier/",
+          "label": "Run Rapier grip test"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "manipulation-runs",
+        "ramp"
+      ]
+    },
+    {
+      "id": "pythonrobotics",
+      "adapterId": "pythonrobotics",
+      "title": "PythonRobotics route planner",
+      "semanticKind": "geometry-kinematics",
+      "projectIds": [
+        "sim_pythonrobotics"
+      ],
+      "robot": {
+        "name": "Mobile robot",
+        "classes": [
+          "mobile"
+        ]
+      },
+      "goals": [
+        "education-contact"
+      ],
+      "question": "How wide must the opening be for this robot to find a route?",
+      "change": "Robot radius, number of open cells and door location.",
+      "output": "Route length, grid nodes and whether the planner found a path.",
+      "limits": "An eight-neighbour grid with point obstacles and sampled clearance. It does not check swept geometry between nodes, turning limits or moving people.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/pythonrobotics/",
+          "label": "Run PythonRobotics route planner"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "bambot",
+        "palletizing"
+      ]
+    },
+    {
+      "id": "pinocchio",
+      "adapterId": "pinocchio",
+      "title": "Pinocchio arm torque",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_pinocchio"
+      ],
+      "robot": {
+        "name": "Two-link arm",
+        "classes": [
+          "arm"
+        ]
+      },
+      "goals": [
+        "manipulation",
+        "education-contact"
+      ],
+      "question": "What torque holds the payload at this reach?",
+      "change": "Payload and two target angles.",
+      "output": "Shoulder and elbow gravity compensation in N·m at 91 poses.",
+      "limits": "Independent static poses. No acceleration, friction, motor sizing or safety margin.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/pinocchio/",
+          "label": "Calculate holding torque"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "rapier",
+        "uaibot"
+      ]
     }
   ],
   "recipes": [
@@ -2365,6 +2472,16 @@
           "carry": "Which parameters matter, from the exported results."
         },
         {
+          "experienceId": "pinocchio",
+          "why": "Estimate how reach affects the static joint loads before looking at grip.",
+          "carry": "Keep the payload mass constant when comparing poses."
+        },
+        {
+          "experienceId": "rapier",
+          "why": "Test how much friction the gripper needs to lift the cube.",
+          "carry": "Take the minimum grip that worked in this model to a physical test with measured materials."
+        },
+        {
           "experienceId": "manipulation-runs",
           "why": "Inspect recorded runs from two separate stacks, robosuite on MuJoCo and ManiSkill on SAPIEN, where only the cube placement or grasp height changes.",
           "carry": "The run JSON and the script to reproduce it."
@@ -2402,6 +2519,11 @@
           "experienceId": "uaibot",
           "why": "Start with geometry: what a two-joint arm can reach.",
           "carry": "The idea of a workspace."
+        },
+        {
+          "experienceId": "pythonrobotics",
+          "why": "Calculate a path through an opening before testing the drive.",
+          "carry": "Keep the route length and required clearance for a drive test."
         },
         {
           "experienceId": "bambot",

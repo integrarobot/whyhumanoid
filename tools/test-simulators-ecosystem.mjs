@@ -47,12 +47,14 @@ test('the catalogue has 36 tools, including the seven added on 2026-12-17, each 
     const record = atlas.simulators.find((s) => s.slug === slug);
     assert.equal(record?.id, id, slug);
     assert.equal(record.name, name);
-    assert.deepEqual(record.availability, { mode: 'Provider access', path: null }, slug);
+    const local = ['rapier','pythonrobotics','pinocchio'].includes(slug);
+    assert.deepEqual(record.availability, local ? {mode:'Runs in browser',path:'/simulators/labs/'+slug+'/'} : { mode: 'Provider access', path: null }, slug);
+    if(local) assert.ok(atlas.ecosystem.experiences.some(e=>e.projectIds.includes(id)&&e.routes.some(r=>r.path===record.availability.path&&r.mode==='browser-local')));
     assert.ok(source.projects.find((p) => p.id === id).roles.includes(role), `${slug}: ${role}`);
     assert.ok(source.workflows.some((w) => w.nextOutside?.includes(id)), `${slug}: pathway`);
     const setup = atlas.ecosystem.experiences.find((e) => e.id === `setup-${slug}`);
     assert.equal(setup?.routes[0].support, 'documented', slug);
-    assert.ok(!setup.routes.some((r) => ['browser-local', 'recorded-output'].includes(r.mode)), `${slug}: no lab runs here`);
+    assert.ok(!setup.routes.some((r) => ['browser-local', 'recorded-output'].includes(r.mode)), `${slug}: setup is separate from local trials`);
   }
 });
 

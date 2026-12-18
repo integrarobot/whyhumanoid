@@ -15,6 +15,8 @@ const audit = JSON.parse(read('ops/simulators/copy-audit-2026-12-16.json'));
 // Retain the December 16 audit and its asset hashes as an immutable baseline.
 audit.routes.push(...JSON.parse(read('ops/simulators/copy-audit-2026-12-17.json')).routes);
 
+audit.routes.push(...JSON.parse(read('ops/simulators/copy-audit-2026-12-18.json')).routes);
+
 test('the overlay covers every lab adapter, profile, setup guide and pathway with valid controls', () => {
   assert.deepEqual(editorialProblems(ed(), { atlas, profiles }), []);
 });
