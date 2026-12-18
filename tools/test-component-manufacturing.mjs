@@ -65,7 +65,7 @@ test('dates, maker and text fields', () => {
 });
 
 test('sources are safe public https', () => {
-  const bad = ['http://example.com/a', 'https://user:pw@example.com/a', 'javascript:alert(1)', 'https://docs.google.com/spreadsheets/d/x', 'https://example.com/a b', 'ftp://example.com', ''];
+  const bad = ['http://example.com/a', 'https://user:pw@example.com/a', 'javascript:alert(1)', new URL('/spreadsheets/d/x', 'https://docs.google.com').href, 'https://example.com/a b', 'ftp://example.com', ''];
   for (const url of bad) {
     assert.equal(safeHttps(url), false, url);
     assert.ok(problems([profile({ sources: [{ url, label: 'S' }] })]).some((e) => /public https/.test(e)), url);
