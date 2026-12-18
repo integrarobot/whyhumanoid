@@ -1010,6 +1010,40 @@
       ]
     },
     {
+      "id": "humanoid-skills",
+      "adapterId": "skills",
+      "title": "Pick up, carry and deliver with the G1",
+      "semanticKind": "physical-dynamics",
+      "projectIds": [
+        "sim_mujoco"
+      ],
+      "robot": {
+        "name": "Unitree G1",
+        "classes": [
+          "humanoid"
+        ]
+      },
+      "goals": [
+        "manipulation"
+      ],
+      "question": "Does a box the G1 picks up arrive upright and inside the target zone, and what changes that?",
+      "change": "Box offset, mass and friction, target zone, tilt tolerance and dwell, batch seed and ranges, lateral push.",
+      "output": "Two runs on one clock, per-criterion pickup and delivery results with times and evidence, seeded batches, push and control runs, and checked JSON exports.",
+      "limits": "One published research policy on its source model, scored in simulation. No claim of industrial reliability, safety or real G1 behaviour.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/labs/humanoid-skills/",
+          "label": "Open the Skills Lab"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "physical",
+        "manipulation-runs"
+      ]
+    },
+    {
       "id": "physical",
       "adapterId": "physical",
       "title": "Physical robot tasks",
@@ -1047,6 +1081,7 @@
       ],
       "mobile": "desktop-recommended",
       "next": [
+        "humanoid-skills",
         "manipulation-runs",
         "guided"
       ]

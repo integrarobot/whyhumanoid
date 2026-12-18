@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { renderStaticResults } from './humanoid-skills-view.mjs';
 import { robotLabs } from './robot-labs-view.mjs';
 import { simulatorAccess, renderSimulatorAccess, renderSimulatorLibrary } from './simulator-access-view.mjs';
 import { simulatorBuilderEntry } from './simulator-builder-view.mjs';
@@ -118,7 +119,7 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
     .replace(/(<section id="(humanoid|experiment|newton)"[\s\S]*?)(<\/section>)/g, (all, open, id, close) => `${open}${atlas.ecosystem ? renderContinue(atlas.ecosystem, [{ humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id]], { heading: 'h3' }) : ''}${close}\n${renderLabGuide(ed, { humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id], { heading: 'h3' })}`);
   const content = `<div class="page simulators-lab">
 <header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>${renderHero(ed, atlas.simulators.length)}</p></div></header>
-<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulation tools</a><a href="#robotics-tools">12 tools for a grasp</a><a href="#how-it-works">How it works</a><a href="#business-uses">For companies</a><a href="#guide-g1">G1 guide</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#skills-lab">G1 skills lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulation tools</a><a href="#robotics-tools">12 tools for a grasp</a><a href="#how-it-works">How it works</a><a href="#business-uses">For companies</a><a href="#guide-g1">G1 guide</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
 <section id="workcell-planning" class="featured-lab" aria-label="Unitree G1 workcell planner"><header class="featured-lab-heading"><h2>Unitree G1 workcell planner</h2></header>
 ${workcell}
 ${renderLabGuide(ed, 'g1', { heading: 'h3' })}
@@ -128,6 +129,9 @@ ${atlas.ecosystem ? renderEcosystemNav(atlas.ecosystem, atlas) : ''}
 <section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">02 / Walking lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2>${renderLabQuick(ed, 'asimov')}</div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
 ${featured}
 <p class="featured-footnote">The model loads automatically (about 45 MB); physics starts when you press Run. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p>${renderLabGuide(ed, 'asimov', { heading: 'h3' })}${extraRobots}${atlas.ecosystem ? renderContinue(atlas.ecosystem, ['asimov'], { heading: 'h3' }) : ''}</section>
+<section id="skills-lab" class="featured-lab" aria-labelledby="skills-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">03 / Skills lab · Unitree G1 with a free box</p><h2 id="skills-lab-title">Pick up, carry and deliver</h2></div><p class="featured-mode">MuJoCo · live physics<br><span>Recorded comparison first</span></p></header>
+<p>The same published G1 policy lifts the box from every starting position we recorded, yet the box does not always arrive upright inside the target zone. Watch two recorded runs on one clock, then compute your own: change the box position, mass and friction, set the target, run a seeded batch of up to 100 runs or a push test, and export every run. Pickup and delivery are scored separately at every 1 ms step.</p>
+<p><a href="/simulators/labs/humanoid-skills/">Open the Humanoid Skills Lab</a> · <a href="/simulators/labs/humanoid-skills/#recorded-results">Recorded results, readable without JavaScript</a></p></section>
 ${simulatorBuilderEntry()}
 ${read("tools/simulators/robotics-tools.html")}
 ${atlas.ecosystem ? renderBuildYourOwn(atlas.ecosystem) + renderHowItWorks(ed) + renderUses(ed) + renderTryALab(atlas.ecosystem, atlas) + renderChooser(atlas.ecosystem, atlas) : ''}
@@ -164,10 +168,15 @@ export function simulatorLabPage(name) {
     if (main.split(marker).length !== 2) throw new Error(`Lab ${name}: quick-start marker not found once.`);
     main = main.replace(marker, `${renderLabQuick(ed, id)}\n${marker}`);
   }
+  if (name === 'humanoid-skills') {
+    const marker = '<!-- hsl:static-results -->';
+    if (main.split(marker).length !== 2) throw new Error('Lab humanoid-skills: static results marker not found once.');
+    main = main.replace(marker, renderStaticResults());
+  }
   return { title, description, head, body: `<div class="simulator-workbench simulator-${name}">${main}\n${renderLabGuide(ed, id)}</div>` };
 }
 const labQuickMarkers = {
-  'asimov-1': '<section class="locomotion-lab"', uaibot: '<div class="workbench">', bambot: '<div class="workbench">', reachy: '<div class="workbench">',
+  'asimov-1': '<section class="locomotion-lab"', 'humanoid-skills': '<section class="hsl" data-skills-lab', uaibot: '<div class="workbench">', bambot: '<div class="workbench">', reachy: '<div class="workbench">',
   native: '<section class="lab"', 'manipulation-runs': '<section class="lab"', 'rwm-lite': '<section class="panel forecast-panel"', 'palletizing-flow': '<section data-palletizing-lab',
 };
 

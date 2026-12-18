@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid Skills Lab: pick up, carry and deliver · Why Humanoid?</title>
+<meta name="description" content="A Unitree G1 picks up a free box, carries it and puts it down, computed by MuJoCo in your browser. Compare two runs on one clock, check delivery criteria step by step, run seeded batches and a push test, and export every run.">
+<link rel="stylesheet" href="/simulators/assets/humanoid-skills/skills.css?v=1.0.0">
+<script type="module" src="/simulators/assets/humanoid-skills/skills.js?v=1.0.0"></script>
+</head><body><main>
+<p class="hsl-back"><a href="/simulators/#task-lab">Back to the physical pickup task</a> · <a href="/simulators/">All simulators</a></p>
+<header class="hsl-intro">
+    <p class="eyebrow">Unitree G1 · free box · MuJoCo 4.0.1 in your browser</p>
+    <h1 id="hsl-title">Humanoid Skills Lab: pick up, carry and deliver</h1>
+    <p class="hsl-lede">The same trained policy picks up the box in every run. Whether the box then arrives upright and inside the target zone depends on where it started. Start with two recorded runs, then compute your own.</p>
+    <p class="hsl-boundary">A simulation of one published research policy. It is not a measure of industrial reliability or safety.</p>
+</header>
+<section class="hsl" data-skills-lab aria-labelledby="hsl-title">
+  <div class="hsl-stage" data-hsl-stage tabindex="0" role="group" aria-label="Two runs on one clock">
+    <canvas data-hsl-canvas role="img" aria-label="Two Unitree G1 runs side by side, sharing one camera and one clock. The target zone is drawn on the floor and the box footprint is outlined."></canvas>
+    <div class="hsl-slot hsl-slot-a" data-hsl-slot="a" aria-live="off"><p class="hsl-slot-label" data-hsl-label="a">Run A</p><dl class="hsl-readout" data-hsl-readout="a"></dl></div>
+    <div class="hsl-slot hsl-slot-b" data-hsl-slot="b" aria-live="off"><p class="hsl-slot-label" data-hsl-label="b">Run B</p><dl class="hsl-readout" data-hsl-readout="b"></dl></div>
+    <div class="hsl-stage-message" data-hsl-message><p>Loading the recorded comparison…</p></div>
+    <button type="button" class="hsl-big-play" data-hsl-big-play hidden>Play the recorded comparison</button>
+  </div>
+  <p class="hsl-status" data-hsl-status role="status">Recorded comparison · loading</p>
+  <div class="hsl-transport">
+    <button type="button" data-hsl-play>Play</button>
+    <button type="button" data-hsl-step>Step 20 ms</button>
+    <button type="button" data-hsl-reset>Reset</button>
+    <label>Speed <select data-hsl-speed><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+    <button type="button" data-hsl-export>Export run A</button>
+    <label class="hsl-timeline-label" for="hsl-timeline">Time <output data-hsl-time for="hsl-timeline">0.00 s</output></label>
+    <input id="hsl-timeline" type="range" data-hsl-timeline min="0" max="9.88" step="0.02" value="0" aria-label="Common clock for both runs">
+  </div>
+
+  <div class="hsl-panel" data-hsl-compare>
+    <h2>Compare</h2>
+    <p>Both views share one clock and one camera. The recorded runs come from the five-position preset, computed with the same code and model as a fresh run.</p>
+    <label>Run A <select data-hsl-pick="a"></select></label>
+    <label>Run B <select data-hsl-pick="b"></select></label>
+    <div class="hsl-row"><button type="button" data-hsl-release="a">Jump to release A</button><button type="button" data-hsl-release="b">Jump to release B</button></div>
+    <fieldset class="hsl-overlays"><legend>Show</legend>
+      <label><input type="checkbox" data-hsl-overlay="zone" checked> Target zone</label>
+      <label><input type="checkbox" data-hsl-overlay="footprint" checked> Box footprint</label>
+      <label><input type="checkbox" data-hsl-overlay="contacts" checked> Hand contact</label>
+      <label><input type="checkbox" data-hsl-reduced> Reduced motion</label>
+    </fieldset>
+  </div>
+
+  <div class="hsl-panel" data-hsl-fresh>
+    <h2>Fresh run</h2>
+    <p>Computes a new run in your browser with MuJoCo: 9,900 steps of 1 ms, every step scored. It takes about a minute and does not change the recorded runs.</p>
+    <div data-hsl-inputs class="hsl-inputs"></div>
+    <div class="hsl-row"><button type="button" class="primary" data-hsl-run>Run simulation</button><button type="button" data-hsl-cancel disabled>Cancel</button><button type="button" data-hsl-defaults>Default inputs</button></div>
+    <label class="hsl-progress-label">Progress <progress data-hsl-progress max="9900" value="0"></progress> <output data-hsl-progress-text>Not started</output></label>
+    <p class="hsl-small">The fresh run opens in Run B. Run A keeps the recorded X −5 cm run so you can compare.</p>
+  </div>
+
+  <div class="hsl-panel" data-hsl-target>
+    <h2>Target</h2>
+    <p>Delivery is scored at every step against this target. Changes apply to the next fresh run, batch or push test. Recorded runs keep the target they were scored with.</p>
+    <div data-hsl-target-inputs class="hsl-inputs"></div>
+    <p class="hsl-small">Footprint rule: all eight box corners, projected on the floor, must stay inside the zone (edges count as inside). The same function draws the outline and scores it.</p>
+  </div>
+
+  <div class="hsl-panel" data-hsl-batch>
+    <h2>Seeded batch</h2>
+    <p>Up to 100 real runs. The seed fixes the sampled inputs, listed before anything runs. Each run uses its own worker, which is closed afterwards.</p>
+    <div class="hsl-inputs"><label>Seed <input type="number" data-hsl-seed min="0" max="4294967295" step="1" value="20261218"></label>
+    <label>Runs <input type="number" data-hsl-count min="1" max="100" step="1" value="10"></label>
+    <label>Parallel workers <input type="number" data-hsl-workers min="1" max="4" step="1" value="2"></label></div>
+    <div data-hsl-ranges class="hsl-ranges"></div>
+    <div class="hsl-row"><button type="button" data-hsl-sample>Show sampled inputs</button><button type="button" data-hsl-quick>Quick test</button><button type="button" class="primary" data-hsl-batch-run>Run batch</button><button type="button" data-hsl-batch-cancel disabled>Cancel batch</button><button type="button" data-hsl-batch-resume disabled>Resume</button></div>
+    <p data-hsl-batch-status role="status">No batch yet.</p>
+    <div data-hsl-batch-summary></div>
+    <div class="hsl-table-wrap"><table class="hsl-table" data-hsl-batch-table><caption>Batch runs</caption><thead><tr><th scope="col">#</th><th scope="col">X cm</th><th scope="col">Y cm</th><th scope="col">Mass kg</th><th scope="col">Friction</th><th scope="col">Status</th><th scope="col">Pickup</th><th scope="col">Delivery</th><th scope="col">Reasons</th><th scope="col">Replay</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="hsl-panel" data-hsl-push>
+    <h2>Push test</h2>
+    <p>A controlled sideways push on the pelvis, compared with a control run that has the same inputs and no push. This is a disturbance test, separate from the parameter batch.</p>
+    <div data-hsl-push-inputs class="hsl-inputs"></div>
+    <div class="hsl-row"><button type="button" class="primary" data-hsl-push-run>Run push test</button><button type="button" data-hsl-push-cancel disabled>Cancel push test</button></div>
+    <p data-hsl-push-status role="status">Not run.</p>
+  </div>
+
+  <div class="hsl-panel" data-hsl-results>
+    <h2>Results</h2>
+    <div class="hsl-results" data-hsl-criteria></div>
+  </div>
+
+  <div class="hsl-panel" data-hsl-files>
+    <h2>Files</h2>
+    <div class="hsl-row"><button type="button" data-hsl-download="a">Download run A</button><button type="button" data-hsl-download="b">Download run B</button><button type="button" data-hsl-download="batch">Download batch</button></div>
+    <label>Load a run or batch file <input type="file" data-hsl-load accept="application/json,.json"></label>
+    <p data-hsl-file-status role="status">Files are checked before use: schema, digest, model, policy, engine and code hashes, dimensions and every value.</p>
+  </div>
+
+  <div class="hsl-panel" data-hsl-info>
+    <h2>How it is computed</h2>
+    <p>MuJoCo 4.0.1 (WebAssembly) integrates the pinned G1 scene from learnsyslab/g1-mocap-free-box-locomanipulation at a 1 ms step. The robot has a free base; the box is a free body; the palms are rigid. Only the trained depth policy's motor torques drive the robot, with the command 0.35 m/s forward. No pose is forced and nothing attaches the box.</p>
+    <p>Recorded runs and replays show 50 frames per second rebuilt from the recorded joint positions. A replay never re-scores; a fresh run recomputes everything.</p>
+    <p data-hsl-provenance class="hsl-small">Model, policy, engine and code hashes load with the page.</p>
+  </div>
+</section>
+<noscript><p class="hsl-noscript">The 3D comparison and fresh runs need JavaScript and WebGL. The recorded results below need neither.</p></noscript>
+<!-- hsl:static-results -->
+</main></body></html>

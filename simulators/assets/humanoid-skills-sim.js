@@ -10,7 +10,7 @@
 import { createG1World } from './physical-g1.js';
 import {
   CORE_VERSION, DURATION_S, SAMPLE_HZ, BOX_HALF_EXTENTS_M, THRESHOLDS, normalizeInputs, normalizeTarget, normalizePush,
-  createEvaluator, boxCorners, tiltDeg, phaseOf, MODEL_DIMS,
+  createEvaluator, boxCorners, tiltDeg, phaseOf, MODEL_DIMS, ENGINE_VERSION,
 } from './humanoid-skills-core.js';
 
 // createG1World (unchanged) writes each world's files under /physical/g1_box/<n> in the engine's in-memory
@@ -32,6 +32,7 @@ export async function createOwnedWorld(createWorld, options) {
   const before = vfsEntries(engine.FS);
   const world = await createWorld(options);
   const created = [...vfsEntries(engine.FS)].filter((n) => !before.has(n));
+  if (engine.mj_versionString() !== ENGINE_VERSION) { world.dispose(); throw new Error(`This lab is pinned to MuJoCo ${ENGINE_VERSION}; the loaded engine is ${engine.mj_versionString()}.`); }
   const dims = { nq: world.model.nq, nu: world.model.nu };
   if (dims.nq !== MODEL_DIMS.nq || dims.nu !== MODEL_DIMS.nu) { world.dispose(); throw new Error(`The G1 scene has nq=${dims.nq}, nu=${dims.nu}; this lab expects nq=${MODEL_DIMS.nq}, nu=${MODEL_DIMS.nu}.`); }
   let gone = false;
@@ -148,29 +149,37 @@ export async function createSkillRun({ inputs: rawInputs, target: rawTarget, pus
   };
 }
 
+
+// Row-major 3x3 rotation to [x, y, z, w].
+export function xmatToQuat(m) {
+  const t = m[0] + m[4] + m[8];
+  if (t > 0) { const s = Math.sqrt(t + 1) * 2; return [(m[7] - m[5]) / s, (m[2] - m[6]) / s, (m[3] - m[1]) / s, 0.25 * s]; }
+  if (m[0] > m[4] && m[0] > m[8]) { const s = Math.sqrt(1 + m[0] - m[4] - m[8]) * 2; return [0.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
+  if (m[4] > m[8]) { const s = Math.sqrt(1 + m[4] - m[0] - m[8]) * 2; return [(m[1] + m[3]) / s, 0.25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
+  const s = Math.sqrt(1 + m[8] - m[0] - m[4]) * 2; return [(m[2] + m[6]) / s, (m[5] + m[7]) / s, 0.25 * s, (m[3] - m[1]) / s];
+}
+// Writes the current geom poses (position xyz, quaternion xyzw) of `ids` into `out` at `offset`.
+export function readGeomPoses(data, ids, out = new Float32Array(ids.length * 7), offset = 0) {
+  ids.forEach((id, g) => {
+    const o = offset + g * 7, p = data.geom_xpos.subarray(id * 3, id * 3 + 3), r = xmatToQuat(data.geom_xmat.subarray(id * 9, id * 9 + 9));
+    out[o] = p[0]; out[o + 1] = p[1]; out[o + 2] = p[2]; out[o + 3] = r[0]; out[o + 4] = r[1]; out[o + 5] = r[2]; out[o + 6] = r[3];
+  });
+  return out;
+}
+
 // Replay: kinematics only. Sets a recorded qpos, runs mj_kinematics, and reads geom poses. No dynamics,
 // no policy and no scoring: a replay shows what was recorded, it never re-evaluates it.
 export async function createPoseSolver({ fetchAsset, progress = () => {}, createWorld = createG1World } = {}) {
   const world = await createOwnedWorld(createWorld, { mode: 'pickup', fetchAsset, progress, settings: {} });
   const { engine, model, data, geometry } = world;
   const ids = geometry.map((g) => g.id), nq = model.nq;
-  const quat = (m) => { // row-major 3x3 to [x,y,z,w]
-    const t = m[0] + m[4] + m[8];
-    if (t > 0) { const s = Math.sqrt(t + 1) * 2; return [(m[7] - m[5]) / s, (m[2] - m[6]) / s, (m[3] - m[1]) / s, 0.25 * s]; }
-    if (m[0] > m[4] && m[0] > m[8]) { const s = Math.sqrt(1 + m[0] - m[4] - m[8]) * 2; return [0.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
-    if (m[4] > m[8]) { const s = Math.sqrt(1 + m[4] - m[0] - m[8]) * 2; return [(m[1] + m[3]) / s, 0.25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
-    const s = Math.sqrt(1 + m[8] - m[0] - m[4]) * 2; return [(m[2] + m[6]) / s, (m[5] + m[7]) / s, 0.25 * s, (m[3] - m[1]) / s];
-  };
   // Returns a Float32Array of frames x geoms x 7 (position xyz, quaternion xyzw), in geometry order.
   function poses(qposFrames) {
     const out = new Float32Array(qposFrames.length * ids.length * 7);
     qposFrames.forEach((q, f) => {
       if (!Array.isArray(q) || q.length !== nq || !q.every(Number.isFinite)) throw new Error(`Recorded pose ${f} does not match the model (${nq} values expected).`);
       data.qpos.set(q); engine.mj_kinematics(model, data);
-      ids.forEach((id, g) => {
-        const o = (f * ids.length + g) * 7, p = data.geom_xpos.subarray(id * 3, id * 3 + 3), r = quat(data.geom_xmat.subarray(id * 9, id * 9 + 9));
-        out[o] = p[0]; out[o + 1] = p[1]; out[o + 2] = p[2]; out[o + 3] = r[0]; out[o + 4] = r[1]; out[o + 5] = r[2]; out[o + 6] = r[3];
-      });
+      readGeomPoses(data, ids, out, f * ids.length * 7);
     });
     return out;
   }

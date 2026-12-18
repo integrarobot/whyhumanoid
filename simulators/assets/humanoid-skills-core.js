@@ -7,6 +7,7 @@ export const RUN_SCHEMA = 'whyhumanoid.humanoid-skills.run';
 export const BATCH_SCHEMA = 'whyhumanoid.humanoid-skills.batch';
 export const SCHEMA_VERSION = 1;
 export const SAMPLE_HZ = 50;
+export const ENGINE_VERSION = '4.0.1'; // the vendored MuJoCo WebAssembly build; any other build is refused
 
 // Box half extents from the pinned source scene (ground_box.xml, geom "obj").
 export const BOX_HALF_EXTENTS_M = Object.freeze([0.1025, 0.0625, 0.14]);

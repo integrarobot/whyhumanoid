@@ -10,6 +10,9 @@ const core = await import(new URL('simulators/assets/humanoid-skills-core.js', r
 const { createSkillRun, createPoseSolver } = await import(new URL('simulators/assets/humanoid-skills-sim.js', root));
 const preset = JSON.parse(readFileSync(new URL('simulators/assets/humanoid-skills/preset-x-offsets.json', root), 'utf8'));
 const byLabel = Object.fromEntries(preset.runs.map((r) => [r.label, r]));
+const pageProvenance = JSON.parse(readFileSync(new URL('simulators/assets/humanoid-skills/provenance.json', root), 'utf8'));
+// Exports are JSON: compare after a JSON round trip (which maps -0 to 0); every other value stays exact.
+const asJSON = (v) => JSON.parse(JSON.stringify(v));
 const fetchAsset = async (url) => {
   const u = new URL(url, 'https://local.invalid');
   try { return new Response(readFileSync(u.protocol === 'file:' ? u : new URL(u.pathname.slice(1), root))); } catch { return new Response('missing', { status: 404 }); }
@@ -21,8 +24,8 @@ test('a fresh rerun of X=-5 cm reproduces the recorded outcome and trace exactly
   try {
     while (!run.advance(1000).done) { /* every step */ }
     const fresh = run.result();
-    assert.deepEqual(fresh.outcome, recorded.run.outcome);
-    for (const f of [...core.TRACE_FIELDS, 'basePos', 'baseQuat']) assert.deepEqual(fresh.trace[f], recorded.trace[f], `trace ${f}`);
+    assert.deepEqual(asJSON(fresh.outcome), recorded.run.outcome);
+    for (const f of [...core.TRACE_FIELDS, 'basePos', 'baseQuat']) assert.deepEqual(asJSON(fresh.trace[f]), recorded.trace[f], `trace ${f}`);
     assert.equal(run.provenance().engine.version, recorded.provenance.engine.version);
   } finally { run.dispose(); }
 });
@@ -37,8 +40,9 @@ test('cancelling stops stepping, is never scored and cannot be exported as a res
     assert.equal(r.outcome.status, 'cancelled');
     assert.equal(r.outcome.scored, false);
     assert.equal(r.outcome.pickup, undefined);
-    const body = core.sealExport({ schema: core.RUN_SCHEMA, schemaVersion: 1, provenance: { ...run.provenance() }, run: { status: r.outcome.status, inputs: r.inputs, target: r.target, outcome: r.outcome }, trace: r.trace });
+    const body = core.sealExport({ schema: core.RUN_SCHEMA, schemaVersion: 1, provenance: { ...pageProvenance, files: undefined, ...run.provenance() }, run: { status: r.outcome.status, inputs: r.inputs, target: r.target, outcome: r.outcome }, trace: r.trace });
     assert.throws(() => core.readExport(JSON.stringify(body)), /The run is cancelled/);
+    assert.throws(() => core.readExport(JSON.stringify(body), { provenance: { ...pageProvenance, engineVersion: '4.0.1' } }), /The run is cancelled/);
   } finally { run.dispose(); }
   assert.throws(() => run.advance(1), /disposed/);
 });
