@@ -8061,6 +8061,23 @@
       }
     },
     {
+      "plan_id": "WP-20261218-rerun-viewer-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-rerun-viewer-01.json",
+      "editions": [
+        "source:undated:rerun-viewer"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 3,
+      "private_cells": 3,
+      "public_plan_sha256": "51f843db8229f9bbafa48eee0734062831af864af39fb00846eb2a282260a520",
+      "scope": "Simulators only. Set the Rerun browser launch route and review date. Keep the profile identifier and all other fields.",
+      "private_payload": {
+        "sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      }
+    },
+    {
       "plan_id": "WP-20261215-actuators-second-pass-01",
       "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
       "editions": [
