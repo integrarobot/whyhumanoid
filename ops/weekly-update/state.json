@@ -8661,6 +8661,23 @@
         }
       },
       "next": "Complete. Do not repeat the master write or import."
+    },
+    {
+      "plan_id": "WP-20261218-browser-labs-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-browser-labs-01.json",
+      "editions": [
+        "source:undated:browser-labs"
+      ],
+      "status": "awaiting_write",
+      "operations": 2,
+      "cells": 6,
+      "private_cells": 6,
+      "public_plan_sha256": "e8d3ee8cff185e73faf229631740df0def2c0a5d3071c8645263c0a91d95a444",
+      "scope": "Simulators only. Set the browser launch routes and review date for Rapier and PythonRobotics. Keep profile identifiers and all other fields.",
+      "private_payload": {
+        "sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      }
     }
   ]
 }

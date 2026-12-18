@@ -1,0 +1,157 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-browser-labs-01",
+  "created_at": "2026-12-18T05:45:12Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-17T23:07:22.624Z",
+    "scope": "Simulators only. Set the browser launch routes and review date for Rapier and PythonRobotics. Keep profile identifiers and all other fields."
+  },
+  "private_payload": {
+    "delivery": "Private task directory outside Git, retained by the native writer.",
+    "cells": 6,
+    "sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:browser-labs",
+      "url": "https://whyhumanoid.com/simulators/",
+      "title": "Interactive robotics labs",
+      "published": null,
+      "section": "source",
+      "item_count": 2,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "rapier",
+      "edition_id": "source:undated:browser-labs",
+      "order": 1,
+      "title": "Rapier",
+      "link": "https://rapier.rs/docs/user_guides/javascript/getting_started_js/",
+      "new_information": "Run the Rapier 3D WebAssembly engine on a parallel gripper experiment with adjustable contact parameters.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 33"
+      }
+    },
+    {
+      "item_id": "pythonrobotics",
+      "edition_id": "source:undated:browser-labs",
+      "order": 2,
+      "title": "PythonRobotics",
+      "link": "https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/AStar/a_star.py",
+      "new_information": "Run the upstream A* grid planner in MicroPython via WebAssembly with a browser interface.",
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 35"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "rapier",
+      "kind": "update_cells",
+      "sheet": "Simulators",
+      "row": 33,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "2289f7113de0cdb96e4227519c9d8b08bbc6fd42814f49fb229557658e74c875"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "private": true,
+          "proposed_hmac": "2f7804574fa8bb36d78411afc094bb6ac34a5640fcd12ba8167d60d580f5a6fd",
+          "expected_previous_hmac": "6c0ccc67f5ecc08a00ccb37e1294904902dcdf53e54221a152cbff1c79f01bf8"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "885a596156f7059495856dba5704ad514c0c25d926eac06c3fc3cf7dfbb56d2e"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "2d669581faa1466a4c60edb5cfc0dd83f6c4b167073ed022d0d9ba7fe6e58657",
+          "expected_previous_hmac": "9b16b405b8dd5383ba2d8b6b51dd516fb9ef67b48c0d7bf72a792d0171f212ce"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rapier.rs/docs/user_guides/javascript/getting_started_js/",
+          "publisher": "Dimforge",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "pythonrobotics",
+      "kind": "update_cells",
+      "sheet": "Simulators",
+      "row": 35,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "7de1d64acc913ff3b96031b37082ae325d344dfbd8abeb1b98f4e6fd1269e0fc"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "private": true,
+          "proposed_hmac": "e9c8043528cbdeaeffe26334dcaa083900c7ddb1f71972201195c99dec6874c8",
+          "expected_previous_hmac": "2bb82a5e0eeb2c33b7b7846122d584e93797b59489bebf453de425645bda60b0"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42953d561fb9493906096cbe12a629304e3283d6baf3d830faa46fbe3ebe0ca5"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "4909e57029c7b696ee7328a654e924f3382fc6a71758c997e427e5d6e2465df1",
+          "expected_previous_hmac": "c5084eb85e0d30d090535826e630076fd17dd567109c860baea7aeb7013b21d0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/AStar/a_star.py",
+          "publisher": "PythonRobotics contributors",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}
