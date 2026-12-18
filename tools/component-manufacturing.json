@@ -649,5 +649,583 @@
         "url": "https://cdn.linak.com/-/media/files/user-manual-source/en/techline-la36-actuator-user-manual-eng.pdf#page=58"
       }
     ]
+  },
+  {
+    "maker": "Pollen Robotics",
+    "ids": [
+      "CMP-ACT-004",
+      "CMP-ACT-005"
+    ],
+    "scope": "family",
+    "location": "Designer: Pollen Robotics, with an office in Bordeaux, France. Hugging Face announced its acquisition of Pollen on 2025-04-14. Orbita 2D and 3D are Pollen in-house joint designs. No Orbita manufacturing or assembly site is published, and PCBA and assembly suppliers are not named. Motors, gearboxes and encoders are maxon parts.",
+    "process": "Orbita 3D: three concentric motorised axes with maxon ECXT22L motors, GPX22C 1:28 gearboxes, an internal 64:12 stage and EASY MILE encoders. Orbita 2D: differential parallel joint with maxon EC45 Flat motors, GPX32UP gearboxes and an internal 38:20 stage. Both use custom FOC electronics over EtherCAT and an origin search at each restart.",
+    "capacity": "The sources reviewed give no rated line capacity or annual output for these actuators. Published figures for complete robots cannot establish joint production, the proportion bought externally or spare capacity for third-party orders.",
+    "checks": "Ask whether Orbita is sold standalone, which hardware revision ships, and who assembles it and where. Request end-of-line tests and the index-alignment calibration method. Check maxon lead times for ECXT22L, EC45 Flat and GPX gearheads. Ask for commercial licence terms, spares policy and price.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Orbita 2D and 3D motors and actuators, Pollen hardware guide",
+        "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/motors-actuators/"
+      },
+      {
+        "label": "Hugging Face acquires Pollen Robotics, blog 2025-04-14",
+        "url": "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition"
+      },
+      {
+        "label": "maxon components in Orbita and Pollen Bordeaux office, maxon story",
+        "url": "https://www.maxongroup.com/en-us/knowledge-and-support/blog/reachy-2-the-open-source-humanoid-robot-257768"
+      },
+      {
+        "label": "Orbita BOM and standalone sale plans, Pollen forum 2021 to 2024",
+        "url": "https://forum.pollen-robotics.com/t/orbita-bom-components-motors-pcbas/271"
+      }
+    ]
+  },
+  {
+    "maker": "Schaeffler",
+    "ids": [
+      "CMP-ACT-006"
+    ],
+    "scope": "company",
+    "location": "Schaeffler, Herzogenaurach, Germany. On 2026-10-20 it opened a humanoid linear and rotary actuator assembly line at its Taicang lighthouse factory, Jiangsu, China, about 7,500 m2. Schaeffler does not say whether the CES 2026 planetary gear actuator is built there. No other actuator site is disclosed.",
+    "process": "Maker-declared (2025-12-16): two-stage planetary gearbox, electric motor, encoder and controller in one unit, 60 to 250 Nm, designed and manufactured entirely by Schaeffler. At Taicang, six humanoids at five stations stage, sort, join, inspect, label and package actuator parts, mirrored by a digital twin. End-of-line test criteria are not published.",
+    "capacity": "Taicang started mass production of linear and rotary actuators on 2026-10-20, output undisclosed. Humanoid robotics orders of about EUR 400 million are orders, not output. Plan: a 5-year Humanoid deal for over 50% of its wheeled-platform joint actuator demand through 2031, expected to total a seven-digit number of actuators (2026-05-13). Exact actuator model not stated.",
+    "checks": "Ask which plant builds the CES planetary platform and each torque size, installed units per year and yield, and the end-of-line test scope (backlash, torque ripple, encoder calibration). Ask about sample or PPAP status, lead time and price, and whether Humanoid agreement volumes are firm shipments or forecasts.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "CES 2026 planetary gear actuator, press release 2025-12-16",
+        "url": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88156672"
+      },
+      {
+        "label": "Taicang lighthouse factory and actuator mass production, press release 2026-10-20",
+        "url": "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88222851"
+      },
+      {
+        "label": "Series production of components this year, Hannover release 2026-05-21",
+        "url": "https://www.schaeffler.mx/en/news_media/press_releases/press_releases_detail.jsp?id=88192129"
+      },
+      {
+        "label": "Humanoid 5-year actuator supply agreement, announcement 2026-05-13",
+        "url": "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/"
+      }
+    ]
+  },
+  {
+    "maker": "maxon",
+    "ids": [
+      "CMP-ACT-007"
+    ],
+    "scope": "family",
+    "location": "Maker: maxon, Switzerland. HEJ is its own robot joint family. Neither the product page nor the Hannover Messe 2026 report names a production site for the HEJ 90 or any other size. The site remains unknown until maxon states it.",
+    "process": "Hannover Messe 2026 lists the HEJ 90 at 140 Nm. The product page publishes impact-torque ratings per size (HEJ 50: 1e3 cycles at 40 Nm) and calls the system highly scalable without figures. Datasheet rev 2.3 is cited but its contents were not verified in this review. No manufacturing process or end-of-line test description is public.",
+    "capacity": "Status per Hannover Messe 2026: HEJ 50 available since early 2026 and in production, HEJ 70 (62 Nm) available, HEJ 90 (140 Nm) launched, Hercules (over 250 Nm) in development. The product page lists HEJ 110 in development. Plan: backwards-compatible HEJ family with certified functional safety in 2027. No capacity, output or shipment figures (checked 2026-12-18).",
+    "checks": "Ask which plant assembles and tests the HEJ 90, units per year and lead time. Request the end-of-line protocol (efficiency, backlash, impact-torque proof). Check datasheet rev 2.3 against current builds. Ask whether the 2027 functional-safety variant replaces the current HEJ 90, plus price and MOQ.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "High Efficiency Joints, product page with 2027 functional safety plan",
+        "url": "https://global.maxongroup.com/high-efficiency-joints"
+      },
+      {
+        "label": "HEJ 90 datasheet rev 2.3",
+        "url": "https://global.maxongroup.com/hubfs/Datasheet_HEJ_90_48_140_rev2.3.pdf?hsLang=en"
+      },
+      {
+        "label": "HEJ availability and production status, Hannover Messe 2026",
+        "url": "https://www.hannovermesse.de/en/news/news-articles/swiss-company-aims-to-reduce-the-overall-cost-of-modern-robotics"
+      }
+    ]
+  },
+  {
+    "maker": "Synapticon",
+    "ids": [
+      "CMP-ACT-009",
+      "CMP-ACT-010"
+    ],
+    "scope": "company",
+    "location": "Synapticon GmbH, Schönaich near Stuttgart, Germany, with offices in Redwood City and Shenzhen not described as plants. It states electronics manufacturing in Germany, Switzerland, Hungary and China, mechanical manufacturing in Germany and China, and assembly on four continents, without naming towns or the site for ACTILINK-JD or JDX.",
+    "process": "ACTILINK-JD: quasi-direct-drive joints with a low-ratio planetary gearbox, motor and integrated SOMANET Circulo 7 or 9 servo drive over EtherCAT. Safe Motion via FSoE is listed for SM variants JD 8 to 12, with SIL3 and PLe ratings, but no certificate is shown. JDX is a customisable platform whose function scope and manufacturing route are matched to volume.",
+    "capacity": "No capacity, output or shipment figure published (checked 2026-12-18). Standard JD is stated as immediately available for prototypes and medium volume. High volume follows tooling, pilot run, validation and pre-series. A joint line with Stabilus, which handles industrialisation and manufacturing, was announced 2026-07-29 without sites or volumes.",
+    "checks": "Ask which site assembles and end-of-line tests each JD size and JDX build, and the test list (torque constant, backlash, encoder, STO). Ask whether FSoE, SIL3 and PLe ratings are certified and by whom. Ask lead time, MOQ, installed annual capacity, and whether Stabilus-built units differ from catalogue ACTILINK.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "ACTILINK-JD family, product page (DE)",
+        "url": "https://www.synapticon.com/produkte/actilink-jd"
+      },
+      {
+        "label": "ACTILINK-JDX platform, volume-matched manufacturing route",
+        "url": "https://www.synapticon.com/actilink-jdx"
+      },
+      {
+        "label": "Custom actuators, manufacturing footprint and productisation steps",
+        "url": "https://www.synapticon.com/en/products/custom-actuators"
+      },
+      {
+        "label": "Stabilus partnership, announcement 2026-07-29",
+        "url": "https://www.synapticon.com/en/newslist/synapticon-stabilus-partnerschaft"
+      }
+    ]
+  },
+  {
+    "maker": "LINAK",
+    "ids": [
+      "CMP-ACT-015"
+    ],
+    "scope": "company",
+    "location": "LINAK headquarters and main production are in Guderup, Denmark. Other plants: Louisville, USA (1999), Prešov, Slovakia (2008), Chonburi, Thailand, Dongguan, China (moved from Shenzhen in 2026, Chinese market only) and Sønderborg, Denmark (steel lifting-column profiles). LINAK does not say which plant builds the LA25.",
+    "process": "LA25 is a compact linear actuator, here the 24 V, 3 mm pitch variant per the catalogue. Catalogue data: 20% duty cycle (4 min on, 16 min off), operating range +5 to +40 C. No LA25-specific process or end-of-line test is published. The Sønderborg profiles plant is described as largely automated with robotics.",
+    "capacity": "Over 90% of Danish production is exported. The 2026 Dongguan move adds much more production space and warehousing, without figures. No group or LA25 capacity, output or shipment figure is published (checked 2026-12-18).",
+    "checks": "Ask which plant ships the LA25 to your region and whether several plants are qualified. Request the end-of-line scope (current, speed, end stop). Check the 20% duty cycle and +5 to +40 C limit against humanoid duty. Ask approvals per variant, lead time, MOQ, and distributor or direct supply.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "LINAK factories, locations and roles",
+        "url": "https://www.linak.com/organisation/factories/"
+      },
+      {
+        "label": "China factory relocation from Shenzhen to Dongguan, news 2026",
+        "url": "https://www.linak.com/news/2026/linak-china-factory-expansion-and-relocation"
+      },
+      {
+        "label": "LA25 linear actuator data sheet",
+        "url": "https://cdn.linak.com/-/media/files/data-sheet-source/en/linear-actuator-la25-data-sheet-eng.pdf"
+      }
+    ]
+  },
+  {
+    "maker": "Bitron",
+    "ids": [
+      "CMP-ACT-017",
+      "CMP-ACT-018"
+    ],
+    "scope": "company",
+    "location": "Bitron HVAC business unit. Bitron says it has made its own valve actuators since 1997 and that they are widely used on wall-hung boilers. Plants are described only as spread all over the world. The plant producing the Type 3160 and 3165 three-way valve motors is not identified, and the headquarters address was not verified.",
+    "process": "Motors for 3-way boiler valves per the Bitron HVAC datasheet, not robot-rated actuators. Bitron states highly automated assembly and testing when volumes are high enough, testing from sub-components to finished products, and accelerated and overstress methods to international and internal standards. Model-specific test specifications are not public.",
+    "capacity": "No capacity, output or shipment figure for Type 3160, Type 3165 or the HVAC unit (checked 2026-12-18). Bitron says its plants supply major OEMs daily, without numbers. The datasheet file path dates it to 2022-02, and current production status is not confirmed.",
+    "checks": "Confirm both types remain in series production and at which plant. Request the datasheet revision, approvals, life-test cycles and end-of-line tests. Per the catalogue, IP44 holds only with the special connector. Ask about distributor or direct supply, MOQ and lead time.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Motor for 3-way valve, Types 3160 and 3165, HVAC datasheet 2022-02",
+        "url": "https://www.bitron.com/sites/default/files/2022-02/HVAC_components_motor_for_3_way_valve.pdf"
+      },
+      {
+        "label": "Bitron HVAC unit, own actuators since 1997 and testing methods",
+        "url": "https://www.bitron.com/en/hvac"
+      }
+    ]
+  },
+  {
+    "maker": "AgiBot",
+    "ids": [
+      "CMP-ACT-019",
+      "CMP-ACT-020",
+      "CMP-ACT-021"
+    ],
+    "scope": "company",
+    "location": "AgiBot, legal entity 智元创新（上海）科技股份有限公司, Shanghai, named as copyright holder in the PowerFlow R manual. Its 2026-03-31 release mentions a pilot plant and a mass-production plant without addresses. No public source ties PowerFlow R52, R86-2 or R86-3 to a named site or line.",
+    "process": "Maker-declared (manual 2025-01-14, hardware Ver3.0/Ver1.3): planetary gearbox, motor and in-house driver with dual-encoder closed-loop control. R86-3 48:1 three-stage, R86-2 16:1 two-stage, R52 36:1 two-stage. The 2026-03-31 release reports a dedicated joint-module line with automated assembly and 100% online inspection, without naming PowerFlow.",
+    "capacity": "The sources reviewed give no rated line capacity or annual output for these actuators. Published figures for complete robots cannot establish joint production, the proportion bought externally or spare capacity for third-party orders.",
+    "checks": "Ask which entity and site assemble the R52, R86-2 and R86-3, and whether motor, gears, encoders and driver PCBA are in-house or bought. Request end-of-line specs and records (backlash, thermal, protection trips, CAN FD), the hardware revision, dated joint output, lead time, and whether joints are sold separately with warranty.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "AgiBot PowerFlow R series manual, published 2025-01-14",
+        "url": "https://www.agibot.com.cn/support/manuals/lingxi/x1/powerflow-r"
+      },
+      {
+        "label": "AgiBot 10,000th robot release, 2026-03-31",
+        "url": "https://www.agibot.com.cn/article/315/detail/147.html"
+      }
+    ]
+  },
+  {
+    "maker": "DEEP Robotics",
+    "ids": [
+      "CMP-ACT-056",
+      "CMP-ACT-057"
+    ],
+    "scope": "company",
+    "location": "Legal entity 杭州云深处科技股份有限公司, Hangzhou. The SSE prospectus header (2026-05-18), as shown in its listed title, gives 振华路666, Sandun, Xihu District, Hangzhou. The J60 page footer names 云深处科技股份有限公司. No source assigns J60 assembly to a plant, and the headquarters address does not prove where joints are made.",
+    "process": "Maker-declared: the J60 integrates a reducer, frameless torque motor, servo driver and 14-bit absolute encoder. J60-6: 480 g, 19.94 Nm peak. J60-10: 540 g, 30.50 Nm peak, both stated as laboratory results. Whether DEEP makes or buys the motor, gears and driver is not confirmed.",
+    "capacity": "No J60 capacity, output or external sales figure found as of 2026-12-18. The maker says the J60 is deployed at scale on Lite3 but gives no volume. Joints per robot are not disclosed.",
+    "checks": "Ask which entity and plant assemble the J60-6 and J60-10, and whether motor, gears, encoder and driver are in-house or bought. Request end-of-line and life tests behind the lab figures, dated output and external sales, a revision-dated datasheet, MOQ and price, and whether external joints match the Lite3 production revision.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "DEEP J60 joint page, checked 2026-12-18",
+        "url": "https://deeprobotics.cn/en/wap/j60.html"
+      },
+      {
+        "label": "DEEP J60 datasheet PDF, created 2024-04-24",
+        "url": "https://deep-website.oss-cn-hangzhou.aliyuncs.com/app/J60%20Joint.pdf"
+      },
+      {
+        "label": "DEEP SSE prospectus, 2026-05-18",
+        "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202605/002190_20260518_G44F.pdf"
+      }
+    ]
+  },
+  {
+    "maker": "Daran",
+    "ids": [
+      "CMP-ACT-058",
+      "CMP-ACT-059",
+      "CMP-ACT-060",
+      "CMP-ACT-061",
+      "CMP-ACT-062",
+      "CMP-ACT-063",
+      "CMP-ACT-064",
+      "CMP-ACT-065"
+    ],
+    "scope": "company",
+    "location": "Brand Daran Robot (大然机器人). A Shenzhen trade-fair exhibitor listing names 珠海市大然机器人科技有限公司 (Zhuhai), a third-party listing not confirmed by the maker. daran.tech gives no headquarters, plant or address. A 2024 profile traces the team to Tianjin University. Production site and in-house or contracted assembly are not disclosed.",
+    "process": "Sold as DrEmpower integrated joints. PDA units pair a motor with a planetary gearbox (PDA-01 10:1, 183 g, PDA-54 36:1, 910 g), use CAN and keep zero after power-off, a stated dual-encoder effect. A 2024 profile says Daran has done R&D, production and sales since 2015. No line, test, certification or driver integration is stated.",
+    "capacity": "No dated installed capacity, output, plan or shipment figure found for PDA joints or Daran as of 2026-12-18.",
+    "checks": "Get the business licence and confirm which entity makes, invoices and warrants the joints. Ask for the plant address and an assembly audit. Request per-unit end-of-line records (torque, backlash, zero point, CAN), lot traceability, CE and RoHS status, written monthly capacity and lead time per PDA model, and whether the driver is on board.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "PDA-01 product page, accessed 2026-12-18",
+        "url": "https://www.daran.tech/pd.jsp?id=32"
+      },
+      {
+        "label": "PDA-06-36 product page, accessed 2026-12-18",
+        "url": "https://www.daran.tech/pd.jsp?id=36"
+      },
+      {
+        "label": "PDA-54 product page and specs, accessed 2026-12-18",
+        "url": "https://www.daran.tech/pd.jsp?id=40"
+      },
+      {
+        "label": "Trade-fair exhibitor listing naming the Zhuhai entity, accessed 2026-12-18",
+        "url": "https://www.iteschina.com/zh-cn/products/details/19506"
+      },
+      {
+        "label": "Company profile, founding and activities, 2024-03-18",
+        "url": "https://www.sohu.com/a/765028292_489960"
+      }
+    ]
+  },
+  {
+    "maker": "ENCOS",
+    "ids": [
+      "CMP-ACT-066",
+      "CMP-ACT-067",
+      "CMP-ACT-068",
+      "CMP-ACT-069",
+      "CMP-ACT-070",
+      "CMP-ACT-071",
+      "CMP-ACT-072",
+      "CMP-ACT-073",
+      "CMP-ACT-074",
+      "CMP-ACT-075",
+      "CMP-ACT-076"
+    ],
+    "scope": "company",
+    "location": "Nanjing Encos Intelligent Technology Co., Ltd. (南京因克斯智能科技有限公司), founded 2022. Maker-stated factory: Lab Buildings 1 and 3, 69 Feitian Avenue, Konggang Economic and Technological Development Zone, Jiangning, Nanjing. R&D: Building H2, 509 Chengxin Avenue, Moling, Jiangning. Model-to-site mapping is not stated.",
+    "process": "Press reports (2025-12-15, 2026-09-15) say ENCOS relies on in-house development and self-built lines, with motors, drivers and reducers in its own R&D and production system. The maker page lists 9 of the 11 catalogue models, not EC-A10020-P2-24 or EC-A13720-P1-11.4. No tests or certifications are published.",
+    "capacity": "Company-reported shipments via press: joint modules above 100,000 units in 2025 (reports of 2025-12-15 and 2026-09-15), unit definition not given. The 2025-12-15 report describes building toward million-unit capacity and supply chain, a plan, not installed capacity. No installed capacity figure found.",
+    "checks": "Request the business licence and build site per model. Ask for dated installed capacity per line versus the million-unit plan, and the definition of a shipped unit. Ask what share of motor, driver and reducer is in-house. Request test and burn-in procedures with sample reports and certifications. Confirm status of EC-A10020-P2-24 and EC-A13720-P1-11.4.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "ENCOS planetary series page with factory and R&D addresses, read 2026-12-18",
+        "url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095"
+      },
+      {
+        "label": "PEdaily on ENCOS round, shipments and capacity plan, 2025-12-15",
+        "url": "https://news.pedaily.cn/202512/558628.shtml"
+      },
+      {
+        "label": "Huxiu on ENCOS B round and in-house motors, drivers, reducers, 2026-09-15",
+        "url": "https://m.huxiu.com/article/4891382.html"
+      }
+    ]
+  },
+  {
+    "maker": "ENVO",
+    "ids": [
+      "CMP-ACT-077"
+    ],
+    "scope": "company",
+    "location": "Brand ENVO (英孚机器人). Its website gives an address at 上正智谷科创园, Qiantang District, Hangzhou, Zhejiang, China. Legal entity, factory site and in-house or outsourced production are not published. Overseas web shops listing the EM-CA-89 are resellers.",
+    "process": "The maker page offers the CA-89 joint module with customisable torque, speed, hollow shaft, drive, communication, control, precision, back-drivability, efficiency, torque sensor and brake, and states precision up to 3 arcsec. Reducer type, assembly and test methods are not stated in text, and the parameter table is image-only.",
+    "capacity": "No capacity, output, shipment or customer figure is published (checked 2026-12-18). Listed applications are robot arms, robot dogs and humanoids, with no named customers.",
+    "checks": "Request the business licence, legal entity, factory address and a site audit. Ask the reducer type. Backlash differs by source (maker 3 arcsec precision, catalogue 6 arcsec, reseller 6 arcmin), so ask how it is defined and tested. Request a per-unit end-of-line report, monthly capacity, export documents, and confirmation that EM-CA-89 equals CA-89.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "CA-89 joint module, ENVO product page (ZH)",
+        "url": "https://www.envorobot.com/product-detail-89/index.html"
+      },
+      {
+        "label": "ENVO company site with Hangzhou address",
+        "url": "https://www.envorobot.com/"
+      }
+    ]
+  },
+  {
+    "maker": "EYOU Robot",
+    "ids": [
+      "CMP-ACT-078",
+      "CMP-ACT-079",
+      "CMP-ACT-080",
+      "CMP-ACT-081",
+      "CMP-ACT-082",
+      "CMP-ACT-083",
+      "CMP-ACT-084",
+      "CMP-ACT-085",
+      "CMP-ACT-086"
+    ],
+    "scope": "company",
+    "location": "Jiangsu Yiyou Robot Technology Co., Ltd., per the site footer. HQ in Zhangjiang Robot Valley, Shanghai, with a 3,000 m2 automated demonstration line. Operations center and 10,000 m2 advanced manufacturing center in Wuxi, Jiangsu. The maker does not state which site builds the PP or RP models.",
+    "process": "Maker states R&D, manufacturing and sales of integrated servo joints. First joint line 2021. In 2025 it reports an automated joint line, unmanned from assembly and testing to packaging. Harmonic joints passed China Robot (CR) certification in 2025-11. ISO and CE logos appear without certificate numbers. Test methods are not published.",
+    "capacity": "EYOU lists annual capacity above two million units without a reference year, site allocation or definition of a unit. It reports delivering 95,000 joint module sets in 2025. The two measures cannot establish utilization or availability for any PP or RP model.",
+    "checks": "Ask for dated capacity per site (Shanghai, Wuxi) and its unit basis. Ask which site builds the PP and RP models. Request the end-of-line test list (torque, backlash, encoder, thermal, burn-in) with sample reports, ISO and CE certificate numbers and scope, and evidence of 2025 deliveries. Confirm whether CR certification covers PP or RP models.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "EYOU About page with sites, capacity and deliveries, read 2026-12-18",
+        "url": "https://eyoubot.com/en/about"
+      },
+      {
+        "label": "EYOU PP05 planetary joint product page, read 2026-12-18",
+        "url": "https://eyoubot.com/en/products/pp05"
+      },
+      {
+        "label": "EYOU PP08 product page",
+        "url": "https://eyoubot.com/en/products/pp08"
+      },
+      {
+        "label": "EYOU PP11 product page",
+        "url": "https://eyoubot.com/en/products/pp11"
+      },
+      {
+        "label": "EYOU RP Series Specification EN V1.1 PDF, file dated 2026-07-10, contents not verified",
+        "url": "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf"
+      }
+    ]
+  },
+  {
+    "maker": "LKMTech",
+    "ids": [
+      "CMP-ACT-109",
+      "CMP-ACT-110",
+      "CMP-ACT-111",
+      "CMP-ACT-112",
+      "CMP-ACT-113",
+      "CMP-ACT-114",
+      "CMP-ACT-115",
+      "CMP-ACT-116",
+      "CMP-ACT-117",
+      "CMP-ACT-118",
+      "CMP-ACT-119",
+      "CMP-ACT-120",
+      "CMP-ACT-121",
+      "CMP-ACT-122",
+      "CMP-ACT-123",
+      "CMP-ACT-124",
+      "CMP-ACT-125",
+      "CMP-ACT-126",
+      "CMP-ACT-127"
+    ],
+    "scope": "company",
+    "location": "Reported legal entity: Shanghai Lingkong Technology Co., Ltd. (上海瓴控科技), Shanghai, per the maker's Alibaba storefront and a third-party wiki, not confirmed by a licence. No factory address has been verified. The distributor hosting the catalogue is not established as the manufacturer.",
+    "process": "No maker-published process or test description is verified. The catalogue read is a copy hosted by distributor Faradyi, and Faradyi and Eriksen are distributors, not proven manufacturers. In-house versus outsourced stator winding, rotor assembly, encoders, driver boards and planetary gearheads is unknown. The planetary gear type comes from a third party.",
+    "capacity": "No dated capacity, output or shipment figure from the maker or any primary source as of 2026-12-18.",
+    "checks": "Get the catalogue and a declaration of conformity directly from the maker. Confirm legal entity, business licence and factory address. Ask whether stator, rotor, encoder, driver board and the i6 to i36 gearheads are made in-house. Request test reports, certifications and dated capacity. Verify Faradyi and Eriksen authorisation and the firmware or catalogue revision.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "LKMTECH maker storefront on Alibaba naming Shanghai Lingkong Technology",
+        "url": "https://lkmtech.en.alibaba.com/ko_KR/index.html"
+      },
+      {
+        "label": "Distributor-hosted LK-TECH joint motor catalogue PDF, Faradyi, 2026-01 upload",
+        "url": "https://faradyi.com/wp-content/uploads/2026/01/0035-Joint-Torque-Gimbal-Brushless-Servo-Motor.pdf"
+      },
+      {
+        "label": "OpenELAB third-party wiki naming 上海瓴控科技",
+        "url": "https://wiki.openelab.io/lkmtech"
+      }
+    ]
+  },
+  {
+    "maker": "Lumos Robotics",
+    "ids": [
+      "CMP-ACT-128",
+      "CMP-ACT-129",
+      "CMP-ACT-130"
+    ],
+    "scope": "company",
+    "location": "Brand Lumos Robotics (鹿明机器人). The maker page footer gives only Lumos Robotics, with no legal entity, address or factory. As of 2026-12-18 no production site or contract manufacturer is documented for its joint motors.",
+    "process": "Maker-declared for LUMOS-P-60-30: brushless motor, in-house developed 30:1 planetary gearbox, dual absolute encoders, integrated controller, CANFD, IP54 and 10,000+ h service life. LUMOS-P-104-24 is listed at 1,750 g and 380 N·m. LUM-P-60-05 is not on maker pages, so its exact model is unconfirmed. In-house production and tests are not stated.",
+    "capacity": "The sources reviewed give no rated line capacity or annual output for these actuators. Published figures for complete robots cannot establish joint production, the proportion bought externally or spare capacity for third-party orders.",
+    "checks": "Request the legal manufacturer and plant address, and whether gears, magnets, stator, encoders and driver are in-house or bought. Ask for end-of-line records, the life-test report behind 10,000 h, IP54 test evidence and dated monthly joint output. Ask Lumos to confirm LUM-P-60-05 is a current part number.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Lumos joint motor product page, checked 2026-12-18",
+        "url": "https://www.lumosbot.tech/products/motor/"
+      },
+      {
+        "label": "Huxiu on Lumos A+ round, 2026-12-07",
+        "url": "https://www.huxiu.com/article/4911530.html"
+      }
+    ]
+  },
+  {
+    "maker": "LinkDynamics",
+    "ids": [
+      "CMP-ACT-131",
+      "CMP-ACT-132",
+      "CMP-ACT-133",
+      "CMP-ACT-134"
+    ],
+    "scope": "company",
+    "location": "The site header names 灵妙动力（北京）科技有限公司 and the footer copyright 灵心创客（北京）科技有限公司. The only address is the Jingyi Technology Building, Dazhongsi East Road, Haidian, Beijing, an office building, so headquarters, not a proven factory. LinkDynamics is not RobStride (灵足时代). No manufacturing site is disclosed.",
+    "process": "Sells XM planetary and XQ harmonic joint modules. Old catalogue URLs now show other models: /HT52 shows XM52-02-MC (plastic, PEEK core, dual magnetic encoder), /PA43 XM53-05-MCF, /P50 XM56-12-MCF, /xqp80hxmz XM86-30-MCF under a 玄驱P80 title. Exact catalogue models are unconfirmed. No production method, test or certification is given.",
+    "capacity": "No dated capacity, output, plan or shipment figure found for LinkDynamics as of 2026-12-18.",
+    "checks": "Use the business licence to resolve which entity sells, makes and warrants the joints. Confirm each catalogue ID still maps to the model now at its URL. Request factory or contract-manufacturer name, assembly and end-of-line test records, encoder calibration, certifications and written monthly capacity.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "HT52 URL, now XM52-02-MC page, accessed 2026-12-18",
+        "url": "https://www.linkdynamics.cn/HT52"
+      },
+      {
+        "label": "PA43 URL, now XM53-05-MCF page, accessed 2026-12-18",
+        "url": "https://www.linkdynamics.cn/PA43"
+      },
+      {
+        "label": "P50 URL, now XM56-12-MCF page, accessed 2026-12-18",
+        "url": "https://www.linkdynamics.cn/P50"
+      },
+      {
+        "label": "P80 URL, now XM86-30-MCF page, accessed 2026-12-18",
+        "url": "https://www.linkdynamics.cn/xqp80hxmz"
+      }
+    ]
+  },
+  {
+    "maker": "PHYBOT",
+    "ids": [
+      "CMP-ACT-152",
+      "CMP-ACT-153",
+      "CMP-ACT-154",
+      "CMP-ACT-155",
+      "CMP-ACT-156"
+    ],
+    "scope": "family",
+    "location": "Legal entity not confirmed. Brand PHYBOT (动易科技), with R&D in Beijing and manufacturing in Guangzhou (北研南造). Its Smart Manufacturing Center in Haizhu Creative Industry Park, Guangzhou, launched on 2026-02-06. No street address, floor area or owning entity is published, and reports do not show every PhyArc size is built there.",
+    "process": "In-house PhyArc cycloidal joint family. The official spec table lists PhyArc 47, 68, 78, 95, 102 and 150, each with cycloidal reducer and dual encoder. February 2026 reports show third-generation PhyArc modules on an automated final-assembly line, with parts machining in the same building. Integrated driver, hollow shaft and test methods are not confirmed.",
+    "capacity": "Projection, not installed capacity or shipments: February 2026 reports (2026-02-08, 2026-02-12) expect the Guangzhou center to produce tens of thousands of joint modules (数万台) a year, across all joints with no per-model split. No actual joint output is reported.",
+    "checks": "Confirm the legal entity and Guangzhou plant address. Ask which PhyArc generation each catalogue size is and where it is assembled. Ask for installed lines and actual 2026 joint output versus the projection. Request end-of-line sheets (backlash, torque, encoder calibration), burn-in, traceability, and written confirmation of driver integration and hollow shaft.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "PhyArc joint spec table on PHYBOT site, accessed 2026-12-18",
+        "url": "https://www.phybot.tech/assets/JointDetailNew-BwNDCJ1V.js"
+      },
+      {
+        "label": "Guangzhou center launch, Leifeng via Sina, 2026-02-09",
+        "url": "https://finance.sina.com.cn/stock/t/2026-02-09/doc-inhmesxt6541015.shtml?froms=ggmp"
+      },
+      {
+        "label": "Center opening and projected output, Zhidx, 2026-02-08",
+        "url": "https://zhidx.com/p/533960.html"
+      },
+      {
+        "label": "Haizhu projection of tens of thousands of joints, 2026-02-12",
+        "url": "https://www.sina.cn/news/detail/5265523155666399.html"
+      }
+    ]
+  },
+  {
+    "maker": "Unitree",
+    "ids": [
+      "CMP-ACT-192",
+      "CMP-ACT-193",
+      "CMP-ACT-194"
+    ],
+    "scope": "company",
+    "location": "Legal entity 宇树科技股份有限公司. The SSE inquiry reply (2026-03-20), per its listed title, gives the registered address 东流路88号1幢, Xixing, Binjiang, Hangzhou. No filing or product page ties the A1, GO-M8010-6 or IM6014 to an assembly site. The new manufacturing base is a fundraising plan, not an installed plant.",
+    "process": "Press reading of IPO filings: joints self-designed, parts custom-procured, assembled in-house. A Unitree speaker said in 2026-07 it buys no finished motors, motor modules or stator and rotor semi-finished parts (a speech, not a filing). Product pages claim 48 h salt-spray resistance (A1, GO-M8010-6), 0.2 mm laminations (A1) and a new stator process (IM6014).",
+    "capacity": "The sources reviewed give no rated line capacity or annual output for these actuators. Published figures for complete robots cannot establish joint production, the proportion bought externally or spare capacity for third-party orders.",
+    "checks": "Confirm the assembly site and line per part number, and which of A1, GO-M8010-6 and IM6014 remain in production. Ask what the in-house motor line covers and who supplies gears and encoders. Request end-of-line torque, thermal and encoder calibration tests, dated joint output, IM6014 3-month warranty terms and spare-part lead times.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Unitree SSE inquiry reply, 2026-03-20",
+        "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_BLK4.pdf"
+      },
+      {
+        "label": "Unitree STAR prospectus via Sina, 2026-08-14",
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=82494861&gather=1&id=12492967"
+      },
+      {
+        "label": "Sina on Unitree supply chain and capacity plan, 2026-08-06",
+        "url": "https://finance.sina.com.cn/wm/2026-08-06/doc-inimkwsv2929069.shtml"
+      },
+      {
+        "label": "Unitree A1 motor page, checked 2026-12-18",
+        "url": "https://www.unitree.com/a1/motor/"
+      },
+      {
+        "label": "Unitree GO-M8010-6 page, checked 2026-12-18",
+        "url": "https://www.unitree.com/go1/motor/"
+      },
+      {
+        "label": "Unitree IM6014 page, checked 2026-12-18",
+        "url": "https://www.unitree.com/IM6014/"
+      }
+    ]
+  },
+  {
+    "maker": "Xiaomi",
+    "ids": [
+      "CMP-ACT-195"
+    ],
+    "scope": "company",
+    "location": "Brand and seller: Xiaomi, via its mi.com CyberGear listing. No source names the manufacturing entity, OEM or plant for the CyberGear Micromotor, and in-house versus contract manufacture is unknown as of 2026-12-18. The GitHub manual is a community translation, not an official Xiaomi document.",
+    "process": "The community translation of the CyberGear manual describes an integrated drive with CAN control. It does not identify who winds the motor, makes the reducer, assembles the module or performs final testing. Component suppliers cannot be confirmed from this manual.",
+    "capacity": "No CyberGear capacity, output or shipment figure published. Retail availability does not establish that production is current.",
+    "checks": "Ask Xiaomi or the seller for the legal manufacturer on the nameplate, the certification file and the factory location. Confirm whether production is ongoing, the hardware and firmware revision, the end-of-line test, warranty and spare-part supply. Check community documents against Xiaomi's own manual before relying on them.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Xiaomi CyberGear product page",
+        "url": "https://www.mi.com/cyber-gear"
+      },
+      {
+        "label": "CyberGear manual, community translation",
+        "url": "https://github.com/belovictor/cybergear-docs/blob/main/instructionmanual/instructionmanual.md"
+      }
+    ]
+  },
+  {
+    "maker": "mjbots",
+    "ids": [
+      "CMP-ACT-196"
+    ],
+    "scope": "company",
+    "location": "Maker and seller: mjbots (mjbots.com), a small direct-sale maker. No plant or contract manufacturer is published, and machining and gear suppliers are not named.",
+    "process": "qdd100: planetary geartrain with a rotor-driven sun gear and three planets driving the output. Gear tolerances set backlash and noise. A 2021-07-15 post on the beta 2 line reports hand-binned gears, manual and semi-automated gear metrology fixtures and a noise test of every servo at end of production. The beta 3 process is not documented separately.",
+    "capacity": "No capacity or shipment figure published. The catalogue recorded the beta 3 listing as sold out on 2026-12-15, not re-confirmed on 2026-12-18. Per the catalogue, the listing gives no rated torque or gear ratio.",
+    "checks": "Confirm the restock date and batch size, and whether beta 3 units get the same noise and gear metrology screening. Get rated and peak torque, thermal limits and gear ratio in writing. Ask about warranty, spares and firmware version. Treat this as a low-volume research part, not series supply.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "qdd100 beta 3 product listing, sold out per 2026-12-15 check",
+        "url": "https://mjbots.com/products/qdd100-beta-3"
+      },
+      {
+        "label": "Gear testing fixtures and end-of-production noise test, mjbots blog 2021-07-15",
+        "url": "https://blog.mjbots.com/tags/gears/"
+      }
+    ]
   }
 ]
