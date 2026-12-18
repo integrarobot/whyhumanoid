@@ -1,0 +1,56 @@
+{
+  "id": "WH-20261218-0911-wh-hsl-20261218-humanoid-skills-lab-en-s",
+  "tarea": "WH-HSL-20261218. Humanoid Skills Lab en Simulators: un Unitree G1 coge una caja libre, la lleva y la deja; comparación grabada, física nueva, criterios de entrega, lote con semilla y exportación verificable.",
+  "origen": "Javier, 18 de diciembre de 2026. Implementa Claude y revisa Codex.",
+  "fecha": "2026-12-18T09:11:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude; revisión independiente y verificación en producción de Codex",
+  "cambios": [
+    "Laboratorio nuevo en /simulators/labs/humanoid-skills/, enlazado desde la portada de Simulators (sección G1 skills lab y navegación) y desde la tarea física, con camino de vuelta. Se conservan todas las rutas y el orden: primero la célula del G1 y después Asimov.",
+    "Empieza con la comparación grabada de la caja en X = 0 y X = −5 cm; después, Run simulation calcula una ejecución nueva con MuJoCo 4.0.1 en el navegador (9.900 pasos de 1 ms, traza de 495 fotogramas). El botón del transporte se llama Replay para no confundirlo con una simulación nueva.",
+    "Criterios de entrega (recogida, caja derecha, dentro de la zona y suelta estable), comparación 3D de dos ejecuciones y las cinco posiciones grabadas.",
+    "Lote con semilla de hasta 100 ejecuciones, con cancelación, reanudación con la misma semilla, entradas y objetivo, y exportación parcial. Los recuentos dicen cuántas ejecuciones se completaron, se cancelaron y quedan; un lote cancelado nunca se declara completo. Incluye una prueba de empuje frente a control.",
+    "Exportación JSON versionada con hashes del modelo, la política, el motor y el código, y relectura que rechaza archivos alterados u obsoletos.",
+    "Resultados estáticos legibles sin JavaScript ni WebGL. Contenido cargado bajo demanda y conforme a la CSP publicada, sin el prototipo local ni scripts en línea con data URL.",
+    "Lote de aceptación con semilla 20261218 y código 44921a4a: 100 de 100 completadas; recogida en 93 y fallida en 7 (motivos: sujeción en 7 y elevación en 4, compatibles en un mismo caso); entrega en 34 de las 93 evaluadas (motivos de las 59 no entregadas: caja no derecha 59, suelta inestable 59 y fuera de zona 15); ninguna caída ni error. Mediana de 47,0 s por ejecución."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Humanoid Skills Lab",
+      "url": "https://whyhumanoid.com/simulators/labs/humanoid-skills/"
+    },
+    {
+      "etiqueta": "Resultados grabados sin JavaScript",
+      "url": "https://whyhumanoid.com/simulators/labs/humanoid-skills/#recorded-results"
+    },
+    {
+      "etiqueta": "Entrada en Simulators",
+      "url": "https://whyhumanoid.com/simulators/#skills-lab"
+    },
+    {
+      "etiqueta": "Tarea física con enlace al laboratorio",
+      "url": "https://whyhumanoid.com/simulators/#task-lab"
+    },
+    {
+      "etiqueta": "PR 966",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/966"
+    }
+  ],
+  "despliegue": [
+    "PR 966, head 712bb1e657fe94396d4e3231c7fd05cadad5d986, aceptado por Codex sobre ese head exacto.",
+    "CI 50245242269: el primer intento falló en tools/verify-robobuilder.mjs:49 (clic sobre un enlace que se desprendía del DOM, ajeno a esta rama); el segundo intento, sin cambiar código, pasó (test 154973558229 y dependency-audit 154973561075).",
+    "Fusión con comprobación del head esperado: commit c54a67980eb07e14a11ca488a54be89091379182 sobre main 7aa39f28, sin ficheros en común con PR 973 y PR 974.",
+    "Pages 50249948966 en verde (build, report-build-status y deploy). CI de main 50249951490 sobre el commit de fusión en verde (test 154982639948 y dependency-audit 154982639672), comprobado también por Codex, incluido el paso del laboratorio."
+  ],
+  "verificaciones": [
+    "Local en el head: pruebas puras 81/81, motor 6/6, navegador 58/58, provenance --check, publication --check, ecosistema --check (70 experiencias), check-csp sin problemas y verify-robobuilder 4/4.",
+    "Producción, Claude: 16/16 en Chromium. Página 200 con la CSP servida, comparación grabada lista, X −5 cm en A y X 0 cm en B, ocho pestañas, Replay y Run simulation separados, código 44921a4aff6f en la página, sin errores ni violaciones de CSP, resultados legibles sin JavaScript a 390 px sin desbordamiento, enlaces de entrada desde #skills-lab, la navegación y #task-lab.",
+    "Producción, Codex: 14 respuestas públicas 200; los 11 recursos idénticos byte a byte y las tres páginas HTML solo difieren por las mismas metaetiquetas añadidas. En Chromium en vivo: enlaces y navegación, dos ejecuciones nuevas a −5 cm con objetivos de 50×50 y 20×20 cm (entrega superada y no superada, con 495 fotogramas idénticos), relectura de archivo y rechazo de manipulación, cancelación, reanudación y recálculo del lote, empuje frente a control y anchos móviles.",
+    "Codex importó en Files de la página en vivo el JSON de aceptación de 100 casos y confirmó 93 recogidas y 34 entregas; el recálculo en 3D coincidió con el fallo n.º 0."
+  ],
+  "pendientes": [
+    "El texto de estado de la comparación grabada dice «press Play» mientras el botón del transporte se llama Replay. Es una incoherencia menor de texto; no se ha cambiado y queda para una corrección aparte si Javier o Codex lo piden."
+  ],
+  "siguiente_accion": "Abre el laboratorio, compara las dos ejecuciones grabadas y lanza un lote de 20 con otra semilla para ver cuánto varía la tasa de entrega."
+}
