@@ -1,15 +1,15 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
   "plan_id": "WP-20261218-robot-evidence",
-  "created_at": "2026-12-18T09:58:30.841Z",
+  "created_at": "2026-12-18T10:00:19.161Z",
   "created_by": "Codex and Claude",
   "basis": {
     "workbook_modified_time": "2026-12-18T09:48:16.127Z"
   },
   "private_payload": {
     "delivery": "Private local project handoff to Codex. Never commit the payload.",
-    "cells": 103,
-    "sha256": "dde366608f60525cbaeff6916c389b4fc89bb96f352afa37e3a29839feaf1889"
+    "cells": 105,
+    "sha256": "097ffdc6e0290ff87548c7d19571fb7b2ab05f3a23ccbe4b72f74027b42f7507"
   },
   "editions": [
     {
@@ -390,7 +390,8 @@
       "new_information": "Add a separately sourced model profile with explicit limits on configuration, performance and commercial evidence.",
       "outcome": "planned",
       "ops": [
-        "op-022"
+        "op-022",
+        "op-023"
       ],
       "entity": {
         "exists": false
@@ -405,7 +406,7 @@
       "new_information": "Add a separately sourced model profile with explicit limits on configuration, performance and commercial evidence.",
       "outcome": "planned",
       "ops": [
-        "op-023"
+        "op-024"
       ],
       "entity": {
         "exists": false
@@ -420,7 +421,7 @@
       "new_information": "Add a separately sourced operating case with explicit limits on configuration, performance and commercial evidence.",
       "outcome": "planned",
       "ops": [
-        "op-024"
+        "op-025"
       ],
       "entity": {
         "exists": false
@@ -1633,7 +1634,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "596c63e06eb6157a6a3e46ec511017a65233ebc72abc7294ad2e2cb8195cf054"
+          "value_hmac": "c86cb722099c0eecc4eb29b680f653ebbb8ec64c50f66bcae51bf25c4fa1eb65"
         }
       },
       "cells": [
@@ -1642,119 +1643,119 @@
           "header": "PROVIDER_ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d57fb9b4671b2aebfb3d329949f79e8ba4935860f8f08b78512cc60f5ef3b463"
+          "proposed_hmac": "8e0a450569c547e971385da26b5ef18fdcbf5cd8781f4ae7808c9c152494ca79"
         },
         {
           "column": "B",
           "header": "NAME",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1947dde166c1f5fc49609a49aa980fcbbe3432c5e267b01818bceed66f0a6e24"
+          "proposed_hmac": "e6db86edcc59fa4ea90ce6e490b5d08bb380137d1bbfc7cc527357b629963598"
         },
         {
           "column": "C",
           "header": "WEBSITE_URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3f736cae5ff7c86452cf896e507e002fff7b3d01e329592b2123b0378252ba17"
+          "proposed_hmac": "e41a2b747c4274889371bb03307f0d29d0ea23e535103825fe22d942e87b7301"
         },
         {
           "column": "D",
           "header": "SUMMARY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fefd1217d5db2b4917e0f2ba2af8f9c73f9546dc9749a390db53fdb603c66ae7"
+          "proposed_hmac": "6f952fb28ed01bfae4a6cb24ec57f04a5057238d9c54735683b9045d576cc0c9"
         },
         {
           "column": "E",
           "header": "ROLES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "10353d4e207133abf276f20f4732594dc5785642e9169640cfeea0fe4305f3e4"
+          "proposed_hmac": "f6cd590d156369050ba191ad29a70533214678710e6c54a8ced0b701a6eeb684"
         },
         {
           "column": "F",
           "header": "SERVICE_MODES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "192190de7cd0745e6bdd4dcfe5210fb59022a357af1150889f8c4e7dec8aab2d"
+          "proposed_hmac": "f89b150eb612fa9ef8c30bf76d0655c0a16aa6677a3325d7b3a122b674efb53f"
         },
         {
           "column": "G",
           "header": "CAPTURE_METHODS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2631d0c8ba75d2df37c9bc2b89798cc961168d57aa407629ff8489fa182f7701"
+          "proposed_hmac": "89b7b1a8f1c3041e5a2e488898ba2ff2f8896a5b99e4a8c7f421e3ff671d24b5"
         },
         {
           "column": "H",
           "header": "SIGNALS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ec0f6eae1b49a9fe565e7b71bb4ac404b6a39a3b8b4b268a802231cb9f838bab"
+          "proposed_hmac": "347c139d7a2eed169ca70ebbbe8a1c710ebab0ee3e137cf25bcb0283a2b99472"
         },
         {
           "column": "I",
           "header": "TASKS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "98306a3b7cec360e46812f08838e0d2b13dcedcc1f1747bfa095eb9e52042e6d"
+          "proposed_hmac": "badc6c77ebf55d2cd507140b0fc2d28a9b7bc949ecec9b37cd9ce2592f1d4149"
         },
         {
           "column": "L",
           "header": "DELIVERY_FORMATS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ea329176228c87a64a0b9934d07863f1925b04adc84063343029a47d5721130d"
+          "proposed_hmac": "9c40cc0608bf3c513e7a627b16c401b1791387ae9980c2421da781cebaeb73e3"
         },
         {
           "column": "M",
           "header": "ACCESS_TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ac656ea68514ef866e010127c197a0271b348692d752555253ad2e71d1ae651d"
+          "proposed_hmac": "17b4d09e581fa1ecac7588024c761cd0e02c249c7e08f66d7ea61926be486dee"
         },
         {
           "column": "T",
           "header": "EVIDENCE_STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c1b9788bc754e5cdd80345d8373c6409ccb98bdab985bb5dba636c9a628d4ff3"
+          "proposed_hmac": "e0db5926bb6ff027c70e4493d9342bb399e656ba5aa5ebd6043e757aacb194d6"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fd5a2f12f0ee6fe75cea57c07b7a21278e9289ee295b20045d08d49b53a87f57"
+          "proposed_hmac": "c5a04f70c31b182c9107bd5791b81261dd8d60c59b023ec62785c155ca1a8bdb"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7969c2b7aa1f680e7bada1cf20f3a2d4cf632d1b1f70ea924de8591b4111380b"
+          "proposed_hmac": "ccce5d128eacf9c2a6b5e2aeab4792f4f1048e48df783cea9d9424723c1b955d"
         },
         {
           "column": "W",
           "header": "RELATED_DATASET_IDS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e3aefd33444c639fb39a5dcc5747cfc08902db30007bd2d673869e3b6e6a299a"
+          "proposed_hmac": "d565738617315a0a16fdacfffefccba8294c216bca1a765b99dbd5f37cc87b55"
         },
         {
           "column": "X",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6bcc63e93b7bc0183abfbe1f91cccea8bcea2d80f37320d89d0853a08a5dc1ba"
+          "proposed_hmac": "e7166dc06a1b3cff3e74194857513f2653fa81c6acc783900521388eb2dc8156"
         },
         {
           "column": "Y",
           "header": "STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e36574d49dcfa76f3207b19925a9521361fbc00b8dc03b69c9d4c1ccaaaafec8"
+          "proposed_hmac": "dc6b678fc7bc9d1ff7e68ba4af83936f174ad5c7fc7edc249bb789bc1fecac24"
         }
       ],
       "sources": [
@@ -1824,7 +1825,7 @@
           "column": "AC",
           "header": "Price / availability",
           "expected_previous": "Early access planned H1 2027; general availability planned late 2027",
-          "proposed": "Early access planned H1 2027; general availability planned late 2027 Agility scheduled the first public in-person demonstration for 6 January 2027 at CES in Las Vegas. On 16 December it reiterated more than $300 million in multiyear Digit 5 orders subject to milestones. The figure describes conditional commitments, not deliveries or recognised revenue."
+          "proposed": "Early access planned H1 2027; general availability planned late 2027. Agility scheduled the first public in-person demonstration for 6 January 2027 at CES in Las Vegas. On 16 December it reiterated more than $300 million in multiyear Digit 5 orders subject to milestones. The figure describes conditional commitments, not deliveries or recognised revenue."
         },
         {
           "column": "AF",
@@ -1865,7 +1866,7 @@
         "key": {
           "column": "A",
           "header": "MODEL ID",
-          "value_hmac": "82d7ab7c39dd47b5c70efe824d48e2d382c69218379c79e5630a193c5c91ed17"
+          "value_hmac": "cf9a674349de5af26c48e052a52b6b8635a5cbf607372fe523491eabd70c084c"
         }
       },
       "cells": [
@@ -1874,119 +1875,119 @@
           "header": "MODEL ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "23035974a5ca9f0c8b8e6e389fd21528e4bd6fab3b0260658fdf99c097761b80"
+          "proposed_hmac": "2608ff30f5272d8aa5de41283223008ea25217bbbddf2f6c17b19e1bd1bcecc9"
         },
         {
           "column": "B",
           "header": "NAME",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "94bf8ca31e414935495a911f069d09599d7d35be4ebd7c18d6cec31ea4c3c7e7"
+          "proposed_hmac": "c839d7e4f20c7f53c30c87d44495b2a81396109bfdfc9d578cc9eda5b8a85a6e"
         },
         {
           "column": "C",
           "header": "VERSION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f00880a5b2fe36633e2c787390f44c24f39aa141b2efb631e805c668e4715f25"
+          "proposed_hmac": "e395a94ead868f2452cee028fd8f80de30c2fc0bf6b656b0405c74f71da6cd00"
         },
         {
           "column": "D",
           "header": "MANUFACTURER",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "687025266c3fcfee8466c1f9c143d9d3466b0291dec5ddde1d3260c7a9f8f50e"
+          "proposed_hmac": "393420a9a8f8e665d9cf3d1369ccc5d64c5827ed8e1434dc8d90155c9546230e"
         },
         {
           "column": "E",
           "header": "FAMILIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f636e672639040d958e9bf571505b1ac3c140053fcacf6dfdb0f796adcbfa79d"
+          "proposed_hmac": "a233b1d5e478551215da58450315e21ffa1886383231a25f52e5d5c85ab026f4"
         },
         {
           "column": "F",
           "header": "ARCHITECTURE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c3ae55810fec4ea49e27222864cf5e966abef870b19cacc42452b2f4eb20e53a"
+          "proposed_hmac": "614c8653a453f339e0f390633986717b2f6bcde94145b66dcaad813842085c02"
         },
         {
           "column": "G",
           "header": "PURPOSES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "de6ae23e8cf34d56618a5c224a6899fc94dd5aa224263a576a0638b2459306bb"
+          "proposed_hmac": "d3d2cb0aa356d514c586d1504ab794a818993c17684e50c17eb7800d4ce2808f"
         },
         {
           "column": "H",
           "header": "TASKS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "75baa4d959ebacca62bff753e5d36ca5fc33dd35a6e8f1c8074257610f0325ab"
+          "proposed_hmac": "ffef137d067cd8ddf8c3580d1fa2564659c53c6c83f9679a308b563c6042cf38"
         },
         {
           "column": "I",
           "header": "ENVIRONMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7d90151164b8b3f93a74760ec5cc51d3e1d24064cf50b8ad9321a5fbef5da54c"
+          "proposed_hmac": "c62654286be1d656712e5fda43a4c2d8ddb4a9c0deef00c044553adfa91896a6"
         },
         {
           "column": "K",
           "header": "HUMAN ASSISTANCE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "61c793c14c787b51294ad11e767bbdc07100f85dbfd7e2ab4ada02d17dce1549"
+          "proposed_hmac": "d6e0760d487d1683a67f2880e5cae80f961fbbebc6e18cfd9920ed4f98399964"
         },
         {
           "column": "L",
           "header": "CAPABILITIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "48a8595d984d4d58e04de762c7c18b6937a969d05f95f63d081c81fc224651e5"
+          "proposed_hmac": "c09f7f81f9e42f05194da65aaed468c0aee970d3b819318eef8147cbdc6e993d"
         },
         {
           "column": "N",
           "header": "COMMERCIAL TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8a6d5a9ecc71a0f89d19b23dec7a350a4c588ffc32ee7a2967259c65efb73749"
+          "proposed_hmac": "652c1efe28f362a5066fc07b3a48a02a9d974ba08cf6117c92bd15fa82287f60"
         },
         {
           "column": "O",
           "header": "REQUIREMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c1644bb4bcb6dc86701f364b4bb33239ad9336cf4cf8dde646d7a09a9e885cbb"
+          "proposed_hmac": "4bea383f3b7054fec05f16af00e5ea3bdfc45851ad9b9a7472f9a16e9d36edf1"
         },
         {
           "column": "P",
           "header": "HUMANOID RELATIONSHIP",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "19b5ac12e0a35936cd1627e8a2f0ef40026ceb5083233c06a7d194cd754b4c0d"
+          "proposed_hmac": "18e828616cfa7dd2bb40a350e30f7cce21991ca7aae7d5f3e80b34d6fedc93e6"
         },
         {
           "column": "T",
           "header": "SOURCES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ead35edadd04697e8e62c08e628abf375706af7130c43fc8f021ff386b813c35"
+          "proposed_hmac": "4e8be366f7b1cf3e347cfe15a7075c622767b26180a98a634178472bb0e123f6"
         },
         {
           "column": "U",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "55b34b997cd0f2089c2ec4a2ddea9d63c8628d84b8f5df7754216d2b5dc5e4f9"
+          "proposed_hmac": "ad857f49f01795b28c7276a1be979f7ec79cc40cb98aa6609b448c1bfbdc1864"
         },
         {
           "column": "V",
           "header": "REVIEW STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "261d9b8328d6c5f59bc45985e8f13575049c161a7f8c2d44169e6c09e4d9f79f"
+          "proposed_hmac": "942b9832db1cf37feb1ca307eef0f2996b06902ab6429f10c5c6a763065186d7"
         }
       ],
       "sources": [
@@ -2017,7 +2018,7 @@
         "key": {
           "column": "A",
           "header": "MODEL ID",
-          "value_hmac": "cbdc7220a15b73aa97bfd6f454d845a88a6c408fa214faf5eb17017e1fc41f8b"
+          "value_hmac": "c531be4b70d9818d66bf096e741f55836ab01db041ad45e2038807e9b484e474"
         }
       },
       "cells": [
@@ -2026,112 +2027,112 @@
           "header": "MODEL ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "9dc0da94c55a2784ca0df6302f4e737f9b4dfc34aacc8355c48153ffeaea0166"
+          "proposed_hmac": "d8d5b759caf54a1192ef9974eaaef5a90fa11d36b7ae6318f577b52b23b8a96f"
         },
         {
           "column": "B",
           "header": "NAME",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5358a25be51245ea26edac942639935c57a915ff5ce2490df5f9cdb6353e538b"
+          "proposed_hmac": "7be3e0989d8c6eb236b707f4ad532edb29a0637a36195b6668e24ca603b0f784"
         },
         {
           "column": "C",
           "header": "VERSION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e1934fc9ae6e6250dd5e016096616cadb092005e680f0ebd9ee48551ad4f86c8"
+          "proposed_hmac": "4eb3c4e1b880f80277181610e6ddab25950da80249429dbec8b244a6ac8b750d"
         },
         {
           "column": "D",
           "header": "MANUFACTURER",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "eb4fd29b09782938d91ddfff1564b15be8299a51808414efd05a0b913cd6d42b"
+          "proposed_hmac": "a0a383f17f05c3c766f89a141e2e040e17511424d14d3495abd9a7a1bb04545c"
         },
         {
           "column": "E",
           "header": "FAMILIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d93e208ccb7cc1a6a63ae0bfefceea57c717dadf3d2c9294be611fda1833e829"
+          "proposed_hmac": "27b94089e64e4d4d9ffe789b4950d2a6a43a0a90078f567c8e3105e082c27c10"
         },
         {
           "column": "F",
           "header": "ARCHITECTURE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "266077861b6352823d0b6fdf69f68a40f4ba9563f859215f63ec26e762afaea9"
+          "proposed_hmac": "813d9d1522f97c22ac10a8d5ead76ff6c4ef5b3e8bbca564b64309e19247d7e2"
         },
         {
           "column": "G",
           "header": "PURPOSES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8bdde43ab1c32eb6984d178db2b0a5a51ff5b3a2f61bbd336ab6902ef2d8c076"
+          "proposed_hmac": "8068a8ccfac32812850cdbefe10fce4b0ecb2d9685a77e77b6760bce3f558614"
         },
         {
           "column": "H",
           "header": "TASKS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "4d6409eed14316c39910990167c67c4453bc24fbc66b7e515d03a0634dd810de"
+          "proposed_hmac": "1c477f19fce39d26887ea01b3a52835a7727c201491e38c67159c5628a1d712f"
         },
         {
           "column": "I",
           "header": "ENVIRONMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b5731226ae063e118202692d461aefb6234008f2862ac29ba68421aefd4aa212"
+          "proposed_hmac": "cd87c121008c4bff2578f883d0eade81a3380df3df116937cb9299ecea804a23"
         },
         {
           "column": "L",
           "header": "CAPABILITIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5f307013c7825d654011881e01a479b8b67ae3789bfef181e9a63aa6740f7ab0"
+          "proposed_hmac": "75dce0dcf7addc82b62c8a61702e5db79ab4262bb9ebc21b81e29c622d7c6336"
         },
         {
           "column": "N",
           "header": "COMMERCIAL TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d96bec8d231f9a9ffaba7bb72824b90e33deb0917badc3fd6e253cd982a3b261"
+          "proposed_hmac": "2f0c65535b578709cf777881d06ac7af57a6a44a10fc5415b02a824ca50957a6"
         },
         {
           "column": "O",
           "header": "REQUIREMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "47778ed9914c42d9e8418625cbd93ef3f864375561faa49a260b1069edfc9fb8"
+          "proposed_hmac": "0c9eb58043cadaecdd06cc6bbe4c212a8b520e6c47e29fc6d26feb22578768ca"
         },
         {
           "column": "P",
           "header": "HUMANOID RELATIONSHIP",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0b49fced90434618d1be4d5f8014f91b2934be12e6140fe2089ee5e893eb5f55"
+          "proposed_hmac": "038493120bb348a308e36884aed7fcb423a509b98b8003cb5a3ac075d5140929"
         },
         {
           "column": "T",
           "header": "SOURCES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0c146a84aee5c72d2019be44c3972b07c7a434befd747f27482299b8d22a8b02"
+          "proposed_hmac": "b1b35c4d637dfa9cb34d3987ff72e6d1efc5f8ea21f8842a39a6f55a072fce6f"
         },
         {
           "column": "U",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "dc1b5d70308b6fb1617d3b9f6bacba801449bb044f0d8faed629d60f4874ade8"
+          "proposed_hmac": "041244bea88cb8d5935093b4f0340570d0ff51ec537cf3dfce6d7a1270b67f35"
         },
         {
           "column": "V",
           "header": "REVIEW STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e6abdf5b7393d21bf109587f4c2fe012c9a16e49064a0cc3f7a11c243f52974d"
+          "proposed_hmac": "7e25e851e44f88a6e21c1ef2e81d21d98994efcee94034b0b231fe96cbc68f32"
         }
       ],
       "sources": [
@@ -2160,7 +2161,7 @@
         "key": {
           "column": "A",
           "header": "MODEL ID",
-          "value_hmac": "449dc1f90571a4a048c1684d6e8b31b6804279f623e09c44faef7e87b9f1c338"
+          "value_hmac": "4a171190268af7d5484958dadf4bce44e508ff2d96e4ca1400d467c935e89a10"
         }
       },
       "cells": [
@@ -2169,119 +2170,119 @@
           "header": "MODEL ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fd947f019434acaf5775f3f8208b950b077bc5afd52b05a32530d49b46334d20"
+          "proposed_hmac": "e1b87d400294fbad99ffb27011db365330a9b47ce786be80c1211a8bb0b0cbc2"
         },
         {
           "column": "B",
           "header": "NAME",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "83dd1124e08aec82cebf3ecd340f99a030643e399c01abcd05e757ecd148433f"
+          "proposed_hmac": "dcc667779dc80c988fb3e21f85afe2f1113f2165b642ea41d6112dab32d14d4f"
         },
         {
           "column": "C",
           "header": "VERSION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "48aa168a2147dc89264e64bb75808eeace093503014a2a9e0cd843879e8a96b2"
+          "proposed_hmac": "3fcfbf879e471ae7d334ef213f7d138ce0d79ae94c9ff751f75853487fc131d4"
         },
         {
           "column": "D",
           "header": "MANUFACTURER",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e5c59fa716f6f75a83d3fa1673729df22b3c176688555a33af9d65ff46bac46d"
+          "proposed_hmac": "830a7efdb13f069fb56bf30cb0e41622de1cf41dc52bef8a66f8a7f1187f3410"
         },
         {
           "column": "E",
           "header": "FAMILIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "41a0d0025b4959fc40e26c4c73e90313c9515b52c9b318356b0ffd3c804d3d1f"
+          "proposed_hmac": "4e5b7c2a60b0131d2ab6b9feaa52486a7eac5f050266f2f867b1d7001f4af032"
         },
         {
           "column": "F",
           "header": "ARCHITECTURE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "66916862c0db565bb186d033979e3c82c41afd41a93b26dd1428e3666a5b340d"
+          "proposed_hmac": "2a4e1d8918c0558e9fad8d298c247a0cc4c9d19f00d455e94146ffe4500106ad"
         },
         {
           "column": "G",
           "header": "PURPOSES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ea2134817f069c059a5dbf767678146d00a48657dea70473036c492522b84099"
+          "proposed_hmac": "2bbc2a7145cb7eb652bf0477d71c84fc948db3332bd7425b5ec598e9ac3ceb45"
         },
         {
           "column": "H",
           "header": "TASKS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b49e3e7e3b052dec696142acfeac51c4ea4c933274dce3526fc8ac8717b23b3c"
+          "proposed_hmac": "736a89409c64aeb5b31a6a8509e685de326a9408802b66d62ebf95f843d4e99d"
         },
         {
           "column": "I",
           "header": "ENVIRONMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0ac28118816c3ff16f48904ecb95abced02f2b7ac2ebdf0aa5b6fa639336a985"
+          "proposed_hmac": "370666a34c474c9c9eee539f2f555a1c3a4af7d01d1cdcdfdb7aae3842157ea4"
         },
         {
           "column": "L",
           "header": "CAPABILITIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cd85c67f099a8bd60218db86d8621ecddc95dd260a8dcd2641801af3b226d1ea"
+          "proposed_hmac": "628b5b2dbeeddb19add686004cc4af7a65b29f711269f3f3a669f52b7fafcd45"
         },
         {
           "column": "N",
           "header": "COMMERCIAL TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1b21fd56ee3f54bfc59786625bac9b31701cdcd61ea1c1f5f6bb5198cc013a47"
+          "proposed_hmac": "a078dfab703479be0e1a3acc3d2c1db7e501512426428bd51d6cffe95e710e8e"
         },
         {
           "column": "O",
           "header": "REQUIREMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cc15b8aa4a4a9e87a8516d46273a4a576967bb91381356be248c565e7d41dab2"
+          "proposed_hmac": "c5ff8452ca3f8327304e3f811a0fc60c459e870606c22dfca892cc9e76f49696"
         },
         {
           "column": "P",
           "header": "HUMANOID RELATIONSHIP",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3d94b87086e933603a957c4ea151e7ad1e1384e6236f797e5ff8f03af47bfbb4"
+          "proposed_hmac": "0afe4a4e1bfc6c205d2aea53065f39daf37311c0b23da35bbeab48540c03b296"
         },
         {
           "column": "S",
           "header": "OFFICIAL URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "16ea511d732e059a3c57744ccc77b18b72d0c09a08f6fd18027b603513e4a73a"
+          "proposed_hmac": "6c1783943da3030a258203accd7d6dfa98d308605a3f08be22fc636204b671fc"
         },
         {
           "column": "T",
           "header": "SOURCES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "790422c4160b10fe5f04a5b83ca1c958004267bd048fdd1fdfccf1c6cc3562ee"
+          "proposed_hmac": "1d1c5ae6dbbf73de835ab8557749cd0423f081cae25f12454343c5cf0d96bca9"
         },
         {
           "column": "U",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5e2f97a609f6fd72c0f084c9bd21c54b45e89dd34e8ebabace03f839f2022e16"
+          "proposed_hmac": "249423a103b756186ef9070e6ef2ff883c9cded17a45666d0fefce78b84c5752"
         },
         {
           "column": "V",
           "header": "REVIEW STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "bab5e4b7f222d296a29ba564bfbb91713785eaca73c9451ddac36fcf363621d6"
+          "proposed_hmac": "0851e41127d195f5ae9915ab27d741a60fe65fb103719085254ae8b39f41fa9a"
         }
       ],
       "sources": [
@@ -2303,6 +2304,47 @@
     },
     {
       "op_id": "op-023",
+      "item_id": "or-m-deep-robotics-p50",
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 23,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "b93b51ed880e677353157b95e7c7d78013ac495b0716b409d85e9b624a9f8dc4"
+        }
+      },
+      "cells": [
+        {
+          "column": "E",
+          "header": "PLATFORMS",
+          "private": true,
+          "proposed_hmac": "1603427761494f47f01a36d17c150d65d99b91ef6b332609d663f66f9758c37d",
+          "expected_previous_hmac": "2006be5d29d160f1441840e7f0ad2637c34b889a427d2afefd9fc7fe2ae97be1"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "a50a1535c91101b32fc92fb0023e729c2734222dc206a1630c9759659a165c8a",
+          "expected_previous_hmac": "1412cd116a176d51da8c969dc1840c6b0379054aad4933eb53c9965d6d81ddde"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.deeprobotics.cn/products/detail/11.html",
+          "publisher": "DEEP Robotics",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
       "item_id": "or-m-hakuou-autofork-walkie",
       "kind": "append_row",
       "sheet": "Other Robot Models",
@@ -2312,7 +2354,7 @@
         "key": {
           "column": "A",
           "header": "MODEL ID",
-          "value_hmac": "d6667dfd9f52a59473caae462a991608ded50a3a5ae41ed864ca5eb512cc87ac"
+          "value_hmac": "221622db132396577d247f7fabcc44238b16204dfc9f082f562b4d16b44d7e20"
         }
       },
       "cells": [
@@ -2321,133 +2363,133 @@
           "header": "MODEL ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6858a7dc248f9f67c7df7e99efc7ea7d7914d671463a6211f6624099fd3d593e"
+          "proposed_hmac": "43081dc1139f2ef26fb6ebd69a2b767f748867077baefa8f7e9a89652acdcf10"
         },
         {
           "column": "B",
           "header": "NAME",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f0ddeaa7d69820f9851b3d3cb390ba8ac762fd89cecbe269320ad5b75a78e5bf"
+          "proposed_hmac": "740449c98682cf4478fd055c40d373ce6d01878ae5ffdec29fc779c880b8afde"
         },
         {
           "column": "C",
           "header": "VERSION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2cdf869c634cfdb1dcccadfd55621d427268e4404e45c4f318a3691705301bef"
+          "proposed_hmac": "577ea6f3be834de3df715a7d805cc1a8338973719bf68a8414ee9eb95c7b021d"
         },
         {
           "column": "D",
           "header": "MANUFACTURER",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cd3d48e13cd8460a0d5386bb9817da73eafa8eb9e6a4923b23919725c27ead05"
+          "proposed_hmac": "e52bfb193bbddb9c0313553acb9b49fdb2626ba0578cb8617d94d7203410145f"
         },
         {
           "column": "E",
           "header": "FAMILIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d92ebf56236978886272162529cfc451c45ba90dae51fbaccc540c6e7b6533f3"
+          "proposed_hmac": "990729ceb0373ae77b376f707899e2744b97604d81db2ef8f08c0eaefdc8dc68"
         },
         {
           "column": "F",
           "header": "ARCHITECTURE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b4b5d339b7df46cdc385527969a63c4225629fae91812462a9a494a15af8dd06"
+          "proposed_hmac": "ab35fe019c90e3f188f4ed602a5d49a331fa647cea8f7555012d3c516e6c4aa4"
         },
         {
           "column": "G",
           "header": "PURPOSES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c124ee091ea119fb77a05234075081ca0b92dcb34bfe9a60c25946ba92fb4901"
+          "proposed_hmac": "ffa584e55c891365f01e17c61f227d571fc7e044da828e76ddae828eebcf7422"
         },
         {
           "column": "H",
           "header": "TASKS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "396ac9cbc12b70cac320c6ec05c2e72c695d9f3fa488e0a6f12e88b41354ad60"
+          "proposed_hmac": "47419d4a2784711893de267a3b5e13201c1af8eddd4c7eaf4dc305a9bb79d81f"
         },
         {
           "column": "I",
           "header": "ENVIRONMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b5ba8a116b6dea26e91a337f97c167441054e741177dcd82aeb058aeb987f8a2"
+          "proposed_hmac": "18c02a74cdf1e1eaf9e2714ca84ff979e8977a2002aa972f9b1214e67804f887"
         },
         {
           "column": "K",
           "header": "HUMAN ASSISTANCE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b851e4bf35cbebb9f9176d95d647637bef4c092231ec8744121ca5faf0c38307"
+          "proposed_hmac": "e36ed336c0eee263fa632f17f76c12fe137bec7bf078aee1fb52bcda84cb443b"
         },
         {
           "column": "L",
           "header": "CAPABILITIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ea1c117c8b916937cabed122a12f51302fc89739a370311e7e7fbc9b7fa43078"
+          "proposed_hmac": "2213f675504bc3dc26dd34e355520080fc0c3314ce3c9b77641f65155c911c79"
         },
         {
           "column": "M",
           "header": "AVAILABILITY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8707def7e916d69f28c4c44427c0b890f1d402c677db816766d08a74f5e33bbf"
+          "proposed_hmac": "617ee45304f466814f7dec96c7810d8e65d6f7bbe7d0d1563aa4a0db27d26018"
         },
         {
           "column": "N",
           "header": "COMMERCIAL TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "babdee902951aaa40c75f36faff75648da670ac67d213c9d451ceba3f32f05a5"
+          "proposed_hmac": "3feec93e237ebca9936f082facb51ecc4127bb1f958d52651456ba47c2b13d57"
         },
         {
           "column": "O",
           "header": "REQUIREMENTS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a2c9f0e1594751734be4da0f6a75ec09377ec76ca771003021da5914f0f0c65e"
+          "proposed_hmac": "e2d3b8821f86c1ea89abffb630bbff94da8b97bec4eedf5f7c29a398094e3803"
         },
         {
           "column": "P",
           "header": "HUMANOID RELATIONSHIP",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "85e3f3ea921ecf35fbaeb0799e694ef9430c0f96883f18448b228f3170e1441d"
+          "proposed_hmac": "024cbe517c6dcabdc168e7364d1fdb5b8d8f03abff101bddf74bd262fdfc65ca"
         },
         {
           "column": "S",
           "header": "OFFICIAL URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "31b95c74e5074740c03a8c1951cc8fb520f681118152796b1ed271462f19aba3"
+          "proposed_hmac": "eb16ba0f81003efc39cc67c85f371df777f989dc39e12996979ddcb50f5560f2"
         },
         {
           "column": "T",
           "header": "SOURCES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "aed5bd6a611cbda47400657fefb77eb313df7452430847b39a12e15527730f05"
+          "proposed_hmac": "9f216b257c275a63e6a631df309c077885dc5efa8c82c81c0eadfac7fc4091f7"
         },
         {
           "column": "U",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c49444121310ce2842299bf993ec29b2aa929860f3c64133dbb3cb5b4520f886"
+          "proposed_hmac": "2a1e68b0652d88c34c2a83b820f0a225b021134c148ea98db4c1b3db64b0ce71"
         },
         {
           "column": "V",
           "header": "REVIEW STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6acba59a50a7c2843008565c2a22a0d52258d7df7f5f938c0e81672fa175a634"
+          "proposed_hmac": "9e42a0334c70a0456bc179790705bc26d8ecbf1ea9951f57eadb93e65c6af699"
         }
       ],
       "sources": [
@@ -2460,7 +2502,7 @@
       ]
     },
     {
-      "op_id": "op-024",
+      "op_id": "op-025",
       "item_id": "or-c-saddle-creek-modesto-pixmo",
       "kind": "append_row",
       "sheet": "Other Robot Cases",
@@ -2470,7 +2512,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "f0eb498fed1769a7c93905eac7b53bb88ed9241e7b637402a509cd6434a54aa4"
+          "value_hmac": "bc6be8213f6145ed30cd95fab11cd6902e885b8d02456974c587d29f161f05e5"
         }
       },
       "cells": [
@@ -2479,119 +2521,119 @@
           "header": "CASE ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "67f4ffa400e0bedc43f8f8b2a066791d923b21554cd4e36913165964dfe1a572"
+          "proposed_hmac": "76038a1f77623cba0f32f49370088142227ccdf5d6714199af11e80e4adc134f"
         },
         {
           "column": "B",
           "header": "TITLE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3f73a41066bced2ff0aeee6087f9f37c222b422ef44ebc2ef2b53960940ea159"
+          "proposed_hmac": "b236663fe58ee21cb12c65591e64baa4d21eb1f7908602d55e656df58126f3f9"
         },
         {
           "column": "C",
           "header": "OPERATOR",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "13a6e5cd92372f5b450c8a2d5f3528ace6b555be2fef17f26e7ab32bc09132ff"
+          "proposed_hmac": "2cf88e3ab8ca9c61df583ab01266f5689ae2fcf7dd7e979e9d3499a467ba85a0"
         },
         {
           "column": "D",
           "header": "SITE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "accdf0a15620dbc0cb424d29b2ba957d3f164826906dc518fd7b5d49f3f2a861"
+          "proposed_hmac": "cecae69a2f8e651ac119e2379bb078d5d3a38cdaddba9e2cbcdb862d42cc5867"
         },
         {
           "column": "E",
           "header": "COUNTRY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5d3433447bd0c1439576a2ed462b46ac550d820b16067b4c902bc4317bc85d2d"
+          "proposed_hmac": "11813f595e21d4c9a6922d3eff4e9340f715dba8dbcca90637fc6f2594681a82"
         },
         {
           "column": "F",
           "header": "MODEL IDS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ba71da679904f7eff622ee1b259ec28c9ad352f4b5a7792aa4a62df2f4cd09e0"
+          "proposed_hmac": "9d300c4b9c7dedf54d8f87b207e05540cac82b92c4bc25859947976df0cda936"
         },
         {
           "column": "G",
           "header": "FAMILIES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a925a55d3f06398202a8dcc70948c7f5ba5fc366591c63c588dae49f80edae16"
+          "proposed_hmac": "d5f2690e82f984e96bc7edc5bc7f89ce541e91800e2cdacc8a98a1312ef09c82"
         },
         {
           "column": "H",
           "header": "TASK",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c57f67716a1af3f497e4c9d967f3286790d9ef2a0575b3aa343b3eb1b92f59dd"
+          "proposed_hmac": "dc540a146fdd52e989c785032bf137326aad041ac7bef8a7b23546c8c1c0e9af"
         },
         {
           "column": "I",
           "header": "SECTOR",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f8f762923e55280b9b3c66ba7cfd000a42ae9b73451f47cc02d0497b066cd742"
+          "proposed_hmac": "752abaec57a6d58ba95fdccc776446cfcfc675e8f8f434ea62b9df3ab272e371"
         },
         {
           "column": "J",
           "header": "STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6251cacc0e483bb3f83d6a643924aab3b7066c0ed76b33f5593609808c90adfc"
+          "proposed_hmac": "a840a07838762db26e4a701e6b0d9872bd2d5f20b2a78a82e0f6a57d00336bf9"
         },
         {
           "column": "L",
           "header": "EVIDENCE ORIGIN",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0761e512266bcbac9988ca2b8270c6b8cfa6d2aad4e2c2c4308b5a71eb5602ae"
+          "proposed_hmac": "2676adf545ea8e04f4e82a945cd4addfbddeca6a473ba7b0b20971800914e801"
         },
         {
           "column": "M",
           "header": "REPORTED DATE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ce0cac91102c6fcccce26cbb914e38ef7a7ec13d82c8eab97792fd313d94f62e"
+          "proposed_hmac": "1c1b6583dd0d783fe6b5e59b9a66cd379888f644cff0f1f4310795f7631098ba"
         },
         {
           "column": "O",
           "header": "DESCRIPTION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "92c1d6bdc42d46a6936ae250b107e38326389c1bb7abcc1999488b034315e858"
+          "proposed_hmac": "77bf14164f2894317d5e3ee6ab121ab93c8f2211edaa3b6ea12d27a0e047cb63"
         },
         {
           "column": "P",
           "header": "HUMANOID COEXISTENCE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "942afa038424be2c9a40e9cd7b01df2ad1f70c0ffdc656e686a832b65bf9ad73"
+          "proposed_hmac": "8e452bd30e4d4304110c74fc32a98947cca04f815c865d415b0dc6b14fa39b3a"
         },
         {
           "column": "Q",
           "header": "SOURCES",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "40246a03f218f836815cd5761f1393e9ba546e8b7d8f97b626c5bbcb5d9d86e6"
+          "proposed_hmac": "c6c9865a52f9c35251e8ec19393b2f522fa5f1b2ece9105d3d3bf047c92965ea"
         },
         {
           "column": "R",
           "header": "LIMITATIONS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c5f18363c8ae194fbffafeac528a9595d40472538fcf1435cc37a4a1c82375bd"
+          "proposed_hmac": "d359fdd0c884e7ed7161a275988ace4266a334f397d52e1b9d763ed3a433ffa8"
         },
         {
           "column": "S",
           "header": "REVIEW STATUS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "188d336994d6258a79b7a876417fc9c9bca6514f1e0a23ca7cc93499a30586c5"
+          "proposed_hmac": "3d1e4c467cded772d96109639ed3f042f59d215a5c48de08842a29343100721e"
         }
       ],
       "sources": [
