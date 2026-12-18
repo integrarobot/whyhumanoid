@@ -16,6 +16,7 @@ const labSources = {
   rapier: ['tools/simulators/rapier.html', 'simulators/assets/rapier/lab.js'],
   g1: ['tools/simulators/humanoid-workcell.html', 'simulators/assets/workcell/workcell.js'],
   asimov: ['tools/simulators/asimov-1.html', 'simulators/assets/locomotion-lab.js'],
+  skills: ['tools/simulators/humanoid-skills.html', 'simulators/assets/humanoid-skills/skills.js'],
   physical: ['tools/simulators/physical.html', 'simulators/assets/physical-lab.js'],
   guided: ['tools/simulators/task-lab.html', 'simulators/assets/task-lab.js', 'simulators/assets/task-lab-core.js', 'tools/simulators-view.mjs'],
   calvin: ['tools/simulators/landing.html'], ramp: ['tools/simulators/landing.html'], newton: ['tools/simulators/landing.html', 'simulators/assets/newton-playback.js'],
@@ -28,7 +29,7 @@ const labSources = {
   manipulation: ['tools/simulators/manipulation-runs.html', 'simulators/labs/manipulation-runs/manipulation.js'],
 };
 // Labels the workbench adds or renames (simulator-workbench.js).
-const workbenchLabels = ['Run', 'Pause', 'Step', 'Reset', 'Export', 'Speed', '3D', 'Side', 'Top', 'Fit', 'Full screen', 'Info', 'Sideways', 'Turn'];
+const workbenchLabels = ['Run', 'Replay', 'Pause', 'Step', 'Reset', 'Export', 'Speed', '3D', 'Side', 'Top', 'Fit', 'Full screen', 'Info', 'Sideways', 'Turn'];
 // Native buttons the workbench hides behind Run, Step, Reset and Export. Instructions must never name them.
 export const HIDDEN_NATIVE_LABELS = ['Run policy', 'Play sequence', 'Next step', 'Run solver', 'Reset arm', 'Run drive', 'Play run', 'Play trace', 'Run physics', 'Run experiment', 'Run physical task', 'Run task in MuJoCo', 'Load model (19 MB)', 'Run forecast', 'Download forecast JSON', 'Reset pose', 'Export JSON'];
 // Optional practical help on a profile. A profile that has a guide must fill every field.
@@ -182,7 +183,7 @@ export const setupGuidesLabel = (ed, short = false) => (short ? ed.nav.setupGuid
 
 /** Lab ids that the given dedicated lab page hosts. */
 export function labIdForPage(profiles, name) {
-  const map = { 'humanoid-workcell': 'g1', 'asimov-1': 'asimov', 'rwm-lite': 'forecast', 'palletizing-flow': 'palletizing', 'manipulation-runs': 'manipulation' };
+  const map = { 'humanoid-workcell': 'g1', 'asimov-1': 'asimov', 'humanoid-skills': 'skills', 'rwm-lite': 'forecast', 'palletizing-flow': 'palletizing', 'manipulation-runs': 'manipulation' };
   const id = map[name] ?? name;
   if (!profiles.some((p) => p.id === id)) throw new Error(`No workbench adapter for lab page ${name}`);
   return id;

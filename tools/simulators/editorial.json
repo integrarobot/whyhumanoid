@@ -452,6 +452,83 @@
       ],
       "limits": "A research policy on a source model. It does not predict the real robot's walking, stability or safety."
     },
+    "skills": {
+      "title": "Pick up, carry and deliver a box with the G1",
+      "routes": [
+        "/simulators/labs/humanoid-skills/"
+      ],
+      "computes": "Live physics: MuJoCo computes the G1, the free box and every contact in your browser at 1 ms steps, while a published depth policy sends motor torques. Delivery is scored at every step against the target you set.",
+      "purpose": "See why a humanoid that picks up a box can still fail to deliver it, and test how the starting position, mass and friction change the outcome.",
+      "outcome": "Two runs on one clock with separate pickup and delivery criteria, each failure with its time and evidence, plus seeded batches, a push test and exports you can check.",
+      "prerequisites": "A computer with WebGL. The recorded comparison loads first; the model and engine load when you start a run, about 15 MB. No account or GPU.",
+      "quick": {
+        "text": "Press Play the recorded comparison. Then open Fresh run and press Run simulation.",
+        "controls": [
+          "Play the recorded comparison",
+          "Fresh run",
+          "Run simulation"
+        ]
+      },
+      "steps": [
+        {
+          "text": "Press Play the recorded comparison, or Replay in the transport bar, and watch both runs on one clock. Use Jump to release A and Jump to release B in the Compare tab to see each box as the hands open.",
+          "controls": [
+            "Play the recorded comparison",
+            "Replay",
+            "Compare",
+            "Jump to release A",
+            "Jump to release B"
+          ]
+        },
+        {
+          "text": "Open the Results tab and read pickup and delivery separately. Each failed criterion has a Jump button to the moment it failed.",
+          "controls": [
+            "Results",
+            "Jump"
+          ]
+        },
+        {
+          "text": "Open Fresh run, change the box offset, mass or friction, and press Run simulation. Set the zone and tilt tolerance in the Target tab first if you want a different goal.",
+          "controls": [
+            "Fresh run",
+            "Run simulation",
+            "Target"
+          ]
+        },
+        {
+          "text": "Open Batch, press Show sampled inputs to see what the seed draws, then Quick test or Run batch. Use Recompute in 3D on any row to replay it.",
+          "controls": [
+            "Batch",
+            "Show sampled inputs",
+            "Quick test",
+            "Run batch",
+            "Recompute in 3D"
+          ]
+        },
+        {
+          "text": "Open Push and press Run push test to compare a pushed run with a control run, then use Files to download and check any run.",
+          "controls": [
+            "Push",
+            "Run push test",
+            "Files"
+          ]
+        }
+      ],
+      "firstChange": "Run X −5 cm and X 0 cm with everything else unchanged: both lift the box, only one usually puts it down upright inside the zone.",
+      "output": "Pickup needs the box more than 0.30 m above its start, held with palm contact for more than 2 s, no fall and motor effort within caps. Delivery is checked only after pickup and release: the whole box footprint inside the zone, on the ground, tilted at most the tolerance and settled for the final dwell window. Errors and cancelled runs are never counted.",
+      "export": "A versioned JSON with model, policy, engine and code hashes, units, inputs, target, thresholds, per-criterion results and a 50 Hz trace of joint positions, actions, box pose, velocities and contacts. Loading checks every field and refuses stale or altered files.",
+      "next": [
+        [
+          "Back to the physical pickup task",
+          "/simulators/#task-lab"
+        ],
+        [
+          "Make a humanoid work in a cell",
+          "/simulators/labs/humanoid-workcell/"
+        ]
+      ],
+      "limits": "One published research policy in simulation. It does not establish industrial reliability, safety or how the real G1 would handle a box."
+    },
     "physical": {
       "title": "Physical robot tasks",
       "routes": [
