@@ -484,3 +484,11 @@ test('notes and related-software markers require a blank separator after physica
     assert.throws(() => normalizeTab(spec, [[...COMPONENT_HEADERS], row(), [marker]]), /blank separator/);
   }
 });
+
+
+test('related software cannot be silently absorbed into catalogue notes without its separator', () => {
+  const values = layout([row()]);
+  let at = values.findIndex(r => /^RELATED SOFTWARE/.test(String(r[0] ?? '')));
+  while (values[at - 1].every(v => String(v ?? '').trim() === '')) { values.splice(at - 1, 1); at -= 1; }
+  assert.throws(() => normalizeTab(spec, values), /blank separator.*related software/);
+});

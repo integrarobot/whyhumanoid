@@ -371,3 +371,16 @@ test('CLI simulate does not save a Components snapshot that would consume the se
   const ok = run('prepared.json', 'safe.json');
   assert.equal(ok.status, 0, ok.stderr); assert.equal(existsSync(join(dir, 'safe.json')), true);
 });
+
+
+test('Components preflight and readback reject a software marker swallowed by the notes block', () => {
+  const { plan, payload } = componentsPlan();
+  const before = componentsBasis(); before.Components.splice(2, 0, []);
+  let at = before.Components.findIndex(r => /^RELATED SOFTWARE/.test(String(r[0] ?? '')));
+  while (before.Components[at - 1].every(v => String(v ?? '').trim() === '')) { before.Components.splice(at - 1, 1); at -= 1; }
+  const check = preflight(plan, before, payload);
+  assert.ok(check.problems.some(p => /Components: simulated/.test(p)));
+  assert.ok(!JSON.stringify(check).includes('FX-NOTE-CONTENT-DO-NOT-PRINT'));
+  const after = simulate(plan, before, payload);
+  assert.ok(readback(plan, after, payload, before).differences.some(p => /Components: written/.test(p)));
+});

@@ -105,7 +105,7 @@ The same preparation/receipt/rebase sequence applies when a product append would
 
 Before a future authorised write, read the current native metadata, perform and reread the bounded preparation, then rebase the still-unwritten plan against that prepared basis and regenerate its private payload as above. The old basis time and payload are not a preparation receipt. Preserve existing record IDs and every neighbouring/parallel block.
 
-`preflight` now parses the simulated Components products and related-software blocks with the import normalizer and `componentProblems`. A missing separator or invalid product makes it fail before any write. The CLI `simulate` command applies the same preflight gate before saving its private output. `readback` repeats the strict check on the actual resulting block. Fixed diagnostics do not print values from an invalid note block. The in-memory `simulate()` helper remains a mechanical copy operation; its output alone is not write approval.
+`preflight` now parses the simulated Components products and related-software blocks with the import normalizer and `componentProblems`. A missing separator before the notes or related-software block, or invalid product data, makes it fail before any write. The CLI `simulate` command applies the same preflight gate before saving its private output. `readback` repeats the strict check on the actual resulting block. Fixed diagnostics do not print values from an invalid note block. The in-memory `simulate()` helper remains a mechanical copy operation; its output alone is not write approval.
 
 ## Private payload and its delivery
 

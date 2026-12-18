@@ -13,3 +13,10 @@ Updated 18 December 2026. This correction changes code, tests and the public han
 | F7 | Reopened the original LinkedIn article on 18 December: its header explicitly says Published Dec 17, 2026. That supports the unchanged publication date independently of the review date. The exact URL/locator is in review-confirmations.json. |
 
 The recorded positions may have changed through concurrent work. No one should execute this historical content plan directly: reread the current native metadata, perform and check an authorised preparation, rebase the unwritten plan and payload, and only then seek promotion to awaiting_write through the normal workflow. This PR authorises none of those native or production actions.
+
+
+## Non-blocking follow-up N1 from the second review
+
+The second read-only review approved commit d311f49cd4 and considered F1–F7 resolved within the stated scope. It also identified a pre-existing, non-blocking gap: without the separator between notes and related software, the software marker/header/entries could be consumed as notes.
+
+This follow-up closes that gap in the same parser with a fixed-text error when RELATED SOFTWARE appears inside the notes loop. Two synthetic regressions reproduce the previous silent absorption and require both direct import parsing and workbook preflight/readback to reject it without disclosing note text. The contract now names the two guarded block boundaries precisely. This changes neither valid block layouts nor access, plan values, native preparation or publication status.
