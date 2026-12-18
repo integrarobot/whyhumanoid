@@ -1234,7 +1234,7 @@ ${renderComponentsCategory(cm, { index: CATEGORIES.indexOf(c) + 1, total: CATEGO
 ${serviceHtml(c.service)}`;
   return catPage(c, model, body, `Components: the building blocks of embodied intelligence. All ${cm.total} hardware products, grouped by function from perception and hands to motion, compute, energy and materials, listed free with maker, status and sources; full technical passports, technical filters and comparisons are free.`, {
     title: 'Components: the building blocks of embodied intelligence · whyhumanoid',
-    head: `${componentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
+    head: `${componentsHead()}<link rel="stylesheet" href="/assets/components-report.css?v=${assetVersion('assets/components-report.css')}"><link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     // The anatomy section (tools/anatomy-view.mjs): a module that loads three.js only on this page.
     tail: `${componentsTail()}\n<script type="module" src="/assets/anatomy.js?v=${assetVersion('assets/anatomy.js')}"></script>`,
     wide: true,

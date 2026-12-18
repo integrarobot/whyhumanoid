@@ -194,15 +194,19 @@ function head(cm, c) {
   const n = cm.coverage.counts;
   const pub = cm.products.length;
   return `<header class="cx-head">
+<div class="cx-intro"><div>
 <p class="kicker">Category ${c.index} of ${c.total} · Components${c.badge}</p>
 <h1>Components</h1>
 <p class="lede">The building blocks of embodied intelligence.</p>
-<aside aria-label="Industrial diversification report">
-<p class="cta"><a href="/es/diversificacion-industrial/solicitud/" hreflang="es">Request an industrial diversification report →</a></p>
-<p>Which robot parts could your factory make, and who might buy them? <a href="/industrial-diversification/">See scope and pricing</a> · Request form in Spanish</p>
-</aside>
 <p class="ask">Compare parts by function, check the conditions behind each rating and see which manufacturing sites and processes the sources identify.</p>
 <p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products are free.</b> Explore full technical passports, specifications with their conditions and sources, integration requirements, limitations, prices, technical filters and side-by-side comparison. No account is needed.</p>
+</div>
+<aside class="cx-report" aria-labelledby="cx-report-title">
+<h2 id="cx-report-title">Industrial diversification report</h2>
+<p>Which robot parts could your factory make with its existing equipment? Identify potential buyers and see who already supplies them.</p>
+<div><a class="cx-request" href="/es/diversificacion-industrial/solicitud/" hreflang="es">Request a report (ES) →</a><a href="/industrial-diversification/">Scope and pricing</a></div>
+</aside>
+</div>
 <nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a>${cm.manufacturing?.profiles.length ? '<a href="#manufacturing">Manufacturing</a>' : ''}<a href="#catalogue">Catalogue</a>${cm.suppliers?.suppliers.length ? '<a href="#suppliers">Suppliers</a>' : ''}<a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
