@@ -7636,7 +7636,7 @@
       "editions": [
         "source:undated:lerobot-reader"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 1,
       "cells": 3,
       "private_cells": 3,
@@ -7645,6 +7645,47 @@
       "private_payload": {
         "sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4",
         "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-lerobot-reader-01",
+        "public_plan_sha256": "a9576d4858235882647e0f27d251bcbf7704707e99bae070f2836f7696602603",
+        "private_payload_sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "a0e865b38410f5ba8ba2ac3d8f7a896eb54581e1",
+        "plan_pr": 971,
+        "ci": 50237798650,
+        "workbook_modified_time": "2026-12-18T06:42:28.649Z",
+        "cells_written": 3,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-lerobot-reader-01",
+        "public_plan_sha256": "a9576d4858235882647e0f27d251bcbf7704707e99bae070f2836f7696602603",
+        "private_payload_sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 973,
+        "commit": "0b8b5cdb9da3203eab4f1138c15be6ac6ddb65f1",
+        "ci": 50242974790,
+        "pages": 50246528617,
+        "checked_at": "2026-12-18T07:16:50.228Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "3b406f84bee732bd0467d2befeeb816462a3aa21a2d6cab6ec5dd5f88b0a334f",
+        "scope": "Atlas and MCP published in #972. Verified browser loader after the complete-file fix in #973. No D1 import.",
+        "atlas_pr": 972
       }
     },
     {
@@ -8083,7 +8124,7 @@
       "editions": [
         "source:undated:rerun-viewer"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 1,
       "cells": 3,
       "private_cells": 3,
@@ -8092,6 +8133,46 @@
       "private_payload": {
         "sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
         "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-rerun-viewer-01",
+        "public_plan_sha256": "51f843db8229f9bbafa48eee0734062831af864af39fb00846eb2a282260a520",
+        "private_payload_sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "b63c01cfe3bdc398a64de28d2c2c47cb8272826a",
+        "plan_pr": 970,
+        "ci": 50237272423,
+        "workbook_modified_time": "2026-12-18T06:13:56.173Z",
+        "cells_written": 3,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-rerun-viewer-01",
+        "public_plan_sha256": "51f843db8229f9bbafa48eee0734062831af864af39fb00846eb2a282260a520",
+        "private_payload_sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 972,
+        "commit": "9d1bb4abb4cd129c6f8e50c2d1638d025edff133",
+        "ci": 50238900176,
+        "pages": 50242418875,
+        "checked_at": "2026-12-18T07:16:50.228Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "3b406f84bee732bd0467d2befeeb816462a3aa21a2d6cab6ec5dd5f88b0a334f",
+        "scope": "Static Simulators atlas and public MCP. No D1 import."
       }
     },
     {
@@ -8582,7 +8663,7 @@
       "editions": [
         "source:undated:pinocchio-browser"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 1,
       "cells": 3,
       "private_cells": 3,
@@ -8591,6 +8672,46 @@
       "private_payload": {
         "sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e",
         "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-pinocchio-browser-01",
+        "public_plan_sha256": "9f836f0094d19de17c401da68c1528305f09fecf358e74a35b8c45337da3c602",
+        "private_payload_sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "0d70cb6c35ebe11d1e0a67929ec0fe787fe603e7",
+        "plan_pr": 967,
+        "ci": 50235685787,
+        "workbook_modified_time": "2026-12-18T06:07:49.983Z",
+        "cells_written": 3,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-pinocchio-browser-01",
+        "public_plan_sha256": "9f836f0094d19de17c401da68c1528305f09fecf358e74a35b8c45337da3c602",
+        "private_payload_sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 969,
+        "commit": "5028ede02da7be416fbaa1b7a2f6d2835ae7f7e3",
+        "ci": 50238889259,
+        "pages": 50241766164,
+        "checked_at": "2026-12-18T06:42:07.941Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "c84c7563cdecf3ff4c3e021051becfbaa2b68677c88ed38517e4c780b1707435",
+        "scope": "Static Simulators atlas and public MCP. No D1 import."
       }
     },
     {
@@ -8719,7 +8840,7 @@
       "editions": [
         "source:undated:browser-labs"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 2,
       "cells": 6,
       "private_cells": 6,
@@ -8728,6 +8849,46 @@
       "private_payload": {
         "sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
         "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-browser-labs-01",
+        "public_plan_sha256": "e8d3ee8cff185e73faf229631740df0def2c0a5d3071c8645263c0a91d95a444",
+        "private_payload_sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
+        "cells_checked": 6,
+        "differences": 0,
+        "neighbour_cells_checked": 18,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "f04b0a45018649d829a5cd442c9429739ed80468",
+        "plan_pr": 965,
+        "ci": 50234689877,
+        "workbook_modified_time": "2026-12-17T23:07:22.624Z",
+        "cells_written": 6,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-browser-labs-01",
+        "public_plan_sha256": "e8d3ee8cff185e73faf229631740df0def2c0a5d3071c8645263c0a91d95a444",
+        "private_payload_sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
+        "cells_checked": 6,
+        "differences": 0,
+        "neighbour_cells_checked": 18,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 969,
+        "commit": "5028ede02da7be416fbaa1b7a2f6d2835ae7f7e3",
+        "ci": 50238889259,
+        "pages": 50241766164,
+        "checked_at": "2026-12-18T06:42:07.941Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "c84c7563cdecf3ff4c3e021051becfbaa2b68677c88ed38517e4c780b1707435",
+        "scope": "Static Simulators atlas and public MCP. No D1 import."
       }
     }
   ]
