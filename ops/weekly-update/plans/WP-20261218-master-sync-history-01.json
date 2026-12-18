@@ -1,0 +1,1204 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-master-sync-history-01",
+  "created_at": "2026-12-18T14:30:00Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-18T11:49:22.681Z",
+    "native_read": "Claude read the private export of the master at its modified time 2026-12-18T11:49:22.681Z (all 70 active headers verified natively by Codex). Deployment Updates has 240 data rows and a grid of 241 rows: rows 242 to 248 need native capacity (append seven empty rows) before the write. recorded_at is the editorial receipt time of this review; Codex may keep it or set the actual write time by plan revision only."
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-17:kion-gxo-epinoy",
+      "url": "https://www.linde-mh.com/en/technical/News-Detail_5384832.html",
+      "title": "AI pilot project with automation technology from Linde MH successfully completed",
+      "published": "2026-12-17",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-14:atlas-energy-kodiak-permian",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+      "title": "Kodiak AI Launches Daily Commercial, Driverless Highway Service",
+      "published": "2026-12-14",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-16:locus-gxo-roermond-gbbrands-2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html",
+      "title": "GXO Deploys Tailored Locus Robotics Solution to Boost Productivity and Support Growth for GB Brands in the Netherlands",
+      "published": "2026-12-16",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-14:kodiak-ikea-dallas-houston-driverless-2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+      "title": "Kodiak AI Launches Daily Commercial, Driverless Highway Service",
+      "published": "2026-12-14",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-15:leju-lixing-rugao-roller-loading-2026",
+      "url": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+      "title": "Lixing and Leju bring humanoid robots onto the roller production line",
+      "published": "2026-12-15",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-30:lotte-world-tower-parking-guidance-2026",
+      "url": "https://www.news1.kr/industry/general-industry/6370790",
+      "title": "Humanoid parking guidance trial at Lotte World Tower underground parking",
+      "published": "2026-11-30",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-24:aeirobot-kgsteel-dangjin-2026",
+      "url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+      "title": "KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials",
+      "published": "2026-11-24",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "kion-gxo-epinoy",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-12-17:kion-gxo-epinoy",
+      "title": "History milestone for dep_kion_gxo_epinoy (records written and read back on 18 Dec 2026)",
+      "link": "https://www.linde-mh.com/en/technical/News-Detail_5384832.html",
+      "new_information": "One reviewed product_update milestone grouping the 2 Deployments record(s) already written by the morning owner from this source (additional_evidence, reported_results). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Existing case dep_kion_gxo_epinoy in Deployments (records read back on 18 Dec 2026)"
+      }
+    },
+    {
+      "item_id": "atlas-energy-kodiak-permian",
+      "number": 2,
+      "order": 1,
+      "edition_id": "source:2026-12-14:atlas-energy-kodiak-permian",
+      "title": "History milestone for dep_atlas_energy_kodiak_permian (records written and read back on 18 Dec 2026)",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+      "new_information": "One reviewed product_update milestone grouping the 2 Deployments record(s) already written by the morning owner from this source (reported_results). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Existing case dep_atlas_energy_kodiak_permian in Deployments (records read back on 18 Dec 2026)"
+      }
+    },
+    {
+      "item_id": "locus-gxo-roermond-gbbrands-2026",
+      "number": 3,
+      "order": 1,
+      "edition_id": "source:2026-12-16:locus-gxo-roermond-gbbrands-2026",
+      "title": "History milestone for dep_locus_gxo_roermond_gbbrands_2026 (records written and read back on 18 Dec 2026)",
+      "link": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html",
+      "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence, reported_results). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
+      "outcome": "planned",
+      "ops": [
+        "op-003"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Existing case dep_locus_gxo_roermond_gbbrands_2026 in Deployments (records read back on 18 Dec 2026)"
+      }
+    },
+    {
+      "item_id": "kodiak-ikea-dallas-houston-driverless-2026",
+      "number": 4,
+      "order": 1,
+      "edition_id": "source:2026-12-14:kodiak-ikea-dallas-houston-driverless-2026",
+      "title": "History milestone for dep_kodiak_ikea_dallas_houston_driverless_2026 (records written and read back on 18 Dec 2026)",
+      "link": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+      "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
+      "outcome": "planned",
+      "ops": [
+        "op-004"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Existing case dep_kodiak_ikea_dallas_houston_driverless_2026 in Deployments (records read back on 18 Dec 2026)"
+      }
+    },
+    {
+      "item_id": "leju-lixing-rugao-roller-loading-2026",
+      "number": 5,
+      "order": 1,
+      "edition_id": "source:2026-12-15:leju-lixing-rugao-roller-loading-2026",
+      "title": "History milestone for dep_leju_lixing_rugao_roller_loading_2026 (records written and read back on 18 Dec 2026)",
+      "link": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+      "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
+      "outcome": "planned",
+      "ops": [
+        "op-005"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Existing case dep_leju_lixing_rugao_roller_loading_2026 in Deployments (records read back on 18 Dec 2026)"
+      }
+    },
+    {
+      "item_id": "lotte-world-tower-parking-guidance-2026",
+      "number": 6,
+      "order": 1,
+      "edition_id": "source:2026-11-30:lotte-world-tower-parking-guidance-2026",
+      "title": "History milestone for dep_lotte_world_tower_parking_guidance_2026 (records written and read back on 18 Dec 2026)",
+      "link": "https://www.news1.kr/industry/general-industry/6370790",
+      "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
+      "outcome": "planned",
+      "ops": [
+        "op-006"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Existing case dep_lotte_world_tower_parking_guidance_2026 in Deployments (records read back on 18 Dec 2026)"
+      }
+    },
+    {
+      "item_id": "aeirobot-kgsteel-dangjin-2026",
+      "number": 7,
+      "order": 1,
+      "edition_id": "source:2026-11-24:aeirobot-kgsteel-dangjin-2026",
+      "title": "History milestone for dep_aeirobot_kgsteel_dangjin_2026 (records written and read back on 18 Dec 2026)",
+      "link": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+      "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
+      "outcome": "planned",
+      "ops": [
+        "op-007"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Existing case dep_aeirobot_kgsteel_dangjin_2026 in Deployments (records read back on 18 Dec 2026)"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "kion-gxo-epinoy",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 242,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "995469ce0f570a6909e224967f9576482a7c7cc2b305e7dd38fa6c30af34f09e"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "64bebec2714a0f910d9a7f675c48b392df32b50175f9781ad5281628b6fefc41"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e402753337fe421ba80c13a48155a06bd5c1489f9d359e7a7198f7a18f5ca17"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62af73eb3c1e9970eaf7c58551b75b450dad00b1aaae8fe33ae9a4a84a500b6f"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e765bd47b931f7fd288332f1c2f528019d1e3cf5779b069c39bb24319378f86b"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3ca5f8257bfa1c36f6a676947e0cb0cbcc8d6843d4a474949483662a9e1fbf64"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ff246bdfa55299e6a10959d9be4fdf48a02a10469d315eff0080aeb50830e878"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d25454e79b4e6cb600b413f6892772f76ffb013206eeb3e538c1e75dc8406551"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b22b3a4abe5a795565a91422bc400fad0e3073c4927d2011eb862850f512ee8e"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5d5d64af440bdfaf393a81dce0546e7863b9b0a0d39e763d67189a571e3ad6e6"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3e787375ee34ab6723184cceec60168df2b85f21f0e0d97eb9bd4420c37dddd"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2083e6ffc007a8659532ecbca363b0176dad34785558a7d70591bca32ab76617"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5986e868a070a10815e91a37f87949b074eb05b9554252b323d4876f7202ab2f"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5d5afd62d6e2fac2889b1aa7612c88b95359b5457b3a11d76b12b9a4ad052e6b"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e23d6377e9f33e5447da21b636fb894719981b48362e18c0ca0e3d1a4afaa76"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a98407d07ca88591b92d09469cd2c178e2641988cea6031ebc954e9607945db"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d9a983067b6a1c8a50955be99be945487fd47a1fdf46b1f8e0ebab9009770588"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "59f4d0d609760e7362c7d3b1bbb424ba37cf9acd29356dc4d94c4452bda66bc4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linde-mh.com/en/technical/News-Detail_5384832.html",
+          "publisher": "Linde Material Handling",
+          "published": "2026-12-17",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "atlas-energy-kodiak-permian",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 243,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "98a7ee83124fabf30a130dfd2b16d299f176c5264c0596180114198e4d6cd41e"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bb1c03f17aa0ae4b628dd90daa0f90091ad4b5ffb7c5c31713ed585cba0b3a33"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81b2c2c6723be1e6570b80369d49524dc949f3f9263124e56a48343e6ed5094d"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b0ae9f2e94d6ed15b67eef7e05dd3fad58d11f3ee1826a51946f68c2a817d998"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "69d0de89f83d3db8d963b7b5d3f7871b33e02191e128bdc745ea0bd8c4216506"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "41f768d376c6830ee781b0481e83f87aa91e20311bc933795b19af1ff3315cbb"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5b0d5a640681a5460c66a064c0c24237a39b6100541283a8102f0bcb8b38c0bc"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21ebc9fb8002ed12ccfedb3f2ea85849afbae3208c90c0e31a7672078074a828"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4ea4ba5b025ef589602b5376263445e6c2adc9ce04deb52446f78c292f6f0373"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffa1f01f36dcbeedd0dcbd56be4564016862a85819b42df408f7d1685649bfab"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1b52223b20257a0b55723d42ccc49d93a679259bb59c7d08acaf8e5218331738"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "176a00a1c8aea4d78a6f4fa5ca703349a8d0c597ff2c77915688b298109232f1"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fbebaf1a3aa9ada4c0289d6c0450cbe69e4b61a388657c6b6be7f05ad07f9f3c"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b156da187f59549403c8f1e7363d1d4b7b456acd3ec296d27db8342155987d7"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "32f26a8d5b331b46ca78915977f21b5ba547193d437a4dd9b437bddb84e4a698"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b22b54586fb4fa0f8d297d3a7ccd28c0d196282cf53024cd1fc3a0f226178c9f"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "070c6a6db4241f9a27358fefb9f365d464ddf1f7b18f481809156a2cf188ed6f"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "78b47f7185519561a300e8f48c0398ffb358e8ce6d48c785ea231479fc26c682"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+          "publisher": "Kodiak AI",
+          "published": "2026-12-14",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "locus-gxo-roermond-gbbrands-2026",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 244,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "5edebd274facb27b8c079ff70b33cfb894bc08fc65121309970b95e71345ae34"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c27b812bd9f293b6bd3997dcad209153d05d6272f7edd45481b9441321b07268"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f2754b9e602d4c8309b3c5fd492260edad4591a11719a271aa2edb1a2020ca4c"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07c9811f42c18a2b7a597d4c311df3d96b13def01a7f3bd93c38105222dcff7a"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a82b1618efe6249fd68c0a1e9ce85fcede5dd853313cc43eabc3c2536e6ed8e2"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ad8ef3dc58fa47a322ec6f214951fb63e06a0d049c3e4da91626c9004b8d173c"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "db3911364a521990e99030a310542ed09c412884109746bb7703e09645c96b80"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "387bad405501118bdb29eae306c7402e6582ebb96afc060b446e4e75f794c725"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d9609816ead38f99ed2f66e1b1d0a43aad8020d9155c51ad9a2d98cbad27801d"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f5d70cf403bccab396132a1fb3f0c55802e0fb0db16fcf594671510e7b0be5af"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "30a38398e179fe5051f3891bb2ca4730cfd985e520262f7fd3e9608ff9bd49e0"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "561950e1258148f7f2fb67f098ae412d88a5a2a0d49fa7e3abcc1e398f74f75e"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "401053ee18a4852005778a3b0d2ce8f3c576b2ffdd21ffa3e844d888c51c5433"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ca152012a40555814cda096b97b3d030fcc03418a5597d60095020c80f6a555"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00612b10a71e8c023dac107d366a97a35e8c63949018b78590a4c49348e5256b"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9747c97b5dc5efef7e5b9b23fa485d54302cceb9e04943ac2de52f8e20803d12"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "914c528bc9d390369bcf792d1d95f421dc8ed8e6a521d063e5b3a98b9c1d3ccf"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dccf3f92fdd7f6f602e47bc76ef2f2e4a92265e6e5d51fbb5f3c7cb7980675e7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html",
+          "publisher": "GXO Logistics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "kodiak-ikea-dallas-houston-driverless-2026",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 245,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "f2c1efcc5963170c81da1f161dd6060341cd55d685592b63fae686517f8c19a8"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "626c28252a49c047e895fe3a8598f819b0f0acf36edd7b84abdbac546b06129c"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1dc7e626f429637493d5299e23a88ec4a35cc10ed7579fd06fa88eae06b2b1ea"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dd6f295789f959ea82d7c1ccf431397d609df46009973ec0aa91ff3f1152e2ca"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81e25f2777133cf27fae6be60f56d23af8642a3527d833fe7611deadfbb36e9e"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ecdc7a6eb10248eb054b5c60170076e47b679a280cf44ee9bdd9c9d6515a5ac"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ef6cd25dc866cb5abb16fcb526008ab67782af2e8509794c325d4a4dd67ffb21"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "65701f38b4ba8fa19cc84b5e0fca11ba45ff312933e0bf22570bf3c4abb34ca4"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7463d2e255e222b0509b07c8b61be5e166eadc52f0c9d180ba7836cd028f53f4"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9237c170e0200b6d7c2260cab9b427b8259859792187b68019b464285bde097c"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "665568ecd14eba5bfad66c108e650f5a91f3fe31c4f32bf5da9a47d566edabf4"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b1bb95330aa32c5a0b006cf92223f8fa80b5bdbf5ebb016888bc5a0991ab89a"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5caca97f8b53f12bf02d853373911b0cd501276e03e2dc4ca11d49c120703c8b"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d4c3c16a8689bfe220cae3bb9fafbac40869de59988ee2f1b7a1f5cac2585f51"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d7aca5f54179726c8fc64b93c7bb181fea22ff356ecb25de0309541bf387118"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "94cd4ef139e8221890038aeb66c2fc64ef8926a5007ba4550af3004c78e3c6da"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "41ccdc9014a5675685f2d9785964a2db81a519f06211ea1e710b3ca13802a451"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7340e7e62fdeeef91a448ad092baadfbcc9001f1f8a7bd90f7dfaa7a520f794a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+          "publisher": "Kodiak AI",
+          "published": "2026-12-14",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "leju-lixing-rugao-roller-loading-2026",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 246,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "c54f56a8d41d28c2f2cbe4df022efcbe88208d3a6aec923417cd598baa2ca04b"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "962cbb0f368e49943dfe343fa1164ff6ea8c1d697d124bc149be4fbafb99467e"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e41c2137a0dbce07a457d0da8ff626006d60eb7a5ca0b586b39ec298968a98e"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dca4f418141e9b5f0207df4486efd72a81cb7d6fbc4bc448d83021cd8f4b0d99"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "94fd239bad8db44cd88202bcbfb3e0b084cc8357fd409fc993943214a1f454c9"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e5e8a58713601e5789af2edc592a3754cb3aa2aadc33f7f5db2694352c1141eb"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95f5e64d205f70fada74ade45eb5e139bfb4dc8516d5535bd308ddb5f3b763de"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "27f559d0959afaaef9c4cad4cc935a40cbc0a06b591927c2815665fcf311e04d"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cb6e44fdaabf66c259d9aba6da6b00f90b9f543cd6dc1e3a81d4183727fa87e0"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7be4e3fc713b28528c2854630a44ceac2a5afe6bf4d96fabb41a7f3a4154bd3a"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "63785d575d4a3a619d8617f3bd5b686ae0797ae6e061113e42b7a4c7258a9a62"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "945c4ed39f8600ca263c046391c5600a9e264df7fc070d72a157e3017698f012"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "574ce797a070505ff223c35b1d177a22bd86e14d5bf038964231c9deaa50dc41"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc9b694c481e8f2b6bc1b18c9b4b3d56fb8ff755aedf0445297e407e8ec92e64"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "14fef27f5e4f64cbfbd5bfd096eeea0f407a30efded0af88543898f537996183"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "66f9f4549232d26d03aee23dc9cb942e76283fac948f80d0ef8729edbaf4f2e0"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "09844432e01fd301547bedc50f8e891606ce1154ff93ba324da6853f903f983c"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6e9bac94125395f83c87b6d5e602ff6db3d31a1dffcccf8f7382348546cde55"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+          "publisher": "Shanghai Securities News via Sina Finance",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "lotte-world-tower-parking-guidance-2026",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 247,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "adcc0c759c1f8f4a5eb999eb8daed44b670afd732b0fac8aebd405a447f346b0"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0992e4b49d9fd0b65b264dd69b12b2363b0ea4b8162b6829a52f1407cd9b6e44"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6267648aa3e24e414ee3f1498da4d1ca743d0f39796d29bd897e55a1d7758b57"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2787db6935af8ba9693be938481aa5771e2d9e8df26d3bf788cc26ac90834de5"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "263a429fd73947c5a5035da85783bd69ccbce9f310b4b76380392f32ebf1a177"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f86c6198f09012d9fd83678473501d64eb4384e59c4f1d30479d014919e410b7"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f362542b5b77c1e6a41f68553fec14cd04f6784b1db8d6e7bc88c896ec69916e"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1310e8e055a863f1733e2443382ce99ad8821fd802dbb92b1696a8b1ec6fad43"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "beff15a7b3c39ad784924d6f1af509997cd5833019c53712006712b5a74d7a35"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "59a21eb459a305f26827169696f39f99c5b518c65ea97c78cde74b58694dae40"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "999774b159faeced16572e8f18c4d920bb51b1ef3d7a78e13c4e99068d6a4fe5"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f740a0438acf260edd5a5b3582e863f3817077cd892fa78b82d0b863412646cf"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ebd3454330940eee4c38552ae799bf7727ffe6a1cd7d34e95dd0312ba00d9d59"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "478edee9c94f6e833f9bbe71825c7074762e60ceea437db3837c78806f30c203"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9a0f752318e52f6201d481655948329483bc0c28541d1b9050f12d52d5c8d3b3"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e597bd649ecea9db4769097653dc150959d28d9212df64621bf251ab48fce1fa"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "93f06b1e019982abcebf481f0cbdbe1ba59e8c99d47a7215c38dcd9b7d8afe59"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d75eecac8ec4d2fae30eb2415a709e004c70e130429665858fb9eadeaa900634"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.news1.kr/industry/general-industry/6370790",
+          "publisher": "News1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "aeirobot-kgsteel-dangjin-2026",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 248,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "283cf6d02d4a6fdcf6083847e31bc949996725a0dd0ceeb64e128a0094fef87e"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb42354bd9eeb13ab883b9c785374c00abba85969323caaf4fe12f278df75459"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5262ade6072f8a3ca68af73aa394ca80a974dbd2db01de7d36938d334f1b302"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "107b0276cb4367b0e6b04b337c7c8eb8647a7b6288cd465caf17e2a83e30dcb9"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c3fdf24b3b21dc815acf4c0a61b54d210e691e958c2b7b9d4c5c28772f1f3515"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dd7039b132240e5e41059950228d69c94d810bacd3143c4f94215c536ab3e1bf"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc62fa0c5415aa4a989ea304d3baa32689cb366ce9e65946fc0abe285a4d2a58"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6486173ef4b42ca295b8b342f471c627bf2f9fb6b79e2a32f80edc2e171dacfc"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0fa35c1e9e49149d2c2295b747a76dc0f5ab8a8a176e13a2b9907b8a77905f62"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58f850052a6af2b9c9a9c1d81740eeefe37cfab0c9b84cf5ddbd8f8338f0008b"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "81ff804c46d64bd790813a2287744c012ad4bbfbba516c4818b2f8031f499762"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "522653414df9fac0acaeac48be1e1f35552ea7243aa1cadad41a2df4a42e4952"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fda0524f9d980ee2d59c1a0a5a733a57d9460f02a3890d2f0c3fea282625ce68"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4dd725d8ae0f81bfe6be90d13a1d671235f5f078511b49527fad965ca7faccb8"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d54fdcfb64e40070fcc01ae21c54a69dac2fd730ece86680634f664d29c5d1f7"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a7345696aaa75850293c4280816420bdfcc6bbc8e872854d0b8d3419d1199e5b"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d9587082d82536cba71ff2eb550f951c86a4e737d55cd18a7826cfd2488de7c0"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4c0c958a1a31d37210a4914f5e8cde24ace058e851ee4ffbb026b6dabaab52bc"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+          "publisher": "KG Steel",
+          "published": "2026-11-24",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Unshared file in the private folder outputs/weekly-sync-2026-12-18/claude/history, outside Git; path and SHA-256 given privately to Codex in the coordination thread.",
+    "cells": 119,
+    "sha256": "88d0ff96a64b410e21ec99f4ffdd3e5ab79cf7c2a5c0a15c1ac483033c946fdd"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261218-1411-sincronizacion-semanal-maestro",
+  "tarea": "Sincronización semanal autorizada del maestro completo con whyhumanoid, 18 de diciembre de 2026.",
+  "origen": "Javier, coordinado por Codex",
+  "fecha": "2026-12-18T14:11:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude Code",
+  "cambios": [
+    "No hay publicación ni importación nuevas. Se audita la exportación del maestro de las 11:49 UTC contra las instantáneas públicas: todas las categorías y bloques auxiliares coinciden con lo ya publicado por sus responsables, salvo Deployments.",
+    "Quedan pendientes nueve filas de evidencia de Deployments (707 filas y 287 casos frente a 698 y 282 publicados), ya escritas y releídas por el responsable de la mañana. No se reinsertan.",
+    "Se prepara el plan protegido WP-20261218-master-sync-history-01 con siete hitos revisados de Deployment Updates, uno por caso afectado, en las filas 242 a 248. Los valores van solo como HMAC; la carga privada queda fuera de Git."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Plan de historial",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/weekly-update/2026-12-18-master-sync/ops/weekly-update/plans/WP-20261218-master-sync-history-01.json"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue, sin escritura en el maestro y sin importación. El PR solo añade el plan público y este cierre."
+  ],
+  "verificaciones": [
+    "Plan: check, preflight (119 celdas por escribir, 0 conflictos), simulate y readback (0 cambios imprevistos) correctos. check-reserved correcto sobre la simulación.",
+    "export-deployment-updates sobre la simulación solo falla porque los registros aún no están en la vista previa publicada de Deployments, que es el orden previsto.",
+    "Comprobaciones de origen correctas en Software, Simulators, Other Robots, configuraciones evaluadas, enlaces y hardware de robots, historia de robots, ofertas, cadenas de suministro, inversión, fabricación, proveedores de componentes y programas. Component links difiere solo en metadatos de instantánea.",
+    "Bloqueadas en local audit-deployments y check-workbook: falta la dependencia de servidor @simplewebauthn/server en esta copia de trabajo."
+  ],
+  "pendientes": [
+    "Límite de lecturas de D1 superado hoy: no se consulta D1, Worker, API ni MCP y no se importa.",
+    "Requisito previo de historial: Codex debe revisar el plan, añadir siete filas de capacidad nativa y escribir los hitos con la carga privada antes de exportar Deployment Updates.",
+    "Publicar las nueve filas de Deployments, su historial y el alcance por tipo de robot cuando haya margen de cuota."
+  ],
+  "siguiente_accion": "Codex revisa el plan, escribe y relee los siete hitos en el maestro. Con cuota renovada: importar Deployments y después deployment-updates con simulación previa, exportar vistas públicas y publicar por PR."
+}
