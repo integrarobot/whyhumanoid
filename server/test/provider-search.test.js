@@ -87,13 +87,16 @@ test('category Datasets lists providers after resources; counts and pages includ
   const docs = providerSearchDocs();
   assert.equal(first.categories.find((c) => c.id === 'datasets').count, first.total);
   assert.equal(first.pages, Math.ceil(first.total / 20));
-  const tail = last.results.slice(-docs.length).map((r) => r.id);
-  assert.deepEqual(tail, docs.map((d) => d.row_id), 'providers close the category, in atlas order');
-  // Every page of the category, together, lists each provider exactly once.
-  const all = [];
-  for (let page = 1; page <= first.pages; page += 1) all.push(...(await get(`category=datasets&page=${page}`)).results);
+  // The provider list can straddle a page boundary. Check the full ordered result and the last page.
+  const all = [...first.results];
+  for (let page = 2; page < first.pages; page += 1) all.push(...(await get(`category=datasets&page=${page}`)).results);
+  if (first.pages > 1) all.push(...last.results);
   assert.equal(all.length, first.total);
-  assert.equal(all.filter((r) => r.id === 'dsp-rocknwool').length, 1);
+  assert.equal(last.results.length, first.total - (first.pages - 1) * 20);
+  const ids = all.map((r) => r.id);
+  const providers = docs.map((d) => d.row_id);
+  assert.deepEqual(ids.slice(-providers.length), providers, 'providers close the category, in atlas order');
+  for (const id of providers) assert.equal(ids.filter((v) => v === id).length, 1, id);
   // Another category or a tag filter never lists a provider.
   assert.equal(rw(await get('q=rocknwool&category=reports')).length, 0);
   assert.equal((await get('q=rocknwool&category=reports')).total, 0);
