@@ -8,7 +8,7 @@
   "verified_import": {
     "environment": "workbook export",
     "snapshot": "2026-12-16T14:43:34.432Z",
-    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kepler family evidence only, refreshed 2026-12-17T21:13:58.156Z from the workbook using the backend importer in memory (WP-20261217-kepler-astra).",
+    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kuavo and Digit 5 evidence only, refreshed 2026-12-18T10:31:40.000Z from the workbook using the backend importer in memory (WP-20261218-robot-evidence).",
     "updated": [
       {
         "id": 1,
@@ -213,6 +213,10 @@
       {
         "id": 6,
         "field": "Release"
+      },
+      {
+        "id": 6,
+        "field": "Price / availability"
       },
       {
         "id": 6,
@@ -1785,6 +1789,10 @@
       {
         "id": 49,
         "field": "Price / availability"
+      },
+      {
+        "id": 49,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 49,
@@ -5610,12 +5618,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "c4a268d5ef84d1095337a70c83295cfe2b24afe22f57aa55360e1e25a86d002c",
-      "bytes": 760571
+      "sha256": "f32c55ed01b7ba3eacbbe064ba049ed0755c87e74794adf5bc1646c2bbd70892",
+      "bytes": 761700
     },
     "humanoids-catalogue.csv": {
-      "sha256": "e6010fb042160def07c66ee1fe33dfabffb20a475b67d74206272bd97d059fe9",
-      "bytes": 573667
+      "sha256": "c93ff7924d146e7c956296582684938e9fc68141fa133dfee519da540128b8e1",
+      "bytes": 574798
     }
   }
 }

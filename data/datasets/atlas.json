@@ -3,8 +3,8 @@
  "subtitle": "Where robot learning data comes from, what it contains, and how it can be used.",
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
-  "exported_at": "2026-12-16T15:18:43.016Z",
-  "built_at": "2026-12-16T15:21:36.425Z"
+  "exported_at": "2026-12-18T10:31:37.000Z",
+  "built_at": "2026-12-18T10:31:40.468Z"
  },
  "vocabulary": {
   "lanes": [
@@ -334,25 +334,25 @@
   ]
  },
  "counts": {
-  "resources": 47,
+  "resources": 49,
   "resources_outside_atlas": 0,
-  "corpora": 25,
+  "corpora": 27,
   "resources_with_quantities": 26,
-  "resources_awaiting_quantities": 21,
+  "resources_awaiting_quantities": 23,
   "quantities": 91,
   "quantities_withheld": 0,
   "quantities_without_value": 0,
   "scale_groups": 31,
   "by_lane": {
    "robot": 11,
-   "human": 16,
-   "synthetic": 11,
+   "human": 17,
+   "synthetic": 12,
    "assets": 2,
    "mixed": 6,
    "other": 1
   },
   "by_class": {
-   "corpus": 25,
+   "corpus": 27,
    "synthetic_data_resource": 3,
    "aggregate": 4,
    "collection": 6,
@@ -3173,6 +3173,128 @@
    "related_benchmarks": [],
    "quantities": 9,
    "evaluation": false
+  },
+  {
+   "name": "Neso-18K",
+   "url": "https://huggingface.co/datasets/molinx-ai/Neso-18K",
+   "description": "Successful simulated manipulation trajectories selected from Neso-27B rollouts. Each example combines visual input with reasoning, tool calls and feedback.",
+   "data_origin": "simulation",
+   "resource_class": "corpus",
+   "embodiment": "Simulated manipulation",
+   "capture_method": "Selected successful simulated rollouts",
+   "data_format": "Multiturn records with images",
+   "access_status": "dataset_card",
+   "license_note": "See the dataset card for data terms separately from model weights.",
+   "version_scope": "Neso-18K release",
+   "key_takeaway": "Successful simulated manipulation trajectories selected from Neso-27B rollouts. Each example combines visual input with reasoning, tool calls and feedback.",
+   "limitations": "Success-only selection prevents estimating failure rates or physical robot reliability.",
+   "review_status": "Primary documentation reviewed. Data not independently replayed.",
+   "checked_at": "2026-12-18",
+   "source_url": "https://huggingface.co/datasets/molinx-ai/Neso-18K",
+   "source_locator": "Dataset card and data viewer",
+   "public_date": null,
+   "public_date_precision": null,
+   "public_date_meaning": null,
+   "public_date_source_url": null,
+   "public_date_locator": null,
+   "public_date_checked_at": null,
+   "public_date_note": null,
+   "id": "ds-neso-18k",
+   "lane": "synthetic",
+   "modalities": [
+    {
+     "key": "rgb",
+     "partial": false
+    },
+    {
+     "key": "language",
+     "partial": false
+    },
+    {
+     "key": "action",
+     "partial": false
+    },
+    {
+     "key": "task_metadata",
+     "partial": false
+    }
+   ],
+   "modality_state": null,
+   "learning_uses": [
+    "simulation",
+    "manipulation",
+    "reasoning",
+    "policy learning"
+   ],
+   "body_families": [],
+   "licence_stated": true,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 0,
+   "evaluation": false
+  },
+  {
+   "name": "XRZero-G1 Data Preview 100h",
+   "url": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+   "description": "Human demonstrations collected with handheld grippers. The preview separates bimanual manipulation, mobile manipulation and tactile data.",
+   "data_origin": "human_capture",
+   "resource_class": "corpus",
+   "embodiment": "Human operator with two handheld grippers",
+   "capture_method": "Head and wrist views with tracked grippers",
+   "data_format": "Video and Parquet",
+   "access_status": "partial_release",
+   "license_note": "The preview card lists Apache-2.0. Check separate terms for hardware and software.",
+   "version_scope": "100-hour preview announced on 14 December 2026",
+   "key_takeaway": "Human demonstrations collected with handheld grippers. The preview separates bimanual manipulation, mobile manipulation and tactile data.",
+   "limitations": "The release name refers to the preview. It does not measure robot operating time or the size of the full training corpus.",
+   "review_status": "Primary documentation reviewed. Data not independently replayed.",
+   "checked_at": "2026-12-18",
+   "source_url": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+   "source_locator": "Dataset card and data viewer",
+   "public_date": "2026-12-14",
+   "public_date_precision": "day",
+   "public_date_meaning": "official_announcement",
+   "public_date_source_url": "https://github.com/X-Square-Robot/XRZero-G1",
+   "public_date_locator": "News, 14 December 2026",
+   "public_date_checked_at": "2026-12-18",
+   "public_date_note": "Date of the preview announcement only.",
+   "id": "ds-xrzero-g1-preview",
+   "lane": "human",
+   "modalities": [
+    {
+     "key": "rgb",
+     "partial": false
+    },
+    {
+     "key": "motion",
+     "partial": false
+    },
+    {
+     "key": "trajectory",
+     "partial": false
+    },
+    {
+     "key": "tactile",
+     "partial": true
+    }
+   ],
+   "modality_state": null,
+   "learning_uses": [
+    "bimanual",
+    "mobile manipulation",
+    "human-to-robot",
+    "policy learning"
+   ],
+   "body_families": [
+    "human"
+   ],
+   "licence_stated": true,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 0,
+   "evaluation": false
   }
  ],
  "quantities": [
@@ -5456,7 +5578,7 @@
   "contract": "whyhumanoid/data-supply@1",
   "note": "Source-reviewed provider offers. Capabilities are provider claims, not independently tested performance, availability or a quotation. Signals cover different services and configurations; confirm the selected scope. Empty fields remain unknown. Provider profiles are counted separately from data resources.",
   "counts": {
-   "providers": 8,
+   "providers": 9,
    "linked_resources": 4
   },
   "vocabulary": {
@@ -5497,6 +5619,58 @@
    }
   },
   "providers": [
+   {
+    "provider_id": "dsp-aktoria",
+    "name": "Aktoria Robotics",
+    "website_url": "https://aktoria.com/",
+    "summary": "Aktoria offers robot operators and teleoperation recordings for training. Teams can commission demonstrations and capture interventions when an operator takes over.",
+    "roles": [
+     "data_provider",
+     "collection"
+    ],
+    "service_modes": [
+     "custom_collection"
+    ],
+    "capture_methods": [
+     "robot_teleoperation"
+    ],
+    "signals": [],
+    "tasks": [],
+    "collection_geography": null,
+    "service_coverage": null,
+    "delivery_formats": [],
+    "access_terms": "Contact the provider to discuss tasks, robot interfaces and access.",
+    "license_terms": null,
+    "exclusivity_terms": null,
+    "privacy_terms": null,
+    "quality_assurance": null,
+    "sample_access": null,
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-18",
+    "sources": [
+     {
+      "id": "company",
+      "title": "Teleoperation and training data",
+      "url": "https://aktoria.com/",
+      "publisher": "Aktoria Robotics",
+      "published_at": null,
+      "locator": "Robot operations and teleoperation data",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "capture_methods",
+       "access_terms"
+      ]
+     }
+    ],
+    "related_dataset_ids": [],
+    "limitations": "No public training corpus, contractual coverage, prices or independently measured operating performance established.",
+    "status": "published"
+   },
    {
     "provider_id": "dsp-build-ai",
     "name": "Build AI",

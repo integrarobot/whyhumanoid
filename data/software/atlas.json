@@ -1,14 +1,14 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-17T21:47:20.979Z",
- "directory_snapshot": "2026-12-17T21:47:20.979Z",
+ "snapshot": "2026-12-18T10:31:37.000Z",
+ "directory_snapshot": "2026-12-18T10:31:37.000Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 200,
-  "entries": 197,
-  "classified": 188,
+  "memberships": 207,
+  "entries": 204,
+  "classified": 195,
   "not_classified": 12,
-  "with_task": 155,
+  "with_task": 162,
   "without_task": 42,
   "type_unknown": 35,
   "profiles": 48
@@ -18,25 +18,25 @@
    "id": "simulation",
    "label": "Simulate robots",
    "definition": "Simulation environments, engines, simulation assets and explicit simulation tools; a model merely trained in simulation is not automatically a simulator.",
-   "count": 18
+   "count": 21
   },
   {
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 79
+   "count": 84
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 74
+   "count": 77
   },
   {
    "id": "data-collection",
    "label": "Collect and prepare data",
    "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
-   "count": 29
+   "count": 30
   },
   {
    "id": "fleet-operations",
@@ -60,7 +60,7 @@
  "types": [
   {
    "id": "model",
-   "count": 29,
+   "count": 31,
    "label": "Model"
   },
   {
@@ -95,12 +95,12 @@
   },
   {
    "id": "research-project",
-   "count": 43,
+   "count": 47,
    "label": "Research project"
   },
   {
    "id": "research-paper",
-   "count": 3,
+   "count": 4,
    "label": "Research paper"
   },
   {
@@ -6895,6 +6895,228 @@
    ],
    "robots": [],
    "identity": "e199",
+   "no_task": false
+  },
+  {
+   "key": "swe_c7076c194959c115",
+   "list": "software",
+   "name": "Lento 1.0 and RUAInfer",
+   "url": "https://arxiv.org/abs/2612.18627",
+   "description": "Lento turns visual observations into robot commands through a small set of actions and feedback. The authors report 0.89 seconds per decision on physical hardware with network time excluded. That figure cannot predict the response time over a remote connection.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "research-paper",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Lento turns visual observations into robot commands through a small set of actions and feedback. The authors report 0.89 seconds per decision on physical hardware with network time excluded. That figure cannot predict the response time over a remote connection.",
+    "reason": "Resource type and use follow the cited description. Performance has not been independently reproduced."
+   },
+   "classified_at": "2026-12-18",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e200",
+   "no_task": false
+  },
+  {
+   "key": "swe_d5e1c934e60b9b6b",
+   "list": "software",
+   "name": "Neso-4B and Neso-27B",
+   "url": "https://huggingface.co/collections/molinx-ai/neso",
+   "description": "Two robot-use models that issue tool calls and use visual feedback to adjust the next action. MolinX describes post-training in simulation. The Neso-18K dataset contains selected successful trajectories from the larger model.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "simulation"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Two robot-use models that issue tool calls and use visual feedback to adjust the next action. MolinX describes post-training in simulation. The Neso-18K dataset contains selected successful trajectories from the larger model.",
+    "reason": "Resource type and use follow the cited description. Performance has not been independently reproduced."
+   },
+   "classified_at": "2026-12-18",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e201",
+   "no_task": false
+  },
+  {
+   "key": "swe_ba41f5057025b3d3",
+   "list": "software",
+   "name": "Gravity Foresight (Geek+)",
+   "url": "https://finance.eastmoney.com/a/202612143954723811.html",
+   "description": "Geek+ describes a training module for vision-language-action policies that uses future video prediction as an auxiliary task. The prediction branch is removed at inference. The report provides no downloadable weights or independent warehouse trial.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Geek+ describes a training module for vision-language-action policies that uses future video prediction as an auxiliary task. The prediction branch is removed at inference. The report provides no downloadable weights or independent warehouse trial.",
+    "reason": "Resource type and use follow the cited description. Performance has not been independently reproduced."
+   },
+   "classified_at": "2026-12-18",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e202",
+   "no_task": false
+  },
+  {
+   "key": "swe_48d72b7c9fc72562",
+   "list": "software",
+   "name": "Leap OS Preview",
+   "url": "https://worldleap-ai.github.io/Leap-OS-Preview/zh",
+   "description": "Compiles robot tasks into reusable control code. The team reports a UR12e fastener-assembly demonstration with local calibration. Its RoboDojo-Sim scores measure simulated tasks and cannot establish factory throughput.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation",
+    "motion-control"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Compiles robot tasks into reusable control code. The team reports a UR12e fastener-assembly demonstration with local calibration. Its RoboDojo-Sim scores measure simulated tasks and cannot establish factory throughput.",
+    "reason": "Resource type and use follow the cited description. Performance has not been independently reproduced."
+   },
+   "classified_at": "2026-12-18",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e203",
+   "no_task": false
+  },
+  {
+   "key": "swe_68e34c4262bc126a",
+   "list": "software",
+   "name": "Ash-Droid on SO-101",
+   "url": "https://huggingface.co/blog/multiversecomputingcai/ash-on-a-real-robot-arm",
+   "description": "Multiverse adapted Ash-Droid for an SO-101 arm with simulated demonstrations and ran inference on an 8 GB Jetson. The demonstration shows a pen placed in a mug and a snack handover. No repeated-trial reliability is established.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation",
+    "robot-learning"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Multiverse adapted Ash-Droid for an SO-101 arm with simulated demonstrations and ran inference on an 8 GB Jetson. The demonstration shows a pen placed in a mug and a snack handover. No repeated-trial reliability is established.",
+    "reason": "Resource type and use follow the cited description. Performance has not been independently reproduced."
+   },
+   "classified_at": "2026-12-18",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e204",
+   "no_task": false
+  },
+  {
+   "key": "swe_efb5ff9fec320841",
+   "list": "software",
+   "name": "XRZero-G1",
+   "url": "https://github.com/X-Square-Robot/XRZero-G1",
+   "description": "A robot-learning project that records people using handheld grippers and a head-mounted tracker. It provides viewing and conversion tools and a separate data preview. The recordings capture human demonstrations before transfer to robot hardware.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection",
+    "robot-learning"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "A robot-learning project that records people using handheld grippers and a head-mounted tracker. It provides viewing and conversion tools and a separate data preview. The recordings capture human demonstrations before transfer to robot hardware.",
+    "reason": "Resource type and use follow the cited description. Performance has not been independently reproduced."
+   },
+   "classified_at": "2026-12-18",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e205",
+   "no_task": false
+  },
+  {
+   "key": "swe_cad1cf106cbed917",
+   "list": "software",
+   "name": "MWA on the K15 coffee robot",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhim2124930.shtml",
+   "description": "Wujie Dongli reports a pilot at the Grid Coffee store in Beijing using its MWA system on a K15 robot. This is a report of a specific system in a shop. Public access to the software, intervention rate and sustained throughput remain unconfirmed.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Wujie Dongli reports a pilot at the Grid Coffee store in Beijing using its MWA system on a K15 robot. This is a report of a specific system in a shop. Public access to the software, intervention rate and sustained throughput remain unconfirmed.",
+    "reason": "Resource type and use follow the cited description. Performance has not been independently reproduced."
+   },
+   "classified_at": "2026-12-18",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e206",
    "no_task": false
   }
  ],

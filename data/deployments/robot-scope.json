@@ -12,8 +12,8 @@
   {
    "id": "other-robots",
    "title": "Other Robots atlas cases",
-   "snapshot": "2026-12-17T10:10:13.641Z",
-   "content_sha256": "2d4fb40ab862122e24e69f3fc72f4ebc348828612646355afc22e0b348edf730",
+   "snapshot": "2026-12-18T10:31:37.000Z",
+   "content_sha256": "a608e80f1f60d6e0e7ca705e78b1a83fd37d1a80da1584aeb3130f2868b8499e",
    "path": "/data/other-robots/atlas.json",
    "scope": "Published cases of the Other Robot Cases tab. A case that names an existing Deployments case is shown as that case and counted once; the others are added here only and are not part of any Deployments aggregate."
   },
@@ -33,13 +33,13 @@
   }
  ],
  "counts": {
-  "all": 306,
+  "all": 307,
   "humanoid": 129,
-  "other": 56,
+  "other": 57,
   "both": 2,
   "not_established": 123,
   "deployment_cases": 282,
-  "other_robots_cases": 24,
+  "other_robots_cases": 25,
   "linked_other_robots_cases": 2
  },
  "entries": [
@@ -19265,6 +19265,73 @@
     "label": "Pilot or trial",
     "as_of": "2026-12-15",
     "as_recorded": "Pilot"
+   },
+   "first_date": "2026-12-15",
+   "last_date": "2026-12-15"
+  },
+  {
+   "entry_id": "OR-C-SADDLE-CREEK-MODESTO-PIXMO",
+   "kind": "other_robots_case",
+   "title": "Saddle Creek: Pixmo unloads containers and palletises cases in Modesto",
+   "path": "/other-robots/cases/#OR-C-SADDLE-CREEK-MODESTO-PIXMO",
+   "deployment_case": null,
+   "other_robots_cases": [
+    {
+     "case_id": "OR-C-SADDLE-CREEK-MODESTO-PIXMO",
+     "path": "/other-robots/cases/#OR-C-SADDLE-CREEK-MODESTO-PIXMO",
+     "title": "Saddle Creek: Pixmo unloads containers and palletises cases in Modesto",
+     "humanoid_coexistence": "none_reported"
+    }
+   ],
+   "organisations": [
+    "Saddle Creek Logistics Services"
+   ],
+   "robots": [
+    {
+     "name": "Anyware Robotics Pixmo (Generation not stated; case-study configuration with FANUC CRX arm)",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators",
+      "transport-logistics"
+     ],
+     "page": "/other-robots/models/anyware-pixmo/",
+     "other_robots_model_id": "OR-M-ANYWARE-PIXMO"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "other_robots_case",
+     "ref": "OR-C-SADDLE-CREEK-MODESTO-PIXMO",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "transport-logistics",
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-15",
+    "as_recorded": "Operation reported"
    },
    "first_date": "2026-12-15",
    "last_date": "2026-12-15"

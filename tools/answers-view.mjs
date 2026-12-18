@@ -42,8 +42,8 @@ ${e.charges?.length ? `<p class="key">Charges recorded: ${e.charges.map((c) => `
   const c = a.counts;
   return `<section id="examples"><h2>Documented examples</h2><p>Each example shows only what its own record establishes. A component the record does not mention is <em>not stated</em>: it may be included, excluded or unavailable.</p>
 ${cards}</section>
-<section id="coverage"><h2>How often a price is stated</h2>${ul([
-    `${c.catalogue_with_amount} of ${c.catalogue_robots} Humanoids catalogue records contain a currency amount in Price / availability. The rest give availability text, “contact sales” or nothing.`,
+<section id="coverage"><h2>Amounts in the catalogue and prices in listings</h2>${ul([
+    `${c.catalogue_with_amount} of ${c.catalogue_robots} Humanoids catalogue records contain a currency amount in Price / availability. This count includes order totals and estimates. A total for several years of orders tells you little about the cost of one robot.`,
     `${c.humanoid_links_with_price} of ${c.humanoid_links} reviewed commercial links for catalogue humanoids carry an observed price, in its own currency and on its own review date.`,
     `Across the ${c.examples} examples, import charges are not stated in ${c.not_stated_by_component.import}, installation in ${c.not_stated_by_component.installation} and operation in ${c.not_stated_by_component.operation}.`,
   ])}<p class="key">No average, typical or total price is calculated: configurations, currencies, taxes and dates differ, and an unknown inclusion is not zero.</p></section>

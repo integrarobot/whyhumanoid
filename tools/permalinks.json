@@ -10472,7 +10472,8 @@
     "/datasets/providers/humyn-labs/",
     "/datasets/providers/mecka/",
     "/datasets/providers/toloka/",
-    "/datasets/providers/rocknwool/"
+    "/datasets/providers/rocknwool/",
+    "/datasets/providers/aktoria/"
   ],
   "wiki": [
     "/wiki/",
@@ -12144,6 +12145,18 @@
     ],
     "OR-M-ROBO-T1": [
       "robo-t1"
+    ],
+    "OR-M-ANYWARE-PIXMO": [
+      "anyware-pixmo"
+    ],
+    "OR-M-AIROB-BRIO": [
+      "airob-brio"
+    ],
+    "OR-M-DEEP-ROBOTICS-P50": [
+      "deep-robotics-p50"
+    ],
+    "OR-M-HAKUOU-AUTOFORK-WALKIE": [
+      "hakuou-autofork-walkie"
     ]
   },
   "other_robot_pages": [
@@ -12317,6 +12330,10 @@
     "/other-robots/models/robotis-ai-worker-ffw-sg2/",
     "/other-robots/models/dobot-atom-d/",
     "/other-robots/models/robotnik-rb-vogui-plus/",
-    "/other-robots/models/robo-t1/"
+    "/other-robots/models/robo-t1/",
+    "/other-robots/models/anyware-pixmo/",
+    "/other-robots/models/airob-brio/",
+    "/other-robots/models/deep-robotics-p50/",
+    "/other-robots/models/hakuou-autofork-walkie/"
   ]
 }
