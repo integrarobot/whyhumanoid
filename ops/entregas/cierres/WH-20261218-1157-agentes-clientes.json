@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261218-1157-agentes-clientes",
+  "tarea": "Probar doce consultas de robótica en ChatGPT y Claude, corregir los fallos y publicar las mejoras.",
+  "origen": "Solicitud de Javier",
+  "fecha": "2026-12-18T11:57:22+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code (Opus 5.5) y Codex",
+  "cambios": [
+    "whyhumanoid muestra los identificadores de los casos, separa fabricantes y versiones de Stretch y precisa qué se demostró en Haldensleben y con Kepler.",
+    "La retirada de una oferta y su impacto económico forman un único evento. La consulta pública no envía avisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Casos",
+      "url": "https://whyhumanoid.com/other-robots/cases/"
+    },
+    {
+      "etiqueta": "Kepler",
+      "url": "https://whyhumanoid.com/companies/kepler/#assembly-demonstration"
+    },
+    {
+      "etiqueta": "PR 981",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/981"
+    },
+    {
+      "etiqueta": "PR 988",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/988"
+    }
+  ],
+  "despliegue": [
+    "PR 981 y 988 integrados en e880d192 y ac122a43 con CI y Pages correctos. Siete recursos web verificados.",
+    "En pruebas y producción pasaron 58 controles por entorno en la primera versión y 11 en la segunda, adf76180. La última verificación pública evitó consultas a D1 por el umbral de uso."
+  ],
+  "verificaciones": [
+    "96 respuestas en dos rondas. Con acceso al MCP, Claude pasó de 8 a 10 respuestas completas de 12 y ChatGPT se mantuvo en 8. Solo con web, Claude pasó de 4 a 3 y ChatGPT de 7 a 5.",
+    "Tras el segundo ajuste, ambos interpretaron bien los cuatro casos con la evidencia facilitada. Pasaron 876 pruebas del servidor y 40 comprobaciones sobre el código integrado."
+  ],
+  "pendientes": [
+    "Falta medir la búsqueda autónoma tras el segundo ajuste. ChatGPT sin MCP omitió los cuatro identificadores en ambas rondas."
+  ],
+  "siguiente_accion": "Recomendación para Codex en la próxima evaluación. Repetir las consultas con otras palabras y sin facilitar las fuentes."
+}

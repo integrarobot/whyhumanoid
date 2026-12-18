@@ -82,6 +82,15 @@
   },
   "known_pending": [
     {
+      "edition": "https://www.linkedin.com/pulse/physical-ai-robotics-startups-nordics-joseph-michael-r6xnf/",
+      "item": "NestAI",
+      "source": "https://www.nestai.com/",
+      "found": "2026-12-17",
+      "plan": "ops/weekly-update/plans/WP-20261217-nordics-catalogue.json",
+      "outcome": "pending_verification",
+      "needs": "No separately verified civil offering; explicitly excluded from the authorised sixteen-candidate batch."
+    },
+    {
       "edition": "https://www.integrarobot.com/p/why-humanoid",
       "item": "Simplexity Robotics: USD 100M pre-Series A led by Ant Group at USD 1.6B; original Bloomberg reporting (2026-11-23) attributes the valuation and investors to chairman and co-founder Wang Kai. The official site names the iX wheeled humanoid",
       "source": "https://www.japantimes.co.jp/business/2026/11/23/tech/ant-group-simplexity-china-humanoid/",
@@ -334,7 +343,7 @@
     },
     {
       "claim_id": "C48",
-      "item": "NEURA software licences, Aura/Omnisensor and T\u00dcV PL e stack",
+      "item": "NEURA software licences, Aura/Omnisensor and TÜV PL e stack",
       "needs": "Version-specific NEURA documentation and the actual certificate with its exact certified scope; no whole-robot inference.",
       "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
       "found": "2026-12-10",
@@ -379,7 +388,7 @@
       "found": "2026-12-15",
       "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
       "outcome": "pending_verification",
-      "source_status": "The ENCOS category lists EC-A10020-P1-12, not the P2-24 version, and the maker detail and download pages return no content. A shop gives 360 N\u00b7m peak torque where the compilation gives 330 N\u00b7m."
+      "source_status": "The ENCOS category lists EC-A10020-P1-12, not the P2-24 version, and the maker detail and download pages return no content. A shop gives 360 N·m peak torque where the compilation gives 330 N·m."
     },
     {
       "item": "ENCOS EC-A13720-P1-11.4 (CMP-ACT-076): specifications from the maker",
@@ -388,7 +397,7 @@
       "found": "2026-12-15",
       "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
       "outcome": "pending_verification",
-      "source_status": "The ENCOS categories read do not list EC-A13720-P1-11.4, and the maker detail and download pages return no content. A shop gives 380 N\u00b7m peak torque where the compilation gives 400 N\u00b7m."
+      "source_status": "The ENCOS categories read do not list EC-A13720-P1-11.4, and the maker detail and download pages return no content. A shop gives 380 N·m peak torque where the compilation gives 400 N·m."
     },
     {
       "item": "LKMTech MG4010E-i10B-V3 (CMP-ACT-112): specifications from the maker",
@@ -547,15 +556,6 @@
       "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
       "outcome": "pending_verification",
       "needs": "a named actuator product page or datasheet before a Components row (by ID); no robot-maker customer named"
-    },
-    {
-      "edition": "https://www.linkedin.com/pulse/physical-ai-robotics-startups-nordics-joseph-michael-r6xnf/",
-      "item": "NestAI",
-      "source": "https://www.nestai.com/",
-      "found": "2026-12-17",
-      "plan": "ops/weekly-update/plans/WP-20261217-nordics-catalogue.json",
-      "outcome": "pending_verification",
-      "needs": "No separately verified civil offering; explicitly excluded from the authorised sixteen-candidate batch."
     }
   ],
   "runs": [
@@ -884,6 +884,119 @@
     }
   ],
   "handoffs": [
+    {
+      "plan_id": "WP-20261217-nordics-catalogue",
+      "plan": "ops/weekly-update/plans/WP-20261217-nordics-catalogue.json",
+      "editions": [
+        "source:2026-12-17:nordics-catalogue"
+      ],
+      "status": "awaiting_write",
+      "operations": 46,
+      "cells": 615,
+      "private_cells": 466,
+      "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
+      "request": "WH-20261217-NORDICS-CATALOGUE",
+      "scope": "16 authorised candidate additions, NestAI deferred; native preparation completed and plan rebased; content write remains gated by main/review/CI and live preflight.",
+      "private_payload": {
+        "sha256": "c48bacf86e67ad3d065613e65e5932df425c342c0a5f709a69a4e0f0ac16f837",
+        "channel": "Regenerated private task payload held outside Git by the native writer; digest verified. No workbook or file identifier is public."
+      },
+      "preparation": {
+        "status": "prepared_verified",
+        "performed": true,
+        "current_authorisation": "Javier authorised incorporating the sixteen reviewed candidates, native preparation/readback, refreshed plan and the normal reviewed publication flow on 18 December 2026.",
+        "receipt": {
+          "completed_at": "2026-12-18T11:52:17.398100+00:00",
+          "workbook_modified_time": "2026-12-18T11:48:58.897Z",
+          "tabs_compared": 74,
+          "unexpected_literal_or_underlying_formula_differences": 0,
+          "native_metadata_differences": 0,
+          "market_formula_recalculations": {
+            "count": 268,
+            "columns": [
+              "CHANGE_PCT",
+              "CURRENCY",
+              "DATA_DELAY_MIN",
+              "LAST_TRADE",
+              "MARKET_CAP",
+              "PRICE",
+              "QUOTE_STATUS"
+            ],
+            "underlying_expressions_identical": true,
+            "note": "Private preparation audit only. Currency and loading/status transitions exceed the strict workbook-plan live-value exception; they are not silently allowed by plan readback. Re-export a fresh prepared baseline before any content write."
+          },
+          "content_values_written": false
+        },
+        "components": {
+          "sheet": "Components",
+          "columns": "A:AS",
+          "row": 443,
+          "rows": 1,
+          "shift": "down within columns only",
+          "new_product_slot": 443,
+          "preserved_separator": 444,
+          "notes_heading": 445,
+          "related_software_heading": 473,
+          "related_software_header": 474,
+          "related_software_entry": 475,
+          "old_rows_preserved": true,
+          "table_range": "A1:AS443"
+        },
+        "grid_capacity": [
+          {
+            "sheet": "Other Robot Models",
+            "before": 205,
+            "after": 213,
+            "table_range": "A1:V213"
+          },
+          {
+            "sheet": "Other Robot Links",
+            "before": 106,
+            "after": 116,
+            "table_range": "A1:I116"
+          }
+        ],
+        "software": {
+          "list_rows": [
+            194,
+            195,
+            196,
+            197,
+            198
+          ],
+          "enrichment_rows": [
+            212,
+            213,
+            214,
+            215,
+            216
+          ]
+        },
+        "rebase": {
+          "performed": true,
+          "required": true,
+          "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
+          "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
+          "remaining": false
+        },
+        "pre_write_gates": [
+          "Exact public plan in main after same-head successful CI and independent review",
+          "Compatible Worker and current publication controls before importing new data",
+          "Fresh live headers, identities, expected previous cells, all groups and strict Components separator preflight",
+          "Codex native write and complete readback before any publication/import"
+        ]
+      },
+      "publication_plan": [
+        "Authorised continuation of this same sixteen-candidate batch. Native content write/readback and all existing review, CI, quota, import-queue and publication gates still apply; nothing is yet claimed public.",
+        "Software/legacy Other Robots: export the five Software entries/profiles and three legacy company entries from the same reviewed export. The existing software-other-robots D1 scope is narrower than newsletter-catalogue. Require its dry_run to show only this batch and a real UTC quota/import-queue check before one authorised import; stop on unrelated deltas.",
+        "Sonair only: export-database --only hardware --add-ids CMP-ULS-001 and export-components --add-ids CMP-ULS-001; review the maker/classification dependencies and export-component-links. Future D1 scope component-links-products, component_ids CMP-ULS-001, dry_run first and real UTC quota/queue check. Never full components or all.",
+        "Structured Other Robots: tools/export-other-robots.mjs --from <fresh-reviewed-private-export> --exported-at <ISO>, explicit reviewed maker entries, then build-pages and build-site; require export checks, normal reviewed CI and Pages, then live profiles/name-alias search/API-MCP checks. This is a static Atlas path, not an Other Robots D1 import or a claim that a static export consumes D1 quota.",
+        "Compatible Worker and normal release gates must precede data using ultrasonic_sensor or cultivate. The native preparation receipt is included; no content-write receipt, release, import or live candidate verification is asserted."
+      ],
+      "review_confirmations": "ops/nordics-catalogue-2026-12-17/review-confirmations.json",
+      "next": "Complete same-head independent public-plan review and CI, merge the existing plan PR, then perform a fresh bounded native preflight/write/readback. Publication remains the next phase of this same plan, not a second candidate lot.",
+      "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6"
+    },
     {
       "plan_id": "WP-20261214-form-hoi-dataset",
       "plan": "ops/weekly-update/plans/WP-20261214-form-hoi-dataset.json",
@@ -9004,120 +9117,23 @@
         "unexpected_changes": 0,
         "live_market_changes": {}
       },
-      "scope": "Seven software entries, two datasets, one data provider, four robot models, one linked provider, one case and updates to Digit 5 and Kuavo. No changes to the deployment graph, ledgers or access. Verify the scoped imports and the public site separately. Do not repeat the workbook write."
-    },
-    {
-      "plan_id": "WP-20261217-nordics-catalogue",
-      "plan": "ops/weekly-update/plans/WP-20261217-nordics-catalogue.json",
-      "editions": [
-        "source:2026-12-17:nordics-catalogue"
-      ],
-      "status": "awaiting_write",
-      "operations": 46,
-      "cells": 615,
-      "private_cells": 466,
-      "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
-      "request": "WH-20261217-NORDICS-CATALOGUE",
-      "scope": "16 authorised candidate additions, NestAI deferred; native preparation completed and plan rebased; content write remains gated by main/review/CI and live preflight.",
-      "private_payload": {
-        "sha256": "c48bacf86e67ad3d065613e65e5932df425c342c0a5f709a69a4e0f0ac16f837",
-        "channel": "Regenerated private task payload held outside Git by the native writer; digest verified. No workbook or file identifier is public."
-      },
-      "preparation": {
-        "status": "prepared_verified",
-        "performed": true,
-        "current_authorisation": "Javier authorised incorporating the sixteen reviewed candidates, native preparation/readback, refreshed plan and the normal reviewed publication flow on 18 December 2026.",
-        "receipt": {
-          "completed_at": "2026-12-18T11:52:17.398100+00:00",
-          "workbook_modified_time": "2026-12-18T11:48:58.897Z",
-          "tabs_compared": 74,
-          "unexpected_literal_or_underlying_formula_differences": 0,
-          "native_metadata_differences": 0,
-          "market_formula_recalculations": {
-            "count": 268,
-            "columns": [
-              "CHANGE_PCT",
-              "CURRENCY",
-              "DATA_DELAY_MIN",
-              "LAST_TRADE",
-              "MARKET_CAP",
-              "PRICE",
-              "QUOTE_STATUS"
-            ],
-            "underlying_expressions_identical": true,
-            "note": "Private preparation audit only. Currency and loading/status transitions exceed the strict workbook-plan live-value exception; they are not silently allowed by plan readback. Re-export a fresh prepared baseline before any content write."
-          },
-          "content_values_written": false
-        },
-        "components": {
-          "sheet": "Components",
-          "columns": "A:AS",
-          "row": 443,
-          "rows": 1,
-          "shift": "down within columns only",
-          "new_product_slot": 443,
-          "preserved_separator": 444,
-          "notes_heading": 445,
-          "related_software_heading": 473,
-          "related_software_header": 474,
-          "related_software_entry": 475,
-          "old_rows_preserved": true,
-          "table_range": "A1:AS443"
-        },
-        "grid_capacity": [
-          {
-            "sheet": "Other Robot Models",
-            "before": 205,
-            "after": 213,
-            "table_range": "A1:V213"
-          },
-          {
-            "sheet": "Other Robot Links",
-            "before": 106,
-            "after": 116,
-            "table_range": "A1:I116"
-          }
-        ],
-        "software": {
-          "list_rows": [
-            194,
-            195,
-            196,
-            197,
-            198
-          ],
-          "enrichment_rows": [
-            212,
-            213,
-            214,
-            215,
-            216
-          ]
-        },
-        "rebase": {
-          "performed": true,
-          "required": true,
-          "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
-          "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
-          "remaining": false
-        },
-        "pre_write_gates": [
-          "Exact public plan in main after same-head successful CI and independent review",
-          "Compatible Worker and current publication controls before importing new data",
-          "Fresh live headers, identities, expected previous cells, all groups and strict Components separator preflight",
-          "Codex native write and complete readback before any publication/import"
+      "scope": "Seven software entries, two datasets, one data provider, four robot models, one linked provider, one case and updates to Digit 5 and Kuavo. No changes to the deployment graph, ledgers or access. Verify the scoped imports and the public site separately. Do not repeat the workbook write.",
+      "web_status": "published_verified",
+      "agents_status": "public_atlases_verified_direct_rows_pending_quota",
+      "publication": {
+        "pr": 989,
+        "head": "75c300368ef66eff661d2814e10f29ecff8c870b",
+        "merge": "816bc98b6ffaa0ce8f6e55609348e0e5af9759ee",
+        "ci": 50281342485,
+        "pages": 50288172921,
+        "verified_at": "2026-12-18T12:45:52.226285+01:00",
+        "resources_checked": 16,
+        "api_and_mcp_atlases": [
+          "other-robots",
+          "datasets"
         ]
       },
-      "publication_plan": [
-        "Authorised continuation of this same sixteen-candidate batch. Native content write/readback and all existing review, CI, quota, import-queue and publication gates still apply; nothing is yet claimed public.",
-        "Software/legacy Other Robots: export the five Software entries/profiles and three legacy company entries from the same reviewed export. The existing software-other-robots D1 scope is narrower than newsletter-catalogue. Require its dry_run to show only this batch and a real UTC quota/import-queue check before one authorised import; stop on unrelated deltas.",
-        "Sonair only: export-database --only hardware --add-ids CMP-ULS-001 and export-components --add-ids CMP-ULS-001; review the maker/classification dependencies and export-component-links. Future D1 scope component-links-products, component_ids CMP-ULS-001, dry_run first and real UTC quota/queue check. Never full components or all.",
-        "Structured Other Robots: tools/export-other-robots.mjs --from <fresh-reviewed-private-export> --exported-at <ISO>, explicit reviewed maker entries, then build-pages and build-site; require export checks, normal reviewed CI and Pages, then live profiles/name-alias search/API-MCP checks. This is a static Atlas path, not an Other Robots D1 import or a claim that a static export consumes D1 quota.",
-        "Compatible Worker and normal release gates must precede data using ultrasonic_sensor or cultivate. The native preparation receipt is included; no content-write receipt, release, import or live candidate verification is asserted."
-      ],
-      "review_confirmations": "ops/nordics-catalogue-2026-12-17/review-confirmations.json",
-      "next": "Complete same-head independent public-plan review and CI, merge the existing plan PR, then perform a fresh bounded native preflight/write/readback. Publication remains the next phase of this same plan, not a second candidate lot.",
-      "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6"
+      "next": "After the UTC reset, check current quota and served rows, then dry-run only the outstanding software, datasets and humanoids-ids scopes. Do not write to the workbook again. No full import."
     }
   ]
 }
