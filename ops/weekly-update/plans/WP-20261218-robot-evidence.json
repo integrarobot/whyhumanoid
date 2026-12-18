@@ -1,0 +1,2656 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-robot-evidence",
+  "created_at": "2026-12-18T10:00:19.161Z",
+  "created_by": "Codex and Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-18T09:48:16.127Z"
+  },
+  "private_payload": {
+    "delivery": "Private local project handoff to Codex. Never commit the payload.",
+    "cells": 105,
+    "sha256": "097ffdc6e0290ff87548c7d19571fb7b2ab05f3a23ccbe4b72f74027b42f7507"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-11:lento-1",
+      "url": "https://arxiv.org/abs/2612.18627",
+      "title": "Lento 1.0 and RUAInfer",
+      "published": "2026-12-11",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:molinx-neso",
+      "url": "https://huggingface.co/collections/molinx-ai/neso",
+      "title": "Neso-4B and Neso-27B",
+      "published": null,
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    },
+    {
+      "edition_id": "source:2026-12-14:gravity-foresight",
+      "url": "https://finance.eastmoney.com/a/202612143954723811.html",
+      "title": "Gravity Foresight (Geek+)",
+      "published": "2026-12-14",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:leap-os",
+      "url": "https://worldleap-ai.github.io/Leap-OS-Preview/zh",
+      "title": "Leap OS Preview",
+      "published": null,
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    },
+    {
+      "edition_id": "source:2026-12-15:ash-droid-so101",
+      "url": "https://huggingface.co/blog/multiversecomputingcai/ash-on-a-real-robot-arm",
+      "title": "Ash-Droid on SO-101",
+      "published": "2026-12-15",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-14:xrzero-g1",
+      "url": "https://github.com/X-Square-Robot/XRZero-G1",
+      "title": "XRZero-G1",
+      "published": "2026-12-14",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-15:mwa-coffee",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhim2124930.shtml",
+      "title": "MWA on the K15 coffee robot",
+      "published": "2026-12-15",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:neso-18k",
+      "url": "https://huggingface.co/datasets/molinx-ai/Neso-18K",
+      "title": "Neso-18K",
+      "published": null,
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    },
+    {
+      "edition_id": "source:undated:xrzero-g1-preview",
+      "url": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+      "title": "XRZero-G1 Data Preview 100h",
+      "published": null,
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    },
+    {
+      "edition_id": "source:undated:aktoria",
+      "url": "https://aktoria.com/",
+      "title": "Aktoria Robotics",
+      "published": null,
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    },
+    {
+      "edition_id": "source:2026-12-15:kuavo-lixing",
+      "url": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+      "title": "Kuavo at Lixing in Rugao",
+      "published": "2026-12-15",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-15:digit-5-commercial",
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027",
+      "title": "Digit 5 public demonstration and commercial update",
+      "published": "2026-12-15",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:or-m-anyware-pixmo",
+      "url": "https://anyware-robotics.com/case-studies/saddlecreek-modesto/",
+      "title": "Pixmo",
+      "published": null,
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    },
+    {
+      "edition_id": "source:2026-12-17:or-m-airob-brio",
+      "url": "https://cnevpost.com/2026/12/17/seres-robotics-brand-airob-unveils-brio/",
+      "title": "Brio",
+      "published": "2026-12-17",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:or-m-deep-robotics-p50",
+      "url": "https://www.deeprobotics.cn/products/detail/11.html",
+      "title": "LYNX P50",
+      "published": null,
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    },
+    {
+      "edition_id": "source:2026-12-16:or-m-hakuou-autofork-walkie",
+      "url": "https://prtimes.jp/main/html/rd/p/000000043.000128340.html",
+      "title": "AutoFork Walkie",
+      "published": "2026-12-16",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-15:or-c-saddle-creek-modesto-pixmo",
+      "url": "https://www.mmh.com/article/anyware_robotics_and_saddle_creek_deploy_multi_task_robotic_platform_for_receiving",
+      "title": "Saddle Creek: Pixmo unloads containers and palletises cases in Modesto",
+      "published": "2026-12-15",
+      "section": "Primary documentation or attributed reporting",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "lento-1",
+      "edition_id": "source:2026-12-11:lento-1",
+      "order": 1,
+      "title": "Lento 1.0 and RUAInfer",
+      "link": "https://arxiv.org/abs/2612.18627",
+      "new_information": "Lento turns visual observations into robot commands through a small set of actions and feedback. The authors report 0.89 seconds per decision on physical hardware with network time excluded. That figure cannot predict the response time over a remote connection.",
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "molinx-neso",
+      "edition_id": "source:undated:molinx-neso",
+      "order": 1,
+      "title": "Neso-4B and Neso-27B",
+      "link": "https://huggingface.co/collections/molinx-ai/neso",
+      "new_information": "Two robot-use models that issue tool calls and use visual feedback to adjust the next action. MolinX describes post-training in simulation. The Neso-18K dataset contains selected successful trajectories from the larger model.",
+      "outcome": "planned",
+      "ops": [
+        "op-003",
+        "op-004"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "gravity-foresight",
+      "edition_id": "source:2026-12-14:gravity-foresight",
+      "order": 1,
+      "title": "Gravity Foresight (Geek+)",
+      "link": "https://finance.eastmoney.com/a/202612143954723811.html",
+      "new_information": "Geek+ describes a training module for vision-language-action policies that uses future video prediction as an auxiliary task. The prediction branch is removed at inference. The report provides no downloadable weights or independent warehouse trial.",
+      "outcome": "planned",
+      "ops": [
+        "op-005",
+        "op-006"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "leap-os",
+      "edition_id": "source:undated:leap-os",
+      "order": 1,
+      "title": "Leap OS Preview",
+      "link": "https://worldleap-ai.github.io/Leap-OS-Preview/zh",
+      "new_information": "Compiles robot tasks into reusable control code. The team reports a UR12e fastener-assembly demonstration with local calibration. Its RoboDojo-Sim scores measure simulated tasks and cannot establish factory throughput.",
+      "outcome": "planned",
+      "ops": [
+        "op-007",
+        "op-008"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "ash-droid-so101",
+      "edition_id": "source:2026-12-15:ash-droid-so101",
+      "order": 1,
+      "title": "Ash-Droid on SO-101",
+      "link": "https://huggingface.co/blog/multiversecomputingcai/ash-on-a-real-robot-arm",
+      "new_information": "Multiverse adapted Ash-Droid for an SO-101 arm with simulated demonstrations and ran inference on an 8 GB Jetson. The demonstration shows a pen placed in a mug and a snack handover. No repeated-trial reliability is established.",
+      "outcome": "planned",
+      "ops": [
+        "op-009",
+        "op-010"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "xrzero-g1",
+      "edition_id": "source:2026-12-14:xrzero-g1",
+      "order": 1,
+      "title": "XRZero-G1",
+      "link": "https://github.com/X-Square-Robot/XRZero-G1",
+      "new_information": "A robot-learning project that records people using handheld grippers and a head-mounted tracker. It provides viewing and conversion tools and a separate data preview. The recordings capture human demonstrations before transfer to robot hardware.",
+      "outcome": "planned",
+      "ops": [
+        "op-011",
+        "op-012"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "mwa-coffee",
+      "edition_id": "source:2026-12-15:mwa-coffee",
+      "order": 1,
+      "title": "MWA on the K15 coffee robot",
+      "link": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhim2124930.shtml",
+      "new_information": "Wujie Dongli reports a pilot at the Grid Coffee store in Beijing using its MWA system on a K15 robot. This is a report of a specific system in a shop. Public access to the software, intervention rate and sustained throughput remain unconfirmed.",
+      "outcome": "planned",
+      "ops": [
+        "op-013",
+        "op-014"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "neso-18k",
+      "edition_id": "source:undated:neso-18k",
+      "order": 1,
+      "title": "Neso-18K",
+      "link": "https://huggingface.co/datasets/molinx-ai/Neso-18K",
+      "new_information": "Successful simulated manipulation trajectories selected from Neso-27B rollouts. Each example combines visual input with reasoning, tool calls and feedback.",
+      "outcome": "planned",
+      "ops": [
+        "op-015"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "xrzero-g1-preview",
+      "edition_id": "source:undated:xrzero-g1-preview",
+      "order": 1,
+      "title": "XRZero-G1 Data Preview 100h",
+      "link": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+      "new_information": "Human demonstrations collected with handheld grippers. The preview separates bimanual manipulation, mobile manipulation and tactile data.",
+      "outcome": "planned",
+      "ops": [
+        "op-016"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "aktoria",
+      "edition_id": "source:undated:aktoria",
+      "order": 1,
+      "title": "Aktoria Robotics",
+      "link": "https://aktoria.com/",
+      "new_information": "Aktoria offers robot operators and teleoperation recordings for training. Teams can commission demonstrations and capture interventions when an operator takes over.",
+      "outcome": "planned",
+      "ops": [
+        "op-017"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "kuavo-lixing",
+      "edition_id": "source:2026-12-15:kuavo-lixing",
+      "order": 1,
+      "title": "Kuavo at Lixing in Rugao",
+      "link": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+      "new_information": "Report from Lixing’s roller workshop in Rugao, December 2026. Kuavo units moved, picked and placed parts while an operator collected data with VR equipment. The report does not identify a variant, how often operators intervened or whether production continued without supervision.",
+      "outcome": "planned",
+      "ops": [
+        "op-018"
+      ],
+      "entity": {
+        "exists": true
+      }
+    },
+    {
+      "item_id": "digit-5-commercial",
+      "edition_id": "source:2026-12-15:digit-5-commercial",
+      "order": 1,
+      "title": "Digit 5 public demonstration and commercial update",
+      "link": "https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027",
+      "new_information": "Agility scheduled the first public in-person demonstration for 6 January 2027 at CES in Las Vegas. On 16 December it reiterated more than $300 million in multiyear Digit 5 orders subject to milestones. The figure describes conditional commitments, not deliveries or recognised revenue.",
+      "outcome": "planned",
+      "ops": [
+        "op-019"
+      ],
+      "entity": {
+        "exists": true
+      }
+    },
+    {
+      "item_id": "or-m-anyware-pixmo",
+      "edition_id": "source:undated:or-m-anyware-pixmo",
+      "order": 1,
+      "title": "Pixmo",
+      "link": "https://anyware-robotics.com/case-studies/saddlecreek-modesto/",
+      "new_information": "Add a separately sourced model profile with explicit limits on configuration, performance and commercial evidence.",
+      "outcome": "planned",
+      "ops": [
+        "op-020"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "or-m-airob-brio",
+      "edition_id": "source:2026-12-17:or-m-airob-brio",
+      "order": 1,
+      "title": "Brio",
+      "link": "https://cnevpost.com/2026/12/17/seres-robotics-brand-airob-unveils-brio/",
+      "new_information": "Add a separately sourced model profile with explicit limits on configuration, performance and commercial evidence.",
+      "outcome": "planned",
+      "ops": [
+        "op-021"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "or-m-deep-robotics-p50",
+      "edition_id": "source:undated:or-m-deep-robotics-p50",
+      "order": 1,
+      "title": "LYNX P50",
+      "link": "https://www.deeprobotics.cn/products/detail/11.html",
+      "new_information": "Add a separately sourced model profile with explicit limits on configuration, performance and commercial evidence.",
+      "outcome": "planned",
+      "ops": [
+        "op-022",
+        "op-023"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "or-m-hakuou-autofork-walkie",
+      "edition_id": "source:2026-12-16:or-m-hakuou-autofork-walkie",
+      "order": 1,
+      "title": "AutoFork Walkie",
+      "link": "https://prtimes.jp/main/html/rd/p/000000043.000128340.html",
+      "new_information": "Add a separately sourced model profile with explicit limits on configuration, performance and commercial evidence.",
+      "outcome": "planned",
+      "ops": [
+        "op-024"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "or-c-saddle-creek-modesto-pixmo",
+      "edition_id": "source:2026-12-15:or-c-saddle-creek-modesto-pixmo",
+      "order": 1,
+      "title": "Saddle Creek: Pixmo unloads containers and palletises cases in Modesto",
+      "link": "https://www.mmh.com/article/anyware_robotics_and_saddle_creek_deploy_multi_task_robotic_platform_for_receiving",
+      "new_information": "Add a separately sourced operating case with explicit limits on configuration, performance and commercial evidence.",
+      "outcome": "planned",
+      "ops": [
+        "op-025"
+      ],
+      "entity": {
+        "exists": false
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "lento-1",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 187,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Lento 1.0 and RUAInfer"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Lento 1.0 and RUAInfer"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2612.18627"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Lento turns visual observations into robot commands through a small set of actions and feedback. The authors report 0.89 seconds per decision on physical hardware with network time excluded. That figure cannot predict the response time over a remote connection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.18627",
+          "publisher": "Zhang et al., arXiv v1",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "lento-1",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 205,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_c7076c194959c115"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_c7076c194959c115"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Lento 1.0 and RUAInfer"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2612.18627"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\",\"motion-control\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-paper"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Lento turns visual observations into robot commands through a small set of actions and feedback. The authors report 0.89 seconds per decision on physical hardware with network time excluded. That figure cannot predict the response time over a remote connection.\",\"reason\":\"Resource type and use follow the cited description. Performance has not been independently reproduced.\",\"canonical\":true,\"access_tags\":[]}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.18627",
+          "publisher": "Zhang et al., arXiv v1",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "molinx-neso",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 188,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Neso-4B and Neso-27B"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Neso-4B and Neso-27B"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/collections/molinx-ai/neso"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Two robot-use models that issue tool calls and use visual feedback to adjust the next action. MolinX describes post-training in simulation. The Neso-18K dataset contains selected successful trajectories from the larger model."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/collections/molinx-ai/neso",
+          "publisher": "MolinX",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "molinx-neso",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 206,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_d5e1c934e60b9b6b"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_d5e1c934e60b9b6b"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Neso-4B and Neso-27B"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/collections/molinx-ai/neso"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\",\"simulation\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "model"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Two robot-use models that issue tool calls and use visual feedback to adjust the next action. MolinX describes post-training in simulation. The Neso-18K dataset contains selected successful trajectories from the larger model.\",\"reason\":\"Resource type and use follow the cited description. Performance has not been independently reproduced.\",\"canonical\":true,\"access_tags\":[]}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/collections/molinx-ai/neso",
+          "publisher": "MolinX",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "gravity-foresight",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 189,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Gravity Foresight (Geek+)"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Gravity Foresight (Geek+)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://finance.eastmoney.com/a/202612143954723811.html"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Geek+ describes a training module for vision-language-action policies that uses future video prediction as an auxiliary task. The prediction branch is removed at inference. The report provides no downloadable weights or independent warehouse trial."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.eastmoney.com/a/202612143954723811.html",
+          "publisher": "Shanghai Securities News via Eastmoney",
+          "published": "2026-12-14",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "gravity-foresight",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 207,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_ba41f5057025b3d3"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_ba41f5057025b3d3"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Gravity Foresight (Geek+)"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://finance.eastmoney.com/a/202612143954723811.html"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Geek+ describes a training module for vision-language-action policies that uses future video prediction as an auxiliary task. The prediction branch is removed at inference. The report provides no downloadable weights or independent warehouse trial.\",\"reason\":\"Resource type and use follow the cited description. Performance has not been independently reproduced.\",\"canonical\":true,\"access_tags\":[]}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.eastmoney.com/a/202612143954723811.html",
+          "publisher": "Shanghai Securities News via Eastmoney",
+          "published": "2026-12-14",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "leap-os",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 190,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Leap OS Preview"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Leap OS Preview"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://worldleap-ai.github.io/Leap-OS-Preview/zh"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Compiles robot tasks into reusable control code. The team reports a UR12e fastener-assembly demonstration with local calibration. Its RoboDojo-Sim scores measure simulated tasks and cannot establish factory throughput."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://worldleap-ai.github.io/Leap-OS-Preview/zh",
+          "publisher": "WorldLeap",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "leap-os",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 208,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_48d72b7c9fc72562"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_48d72b7c9fc72562"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Leap OS Preview"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://worldleap-ai.github.io/Leap-OS-Preview/zh"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"simulation\",\"motion-control\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Compiles robot tasks into reusable control code. The team reports a UR12e fastener-assembly demonstration with local calibration. Its RoboDojo-Sim scores measure simulated tasks and cannot establish factory throughput.\",\"reason\":\"Resource type and use follow the cited description. Performance has not been independently reproduced.\",\"canonical\":true,\"access_tags\":[]}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://worldleap-ai.github.io/Leap-OS-Preview/zh",
+          "publisher": "WorldLeap",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "ash-droid-so101",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 191,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Ash-Droid on SO-101"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Ash-Droid on SO-101"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/blog/multiversecomputingcai/ash-on-a-real-robot-arm"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Multiverse adapted Ash-Droid for an SO-101 arm with simulated demonstrations and ran inference on an 8 GB Jetson. The demonstration shows a pen placed in a mug and a snack handover. No repeated-trial reliability is established."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/multiversecomputingcai/ash-on-a-real-robot-arm",
+          "publisher": "Multiverse Computing",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "ash-droid-so101",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 209,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_68e34c4262bc126a"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_68e34c4262bc126a"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Ash-Droid on SO-101"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/blog/multiversecomputingcai/ash-on-a-real-robot-arm"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"simulation\",\"robot-learning\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "model"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Multiverse adapted Ash-Droid for an SO-101 arm with simulated demonstrations and ran inference on an 8 GB Jetson. The demonstration shows a pen placed in a mug and a snack handover. No repeated-trial reliability is established.\",\"reason\":\"Resource type and use follow the cited description. Performance has not been independently reproduced.\",\"canonical\":true,\"access_tags\":[]}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/multiversecomputingcai/ash-on-a-real-robot-arm",
+          "publisher": "Multiverse Computing",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "xrzero-g1",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 192,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "XRZero-G1"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "XRZero-G1"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/X-Square-Robot/XRZero-G1"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "A robot-learning project that records people using handheld grippers and a head-mounted tracker. It provides viewing and conversion tools and a separate data preview. The recordings capture human demonstrations before transfer to robot hardware."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/X-Square-Robot/XRZero-G1",
+          "publisher": "X Square Robot",
+          "published": "2026-12-14",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "xrzero-g1",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 210,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_efb5ff9fec320841"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_efb5ff9fec320841"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "XRZero-G1"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/X-Square-Robot/XRZero-G1"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"data-collection\",\"robot-learning\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"A robot-learning project that records people using handheld grippers and a head-mounted tracker. It provides viewing and conversion tools and a separate data preview. The recordings capture human demonstrations before transfer to robot hardware.\",\"reason\":\"Resource type and use follow the cited description. Performance has not been independently reproduced.\",\"canonical\":true,\"access_tags\":[]}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/X-Square-Robot/XRZero-G1",
+          "publisher": "X Square Robot",
+          "published": "2026-12-14",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "mwa-coffee",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 193,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "MWA on the K15 coffee robot"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "MWA on the K15 coffee robot"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhim2124930.shtml"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Wujie Dongli reports a pilot at the Grid Coffee store in Beijing using its MWA system on a K15 robot. This is a report of a specific system in a shop. Public access to the software, intervention rate and sustained throughput remain unconfirmed."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhim2124930.shtml",
+          "publisher": "Sina Technology",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "mwa-coffee",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 211,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_cad1cf106cbed917"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_cad1cf106cbed917"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "MWA on the K15 coffee robot"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhim2124930.shtml"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"motion-control\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Wujie Dongli reports a pilot at the Grid Coffee store in Beijing using its MWA system on a K15 robot. This is a report of a specific system in a shop. Public access to the software, intervention rate and sustained throughput remain unconfirmed.\",\"reason\":\"Resource type and use follow the cited description. Performance has not been independently reproduced.\",\"canonical\":true,\"access_tags\":[]}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-15/doc-inkefhim2124930.shtml",
+          "publisher": "Sina Technology",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "neso-18k",
+      "kind": "append_row",
+      "sheet": "Datasets",
+      "row": 49,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "DATASET_ID",
+          "value": "ds-neso-18k"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Neso-18K"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/molinx-ai/Neso-18K"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Successful simulated manipulation trajectories selected from Neso-27B rollouts. Each example combines visual input with reasoning, tool calls and feedback."
+        },
+        {
+          "column": "D",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-neso-18k"
+        },
+        {
+          "column": "E",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "Dataset / data resource"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "simulation"
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "",
+          "proposed": "Simulated manipulation"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "",
+          "proposed": "rgb;language;action;task_metadata"
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "",
+          "proposed": "Selected successful simulated rollouts"
+        },
+        {
+          "column": "N",
+          "header": "LEARNING_USES",
+          "expected_previous": "",
+          "proposed": "simulation;manipulation;reasoning;policy learning"
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "",
+          "proposed": "Multiturn records with images"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "",
+          "proposed": "dataset_card"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "",
+          "proposed": "See the dataset card for data terms separately from model weights."
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "Neso-18K release"
+        },
+        {
+          "column": "S",
+          "header": "KEY_TAKEAWAY",
+          "expected_previous": "",
+          "proposed": "Successful simulated manipulation trajectories selected from Neso-27B rollouts. Each example combines visual input with reasoning, tool calls and feedback."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/molinx-ai/Neso-18K"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Dataset card and data viewer"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary documentation reviewed. Data not independently replayed."
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Success-only selection prevents estimating failure rates or physical robot reliability."
+        },
+        {
+          "column": "Y",
+          "header": "RESOURCE_CLASS",
+          "expected_previous": "",
+          "proposed": "corpus"
+        },
+        {
+          "column": "AA",
+          "header": "INCLUDED_IN_ATLAS",
+          "expected_previous": "",
+          "proposed": "true"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/molinx-ai/Neso-18K",
+          "publisher": "MolinX",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "xrzero-g1-preview",
+      "kind": "append_row",
+      "sheet": "Datasets",
+      "row": 50,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "DATASET_ID",
+          "value": "ds-xrzero-g1-preview"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "XRZero-G1 Data Preview 100h"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Human demonstrations collected with handheld grippers. The preview separates bimanual manipulation, mobile manipulation and tactile data."
+        },
+        {
+          "column": "D",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-xrzero-g1-preview"
+        },
+        {
+          "column": "E",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "Dataset / data resource"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "",
+          "proposed": "Human operator with two handheld grippers"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "",
+          "proposed": "rgb;motion;trajectory;tactile_subset"
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "",
+          "proposed": "Head and wrist views with tracked grippers"
+        },
+        {
+          "column": "N",
+          "header": "LEARNING_USES",
+          "expected_previous": "",
+          "proposed": "bimanual;mobile manipulation;human-to-robot;policy learning"
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "",
+          "proposed": "Video and Parquet"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "",
+          "proposed": "partial_release"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "",
+          "proposed": "The preview card lists Apache-2.0. Check separate terms for hardware and software."
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "100-hour preview announced on 14 December 2026"
+        },
+        {
+          "column": "S",
+          "header": "KEY_TAKEAWAY",
+          "expected_previous": "",
+          "proposed": "Human demonstrations collected with handheld grippers. The preview separates bimanual manipulation, mobile manipulation and tactile data."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Dataset card and data viewer"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary documentation reviewed. Data not independently replayed."
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "The release name refers to the preview. It does not measure robot operating time or the size of the full training corpus."
+        },
+        {
+          "column": "Y",
+          "header": "RESOURCE_CLASS",
+          "expected_previous": "",
+          "proposed": "corpus"
+        },
+        {
+          "column": "AA",
+          "header": "INCLUDED_IN_ATLAS",
+          "expected_previous": "",
+          "proposed": "true"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "official_announcement"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/X-Square-Robot/XRZero-G1"
+        },
+        {
+          "column": "AF",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "News, 14 December 2026"
+        },
+        {
+          "column": "AG",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-18"
+        },
+        {
+          "column": "AH",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Date of the preview announcement only."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+          "publisher": "X Square Robot",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "aktoria",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 10,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "c86cb722099c0eecc4eb29b680f653ebbb8ec64c50f66bcae51bf25c4fa1eb65"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e0a450569c547e971385da26b5ef18fdcbf5cd8781f4ae7808c9c152494ca79"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e6db86edcc59fa4ea90ce6e490b5d08bb380137d1bbfc7cc527357b629963598"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e41a2b747c4274889371bb03307f0d29d0ea23e535103825fe22d942e87b7301"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6f952fb28ed01bfae4a6cb24ec57f04a5057238d9c54735683b9045d576cc0c9"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f6cd590d156369050ba191ad29a70533214678710e6c54a8ced0b701a6eeb684"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f89b150eb612fa9ef8c30bf76d0655c0a16aa6677a3325d7b3a122b674efb53f"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "89b7b1a8f1c3041e5a2e488898ba2ff2f8896a5b99e4a8c7f421e3ff671d24b5"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "347c139d7a2eed169ca70ebbbe8a1c710ebab0ee3e137cf25bcb0283a2b99472"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "badc6c77ebf55d2cd507140b0fc2d28a9b7bc949ecec9b37cd9ce2592f1d4149"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c40cc0608bf3c513e7a627b16c401b1791387ae9980c2421da781cebaeb73e3"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "17b4d09e581fa1ecac7588024c761cd0e02c249c7e08f66d7ea61926be486dee"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e0db5926bb6ff027c70e4493d9342bb399e656ba5aa5ebd6043e757aacb194d6"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5a04f70c31b182c9107bd5791b81261dd8d60c59b023ec62785c155ca1a8bdb"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ccce5d128eacf9c2a6b5e2aeab4792f4f1048e48df783cea9d9424723c1b955d"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d565738617315a0a16fdacfffefccba8294c216bca1a765b99dbd5f37cc87b55"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e7166dc06a1b3cff3e74194857513f2653fa81c6acc783900521388eb2dc8156"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc6b678fc7bc9d1ff7e68ba4af83936f174ad5c7fc7edc249bb789bc1fecac24"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aktoria.com/",
+          "publisher": "Aktoria Robotics",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "kuavo-lixing",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 51,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Kuavo"
+        }
+      },
+      "cells": [
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "",
+          "proposed": "Report from Lixing’s roller workshop in Rugao, December 2026. Kuavo units moved, picked and placed parts while an operator collected data with VR equipment. The report does not identify a variant, how often operators intervened or whether production continued without supervision."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.lejurobot.com/en\n2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Height (cm) 168 → 166 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-12-03 | Introduction-date review | 2023-12 | Leju Robotics prospectus | Kuavo family public launch | https://pdf.dfcfw.com/pdf/H2_AN202605191822449150_1.pdf#page=118 | Scope: Issuer prospectus printed page 118 explicitly dates Kuavo3 launch December 2023; latest Kuavo5 October 2025 is separate. Corrects inherited 2025 family date.\n2026-12-15 | Updated: Price / availability, Power (hours), Walk (km/h), Buyer checks | https://www.tmtpost.com/7996915.html ; https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/",
+          "proposed": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.lejurobot.com/en\n2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Height (cm) 168 → 166 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-12-03 | Introduction-date review | 2023-12 | Leju Robotics prospectus | Kuavo family public launch | https://pdf.dfcfw.com/pdf/H2_AN202605191822449150_1.pdf#page=118 | Scope: Issuer prospectus printed page 118 explicitly dates Kuavo3 launch December 2023; latest Kuavo5 October 2025 is separate. Corrects inherited 2025 family date.\n2026-12-15 | Updated: Price / availability, Power (hours), Walk (km/h), Buyer checks | https://www.tmtpost.com/7996915.html ; https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-12-18 | Shanghai Securities News via Sina | Kuavo at Lixing in Rugao | https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+          "publisher": "Shanghai Securities News via Sina",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "digit-5-commercial",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 7,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Digit 5 (in development)"
+        }
+      },
+      "cells": [
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "Early access planned H1 2027; general availability planned late 2027",
+          "proposed": "Early access planned H1 2027; general availability planned late 2027. Agility scheduled the first public in-person demonstration for 6 January 2027 at CES in Las Vegas. On 16 December it reiterated more than $300 million in multiyear Digit 5 orders subject to milestones. The figure describes conditional commitments, not deliveries or recognised revenue."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi\nhttps://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale\nhttps://www.agilityrobotics.com/solutions\n2026-11-19 | Added: Careers | https://www.agilityrobotics.com/\n2026-11-26 | Nasdaq common stock AGLT trading since 2026-11-05; completed combination gross capital checked; historical transaction valuation is not market capitalization | https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt\n2026-12-03 | Introduction-date review | 2026-09-15 | Agility Robotics | Digit 5 unveiling | https://www.prnewswire.com/news-releases/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale-302878540.html | Scope: Issuer release and SEC registration both explicitly date this generation; 2027 availability is separate.",
+          "proposed": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi\nhttps://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale\nhttps://www.agilityrobotics.com/solutions\n2026-11-19 | Added: Careers | https://www.agilityrobotics.com/\n2026-11-26 | Nasdaq common stock AGLT trading since 2026-11-05; completed combination gross capital checked; historical transaction valuation is not market capitalization | https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt\n2026-12-03 | Introduction-date review | 2026-09-15 | Agility Robotics | Digit 5 unveiling | https://www.prnewswire.com/news-releases/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale-302878540.html | Scope: Issuer release and SEC registration both explicitly date this generation; 2027 availability is separate.\n2026-12-18 | Agility Robotics | Digit 5 public demonstration and commercial update | https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027\nhttps://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-highlights-growing-commercial-momentum-and\nhttps://stockanalysis.com/stocks/aglt/transcripts/839654-investor-update/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027",
+          "publisher": "Agility Robotics",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        },
+        {
+          "url": "https://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-highlights-growing-commercial-momentum-and",
+          "publisher": "Agility Robotics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-18"
+        },
+        {
+          "url": "https://stockanalysis.com/stocks/aglt/transcripts/839654-investor-update/",
+          "publisher": "Stock Analysis, investor update transcript",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "or-m-anyware-pixmo",
+      "kind": "append_row",
+      "sheet": "Other Robot Models",
+      "row": 202,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "MODEL ID",
+          "value_hmac": "cf9a674349de5af26c48e052a52b6b8635a5cbf607372fe523491eabd70c084c"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "MODEL ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2608ff30f5272d8aa5de41283223008ea25217bbbddf2f6c17b19e1bd1bcecc9"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c839d7e4f20c7f53c30c87d44495b2a81396109bfdfc9d578cc9eda5b8a85a6e"
+        },
+        {
+          "column": "C",
+          "header": "VERSION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e395a94ead868f2452cee028fd8f80de30c2fc0bf6b656b0405c74f71da6cd00"
+        },
+        {
+          "column": "D",
+          "header": "MANUFACTURER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "393420a9a8f8e665d9cf3d1369ccc5d64c5827ed8e1434dc8d90155c9546230e"
+        },
+        {
+          "column": "E",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a233b1d5e478551215da58450315e21ffa1886383231a25f52e5d5c85ab026f4"
+        },
+        {
+          "column": "F",
+          "header": "ARCHITECTURE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "614c8653a453f339e0f390633986717b2f6bcde94145b66dcaad813842085c02"
+        },
+        {
+          "column": "G",
+          "header": "PURPOSES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3d2cb0aa356d514c586d1504ab794a818993c17684e50c17eb7800d4ce2808f"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffef137d067cd8ddf8c3580d1fa2564659c53c6c83f9679a308b563c6042cf38"
+        },
+        {
+          "column": "I",
+          "header": "ENVIRONMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c62654286be1d656712e5fda43a4c2d8ddb4a9c0deef00c044553adfa91896a6"
+        },
+        {
+          "column": "K",
+          "header": "HUMAN ASSISTANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d6e0760d487d1683a67f2880e5cae80f961fbbebc6e18cfd9920ed4f98399964"
+        },
+        {
+          "column": "L",
+          "header": "CAPABILITIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c09f7f81f9e42f05194da65aaed468c0aee970d3b819318eef8147cbdc6e993d"
+        },
+        {
+          "column": "N",
+          "header": "COMMERCIAL TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "652c1efe28f362a5066fc07b3a48a02a9d974ba08cf6117c92bd15fa82287f60"
+        },
+        {
+          "column": "O",
+          "header": "REQUIREMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4bea383f3b7054fec05f16af00e5ea3bdfc45851ad9b9a7472f9a16e9d36edf1"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID RELATIONSHIP",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18e828616cfa7dd2bb40a350e30f7cce21991ca7aae7d5f3e80b34d6fedc93e6"
+        },
+        {
+          "column": "T",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e8be366f7b1cf3e347cfe15a7075c622767b26180a98a634178472bb0e123f6"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ad857f49f01795b28c7276a1be979f7ec79cc40cb98aa6609b448c1bfbdc1864"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "942b9832db1cf37feb1ca307eef0f2996b06902ab6429f10c5c6a763065186d7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anyware-robotics.com/case-studies/saddlecreek-modesto/",
+          "publisher": "Anyware Robotics",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        },
+        {
+          "url": "https://www.mmh.com/article/anyware_robotics_and_saddle_creek_deploy_multi_task_robotic_platform_for_receiving",
+          "publisher": "Modern Materials Handling",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "or-m-airob-brio",
+      "kind": "append_row",
+      "sheet": "Other Robot Models",
+      "row": 203,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "MODEL ID",
+          "value_hmac": "c531be4b70d9818d66bf096e741f55836ab01db041ad45e2038807e9b484e474"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "MODEL ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8d5b759caf54a1192ef9974eaaef5a90fa11d36b7ae6318f577b52b23b8a96f"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7be3e0989d8c6eb236b707f4ad532edb29a0637a36195b6668e24ca603b0f784"
+        },
+        {
+          "column": "C",
+          "header": "VERSION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4eb3c4e1b880f80277181610e6ddab25950da80249429dbec8b244a6ac8b750d"
+        },
+        {
+          "column": "D",
+          "header": "MANUFACTURER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a0a383f17f05c3c766f89a141e2e040e17511424d14d3495abd9a7a1bb04545c"
+        },
+        {
+          "column": "E",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "27b94089e64e4d4d9ffe789b4950d2a6a43a0a90078f567c8e3105e082c27c10"
+        },
+        {
+          "column": "F",
+          "header": "ARCHITECTURE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "813d9d1522f97c22ac10a8d5ead76ff6c4ef5b3e8bbca564b64309e19247d7e2"
+        },
+        {
+          "column": "G",
+          "header": "PURPOSES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8068a8ccfac32812850cdbefe10fce4b0ecb2d9685a77e77b6760bce3f558614"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c477f19fce39d26887ea01b3a52835a7727c201491e38c67159c5628a1d712f"
+        },
+        {
+          "column": "I",
+          "header": "ENVIRONMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd87c121008c4bff2578f883d0eade81a3380df3df116937cb9299ecea804a23"
+        },
+        {
+          "column": "L",
+          "header": "CAPABILITIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "75dce0dcf7addc82b62c8a61702e5db79ab4262bb9ebc21b81e29c622d7c6336"
+        },
+        {
+          "column": "N",
+          "header": "COMMERCIAL TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f0c65535b578709cf777881d06ac7af57a6a44a10fc5415b02a824ca50957a6"
+        },
+        {
+          "column": "O",
+          "header": "REQUIREMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c9eb58043cadaecdd06cc6bbe4c212a8b520e6c47e29fc6d26feb22578768ca"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID RELATIONSHIP",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "038493120bb348a308e36884aed7fcb423a509b98b8003cb5a3ac075d5140929"
+        },
+        {
+          "column": "T",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b1b35c4d637dfa9cb34d3987ff72e6d1efc5f8ea21f8842a39a6f55a072fce6f"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "041244bea88cb8d5935093b4f0340570d0ff51ec537cf3dfce6d7a1270b67f35"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e25e851e44f88a6e21c1ef2e81d21d98994efcee94034b0b231fe96cbc68f32"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cnevpost.com/2026/12/17/seres-robotics-brand-airob-unveils-brio/",
+          "publisher": "CnEVPost",
+          "published": "2026-12-17",
+          "reviewed": "2026-12-18"
+        },
+        {
+          "url": "https://www.cls.cn/detail/2564988",
+          "publisher": "Cailian Press (STAR Market Daily)",
+          "published": "2026-12-17",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "or-m-deep-robotics-p50",
+      "kind": "append_row",
+      "sheet": "Other Robot Models",
+      "row": 204,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "MODEL ID",
+          "value_hmac": "4a171190268af7d5484958dadf4bce44e508ff2d96e4ca1400d467c935e89a10"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "MODEL ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e1b87d400294fbad99ffb27011db365330a9b47ce786be80c1211a8bb0b0cbc2"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dcc667779dc80c988fb3e21f85afe2f1113f2165b642ea41d6112dab32d14d4f"
+        },
+        {
+          "column": "C",
+          "header": "VERSION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3fcfbf879e471ae7d334ef213f7d138ce0d79ae94c9ff751f75853487fc131d4"
+        },
+        {
+          "column": "D",
+          "header": "MANUFACTURER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "830a7efdb13f069fb56bf30cb0e41622de1cf41dc52bef8a66f8a7f1187f3410"
+        },
+        {
+          "column": "E",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e5b7c2a60b0131d2ab6b9feaa52486a7eac5f050266f2f867b1d7001f4af032"
+        },
+        {
+          "column": "F",
+          "header": "ARCHITECTURE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a4e1d8918c0558e9fad8d298c247a0cc4c9d19f00d455e94146ffe4500106ad"
+        },
+        {
+          "column": "G",
+          "header": "PURPOSES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2bbc2a7145cb7eb652bf0477d71c84fc948db3332bd7425b5ec598e9ac3ceb45"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "736a89409c64aeb5b31a6a8509e685de326a9408802b66d62ebf95f843d4e99d"
+        },
+        {
+          "column": "I",
+          "header": "ENVIRONMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "370666a34c474c9c9eee539f2f555a1c3a4af7d01d1cdcdfdb7aae3842157ea4"
+        },
+        {
+          "column": "L",
+          "header": "CAPABILITIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "628b5b2dbeeddb19add686004cc4af7a65b29f711269f3f3a669f52b7fafcd45"
+        },
+        {
+          "column": "N",
+          "header": "COMMERCIAL TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a078dfab703479be0e1a3acc3d2c1db7e501512426428bd51d6cffe95e710e8e"
+        },
+        {
+          "column": "O",
+          "header": "REQUIREMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5ff8452ca3f8327304e3f811a0fc60c459e870606c22dfca892cc9e76f49696"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID RELATIONSHIP",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0afe4a4e1bfc6c205d2aea53065f39daf37311c0b23da35bbeab48540c03b296"
+        },
+        {
+          "column": "S",
+          "header": "OFFICIAL URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6c1783943da3030a258203accd7d6dfa98d308605a3f08be22fc636204b671fc"
+        },
+        {
+          "column": "T",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d1c5ae6dbbf73de835ab8557749cd0423f081cae25f12454343c5cf0d96bca9"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "249423a103b756186ef9070e6ef2ff883c9cded17a45666d0fefce78b84c5752"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0851e41127d195f5ae9915ab27d741a60fe65fb103719085254ae8b39f41fa9a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.deeprobotics.cn/products/detail/11.html",
+          "publisher": "DEEP Robotics",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        },
+        {
+          "url": "https://www.ithome.com/1/043/078.htm",
+          "publisher": "IT之家",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "or-m-deep-robotics-p50",
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 23,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "b93b51ed880e677353157b95e7c7d78013ac495b0716b409d85e9b624a9f8dc4"
+        }
+      },
+      "cells": [
+        {
+          "column": "E",
+          "header": "PLATFORMS",
+          "private": true,
+          "proposed_hmac": "1603427761494f47f01a36d17c150d65d99b91ef6b332609d663f66f9758c37d",
+          "expected_previous_hmac": "2006be5d29d160f1441840e7f0ad2637c34b889a427d2afefd9fc7fe2ae97be1"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "a50a1535c91101b32fc92fb0023e729c2734222dc206a1630c9759659a165c8a",
+          "expected_previous_hmac": "1412cd116a176d51da8c969dc1840c6b0379054aad4933eb53c9965d6d81ddde"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.deeprobotics.cn/products/detail/11.html",
+          "publisher": "DEEP Robotics",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "or-m-hakuou-autofork-walkie",
+      "kind": "append_row",
+      "sheet": "Other Robot Models",
+      "row": 205,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "MODEL ID",
+          "value_hmac": "221622db132396577d247f7fabcc44238b16204dfc9f082f562b4d16b44d7e20"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "MODEL ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "43081dc1139f2ef26fb6ebd69a2b767f748867077baefa8f7e9a89652acdcf10"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "740449c98682cf4478fd055c40d373ce6d01878ae5ffdec29fc779c880b8afde"
+        },
+        {
+          "column": "C",
+          "header": "VERSION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "577ea6f3be834de3df715a7d805cc1a8338973719bf68a8414ee9eb95c7b021d"
+        },
+        {
+          "column": "D",
+          "header": "MANUFACTURER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e52bfb193bbddb9c0313553acb9b49fdb2626ba0578cb8617d94d7203410145f"
+        },
+        {
+          "column": "E",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "990729ceb0373ae77b376f707899e2744b97604d81db2ef8f08c0eaefdc8dc68"
+        },
+        {
+          "column": "F",
+          "header": "ARCHITECTURE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab35fe019c90e3f188f4ed602a5d49a331fa647cea8f7555012d3c516e6c4aa4"
+        },
+        {
+          "column": "G",
+          "header": "PURPOSES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffa584e55c891365f01e17c61f227d571fc7e044da828e76ddae828eebcf7422"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "47419d4a2784711893de267a3b5e13201c1af8eddd4c7eaf4dc305a9bb79d81f"
+        },
+        {
+          "column": "I",
+          "header": "ENVIRONMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18c02a74cdf1e1eaf9e2714ca84ff979e8977a2002aa972f9b1214e67804f887"
+        },
+        {
+          "column": "K",
+          "header": "HUMAN ASSISTANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e36ed336c0eee263fa632f17f76c12fe137bec7bf078aee1fb52bcda84cb443b"
+        },
+        {
+          "column": "L",
+          "header": "CAPABILITIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2213f675504bc3dc26dd34e355520080fc0c3314ce3c9b77641f65155c911c79"
+        },
+        {
+          "column": "M",
+          "header": "AVAILABILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "617ee45304f466814f7dec96c7810d8e65d6f7bbe7d0d1563aa4a0db27d26018"
+        },
+        {
+          "column": "N",
+          "header": "COMMERCIAL TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3feec93e237ebca9936f082facb51ecc4127bb1f958d52651456ba47c2b13d57"
+        },
+        {
+          "column": "O",
+          "header": "REQUIREMENTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e2d3b8821f86c1ea89abffb630bbff94da8b97bec4eedf5f7c29a398094e3803"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID RELATIONSHIP",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "024cbe517c6dcabdc168e7364d1fdb5b8d8f03abff101bddf74bd262fdfc65ca"
+        },
+        {
+          "column": "S",
+          "header": "OFFICIAL URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb16ba0f81003efc39cc67c85f371df777f989dc39e12996979ddcb50f5560f2"
+        },
+        {
+          "column": "T",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9f216b257c275a63e6a631df309c077885dc5efa8c82c81c0eadfac7fc4091f7"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a1e68b0652d88c34c2a83b820f0a225b021134c148ea98db4c1b3db64b0ce71"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9e42a0334c70a0456bc179790705bc26d8ecbf1ea9951f57eadb93e65c6af699"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000043.000128340.html",
+          "publisher": "Hakuou Robotics (PR TIMES)",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "or-c-saddle-creek-modesto-pixmo",
+      "kind": "append_row",
+      "sheet": "Other Robot Cases",
+      "row": 31,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "bc6be8213f6145ed30cd95fab11cd6902e885b8d02456974c587d29f161f05e5"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CASE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "76038a1f77623cba0f32f49370088142227ccdf5d6714199af11e80e4adc134f"
+        },
+        {
+          "column": "B",
+          "header": "TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b236663fe58ee21cb12c65591e64baa4d21eb1f7908602d55e656df58126f3f9"
+        },
+        {
+          "column": "C",
+          "header": "OPERATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2cf88e3ab8ca9c61df583ab01266f5689ae2fcf7dd7e979e9d3499a467ba85a0"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cecae69a2f8e651ac119e2379bb078d5d3a38cdaddba9e2cbcdb862d42cc5867"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "11813f595e21d4c9a6922d3eff4e9340f715dba8dbcca90637fc6f2594681a82"
+        },
+        {
+          "column": "F",
+          "header": "MODEL IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9d300c4b9c7dedf54d8f87b207e05540cac82b92c4bc25859947976df0cda936"
+        },
+        {
+          "column": "G",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d5f2690e82f984e96bc7edc5bc7f89ce541e91800e2cdacc8a98a1312ef09c82"
+        },
+        {
+          "column": "H",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc540a146fdd52e989c785032bf137326aad041ac7bef8a7b23546c8c1c0e9af"
+        },
+        {
+          "column": "I",
+          "header": "SECTOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "752abaec57a6d58ba95fdccc776446cfcfc675e8f8f434ea62b9df3ab272e371"
+        },
+        {
+          "column": "J",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a840a07838762db26e4a701e6b0d9872bd2d5f20b2a78a82e0f6a57d00336bf9"
+        },
+        {
+          "column": "L",
+          "header": "EVIDENCE ORIGIN",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2676adf545ea8e04f4e82a945cd4addfbddeca6a473ba7b0b20971800914e801"
+        },
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c1b6583dd0d783fe6b5e59b9a66cd379888f644cff0f1f4310795f7631098ba"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "77bf14164f2894317d5e3ee6ab121ab93c8f2211edaa3b6ea12d27a0e047cb63"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID COEXISTENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e452bd30e4d4304110c74fc32a98947cca04f815c865d415b0dc6b14fa39b3a"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6c9865a52f9c35251e8ec19393b2f522fa5f1b2ece9105d3d3bf047c92965ea"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d359fdd0c884e7ed7161a275988ace4266a334f397d52e1b9d763ed3a433ffa8"
+        },
+        {
+          "column": "S",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d1e4c467cded772d96109639ed3f042f59d215a5c48de08842a29343100721e"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mmh.com/article/anyware_robotics_and_saddle_creek_deploy_multi_task_robotic_platform_for_receiving",
+          "publisher": "Modern Materials Handling",
+          "published": "2026-12-15",
+          "reviewed": "2026-12-18"
+        },
+        {
+          "url": "https://anyware-robotics.com/case-studies/saddlecreek-modesto/",
+          "publisher": "Anyware Robotics",
+          "published": null,
+          "reviewed": "2026-12-18",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ]
+}
