@@ -30,7 +30,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Rerun"}]}</script>
+<link rel="stylesheet" href="/simulators/assets/rerun/viewer.css?v=9e6cf49341">
+<script type="module" src="/simulators/assets/rerun/viewer.js?v=a6203811b3"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Rerun"}]}</script>
 </head>
 <body>
 <header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
@@ -42,15 +43,31 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Rerun</span></nav>
 <article class="entity simulator-profile">
 <p class="kicker">Robotics data logging and visualisation</p><h1>Rerun</h1>
-<p class="meta">Rerun · Sources reviewed 2026-12-17</p>
+<p class="meta">Rerun · Sources reviewed 2026-12-18</p>
 <p class="lede">Rerun puts sensor data, transforms and time series on a shared timeline. Scrub a recording to see which signals changed before a failed movement. <a href="#source-1" aria-label="Source 1">[1]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
-<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A logging and visualisation tool for images, 3D geometry and signals over time.</p><p><strong>Use it for:</strong> Finding out when and why a robot run went wrong by viewing its data on one timeline.</p><dl class="sim-terms"><div><dt>How to start</dt><dd>Open the provider&#39;s web viewer, then install the SDK and log one image stream and one joint signal with the same timeline.</dd></div><div><dt>Why use it</dt><dd>Seeing sensor data, commands and measured motion together makes timing problems easier to find.</dd></div><div><dt>Example</dt><dd>For a failed grasp, log camera frames, gripper command and gripper position, then scrub to the moment they diverge.</dd></div><div><dt>Team decision</dt><dd>Which signals every test run must record so that another engineer can review a failure.</dd></div><div><dt>Limit</dt><dd>Rerun shows only what you log. It does not compute physics, identify the cause or correct wrong timestamps.</dd></div></dl><p><strong>Next:</strong> <a href="https://app.rerun.io/" rel="noopener">Rerun: official web viewer</a></p></section>
-<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://github.com/rerun-io/rerun" target="_blank" rel="noopener noreferrer">Open Rerun <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">Rerun displays the data you log. The provider also hosts a web viewer. Requires external access.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Use an SDK to log data or open a compatible recording in the viewer. Start with a public example before connecting a live stream.</li></ul><p><a href="/simulators/rerun/#licence-and-access">Licence and access details</a></p></details></div>
-
+<section id="what-it-is-for" class="sim-use-profile"><h2>What it is for</h2><p><strong>Its job:</strong> A logging and visualisation tool for images, 3D geometry and signals over time.</p><p><strong>Use it for:</strong> Finding out when and why a robot run went wrong by viewing its data on one timeline.</p><dl class="sim-terms"><div><dt>How to start</dt><dd>Load the viewer below, then choose End to compare both cubes. Drag the timeline to see where their paths diverge.</dd></div><div><dt>Why use it</dt><dd>Seeing sensor data, commands and measured motion together makes timing problems easier to find.</dd></div><div><dt>Example</dt><dd>For a failed grasp, log camera frames, gripper command and gripper position, then scrub to the moment they diverge.</dd></div><div><dt>Team decision</dt><dd>Which signals every test run must record so that another engineer can review a failure.</dd></div><div><dt>Limit</dt><dd>Rerun shows only what you log. It does not compute physics, identify the cause or correct wrong timestamps.</dd></div></dl><p><strong>Next:</strong> <a href="/simulators/labs/rapier/">Run the Rapier grip test</a></p></section>
+<div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="/simulators/rerun/#viewer">Replay two grips in Rerun <span aria-hidden="true">→</span></a></p><p class="simulator-access-note">The viewer runs here on recorded Rapier data. Logging new trials requires the SDK.</p><details class="simulator-requirements" open><summary>Before you start</summary><ul><li>Use an SDK to log data or open a compatible recording in the viewer. Start with a public example before connecting a live stream.</li></ul><p><a class="simulator-official" href="https://github.com/rerun-io/rerun" target="_blank" rel="noopener noreferrer">Open Rerun <span aria-label="opens in a new tab">↗</span></a></p><p><a href="/simulators/rerun/#licence-and-access">Licence and access details</a></p></details></div>
+<section id="viewer" class="rr-panel" aria-labelledby="rr-title">
+<h2 id="rr-title">Replay two Rapier grips in Rerun</h2>
+<p>Both grippers try to lift a 500 g cube with 10 N per jaw. The orange cube has a friction coefficient of 0.65 and the turquoise one has 0.08. Pause at the top and compare their height gains in millimetres. Each chart has its own scale.</p>
+<p><strong>Recorded simulation</strong> · Three seconds sampled at 30 Hz. The Rerun viewer runs here. To change the forces and calculate a new grip, <a href="/simulators/labs/rapier/">run Rapier</a>.</p>
+<div class="rr-actions"><button type="button" id="rr-open" hidden>Load Rerun viewer · 19 MB</button>
+<a href="/simulators/assets/rerun/grips.rrd" download>Download the recording (.rrd)</a></div>
+<p role="status" id="rr-status">Requires JavaScript and WebGL 2. A larger screen makes the timeline easier to use.</p>
+<div id="rr-controls" class="rr-actions" hidden>
+<button type="button" data-rr-seek="0">Start</button>
+<button type="button" data-rr-seek="1.5">Midpoint</button>
+<button type="button" data-rr-seek="3">End</button>
+<button type="button" id="rr-play">Replay</button>
+<button type="button" id="rr-close">Close viewer</button>
+</div>
+<div id="rr-stage" hidden></div>
+<p><small>Rerun Web Viewer 0.47.0 · <a href="/simulators/assets/rerun/LICENSE-MIT.txt">MIT licence</a> · <a href="https://app.rerun.io/">Provider’s web viewer</a></small></p>
+</section>
 <section id="ecosystem"><h2>Role in the ecosystem</h2>
 <p><strong>Telemetry and visualisation.</strong> A logging and viewing layer beside a robot or simulator; your code sends it the data.</p>
 <h3>Related tools</h3><ul><li>Logs to (from LeRobot): <a href="/simulators/lerobot/">LeRobot</a> · LeRobot imitation learning example reviewed on 17 December 2026. Logging requires configuration. · <a href="https://huggingface.co/docs/lerobot/en/il_robots">source</a></li></ul>
-
+<h3>Experiences</h3><ul><li><a href="/simulators/rerun/#viewer">Rerun grip replay</a> · View only · Runs in your browser</li></ul>
 
 <p>In the pathways: <a href="/simulators/pathways/sensors-integration/">Integrate sensors and software</a> · <a href="/simulators/compare/">Alternatives or layers?</a></p>
 </section>

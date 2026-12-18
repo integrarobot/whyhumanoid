@@ -347,15 +347,15 @@ function datasets(atlas, review) {
     id: 'datasets', label: 'Datasets', path: '/datasets/', type: 'lanes',
     title: onlyPapers ? 'Associated papers of robot learning data resources' : 'Dated papers and announcements of robot learning data resources',
     subtitle: `${points.length} of ${atlas.resources.length} resources by ${onlyPapers ? 'the first arXiv submission of their associated paper' : 'the date of their associated paper or announcement, each in its stated meaning'}: a partial chronology of publications, not of dataset releases or volume.`,
-    meaning: onlyPapers ? r.meaning : `${r.meaning} Each date keeps its own meaning: ${meanings.map((m) => MEANINGS[m].label.toLowerCase()).join('; ')}.`,
+    meaning: onlyPapers ? r.meaning : `Each point dates one source for a resource. The chart distinguishes ${meanings.map((m) => MEANINGS[m].label.toLowerCase()).join(' and ')}. These dates do not establish when the data became available or how much was collected.`,
     unit: onlyPapers ? 'papers' : 'resources', precision: 'day',
     domain: { start: `${Math.min(...points.map((p) => +p.date.slice(0, 4)))}-01-01`, end }, rows: rowsUsed, points,
-    final: { papers: points.length, by_row: Object.fromEntries(rowsUsed.map((x) => [x.key, points.filter((p) => p.row === x.key).length])) },
+    final: { papers: points.filter((p) => p.meaning === 'associated_paper_first_arxiv_submission').length, resources: points.length, by_row: Object.fromEntries(rowsUsed.map((x) => [x.key, points.filter((p) => p.row === x.key).length])) },
     summary: `${points.length} ${onlyPapers ? 'associated papers' : 'dated resources'} from ${points[0].date.slice(0, 4)} to ${points[points.length - 1].date.slice(0, 4)}: ${rowsUsed.map((x) => `${points.filter((p) => p.row === x.key).length} ${x.label.toLowerCase()}`).join(', ')}. Collections overlap: their sizes are never added.`,
     coverage: { included: points.length, total: atlas.resources.length, unit: 'resources', excluded: [{ reason: 'Resources without a checked date yet', count: undated.length }], note: 'Several papers have later versions; current figures are not dated back to v1. A date is the first arXiv submission of the associated paper unless its row says otherwise; where a paper or announcement came earlier, the row says so.' },
     status: 'partial', status_note: `Partial: ${points.length} of ${atlas.resources.length} resources dated; ${undated.length} undated. Release and availability dates are not established.`,
-    sources: [{ label: `arXiv submission histories, checked ${[...new Set(points.map((p) => p.checked_at))].sort().join(' and ')}`, url: 'https://arxiv.org/' }, { label: `Robot Learning Data Atlas, snapshot ${isoOf(atlas.snapshot?.exported_at ?? atlas.snapshot)}`, url: '/data/datasets/atlas.json' }],
-    table: { head: ['First submitted', 'Resource', 'Origin', 'Paper and notes'], rows: points.map((p) => [p.date, p.label, rowsUsed.find((x) => x.key === p.row).label, p.note]) },
+    sources: [{ label: `arXiv submission histories, checked ${[...new Set(points.filter((p) => p.meaning === 'associated_paper_first_arxiv_submission').map((p) => p.checked_at))].sort().join(' and ')}`, url: 'https://arxiv.org/' }, { label: `Robot Learning Data Atlas, snapshot ${isoOf(atlas.snapshot?.exported_at ?? atlas.snapshot)}`, url: '/data/datasets/atlas.json' }],
+    table: { head: [onlyPapers ? 'First submitted' : 'Source date', 'Resource', 'Origin', onlyPapers ? 'Paper and notes' : 'Source and notes'], rows: points.map((p) => [p.date, p.label, rowsUsed.find((x) => x.key === p.row).label, p.note]) },
   };
 }
 

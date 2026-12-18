@@ -22,11 +22,11 @@ export const GATES = Object.freeze({
 // order flow applies it to new orders of this service (server/src/orders/services.js); earlier USD orders keep 24 hours.
 export const DELIVERY = Object.freeze({
   days: 7,
-  en: 'We deliver the report within 7 days of confirmed payment.',
-  es: 'Entregamos el informe en 7 días desde la confirmación del pago.',
+  en: 'We deliver the report within 7 days of receiving your completed questionnaire.',
+  es: 'Entregamos el informe en un máximo de 7 días desde que recibimos el cuestionario cumplimentado.',
 });
 export const isOrderable = () => Object.values(GATES).every(Boolean);
-// The public sample of the personalised report (Codex, 16 Dec 2026): 20 fictional pages, in Spanish only.
+// The public sample of the personalised report (Codex, 16 Dec 2026): 20 pages plus a competitor map appendix in Spanish.
 export const SAMPLE_PDF = '/assets/diversificacion-industrial-muestra-informe-es.pdf';
 
 export const PATHS = Object.freeze({ en: '/industrial-diversification/', es: '/es/diversificacion-industrial/' });
@@ -52,21 +52,54 @@ const DELIVERY_ES = DELIVERY.es;
 const en = {
   lang: 'en',
   title: 'Industrial diversification report: what your factory could supply to humanoid robotics · whyhumanoid',
-  description: 'Find out which of your parts, processes or services could supply companies that build humanoid robots, what you would need to prove, and how to test it. EUR 1,000 per company excluding applicable taxes, one-off.',
+  description: "Find out what your factory could supply to humanoid robotics. Includes a competitor map by component. EUR 1,000 per company excluding taxes.",
   crumbs: ['Reports', 'Industrial diversification'],
   other: { label: 'Leer en español', lang: 'es' },
-  kicker: 'Reports · Industrial diversification',
+  kicker: "Industrial diversification report",
   h1: 'What could your factory supply to humanoid robotics?',
-  lede: 'We analyse which of your parts, processes or services could supply the companies that build humanoid robots and their components, and what you would have to prove before investing.',
-  intro: 'Robot makers and their component suppliers need machined and moulded parts, assemblies, cabling, electronics, inspection and testing. We compare what your company already does with what those buyers ask for, and rank the routes that are worth testing first.',
+  lede: "Which parts could you make with the equipment you already have? Who would you compete with for your first order?",
+  intro: "We match your manufacturing capabilities to specific robot parts. For each part we recommend, we research who already makes it, where they operate and which customers they supply.",
+  competitors: {
+    "title": "Competitor map by component",
+    "link": "See a sample map",
+    "heading": "Who already makes these parts, where and for whom?",
+    "body": "You get a table you can filter by component, country, manufacturer, production capability and documented customer. We compare published processes, materials and batch sizes with your own to identify where you could compete.",
+    "example": "Who might compete with the workshop and who might buy its covers?",
+    "caption": "Mecanizados Valdeoliva, a fictional workshop in Toledo, Spain, is considering making aluminium covers for a robot elbow actuator. These three companies are real. Select a name to see the source we reviewed on 18 December 2026.",
+    "rows": [
+      [
+        "M-Lathe",
+        "https://www.m-lathe.com/robot-joint-actuator-components-m-lathe",
+        "Factory in China",
+        "Potential competitor",
+        "Offers front and rear actuator covers made to customer drawings. Valdeoliva would need to compare lead times and costs for a small batch."
+      ],
+      [
+        "Java Machining",
+        "https://javamachining.com/industries/robotics/",
+        "Workshop in Hayward, United States",
+        "Manufacturing benchmark",
+        "Machines housings on five axes and checks dimensions on the machine. Valdeoliva should ask the buyer which inspections the covers would need."
+      ],
+      [
+        "Schaeffler",
+        "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88184987",
+        "Headquarters in Germany",
+        "Potential buyer",
+        "Announced an agreement to supply actuators to Hexagon Robotics. The workshop would need to find out whether Schaeffler buys covers from outside suppliers."
+      ]
+    ],
+    "limit": "The map lists the manufacturers we identify for each part, with sources and research dates. We flag undisclosed customers and distinguish published supply agreements from potential sales opportunities.",
+    "pdf": "Open the map in the Spanish PDF appendix"
+  },
   priceKicker: 'One package per company',
   priceUnit: 'excluding applicable taxes · one-off payment · no subscription',
-  priceList: ['Personalised report', 'General sector opportunity report', 'Decision and execution AI agent', 'Ten European company profiles'],
+  priceList: ['Competitor map by component','Personalised report', 'General sector opportunity report', 'Decision and execution AI agent', 'Ten European company profiles'],
   priceNote: `Each participating company receives its own private package. ${DELIVERY_EN}`,
   orderCta: 'Request the report',
-  casebookCta: 'Download a sample report (Spanish, PDF, 20 pages)',
-  jump: [['#deliverables', 'What you receive'], ['#example', 'Worked example'], ['#pathways', 'Company or association'], ['#information', 'Information needed'], ['#questions', 'Questions']],
-  deliverablesKicker: 'Four deliverables, one decision',
+  casebookCta: "Download sample (Spanish PDF, 20 pages plus appendix)",
+  jump: [['#competitors', 'Competitors'], ['#deliverables', 'What you receive'], ['#example', 'Worked example'], ['#pathways', 'Company or association'], ['#information', 'Information needed'], ['#questions', 'Questions']],
+  deliverablesKicker: "Your report and supporting materials",
   deliverablesH2: 'What you receive and how to use it',
   deliverables: [
     { tag: 'Private', title: 'Your personalised report', body: 'We rank your routes into the humanoid supply chain: which part, process or service, for which type of buyer, what you would need to qualify, what a first test would cost in your terms and when to stop. Based on your answers and the evidence we can cite.' },
@@ -77,7 +110,7 @@ const en = {
   privateValue: 'The casebook is public context. The value of the package is the private part: your processes, capacity and constraints turned into a ranked, sourced plan your team can act on.',
   exampleKicker: 'Worked example · Mecanizados Valdeoliva',
   exampleH2: 'A packaging machinery supplier explores robot joints',
-  exampleIntro: 'This is the same fictional case as the downloadable sample report (in Spanish, 20 pages), summarised. The workshop, its capabilities, the part and the figures are teaching assumptions, not a result for any real company.',
+  exampleIntro: 'This is the same fictional case as the downloadable sample report (in Spanish, 20 pages plus the competitor map), summarised. The workshop, its capabilities, the part and the figures are teaching assumptions, not a result for any real company.',
   example: [
     ['The factory','Mecanizados Valdeoliva makes covers and shafts for packaging equipment. When a major customer cuts orders, the owners look for a way to use spare machine time.'],
     ['The part','The cover of a robot elbow actuator looks similar to a part the workshop already makes. A drawing would help establish whether the same tools and checks would work.'],
@@ -93,20 +126,20 @@ const en = {
   pathwaysKicker: 'Two ways to take part',
   pathwaysH2: 'One company or several members of an association',
   pathways: [
-    { title: 'A single company', body: 'We send your invoice and plant questionnaire together by email.' },
-    { title: 'Through an association', body: 'An industry association can tell its members about the service. Each participating company makes its own request and receives its own independent, private analysis. Members\' information is not shared with the association or with other members. This page does not offer group packages or collective terms.' },
+    { title: 'A single company', body: 'We email your plant questionnaire first and issue the invoice when we receive your answers.' },
+    { title: 'Through an association', body: 'You can share the sample report and competitor map about Mecanizados Valdeoliva with your members. Each company receives its own confidential assessment and a separate sector opportunities report.' },
   ],
   processKicker: 'How it works',
   processH2: 'How to request your report',
   process: [
     'Send your contact and billing details using the Spanish request form.',
-    'We email your invoice, bank details and questionnaire.',
-    'Return the questionnaire by email and pay by bank transfer. We start work when payment arrives.',
+    'We email you a questionnaire about your business and manufacturing capabilities. Complete it with your team and return it by email.',
+    'Once we receive your answers we start preparing your report and send the invoice for payment by bank transfer.',
     DELIVERY_EN,
   ],
   infoKicker: 'Information needed',
   infoH2: 'What we will ask you',
-  info: ['Products and industries served','Materials and machines','Outsourced processes','Order sizes and spare capacity','Measurements and tests','Design, prototyping and assembly experience','Investment and timing','Report language, Spanish or English'],
+  info: ['Products and industries served','Materials and machines','Outsourced processes','Order sizes and spare capacity','Measurements and tests','Design, prototyping and assembly experience','In-house R&D staff and external research partners','Available investment for trials and equipment, and timing','Report language, Spanish or English'],
   infoNote: 'Ranges or "Unknown" are valid answers. We do not need financial statements or customer names.',
   faqH2: 'Questions',
   faq: [
@@ -127,21 +160,54 @@ const en = {
 const es = {
   lang: 'es',
   title: 'Informe de diversificación industrial: qué podría suministrar tu fábrica a la robótica humanoide · whyhumanoid',
-  description: 'Descubre qué piezas, procesos o servicios de tu empresa podrían suministrar a quienes fabrican robots humanoides, qué tendrías que demostrar y cómo probarlo. 1.000 € IVA no incluido por empresa, pago único.',
+  description: "Qué piezas podría fabricar tu empresa para robots humanoides y a quién venderlas. Incluye mapa de competidores por componente. 1.000 € más IVA.",
   crumbs: ['Informes', 'Diversificación industrial'],
   other: { label: 'Read in English', lang: 'en' },
-  kicker: '¿Qué podría suministrar tu fábrica a la industria de los robots humanoides?',
+  kicker: "Robótica humanoide para empresas industriales",
   h1: 'Informe de diversificación industrial',
-  lede: 'Puede que en tu fábrica llevéis años haciendo piezas para el sector del automóvil o para los fabricantes de maquinaria y que, hasta ahora, a nadie se le haya ocurrido ofrecerlas a las empresas que están desarrollando robots humanoides.',
-  intro: 'Para saber por dónde empezar, estudiamos lo que fabricáis actualmente y lo comparamos con los componentes que utilizan estos robots. Así podemos explicarte qué podríais fabricar, a qué empresas tendría sentido dirigiros y cuánto os costaría hacer una primera prueba.',
+  lede: "¿Qué piezas de un robot humanoide podríais fabricar con las máquinas que ya tenéis? ¿Con quién tendríais que competir para conseguir el primer pedido?",
+  intro: "Seleccionamos las piezas que mejor encajan en vuestra fábrica e investigamos quién las fabrica ya, en qué países y para quién.",
+  competitors: {
+    "title": "Mapa de competidores por componente",
+    "link": "Ver un ejemplo del mapa",
+    "heading": "Quién fabrica ya estas piezas, en qué países y para quién",
+    "body": "Recibirás una tabla que podrás filtrar por componente, país, fabricante, capacidad industrial y cliente documentado. Comparamos los procesos, materiales y tamaños de lote que publica cada empresa con los de vuestra fábrica para valorar dónde podríais competir.",
+    "example": "¿Quién podría competir con el taller y quién podría comprarle las tapas?",
+    "caption": "Mecanizados Valdeoliva, un taller ficticio de Toledo, estudia fabricar tapas de aluminio para el mecanismo que mueve el codo de un robot. Las tres empresas del ejemplo son reales. Pulsa en sus nombres para ver las fuentes consultadas el 18 de diciembre de 2026.",
+    "rows": [
+      [
+        "M-Lathe",
+        "https://www.m-lathe.com/robot-joint-actuator-components-m-lathe",
+        "Fábrica en China",
+        "Competidor potencial",
+        "Ofrece tapas delanteras y traseras de actuadores según plano. Valdeoliva tendría que comparar el plazo y el coste de fabricar un lote pequeño."
+      ],
+      [
+        "Java Machining",
+        "https://javamachining.com/industries/robotics/",
+        "Taller en Hayward, Estados Unidos",
+        "Referencia técnica",
+        "Mecaniza carcasas en cinco ejes y comprueba las medidas en la propia máquina. Conviene averiguar qué controles exigiría el cliente para las tapas."
+      ],
+      [
+        "Schaeffler",
+        "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88184987",
+        "Sede en Alemania",
+        "Posible comprador",
+        "Ha anunciado un acuerdo para suministrar actuadores a Hexagon Robotics. El taller tendría que averiguar si Schaeffler encarga las tapas a terceros."
+      ]
+    ],
+    "limit": "El mapa recoge los fabricantes que identificamos para cada pieza, las fuentes y la fecha de consulta. Cuando un fabricante no revela a quién suministra, lo indicamos. Distinguimos los acuerdos publicados de las posibles oportunidades de venta.",
+    "pdf": "Abrir el mapa en el anexo del PDF"
+  },
   priceKicker: 'Precio por empresa',
   priceUnit: 'IVA no incluido · pago por transferencia',
-  priceList: ['Informe personalizado', 'Informe general de oportunidades por sector', 'Agente de IA para decidir y ejecutar', 'Casos de diez empresas europeas'],
-  priceNote: 'Te enviamos la factura y el cuestionario por correo. Recibirás el informe en los siete días siguientes a la confirmación del pago.',
+  priceList: ['Mapa de competidores por componente','Informe personalizado', 'Informe general de oportunidades por sector', 'Agente de IA para decidir y ejecutar', 'Casos de diez empresas europeas'],
+  priceNote: 'Te enviaremos un cuestionario por correo. Cuando nos lo devuelvas cumplimentado, empezaremos a preparar el informe y te lo entregaremos en un plazo máximo de 7 días.',
   orderCta: 'Solicitar el informe',
-  casebookCta: 'Descargar el informe de ejemplo (PDF, 20 páginas)',
-  jump: [['#deliverables','Contenido'],['#example','Ejemplo'],['#process','Solicitud y pago'],['#information','Cuestionario'],['#casebook','Casos europeos']],
-  deliverablesKicker: 'Contenido del informe y materiales de apoyo',
+  casebookCta: "Descargar ejemplo (PDF, 20 páginas y anexo)",
+  jump: [['#competitors', 'Competidores'], ['#deliverables','Contenido'],['#example','Ejemplo'],['#process','Cómo trabajamos'],['#information','Cuestionario'],['#casebook','Casos europeos']],
+  deliverablesKicker: "Contenido del informe y materiales de apoyo",
   deliverablesH2: 'La información que vais a poder utilizar en vuestra empresa',
   deliverables: [
     {tag:'Para tu empresa',title:'El informe de tu fábrica',body:'Si podéis fabricar varias piezas, os explicamos con cuál empezaríamos y por qué. También detallamos qué tendría que comprobar vuestro equipo antes de dar un precio y qué información convendría pedir al posible cliente.'},
@@ -169,25 +235,25 @@ const es = {
   pathwaysH2: 'Un análisis de cada fábrica',
   pathways: [
     {title:'Empresas industriales',body:'Nos interesa conocer el trabajo que hacéis en la planta que queréis dedicar a esta nueva actividad. Si tenéis varias fábricas, indicadnos en el cuestionario cuál de ellas queréis que estudiemos.'},
-    {title:'Asociaciones empresariales',body:'Si formas parte de una asociación, puedes compartir la muestra con tus asociados. Cada empresa solicita su informe y recibe directamente el análisis, de forma que sus datos quedan fuera de la documentación que ven las demás.'}
+    {title:'Asociaciones empresariales',body:'Si formas parte de una asociación, puedes compartir con tus asociados el informe de ejemplo de Mecanizados Valdeoliva. En las 20 páginas y el mapa de competidores del anexo verán cómo estudiamos las posibilidades de una fábrica concreta. Cada empresa que solicite el servicio recibirá su propio análisis confidencial y, por separado, el informe general de oportunidades de su sector.'}
   ],
-  processKicker: 'Solicitud y pago por transferencia',
+  processKicker: 'De la solicitud a la entrega',
   processH2: 'Cómo vamos a preparar tu informe',
   process: [
     'Rellena el formulario con tus datos de contacto y los de facturación de la empresa.',
-    'Te enviaremos por correo la factura, los datos para hacer la transferencia y un cuestionario acerca de vuestra fábrica.',
-    'Mientras administración tramita el pago, puedes completar el cuestionario con las personas que conocen los procesos de fabricación y devolvérnoslo por correo.',
-    'En cuanto recibamos la transferencia empezaremos a trabajar en el informe y te lo enviaremos por correo en un plazo de siete días desde la confirmación del pago.'
+    'Te enviaremos por correo un cuestionario para conocer la actividad de tu empresa y sus capacidades de fabricación. Puedes completarlo con las personas que conocen los procesos de fabricación y devolvérnoslo por correo.',
+    'En cuanto recibamos la información, empezaremos a trabajar en el informe y te enviaremos la factura.',
+    'En un plazo máximo de 7 días desde que recibamos el cuestionario cumplimentado, recibirás el informe con las recomendaciones de diversificación industrial para tu empresa.'
   ],
   infoKicker: 'El cuestionario que recibirás por correo',
   infoH2: 'La información que nos ayudará a conocer vuestra fábrica',
-  info: ['Las piezas que fabricáis y los sectores para los que trabajáis','Los materiales y las máquinas que utilizáis','Los trabajos que encargáis a otras empresas','El tamaño habitual de los pedidos y las horas que tenéis disponibles','Las medidas y los ensayos que podéis comprobar en la fábrica','La experiencia de vuestro equipo en diseño, prototipos y montaje','Las inversiones que os planteáis y el plazo en el que queréis tomar una decisión','El idioma en el que preferís recibir el informe, español o inglés'],
+  info: ['Las piezas que fabricáis y los sectores para los que trabajáis','Los materiales y las máquinas que utilizáis','Los trabajos que encargáis a otras empresas','El tamaño habitual de los pedidos y las horas que tenéis disponibles','Las medidas y los ensayos que podéis comprobar en la fábrica','La experiencia de vuestro equipo en diseño, prototipos y montaje','Si contáis con un equipo propio de I+D, cuántas personas lo forman y en qué proyectos trabajáis con centros tecnológicos u otras empresas','Qué capacidad de inversión tenéis para desarrollar un prototipo, realizar ensayos o adquirir maquinaria y en qué plazo podríais hacerlo','El idioma en el que preferís recibir el informe, español o inglés'],
   infoNote: 'Si no disponéis de una cifra exacta, podéis indicar una cantidad aproximada. Para hacer el estudio tampoco necesitamos conocer los nombres de vuestros clientes.',
   faqH2: 'Alcance y condiciones del servicio',
   faq: [
     ['Fabricar componentes para robots','El informe estudia lo que podríais vender a los fabricantes. Si lo que queréis es utilizar un robot en vuestra propia fábrica, podéis consultar el diagnóstico de integración en <a href="/reports/" hreflang="en">Informes</a> (en inglés).'],
     ['Posibles clientes','Cuando encontramos una empresa que utiliza una pieza similar, explicamos por qué nos parece interesante contactar con ella. La empresa tendrá que confirmar si compra esa pieza a terceros y si está buscando proveedores.'],
-    ['Precio y plazo de entrega','Cada informe se factura una sola vez. El importe es de 1.000 € más 210 € de IVA y se paga por transferencia. El plazo de entrega es de siete días desde la confirmación del pago.'],
+    ['Precio y plazo de entrega','El informe cuesta 1.000 € por empresa, IVA no incluido. Cuando recibamos el cuestionario cumplimentado, te enviaremos la factura para que puedas pagarla por transferencia. A partir de ese momento tendrás el informe en un máximo de 7 días.'],
     ['Uso de los datos','Utilizamos la información de la empresa para gestionar el pedido y elaborar el informe. Puedes consultar la <a href="/privacy/" hreflang="en">política de privacidad</a> (en inglés).']
   ],
   finishH2: 'Solicita el informe de diversificación industrial',

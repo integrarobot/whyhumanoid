@@ -72,7 +72,7 @@ test('services expose separate prices, terms and availability without requiring 
   assert.deepEqual(body.services.map((s) => s.checkout_available), [false, false, false]);
   assert.match(body.services[2].before_payment, /US\$100 · one-off.*within 72 hours/);
   assert.match(body.services[0].before_payment, /US\$1,000.*within 24 hours of confirmed payment/);
-  assert.match(body.services[1].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off.*within 7 days of confirmed payment\.$/);
+  assert.match(body.services[1].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off.*within 7 days of receiving your completed questionnaire\.$/);
 });
 
 test('diversification: an unpaid order kept from the USD terms is refused, never charged in EUR, and stays as stored', async () => {

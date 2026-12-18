@@ -1,0 +1,4821 @@
+{
+ "schema": "whyhumanoid.humanoid-skills.batch",
+ "schemaVersion": 1,
+ "kind": "seeded-batch",
+ "provenance": {
+  "schema": "whyhumanoid.humanoid-skills.provenance",
+  "schemaVersion": 1,
+  "coreVersion": "humanoid-skills-core/1.0.0",
+  "modelSha256": "c1d677dbb29f5b3c5f1ae33db5c9eececa1cc65cbbe427782ca0501afbc36f60",
+  "policySha256": "81ff0c36cbb4b3254dd09fbc203bfa8af5a8aa4726799c2937899755b4122db5",
+  "engineSha256": "e54c699c90e0a014110fcea749387b96228d52c3992b64e8487c7db04d2a959d",
+  "codeSha256": "44921a4aff6faadd87bdc7cf7455975b56d5b85af210d0f7c4103679eedfeed5",
+  "source": {
+   "repository": "https://github.com/learnsyslab/g1-mocap-free-box-locomanipulation",
+   "commit": "9c0213de26f92fa924fbf69497fc701f750b394c"
+  },
+  "engine": {
+   "id": "mujoco",
+   "version": "4.0.1",
+   "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+  },
+  "runner": "Node v22.23.5, 4 child processes on 4 CPUs (Intel(R) Xeon(R) Processor @ 2.10GHz)"
+ },
+ "seed": 20261218,
+ "ranges": {
+  "offsetXcm": {
+   "min": -10,
+   "max": 10
+  },
+  "offsetYcm": {
+   "min": -5,
+   "max": 5
+  },
+  "massKg": {
+   "min": 0.4,
+   "max": 1.2
+  },
+  "friction": {
+   "min": 0.4,
+   "max": 1
+  }
+ },
+ "requested": 100,
+ "rows": [
+  {
+   "index": 0,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.17,
+    "offsetYcm": 1.29,
+    "massKg": 0.47,
+    "friction": 0.863
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 59435,
+   "timing": {
+    "loadMs": 2630,
+    "simulateMs": 56716
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.681,
+     "evidence": "The box was already tilted 58.35° when the hands released at 6.681 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5559,
+   "holdS": 2.84,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0079,
+    -0.649,
+    0.0624
+   ],
+   "transportM": 1.595,
+   "releaseAtS": 6.681,
+   "reason": null
+  },
+  {
+   "index": 1,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -9.38,
+    "offsetYcm": -1.44,
+    "massKg": 0.423,
+    "friction": 0.984
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 59209,
+   "timing": {
+    "loadMs": 2719,
+    "simulateMs": 56408
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.6099,
+   "holdS": 2.914,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.1252,
+    -0.743,
+    0.1399
+   ],
+   "transportM": 1.5791,
+   "releaseAtS": 6.69,
+   "reason": null
+  },
+  {
+   "index": 2,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -0.73,
+    "offsetYcm": 0.91,
+    "massKg": 0.684,
+    "friction": 0.576
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 60594,
+   "timing": {
+    "loadMs": 3049,
+    "simulateMs": 57430
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.68,
+     "evidence": "The box was already tilted 72.45° when the hands released at 6.680 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5632,
+   "holdS": 2.851,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.019,
+    -0.6815,
+    0.0625
+   ],
+   "transportM": 1.5258,
+   "releaseAtS": 6.68,
+   "reason": null
+  },
+  {
+   "index": 3,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.31,
+    "offsetYcm": 4.18,
+    "massKg": 1.032,
+    "friction": 0.926
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 59321,
+   "timing": {
+    "loadMs": 3044,
+    "simulateMs": 56187
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.799,
+     "evidence": "The box was already tilted 87.34° when the hands released at 6.799 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5364,
+   "holdS": 2.792,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0488,
+    -0.6418,
+    0.0624
+   ],
+   "transportM": 1.5734,
+   "releaseAtS": 6.799,
+   "reason": null
+  },
+  {
+   "index": 4,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -4.04,
+    "offsetYcm": -0.71,
+    "massKg": 1.03,
+    "friction": 0.954
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 46570,
+   "timing": {
+    "loadMs": 2202,
+    "simulateMs": 44286
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5405,
+   "holdS": 2.79,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0606,
+    -0.7237,
+    0.1399
+   ],
+   "transportM": 1.5367,
+   "releaseAtS": 6.671,
+   "reason": null
+  },
+  {
+   "index": 5,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 7.93,
+    "offsetYcm": 4.63,
+    "massKg": 0.628,
+    "friction": 0.83
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 49122,
+   "timing": {
+    "loadMs": 2398,
+    "simulateMs": 46621
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": false,
+   "delivered": false,
+   "deliveryEvaluated": false,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "pickup",
+     "criterion": "liftOver30cm",
+     "time": 3.221
+    },
+    {
+     "stage": "pickup",
+     "criterion": "holdOver30cmFor2s",
+     "time": null
+    }
+   ],
+   "peakRiseM": 0.2903,
+   "holdS": 0,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.4945,
+    -0.616,
+    0.0624
+   ],
+   "transportM": 0.2065,
+   "releaseAtS": 3.174,
+   "reason": null
+  },
+  {
+   "index": 6,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.17,
+    "offsetYcm": -1.29,
+    "massKg": 1.087,
+    "friction": 0.972
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 49732,
+   "timing": {
+    "loadMs": 2129,
+    "simulateMs": 47492
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.674,
+     "evidence": "The box was already tilted 57.77° when the hands released at 6.674 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.514,
+   "holdS": 2.733,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0085,
+    -0.6152,
+    0.0624
+   ],
+   "transportM": 1.5589,
+   "releaseAtS": 6.674,
+   "reason": null
+  },
+  {
+   "index": 7,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -0.05,
+    "offsetYcm": 4.6,
+    "massKg": 1.09,
+    "friction": 0.416
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 48292,
+   "timing": {
+    "loadMs": 2078,
+    "simulateMs": 46136
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.668,
+     "evidence": "The box was already tilted 87.52° when the hands released at 6.668 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5303,
+   "holdS": 2.77,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0066,
+    -0.681,
+    0.0625
+   ],
+   "transportM": 1.5417,
+   "releaseAtS": 6.668,
+   "reason": null
+  },
+  {
+   "index": 8,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 1.07,
+    "offsetYcm": 0.99,
+    "massKg": 0.438,
+    "friction": 0.935
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 71218,
+   "timing": {
+    "loadMs": 2345,
+    "simulateMs": 68770
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.689,
+     "evidence": "The box was already tilted 54.71° when the hands released at 6.689 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5726,
+   "holdS": 2.872,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0056,
+    -0.6144,
+    0.0624
+   ],
+   "transportM": 1.5719,
+   "releaseAtS": 6.689,
+   "reason": null
+  },
+  {
+   "index": 9,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 7.2,
+    "offsetYcm": -2.06,
+    "massKg": 1.189,
+    "friction": 0.537
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 70019,
+   "timing": {
+    "loadMs": 2357,
+    "simulateMs": 67485
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": false,
+   "delivered": false,
+   "deliveryEvaluated": false,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "pickup",
+     "criterion": "holdOver30cmFor2s",
+     "time": null
+    }
+   ],
+   "peakRiseM": 0.3789,
+   "holdS": 0.099,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.4361,
+    -0.2016,
+    0.1025
+   ],
+   "transportM": 0.2222,
+   "releaseAtS": 3.354,
+   "reason": null
+  },
+  {
+   "index": 10,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.34,
+    "offsetYcm": 4.57,
+    "massKg": 0.872,
+    "friction": 0.923
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 69584,
+   "timing": {
+    "loadMs": 2414,
+    "simulateMs": 67069
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5641,
+   "holdS": 2.819,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0488,
+    -0.6882,
+    0.1399
+   ],
+   "transportM": 1.5111,
+   "releaseAtS": 6.667,
+   "reason": null
+  },
+  {
+   "index": 11,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.96,
+    "offsetYcm": 1.96,
+    "massKg": 0.622,
+    "friction": 0.726
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 72394,
+   "timing": {
+    "loadMs": 2673,
+    "simulateMs": 69601
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5919,
+   "holdS": 2.884,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0754,
+    -0.7228,
+    0.14
+   ],
+   "transportM": 1.541,
+   "releaseAtS": 6.685,
+   "reason": null
+  },
+  {
+   "index": 12,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.45,
+    "offsetYcm": -0.07,
+    "massKg": 0.899,
+    "friction": 0.672
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 72403,
+   "timing": {
+    "loadMs": 3319,
+    "simulateMs": 68949
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.67,
+     "evidence": "The box was already tilted 90.25° when the hands released at 6.670 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5296,
+   "holdS": 2.787,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0369,
+    -0.6753,
+    0.0625
+   ],
+   "transportM": 1.5801,
+   "releaseAtS": 6.67,
+   "reason": null
+  },
+  {
+   "index": 13,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 2.72,
+    "offsetYcm": 4.74,
+    "massKg": 0.496,
+    "friction": 0.422
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 69354,
+   "timing": {
+    "loadMs": 3194,
+    "simulateMs": 66048
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.682,
+     "evidence": "The box was already tilted 85.67° when the hands released at 6.682 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5558,
+   "holdS": 2.85,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.019,
+    -0.7314,
+    0.0625
+   ],
+   "transportM": 1.5903,
+   "releaseAtS": 6.682,
+   "reason": null
+  },
+  {
+   "index": 14,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -5.29,
+    "offsetYcm": -2.15,
+    "massKg": 0.731,
+    "friction": 0.883
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 64245,
+   "timing": {
+    "loadMs": 3121,
+    "simulateMs": 60968
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5662,
+   "holdS": 2.834,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0705,
+    -0.7578,
+    0.1399
+   ],
+   "transportM": 1.5399,
+   "releaseAtS": 6.675,
+   "reason": null
+  },
+  {
+   "index": 15,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -3.71,
+    "offsetYcm": 4.9,
+    "massKg": 0.866,
+    "friction": 0.416
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 66500,
+   "timing": {
+    "loadMs": 2467,
+    "simulateMs": 63884
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.682,
+     "evidence": "The box was already tilted 79.43° when the hands released at 6.682 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5442,
+   "holdS": 2.827,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0039,
+    -0.7035,
+    0.0625
+   ],
+   "transportM": 1.5105,
+   "releaseAtS": 6.682,
+   "reason": null
+  },
+  {
+   "index": 16,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -3.4,
+    "offsetYcm": -1.98,
+    "massKg": 0.841,
+    "friction": 0.444
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 71763,
+   "timing": {
+    "loadMs": 2497,
+    "simulateMs": 69143
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.681,
+     "evidence": "The box was already tilted 25.25° when the hands released at 6.681 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5544,
+   "holdS": 2.831,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0251,
+    -0.5386,
+    0.0625
+   ],
+   "transportM": 1.543,
+   "releaseAtS": 6.681,
+   "reason": null
+  },
+  {
+   "index": 17,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -3.89,
+    "offsetYcm": 1.72,
+    "massKg": 1.073,
+    "friction": 0.812
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 71665,
+   "timing": {
+    "loadMs": 3005,
+    "simulateMs": 68531
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.671,
+     "evidence": "The box was already tilted 28.94° when the hands released at 6.671 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.536,
+   "holdS": 2.795,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0211,
+    -0.5283,
+    0.0624
+   ],
+   "transportM": 1.5288,
+   "releaseAtS": 6.671,
+   "reason": null
+  },
+  {
+   "index": 18,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -4.75,
+    "offsetYcm": -2.11,
+    "massKg": 0.476,
+    "friction": 0.409
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 73128,
+   "timing": {
+    "loadMs": 3415,
+    "simulateMs": 69567
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5995,
+   "holdS": 2.888,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0713,
+    -0.7369,
+    0.14
+   ],
+   "transportM": 1.5452,
+   "releaseAtS": 6.677,
+   "reason": null
+  },
+  {
+   "index": 19,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -4.2,
+    "offsetYcm": 1.18,
+    "massKg": 0.631,
+    "friction": 0.959
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 74492,
+   "timing": {
+    "loadMs": 3190,
+    "simulateMs": 71135
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5651,
+   "holdS": 2.859,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.047,
+    -0.7679,
+    0.1399
+   ],
+   "transportM": 1.5416,
+   "releaseAtS": 6.677,
+   "reason": null
+  },
+  {
+   "index": 20,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 7.37,
+    "offsetYcm": -2.38,
+    "massKg": 0.582,
+    "friction": 0.949
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 58006,
+   "timing": {
+    "loadMs": 3293,
+    "simulateMs": 54554
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": false,
+   "delivered": false,
+   "deliveryEvaluated": false,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "pickup",
+     "criterion": "holdOver30cmFor2s",
+     "time": null
+    }
+   ],
+   "peakRiseM": 0.4974,
+   "holdS": 0.387,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.5065,
+    -0.6456,
+    0.0624
+   ],
+   "transportM": 0.3349,
+   "releaseAtS": 3.607,
+   "reason": null
+  },
+  {
+   "index": 21,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 5.05,
+    "offsetYcm": -2.77,
+    "massKg": 0.932,
+    "friction": 0.939
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 62979,
+   "timing": {
+    "loadMs": 3135,
+    "simulateMs": 59751
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.688,
+     "evidence": "The box was already tilted 57.83° when the hands released at 6.688 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5259,
+   "holdS": 2.764,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.9934,
+    -0.631,
+    0.0624
+   ],
+   "transportM": 1.5833,
+   "releaseAtS": 6.688,
+   "reason": null
+  },
+  {
+   "index": 22,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 5.81,
+    "offsetYcm": 1.41,
+    "massKg": 0.583,
+    "friction": 0.668
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 65360,
+   "timing": {
+    "loadMs": 3423,
+    "simulateMs": 61789
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.678,
+     "evidence": "The box was already tilted 80.11° when the hands released at 6.678 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5478,
+   "holdS": 2.843,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0227,
+    -0.6645,
+    0.0625
+   ],
+   "transportM": 1.5939,
+   "releaseAtS": 6.678,
+   "reason": null
+  },
+  {
+   "index": 23,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -9.43,
+    "offsetYcm": 3.13,
+    "massKg": 0.489,
+    "friction": 0.641
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 58596,
+   "timing": {
+    "loadMs": 3000,
+    "simulateMs": 55476
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.6005,
+   "holdS": 2.907,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0614,
+    -0.7171,
+    0.14
+   ],
+   "transportM": 1.5172,
+   "releaseAtS": 6.675,
+   "reason": null
+  },
+  {
+   "index": 24,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -2.27,
+    "offsetYcm": -4.96,
+    "massKg": 0.438,
+    "friction": 0.412
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 68538,
+   "timing": {
+    "loadMs": 2880,
+    "simulateMs": 65533
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.583,
+   "holdS": 2.896,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0545,
+    -0.7823,
+    0.14
+   ],
+   "transportM": 1.5481,
+   "releaseAtS": 6.681,
+   "reason": null
+  },
+  {
+   "index": 25,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -6.48,
+    "offsetYcm": 4.58,
+    "massKg": 0.857,
+    "friction": 0.86
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 63950,
+   "timing": {
+    "loadMs": 2366,
+    "simulateMs": 61491
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5633,
+   "holdS": 2.82,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0435,
+    -0.6932,
+    0.1399
+   ],
+   "transportM": 1.5141,
+   "releaseAtS": 6.669,
+   "reason": null
+  },
+  {
+   "index": 26,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 2.23,
+    "offsetYcm": -0.62,
+    "massKg": 0.471,
+    "friction": 0.492
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 65039,
+   "timing": {
+    "loadMs": 2288,
+    "simulateMs": 62662
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.688,
+     "evidence": "The box was already tilted 76.02° when the hands released at 6.688 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5605,
+   "holdS": 2.864,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0252,
+    -0.6799,
+    0.0625
+   ],
+   "transportM": 1.555,
+   "releaseAtS": 6.688,
+   "reason": null
+  },
+  {
+   "index": 27,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.59,
+    "offsetYcm": 3.64,
+    "massKg": 0.443,
+    "friction": 0.912
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 63377,
+   "timing": {
+    "loadMs": 2318,
+    "simulateMs": 60946
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.699,
+     "evidence": "The box was already tilted 72.54° when the hands released at 6.699 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5678,
+   "holdS": 2.85,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0233,
+    -0.6748,
+    0.0624
+   ],
+   "transportM": 1.5671,
+   "releaseAtS": 6.699,
+   "reason": null
+  },
+  {
+   "index": 28,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.34,
+    "offsetYcm": 1.32,
+    "massKg": 0.608,
+    "friction": 0.677
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 56767,
+   "timing": {
+    "loadMs": 2098,
+    "simulateMs": 54520
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.667,
+     "evidence": "The box was already tilted 75.21° when the hands released at 6.667 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.561,
+   "holdS": 2.837,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0164,
+    -0.6799,
+    0.0625
+   ],
+   "transportM": 1.5713,
+   "releaseAtS": 6.667,
+   "reason": null
+  },
+  {
+   "index": 29,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -9.46,
+    "offsetYcm": -3.23,
+    "massKg": 0.815,
+    "friction": 0.427
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 55691,
+   "timing": {
+    "loadMs": 1864,
+    "simulateMs": 53726
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5672,
+   "holdS": 2.818,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0869,
+    -0.7035,
+    0.14
+   ],
+   "transportM": 1.507,
+   "releaseAtS": 6.671,
+   "reason": null
+  },
+  {
+   "index": 30,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 6.81,
+    "offsetYcm": 1.68,
+    "massKg": 0.458,
+    "friction": 0.934
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 57573,
+   "timing": {
+    "loadMs": 1814,
+    "simulateMs": 55611
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.677,
+     "evidence": "The box was already tilted 74.96° when the hands released at 6.677 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5548,
+   "holdS": 2.82,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0033,
+    -0.7039,
+    0.0624
+   ],
+   "transportM": 1.6011,
+   "releaseAtS": 6.677,
+   "reason": null
+  },
+  {
+   "index": 31,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.1,
+    "offsetYcm": -4.93,
+    "massKg": 0.646,
+    "friction": 0.902
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 58212,
+   "timing": {
+    "loadMs": 2336,
+    "simulateMs": 55769
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.673,
+     "evidence": "The box was already tilted 26.55° when the hands released at 6.673 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5618,
+   "holdS": 2.851,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.027,
+    -0.5972,
+    0.0624
+   ],
+   "transportM": 1.5738,
+   "releaseAtS": 6.673,
+   "reason": null
+  },
+  {
+   "index": 32,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 8.34,
+    "offsetYcm": -0.08,
+    "massKg": 0.557,
+    "friction": 0.721
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 59333,
+   "timing": {
+    "loadMs": 2741,
+    "simulateMs": 56458
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.745,
+     "evidence": "The box was already tilted 58.96° when the hands released at 6.745 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5559,
+   "holdS": 2.855,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0161,
+    -0.6324,
+    0.0625
+   ],
+   "transportM": 1.6274,
+   "releaseAtS": 6.745,
+   "reason": null
+  },
+  {
+   "index": 33,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.59,
+    "offsetYcm": -3.27,
+    "massKg": 0.71,
+    "friction": 0.468
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 59885,
+   "timing": {
+    "loadMs": 2294,
+    "simulateMs": 57510
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.682,
+     "evidence": "The box was already tilted 81.33° when the hands released at 6.682 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5574,
+   "holdS": 2.844,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0331,
+    -0.6857,
+    0.0625
+   ],
+   "transportM": 1.5664,
+   "releaseAtS": 6.682,
+   "reason": null
+  },
+  {
+   "index": 34,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 7.03,
+    "offsetYcm": 0.59,
+    "massKg": 0.695,
+    "friction": 0.826
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 57874,
+   "timing": {
+    "loadMs": 2473,
+    "simulateMs": 55236
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.675,
+     "evidence": "The box was already tilted 78.57° when the hands released at 6.675 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5531,
+   "holdS": 2.829,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0523,
+    -0.6448,
+    0.0624
+   ],
+   "transportM": 1.6281,
+   "releaseAtS": 6.675,
+   "reason": null
+  },
+  {
+   "index": 35,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.32,
+    "offsetYcm": 2.98,
+    "massKg": 0.674,
+    "friction": 0.664
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 55714,
+   "timing": {
+    "loadMs": 2644,
+    "simulateMs": 52889
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5817,
+   "holdS": 2.851,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0437,
+    -0.6963,
+    0.14
+   ],
+   "transportM": 1.5066,
+   "releaseAtS": 6.67,
+   "reason": null
+  },
+  {
+   "index": 36,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 2.51,
+    "offsetYcm": 2.89,
+    "massKg": 0.83,
+    "friction": 0.593
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 55648,
+   "timing": {
+    "loadMs": 2350,
+    "simulateMs": 53187
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.687,
+     "evidence": "The box was already tilted 89.99° when the hands released at 6.687 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5544,
+   "holdS": 2.833,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0475,
+    -0.7012,
+    0.0625
+   ],
+   "transportM": 1.605,
+   "releaseAtS": 6.687,
+   "reason": null
+  },
+  {
+   "index": 37,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 9.11,
+    "offsetYcm": -2.81,
+    "massKg": 0.447,
+    "friction": 0.787
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 55710,
+   "timing": {
+    "loadMs": 2508,
+    "simulateMs": 53092
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.675,
+     "evidence": "The box was already tilted 73.69° when the hands released at 6.675 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5641,
+   "holdS": 2.85,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0288,
+    -0.6841,
+    0.0624
+   ],
+   "transportM": 1.6243,
+   "releaseAtS": 6.675,
+   "reason": null
+  },
+  {
+   "index": 38,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.68,
+    "offsetYcm": -0.94,
+    "massKg": 1.09,
+    "friction": 0.973
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 55034,
+   "timing": {
+    "loadMs": 2667,
+    "simulateMs": 52268
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.539,
+   "holdS": 2.774,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0842,
+    -0.7094,
+    0.1399
+   ],
+   "transportM": 1.5239,
+   "releaseAtS": 6.672,
+   "reason": null
+  },
+  {
+   "index": 39,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -8.81,
+    "offsetYcm": -1.41,
+    "massKg": 0.664,
+    "friction": 0.686
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 53485,
+   "timing": {
+    "loadMs": 2537,
+    "simulateMs": 50783
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5861,
+   "holdS": 2.861,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0877,
+    -0.7218,
+    0.14
+   ],
+   "transportM": 1.5311,
+   "releaseAtS": 6.685,
+   "reason": null
+  },
+  {
+   "index": 40,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 1.26,
+    "offsetYcm": -3.55,
+    "massKg": 0.599,
+    "friction": 0.569
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 53434,
+   "timing": {
+    "loadMs": 2134,
+    "simulateMs": 51199
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.683,
+     "evidence": "The box was already tilted 53.21° when the hands released at 6.683 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5677,
+   "holdS": 2.865,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0406,
+    -0.6467,
+    0.0625
+   ],
+   "transportM": 1.561,
+   "releaseAtS": 6.683,
+   "reason": null
+  },
+  {
+   "index": 41,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 4.82,
+    "offsetYcm": 1.02,
+    "massKg": 0.975,
+    "friction": 0.546
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 59716,
+   "timing": {
+    "loadMs": 2491,
+    "simulateMs": 57026
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.756,
+     "evidence": "The box was already tilted 90.05° when the hands released at 6.756 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5405,
+   "holdS": 2.795,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0188,
+    -0.7054,
+    0.0625
+   ],
+   "transportM": 1.5945,
+   "releaseAtS": 6.756,
+   "reason": null
+  },
+  {
+   "index": 42,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -6.96,
+    "offsetYcm": -0.24,
+    "massKg": 0.43,
+    "friction": 0.522
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 55381,
+   "timing": {
+    "loadMs": 2212,
+    "simulateMs": 53010
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5966,
+   "holdS": 2.891,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.069,
+    -0.7423,
+    0.14
+   ],
+   "transportM": 1.5311,
+   "releaseAtS": 6.679,
+   "reason": null
+  },
+  {
+   "index": 43,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.83,
+    "offsetYcm": -2.22,
+    "massKg": 0.442,
+    "friction": 0.69
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 57425,
+   "timing": {
+    "loadMs": 2477,
+    "simulateMs": 54795
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.685,
+     "evidence": "The box was already tilted 33.62° when the hands released at 6.685 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5727,
+   "holdS": 2.882,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0441,
+    -0.6066,
+    0.0625
+   ],
+   "transportM": 1.6045,
+   "releaseAtS": 6.685,
+   "reason": null
+  },
+  {
+   "index": 44,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 6.59,
+    "offsetYcm": 0.71,
+    "massKg": 0.885,
+    "friction": 0.536
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 62949,
+   "timing": {
+    "loadMs": 2668,
+    "simulateMs": 60157
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.215,
+     "evidence": "The box was already tilted 91.71° when the hands released at 6.215 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5501,
+   "holdS": 2.822,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0664,
+    -0.7174,
+    0.0625
+   ],
+   "transportM": 1.608,
+   "releaseAtS": 6.215,
+   "reason": null
+  },
+  {
+   "index": 45,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 6.15,
+    "offsetYcm": 3.67,
+    "massKg": 0.707,
+    "friction": 0.876
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 63016,
+   "timing": {
+    "loadMs": 3360,
+    "simulateMs": 59503
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.678,
+     "evidence": "The box was already tilted 63.94° when the hands released at 6.678 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.525,
+   "holdS": 2.771,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.9858,
+    -0.657,
+    0.0624
+   ],
+   "transportM": 1.5919,
+   "releaseAtS": 6.678,
+   "reason": null
+  },
+  {
+   "index": 46,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -2.74,
+    "offsetYcm": -2.25,
+    "massKg": 0.552,
+    "friction": 0.916
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 61911,
+   "timing": {
+    "loadMs": 3054,
+    "simulateMs": 58705
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.678,
+     "evidence": "The box was already tilted 27.09° when the hands released at 6.678 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5672,
+   "holdS": 2.864,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0533,
+    -0.6121,
+    0.0624
+   ],
+   "transportM": 1.558,
+   "releaseAtS": 6.678,
+   "reason": null
+  },
+  {
+   "index": 47,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -5.94,
+    "offsetYcm": 4.68,
+    "massKg": 0.667,
+    "friction": 0.751
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 59128,
+   "timing": {
+    "loadMs": 3280,
+    "simulateMs": 55731
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5652,
+   "holdS": 2.855,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0339,
+    -0.7472,
+    0.14
+   ],
+   "transportM": 1.5234,
+   "releaseAtS": 6.676,
+   "reason": null
+  },
+  {
+   "index": 48,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 7.58,
+    "offsetYcm": 1.58,
+    "massKg": 0.748,
+    "friction": 0.68
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 47021,
+   "timing": {
+    "loadMs": 2969,
+    "simulateMs": 43938
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.667,
+     "evidence": "The box was already tilted 81.32° when the hands released at 6.667 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5123,
+   "holdS": 2.747,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0184,
+    -0.7267,
+    0.0625
+   ],
+   "transportM": 1.6297,
+   "releaseAtS": 6.667,
+   "reason": null
+  },
+  {
+   "index": 49,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 4.24,
+    "offsetYcm": 2.49,
+    "massKg": 0.434,
+    "friction": 0.838
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 45520,
+   "timing": {
+    "loadMs": 2149,
+    "simulateMs": 43256
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.681,
+     "evidence": "The box was already tilted 86.8° when the hands released at 6.681 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5678,
+   "holdS": 2.858,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0113,
+    -0.7294,
+    0.0624
+   ],
+   "transportM": 1.587,
+   "releaseAtS": 6.681,
+   "reason": null
+  },
+  {
+   "index": 50,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 1.63,
+    "offsetYcm": 1.65,
+    "massKg": 1.03,
+    "friction": 0.43
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 46001,
+   "timing": {
+    "loadMs": 2376,
+    "simulateMs": 43532
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.642,
+     "evidence": "The box was already tilted 90.1° when the hands released at 6.642 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5311,
+   "holdS": 2.784,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0187,
+    -0.6686,
+    0.0625
+   ],
+   "transportM": 1.5496,
+   "releaseAtS": 6.642,
+   "reason": null
+  },
+  {
+   "index": 51,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -0.46,
+    "offsetYcm": -4.07,
+    "massKg": 0.964,
+    "friction": 0.879
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 47921,
+   "timing": {
+    "loadMs": 2177,
+    "simulateMs": 45661
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.677,
+     "evidence": "The box was already tilted 30.89° when the hands released at 6.677 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5421,
+   "holdS": 2.803,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0396,
+    -0.5585,
+    0.0624
+   ],
+   "transportM": 1.5673,
+   "releaseAtS": 6.677,
+   "reason": null
+  },
+  {
+   "index": 52,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -5.34,
+    "offsetYcm": 2.56,
+    "massKg": 0.84,
+    "friction": 0.428
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 47134,
+   "timing": {
+    "loadMs": 2306,
+    "simulateMs": 44749
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.672,
+     "evidence": "The box was already tilted 25.96° when the hands released at 6.672 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5502,
+   "holdS": 2.826,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0246,
+    -0.5548,
+    0.0625
+   ],
+   "transportM": 1.5212,
+   "releaseAtS": 6.672,
+   "reason": null
+  },
+  {
+   "index": 53,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 6.29,
+    "offsetYcm": 3.77,
+    "massKg": 0.755,
+    "friction": 0.884
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 46319,
+   "timing": {
+    "loadMs": 2536,
+    "simulateMs": 43682
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": false,
+   "delivered": false,
+   "deliveryEvaluated": false,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "pickup",
+     "criterion": "holdOver30cmFor2s",
+     "time": null
+    }
+   ],
+   "peakRiseM": 0.3461,
+   "holdS": 0.084,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.7555,
+    -0.5827,
+    0.0624
+   ],
+   "transportM": 0.2078,
+   "releaseAtS": 3.279,
+   "reason": null
+  },
+  {
+   "index": 54,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -3.98,
+    "offsetYcm": -2.02,
+    "massKg": 0.44,
+    "friction": 0.797
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 45911,
+   "timing": {
+    "loadMs": 2227,
+    "simulateMs": 43513
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5861,
+   "holdS": 2.891,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0544,
+    -0.7595,
+    0.1399
+   ],
+   "transportM": 1.5415,
+   "releaseAtS": 6.68,
+   "reason": null
+  },
+  {
+   "index": 55,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -8.88,
+    "offsetYcm": -2.28,
+    "massKg": 1.19,
+    "friction": 0.984
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 46553,
+   "timing": {
+    "loadMs": 2398,
+    "simulateMs": 44076
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5295,
+   "holdS": 2.748,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0951,
+    -0.7237,
+    0.1399
+   ],
+   "transportM": 1.523,
+   "releaseAtS": 6.675,
+   "reason": null
+  },
+  {
+   "index": 56,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 8.19,
+    "offsetYcm": -2.06,
+    "massKg": 0.573,
+    "friction": 0.72
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 43731,
+   "timing": {
+    "loadMs": 1875,
+    "simulateMs": 41761
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.68,
+     "evidence": "The box was already tilted 73.26° when the hands released at 6.680 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5677,
+   "holdS": 2.847,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0147,
+    -0.677,
+    0.0625
+   ],
+   "transportM": 1.6081,
+   "releaseAtS": 6.68,
+   "reason": null
+  },
+  {
+   "index": 57,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -2.5,
+    "offsetYcm": 3.91,
+    "massKg": 0.83,
+    "friction": 0.603
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42631,
+   "timing": {
+    "loadMs": 2153,
+    "simulateMs": 40393
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.677,
+     "evidence": "The box was already tilted 75.95° when the hands released at 6.677 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5504,
+   "holdS": 2.835,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0049,
+    -0.6861,
+    0.0625
+   ],
+   "transportM": 1.5133,
+   "releaseAtS": 6.677,
+   "reason": null
+  },
+  {
+   "index": 58,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -8.48,
+    "offsetYcm": 0.88,
+    "massKg": 0.587,
+    "friction": 0.797
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42444,
+   "timing": {
+    "loadMs": 1931,
+    "simulateMs": 40433
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5952,
+   "holdS": 2.889,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.094,
+    -0.7273,
+    0.1399
+   ],
+   "transportM": 1.551,
+   "releaseAtS": 6.685,
+   "reason": null
+  },
+  {
+   "index": 59,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 4.99,
+    "offsetYcm": -2.42,
+    "massKg": 0.579,
+    "friction": 0.587
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41893,
+   "timing": {
+    "loadMs": 1947,
+    "simulateMs": 39867
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.684,
+     "evidence": "The box was already tilted 79.99° when the hands released at 6.684 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5549,
+   "holdS": 2.852,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.019,
+    -0.6854,
+    0.0625
+   ],
+   "transportM": 1.5724,
+   "releaseAtS": 6.684,
+   "reason": null
+  },
+  {
+   "index": 60,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.24,
+    "offsetYcm": 1.19,
+    "massKg": 0.665,
+    "friction": 0.703
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42426,
+   "timing": {
+    "loadMs": 1923,
+    "simulateMs": 40417
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.683,
+     "evidence": "The box was already tilted 76.35° when the hands released at 6.683 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5659,
+   "holdS": 2.854,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0201,
+    -0.6847,
+    0.0625
+   ],
+   "transportM": 1.5381,
+   "releaseAtS": 6.683,
+   "reason": null
+  },
+  {
+   "index": 61,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 7.01,
+    "offsetYcm": 1.19,
+    "massKg": 0.655,
+    "friction": 0.63
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42362,
+   "timing": {
+    "loadMs": 1965,
+    "simulateMs": 40317
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.677,
+     "evidence": "The box was already tilted 90.58° when the hands released at 6.677 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5478,
+   "holdS": 2.828,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0127,
+    -0.6729,
+    0.0625
+   ],
+   "transportM": 1.5932,
+   "releaseAtS": 6.677,
+   "reason": null
+  },
+  {
+   "index": 62,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -0.02,
+    "offsetYcm": 0.37,
+    "massKg": 0.927,
+    "friction": 0.665
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41839,
+   "timing": {
+    "loadMs": 1951,
+    "simulateMs": 39798
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.676,
+     "evidence": "The box was already tilted 46.21° when the hands released at 6.676 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.545,
+   "holdS": 2.822,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0273,
+    -0.5808,
+    0.0625
+   ],
+   "transportM": 1.5458,
+   "releaseAtS": 6.676,
+   "reason": null
+  },
+  {
+   "index": 63,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.49,
+    "offsetYcm": 4.47,
+    "massKg": 0.796,
+    "friction": 0.997
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42763,
+   "timing": {
+    "loadMs": 1792,
+    "simulateMs": 40900
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5744,
+   "holdS": 2.838,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.053,
+    -0.6946,
+    0.1399
+   ],
+   "transportM": 1.5198,
+   "releaseAtS": 6.686,
+   "reason": null
+  },
+  {
+   "index": 64,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -1.99,
+    "offsetYcm": -1.96,
+    "massKg": 0.402,
+    "friction": 0.727
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41288,
+   "timing": {
+    "loadMs": 1841,
+    "simulateMs": 39362
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5848,
+   "holdS": 2.894,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0479,
+    -0.7839,
+    0.14
+   ],
+   "transportM": 1.5615,
+   "releaseAtS": 6.682,
+   "reason": null
+  },
+  {
+   "index": 65,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.16,
+    "offsetYcm": -4.5,
+    "massKg": 0.91,
+    "friction": 0.785
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 40584,
+   "timing": {
+    "loadMs": 1844,
+    "simulateMs": 38637
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.678,
+     "evidence": "The box was already tilted 32.41° when the hands released at 6.678 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5456,
+   "holdS": 2.815,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0393,
+    -0.566,
+    0.0624
+   ],
+   "transportM": 1.5912,
+   "releaseAtS": 6.678,
+   "reason": null
+  },
+  {
+   "index": 66,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -5.02,
+    "offsetYcm": -3.63,
+    "massKg": 0.851,
+    "friction": 0.707
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 40503,
+   "timing": {
+    "loadMs": 1958,
+    "simulateMs": 38460
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5593,
+   "holdS": 2.824,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.072,
+    -0.7436,
+    0.14
+   ],
+   "transportM": 1.5339,
+   "releaseAtS": 6.672,
+   "reason": null
+  },
+  {
+   "index": 67,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.52,
+    "offsetYcm": -2.5,
+    "massKg": 0.712,
+    "friction": 0.419
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 40513,
+   "timing": {
+    "loadMs": 1776,
+    "simulateMs": 38653
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.681,
+     "evidence": "The box was already tilted 80.32° when the hands released at 6.681 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.562,
+   "holdS": 2.849,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0366,
+    -0.6917,
+    0.0625
+   ],
+   "transportM": 1.5425,
+   "releaseAtS": 6.681,
+   "reason": null
+  },
+  {
+   "index": 68,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 5.43,
+    "offsetYcm": -3.87,
+    "massKg": 0.991,
+    "friction": 0.698
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42464,
+   "timing": {
+    "loadMs": 1891,
+    "simulateMs": 40478
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.669,
+     "evidence": "The box was already tilted 61.01° when the hands released at 6.669 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5164,
+   "holdS": 2.741,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.9939,
+    -0.6549,
+    0.0625
+   ],
+   "transportM": 1.5568,
+   "releaseAtS": 6.669,
+   "reason": null
+  },
+  {
+   "index": 69,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 8.94,
+    "offsetYcm": 2.69,
+    "massKg": 1.121,
+    "friction": 0.636
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42557,
+   "timing": {
+    "loadMs": 1966,
+    "simulateMs": 40491
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": false,
+   "delivered": false,
+   "deliveryEvaluated": false,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "pickup",
+     "criterion": "liftOver30cm",
+     "time": 3.089
+    },
+    {
+     "stage": "pickup",
+     "criterion": "holdOver30cmFor2s",
+     "time": null
+    }
+   ],
+   "peakRiseM": 0.1593,
+   "holdS": 0,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.2731,
+    -0.4276,
+    0.0625
+   ],
+   "transportM": 0.1732,
+   "releaseAtS": 3.061,
+   "reason": null
+  },
+  {
+   "index": 70,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 2.45,
+    "offsetYcm": -4.67,
+    "massKg": 0.751,
+    "friction": 0.891
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41728,
+   "timing": {
+    "loadMs": 1928,
+    "simulateMs": 39712
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.68,
+     "evidence": "The box was already tilted 28.89° when the hands released at 6.680 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5557,
+   "holdS": 2.839,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0215,
+    -0.5811,
+    0.0624
+   ],
+   "transportM": 1.5876,
+   "releaseAtS": 6.68,
+   "reason": null
+  },
+  {
+   "index": 71,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -4.72,
+    "offsetYcm": -4.84,
+    "massKg": 0.906,
+    "friction": 0.641
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42022,
+   "timing": {
+    "loadMs": 1863,
+    "simulateMs": 40080
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5538,
+   "holdS": 2.818,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0701,
+    -0.7502,
+    0.14
+   ],
+   "transportM": 1.5336,
+   "releaseAtS": 6.683,
+   "reason": null
+  },
+  {
+   "index": 72,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 2.89,
+    "offsetYcm": 1.15,
+    "massKg": 0.637,
+    "friction": 0.885
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41893,
+   "timing": {
+    "loadMs": 1853,
+    "simulateMs": 39956
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.683,
+     "evidence": "The box was already tilted 76.4° when the hands released at 6.683 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5563,
+   "holdS": 2.836,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0148,
+    -0.6643,
+    0.0624
+   ],
+   "transportM": 1.559,
+   "releaseAtS": 6.683,
+   "reason": null
+  },
+  {
+   "index": 73,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 9.32,
+    "offsetYcm": 1.12,
+    "massKg": 1.143,
+    "friction": 0.887
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41976,
+   "timing": {
+    "loadMs": 1896,
+    "simulateMs": 39993
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": false,
+   "delivered": false,
+   "deliveryEvaluated": false,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "pickup",
+     "criterion": "liftOver30cm",
+     "time": 3.079
+    },
+    {
+     "stage": "pickup",
+     "criterion": "holdOver30cmFor2s",
+     "time": null
+    }
+   ],
+   "peakRiseM": 0.1412,
+   "holdS": 0,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.1893,
+    -0.4249,
+    0.1024
+   ],
+   "transportM": 0.1776,
+   "releaseAtS": 3.051,
+   "reason": null
+  },
+  {
+   "index": 74,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.69,
+    "offsetYcm": 2.92,
+    "massKg": 0.678,
+    "friction": 0.888
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 40695,
+   "timing": {
+    "loadMs": 1885,
+    "simulateMs": 38722
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.676,
+     "evidence": "The box was already tilted 75.38° when the hands released at 6.676 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5508,
+   "holdS": 2.831,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.02,
+    -0.6635,
+    0.0624
+   ],
+   "transportM": 1.5479,
+   "releaseAtS": 6.676,
+   "reason": null
+  },
+  {
+   "index": 75,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -5.15,
+    "offsetYcm": -4.12,
+    "massKg": 0.517,
+    "friction": 0.783
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42656,
+   "timing": {
+    "loadMs": 1855,
+    "simulateMs": 40708
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5822,
+   "holdS": 2.873,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0677,
+    -0.7639,
+    0.1399
+   ],
+   "transportM": 1.538,
+   "releaseAtS": 6.678,
+   "reason": null
+  },
+  {
+   "index": 76,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -3.84,
+    "offsetYcm": -3.38,
+    "massKg": 0.653,
+    "friction": 0.649
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42690,
+   "timing": {
+    "loadMs": 1881,
+    "simulateMs": 40711
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5641,
+   "holdS": 2.856,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0645,
+    -0.7864,
+    0.14
+   ],
+   "transportM": 1.5499,
+   "releaseAtS": 6.672,
+   "reason": null
+  },
+  {
+   "index": 77,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -9.79,
+    "offsetYcm": -4.09,
+    "massKg": 1.042,
+    "friction": 0.674
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41538,
+   "timing": {
+    "loadMs": 1915,
+    "simulateMs": 39533
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.542,
+   "holdS": 2.781,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0989,
+    -0.7357,
+    0.14
+   ],
+   "transportM": 1.5156,
+   "releaseAtS": 6.676,
+   "reason": null
+  },
+  {
+   "index": 78,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 2.05,
+    "offsetYcm": -1.02,
+    "massKg": 0.827,
+    "friction": 0.812
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41926,
+   "timing": {
+    "loadMs": 1927,
+    "simulateMs": 39910
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.681,
+     "evidence": "The box was already tilted 40.43° when the hands released at 6.681 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.551,
+   "holdS": 2.832,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0312,
+    -0.5757,
+    0.0624
+   ],
+   "transportM": 1.57,
+   "releaseAtS": 6.681,
+   "reason": null
+  },
+  {
+   "index": 79,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 5.47,
+    "offsetYcm": -1.06,
+    "massKg": 1.103,
+    "friction": 0.869
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42110,
+   "timing": {
+    "loadMs": 1795,
+    "simulateMs": 40243
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.682,
+     "evidence": "The box was already tilted 70.89° when the hands released at 6.682 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5082,
+   "holdS": 2.719,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.9685,
+    -0.6372,
+    0.0624
+   ],
+   "transportM": 1.5395,
+   "releaseAtS": 6.682,
+   "reason": null
+  },
+  {
+   "index": 80,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -8.36,
+    "offsetYcm": 1.03,
+    "massKg": 1.122,
+    "friction": 0.866
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41565,
+   "timing": {
+    "loadMs": 2043,
+    "simulateMs": 39432
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5479,
+   "holdS": 2.775,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0853,
+    -0.6812,
+    0.1399
+   ],
+   "transportM": 1.5273,
+   "releaseAtS": 6.68,
+   "reason": null
+  },
+  {
+   "index": 81,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 2.88,
+    "offsetYcm": 2.91,
+    "massKg": 0.984,
+    "friction": 0.564
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42309,
+   "timing": {
+    "loadMs": 2024,
+    "simulateMs": 40199
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.664,
+     "evidence": "The box was already tilted 92.59° when the hands released at 6.664 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5415,
+   "holdS": 2.795,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0086,
+    -0.6973,
+    0.0625
+   ],
+   "transportM": 1.5654,
+   "releaseAtS": 6.664,
+   "reason": null
+  },
+  {
+   "index": 82,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.96,
+    "offsetYcm": 3.93,
+    "massKg": 0.46,
+    "friction": 0.571
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41538,
+   "timing": {
+    "loadMs": 1987,
+    "simulateMs": 39471
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5805,
+   "holdS": 2.877,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0298,
+    -0.7463,
+    0.14
+   ],
+   "transportM": 1.5021,
+   "releaseAtS": 6.678,
+   "reason": null
+  },
+  {
+   "index": 83,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.66,
+    "offsetYcm": 4.81,
+    "massKg": 0.56,
+    "friction": 0.654
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42012,
+   "timing": {
+    "loadMs": 1871,
+    "simulateMs": 40059
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.74,
+     "evidence": "The box was already tilted 36.93° when the hands released at 6.740 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5419,
+   "holdS": 2.847,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.9952,
+    -0.6061,
+    0.0625
+   ],
+   "transportM": 1.6211,
+   "releaseAtS": 6.74,
+   "reason": null
+  },
+  {
+   "index": 84,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 4.73,
+    "offsetYcm": 0.3,
+    "massKg": 0.715,
+    "friction": 0.403
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42521,
+   "timing": {
+    "loadMs": 1996,
+    "simulateMs": 40445
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.663,
+     "evidence": "The box was already tilted 85.26° when the hands released at 6.663 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.556,
+   "holdS": 2.825,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0265,
+    -0.6867,
+    0.0625
+   ],
+   "transportM": 1.5842,
+   "releaseAtS": 6.663,
+   "reason": null
+  },
+  {
+   "index": 85,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -0.21,
+    "offsetYcm": 4.99,
+    "massKg": 0.92,
+    "friction": 0.998
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41693,
+   "timing": {
+    "loadMs": 2056,
+    "simulateMs": 39552
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.683,
+     "evidence": "The box was already tilted 85.83° when the hands released at 6.683 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5445,
+   "holdS": 2.808,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0406,
+    -0.6533,
+    0.0624
+   ],
+   "transportM": 1.5625,
+   "releaseAtS": 6.683,
+   "reason": null
+  },
+  {
+   "index": 86,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 5.86,
+    "offsetYcm": -2.28,
+    "massKg": 0.504,
+    "friction": 0.407
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 43374,
+   "timing": {
+    "loadMs": 2093,
+    "simulateMs": 41193
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.685,
+     "evidence": "The box was already tilted 86.44° when the hands released at 6.685 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5506,
+   "holdS": 2.851,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0448,
+    -0.6945,
+    0.0625
+   ],
+   "transportM": 1.6055,
+   "releaseAtS": 6.685,
+   "reason": null
+  },
+  {
+   "index": 87,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.36,
+    "offsetYcm": -3.02,
+    "massKg": 0.611,
+    "friction": 0.757
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 43367,
+   "timing": {
+    "loadMs": 2036,
+    "simulateMs": 41253
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5826,
+   "holdS": 2.852,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0861,
+    -0.7556,
+    0.14
+   ],
+   "transportM": 1.5355,
+   "releaseAtS": 6.678,
+   "reason": null
+  },
+  {
+   "index": 88,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -4.41,
+    "offsetYcm": 1.27,
+    "massKg": 0.986,
+    "friction": 0.781
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 43073,
+   "timing": {
+    "loadMs": 1964,
+    "simulateMs": 41033
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.545,
+   "holdS": 2.807,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0466,
+    -0.7276,
+    0.1399
+   ],
+   "transportM": 1.5264,
+   "releaseAtS": 6.676,
+   "reason": null
+  },
+  {
+   "index": 89,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -6.04,
+    "offsetYcm": 3.16,
+    "massKg": 0.923,
+    "friction": 0.828
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41807,
+   "timing": {
+    "loadMs": 1921,
+    "simulateMs": 39795
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5573,
+   "holdS": 2.812,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0481,
+    -0.69,
+    0.1399
+   ],
+   "transportM": 1.5145,
+   "releaseAtS": 6.667,
+   "reason": null
+  },
+  {
+   "index": 90,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.54,
+    "offsetYcm": -1.36,
+    "massKg": 0.571,
+    "friction": 0.427
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42848,
+   "timing": {
+    "loadMs": 2001,
+    "simulateMs": 40770
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.685,
+     "evidence": "The box was already tilted 70.63° when the hands released at 6.685 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5635,
+   "holdS": 2.865,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0381,
+    -0.6807,
+    0.0625
+   ],
+   "transportM": 1.5455,
+   "releaseAtS": 6.685,
+   "reason": null
+  },
+  {
+   "index": 91,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 3.88,
+    "offsetYcm": -3.55,
+    "massKg": 1.081,
+    "friction": 0.765
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42241,
+   "timing": {
+    "loadMs": 2031,
+    "simulateMs": 40121
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.668,
+     "evidence": "The box was already tilted 37.09° when the hands released at 6.668 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5315,
+   "holdS": 2.78,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.046,
+    -0.5659,
+    0.0624
+   ],
+   "transportM": 1.5903,
+   "releaseAtS": 6.668,
+   "reason": null
+  },
+  {
+   "index": 92,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -7.15,
+    "offsetYcm": 0.09,
+    "massKg": 0.449,
+    "friction": 0.545
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41987,
+   "timing": {
+    "loadMs": 1999,
+    "simulateMs": 39899
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5923,
+   "holdS": 2.883,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0675,
+    -0.7433,
+    0.14
+   ],
+   "transportM": 1.5295,
+   "releaseAtS": 6.679,
+   "reason": null
+  },
+  {
+   "index": 93,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -9.26,
+    "offsetYcm": -1.72,
+    "massKg": 0.742,
+    "friction": 1
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42438,
+   "timing": {
+    "loadMs": 1993,
+    "simulateMs": 40352
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5807,
+   "holdS": 2.852,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.1018,
+    -0.7162,
+    0.1399
+   ],
+   "transportM": 1.5378,
+   "releaseAtS": 6.673,
+   "reason": null
+  },
+  {
+   "index": 94,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 9.09,
+    "offsetYcm": 3.15,
+    "massKg": 1.171,
+    "friction": 0.625
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41476,
+   "timing": {
+    "loadMs": 1910,
+    "simulateMs": 39489
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": false,
+   "delivered": false,
+   "deliveryEvaluated": false,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "pickup",
+     "criterion": "liftOver30cm",
+     "time": 2.678
+    },
+    {
+     "stage": "pickup",
+     "criterion": "holdOver30cmFor2s",
+     "time": null
+    }
+   ],
+   "peakRiseM": 0.0116,
+   "holdS": 0,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -0.8497,
+    -0.8013,
+    0.0625
+   ],
+   "transportM": 0.177,
+   "releaseAtS": 2.827,
+   "reason": null
+  },
+  {
+   "index": 95,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -2.08,
+    "offsetYcm": -2.69,
+    "massKg": 0.777,
+    "friction": 0.891
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 40140,
+   "timing": {
+    "loadMs": 1959,
+    "simulateMs": 38101
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.681,
+     "evidence": "The box was already tilted 26.06° when the hands released at 6.681 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.555,
+   "holdS": 2.836,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0407,
+    -0.574,
+    0.0624
+   ],
+   "transportM": 1.5625,
+   "releaseAtS": 6.681,
+   "reason": null
+  },
+  {
+   "index": 96,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -9.04,
+    "offsetYcm": 2.34,
+    "massKg": 0.56,
+    "friction": 0.817
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41519,
+   "timing": {
+    "loadMs": 1900,
+    "simulateMs": 39513
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": true,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [],
+   "peakRiseM": 0.5975,
+   "holdS": 2.896,
+   "finalTiltDeg": 0,
+   "finalBox": [
+    -1.0857,
+    -0.726,
+    0.1399
+   ],
+   "transportM": 1.5436,
+   "releaseAtS": 6.688,
+   "reason": null
+  },
+  {
+   "index": 97,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -0.16,
+    "offsetYcm": -1.25,
+    "massKg": 0.8,
+    "friction": 0.862
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41655,
+   "timing": {
+    "loadMs": 2001,
+    "simulateMs": 39564
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.687,
+     "evidence": "The box was already tilted 24.7° when the hands released at 6.687 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5549,
+   "holdS": 2.834,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0273,
+    -0.5476,
+    0.0624
+   ],
+   "transportM": 1.5664,
+   "releaseAtS": 6.687,
+   "reason": null
+  },
+  {
+   "index": 98,
+   "label": null,
+   "inputs": {
+    "offsetXcm": 0.94,
+    "offsetYcm": 3.19,
+    "massKg": 0.695,
+    "friction": 0.508
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 42410,
+   "timing": {
+    "loadMs": 2002,
+    "simulateMs": 40327
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.68,
+     "evidence": "The box was already tilted 85.61° when the hands released at 6.680 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.546,
+   "holdS": 2.842,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0224,
+    -0.6661,
+    0.0625
+   ],
+   "transportM": 1.5523,
+   "releaseAtS": 6.68,
+   "reason": null
+  },
+  {
+   "index": 99,
+   "label": null,
+   "inputs": {
+    "offsetXcm": -3.03,
+    "offsetYcm": -2.36,
+    "massKg": 0.952,
+    "friction": 0.606
+   },
+   "push": null,
+   "engine": {
+    "id": "mujoco",
+    "version": "4.0.1",
+    "build": "MuJoCo WebAssembly (simulators/assets/vendor/mujoco)"
+   },
+   "wallMs": 41664,
+   "timing": {
+    "loadMs": 1987,
+    "simulateMs": 39603
+   },
+   "status": "complete",
+   "scored": true,
+   "pickup": true,
+   "delivered": false,
+   "deliveryEvaluated": true,
+   "fell": false,
+   "reasons": [
+    {
+     "stage": "delivery",
+     "criterion": "upright",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "inZone",
+     "time": 9.4
+    },
+    {
+     "stage": "delivery",
+     "criterion": "unstableRelease",
+     "time": 6.678,
+     "evidence": "The box was already tilted 26.11° when the hands released at 6.678 s; it ended at 90°."
+    }
+   ],
+   "peakRiseM": 0.5455,
+   "holdS": 2.811,
+   "finalTiltDeg": 90,
+   "finalBox": [
+    -1.0504,
+    -0.5529,
+    0.0625
+   ],
+   "transportM": 1.5505,
+   "releaseAtS": 6.678,
+   "reason": null
+  }
+ ],
+ "counts": {
+  "requested": 100,
+  "recorded": 100,
+  "finished": 100,
+  "notStarted": 0,
+  "toRun": 0,
+  "allRun": true,
+  "complete": 100,
+  "cancelled": 0,
+  "aborted": 0,
+  "invalid": 0,
+  "error": 0,
+  "scored": 100,
+  "pickupPassed": 93,
+  "pickupFailed": 7,
+  "deliveryEvaluated": 93,
+  "delivered": 34,
+  "notDelivered": 66,
+  "fell": 0,
+  "failureReasons": {
+   "delivery:upright": 59,
+   "delivery:unstableRelease": 59,
+   "pickup:liftOver30cm": 4,
+   "pickup:holdOver30cmFor2s": 7,
+   "delivery:inZone": 15
+  }
+ },
+ "wallMs": 1293324,
+ "finishedAt": "2026-12-18T07:03:58.819Z",
+ "digest": "fnv1a64:0fbaced412f96c72"
+}

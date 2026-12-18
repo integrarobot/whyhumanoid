@@ -35,7 +35,7 @@ test('order terms: diversification is EUR 1,000 and 7 days for new orders; the d
   assert.equal(reportPrice('humanoid-adoption-assessment'), REPORT_PRICE);
   assert.equal(reportDeliveryHours('humanoid-adoption-assessment'), 24);
   assert.match(BEFORE_PAYMENT, /^US\$1,000 · one-off payment/);
-  assert.match(DIVERSIFICATION_BEFORE_PAYMENT, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of confirmed payment\.$/);
+  assert.match(DIVERSIFICATION_BEFORE_PAYMENT, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of receiving your completed questionnaire\.$/);
   const usd = { active: true, type: 'one_time', currency: 'usd', unit_amount: 100000, livemode: false };
   assert.ok(checkReportPrice(usd, { mode: 'test', service: 'component-manufacturing-study' }).length, 'the USD price cannot charge the EUR offer');
   assert.deepEqual(checkReportPrice({ ...usd, currency: 'eur', tax_behavior: 'exclusive' }, { mode: 'test', service: 'component-manufacturing-study' }), []);
@@ -103,7 +103,9 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
   assert.match(page, /<script src="\/assets\/dv-solicitud\.js\?v=[0-9a-f]+" defer><\/script>/);
   for (const f of DV_ES_FIELDS) assert.ok(main.includes(`name="${f.id}"`) && main.includes(html(f.label)), `field ${f.id}`);
   assert.ok(main.includes(html(PRICE.full.es)));
-  assert.match(main, /factura y el cuestionario/);
+  assert.match(main, /name="activity"/);
+  assert.match(main, /recibamos el cuestionario/);
+  assert.doesNotMatch(main, /210 €|1\.210|confirmación del pago/);
   assert.doesNotMatch(main,/dv-buy|Pagar 1.210/);
   assert.doesNotMatch(main, /href="\/app\//, 'the request stays on the Spanish page');
   const js = read('assets/dv-solicitud.js');
@@ -111,4 +113,22 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
   assert.doesNotMatch(js, /purchase_es|checkout\.stripe/);
   assert.match(js,/api\('contact'/);
   assert.match(js, /if\(!o.paid_at\)/);
+});
+
+test('both campaign pages lead with the competitor map, source each example and link to the sample appendix', () => {
+  for (const lang of ['es', 'en']) {
+    const page = read(PATHS[lang].slice(1) + 'index.html');
+    const hero = page.split('<header class="svc-hero">')[1].split('</header>')[0];
+    const section = page.split('<section id="competitors"')[1].split('</section>')[0];
+    assert.equal((hero.match(/href="#competitors"/g) || []).length, 2);
+    assert.ok(hero.includes(html(COPY[lang].competitors.title)));
+    assert.ok(page.indexOf('id="competitors"') < page.indexOf('id="deliverables"'));
+    for (const name of ['M-Lathe', 'Java Machining', 'Schaeffler', 'Hexagon Robotics']) assert.ok(section.includes(name));
+    assert.ok(section.includes(lang === 'es' ? 'Sede en Alemania' : 'Headquarters in Germany'));
+    assert.deepEqual(COPY.es.competitors.rows.map(r => r.slice(0, 2)), COPY.en.competitors.rows.map(r => r.slice(0, 2)));
+    assert.equal((section.match(/href="https:\/\//g)||[]).length, 3);
+    assert.ok(section.includes(SAMPLE_PDF+'?v=') && section.includes('#page=21"'));
+    assert.ok(section.includes(ORDER_URLS[lang]));
+  }
+  assert.ok(read('reports/index.html').includes('Competitor map by component'));
 });

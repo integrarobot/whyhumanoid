@@ -1,0 +1,94 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-lerobot-reader-01",
+  "created_at": "2026-12-18T06:09:57Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-17T23:07:22.624Z",
+    "scope": "Simulators only. Set the LeRobot browser launch route and review date. Keep the profile identifier and all other fields."
+  },
+  "private_payload": {
+    "delivery": "Private task directory outside Git, retained by the native writer.",
+    "cells": 3,
+    "sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:lerobot-reader",
+      "url": "https://whyhumanoid.com/simulators/",
+      "title": "LeRobot in the browser",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "lerobot",
+      "edition_id": "source:undated:lerobot-reader",
+      "order": 1,
+      "title": "LeRobot",
+      "link": "https://huggingface.co/docs/huggingface.js/lerobot/README",
+      "new_information": "Read LeRobot episodes from two Rapier grips with the Hugging Face JavaScript package. Inspect the state and action at each frame.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 34"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "lerobot",
+      "kind": "update_cells",
+      "sheet": "Simulators",
+      "row": 34,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "f742993b818395434dfc43e1e978b0e5f6e239063d697b9c9ff3b57bf18b4a55"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "private": true,
+          "proposed_hmac": "2db33b1b43de8bd4aef62bd65b84a1b1c958caea83a74a4282875cd422d93507",
+          "expected_previous_hmac": "ce612f2928a24141a999ffd09992aa7a0e40c16817d112626704c2efcc452715"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b3204d4c8f353a4fa8dd6ab7582a571d0b8ecd8e5089e18d3f04fcb34b1cc5f6"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "a303d5bd4c1a8d2fc3404335558fdf74edc1d853435e27379bc316966b04c1fc",
+          "expected_previous_hmac": "0ca09209a6fb7e86a64bb6b7643d2dfb13f64c8551558bd008b1c661e0779f04"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/docs/huggingface.js/lerobot/README",
+          "publisher": "Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

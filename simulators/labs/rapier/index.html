@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rapier grip test · whyhumanoid</title>
+<meta name="description" content="Can the gripper lift the cube? Change the force, friction or load and calculate a new 3D grasp with Rapier.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/labs/rapier/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/labs/rapier/">
+<meta property="og:title" content="Rapier grip test · whyhumanoid">
+<meta property="og:description" content="Can the gripper lift the cube? Change the force, friction or load and calculate a new 3D grasp with Rapier.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
+<link rel="stylesheet" href="/simulators/assets/browser-labs.css?v=f1e54ac3b0">
+<script type="module" src="/simulators/assets/rapier/lab.js?v=55f3bd3bcb"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
+<script type="module" src="/simulators/assets/simulator-workbench.js?v=f5b650073b"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Rapier grip test"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Rapier grip test</span></nav>
+<div class="simulator-workbench simulator-rapier"><header class="bl-head"><h1>Rapier grip test</h1></header>
+<noscript>This experiment needs JavaScript and WebAssembly. <a href="/simulators/rapier/">Read the guide and sources</a>.</noscript>
+<p class="sim-quick" data-sim-quick="rapier"><strong>Quick start:</strong> Press Firm grip, then Slippery to compare two surfaces. <a href="#guide-rapier">Full guide</a></p>
+<section class="bl-lab" data-browser-lab="rapier" aria-label="Rapier grip test">
+  <div class="bl-view"><canvas aria-label="Gripper and cube"></canvas><div class="bl-overlay"><span data-phase>Loading</span><strong data-metric></strong></div></div>
+  <div class="bl-task">
+    <div class="bl-presets"><button type="button" data-preset="0">Firm grip</button><button type="button" data-preset="1">Slippery</button><button type="button" data-preset="2">Heavy load</button><button type="button" data-preset="3">Miss</button></div>
+    <label class="bl-input">Cube mass<output data-value="mass">0.5 kg</output><input name="mass" type="range" min="0.1" max="2" step="0.1" value="0.5" data-unit="kg"></label>
+    <label class="bl-input">Friction<output data-value="friction">0.65 </output><input name="friction" type="range" min="0" max="1" step="0.01" value="0.65" data-unit=""></label>
+    <label class="bl-input">Force per finger<output data-value="force">10 N</output><input name="force" type="range" min="1" max="30" step="1" value="10" data-unit="N"></label>
+    <label class="bl-input">Grasp height offset<output data-value="offset">0 mm</output><input name="offset" type="range" min="0" max="80" step="5" value="0" data-unit="mm"></label>
+    <p>The gripper moves up 180 mm. Only contact and friction can carry the cube.</p>
+  </div>
+  <div class="bl-results"><h2>Latest calculation</h2><p data-result></p><div data-history></div></div>
+  <div class="bl-info"><p>Rapier 3D 0.21.0 runs locally in WebAssembly at 240 physics steps per simulated second. The two guided jaws use a limited closing force and follow a programmed lift. The rigid cube is free to move and rotate.</p>
+  <p><a href="https://rapier.rs/docs/user_guides/javascript/getting_started_js/">Rapier guide</a> · <a href="/simulators/assets/vendor/rapier/LICENSE">Apache 2.0</a> · <a href="/simulators/assets/vendor/three/LICENSE">Three.js</a></p>
+  <p><a href="/simulators/rapier/">Project profile and sources</a> · <a href="/simulators/rerun/#viewer">Replay two reference grips in Rerun</a> · <a href="/simulators/lerobot/#episodes">Inspect the LeRobot episodes</a></p></div>
+  <span data-status role="status">Loading the local engine…</span><span data-time></span>
+  <input data-timeline type="range" min="0" max="1" value="0" disabled aria-label="Experiment timeline">
+</section>
+<section class="sim-guide" id="guide-rapier" data-sim-guide="rapier" aria-labelledby="guide-rapier-title">
+<h2 id="guide-rapier-title">How to use: Rapier grip test</h2>
+<p class="sim-guide-purpose">Will the gripper hold the cube during a 180 mm lift? <span class="sim-guide-outcome">You end with: Centre height gained and number of loaded contacts during a three-second trial.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>Press Firm grip, then Slippery to compare two surfaces.</li><li>Try Heavy load and watch what changes.</li><li>Open Results to compare trials. Press Reset to restore the starting values.</li></ol>
+<p><strong>A first change to compare:</strong> Lower the friction and repeat with the same force and cube mass.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>Rapier 3D calculates rigid-body contact and motion locally.</dd></div>
+<div><dt>You need</dt><dd>JavaScript and WebAssembly. WebGL 2 enables 3D. A side view is available without it.</dd></div>
+<div><dt>Reading the result</dt><dd>The cube must rise at least 160 mm and keep both fingers in contact over the final half second. Compare the final height with the peak to spot a slip.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON contains the settings and all 721 samples with cube poses and normal forces in newtons.</dd></div>
+<div><dt>Not established</dt><dd>A rigid cube, guided jaws and a programmed lift. The model omits pad deformation, sensing and actuator limits beyond the closing force.</dd></div>
+<div><dt>Next</dt><dd><a href="/simulators/rapier/">Rapier grip test profile</a> · <a href="/simulators/#robotics-tools">More experiments</a></dd></div>
+</dl></div></section></div>
+<div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/manipulation/">Manipulate objects</a>, step 3 of 6. <strong>Next:</strong> <a href="/simulators/labs/manipulation-runs/">Recorded manipulation runs: robosuite and ManiSkill</a>. <span class="eco-why">Why: Inspect recorded runs from two separate stacks, robosuite on MuJoCo and ManiSkill on SAPIEN, where only the cube placement or grasp height changes.</span> <span class="eco-carry">Carry forward: Take the minimum grip that worked in this model to a physical test with measured materials.</span></li><li><strong>Related:</strong> <a href="/simulators/#experiment">Contact and friction threshold</a>. <span class="eco-why">At what slope and friction does a block start to slide?</span></li><li><strong>Related:</strong> <a href="/simulators/rerun/#viewer">Rerun grip replay</a>. <span class="eco-why">What changes when only the contact friction differs between recorded grips?</span></li><li><strong>Related:</strong> <a href="/simulators/lerobot/#episodes">LeRobot episode reader</a>. <span class="eco-why">What changes when only the contact friction differs between recorded grips?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

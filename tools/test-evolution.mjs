@@ -145,6 +145,12 @@ test('Integrators: dated events quote their source dates; Novares counted once; 
 
 test('Datasets: dated papers checked against arXiv, master and reviewed reading agree, no volumes added', () => {
   const c = chart('datasets');
+  assert.equal(c.final.resources, c.points.length);
+  assert.equal(c.final.papers, c.points.filter(p => p.meaning === 'associated_paper_first_arxiv_submission').length);
+  if (c.final.papers < c.points.length) {
+    assert.equal(c.table.head[0], 'Source date');
+    assert.doesNotMatch(c.meaning, /every dated resource uses the first arXiv/);
+  }
   const reviewed = new Map(src.review.datasets.papers.map((p) => [p.id, p]));
   assert.equal(c.points.length, src.datasets.resources.filter((r) => publicDateOf(r) || reviewed.has(r.id)).length);
   for (const p of c.points) {

@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "route": "/simulators/labs/rapier/",
+      "source": [
+        "tools/simulators/rapier.html",
+        "simulators/assets/rapier/lab.js",
+        "tools/simulators/editorial.json"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/labs/pythonrobotics/",
+      "source": [
+        "tools/simulators/pythonrobotics.html",
+        "simulators/assets/pythonrobotics/lab.js",
+        "tools/simulators/editorial.json"
+      ],
+      "verdict": "added"
+    },
+    {
+      "route": "/simulators/labs/pinocchio/",
+      "source": [
+        "tools/simulators/pinocchio.html",
+        "simulators/assets/pinocchio/lab.js",
+        "tools/simulators/editorial.json"
+      ],
+      "verdict": "added"
+    }
+  ]
+}

@@ -41,8 +41,8 @@
     tactile_sensor: { label: 'Tactile sensor', plural: 'Tactile sensors', tactile: true, metrics: [] },
     tactile_hand: { label: 'Tactile robotic hand', plural: 'Tactile robotic hands', tactile: true, metrics: [] },
     actuator: { label: 'Actuator', plural: 'Actuators', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'max_speed', 'gear_ratio', 'backlash', 'torque_density', 'encoder_resolution', 'continuous_current', 'peak_current', 'backdrivability', 'supply_voltage_range', 'encoder_count', 'driver_integrated', 'hollow_shaft', 'hollow_bore', 'emergency_torque', 'outer_diameter', 'axial_length'] },
-    reducer: { label: 'Reducer', plural: 'Reducers', metrics: ['gear_ratio', 'rated_torque', 'peak_torque', 'momentary_torque', 'backlash', 'torsional_stiffness', 'efficiency', 'max_input_speed', 'rated_life'] },
-    motor_drive: { label: 'Motor or drive', plural: 'Motors and drives', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'continuous_current', 'peak_current', 'torque_constant', 'speed_constant', 'control_modes'] },
+    reducer: { label: 'Reducer', plural: 'Reducers', metrics: ['gear_ratio', 'rated_torque', 'allowable_acceleration_deceleration_torque', 'peak_torque', 'momentary_torque', 'rated_output_speed', 'allowable_output_speed', 'allowable_moment', 'allowable_thrust_load', 'lost_motion', 'backlash', 'torsional_stiffness', 'efficiency', 'max_input_speed', 'rated_life'] },
+    motor_drive: { label: 'Motor or drive', plural: 'Motors and drives', metrics: ['rated_torque', 'continuous_stall_torque', 'peak_torque', 'rated_speed', 'motor_constant', 'inner_diameter', 'outer_diameter', 'continuous_current', 'peak_current', 'torque_constant', 'speed_constant', 'control_modes'] },
     dexterous_hand: { label: 'Dexterous hand', plural: 'Dexterous hands', metrics: ['degrees_of_freedom', 'actuated_dof', 'fingertip_force', 'grip_force', 'payload', 'closing_time', 'tactile_sensing'] },
     gripper: { label: 'Gripper', plural: 'Grippers', metrics: ['stroke', 'grip_force', 'payload', 'closing_time', 'repeatability'] },
     force_torque_sensor: { label: 'Force-torque sensor', plural: 'Force-torque sensors', metrics: ['force_range_xy', 'force_range_z', 'torque_range_xy', 'torque_range_z', 'force_resolution', 'torque_resolution', 'overload_capacity', 'sample_rate'] },
@@ -77,6 +77,9 @@
   var familyLabel = function (k) { return FAMILIES[k] ? FAMILIES[k].label : 'Family not classified'; };
   var isTactile = function (r) { var f = familyOf(r); return Boolean(FAMILIES[f] && FAMILIES[f].tactile); };
   var METRIC_LABEL = {
+    continuous_stall_torque: 'Continuous stall torque', motor_constant: 'Motor constant',
+    rated_output_speed: 'Rated output speed', allowable_output_speed: 'Allowable output speed at stated duty',
+    allowable_moment: 'Allowable moment', allowable_thrust_load: 'Allowable thrust load',
     mass: 'Mass', dimensions: 'Dimensions', operating_voltage: 'Operating voltage', rated_power: 'Rated power', peak_power: 'Peak power',
     communication_interface: 'Communication interface', ip_rating: 'Ingress protection', operating_temperature: 'Operating temperature', update_rate: 'Update rate',
     rated_torque: 'Rated torque', peak_torque: 'Peak torque', rated_speed: 'Rated speed', max_speed: 'Maximum speed', gear_ratio: 'Gear ratio', backlash: 'Backlash',

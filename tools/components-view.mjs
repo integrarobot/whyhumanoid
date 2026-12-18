@@ -1,3 +1,4 @@
+import { sourcingSection, jointComparisons } from './component-sourcing.mjs';
 // Components is free in full (Javier, 3 Dec 2026). Static passports, filters and
 // comparisons use the full published customer records and retain their original provenance.
 
@@ -7,6 +8,7 @@ import { anatomyContent, renderAnatomy } from './anatomy-view.mjs';
 import { loadWiki } from './wiki-model.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
 import { readSuppliers, renderSupplierSummary, snapshotProblems as supplierSnapshotProblems } from './component-suppliers.mjs';
+import { readManufacturing, manufacturingProblems, manufacturingModel, renderManufacturingSection, renderProductManufacturing, renderSameMakerLinks } from './component-manufacturing.mjs';
 import { entryHref } from './actuation-view.mjs';
 import { FILE as ACTUATION_FILE } from '../server/src/actuation/contract.js';
 import { entryHref as tactileHref } from './tactile-view.mjs';
@@ -72,7 +74,11 @@ export function componentsModel() {
   // Robot Hardware Facts (1 Dec 2026, tools/export-robot-hardware.mjs): facts that name a catalogue part point to its
   // relation, so the component page links the same reviewed edge on the robot page.
   const hardwareFacts = existsSync(new URL('data/robots/hardware-facts.json', root)) ? read('data/robots/hardware-facts.json').facts : [];
-  return { suppliers, hardwareFacts, products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, productSnapshots, coverageSnapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
+  // Manufacturing evidence (18 Dec 2026, tools/component-manufacturing.json), once provided: exact public product ids only.
+  const mfProfiles = readManufacturing();
+  if (mfProfiles) { const errors = manufacturingProblems(mfProfiles, products); if (errors.length) throw new Error(`tools/component-manufacturing.json:\n${errors.join('\n')}`); }
+  const manufacturing = mfProfiles ? manufacturingModel(mfProfiles, products) : null;
+  return { suppliers, manufacturing, hardwareFacts, products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, productSnapshots, coverageSnapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
 }
 const labelOf = (cm, facet, id) => cm.linkVocab?.[facet]?.find((v) => v.id === id)?.label ?? String(id ?? '').replace(/_/g, ' ');
 // The documented relations of one product, or of one robot (catalogue id), as published.
@@ -191,9 +197,9 @@ function head(cm, c) {
 <p class="kicker">Category ${c.index} of ${c.total} · Components${c.badge}</p>
 <h1>Components</h1>
 <p class="lede">The building blocks of embodied intelligence.</p>
-<p class="ask">What each part does, how it is specified and what constrains it. Start with a function, then open the products and the evidence behind them.</p>
+<p class="ask">Compare parts by function, check the conditions behind each rating and see which manufacturing sites and processes the sources identify.</p>
 <p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products are free.</b> Explore full technical passports, specifications with their conditions and sources, integration requirements, limitations, prices, technical filters and side-by-side comparison. No account is needed.</p>
-<nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#catalogue">Catalogue</a>${cm.suppliers?.suppliers.length ? '<a href="#suppliers">Suppliers</a>' : ''}<a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
+<nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a>${cm.manufacturing?.profiles.length ? '<a href="#manufacturing">Manufacturing</a>' : ''}<a href="#catalogue">Catalogue</a>${cm.suppliers?.suppliers.length ? '<a href="#suppliers">Suppliers</a>' : ''}<a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
 
@@ -488,6 +494,8 @@ export function renderComponentsCategory(cm, c, companyPath, apiOrigin, afterExp
   return `<div class="cx" id="cx" data-api="${esc(apiOrigin)}">
 ${head(cm, c)}
 ${supplyStack(cm)}
+${renderManufacturingSection(cm.manufacturing, { pathOf: W.pathOf })}
+${jointComparisons(cm.products, W)}
 ${renderComponentReviewSummary(cm, { groups: reviews })}
 ${explorer(cm)}
 ${afterExplorer}${approaches(cm, companyPath)}
@@ -514,6 +522,9 @@ export function renderProductPage(cm, r, companyPath, apiOrigin) {
     const other = [...cm.products, ...cm.software].find((p) => p.component_id === otherId);
     return `<li>${x.from === r.component_id ? esc(x.label) : `${esc(x.label)} by`} <a href="${W.pathOf(otherId)}">${esc(other?.name ?? otherId)}</a> <small>${esc(x.basis)}</small></li>`;
   });
+  // Manufacturing details (exact id only) and other part numbers by the same reviewed maker and role.
+  const mfHtml = sw ? '' : renderProductManufacturing(cm.manufacturing, r.component_id, { pathOf: W.pathOf });
+  const sameMakerHtml = renderSameMakerLinks(cm.makers, cm.products, r.component_id, { pathOf: W.pathOf, companyPath });
   return `<div class="cx cx-prod" id="cx" data-id="${esc(r.component_id)}" data-api="${esc(apiOrigin)}">
 <header class="cx-head">
 <p class="kicker">${sw ? 'Related software' : 'Component'} · ${esc(f.fam === 'unclassified' ? r.family ?? 'Family not recorded' : W.familyLabel(f.fam))} · <span class="cls cls-${f.cls}">${esc(W.CLASS_LABEL[f.cls])}</span></p>
@@ -522,12 +533,15 @@ export function renderProductPage(cm, r, companyPath, apiOrigin) {
 <p class="pc-m">${makersHtml(cm, r.component_id, companyPath)}</p>
 ${sw ? '<p class="cx-ev">Software, not a physical component: it is not counted in the Components products.</p>' : ''}
 <p class="cx-ev pp-access">${W.reviewBadge(r)} Full public passport: values as the sources state them. No account is needed.</p>
-<nav class="views" aria-label="On this page">${W.sectionsFor(r).map((s) => `<a href="#sec-${s.key}">${esc(s.title)}</a>`).join('')}<a href="#sec-sources">Sources</a></nav>
+<nav class="views" aria-label="On this page">${mfHtml ? '<a href="#sec-manufacturing">Manufacturing</a>' : ''}${W.sectionsFor(r).map((s) => `<a href="#sec-${s.key}">${esc(s.title)}</a>`).join('')}<a href="#sec-sources">Sources</a>${sw ? '' : '<a href="#sec-qualification">Qualification</a>'}${sameMakerHtml ? '<a href="#sec-same-maker">Same maker</a>' : ''}</nav>
 </header>
+${mfHtml}
 ${classificationHtml(cm, r) ? `<section class="pp-sec" id="sec-mechanics"><h2>Mechanical classification</h2>${classificationHtml(cm, r)}</section>` : ''}
 ${W.passportHtml(r, { level: 2 }).replace(/<section class="pp-sec" data-sec="([a-z]+)">/g, '<section class="pp-sec" data-sec="$1" id="sec-$1">')}
 ${sw ? '' : componentRobotsSection(cm, r.component_id)}
 
+${sw ? '' : sourcingSection(r, cm.suppliers)}
+${sameMakerHtml}
 ${related.length ? `<section class="pp-sec"><h2>Related</h2><ul class="rel">${related.join('')}</ul></section>` : ''}
 <p class="pp-acts">${sw ? '' : `<a href="/components/?cmp=${esc(r.component_id)}#compare">Compare with other products</a> · `}<a href="/components/">All components</a></p>
 <p class="meta">Component ID ${esc(r.component_id)} · snapshot ${esc(fmtDay(cm.productSnapshots?.[r.component_id] ?? cm.snapshot))}.</p>

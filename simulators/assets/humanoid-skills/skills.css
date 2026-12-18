@@ -1,0 +1,61 @@
+/* Humanoid Skills Lab (WH-HSL-20261218). Uses the site tokens; the workbench shell supplies tabs and the transport. */
+.hsl{--hsl-pad:clamp(12px,2vw,22px);margin-block:24px;color:var(--bone,#ddd);background:var(--ink-1,#101214);border:1px solid var(--line-2,#333)}
+.hsl [hidden]{display:none!important}
+.hsl :is(button,input,select){max-width:100%}
+.hsl button{min-height:40px}
+.hsl-back{margin:12px 0;font-size:var(--fs-small,14px)}
+.hsl-intro{padding:var(--hsl-pad);max-width:100ch}
+.hsl-intro h1{margin:.2em 0 .4em}
+.hsl-lede{color:var(--bone-2,#bbb)}
+.hsl-boundary,.hsl-small{font-size:var(--fs-caption,12px);color:var(--bone-3,#aaa);line-height:1.55}
+.hsl-stage{position:relative;background:#0d0e10;height:clamp(420px,46vw,620px);min-width:0;outline-offset:-2px}
+.hsl-stage:focus-visible{outline:2px solid var(--amber,#c69c61)}
+.hsl-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.hsl-slot{position:absolute;top:8px;max-width:min(46%,260px);pointer-events:none;font-size:var(--fs-caption,12px);background:rgb(13 14 16 / .78);padding:6px 9px;border:1px solid var(--line-2,#333)}
+.hsl-slot-a{left:8px}.hsl-slot-b{left:calc(50% + 8px)}
+.hsl-stage[data-layout=stacked] .hsl-slot-b{left:8px;top:calc(50% + 8px)}
+.hsl-slot-label{margin:0 0 4px;font-weight:600;color:var(--amber-hi,#e7bd80);overflow-wrap:anywhere}
+.hsl-readout{display:grid;grid-template-columns:auto auto;gap:1px 10px;margin:0}
+.hsl-readout div{display:contents}
+.hsl-readout dt{color:var(--bone-3,#aaa)}
+.hsl-readout dd{margin:0;font-family:var(--f-mono,monospace);color:var(--bone,#ddd);white-space:nowrap}
+.hsl-stage-message{position:absolute;inset:auto 0 0 0;padding:12px var(--hsl-pad);background:rgb(13 14 16 / .9);font-size:var(--fs-small,14px);color:var(--bone-2,#bbb)}
+.hsl-stage-message p{margin:0;max-width:70ch}
+.hsl-big-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 22px;font-size:1rem;border:1px solid var(--amber,#b58a54);background:rgb(13 14 16 / .85);color:var(--amber-hi,#e7bd80)}
+.hsl-status{margin:0;padding:10px var(--hsl-pad);font-size:var(--fs-small,14px);color:var(--bone-2,#bbb);border-block:1px solid var(--line-2,#333)}
+.hsl-transport{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px var(--hsl-pad)}
+.hsl-transport input[type=range]{flex:1 1 100%;accent-color:var(--amber,#c69c61)}
+.hsl-panel{padding:var(--hsl-pad);border-top:1px solid var(--line-2,#333);font-size:var(--fs-small,14px)}
+.hsl-panel h2{font-size:1.05rem;margin:0 0 8px}
+.hsl-panel>label,.hsl-inputs label{display:flex;flex-direction:column;gap:4px;margin:10px 0;color:var(--bone-2,#bbb)}
+.hsl-panel select,.hsl-inputs input{width:100%;min-width:0}
+.hsl-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}
+.hsl-inputs small{color:var(--bone-3,#aaa);font-size:var(--fs-caption,12px)}
+.hsl-unit{color:var(--bone-3,#aaa);font-size:var(--fs-caption,12px)}
+.hsl-ranges{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px}
+.hsl-ranges fieldset,.hsl-overlays{border:1px solid var(--line-2,#333);padding:6px 10px;margin:8px 0}
+.hsl-overlays label{display:inline-flex;gap:6px;align-items:center;margin-right:14px}
+.hsl-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.hsl .primary{border-color:var(--amber,#b58a54);color:var(--amber-hi,#e7bd80)}
+.hsl-progress-label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hsl-progress-label progress{flex:1 1 160px;accent-color:var(--amber,#c69c61)}
+.hsl-table-wrap{overflow-x:auto;max-width:100%}
+.hsl-table{border-collapse:collapse;width:100%;font-size:var(--fs-caption,12px);margin:8px 0}
+.hsl-table caption{text-align:left;color:var(--bone-2,#bbb);padding:4px 0}
+.hsl-table :is(th,td){border-bottom:1px solid var(--line-2,#333);padding:5px 8px;text-align:left;vertical-align:top}
+.hsl-table td{font-variant-numeric:tabular-nums}
+.hsl-table tr.fail th{color:var(--amber-hi,#e7bd80)}
+.hsl-table tr.pass th{color:var(--ok,#8fbe9a)}
+.hsl-table button{min-height:30px;padding:2px 8px;font-size:var(--fs-caption,12px)}
+.hsl-verdict{margin:6px 0}
+.hsl-results section{margin-bottom:18px}
+.hsl-noscript,.hsl-static{padding:var(--hsl-pad);border:1px solid var(--line-2,#333);margin-block:16px;font-size:var(--fs-small,14px)}
+.hsl-static svg{display:block;width:100%;max-width:720px;height:auto;margin:10px 0}
+.hsl-static figure{margin:16px 0}
+.hsl-static figcaption{font-size:var(--fs-caption,12px);color:var(--bone-3,#aaa)}
+/* Two views share the scene, so the lab asks for more height than the shared default. */
+.simulator-humanoid-skills [data-sim-workbench]{min-height:600px}
+@media(max-width:700px){.simulator-humanoid-skills [data-sim-workbench]{min-height:0}.simulator-humanoid-skills .swb-scene{height:540px}}
+@media(max-width:640px){.hsl-stage{height:560px}.hsl-slot{max-width:calc(100% - 16px)}.hsl-slot-b{left:8px;top:calc(50% + 8px)}.hsl-transport button{flex:1 1 28%}}
+@media(max-width:360px){.hsl-readout{grid-template-columns:auto auto;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hsl *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

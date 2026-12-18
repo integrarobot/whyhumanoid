@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261218-1154-destacar-el-mapa-de-competidores-por-com",
+  "tarea": "Destacar el mapa de competidores por componente en la oferta de diversificación",
+  "origen": "Javier, 18 de diciembre de 2026",
+  "fecha": "2026-12-18T11:54:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex con revisión independiente de Claude",
+  "cambios": [
+    "Mapa en la cabecera y el precio de ambas versiones. Ejemplo con tres fabricantes, fuentes y posibles compradores. Muestra de veinte páginas con anexo y plan comercial actualizado en su ubicación original."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Oferta en español",
+      "url": "https://whyhumanoid.com/es/diversificacion-industrial/#competitors"
+    },
+    {
+      "etiqueta": "Oferta en inglés",
+      "url": "https://whyhumanoid.com/industrial-diversification/#competitors"
+    },
+    {
+      "etiqueta": "Anexo de la muestra",
+      "url": "https://whyhumanoid.com/assets/diversificacion-industrial-muestra-informe-es.pdf#page=21"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/983"
+    }
+  ],
+  "despliegue": [
+    "PR 983 revisado en aede3ab30754a27120774d975a53d871499836bf. Pruebas 155067954388 y auditoría 155067953756 correctas. Fusión 73bb76067f25ce22dc270e251b21c45ee0a2fed7. Pages 50279875933 sustituido por 50279959057, correcto en ac122a43abbb8fcfe08c6fc0cccdc1f445c15498, que incluye la fusión y conserva las páginas."
+  ],
+  "verificaciones": [
+    "27 pruebas locales, compilación, comprobaciones de contenido y CSP. Verificadas seis páginas públicas, hoja de estilos y PDF con y sin versión. Navegación en español e inglés a 320, 390, 768 y 1440 px. Plan de Drive releído íntegramente."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Para cada nuevo informe incluir el mapa específico y la tabla filtrable. Distinguir siempre clientes documentados y compradores potenciales."
+}

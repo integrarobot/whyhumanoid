@@ -22,3 +22,8 @@ The private simulation covers 46 record operations and 615 cells after a simulat
 ## Correction after the 18 December read-only review
 
 See [review-resolution.en.md](review-resolution.en.md), [the conditional preparation handoff](preparation-handoff.json) and its matching state.json entry. Status remains awaiting_preparation. The plan is not ready to write; no native preparation or rebasing has occurred. New strict separator/preflight/readback regressions protect the boundary before a future write.
+
+
+## Authorised incorporation continuation, 18 December 2026
+
+Javier subsequently authorised incorporation of the sixteen reviewed candidates through the normal native and publication workflow. NestAI remains excluded; existing 1X and Trener identities remain untouched. Native preparation is now performed and read back, with its sanitised evidence in `native-preparation-receipt.json`. The unwritten plan is rebased against that prepared master: 46 operations, 615 cells, same candidate/source identities. Components uses row 443 after concurrent product additions, preserves separator 444 and notes/software blocks; models start at 206, cases at 32 and Software list/enrichment at 194/212. All original native values/metadata are preserved; separately documented live quote recalculations do not expand the strict write-plan exception. No content has been written, imported or published yet. Earlier review sections above remain historical. Same-head independent review, CI, main-plan binding and fresh native preflight still gate the write; production imports additionally require the real quota/queue checks.

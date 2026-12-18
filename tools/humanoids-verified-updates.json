@@ -3,7 +3,7 @@
   "source": {
     "environment": "workbook export",
     "snapshot": "2026-12-16T14:43:34.432Z",
-    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kepler family evidence only, refreshed 2026-12-17T21:13:58.156Z from the workbook using the backend importer in memory (WP-20261217-kepler-astra)."
+    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kuavo and Digit 5 evidence only, refreshed 2026-12-18T10:31:40.000Z from the workbook using the backend importer in memory (WP-20261218-robot-evidence)."
   },
   "updated": [
     {
@@ -263,13 +263,18 @@
     },
     {
       "id": 6,
+      "field": "Price / availability",
+      "value": "Early access planned H1 2027; general availability planned late 2027. Agility scheduled the first public in-person demonstration for 6 January 2027 at CES in Las Vegas. On 16 December it reiterated more than $300 million in multiyear Digit 5 orders subject to milestones. The figure describes conditional commitments, not deliveries or recognised revenue."
+    },
+    {
+      "id": 6,
       "field": "Buyer checks",
       "value": "certifications/CE still planned"
     },
     {
       "id": 6,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi\nhttps://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale\nhttps://www.agilityrobotics.com/solutions\n2026-11-19 | Added: Careers | https://www.agilityrobotics.com/\n2026-11-26 | Nasdaq common stock AGLT trading since 2026-11-05; completed combination gross capital checked; historical transaction valuation is not market capitalization | https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt\n2026-12-03 | Introduction-date review | 2026-09-15 | Agility Robotics | Digit 5 unveiling | https://www.prnewswire.com/news-releases/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale-302878540.html | Scope: Issuer release and SEC registration both explicitly date this generation; 2027 availability is separate."
+      "value": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi\nhttps://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale\nhttps://www.agilityrobotics.com/solutions\n2026-11-19 | Added: Careers | https://www.agilityrobotics.com/\n2026-11-26 | Nasdaq common stock AGLT trading since 2026-11-05; completed combination gross capital checked; historical transaction valuation is not market capitalization | https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt\n2026-12-03 | Introduction-date review | 2026-09-15 | Agility Robotics | Digit 5 unveiling | https://www.prnewswire.com/news-releases/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale-302878540.html | Scope: Issuer release and SEC registration both explicitly date this generation; 2027 availability is separate.\n2026-12-18 | Agility Robotics | Digit 5 public demonstration and commercial update | https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027\nhttps://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-highlights-growing-commercial-momentum-and\nhttps://stockanalysis.com/stocks/aglt/transcripts/839654-investor-update/"
     },
     {
       "id": 7,
@@ -2228,13 +2233,18 @@
     },
     {
       "id": 49,
+      "field": "Autonomy / supervision",
+      "value": "Report from Lixing’s roller workshop in Rugao, December 2026. Kuavo units moved, picked and placed parts while an operator collected data with VR equipment. The report does not identify a variant, how often operators intervened or whether production continued without supervision."
+    },
+    {
+      "id": 49,
       "field": "Buyer checks",
       "value": "Kuavo is a family: height, weight, speed and battery here match the KUAVO 4 Pro MaxA manual. Confirm the exact variant, payload and runtime in the offer"
     },
     {
       "id": 49,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.lejurobot.com/en\n2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Height (cm) 168 → 166 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-12-03 | Introduction-date review | 2023-12 | Leju Robotics prospectus | Kuavo family public launch | https://pdf.dfcfw.com/pdf/H2_AN202605191822449150_1.pdf#page=118 | Scope: Issuer prospectus printed page 118 explicitly dates Kuavo3 launch December 2023; latest Kuavo5 October 2025 is separate. Corrects inherited 2025 family date.\n2026-12-15 | Updated: Price / availability, Power (hours), Walk (km/h), Buyer checks | https://www.tmtpost.com/7996915.html ; https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.lejurobot.com/en\n2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html\n2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Height (cm) 168 → 166 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-12-03 | Introduction-date review | 2023-12 | Leju Robotics prospectus | Kuavo family public launch | https://pdf.dfcfw.com/pdf/H2_AN202605191822449150_1.pdf#page=118 | Scope: Issuer prospectus printed page 118 explicitly dates Kuavo3 launch December 2023; latest Kuavo5 October 2025 is separate. Corrects inherited 2025 family date.\n2026-12-15 | Updated: Price / availability, Power (hours), Walk (km/h), Buyer checks | https://www.tmtpost.com/7996915.html ; https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/\n2026-12-18 | Shanghai Securities News via Sina | Kuavo at Lixing in Rugao | https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml"
     },
     {
       "id": 50,

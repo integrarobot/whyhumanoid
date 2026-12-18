@@ -547,6 +547,15 @@
       "plan": "ops/weekly-update/plans/WP-20261216-integrarobot-expertos-robotica.json",
       "outcome": "pending_verification",
       "needs": "a named actuator product page or datasheet before a Components row (by ID); no robot-maker customer named"
+    },
+    {
+      "edition": "https://www.linkedin.com/pulse/physical-ai-robotics-startups-nordics-joseph-michael-r6xnf/",
+      "item": "NestAI",
+      "source": "https://www.nestai.com/",
+      "found": "2026-12-17",
+      "plan": "ops/weekly-update/plans/WP-20261217-nordics-catalogue.json",
+      "outcome": "pending_verification",
+      "needs": "No separately verified civil offering; explicitly excluded from the authorised sixteen-candidate batch."
     }
   ],
   "runs": [
@@ -7631,6 +7640,64 @@
       }
     },
     {
+      "plan_id": "WP-20261218-lerobot-reader-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-lerobot-reader-01.json",
+      "editions": [
+        "source:undated:lerobot-reader"
+      ],
+      "status": "published",
+      "operations": 1,
+      "cells": 3,
+      "private_cells": 3,
+      "public_plan_sha256": "a9576d4858235882647e0f27d251bcbf7704707e99bae070f2836f7696602603",
+      "scope": "Simulators only. Set the LeRobot browser launch route and review date. Keep the profile identifier and all other fields.",
+      "private_payload": {
+        "sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-lerobot-reader-01",
+        "public_plan_sha256": "a9576d4858235882647e0f27d251bcbf7704707e99bae070f2836f7696602603",
+        "private_payload_sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "a0e865b38410f5ba8ba2ac3d8f7a896eb54581e1",
+        "plan_pr": 971,
+        "ci": 50237798650,
+        "workbook_modified_time": "2026-12-18T06:42:28.649Z",
+        "cells_written": 3,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-lerobot-reader-01",
+        "public_plan_sha256": "a9576d4858235882647e0f27d251bcbf7704707e99bae070f2836f7696602603",
+        "private_payload_sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 973,
+        "commit": "0b8b5cdb9da3203eab4f1138c15be6ac6ddb65f1",
+        "ci": 50242974790,
+        "pages": 50246528617,
+        "checked_at": "2026-12-18T07:16:50.228Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "3b406f84bee732bd0467d2befeeb816462a3aa21a2d6cab6ec5dd5f88b0a334f",
+        "scope": "Atlas and MCP published in #972. Verified browser loader after the complete-file fix in #973. No D1 import.",
+        "atlas_pr": 972
+      }
+    },
+    {
       "plan_id": "WP-20261215-research-cases-trust-02",
       "plan": "ops/weekly-update/plans/WP-20261215-research-cases-trust-02.json",
       "editions": [
@@ -8058,6 +8125,63 @@
         "cells_checked": 5,
         "differences": 0,
         "unexpected_changes": 0
+      }
+    },
+    {
+      "plan_id": "WP-20261218-rerun-viewer-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-rerun-viewer-01.json",
+      "editions": [
+        "source:undated:rerun-viewer"
+      ],
+      "status": "published",
+      "operations": 1,
+      "cells": 3,
+      "private_cells": 3,
+      "public_plan_sha256": "51f843db8229f9bbafa48eee0734062831af864af39fb00846eb2a282260a520",
+      "scope": "Simulators only. Set the Rerun browser launch route and review date. Keep the profile identifier and all other fields.",
+      "private_payload": {
+        "sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-rerun-viewer-01",
+        "public_plan_sha256": "51f843db8229f9bbafa48eee0734062831af864af39fb00846eb2a282260a520",
+        "private_payload_sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "b63c01cfe3bdc398a64de28d2c2c47cb8272826a",
+        "plan_pr": 970,
+        "ci": 50237272423,
+        "workbook_modified_time": "2026-12-18T06:13:56.173Z",
+        "cells_written": 3,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-rerun-viewer-01",
+        "public_plan_sha256": "51f843db8229f9bbafa48eee0734062831af864af39fb00846eb2a282260a520",
+        "private_payload_sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 972,
+        "commit": "9d1bb4abb4cd129c6f8e50c2d1638d025edff133",
+        "ci": 50238900176,
+        "pages": 50242418875,
+        "checked_at": "2026-12-18T07:16:50.228Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "3b406f84bee732bd0467d2befeeb816462a3aa21a2d6cab6ec5dd5f88b0a334f",
+        "scope": "Static Simulators atlas and public MCP. No D1 import."
       }
     },
     {
@@ -8543,6 +8667,63 @@
       "replaced_reason": "Never written: rebased on the 16:58:51Z capacity preparation, then created_at and the milestones' recorded_at corrected from a future time to the real preparation time 2026-12-16T17:02:40Z."
     },
     {
+      "plan_id": "WP-20261218-pinocchio-browser-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-pinocchio-browser-01.json",
+      "editions": [
+        "source:undated:pinocchio-browser"
+      ],
+      "status": "published",
+      "operations": 1,
+      "cells": 3,
+      "private_cells": 3,
+      "public_plan_sha256": "9f836f0094d19de17c401da68c1528305f09fecf358e74a35b8c45337da3c602",
+      "scope": "Simulators only. Set the Pinocchio browser launch route and review date. Keep the profile identifier and all other fields.",
+      "private_payload": {
+        "sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-pinocchio-browser-01",
+        "public_plan_sha256": "9f836f0094d19de17c401da68c1528305f09fecf358e74a35b8c45337da3c602",
+        "private_payload_sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "0d70cb6c35ebe11d1e0a67929ec0fe787fe603e7",
+        "plan_pr": 967,
+        "ci": 50235685787,
+        "workbook_modified_time": "2026-12-18T06:07:49.983Z",
+        "cells_written": 3,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-pinocchio-browser-01",
+        "public_plan_sha256": "9f836f0094d19de17c401da68c1528305f09fecf358e74a35b8c45337da3c602",
+        "private_payload_sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e",
+        "cells_checked": 3,
+        "differences": 0,
+        "neighbour_cells_checked": 9,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 969,
+        "commit": "5028ede02da7be416fbaa1b7a2f6d2835ae7f7e3",
+        "ci": 50238889259,
+        "pages": 50241766164,
+        "checked_at": "2026-12-18T06:42:07.941Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "c84c7563cdecf3ff4c3e021051becfbaa2b68677c88ed38517e4c780b1707435",
+        "scope": "Static Simulators atlas and public MCP. No D1 import."
+      }
+    },
+    {
       "plan_id": "WP-20261217-kepler-astra",
       "plan": "ops/weekly-update/plans/WP-20261217-kepler-astra.json",
       "editions": [
@@ -8663,108 +8844,279 @@
       "next": "Complete. Do not repeat the master write or import."
     },
     {
+      "plan_id": "WP-20261218-browser-labs-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-browser-labs-01.json",
+      "editions": [
+        "source:undated:browser-labs"
+      ],
+      "status": "published",
+      "operations": 2,
+      "cells": 6,
+      "private_cells": 6,
+      "public_plan_sha256": "e8d3ee8cff185e73faf229631740df0def2c0a5d3071c8645263c0a91d95a444",
+      "scope": "Simulators only. Set the browser launch routes and review date for Rapier and PythonRobotics. Keep profile identifiers and all other fields.",
+      "private_payload": {
+        "sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261218-browser-labs-01",
+        "public_plan_sha256": "e8d3ee8cff185e73faf229631740df0def2c0a5d3071c8645263c0a91d95a444",
+        "private_payload_sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
+        "cells_checked": 6,
+        "differences": 0,
+        "neighbour_cells_checked": 18,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "plan_merge": "f04b0a45018649d829a5cd442c9429739ed80468",
+        "plan_pr": 965,
+        "ci": 50234689877,
+        "workbook_modified_time": "2026-12-17T23:07:22.624Z",
+        "cells_written": 6,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_tables": [],
+        "scope": "Simulators only. All 39 records and headers compared before and after the write. Checked native values and validation metadata.",
+        "access_changed": false
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-browser-labs-01",
+        "public_plan_sha256": "e8d3ee8cff185e73faf229631740df0def2c0a5d3071c8645263c0a91d95a444",
+        "private_payload_sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
+        "cells_checked": 6,
+        "differences": 0,
+        "neighbour_cells_checked": 18,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "publication": {
+        "pr": 969,
+        "commit": "5028ede02da7be416fbaa1b7a2f6d2835ae7f7e3",
+        "ci": 50238889259,
+        "pages": 50241766164,
+        "checked_at": "2026-12-18T06:42:07.941Z",
+        "verified_routes": 62,
+        "public_atlas_sha256": "c84c7563cdecf3ff4c3e021051becfbaa2b68677c88ed38517e4c780b1707435",
+        "scope": "Static Simulators atlas and public MCP. No D1 import."
+      }
+    },
+    {
+      "plan_id": "WP-20261218-prismier-component-supplier",
+      "plan": "ops/weekly-update/plans/WP-20261218-prismier-component-supplier.json",
+      "editions": [
+        "source:undated:prismier-component-supplier"
+      ],
+      "status": "published",
+      "private_payload": {
+        "sha256": "e83b927b0e46469c654259ab36fa01dd920ddbebfeef32d731ff5ec8184c7fcf",
+        "channel": "Private local writer payload outside Git"
+      },
+      "next": "Verified in production. No further write or import needed.",
+      "write_receipt": {
+        "main_commit": "2dd80facd90ebe0ca0225ee8fac4ea84d40eb508",
+        "public_plan_sha256": "c724825513f862d6312cc9f156d31fbf1b16aba195c606572ab262b05392bdd8",
+        "private_payload_sha256": "e83b927b0e46469c654259ab36fa01dd920ddbebfeef32d731ff5ec8184c7fcf",
+        "sheet": "Component Suppliers",
+        "range": "A25:M25",
+        "table_name": "ComponentSuppliers",
+        "table_range": "A1:M25",
+        "cells_written": 13,
+        "cells_already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "previous_profiles_preserved": 23,
+        "header_values_checked": 13,
+        "workbook_modified_time": "2026-12-18T09:37:09.758Z",
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "method": "Second native read of formatted values checked against the cell readback and the simulated source",
+        "profiles": 24,
+        "columns": 13,
+        "cells_checked": 312,
+        "differences": 0
+      },
+      "publication": {
+        "pr": 979,
+        "commit": "315c1173f242338f842fe81c323512106a981059",
+        "ci_run": 50268173326,
+        "pages_run": 50272209916,
+        "verified_at": "2026-12-18T10:05:53.831981+00:00",
+        "url": "https://whyhumanoid.com/components/suppliers/#prismier",
+        "supplier_id": "csp_prismier",
+        "supplier_profiles": 24,
+        "previous_profiles_preserved": 23,
+        "hardware_products_preserved": 391,
+        "files_verified": 14,
+        "browser_checks": 1281,
+        "snapshot_sha256": "2a1c59a61449e8d5b14b60aa87d2b332f6aa0fc75c785824b0ea8c1eaf802838",
+        "import_required": false,
+        "scope": "Static web profile of a potential custom supplier. No confirmed humanoid customer, hardware product or association listing inferred."
+      }
+    },
+    {
+      "plan_id": "WP-20261218-robot-evidence",
+      "plan": "ops/weekly-update/plans/WP-20261218-robot-evidence.json",
+      "editions": [
+        "source:2026-12-11:lento-1",
+        "source:undated:molinx-neso",
+        "source:2026-12-14:gravity-foresight",
+        "source:undated:leap-os",
+        "source:2026-12-15:ash-droid-so101",
+        "source:2026-12-14:xrzero-g1",
+        "source:2026-12-15:mwa-coffee",
+        "source:undated:neso-18k",
+        "source:undated:xrzero-g1-preview",
+        "source:undated:aktoria",
+        "source:2026-12-15:kuavo-lixing",
+        "source:2026-12-15:digit-5-commercial",
+        "source:undated:or-m-anyware-pixmo",
+        "source:2026-12-17:or-m-airob-brio",
+        "source:undated:or-m-deep-robotics-p50",
+        "source:2026-12-16:or-m-hakuou-autofork-walkie",
+        "source:2026-12-15:or-c-saddle-creek-modesto-pixmo"
+      ],
+      "status": "written",
+      "operations": 25,
+      "cells": 237,
+      "private_cells": 105,
+      "public_plan_sha256": "be7158d66d269b4a3da8541eaee4ba4b9f36c0e5a155c560256ddd84b0390d4a",
+      "private_payload": {
+        "sha256": "097ffdc6e0290ff87548c7d19571fb7b2ab05f3a23ccbe4b72f74027b42f7507",
+        "channel": "Private local writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_merge": "e019dc33bd7c54f1db3c31e6ed187825d399c6b2",
+        "cells_written": 237,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "neighbours_unchanged": true,
+        "workbook_modified_time": "2026-12-18T10:30:00.096Z"
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261218-robot-evidence",
+        "public_plan_sha256": "be7158d66d269b4a3da8541eaee4ba4b9f36c0e5a155c560256ddd84b0390d4a",
+        "private_payload_sha256": "097ffdc6e0290ff87548c7d19571fb7b2ab05f3a23ccbe4b72f74027b42f7507",
+        "cells_checked": 237,
+        "differences": 0,
+        "neighbour_cells_checked": 356,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "scope": "Seven software entries, two datasets, one data provider, four robot models, one linked provider, one case and updates to Digit 5 and Kuavo. No changes to the deployment graph, ledgers or access. Verify the scoped imports and the public site separately. Do not repeat the workbook write."
+    },
+    {
       "plan_id": "WP-20261217-nordics-catalogue",
       "plan": "ops/weekly-update/plans/WP-20261217-nordics-catalogue.json",
       "editions": [
         "source:2026-12-17:nordics-catalogue"
       ],
-      "status": "awaiting_preparation",
+      "status": "awaiting_write",
       "operations": 46,
       "cells": 615,
       "private_cells": 466,
-      "public_plan_sha256": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
+      "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
       "request": "WH-20261217-NORDICS-CATALOGUE",
-      "scope": "17 candidates assessed: 16 bounded proposals and NestAI deferred; no native preparation/write or content publication.",
+      "scope": "16 authorised candidate additions, NestAI deferred; native preparation completed and plan rebased; content write remains gated by main/review/CI and live preflight.",
       "private_payload": {
-        "sha256": "44b0cc2a808b617083fafc8d378c01d93bf62511f1a07fe3947504afdcad2ebd",
-        "channel": "Existing private task payload held outside Git by the native writer; no workbook/file identifier in this handoff. This old payload must be regenerated after actual preparation."
+        "sha256": "c48bacf86e67ad3d065613e65e5932df425c342c0a5f709a69a4e0f0ac16f837",
+        "channel": "Regenerated private task payload held outside Git by the native writer; digest verified. No workbook or file identifier is public."
       },
       "preparation": {
-        "status": "awaiting_preparation",
-        "performed": false,
-        "current_authorisation": "PR correction, CI and read-only review only; no native preparation/write, D1 import, merge, Pages or Worker release.",
-        "basis": "Recorded export dated 2026-12-17T21:47:20.979Z; it is historical, not a fresh native layout or metadata receipt.",
+        "status": "prepared_verified",
+        "performed": true,
+        "current_authorisation": "Javier authorised incorporating the sixteen reviewed candidates, native preparation/readback, refreshed plan and the normal reviewed publication flow on 18 December 2026.",
+        "receipt": {
+          "completed_at": "2026-12-18T11:52:17.398100+00:00",
+          "workbook_modified_time": "2026-12-18T11:48:58.897Z",
+          "tabs_compared": 74,
+          "unexpected_literal_or_underlying_formula_differences": 0,
+          "native_metadata_differences": 0,
+          "market_formula_recalculations": {
+            "count": 268,
+            "columns": [
+              "CHANGE_PCT",
+              "CURRENCY",
+              "DATA_DELAY_MIN",
+              "LAST_TRADE",
+              "MARKET_CAP",
+              "PRICE",
+              "QUOTE_STATUS"
+            ],
+            "underlying_expressions_identical": true,
+            "note": "Private preparation audit only. Currency and loading/status transitions exceed the strict workbook-plan live-value exception; they are not silently allowed by plan readback. Re-export a fresh prepared baseline before any content write."
+          },
+          "content_values_written": false
+        },
         "components": {
           "sheet": "Components",
           "columns": "A:AS",
-          "conditional_range_insert": "A393:AS393, shift down within those columns only, subject to a fresh native metadata read.",
-          "recorded_layout": {
-            "product_last_row": 392,
-            "sole_separator_row": 393,
-            "notes_heading_row": 394,
-            "related_software_heading_row": 422,
-            "related_software_header_row": 423,
-            "related_software_entry_row": 424
-          },
-          "expected_after_preparation_before_content_write": {
-            "new_product_slot": 393,
-            "preserved_separator_row": 394,
-            "notes_heading_row": 395,
-            "related_software_heading_row": 423,
-            "related_software_header_row": 424,
-            "related_software_entry_row": 425
-          },
-          "table": "Read the actual native product-table range and all metadata first. Extend only that product table to include the new slot; the current table metadata is not asserted from plain cell values.",
-          "op_045_frame": "Row 393 is a conditional post-preparation target. The number happens to match the old separator; that coincidence is not permission to consume the old separator.",
-          "display_number": "No. 391 is a legacy display ordinal, one above the maximum numeric No. 390 in the captured basis. It is not a sheet-row coordinate or a product-count assertion. Existing duplicated display numbers are untouched. Component ID CMP-ULS-001 is the identity; recheck the ordinal when rebasing."
+          "row": 443,
+          "rows": 1,
+          "shift": "down within columns only",
+          "new_product_slot": 443,
+          "preserved_separator": 444,
+          "notes_heading": 445,
+          "related_software_heading": 473,
+          "related_software_header": 474,
+          "related_software_entry": 475,
+          "old_rows_preserved": true,
+          "table_range": "A1:AS443"
         },
         "grid_capacity": [
           {
             "sheet": "Other Robot Models",
-            "minimum_rows": 209,
-            "existing_values_or_rows_to_move": false
+            "before": 205,
+            "after": 213,
+            "table_range": "A1:V213"
           },
           {
             "sheet": "Other Robot Links",
-            "minimum_rows": 116,
-            "existing_values_or_rows_to_move": false
+            "before": 106,
+            "after": 116,
+            "table_range": "A1:I116"
           }
         ],
         "software": {
           "list_rows": [
-            187,
-            188,
-            189,
-            190,
-            191
+            194,
+            195,
+            196,
+            197,
+            198
           ],
           "enrichment_rows": [
-            205,
-            206,
-            207,
-            208,
-            209
-          ],
-          "frame": "These recorded free slots are unchanged by an insertion confined to Components. They are provisional: reread the current Software blocks and preserve MHS/Trener before rebasing; no Software row movement is requested here."
+            212,
+            213,
+            214,
+            215,
+            216
+          ]
         },
-        "required_native_receipt": [
-          "Fresh before/after values and native metadata for moved cells and neighbours: links, formats, validation, chips, notes and table ranges.",
-          "Actual positions of product end, empty separator, notes and software markers/header/entries.",
-          "Zero unexpected value or metadata differences; existing identities, neighbour/parallel blocks and every other tab preserved except permitted live market values.",
-          "Actual workbook modified time and grid/table ranges."
-        ],
-        "receipt": null,
         "rebase": {
-          "performed": false,
-          "required": true,
-          "after": "Only after an authorised actual preparation and its independently checked receipt.",
-          "then": "Fresh prepared export, new basis time, SHA-256, salt and private payload; preserve record IDs and source/date distinctions; record rebased_from and only then promote to awaiting_write."
+          "performed": true,
+          "required": false,
+          "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
+          "public_plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f"
         },
         "pre_write_gates": [
-          "Strict Components parser and componentProblems on the simulated prepared basis, via workbook-plan preflight; unprepared separator consumption must fail.",
-          "Fresh exact headers, identities, expected previous cells, list groups, uniqueness and no unrelated deltas.",
-          "Current user authorisation and normal independent review/CI; this awaiting_preparation entry is not write approval."
+          "Exact public plan in main after same-head successful CI and independent review",
+          "Compatible Worker and current publication controls before importing new data",
+          "Fresh live headers, identities, expected previous cells, all groups and strict Components separator preflight",
+          "Codex native write and complete readback before any publication/import"
         ]
       },
       "publication_plan": [
-        "Deferred by the current instruction. After a future authorised write, obtain a fresh export and independent readback first. No command in this plan is being executed now.",
+        "Authorised continuation of this same sixteen-candidate batch. Native content write/readback and all existing review, CI, quota, import-queue and publication gates still apply; nothing is yet claimed public.",
         "Software/legacy Other Robots: export the five Software entries/profiles and three legacy company entries from the same reviewed export. The existing software-other-robots D1 scope is narrower than newsletter-catalogue. Require its dry_run to show only this batch and a real UTC quota/import-queue check before one authorised import; stop on unrelated deltas.",
         "Sonair only: export-database --only hardware --add-ids CMP-ULS-001 and export-components --add-ids CMP-ULS-001; review the maker/classification dependencies and export-component-links. Future D1 scope component-links-products, component_ids CMP-ULS-001, dry_run first and real UTC quota/queue check. Never full components or all.",
         "Structured Other Robots: tools/export-other-robots.mjs --from <fresh-reviewed-private-export> --exported-at <ISO>, explicit reviewed maker entries, then build-pages and build-site; require export checks, normal reviewed CI and Pages, then live profiles/name-alias search/API-MCP checks. This is a static Atlas path, not an Other Robots D1 import or a claim that a static export consumes D1 quota.",
         "Compatible Worker and normal release gates must precede data using ultrasonic_sensor or cultivate. No release, import, native receipt or live verification is asserted by this PR."
       ],
       "review_confirmations": "ops/nordics-catalogue-2026-12-17/review-confirmations.json",
-      "next": "Resolve review/CI for this correction only. Keep awaiting_preparation; the current instruction prohibits native writes, D1 import and publication."
+      "next": "Complete same-head independent public-plan review and CI, merge the existing plan PR, then perform a fresh bounded native preflight/write/readback. Publication remains the next phase of this same plan, not a second candidate lot.",
+      "rebased_from": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6"
     }
   ]
 }

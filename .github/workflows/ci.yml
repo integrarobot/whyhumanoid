@@ -172,6 +172,8 @@ jobs:
         run: node --test tools/test-locomotion.mjs tools/test-locomotion-world.mjs tools/test-simulator-library.mjs tools/test-simulator-workbench.mjs && node tools/verify-locomotion.mjs && node tools/verify-simulator-workbench.mjs
       - name: Simulators ecosystem (registry, pathways, chooser, recipes, recorded manipulation runs; every original profile and adapter kept)
         run: node --no-warnings tools/simulators-ecosystem.mjs --check && node --no-warnings --test tools/test-simulators-ecosystem.mjs tools/test-simulators-editorial.mjs tools/test-task-engines.mjs && node tools/verify-simulators-ecosystem.mjs
+      - name: Humanoid Skills Lab (scoring core, live MuJoCo engine runs, provenance of preset and static results, real browser with published CSP)
+        run: node --no-warnings --test tools/test-humanoid-skills.mjs tools/test-humanoid-skills-engine.mjs && node --no-warnings ops/simulators/humanoid-skills/run.mjs provenance --check && node tools/verify-humanoid-skills.mjs
       - name: Robot Simulator Builder download (frozen ZIP, page, Simulators entry; real browser, published CSP, keyboard, five widths)
         run: node --test tools/test-simulator-builder.mjs && node tools/verify-simulator-builder.mjs
       - name: Palletizing flow lab in a real browser (published CSP, reference scenarios, controls, two widths, no JavaScript, entry links)

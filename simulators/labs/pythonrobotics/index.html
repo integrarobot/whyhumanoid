@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PythonRobotics route planner · whyhumanoid</title>
+<meta name="description" content="Can this robot fit through the gap? Run the PythonRobotics A* planner on a floor plan you can change.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/labs/pythonrobotics/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/labs/pythonrobotics/">
+<meta property="og:title" content="PythonRobotics route planner · whyhumanoid">
+<meta property="og:description" content="Can this robot fit through the gap? Run the PythonRobotics A* planner on a floor plan you can change.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
+<link rel="stylesheet" href="/simulators/assets/browser-labs.css?v=f1e54ac3b0">
+<script type="module" src="/simulators/assets/pythonrobotics/lab.js?v=ce9a8a677e"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
+<script type="module" src="/simulators/assets/simulator-workbench.js?v=f5b650073b"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"PythonRobotics route planner"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">PythonRobotics route planner</span></nav>
+<div class="simulator-workbench simulator-pythonrobotics"><header class="bl-head"><h1>PythonRobotics route planner</h1></header>
+<noscript>This experiment needs JavaScript and WebAssembly. <a href="/simulators/pythonrobotics/">Read the guide and sources</a>.</noscript>
+<p class="sim-quick" data-sim-quick="pythonrobotics"><strong>Quick start:</strong> Press Direct, then Detour to compare two routes. <a href="#guide-pythonrobotics">Full guide</a></p>
+<section class="bl-lab" data-browser-lab="pythonrobotics" aria-label="PythonRobotics route planner">
+  <div class="bl-view"><canvas aria-label="Planned path from A to B"></canvas><div class="bl-overlay"><span data-phase>Loading</span><strong data-metric></strong></div></div>
+  <div class="bl-task">
+    <div class="bl-presets"><button type="button" data-preset="0">Direct</button><button type="button" data-preset="1">Detour</button><button type="button" data-preset="2">Blocked</button></div>
+    <label class="bl-input">Robot radius<output data-value="radius">1 m</output><input name="radius" type="range" min="0.5" max="2" step="0.5" value="1" data-unit="m"></label>
+    <label class="bl-input">Open cells<output data-value="gap">3 </output><input name="gap" type="range" min="0" max="7" step="1" value="3" data-unit=""></label>
+    <label class="bl-input">Door centre<output data-value="door">8 m</output><input name="door" type="range" min="4" max="12" step="1" value="8" data-unit="m"></label>
+    <p>The robot starts at A. The planner searches eight directions per cell for a short path to B. Each square is one metre.</p>
+  </div>
+  <div class="bl-results"><h2>Latest calculation</h2><p data-result></p><div data-history></div></div>
+  <div class="bl-info"><p>PythonRobotics runs in MicroPython WebAssembly using the original A* planner with plotting disabled. The coloured line shows the computed path in order, not the search frontier.</p>
+  <p><a href="https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/AStar/a_star.py">Original Python</a> · <a href="/simulators/assets/pythonrobotics/LICENSE">MIT licence</a> · <a href="/simulators/assets/vendor/micropython/LICENSE">MicroPython</a></p>
+  <p><a href="/simulators/pythonrobotics/">Project profile and sources</a></p></div>
+  <span data-status role="status">Loading the local engine…</span><span data-time></span>
+  <input data-timeline type="range" min="0" max="1" value="0" disabled aria-label="Experiment timeline">
+</section>
+<section class="sim-guide" id="guide-pythonrobotics" data-sim-guide="pythonrobotics" aria-labelledby="guide-pythonrobotics-title">
+<h2 id="guide-pythonrobotics-title">How to use: PythonRobotics route planner</h2>
+<p class="sim-guide-purpose">How wide must the opening be for this robot to find a route? <span class="sim-guide-outcome">You end with: Route length, grid nodes and whether the planner found a path.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>Press Direct, then Detour to compare two routes.</li><li>Try Blocked and watch what changes.</li><li>Open Results to compare trials. Press Reset to restore the starting values.</li></ol>
+<p><strong>A first change to compare:</strong> Move the door away from the straight line between A and B.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>MicroPython executes the PythonRobotics A* algorithm locally.</dd></div>
+<div><dt>You need</dt><dd>JavaScript and WebAssembly. No Python installation needed.</dd></div>
+<div><dt>Reading the result</dt><dd>Each cell spans one metre. The shaded region is the exclusion radius around each obstacle point. A path can become longer or disappear as the radius grows.</dd></div>
+<div><dt>What Export gives you</dt><dd>The JSON contains the settings and the obstacles and ordered route coordinates. An empty route means the search failed.</dd></div>
+<div><dt>Not established</dt><dd>An eight-neighbour grid with point obstacles and sampled clearance. It does not check swept geometry between nodes, turning limits or moving people.</dd></div>
+<div><dt>Next</dt><dd><a href="/simulators/pythonrobotics/">PythonRobotics route planner profile</a> · <a href="/simulators/#robotics-tools">More experiments</a></dd></div>
+</dl></div></section></div>
+<div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><a href="/simulators/pathways/education-contact/">Learn motion and contact</a>, step 2 of 7. <strong>Next:</strong> <a href="/simulators/labs/bambot/">BamBot drive</a>. <span class="eco-why">Why: Add motion: wheel commands become movement.</span> <span class="eco-carry">Carry forward: Keep the route length and required clearance for a drive test.</span></li><li><strong>Related:</strong> <a href="/simulators/labs/palletizing-flow/">Palletizing flow</a>. <span class="eco-why">Which step limits deliveries to dispatch in an illustrative shift?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

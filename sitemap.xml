@@ -14,6 +14,7 @@
   <url><loc>https://whyhumanoid.com/research/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/document-a-deployment/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/document-a-deployment/example/</loc></url>
+  <url><loc>https://whyhumanoid.com/datasets/providers/aktoria/</loc></url>
   <url><loc>https://whyhumanoid.com/datasets/providers/build-ai/</loc></url>
   <url><loc>https://whyhumanoid.com/datasets/providers/dexset/</loc></url>
   <url><loc>https://whyhumanoid.com/datasets/providers/egoscale/</loc></url>
@@ -224,8 +225,12 @@
   <url><loc>https://whyhumanoid.com/simulators/labs/rwm-lite/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/humanoid-workcell/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/asimov-1/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/labs/humanoid-skills/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/palletizing-flow/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/manipulation-runs/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/labs/rapier/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/labs/pythonrobotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/labs/pinocchio/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/pathways/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/pathways/cell-planning/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/pathways/locomotion/</loc></url>
@@ -2364,6 +2369,56 @@
   <url><loc>https://whyhumanoid.com/components/cmp-act-194/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-act-195/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-act-196/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-008/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-009/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-010/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-011/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-012/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-013/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-014/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-015/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-016/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-017/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-018/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-019/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-020/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-021/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-022/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-023/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-024/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-025/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-026/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-027/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-007/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-008/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-009/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-010/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-011/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-012/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-013/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-014/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-015/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-016/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-017/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-018/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-019/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-020/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-021/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-022/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-023/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-024/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-025/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-026/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-027/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-028/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-029/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-053/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-054/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-055/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-056/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-057/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-058/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-059/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc></url>
   <url><loc>https://whyhumanoid.com/components/actuation-supply-chain/</loc></url>
   <url><loc>https://whyhumanoid.com/components/tactile-sensing-supply-chain/</loc></url>
@@ -2828,6 +2883,10 @@
   <url><loc>https://whyhumanoid.com/other-robots/models/dobot-atom-d/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/robotnik-rb-vogui-plus/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/robo-t1/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/anyware-pixmo/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/airob-brio/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/deep-robotics-p50/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/hakuou-autofork-walkie/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/warehouse/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/factory/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/hospitality/</loc></url>
@@ -2876,9 +2935,12 @@
   <url><loc>https://whyhumanoid.com/investment/etf-overlap/four-funds/2026-12-01/</loc></url>
   <url><loc>https://whyhumanoid.com/investment/etf-overlap/four-funds/2026-12-02/</loc></url>
   <url><loc>https://whyhumanoid.com/investment/etf-overlap/four-funds/2026-12-09/</loc></url>
+  <url><loc>https://whyhumanoid.com/investment/etf-overlap/four-funds/2026-12-16/</loc></url>
   <url><loc>https://whyhumanoid.com/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/</loc></url>
   <url><loc>https://whyhumanoid.com/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/</loc></url>
   <url><loc>https://whyhumanoid.com/investment/etf-overlap/groups/2026-12-03/bott-arkq/</loc></url>
+  <url><loc>https://whyhumanoid.com/robot-deployment-report/</loc></url>
+  <url><loc>https://whyhumanoid.com/es/despliegue-de-robots/</loc></url>
   <url><loc>https://whyhumanoid.com/industrial-diversification/</loc></url>
   <url><loc>https://whyhumanoid.com/es/diversificacion-industrial/</loc></url>
   <url><loc>https://whyhumanoid.com/components/suppliers/</loc></url>

@@ -433,6 +433,37 @@ export function compareOffers(ix, params = {}) {
 }
 
 // ---- offer_changes.
+// How to read this public feed (client trials, 18 Dec 2026): clients counted a withdrawal and its impact as two alerts,
+// missed `supersedes` and took the feed for a watchlist. Returned on every response, even with no events. It describes
+// the fields already returned and the rules already applied (watchlists/offer-events.js, offerImpact); it adds no event,
+// changes no logic and grants nothing. It covers commercial offer versions only.
+export const OFFER_CHANGES_INTERPRETATION = Object.freeze({
+  applies_to: 'commercial_offer_versions',
+  fields_referenced: Object.freeze(['offer_version_id', 'supersedes', 'change', 'offer_status', 'recorded_at', 'first_published_at', 'publication_time_known']),
+  event_key: 'offer_version_id',
+  counting: 'Count each offer_version_id once across pages and calls.',
+  withdrawal: Object.freeze({
+    identified_by: Object.freeze({ field: 'change', value: 'withdrawn' }),
+    prior_version_field: 'supersedes',
+    prior_version: 'Use the ID in supersedes to retrieve the previous evidence with get_offer or /v1/offers/<offer_version_id>.',
+    commercial_and_economic_impact: 'same_event',
+    commercial_and_economic_impact_note: 'Count one withdrawal. Reconsider the commercial route and costs within that same event.',
+    technical_evidence: 'unchanged_by_withdrawal_alone',
+    technical_evidence_note: 'A withdrawal is not evidence about the robot. Earlier technical evidence is neither removed nor downgraded by it.',
+    earlier_assessment: 'kept_separately',
+    earlier_assessment_note: 'An assessment made on the version named in supersedes keeps its own date and basis. Record the withdrawal alongside the original assessment.',
+  }),
+  history: 'An event with publication_time_known false is recorded history, not a new publication. recorded_at is when the research recorded the version, never a publication date. Backfill alone is never a new event.',
+  access: Object.freeze({
+    feed: 'public_read_only',
+    watchlist_read: false,
+    watchlist_write: false,
+    plan_edits: false,
+    outbound_notifications: false,
+    note: 'This public feed has no review state and sends nothing. Account watchlists (/v1/watchlists) are separate and keep their own access rules.',
+  }),
+});
+
 export function offerChanges(ix, params = {}) {
   onlyKeys(params, 'changes');
   const basis = params.basis === undefined ? 'recorded' : vocabParam(params.basis, { recorded: 1, published: 1 }, 'basis');
@@ -473,6 +504,7 @@ export function offerChanges(ix, params = {}) {
     changes: events.slice(offset, offset + limit),
     versions_without_publication_time: unknownPublication,
     note: 'recorded_at is when the research recorded a version; first_published_at is when it was first verified live on Why Humanoid?. A version without a publication time is never dated by its source or build date.',
+    interpretation: OFFER_CHANGES_INTERPRETATION,
     snapshot: snapshotRef(ix.snap),
   };
 }

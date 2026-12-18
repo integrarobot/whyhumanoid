@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261218-1106-prismier-componentes",
+  "tarea": "Añadir Prismier al directorio de proveedores de componentes de whyhumanoid",
+  "origen": "Javier",
+  "fecha": "2026-12-18T11:06:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Prismier figura como proveedor potencial de piezas a medida para humanoides. La ficha distingue el trabajo para Shatter! de las posibles aplicaciones en humanoides."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Prismier",
+      "url": "https://whyhumanoid.com/components/suppliers/#prismier"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/979"
+    }
+  ],
+  "despliegue": [
+    "PR 979 integrado con CI 50268173326 y Pages 50272209916 correctos."
+  ],
+  "verificaciones": [
+    "13 campos releídos sin diferencias. Se conservan los 23 perfiles previos y 391 productos. La web pasó 1281 comprobaciones en cuatro anchuras, con y sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna de este encargo."
+}

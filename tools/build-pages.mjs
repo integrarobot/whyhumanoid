@@ -19,6 +19,8 @@ import { SIMULATOR_BUILDER_PATH, SIMULATOR_BUILDER_STYLE, simulatorBuilderPage }
 import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AGENTS_PATH } from './planner-agents-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
+import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
+import { deploymentReportBody } from './deployment-report/page-view.mjs';
 import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
 import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
@@ -55,7 +57,7 @@ import { renderDataAtlas } from './data-atlas-view.mjs';
 import { renderProviderProfile } from './data-supply-view.mjs';
 import { providerPath } from '../server/src/data-atlas/providers.js';
 import { componentsModel, renderComponentsCategory, renderProductPage, robotComponentsList, actuationSnapshot, tactileSnapshot, batterySnapshot, forceTorqueSnapshot, powerElectronicsSnapshot } from './components-view.mjs';
-import { PAGE as SUPPLIERS_PAGE, renderSupplierDirectory } from './component-suppliers.mjs';
+import { PAGE as SUPPLIERS_PAGE, renderSupplierDirectory, supplierPageMeta } from './component-suppliers.mjs';
 import { renderActuationPage, componentNodes, componentBacklink, PAGE_PATH as ACTUATION_PAGE } from './actuation-view.mjs';
 import { actuationProblems } from '../server/src/actuation/contract.js';
 import { renderTactilePage, referenceNodes as tactileReferences, componentBacklink as tactileBacklink, PAGE_PATH as TACTILE_PAGE } from './tactile-view.mjs';
@@ -490,7 +492,7 @@ ${ANALYTICS}
 </body>
 </html>
 `;
-  return lang === 'es' ? spanishChrome(html) : html;
+  return lang === 'es' ? spanishChrome(html, path) : html;
 }
 // Spanish pages (diversification, 17 Dec 2026): the shared header and footer labels in Spanish. The catalogue and the
 // other sections stay in English and say so; only the labels of these routes change, never the rest of the site.
@@ -507,12 +509,13 @@ const ES_CHROME = [
   ['<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav>', `<nav class="more" aria-label="Más"><a href="/companies/">Empresas</a><a href="/reports/deployment-records/">Registros de despliegues</a><a href="/planner/">Planner</a><a href="/reports/">Informes</a>${DV_GATES.spanishForm ? '<a href="/es/diversificacion-industrial/solicitud/">Tu solicitud</a>' : '<a href="/app/" hreflang="en">Tu cuenta</a>'}<a href="/privacy/">Privacidad</a></nav>`],
   ['<p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p>', '<p>whyhumanoid, de Integrarobot. El catálogo y el resto de secciones están en inglés: valores públicos tal como constan en la base de datos, con sus fuentes. Instantánea de datos y método en <a href="/" hreflang="en">whyhumanoid.com</a>.</p>'],
 ];
-function spanishChrome(html) {
+function spanishChrome(html, path) {
   let out = html;
   for (const [en, es] of ES_CHROME) {
     if (!(en instanceof RegExp ? en.test(out) : out.includes(en))) throw new Error(`Spanish page chrome: shared label not found, update ES_CHROME: ${String(en).slice(0, 80)}`);
     out = out.replace(en, es);
   }
+  if (path === deploymentPaths.es) out = out.replaceAll('href="'+DV_REQUEST_PATH_ES+'"','href="'+deploymentOrder+'"');
   return out;
 }
 const kv = (pairs) => `<dl class="kv">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
@@ -786,15 +789,32 @@ function companySummary(c) {
 // Never publish an empty summary or definition list, including companies without a humanoid catalogue row.
 export const keyFacts = (pairs, links) => (pairs.length || links.length ? `<section><h2>Key facts</h2>${pairs.length ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
 // A family-level demonstration, separate from both deployment evidence and product specifications.
+// One reviewed source for the company page section and the company search document: the published catalogue note and
+// video, nothing added. No robot version is attributed (the note says Kepler did not identify it) and no deployment or
+// customer site is linked; null when either the note or the video is absent.
+const KEPLER_ASSEMBLY_ANCHOR = 'assembly-demonstration';
+// Bounded search aliases (English and Spanish) for the 8-second assembly step the note reports.
+const KEPLER_ASSEMBLY_ALIASES = ['cycle time', 'tiempo de ciclo'];
+export function keplerAssemblyEvidence(c) {
+  if (c?.path !== '/companies/kepler/') return null;
+  const family = (c.robotList ?? []).find(rb => rb.record?.id === 215);
+  const note = family?.record?.Software?.split('\n').find(line => line.startsWith('Bumblebee family demonstration (17 December 2026).'));
+  const video = family?.facet?.chk?.urls?.find(url => url.includes('activity-7539259030532370432-'));
+  if (!note || !video) return null;
+  return {
+    title: 'Kepler’s assembly demonstration with GPT-6.3 Astra',
+    note,
+    video_url: video,
+    section: `${c.path}#${KEPLER_ASSEMBLY_ANCHOR}`,
+    site_note: 'No customer site was identified.',
+  };
+}
 function keplerAssembly(c) {
-  if (c.path !== '/companies/kepler/') return '';
-  const family = c.robotList.find(rb => rb.record.id === 215);
-  const note = family?.record.Software?.split('\n').find(line => line.startsWith('Bumblebee family demonstration (17 December 2026).'));
-  const video = family?.facet.chk.urls.find(url => url.includes('activity-7539259030532370432-'));
-  if (!note || !video) return '';
-  return `<section id="assembly-demonstration"><h2>Kepler’s assembly demonstration with GPT-6.3 Astra</h2>
-<p>${esc(note)}</p>
-<p class="meta">${ext(video, 'Watch the Kepler Robotics demonstration ↗')} · No customer site was identified.</p></section>`;
+  const e = keplerAssemblyEvidence(c);
+  if (!e) return '';
+  return `<section id="${KEPLER_ASSEMBLY_ANCHOR}"><h2>${esc(e.title)}</h2>
+<p>${esc(e.note)}</p>
+<p class="meta">${ext(e.video_url, 'Watch the Kepler Robotics demonstration ↗')} · ${esc(e.site_note)}</p></section>`;
 }
 
 function companyPage(c, model) {
@@ -805,6 +825,9 @@ function companyPage(c, model) {
   const makerModelCount = orModel(model)?.makerModelsOf(c.path).length ?? 0;
   const news = model.news?.byCompany.get(c.path) ?? [];
   const facts = companyFacts(c);
+  const reviewedSoftware = c.path === '/companies/unitree/' && softwareAtlasExists()
+    ? readSoftwareAtlas().profiles.find((profile) => profile.id === 'unitree-robotskills')
+    : null;
   const link = (f) => [...new Set(c.robotList.map((rb) => rb.record[f]).filter((u) => /^https?:\/\//.test(u ?? '')))];
   const websites = [...new Set([...link('Web'), ...(c.listings ?? []).map(l => l.url), c.integrator?.url, c.orMaker?.url, c.manufacturingIdentity?.company_url].filter((u) => /^https?:\/\//.test(u ?? '')))];
   const resource = !websites.length ? c.companyUrls?.[0] : null;
@@ -841,6 +864,7 @@ ${keyFacts([
     ...(roles.length ? [['Roles in the records', esc(roles.join('; '))]] : []),
     ...(c.countries?.length && !c.robotList.length ? [['Country as recorded', esc(c.countries.join(', '))]] : []),
     ...facts,
+    ...(reviewedSoftware ? [['Reviewed software', `<a href="${profilePath(reviewedSoftware.id)}">${esc(reviewedSoftware.name)}</a>`]] : []),
     ...(e ? [['Identity record', `${esc(e.canonical_name || c.name)}${nz(e.entity_type) ? ` · ${esc(human(e.entity_type))}` : ''}${nz(e.reviewed_at) ? ` · reviewed ${esc(e.reviewed_at)}` : ''}`]] : []),
   ], [...links, ...(sources.length ? ['<a href="#company-sources">Sources ↓</a>'] : [])])}
 </div></div>
@@ -933,8 +957,8 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
   const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
   // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
-  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the invoice and questionnaire before you pay by bank transfer. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
-  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
+  if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the questionnaire and invoice you for payment by bank transfer once we receive your answers. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
+  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
   return `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
@@ -1414,6 +1438,8 @@ function simulatorPages(files) {
   const software = versionedSimulatorReviews();
   for (const entry of atlas.simulators) {
     const path = simulatorPath(entry.slug);
+    const viewer = ['rerun', 'lerobot'].includes(entry.slug) ? 'simulators/assets/' + entry.slug + '/viewer.js'
+      : ['openmodelica', 'differentialequations-jl'].includes(entry.slug) ? 'simulators/assets/grip-response.js' : null;
     const previous = software?.profiles.find((profile) => movedSoftware.get(profilePath(profile.id)) === path);
     const review = previous ? `<article class="entity sw-profile simulator-profile" id="versioned-review">
 ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 · versioned review</h2>')
@@ -1425,7 +1451,10 @@ ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 �
       description: clip(entry.functioning.text), path, section: 'simulators',
       body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, entry.name]])}
 ${simulatorProfile(entry, atlas.reviewedAt, atlas)}
-${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
+${review}`, head: (previous ? softwareHead() : '') + simulatorStyle() +
+        (viewer ?
+          `<link rel="stylesheet" href="/simulators/assets/rerun/viewer.css?v=${assetVersion('simulators/assets/rerun/viewer.css')}">
+<script type="module" src="/${viewer}?v=${assetVersion(viewer)}"></script>` : ''),
     }));
   }
   const eco = atlas.ecosystem;
@@ -2089,7 +2118,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...Object.values(deploymentPaths), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2124,7 +2153,13 @@ export function companySearchDocuments(model = publicModel()) {
     const c = model.companies[i];
     const names = [...new Set([c.name, ...(c.names || []), c.entity?.canonical_name, c.integrator?.name, c.integrator?.display_name, ...(c.listings || []).flatMap(r => [r.name, r.ticker])].filter(Boolean).map(norm))];
     const tags = [...new Set([...doc.tags.split('|').filter(Boolean), ...(c.listings || []).flatMap(r => tagsFor('stocks', r))])];
-    return { ...doc, names: '|' + names.join('|') + '|', haystack: doc.haystack + norm([...names, ...tags.map(tagLabel)].join(' ')) + ' ', tags: '|' + tags.join('|') + '|', link: c.path };
+    // Kepler only: the published assembly section, searchable apart from the profile haystack (server/src/search/index.js
+    // reads it only when the query also names the company) and returned as its own compact evidence object.
+    const assembly = keplerAssemblyEvidence(c);
+    return {
+      ...doc, names: '|' + names.join('|') + '|', haystack: doc.haystack + norm([...names, ...tags.map(tagLabel)].join(' ')) + ' ', tags: '|' + tags.join('|') + '|', link: c.path,
+      ...(assembly ? { assembly_evidence: assembly, assembly_haystack: ` ${norm([assembly.title, assembly.note, ...KEPLER_ASSEMBLY_ALIASES].join(' '))} ` } : {}),
+    };
   });
 }
 
@@ -2190,8 +2225,7 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of robotScopePages(model)) { if (files.has(f)) throw new Error(`Robot type page conflicts with ${f}`); files.set(f, html); }
   files.set('components/index.html', componentsCategory(model));
   if (model.cm.suppliers?.suppliers.length) files.set('components/suppliers/index.html', page({
-    title: 'Component suppliers: ÁNIMA members and their offerings · whyhumanoid',
-    description: `${model.cm.suppliers.suppliers.length} component supplier profiles from ÁNIMA: documented product ranges, custom manufacturing and engineering, with primary sources and evidence limits.`,
+    ...supplierPageMeta(model.cm.suppliers),
     path: SUPPLIERS_PAGE, section: 'components', wide: true, head: componentsHead(),
     body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Component suppliers']])}<article class="entity atlas-page cx">${renderSupplierDirectory(model.cm.suppliers, model.cm.products)}</article>`,
   }));
@@ -2225,6 +2259,13 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
   files.set('research/index.html', reportsCategory(model));
   files.set('reports/index.html', reportsServicePage());
+  for (const [lang,path] of Object.entries(deploymentPaths)) {
+    const t = deploymentCopy(lang);
+    const head = servicesHead() + diversificationReportHead() + `<link rel="stylesheet" href="/assets/diversification-campaign.css?v=${assetVersion('assets/diversification-campaign.css')}">\n`;
+    const body = crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]]) + deploymentReportBody(lang,t,assetVersion);
+    const tail = `<script src="/assets/deployment-report.js?v=${assetVersion('assets/deployment-report.js')}" defer></script>`;
+    files.set(path.slice(1)+'index.html',page({title:t.title,description:t.description,path,body,head,lang,tail,alternates:{...deploymentPaths,'x-default':deploymentPaths.en}}));
+  }
   for (const [f, html] of diversificationPages()) files.set(f, html);
   files.set('planner/index.html', plannerServicePage());
   for (const r of REPORTS) files.set(`${reportPath(r).slice(1)}index.html`, externalReportPage(r));
