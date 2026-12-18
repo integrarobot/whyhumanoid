@@ -18,7 +18,7 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
   // The sample is Spanish only; the ten-sheet PDF is linked only once its gate opens (no button to a missing asset).
   const pdf = button(sampleHref, t.casebookCta, GATES.spanishForm, ` type="application/pdf" hreflang="es" download`);
   const order = GATES.spanishForm ? button(orderUrl(lang), t.orderCta) : '';
-  const orderNote = GATES.spanishForm ? '<p class="svc-small">'+(lang==='es'?'Solo para empresas de la Península y Baleares. IVA del 21 % (210 €). Total con IVA incluido, 1.210 €.':'Only for businesses in mainland Spain and the Balearic Islands. EUR 1,210 including 21% VAT. Invoice and bank transfer. Request form in Spanish.')+'</p>' : `<p class="svc-small">${esc(t.notOrderable)}</p>`;
+  const orderNote = GATES.spanishForm ? '<p class="svc-small">'+(lang==='es'?'Solo para empresas de la Península y Baleares.':'Only for businesses in mainland Spain and the Balearic Islands. Invoice and bank transfer. Request form in Spanish.')+'</p>' : `<p class="svc-small">${esc(t.notOrderable)}</p>`;
   const paths=[
     'M12 1V5M12 19V23M1 12H5M19 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
     'M9 4H5V22H19V4H15M9 2H15V6H9ZM8 10L9 11L11 9M13 10H16M8 16L9 17L11 15M13 16H16',

@@ -8061,6 +8061,23 @@
       }
     },
     {
+      "plan_id": "WP-20261218-rerun-viewer-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-rerun-viewer-01.json",
+      "editions": [
+        "source:undated:rerun-viewer"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 3,
+      "private_cells": 3,
+      "public_plan_sha256": "51f843db8229f9bbafa48eee0734062831af864af39fb00846eb2a282260a520",
+      "scope": "Simulators only. Set the Rerun browser launch route and review date. Keep the profile identifier and all other fields.",
+      "private_payload": {
+        "sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      }
+    },
+    {
       "plan_id": "WP-20261215-actuators-second-pass-01",
       "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
       "editions": [
@@ -8543,6 +8560,23 @@
       "replaced_reason": "Never written: rebased on the 16:58:51Z capacity preparation, then created_at and the milestones' recorded_at corrected from a future time to the real preparation time 2026-12-16T17:02:40Z."
     },
     {
+      "plan_id": "WP-20261218-pinocchio-browser-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-pinocchio-browser-01.json",
+      "editions": [
+        "source:undated:pinocchio-browser"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 3,
+      "private_cells": 3,
+      "public_plan_sha256": "9f836f0094d19de17c401da68c1528305f09fecf358e74a35b8c45337da3c602",
+      "scope": "Simulators only. Set the Pinocchio browser launch route and review date. Keep the profile identifier and all other fields.",
+      "private_payload": {
+        "sha256": "00340f82d33d7b7c42b1d0e18a4ae5014bfb6c9dbb203ac19a98516ac08cc21e",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      }
+    },
+    {
       "plan_id": "WP-20261217-kepler-astra",
       "plan": "ops/weekly-update/plans/WP-20261217-kepler-astra.json",
       "editions": [
@@ -8661,6 +8695,23 @@
         }
       },
       "next": "Complete. Do not repeat the master write or import."
+    },
+    {
+      "plan_id": "WP-20261218-browser-labs-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-browser-labs-01.json",
+      "editions": [
+        "source:undated:browser-labs"
+      ],
+      "status": "awaiting_write",
+      "operations": 2,
+      "cells": 6,
+      "private_cells": 6,
+      "public_plan_sha256": "e8d3ee8cff185e73faf229631740df0def2c0a5d3071c8645263c0a91d95a444",
+      "scope": "Simulators only. Set the browser launch routes and review date for Rapier and PythonRobotics. Keep profile identifiers and all other fields.",
+      "private_payload": {
+        "sha256": "3a0a562af064b5ae1efba9db97e3ed575c0860bb014a8487f66ac33d66f576f3",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      }
     }
   ]
 }

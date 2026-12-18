@@ -46,7 +46,7 @@ export const REPORT_SERVICES_BY_ID = new Map(ORDER_SERVICES.map((s) => [s.id, s]
 export const DIVERSIFICATION_ID = 'component-manufacturing-study';
 export const DIVERSIFICATION_PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, display: 'EUR 1,000', tax: 'excluding applicable taxes' });
 export const DIVERSIFICATION_DELIVERY_HOURS = 7 * 24;
-export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company, excluding applicable taxes · one-off payment · no subscription required. Only for businesses in mainland Spain and the Balearic Islands. EUR 1,210 including 21% VAT. Request the report and we will email the invoice and questionnaire. Pay by bank transfer. We deliver the report within 7 days of confirmed payment.';
+export const DIVERSIFICATION_BEFORE_PAYMENT = 'EUR 1,000 per company, excluding applicable taxes · one-off payment · no subscription required. Only for businesses in mainland Spain and the Balearic Islands. We email a questionnaire first. Once we receive your answers we start work and invoice you for payment by bank transfer. We deliver the report within 7 days of receiving your completed questionnaire.';
 
 export const reportPrice = (id) => id === INVESTMENT_THESIS_ID ? INVESTMENT_THESIS_PRICE : id === DIVERSIFICATION_ID ? DIVERSIFICATION_PRICE : REPORT_PRICE;
 // currency: the stored currency of an existing order, so legacy USD diversification orders keep their 24 hours.
