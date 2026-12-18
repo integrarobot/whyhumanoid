@@ -1,4 +1,4 @@
-// Real-browser check of the Why Humanoid? Wiki (30 Nov 2026; course expansion, 28 articles), locally or in production.
+// Real-browser check of the Why Humanoid? Wiki (30 Nov 2026; concepts glossary of 18 Dec 2026, 62 articles), locally or in production.
 //   node tools/verify-wiki.mjs                         serves this checkout on 127.0.0.1
 //   node tools/verify-wiki.mjs --base https://whyhumanoid.com [--shots <dir>]
 // At 320, 390, 768 and 1366 px: no page overflow on the main page, a long article, a course article and two categories; on wide screens the
@@ -39,14 +39,15 @@ const browser = await chromium.launch(server || !process.env.HTTPS_PROXY ? {} : 
 const LONG = '/wiki/planetary-roller-screw/';
 const COURSE = '/wiki/vision-language-action-model/';
 const EVALUATION = '/wiki/simulation-based-robot-evaluation/';
-const TOTAL = 33;
+const GLOSSARY = '/wiki/lidar-versus-vision-only-perception/';
+const TOTAL = 62;
 
 for (const width of [320, 390, 768, 1366]) {
   const ctx = await browser.newContext({ viewport: { width, height: width > 800 ? 900 : 844 }, deviceScaleFactor: shots ? 2 : 1 });
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(String(e)));
-  for (const path of ['/wiki/', LONG, COURSE, EVALUATION, '/wiki/category/actuation/', '/wiki/category/robot-learning/']) {
+  for (const path of ['/wiki/', LONG, COURSE, EVALUATION, GLOSSARY, '/wiki/category/actuation/', '/wiki/category/robot-learning/', '/wiki/category/deployment-and-operations/']) {
     const r = await p.goto(base + path, { waitUntil: 'networkidle' });
     check(r.status() === 200, `${width}px ${path}: HTTP 200`);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -100,6 +101,8 @@ for (const width of [320, 390, 768, 1366]) {
   check((await visible()).includes('Inertial measurement unit'), 'search a course concept by alias');
   await p.fill('#wiki-q', 'Sim-based robot benchmarking');
   check(JSON.stringify(await visible()) === '["Simulation-based robot evaluation"]', 'search the evaluation article by alias');
+  await p.fill('#wiki-q', 'MTBF');
+  check(JSON.stringify(await visible()) === '["Mean time between failures"]', 'search a glossary concept by alias');
   await p.fill('#wiki-q', 'qqqq');
   check((await visible()).length === 0 && await p.isVisible('[data-wiki-empty]'), 'empty state shown');
   await p.fill('#wiki-q', '');

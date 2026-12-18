@@ -6,22 +6,29 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { RESERVED_IDS, RESERVED_PREFIX, WIKI_CATEGORIES, WIKI_CATEGORIES_PACKET, WIKI_FIRST_PACKET, WIKI_PACKET, WIKI_SOURCE, articlePath, readWikiModel, validateWiki, wikiUrls } from './wiki-model.mjs';
+import { RESERVED_IDS, RESERVED_PREFIX, WIKI_CATEGORIES, WIKI_CATEGORIES_PACKET, WIKI_COURSE_CATEGORIES_PACKET, WIKI_FIRST_PACKET, WIKI_FIRST_SLUGS, WIKI_PACKET, WIKI_SOURCE, articlePath, readWikiModel, validateWiki, wikiUrls } from './wiki-model.mjs';
 import { buildPages } from './build-pages.mjs';
 
 const root = new URL('../', import.meta.url);
 const file = (p) => readFileSync(new URL(p, root), 'utf8');
 const model = readWikiModel();
-// The R2 technical review covers the complete 33-article corpus (ops/wiki/2026-12-14-simulation-evaluation/review.md).
-// A content change needs a new review and a new hash here. Earlier packets retain their own hashes and their complete
-// articles and sources unchanged, field for field, in this append-only collection.
-const REVIEWED_SHA = '8507a7e969b1c3dc0630edd0508a5064dd45ae79494792be8d8befe2427deed1';
-const PREVIOUS_PACKET = 'ops/wiki/2026-12-10-export-controls/articles.en.json';
-const PREVIOUS_SHA = '25c7c42309a4e7d233f3b235b10aeec80e3dae8829de55902fda75df2deb5446';
+// The concepts glossary (ops/wiki/2026-12-18-concepts/review.md) appends 29 articles to the 33 covered by the R2
+// technical review (ops/wiki/2026-12-14-simulation-evaluation/review.md). A content change needs a new review and a new
+// hash here. Earlier packets retain their own hashes and their complete articles and sources unchanged, field for
+// field, in this append-only collection.
+const REVIEWED_SHA = 'd34e5f9b52ff5e536387635a85c853f60270b9f5def96d2a5f24c135959841fb';
+const PREVIOUS_PACKET = 'ops/wiki/2026-12-14-simulation-evaluation/articles.en.json';
+const PREVIOUS_SHA = '8507a7e969b1c3dc0630edd0508a5064dd45ae79494792be8d8befe2427deed1';
+const EXPORT_PACKET = 'ops/wiki/2026-12-10-export-controls/articles.en.json';
+const EXPORT_SHA = '25c7c42309a4e7d233f3b235b10aeec80e3dae8829de55902fda75df2deb5446';
 const COURSE_SHA = 'fe9030f6440885cc06fa8f58626ba49bd9a4cdb2fcdd53fc8c9c410dab34b914';
 const COURSE_PACKET = 'ops/wiki/2026-11-30-course/articles.en.json';
 const FIRST_SHA = 'b31348705ea0bd71f94ee0fc055ec993805fd17c7656b2e1d187bb7d5d7e0832';
 const FIRST_SLUGS = ['actuator', 'rotary-actuator', 'linear-actuator', 'mechanical-transmission', 'gear-ratio', 'strain-wave-gearing', 'planetary-gearbox', 'planetary-roller-screw', 'cycloidal-drive', 'backdrivability'];
+// The robotics concepts glossary (Javier, 18 Dec 2026): 40 supplied concepts. Twelve map to existing articles, which stay
+// unchanged; 28 are new, plus a standalone lidar-versus-vision-only comparison that the existing lidar article lacks.
+const GLOSSARY_SLUGS = ['quasi-direct-drive', 'amr-and-agv', 'embodiment-gap', 'rgb-d-camera', 'motion-capture', 'payload-and-duty-cycle', 'data-flywheel', 'behavior-cloning', 'collaborative-robot', 'diffusion-policy', 'structured-and-unstructured-environments', 'human-in-the-loop', 'neodymium-iron-boron-magnet', 'edge-inference', 'lidar-versus-vision-only-perception', 'bill-of-materials', 'dexterous-hand', 'mean-time-between-failures', 'moravecs-paradox', 'control-policy', 'proprioception', 'robotics-as-a-service', 'force-torque-sensor', 'tactile-sensing-and-electronic-skin', 'long-horizon-tasks', 'fleet-utilization', 'egocentric-video', 'vision-language-model', 'zero-shot-and-few-shot-generalization'];
+const GLOSSARY_EXISTING = ['actuator', 'degrees-of-freedom', 'end-effector', 'lidar', 'imitation-learning', 'reinforcement-learning', 'planetary-roller-screw', 'strain-wave-gearing', 'sim-to-real-transfer', 'teleoperation', 'vision-language-action-model', 'world-model'];
 const NEW_SLUGS = ['humanoid-robot', 'degrees-of-freedom', 'end-effector', 'computer-vision', 'inertial-measurement-unit', 'lidar', 'slam', 'bipedal-locomotion', 'center-of-mass', 'support-polygon', 'physical-ai', 'teleoperation', 'imitation-learning', 'reinforcement-learning', 'sim-to-real-transfer', 'domain-randomization', 'vision-language-action-model', 'world-model'];
 const CONTROL_SLUGS = ['walking-balance', 'robot-kinematics', 'whole-body-control'];
 const CATEGORY_ORDER = ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Simulators', 'Datasets', 'Benchmarks', 'Investment', 'Other Robots', 'Research'];
@@ -32,7 +39,11 @@ test('the published source is the reviewed packet, unchanged', () => {
   const sha = (p) => createHash('sha256').update(readFileSync(new URL(p, root))).digest('hex');
   assert.equal(sha(WIKI_SOURCE), REVIEWED_SHA);
   assert.equal(sha(WIKI_PACKET), REVIEWED_SHA);
-  assert.equal(sha(PREVIOUS_PACKET), PREVIOUS_SHA, 'the previous 32-article packet stays immutable');
+  assert.equal(sha(PREVIOUS_PACKET), PREVIOUS_SHA, 'the reviewed 33-article packet stays immutable');
+  assert.equal(sha(EXPORT_PACKET), EXPORT_SHA, 'the 32-article packet stays immutable');
+  const exportControls = JSON.parse(file(EXPORT_PACKET));
+  assert.deepEqual(model.articles.slice(0, exportControls.articles.length), exportControls.articles);
+  assert.deepEqual(model.sources.slice(0, exportControls.sources.length), exportControls.sources);
   const previous = JSON.parse(file(PREVIOUS_PACKET));
   assert.deepEqual(model.articles.slice(0, previous.articles.length), previous.articles, 'all earlier articles unchanged');
   assert.deepEqual(model.sources.slice(0, previous.sources.length), previous.sources, 'all earlier sources unchanged');
@@ -42,20 +53,30 @@ test('the published source is the reviewed packet, unchanged', () => {
   assert.deepEqual(model.sources.slice(0, course.sources.length), course.sources);
   assert.equal(sha(WIKI_FIRST_PACKET), FIRST_SHA, 'the first collection stays as history');
   assert.deepEqual(validateWiki(model), []);
-  assert.equal(model.articles.length, 33);
-  assert.equal(model.sources.length, 88);
+  assert.equal(model.articles.length, 62);
+  assert.equal(model.sources.length, 146);
   const texts = model.articles.flatMap((a) => [a.summary, ...a.sections.flatMap((s) => s.blocks.map((b) => b.text))]);
-  assert.equal(texts.reduce((n, t) => n + [...t.matchAll(LINK)].length, 0), 71, 'contextual concept links');
-  assert.equal(model.articles.reduce((n, a) => n + a.sections.reduce((m, s) => m + s.blocks.length, 0), 0), 221, 'cited paragraph blocks');
-  assert.equal(model.articles.reduce((n, a) => n + a.infobox.length, 0), 148, 'infobox fields');
-  assert.deepEqual(model.articles.map((a) => a.slug), [...FIRST_SLUGS, ...NEW_SLUGS, ...CONTROL_SLUGS, 'china-legged-robot-export-controls', 'simulation-based-robot-evaluation']);
+  assert.equal(texts.reduce((n, t) => n + [...t.matchAll(LINK)].length, 0), 121, 'contextual concept links');
+  assert.equal(model.articles.reduce((n, a) => n + a.sections.reduce((m, s) => m + s.blocks.length, 0), 0), 344, 'cited paragraph blocks');
+  assert.equal(model.articles.reduce((n, a) => n + a.infobox.length, 0), 257, 'infobox fields');
+  assert.deepEqual(model.articles.map((a) => a.slug), [...FIRST_SLUGS, ...NEW_SLUGS, ...CONTROL_SLUGS, 'china-legged-robot-export-controls', 'simulation-based-robot-evaluation', ...GLOSSARY_SLUGS]);
+  assert.deepEqual(WIKI_FIRST_SLUGS, FIRST_SLUGS);
+  // The twelve supplied concepts that already had articles keep them, unchanged (checked above with the reviewed packet).
+  for (const slug of GLOSSARY_EXISTING) assert.ok(previous.articles.some((a) => a.slug === slug), `${slug} is an existing reviewed article`);
+  assert.equal(GLOSSARY_EXISTING.length + GLOSSARY_SLUGS.length, 41, '40 supplied concepts plus the standalone comparison');
+  for (const a of model.articles.slice(previous.articles.length)) {
+    assert.equal(a.reviewedOn, '2026-12-18', a.slug);
+    assert.doesNotMatch(JSON.stringify(a), /[\u2013\u2014]|\bcrucial\b|Why Humanoid|\.md\b/i, `${a.slug}: house style and no private glossary links`);
+  }
   // The first ten articles and seventeen sources are the first collection's, field for field.
   const first = JSON.parse(file(WIKI_FIRST_PACKET));
   assert.deepEqual(model.articles.slice(0, 10), first.articles);
   assert.deepEqual(model.sources.slice(0, first.sources.length), first.sources);
   assert.equal(model.seedSourceId, first.seedSourceId);
-  // The six category identities are the reviewed ones, the first two unchanged in name and slug.
+  // The category identities: the six reviewed with the course, unchanged and in order, then Deployment and operations.
   assert.deepEqual(WIKI_CATEGORIES.map((c) => ({ ...c })), JSON.parse(file(WIKI_CATEGORIES_PACKET)));
+  assert.deepEqual(WIKI_CATEGORIES.slice(0, 6).map((c) => ({ ...c })), JSON.parse(file(WIKI_COURSE_CATEGORIES_PACKET)));
+  assert.deepEqual(WIKI_CATEGORIES.map((c) => c.slug).slice(6), ['deployment-and-operations']);
   assert.deepEqual(WIKI_CATEGORIES.slice(0, 2).map((c) => c.slug), ['actuation', 'humanoid-robotics']);
   assert.match(file('_config.yml'), /^\s*-\s*knowledge\s*$/m, 'the source directory is not published');
 });
@@ -90,9 +111,9 @@ test('the validator fails on anything a reader could not follow', () => {
 const pages = wikiUrls(model);
 const dom = (path) => new JSDOM(file(`${path.slice(1)}index.html`)).window.document;
 
-test('forty pages in the shared shell: canonical, indexed, one h1, the confirmed categories in order, Wiki in the footer', () => {
-  assert.equal(pages.length, 40);
-  assert.equal(pages.filter((p) => p.startsWith('/wiki/category/')).length, 6);
+test('seventy pages in the shared shell: canonical, indexed, one h1, the confirmed categories in order, Wiki in the footer', () => {
+  assert.equal(pages.length, 70);
+  assert.equal(pages.filter((p) => p.startsWith('/wiki/category/')).length, 7);
   const generated = [];
   const walk = (rel) => { for (const e of readdirSync(new URL(rel, root), { withFileTypes: true })) { if (e.isDirectory()) walk(`${rel}${e.name}/`); else generated.push(`/${rel}`); } };
   walk('wiki/');
@@ -178,18 +199,18 @@ test('articles: lead, infobox, contents, sections, see also, numbered references
     assert.equal(ld.dateModified, undefined);
     assert.ok(d.querySelector('.wiki-date').textContent.includes(`Content checked ${a.reviewedOn}.`));
   }
-  assert.equal(concept, 71, 'every contextual concept link is rendered');
+  assert.equal(concept, 121, 'every contextual concept link is rendered');
   // The seed source is not cited by any article; the main page shows it with its access note, verbatim.
   const index = dom('/wiki/');
   const seed = model.sources.find((s) => s.id === model.seedSourceId);
   assert.ok(index.querySelector(`.wiki-seed a[href="${seed.url}"]`));
   assert.ok(index.querySelector('.wiki-seed').textContent.includes(seed.accessNote));
   allSources.add(seed.id);
-  assert.equal(allSources.size, 88, 'all 88 sources reach a reader');
+  assert.equal(allSources.size, 146, 'all 146 sources reach a reader');
   // The seed belongs to the first collection's history: the main page says so and it supports no later article.
   assert.match(index.querySelector('.wiki-seed').textContent, /first collection/i);
   assert.match(index.querySelector('.wiki-seed').textContent, /does not support the articles added later/);
-  for (const slug of NEW_SLUGS) assert.ok(!JSON.stringify(model.articles.find((a) => a.slug === slug)).includes(`"${model.seedSourceId}"`), `${slug} does not cite the seed`);
+  for (const slug of [...NEW_SLUGS, ...GLOSSARY_SLUGS]) assert.ok(!JSON.stringify(model.articles.find((a) => a.slug === slug)).includes(`"${model.seedSourceId}"`), `${slug} does not cite the seed`);
   // Actuation schematics only on the first collection's articles; no drive-train drawing on a sensing or learning page.
   for (const a of model.articles) assert.equal(Boolean(dom(articlePath(a.slug)).querySelector('.wiki-diagram')), FIRST_SLUGS.includes(a.slug), `${a.slug}: schematic`);
 });
@@ -205,7 +226,7 @@ test('main page and categories: every article in HTML, search by title, alias, s
   const visible = (w) => [...w.document.querySelectorAll('[data-wiki-list] li')].filter((li) => !li.hidden).map((li) => li.querySelector('a').textContent);
   const type = (w, v) => { const i = w.document.querySelector('[data-wiki-filter]'); i.value = v; i.dispatchEvent(new w.Event('input')); };
   const w = run('/wiki/');
-  assert.equal(visible(w).length, 33, 'all thirty-three without a query');
+  assert.equal(visible(w).length, 62, 'all sixty-two without a query');
   assert.deepEqual(visible(w), [...model.articles].map((a) => a.title).sort((a, b) => a.localeCompare(b, 'en')), 'A to Z');
   assert.ok(w.document.querySelector('label[for=wiki-q]'), 'labelled search');
   type(w, 'Planetary gearbox');
@@ -222,16 +243,22 @@ test('main page and categories: every article in HTML, search by title, alias, s
   assert.equal(visible(w).length, model.articles.filter((a) => a.categories.includes('Perception and sensing')).length, 'by category');
   type(w, 'Sim-based robot benchmarking');
   assert.deepEqual(visible(w), ['Simulation-based robot evaluation'], 'the new evaluation article resolves by its alias');
+  type(w, 'MTBF');
+  assert.deepEqual(visible(w), ['Mean time between failures'], 'a glossary concept by its alias');
+  type(w, 'QDD');
+  assert.deepEqual(visible(w), ['Quasi-direct drive'], 'a glossary actuation concept by its alias');
+  type(w, 'deployment and operations');
+  assert.equal(visible(w).length, model.articles.filter((a) => a.categories.includes('Deployment and operations')).length, 'the new category');
   type(w, 'zzzz');
   assert.deepEqual(visible(w), []);
   assert.equal(w.document.querySelector('[data-wiki-empty]').hidden, false);
   assert.match(w.document.querySelector('[data-wiki-status]').textContent, /0 articles match/);
   type(w, '');
-  assert.equal(visible(w).length, 33);
+  assert.equal(visible(w).length, 62);
   assert.equal(w.document.querySelector('[data-wiki-empty]').hidden, true);
   const fromAddress = run('/wiki/', '?q=roller%20screw');
   assert.equal(fromAddress.document.querySelector('[data-wiki-filter]').value, 'roller screw', 'a query in the address is applied');
-  assert.ok(visible(fromAddress).includes('Planetary roller screw') && visible(fromAddress).length < 33);
+  assert.ok(visible(fromAddress).includes('Planetary roller screw') && visible(fromAddress).length < 62);
   for (const c of WIKI_CATEGORIES) {
     const d = dom(`/wiki/category/${c.slug}/`);
     assert.equal(d.querySelector('h1').textContent, c.name);
