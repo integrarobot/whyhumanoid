@@ -4,7 +4,12 @@ const byId=id=>document.getElementById('lr-'+id);
 const frame=byId('frame'), play=byId('play'), status=byId('status');
 async function load() {
   const local = new URL('.', import.meta.url).href;
-  const dataset = new LeRobotDataset('whyhumanoid/grips', {endpoint:local});
+  // These bundled examples are smaller than the reader's 512 KiB footer probe.
+  // Some CDNs reject that suffix request with 416. Fetch the complete files instead.
+  const dataset = new LeRobotDataset('whyhumanoid/grips', {
+    endpoint: local,
+    fetch: url => fetch(url, {mode:'same-origin'})
+  });
   const info = await dataset.info();
   const episodes = await dataset.episodes();
   const trials = await Promise.all(episodes.map(e=>dataset.frames(e)));
