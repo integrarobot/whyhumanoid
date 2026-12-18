@@ -786,15 +786,32 @@ function companySummary(c) {
 // Never publish an empty summary or definition list, including companies without a humanoid catalogue row.
 export const keyFacts = (pairs, links) => (pairs.length || links.length ? `<section><h2>Key facts</h2>${pairs.length ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
 // A family-level demonstration, separate from both deployment evidence and product specifications.
+// One reviewed source for the company page section and the company search document: the published catalogue note and
+// video, nothing added. No robot version is attributed (the note says Kepler did not identify it) and no deployment or
+// customer site is linked; null when either the note or the video is absent.
+const KEPLER_ASSEMBLY_ANCHOR = 'assembly-demonstration';
+// Bounded search aliases (English and Spanish) for the 8-second assembly step the note reports.
+const KEPLER_ASSEMBLY_ALIASES = ['cycle time', 'tiempo de ciclo'];
+export function keplerAssemblyEvidence(c) {
+  if (c?.path !== '/companies/kepler/') return null;
+  const family = (c.robotList ?? []).find(rb => rb.record?.id === 215);
+  const note = family?.record?.Software?.split('\n').find(line => line.startsWith('Bumblebee family demonstration (17 December 2026).'));
+  const video = family?.facet?.chk?.urls?.find(url => url.includes('activity-7539259030532370432-'));
+  if (!note || !video) return null;
+  return {
+    title: 'Kepler’s assembly demonstration with GPT-6.3 Astra',
+    note,
+    video_url: video,
+    section: `${c.path}#${KEPLER_ASSEMBLY_ANCHOR}`,
+    site_note: 'No customer site was identified.',
+  };
+}
 function keplerAssembly(c) {
-  if (c.path !== '/companies/kepler/') return '';
-  const family = c.robotList.find(rb => rb.record.id === 215);
-  const note = family?.record.Software?.split('\n').find(line => line.startsWith('Bumblebee family demonstration (17 December 2026).'));
-  const video = family?.facet.chk.urls.find(url => url.includes('activity-7539259030532370432-'));
-  if (!note || !video) return '';
-  return `<section id="assembly-demonstration"><h2>Kepler’s assembly demonstration with GPT-6.3 Astra</h2>
-<p>${esc(note)}</p>
-<p class="meta">${ext(video, 'Watch the Kepler Robotics demonstration ↗')} · No customer site was identified.</p></section>`;
+  const e = keplerAssemblyEvidence(c);
+  if (!e) return '';
+  return `<section id="${KEPLER_ASSEMBLY_ANCHOR}"><h2>${esc(e.title)}</h2>
+<p>${esc(e.note)}</p>
+<p class="meta">${ext(e.video_url, 'Watch the Kepler Robotics demonstration ↗')} · ${esc(e.site_note)}</p></section>`;
 }
 
 function companyPage(c, model) {
@@ -2133,7 +2150,13 @@ export function companySearchDocuments(model = publicModel()) {
     const c = model.companies[i];
     const names = [...new Set([c.name, ...(c.names || []), c.entity?.canonical_name, c.integrator?.name, c.integrator?.display_name, ...(c.listings || []).flatMap(r => [r.name, r.ticker])].filter(Boolean).map(norm))];
     const tags = [...new Set([...doc.tags.split('|').filter(Boolean), ...(c.listings || []).flatMap(r => tagsFor('stocks', r))])];
-    return { ...doc, names: '|' + names.join('|') + '|', haystack: doc.haystack + norm([...names, ...tags.map(tagLabel)].join(' ')) + ' ', tags: '|' + tags.join('|') + '|', link: c.path };
+    // Kepler only: the published assembly section, searchable apart from the profile haystack (server/src/search/index.js
+    // reads it only when the query also names the company) and returned as its own compact evidence object.
+    const assembly = keplerAssemblyEvidence(c);
+    return {
+      ...doc, names: '|' + names.join('|') + '|', haystack: doc.haystack + norm([...names, ...tags.map(tagLabel)].join(' ')) + ' ', tags: '|' + tags.join('|') + '|', link: c.path,
+      ...(assembly ? { assembly_evidence: assembly, assembly_haystack: ` ${norm([assembly.title, assembly.note, ...KEPLER_ASSEMBLY_ALIASES].join(' '))} ` } : {}),
+    };
   });
 }
 

@@ -15,7 +15,7 @@ import { providerSearchDocs } from '../data-atlas/search.js';
 import { readerValues } from './display.js';
 import { verificationForRow } from '../verification/snapshot.js';
 import { readPublicOtherRobots } from '../other-robots/public.js';
-import { otherRobotSearchIndex } from './other-robots.js';
+import { linkedCaseEvidence, namesCaseSiteOrId, otherRobotSearchIndex, stretchDisambiguation } from './other-robots.js';
 import { explicitGeneration, identitySql, matchesIdentity, subjectSql, versionSql } from './identity.js';
 
 export const PAGE_SIZE = 20;
@@ -218,6 +218,20 @@ export function parseQuery(q) {
   return terms.slice(0, MAX_TERMS);
 }
 
+// A company's published assembly demonstration (only Kepler's generated document carries one: tools/build-pages.mjs,
+// keplerAssemblyEvidence). Its text and bounded aliases count only when another query word is one of that company's
+// own names, and a result returns exactly these public fields, never any other field of the document.
+const ASSEMBLY_FIELDS = ['title', 'note', 'video_url', 'section', 'site_note'];
+function assemblyEvidence(doc) {
+  const e = doc?.dataset === 'companies' ? doc.assembly_evidence : null;
+  if (!e || typeof e !== 'object' || typeof doc.assembly_haystack !== 'string') return null;
+  if (!ASSEMBLY_FIELDS.every((k) => typeof e[k] === 'string' && e[k].trim())) return null;
+  if (!/^https:\/\/\S+$/.test(e.video_url) || !e.section.startsWith(`${doc.link}#`)) return null;
+  return Object.fromEntries(ASSEMBLY_FIELDS.map((k) => [k, e[k]]));
+}
+const namesCompany = (doc, terms) => terms.some((t) => t.alts.some((a) => String(doc.names ?? '').includes(`|${a}|`)));
+const withAssembly = (doc, terms) => (assemblyEvidence(doc) && namesCompany(doc, terms) ? { ...doc, haystack: doc.haystack + doc.assembly_haystack } : doc);
+
 const parseTags = (raw) => [...new Set(String(raw ?? '').split(',').map((t) => t.trim()).filter(isKnownTag))].slice(0, 20);
 
 // Relevance: an exact name first, then a name that starts with the query, then names that contain it, then
@@ -283,7 +297,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
 
   // The legacy table does not contain the structured models/cases already published in the atlas. Read that same
   // validated resource at query time so a missing model is fixed without importing or rewriting search_docs.
-  let structured = { documents: [] }, otherRobotsSnapshot = null, atlasUnavailable = false;
+  let structured = { documents: [] }, otherRobotsSnapshot = null, atlasUnavailable = false, atlasModels = null;
   // An explicit version ("Stretch Gen 2") must be named as such by a result, in every source (identity.js).
   let identity = explicitGeneration(q);
   if (fetchPublic && (!cat || cat === 'other-robots')) {
@@ -291,6 +305,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
       const atlas = await readPublicOtherRobots(fetchPublic);
       structured = otherRobotSearchIndex(atlas, q, identity);
       identity = structured.identity;
+      atlasModels = atlas.models;
       otherRobotsSnapshot = { exported_at: atlas.exported_at, content_sha256: atlas.content_sha256 };
     } catch (e) {
       if (e.code !== 'atlas_unavailable') throw e;
@@ -340,7 +355,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // D1 companies outside the current public-page snapshot retain their existing discovery behaviour.
   const profilesById = new Map(companyDocuments.map(d => [d.row_id, d]));
   const publicCompanies = companyDocuments.filter(doc =>
-    matchesQuery(doc) &&
+    matchesQuery(withAssembly(doc, textTerms)) &&
     geoTerms.every(g => countriesIn(g.geo).some(c => doc.tags.includes('|hq:' + c + '|') || doc.tags.includes('|site:' + c + '|'))));
   const companies = new Map(fromDb.filter(d => d.dataset === 'companies').map(d => [d.row_id, { ...d, link: profilesById.get(d.row_id)?.link || d.link }]));
   for (const doc of publicCompanies) companies.set(doc.row_id, doc);
@@ -356,6 +371,8 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
   // Keep legacy-only findings searchable. Suppress a covered directory listing only when this query also finds
   // one of its canonical models; the old record and every old field remain available through get_rows.
   const coveredLegacyNames = new Set(structuredMatches.filter((d) => d.record_type === 'model').map((d) => norm(d.legacy_name)).filter(Boolean));
+  // Additive notice for a query about Stretch, from the atlas already read (no other read): adds no result.
+  const identityDisambiguation = atlasModels ? stretchDisambiguation(atlasModels, phrase, { identity, matches: structuredMatches }) : null;
   const results = [
     ...fromDb.filter(d => d.dataset !== 'companies' &&
       !(d.dataset === 'datasets' && providerIds.has(d.row_id)) &&
@@ -393,6 +410,9 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
 
   const matched = results.filter((doc) => passes(doc));
   matched.sort((a, b) => rank(a, phrase, terms) - rank(b, phrase, terms) || ORDER.get(a.dataset) - ORDER.get(b.dataset) || a.position - b.position);
+  // A query naming one case's site or ID that finds exactly that one atlas case gets its whole public text too.
+  const atlasCases = matched.filter((d) => d.dataset === 'other-robots' && d.record_type === 'case');
+  const linkedCase = atlasCases.length === 1 && namesCaseSiteOrId(atlasCases[0], phrase) ? atlasCases[0] : null;
 
   const facets = FACETS.map(([id, label]) => {
     const counts = new Map();
@@ -433,6 +453,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
       return { category: doc.dataset, category_title: CATEGORY_BY_ID.get(doc.dataset).title, id: doc.row_id, kind: doc.provider.kind, title: doc.title, subtitle: doc.subtitle, link: doc.link, tags: [], snippet: snippet('dataset-providers', doc.data, textTerms), provider: doc.provider };
     }
     const data = readerValues(doc.dataset, dataOf.get(`${doc.dataset}|${doc.row_id}`));
+    const assembly = namesCompany(doc, textTerms) ? assemblyEvidence(doc) : null;
     // Why a geographic term matched: the recorded field and value, with its region.
     const geography = geoTerms.flatMap((g) => geoReasons(doc, g.geo, { data: dataOf.get(`${doc.dataset}|${doc.row_id}`), tagLabel }));
     let snip = data ? snippet(doc.dataset, data, textTerms, doc.tags.split('|').filter(isKnownTag).map((t) => [FACET_LABELS[t.split(':')[0]], tagLabel(t)])) : null;
@@ -445,12 +466,14 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
       subtitle: doc.dataset === 'stocks' && data ? describe('stocks', data).subtitle : doc.subtitle,
       link: doc.link,
       ...(doc.record_type ? { record_type: doc.record_type, identity: doc.identity,
-        ...(doc.record_type === 'case' ? { task: doc.task, case_status: doc.case_status } : {}) } : {}),
+        ...(doc.record_type === 'case' ? { task: doc.task, case_status: doc.case_status, case_evidence: doc.case_evidence,
+          ...(doc === linkedCase ? { linked_evidence: linkedCaseEvidence(doc) } : {}) } : {}) } : {}),
       // Only tags of the current vocabulary: an index written before a vocabulary change (the E0-E5 codes, 27 Nov 2026)
       // may still hold retired tags until the next import.
       tags: doc.tags.split('|').filter(isKnownTag).map((t) => ({ id: t, label: tagLabel(t), facet: FACET_LABELS[t.split(':')[0]] })),
       snippet: snip,
       ...(geography.length ? { geography } : {}),
+      ...(assembly ? { assembly_evidence: assembly } : {}),
       ...(doc.dataset === 'humanoids' ? { verification: verificationForRow(dataOf.get(`${doc.dataset}|${doc.row_id}`) ?? {}) } : {}),
     };
   });
@@ -469,6 +492,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     active: active.map((t) => ({ id: t, label: tagLabel(t), facet: FACET_LABELS[t.split(':')[0]] })),
     category: cat || null,
     ...(identityGap ? { identity_gap: identityGap } : {}),
+    ...(identityDisambiguation ? { identity_disambiguation: identityDisambiguation } : {}),
     ...(otherRobotsSnapshot ? { other_robots_snapshot: otherRobotsSnapshot } : {}),
     ...(atlasUnavailable ? { incomplete: true, unavailable_sources: [{ category: 'other-robots', error: 'atlas_unavailable' }] } : {}),
   };
