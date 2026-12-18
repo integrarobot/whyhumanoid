@@ -1,7 +1,7 @@
 // Body of the bilingual industrial diversification service pages (draft, revision 2). Static and readable without
 // JavaScript. Copy lives in offer.mjs and the cases in cases.json; tools/build-pages.mjs wraps the body in the
 // shared layout with the page language and its hreflang alternates.
-import { COPY, GATES, PATHS, orderUrl, PDF_PATHS, PRICE, SAMPLE_PDF } from './offer.mjs';
+import { MAP_SOURCES, COPY, GATES, PATHS, orderUrl, PDF_PATHS, PRICE, SAMPLE_PDF } from './offer.mjs';
 import { loadSheets } from './sheets-view.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,6 +10,11 @@ const trusted = (s) => String(s);
 
 export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampleHref = SAMPLE_PDF } = {}) {
   const t = COPY[lang];
+  const map = t.competitors;
+  const suppliers = map.rows.map(([country, role, detail], i) => {
+    const [company, url] = MAP_SOURCES[i];
+    return `<li><div><a href="${esc(url)}" hreflang="en">${esc(company)} ↗</a><small>${esc(country)}</small></div><div><strong>${esc(role)}</strong><p>${esc(detail)}</p></div></li>`;
+  }).join('');
   const cases = loadSheets(lang);
   const other = t.other.lang;
   const es = lang === 'es';
@@ -31,11 +36,20 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
   return `<article class="svc-page dv-page" lang="${lang}">
 <p class="dv-lang"><a href="${PATHS[other]}" hreflang="${other}" lang="${other}">${esc(t.other.label)}</a></p>
 <header class="svc-hero"><div><p class="kicker dv-question">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1>
-<p class="lede">${esc(t.lede)}</p><p>${esc(t.intro)}</p>
+<p class="lede">${esc(t.lede)}</p><a class="dv-map-intro" href="#competitors"><strong>${esc(map.title)}</strong><span>${esc(t.intro)}</span><b>${esc(map.link)} ↓</b></a>
 <div class="svc-actions">${order}${pdf}</div><p><a href="#casebook">${esc(t.casebookH2)} ↓</a></p>${orderNote}</div>
-<aside class="svc-price"><p class="kicker">${esc(t.priceKicker)}</p><p class="svc-amount">${esc(PRICE.display[lang])}</p><p>${esc(t.priceUnit)}</p><ul>${t.priceList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.priceNote)}</p><a class="dv-feature" href="/assets/industrial-cases/schaeffler-${lang}.pdf"><img src="/assets/industrial-cases/actuador.webp" width="118" height="82" alt=""><span><small>SCHAEFFLER · PDF ↗</small>${es?'De los rodamientos al actuador de un robot':'From bearings to a robot actuator'}</span></a></aside></header>
-<div class="dv-gallery">${gallery}</div>
+<aside class="svc-price"><p class="kicker">${esc(t.priceKicker)}</p><p class="svc-amount">${esc(PRICE.display[lang])}</p><p>${esc(t.priceUnit)}</p><ul>${t.priceList.map((x, i) => `<li>${i === 0 ? `<a href="#competitors">${esc(x)}</a>` : esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.priceNote)}</p><a class="dv-feature" href="/assets/industrial-cases/schaeffler-${lang}.pdf"><img src="/assets/industrial-cases/actuador.webp" width="118" height="82" alt=""><span><small>SCHAEFFLER · PDF ↗</small>${es?'De los rodamientos al actuador de un robot':'From bearings to a robot actuator'}</span></a></aside></header>
+
 <nav class="svc-jump" aria-label="${esc(t.kicker)}">${t.jump.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
+<section id="competitors" class="dv-map" aria-labelledby="dv-map-heading">
+<p class="kicker">${esc(map.title)}</p><h2 id="dv-map-heading">${esc(map.heading)}</h2>
+<p>${esc(map.body)}</p>
+<h3>${esc(map.example)}</h3><p>${esc(map.caption)}</p>
+<ul>${suppliers}</ul>
+<p class="svc-small">${esc(map.limit)}</p>
+<div class="svc-actions">${button(sampleHref+'#page=21',map.pdf,true,' type="application/pdf" hreflang="es"')}${order}</div>
+</section>
+<div class="dv-gallery">${gallery}</div>
 <section id="deliverables"><p class="kicker">${esc(t.deliverablesKicker)}</p><h2>${esc(t.deliverablesH2)}</h2>
 <div class="svc-grid">${t.deliverables.map((d, i) => `<div class="dv-deliverable${i === 3 ? ' dv-profiles' : ''}">${icon(i)}<p class="dv-tag">${esc(d.tag)}</p><h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>${i === 3 ? `<p><a href="#casebook">${esc(t.casebookH2)}</a></p>` : ''}</div>`).join('')}</div>
 <p class="report-example">${esc(t.privateValue)}</p></section>

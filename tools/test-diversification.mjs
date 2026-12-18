@@ -114,3 +114,19 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
   assert.match(js,/api\('contact'/);
   assert.match(js, /if\(!o.paid_at\)/);
 });
+
+test('both campaign pages lead with the competitor map, source each example and link to the sample appendix', () => {
+  for (const lang of ['es', 'en']) {
+    const page = read(PATHS[lang].slice(1) + 'index.html');
+    const hero = page.split('<header class="svc-hero">')[1].split('</header>')[0];
+    const section = page.split('<section id="competitors"')[1].split('</section>')[0];
+    assert.equal((hero.match(/href="#competitors"/g) || []).length, 2);
+    assert.ok(hero.includes(html(COPY[lang].competitors.title)));
+    assert.ok(page.indexOf('id="competitors"') < page.indexOf('id="deliverables"'));
+    for (const name of ['M-Lathe', 'Java Machining', 'Schaeffler', 'Hexagon Robotics']) assert.ok(section.includes(name));
+    assert.equal((section.match(/href="https:\/\//g)||[]).length, 3);
+    assert.ok(section.includes(SAMPLE_PDF+'?v=') && section.includes('#page=21"'));
+    assert.ok(section.includes(ORDER_URLS[lang]));
+  }
+  assert.ok(read('reports/index.html').includes('Competitor map by component'));
+});

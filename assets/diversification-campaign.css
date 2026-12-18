@@ -68,3 +68,19 @@ button.svc-button{cursor:pointer;font:inherit;font-weight:600}
 @media(max-width:700px){.dv-flow li,.dv-pair{grid-template-columns:1fr}.dv-flow li{padding:18px}}
 
 
+
+.dv-map-intro{display:grid;gap:10px;margin:22px 0;padding:16px 22px;border-left:3px solid var(--amber);background:var(--ink-1);text-decoration:none;color:var(--bone-2)}
+.dv-map-intro strong{font:400 clamp(26px,2.4vw,36px)/1.12 var(--f-serif);color:var(--bone)}
+.dv-map-intro b,.dv-map li strong{color:var(--amber-hi);font-weight:600}
+.dv-map-intro:hover b,.dv-map-intro:focus-visible b{text-decoration:underline}
+.dv-map-intro:hover{color:var(--bone)}
+.dv-page .dv-map{margin:40px 0;scroll-margin-top:calc(var(--site-header-height,112px) + 18px)}
+.dv-map>p:not(.kicker){max-width:84ch}
+.dv-map h3{margin-top:32px}
+.dv-map ul{list-style:none;padding:0;border-top:2px solid var(--amber);margin:24px 0 16px}
+.dv-map li{display:grid;grid-template-columns:26% 1fr;gap:8px 26px;padding:20px;border-bottom:1px solid var(--line-2)}
+.dv-map li:nth-child(odd){background:var(--ink-1)}
+.dv-map li a{font-size:1.15em;font-weight:600;color:var(--bone)}
+.dv-map li small{display:block;color:var(--bone-2);font:13px/1.6 var(--f-mono);margin-top:5px}
+.dv-map li p{margin:4px 0 0;max-width:70ch}
+@media(max-width:680px){.dv-map li{grid-template-columns:1fr;padding:16px 12px}.dv-map li:first-child{margin-top:0}.dv-map-intro{padding:14px}.dv-map li small{margin:0}}

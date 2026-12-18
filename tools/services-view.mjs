@@ -33,11 +33,12 @@ function integrationDiagnosticDetails() {
 }
 
 // Links to the dedicated diversification pages and the free casebook (WH-DIVERSIFICATION-ES-20261216, draft).
-export const diversificationCampaignLinks = () => `<p class="report-campaign"><a href="${DV_PATHS.en}">What a factory could supply to humanoid robotics, with ten European cases →</a> · <a href="${DV_PATHS.es}" hreflang="es" lang="es">Leer en español</a></p>`;
+export const diversificationCampaignLinks = () => `<p class="report-campaign"><a href="${DV_PATHS.en}">Explore the competitor map by component and ten European cases →</a> · <a href="${DV_PATHS.es}" hreflang="es" lang="es">Leer en español</a></p>`;
 
 export function diversificationReportDetails() {
   const rows = [
     ['components', 'Where you could enter', 'A ranked shortlist based on technical fit, evidence of demand, access to buyers and the effort to adapt.'],
+    ['integrators', 'Competitor map by component', 'A filterable list of manufacturers by part and country, with production capabilities, documented customers and sources.'],
     ['benchmarks', 'What you would need to prove', 'Gaps in tolerances, testing, tooling or qualification, plus cost and volume scenarios where your data supports them.'],
     ['integrators', 'Who you could approach', 'Potential buyers or partners, such as robot makers, subsystem suppliers and integrators, where the evidence supports a fit.'],
     ['investment', 'What to do first', 'A plan to validate the strongest opportunity through buyer conversations, a prototype or a test, with criteria for deciding whether to invest.'],
