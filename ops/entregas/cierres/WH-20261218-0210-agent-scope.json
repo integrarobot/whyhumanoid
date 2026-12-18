@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261218-0210-agent-scope",
+  "tarea": "Evitar que un agente confunda las interfaces de Spot o las ofertas excluidas con las conservadas para España.",
+  "origen": "Pruebas de Codex con Claude tras la entrega WH-20261218-0107-agents-robotics.",
+  "fecha": "2026-12-18T02:10:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code (claude-opus-5-5) y Codex",
+  "cambios": [
+    "El MCP distingue Orbit de la demostración con Gemini. Separa las ofertas de cobertura desconocida de las descartadas por territorio."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Consultas para agentes",
+      "url": "https://whyhumanoid.com/agents/#capabilities"
+    },
+    {
+      "etiqueta": "PR 961",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/961"
+    }
+  ],
+  "despliegue": [
+    "CI 50194331159, fusión 31ad88b9 y Pages 50197944303 correctos. Worker publicado y comprobado sin reimportar datos."
+  ],
+  "verificaciones": [
+    "846 pruebas de servidor y 12 de clientes correctas. 315 comparaciones conservaron resultados. 32 comprobaciones correctas en cada entorno. El manifiesto coincide con las 15 herramientas del servidor."
+  ],
+  "pendientes": [
+    "La interpretación final depende del agente. Falta comparar los doce escenarios completos en ambos clientes."
+  ],
+  "siguiente_accion": "Repetir las preguntas con sesiones independientes y separar la exactitud de las respuestas del rendimiento técnico del MCP."
+}
