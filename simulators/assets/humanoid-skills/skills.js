@@ -49,14 +49,17 @@ async function init(root) {
 
   // --- viewer -----------------------------------------------------------------
   const viewer = await createViewer({ canvas, stage, onRender: () => {} }).catch((error) => ({ failed: error.message }));
-  if (viewer.failed) { message.innerHTML = `<p>3D view unavailable: ${esc(viewer.failed)} Numbers, criteria, batches and files still work, and the recorded results are listed below the lab.</p>`; }
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); message.hidden = false; message.innerHTML = '<p>The graphics context was lost. Reload the page to restore the 3D view; numbers and results stay valid.</p>'; });
+  if (viewer.failed) { message.hidden = false; message.dataset.kind = 'warning'; message.innerHTML = `<p>3D view unavailable: ${esc(viewer.failed)} Numbers, criteria, batches and files still work, and the recorded results are listed below the lab.</p>`; stage.dataset.swbUnavailable = '3D view unavailable in this browser · numbers and results still work'; }
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); message.hidden = false; message.dataset.kind = 'warning'; message.innerHTML = '<p>The graphics context was lost. Reload the page to restore the 3D view; numbers and results stay valid.</p>'; });
 
   // --- slots and the common clock ---------------------------------------------
+  const pickers = { a: $('[data-hsl-pick="a"]'), b: $('[data-hsl-pick="b"]') };
+  const library = new Map(); // id -> slot source
   const slots = { a: null, b: null };
   let t = 0, playing = false, speed = 1, last = 0, geometry = null;
-  const setSlot = (key, slot) => {
+  const setSlot = (key, slot, id) => {
     slots[key] = slot;
+    syncPicker(key, slot, id);
     $(`[data-hsl-label="${key}"]`).textContent = `${key.toUpperCase()} · ${slot.label}`;
     if (!viewer.failed && geometry) viewer.setRun(key, slot);
     $(`[data-hsl-release="${key}"]`).disabled = slot.outcome?.transport?.releaseAtS == null;
@@ -100,11 +103,12 @@ async function init(root) {
   $('[data-hsl-step]').addEventListener('click', () => { pausePlayback(); seek(t + FRAME_S); });
   $('[data-hsl-reset]').addEventListener('click', () => { pausePlayback(); seek(0); viewer.camera?.fit(); });
   $('[data-hsl-speed]').addEventListener('change', (e) => { speed = Number(e.target.value); });
-  timeline.addEventListener('input', () => { pausePlayback(); seek(Number(timeline.value)); });
+  timeline.addEventListener('input', () => { const wanted = Number(timeline.value); pausePlayback(); seek(wanted); }); // read before present() rewrites the slider
   for (const key of ['a', 'b']) $(`[data-hsl-release="${key}"]`).addEventListener('click', () => { const r = slots[key]?.outcome?.transport?.releaseAtS; if (r != null) { pausePlayback(); seek(r); say(`Run ${key.toUpperCase()} releases the box at ${fmt(r, 3)} s (nearest frame ${fmt(Math.round(r / FRAME_S) * FRAME_S)} s).`); } });
   stage.addEventListener('keydown', (e) => {
     if (e.target !== stage) return;
-    if (e.key === ' ') { e.preventDefault(); playing ? pausePlayback() : play(); } else if (e.key === 'ArrowRight') { e.preventDefault(); pausePlayback(); seek(t + FRAME_S); } else if (e.key === 'ArrowLeft') { e.preventDefault(); pausePlayback(); seek(t - FRAME_S); }
+    // Space and ArrowRight belong to the shared workbench (Run and Step); only the backward step is added here.
+    if (e.key === 'ArrowLeft' && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); pausePlayback(); seek(t - FRAME_S); }
   });
   for (const box of $$('[data-hsl-overlay]')) box.addEventListener('change', () => { viewer.overlays?.(Object.fromEntries($$('[data-hsl-overlay]').map((b) => [b.dataset.hslOverlay, b.checked]))); present(); });
   reducedBox.addEventListener('change', () => { if (reducedBox.checked) pausePlayback(); });
@@ -139,8 +143,15 @@ async function init(root) {
   $('[data-hsl-criteria]').addEventListener('click', (e) => { const b = e.target.closest('[data-hsl-jump]'); if (b) { pausePlayback(); seek(Number(b.dataset.hslJump)); stage.focus(); } });
 
   // --- recorded preset (shown first) -------------------------------------------
-  const pickers = { a: $('[data-hsl-pick="a"]'), b: $('[data-hsl-pick="b"]') };
-  const library = new Map(); // id -> slot source
+  // The A/B selectors always name what is on screen: a slot set from Push, Recompute, a file or a fresh run gets its own
+  // entry; a run still computing (or one that ended without a record) gets a transient entry that is not reusable.
+  function syncPicker(key, slot, id) {
+    const sel = pickers[key];
+    for (const o of [...sel.options]) if (o.dataset.transient && o.value !== id) o.remove();
+    if (!id) { id = `transient:${key}`; let o = [...sel.options].find((x) => x.value === id); if (!o) { o = new Option('', id); o.dataset.transient = '1'; sel.add(o); } o.textContent = slot.label; }
+    else if (!library.has(id) && ![...sel.options].some((o) => o.value === id)) addToLibrary(id, { label: slot.label, make: () => slot });
+    sel.value = id;
+  }
   function addToLibrary(id, entry) { library.set(id, entry); for (const [key, sel] of Object.entries(pickers)) { if (![...sel.options].some((o) => o.value === id)) sel.add(new Option(entry.label, id)); } }
   const slotFromRecord = (record, label, kind) => ({ label, kind, record, outcome: record.run.outcome, target: record.run.target, trace: record.trace, inputs: record.run.inputs, initialBoxZ: record.trace.box[0][2], poses: null });
   let poseQueue = Promise.resolve();
@@ -152,10 +163,10 @@ async function init(root) {
         if (data.type === 'loading') say(`Rebuilding replay poses · ${data.text}`);
         if (data.type === 'geometry' && !geometry) { geometry = data.geometry; if (!viewer.failed) viewer.setGeometry(geometry); for (const k of ['a', 'b']) if (slots[k]) viewer.setRun?.(k, slots[k]); }
         if (data.type === 'poses') { const e = entries.find((x) => x.key === data.key); if (e) { e.slot.poses = data.poses; e.slot.geoms = data.geoms; } present(); }
-        if (data.type === 'error') { say(`Replay poses could not be rebuilt: ${data.message}. Numbers and criteria still apply.`); retire(w); resolve(); }
-        if (data.type === 'done') { retire(w); resolve(); }
+        if (data.type === 'error') { say(`Replay poses could not be rebuilt: ${data.message}. Numbers and criteria still apply.`); message.hidden = false; message.dataset.kind = 'warning'; message.innerHTML = `<p>The 3D replay could not be rebuilt (${esc(data.message)}). Numbers, criteria and the recorded results below the lab still apply.</p>`; retire(w); resolve(false); }
+        if (data.type === 'done') { retire(w); resolve(true); }
       };
-      w.onerror = (e) => { say(`The replay worker failed: ${e.message ?? 'unknown error'}.`); retire(w); resolve(); };
+      w.onerror = (e) => { say(`The replay worker failed: ${e.message ?? 'unknown error'}.`); retire(w); resolve(false); };
       w.postMessage({ type: 'poses', traces: entries.map((e) => ({ key: e.key, qpos: e.slot.trace.qpos })) });
     }));
     return poseQueue;
@@ -174,15 +185,14 @@ async function init(root) {
   }
   if (preset) {
     for (const r of preset.runs) addToLibrary(`preset:${r.run.inputs.offsetXcm}`, { label: `Recorded · ${r.label}`, make: () => slotFromRecord(r, `Recorded · ${r.label}`, 'recorded') });
-    pickers.a.value = 'preset:-5'; pickers.b.value = 'preset:0';
     const a = library.get('preset:-5').make(), b = library.get('preset:0').make();
-    setSlot('a', a); setSlot('b', b);
+    setSlot('a', a, 'preset:-5'); setSlot('b', b, 'preset:0');
     say('Recorded comparison · X −5 cm (A) and X 0 cm (B) · both pick up; only A arrives upright. Press Play.');
-    message.hidden = true;
+    if (!viewer.failed) message.hidden = true;
     bigPlay.hidden = false;
-    void requestPoses([{ key: 'a', slot: a }, { key: 'b', slot: b }]).then(() => { if (slots.a === a) say('Recorded comparison ready · press Play, or drag to orbit. Fresh runs are in the Fresh run tab.'); });
+    void requestPoses([{ key: 'a', slot: a }, { key: 'b', slot: b }]).then((ok) => { if (ok && slots.a === a) say('Recorded comparison ready · press Play, or drag to orbit. Fresh runs are in the Fresh run tab.'); });
   }
-  for (const key of ['a', 'b']) pickers[key].addEventListener('change', () => { const e = library.get(pickers[key].value); if (!e) return; const s = e.make(); setSlot(key, s); if (s.trace && !s.poses) void requestPoses([{ key, slot: s }]); });
+  for (const key of ['a', 'b']) pickers[key].addEventListener('change', () => { const id = pickers[key].value, e = library.get(id); if (!e) return; const s = e.make(); setSlot(key, s, id); if (s.trace && !s.poses) void requestPoses([{ key, slot: s }]); });
 
   // --- fresh run ----------------------------------------------------------------
   let freshCount = 0;
@@ -237,7 +247,7 @@ async function init(root) {
     try { core.readExport(JSON.stringify(record), { provenance: pageProv }); } catch (error) { say(`The fresh run failed its own readback: ${error.message}`); return; }
     const id = `fresh:${++freshCount}`, slot = { ...slotFromRecord(record, label, 'fresh'), poses: out.poses ?? null };
     addToLibrary(id, { label, make: () => slot });
-    pickers.b.value = id; setSlot('b', slot); seek(0);
+    setSlot('b', slot, id); seek(0);
     progressText.textContent = `Complete · ${core.FULL_STEPS} steps in ${fmt(out.timing.simulateMs / 1000, 1)} s plus ${fmt(out.timing.loadMs / 1000, 1)} s loading`;
     say(`Fresh run complete · pickup ${record.run.outcome.pickup.passed ? 'passed' : 'failed'}, delivery ${record.run.outcome.delivery.evaluated ? (record.run.outcome.delivery.passed ? 'passed' : 'failed') : 'not evaluated'}. Now shown as a replay of its own recorded frames.`);
   });
@@ -262,8 +272,8 @@ async function init(root) {
     const measured = rows.filter((r) => r.status === 'complete' && r.wallMs);
     const per = measured.length ? measured.reduce((s, r) => s + r.wallMs, 0) / measured.length : null;
     const workersN = Math.max(1, Math.min(4, Number($('[data-hsl-workers]').value) || 1));
-    const eta = per && c.pending ? `About ${fmt((per * c.pending) / workersN / 60000, 1)} min left, estimated from ${measured.length} measured run${measured.length === 1 ? '' : 's'} in this browser.` : '';
-    $('[data-hsl-batch-summary]').innerHTML = `<p>${c.finished} of ${c.requested} finished · ${c.pending} pending. Scored: ${c.scored}. Pickup passed ${c.pickupPassed} of ${c.scored} scored; delivery evaluated in ${c.deliveryEvaluated}, delivered ${c.delivered} of ${c.scored} scored. Fell: ${c.fell} of ${c.scored}. Not scored and never counted as results: cancelled ${c.cancelled}, aborted ${c.aborted}, invalid or incomplete ${c.invalid}, error ${c.error}. ${eta}</p>${Object.keys(c.failureReasons).length ? `<p>Failure reasons among scored runs: ${Object.entries(c.failureReasons).map(([k, v]) => `${esc(k)} ${v}`).join(', ')}.</p>` : ''}`;
+    const eta = per && batch.running && c.toRun ? `About ${fmt((per * c.toRun) / workersN / 60000, 1)} min left, estimated from ${measured.length} measured run${measured.length === 1 ? '' : 's'} in this browser.` : '';
+    $('[data-hsl-batch-summary]').innerHTML = `<p>${esc(progressSentence(c, batch.jobs.size))}</p><p>Results count only the ${c.scored} completed run${c.scored === 1 ? '' : 's'}: pickup passed in ${c.pickupPassed} of ${c.scored}; delivery evaluated in ${c.deliveryEvaluated}, delivered in ${c.delivered} of ${c.scored}; fell in ${c.fell} of ${c.scored}. ${eta}</p>${Object.keys(c.failureReasons).length ? `<p>Failure reasons among scored runs: ${Object.entries(c.failureReasons).map(([k, v]) => `${esc(k)} ${v}`).join(', ')}.</p>` : ''}`;
     tbody.innerHTML = batch.plan.cases.map(({ index, inputs }) => {
       const r = batch.rows.get(index), running = batch.jobs.has(index);
       const st = r ? r.status : running ? 'running' : 'pending';
@@ -271,6 +281,17 @@ async function init(root) {
       const del = r?.scored ? (r.deliveryEvaluated ? yn(r.delivered) : 'not evaluated') : '—';
       return `<tr class="${r?.scored ? (r.delivered ? 'pass' : 'fail') : ''}"><td>${index}</td><td>${inputs.offsetXcm}</td><td>${inputs.offsetYcm}</td><td>${inputs.massKg}</td><td>${inputs.friction}</td><td>${esc(st)}${r && !r.scored && r.reason ? `: ${esc(r.reason)}` : ''}</td><td>${r?.scored ? yn(r.pickup) : '—'}</td><td>${del}</td><td>${r?.scored ? esc(r.reasons.map((x) => x.criterion).join(', ') || 'none') : '—'}</td><td>${r?.status === 'complete' ? `<button type="button" data-hsl-replay="${index}">Recompute in 3D</button>` : ''}</td></tr>`;
     }).join('');
+  }
+  // Plain-language state of a batch. Cancelled runs did not finish and are run again on resume; they are never results.
+  function progressSentence(c, running = 0) {
+    const parts = [`${c.complete} of ${c.requested} run${c.requested === 1 ? '' : 's'} completed`];
+    if (c.cancelled) parts.push(`${c.cancelled} cancelled`);
+    const failed = c.aborted + c.invalid + c.error;
+    if (failed) parts.push(`${failed} failed to finish (${[c.aborted && `${c.aborted} aborted`, c.invalid && `${c.invalid} invalid or incomplete`, c.error && `${c.error} error${c.error === 1 ? '' : 's'}`].filter(Boolean).join(', ')}) and are kept as they are`);
+    if (running) parts.push(`${running} running now`);
+    const toRun = c.toRun - running;
+    parts.push(toRun ? `${toRun} still to run` : 'nothing left to run');
+    return `${parts.join(', ')}.${c.allRun ? ' This batch is complete.' : ' This batch is not complete.'}`;
   }
   batchButtons.sample.addEventListener('click', () => { try { if (batch.running) return; batch.plan = makePlan(Math.round(Number($('[data-hsl-count]').value))); batch.rows.clear(); batch.target = core.normalizeTarget(read('target')); renderBatch(); batchStatus.textContent = `Seed ${batch.plan.seed}: ${batch.plan.count} sampled inputs, nothing run yet.`; } catch (error) { batchStatus.textContent = error.message; } });
   async function runBatch(fresh) {
@@ -300,8 +321,8 @@ async function init(root) {
     batch.wallMs += performance.now() - batch.started;
     batch.running = false; batchButtons.run.disabled = batchButtons.quick.disabled = false; batchButtons.cancel.disabled = true;
     const c = core.batchCounts([...batch.rows.values()], batch.plan.count);
-    batchButtons.resume.disabled = c.pending + c.cancelled === 0;
-    batchStatus.textContent = batch.cancelled ? `Cancelled. ${c.finished - c.cancelled} finished runs are kept; resume runs the rest with the same seed.` : `Batch finished in ${fmt(batch.wallMs / 60000, 1)} min of wall time.`;
+    batchButtons.resume.disabled = c.allRun;
+    batchStatus.textContent = batch.cancelled ? `Cancelled. ${progressSentence(c)} Resume runs the rest with the original seed, inputs and target.` : c.allRun ? `Batch complete in ${fmt(batch.wallMs / 60000, 1)} min of wall time.` : `Stopped. ${progressSentence(c)}`;
     renderBatch();
   }
   batchButtons.run.addEventListener('click', () => runBatch('full'));
@@ -320,8 +341,8 @@ async function init(root) {
     const same = compactRow(index, row.inputs, out, 0);
     const match = ['pickup', 'delivered', 'deliveryEvaluated', 'fell'].every((k) => same[k] === row[k]) && JSON.stringify(same.reasons) === JSON.stringify(row.reasons);
     const slot = { ...slotFromRecord(record, label, 'recomputed'), poses: out.poses ?? null };
-    addToLibrary(`batch:${index}:${Date.now()}`, { label, make: () => slot });
-    setSlot('b', slot); seek(0);
+    const rid = `batch:${index}:${Date.now()}`; addToLibrary(rid, { label, make: () => slot });
+    setSlot('b', slot, rid); seek(0);
     say(match ? `Batch run #${index} recomputed in Run B; its result matches the batch row.` : `Batch run #${index} recomputed in Run B, but its result differs from the batch row. Both are kept as they are.`);
   });
 
@@ -342,8 +363,8 @@ async function init(root) {
     const lc = 'Push test · control (no push)', lp = `Push test · ${push.forceN} N for ${push.durationS} s at ${push.startS} s`;
     const rc = exportFromResult(control, 'push-control-run', lc), rp = exportFromResult(pushed, 'push-run', lp);
     const sc = { ...slotFromRecord(rc, lc, 'push'), poses: control.poses ?? null }, sp = { ...slotFromRecord(rp, lp, 'push'), poses: pushed.poses ?? null };
-    addToLibrary(`push:control:${Date.now()}`, { label: lc, make: () => sc }); addToLibrary(`push:push:${Date.now()}`, { label: lp, make: () => sp });
-    setSlot('a', sc); setSlot('b', sp); seek(Math.max(0, push.startS - 0.5));
+    const stamp = Date.now(); addToLibrary(`push:control:${stamp}`, { label: lc, make: () => sc }); addToLibrary(`push:push:${stamp}`, { label: lp, make: () => sp });
+    setSlot('a', sc, `push:control:${stamp}`); setSlot('b', sp, `push:push:${stamp}`); seek(Math.max(0, push.startS - 0.5));
     const p = pushed.result.push, o = pushed.result.outcome;
     pushStatus.textContent = `Push applied for ${p.appliedSteps} steps (${fmt(p.appliedFromS, 3)}–${fmt(p.appliedToS, 3)} s). ${p.fallWithinRecovery ? `The robot fell within the ${push.recoveryWindowS} s recovery window.` : `No fall within the ${push.recoveryWindowS} s recovery window.`} Pushed run: pickup ${o.pickup.passed ? 'passed' : 'failed'}, delivery ${o.delivery.evaluated ? (o.delivery.passed ? 'passed' : 'failed') : 'not evaluated'}. Control: pickup ${control.result.outcome.pickup.passed ? 'passed' : 'failed'}, delivery ${control.result.outcome.delivery.evaluated ? (control.result.outcome.delivery.passed ? 'passed' : 'failed') : 'not evaluated'}.`;
   });
@@ -364,10 +385,11 @@ async function init(root) {
     if (!batch.plan || !batch.rows.size) { fileStatus.textContent = 'No batch rows to export yet.'; return; }
     const rows = [...batch.rows.values()].sort((x, y) => x.index - y.index);
     const engine = rows.find((r) => r.engine)?.engine ?? null;
-    const sealed = core.sealExport({ schema: core.BATCH_SCHEMA, schemaVersion: core.SCHEMA_VERSION, kind: 'seeded-batch', provenance: exportProvenance(engine), seed: batch.plan.seed, ranges: batch.plan.ranges, target: batch.target, requested: batch.plan.count, rows, counts: core.batchCounts(rows, batch.plan.count), wallMs: Math.round(batch.wallMs), finishedAt: rows.length === batch.plan.count ? new Date().toISOString() : null });
+    const counts = core.batchCounts(rows, batch.plan.count);
+    const sealed = core.sealExport({ schema: core.BATCH_SCHEMA, schemaVersion: core.SCHEMA_VERSION, kind: 'seeded-batch', provenance: exportProvenance(engine), seed: batch.plan.seed, ranges: batch.plan.ranges, target: batch.target, requested: batch.plan.count, rows, counts, wallMs: Math.round(batch.wallMs), finishedAt: counts.allRun ? new Date().toISOString() : null });
     try { core.readExport(JSON.stringify(sealed), { expect: core.BATCH_SCHEMA, provenance: pageProv }); } catch (error) { fileStatus.textContent = `Not exported: ${error.message}`; return; }
     download(`humanoid-skills-batch-seed-${batch.plan.seed}.json`, sealed);
-    fileStatus.textContent = rows.length === batch.plan.count ? 'Batch exported and checked.' : `Partial batch exported and checked: ${rows.length} of ${batch.plan.count} runs, the rest listed as pending.`;
+    fileStatus.textContent = counts.allRun ? `Complete batch exported and checked. ${progressSentence(counts)}` : `Partial batch exported and checked. ${progressSentence(counts)} The file keeps the seed, inputs and target, so it can be loaded and resumed.`;
   });
   $('[data-hsl-load]').addEventListener('change', async (e) => {
     const file = e.target.files?.[0]; if (!file) return;
@@ -380,14 +402,15 @@ async function init(root) {
         batch.plan = core.sampleBatch({ seed: data.seed, count: data.requested, ranges: data.ranges }); batch.target = core.normalizeTarget(data.target); batch.rows = new Map(data.rows.map((r) => [r.index, r])); batch.wallMs = data.wallMs ?? 0;
         $('[data-hsl-seed]').value = data.seed; $('[data-hsl-count]').value = data.requested;
         const c = core.batchCounts(data.rows, data.requested);
-        batchButtons.resume.disabled = c.pending + c.cancelled === 0; renderBatch();
-        fileStatus.textContent = `Batch loaded and checked: ${data.rows.length} of ${data.requested} runs. ${c.pending + c.cancelled ? 'Resume runs the rest with the same seed and target.' : ''}`;
+        batchButtons.resume.disabled = c.allRun; renderBatch();
+        fileStatus.textContent = `Batch loaded and checked. ${progressSentence(c)}${c.allRun ? '' : ' Resume runs the rest with its original seed, inputs and target.'}`;
+        batchStatus.textContent = `Loaded from file · seed ${data.seed}. ${progressSentence(c)}`;
         return;
       }
       const data = core.readExport(text, { provenance: pageProv });
       const label = `File · ${data.label ?? file.name}`, slot = slotFromRecord(data, label, 'file');
-      addToLibrary(`file:${Date.now()}`, { label, make: () => slot });
-      setSlot('b', slot); seek(0); void requestPoses([{ key: 'b', slot }]);
+      const fid = `file:${Date.now()}`; addToLibrary(fid, { label, make: () => slot });
+      setSlot('b', slot, fid); seek(0); void requestPoses([{ key: 'b', slot }]);
       fileStatus.textContent = `Run loaded into Run B after every check. It is a replay of the file, not a new computation.`;
     } catch (error) { fileStatus.textContent = `Not loaded: ${error.message}`; }
   });

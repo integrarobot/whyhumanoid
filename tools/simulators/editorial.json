@@ -471,10 +471,10 @@
       },
       "steps": [
         {
-          "text": "Press Play the recorded comparison, or Run in the transport bar, and watch both runs on one clock. Use Jump to release A and Jump to release B in the Compare tab to see each box as the hands open.",
+          "text": "Press Play the recorded comparison, or Replay in the transport bar, and watch both runs on one clock. Use Jump to release A and Jump to release B in the Compare tab to see each box as the hands open.",
           "controls": [
             "Play the recorded comparison",
-            "Run",
+            "Replay",
             "Compare",
             "Jump to release A",
             "Jump to release B"

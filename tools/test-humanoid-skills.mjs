@@ -255,8 +255,16 @@ test('batch denominators never count errors, aborted, cancelled, invalid or pend
     { status: 'error', scored: false }, { status: 'aborted', scored: false }, { status: 'cancelled', scored: false }, { status: 'invalid', scored: false }, { status: 'incomplete', scored: false },
   ];
   const c = batchCounts(rows, 10);
-  assert.deepEqual({ ...c, failureReasons: undefined }, { requested: 10, finished: 8, pending: 2, complete: 3, cancelled: 1, aborted: 1, invalid: 2, error: 1, scored: 3, pickupPassed: 2, pickupFailed: 1, deliveryEvaluated: 2, delivered: 1, notDelivered: 2, fell: 1, failureReasons: undefined });
+  assert.deepEqual({ ...c, failureReasons: undefined }, { requested: 10, recorded: 8, finished: 7, notStarted: 2, toRun: 3, allRun: false, complete: 3, cancelled: 1, aborted: 1, invalid: 2, error: 1, scored: 3, pickupPassed: 2, pickupFailed: 1, deliveryEvaluated: 2, delivered: 1, notDelivered: 2, fell: 1, failureReasons: undefined });
   assert.deepEqual(c.failureReasons, { 'delivery:upright': 1, 'delivery:unstableRelease': 1, 'pickup:robotStayedUpright': 1 });
+});
+
+test('a cancelled batch is never complete: cancelled runs are not finished and stay to run', () => {
+  const cancelled = [{ status: 'cancelled', scored: false }, { status: 'cancelled', scored: false }];
+  const c = batchCounts(cancelled, 2);
+  assert.equal(c.finished, 0); assert.equal(c.complete, 0); assert.equal(c.toRun, 2); assert.equal(c.allRun, false); assert.equal(c.scored, 0);
+  const done = batchCounts([{ status: 'complete', scored: true, pickup: true, deliveryEvaluated: true, delivered: true, reasons: [] }, { status: 'error', scored: false }], 2);
+  assert.equal(done.allRun, true); assert.equal(done.toRun, 0); assert.equal(done.finished, 2);
 });
 
 // --- export contract ------------------------------------------------------
@@ -289,7 +297,7 @@ test('export: a sealed run reads back identically; tampering, stale hashes, vers
 
 test('export: the batch schema is checked separately and keeps its denominators', () => {
   const body = sealExport({ schema: BATCH_SCHEMA, schemaVersion: 1, provenance: { coreVersion: CORE_VERSION, engine: { version: '4.0.1' }, modelSha256: provenance.modelSha256, policySha256: provenance.policySha256, engineSha256: provenance.engineSha256, codeSha256: provenance.codeSha256 }, requested: 3, rows: [], counts: batchCounts([], 3) });
-  assert.equal(readExport(JSON.stringify(body), { expect: BATCH_SCHEMA }).counts.pending, 3);
+  assert.equal(readExport(JSON.stringify(body), { expect: BATCH_SCHEMA }).counts.notStarted, 3);
   assert.throws(() => readExport(JSON.stringify(body)), /Expected whyhumanoid\.humanoid-skills\.run/);
 });
 
@@ -439,7 +447,8 @@ test('batch readback: counts, unique indices, seeded inputs and statuses are all
   const prov = { coreVersion: CORE_VERSION, engine: { version: '4.0.1' }, modelSha256: provenance.modelSha256, policySha256: provenance.policySha256, engineSha256: provenance.engineSha256, codeSha256: provenance.codeSha256 };
   const make = (mutate = () => {}) => { const b = { schema: BATCH_SCHEMA, schemaVersion: 1, provenance: structuredClone(prov), seed: 7, ranges: plan.ranges, requested: 4, rows: structuredClone(rows) }; mutate(b); b.counts ??= batchCounts(b.rows, b.requested); return JSON.stringify(sealExport(b)); };
   const ok = readExport(make(), { expect: BATCH_SCHEMA, provenance: expectNow });
-  assert.equal(ok.counts.pending, 2);
+  assert.equal(ok.counts.notStarted, 2);
+  assert.equal(ok.counts.toRun, 2);
   assert.equal(ok.counts.error, 1);
   assert.equal(ok.counts.scored, 1);
   const bad = (mutate, pattern) => assert.throws(() => readExport(make(mutate), { expect: BATCH_SCHEMA, provenance: expectNow }), pattern);
@@ -452,4 +461,5 @@ test('batch readback: counts, unique indices, seeded inputs and statuses are all
   bad((b) => { delete b.rows[0].delivered; }, /scored result is incomplete/);
   bad((b) => { b.requested = 101; }, /requested count/);
   bad((b) => { b.provenance.codeSha256 = 'c'.repeat(64); }, /stale/);
+  bad((b) => { b.finishedAt = '2026-12-18T00:00:00.000Z'; }, /says it finished/);
 });

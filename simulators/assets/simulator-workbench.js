@@ -30,7 +30,7 @@ function enhance(root, profile) {
     shell.dataset.panel=id; window.dispatchEvent(new Event('resize')); root.dispatchEvent(new CustomEvent('simulator:panel',{detail:{panel:id}}));
   }
   if(!groups.some(g=>g.id==='info'))groups.push({id:'info',label:'Info',nodes:[]});
-  const help=document.createElement('p');help.textContent='Mouse: drag to orbit, wheel to zoom, Shift/right drag to pan. Double-click or Fit restores the view. With the viewer focused: Space runs/pauses, → steps, R resets, F fits. Playback speed changes presentation rate; the engine timestep stays fixed. Disabled controls do not apply or are not ready.';groups.find(g=>g.id==='info').nodes.push(help);
+  const help=document.createElement('p');help.textContent='Mouse: drag to orbit, wheel to zoom, Shift/right drag to pan. Double-click or Fit restores the view. With the viewer focused: Space '+(profile.playLabel?profile.playLabel.toLowerCase()+'s':'runs')+'/pauses, → steps, R resets, F fits. Playback speed changes presentation rate; the engine timestep stays fixed. Disabled controls do not apply or are not ready.';groups.find(g=>g.id==='info').nodes.push(help);
   for(const group of groups) {
     if(!group.nodes.length) continue;
     const panel=document.createElement('div'), tab=button(group.label,'panel');
@@ -41,7 +41,7 @@ function enhance(root, profile) {
     pick('.swb-tabs').append(tab); pick('.swb-panels').append(panel); tabs.push({id:group.id,button:tab,panel});
   }
   for(const key of ['play','pause','step','reset','speed','export']) if(native[key])native[key].dataset.swbSource=key;
-  const play=button('Run','play','Run / pause · Space'), step=button(profile.stepLabel||'Step','step',profile.stepLabel||'One engine, solver or recorded step · →'), reset=button('Reset','reset','Restore the initial state · R'), exportButton=button('Export','export','Download this experiment');
+  const playLabel=profile.playLabel||'Run', play=button(playLabel,'play',`${playLabel} / pause · Space`), step=button(profile.stepLabel||'Step','step',profile.stepLabel||'One engine, solver or recorded step · →'), reset=button('Reset','reset','Restore the initial state · R'), exportButton=button('Export','export','Download this experiment');
   play.classList.add('swb-play'); transport.append(play,step,reset);
   const speedLabel=document.createElement('label'), speed=document.createElement('select'); speed.setAttribute('aria-label','Playback speed'); speedLabel.textContent='Speed '; speedLabel.append(speed);
   for(const value of [.25,.5,1,2]) speed.add(new Option(`${value}×`,String(value),false,value===1)); transport.append(speedLabel,exportButton);
@@ -98,7 +98,7 @@ function enhance(root, profile) {
 
   function refresh() {
     const c=controller(), active=playing(), canPause=Boolean(c?.pause||profile.toggle||native.pause);
-    play.textContent=active?(canPause?'Pause':'Running…'):'Run';
+    play.textContent=active?(canPause?'Pause':'Running…'):playLabel;
     play.disabled=c?.ready===false||(paused()&&Boolean(native.pause?.disabled)&&!c?.play)||(!active&&!paused()&&Boolean(native.play?.disabled))||(active&&!canPause)||(!native.play&&!c?.play);
     step.disabled=c?.ready===false||(!c?.step&&!native.step&&!native.timeline)||Boolean(native.step?.disabled&&!c?.step)||(native.timeline?.disabled&&!native.step&&!c?.step);
     reset.disabled=c?.ready===false||(!c?.reset&&!native.reset&&!native.timeline)||Boolean(native.reset?.disabled&&!c?.reset);
@@ -109,7 +109,7 @@ function enhance(root, profile) {
     step.title=profile.stepLabel||'One engine, solver or recorded step · →';if(step.disabled)step.title='A step is unavailable until this engine or recording is ready.';else if(profile.id==='physical'&&native.play?.disabled)step.title='Advance the dynamics probe by 50 ms; no task result is claimed.';
     if(profile.id==='physical'){const engine=root.physicalLab?.getConfiguration()?.engine;pick('.swb-mode').textContent=['mujoco','bullet'].includes(engine)?`Live physics · ${engine==='bullet'?'Bullet / Ammo':'MuJoCo'}`:'Configuration preview · native runtime required';}
     if(profile.id==='guided'){const record=root.taskLab?.getConfiguration();pick('.swb-mode').textContent=record?.execution?.startsWith('Recorded')?'Recorded results · no fresh physics':record?.selectedEngine?.id==='mujoco'?'Guided robot · live object physics':'Configuration preview · native runtime required';}
-    if(!camera())hint.textContent=profile.id==='forecast'?'Learned forecast · no contact physics':'Preparing the view…';
+    if(!camera())hint.textContent=view.dataset.swbUnavailable||(profile.id==='forecast'?'Learned forecast · no contact physics':'Preparing the view…');
     else hint.textContent=camera().hint||'Drag: orbit · Wheel: zoom · Shift/right drag: pan · Double-click: fit';
     if(native.status)pick('.swb-status').title=native.status.textContent;
     shell.dataset.running=String(active);

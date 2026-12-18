@@ -53,6 +53,9 @@
 .hsl-static svg{display:block;width:100%;max-width:720px;height:auto;margin:10px 0}
 .hsl-static figure{margin:16px 0}
 .hsl-static figcaption{font-size:var(--fs-caption,12px);color:var(--bone-3,#aaa)}
+/* Two views share the scene, so the lab asks for more height than the shared default. */
+.simulator-humanoid-skills [data-sim-workbench]{min-height:600px}
+@media(max-width:700px){.simulator-humanoid-skills [data-sim-workbench]{min-height:0}.simulator-humanoid-skills .swb-scene{height:540px}}
 @media(max-width:640px){.hsl-stage{height:560px}.hsl-slot{max-width:calc(100% - 16px)}.hsl-slot-b{left:8px;top:calc(50% + 8px)}.hsl-transport button{flex:1 1 28%}}
 @media(max-width:360px){.hsl-readout{grid-template-columns:auto auto;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.hsl *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

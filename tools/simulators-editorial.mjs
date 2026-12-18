@@ -26,7 +26,7 @@ const labSources = {
   manipulation: ['tools/simulators/manipulation-runs.html', 'simulators/labs/manipulation-runs/manipulation.js'],
 };
 // Labels the workbench adds or renames (simulator-workbench.js).
-const workbenchLabels = ['Run', 'Pause', 'Step', 'Reset', 'Export', 'Speed', '3D', 'Side', 'Top', 'Fit', 'Full screen', 'Info', 'Sideways', 'Turn'];
+const workbenchLabels = ['Run', 'Replay', 'Pause', 'Step', 'Reset', 'Export', 'Speed', '3D', 'Side', 'Top', 'Fit', 'Full screen', 'Info', 'Sideways', 'Turn'];
 // Native buttons the workbench hides behind Run, Step, Reset and Export. Instructions must never name them.
 export const HIDDEN_NATIVE_LABELS = ['Run policy', 'Play sequence', 'Next step', 'Run solver', 'Reset arm', 'Run drive', 'Play run', 'Play trace', 'Run physics', 'Run experiment', 'Run physical task', 'Run task in MuJoCo', 'Load model (19 MB)', 'Run forecast', 'Download forecast JSON', 'Reset pose', 'Export JSON'];
 // Optional practical help on a profile. A profile that has a guide must fill every field.

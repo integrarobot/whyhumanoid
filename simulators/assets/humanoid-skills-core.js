@@ -393,6 +393,7 @@ export function readExport(text, { expect = RUN_SCHEMA, provenance = null } = {}
       for (const r of rows) if (!sameJSON(plan.cases[r.index].inputs, r.inputs)) fail(`Batch row ${r.index}: its inputs are not the ones its seed draws.`);
     }
     if (!sameJSON(batchCounts(rows, data.requested), data.counts)) fail('The batch counts do not match its rows.');
+    if (data.finishedAt != null && !batchCounts(rows, data.requested).allRun) fail('The batch says it finished, but runs are still cancelled or not started.');
   }
   return data;
 }
@@ -414,7 +415,11 @@ export function batchCounts(rows, requested) {
   const reasons = {};
   for (const r of scored) for (const x of r.reasons ?? []) reasons[`${x.stage}:${x.criterion}`] = (reasons[`${x.stage}:${x.criterion}`] ?? 0) + 1;
   return {
-    requested, finished: rows.length, pending: requested - rows.length,
+    // recorded: rows in the file. finished: runs that reached an end of their own (complete, aborted, invalid, error);
+    // a cancelled run did not finish. notStarted: never ran. toRun: what a resume would still compute (not started
+    // plus cancelled). allRun: nothing left to run; only then is a batch complete as a batch.
+    requested, recorded: rows.length, finished: rows.length - by((r) => r.status === 'cancelled'), notStarted: requested - rows.length,
+    toRun: requested - rows.length + by((r) => r.status === 'cancelled'), allRun: requested - rows.length + by((r) => r.status === 'cancelled') === 0,
     complete: by((r) => r.status === 'complete'), cancelled: by((r) => r.status === 'cancelled'), aborted: by((r) => r.status === 'aborted'),
     invalid: by((r) => r.status === 'invalid' || r.status === 'incomplete'), error: by((r) => r.status === 'error'),
     scored: scored.length,
