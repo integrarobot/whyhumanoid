@@ -1192,8 +1192,8 @@ function deploymentsCategory(model) {
   const body = renderDeploymentsCategory({
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
     head: categoryHead(c, model, `<aside class="note" aria-label="Robot deployment report">
-<strong>Which robot could handle your task?</strong> Get a shortlist of robots and integrators, a cost comparison and a pilot plan for your site. US$1,000 one-off. No subscription required.
-<div class="cta"><a href="/app/#reports?service=humanoid-adoption-assessment">Request a robot deployment report</a> <a href="/robot-deployment-report/">See what’s included and 10 examples</a></div>
+<strong>Which robot could handle your task?</strong> Get a shortlist of robots and integrators, a cost comparison and a pilot plan for your site. EUR 1,000 plus VAT per company, payable by bank transfer. We deliver within 7 days of receiving your completed questionnaire. No subscription required.
+<div class="cta"><a href="${deploymentPaths.en}${deploymentOrder}">Request a robot deployment report</a> <a href="${deploymentPaths.en}">See what’s included and 10 examples</a> <a href="${deploymentPaths.es}" lang="es" hreflang="es">Informe en español</a></div>
 </aside>`), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
