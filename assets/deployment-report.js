@@ -34,9 +34,11 @@
     e.preventDefault();
     if(button.disabled) return;
     const data = new FormData(form);
-    const [name,email,company,country,task] = ['name','email','company','country','task'].map(k=>data.get(k).trim());
-    if(!name || !company || !country || task.length<10) {
-      result.textContent=l('Completa tus datos y describe la tarea con al menos diez caracteres.', 'Complete your details and describe your task in at least ten characters.');
+    const fields = ['name','email','company','tax','address','postcode','activity'].map(k=>String(data.get(k)||'').trim());
+    const [name,email,company,tax,address,postcode,activity] = fields;
+    const task = String(data.get('task')||'').trim();
+    if(fields.some(v=>!v) || !data.has('area') || !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(postcode)) {
+      result.textContent=l('Revisa los datos y el código postal. Si tu domicilio fiscal está fuera de la Península y Baleares, escríbenos desde Contacto.', 'Check your details and postcode. For other tax addresses please use the contact link above.');
       result.focus();
       return;
     }
@@ -44,12 +46,15 @@
     result.textContent=l('Enviando…','Sending…');
     try {
       const r = await fetch('/v1/contact',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({name,email,subject:l('Consulta sobre informe de despliegue','Robot deployment report enquiry'),
-          message:[l('Consulta previa en español','Pre-sale enquiry in English'),company,country,task].join('\n')})});
+        body: JSON.stringify({name,email,subject:l('Solicitud de informe de despliegue · ES','Robot deployment report request · EN')+' · '+company.slice(0,60),
+          message:[l('Enviar el cuestionario de despliegue en español.', 'Send the deployment questionnaire in English.'),
+            'Al recibir el cuestionario cumplimentado, iniciar el informe y facturar 1.000 € más IVA por transferencia bancaria. Entrega en 7 días desde la recepción del cuestionario cumplimentado.',
+            'Razón social: '+company,'NIF: '+tax,'Domicilio fiscal: '+address,'Código postal: '+postcode,'Península o Baleares.',
+            'Actividad: '+activity,'Tarea: '+task].join('\n')})});
       if(r.status===200 && (await r.json()).ok===true) {
         form.reset();
         form.hidden=true;
-        result.textContent=l('Consulta enviada. Te responderemos por correo. No se ha realizado ningún pedido.', 'Enquiry sent. We will reply by email. No order has been placed.');
+        result.textContent=l('Solicitud recibida. Te enviaremos el cuestionario en español a ', 'Request received. We will send the English questionnaire to ')+email+'.';
       } else throw new Error('unconfirmed');
     } catch {
       result.textContent=l('No hemos podido confirmar el envío. Conservamos el texto en esta pantalla para que puedas volver a intentarlo.', 'We could not confirm delivery. Your text is still here so you can try again.');

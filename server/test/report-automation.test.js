@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {setup,signIn,sendWebhook,T0} from './helpers.js';
+import {setupLegacyDiagnostic as setup,signIn,sendWebhook,T0} from './helpers.js';
 import {intakeQuestionnaireFor} from '../src/orders/questionnaire.js';
 import {automationConfig,runReportAutomation,checkGenerated,EXECUTION_VERSION} from '../src/reports/automation.js';
 import {createScriptedProvider,mockAnswer} from '../src/planner/assistant/provider.js';

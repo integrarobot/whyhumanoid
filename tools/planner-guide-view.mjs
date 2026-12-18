@@ -44,12 +44,12 @@ ${renderAgenteOverview(plannerSteps)}
 </div>
 <aside class="planner-report">
 <h3>Custom Report and populated Planner</h3>
-<p>Request a <a href="/reports/#report-humanoid-adoption-assessment">Robot integration diagnostic</a> from the same case. Choose a business, technical or mixed audience. You receive a private PDF with priorities, alternatives, preparation, economics and a first pilot proposal. The same release opens and populates your Planner, which you can continue to edit while keeping the issued report and its scope on record.</p>
+<p>Request a <a href="/robot-deployment-report/">Robot integration diagnostic</a> by email. Mention your case in the questionnaire. Choose a business, technical or mixed audience. You receive a private PDF with priorities, alternatives, preparation, economics and a first pilot proposal. The same release opens and populates your Planner, which you can continue to edit while keeping the issued report and its scope on record.</p>
 <p>${beforePayment}</p>
 </aside>
 </section>
 <section id="planner-data"><h2>How your evidence is used</h2>
-<p>Your case belongs to your account. Upload authorised photos and short videos, or share private evidence links, so a reviewer can see the work area, equipment and exceptions. Connect ChatGPT, Claude or another supported agent through OAuth, choose one client project and separately allow reading, draft editing, media transfer or requesting the report. You can revoke access at any time. File transfer depends on your client; the web upload form is always available. <a href="/agents/#planner">Connect your planning agent</a>.</p>
+<p>Your case belongs to your account. Upload authorised photos and short videos, or share private evidence links, so a reviewer can see the work area, equipment and exceptions. Connect ChatGPT, Claude or another supported agent through OAuth, choose one client project and separately allow reading, draft editing, or media transfer. You can revoke access at any time. File transfer depends on your client; the web upload form is always available. <a href="/agents/#planner">Connect your planning agent</a>.</p>
 <p><a href="/deployments/">Deployment records</a> provide reference cases. Economics are estimates based on your inputs until you have measured results. Pilot progress comes from your team's observations. Your team owns approvals, supplier contact and on-site execution.</p></section>
 <p class="planner-actions"><a class="planner-primary" href="/app/#planner">Open the Deployment Planner</a><a href="/contact/">Ask a question</a></p>
 </article>`;

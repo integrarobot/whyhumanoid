@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { setup, signIn, sendWebhook, operatorSignIn, subscriptionEvent, T0 } from './helpers.js';
+import { setupLegacyDiagnostic as setup, signIn, sendWebhook, operatorSignIn, subscriptionEvent, T0 } from './helpers.js';
 import { FIXTURES, deliveredCase, ownerWithCase, getCase, write } from './planner-fixtures.js';
 import { issueCredential } from '../src/auth.js';
 import { configFromEnv } from '../src/worker.js';

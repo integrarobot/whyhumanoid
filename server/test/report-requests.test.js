@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {setup,signIn,sendWebhook,OPERATOR_EMAIL,T0,operatorSignIn} from './helpers.js';
+import {setupLegacyDiagnostic as setup,signIn,sendWebhook,OPERATOR_EMAIL,T0,operatorSignIn} from './helpers.js';
 import {intakeQuestionnaireFor} from '../src/orders/questionnaire.js';
 import { setDiversificationPaymentOpenForTests } from '../src/orders/services.js';
 // The diversification payment gate is closed in code; these tests open it in memory to exercise the checks behind it.

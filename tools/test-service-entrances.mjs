@@ -66,8 +66,13 @@ test('published prices and service-specific entry links retain their existing co
       assert.ok(card.querySelector('a[href="/industrial-diversification/"]'));
       continue;
     }
-    assert.match(card.textContent, /US\$1,000/);
-    assert.ok(card.querySelector(`a[href="/app/#reports?service=${service.id}"]`));
+    assert.match(card.textContent, /EUR 1,000 plus VAT/);
+    assert.ok(!card.querySelector(`a[href="/app/#reports?service=${service.id}"]`));
+    for (const path of ['/robot-deployment-report/','/es/despliegue-de-robots/']) {
+      assert.ok(card.querySelector(`a.svc-button[href="${path}"]`));
+      assert.ok(reports.querySelector(`.svc-hero a[href="${path}"]`));
+    }
+    assert.match(card.textContent, /bank transfer.*within 7 days of receiving your completed questionnaire/s);
   }
   assert.ok(reports.querySelector('a[href="/app/#reports"]'));
   assert.ok(reports.querySelector('a[href="/app/#reports?service=investment-thesis"]'));

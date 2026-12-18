@@ -3,7 +3,7 @@
 // release and its comparison with working edits, and earlier buyers. Real routes; synthetic data only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { setup, signIn, sendWebhook, operatorSignIn, T0 } from './helpers.js';
+import { setupLegacyDiagnostic as setup, signIn, sendWebhook, operatorSignIn, T0 } from './helpers.js';
 import { FIXTURES, RELEASE_CONTENT, ownerWithCase, getCase, write, purchaseDiagnostic, syntheticPdf, toBase64, sha256 } from './planner-fixtures.js';
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFString } from 'pdf-lib';
 import { caseContext, checkDraft } from '../src/planner/assistant/context.js';

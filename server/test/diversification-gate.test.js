@@ -23,10 +23,17 @@ test('the gate is closed in code and nothing in the server can open it', () => {
   assert.deepEqual(callers, []);
 });
 
-test('a ready configuration does not open diversification; the integration diagnostic stays ready', async () => {
+test('a ready Stripe configuration cannot open card checkout for either company report', async () => {
   const ctx = await setup();
   const deps = { config: ctx.config, gateway: ctx.gateway, mailer: ctx.mailer };
-  assert.equal(reportCheckoutState({ ...deps, service: IA }), 'ready');
+  assert.equal(reportCheckoutState({ ...deps, service: IA }), 'diagnostic_bank_transfer_only');
+  const {session:token} = await signIn(ctx);
+  for (const [route,status] of [['requests',409],['orders',409]]) {
+    const res = await ctx.call('POST','/v1/reports/'+route,{token,body:{service:IA}});
+    assert.equal(res.status,status);
+    assert.equal((await res.json()).error,'diagnostic_bank_transfer_only');
+  }
+  for(const table of ['report_requests','report_orders']) assert.equal((await ctx.db.prepare('SELECT count(*) AS n FROM '+table).first()).n,0);
   assert.equal(reportCheckoutState({ ...deps, service: DV }), 'diversification_payment_closed');
   const services = await (await ctx.call('GET', '/v1/reports/services')).json();
   const dv = services.services.find((s) => s.id === DV);

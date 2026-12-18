@@ -1149,7 +1149,7 @@
   }
 
   // ---- Custom reports, agent access and the operator queue (25 Nov 2026) -------------------------------------------
-  // Reports: two one-off US$1,000 services, separate from the subscription. The order and its private questionnaire live
+  // Reports: one-off services, separate from the subscription. The order and its private questionnaire live
   // on the server (every read and write needs this account's session); the browser only renders them.
   const ORD = { services: null, forms: {}, timer: null, saving: false, current: null, pending: null, flushing: null };
   // Unsaved questionnaire answers: { orderId, answers }, captured from the form at each change while it is on screen.
@@ -1202,6 +1202,7 @@
     return ORD.forms[key];
   }
 
+  const deploymentRequest = '<p>EUR 1,000 plus VAT by bank transfer. We deliver within 7 days of receiving your completed questionnaire. Mention your existing case when you return it.</p><p><a class="btn" href="https://whyhumanoid.com/robot-deployment-report/">Request the questionnaire</a> · <a lang="es" href="https://whyhumanoid.com/es/despliegue-de-robots/">Solicitar en español</a></p>';
   async function showReports(service) {
     const panel = $('db-panel');
     mark('reports');
@@ -1224,7 +1225,8 @@
       `<div class="ord-grid">${services.map((s) => `<article class="panel ord-card"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>` +
         (s.id === 'humanoid-adoption-assessment' ? agenteMethod('Your Custom Report uses the same six AGENTE stages as your Deployment Planner. Both come from one case.') : '') +
         `<p class="lbl">${esc(s.before_payment ?? svc.before_payment)}</p><p class="db-hint">${esc(s.limits ?? svc.limits)}</p>` +
-        (!(s.intake_first ? s.intake_available : s.checkout_available) ? '<p><b>Requests are currently closed.</b></p>'
+        (s.payment_method === 'bank_transfer' ? `<p><a class="btn" href="https://whyhumanoid.com${esc(s.request_url)}">Request the questionnaire</a> · <a lang="es" href="https://whyhumanoid.com${esc(s.request_url_es)}">Solicitar en español</a></p>`
+          : !(s.intake_first ? s.intake_available : s.checkout_available) ? '<p><b>Requests are currently closed.</b></p>'
           : !state.session ? '<p>Sign in with your email to save your private information. No subscription required.</p><button class="btn ghost" type="button" data-report-signin>Sign in to start</button>'
             : s.intake_first ? `<button class="btn intake-start" type="button" data-service="${esc(s.id)}">${s.id === 'humanoid-adoption-assessment' ? 'Start from your Planner case' : 'Start company questionnaire'} · no payment</button>` : `<button class="btn ord-buy" type="button" data-service="${esc(s.id)}">Pay ${esc(s.price)} and open the questionnaire</button>`) + '</article>').join('')}</div>` +
       (state.session ? `<h3>Your information requests</h3>${requests.length ? `<ul class="ord-list">${requests.map((q) => `<li><a href="#requests/${esc(q.id)}">${esc(q.service_name)}</a> · ${esc(human(q.status))}</li>`).join('')}</ul>` : '<p>No information requests yet.</p>'}<h3>Your orders</h3>${orders.length ? `<ul class="ord-list">${orders.map((o) => `<li><a href="#reports/${esc(o.id)}">${esc(o.service_name)}</a> ${statusBadge(o.status)} <span class="lbl">ordered ${when(o.created_at)}${o.due_at ? ' · report due by ' + esc(o.due_utc) : ''}</span></li>`).join('')}</ul>` : '<p>No orders yet.</p>'}` : '');
@@ -1289,6 +1291,11 @@
     if(q.case_id) {panel.innerHTML=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>This request is managed in your Deployment Planner case: its information comes from the case, with no second form.</p><p><a class="btn" href="#planner/${esc(q.case_id)}/diagnostic">Open the case</a></p>`; return;}
     if(!form) {panel.innerHTML='<p>The form could not be loaded. Please try again.</p>'; return;}
     const values=ORD.pending?.requestId===id ? ORD.pending.answers : q.answers || {};
+    if(q.service==='humanoid-adoption-assessment' && !['paid','rejected'].includes(q.status) && (await reportServices())?.services?.find(s=>s.id===q.service)?.payment_method==='bank_transfer') {
+      if(stale(t)) return;
+      panel.innerHTML=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2>${deploymentRequest}${requestAnswers(form,values)}`;
+      return;
+    }
     const head=`<p><a href="#reports">Custom reports</a></p><h2 id="db-title">${esc(q.service_name)}</h2><p><b>${esc(human(q.status))}</b> · request ${esc(id)} · revision ${q.revision}</p><p>1. Company information → 2. Our review → 3. Payment link → 4. PDF within ${q.service==='component-manufacturing-study'?'7 days':'24 hours'} of confirmed payment.</p>`;
     const note=q.review_note ? `<div class="notice"><b>Our review:</b> ${esc(q.review_note)}</div>` : '';
     const help=`<p class="lbl">Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>. Estimates, ranges and “Unknown” are welcome: we check whether the information is sufficient before offering payment.</p>`;
@@ -4223,6 +4230,7 @@
     const operationEvidence = d.operation_evidence?.length ? `<details><summary>${d.operation_evidence_frozen ? 'Frozen operation evidence in the submitted scope' : 'Operation evidence to include with this request'}</summary><p>Saved evidence for the tasks in scope is submitted with this revision. Original media and frame bytes are not sent. AI interpretations and team reviews retain their attribution. Later edits do not revise a submitted scope or an issued report.</p><ul>${d.operation_evidence.filter(r => r.kind !== 'scenario').map(r => `<li>${esc(r.data.title)}${r.kind === 'observation' ? ` · ${esc(human(r.data.basis))} · ${esc(r.data.status)} · ${r.data.start_s}–${r.data.end_s} s` : ' · source metadata'}</li>`).join('')}</ul></details>` : '';
     const questions = plItems('question');
     const qs = `<h3>Questions from our review</h3>${questions.length ? `<ul class="pl-list">${questions.map((i) => `<li>${plEditBtn(i)} <span class="lbl">${esc(plStatus('question', i.status))}${i.data.answer ? '' : ' · not answered'}</span></li>`).join('')}</ul>` : '<p class="db-empty">No questions.</p>'}${plAddForm('question', 'Add your own question or note')}`;
+    if(d.payment_method==='bank_transfer' && q?.status!=='paid') return agenteMethod('Your report applies the same AGENTE method to the evidence in this case.')+deploymentRequest+operationEvidence+qs;
     const steps = '<p>1. Your context, tasks and requirements → 2. Our review of whether they are sufficient → 3. Payment link (US$1,000, one-off, no subscription) → 4. The PDF within 24 hours of confirmed payment, with this plan populated from the same professional release.</p>';
     let state_;
     if (!q || ['rejected', 'paid'].includes(q.status) && !d.other_open_request) state_ = q?.status === 'paid' ? `<div class="notice">Paid. ${d.request.order_id ? `<a href="#reports/${esc(d.request.order_id)}">Order and delivery deadline</a>.` : ''} The plan opens here when the diagnostic is delivered.</div>` : (d.other_open_request ? `<div class="notice">Another diagnostic request is open in your account${d.other_open_request.case_id ? ` (<a href="#planner/${esc(d.other_open_request.case_id)}/diagnostic">its case</a>)` : ''}. One request can be open at a time.</div>` : `<button class="btn" type="button" id="pl-diag-start">Request the diagnostic for this case · no payment yet</button>`);

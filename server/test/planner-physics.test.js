@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {setup,operatorSignIn,sendWebhook,T0} from './helpers.js';
+import {setupLegacyDiagnostic as setup,operatorSignIn,sendWebhook,T0} from './helpers.js';
 import {ownerWithCase,write,getCase,purchaseDiagnostic,RELEASE_CONTENT} from './planner-fixtures.js';
 import {issueCredential} from '../src/auth.js';
 import {renderAgenteReport} from '../src/planner/agente-report.js';

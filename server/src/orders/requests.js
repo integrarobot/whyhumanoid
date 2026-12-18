@@ -1,9 +1,10 @@
+import { diagnosticTransferOnly } from '../orders/services.js';
 // Company information is private, versioned and reviewed before any new payment is offered.
 import { automaticDiagnostic, enqueueIntake } from '../reports/automation.js';
 import { HttpError } from '../http.js';
 import { newId } from '../crypto.js';
 import { SUPPORT_EMAIL } from '../support.js';
-import { REPORT_SERVICES, REPORT_SERVICES_BY_ID, checkReportPrice, deliveryPeriod, reportDeliveryHours, reportPrice } from './services.js';
+import { REPORT_SERVICES, REPORT_SERVICES_BY_ID, checkReportPrice, deliveryPeriod, reportDeliveryHours, cardPrice } from './services.js';
 import { INTAKE_VERSION, intakeQuestionnaireFor, sectorLabel, validateIntakeAnswers } from './questionnaire.js';
 import { reportCheckoutState } from './orders.js';
 import { DIVERSIFICATION_ID as DV_ID, INTAKE_VERSION_DV_ES, dvEsPeriod, dvEsPrice, dvEsReviewEmail, dvEsSubmissionEmails, isSpanishForm } from './intake-es.js';
@@ -45,6 +46,7 @@ export async function getRequest(db,id,accountId=null) {
   return result;
 }
 export async function startRequest({db,config,mailer,account,service,now,lang=null}) {
+  if (diagnosticTransferOnly(config, service)) throw new HttpError(409, 'diagnostic_bank_transfer_only');
   if(!companyReport(service)) throw new HttpError(400,'unknown_service');
   if(!intakeReady({config,mailer})) throw new HttpError(503,'requests_unavailable');
   await db.prepare(`INSERT OR IGNORE INTO report_requests(id,account_id,service,status,form_version,created_at,updated_at) VALUES(?,?,?,'draft',?,?,?)`)
@@ -79,6 +81,7 @@ function mailStatement(db,now,{id,kind,to,subject,body},condition,params=[]) {
 // for the request routes and for a Planner case. With `link` (a Planner case), every statement also requires the case
 // write guard of the same transaction, and the transition records the case revision the answers were derived from.
 export function submissionPlan({db,config,account,row,answers,now,link=null}) {
+  if (diagnosticTransferOnly(config, row.service)) throw new HttpError(409, 'diagnostic_bank_transfer_only');
   const id=row.id;
   const spanish=isSpanishForm(row.form_version),version=spanish?row.form_version:INTAKE_VERSION;
   const checked=validateIntakeAnswers(row.service,answers,{final:true,version});
@@ -139,9 +142,9 @@ export async function reviewRequest({db,config,gateway,mailer,id,action,note,rev
   const customer=(await db.prepare('SELECT email FROM accounts WHERE id=?').bind(row.account_id).first()).email;
   const next=action==='approve'?'approved':action==='reject'?'rejected':'needs_information';
   const service=REPORT_SERVICES_BY_ID.get(row.service).name;
-  const es=isSpanishForm(row.form_version)?dvEsReviewEmail({config,id,action,reason,price:dvEsPrice(reportPrice(row.service)),period:dvEsPeriod(reportDeliveryHours(row.service)),support:SUPPORT_EMAIL}):null;
+  const es=isSpanishForm(row.form_version)?dvEsReviewEmail({config,id,action,reason,price:dvEsPrice(cardPrice(row.service)),period:dvEsPeriod(reportDeliveryHours(row.service,cardPrice(row.service).currency)),support:SUPPORT_EMAIL}):null;
   const body=es ? es.body : action==='approve'
-    ? `We have reviewed your information for the ${service} and confirmed that it is sufficient.\n\nYour payment link: ${requestUrl(config,id)}\nSign in with this email address to open the approved request and pay ${reportPrice(row.service).display}${reportPrice(row.service).tax?` ${reportPrice(row.service).tax}`:''}. No subscription is required. The report will be emailed within ${deliveryPeriod(reportDeliveryHours(row.service))} of confirmed payment.\n\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`
+    ? `We have reviewed your information for the ${service} and confirmed that it is sufficient.\n\nYour payment link: ${requestUrl(config,id)}\nSign in with this email address to open the approved request and pay ${cardPrice(row.service).display}${cardPrice(row.service).tax?` ${cardPrice(row.service).tax}`:''}. No subscription is required. The report will be emailed within ${deliveryPeriod(reportDeliveryHours(row.service,cardPrice(row.service).currency))} of confirmed payment.\n\nRequest: ${id}\nQuestions: ${SUPPORT_EMAIL}`
     : `${action==='reject'?'We cannot proceed with this report at present.':'We need more information before we can offer payment.'}\n\n${reason}\n\n${action==='reject'?'Review your request':'Update and resubmit your information'}: ${requestUrl(config,id)}\nNothing has been charged. No report deadline has started.\nQuestions: ${SUPPORT_EMAIL}`;
   const changes=await db.batch([
     db.prepare("UPDATE report_requests SET status=?,draft_json=submitted_json,reviewed_at=?,reviewed_by=?,review_note=?,approved_at=?,approved_revision=?,updated_at=? WHERE id=? AND status='submitted' AND revision=?")

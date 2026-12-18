@@ -206,6 +206,8 @@ export function fixtureWorkbook({ rowsPerTab = 12 } = {}) {
   return values;
 }
 
+// Explicit opt-in for suites exercising historical card orders and their delivery.
+export const setupLegacyDiagnostic = options => setup({ ...options, legacyDiagnosticFixture: true });
 export async function setup({
   // Keep synthetic databases independent from the bundled public company snapshot.
   companyDocuments = [],
@@ -219,6 +221,8 @@ export async function setup({
   workbook = null,
   reportsCheckoutEnabled = true,
   diversificationReady = true,
+  // The legacy order suites simulate the previous card workflow. Production has no such flag.
+  legacyDiagnosticFixture = false,
   legacySpanishFixture = false,
   reportPriceIds = REPORT_PRICES,
   reportPrice = VALID_REPORT_PRICE,
@@ -284,6 +288,7 @@ export async function setup({
     return { id: 'cs_test_fixture', url: 'https://checkout.stripe.com/c/pay/cs_test_fixture' };
   };
   const config = {
+    legacyDiagnosticFixture,
     allowedOrigins: ['https://whyhumanoid.com'],
     premiumUrl: 'https://whyhumanoid.com/premium/',
     stripeMode,

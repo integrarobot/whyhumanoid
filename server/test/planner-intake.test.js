@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { setup, signIn, sendWebhook, subscriptionEvent, operatorSignIn } from './helpers.js';
+import { setupLegacyDiagnostic as setup, signIn, sendWebhook, subscriptionEvent, operatorSignIn } from './helpers.js';
 import { FIXTURES, ownerWithCase, getCase } from './planner-fixtures.js';
 import { INTAKE_SCHEMA,runIntakeSchema } from '../src/planner/intake/schema.js';
 import { readFileSync } from 'node:fs';
