@@ -10,4 +10,4 @@ export const renderServiceNav = (active = null) => `<div class="subscriber-bar">
   <span class="session-status" role="status" hidden></span>
 </nav></div>`;
 
-export const serviceForPath = path => path.startsWith('/planner/') || path === '/deployment-planner/' ? 'planner' : path === '/reports/' || path === '/industrial-diversification/' || path === '/es/diversificacion-industrial/' ? 'reports' : null;
+export const serviceForPath = path => path.startsWith('/planner/') || path === '/deployment-planner/' ? 'planner' : path === '/reports/' || path === '/robot-deployment-report/' || path === '/es/despliegue-de-robots/' || path === '/industrial-diversification/' || path === '/es/diversificacion-industrial/' ? 'reports' : null;
