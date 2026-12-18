@@ -7,6 +7,11 @@ import { readFileSync } from 'node:fs';
 import { CAPABILITIES_PATH, capabilityAnswer } from '../src/capabilities/public.js';
 import { registerCapabilityTool } from '../src/capabilities/mcp.js';
 import { findOffers, offerIndex } from '../src/offers/service.js';
+import { readCapabilities } from '../src/capabilities/public.js';
+import { briefCapabilityAnswer } from '../src/capabilities/brief.js';
+import { answer, plan } from '../src/capabilities/service.js';
+import { readPublicOtherRobots } from '../src/other-robots/public.js';
+import { readPublicSoftware } from '../src/catalogue/software-public.js';
 
 // ---- Capabilities: other interfaces for the same exact robot.
 const published = Object.fromEntries([CAPABILITIES_PATH, '/data/commercial-offers/atlas.json', '/data/other-robots/atlas.json', '/data/software/atlas.json']
@@ -141,4 +146,77 @@ test('find_offers with territory and filters applied after it: the excluded coun
   const none = findOffers(ix, { task: T });
   assert.equal(none.territory_counts, undefined);
   assert.equal(none.total, 9);
+});
+
+// ---- assess_task_feasibility: the territory count (catalogue task search) versus the linked offers it shows.
+const INSPECTION = 'task_industrial_inspection_rounds_v1';
+const OFFERS_PATH = '/data/commercial-offers/atlas.json';
+const excludedFor = (index, territory) => findOffers(index, { task: INSPECTION, territory }).excluded.outside_stated_territory;
+const SCOPE = { search: 'catalogue_task', task_ref: INSPECTION, models: 'all', robot_filter_applied: false, withdrawn: 'removed' };
+
+test('ES: the count keeps its value and scope, the four linked offers are separate and none is in the count', async () => {
+  const full = await ask('assess_task_feasibility', { task: INSPECTION, territory: 'es', detail: 'full' });
+  const brief = await ask('assess_task_feasibility', { task: INSPECTION, territory: 'ES' });
+  const t = full.territory;
+  assert.equal(t.code, 'ES');
+  assert.equal(t.offers_excluded_by_stated_territory, excludedFor(offerIndex(JSON.parse(published[OFFERS_PATH])), 'ES'));
+  assert.deepEqual(t.count_scope, SCOPE);
+  assert.equal(full.offers.length, 4);
+  assert.deepEqual(t.linked_offers, { shown: 4, coverage_not_established: 4, also_in_count: 0, also_in_count_refs: [] });
+  assert.ok(full.offers.every((o) => o.territory_match === 'not_established'), 'unknown coverage is never outside');
+  assert.equal(t.meaning, 'For ES the task-wide count covers all models. Of 4 linked offers shown, 0 are in that count. Unknown coverage is never an exclusion.');
+  assert.ok(t.meaning.length < 150);
+  assert.deepEqual(brief.territory, t);
+});
+
+test('a filtered robot narrows the linked offers only; the count is still task-wide across all models', async () => {
+  const all = await ask('assess_task_feasibility', { task: INSPECTION, territory: 'ES', detail: 'full' });
+  const spot = await ask('assess_task_feasibility', { task: INSPECTION, robot: 'Spot', territory: 'ES', detail: 'full' });
+  assert.equal(spot.territory.offers_excluded_by_stated_territory, all.territory.offers_excluded_by_stated_territory);
+  assert.deepEqual(spot.territory.count_scope, SCOPE);
+  assert.deepEqual(spot.offers.map((o) => o.ref).sort(), ['offer:off_boston_dynamics_spot_lease', 'offer:off_boston_dynamics_spot_purchase']);
+  assert.deepEqual(spot.territory.linked_offers, { shown: 2, coverage_not_established: 2, also_in_count: 0, also_in_count_refs: [] });
+  assert.match(spot.territory.meaning, /covers all models\. Of 2 linked offers shown, 0 are in that count\./);
+  assert.deepEqual((await ask('assess_task_feasibility', { task: INSPECTION, robot: 'Spot', territory: 'ES' })).territory, spot.territory);
+});
+
+test('without a territory nothing is added and the linked offers are the same', async () => {
+  const full = await ask('assess_task_feasibility', { task: INSPECTION, detail: 'full' });
+  const brief = await ask('assess_task_feasibility', { task: INSPECTION });
+  assert.equal(full.territory, undefined);
+  assert.equal(brief.territory, undefined);
+  const withEs = await ask('assess_task_feasibility', { task: INSPECTION, territory: 'ES', detail: 'full' });
+  assert.deepEqual(full.offers, withEs.offers.map(({ territory_match, ...o }) => o));
+  assert.ok(full.offers.every((o) => !Object.hasOwn(o, 'territory_match')));
+});
+
+test('SYNTHETIC overlap: only a shown offer with the counted task, not withdrawn and a stated territory without ES is in the count', async () => {
+  const snap = structuredClone(JSON.parse(published[OFFERS_PATH]));
+  const edit = (id, over) => { for (const o of snap.offers) if (o.offer_id === id) Object.assign(o, over); };
+  edit('off_boston_dynamics_spot_purchase', stated(['US'])); // shown and counted
+  edit('off_boston_dynamics_spot_lease', { ...stated(['FR']), task_ref: 'task_fixture_other_v1' }); // shown, another task
+  edit('off_anybotics_anymal_x_purchase', { ...stated(['US']), offer_status: 'withdrawn' }); // shown, withdrawn
+  edit('off_anybotics_anymal_x_raas', { territory_basis: 'documented_projects', territories: ['FR'] }); // shown, not established
+  const base = excludedFor(offerIndex(JSON.parse(published[OFFERS_PATH])), 'ES');
+  snap.offers.push(offer('zz_outside', { ...stated(['DE']), task_ref: INSPECTION })); // counted, never shown
+  const file = await readCapabilities(site);
+  const live = { offers: offerIndex(snap), other_robots: await readPublicOtherRobots(site), software: await readPublicSoftware(site) };
+  const run = (params) => answer(file, live, plan(file, 'assess_task_feasibility', { task: INSPECTION, territory: 'ES', detail: 'full', ...params }));
+
+  const full = run({});
+  const t = full.territory;
+  assert.equal(t.offers_excluded_by_stated_territory, base + 2);
+  assert.equal(t.offers_excluded_by_stated_territory, excludedFor(live.offers, 'ES'));
+  assert.deepEqual(t.linked_offers, { shown: 4, coverage_not_established: 1, also_in_count: 1, also_in_count_refs: ['offer:off_boston_dynamics_spot_purchase'] });
+  assert.match(t.meaning, /Of 4 linked offers shown, 1 is in that count\./);
+  const match = Object.fromEntries(full.offers.map((o) => [o.ref, o.territory_match]));
+  assert.equal(match['offer:off_boston_dynamics_spot_lease'], 'outside_stated_territory', 'shown outside ES, yet outside the counted task');
+  assert.equal(match['offer:off_anybotics_anymal_x_purchase'], 'outside_stated_territory', 'shown outside ES, yet withdrawn');
+  assert.equal(match['offer:off_anybotics_anymal_x_raas'], 'not_established');
+  assert.ok(!full.offers.some((o) => o.ref === 'offer:off_zz_outside'), 'the list is never filled from the count');
+  assert.deepEqual(briefCapabilityAnswer(full).territory, t);
+
+  const spot = run({ robot: 'Spot' });
+  assert.equal(spot.territory.offers_excluded_by_stated_territory, t.offers_excluded_by_stated_territory);
+  assert.deepEqual(spot.territory.linked_offers, { shown: 2, coverage_not_established: 0, also_in_count: 1, also_in_count_refs: ['offer:off_boston_dynamics_spot_purchase'] });
 });
