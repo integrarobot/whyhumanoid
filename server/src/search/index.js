@@ -229,6 +229,20 @@ function assemblyEvidence(doc) {
   if (!/^https:\/\/\S+$/.test(e.video_url) || !e.section.startsWith(`${doc.link}#`)) return null;
   return Object.fromEntries(ASSEMBLY_FIELDS.map((k) => [k, e[k]]));
 }
+// Client trials, 18 Dec 2026: a qualification served beside the reviewed Kepler note, which stays verbatim. It restates
+// no fact of the note and is served only while the validated evidence is that section and its note still says the
+// robot was not identified, so another company's evidence, or a revised note, never inherits it.
+export const ASSEMBLY_SCOPE_SECTION = '/companies/kepler/#assembly-demonstration';
+const ASSEMBLY_SCOPE_BASIS = 'did not identify the exact robot version or isolate the model\'s contribution.';
+export const ASSEMBLY_SCOPE = Object.freeze({
+  qualifies: 'assembly_evidence',
+  basis: 'assembly_evidence.note_only',
+  exact_robot_version: 'unknown',
+  ai_model_role_in_execution: 'unclear',
+  exclusive_cause: 'not_established',
+  note: 'The note leaves the exact robot version and the AI model’s role at runtime unclear. It does not isolate a single cause.',
+});
+const assemblyScope = (e) => (e && e.section === ASSEMBLY_SCOPE_SECTION && e.title.includes('GPT-6.3 Astra') && e.note.endsWith(ASSEMBLY_SCOPE_BASIS) ? ASSEMBLY_SCOPE : null);
 const namesCompany = (doc, terms) => terms.some((t) => t.alts.some((a) => String(doc.names ?? '').includes(`|${a}|`)));
 const withAssembly = (doc, terms) => (assemblyEvidence(doc) && namesCompany(doc, terms) ? { ...doc, haystack: doc.haystack + doc.assembly_haystack } : doc);
 
@@ -454,6 +468,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     }
     const data = readerValues(doc.dataset, dataOf.get(`${doc.dataset}|${doc.row_id}`));
     const assembly = namesCompany(doc, textTerms) ? assemblyEvidence(doc) : null;
+    const qualification = assemblyScope(assembly);
     // Why a geographic term matched: the recorded field and value, with its region.
     const geography = geoTerms.flatMap((g) => geoReasons(doc, g.geo, { data: dataOf.get(`${doc.dataset}|${doc.row_id}`), tagLabel }));
     let snip = data ? snippet(doc.dataset, data, textTerms, doc.tags.split('|').filter(isKnownTag).map((t) => [FACET_LABELS[t.split(':')[0]], tagLabel(t)])) : null;
@@ -473,7 +488,7 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
       tags: doc.tags.split('|').filter(isKnownTag).map((t) => ({ id: t, label: tagLabel(t), facet: FACET_LABELS[t.split(':')[0]] })),
       snippet: snip,
       ...(geography.length ? { geography } : {}),
-      ...(assembly ? { assembly_evidence: assembly } : {}),
+      ...(assembly ? { assembly_evidence: assembly, ...(qualification ? { assembly_scope: qualification } : {}) } : {}),
       ...(doc.dataset === 'humanoids' ? { verification: verificationForRow(dataOf.get(`${doc.dataset}|${doc.row_id}`) ?? {}) } : {}),
     };
   });
