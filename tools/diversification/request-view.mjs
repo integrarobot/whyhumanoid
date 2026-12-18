@@ -49,7 +49,7 @@ export function requestPageBody() {
 <p class="svc-small">Usaremos estos datos para gestionar tu solicitud y la facturación. <a href="/privacy/" hreflang="en">Política de privacidad</a> (en inglés).</p>
 <button type="submit" class="svc-button" disabled>Enviar solicitud</button></form>
 <p id="dv-result" tabindex="-1" role="status" aria-live="polite"></p></div>
-<p class="svc-small"><a href="${PATHS.es}">Volver a la descripción del informe</a> · <a href="${esc(SAMPLE_PDF)}" type="application/pdf" download>Descargar la muestra (PDF, 20 páginas)</a></p>
+<p class="svc-small"><a href="${PATHS.es}">Volver a la descripción del informe</a> · <a href="${esc(SAMPLE_PDF)}" type="application/pdf" download>Descargar la muestra (PDF, 20 páginas y anexo de competidores)</a></p>
 <div id="dv-request" class="dv-request-box" hidden aria-busy="true">
 <p id="dv-status" role="status" aria-live="polite">Comprobando tu sesión…</p>
 <form id="dv-login" hidden><label for="dv-email">Correo electrónico</label>
