@@ -168,6 +168,8 @@ export const STRETCH_NEXT_GEN_LAUNCH = Object.freeze({
   kind: 'manufacturer_launch_announcement',
   date: '2026-11-03',
   date_basis: 'source_published',
+  // The catalogue models the reviewed mapping links to this launch (robot_scope.refs of cap-stretch-next-gen-upgrades).
+  model_refs: Object.freeze([]),
   source: Object.freeze({
     url: 'https://bostondynamics.com/news/boston-dynamics-launches-next-generation-stretch-robot/',
     title: 'Boston Dynamics launches next-generation Stretch robot',
@@ -217,6 +219,23 @@ export function stretchDisambiguation(models, phrase, { identity: resolved = nul
         'An announcement is not evidence of any installation: the generation of an installed unit needs evidence from that site.',
         others.length ? `It is unrelated to ${listNames(others)}, made by ${new Set(others.map((m) => m.manufacturer)).size === 1 ? 'a different company' : 'other companies'}.` : '',
       ].filter(Boolean).join(' '),
+      ...(launch.model_refs.length ? {} : { model_id_gap: modelIdGap(launch, same) }),
     }],
+  };
+}
+
+// Client trials, 18 Dec 2026: a client still summarised a Boston Dynamics Stretch record ID as the launched generation's
+// ID. This states the gap of this one reviewed announcement mapping only. It is not a rule for other or later records and
+// leaves every record's version as it is: whether a record is a given generation is still stated only by its own version.
+function modelIdGap(launch, same) {
+  return {
+    status: 'no_verified_generation_model_id',
+    generation_model_id: null,
+    scope: 'this_reviewed_announcement_mapping',
+    checked_at: launch.source.checked_at,
+    linked_model_ids: [...launch.model_refs],
+    same_maker_model_ids_not_linked: same.map((m) => m.model_id),
+    source_role: 'launch_announcement_not_model_evidence',
+    note: 'The reviewed mapping of this announcement links no catalogue model ID to the announced generation. Do not label any ID in same_maker_model_ids_not_linked as that generation\'s ID. The launch source is not evidence about any model record.',
   };
 }
