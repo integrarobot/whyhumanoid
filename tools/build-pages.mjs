@@ -805,6 +805,9 @@ function companyPage(c, model) {
   const makerModelCount = orModel(model)?.makerModelsOf(c.path).length ?? 0;
   const news = model.news?.byCompany.get(c.path) ?? [];
   const facts = companyFacts(c);
+  const reviewedSoftware = c.path === '/companies/unitree/' && softwareAtlasExists()
+    ? readSoftwareAtlas().profiles.find((profile) => profile.id === 'unitree-robotskills')
+    : null;
   const link = (f) => [...new Set(c.robotList.map((rb) => rb.record[f]).filter((u) => /^https?:\/\//.test(u ?? '')))];
   const websites = [...new Set([...link('Web'), ...(c.listings ?? []).map(l => l.url), c.integrator?.url, c.orMaker?.url, c.manufacturingIdentity?.company_url].filter((u) => /^https?:\/\//.test(u ?? '')))];
   const resource = !websites.length ? c.companyUrls?.[0] : null;
@@ -841,6 +844,7 @@ ${keyFacts([
     ...(roles.length ? [['Roles in the records', esc(roles.join('; '))]] : []),
     ...(c.countries?.length && !c.robotList.length ? [['Country as recorded', esc(c.countries.join(', '))]] : []),
     ...facts,
+    ...(reviewedSoftware ? [['Reviewed software', `<a href="${profilePath(reviewedSoftware.id)}">${esc(reviewedSoftware.name)}</a>`]] : []),
     ...(e ? [['Identity record', `${esc(e.canonical_name || c.name)}${nz(e.entity_type) ? ` · ${esc(human(e.entity_type))}` : ''}${nz(e.reviewed_at) ? ` · reviewed ${esc(e.reviewed_at)}` : ''}`]] : []),
   ], [...links, ...(sources.length ? ['<a href="#company-sources">Sources ↓</a>'] : [])])}
 </div></div>
