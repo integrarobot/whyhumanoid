@@ -1,0 +1,64 @@
+{
+  "id": "WH-20261218-1215-corte-semanal-del-comparador-de-etf-a-16",
+  "tarea": "Corte semanal del comparador de ETF a 16 de diciembre de 2026 (KOID, BOTZ, ROBO y RBOT), añadido sin modificar el historial",
+  "origen": "Javier, transmitido por Codex el 2026-12-18: corte verificado del 16 de diciembre tras los del 1, el 2 y el 9 de diciembre, con continuidad hasta producción",
+  "fecha": "2026-12-18T12:15:49+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude; revisión del head exacto y verificación en producción por Codex",
+  "cambios": [
+    "Nuevo data/investment/etf-overlap/2026-12-16.json (SHA-256 7a32c6a8e97288a87c6ac0ace3c029852840836090111474823998e6a7a70bed), añadido con tools/etf-overlap-history.mjs append tras una simulación; index.json conserva el 1, el 2 y el 9 de diciembre y añade el 16 de diciembre (SHA-256 3209e225155e0a5ae1eafbc5fa799260e0dab45f364cd2d29911bd452f14971e), idénticos al paquete entregado en cuatro bloques (SHA-256 del paquete 7214a5d3…3033), decodificado fuera de Git sobre la base de main e019dc33bd7c54f1db3c31e6ed187825d399c6b2.",
+    "Nueva dirección permanente /investment/etf-overlap/four-funds/2026-12-16/ en el sitemap y en tools/permalinks.json; se conservan las de los cortes del 1, el 2 y el 9 de diciembre.",
+    "En el selector de /investment/, los seis pares de los cuatro fondos toman el corte del 16 de diciembre y nunca se combinan fechas; los resultados siguen ocultos hasta elegir los dos fondos. Se mantienen el registro de once fondos (ARKQ, BOTT, BOTZ, HUMN, IBOT, KOID, RBOT, ROBO, ROBOTS, ROBT y WDRN), con ROBOTS solo como identidad, y el selector aparte de rentabilidades con TORK.",
+    "Las 28 fichas de empresa con valores exactos muestran «ETF holdings (16 Dec 2026)»; el bloque de posiciones en ETF es el único cambio de cada ficha. Sin altas ni bajas de posiciones de renta variable y sin clases nuevas (270 referencias de clasificación).",
+    "Dos descriptores de RBOT revisados con evidencia primaria sin cambiar la clase de acción ni la categoría: Dobot (CNE100006QF7) conserva las mismas acciones H, y HKEX indica que el lote de negociación pasó de 200 a 100 acciones H el 11 de diciembre; ESAB (US29605J1060) conserva sus acciones ordinarias y su papel de automatización industrial, confirmado por sus presentaciones ante la SEC.",
+    "Sin cambios de bytes en 2026-12-01.json, 2026-12-02.json, 2026-12-09.json, el archivo original de dos fondos (data/investment/etf-overlap.json y /investment/etf-overlap/2026-12-02/), el índice de grupos ni los JSON de los tres grupos; las páginas de los cortes anteriores y de grupos solo cambian en la navegación por fechas.",
+    "Las pruebas que fijaban el corte activo del 9 de diciembre lo comprueban ahora como corte histórico y fijan aparte el corte activo del 16 de diciembre (pares, filas y totales por categoría de los cuatro fondos). Las carteras originales completas y la auditoría siguen en local."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Compare Robotics ETFs",
+      "url": "https://whyhumanoid.com/investment/#etf-comparator"
+    },
+    {
+      "etiqueta": "Corte del 16 de diciembre de 2026",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/four-funds/2026-12-16/"
+    },
+    {
+      "etiqueta": "Historial de cortes",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/"
+    },
+    {
+      "etiqueta": "Archivo original de dos fondos, 2 de diciembre de 2026",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/2026-12-02/"
+    },
+    {
+      "etiqueta": "PR990",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/990"
+    },
+    {
+      "etiqueta": "CI requerida 50279522178",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/50279522178"
+    },
+    {
+      "etiqueta": "Fusión 05beaca8",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/05beaca854c779a6bd8417b3039523ca68504777"
+    },
+    {
+      "etiqueta": "Pages 50283202986",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/50283202986"
+    }
+  ],
+  "despliegue": [
+    "PR990 fusionado con fusión normal fijada al head revisado 41738a367c10fd9f8ed577ea5d5b2f2375994cf4, con la CI requerida 50279522178 en verde (test y dependency-audit); commit de fusión 05beaca854c779a6bd8417b3039523ca68504777.",
+    "Pages 50283202986 publicó correctamente ese commit de fusión. Datos públicos derivados: sin Worker, D1, importación ni escritura en el maestro."
+  ],
+  "verificaciones": [
+    "Local en el head: suites de ETF con 60 pruebas, 59 correctas, 0 fallos y 1 omitida (la que necesita la auditoría privada ETF_OVERLAP_AUDIT); etf-overlap.mjs --check, etf-overlap-build.mjs --check (sitio y fixture de auditoría) y fixtures del historial --check; etf-overlap-history --check contra origin/main (4 cortes, activo 2026-12-16, solo añadido); etf-overlap-groups --check (3 grupos, sin cambios); check-csp sin problemas, test-csp 7/7 y check-public correcto; 0 líneas <option> y 0 líneas con TORK cambiadas.",
+    "Recálculo independiente sobre el fichero añadido, por clase de acción exacta y sumando los pesos mínimos declarados: KOID/BOTZ 17 y 21.04000%, KOID/ROBO 16 y 19.75000%, KOID/RBOT 11 y 7.22478%, BOTZ/ROBO 28 y 28.66000%, BOTZ/RBOT 25 y 17.62036%, ROBO/RBOT 39 y 26.05303%, cada solapamiento igual a la suma de mínimos de sus valores compartidos; los 28 totales por categoría coinciden con las cifras independientes y ninguno queda sin clasificar; 440 filas oficiales (59 + 85 + 80 + 216), 367 líneas de renta variable y 270 referencias de clasificación; las 28 claves de pesos por ficha son las mismas que el 9 de diciembre.",
+    "Codex, en el head exacto: instantánea e índice idénticos a los bytes auditados y preparados; seis pares, recuentos y enlaces oficiales correctos en la portada y la página fechada; 19 grupos de navegador a 320, 390 y 1440 px con y sin JavaScript, con los seis pares de cada una de las cuatro fechas en el selector de historial y el archivo KOID/BOTZ del 2 de diciembre; registro de once fondos, ROBOTS solo como identidad, selector de rentabilidades con TORK, título y hojas de estilo conservados; los nueve ficheros congelados iguales a los bytes previos.",
+    "Producción, verificada por Codex el 2026-12-18 a las 12:15:08 (Europe/Madrid): instantánea desplegada con SHA-256 7a32c6a8e97288a87c6ac0ace3c029852840836090111474823998e6a7a70bed e índice con SHA-256 3209e225155e0a5ae1eafbc5fa799260e0dab45f364cd2d29911bd452f14971e, iguales al candidato auditado; cuatro cortes fechados (1, 2, 9 y 16 de diciembre) y 270 referencias de clasificación; misma fecha de cartera oficial del emisor para KOID, BOTZ (EE. UU.), ROBO (EE. UU.) y RBOT USD de Londres (ISIN IE00BYZK4552); 440 filas oficiales (59, 85, 80 y 216), 367 líneas de renta variable, ninguna alta ni baja; seis pares con sus enlaces oficiales en /investment/ y en la página fechada; 19 grupos de navegador a 320, 390 y 1440 px con y sin JavaScript; nueve ficheros congelados idénticos (tres JSON semanales previos, JSON y HTML originales de dos fondos quitando solo la meta de agentes que inyecta el borde, índice de grupos y tres JSON de grupo); registro de once fondos, ROBOTS solo como identidad y selector de rentabilidades con TORK intactos; en las 28 fichas solo cambia el bloque de posiciones en ETF."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para este corte; Codex y Javier confirman el aviso y la entrega."
+}
