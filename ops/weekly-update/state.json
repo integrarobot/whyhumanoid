@@ -7631,6 +7631,23 @@
       }
     },
     {
+      "plan_id": "WP-20261218-lerobot-reader-01",
+      "plan": "ops/weekly-update/plans/WP-20261218-lerobot-reader-01.json",
+      "editions": [
+        "source:undated:lerobot-reader"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 3,
+      "private_cells": 3,
+      "public_plan_sha256": "a9576d4858235882647e0f27d251bcbf7704707e99bae070f2836f7696602603",
+      "scope": "Simulators only. Set the LeRobot browser launch route and review date. Keep the profile identifier and all other fields.",
+      "private_payload": {
+        "sha256": "eeb68395e145949d525dee7ec77919439aafeadc4ae7357f70c339c1a212e1a4",
+        "channel": "Private task directory outside Git, retained by the native writer."
+      }
+    },
+    {
       "plan_id": "WP-20261215-research-cases-trust-02",
       "plan": "ops/weekly-update/plans/WP-20261215-research-cases-trust-02.json",
       "editions": [
