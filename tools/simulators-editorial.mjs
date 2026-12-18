@@ -11,6 +11,9 @@ export const EDITORIAL_PATH = 'tools/simulators/editorial.json';
 
 // Where each workbench adapter's own labels are written: source HTML plus the scripts that render options.
 const labSources = {
+  pinocchio: ['tools/simulators/pinocchio.html', 'simulators/assets/pinocchio/lab.js'],
+  pythonrobotics: ['tools/simulators/pythonrobotics.html', 'simulators/assets/pythonrobotics/lab.js'],
+  rapier: ['tools/simulators/rapier.html', 'simulators/assets/rapier/lab.js'],
   g1: ['tools/simulators/humanoid-workcell.html', 'simulators/assets/workcell/workcell.js'],
   asimov: ['tools/simulators/asimov-1.html', 'simulators/assets/locomotion-lab.js'],
   physical: ['tools/simulators/physical.html', 'simulators/assets/physical-lab.js'],

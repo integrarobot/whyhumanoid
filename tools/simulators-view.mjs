@@ -48,6 +48,9 @@ export const versionedSimulatorReviews = () => JSON.parse(read("data/simulators/
 
 export const simulatorPath = (slug) => `/simulators/${slug}/`;
 export const experimentPaths = {
+  pinocchio: ["/simulators/labs/pinocchio/", "Run the arm torque test", "Runs in your browser"],
+  pythonrobotics: ["/simulators/labs/pythonrobotics/", "Run the PythonRobotics route planner", "Runs in your browser"],
+  rapier: ["/simulators/labs/rapier/", "Run the Rapier grip test", "Runs in your browser"],
   mujoco: ["/simulators/#task-lab", "Run the MuJoCo task lab", "Runs in your browser"],
   pybullet: ["/simulators/?physical_engine=bullet#task-lab", "Run the Bullet physical lab", "Bullet / Ammo computes in your browser; PyBullet recordings are separate"],
   newton: ["/simulators/#newton", "Inspect Newton CPU output", "Recorded CPU run"],
@@ -118,7 +121,7 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
     .replace(/(<section id="(humanoid|experiment|newton)"[\s\S]*?)(<\/section>)/g, (all, open, id, close) => `${open}${atlas.ecosystem ? renderContinue(atlas.ecosystem, [{ humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id]], { heading: 'h3' }) : ''}${close}\n${renderLabGuide(ed, { humanoid: 'calvin', experiment: 'ramp', newton: 'newton' }[id], { heading: 'h3' })}`);
   const content = `<div class="page simulators-lab">
 <header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>${renderHero(ed, atlas.simulators.length)}</p></div></header>
-<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulation tools</a><a href="#robotics-tools">12 tools for a grasp</a><a href="#how-it-works">How it works</a><a href="#business-uses">For companies</a><a href="#guide-g1">G1 guide</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="/simulators/labs/rapier/">Rapier grip test</a><a href="/simulators/labs/pythonrobotics/">PythonRobotics routes</a><a href="#create-your-own">Create your own</a><a href="#engines">All ${atlas.simulators.length} simulation tools</a><a href="#robotics-tools">12 tools for a grasp</a><a href="#how-it-works">How it works</a><a href="#business-uses">For companies</a><a href="#guide-g1">G1 guide</a>${atlas.ecosystem ? '<a href="#find-your-setup">Find your setup</a>' : ''}<a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
 <section id="workcell-planning" class="featured-lab" aria-label="Unitree G1 workcell planner"><header class="featured-lab-heading"><h2>Unitree G1 workcell planner</h2></header>
 ${workcell}
 ${renderLabGuide(ed, 'g1', { heading: 'h3' })}
@@ -167,6 +170,9 @@ export function simulatorLabPage(name) {
   return { title, description, head, body: `<div class="simulator-workbench simulator-${name}">${main}\n${renderLabGuide(ed, id)}</div>` };
 }
 const labQuickMarkers = {
+  pinocchio: '<section class="bl-lab"',
+  pythonrobotics: '<section class="bl-lab"',
+  rapier: '<section class="bl-lab"',
   'asimov-1': '<section class="locomotion-lab"', uaibot: '<div class="workbench">', bambot: '<div class="workbench">', reachy: '<div class="workbench">',
   native: '<section class="lab"', 'manipulation-runs': '<section class="lab"', 'rwm-lite': '<section class="panel forecast-panel"', 'palletizing-flow': '<section data-palletizing-lab',
 };

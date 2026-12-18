@@ -9,7 +9,7 @@ const ui=readFileSync(new URL('../simulators/assets/simulator-workbench.js',impo
 
 test('all owned laboratories retain their real parameter controls in the shared shell',()=>{
   assert.equal(new Set(workbenchProfiles.map(p=>p.id)).size,workbenchProfiles.length);
-  assert.equal(workbenchProfiles.length,14);
+  assert.equal(workbenchProfiles.length,17);
   for(const id of ['g1','asimov','physical','guided','bambot','reachy','uaibot','native','forecast','calvin','ramp','newton','palletizing','manipulation'])assert.ok(workbenchProfiles.some(p=>p.id===id),`adapter ${id} is preserved`);
   for(const name of ['landing',...workbenchLabPages]){
     const html=name==='landing'?simulatorLanding(simulatorsAtlas()):simulatorLabPage(name).body;
