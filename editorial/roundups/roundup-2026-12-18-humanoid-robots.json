@@ -1,0 +1,39 @@
+{
+  "id": "roundup-2026-12-18-humanoid-robots",
+  "title": "Humanoid robot news, 12–18 December 2026",
+  "publication": "Integrarobot",
+  "published_on": "2026-12-18",
+  "language": "en",
+  "review": {
+    "status": "reviewed",
+    "by": "Codex",
+    "evidence": "Checked the five items against the Spanish radar and their sources, preserving sequence, reporting dates, evidence stages, attributions and direct links."
+  },
+  "items": [
+    {
+      "position": 1,
+      "headline": "Hanjin and GS E&C plan a three-month door-to-door robot delivery pilot",
+      "body_markdown": "**14 December.** Hanjin told Yonhap that it signed a memorandum with GS E&C and staged a demonstration in Yongin, South Korea, on 11 December. They showed a humanoid collecting parcels, navigating the complex and completing a delivery. The planned service would use lifts to reach individual apartment doors. The companies plan a three-month trial in an occupied complex starting in March 2027. The robot model, delivery metrics, intervention rates and access failures remain to be established.\n\n[Yonhap, reporting information from Hanjin](https://www.yna.co.kr/amp/view/AKR20261214039200030) · [Herald Business, reporting information from GS E&C](https://biz.heraldcorp.com/article/10968243)"
+    },
+    {
+      "position": 2,
+      "headline": "Agility sets 6 January for Digit 5’s first public prototype demo",
+      "body_markdown": "**15 December.** Agility announced that it will demonstrate a Digit 5 prototype live at CES in Las Vegas. The new information is the date of the first public in-person demo, after the model was announced in September. Agility still targets early customer access in the first half of 2027 and general availability by the end of that year. The new tasks it will show and the timing of the first deliveries remain to be seen.\n\n[Agility Robotics](https://www.agilityrobotics.com/content/agility-robotics-to-showcase-next-generation-humanoid-robot-digit-5-at-ces-2027)"
+    },
+    {
+      "position": 3,
+      "headline": "Seoul National University opens a humanoid robotics research and testing centre",
+      "body_markdown": "**17 December.** The university confirmed that it opened SHARC on 16 December. The opening featured five demonstrations, including one using ROBOTIS’s AI Sapiens. The centre signed a two-year agreement with the Korea Institute for Robot Industry Advancement to collaborate on test infrastructure, data and standards for evaluating safety and performance. The protocols and the terms of access for companies remain to be set out.\n\n[Seoul National University](https://eng.snu.ac.kr/communication/promotion/news?bbsidx=8621&md=v)"
+    },
+    {
+      "position": 4,
+      "headline": "Twelve teams compete on the same humanoid platform in Changsha",
+      "body_markdown": "**17 December.** The RoboCup Asia-Pacific tournament opened at Hunan University. All twelve teams use the competition version of the Z01, a biped from Zoomlion subsidiary ZValley. The manufacturer announced that its RobotOps system would serve as the common platform. Rednet reports that the competition rules exclude remote control. Shared hardware makes it easier to compare algorithms during the event. The results and any reusable protocols are still to be seen.\n\n[Zoomlion release](https://www.prnewswire.com/news-releases/zoomlions-z01-humanoid-robots-and-robotops-platform-to-power-robocup-asia-pacific-changsha-invitational-2026-302968025.html) · [Rednet’s opening report](https://hn.rednet.cn/content/646056/51/16579547.html)"
+    },
+    {
+      "position": 5,
+      "headline": "LG Display previews a humanoid face display with eye tracking",
+      "body_markdown": "**13 December.** LG Display announced that it will show its Real-Face Display at CES 2027. The supplier says the display adjusts gaze and expressions to the viewer’s position and can switch to a text display mode. It is a human–robot interaction component announced for exhibition. Which manufacturers will integrate it and how it performs across viewing angles, lighting conditions and distances remain open questions.\n\n[LG Display](https://www.lgdisplay.com/eng/company/media-center/latest-news?contentId=5605)"
+    }
+  ]
+}
