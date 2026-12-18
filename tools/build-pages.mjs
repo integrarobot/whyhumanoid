@@ -1655,15 +1655,22 @@ function investmentCategory(model) {
   const { meta } = model.directory('stocks');
   const company = new Map(model.companies.flatMap((co) => (co.listings || []).map((l) => [l, co])));
   const funded = model.robots.filter((rb) => known(rb.record.Valuation) || known(rb.record.Rounds) || known(rb.record.Investors));
-  const body = `${categoryHead(c, model)}
+  const titles = caseTitles(model.cases);
+  const records = new Map(model.cases.map(k => [k.id, k]));
+  const casesFor = r => [...new Set(model.depPreview.filter(d =>
+    [d.organization_name,d.manufacturer].some(n => n && n.toLowerCase() === r.name.toLowerCase())
+  ).map(d => records.get(d.deployment_id ?? d.record_id)).filter(Boolean))].map(k =>
+    `<a href="${casePath(k)}">${esc(titles.get(k.slug))}</a>`);
+  const body = `${categoryHead({...c, gap:'Funding history covers selected events. Individual maker profiles also record valuations, rounds and investors where available.'}, model)}
+<nav class="jump" aria-label="Investment guide"><a href="#landscape">Investment landscape</a><a href="#technology">Technology &amp; bottlenecks</a><a href="#exposure">Humanoid exposure</a><a href="#hypotheses">Sector hypotheses</a><a href="#emerging">Emerging opportunities</a><a href="#investor-glossary">Investor glossary</a><a href="#desk">Listed companies</a><a href="#comparator">Compare</a><a href="#theses">Theses</a><a href="#etf-comparator">ETFs</a><a href="#funding-history">Funding</a></nav>
 ${renderThesisOffer()}
-${renderInvestmentDesk(DESK, { rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length, etf: true })}
+${renderInvestmentDesk(DESK, { casesFor, rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length, etf: true })}
 ${ETF4 ? renderEtfOverlap4(ETF4.x, { pathOf: etfPathOf(model, ETF4.x), archive: etfArchive(), history: etfHistory(ETF4.x.as_of), selector: renderEtfLandingSelector(ETF_PAIRS, { pathOfSource: etfPathOfSource(model) }) }) : renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
 ${renderFundingTracker(FUNDING)}
 <section id="funding"><h2>Funding recorded for humanoid makers <span class="dim">(${funded.length} robots)</span></h2>${dirTable(funded.sort((a, b) => a.lab.localeCompare(b.lab)), [['Robot', (rb) => `<a href="${rb.path}">${esc(rb.name)}</a> <span class="dim">by ${esc(rb.lab)}</span>`], ['Valuation', (rb) => fundingValue(rb.record.Valuation)], ['Rounds', (rb) => text(rb.record.Rounds)], ['Investors', (rb) => text(rb.record.Investors)]])}
 <p class="key">From the free Humanoids catalogue, as recorded with its sources on each robot page.</p></section>
 <p class="meta">Snapshots: Stocks ${esc(String(model.previewSnapshot).slice(0, 10))}, Humanoids ${esc(model.snapshot)}.</p>`;
-  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `${investmentHead()}${etfHead()}${etfSelHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}${etfTail()}`, wide: true });
+  return catPage(c, model, body, `${meta.entries_total} listed companies exposed to humanoid robotics, ${DESK.theses.length} dated investment theses from their publishers, market data and the funding recorded for ${funded.length} humanoid robots, free.`, { head: `<link rel="stylesheet" href="/assets/investment-guide.css?v=${assetVersion('assets/investment-guide.css')}">${investmentHead()}${etfHead()}${etfSelHead()}${fundingHead()}`, tail: `${investmentTail(false)}${fundingTail()}${etfTail()}`, wide: true });
 }
 
 // Other Robots (Javier, 1 Dec 2026, phase 1): once the reviewed atlas is published (data/other-robots/atlas.json,
