@@ -960,13 +960,13 @@ function serviceHtml(id, { showSamples = false } = {}) {
   if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the questionnaire and invoice you for payment by bank transfer once we receive your answers. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="${sv.delivery ? deploymentPaths.en : '/reports/'}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
-function categoryHead(c, model, extra = '') {
+function categoryHead(c, model, extra = '', aside = '') {
   return `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity">
-<p class="kicker">Category ${CATEGORIES.indexOf(c) + 1} of ${CATEGORIES.length}${accessBadge(c)}</p>
+${aside ? '<div class="deployment-intro"><div>' : ''}<p class="kicker">Category ${CATEGORIES.indexOf(c) + 1} of ${CATEGORIES.length}${accessBadge(c)}</p>
 <h1>${esc(c.label)}</h1>
 <p class="lede">${esc(c.summary)}</p>
-${c.gap ? `<p class="gap"><b>Coverage:</b> ${esc(c.gap)}</p>` : ''}${extra}${EVOLUTION.has(c.id) ? `\n${renderEvolutionSection(EVOLUTION.get(c.id))}` : ''}`;
+${c.gap ? `<p class="gap"><b>Coverage:</b> ${esc(c.gap)}</p>` : ''}${extra}${aside ? `</div>${aside}</div>` : ''}${EVOLUTION.has(c.id) ? `\n${renderEvolutionSection(EVOLUTION.get(c.id))}` : ''}`;
 }
 // Evolution charts (Javier, 24 Nov 2026): the large chart of each of the seven sections, first after the page header,
 // from data/evolution/charts.json (tools/export-evolution.mjs). The same chart model feeds the home carousel.
@@ -1191,7 +1191,7 @@ function deploymentsCategory(model) {
   const c = CATEGORIES_BY_ID.get('deployments');
   const body = renderDeploymentsCategory({
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
-    head: categoryHead(c, model, `<aside class="note" aria-label="Robot deployment report">
+    head: categoryHead(c, model, '', `<aside class="note" aria-label="Robot deployment report">
 <strong>Which robot could handle your task?</strong> Get a shortlist of robots and integrators, a cost comparison and a pilot plan for your site. US$1,000 one-off. No subscription required.
 <div class="cta"><a href="/app/#reports?service=humanoid-adoption-assessment">Request a robot deployment report</a> <a href="/robot-deployment-report/">See what’s included and 10 examples</a></div>
 </aside>`), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
@@ -1203,7 +1203,7 @@ function deploymentsCategory(model) {
     offersPath: offersFor(model) ? OFFERS_PATH : null,
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · whyhumanoid', head: `<link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}${robotScopeSnapshot() ? `<link rel="stylesheet" href="/assets/robot-scope.css?v=${assetVersion('assets/robot-scope.css')}">\n` : ''}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/deployment-data-pilot.css?v=${assetVersion('assets/deployment-data-pilot.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
+    title: 'Deployments: every robot deployment case, with status and sources · whyhumanoid', head: `<link rel="stylesheet" href="/assets/deployment-intro.css?v=${assetVersion('assets/deployment-intro.css')}"><link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}${robotScopeSnapshot() ? `<link rel="stylesheet" href="/assets/robot-scope.css?v=${assetVersion('assets/robot-scope.css')}">\n` : ''}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/deployment-data-pilot.css?v=${assetVersion('assets/deployment-data-pilot.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
   });
 }
 function casePages(model) {
