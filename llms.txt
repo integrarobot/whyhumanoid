@@ -79,7 +79,7 @@ Read `evidence_stage` before using a claim: a demonstration or proof of concept 
 - [Companies](https://whyhumanoid.com/companies/): Public company profiles with links to robots and deployment evidence.
 - [Blog](https://whyhumanoid.com/blog/): Integrarobot articles about humanoids and physical AI.
 - [News](https://whyhumanoid.com/news/): Dated news briefs with links to the original reporting.
-- [Wiki](https://whyhumanoid.com/wiki/): Robotics concepts with numbered references: actuation, robot mechanics, perception and sensing, locomotion and control, and robot learning.
+- [Wiki](https://whyhumanoid.com/wiki/): Robotics concepts with numbered references: actuation, robot mechanics, perception and sensing, locomotion and control, robot learning, and deployment and operations.
 
 ## Answers
 
@@ -94,38 +94,67 @@ Source-linked answers derived from the public snapshots, with filters, denominat
 ## Wiki articles
 
 - [Actuator](https://whyhumanoid.com/wiki/actuator/): An actuator converts supplied energy into mechanical force or motion.
+- [Autonomous mobile robots and automated guided vehicles](https://whyhumanoid.com/wiki/amr-and-agv/): Automated guided vehicles (AGVs) and autonomous mobile robots (AMRs) are driverless vehicles that move material.
 - [Backdrivability](https://whyhumanoid.com/wiki/backdrivability/): Backdrivability is the ability of a transmission’s output to drive its input when an external load is applied.
+- [Behavior cloning](https://whyhumanoid.com/wiki/behavior-cloning/): Behavior cloning trains a policy by supervised learning on pairs of observations and the actions an expert took.
+- [Bill of materials](https://whyhumanoid.com/wiki/bill-of-materials/): A bill of materials (BOM) lists the raw materials, parts and subassemblies needed to make one version of a product.
 - [Bipedal locomotion](https://whyhumanoid.com/wiki/bipedal-locomotion/): Bipedal locomotion moves a robot using two legs and a changing sequence of contacts with the environment.
 - [Center of mass](https://whyhumanoid.com/wiki/center-of-mass/): The center of mass is the mass-weighted average position of a body's material.
 - [China’s legged-robot export controls](https://whyhumanoid.com/wiki/china-legged-robot-export-controls/): China’s November 2026 notice adds export licensing for specified legged-robot hardware, integrated joints, software and technologies, effective 29 December 2026.
+- [Collaborative robot](https://whyhumanoid.com/wiki/collaborative-robot/): A collaborative robot, or cobot, is a robot designed for applications in which people and robots can share a workspace.
 - [Computer vision](https://whyhumanoid.com/wiki/computer-vision/): Computer vision uses computational methods to infer information about a scene from images or image sequences.
+- [Control policy](https://whyhumanoid.com/wiki/control-policy/): In robotics and reinforcement learning, a policy is the rule that selects actions from observations, goals and sometimes a history of past observations.
 - [Cycloidal drive](https://whyhumanoid.com/wiki/cycloidal-drive/): A cycloidal drive is a rotary transmission that uses eccentric motion and engagement between a lobed disc or gear and surrounding pins or rollers to obtain speed reduction.
+- [Data flywheel](https://whyhumanoid.com/wiki/data-flywheel/): A data flywheel is the hypothesis that deployed robots generate useful examples, those examples improve the model, and the improved model supports more deployments that generate more data.
 - [Degrees of freedom](https://whyhumanoid.com/wiki/degrees-of-freedom/): The number of degrees of freedom (DOF) of a robot is the number of independent coordinates needed to describe its configuration.
+- [Dexterous robot hand](https://whyhumanoid.com/wiki/dexterous-hand/): A dexterous robot hand can change the position or orientation of an object through coordinated finger contacts, not only hold it.
+- [Diffusion Policy](https://whyhumanoid.com/wiki/diffusion-policy/): Diffusion Policy is a method for learning visuomotor robot policies that generates actions by iteratively denoising a random sample, conditioned on recent observations.
 - [Domain randomization](https://whyhumanoid.com/wiki/domain-randomization/): Domain randomization varies selected properties of simulated training environments so that a model or control policy learns across multiple conditions.
+- [Edge inference](https://whyhumanoid.com/wiki/edge-inference/): Edge inference runs a trained model close to where data is captured, on the robot itself or on a nearby server, instead of in a distant data center.
+- [Egocentric video](https://whyhumanoid.com/wiki/egocentric-video/): Egocentric video records an activity from the point of view of the person doing it, usually with a camera on the head or chest.
+- [Embodiment gap](https://whyhumanoid.com/wiki/embodiment-gap/): The embodiment gap is the set of differences between the body that produced a behavior and the body expected to reproduce it: geometry, joints, sensors, actuation limits and the forces each can apply.
 - [End effector](https://whyhumanoid.com/wiki/end-effector/): An end effector is the working device at the end of a robot manipulator that acts on an object or its surroundings.
+- [Fleet utilization](https://whyhumanoid.com/wiki/fleet-utilization/): Fleet utilization is the share of a fleet’s available time spent on a defined activity.
+- [Force-torque sensor](https://whyhumanoid.com/wiki/force-torque-sensor/): A six-axis force-torque sensor measures the three components of force, in newtons, and the three components of moment, in newton meters, acting through it relative to its own reference frame.
 - [Gear ratio](https://whyhumanoid.com/wiki/gear-ratio/): Gear ratio describes the relationship between the speeds of connected rotating elements.
+- [Human in the loop](https://whyhumanoid.com/wiki/human-in-the-loop/): A robot system has a human in the loop when a person takes part in a decision or action: validating a classification, authorizing a motion or taking control.
 - [Humanoid robot](https://whyhumanoid.com/wiki/humanoid-robot/): A humanoid robot has a body or upper body whose arrangement resembles parts of the human form, commonly a torso, arms and hands.
 - [Imitation learning](https://whyhumanoid.com/wiki/imitation-learning/): Imitation learning is the learning of a policy from demonstrations of behavior.
 - [Inertial measurement unit](https://whyhumanoid.com/wiki/inertial-measurement-unit/): An inertial measurement unit (IMU) combines inertial sensors, commonly three-axis accelerometers and gyroscopes, to report specific force and angular velocity.
 - [Lidar](https://whyhumanoid.com/wiki/lidar/): Lidar, short for light detection and ranging, is an active sensing technique that uses emitted laser light and detected returns to measure distance.
+- [Lidar versus vision-only perception](https://whyhumanoid.com/wiki/lidar-versus-vision-only-perception/): Robots can measure the geometry of their surroundings with Lidar, which emits laser light and times its return, or with cameras alone, which infer depth from stereo, motion or learned models.
 - [Linear actuator](https://whyhumanoid.com/wiki/linear-actuator/): A linear actuator produces force and displacement along a straight axis.
+- [Long-horizon tasks](https://whyhumanoid.com/wiki/long-horizon-tasks/): A long-horizon task requires a robot to chain many decisions or skills whose effects constrain later steps, such as tidying a room or assembling a product.
+- [Mean time between failures](https://whyhumanoid.com/wiki/mean-time-between-failures/): Mean time between failures (MTBF) is the average operating time between failures of a repairable system.
 - [Mechanical transmission](https://whyhumanoid.com/wiki/mechanical-transmission/): A mechanical transmission carries motion and forces between a drive and a load.
+- [Moravec’s paradox](https://whyhumanoid.com/wiki/moravecs-paradox/): Moravec’s paradox is the observation, associated with roboticist Hans Moravec, that how hard a task is for people predicts poorly how hard it is to automate: abstract reasoning such as playing chess proved comparatively easy for computers, while perception and everyday motor skills proved hard.
+- [Motion capture](https://whyhumanoid.com/wiki/motion-capture/): Motion capture reconstructs the positions and orientations of a body’s segments over time, using cameras with markers, markerless video, inertial sensors or instrumented gloves.
+- [Neodymium-iron-boron magnet](https://whyhumanoid.com/wiki/neodymium-iron-boron-magnet/): Neodymium-iron-boron (NdFeB) magnets are rare-earth permanent magnets with a high maximum energy product, which lets compact electric motors produce strong magnetic fields in little volume.
+- [Payload and duty cycle](https://whyhumanoid.com/wiki/payload-and-duty-cycle/): A robot’s payload is the mass it can handle under stated conditions of reach, center-of-gravity position, speed and orientation.
 - [Physical AI](https://whyhumanoid.com/wiki/physical-ai/): Physical AI is an umbrella term for artificial-intelligence systems that use observations to guide action in the physical world.
 - [Planetary gearbox](https://whyhumanoid.com/wiki/planetary-gearbox/): A planetary gearbox is an epicyclic transmission containing a central sun gear, planet gears, an outer ring gear and a carrier supporting the planets.
 - [Planetary roller screw](https://whyhumanoid.com/wiki/planetary-roller-screw/): A planetary roller screw converts relative rotary motion into axial motion using threaded rollers between a threaded shaft and a nut.
+- [Proprioception](https://whyhumanoid.com/wiki/proprioception/): In robotics, proprioception is the information a robot has about its own state, such as joint positions and velocities, motor currents and body orientation.
+- [Quasi-direct drive](https://whyhumanoid.com/wiki/quasi-direct-drive/): A quasi-direct drive (QDD) actuator pairs a high-torque electric motor with a low-ratio transmission, usually a single reduction stage, instead of a high-ratio gearbox.
 - [Reinforcement learning](https://whyhumanoid.com/wiki/reinforcement-learning/): Reinforcement learning is a framework for learning behavior that maximizes expected accumulated reward through interaction with an environment.
+- [RGB-D camera](https://whyhumanoid.com/wiki/rgb-d-camera/): An RGB-D camera provides a color image together with a depth image in which each pixel holds a distance estimate.
 - [Robot kinematics](https://whyhumanoid.com/wiki/robot-kinematics/): Robot kinematics describes the geometry of motion.
+- [Robotics as a service](https://whyhumanoid.com/wiki/robotics-as-a-service/): Robotics as a service (RaaS) is a commercial model in which a customer pays for the use of a robotic solution, or for the service it delivers, through subscriptions, rental or payments per use or per result, instead of buying the robots outright.
 - [Rotary actuator](https://whyhumanoid.com/wiki/rotary-actuator/): A rotary actuator produces torque and angular motion about an axis.
 - [Sim-to-real transfer](https://whyhumanoid.com/wiki/sim-to-real-transfer/): Sim-to-real transfer is the use on physical hardware of a model or control policy developed in simulation.
 - [Simulation-based robot evaluation](https://whyhumanoid.com/wiki/simulation-based-robot-evaluation/): Simulation-based robot evaluation uses repeatable virtual trials to measure a robot policy or system under specified conditions.
 - [Simultaneous localization and mapping](https://whyhumanoid.com/wiki/slam/): Simultaneous localization and mapping (SLAM) is the joint estimation of a moving robot’s or sensor’s state and a representation of its surroundings.
 - [Strain-wave gearing](https://whyhumanoid.com/wiki/strain-wave-gearing/): Strain-wave gearing is a transmission principle in which controlled elastic deformation moves the engagement between a flexible toothed member and a rigid toothed ring.
+- [Structured and unstructured environments](https://whyhumanoid.com/wiki/structured-and-unstructured-environments/): An environment is structured, for a given task, to the extent that the variation relevant to that task is known and controlled: where parts are, how they are oriented, lighting, the objects present and the movement of people.
 - [Support polygon](https://whyhumanoid.com/wiki/support-polygon/): The support polygon is the convex hull of a robot's active contact points or contact patches in a common support plane.
+- [Tactile sensing and electronic skin](https://whyhumanoid.com/wiki/tactile-sensing-and-electronic-skin/): Tactile sensing gives a robot local information about contact: where it occurs, how much pressure is applied and how the contact changes.
 - [Teleoperation](https://whyhumanoid.com/wiki/teleoperation/): Teleoperation is the operation of a robot through commands supplied by a human at a separate control interface.
+- [Vision-language model](https://whyhumanoid.com/wiki/vision-language-model/): A vision-language model (VLM) relates images and text: it can answer questions about a scene, describe it or locate an object named in natural language.
 - [Vision-language-action model](https://whyhumanoid.com/wiki/vision-language-action-model/): A vision-language-action model, or VLA, is a learned robot policy that combines visual observations and language instructions to predict actions.
 - [Walking balance](https://whyhumanoid.com/wiki/walking-balance/): Walking balance is the ability to keep motion recoverable while the feet make and break contact with the ground.
 - [Whole-body control](https://whyhumanoid.com/wiki/whole-body-control/): Whole-body control coordinates a humanoid's joints and contacts to pursue multiple goals together.
 - [World model](https://whyhumanoid.com/wiki/world-model/): In learned robotics and artificial intelligence, a world model predicts aspects of how an environment evolves, often using compressed representations of observations and, where available, actions.
+- [Zero-shot and few-shot generalization](https://whyhumanoid.com/wiki/zero-shot-and-few-shot-generalization/): A model is evaluated zero-shot when it receives no examples specific to the new condition, and few-shot when it receives a small number.
 
 ## Optional
 

@@ -7,7 +7,7 @@
 // explicit [[slug|label]] concept link, resolved at build time.
 
 import { ANATOMY_WIKI_SLUGS, anatomyBacklink } from './anatomy-view.mjs';
-import { WIKI_BASE, WIKI_CATEGORIES, articlePath, categoriesOf, categoryPath, plainText, safeUrl } from './wiki-model.mjs';
+import { WIKI_BASE, WIKI_CATEGORIES, WIKI_FIRST_SLUGS, articlePath, categoriesOf, categoryPath, plainText, safeUrl } from './wiki-model.mjs';
 import { SITE_URL, jsonLdScript, organization, websiteRef } from './structured-data.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -105,11 +105,12 @@ ${categories}
 <p class="wiki-empty" data-wiki-empty hidden>No article matches this search. Search looks at titles, alternative names, summaries and categories; try a broader term such as actuator, sensor or learning.</p>`;
   const catNav = `<nav class="wiki-cat-nav" aria-labelledby="wiki-cats"><h2 id="wiki-cats">Categories</h2><ul>${cats.map((c) => `<li><a href="${categoryPath(c.slug)}">${esc(c.name)}</a> <span class="wiki-count">${model.articles.filter((a) => a.categories.includes(c.name)).length} articles</span></li>`).join('')}</ul></nav>`;
   const seed = sources.get(model.seedSourceId);
-  const firstCollection = model.articles.filter((a) => a.categories.includes('Actuation'));
+  // The seed note concerns the first collection only; later articles may also be in Actuation (quasi-direct drive, magnets).
+  const firstCollection = model.articles.filter((a) => WIKI_FIRST_SLUGS.includes(a.slug));
   const indexBody = `<div class="wh-wiki wiki-index">
 <p class="kicker">Wiki</p>
 <h1>Robotics concepts</h1>
-<p class="lede">Understand how humanoid robots are built, sense, move and learn: from actuators and transmissions to sensors, balance, teleoperation, robot learning and world models.</p>
+<p class="lede">Understand how humanoid robots are built, sense, move, learn and are deployed: from actuators and transmissions to sensors, balance, teleoperation, robot learning, world models, reliability and service contracts.</p>
 <p class="wiki-scope">${model.articles.length} articles in ${cats.length} categories; the collection is growing and is not a complete map of robotics. Each article has numbered references to its own sources, and manufacturer or research statements describe their own technologies and experiments rather than independent tests.</p>
 <div class="wiki-seed"><p class="wiki-seed-title">History: the first collection, humanoid robot actuators</p><p>The topics of the first ${firstCollection.length} articles, on actuation, follow ${esc(seed.author)}’s <a href="${esc(safeUrl(seed.url))}" rel="noopener noreferrer">${esc(seed.title)}</a>. Their explanations are original and checked against engineering and manufacturer sources; those articles cite those sources, not this one, and it does not support the articles added later.</p><p class="wiki-seed-source">${esc(seed.kind)}. Accessed ${esc(seed.accessed)}. ${esc(seed.accessNote ?? '')}</p></div>
 ${searchForm('wiki-q', 'Search the wiki', { query: true })}
@@ -119,7 +120,7 @@ ${list(articles)}
 ${catNav}
 <p class="wiki-date">Content checked ${esc(model.articles.map((a) => a.reviewedOn).sort().at(-1))}. For real products and robots, see <a href="/components/">Components</a> and <a href="/humanoids/">Humanoids</a>.</p>
 </div>`;
-  files.set('wiki/index.html', page({ title: 'Wiki: robotics concepts for humanoid robots · whyhumanoid', description: 'A free encyclopedia of robotics concepts: actuation, robot mechanics, perception and sensing, locomotion and control, and robot learning, with numbered references to public technical sources.', path: WIKI_BASE, body: indexBody, head: head(), tail }));
+  files.set('wiki/index.html', page({ title: 'Wiki: robotics concepts for humanoid robots · whyhumanoid', description: 'A free encyclopedia of robotics concepts: actuation, robot mechanics, perception and sensing, locomotion and control, robot learning, and deployment and operations, with numbered references to public sources.', path: WIKI_BASE, body: indexBody, head: head(), tail }));
 
   for (const c of cats) {
     const items = articles.filter((a) => a.categories.includes(c.name));
