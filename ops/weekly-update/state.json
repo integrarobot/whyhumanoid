@@ -8995,7 +8995,23 @@
         "unexpected_changes": 0,
         "live_market_changes": {}
       },
-      "scope": "Seven software entries, two datasets, one data provider, four robot models, one linked provider, one case and updates to Digit 5 and Kuavo. No changes to the deployment graph, ledgers or access. Verify the scoped imports and the public site separately. Do not repeat the workbook write."
+      "scope": "Seven software entries, two datasets, one data provider, four robot models, one linked provider, one case and updates to Digit 5 and Kuavo. No changes to the deployment graph, ledgers or access. Verify the scoped imports and the public site separately. Do not repeat the workbook write.",
+      "web_status": "published_verified",
+      "agents_status": "public_atlases_verified_direct_rows_pending_quota",
+      "publication": {
+        "pr": 989,
+        "head": "75c300368ef66eff661d2814e10f29ecff8c870b",
+        "merge": "816bc98b6ffaa0ce8f6e55609348e0e5af9759ee",
+        "ci": 50281342485,
+        "pages": 50288172921,
+        "verified_at": "2026-12-18T12:45:52.226285+01:00",
+        "resources_checked": 16,
+        "api_and_mcp_atlases": [
+          "other-robots",
+          "datasets"
+        ]
+      },
+      "next": "After the UTC reset, check current quota and served rows, then dry-run only the outstanding software, datasets and humanoids-ids scopes. Do not write to the workbook again. No full import."
     }
   ]
 }
