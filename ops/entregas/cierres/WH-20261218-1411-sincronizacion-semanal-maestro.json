@@ -7,7 +7,7 @@
   "estado": "bloqueado",
   "ejecuta": "Claude Code",
   "cambios": [
-    "No hay publicación ni importación nuevas. Se audita la exportación del maestro de las 11:49 UTC contra las instantáneas públicas: todas las categorías y bloques auxiliares coinciden con lo ya publicado por sus responsables, salvo Deployments.",
+    "Sin publicación ni importación nuevas. Se contrasta el libro completo: 70 pestañas activas y 20 contratos de tablas; 33 archivos públicos coinciden con la versión publicada. Se conservan las altas ya publicadas por sus responsables. Los contratos comprobados no muestran diferencias editoriales por campo salvo nueve evidencias de Deployments; dos valoraciones financieras variables quedan fuera de la publicación editorial.",
     "Quedan pendientes nueve filas de evidencia de Deployments (707 filas y 287 casos frente a 698 y 282 publicados), ya escritas y releídas por el responsable de la mañana. No se reinsertan.",
     "Se prepara el plan protegido WP-20261218-master-sync-history-01 con siete hitos revisados de Deployment Updates, uno por caso afectado, en las filas 242 a 248: cinco product_update de fuentes actuales y dos historical_backfill (Lotte, fuente del 30 de noviembre, y KG Steel, del 24 de noviembre), recuperados esta semana. Los valores van solo como HMAC; la carga privada queda fuera de Git.",
     "Corrección tras la revisión de Codex, antes de cualquier escritura nativa: created_at y recorded_at usan el reloj real de la regeneración (13:13 UTC) en lugar de una hora futura, y Lotte y KG Steel pasan a historical_backfill. Hechos, registros previos, IDs y alcances sin cambios; no se inventan recibos first_published_at ni fechas de operación."
@@ -25,12 +25,14 @@
     "Plan: check, preflight (119 celdas por escribir, 0 conflictos), simulate y readback (0 cambios imprevistos) correctos. check-reserved correcto sobre la simulación.",
     "export-deployment-updates sobre la simulación sale con código 1: los siete hitos fallan solo porque sus registros aún no están en la vista previa publicada de Deployments. Es un requisito previo de preparación, no una comprobación de publicación superada.",
     "Comprobaciones de origen correctas en Software, Simulators, Other Robots, configuraciones evaluadas, enlaces y hardware de robots, historia de robots, ofertas, cadenas de suministro, inversión, fabricación, proveedores de componentes y programas. Component links difiere solo en metadatos de instantánea.",
-    "Bloqueadas en local audit-deployments y check-workbook: falta la dependencia de servidor @simplewebauthn/server en esta copia de trabajo."
+    "Bloqueadas en local audit-deployments y check-workbook: falta la dependencia de servidor @simplewebauthn/server en esta copia de trabajo.",
+    "Revisión independiente de Codex: todas las celdas previas del libro permanecen idénticas en la simulación, las nueve evidencias se agrupan una sola vez, dos grupos son historical_backfill y cinco product_update; cero fechas futuras. Sin escritura nativa real."
   ],
   "pendientes": [
     "Reserva operativa de lecturas de D1 alcanzada: 4.327.470 de 5 millones de lecturas, con parada en 4 millones para reservar 1 millón al servicio público. No se consulta D1, Worker, API ni MCP y no se importa.",
     "Requisito previo de historial: Codex debe revisar el plan, añadir siete filas de capacidad nativa y escribir los hitos con la carga privada antes de exportar Deployment Updates.",
-    "Publicar las nueve filas de Deployments, su historial y el alcance por tipo de robot cuando haya margen de cuota."
+    "Publicar las nueve filas de Deployments, su historial y el alcance por tipo de robot cuando haya margen de cuota.",
+    "Radar: The Robot Report sigue inaccesible; dos pistas técnicas conservan evaluación de catálogo pendiente. La paridad actual de backend/premium no se revalida por la reserva de cuota."
   ],
   "siguiente_accion": "Codex revisa el plan, escribe y relee los siete hitos en el maestro. Con cuota renovada: importar Deployments y después deployment-updates con simulación previa, exportar vistas públicas y publicar por PR."
 }
