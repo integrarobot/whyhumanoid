@@ -1,7 +1,7 @@
 // Body of the bilingual industrial diversification service pages (draft, revision 2). Static and readable without
 // JavaScript. Copy lives in offer.mjs and the cases in cases.json; tools/build-pages.mjs wraps the body in the
 // shared layout with the page language and its hreflang alternates.
-import { MAP_SOURCES, COPY, GATES, PATHS, orderUrl, PDF_PATHS, PRICE, SAMPLE_PDF } from './offer.mjs';
+import { COPY, GATES, PATHS, orderUrl, PDF_PATHS, PRICE, SAMPLE_PDF } from './offer.mjs';
 import { loadSheets } from './sheets-view.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,9 +11,8 @@ const trusted = (s) => String(s);
 export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampleHref = SAMPLE_PDF } = {}) {
   const t = COPY[lang];
   const map = t.competitors;
-  const suppliers = map.rows.map(([country, role, detail], i) => {
-    const [company, url] = MAP_SOURCES[i];
-    return `<li><div><a href="${esc(url)}" hreflang="en">${esc(company)} ↗</a><small>${esc(country)}</small></div><div><strong>${esc(role)}</strong><p>${esc(detail)}</p></div></li>`;
+  const suppliers = map.rows.map(([company, url, location, role, detail]) => {
+    return `<li><div><a href="${esc(url)}" hreflang="en">${esc(company)} ↗</a><small>${esc(location)}</small></div><div><strong>${esc(role)}</strong><p>${esc(detail)}</p></div></li>`;
   }).join('');
   const cases = loadSheets(lang);
   const other = t.other.lang;
@@ -36,7 +35,7 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
   return `<article class="svc-page dv-page" lang="${lang}">
 <p class="dv-lang"><a href="${PATHS[other]}" hreflang="${other}" lang="${other}">${esc(t.other.label)}</a></p>
 <header class="svc-hero"><div><p class="kicker dv-question">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1>
-<p class="lede">${esc(t.lede)}</p><a class="dv-map-intro" href="#competitors"><strong>${esc(map.title)}</strong><span>${esc(t.intro)}</span><b>${esc(map.link)} ↓</b></a>
+<p class="lede">${esc(t.lede)}</p><a class="dv-map-intro" href="#competitors" aria-label="${esc(map.link)}"><strong>${esc(map.title)}</strong><span>${esc(t.intro)}</span><b>${esc(map.link)} ↓</b></a>
 <div class="svc-actions">${order}${pdf}</div><p><a href="#casebook">${esc(t.casebookH2)} ↓</a></p>${orderNote}</div>
 <aside class="svc-price"><p class="kicker">${esc(t.priceKicker)}</p><p class="svc-amount">${esc(PRICE.display[lang])}</p><p>${esc(t.priceUnit)}</p><ul>${t.priceList.map((x, i) => `<li>${i === 0 ? `<a href="#competitors">${esc(x)}</a>` : esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.priceNote)}</p><a class="dv-feature" href="/assets/industrial-cases/schaeffler-${lang}.pdf"><img src="/assets/industrial-cases/actuador.webp" width="118" height="82" alt=""><span><small>SCHAEFFLER · PDF ↗</small>${es?'De los rodamientos al actuador de un robot':'From bearings to a robot actuator'}</span></a></aside></header>
 

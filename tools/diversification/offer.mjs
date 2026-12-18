@@ -49,25 +49,10 @@ export const PRICE = Object.freeze({ currency: 'eur', unitAmount: 100000, displa
 const DELIVERY_EN = DELIVERY.en;
 const DELIVERY_ES = DELIVERY.es;
 
-export const MAP_SOURCES = [
-  [
-    "M-Lathe",
-    "https://www.m-lathe.com/robot-joint-actuator-components-m-lathe"
-  ],
-  [
-    "Java Machining",
-    "https://javamachining.com/industries/robotics/"
-  ],
-  [
-    "Schaeffler",
-    "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88184987"
-  ]
-];
-
 const en = {
   lang: 'en',
   title: 'Industrial diversification report: what your factory could supply to humanoid robotics · whyhumanoid',
-  description: "Find out which parts your factory could make for humanoid robots, who already makes them and which customers they supply. Includes a competitor map by component.",
+  description: "Find out what your factory could supply to humanoid robotics. Includes a competitor map by component. EUR 1,000 per company excluding taxes.",
   crumbs: ['Reports', 'Industrial diversification'],
   other: { label: 'Leer en español', lang: 'es' },
   kicker: "Industrial diversification report",
@@ -80,20 +65,26 @@ const en = {
     "heading": "Who already makes these parts, where and for whom?",
     "body": "You get a table you can filter by component, country, manufacturer, production capability and documented customer. We compare published processes, materials and batch sizes with your own to identify where you could compete.",
     "example": "Who might compete with the workshop and who might buy its covers?",
-    "caption": "Mecanizados Valdeoliva, a fictional workshop in Toledo, Spain, is considering making aluminium covers for a robot elbow actuator. These three companies are real. Select a name to check the source.",
+    "caption": "Mecanizados Valdeoliva, a fictional workshop in Toledo, Spain, is considering making aluminium covers for a robot elbow actuator. These three companies are real. Select a name to see the source we reviewed on 18 December 2026.",
     "rows": [
       [
-        "China",
+        "M-Lathe",
+        "https://www.m-lathe.com/robot-joint-actuator-components-m-lathe",
+        "Factory in China",
         "Potential competitor",
         "Offers front and rear actuator covers made to customer drawings. Valdeoliva would need to compare lead times and costs for a small batch."
       ],
       [
-        "United States",
+        "Java Machining",
+        "https://javamachining.com/industries/robotics/",
+        "Workshop in Hayward, United States",
         "Manufacturing benchmark",
         "Machines housings on five axes and checks dimensions on the machine. Valdeoliva should ask the buyer which inspections the covers would need."
       ],
       [
-        "Germany",
+        "Schaeffler",
+        "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88184987",
+        "Headquarters in Germany",
         "Potential buyer",
         "Announced an agreement to supply actuators to Hexagon Robotics. The workshop would need to find out whether Schaeffler buys covers from outside suppliers."
       ]
@@ -169,33 +160,39 @@ const en = {
 const es = {
   lang: 'es',
   title: 'Informe de diversificación industrial: qué podría suministrar tu fábrica a la robótica humanoide · whyhumanoid',
-  description: "Descubre qué piezas podría fabricar tu empresa para robots humanoides, quién las fabrica ya y a qué clientes suministra. Incluye un mapa de competidores por componente.",
+  description: "Qué piezas podría fabricar tu empresa para robots humanoides y a quién venderlas. Incluye mapa de competidores por componente. 1.000 € más IVA.",
   crumbs: ['Informes', 'Diversificación industrial'],
   other: { label: 'Read in English', lang: 'en' },
   kicker: "Robótica humanoide para empresas industriales",
   h1: 'Informe de diversificación industrial',
   lede: "¿Qué piezas de un robot humanoide podríais fabricar con las máquinas que ya tenéis? ¿Con quién tendríais que competir para conseguir el primer pedido?",
-  intro: "Estudiamos lo que fabricáis hoy y seleccionamos las piezas que mejor encajan en vuestra fábrica. Para cada una investigamos quién la fabrica, en qué países y a quién se la vende.",
+  intro: "Seleccionamos las piezas que mejor encajan en vuestra fábrica e investigamos quién las fabrica ya, en qué países y para quién.",
   competitors: {
     "title": "Mapa de competidores por componente",
     "link": "Ver un ejemplo del mapa",
     "heading": "Quién fabrica ya estas piezas, en qué países y para quién",
     "body": "Recibirás una tabla que podrás filtrar por componente, país, fabricante, capacidad industrial y cliente documentado. Comparamos los procesos, materiales y tamaños de lote que publica cada empresa con los de vuestra fábrica para valorar dónde podríais competir.",
     "example": "¿Quién podría competir con el taller y quién podría comprarle las tapas?",
-    "caption": "Mecanizados Valdeoliva, un taller ficticio de Toledo, estudia fabricar tapas de aluminio para el mecanismo que mueve el codo de un robot. Estas tres empresas son reales. Puedes consultar sus fuentes pulsando en cada nombre.",
+    "caption": "Mecanizados Valdeoliva, un taller ficticio de Toledo, estudia fabricar tapas de aluminio para el mecanismo que mueve el codo de un robot. Las tres empresas del ejemplo son reales. Pulsa en sus nombres para ver las fuentes consultadas el 18 de diciembre de 2026.",
     "rows": [
       [
-        "China",
+        "M-Lathe",
+        "https://www.m-lathe.com/robot-joint-actuator-components-m-lathe",
+        "Fábrica en China",
         "Competidor potencial",
         "Ofrece tapas delanteras y traseras de actuadores según plano. Valdeoliva tendría que comparar el plazo y el coste de fabricar un lote pequeño."
       ],
       [
-        "Estados Unidos",
+        "Java Machining",
+        "https://javamachining.com/industries/robotics/",
+        "Taller en Hayward, Estados Unidos",
         "Referencia técnica",
         "Mecaniza carcasas en cinco ejes y comprueba las medidas en la propia máquina. Conviene averiguar qué controles exigiría el cliente para las tapas."
       ],
       [
-        "Alemania",
+        "Schaeffler",
+        "https://www.schaeffler.com/en/media/press-releases/press-releases-detail.jsp?id=88184987",
+        "Sede en Alemania",
         "Posible comprador",
         "Ha anunciado un acuerdo para suministrar actuadores a Hexagon Robotics. El taller tendría que averiguar si Schaeffler encarga las tapas a terceros."
       ]

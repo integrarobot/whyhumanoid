@@ -124,6 +124,8 @@ test('both campaign pages lead with the competitor map, source each example and 
     assert.ok(hero.includes(html(COPY[lang].competitors.title)));
     assert.ok(page.indexOf('id="competitors"') < page.indexOf('id="deliverables"'));
     for (const name of ['M-Lathe', 'Java Machining', 'Schaeffler', 'Hexagon Robotics']) assert.ok(section.includes(name));
+    assert.ok(section.includes(lang === 'es' ? 'Sede en Alemania' : 'Headquarters in Germany'));
+    assert.deepEqual(COPY.es.competitors.rows.map(r => r.slice(0, 2)), COPY.en.competitors.rows.map(r => r.slice(0, 2)));
     assert.equal((section.match(/href="https:\/\//g)||[]).length, 3);
     assert.ok(section.includes(SAMPLE_PDF+'?v=') && section.includes('#page=21"'));
     assert.ok(section.includes(ORDER_URLS[lang]));
