@@ -50,6 +50,8 @@ jobs:
         run: node --no-warnings --test tools/test-planner-preview-workflow.mjs
       - name: Preview export is current
         run: node tools/export-humanoids.mjs --check
+      - name: Independent preview scopes validate selected tabs and preserve public boundaries
+        run: node --no-warnings --test tools/test-export-database-scope.mjs
       - name: Page is the verified build of the preview, with parity
         run: node tools/build-site.mjs --check
       - name: Premium app at whyhumanoid.com/app/ is the build of server/public

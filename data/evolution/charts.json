@@ -1517,7 +1517,7 @@
    "path": "/components/",
    "type": "lanes",
    "title": "When each tactile sensing product first appeared",
-   "subtitle": "17 of 21 touch-sensing products by the date of their first paper, preprint or launch, grouped by sensing principle. The 420 products of other families are not placed.",
+   "subtitle": "17 of 21 touch-sensing products by the date of their first paper, preprint or launch, grouped by sensing principle. The 421 products of other families are not placed.",
    "meaning": "First dated public appearance of the product or version as recorded: its paper, preprint or commercial launch. Not a sales or performance figure.",
    "unit": "products",
    "precision": "year",
@@ -1773,7 +1773,7 @@
    "summary": "17 products dated from 2009 to 2026: 11 optical or vision-based, 4 magnetic, 2 multimodal or not stated. No performance figures are compared: units and test conditions differ.",
    "coverage": {
     "included": 17,
-    "total": 441,
+    "total": 442,
     "unit": "products",
     "excluded": [
      {
@@ -1794,13 +1794,13 @@
      },
      {
       "reason": "Products of other component families (actuators, reducers, hands, sensors, compute, power and others): not placed in time; this chart covers touch sensing only",
-      "count": 420
+      "count": 421
      }
     ],
     "note": "Hollow mark: a complete robotic hand, not a standalone sensor."
    },
    "status": "partial",
-   "status_note": "17 of 441 products placed in time; 4 touch-sensing products cannot be dated from the recorded text and 420 products of other families are outside this chart.",
+   "status_note": "17 of 442 products placed in time; 4 touch-sensing products cannot be dated from the recorded text and 421 products of other families are outside this chart.",
    "sources": [
     {
      "label": "Components public product rows, snapshot 2026-11-26",
