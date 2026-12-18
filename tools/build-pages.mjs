@@ -1414,6 +1414,8 @@ function simulatorPages(files) {
   const software = versionedSimulatorReviews();
   for (const entry of atlas.simulators) {
     const path = simulatorPath(entry.slug);
+    const viewer = ['rerun', 'lerobot'].includes(entry.slug) ? 'simulators/assets/' + entry.slug + '/viewer.js'
+      : ['openmodelica', 'differentialequations-jl'].includes(entry.slug) ? 'simulators/assets/grip-response.js' : null;
     const previous = software?.profiles.find((profile) => movedSoftware.get(profilePath(profile.id)) === path);
     const review = previous ? `<article class="entity sw-profile simulator-profile" id="versioned-review">
 ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 Â· versioned review</h2>')
@@ -1425,7 +1427,10 @@ ${renderSoftwareProfile(previous, software).replace(/<h1>(.*?)<\/h1>/, '<h2>$1 Â
       description: clip(entry.functioning.text), path, section: 'simulators',
       body: `${crumbs([['/', 'whyhumanoid'], ['/simulators/', 'Simulators'], [null, entry.name]])}
 ${simulatorProfile(entry, atlas.reviewedAt, atlas)}
-${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
+${review}`, head: (previous ? softwareHead() : '') + simulatorStyle() +
+        (viewer ?
+          `<link rel="stylesheet" href="/simulators/assets/rerun/viewer.css?v=${assetVersion('simulators/assets/rerun/viewer.css')}">
+<script type="module" src="/${viewer}?v=${assetVersion(viewer)}"></script>` : ''),
     }));
   }
   const eco = atlas.ecosystem;

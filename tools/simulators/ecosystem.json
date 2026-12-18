@@ -2061,7 +2061,9 @@
       "mobile": "works",
       "next": [
         "manipulation-runs",
-        "ramp"
+        "ramp",
+        "rerun-viewer",
+        "lerobot-viewer"
       ]
     },
     {
@@ -2131,6 +2133,76 @@
       "next": [
         "rapier",
         "uaibot"
+      ]
+    },
+    {
+      "id": "rerun-viewer",
+      "adapterId": null,
+      "title": "Rerun grip replay",
+      "semanticKind": "view-only",
+      "projectIds": [
+        "sim_rerun"
+      ],
+      "robot": {
+        "name": "Parallel gripper",
+        "classes": [
+          "arm"
+        ]
+      },
+      "goals": [
+        "sensors-integration",
+        "manipulation"
+      ],
+      "question": "What changes when only the contact friction differs between recorded grips?",
+      "change": "Time, camera angle and chart view.",
+      "output": "Two 3D grips and their height curves from recorded Rapier trials.",
+      "limits": "Recorded samples at 30 Hz. WebGL 2 is required. The viewer does not rerun the physics.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/rerun/#viewer",
+          "label": "Replay the grips"
+        }
+      ],
+      "mobile": "desktop-recommended",
+      "next": [
+        "rapier",
+        "lerobot-viewer"
+      ]
+    },
+    {
+      "id": "lerobot-viewer",
+      "adapterId": null,
+      "title": "LeRobot episode reader",
+      "semanticKind": "view-only",
+      "projectIds": [
+        "sim_lerobot"
+      ],
+      "robot": {
+        "name": "Parallel gripper",
+        "classes": [
+          "arm"
+        ]
+      },
+      "goals": [
+        "sensors-integration",
+        "manipulation"
+      ],
+      "question": "What changes when only the contact friction differs between recorded grips?",
+      "change": "Frame index and playback position.",
+      "output": "The commanded lift, cube displacement and pad forces from two recorded Rapier episodes.",
+      "limits": "Two simulated examples for the JavaScript reader. Use the Python tools for training.",
+      "routes": [
+        {
+          "mode": "browser-local",
+          "path": "/simulators/lerobot/#episodes",
+          "label": "Inspect the episodes"
+        }
+      ],
+      "mobile": "works",
+      "next": [
+        "rapier",
+        "rerun-viewer"
       ]
     }
   ],

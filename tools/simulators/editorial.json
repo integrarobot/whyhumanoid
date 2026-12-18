@@ -1627,15 +1627,15 @@
       "role": "A Python toolkit for robot learning: datasets, policies, training and evaluation.",
       "useFor": "Teams that want to learn a manipulation task from recorded demonstrations.",
       "guide": {
-        "how": "Follow the official installation, inspect one published dataset, then run a documented training example before recording your own data.",
+        "how": "Move the frame slider below. Compare the commanded rise with both cube heights and check when pad forces fall to zero.",
         "why": "Shared dataset and policy tools let you inspect demonstrations and training before you commit to a robot.",
         "example": "For a pick-and-place task, review several episodes and note camera views, actions, failures and missing object positions.",
         "decision": "Whether you have a suitable task, enough consistent demonstrations and a way to score success.",
         "limit": "A trained policy is tied to its robot, cameras and actions. Good training results do not establish success on your robot."
       },
       "next": [
-        "Explore a LeRobot dataset on Hugging Face (external)",
-        "https://huggingface.co/spaces/lerobot/visualize_dataset"
+        "Run the Rapier grip test",
+        "/simulators/labs/rapier/"
       ]
     },
     "pythonrobotics": {
@@ -1672,15 +1672,15 @@
       "role": "A logging and visualisation tool for images, 3D geometry and signals over time.",
       "useFor": "Finding out when and why a robot run went wrong by viewing its data on one timeline.",
       "guide": {
-        "how": "Open the provider's web viewer, then install the SDK and log one image stream and one joint signal with the same timeline.",
+        "how": "Load the viewer below, then choose End to compare both cubes. Drag the timeline to see where their paths diverge.",
         "why": "Seeing sensor data, commands and measured motion together makes timing problems easier to find.",
         "example": "For a failed grasp, log camera frames, gripper command and gripper position, then scrub to the moment they diverge.",
         "decision": "Which signals every test run must record so that another engineer can review a failure.",
         "limit": "Rerun shows only what you log. It does not compute physics, identify the cause or correct wrong timestamps."
       },
       "next": [
-        "Rerun: official web viewer",
-        "https://app.rerun.io/"
+        "Run the Rapier grip test",
+        "/simulators/labs/rapier/"
       ]
     },
     "differentialequations-jl": {

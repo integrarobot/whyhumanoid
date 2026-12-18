@@ -1,0 +1,17 @@
+.rr-panel {scroll-margin-top:6rem; padding:clamp(.65rem,2vw,1.4rem); border:1px solid currentColor; border-radius:1rem; margin-block:2rem; min-width:0}
+.rr-panel [hidden] {display:none!important}
+.rr-panel h2 {margin-top:0}
+.rr-actions {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.75rem}
+.rr-actions button {cursor:pointer;font:inherit;font-weight:600;background:transparent;color:inherit;padding:.45em .85em;border:1px solid currentColor;border-radius:1.5em;min-height:44px}
+.rr-actions button:hover,.rr-actions button:focus-visible {text-decoration:underline}
+.rr-actions button:disabled {cursor:wait;opacity:.65}
+#rr-stage {position:relative;height:clamp(340px,64svh,680px);width:100%;overflow:hidden;border-radius:.5rem}
+#rr-stage canvas {display:block}
+#lr-frame {width:100%;margin:.5rem 0 1rem;min-height:32px}
+.lr-track {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .7rem;padding-block:.65rem}
+.lr-track meter {width:100%;height:1.35rem}
+.lr-track strong,#lr-time {font-variant-numeric:tabular-nums}
+#response-lab label {display:block;margin:1rem 0;font-weight:600}
+#response-lab input,#response-lab meter {display:block;width:100%;min-height:32px}
+#response-lab output {font-variant-numeric:tabular-nums}
+#response-lab pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
