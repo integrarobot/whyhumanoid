@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261218-1245-radar-robotica",
+  "tarea": "Contrastar 25 propuestas de Grokbot y publicar las novedades en whyhumanoid.",
+  "origen": "Javier",
+  "fecha": "2026-12-18T12:45:55+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex y Claude Code",
+  "cambios": [
+    "Quince propuestas actualizan el catálogo. Otras nueve aportan contexto en Investigación. Kairos 3.2 ya figuraba en la web.",
+    "Se incorporan siete recursos de software, dos conjuntos de datos, un proveedor de datos, cuatro modelos y un caso de uso. Se amplían las fichas de Kuavo y Digit 5 y se enlaza el P50 con su proveedor."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Investigación",
+      "url": "https://whyhumanoid.com/research/#robot-evidence"
+    },
+    {
+      "etiqueta": "Caso de Pixmo",
+      "url": "https://whyhumanoid.com/other-robots/models/anyware-pixmo/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/989"
+    }
+  ],
+  "despliegue": [
+    "Plan 984 y publicación 989. CI 50281342485, fusión 816bc98b6ffaa0ce8f6e55609348e0e5af9759ee y Pages 50288172921 correctos."
+  ],
+  "verificaciones": [
+    "237 celdas idénticas y 356 vecinas comprobadas. Sin cambios imprevistos en 74 pestañas.",
+    "16 recursos públicos revisados y dos atlas verificados en API y MCP."
+  ],
+  "pendientes": [
+    "Quedan pendientes de importación las filas directas de Software, Datasets y Humanoids por el límite operativo de lecturas de D1. Los atlas públicos de otros robots y datos se comprobaron en API y MCP."
+  ],
+  "siguiente_accion": "Tras el reinicio UTC, verificar la cuota y las filas servidas. Simular e importar solo los ámbitos pendientes sin repetir la escritura del maestro."
+}
