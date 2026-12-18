@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261218-0247-agent-territory",
+  "tarea": "Aclarar las exclusiones por país en la evaluación de viabilidad de whyhumanoid.",
+  "origen": "Prueba comparativa solicitada por Javier y revisión posterior al PR 961.",
+  "fecha": "2026-12-18T02:47:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code (claude-opus-5-5) y Codex",
+  "cambios": [
+    "La evaluación indica qué ofertas se muestran, cuáles se excluyen para toda la tarea y cuántas aparecen en ambos grupos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Consultas para agentes",
+      "url": "https://whyhumanoid.com/agents/#capabilities"
+    },
+    {
+      "etiqueta": "PR 963",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/963"
+    }
+  ],
+  "despliegue": [
+    "CI 50199491186 y Pages 50203414016 correctos. Versión 249115bf verificada en producción."
+  ],
+  "verificaciones": [
+    "850 pruebas de servidor, 12 de clientes y 108 evaluaciones correctas. 36 de 36 comprobaciones en pruebas y en producción.",
+    "Claude identificó por MCP y API cuatro ofertas para inspección, dos al filtrar por Spot y ninguna coincidencia con las cuatro excluidas. Suministro en España sin confirmar."
+  ],
+  "pendientes": [
+    "La comparación completa de los doce escenarios con ChatGPT y Claude sigue pendiente."
+  ],
+  "siguiente_accion": "Contrastar la utilidad del piloto con nuevas consultas independientes de integradores."
+}
