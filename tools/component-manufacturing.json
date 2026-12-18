@@ -1,0 +1,653 @@
+[
+  {
+    "maker": "Nabtesco",
+    "ids": [
+      "CMP-RED-003",
+      "CMP-RED-004",
+      "CMP-RED-007",
+      "CMP-RED-008",
+      "CMP-RED-009",
+      "CMP-RED-010",
+      "CMP-RED-011",
+      "CMP-RED-012",
+      "CMP-RED-013",
+      "CMP-RED-014",
+      "CMP-RED-015",
+      "CMP-RED-016",
+      "CMP-RED-017",
+      "CMP-RED-018",
+      "CMP-RED-019",
+      "CMP-RED-020",
+      "CMP-RED-021",
+      "CMP-RED-022",
+      "CMP-RED-023",
+      "CMP-RED-024",
+      "CMP-RED-025",
+      "CMP-RED-026",
+      "CMP-RED-027",
+      "CMP-RED-028",
+      "CMP-RED-029"
+    ],
+    "scope": "family",
+    "location": "Precision reduction gear plants in Tsu and Hamamatsu, Japan, and Changzhou, China.",
+    "process": "The input gears drive eccentric shafts that move the RV gears against a pin ring. In 2023 Nabtesco identified in-house bearing production and heat treatment as cost-reduction measures. The process route for each size is unspecified.",
+    "capacity": "The Q3 2026 briefing lists annual capacity of 890,000 units in Tsu, 90,000 in Hamamatsu and 170,000 in Changzhou. The 1.15 million total covers precision reduction gears across models. Actual shipments and spare capacity are separate figures.",
+    "checks": "Which site makes the selected ratio and shaft variant? Request its inspection report for backlash under load and the current lead time.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Plant capacity and utilisation · Q3 2026, slide 9",
+        "url": "https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3e.pdf#page=10"
+      },
+      {
+        "label": "Production measures · 2023",
+        "url": "https://www.nabtesco.com/cms/wp-content/uploads/pdf/8436fc1df94f6fc8cd9e278459b3da73.pdf#page=5"
+      },
+      {
+        "label": "RV mechanism",
+        "url": "https://precision.nabtesco.com/en/products/introduction/"
+      }
+    ]
+  },
+  {
+    "maker": "THK",
+    "ids": [
+      "CMP-BRG-001",
+      "CMP-BRG-002",
+      "CMP-BRG-053",
+      "CMP-BRG-054",
+      "CMP-BRG-055",
+      "CMP-BRG-056",
+      "CMP-BRG-057",
+      "CMP-BRG-058",
+      "CMP-BRG-059"
+    ],
+    "scope": "family",
+    "location": "THK lists cross-roller rings among the main products of its Mie plant in Japan.",
+    "process": "Adjacent cylindrical rollers turn on perpendicular axes in a 90° V-groove. Spacers separate the rollers. On the standard RU design, both rings have mounting holes.",
+    "capacity": "The RU table spans 20 to 350 mm bores. THK identifies the product line at Mie without giving an annual volume by size.",
+    "checks": "Request the actual production site, preload class, raceway inspection results and running accuracy after mounting.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "THK plants in Japan · Q1 2026",
+        "url": "https://www.thk.com/jp/wordpress/wp-content/uploads/2026/05/Investor_Information_FY2026-1Q_en.pdf#page=27"
+      },
+      {
+        "label": "Roller arrangement",
+        "url": "https://www.thk.com/us/en/products/cross_roller_ring/cross_roller_ring/"
+      },
+      {
+        "label": "Standard RU dimensions and loads · table 80",
+        "url": "https://tech.thk.com/upload/catalog_claim/pdf/IMTS2022_THK_Mobile_Guidebook.pdf#page=81"
+      }
+    ]
+  },
+  {
+    "maker": "Kollmorgen",
+    "ids": [
+      "CMP-DRV-003",
+      "CMP-DRV-008",
+      "CMP-DRV-009",
+      "CMP-DRV-010",
+      "CMP-DRV-011",
+      "CMP-DRV-012",
+      "CMP-DRV-013",
+      "CMP-DRV-014",
+      "CMP-DRV-015",
+      "CMP-DRV-016",
+      "CMP-DRV-017",
+      "CMP-DRV-018",
+      "CMP-DRV-019",
+      "CMP-DRV-020",
+      "CMP-DRV-021",
+      "CMP-DRV-022",
+      "CMP-DRV-023",
+      "CMP-DRV-024",
+      "CMP-DRV-025",
+      "CMP-DRV-026",
+      "CMP-DRV-027"
+    ],
+    "scope": "family",
+    "location": "Kollmorgen lists Radford, Virginia, US, and Brno, Czechia, in its design and manufacturing network. The TBM2G guide does not assign a plant to a frame.",
+    "process": "Kollmorgen reports automated manufacturing for TBM2G rotor and stator sets and offers standard modifications. The machine builder integrates the bearings and housing.",
+    "capacity": "Seven frame diameters with three stack options each give 21 frame and stack combinations. The guide gives no line output or lead time.",
+    "checks": "Confirm where the winding is produced, the insulation test for that winding and whether the quote includes thermal and Hall sensors.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "TBM2G selection guide · manufacturing",
+        "url": "https://www.kollmorgen.com/sites/default/files/TBM2G-KM_SG_00396_RevA_EN-mobile.pdf#page=4"
+      },
+      {
+        "label": "Frame and stack tables",
+        "url": "https://www.kollmorgen.com/en-us/products/motors/direct-drive/tbm2g-series-frameless"
+      },
+      {
+        "label": "Design and manufacturing network · robotics brochure",
+        "url": "https://www.kollmorgen.com/en-us/solutions/robotics/kollmorgen-robotic-solutions-brochure/#page=6"
+      }
+    ]
+  },
+  {
+    "maker": "Molicel",
+    "ids": [
+      "CMP-PWR-003"
+    ],
+    "scope": "model",
+    "location": "TÜV Rheinland certificate CU 50630171 0001, issued 12 July 2024, names Molie Quantum Energy Corp., Xiaogang District, Kaohsiung, Taiwan, as the manufacturing plant for INR-21700-P50B.",
+    "process": "The certificate covers a rechargeable lithium-ion cell. Molicel reports series production in 2024. The documents do not specify the winding or formation process.",
+    "capacity": "The 2021 investment announcement targeted 1.8 GWh for the Kaohsiung factory across products. P50B output and available allocation remain unknown.",
+    "checks": "Ask for the lot code and current production site. Check that the supplied revision matches the certificate and the cell test report.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "TÜV Rheinland certificate · model and plant",
+        "url": "https://www.molicel.com/wp-content/uploads/UL-62133-2_CN24VHQ0-001_Cert_CU-50630171-0001_extsigned.pdf#page=2"
+      },
+      {
+        "label": "Production timeline",
+        "url": "https://www.molicel.com/about/"
+      },
+      {
+        "label": "Original capacity target · 2021",
+        "url": "https://www.molicel.com/newsroom/tcc-to-invest-usd-350-million-in-gigafactory/"
+      }
+    ]
+  },
+  {
+    "maker": "Molicel",
+    "ids": [
+      "CMP-PWR-001"
+    ],
+    "scope": "company",
+    "location": "Molicel lists a manufacturing plant in Tainan and a lithium-ion cell gigafactory in Kaohsiung, Taiwan.",
+    "process": "The company places production research in Tainan and an advanced cell laboratory at Kaohsiung. The P45B manufacturing route is unspecified.",
+    "capacity": "The public facilities overview gives no P45B output by site.",
+    "checks": "Request the production site and traceability for the offered P45B lot before accepting a certificate for another cell.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Facilities and product timeline",
+        "url": "https://www.molicel.com/about/"
+      }
+    ]
+  },
+  {
+    "maker": "Bikone",
+    "ids": [
+      "CMP-BRG-004",
+      "CMP-BRG-005",
+      "CMP-BRG-006",
+      "CMP-BRG-007",
+      "CMP-BRG-008",
+      "CMP-BRG-009",
+      "CMP-BRG-010",
+      "CMP-BRG-011",
+      "CMP-BRG-012",
+      "CMP-BRG-013",
+      "CMP-BRG-014",
+      "CMP-BRG-015",
+      "CMP-BRG-016",
+      "CMP-BRG-017",
+      "CMP-BRG-018",
+      "CMP-BRG-019",
+      "CMP-BRG-020",
+      "CMP-BRG-021",
+      "CMP-BRG-022",
+      "CMP-BRG-023",
+      "CMP-BRG-024",
+      "CMP-BRG-025",
+      "CMP-BRG-026",
+      "CMP-BRG-027",
+      "CMP-BRG-028",
+      "CMP-BRG-029",
+      "CMP-BRG-030",
+      "CMP-BRG-031",
+      "CMP-BRG-032",
+      "CMP-BRG-033",
+      "CMP-BRG-034",
+      "CMP-BRG-035",
+      "CMP-BRG-036",
+      "CMP-BRG-037",
+      "CMP-BRG-038",
+      "CMP-BRG-039",
+      "CMP-BRG-040",
+      "CMP-BRG-041",
+      "CMP-BRG-042",
+      "CMP-BRG-043",
+      "CMP-BRG-044",
+      "CMP-BRG-045",
+      "CMP-BRG-046",
+      "CMP-BRG-047",
+      "CMP-BRG-048",
+      "CMP-BRG-049",
+      "CMP-BRG-050",
+      "CMP-BRG-051",
+      "CMP-BRG-052"
+    ],
+    "scope": "family",
+    "location": "Bikone lists Zaragoza, Spain, as its contact location. The quality page does not identify a plant for each bearing.",
+    "process": "Bikone describes automatic noise checks, crack detection and inspection of both rings for grinding burns. It also reports eddy-current checks for microcracks and roller hardness.",
+    "capacity": "The company reports documented batch inspections. Test coverage by reference, rejection rates and monthly output are unspecified.",
+    "checks": "Which tests apply to the selected ball and race materials? Ask for the batch report and the load and speed limits for the proposed duty.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Production controls",
+        "url": "https://www.bikone.com/quality/"
+      },
+      {
+        "label": "Bikone location",
+        "url": "https://www.bikone.com/"
+      }
+    ]
+  },
+  {
+    "maker": "CubeMars",
+    "ids": [
+      "CMP-ACT-001",
+      "CMP-ACT-002",
+      "CMP-ACT-003",
+      "CMP-DRV-001",
+      "CMP-DRV-002",
+      "CMP-ACT-022",
+      "CMP-ACT-023",
+      "CMP-ACT-024",
+      "CMP-ACT-025",
+      "CMP-ACT-026",
+      "CMP-ACT-027",
+      "CMP-ACT-028",
+      "CMP-ACT-029",
+      "CMP-ACT-030",
+      "CMP-ACT-031",
+      "CMP-ACT-032",
+      "CMP-ACT-033",
+      "CMP-ACT-034",
+      "CMP-ACT-035",
+      "CMP-ACT-036",
+      "CMP-ACT-037",
+      "CMP-ACT-038",
+      "CMP-ACT-039",
+      "CMP-ACT-040",
+      "CMP-ACT-041",
+      "CMP-ACT-042"
+    ],
+    "scope": "company",
+    "location": "Company contact in Nanchang, Jiangxi, China. The production site for each motor needs confirmation.",
+    "process": "CubeMars describes in-house design and manufacturing of its robotic power systems. Its range includes planetary modules and frameless motors.",
+    "capacity": "The company offers custom development. Its overview gives no tested units per shift or volume by model.",
+    "checks": "Request the production and test sites, a traceable torque test and the revision of the controller supplied with integrated modules.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Company and manufacturing",
+        "url": "https://www.cubemars.com/article-153-About%2BUs.html"
+      },
+      {
+        "label": "Location and custom work",
+        "url": "https://www.cubemars.com/contact-us.html"
+      }
+    ]
+  },
+  {
+    "maker": "Steadywin",
+    "ids": [
+      "CMP-ACT-167",
+      "CMP-ACT-168",
+      "CMP-ACT-169",
+      "CMP-ACT-170",
+      "CMP-ACT-171",
+      "CMP-ACT-172",
+      "CMP-ACT-173",
+      "CMP-ACT-174",
+      "CMP-ACT-175",
+      "CMP-ACT-176",
+      "CMP-ACT-177",
+      "CMP-ACT-178",
+      "CMP-ACT-179",
+      "CMP-ACT-180",
+      "CMP-ACT-181",
+      "CMP-ACT-182",
+      "CMP-ACT-183",
+      "CMP-ACT-184",
+      "CMP-ACT-185",
+      "CMP-ACT-186",
+      "CMP-ACT-187",
+      "CMP-ACT-188",
+      "CMP-ACT-189",
+      "CMP-ACT-190",
+      "CMP-ACT-191"
+    ],
+    "scope": "company",
+    "location": "Skyline Innovation lists Nanchang, Jiangxi, China.",
+    "process": "The company describes development and production of small servo systems and robot joint modules. It publishes separate motor and driver instructions.",
+    "capacity": "The profile gives no annual production rate or split between assembly and subcontracted parts.",
+    "checks": "Confirm the legal manufacturer, final assembly location and encoder calibration for the delivered hardware and firmware revisions.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Company profile",
+        "url": "https://www.steadywin.cn/en/col.jsp?id=122"
+      },
+      {
+        "label": "Technical downloads",
+        "url": "https://steadywin.cn/en/col.jsp?id=126"
+      }
+    ]
+  },
+  {
+    "maker": "HighTorque Robotics",
+    "ids": [
+      "CMP-ACT-087",
+      "CMP-ACT-088",
+      "CMP-ACT-089",
+      "CMP-ACT-090",
+      "CMP-ACT-091",
+      "CMP-ACT-092",
+      "CMP-ACT-093",
+      "CMP-ACT-094",
+      "CMP-ACT-095",
+      "CMP-ACT-096",
+      "CMP-ACT-097",
+      "CMP-ACT-098",
+      "CMP-ACT-099",
+      "CMP-ACT-100",
+      "CMP-ACT-101",
+      "CMP-ACT-102",
+      "CMP-ACT-103",
+      "CMP-ACT-104",
+      "CMP-ACT-105",
+      "CMP-ACT-106",
+      "CMP-ACT-107",
+      "CMP-ACT-108"
+    ],
+    "scope": "company",
+    "location": "The manufacturer reports operating its own factory. The factory address for these modules remains unconfirmed.",
+    "process": "High Torque reports producing precision reducers, motors and structural parts in its own factory. It also develops motor control algorithms and drives.",
+    "capacity": "The company reported series production of planetary joint modules in 2025. It gave no units per month by reference.",
+    "checks": "Ask which components are made on site for this version and request the assembly test for backlash and motor current.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Factory scope · WAIC 2025",
+        "url": "https://www.hightorquerobotics.com/the-hi-pi-brothers-make-a-return-appearance-at-waic-2025-in-shanghai"
+      },
+      {
+        "label": "Planetary module production · ARTS 2025",
+        "url": "https://www.hightorquerobotics.com/arts-2025-review-high-torque-robotics-showcases-the-infinite-potential-of-humanoid-robot-research-platforms"
+      }
+    ]
+  },
+  {
+    "maker": "MyActuator",
+    "ids": [
+      "CMP-ACT-135",
+      "CMP-ACT-136",
+      "CMP-ACT-137",
+      "CMP-ACT-138",
+      "CMP-ACT-139",
+      "CMP-ACT-140",
+      "CMP-ACT-141",
+      "CMP-ACT-142",
+      "CMP-ACT-143",
+      "CMP-ACT-144",
+      "CMP-ACT-145",
+      "CMP-ACT-146",
+      "CMP-ACT-147",
+      "CMP-ACT-148",
+      "CMP-ACT-149",
+      "CMP-ACT-150",
+      "CMP-ACT-151"
+    ],
+    "scope": "company",
+    "location": "Suzhou Micro Actuator Technology lists Kunshan, Jiangsu, China, as a company address.",
+    "process": "The company reports equipment for motor design, manufacturing and testing. It does not allocate operations to individual models.",
+    "capacity": "Two company pages give different lower bounds for operating space, over 4,000 m² and over 7,000 m². Neither figure measures production rate.",
+    "checks": "Request the current plant address, monthly output for the chosen ratio and a sample end-of-line test report.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Company and equipment",
+        "url": "https://www.myactuator.com/company"
+      },
+      {
+        "label": "Second company overview",
+        "url": "https://www.myactuator.com/aboutus"
+      },
+      {
+        "label": "Locations",
+        "url": "https://www.myactuator.com/contact"
+      }
+    ]
+  },
+  {
+    "maker": "RobStride",
+    "ids": [
+      "CMP-ACT-157",
+      "CMP-ACT-158",
+      "CMP-ACT-159",
+      "CMP-ACT-160",
+      "CMP-ACT-161",
+      "CMP-ACT-162",
+      "CMP-ACT-163",
+      "CMP-ACT-164",
+      "CMP-ACT-165",
+      "CMP-ACT-166"
+    ],
+    "scope": "company",
+    "location": "Contact office in Beijing, China. Assembly site unspecified.",
+    "process": "RobStride combines the motor, reducer and drive into one module. The company reports in-house design capabilities for all three.",
+    "capacity": "RobStride claims production at a scale of 10,000 or more units and at least 99% yield. It gives no time period, product mix or definition of yield.",
+    "checks": "Ask for monthly accepted units, first-pass yield before rework and test conditions for the quoted revision.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Production and integration",
+        "url": "https://robstride.com/about-us"
+      },
+      {
+        "label": "Company address",
+        "url": "https://www.robstride.com/contact-us"
+      }
+    ]
+  },
+  {
+    "maker": "DAMIAO",
+    "ids": [
+      "CMP-ACT-043",
+      "CMP-ACT-044",
+      "CMP-ACT-045",
+      "CMP-ACT-046",
+      "CMP-ACT-047",
+      "CMP-ACT-048",
+      "CMP-ACT-049",
+      "CMP-ACT-050",
+      "CMP-ACT-051",
+      "CMP-ACT-052",
+      "CMP-ACT-053",
+      "CMP-ACT-054",
+      "CMP-ACT-055"
+    ],
+    "scope": "company",
+    "location": "The company lists an address in Nanshan, Shenzhen, China. Factory location unconfirmed.",
+    "process": "DAMIAO develops integrated motor and drive solutions and commissioning software. It names DM40, DM60, DM80 and DM100 drives alongside brushless and direct-drive motors.",
+    "capacity": "The company describes drive development and application testing. It gives no throughput or test coverage by assembly line.",
+    "checks": "Confirm the winding supplier, controller version and final assembly site. Ask for the thermal test trace and serial number mapping.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "DAMIAO company overview · Chinese",
+        "url": "https://www.damiaokeji.com/index.php?c=category&id=33"
+      }
+    ]
+  },
+  {
+    "maker": "ATI Industrial Automation",
+    "ids": [
+      "CMP-FTS-001",
+      "CMP-FTS-002"
+    ],
+    "scope": "family",
+    "location": "Company headquarters in Apex, North Carolina, US. Confirm the transducer manufacturing and calibration sites.",
+    "process": "ATI describes monolithic transducers instrumented with silicon strain gauges. A calibrated transducer works with interface electronics and cabling to report forces and moments on six axes.",
+    "capacity": "ATI offers multiple calibration ranges. The cited documentation does not quantify production or recalibration throughput.",
+    "checks": "Request a calibration certificate for the serial number, the interface configuration, combined-load limits and recalibration turnaround.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Sensor construction",
+        "url": "https://www.ati-ia.com/products/ft/ft_productDesc.aspx"
+      },
+      {
+        "label": "Calibration selection",
+        "url": "https://www.ati-ia.com/library/documents/FT_FAQ.pdf#page=3"
+      },
+      {
+        "label": "Company locations",
+        "url": "https://ati-ia.com/Company/contacts.aspx"
+      }
+    ]
+  },
+  {
+    "maker": "Thinex Rotimpres",
+    "ids": [
+      "CMP-STR-001",
+      "CMP-TMP-001",
+      "CMP-TAC-022",
+      "CMP-HTR-001"
+    ],
+    "scope": "company",
+    "location": "Rotimpres lists its printed electronics service in Aiguaviva, Girona, Spain.",
+    "process": "Thinex reports controlled-environment screen printing on sheet-to-sheet and roll-to-roll lines. The continuous process deposits functional inks on flexible substrates and uses in-line quality checks.",
+    "capacity": "Two production routes are documented. The transition volume, line speed and yield depend on the substrate and pattern.",
+    "checks": "Ask for the minimum feature size, curing temperature and resistance variation across a pilot roll on the intended substrate.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Equipment and facilities",
+        "url": "https://thinex.tech/en/"
+      },
+      {
+        "label": "Continuous printing and inspection",
+        "url": "https://thinex.tech/en/category/printed-electronics/"
+      }
+    ]
+  },
+  {
+    "maker": "Tesollo",
+    "ids": [
+      "CMP-HND-005",
+      "CMP-HND-006",
+      "CMP-GRP-003",
+      "CMP-GRP-004",
+      "CMP-GRP-005",
+      "CMP-GRP-006"
+    ],
+    "scope": "company",
+    "location": "Gwangmyeong, South Korea. Tesollo identifies GIDC Building B as its factory and shipping and service site. Its head office is in Incheon.",
+    "process": "The company develops modular actuators, joint mechanisms, control circuits and firmware for multi-joint grippers and hands.",
+    "capacity": "The factory handles after-sales service. Tesollo gives no monthly hand output or repair turnaround on these pages.",
+    "checks": "Which finger modules can be replaced individually? Ask where replacement joints are calibrated and whether spares match your firmware.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Factory and service location",
+        "url": "https://www.tesollo.com/company/location"
+      },
+      {
+        "label": "Joint modularisation",
+        "url": "https://www.tesollo.com/news/press/tesollo-expands-from-grippers-to-humanoid-hands-through-joint-modularization"
+      }
+    ]
+  },
+  {
+    "maker": "Idneo",
+    "ids": [
+      "CMP-VIS-017",
+      "CMP-VIS-018",
+      "CMP-VIS-019",
+      "CMP-VIS-020",
+      "CMP-PWR-018"
+    ],
+    "scope": "company",
+    "location": "Idneo announced investment in Mollet del Vallès, Spain, for automotive electronics and camera production. The announcement alone cannot locate a specific order.",
+    "process": "Idneo develops control units, battery management electronics and vision systems. It reports its own assembly facilities for low and medium volumes and manufacturing partners for larger runs.",
+    "capacity": "Assembly responsibility can change with volume. Neither the transfer threshold nor the partner line rate is stated.",
+    "checks": "Who builds the prototype and the production run? Request the process transfer plan, test coverage and serial traceability across sites.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Assembly and suppliers",
+        "url": "https://www.idneo.com/nextmobility/control-electronics"
+      },
+      {
+        "label": "Investment in Mollet · Spanish",
+        "url": "https://www.idneo.com/news/inversi"
+      }
+    ]
+  },
+  {
+    "maker": "Pulsar HRI",
+    "ids": [
+      "CMP-ACT-008",
+      "CMP-ACT-011",
+      "CMP-ACT-012",
+      "CMP-ACT-013",
+      "CMP-ACT-014"
+    ],
+    "scope": "company",
+    "location": "Manufacturing location unresolved in the technology overview.",
+    "process": "Pulsar reports designing motor laminations, windings, magnets, transmission, sensors, power electronics and control algorithms internally. It uses coupled mechanical, electrical and thermal simulations to select designs.",
+    "capacity": "The company describes a design and validation workflow. Its simulation count does not establish manufacturing throughput or readiness for series delivery.",
+    "checks": "Request an as-built test trace against the simulated duty cycle and ask which parts the supplier machines, winds or buys for this version.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "Design scope and simulation",
+        "url": "https://pulsarhri.com/technology/"
+      },
+      {
+        "label": "Actuator range",
+        "url": "https://pulsarhri.com/actuators/"
+      }
+    ]
+  },
+  {
+    "maker": "HARTING",
+    "ids": [
+      "CMP-CON-001",
+      "CMP-CON-002"
+    ],
+    "scope": "company",
+    "location": "HARTING identifies Elgin, Illinois, US, as its North American location and describes manufacturing at its US headquarters.",
+    "process": "The US operation lists injection moulding, overmoulding, harness and cable assembly, automated processing and testing. The product examples include Han-Eco housings and Han-Modular inserts.",
+    "capacity": "HARTING reports 38,000 square feet of manufacturing space. It gives no production rate or specific line for Han MPC30.",
+    "checks": "Check the site and tooling revision for the selected contact gender. Request mating-cycle data and traceability of plating batches.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "US production capabilities",
+        "url": "https://www.harting.com/en-US/american-connectors"
+      }
+    ]
+  },
+  {
+    "maker": "LINAK",
+    "ids": [
+      "CMP-ACT-016"
+    ],
+    "scope": "family",
+    "location": "Guderup, Nordborg, Denmark. Certificate 2021312307000228 in the LA36 manual names this production address for a specified explosion-protected type.",
+    "process": "The certificate records type testing, initial factory inspection and surveillance for the covered variant. The scope does not automatically extend to other LA36 configurations.",
+    "capacity": "The document gives no output rate or capacity allocation for the 24 V, H gear configuration.",
+    "checks": "Check the full order code against the certificate scope and ask which factory makes the selected spindle and gear combination.",
+    "reviewed": "2026-12-18",
+    "sources": [
+      {
+        "label": "LA36 manual · page 58, covered type",
+        "url": "https://cdn.linak.com/-/media/files/user-manual-source/en/techline-la36-actuator-user-manual-eng.pdf#page=58"
+      }
+    ]
+  }
+]
