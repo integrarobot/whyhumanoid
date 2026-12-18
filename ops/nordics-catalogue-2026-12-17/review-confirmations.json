@@ -1,0 +1,51 @@
+{
+  "reviewed_on": "2026-12-18",
+  "plan_id": "WP-20261217-nordics-catalogue",
+  "public_plan_sha256": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
+  "scope": "Offline check of the already-captured basis/proposed simulation, not a current native read or a write/readback receipt. No native values or private payload are reproduced.",
+  "components_access": {
+    "definition": "server/src/datasets.js and server/src/access/matrix.js",
+    "hardware": "free",
+    "component-software": "free",
+    "access_changed": false
+  },
+  "mts_preservation": {
+    "provider_id": "OR-P-MTS-TECH",
+    "all_previous_sources_retained": true,
+    "previous_source_count": 2,
+    "proposed_source_count": 4,
+    "platforms_unchanged": true,
+    "project_evidence_unchanged": true,
+    "all_previous_limitations_retained_except_superseded_website_status": true,
+    "fermator_and_territory_caveats_retained": true,
+    "only_replaced_caveat": "The superseded official-website-not-verified wording; a dated verification statement replaces it.",
+    "new_material": "Two public commercial-source references and a generation/installation limitation appended.",
+    "previous_source_order_retained": true
+  },
+  "source_publication": {
+    "url": "https://www.linkedin.com/pulse/physical-ai-robotics-startups-nordics-joseph-michael-r6xnf/",
+    "publisher": "Joseph Michael on LinkedIn",
+    "published": "2026-12-17",
+    "checked_on": "2026-12-18",
+    "locator": "Article header, directly below the author",
+    "visible_date_text": "Published Dec 17, 2026",
+    "review_date_is_not_used_as_publication": true
+  },
+  "native_preparation_performed": false,
+  "native_write_performed": false,
+  "d1_import_performed": false,
+  "publication_performed": false,
+  "offline_components_gate": {
+    "scope": "Offline previously-captured basis and synthetic preparation; not native preparation/write/readback",
+    "unprepared_rejected": true,
+    "prepared_preflight_problems": 0,
+    "prepared_simulated_readback_differences": 0,
+    "unexpected_changes": 0,
+    "operations": 46,
+    "cells": 615,
+    "native_preparation_performed": false,
+    "native_write_performed": false,
+    "d1_import_performed": false,
+    "publication_performed": false
+  }
+}

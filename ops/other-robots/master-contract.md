@@ -159,7 +159,7 @@ LIMITATIONS and REVIEW STATUS. The six phase-1 families must always be published
   `legged-inspection`, `drones-delivery`; and, since 1 Dec 2026, `underwater-robots` for teleoperated underwater vehicles.
 - **Tasks:** `transport`, `manipulate`, `clean`, `inspect`, `deliver`, `learn`, `interact` (added 1 Dec 2026,
   reader label "Guide and interact": greeting, guiding and answering people). The six earlier IDs and their links do
-  not change.
+  not change. `cultivate` (added 17 Dec 2026) means seeding, weeding and crop treatment, not an autonomy or operating-status claim.
 - **Architecture:** `fixed_arm`, `cartesian_gantry`, `wheeled_base`, `tracked_base`, `wheeled_base_with_arm`,
   `legged`, `legged_with_arm`, `aerial`, `underwater_rov`, `fixed_installation`, `modular_kit`.
 - **Purposes:** `commercial`, `industrial`, `research`, `education`, `consumer`.

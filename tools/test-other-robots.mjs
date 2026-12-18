@@ -195,7 +195,7 @@ test('underwater ROVs (1 Dec 2026): a later family is optional until a record na
 test('task interact (1 Dec 2026): added after the six earlier tasks, whose ids and links stay valid', async () => {
   const { TASKS } = await import('../server/src/other-robots/atlas.js');
   const { homeTasks } = await import('./other-robots-view.mjs');
-  assert.deepEqual(Object.keys(TASKS).slice(0, 7), ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact']);
+  assert.deepEqual(Object.keys(TASKS), ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn', 'interact', 'cultivate']);
   assert.equal(TASKS.interact, 'Guide and interact');
   const six = ['transport', 'manipulate', 'clean', 'inspect', 'deliver', 'learn'];
   // Without a published record naming it, the new task is not offered; the six earlier tasks always are.

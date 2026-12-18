@@ -477,3 +477,10 @@ test('ultrasonic ranging imports as an acoustic component without optical or tac
   assert.equal(W.familyOf(imported), 'ultrasonic_sensor');
   assert.ok(componentProblems([{ ...imported, component_class: 'vision_sensor' }]).some(x => /prefix/.test(x)), 'an acoustic record cannot silently become an optical sensor');
 });
+
+
+test('notes and related-software markers require a blank separator after physical products', () => {
+  for (const marker of ['CATALOGUE NOTES', 'RELATED SOFTWARE']) {
+    assert.throws(() => normalizeTab(spec, [[...COMPONENT_HEADERS], row(), [marker]]), /blank separator/);
+  }
+});

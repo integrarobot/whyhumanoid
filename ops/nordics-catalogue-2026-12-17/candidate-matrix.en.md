@@ -55,3 +55,7 @@ Sonair needs a truthful ultrasound classification, not a vision label. NestAI is
 ## Release state
 
 All 17 candidates have been assessed. Sixteen have bounded proposals; NestAI is deferred. This PR prepares vocabulary compatibility and a native write plan. It does not contain a newly exported production snapshot. No new candidate is claimed to be live or searchable. Native write/readback, scoped import and public web/API/MCP checks are subsequent gates.
+
+## Preparation and publication paths
+
+The matching weekly-update handoff is awaiting_preparation; [preparation-handoff.json](preparation-handoff.json) gives the conditional row frame, exact layout preparation and mandatory native receipt/rebase. No write is approved. Future publication paths are recorded there: software-other-robots for the two legacy directories, component-links-products for CMP-ULS-001 only, and the separate static Other Robots Atlas export. D1 dry-run/quota checks apply to future imports; no preparation, import or release runs in this correction. [Review resolution](review-resolution.en.md).

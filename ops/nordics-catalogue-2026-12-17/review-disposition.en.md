@@ -18,3 +18,7 @@ The candidate files choose one set of proposal IDs. Alternative keys suggested i
 A fresh bounded native reread after rebasing found that the concurrent MHS work had already occupied the first proposed Software positions. The Nordic proposals were moved to the next free list and enrichment slots. The private simulation now preserves every existing Software entry, including MHS, as well as Trener/Acteris. No MHS row, evidence or plan is changed.
 
 The private simulation covers 46 record operations and 615 cells after a simulated separator-row preparation. No live preparation, native write, import or publication has taken place. Compatibility, the public plan, fresh native preflight, readback, CI and release approval remain separate gates.
+
+## Correction after the 18 December read-only review
+
+See [review-resolution.en.md](review-resolution.en.md), [the conditional preparation handoff](preparation-handoff.json) and its matching state.json entry. Status remains awaiting_preparation. The plan is not ready to write; no native preparation or rebasing has occurred. New strict separator/preflight/readback regressions protect the boundary before a future write.

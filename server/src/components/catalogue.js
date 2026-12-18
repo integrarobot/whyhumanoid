@@ -140,7 +140,10 @@ export function componentBlocks(values) {
   const header = values[0] ?? [];
   const main = [];
   let i = 1;
-  for (; i < values.length && !isEmptyRow(values[i]); i += 1) main.push({ sheetRow: i + 1, row: values[i] });
+  for (; i < values.length && !isEmptyRow(values[i]); i += 1) {
+    if (/^(?:CATALOGUE NOTES|RELATED SOFTWARE)\b/i.test(first(values[i]))) throw new ComponentsLayoutError('Components: a blank separator is required before the notes or related software block');
+    main.push({ sheetRow: i + 1, row: values[i] });
+  }
   const notes = [];
   const software = [];
   let softwareHeader = null;

@@ -49,7 +49,7 @@ The plan is immutable once written to the workbook. `node tools/workbook-plan.mj
 Private values:
 
 - Values travel in clear only in the free tabs (`access: 'free'` in `server/src/datasets.js`), and never in internal columns: Datasets `RELATED_BENCHMARK_URL`, `CLASSIFICATION_NOTE` and `ATTACHMENT_REF`, and the thesis columns of Investment (`INVESTMENT_THESES` and every `THESIS_*`).
-- Every other tab travels as HMACs only, even where a field is public on the site. That covers Deployments, Components, Clean Entities, Evidence Relations, Product - Container Handling, Data Space, Reports and any new tab. The plan carries `proposed_hmac`, `expected_previous_hmac` and `value_hmac` (for `record.key` and `record.unique` alike) with `private: true`.
+- Every non-free or unclassified tab travels as HMACs only, even where a field is public on the site. That covers Deployments, Clean Entities, Evidence Relations, Product - Container Handling, Data Space, Reports and any new tab without an explicit free access definition. Components is free under the current access matrix, so its ordinary product cells travel in clear; this does not change access or expose internal fields. The plan carries `proposed_hmac`, `expected_previous_hmac` and `value_hmac` (for `record.key` and `record.unique` alike) with `private: true`.
 - A private cell that links to the workbook itself, such as Investment `THESIS_RECORDS`, writes `{{workbook}}` in place of the workbook's address, up to and including its ID. The address is in neither the plan nor the payload. `preflight`, `readback` and `simulate` take that address with `--workbook-url` and compare the full address. Codex writes the full address in the cell, never the token. A literal Google link in a payload is still refused.
 - The public plan never carries Google Docs, Sheets or Drive links or IDs, email addresses, or paid record identifiers.
 
@@ -98,6 +98,14 @@ A block of a sectioned list can be full. On 26 Nov 2026, for example, the first 
 
    Then Claude rewrites the draft with the new rows and basis time and runs `split` again: new SHA-256, new salt and new private payload, a new Drive file whose ID goes privately to Codex as in phase 1, and `preflight` on the prepared basis. A plan nobody has written may be replaced in place by its rebased version. The handoff keeps `rebased_from` (the old SHA-256) and returns to `awaiting_write`. A written plan is immutable and is never rebased.
 5. **Phases 2 and 3 continue as usual.** Codex writes the rebased plan. Claude runs the readback with the prepared master as `--previous`, then publishes and imports once.
+
+## Components separator and strict preflight
+
+The same preparation/receipt/rebase sequence applies when a product append would consume the sole separator before `CATALOGUE NOTES` or `RELATED SOFTWARE`. Declare the affected columns, insertion and expected block positions in a handoff with `status: awaiting_preparation`. The content plan is conditional and is not ready to write. Preparation is never represented by an unsupported workbook-plan operation.
+
+Before a future authorised write, read the current native metadata, perform and reread the bounded preparation, then rebase the still-unwritten plan against that prepared basis and regenerate its private payload as above. The old basis time and payload are not a preparation receipt. Preserve existing record IDs and every neighbouring/parallel block.
+
+`preflight` now parses the simulated Components products and related-software blocks with the import normalizer and `componentProblems`. A missing separator or invalid product makes it fail before any write. The CLI `simulate` command applies the same preflight gate before saving its private output. `readback` repeats the strict check on the actual resulting block. Fixed diagnostics do not print values from an invalid note block. The in-memory `simulate()` helper remains a mechanical copy operation; its output alone is not write approval.
 
 ## Private payload and its delivery
 

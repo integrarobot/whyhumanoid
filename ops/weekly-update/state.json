@@ -8661,6 +8661,110 @@
         }
       },
       "next": "Complete. Do not repeat the master write or import."
+    },
+    {
+      "plan_id": "WP-20261217-nordics-catalogue",
+      "plan": "ops/weekly-update/plans/WP-20261217-nordics-catalogue.json",
+      "editions": [
+        "source:2026-12-17:nordics-catalogue"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 46,
+      "cells": 615,
+      "private_cells": 466,
+      "public_plan_sha256": "07c292e62aeb9b24e7cca4fcbce21f878327050cf6d437fef620235243aa06c6",
+      "request": "WH-20261217-NORDICS-CATALOGUE",
+      "scope": "17 candidates assessed: 16 bounded proposals and NestAI deferred; no native preparation/write or content publication.",
+      "private_payload": {
+        "sha256": "44b0cc2a808b617083fafc8d378c01d93bf62511f1a07fe3947504afdcad2ebd",
+        "channel": "Existing private task payload held outside Git by the native writer; no workbook/file identifier in this handoff. This old payload must be regenerated after actual preparation."
+      },
+      "preparation": {
+        "status": "awaiting_preparation",
+        "performed": false,
+        "current_authorisation": "PR correction, CI and read-only review only; no native preparation/write, D1 import, merge, Pages or Worker release.",
+        "basis": "Recorded export dated 2026-12-17T21:47:20.979Z; it is historical, not a fresh native layout or metadata receipt.",
+        "components": {
+          "sheet": "Components",
+          "columns": "A:AS",
+          "conditional_range_insert": "A393:AS393, shift down within those columns only, subject to a fresh native metadata read.",
+          "recorded_layout": {
+            "product_last_row": 392,
+            "sole_separator_row": 393,
+            "notes_heading_row": 394,
+            "related_software_heading_row": 422,
+            "related_software_header_row": 423,
+            "related_software_entry_row": 424
+          },
+          "expected_after_preparation_before_content_write": {
+            "new_product_slot": 393,
+            "preserved_separator_row": 394,
+            "notes_heading_row": 395,
+            "related_software_heading_row": 423,
+            "related_software_header_row": 424,
+            "related_software_entry_row": 425
+          },
+          "table": "Read the actual native product-table range and all metadata first. Extend only that product table to include the new slot; the current table metadata is not asserted from plain cell values.",
+          "op_045_frame": "Row 393 is a conditional post-preparation target. The number happens to match the old separator; that coincidence is not permission to consume the old separator.",
+          "display_number": "No. 391 is a legacy display ordinal, one above the maximum numeric No. 390 in the captured basis. It is not a sheet-row coordinate or a product-count assertion. Existing duplicated display numbers are untouched. Component ID CMP-ULS-001 is the identity; recheck the ordinal when rebasing."
+        },
+        "grid_capacity": [
+          {
+            "sheet": "Other Robot Models",
+            "minimum_rows": 209,
+            "existing_values_or_rows_to_move": false
+          },
+          {
+            "sheet": "Other Robot Links",
+            "minimum_rows": 116,
+            "existing_values_or_rows_to_move": false
+          }
+        ],
+        "software": {
+          "list_rows": [
+            187,
+            188,
+            189,
+            190,
+            191
+          ],
+          "enrichment_rows": [
+            205,
+            206,
+            207,
+            208,
+            209
+          ],
+          "frame": "These recorded free slots are unchanged by an insertion confined to Components. They are provisional: reread the current Software blocks and preserve MHS/Trener before rebasing; no Software row movement is requested here."
+        },
+        "required_native_receipt": [
+          "Fresh before/after values and native metadata for moved cells and neighbours: links, formats, validation, chips, notes and table ranges.",
+          "Actual positions of product end, empty separator, notes and software markers/header/entries.",
+          "Zero unexpected value or metadata differences; existing identities, neighbour/parallel blocks and every other tab preserved except permitted live market values.",
+          "Actual workbook modified time and grid/table ranges."
+        ],
+        "receipt": null,
+        "rebase": {
+          "performed": false,
+          "required": true,
+          "after": "Only after an authorised actual preparation and its independently checked receipt.",
+          "then": "Fresh prepared export, new basis time, SHA-256, salt and private payload; preserve record IDs and source/date distinctions; record rebased_from and only then promote to awaiting_write."
+        },
+        "pre_write_gates": [
+          "Strict Components parser and componentProblems on the simulated prepared basis, via workbook-plan preflight; unprepared separator consumption must fail.",
+          "Fresh exact headers, identities, expected previous cells, list groups, uniqueness and no unrelated deltas.",
+          "Current user authorisation and normal independent review/CI; this awaiting_preparation entry is not write approval."
+        ]
+      },
+      "publication_plan": [
+        "Deferred by the current instruction. After a future authorised write, obtain a fresh export and independent readback first. No command in this plan is being executed now.",
+        "Software/legacy Other Robots: export the five Software entries/profiles and three legacy company entries from the same reviewed export. The existing software-other-robots D1 scope is narrower than newsletter-catalogue. Require its dry_run to show only this batch and a real UTC quota/import-queue check before one authorised import; stop on unrelated deltas.",
+        "Sonair only: export-database --only hardware --add-ids CMP-ULS-001 and export-components --add-ids CMP-ULS-001; review the maker/classification dependencies and export-component-links. Future D1 scope component-links-products, component_ids CMP-ULS-001, dry_run first and real UTC quota/queue check. Never full components or all.",
+        "Structured Other Robots: tools/export-other-robots.mjs --from <fresh-reviewed-private-export> --exported-at <ISO>, explicit reviewed maker entries, then build-pages and build-site; require export checks, normal reviewed CI and Pages, then live profiles/name-alias search/API-MCP checks. This is a static Atlas path, not an Other Robots D1 import or a claim that a static export consumes D1 quota.",
+        "Compatible Worker and normal release gates must precede data using ultrasonic_sensor or cultivate. No release, import, native receipt or live verification is asserted by this PR."
+      ],
+      "review_confirmations": "ops/nordics-catalogue-2026-12-17/review-confirmations.json",
+      "next": "Resolve review/CI for this correction only. Keep awaiting_preparation; the current instruction prohibits native writes, D1 import and publication."
     }
   ]
 }
