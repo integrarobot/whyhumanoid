@@ -22,8 +22,8 @@ export const GATES = Object.freeze({
 // order flow applies it to new orders of this service (server/src/orders/services.js); earlier USD orders keep 24 hours.
 export const DELIVERY = Object.freeze({
   days: 7,
-  en: 'We deliver the report within 7 days of confirmed payment.',
-  es: 'Entregamos el informe en 7 días desde la confirmación del pago.',
+  en: 'We deliver the report within 7 days of receiving your completed questionnaire.',
+  es: 'Entregamos el informe en un máximo de 7 días desde que recibimos el cuestionario cumplimentado.',
 });
 export const isOrderable = () => Object.values(GATES).every(Boolean);
 // The public sample of the personalised report (Codex, 16 Dec 2026): 20 fictional pages, in Spanish only.
@@ -93,20 +93,20 @@ const en = {
   pathwaysKicker: 'Two ways to take part',
   pathwaysH2: 'One company or several members of an association',
   pathways: [
-    { title: 'A single company', body: 'We send your invoice and plant questionnaire together by email.' },
-    { title: 'Through an association', body: 'An industry association can tell its members about the service. Each participating company makes its own request and receives its own independent, private analysis. Members\' information is not shared with the association or with other members. This page does not offer group packages or collective terms.' },
+    { title: 'A single company', body: 'We email your plant questionnaire first and issue the invoice when we receive your answers.' },
+    { title: 'Through an association', body: 'You can share the 20-page sample report about Mecanizados Valdeoliva with your members. Each company receives its own confidential assessment and a separate sector opportunities report.' },
   ],
   processKicker: 'How it works',
   processH2: 'How to request your report',
   process: [
     'Send your contact and billing details using the Spanish request form.',
-    'We email your invoice, bank details and questionnaire.',
-    'Return the questionnaire by email and pay by bank transfer. We start work when payment arrives.',
+    'We email you a questionnaire about your business and manufacturing capabilities. Complete it with your team and return it by email.',
+    'Once we receive your answers we start preparing your report and send the invoice for payment by bank transfer.',
     DELIVERY_EN,
   ],
   infoKicker: 'Information needed',
   infoH2: 'What we will ask you',
-  info: ['Products and industries served','Materials and machines','Outsourced processes','Order sizes and spare capacity','Measurements and tests','Design, prototyping and assembly experience','Investment and timing','Report language, Spanish or English'],
+  info: ['Products and industries served','Materials and machines','Outsourced processes','Order sizes and spare capacity','Measurements and tests','Design, prototyping and assembly experience','In-house R&D staff and external research partners','Available investment for trials and equipment, and timing','Report language, Spanish or English'],
   infoNote: 'Ranges or "Unknown" are valid answers. We do not need financial statements or customer names.',
   faqH2: 'Questions',
   faq: [
@@ -137,10 +137,10 @@ const es = {
   priceKicker: 'Precio por empresa',
   priceUnit: 'IVA no incluido · pago por transferencia',
   priceList: ['Informe personalizado', 'Informe general de oportunidades por sector', 'Agente de IA para decidir y ejecutar', 'Casos de diez empresas europeas'],
-  priceNote: 'Te enviamos la factura y el cuestionario por correo. Recibirás el informe en los siete días siguientes a la confirmación del pago.',
+  priceNote: 'Te enviaremos un cuestionario por correo. Cuando nos lo devuelvas cumplimentado, empezaremos a preparar el informe y te lo entregaremos en un plazo máximo de 7 días.',
   orderCta: 'Solicitar el informe',
   casebookCta: 'Descargar el informe de ejemplo (PDF, 20 páginas)',
-  jump: [['#deliverables','Contenido'],['#example','Ejemplo'],['#process','Solicitud y pago'],['#information','Cuestionario'],['#casebook','Casos europeos']],
+  jump: [['#deliverables','Contenido'],['#example','Ejemplo'],['#process','Cómo trabajamos'],['#information','Cuestionario'],['#casebook','Casos europeos']],
   deliverablesKicker: 'Contenido del informe y materiales de apoyo',
   deliverablesH2: 'La información que vais a poder utilizar en vuestra empresa',
   deliverables: [
@@ -169,25 +169,25 @@ const es = {
   pathwaysH2: 'Un análisis de cada fábrica',
   pathways: [
     {title:'Empresas industriales',body:'Nos interesa conocer el trabajo que hacéis en la planta que queréis dedicar a esta nueva actividad. Si tenéis varias fábricas, indicadnos en el cuestionario cuál de ellas queréis que estudiemos.'},
-    {title:'Asociaciones empresariales',body:'Si formas parte de una asociación, puedes compartir la muestra con tus asociados. Cada empresa solicita su informe y recibe directamente el análisis, de forma que sus datos quedan fuera de la documentación que ven las demás.'}
+    {title:'Asociaciones empresariales',body:'Si formas parte de una asociación, puedes compartir con tus asociados el informe de ejemplo de Mecanizados Valdeoliva. En sus 20 páginas verán cómo estudiamos las posibilidades de una fábrica concreta. Cada empresa que solicite el servicio recibirá su propio análisis confidencial y, por separado, el informe general de oportunidades de su sector.'}
   ],
-  processKicker: 'Solicitud y pago por transferencia',
+  processKicker: 'De la solicitud a la entrega',
   processH2: 'Cómo vamos a preparar tu informe',
   process: [
     'Rellena el formulario con tus datos de contacto y los de facturación de la empresa.',
-    'Te enviaremos por correo la factura, los datos para hacer la transferencia y un cuestionario acerca de vuestra fábrica.',
-    'Mientras administración tramita el pago, puedes completar el cuestionario con las personas que conocen los procesos de fabricación y devolvérnoslo por correo.',
-    'En cuanto recibamos la transferencia empezaremos a trabajar en el informe y te lo enviaremos por correo en un plazo de siete días desde la confirmación del pago.'
+    'Te enviaremos por correo un cuestionario para conocer la actividad de tu empresa y sus capacidades de fabricación. Puedes completarlo con las personas que conocen los procesos de fabricación y devolvérnoslo por correo.',
+    'En cuanto recibamos la información, empezaremos a trabajar en el informe y te enviaremos la factura.',
+    'En un plazo máximo de 7 días desde que recibamos el cuestionario cumplimentado, recibirás el informe con las recomendaciones de diversificación industrial para tu empresa.'
   ],
   infoKicker: 'El cuestionario que recibirás por correo',
   infoH2: 'La información que nos ayudará a conocer vuestra fábrica',
-  info: ['Las piezas que fabricáis y los sectores para los que trabajáis','Los materiales y las máquinas que utilizáis','Los trabajos que encargáis a otras empresas','El tamaño habitual de los pedidos y las horas que tenéis disponibles','Las medidas y los ensayos que podéis comprobar en la fábrica','La experiencia de vuestro equipo en diseño, prototipos y montaje','Las inversiones que os planteáis y el plazo en el que queréis tomar una decisión','El idioma en el que preferís recibir el informe, español o inglés'],
+  info: ['Las piezas que fabricáis y los sectores para los que trabajáis','Los materiales y las máquinas que utilizáis','Los trabajos que encargáis a otras empresas','El tamaño habitual de los pedidos y las horas que tenéis disponibles','Las medidas y los ensayos que podéis comprobar en la fábrica','La experiencia de vuestro equipo en diseño, prototipos y montaje','Si contáis con un equipo propio de I+D, cuántas personas lo forman y en qué proyectos trabajáis con centros tecnológicos u otras empresas','Qué capacidad de inversión tenéis para desarrollar un prototipo, realizar ensayos o adquirir maquinaria y en qué plazo podríais hacerlo','El idioma en el que preferís recibir el informe, español o inglés'],
   infoNote: 'Si no disponéis de una cifra exacta, podéis indicar una cantidad aproximada. Para hacer el estudio tampoco necesitamos conocer los nombres de vuestros clientes.',
   faqH2: 'Alcance y condiciones del servicio',
   faq: [
     ['Fabricar componentes para robots','El informe estudia lo que podríais vender a los fabricantes. Si lo que queréis es utilizar un robot en vuestra propia fábrica, podéis consultar el diagnóstico de integración en <a href="/reports/" hreflang="en">Informes</a> (en inglés).'],
     ['Posibles clientes','Cuando encontramos una empresa que utiliza una pieza similar, explicamos por qué nos parece interesante contactar con ella. La empresa tendrá que confirmar si compra esa pieza a terceros y si está buscando proveedores.'],
-    ['Precio y plazo de entrega','Cada informe se factura una sola vez. El importe es de 1.000 € más 210 € de IVA y se paga por transferencia. El plazo de entrega es de siete días desde la confirmación del pago.'],
+    ['Precio y plazo de entrega','El informe cuesta 1.000 € por empresa, IVA no incluido. Cuando recibamos el cuestionario cumplimentado, te enviaremos la factura para que puedas pagarla por transferencia. A partir de ese momento tendrás el informe en un máximo de 7 días.'],
     ['Uso de los datos','Utilizamos la información de la empresa para gestionar el pedido y elaborar el informe. Puedes consultar la <a href="/privacy/" hreflang="en">política de privacidad</a> (en inglés).']
   ],
   finishH2: 'Solicita el informe de diversificación industrial',
