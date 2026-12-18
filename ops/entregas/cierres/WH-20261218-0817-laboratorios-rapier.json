@@ -1,0 +1,56 @@
+{
+  "id": "WH-20261218-0817-laboratorios-rapier",
+  "tarea": "Probar desde whyhumanoid las herramientas incorporadas a Simulators, empezando por Rapier.",
+  "origen": "Javier, 18 de diciembre de 2026.",
+  "fecha": "2026-12-18T08:17:18+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Rapier simula el agarre de un cubo, PythonRobotics busca rutas con A* y Pinocchio calcula pares estáticos en el navegador.",
+    "Rerun y el lector de LeRobot permiten explorar dos ensayos grabados de Rapier. El entrenamiento de políticas queda fuera de la web.",
+    "Las fichas de OpenModelica y DifferentialEquations.jl calculan la respuesta analítica de una pinza y generan archivos para ejecutar con los programas externos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Rapier",
+      "url": "https://whyhumanoid.com/simulators/labs/rapier/"
+    },
+    {
+      "etiqueta": "PythonRobotics",
+      "url": "https://whyhumanoid.com/simulators/labs/pythonrobotics/"
+    },
+    {
+      "etiqueta": "Pinocchio",
+      "url": "https://whyhumanoid.com/simulators/labs/pinocchio/"
+    },
+    {
+      "etiqueta": "Rerun",
+      "url": "https://whyhumanoid.com/simulators/rerun/#viewer"
+    },
+    {
+      "etiqueta": "LeRobot",
+      "url": "https://whyhumanoid.com/simulators/lerobot/#episodes"
+    },
+    {
+      "etiqueta": "OpenModelica",
+      "url": "https://whyhumanoid.com/simulators/openmodelica/#response"
+    },
+    {
+      "etiqueta": "DifferentialEquations.jl",
+      "url": "https://whyhumanoid.com/simulators/differentialequations-jl/#response"
+    }
+  ],
+  "despliegue": [
+    "PR 969, commit 5028ede02da7be416fbaa1b7a2f6d2835ae7f7e3, CI 50238889259 y Pages 50241766164.",
+    "PR 972, commit 9d1bb4abb4cd129c6f8e50c2d1638d025edff133, CI 50238900176 y Pages 50242418875.",
+    "PR 973, commit 0b8b5cdb9da3203eab4f1138c15be6ac6ddb65f1, CI 50242974790 y Pages 50246528617."
+  ],
+  "verificaciones": [
+    "Quince celdas del maestro releídas sin discrepancias. La web y MCP coinciden en los 36 perfiles y 69 experiencias.",
+    "62 rutas comprobadas, 112 pruebas de navegación y siete combinaciones de laboratorio y pantalla. Los dos visores y las dos descargas funcionan a 390 y 1280 píxeles.",
+    "El archivo de OpenModelica y el de Julia devuelven 8,647 N a los 200 ms con la configuración inicial."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Prueba Firm grip y Slippery en Rapier y compara los dos agarres en Rerun o LeRobot."
+}
