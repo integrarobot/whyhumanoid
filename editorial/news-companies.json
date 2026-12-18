@@ -6,6 +6,177 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-18-why-humanoid-daily/01": {
+      "content_sha256": "29a284bf00e04c18c974bd66fed778275c1e4b6ebe73983b72a183631fb300e4",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_amazon",
+          "company_path": "/companies/amazon/",
+          "relation": "subject",
+          "note": "Amazon Frontier AI & Robotics is the issuer; not a new identity for the separate Amazon Robotics company page."
+        }
+      ]
+    },
+    "roundup-2026-12-18-why-humanoid-daily/02": {
+      "content_sha256": "402d914e205c08aa5b85078351d75685d7392110ba0b2035a252aaacd133f430",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Markov Robotics"
+      ],
+      "note": "No canonical company profile; do not identify M1 by a generic model-name match."
+    },
+    "roundup-2026-12-18-why-humanoid-daily/03": {
+      "content_sha256": "4f2f9efde625fe6eae5db772d4c70da4f28f937346ad6c633fe07e3aa5f3befd",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_x_square",
+          "company_path": "/companies/x-square/",
+          "relation": "subject",
+          "note": "Reviewed canonical X Square identity, per editorial contract; target-task is not Target Corporation."
+        }
+      ]
+    },
+    "roundup-2026-12-18-why-humanoid-daily/04": {
+      "content_sha256": "db6fdc4ba4f4cf7065a7cc5bcfc9d548d53ea43342dc263afb353afdd8f73229",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "subject",
+          "note": "Publisher of G1 whole-body dataset; hand/gripper configurations are distinct and no single variant is assigned."
+        }
+      ]
+    },
+    "roundup-2026-12-18-why-humanoid-daily/05": {
+      "content_sha256": "36f36635ff5d6ec748f747c1ba418952105c6867990952b94c3a8ff49e6255d7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_kepler",
+          "company_path": "/companies/kepler/",
+          "relation": "subject",
+          "note": "Named issuer of the demonstration; no model variant or customer deployment inferred."
+        }
+      ]
+    },
+    "roundup-2026-12-18-why-humanoid-daily/06": {
+      "content_sha256": "4a82613d9a675dd85014e4e823bcb5e292db161e73f3c79c878116113cdfc26e",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_agility_robotics",
+          "company_path": "/companies/agility-robotics/",
+          "relation": "subject",
+          "robot": 6,
+          "note": "Named Digit5developer; product and orders remain conditional."
+        },
+        {
+          "company": "org_gxo",
+          "company_path": "/companies/gxo/",
+          "relation": "participant",
+          "note": "Named customer with additional sites planned2027, not asserted live now."
+        },
+        {
+          "company": "org_agco",
+          "company_path": "/companies/agco/",
+          "relation": "participant",
+          "note": "Named customer with a2027planned facility deployment."
+        }
+      ]
+    },
+    "roundup-2026-12-18-why-humanoid-daily/07": {
+      "content_sha256": "18139702ba4aeb427d729e42d2934922ef805617989a7aa6e505e6b5e7e8fc2c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Orboh",
+        "Incubate Fund"
+      ],
+      "note": "Named company and investor lack canonical profiles in the current public company model."
+    },
+    "roundup-2026-12-18-why-humanoid-daily/08": {
+      "content_sha256": "452198804c151d81cfb7d0c9806e5cf3a2f10c194583ff7854147868cb1c94d7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_boston_dynamics",
+          "company_path": "/companies/boston-dynamics/",
+          "relation": "subject",
+          "note": "Issuer of quantified Atlas test report; no robot id because variant remains unspecified."
+        },
+        {
+          "company": "org_hyundai_motor_group",
+          "company_path": "/companies/hyundai-motor-group/",
+          "relation": "participant",
+          "note": "Report names Hyundai Motor Group Metaplant America as the host facility; group participation only, without identifying a separate legal subsidiary or new deployment."
+        }
+      ]
+    },
+    "roundup-2026-12-18-why-humanoid-daily/09": {
+      "content_sha256": "d74321f4fd1d88053319e737f662c11e13c729777e3b3dc35332da018872bd7e",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "not_company_specific",
+      "note": "Comparative tactile-sensing essay; Sharpa W02 is an illustrative passing example, not the subject of a new launch."
+    },
+    "roundup-2026-12-18-why-humanoid-daily/10": {
+      "content_sha256": "a99a7e94917ef196d59cc627ed461edb3ebed5109d936f22d435aaa90a2458a3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Anthropic",
+        "Arm",
+        "HHMI Janelia",
+        "Universal Robots"
+      ],
+      "note": "Named MHS participants have no canonical match here. Model is a generic word, not the catalogue manufacturer Model."
+    },
+    "roundup-2026-12-18-why-humanoid-daily/11": {
+      "content_sha256": "8a3d001e4d526a31ca80bb1d5265dca1102bd987790e498711ccd520c6a24660",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "RomoDynamics"
+      ],
+      "note": "No canonical manufacturer profile. Isaac Sim is a simulation platform, not the Weave Isaac robot."
+    },
+    "roundup-2026-12-18-why-humanoid-daily/12": {
+      "content_sha256": "716039b68bed352d6c1e068295d83c9b2ae65f86f9b82b39e23b8319b5d8b38d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Upbeat Technology"
+      ],
+      "note": "Named module manufacturer has no canonical company profile."
+    },
+    "roundup-2026-12-18-why-humanoid-daily/13": {
+      "content_sha256": "c4492057ce3d861e6646834cef76faee729d4d5160fec9de29d2de3f8f637b68",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-18",
+      "disposition": "not_company_specific",
+      "note": "Chinese nine-authority standards roadmap; target is an ordinary word, not Target Corporation."
+    },
     "roundup-2026-12-17-why-humanoid-daily/01": {
       "content_sha256": "0b807c6c4c63d2680ca52c1b537e217ff95af20640bf2f25aed6338de00d8245",
       "reviewer": "Codex",
