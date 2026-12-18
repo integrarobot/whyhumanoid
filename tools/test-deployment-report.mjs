@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { paths, order } from './deployment-report/offer.mjs';
+import { REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
+
+const root = new URL('../',import.meta.url);
+const read = path => readFileSync(new URL(path,root),'utf8');
+const cases = JSON.parse(read('tools/deployment-report/cases.json'));
+test('one bilingual case per operator, with primary sources and matching assets',()=>{
+  assert.equal(new Set(cases.map(c=>c.name)).size,10);
+  assert.equal(cases.length,10);
+  for(const c of cases){
+    assert.equal(new URL(c.url).protocol,'https:');
+    for(const lang of ['es','en']){
+      assert.equal(c[lang].length,6);
+      assert.ok(c[lang].every(s=>s.trim().length));
+      assert.ok(existsSync(new URL('assets/deployment-cases/'+c.id+'-'+lang+'.pdf',root)));
+    }
+  }
+});
+for(const [lang,path] of Object.entries(paths)){
+  test('deployment report '+lang+' has matching downloads, language links, sitemap and diagnostic route',()=>{
+    const page = read(path.slice(1)+'index.html');
+    assert.ok(page.includes('<html lang="'+lang+'">'));
+    assert.ok(page.includes('href="'+paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(page.includes('href="'+order+'"'));
+    if(REPORTS_LIVE_OPEN) assert.equal(order,'/app/#reports?service=humanoid-adoption-assessment');
+    assert.doesNotMatch(page,/component-manufacturing-study|diversificacion-industrial|industrial-cases/);
+    assert.ok(page.includes(lang==='es'?'1.000 USD':'US$1,000'));
+    assert.ok(page.includes('24 '+(lang==='es'?'horas':'hours')));
+    assert.equal((page.match(/class="dv-sheet"/g)||[]).length,10);
+    const files = new Set([...page.matchAll(/(?:href|src)="\/(assets\/deployment-cases\/[^"?]+)/g)].map(m=>m[1]));
+    assert.equal(files.size,26);
+    for(const f of files) {
+      assert.ok(f.endsWith('-'+lang+'.pdf')||f.endsWith('-'+lang+'.webp'));
+      assert.ok(existsSync(new URL(f,root)),f);
+    }
+    for(const section of ['reports','deployments']) assert.ok(read(section+'/index.html').includes('href="'+path+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+  });
+}

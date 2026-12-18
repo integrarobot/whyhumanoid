@@ -19,6 +19,8 @@ import { SIMULATOR_BUILDER_PATH, SIMULATOR_BUILDER_STYLE, simulatorBuilderPage }
 import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AGENTS_PATH } from './planner-agents-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
+import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
+import { deploymentReportBody } from './deployment-report/page-view.mjs';
 import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
 import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
@@ -490,7 +492,7 @@ ${ANALYTICS}
 </body>
 </html>
 `;
-  return lang === 'es' ? spanishChrome(html) : html;
+  return lang === 'es' ? spanishChrome(html, path) : html;
 }
 // Spanish pages (diversification, 17 Dec 2026): the shared header and footer labels in Spanish. The catalogue and the
 // other sections stay in English and say so; only the labels of these routes change, never the rest of the site.
@@ -507,12 +509,13 @@ const ES_CHROME = [
   ['<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav>', `<nav class="more" aria-label="Más"><a href="/companies/">Empresas</a><a href="/reports/deployment-records/">Registros de despliegues</a><a href="/planner/">Planner</a><a href="/reports/">Informes</a>${DV_GATES.spanishForm ? '<a href="/es/diversificacion-industrial/solicitud/">Tu solicitud</a>' : '<a href="/app/" hreflang="en">Tu cuenta</a>'}<a href="/privacy/">Privacidad</a></nav>`],
   ['<p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p>', '<p>whyhumanoid, de Integrarobot. El catálogo y el resto de secciones están en inglés: valores públicos tal como constan en la base de datos, con sus fuentes. Instantánea de datos y método en <a href="/" hreflang="en">whyhumanoid.com</a>.</p>'],
 ];
-function spanishChrome(html) {
+function spanishChrome(html, path) {
   let out = html;
   for (const [en, es] of ES_CHROME) {
     if (!(en instanceof RegExp ? en.test(out) : out.includes(en))) throw new Error(`Spanish page chrome: shared label not found, update ES_CHROME: ${String(en).slice(0, 80)}`);
     out = out.replace(en, es);
   }
+  if (path === deploymentPaths.es) out = out.replaceAll('href="'+DV_REQUEST_PATH_ES+'"','href="'+deploymentOrder+'"');
   return out;
 }
 const kv = (pairs) => `<dl class="kv">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
@@ -938,7 +941,7 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
   // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
   if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the questionnaire and invoice you for payment by bank transfer once we receive your answers. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
-  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
+  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
   return `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
@@ -2098,7 +2101,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...Object.values(deploymentPaths), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2233,6 +2236,13 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
   files.set('research/index.html', reportsCategory(model));
   files.set('reports/index.html', reportsServicePage());
+  for (const [lang,path] of Object.entries(deploymentPaths)) {
+    const t = deploymentCopy(lang);
+    const head = servicesHead() + diversificationReportHead() + `<link rel="stylesheet" href="/assets/diversification-campaign.css?v=${assetVersion('assets/diversification-campaign.css')}">\n`;
+    const body = crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]]) + deploymentReportBody(lang,t,assetVersion);
+    const tail = `<script src="/assets/deployment-report.js?v=${assetVersion('assets/deployment-report.js')}" defer></script>`;
+    files.set(path.slice(1)+'index.html',page({title:t.title,description:t.description,path,body,head,lang,tail,alternates:{...deploymentPaths,'x-default':deploymentPaths.en}}));
+  }
   for (const [f, html] of diversificationPages()) files.set(f, html);
   files.set('planner/index.html', plannerServicePage());
   for (const r of REPORTS) files.set(`${reportPath(r).slice(1)}index.html`, externalReportPage(r));
