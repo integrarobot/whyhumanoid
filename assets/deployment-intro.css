@@ -1,6 +1,6 @@
 .deployment-intro{display:grid;gap:12px;align-items:center;margin-bottom:20px}
 .deployment-intro .lede{margin-bottom:0}
-.deployment-intro .note{padding:16px 20px;line-height:1.45}
+.deployment-intro .note{background:var(--ink-1) repeating-linear-gradient(135deg,transparent 0 8px,rgba(234,230,221,.035) 8px 9px);border:1px solid var(--line-2);padding:16px 20px;line-height:1.45}
 .deployment-intro strong{display:block;font-size:17px;margin-bottom:4px}
 .deployment-intro .cta{display:grid;justify-items:start;gap:8px;margin-top:12px}
 .deployment-intro .cta a{margin:0;max-width:100%;box-sizing:border-box}
