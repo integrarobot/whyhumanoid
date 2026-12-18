@@ -199,7 +199,7 @@ function head(cm, c) {
 <p class="lede">The building blocks of embodied intelligence.</p>
 <p class="ask">Compare parts by function, check the conditions behind each rating and see which manufacturing sites and processes the sources identify.</p>
 <p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products are free.</b> Explore full technical passports, specifications with their conditions and sources, integration requirements, limitations, prices, technical filters and side-by-side comparison. No account is needed.</p>
-<nav class="views" aria-label="Components views"><a href="#families">By function</a>${cm.manufacturing?.profiles.length ? '<a href="#manufacturing">Manufacturing</a>' : ''}<a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#catalogue">Catalogue</a>${cm.suppliers?.suppliers.length ? '<a href="#suppliers">Suppliers</a>' : ''}<a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
+<nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a>${cm.manufacturing?.profiles.length ? '<a href="#manufacturing">Manufacturing</a>' : ''}<a href="#catalogue">Catalogue</a>${cm.suppliers?.suppliers.length ? '<a href="#suppliers">Suppliers</a>' : ''}<a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
 
