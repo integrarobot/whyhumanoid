@@ -4,6 +4,14 @@ The optional native tab `Component Suppliers` supplements the product catalogue.
 
 Only `published` records reach the public snapshot. Draft records are validated but excluded. Named ranges require a manufacturer source; catalogue product links must resolve to already published physical products. A source review establishes only its attributed offering, not availability, performance, qualification or a customer installation.
 
+## Potential suppliers of custom parts
+
+When the evidence comes from the manufacturer alone, use `custom_manufacturing` and start `HUMANOID_SCOPE` with `Potential supplier for humanoid robots.` Describe the possible application conditionally and state the actual evidence and its limits separately. Leave `NAMED_PRODUCTS` and `COMPONENT_IDS` as empty lists. Cite at least two distinct pages on the manufacturer's HTTPS site using `manufacturer_webpage`. Tracking parameters and anchors do not count as separate pages.
+
+The directory counts these profiles separately from records sourced through `association_profile`. The source of a profile makes no claim about membership elsewhere. A sponsored competition project does not establish a humanoid supply contract.
+
+## Publication
+
 Export the live native source to a private workbook JSON, then run:
 
 ```

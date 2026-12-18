@@ -55,7 +55,7 @@ import { renderDataAtlas } from './data-atlas-view.mjs';
 import { renderProviderProfile } from './data-supply-view.mjs';
 import { providerPath } from '../server/src/data-atlas/providers.js';
 import { componentsModel, renderComponentsCategory, renderProductPage, robotComponentsList, actuationSnapshot, tactileSnapshot, batterySnapshot, forceTorqueSnapshot, powerElectronicsSnapshot } from './components-view.mjs';
-import { PAGE as SUPPLIERS_PAGE, renderSupplierDirectory } from './component-suppliers.mjs';
+import { PAGE as SUPPLIERS_PAGE, renderSupplierDirectory, supplierPageMeta } from './component-suppliers.mjs';
 import { renderActuationPage, componentNodes, componentBacklink, PAGE_PATH as ACTUATION_PAGE } from './actuation-view.mjs';
 import { actuationProblems } from '../server/src/actuation/contract.js';
 import { renderTactilePage, referenceNodes as tactileReferences, componentBacklink as tactileBacklink, PAGE_PATH as TACTILE_PAGE } from './tactile-view.mjs';
@@ -2199,8 +2199,7 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of robotScopePages(model)) { if (files.has(f)) throw new Error(`Robot type page conflicts with ${f}`); files.set(f, html); }
   files.set('components/index.html', componentsCategory(model));
   if (model.cm.suppliers?.suppliers.length) files.set('components/suppliers/index.html', page({
-    title: 'Component suppliers: ÁNIMA members and their offerings · whyhumanoid',
-    description: `${model.cm.suppliers.suppliers.length} component supplier profiles from ÁNIMA: documented product ranges, custom manufacturing and engineering, with primary sources and evidence limits.`,
+    ...supplierPageMeta(model.cm.suppliers),
     path: SUPPLIERS_PAGE, section: 'components', wide: true, head: componentsHead(),
     body: `${crumbs([['/', 'whyhumanoid'], ['/components/', 'Components'], [null, 'Component suppliers']])}<article class="entity atlas-page cx">${renderSupplierDirectory(model.cm.suppliers, model.cm.products)}</article>`,
   }));

@@ -1,6 +1,6 @@
 {
  "contract": "whyhumanoid/component-suppliers@1",
- "exported_at": "2026-12-15T12:57:45.385Z",
+ "exported_at": "2026-12-18T09:37:48.000Z",
  "suppliers": [
   {
    "supplier_id": "csp_alterity",
@@ -1367,6 +1367,42 @@
     }
    ],
    "reviewed_at": "2026-12-15",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_prismier",
+   "name": "Prismier",
+   "website": "https://prismier.com/",
+   "offering_kind": "custom_manufacturing",
+   "areas": [
+    "structures"
+   ],
+   "offering": "Prismier makes custom metal and plastic parts in prototype and production runs. Its processes include CNC machining, sheet metal fabrication and injection molding. BotsFC credits Prismier with machining the one-piece aluminum frame of Shatter!, a competition robot, in 2020.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "Potential supplier for humanoid robots. Its machining capabilities could suit brackets and joint housings made to customer drawings.",
+   "limitations": "The Shatter! project was a sponsorship. The sources identify no humanoid customer or model. Confirm tolerances, material and production volumes for the intended part.",
+   "sources": [
+    {
+     "url": "https://prismier.com/",
+     "title": "Prismier manufacturing services",
+     "locator": "Prototype to production and CNC machining",
+     "kind": "manufacturer_webpage"
+    },
+    {
+     "url": "https://prismier.com/industry/industrial-equipment/",
+     "title": "Industrial equipment",
+     "locator": "Robotics and industrial automation",
+     "kind": "manufacturer_webpage"
+    },
+    {
+     "url": "https://prismier.com/interview-with-botsfc-team-member-paul-gancitano/",
+     "title": "BotsFC interview on Shatter!",
+     "locator": "Questions 7–10, 30 September 2020",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-18",
    "status": "published"
   }
  ]

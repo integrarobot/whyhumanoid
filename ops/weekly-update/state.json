@@ -8897,12 +8897,36 @@
       "editions": [
         "source:undated:prismier-component-supplier"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "private_payload": {
         "sha256": "e83b927b0e46469c654259ab36fa01dd920ddbebfeef32d731ff5ec8184c7fcf",
         "channel": "Private local writer payload outside Git"
       },
-      "next": "Codex to verify the plan on main and append one potential supplier in Component Suppliers after validating the updated reader. Publish only the static supplier projection after readback. No hardware rows, association listing or production import."
+      "next": "Verify static supplier pages after deployment. No product import or API change.",
+      "write_receipt": {
+        "main_commit": "2dd80facd90ebe0ca0225ee8fac4ea84d40eb508",
+        "public_plan_sha256": "c724825513f862d6312cc9f156d31fbf1b16aba195c606572ab262b05392bdd8",
+        "private_payload_sha256": "e83b927b0e46469c654259ab36fa01dd920ddbebfeef32d731ff5ec8184c7fcf",
+        "sheet": "Component Suppliers",
+        "range": "A25:M25",
+        "table_name": "ComponentSuppliers",
+        "table_range": "A1:M25",
+        "cells_written": 13,
+        "cells_already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "previous_profiles_preserved": 23,
+        "header_values_checked": 13,
+        "workbook_modified_time": "2026-12-18T09:37:09.758Z",
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "method": "Second native read of formatted values checked against the cell readback and the simulated source",
+        "profiles": 24,
+        "columns": 13,
+        "cells_checked": 312,
+        "differences": 0
+      }
     }
   ]
 }
