@@ -261,7 +261,7 @@ test('batch denominators never count errors, aborted, cancelled, invalid or pend
 
 // --- export contract ------------------------------------------------------
 const presetRun = () => structuredClone(byLabel['X 0 cm']);
-const expectNow = { modelSha256: provenance.modelSha256, policySha256: provenance.policySha256, engineVersion: presetRun().provenance.engine.version };
+const expectNow = { modelSha256: provenance.modelSha256, policySha256: provenance.policySha256, engineSha256: provenance.engineSha256, codeSha256: provenance.codeSha256, engineVersion: '4.0.1' };
 
 test('export: a sealed run reads back identically; tampering, stale hashes, versions and bad traces fail closed', () => {
   const ok = readExport(JSON.stringify(presetRun()), { provenance: expectNow });
@@ -282,13 +282,13 @@ test('export: a sealed run reads back identically; tampering, stale hashes, vers
   fails((r) => { r.run.status = 'cancelled'; }, /The run is cancelled/);
   fails((r) => { r.trace.qpos.pop(); }, /columns have different lengths/);
   fails((r) => { delete r.trace.boxQuat; }, /trace is missing/);
-  fails((r) => { [r.trace.t[3], r.trace.t[4]] = [r.trace.t[4], r.trace.t[3]]; }, /not increasing/);
+  fails((r) => { [r.trace.t[3], r.trace.t[4]] = [r.trace.t[4], r.trace.t[3]]; }, /Trace time 3 /);
   assert.throws(() => readExport(''), /not valid JSON/);
   assert.throws(() => readExport('null'), /empty/);
 });
 
 test('export: the batch schema is checked separately and keeps its denominators', () => {
-  const body = sealExport({ schema: BATCH_SCHEMA, schemaVersion: 1, provenance: { coreVersion: CORE_VERSION, engine: { version: '4.0.1' } }, rows: [], counts: batchCounts([], 3) });
+  const body = sealExport({ schema: BATCH_SCHEMA, schemaVersion: 1, provenance: { coreVersion: CORE_VERSION, engine: { version: '4.0.1' }, modelSha256: provenance.modelSha256, policySha256: provenance.policySha256, engineSha256: provenance.engineSha256, codeSha256: provenance.codeSha256 }, requested: 3, rows: [], counts: batchCounts([], 3) });
   assert.equal(readExport(JSON.stringify(body), { expect: BATCH_SCHEMA }).counts.pending, 3);
   assert.throws(() => readExport(JSON.stringify(body)), /Expected whyhumanoid\.humanoid-skills\.run/);
 });
@@ -363,4 +363,93 @@ test('the X=0 and X=-5 cm comparison: both pick up; X=-5 delivers upright, X=0 e
   assert.equal(zero.delivery.criteria.upright.passed, false);
   assert.equal(zero.unstableRelease, true);
   assert.ok(zero.transport.releaseAfterHold && minus5.transport.releaseAfterHold);
+});
+
+// --- review corrections (Codex, 00704be52) --------------------------------
+test('export counterexamples: every one is refused after re-sealing', () => {
+  const fails = (mutate, pattern) => {
+    const r = presetRun(); mutate(r);
+    assert.throws(() => readExport(JSON.stringify(sealExport(r)), { provenance: expectNow }), (e) => e instanceof ExportError && pattern.test(e.message), String(mutate));
+  };
+  fails((r) => { r.provenance.codeSha256 = 'a'.repeat(64); }, /scoring and simulation code differs/);
+  fails((r) => { r.provenance.engineSha256 = 'b'.repeat(64); }, /engine build differs/);
+  fails((r) => { delete r.provenance.codeSha256; }, /codeSha256 is missing/);
+  fails((r) => { delete r.run.outcome; }, /outcome is missing/);
+  fails((r) => { for (const k of Object.keys(r.trace)) r.trace[k] = r.trace[k].slice(0, 1); }, /trace has 1 frames/);
+  fails((r) => { r.trace.qpos[0] = [null]; }, /qpos frame 0/);
+  fails((r) => { r.trace.action[0] = []; }, /action frame 0/);
+  fails((r) => { r.trace.box[10][0] = null; }, /box frame 10/);
+  fails((r) => { r.trace.boxQuat[5] = [0, 0, 0, 2]; }, /boxQuat frame 5/);
+  fails((r) => { r.trace.contacts[7] = [0, 2, 0]; }, /contacts frame 7/);
+  fails((r) => { r.trace.phase[7] = 'teleported'; }, /phase frame 7/);
+  fails((r) => { r.trace.t = r.trace.t.map((t) => t * 2); }, /Trace time 1 /);
+  fails((r) => { r.run.outcome.steps = 3; }, /3 steps were scored/);
+  fails((r) => { r.run.outcome.delivery.passed = !r.run.outcome.delivery.passed; }, /does not follow from its criteria/);
+  fails((r) => { r.run.outcome.pickup.passed = false; }, /pickup result does not follow/);
+  fails((r) => { delete r.run.outcome.pickup.criteria.handContact; }, /handContact is missing/);
+  fails((r) => { r.run.inputs.massKg = 5; }, /Box mass must be between/);
+  fails((r) => { delete r.run.inputs.friction; }, /inputs are incomplete/);
+  fails((r) => { r.run.target.halfWidthXm = 0.3; }, /different target/);
+  fails((r) => { r.run.outcome.status = 'invalid'; }, /not a complete, scored run/);
+  assert.throws(() => readExport(JSON.stringify(presetRun()), { provenance: { ...expectNow, codeSha256: undefined } }), /does not know its own scoring/);
+});
+
+test('a sparse or gapped observation stream is invalid, never scored as a full run', () => {
+  const ev = createEvaluator({});
+  const base = (time, extra) => ({ time, liftM: 0, minCornerZ: 0, tiltDeg: 0, linearSpeed: 0, angularSpeed: 0, pelvisHeight: 0.75, baseTiltDeg: 1, boxPosition: [-1.05, -0.7, ZH], footprint: [], handContactLeft: false, handContactRight: false, floorContact: true, bodyOnFloor: false, effortViolations: [], ...extra });
+  ev.observe(base(0, { liftM: 0.5, handContactLeft: true }));
+  ev.observe(base(2.1, { liftM: 0.5, handContactLeft: true }));
+  ev.observe(base(9.899));
+  const r = ev.finish();
+  assert.equal(r.status, 'invalid');
+  assert.equal(r.scored, false);
+  // Even with valid footprints, a gap is refused at the step where it occurs.
+  const gapped = episode({ mutate: (m, i) => { if (i === 5000) m.time = 5.002; } });
+  assert.equal(gapped.status, 'invalid');
+  assert.match(gapped.reason, /Expected the step at 5 s/);
+  const late = createEvaluator({});
+  late.observe(base(0.001, { footprint: footprint([-1.05, -0.7, ZH], [0, 0, 0, 1]) }));
+  assert.equal(late.finish().status, 'invalid', 'the first observation must be t = 0');
+});
+
+test('invalid states are rejected before scoring: empty footprint, missing flags, NaN fall inputs, impossible values', () => {
+  for (const [mutate, pattern] of [
+    [(m) => { m.footprint = []; }, /eight finite corners/],
+    [(m) => { m.footprint[3] = [0, Number.NaN]; }, /eight finite corners/],
+    [(m) => { delete m.floorContact; }, /floorContact is missing/],
+    [(m) => { m.bodyOnFloor = 'no'; }, /bodyOnFloor is missing/],
+    [(m) => { m.baseTiltDeg = Number.NaN; }, /baseTiltDeg/],
+    [(m) => { delete m.effortViolations; }, /effort check is missing/],
+    [(m) => { m.linearSpeed = -1; }, /impossible state/],
+  ]) {
+    const r = episode({ mutate: (m) => { if (m.time === 7) mutate(m); } });
+    assert.equal(r.status, 'invalid');
+    assert.match(r.reason, pattern);
+    assert.equal(r.invalidAt, 7);
+  }
+});
+
+test('batch readback: counts, unique indices, seeded inputs and statuses are all checked', () => {
+  const ranges = { offsetXcm: { min: -10, max: 10 }, offsetYcm: { min: -5, max: 5 }, massKg: { min: 0.4, max: 1.2 }, friction: { min: 0.4, max: 1 } };
+  const plan = sampleBatch({ seed: 7, count: 4, ranges });
+  const rows = [
+    { index: 0, inputs: plan.cases[0].inputs, status: 'complete', scored: true, pickup: true, deliveryEvaluated: true, delivered: false, fell: false, reasons: [{ stage: 'delivery', criterion: 'upright' }] },
+    { index: 2, inputs: plan.cases[2].inputs, status: 'error', scored: false, reason: 'Exit 1' },
+  ];
+  const prov = { coreVersion: CORE_VERSION, engine: { version: '4.0.1' }, modelSha256: provenance.modelSha256, policySha256: provenance.policySha256, engineSha256: provenance.engineSha256, codeSha256: provenance.codeSha256 };
+  const make = (mutate = () => {}) => { const b = { schema: BATCH_SCHEMA, schemaVersion: 1, provenance: structuredClone(prov), seed: 7, ranges: plan.ranges, requested: 4, rows: structuredClone(rows) }; mutate(b); b.counts ??= batchCounts(b.rows, b.requested); return JSON.stringify(sealExport(b)); };
+  const ok = readExport(make(), { expect: BATCH_SCHEMA, provenance: expectNow });
+  assert.equal(ok.counts.pending, 2);
+  assert.equal(ok.counts.error, 1);
+  assert.equal(ok.counts.scored, 1);
+  const bad = (mutate, pattern) => assert.throws(() => readExport(make(mutate), { expect: BATCH_SCHEMA, provenance: expectNow }), pattern);
+  bad((b) => { b.counts = { ...batchCounts(b.rows, 4), delivered: 1 }; }, /counts do not match/);
+  bad((b) => { b.rows[1].index = 0; }, /repeated/);
+  bad((b) => { b.rows[1].index = 9; }, /out of range/);
+  bad((b) => { b.rows[0].inputs = plan.cases[1].inputs; }, /not the ones its seed draws/);
+  bad((b) => { b.rows[1].scored = true; }, /only complete runs are scored/);
+  bad((b) => { b.rows[1].status = 'skipped'; }, /unknown status/);
+  bad((b) => { delete b.rows[0].delivered; }, /scored result is incomplete/);
+  bad((b) => { b.requested = 101; }, /requested count/);
+  bad((b) => { b.provenance.codeSha256 = 'c'.repeat(64); }, /stale/);
 });

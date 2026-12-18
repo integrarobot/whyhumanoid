@@ -10,14 +10,43 @@
 import { createG1World } from './physical-g1.js';
 import {
   CORE_VERSION, DURATION_S, SAMPLE_HZ, BOX_HALF_EXTENTS_M, THRESHOLDS, normalizeInputs, normalizeTarget, normalizePush,
-  createEvaluator, boxCorners, tiltDeg, phaseOf,
+  createEvaluator, boxCorners, tiltDeg, phaseOf, MODEL_DIMS,
 } from './humanoid-skills-core.js';
+
+// createG1World (unchanged) writes each world's files under /physical/g1_box/<n> in the engine's in-memory
+// filesystem and does not remove them on dispose. The lab finds the directory its world created and removes it,
+// so repeated runs in one worker do not accumulate files. Browser workers are also terminated between jobs.
+const VFS_ROOT = '/physical/g1_box';
+function vfsEntries(FS) { try { return new Set(FS.readdir(VFS_ROOT).filter((n) => n !== '.' && n !== '..')); } catch { return new Set(); } }
+function removeTree(FS, path) {
+  for (const name of FS.readdir(path)) {
+    if (name === '.' || name === '..') continue;
+    const child = `${path}/${name}`;
+    if (FS.isDir(FS.stat(child).mode)) removeTree(FS, child); else FS.unlink(child);
+  }
+  FS.rmdir(path);
+}
+export async function createOwnedWorld(createWorld, options) {
+  const { loadEngine } = await import('./engine-loader.js');
+  const engine = await loadEngine();
+  const before = vfsEntries(engine.FS);
+  const world = await createWorld(options);
+  const created = [...vfsEntries(engine.FS)].filter((n) => !before.has(n));
+  const dims = { nq: world.model.nq, nu: world.model.nu };
+  if (dims.nq !== MODEL_DIMS.nq || dims.nu !== MODEL_DIMS.nu) { world.dispose(); throw new Error(`The G1 scene has nq=${dims.nq}, nu=${dims.nu}; this lab expects nq=${MODEL_DIMS.nq}, nu=${MODEL_DIMS.nu}.`); }
+  let gone = false;
+  return Object.assign(world, {
+    vfsDirs: created.map((n) => `${VFS_ROOT}/${n}`),
+    dispose: ((original) => () => { if (gone) return; gone = true; original(); for (const n of created) removeTree(engine.FS, `${VFS_ROOT}/${n}`); })(world.dispose),
+  });
+}
+export function vfsFileCount() { return import('./engine-loader.js').then(({ loadEngine }) => loadEngine()).then((engine) => { let n = 0; const walk = (p) => { for (const x of engine.FS.readdir(p)) { if (x === '.' || x === '..') continue; const c = `${p}/${x}`; if (engine.FS.isDir(engine.FS.stat(c).mode)) walk(c); else n++; } }; try { walk(VFS_ROOT); } catch { /* none yet */ } return n; }); }
 
 const COMMAND = [0.35, 0, 0];
 
 export async function createSkillRun({ inputs: rawInputs, target: rawTarget, push: rawPush = null, fetchAsset, progress = () => {}, recordTrace = true, createWorld = createG1World } = {}) {
   const inputs = normalizeInputs(rawInputs), target = normalizeTarget(rawTarget), push = normalizePush(rawPush);
-  const world = await createWorld({ mode: 'pickup', fetchAsset, progress, settings: { mass: inputs.massKg, friction: inputs.friction, objectOffsetX: inputs.offsetXcm / 100, objectOffsetY: inputs.offsetYcm / 100 } });
+  const world = await createOwnedWorld(createWorld, { mode: 'pickup', fetchAsset, progress, settings: { mass: inputs.massKg, friction: inputs.friction, objectOffsetX: inputs.offsetXcm / 100, objectOffsetY: inputs.offsetYcm / 100 } });
   const { engine, model, data, controller } = world;
   const dt = world.timestep;
   if (Math.abs(dt - 0.001) > 1e-12) { world.dispose(); throw new Error('The G1 world must integrate at 1 ms.'); }
@@ -122,7 +151,7 @@ export async function createSkillRun({ inputs: rawInputs, target: rawTarget, pus
 // Replay: kinematics only. Sets a recorded qpos, runs mj_kinematics, and reads geom poses. No dynamics,
 // no policy and no scoring: a replay shows what was recorded, it never re-evaluates it.
 export async function createPoseSolver({ fetchAsset, progress = () => {}, createWorld = createG1World } = {}) {
-  const world = await createWorld({ mode: 'pickup', fetchAsset, progress, settings: {} });
+  const world = await createOwnedWorld(createWorld, { mode: 'pickup', fetchAsset, progress, settings: {} });
   const { engine, model, data, geometry } = world;
   const ids = geometry.map((g) => g.id), nq = model.nq;
   const quat = (m) => { // row-major 3x3 to [x,y,z,w]

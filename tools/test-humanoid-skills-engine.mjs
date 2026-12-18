@@ -74,9 +74,20 @@ test('the push is applied to the pelvis along world +Y for exactly its duration,
     assert.equal(pushed.status, 'incomplete');
     const log = run.result().push;
     assert.equal(log.appliedSteps, 100);
-    assert.equal(log.appliedFromS, 0.5);
+    assert.ok(Math.abs(log.appliedFromS - 0.5) < 1e-9);
     assert.ok(Math.abs(log.appliedToS - 0.6) < 1e-9);
     assert.equal(log.fallWithinRecovery, false, '80 N for 0.1 s at 0.5 s did not topple the robot within 0.2 s');
     assert.equal(run.world.data.xfrc_applied.reduce((s, v) => s + Math.abs(v), 0), 0, 'no residual force');
   } finally { run.dispose(); }
+});
+
+test('disposing a run removes its in-memory model files, so repeated runs in one worker do not accumulate', { timeout: 60000 }, async () => {
+  const { vfsFileCount } = await import(new URL('simulators/assets/humanoid-skills-sim.js', root));
+  const baseline = await vfsFileCount();
+  for (let i = 0; i < 2; i++) {
+    const run = await createSkillRun({ inputs: {}, fetchAsset, recordTrace: false });
+    assert.ok(await vfsFileCount() > baseline, 'the world wrote its files');
+    run.dispose();
+    assert.equal(await vfsFileCount(), baseline);
+  }
 });

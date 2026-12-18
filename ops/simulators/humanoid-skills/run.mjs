@@ -106,7 +106,7 @@ if (command === 'case') {
   const rows = [];
   const write = () => { if (!out) return; const body = core.sealExport({ schema: core.BATCH_SCHEMA, schemaVersion: core.SCHEMA_VERSION, kind: command === 'batch' ? 'seeded-batch' : 'push-and-control', provenance: { ...provenance, files: undefined, engine: rows.find((r) => r.engine)?.engine ?? null, runner: `Node ${process.version}, ${concurrency} child processes on ${os.cpus().length} CPUs (${os.cpus()[0]?.model ?? 'unknown'})` }, seed: specs.plan?.seed ?? null, ranges: specs.plan?.ranges ?? null, requested: specs.length, rows: rows.slice().sort((a, b) => a.index - b.index), counts: core.batchCounts(rows, specs.length), wallMs: Date.now() - started, finishedAt: rows.length === specs.length ? new Date().toISOString() : null }); writeFileSync(out, `${JSON.stringify(body, null, 1)}\n`); };
   await pool(specs, concurrency, (s) => child(s), (r, i) => {
-    rows.push({ index: specs[i].index, label: specs[i].label ?? null, inputs: specs[i].inputs, push: r.push ?? null, engine: r.provenanceEngine ?? null, wallMs: r.wallMs, timing: r.timing ?? null, ...compactOutcome(r) });
+    rows.push({ index: specs[i].index, label: specs[i].label ?? null, inputs: core.normalizeInputs(specs[i].inputs), push: r.push ?? null, engine: r.provenanceEngine ?? null, wallMs: r.wallMs, timing: r.timing ?? null, ...compactOutcome(r) });
     console.error(`${rows.length}/${specs.length} #${specs[i].index}: ${rows.at(-1).status} pickup=${rows.at(-1).pickup} delivered=${rows.at(-1).delivered} ${r.wallMs} ms`);
     write();
   });

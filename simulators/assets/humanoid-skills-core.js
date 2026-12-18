@@ -48,6 +48,11 @@ export const THRESHOLDS = Object.freeze({
 
 export const DURATION_S = 9.9;
 export const TIMESTEP_S = 0.001;
+export const FULL_STEPS = Math.round(DURATION_S / TIMESTEP_S); // 9900 scored integration steps
+export const TRACE_SAMPLES = Math.round(DURATION_S * SAMPLE_HZ); // 495 recorded frames
+// Dimensions of the pinned G1 box scene (free base 7 + 29 joints + free box 7; 29 actuators).
+export const MODEL_DIMS = Object.freeze({ nq: 43, nu: 29 });
+export const PHASES = Object.freeze(['approach', 'contact', 'carrying', 'released', 'fallen']);
 
 const finite = (x) => typeof x === 'number' && Number.isFinite(x);
 // Delivery comparisons of the form 'at most' allow 1e-9 for floating-point noise (a 10° tilt computes as
@@ -145,11 +150,26 @@ export function sampleBatch({ seed, count, ranges }) {
 }
 
 // --- per-step evaluator ---------------------------------------------------
+const isPoint = (p, n) => Array.isArray(p) && p.length === n && p.every(finite);
+// Returns a reason when a measurement is unusable, so it is rejected before any criterion reads it.
+export function stateProblem(m) {
+  if (!m || typeof m !== 'object') return 'The engine returned no state.';
+  const nums = ['time', 'liftM', 'minCornerZ', 'tiltDeg', 'linearSpeed', 'angularSpeed', 'pelvisHeight', 'baseTiltDeg'];
+  for (const k of nums) if (!finite(m[k])) return `The engine returned a non-finite or missing ${k}.`;
+  if (!isPoint(m.boxPosition, 3)) return 'The box position is missing or not finite.';
+  if (m.initialBoxPosition !== undefined && !isPoint(m.initialBoxPosition, 3)) return 'The initial box position is not finite.';
+  if (!Array.isArray(m.footprint) || m.footprint.length !== 8 || !m.footprint.every((p) => isPoint(p, 2))) return 'The box footprint must have eight finite corners.';
+  for (const k of ['handContactLeft', 'handContactRight', 'floorContact', 'bodyOnFloor']) if (typeof m[k] !== 'boolean') return `Contact flag ${k} is missing.`;
+  if (!Array.isArray(m.effortViolations)) return 'The motor effort check is missing.';
+  if (m.time < 0 || m.tiltDeg < 0 || m.tiltDeg > 180 || m.linearSpeed < 0 || m.angularSpeed < 0) return 'The engine returned an impossible state.';
+  return null;
+}
 // observe() must be called once per integration step with a measurement taken from the engine:
 // {time, liftM, handContactLeft, handContactRight, floorContact, minCornerZ, tiltDeg, linearSpeed, angularSpeed,
 //  boxPosition, footprint, pelvisHeight, baseTiltDeg, bodyOnFloor, effortViolations}
-export function createEvaluator({ target: targetInput, durationS = DURATION_S } = {}) {
+export function createEvaluator({ target: targetInput, durationS = DURATION_S, timestepS = TIMESTEP_S } = {}) {
   const target = normalizeTarget(targetInput), T = THRESHOLDS;
+  const expectedSteps = Math.round(durationS / timestepS);
   const windowStart = durationS - target.dwellS;
   const s = {
     steps: 0, lastTime: -Infinity, invalid: null,
@@ -163,9 +183,12 @@ export function createEvaluator({ target: targetInput, durationS = DURATION_S } 
   const note = (key, time, value, threshold, extra = {}) => { if (!s.window[key]) s.window[key] = { time, value, threshold, ...extra }; };
   function observe(m) {
     if (s.invalid) return;
-    const nums = [m.time, m.liftM, m.minCornerZ, m.tiltDeg, m.linearSpeed, m.angularSpeed, m.pelvisHeight, ...(m.boxPosition ?? [])];
-    if (!nums.every(finite) || m.boxPosition?.length !== 3 || !Array.isArray(m.footprint)) { s.invalid = { time: m.time, reason: 'The engine returned a non-finite or incomplete state.' }; return; }
+    const problem = stateProblem(m);
+    if (problem) { s.invalid = { time: finite(m?.time) ? m.time : null, reason: problem }; return; }
+    // Every integration step must be observed, in order, from t = 0: a sparse or gapped trace is never scored.
+    const expected = s.steps * timestepS;
     if (m.time <= s.lastTime) { s.invalid = { time: m.time, reason: 'Simulation time did not advance.' }; return; }
+    if (Math.abs(m.time - expected) > timestepS * 1e-3) { s.invalid = { time: m.time, reason: `Expected the step at ${round(expected, 6)} s, received ${m.time} s. Every step must be observed.` }; return; }
     s.steps++; s.lastTime = m.time; s.initialBox ??= m.initialBoxPosition ?? m.boxPosition;
     const hand = !!(m.handContactLeft || m.handContactRight);
     if (m.liftM > s.maxLift) { s.maxLift = m.liftM; s.maxLiftAt = m.time; }
@@ -197,7 +220,7 @@ export function createEvaluator({ target: targetInput, durationS = DURATION_S } 
     if (s.invalid) return { status: 'invalid', reason: s.invalid.reason, invalidAt: s.invalid.time, scored: false };
     if (status !== 'complete') return { status, reason: reason ?? `Run ${status}.`, scored: false, observedUntilS: s.final?.time ?? 0 };
     // The last step starts at durationS - 1 ms; measurements are stamped with step start times.
-    if (!s.final || s.final.time < durationS - TIMESTEP_S * 1.5) return { status: 'incomplete', reason: 'The run ended before its full duration; it is not scored.', scored: false, observedUntilS: s.final?.time ?? 0 };
+    if (!s.final || s.steps !== expectedSteps || s.final.time < durationS - timestepS * 1.5) return { status: 'incomplete', reason: 'The run ended before its full duration; it is not scored.', scored: false, observedUntilS: s.final?.time ?? 0 };
     const noFall = s.fallAt === null, effort = s.effortAt === null;
     const pickupCriteria = {
       liftOver30cm: { passed: s.maxLift > T2.pickupLiftM, value: round(s.maxLift, 4), threshold: T2.pickupLiftM, unit: 'm', time: s.maxLiftAt },
@@ -279,29 +302,100 @@ export function sealExport(body) {
 
 export class ExportError extends Error {}
 
-// Fail closed: every check must pass before a file is shown as a recorded run.
+// Fail closed: every check must pass before a file is shown as a recorded run or batch.
+// `provenance` is what this page runs: {modelSha256, policySha256, engineSha256, codeSha256, engineVersion}.
+// Hashes are required; a file recorded with other code, model, policy or engine is stale, never relabelled.
+export const PROVENANCE_KEYS = Object.freeze(['modelSha256', 'policySha256', 'engineSha256', 'codeSha256']);
+const HEX64 = /^[0-9a-f]{64}$/;
+const fail = (message) => { throw new ExportError(message); };
+const sameJSON = (a, b) => stableStringify(a) === stableStringify(b);
+function checkProvenance(p, expected) {
+  if (!p || typeof p !== 'object') fail('Provenance is missing.');
+  if (!p.engine?.version || !p.coreVersion) fail('Engine or scoring versions are missing.');
+  if (p.coreVersion !== CORE_VERSION) fail(`Scored with ${p.coreVersion}; this page uses ${CORE_VERSION}.`);
+  for (const k of PROVENANCE_KEYS) if (!HEX64.test(p[k] ?? '')) fail(`Provenance ${k} is missing or malformed.`);
+  if (!expected) return;
+  const names = { modelSha256: 'model', policySha256: 'policy', engineSha256: 'engine build', codeSha256: 'scoring and simulation code' };
+  for (const k of PROVENANCE_KEYS) {
+    if (!HEX64.test(expected[k] ?? '')) fail(`This page does not know its own ${names[k]} hash, so it cannot check the file.`);
+    if (p[k] !== expected[k]) fail(`The ${names[k]} differs from the one this page runs. The export is stale.`);
+  }
+  if (!expected.engineVersion) fail('This page does not know its engine version.');
+  if (p.engine.version !== expected.engineVersion) fail(`Recorded with MuJoCo ${p.engine.version}; this page runs ${expected.engineVersion}.`);
+}
+function checkOutcome(o, where) {
+  if (!o || typeof o !== 'object') fail(`${where}: the outcome is missing.`);
+  if (o.status !== 'complete' || o.scored !== true) fail(`${where}: the outcome is not a complete, scored run.`);
+  if (o.steps !== FULL_STEPS) fail(`${where}: ${o.steps} steps were scored; a full run has ${FULL_STEPS}.`);
+  if (!o.pickup?.criteria || typeof o.pickup.passed !== 'boolean') fail(`${where}: pickup criteria are missing.`);
+  for (const k of ['liftOver30cm', 'handContact', 'holdOver30cmFor2s', 'robotStayedUpright', 'motorEffortWithinCaps']) if (typeof o.pickup.criteria[k]?.passed !== 'boolean') fail(`${where}: pickup criterion ${k} is missing.`);
+  if (o.pickup.passed !== Object.values(o.pickup.criteria).every((c) => c.passed)) fail(`${where}: the pickup result does not follow from its criteria.`);
+  if (!o.delivery || typeof o.delivery.evaluated !== 'boolean' || typeof o.delivery.passed !== 'boolean') fail(`${where}: the delivery result is missing.`);
+  if (o.delivery.evaluated) {
+    for (const k of ['onGround', 'handsReleased', 'upright', 'inZone', 'settled']) if (typeof o.delivery.criteria?.[k]?.passed !== 'boolean') fail(`${where}: delivery criterion ${k} is missing.`);
+    if (o.delivery.passed !== Object.values(o.delivery.criteria).every((c) => c.passed)) fail(`${where}: the delivery result does not follow from its criteria.`);
+  } else if (o.delivery.passed) fail(`${where}: a delivery that was not evaluated cannot pass.`);
+  if (!o.transport || !o.fall || typeof o.fall.fell !== 'boolean' || !Array.isArray(o.reasons)) fail(`${where}: transport, fall or reasons are missing.`);
+  if (!isPoint(o.final?.boxPosition, 3) || !finite(o.final?.tiltDeg)) fail(`${where}: the final state is missing.`);
+}
+function checkInputs(inputs, target, where) {
+  try {
+    if (!sameJSON(normalizeInputs(inputs), inputs)) fail(`${where}: inputs are incomplete.`);
+    if (target !== undefined && !sameJSON(normalizeTarget(target), target)) fail(`${where}: the target is incomplete.`);
+  } catch (e) { if (e instanceof ExportError) throw e; fail(`${where}: ${e.message}`); }
+}
+const unit = (q) => isPoint(q, 4) && Math.abs(Math.hypot(...q) - 1) < 1e-3;
+function checkTrace(tr) {
+  if (!tr || typeof tr !== 'object') fail('The trace is missing.');
+  for (const f of TRACE_FIELDS) if (!Array.isArray(tr[f])) fail(`The trace is missing ${f}.`);
+  const n = tr.t.length;
+  if (n !== TRACE_SAMPLES) fail(`The trace has ${n} frames; a full run records ${TRACE_SAMPLES} at ${SAMPLE_HZ} Hz.`);
+  for (const f of [...TRACE_FIELDS, ...['basePos', 'baseQuat'].filter((k) => tr[k] !== undefined)]) if (!Array.isArray(tr[f]) || tr[f].length !== n) fail('The trace columns have different lengths.');
+  const rows = { qpos: (v) => isPoint(v, MODEL_DIMS.nq), action: (v) => isPoint(v, MODEL_DIMS.nu), box: (v) => isPoint(v, 3), boxQuat: unit, boxLinVel: (v) => isPoint(v, 3), boxAngVel: (v) => isPoint(v, 3), contacts: (v) => Array.isArray(v) && v.length === 3 && v.every((c) => c === 0 || c === 1), phase: (v) => PHASES.includes(v), basePos: (v) => isPoint(v, 3), baseQuat: unit };
+  for (let i = 0; i < n; i++) {
+    if (!finite(tr.t[i]) || Math.abs(tr.t[i] - i / SAMPLE_HZ) > 1e-6) fail(`Trace time ${i} is ${tr.t[i]}; frames must be every ${1000 / SAMPLE_HZ} ms from 0.`);
+    for (const [f, ok] of Object.entries(rows)) if (tr[f] !== undefined && !ok(tr[f][i])) fail(`Trace ${f} frame ${i} is missing, has the wrong size or is not finite.`);
+  }
+}
 export function readExport(text, { expect = RUN_SCHEMA, provenance = null } = {}) {
   let data;
-  try { data = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new ExportError('The file is not valid JSON.'); }
-  if (!data || typeof data !== 'object') throw new ExportError('The file is empty.');
-  if (data.schema !== expect) throw new ExportError(`Expected ${expect}, found ${data.schema ?? 'no schema'}.`);
-  if (data.schemaVersion !== SCHEMA_VERSION) throw new ExportError(`Unsupported schema version ${data.schemaVersion}.`);
+  try { data = typeof text === 'string' ? JSON.parse(text) : text; } catch { fail('The file is not valid JSON.'); }
+  if (!data || typeof data !== 'object') fail('The file is empty.');
+  if (data.schema !== expect) fail(`Expected ${expect}, found ${data.schema ?? 'no schema'}.`);
+  if (data.schemaVersion !== SCHEMA_VERSION) fail(`Unsupported schema version ${data.schemaVersion}.`);
   const { digest: d, ...content } = data;
-  if (!d || digest(content) !== d) throw new ExportError('The content digest does not match. The file is corrupt or was edited.');
-  if (!data.provenance?.engine?.version || !data.provenance?.coreVersion) throw new ExportError('Engine or scoring versions are missing.');
-  if (data.provenance.coreVersion !== CORE_VERSION) throw new ExportError(`Scored with ${data.provenance.coreVersion}; this page uses ${CORE_VERSION}.`);
-  if (provenance) {
-    for (const key of ['modelSha256', 'policySha256']) if (provenance[key] && data.provenance[key] !== provenance[key]) throw new ExportError(`The ${key === 'modelSha256' ? 'model' : 'policy'} differs from the one this page runs. The export is stale.`);
-    if (provenance.engineVersion && data.provenance.engine.version !== provenance.engineVersion) throw new ExportError(`Recorded with MuJoCo ${data.provenance.engine.version}; this page runs ${provenance.engineVersion}.`);
-  }
+  if (!d || digest(content) !== d) fail('The content digest does not match. The file is corrupt or was edited.');
+  checkProvenance(data.provenance, provenance);
   if (expect === RUN_SCHEMA) {
-    if (data.run?.status !== 'complete') throw new ExportError(`The run is ${data.run?.status ?? 'missing'}; only complete runs can be replayed as results.`);
-    const tr = data.trace;
-    if (!tr || !Array.isArray(tr.t) || !tr.t.length || TRACE_FIELDS.some((f) => !Array.isArray(tr[f]) || tr[f].length !== tr.t.length)) throw new ExportError('The trace is missing or its columns have different lengths.');
-    if (!tr.t.every((t, i) => finite(t) && (i === 0 || t > tr.t[i - 1]))) throw new ExportError('Trace times are not increasing.');
+    if (data.run?.status !== 'complete') fail(`The run is ${data.run?.status ?? 'missing'}; only complete runs can be replayed as results.`);
+    checkInputs(data.run.inputs, data.run.target, 'Run');
+    if (data.run.push !== null && data.run.push !== undefined) { try { normalizePush(data.run.push); } catch (e) { fail(`Run: ${e.message}`); } }
+    checkOutcome(data.run.outcome, 'Run');
+    if (!sameJSON(data.run.outcome.target, data.run.target)) fail('Run: the outcome was scored against a different target.');
+    checkTrace(data.trace);
+  } else if (expect === BATCH_SCHEMA) {
+    const rows = data.rows;
+    if (!Array.isArray(rows) || !Number.isInteger(data.requested) || data.requested < 1 || data.requested > MAX_BATCH) fail('The batch rows or requested count are missing.');
+    if (rows.length > data.requested) fail('The batch has more rows than it requested.');
+    const seen = new Set();
+    for (const r of rows) {
+      if (!Number.isInteger(r?.index) || r.index < 0 || r.index >= data.requested || seen.has(r.index)) fail(`Batch row index ${r?.index} is missing, out of range or repeated.`);
+      seen.add(r.index);
+      if (!RUN_STATUSES.includes(r.status)) fail(`Batch row ${r.index} has an unknown status.`);
+      if (r.scored !== (r.status === 'complete')) fail(`Batch row ${r.index}: only complete runs are scored.`);
+      if (r.scored && (typeof r.pickup !== 'boolean' || typeof r.delivered !== 'boolean' || typeof r.deliveryEvaluated !== 'boolean' || !Array.isArray(r.reasons))) fail(`Batch row ${r.index}: the scored result is incomplete.`);
+      checkInputs(r.inputs, undefined, `Batch row ${r.index}`);
+    }
+    if (data.seed !== null && data.seed !== undefined) {
+      let plan;
+      try { plan = sampleBatch({ seed: data.seed, count: data.requested, ranges: data.ranges }); } catch (e) { fail(`The batch seed or ranges are invalid: ${e.message}`); }
+      for (const r of rows) if (!sameJSON(plan.cases[r.index].inputs, r.inputs)) fail(`Batch row ${r.index}: its inputs are not the ones its seed draws.`);
+    }
+    if (!sameJSON(batchCounts(rows, data.requested), data.counts)) fail('The batch counts do not match its rows.');
   }
   return data;
 }
+export const RUN_STATUSES = Object.freeze(['complete', 'cancelled', 'aborted', 'invalid', 'incomplete', 'error']);
 
 // Phase labels come from measured state only.
 export function phaseOf({ liftM, hand, released, holdMet, fell }) {
