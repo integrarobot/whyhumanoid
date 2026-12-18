@@ -1,0 +1,94 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-rerun-viewer-01",
+  "created_at": "2026-12-18T06:05:45Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-17T23:07:22.624Z",
+    "scope": "Simulators only. Set the Rerun browser launch route and review date. Keep the profile identifier and all other fields."
+  },
+  "private_payload": {
+    "delivery": "Private task directory outside Git, retained by the native writer.",
+    "cells": 3,
+    "sha256": "060b8e3ae0f000b393b8d3b0d13e7a1cc44e1314130dbc38ab00c5ff99f51e3b"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:rerun-viewer",
+      "url": "https://whyhumanoid.com/simulators/",
+      "title": "Rerun in the browser",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-18"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "rerun",
+      "edition_id": "source:undated:rerun-viewer",
+      "order": 1,
+      "title": "Rerun",
+      "link": "https://github.com/rerun-io/rerun",
+      "new_information": "Inspect a local Rapier grip recording with Rerun Web Viewer, including the 3D scene, lift series and playback timeline.",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": true,
+        "where": "Simulators row 37"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "rerun",
+      "kind": "update_cells",
+      "sheet": "Simulators",
+      "row": 37,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "SIMULATOR_ID",
+          "value_hmac": "c7a767fead4315f7a463b0484c3e416cd02e931dab7dbe90b7a37ae767138f3e"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "RUN_MODE",
+          "private": true,
+          "proposed_hmac": "83fec2427542d4dbf4f03b686b4d72d1dab99563470c16a2a4de6abd17eab154",
+          "expected_previous_hmac": "20dc0b7c0da4c6c9a85c221f2cb447dbc648dbafd72b4233577c93aa2a72ce9d"
+        },
+        {
+          "column": "I",
+          "header": "EXPERIENCE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cea8fbe0857c47270e63d67614005977ed2f37dc225a416dd3433802c8cda922"
+        },
+        {
+          "column": "J",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "3a96029390fe4995d4cbfd6ea9e70c2ebef57d38b90ebbdde908afbb9791b90b",
+          "expected_previous_hmac": "fd0af4a2d3a20ca6eff4438c6f812a681304313d1bbf4145faa914b5612460e5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/rerun-io/rerun",
+          "publisher": "Rerun",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}
