@@ -103,10 +103,14 @@ const tab = (page, name) => page.locator('[data-sim-workbench="skills"] [role=ta
   await page.keyboard.press('ArrowRight'); const k1 = await now();
   check(Math.abs(k1 - 0.02) < 1e-6, 'after Reset, one ArrowRight on the view advances exactly 20 ms', k1);
   await page.keyboard.press('ArrowLeft'); check(await now() === 0, 'ArrowLeft steps back 20 ms', await now());
-  await page.keyboard.press('Space'); await page.waitForTimeout(800);
+  // Under load the per-frame time cap slows playback, so wait (up to 5 s) for the clock to pass k1 rather than
+  // demanding a speed. Strict on behaviour: still playing after it advanced, then one Space pauses and the clock holds.
+  await page.keyboard.press('Space');
+  const advanced = await page.waitForFunction((k) => parseFloat(document.querySelector('[data-hsl-time]').textContent) > k + 0.02, k1, { timeout: 5000 }).then(() => true, () => false);
   const playingNow = await page.evaluate(() => document.querySelector('[data-skills-lab]').simulatorController.running); const k2 = await now();
-  await page.keyboard.press('Space'); await page.waitForTimeout(400); const k3 = await now(); await page.waitForTimeout(400);
-  check(playingNow && k2 > 0.3 && await now() === k3, 'Space plays once (not play-then-pause) and Space again pauses', { playingNow, k2, k3 });
+  await page.keyboard.press('Space'); await page.waitForTimeout(300);
+  const stopped = await page.evaluate(() => !document.querySelector('[data-skills-lab]').simulatorController.running); const k3 = await now(); await page.waitForTimeout(600);
+  check(advanced && playingNow && k2 > k1 && stopped && await now() === k3, 'Space plays once (not play-then-pause) and Space again pauses', { advanced, playingNow, k1, k2, k3, stopped });
   // Export, readback, import, tamper and stale.
   await tab(page, 'Files');
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-hsl-download="a"]').click()]);
