@@ -187,8 +187,36 @@ export function findOffers(ix, params = {}) {
     validity_counts: Object.fromEntries(['current', 'no_validity_stated', 'not_yet_valid', 'expired'].map((k) => [k, rows.filter((r) => r.validity === k).length])),
     tasks,
     excluded,
+    ...(territory ? { territory_counts: territoryCounts(territory, rows, excluded, { task, qTask, q, modality, status, provider, operation, model, includeWithdrawn, offset, limit }) } : {}),
     note: 'Ordered by offer id, not ranked. validity says whether the stated validity window covers as_of (default: the snapshot date): current, expired, not_yet_valid or no_validity_stated (not proven current or stale; availability is a separate, unknown fact). territory_match: stated, region_stated, project_country_only (a documented project, not coverage) or not_established (kept, not excluded). Offers outside a stated territory and offers whose hardware is not disclosed are counted in excluded, not hidden silently.',
     snapshot: snapshotRef(ix.snap),
+  };
+}
+// With a territory: kept offers by territory_match (all pages) against the OTHER offers excluded by their stated
+// territory. The scope lists only the filters the request supplied, in the order findOffers applies them: an offer is
+// counted as outside after the filters before it and is never checked against the ones after it.
+const TERRITORY_MATCHES = ['stated', 'region_stated', 'project_country_only', 'not_established'];
+function territoryCounts(code, rows, excluded, f) {
+  const inTotal = Object.fromEntries(TERRITORY_MATCHES.map((k) => [k, rows.filter((r) => r.territory_match === k).length]));
+  const unknown = (r) => r.territory_match === 'project_country_only' || r.territory_match === 'not_established';
+  const pageRows = rows.slice(f.offset, f.offset + f.limit);
+  const before = [
+    ...(f.includeWithdrawn ? [] : ['withdrawn_removed_first']),
+    // A reviewed task phrase (in task or as the whole of q) is the same task filter as a task id: one 'task' stage.
+    ...(f.task || f.qTask ? ['task'] : []),
+    ...['modality', 'status', 'provider', 'operation'].filter((k) => f[k] !== undefined),
+  ];
+  const after = [...(f.model ? ['model'] : []), ...(f.q && !f.qTask ? ['q'] : [])];
+  return {
+    territory: code,
+    kept_by_match: inTotal,
+    coverage_not_established_in_total: rows.filter(unknown).length,
+    coverage_not_established_on_page: pageRows.filter(unknown).length,
+    excluded_outside_stated_territory: excluded.outside_stated_territory,
+    excluded_are_in_total_or_page: false,
+    excluded_counted_after: before,
+    excluded_not_checked_against: after,
+    meaning: `kept_by_match sums to total, before pagination. coverage_not_established (project_country_only or not_established) offers are kept: in total, and in offers when on this page. excluded_outside_stated_territory counts OTHER offers whose stated territory leaves out ${code}; none is in total or offers. They passed excluded_counted_after and were not tested against excluded_not_checked_against.`,
   };
 }
 export const snapshotRef = (snap) => ({ contract_version: snap.contract_version, exported_at: snap.exported_at, content_sha256: snap.content_sha256 });
