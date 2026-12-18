@@ -8596,7 +8596,7 @@
       "editions": [
         "source:2026-12-16:anthropic-arm-model-hardware-standard"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 2,
       "cells": 19,
       "private_cells": 0,
@@ -8620,7 +8620,47 @@
         "unexpected_changes": 0,
         "live_market_changes": {}
       },
-      "scope": "Model Hardware Standard (MHS), research preview. Software A186:C186 and H204:W204 only. Agent index import requires fresh quota and a clean scoped software dry run. Do not repeat the workbook write."
+      "scope": "Model Hardware Standard (MHS), research preview. Software A186:C186 and H204:W204 only. Agent index import requires fresh quota and a clean scoped software dry run. Do not repeat the workbook write.",
+      "publication": {
+        "pr": 950,
+        "reviewed_head": "331832efa5de62d0149afe1b2ba890c3314f836a",
+        "commit": "6423aa551732725c02b65c9e9d5ebe9491f4cebc",
+        "head_ci_run": 50169829136,
+        "pages_run": 50173553990,
+        "web_verified_at": "2026-12-17T22:35:45.843070+00:00",
+        "web_status": "published_verified",
+        "agents_status": "published_verified",
+        "verified_urls": [
+          "https://whyhumanoid.com/software/model-hardware-standard/"
+        ],
+        "imports": {
+          "software": {
+            "dry_run": 50188854463,
+            "run": 50189050921,
+            "snapshot": "2026-12-18T00:05:43.000Z",
+            "added": 1,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 199,
+            "search_upserts": 2,
+            "search_deletes": 0
+          }
+        },
+        "post_import_zero_differences": {
+          "software": 50189201860
+        },
+        "agent_verification": {
+          "verified_at": "2026-12-18T00:06:17.316004+00:00",
+          "id": "sw_XWmOvbWMO6zHcPx0",
+          "channels": [
+            "HTTP search",
+            "MCP search_catalogue",
+            "MCP get_rows"
+          ],
+          "notes": "Single MHS software result. Full name ranked first globally. Two pre-existing duplicate source warnings reproduced locally with and without MHS."
+        }
+      },
+      "next": "Complete. Do not repeat the master write or import."
     }
   ]
 }

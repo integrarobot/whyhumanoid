@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261218-0107-agents-robotics",
+  "tarea": "Publicar las dos prioridades de agentes y robótica, las consultas de capacidades y el seguimiento en whyhumanoid.",
+  "origen": "Javier, 17 de diciembre de 2026.",
+  "fecha": "2026-12-18T01:07:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code (claude-opus-5-5) y Codex",
+  "cambios": [
+    "Búsqueda por emplazamiento, versión y tarea en dos idiomas. MHS incorporado a Software con el alcance de la demostración.",
+    "Cinco consultas de solo lectura sobre cuatro tareas, ocho relaciones documentadas y seguimiento desde Planner. Radar técnico incorporado a las revisiones habituales."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Consultas para agentes",
+      "url": "https://whyhumanoid.com/agents/#capabilities"
+    },
+    {
+      "etiqueta": "MHS",
+      "url": "https://whyhumanoid.com/software/model-hardware-standard/"
+    },
+    {
+      "etiqueta": "Seguimiento",
+      "url": "https://whyhumanoid.com/app/#watchlists"
+    }
+  ],
+  "despliegue": [
+    "PR 911, 947, 950, 955 y 957 con CI y Pages correctos. Worker probado y publicado desde d290ca7e con el buscador de la portada conservado. Importación de Software 50189050921."
+  ],
+  "verificaciones": [
+    "25 de 25 comprobaciones en pruebas y otras 25 en producción. Las dos consultas de inspección devuelven las mismas cuatro ofertas.",
+    "MHS aparece en la web, API y MCP. Una alta sin bajas. La comprobación 50189201860 confirmó 200 fichas y 400 documentos de búsqueda sin diferencias. Seguimiento privado probado con datos ficticios."
+  ],
+  "pendientes": [
+    "Queda medir la utilidad en sesiones independientes de ChatGPT y Claude y comprobar la siguiente ejecución del radar."
+  ],
+  "siguiente_accion": "Codex revisará las fuentes pendientes en la conciliación habitual. El piloto aún no permite afirmar una ventaja frente a la búsqueda web."
+}
