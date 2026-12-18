@@ -9,7 +9,8 @@
   "cambios": [
     "No hay publicación ni importación nuevas. Se audita la exportación del maestro de las 11:49 UTC contra las instantáneas públicas: todas las categorías y bloques auxiliares coinciden con lo ya publicado por sus responsables, salvo Deployments.",
     "Quedan pendientes nueve filas de evidencia de Deployments (707 filas y 287 casos frente a 698 y 282 publicados), ya escritas y releídas por el responsable de la mañana. No se reinsertan.",
-    "Se prepara el plan protegido WP-20261218-master-sync-history-01 con siete hitos revisados de Deployment Updates, uno por caso afectado, en las filas 242 a 248. Los valores van solo como HMAC; la carga privada queda fuera de Git."
+    "Se prepara el plan protegido WP-20261218-master-sync-history-01 con siete hitos revisados de Deployment Updates, uno por caso afectado, en las filas 242 a 248: cinco product_update de fuentes actuales y dos historical_backfill (Lotte, fuente del 30 de noviembre, y KG Steel, del 24 de noviembre), recuperados esta semana. Los valores van solo como HMAC; la carga privada queda fuera de Git.",
+    "Corrección tras la revisión de Codex, antes de cualquier escritura nativa: created_at y recorded_at usan el reloj real de la regeneración (13:13 UTC) en lugar de una hora futura, y Lotte y KG Steel pasan a historical_backfill. Hechos, registros previos, IDs y alcances sin cambios; no se inventan recibos first_published_at ni fechas de operación."
   ],
   "urls": [
     {
@@ -22,12 +23,12 @@
   ],
   "verificaciones": [
     "Plan: check, preflight (119 celdas por escribir, 0 conflictos), simulate y readback (0 cambios imprevistos) correctos. check-reserved correcto sobre la simulación.",
-    "export-deployment-updates sobre la simulación solo falla porque los registros aún no están en la vista previa publicada de Deployments, que es el orden previsto.",
+    "export-deployment-updates sobre la simulación sale con código 1: los siete hitos fallan solo porque sus registros aún no están en la vista previa publicada de Deployments. Es un requisito previo de preparación, no una comprobación de publicación superada.",
     "Comprobaciones de origen correctas en Software, Simulators, Other Robots, configuraciones evaluadas, enlaces y hardware de robots, historia de robots, ofertas, cadenas de suministro, inversión, fabricación, proveedores de componentes y programas. Component links difiere solo en metadatos de instantánea.",
     "Bloqueadas en local audit-deployments y check-workbook: falta la dependencia de servidor @simplewebauthn/server en esta copia de trabajo."
   ],
   "pendientes": [
-    "Límite de lecturas de D1 superado hoy: no se consulta D1, Worker, API ni MCP y no se importa.",
+    "Reserva operativa de lecturas de D1 alcanzada: 4.327.470 de 5 millones de lecturas, con parada en 4 millones para reservar 1 millón al servicio público. No se consulta D1, Worker, API ni MCP y no se importa.",
     "Requisito previo de historial: Codex debe revisar el plan, añadir siete filas de capacidad nativa y escribir los hitos con la carga privada antes de exportar Deployment Updates.",
     "Publicar las nueve filas de Deployments, su historial y el alcance por tipo de robot cuando haya margen de cuota."
   ],
