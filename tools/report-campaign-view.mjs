@@ -2,7 +2,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 // FAQ answers and the related line hold a few reviewed links; everything else is escaped.
 const trusted = (s) => String(s);
 
-export function campaignBody({lang,t,alternate,amount,order,pdf,orderNote,feature,rows,gallery,calculator='',book='',inquiry=''}) {
+export function campaignBody({lang,t,alternate,amount,order,pdf,orderNote,feature,rows,gallery,intro='',mapSection='',calculator='',book='',inquiry=''}) {
   const other = t.other.lang;
   const paths=[
     'M12 1V5M12 19V23M1 12H5M19 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
@@ -14,12 +14,12 @@ export function campaignBody({lang,t,alternate,amount,order,pdf,orderNote,featur
   return `<article class="svc-page dv-page" lang="${lang}">
 <p class="dv-lang"><a href="${alternate}" hreflang="${other}" lang="${other}">${esc(t.other.label)}</a></p>
 <header class="svc-hero"><div><p class="kicker dv-question">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1>
-<p class="lede">${esc(t.lede)}</p><p>${esc(t.intro)}</p>
+<p class="lede">${esc(t.lede)}</p>${intro || `<p>${esc(t.intro)}</p>`}
 <div class="svc-actions">${order}${pdf}</div><p><a href="#casebook">${esc(t.casebookH2)} ↓</a></p>${orderNote}</div>
-<aside class="svc-price"><p class="kicker">${esc(t.priceKicker)}</p><p class="svc-amount">${esc(amount)}</p><p>${esc(t.priceUnit)}</p><ul>${t.priceList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.priceNote)}</p>${feature}</aside></header>
-<div class="dv-gallery">${gallery}</div>
+<aside class="svc-price"><p class="kicker">${esc(t.priceKicker)}</p><p class="svc-amount">${esc(amount)}</p><p>${esc(t.priceUnit)}</p><ul>${t.priceList.map((x) => `<li>${mapSection && x === t.competitors.title ? `<a href="#competitors">${esc(x)}</a>` : esc(x)}</li>`).join('')}</ul><p class="svc-small">${esc(t.priceNote)}</p>${feature}</aside></header>
+${mapSection ? '' : `<div class="dv-gallery">${gallery}</div>`}
 <nav class="svc-jump" aria-label="${esc(t.kicker)}">${t.jump.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</nav>
-<section id="deliverables"><p class="kicker">${esc(t.deliverablesKicker)}</p><h2>${esc(t.deliverablesH2)}</h2>
+${mapSection ? mapSection + `\n<div class="dv-gallery">${gallery}</div>\n` : ''}<section id="deliverables"><p class="kicker">${esc(t.deliverablesKicker)}</p><h2>${esc(t.deliverablesH2)}</h2>
 <div class="svc-grid">${t.deliverables.map((d, i) => `<div class="dv-deliverable${i === 3 ? ' dv-profiles' : ''}">${icon(i)}<p class="dv-tag">${esc(d.tag)}</p><h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>${i === 3 ? `<p><a href="#casebook">${esc(t.casebookH2)}</a></p>` : ''}</div>`).join('')}</div>
 <p class="report-example">${esc(t.privateValue)}</p></section>
 <section id="example"><p class="kicker">${esc(t.exampleKicker)}</p><h2>${esc(t.exampleH2)}</h2><p class="svc-small">${esc(t.exampleIntro)}</p><div class="svc-actions">${pdf}</div>

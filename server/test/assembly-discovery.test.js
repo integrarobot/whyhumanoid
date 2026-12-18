@@ -66,6 +66,7 @@ test('before this change the Astra queries had no company match; the simple Kepl
     const now = await search(db, { scope, q: 'Kepler', companyDocuments: documents });
     const was = await search(db, { scope, q: 'Kepler', companyDocuments: before });
     delete keplerResult(now).assembly_evidence;
+    delete keplerResult(now).assembly_scope;
     assert.deepEqual(now, was, scope);
   }
 });
