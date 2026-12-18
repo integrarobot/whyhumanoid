@@ -162,6 +162,24 @@ const snapshotOf = (file, live) => ({
   },
 });
 
+// Other agent interfaces the reviewed file documents for the same exact requested model (catalogue ref or exact scope
+// name; never a maker-level query, another model or an entry without an interface). Separate leads only: they do not
+// enter status, checks, gaps or sources of the interface asked about, and the caller checks each one on its own.
+function otherInterfaceLeads(file, q) {
+  if (q.robot.manufacturer || (!q.robot.ref && !q.robot.name)) return {};
+  const leads = file.capabilities
+    .filter((c) => c.interface_id && c.interface_id !== q.interface.id && scopeHas(c.robot_scope, q.robot))
+    .map((c) => ({ capability_id: c.id, interface_id: c.interface_id, title: c.title, evidence_stage: c.evidence_stage, check_with: { op: 'check_agent_compatibility', interface: c.interface_id, robot: q.params.robot } }));
+  return leads.length ? {
+    other_interfaces_for_this_robot: {
+      leads,
+      independent_of_this_check: true,
+      grants_permission: false,
+      note: 'Other interfaces documented for this exact robot. Each is separate from the interface asked about: it does not change this status, establishes no compatibility or permission and is not direct control. Check each with check_with.',
+    },
+  } : {};
+}
+
 const RUN = {
   find_capabilities(file, live, q) {
     return { total: q.selected.length, capabilities: q.selected.map((c) => capabilityView(file, live, c)), supported_tasks: taskList(file), note: 'In review order, not ranked. The evidence stage says what is documented, not how well it works.' };
@@ -192,6 +210,7 @@ const RUN = {
       gaps: rows.flatMap((r, i) => (r.status === 'not_documented'
         ? [{ topic: 'robot_identity', code: 'robot_outside_documented_scope', capability_id: r.capability_id, text: 'The reviewed sources do not document this interface on this robot.' }]
         : [...unknownGaps(q.selected[i]), ...r.gaps])),
+      ...otherInterfaceLeads(file, q),
       note: 'Documented scope only. Compatibility with your robot, software version, permissions and contract is never established here. not_documented means not found in the reviewed sources, not impossible.',
     };
   },
