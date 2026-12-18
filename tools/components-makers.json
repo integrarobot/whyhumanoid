@@ -3159,6 +3159,13 @@
         "role": "Manufacturer",
         "url": null
       }
+    ],
+    "CMP-ULS-001": [
+      {
+        "name": "Sonair",
+        "role": "Manufacturer",
+        "url": "https://www.sonair.com/"
+      }
     ]
   },
   "related": [

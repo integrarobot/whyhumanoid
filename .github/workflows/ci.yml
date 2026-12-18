@@ -148,6 +148,8 @@ jobs:
       - name: API tests
         working-directory: server
         run: npm ci && npm test
+      - name: Independent preview scopes validate selected tabs and preserve public boundaries
+        run: node --no-warnings --test tools/test-export-database-scope.mjs
       - name: Chromium for Planner browser checks
         working-directory: tools
         timeout-minutes: 10

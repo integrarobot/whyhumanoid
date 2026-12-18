@@ -386,7 +386,7 @@
     if (st === 'pending') return '<span class="ev ev-pending">Imported research · original-source review pending</span>';
     if (st === 'partial') return '<span class="ev ev-partial">' + esc(s) + '</span>';
     if (st === 'checked') return '<span class="ev ev-checked">' + esc(s) + '</span>';
-    return '<span class="ev">' + esc(s || 'Review state not recorded') + '</span>';
+    return '<span class="ev ev-unknown">' + (s ? 'Review classification pending · ' + esc(s) : 'Review state not recorded') + '</span>';
   };
 
   // The full passport of one product as HTML (sections as <section>, fields as a description list).

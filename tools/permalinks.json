@@ -7706,6 +7706,55 @@
       "organization_ids": [
         "org_zenni_optical"
       ]
+    },
+    "cmp_sonair.com": {
+      "slugs": [
+        "sonair"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_capra_robotics": {
+      "slugs": [
+        "capra-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_cognibotics": {
+      "slugs": [
+        "cognibotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_farmdroid": {
+      "slugs": [
+        "farmdroid"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_makiina": {
+      "slugs": [
+        "makiina"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_saga_robotics": {
+      "slugs": [
+        "saga-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_wheel_me": {
+      "slugs": [
+        "wheel-me"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -9482,6 +9531,15 @@
     ],
     "other_robot|hypr.co/blog/meet-roobot-the-worlds-first-robo-courier": [
       "roobot-hyprlabs"
+    ],
+    "other_robot|cotarobotics.com": [
+      "cota-robotics"
+    ],
+    "other_robot|airforestry.com": [
+      "airforestry"
+    ],
+    "other_robot|einride.tech": [
+      "einride"
     ]
   },
   "reports": {
@@ -10459,7 +10517,12 @@
     "/software/gmr/",
     "/software/alias-robotics-ris/",
     "/software/unitree-robotskills/",
-    "/software/model-hardware-standard/"
+    "/software/model-hardware-standard/",
+    "/software/120ft-factory-os/",
+    "/software/gim-industrial-navigation/",
+    "/software/intui-learning-software/",
+    "/software/nordbo-mimic/",
+    "/software/nfa-driver-assistance/"
   ],
   "component_suppliers": [
     "/components/suppliers/"
@@ -12170,6 +12233,30 @@
     ],
     "OR-M-HAKUOU-AUTOFORK-WALKIE": [
       "hakuou-autofork-walkie"
+    ],
+    "OR-M-MAKIINA-DUAL-ARM": [
+      "makiina-dual-arm"
+    ],
+    "OR-M-COGNIBOTICS-HKM1800": [
+      "cognibotics-hkm1800"
+    ],
+    "OR-M-WHEEL-ME-GENIUS-2": [
+      "wheel-me-genius-2"
+    ],
+    "OR-M-CAPRA-500": [
+      "capra-500"
+    ],
+    "OR-M-ROPE-ROBOTICS-BR-8": [
+      "rope-robotics-br-8"
+    ],
+    "OR-M-SAGA-THORVALD": [
+      "saga-thorvald"
+    ],
+    "OR-M-FARMDROID-FD20": [
+      "farmdroid-fd20"
+    ],
+    "OR-M-FARMDROID-FD60": [
+      "farmdroid-fd60"
     ]
   },
   "other_robot_pages": [
@@ -12347,6 +12434,14 @@
     "/other-robots/models/anyware-pixmo/",
     "/other-robots/models/airob-brio/",
     "/other-robots/models/deep-robotics-p50/",
-    "/other-robots/models/hakuou-autofork-walkie/"
+    "/other-robots/models/hakuou-autofork-walkie/",
+    "/other-robots/models/makiina-dual-arm/",
+    "/other-robots/models/cognibotics-hkm1800/",
+    "/other-robots/models/wheel-me-genius-2/",
+    "/other-robots/models/capra-500/",
+    "/other-robots/models/rope-robotics-br-8/",
+    "/other-robots/models/saga-thorvald/",
+    "/other-robots/models/farmdroid-fd20/",
+    "/other-robots/models/farmdroid-fd60/"
   ]
 }

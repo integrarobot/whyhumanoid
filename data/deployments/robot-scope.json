@@ -12,8 +12,8 @@
   {
    "id": "other-robots",
    "title": "Other Robots atlas cases",
-   "snapshot": "2026-12-18T10:31:37.000Z",
-   "content_sha256": "a608e80f1f60d6e0e7ca705e78b1a83fd37d1a80da1584aeb3130f2868b8499e",
+   "snapshot": "2026-12-18T13:19:29.821Z",
+   "content_sha256": "3ce84cc86a8c6a4699cdd7a62fb7a632c711cf75d70dd2fab15cc8b4bffa69f1",
    "path": "/data/other-robots/atlas.json",
    "scope": "Published cases of the Other Robot Cases tab. A case that names an existing Deployments case is shown as that case and counted once; the others are added here only and are not part of any Deployments aggregate."
   },
@@ -33,13 +33,13 @@
   }
  ],
  "counts": {
-  "all": 307,
+  "all": 310,
   "humanoid": 129,
-  "other": 57,
+  "other": 60,
   "both": 2,
   "not_established": 123,
   "deployment_cases": 282,
-  "other_robots_cases": 25,
+  "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
  "entries": [
@@ -19335,6 +19335,191 @@
    },
    "first_date": "2026-12-15",
    "last_date": "2026-12-15"
+  },
+  {
+   "entry_id": "OR-C-COTA-ICA-ROSLAGSTULL-TRIAL",
+   "kind": "other_robots_case",
+   "title": "ICA Nära Roslagstull: early chilled-section robot tests",
+   "path": "/other-robots/cases/#OR-C-COTA-ICA-ROSLAGSTULL-TRIAL",
+   "deployment_case": null,
+   "other_robots_cases": [
+    {
+     "case_id": "OR-C-COTA-ICA-ROSLAGSTULL-TRIAL",
+     "path": "/other-robots/cases/#OR-C-COTA-ICA-ROSLAGSTULL-TRIAL",
+     "title": "ICA Nära Roslagstull: early chilled-section robot tests",
+     "humanoid_coexistence": "none_reported"
+    }
+   ],
+   "organisations": [
+    "ICA Nära Roslagstull"
+   ],
+   "robots": [],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "other_robots_case",
+     "ref": "OR-C-COTA-ICA-ROSLAGSTULL-TRIAL",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "Sweden"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": null,
+    "as_recorded": "Pilot"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "OR-C-COGNIBOTICS-BOOZT-PILOT",
+   "kind": "other_robots_case",
+   "title": "Boozt: HKM1800 AutoStore pick-to-pack pilot",
+   "path": "/other-robots/cases/#OR-C-COGNIBOTICS-BOOZT-PILOT",
+   "deployment_case": null,
+   "other_robots_cases": [
+    {
+     "case_id": "OR-C-COGNIBOTICS-BOOZT-PILOT",
+     "path": "/other-robots/cases/#OR-C-COGNIBOTICS-BOOZT-PILOT",
+     "title": "Boozt: HKM1800 AutoStore pick-to-pack pilot",
+     "humanoid_coexistence": "none_reported"
+    }
+   ],
+   "organisations": [
+    "Boozt"
+   ],
+   "robots": [
+    {
+     "name": "Cognibotics HKM1800 (Movu eligo)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": "/other-robots/models/cognibotics-hkm1800/",
+     "other_robots_model_id": "OR-M-COGNIBOTICS-HKM1800"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "other_robots_case",
+     "ref": "OR-C-COGNIBOTICS-BOOZT-PILOT",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-12-23",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-12-23",
+   "last_date": "2025-12-23"
+  },
+  {
+   "entry_id": "OR-C-COGNIBOTICS-NOWASTE-HELSINGBORG",
+   "kind": "other_robots_case",
+   "title": "Nowaste Helsingborg: HKM1800 installation and vendor-reported production",
+   "path": "/other-robots/cases/#OR-C-COGNIBOTICS-NOWASTE-HELSINGBORG",
+   "deployment_case": null,
+   "other_robots_cases": [
+    {
+     "case_id": "OR-C-COGNIBOTICS-NOWASTE-HELSINGBORG",
+     "path": "/other-robots/cases/#OR-C-COGNIBOTICS-NOWASTE-HELSINGBORG",
+     "title": "Nowaste Helsingborg: HKM1800 installation and vendor-reported production",
+     "humanoid_coexistence": "none_reported"
+    }
+   ],
+   "organisations": [
+    "Nowaste Logistics"
+   ],
+   "robots": [
+    {
+     "name": "Cognibotics HKM1800 (Movu eligo)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": "/other-robots/models/cognibotics-hkm1800/",
+     "other_robots_model_id": "OR-M-COGNIBOTICS-HKM1800"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "other_robots_case",
+     "ref": "OR-C-COGNIBOTICS-NOWASTE-HELSINGBORG",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Sweden"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-01-05",
+    "as_recorded": "Operation reported"
+   },
+   "first_date": "2026-01-05",
+   "last_date": "2026-01-05"
   }
  ],
  "unused_classes": []

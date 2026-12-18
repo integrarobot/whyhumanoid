@@ -386,6 +386,20 @@ test('an explicit primary-manufacturer webpage review is a source review, never 
   assert.equal(W.reviewState({ review_status: 'Manufacturer says its product was reviewed' }), 'unknown');
 });
 
+test('an unclassified review scope stays unknown and visible without an evidence upgrade', () => {
+  const status = 'Primary manufacturer source reviewed; performance and certification not independently audited.';
+  const row = { review_status: status };
+  assert.equal(W.reviewState(row), 'unknown');
+  const html = W.reviewBadge(row);
+  assert.match(html, /class="ev ev-unknown"/);
+  assert.match(html, /Review classification pending/);
+  assert.ok(html.includes(status), 'the recorded scope and audit limit remain verbatim');
+  assert.doesNotMatch(html, /ev-(checked|partial)/);
+  assert.match(W.reviewBadge({}), /ev-unknown">Review state not recorded/);
+  assert.ok(W.reviewBadge({ review_status: '<img src=x onerror=alert(1)>' }).includes('&lt;img'));
+  assert.ok(!W.reviewBadge({ review_status: '<img src=x onerror=alert(1)>' }).includes('<img'));
+});
+
 test('public pages: a public summary at every product address, the full passport offered, makers link back', () => {
   const c = read('data/components/coverage.json');
   const pub = new Set(read('data/preview/hardware.json').rows.map((r) => r.component_id).concat(read('data/preview/component-software.json').rows.map((r) => r.component_id)));
@@ -397,7 +411,7 @@ test('public pages: a public summary at every product address, the full passport
     const html = readFileSync(file, 'utf8');
     assert.ok(pub.has(id), `${id} is public at its public fields`);
     assert.match(html, /class="pp"/);
-    assert.match(html, /class="ev ev-(pending|partial|checked)"/, `${id}: its review state is shown`);
+    assert.match(html, /class="ev ev-(unknown|pending|partial|checked)"/, `${id}: its review state is shown`);
     assert.doesNotMatch(html, /<meta name="robots" content="noindex">/);
     assert.doesNotMatch(html, /class="pp-lockbox"/);
   }
