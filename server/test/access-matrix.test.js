@@ -57,8 +57,8 @@ test('one subscription unlocks Deployments and Components; the two reports are s
   // Orderable once live report sales are open (REPORTS_LIVE_OPEN, 25 Nov 2026); never part of the subscription.
   const state = REPORTS_LIVE_OPEN ? 'available' : 'not_available';
   assert.deepEqual(SERVICES.map((s) => [s.category, s.name, s.price, s.status, s.included_in_subscription, s.orderable]), [
-    ['deployments', 'Robot integration diagnostic', 'US$1,000', state, false, REPORTS_LIVE_OPEN],
-    ['components', 'Industrial diversification report', 'US$1,000', state, false, REPORTS_LIVE_OPEN],
+    ['deployments', 'Robot integration diagnostic', 'EUR 1,000', state, false, REPORTS_LIVE_OPEN],
+    ['components', 'Industrial diversification report', 'EUR 1,000', state, false, REPORTS_LIVE_OPEN],
   ]);
 });
 

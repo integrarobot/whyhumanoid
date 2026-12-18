@@ -25,10 +25,14 @@ for(const [lang,path] of Object.entries(paths)){
     assert.ok(page.includes('<html lang="'+lang+'">'));
     assert.ok(page.includes('href="'+paths[lang==='es'?'en':'es']+'"'));
     assert.ok(page.includes('href="'+order+'"'));
-    if(REPORTS_LIVE_OPEN) assert.equal(order,'/app/#reports?service=humanoid-adoption-assessment');
+    if(REPORTS_LIVE_OPEN) assert.equal(order,'#enquiry');
     assert.doesNotMatch(page,/component-manufacturing-study|diversificacion-industrial|industrial-cases/);
-    assert.ok(page.includes(lang==='es'?'1.000 USD':'US$1,000'));
-    assert.ok(page.includes('24 '+(lang==='es'?'horas':'hours')));
+    assert.ok(page.includes(lang==='es'?'1.000 € + IVA':'EUR 1,000 plus VAT'));
+    assert.ok(page.includes('7 '+(lang==='es'?'días':'days')));
+    assert.ok(page.includes(lang==='es'?'transferencia bancaria':'bank transfer'));
+    assert.ok(page.includes(lang==='es'?'También puedes contratar':'You can also order'));
+    assert.ok(page.includes('href="/contact/"'));
+    assert.doesNotMatch(page,/1.000 USD|US\$1,000|24 (?:horas|hours)|#reports\?service=humanoid-adoption-assessment/);
     assert.equal((page.match(/class="dv-sheet"/g)||[]).length,10);
     const files = new Set([...page.matchAll(/(?:href|src)="\/(assets\/deployment-cases\/[^"?]+)/g)].map(m=>m[1]));
     assert.equal(files.size,26);

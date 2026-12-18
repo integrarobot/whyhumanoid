@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setup, operatorSignIn, sendWebhook, T0 } from './helpers.js';
+import { setupLegacyDiagnostic as setup, operatorSignIn, sendWebhook, T0 } from './helpers.js';
 import { ownerWithCase, write, getCase, purchaseDiagnostic } from './planner-fixtures.js';
 import { issueCredential } from '../src/auth.js';
 import { createScriptedProvider, mockAnswer, ProviderError } from '../src/planner/assistant/provider.js';

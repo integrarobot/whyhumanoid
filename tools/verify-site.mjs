@@ -246,13 +246,13 @@ expect(document.querySelector('#cta-h')?.getAttribute('href') === '#humanoids' &
 {
   const mini = document.querySelector('.hero-paths');
   const paths = document.getElementById('paths');
-  expect(Boolean(mini) && /US\$100 per year, billed annually/.test(mini.textContent) && (REPORTS_LIVE_OPEN ? /Integration diagnostic: US\$1,000, one-off, ready to order · Industrial diversification: EUR 1,000 per company, excluding applicable taxes, by request/ : /not available to order yet/).test(mini.textContent), 'hero: the two paths are missing');
+  expect(Boolean(mini) && /US\$100 per year, billed annually/.test(mini.textContent) && (REPORTS_LIVE_OPEN ? /Integration diagnostic: EUR 1,000 plus VAT, one-off, ready to order · Industrial diversification: EUR 1,000 per company, excluding applicable taxes, by request/ : /not available to order yet/).test(mini.textContent), 'hero: the two paths are missing');
   expect(Boolean(paths) && paths.compareDocumentPosition(document.getElementById('categories')) & 4, 'two paths block is not before the categories');
   const data = paths?.querySelector('.p-data')?.textContent ?? '', rep = paths?.querySelector('.p-rep')?.textContent ?? '';
   expect(/US\$100/.test(data) && /billed annually/.test(data) && /no free trial/.test(data) && /not include a personalised recommendation/.test(data), 'data path: price, billing or scope missing');
   expect(data.includes('Deployment Planner') && !data.includes('Complete Components') && Boolean(paths?.querySelector('.p-data a[href="/planner/"]')), 'data path: subscription must offer the Planner rather than free Components');
   // Reports: the exact wording before payment always; an order link only once live report sales are open.
-  expect(/US\$1,000/.test(rep) && rep.includes(BEFORE_PAYMENT) && /Robot integration diagnostic/.test(rep) && /Industrial diversification report/.test(rep), 'reports path: price, names or the wording before payment missing');
+  expect(/EUR 1,000 plus VAT/.test(rep) && rep.includes(BEFORE_PAYMENT) && /Robot integration diagnostic/.test(rep) && /Industrial diversification report/.test(rep), 'reports path: price, names or the wording before payment missing');
   const orderLinks = [...(paths?.querySelectorAll('.p-rep a') ?? [])].filter((a) => /checkout|order|app\/#/.test(a.getAttribute('href'))).map((a) => a.getAttribute('href'));
   expect(REPORTS_LIVE_OPEN ? Boolean(paths?.querySelector('.p-rep a[href="/reports/"]')) : !orderLinks.length && /Not available to order yet/.test(rep), `reports path: order link ${JSON.stringify(orderLinks)} does not match the sales state`);
   expect(!/€/.test(document.body.textContent), 'a euro price is still on the page');

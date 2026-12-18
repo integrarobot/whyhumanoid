@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { setup, signIn, sendWebhook, operatorSignIn, subscriptionEvent, T0 } from './helpers.js';
+import { setupLegacyDiagnostic as setup, signIn, sendWebhook, operatorSignIn, subscriptionEvent, T0 } from './helpers.js';
 import { FIXTURES, deliveredCase, ownerWithCase, getCase, write } from './planner-fixtures.js';
 import E from '../../assets/economics-core.js';
 

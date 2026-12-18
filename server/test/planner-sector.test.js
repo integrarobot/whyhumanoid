@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { setup, signIn, operatorSignIn, sendWebhook, T0 } from './helpers.js';
+import { setupLegacyDiagnostic as setup, signIn, operatorSignIn, sendWebhook, T0 } from './helpers.js';
 import { FIXTURES, ownerWithCase, getCase, write, deliveredCase } from './planner-fixtures.js';
 import { COMPANY_SECTORS, INTAKE_VERSION, QUESTIONNAIRE_VERSION, intakeQuestionnaireFor, validateIntakeAnswers, validateAnswers } from '../src/orders/questionnaire.js';
 
@@ -15,7 +15,7 @@ const sha = (t) => createHash('sha256').update(t).digest('hex');
 const MAIN = {
   // Changed deliberately on 16 and 17 Dec 2026: only the diversification entry (EUR 1,000 excluding applicable taxes,
   // 7 days from the completed questionnaire, invoice and bank transfer, prepayment intake disabled); see planner.test.js and diversification-gate.test.js.
-  '/v1/reports/services': '3b11ebff01a1d65365513da3328a99f9a4733bb67d17d42a370db99222d15a9b',
+  '/v1/reports/services': '36bd8cbc808dbe6abff271f52b1c5e132eadbc237504bada15cd82ac237bdfc6',
   '/v1/reports/questionnaire/component-manufacturing-study?intake=1': '1a64caa00ff4369bd51e5019b3ed311ec9c4735c3526d1dd7656ef8891a0680f',
   '/v1/reports/questionnaire/component-manufacturing-study': '14e2d67929f019e0ae6473e3eec7ed21ff6131183df364c725263777284f99a3',
   '/v1/reports/questionnaire/investment-thesis': '1a66df121dd9cca9113c00dad3cef5ee7351e3c3c761afb82f4071df6f8f7cc5',
@@ -23,7 +23,7 @@ const MAIN = {
 };
 const MAIN_INTEGRATION_INTAKE = 'e18aaa10289825f7b47e522d401bca1212d2fe031b926d0d8c7436fa4aa672aa';
 
-test('the other forms, the services and the plan are byte-identical to main; the integration intake adds the sector, report audience and visual evidence', async () => {
+test('the other forms, the transfer offer and the plan match their snapshots; the integration intake adds the sector, report audience and visual evidence', async () => {
   const ctx = await setup();
   for (const [path, hash] of Object.entries(MAIN)) {
     const r = await ctx.call('GET', path);

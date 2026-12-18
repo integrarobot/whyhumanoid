@@ -26,15 +26,17 @@ test('bilingual copy has the same shape, euros only, no unverified volume', () =
   assert.deepEqual(copyProblems(), []);
 });
 
-test('order terms: diversification is EUR 1,000 and 7 days for new orders; the diagnostic keeps USD and 24 hours', () => {
+test('order terms: diversification is EUR 1,000 and 7 days for new orders; the diagnostic follows the same terms', () => {
   assert.deepEqual({ ...reportPrice('component-manufacturing-study') }, { ...DIVERSIFICATION_PRICE });
   assert.equal(DIVERSIFICATION_PRICE.currency, 'eur');
   assert.equal(DIVERSIFICATION_PRICE.unitAmount, PRICE.unitAmount);
   assert.equal(reportDeliveryHours('component-manufacturing-study'), 7 * 24);
   assert.equal(reportDeliveryHours('component-manufacturing-study', 'usd'), 24, 'an earlier USD order keeps its 24 hours');
   assert.equal(reportPrice('humanoid-adoption-assessment'), REPORT_PRICE);
-  assert.equal(reportDeliveryHours('humanoid-adoption-assessment'), 24);
-  assert.match(BEFORE_PAYMENT, /^US\$1,000 · one-off payment/);
+  assert.equal(reportDeliveryHours('humanoid-adoption-assessment'), 168);
+  assert.equal(reportDeliveryHours('humanoid-adoption-assessment','usd'), 24);
+  assert.equal(REPORT_PRICE.currency, 'eur');
+  assert.match(BEFORE_PAYMENT, /^EUR 1,000 plus VAT per company · one-off payment/);
   assert.match(DIVERSIFICATION_BEFORE_PAYMENT, /^EUR 1,000 per company, excluding applicable taxes · one-off payment.*within 7 days of receiving your completed questionnaire\.$/);
   const usd = { active: true, type: 'one_time', currency: 'usd', unit_amount: 100000, livemode: false };
   assert.ok(checkReportPrice(usd, { mode: 'test', service: 'component-manufacturing-study' }).length, 'the USD price cannot charge the EUR offer');

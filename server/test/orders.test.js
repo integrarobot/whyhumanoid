@@ -2,7 +2,7 @@
 // confirmation and operator notification through the durable outbox. All synthetic (example.com, Stripe test fixtures).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, operatorSignIn, sendWebhook, setup as setupBase, signIn, subscriptionEvent } from './helpers.js';
+import { NOTIFY_EMAIL, OPERATOR_EMAIL, REPORT_PRICES, T0, operatorSignIn, sendWebhook, setupLegacyDiagnostic as setupBase, signIn, subscriptionEvent } from './helpers.js';
 import { QUESTIONNAIRES, validateAnswers } from '../src/orders/questionnaire.js';
 import { setDiversificationPaymentOpenForTests } from '../src/orders/services.js';
 // The diversification payment gate is closed in code; these tests open it in memory to exercise the checks behind it.
@@ -63,15 +63,18 @@ test('services expose separate prices, terms and availability without requiring 
   const ctx = await setup();
   const body = await (await ctx.call('GET', '/v1/reports/services')).json();
   assert.deepEqual(body.services.map((s) => [s.id, s.name, s.unit_amount, s.currency, s.subscription_required, s.included_in_subscription]), [
-    [INTEGRATION, 'Robot integration diagnostic', 100000, 'USD', false, false],
+    [INTEGRATION, 'Robot integration diagnostic', 100000, 'EUR', false, false],
     [DIVERSIFICATION, 'Industrial diversification report', 100000, 'EUR', false, false],
     ['investment-thesis', 'Investment thesis on demand', 10000, 'USD', false, false],
   ]);
-  assert.match(body.before_payment, /First submit your company information for review, without payment/);
+  assert.match(body.before_payment, /bank transfer/);
+  assert.deepEqual(body.services.slice(0,2).map(s=>[s.payment_method,s.delivery_from,s.delivery_hours,s.intake_available]),Array(2).fill(['bank_transfer','completed_questionnaire',168,false]));
+  assert.equal(body.services[0].request_url_es, '/es/despliegue-de-robots/');
+  assert.equal(body.services[0].request_url, '/robot-deployment-report/');
   assert.equal(body.support_email, 'javier@integrarobot.com');
   assert.deepEqual(body.services.map((s) => s.checkout_available), [false, false, false]);
   assert.match(body.services[2].before_payment, /US\$100 · one-off.*within 72 hours/);
-  assert.match(body.services[0].before_payment, /US\$1,000.*within 24 hours of confirmed payment/);
+  assert.match(body.services[0].before_payment, /EUR 1,000 plus VAT.*within 7 days of receiving your completed questionnaire/);
   assert.match(body.services[1].before_payment, /^EUR 1,000 per company, excluding applicable taxes · one-off.*within 7 days of receiving your completed questionnaire\.$/);
 });
 
