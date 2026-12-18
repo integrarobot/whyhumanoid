@@ -71,7 +71,7 @@
       "number": 1,
       "order": 1,
       "edition_id": "source:2026-12-17:kion-gxo-epinoy",
-      "title": "History milestone for dep_kion_gxo_epinoy (records written and read back on 18 Dec 2026)",
+      "title": "Reviewed source group 1 for case-history synchronization",
       "link": "https://www.linde-mh.com/en/technical/News-Detail_5384832.html",
       "new_information": "One reviewed product_update milestone grouping the 2 Deployments record(s) already written by the morning owner from this source (additional_evidence, reported_results). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
       "outcome": "planned",
@@ -80,7 +80,7 @@
       ],
       "entity": {
         "exists": true,
-        "where": "Existing case dep_kion_gxo_epinoy in Deployments (records read back on 18 Dec 2026)"
+        "where": "Existing case in Deployments; exact identity retained in the private payload and original source evidence."
       }
     },
     {
@@ -88,7 +88,7 @@
       "number": 2,
       "order": 1,
       "edition_id": "source:2026-12-14:atlas-energy-kodiak-permian",
-      "title": "History milestone for dep_atlas_energy_kodiak_permian (records written and read back on 18 Dec 2026)",
+      "title": "Reviewed source group 2 for case-history synchronization",
       "link": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
       "new_information": "One reviewed product_update milestone grouping the 2 Deployments record(s) already written by the morning owner from this source (reported_results). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
       "outcome": "planned",
@@ -97,7 +97,7 @@
       ],
       "entity": {
         "exists": true,
-        "where": "Existing case dep_atlas_energy_kodiak_permian in Deployments (records read back on 18 Dec 2026)"
+        "where": "Existing case in Deployments; exact identity retained in the private payload and original source evidence."
       }
     },
     {
@@ -105,7 +105,7 @@
       "number": 3,
       "order": 1,
       "edition_id": "source:2026-12-16:locus-gxo-roermond-gbbrands-2026",
-      "title": "History milestone for dep_locus_gxo_roermond_gbbrands_2026 (records written and read back on 18 Dec 2026)",
+      "title": "Reviewed source group 3 for case-history synchronization",
       "link": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html",
       "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence, reported_results). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
       "outcome": "planned",
@@ -114,7 +114,7 @@
       ],
       "entity": {
         "exists": true,
-        "where": "Existing case dep_locus_gxo_roermond_gbbrands_2026 in Deployments (records read back on 18 Dec 2026)"
+        "where": "Existing case in Deployments; exact identity retained in the private payload and original source evidence."
       }
     },
     {
@@ -122,7 +122,7 @@
       "number": 4,
       "order": 1,
       "edition_id": "source:2026-12-14:kodiak-ikea-dallas-houston-driverless-2026",
-      "title": "History milestone for dep_kodiak_ikea_dallas_houston_driverless_2026 (records written and read back on 18 Dec 2026)",
+      "title": "Reviewed source group 4 for case-history synchronization",
       "link": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
       "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
       "outcome": "planned",
@@ -131,7 +131,7 @@
       ],
       "entity": {
         "exists": true,
-        "where": "Existing case dep_kodiak_ikea_dallas_houston_driverless_2026 in Deployments (records read back on 18 Dec 2026)"
+        "where": "Existing case in Deployments; exact identity retained in the private payload and original source evidence."
       }
     },
     {
@@ -139,7 +139,7 @@
       "number": 5,
       "order": 1,
       "edition_id": "source:2026-12-15:leju-lixing-rugao-roller-loading-2026",
-      "title": "History milestone for dep_leju_lixing_rugao_roller_loading_2026 (records written and read back on 18 Dec 2026)",
+      "title": "Reviewed source group 5 for case-history synchronization",
       "link": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
       "new_information": "One reviewed product_update milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
       "outcome": "planned",
@@ -148,7 +148,7 @@
       ],
       "entity": {
         "exists": true,
-        "where": "Existing case dep_leju_lixing_rugao_roller_loading_2026 in Deployments (records read back on 18 Dec 2026)"
+        "where": "Existing case in Deployments; exact identity retained in the private payload and original source evidence."
       }
     },
     {
@@ -156,7 +156,7 @@
       "number": 6,
       "order": 1,
       "edition_id": "source:2026-11-30:lotte-world-tower-parking-guidance-2026",
-      "title": "History milestone for dep_lotte_world_tower_parking_guidance_2026 (records written and read back on 18 Dec 2026)",
+      "title": "Reviewed source group 6 for case-history synchronization",
       "link": "https://www.news1.kr/industry/general-industry/6370790",
       "new_information": "One reviewed historical_backfill milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
       "outcome": "planned",
@@ -165,7 +165,7 @@
       ],
       "entity": {
         "exists": true,
-        "where": "Existing case dep_lotte_world_tower_parking_guidance_2026 in Deployments (records read back on 18 Dec 2026)"
+        "where": "Existing case in Deployments; exact identity retained in the private payload and original source evidence."
       }
     },
     {
@@ -173,7 +173,7 @@
       "number": 7,
       "order": 1,
       "edition_id": "source:2026-11-24:aeirobot-kgsteel-dangjin-2026",
-      "title": "History milestone for dep_aeirobot_kgsteel_dangjin_2026 (records written and read back on 18 Dec 2026)",
+      "title": "Reviewed source group 7 for case-history synchronization",
       "link": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
       "new_information": "One reviewed historical_backfill milestone grouping the 1 Deployments record(s) already written by the morning owner from this source (additional_evidence). No new record, no new fact: summary and limitations restate the records and their notes. Required because every record of a reviewed case must belong to exactly one reviewed milestone; for a case with no milestone yet, this first reviewed milestone makes the case reviewed with all its records.",
       "outcome": "planned",
@@ -182,7 +182,7 @@
       ],
       "entity": {
         "exists": true,
-        "where": "Existing case dep_aeirobot_kgsteel_dangjin_2026 in Deployments (records read back on 18 Dec 2026)"
+        "where": "Existing case in Deployments; exact identity retained in the private payload and original source evidence."
       }
     }
   ],
