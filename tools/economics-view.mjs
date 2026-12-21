@@ -102,7 +102,18 @@ ${groups}
 
 // offersPath (2 Dec 2026): once commercial offers are published, a link to them, where real charges and conditions sit.
 export function renderEconomics({ offersPath = null } = {}) {
-  return `<section class="econ" id="${ECONOMICS_ANCHOR}" aria-labelledby="econ-h">
+  return `<details id="deal-model" class="econ-calc">
+<summary>Can both buyer and provider break even?</summary>
+<p>Model a fee per accepted task in one currency for one year. Compare a first site with the same work at a second site. Only engineering effort changes. The example is fictional. Figures stay in this browser.</p>
+<p>Count only costs that disappear. Value released capacity separately. Include downtime and rejects in the accepted rate. Exclude remote assistance from the other costs. For peak cover, add standby costs to fixed service. Include removal costs in the capital charge and avoid double counting depreciation.</p>
+<form hidden autocomplete="off"><div class="econ-actions"><button type="button">Load fictional contract</button><button type="reset">Clear contract</button></div>
+<div class="deal-fields">${require('../assets/deal-economics.js').fields.map(([id,label])=>`<div class="econ-field"><label for="deal-${id}">${esc(label)}</label><input id="deal-${id}" name="${id}" type="number" step="any" min="0" required></div>`).join('')}</div>
+<div class="econ-actions"><button type="submit">Calculate both sides</button></div></form>
+<output aria-live="polite"></output>
+<p>Break-even tasks assume constant unit costs. Compare thresholds with feasible volume. Cash is upfront outlay less advance plus variable and field costs spread evenly until payment. Include prepaid engineering in cash outlay. Results are partial contributions before tax, excluding unmet work. Only include net data proceeds with documented rights. <a href="#deployment-data">Check data terms</a>.</p>
+<noscript>For each side divide annual fixed cost by positive contribution per accepted task to find break-even volume. Enable JavaScript for the interactive model.</noscript>
+</details>
+<section class="econ" id="${ECONOMICS_ANCHOR}" aria-labelledby="econ-h">
 <header class="econ-head"><p class="econ-kicker">Guide and calculator</p><h2 id="econ-h">Robot economics: cost per accepted task and scenario ROI</h2>
 <p>A robot is worth evaluating when it delivers accepted work at a lower total cost than today’s process, under the same conditions. Use this guide to frame the comparison, then build your own scenarios. The calculator runs in your browser: nothing you enter is sent or stored.</p>${offersPath ? `<p>Published offers with their charges, responsibilities and sources, compared per request without a winner: <a href="${offersPath}">commercial offers</a>.</p>` : ''}</header>
 <div class="econ-guide">
@@ -134,22 +145,11 @@ ${core.TASK_FIELDS.map((s) => fieldRow(s, 'task')).join('')}${core.BASELINE_FIEL
 </section>
 </details>
 </div>
-<details id="deal-model" class="econ-calc">
-<summary>Can both buyer and provider break even?</summary>
-<p>Model a fee per accepted task in one currency for one year. Compare a first site with the same work at a second site. Only engineering effort changes. The example is fictional. Figures stay in this browser.</p>
-<p>Count only costs that disappear. Value released capacity separately. Include downtime and rejects in the accepted rate. Exclude remote assistance from the other costs. For peak cover, add standby costs to fixed service. Include removal costs in the capital charge and avoid double counting depreciation.</p>
-<form hidden autocomplete="off"><div class="econ-actions"><button type="button">Load fictional contract</button><button type="reset">Clear contract</button></div>
-<div class="econ-guide">${require('../assets/deal-economics.js').fields.map(([id,label])=>`<div class="econ-field"><label for="deal-${id}">${esc(label)}</label><input id="deal-${id}" name="${id}" type="number" step="any" min="0" required></div>`).join('')}</div>
-<div class="econ-actions"><button type="submit">Calculate both sides</button></div></form>
-<output aria-live="polite"></output>
-<p>Break-even tasks assume constant unit costs. Compare thresholds with feasible volume. Cash is upfront outlay less advance plus variable and field costs spread evenly until payment. Include prepaid engineering in cash outlay. Results are partial contributions before tax, excluding unmet work. Only include net data proceeds with documented rights. <a href="#deployment-data">Check data terms</a>.</p>
-<noscript>For each side divide annual fixed cost by positive contribution per accepted task to find break-even volume. Enable JavaScript for the interactive model.</noscript>
-</details>
-<div class="econ-sources"><h3>Further reading</h3><ul>
+<details class="econ-sources"><summary>Further reading and calculation version</summary><ul>
 <li><a href="https://corematter.com/topics/robot-deployment-reality" rel="noopener noreferrer">CoreMatter: robot deployment reality</a></li>
 <li><a href="https://read.corematter.com/p/home-robot-economics-101-what-1x" rel="noopener noreferrer">CoreMatter: home robot economics 101</a></li>
 <li><a href="https://www.humanityslastmachine.com/geopolitics" rel="noopener noreferrer">Humanity’s Last Machine: geopolitics</a></li>
 <li><a href="https://www.sec.gov/Archives/edgar/data/2074973/000121390026107259/ea030784201ex99-1.htm" rel="noopener noreferrer">Agility Robotics investor presentation, filed with the SEC</a>, slide 45: an illustrative investor scenario, not a measured deployment result.</li>
-</ul><p class="econ-fine">The guidance above is our own summary of the method; these sources are context, not inputs to the calculator. Calculation model ${esc(core.MODEL_VERSION)}, file format ${esc(core.SCHEMA_VERSION)}.</p></div>
+</ul><p class="econ-fine">The guidance above is our own summary of the method; these sources are context, not inputs to the calculator. Calculation model ${esc(core.MODEL_VERSION)}, file format ${esc(core.SCHEMA_VERSION)}.</p></details>
 </section>`;
 }
