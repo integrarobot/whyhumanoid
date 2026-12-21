@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { casePaths, runs, trialCsv, pdfPath, sources } from './deployment-report/novares.mjs';
 import { paths, order } from './deployment-report/offer.mjs';
 import { REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 
@@ -53,5 +54,44 @@ for(const [lang,path] of Object.entries(paths)){
     }
     for(const section of ['reports','deployments']) assert.ok(read(section+'/index.html').includes('href="'+path+'"'));
     assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+  });
+}
+
+test('Novares keeps each trial distinct and publishes exact intervals only for disclosed counts',()=>{
+  assert.deepEqual(runs.map(r=>[r.visit,r.min,r.packed ?? null,r.parts ?? null,+r.rate.toFixed(1)]),[
+    [1,36,90,97,92.8],[1,65,206,207,99.5],[2,87,null,null,97.7],[2,36,null,null,98.9],[2,97,252,253,99.6]
+  ]);
+  assert.equal(read('assets/novares-sesena/novares-g1-d.csv'),trialCsv());
+  assert.deepEqual([95,99].map(t=>runs.filter(r=>r.rate>=t).length),[4,2]);
+  assert.deepEqual([95,99].map(t=>runs.filter(r=>r.ci?.[0]>=t).length),[2,0]);
+  for(const {parts:n,packed:k,ci} of runs){
+    if(n===undefined){assert.equal(ci,undefined); continue;}
+    // P(at most j failures) evaluated at the endpoints of the exact 95% interval.
+    function cdf(j,pct){
+      const p=pct/100;
+      let mass=p**n, total=mass;
+      for(let f=1;f<=j;f++){mass*=(n-f+1)/f*(1-p)/p;total+=mass;}
+      return total;
+    }
+    assert.ok(Math.abs(cdf(n-k,ci[0])-.025)<1e-7);
+    assert.ok(Math.abs(cdf(n-k-1,ci[1])-.975)<1e-7);
+  }
+});
+for(const [lang,path] of Object.entries(casePaths)){
+  test('Novares study '+lang+' is linked from the offer with complete public evidence and downloads',()=>{
+    const page=read(path.slice(1)+'index.html'), offer=read(paths[lang].slice(1)+'index.html');
+    const other=lang==='es'?'en':'es', pdf=pdfPath(lang);
+    assert.ok(offer.includes('href="'+path+'"'));
+    assert.ok(page.includes('<html lang="'+lang+'">'));
+    assert.ok(page.includes('rel="canonical" href="https://whyhumanoid.com'+path+'"'));
+    assert.ok(page.includes('hreflang="'+other+'" href="https://whyhumanoid.com'+casePaths[other]+'"'));
+    assert.ok(page.includes('href="'+casePaths[other]+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    assert.equal((page.match(/class="nv-chapter"/g)||[]).length,6);
+    for(const html of [offer,page]) assert.ok(html.includes('href="'+pdf+'?v='));
+    assert.ok(readFileSync(new URL(pdf.slice(1),root)).subarray(0,5).toString()==='%PDF-');
+    assert.ok(page.includes('href="/assets/novares-sesena/novares-g1-d.csv"'));
+    for(const url of Object.values(sources)) assert.ok(page.includes('href="'+url+'"'),url);
+    assert.ok(page.includes(lang==='en'?'97.34 to 99.99':'97,34 a 99,99'));
   });
 }

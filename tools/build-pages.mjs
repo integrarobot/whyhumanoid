@@ -20,6 +20,7 @@ import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AG
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
 import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
+import { casePaths, novaresArticle, trialCsv } from './deployment-report/novares.mjs';
 import { deploymentReportBody } from './deployment-report/page-view.mjs';
 import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
 import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
@@ -2128,7 +2129,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...Object.values(deploymentPaths), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...Object.values(deploymentPaths), ...Object.values(casePaths), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2269,12 +2270,20 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
   files.set('research/index.html', reportsCategory(model));
   files.set('reports/index.html', reportsServicePage());
+  const caseStyle = `<link rel="stylesheet" href="/assets/novares-sesena.css?v=${assetVersion('assets/novares-sesena.css')}">\n`;
+  files.set('assets/novares-sesena/novares-g1-d.csv',trialCsv());
   for (const [lang,path] of Object.entries(deploymentPaths)) {
     const t = deploymentCopy(lang);
     const head = servicesHead() + diversificationReportHead() + `<link rel="stylesheet" href="/assets/diversification-campaign.css?v=${assetVersion('assets/diversification-campaign.css')}">\n`;
     const body = crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]]) + deploymentReportBody(lang,t,assetVersion);
     const tail = `<script src="/assets/deployment-report.js?v=${assetVersion('assets/deployment-report.js')}" defer></script>`;
-    files.set(path.slice(1)+'index.html',page({title:t.title,description:t.description,path,body,head,lang,tail,alternates:{...deploymentPaths,'x-default':deploymentPaths.en}}));
+    files.set(path.slice(1)+'index.html',page({title:t.title,description:t.description,path,body,head:head+caseStyle,lang,tail,alternates:{...deploymentPaths,'x-default':deploymentPaths.en}}));
+    const study = novaresArticle(lang,assetVersion);
+    const trail = crumbs([['/', 'whyhumanoid'], ['/reports/',t.crumbs[0]], [path,t.crumbs[1]], [null,'Novares · Seseña']]);
+    files.set(casePaths[lang].slice(1)+'index.html',page({
+      ...study, path:casePaths[lang], body:trail+study.body, type:'article', lang, head:caseStyle,
+      alternates:{...casePaths,'x-default':casePaths.en}
+    }));
   }
   for (const [f, html] of diversificationPages()) files.set(f, html);
   files.set('planner/index.html', plannerServicePage());
