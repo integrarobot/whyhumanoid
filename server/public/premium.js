@@ -4011,7 +4011,7 @@
 
   // ---- Industrial Diversification Planner (21 Dec 2026, assets/industrial-planner/) ----
   // Its files load the first time the section opens. IDP_V changes with their content (tools/test-industrial-planner.mjs).
-  const IDP_V = '3b52da27eaa8';
+  const IDP_V = '07bea4b36e5b';
   const plSwitch = '<nav class="pl-tabs" aria-label="Planners"><a href="#planner" aria-current="page">Deployment Planner</a><a href="#industrial">Industrial Diversification Planner</a></nav>';
   let idpFiles = null;
   function idpLoad() {
