@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
 <link rel="stylesheet" href="/assets/deployment-graphics.css?v=0d369ba4a1">
+<link rel="stylesheet" href="/assets/deployment-studies.css?v=9afb4d4b27">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"VOYAH"}]}</script>
 </head>
 <body>
@@ -44,10 +45,29 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/deployments/">Deployments</a> <span aria-hidden="true">/</span> <span aria-current="page">VOYAH</span></nav>
 <article class="entity">
 <p class="kicker">Deployment case · 3 records</p>
-<h1 class="deployment-case-title">VOYAH <em>· Xiaolan (wheeled humanoid; hardware model unconfirmed)</em></h1>
-<p class="lede"><span class="st op">In operation</span> as of 14 Dec 2026. Reported by the media.</p>
-<p class="caveat">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.</p>
-<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence">
+<h1 class="deployment-case-title">VOYAH <em>· Xiaolan · chassis inspection</em></h1>
+<p class="lede">On-site inspection reported in December 2026. Defect detection needs validation.</p>
+<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><div class="ev-study fr-study">
+    <span class="ev-label">Field review · Cycle time and quality</span>
+    <h2>Can Xiaolan check a chassis before the line moves?</h2>
+    <div class="fr-sub">Xiaolan · chassis inspection · Wuhan, China</div>
+    <p class="ev-intro">A reporter saw Xiaolan move under a vehicle on a mixed-model line. Cameras and lights on two arms imaged the bolts. Engineers could review the result on a screen. The account describes a visual check of bolt count, type and position.</p>
+    <figure class="fr-chart"><figcaption>One observed inspection against the station window</figcaption><div class="fr-numbers"><div><b>40+ s</b><span>reported inspection <a class="fr-cite" aria-label="Source 1, Wuhan development zone · 14 Dec 2026" href="https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202612/t20261214_2893506.html">[1]</a></span></div><div><b>87 s</b><span>station allowance <a class="fr-cite" aria-label="Source 1, Wuhan development zone · 14 Dec 2026" href="https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202612/t20261214_2893506.html">[1]</a></span></div></div>
+  <svg class="fr-time" aria-hidden="true" focusable="false" width="100%" height="50">
+    <rect class="ev-base" y="7" height="10" width="100%"/><rect class="ev-fill" y="7" height="10" width="45.97701149425287%"/>
+    <line x1="45.97701149425287%" x2="52.97701149425287%" y1="12" y2="12" stroke="var(--amber)" stroke-dasharray="4 4" stroke-width="2"/>
+    <circle cx="45.97701149425287%" cy="12" r="6" fill="var(--ink-0)" stroke="var(--amber)" stroke-width="2"/>
+    <line x1="100%" x2="100%" y1="2" y2="22" stroke="currentColor" stroke-width="2"/>
+    <text y="44">0 s</text><text x="45.97701149425287%" y="44" text-anchor="middle">40 s</text>
+    <text x="100%" y="44" text-anchor="end">87 s</text></svg>
+    <p class="fr-note">The reporter describes just over 40 seconds. The open marker shows the threshold in that wording. The exact cycle time and the slowest cycles are unknown.</p></figure>
+    <p class="fr-reading">The observed check fit the 87-second allowance. The published claim of 100% accuracy lacks a sample size and a count of known defects. Visual identification alone cannot verify tightening torque. The two reports describe the same visit.</p>
+    <div class="ev-ask"><div><span class="ev-label">What to measure next</span><p>Across vehicle models, record the 95th percentile of cycle time and compare missed defects and false alarms against an independent inspection.</p></div><div><span class="ev-label">Safety review</span><p>Verify vehicle immobilisation, permission to enter the inspection zone and what stops release when an image is missing.</p></div></div>
+    <div class="fr-bibliography"><span class="ev-label">Editorial sources · 2026-12-21</span>
+    <ol><li><a href="https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202612/t20261214_2893506.html">[1] Wuhan development zone · 14 Dec 2026 ↗</a></li><li><a href="https://www.wuhan.gov.cn/sy/whyw/202612/t20261212_2893263.shtml">[2] Wuhan city · 12 Dec 2026 ↗</a></li></ol>
+    <small>This review draws on the publications above. The catalogue history below counts only the documents attached to the original records.</small></div>
+    <div class="ev-tools"><a href="/deployments/humanoids/#field-reviews">Browse the field reviews ↗</a><a href="/assets/deployment-graphics/case-studies.json" download>Review data · JSON ↓</a></div>
+  </div>
   <figure class="ev-sources">
     <figcaption><span class="ev-label">Source history · 1 document · 3 records</span><strong>What does the single source cover?</strong></figcaption>
     <div class="ev-doc-head"><span>Publication</span><span>Source and reported stage</span><span>Records</span></div>
@@ -55,7 +75,7 @@
     <p>Bar length shows records per source, from zero to 3 in this case. One document can support several records. A publication date does not establish a start date or time in service.</p>
 
     <div class="ev-tools"><a href="/deployments/humanoids/#evidence">All humanoid cases ↗</a><a href="/assets/deployment-graphics/humanoid-evidence.csv" download>Source data for all cases · CSV ↓</a></div>
-  </figure></section><section><h2>Public summary</h2>
+  </figure></section><section><h2>Public summary</h2><p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>
 <dl class="kv">
 <dt>Organisation</dt><dd><a href="/companies/voyah/">VOYAH</a> <span class="dim">customer or operator, China</span></dd>
 <dt>Robot as recorded</dt><dd>Xiaolan (wheeled humanoid; hardware model unconfirmed)<br><span class="dim">Version not disclosed in the sources where it is missing.</span></dd>

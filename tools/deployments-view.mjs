@@ -9,6 +9,7 @@ import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } fro
 import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/status.js';
 import { STATUS_KEYS, STATUS_LABELS, statusKey } from '../server/src/public/projection.js';
 import { mini } from './deployment-graphics/view.mjs';
+import { fieldNotes } from './deployment-graphics/field-notes.mjs';
 import { renderAgenteFramework } from './agente-view.mjs';
 import { renderEconomics } from './economics-view.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
@@ -219,11 +220,17 @@ ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-
 // historyLine: the public latest-update line and coverage label (tools/deployment-updates-view.mjs), or '' without the
 // public history snapshot.
 export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}) {
-  return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
-<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
+  // Dated editorial findings and the historical catalogue state are different layers.
+  // Keep the full original identities, versions and status in the public summary.
+  const review = graphic && fieldNotes[c.slug];
+  const intro = review ? `<h1 class="deployment-case-title">${esc(review.org)} <em>· ${esc(review.model)}</em></h1>
+<p class="lede">${esc(review.finding)}</p>` : `<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
-<p class="caveat">${esc(CASE_CAVEAT)}</p>
-${graphic}<section><h2>Public summary</h2>
+<p class="caveat">${esc(CASE_CAVEAT)}</p>`;
+  const scope = review ? `<p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries${c.status.tie ? ', which carry different stages. The most advanced stage is displayed below' : ''}. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>` : '';
+  return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
+${intro}
+${graphic}<section><h2>Public summary</h2>${scope}
 <dl class="kv">
 <dt>Organisation</dt><dd>${c.organisations.map((o) => orgHtml(o, links)).join('<br>')}</dd>
 <dt>Robot as recorded</dt><dd>${robotHtml(c, links)}${c.robots.some((r) => !r.version) ? '<br><span class="dim">Version not disclosed in the sources where it is missing.</span>' : ''}</dd>
