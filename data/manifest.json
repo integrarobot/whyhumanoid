@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-16T14:43:34.432Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-16T14:43:34.432Z",
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-21T14:17:16.000Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-21T14:17:16.000Z",
   "record_count": 263,
   "verified_import": {
-    "environment": "workbook export",
-    "snapshot": "2026-12-16T14:43:34.432Z",
-    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kuavo and Digit 5 evidence only, refreshed 2026-12-18T10:31:40.000Z from the workbook using the backend importer in memory (WP-20261218-robot-evidence).",
+    "environment": "production selective import; preserved base workbook snapshot",
+    "snapshot": "2026-12-21T14:17:16.000Z",
+    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kuavo and Digit 5 evidence only, refreshed 2026-12-18T10:31:40.000Z from the workbook using the backend importer in memory (WP-20261218-robot-evidence). Sprout price/availability and source only: actual production import imp_hI3yS7QKfAfrxa2c at 2026-12-21T14:17:16.000Z, native MCP32-field parity exact on21Dec. Other values retained; volatile market valuations are not refreshed by this update.",
     "updated": [
       {
         "id": 1,
@@ -4965,6 +4965,14 @@
       {
         "id": 133,
         "field": "Sources / checked"
+      },
+      {
+        "id": 103,
+        "field": "Price / availability"
+      },
+      {
+        "id": 103,
+        "field": "Sources / checked"
       }
     ],
     "inserted": [
@@ -5618,12 +5626,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "f32c55ed01b7ba3eacbbe064ba049ed0755c87e74794adf5bc1646c2bbd70892",
-      "bytes": 761700
+      "sha256": "4bae8e230f72506e829a91509350cd248db9fcf5f17d859237dab4badf77709b",
+      "bytes": 762071
     },
     "humanoids-catalogue.csv": {
-      "sha256": "c93ff7924d146e7c956296582684938e9fc68141fa133dfee519da540128b8e1",
-      "bytes": 574798
+      "sha256": "6ddcbcb0da86877865cdf78d5b5f9abc041170a0c3f519f9bd02c570e482f261",
+      "bytes": 575168
     }
   }
 }

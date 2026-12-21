@@ -24,7 +24,7 @@
    "precision": "year",
    "domain": {
     "start": "2004-01-01",
-    "end": "2026-12-16"
+    "end": "2026-12-21"
    },
    "columns": [
     {
@@ -368,7 +368,7 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-16",
+     "t": "2026-12-21",
      "value": 84,
      "partial": true,
      "items": [
@@ -523,7 +523,7 @@
      "2026": 84
     }
    },
-   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 28 date unknown = 262 catalogue entries. 2026 counts to 2026-12-16.",
+   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 28 date unknown = 262 catalogue entries. 2026 counts to 2026-12-21.",
    "coverage": {
     "included": 234,
     "total": 262,
@@ -572,7 +572,7 @@
    "status_note": "234 of 262 entries have a documented introduction date (89%). 28 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-16",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-21",
      "url": "/data/humanoids-catalogue.json"
     }
    ],
@@ -673,7 +673,7 @@
    "precision": "quarter",
    "domain": {
     "start": "2018-01-01",
-    "end": "2026-12-16"
+    "end": "2026-12-21"
    },
    "series": [
     {
@@ -1163,13 +1163,13 @@
     {
      "key": "2026-Q4",
      "label": "",
-     "long": "Q4 2026 (to 2026-12-16)",
-     "t": "2026-12-16",
-     "value": 265,
+     "long": "Q4 2026 (to 2026-12-21)",
+     "t": "2026-12-21",
+     "value": 270,
      "segments": {
       "ann": 51,
-      "unc": 62,
-      "pilot": 99,
+      "unc": 64,
+      "pilot": 102,
       "op": 53
      },
      "partial": true
@@ -1187,24 +1187,24 @@
     }
    },
    "final": {
-    "cases": 265,
+    "cases": 270,
     "segments": {
      "ann": 51,
-     "unc": 62,
-     "pilot": 99,
+     "unc": 64,
+     "pilot": 102,
      "op": 53
     },
     "all_records_now": {
      "ann": 52,
-     "unc": 73,
-     "pilot": 100,
+     "unc": 75,
+     "pilot": 103,
      "op": 57
     }
    },
-   "summary": "By 2026-12-16, 265 of 282 cases have a dated source: 53 in operation, 99 pilot or trial, 62 unconfirmed, 51 announced.",
+   "summary": "By 2026-12-21, 270 of 287 cases have a dated source: 53 in operation, 102 pilot or trial, 64 unconfirmed, 51 announced.",
    "coverage": {
-    "included": 265,
-    "total": 282,
+    "included": 270,
+    "total": 287,
     "unit": "cases",
     "excluded": [
      {
@@ -1212,17 +1212,17 @@
       "count": 17
      },
      {
-      "reason": "Records without a publication date (of 698)",
+      "reason": "Records without a publication date (of 707)",
       "count": 40
      }
     ],
-    "note": "6 records dated only by the current year or month count from the snapshot date. 18 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 53 in operation, 99 pilot or trial, 62 unconfirmed, 51 announced among the 265 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "6 records dated only by the current year or month count from the snapshot date. 18 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 53 in operation, 102 pilot or trial, 64 unconfirmed, 51 announced among the 270 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "265 of 282 cases placed in time; 17 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "270 of 287 cases placed in time; 17 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
-     "label": "Deployments public summaries, snapshot 2026-12-16",
+     "label": "Deployments public summaries, snapshot 2026-12-21",
      "url": "/data/preview/deployments.json"
     }
    ],
@@ -1501,12 +1501,12 @@
       "195"
      ],
      [
-      "Q4 2026 (to 2026-12-16)",
+      "Q4 2026 (to 2026-12-21)",
       "53",
-      "99",
-      "62",
+      "102",
+      "64",
       "51",
-      "265"
+      "270"
      ]
     ]
    }

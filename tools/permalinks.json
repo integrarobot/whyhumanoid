@@ -10462,6 +10462,21 @@
     ],
     "dep_ocado_kroger_phoenix": [
       "ocado-kroger-phoenix"
+    ],
+    "dep_locus_gxo_roermond_gbbrands_2026": [
+      "locus-gxo-roermond-gbbrands-2026"
+    ],
+    "dep_kodiak_ikea_dallas_houston_driverless_2026": [
+      "kodiak-ikea-dallas-houston-driverless-2026"
+    ],
+    "dep_leju_lixing_rugao_roller_loading_2026": [
+      "leju-lixing-rugao-roller-loading-2026"
+    ],
+    "dep_lotte_world_tower_parking_guidance_2026": [
+      "lotte-world-tower-parking-guidance-2026"
+    ],
+    "dep_aeirobot_kgsteel_dangjin_2026": [
+      "aeirobot-kgsteel-dangjin-2026"
     ]
   },
   "software": [

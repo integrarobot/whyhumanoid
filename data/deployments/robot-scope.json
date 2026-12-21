@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-16T18:58:34.963Z",
+   "snapshot": "2026-12-21T14:14:23.486Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 310,
+  "all": 315,
   "humanoid": 129,
   "other": 60,
   "both": 2,
-  "not_established": 123,
-  "deployment_cases": 282,
+  "not_established": 128,
+  "deployment_cases": 287,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -14363,14 +14363,14 @@
   {
    "entry_id": "dep_atlas_energy_kodiak_permian",
    "kind": "deployment_case",
-   "title": "Atlas Energy Solutions · Kodiak-equipped driverless trucks",
+   "title": "Atlas Energy Solutions · Kodiak-equipped driverless trucks; Kodiak AI Kodiak-equipped driverless trucks",
    "path": "/deployments/atlas-energy-kodiak-permian/",
    "deployment_case": {
     "deployment_id": "dep_atlas_energy_kodiak_permian",
     "path": "/deployments/atlas-energy-kodiak-permian/",
-    "records": 3,
-    "sources": 1,
-    "reported_by": "Reported by the customer or operator"
+    "records": 5,
+    "sources": 2,
+    "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -14379,6 +14379,13 @@
    "robots": [
     {
      "name": "Kodiak-equipped driverless trucks",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Kodiak AI Kodiak-equipped driverless trucks",
      "scope": null,
      "families": [],
      "page": null,
@@ -14403,13 +14410,13 @@
     "United States"
    ],
    "status": {
-    "key": "op",
-    "label": "In operation",
-    "as_of": "2026-07-31",
-    "as_recorded": "In operation"
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-14",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
    },
    "first_date": "2026-07-31",
-   "last_date": "2026-07-31"
+   "last_date": "2026-12-14"
   },
   {
    "entry_id": "dep_kion_gxo_epinoy",
@@ -14419,9 +14426,9 @@
    "deployment_case": {
     "deployment_id": "dep_kion_gxo_epinoy",
     "path": "/deployments/kion-gxo-epinoy/",
-    "records": 1,
-    "sources": 1,
-    "reported_by": "Reported by the customer or operator"
+    "records": 3,
+    "sources": 2,
+    "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -14461,11 +14468,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2026-03-18",
+    "as_of": "2026-12-17",
     "as_recorded": "Pilot"
    },
    "first_date": "2026-03-18",
-   "last_date": "2026-03-18"
+   "last_date": "2026-12-17"
   },
   {
    "entry_id": "dep_walgreens_microfulfillment_us",
@@ -17790,6 +17797,276 @@
    },
    "first_date": null,
    "last_date": null
+  },
+  {
+   "entry_id": "dep_locus_gxo_roermond_gbbrands_2026",
+   "kind": "deployment_case",
+   "title": "GXO Logistics · Locus Robotics Locus mobile robots (model not disclosed)",
+   "path": "/deployments/locus-gxo-roermond-gbbrands-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_locus_gxo_roermond_gbbrands_2026",
+    "path": "/deployments/locus-gxo-roermond-gbbrands-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "GXO Logistics"
+   ],
+   "robots": [
+    {
+     "name": "Locus Robotics Locus mobile robots (model not disclosed)",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-12-16",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-12-16",
+   "last_date": "2026-12-16"
+  },
+  {
+   "entry_id": "dep_kodiak_ikea_dallas_houston_driverless_2026",
+   "kind": "deployment_case",
+   "title": "Inter IKEA Group · Kodiak AI Kodiak Driver-equipped commercial truck (vehicle model not disclosed)",
+   "path": "/deployments/kodiak-ikea-dallas-houston-driverless-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_kodiak_ikea_dallas_houston_driverless_2026",
+    "path": "/deployments/kodiak-ikea-dallas-houston-driverless-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Inter IKEA Group"
+   ],
+   "robots": [
+    {
+     "name": "Kodiak AI Kodiak Driver-equipped commercial truck (vehicle model not disclosed)",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-14",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-12-14",
+   "last_date": "2026-12-14"
+  },
+  {
+   "entry_id": "dep_leju_lixing_rugao_roller_loading_2026",
+   "kind": "deployment_case",
+   "title": "Jiangsu Lixing General Steel Ball · Leju Robotics Kuavo (variant not disclosed)",
+   "path": "/deployments/leju-lixing-rugao-roller-loading-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_leju_lixing_rugao_roller_loading_2026",
+    "path": "/deployments/leju-lixing-rugao-roller-loading-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Jiangsu Lixing General Steel Ball"
+   ],
+   "robots": [
+    {
+     "name": "Leju Robotics Kuavo (variant not disclosed)",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "machine_tending",
+     "label": "Machine tending",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-15",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-12-15",
+   "last_date": "2026-12-15"
+  },
+  {
+   "entry_id": "dep_lotte_world_tower_parking_guidance_2026",
+   "kind": "deployment_case",
+   "title": "Lotte Property & Development · Humanoid parking guide (model not disclosed)",
+   "path": "/deployments/lotte-world-tower-parking-guidance-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_lotte_world_tower_parking_guidance_2026",
+    "path": "/deployments/lotte-world-tower-parking-guidance-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Lotte Property & Development"
+   ],
+   "robots": [
+    {
+     "name": "Humanoid parking guide (model not disclosed)",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "hospitality_and_property"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-11-30",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-11-30",
+   "last_date": "2026-11-30"
+  },
+  {
+   "entry_id": "dep_aeirobot_kgsteel_dangjin_2026",
+   "kind": "deployment_case",
+   "title": "KG Steel · AeiRobot ALICE M2",
+   "path": "/deployments/aeirobot-kgsteel-dangjin-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_aeirobot_kgsteel_dangjin_2026",
+    "path": "/deployments/aeirobot-kgsteel-dangjin-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "KG Steel"
+   ],
+   "robots": [
+    {
+     "name": "AeiRobot ALICE M2",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-11-24",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-11-24",
+   "last_date": "2026-11-24"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

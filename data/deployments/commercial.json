@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-21",
  "counts": {
-  "cases": 282,
+  "cases": 287,
   "relationships": 33,
   "programmes": 25,
   "cases_reviewed": 57,
@@ -10414,7 +10414,8 @@
     }
    ],
    "suppliers": [
-    "Kodiak"
+    "Kodiak",
+    "Kodiak AI"
    ],
    "robots": [
     "Kodiak-equipped driverless trucks"
@@ -10422,10 +10423,10 @@
    "countries": [
     "United States"
    ],
-   "status": "op",
-   "status_detail": "In operation",
-   "status_as_of": "2026-07-31",
-   "reported_by": "customer_confirmed",
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-12-14",
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []
@@ -10451,8 +10452,8 @@
    ],
    "status": "pilot",
    "status_detail": "Pilot",
-   "status_as_of": "2026-03-18",
-   "reported_by": "customer_confirmed",
+   "status_as_of": "2026-12-17",
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []
@@ -12131,6 +12132,139 @@
    "status_detail": "Announced (planned or agreed)",
    "status_as_of": null,
    "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_locus_gxo_roermond_gbbrands_2026",
+   "path": "/deployments/locus-gxo-roermond-gbbrands-2026/",
+   "organisations": [
+    {
+     "id": "org_gxo",
+     "name": "GXO Logistics",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Locus Robotics"
+   ],
+   "robots": [
+    "Locus mobile robots (model not disclosed)"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-12-16",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_kodiak_ikea_dallas_houston_driverless_2026",
+   "path": "/deployments/kodiak-ikea-dallas-houston-driverless-2026/",
+   "organisations": [
+    {
+     "id": "org_inter_ikea_group",
+     "name": "Inter IKEA Group",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kodiak AI"
+   ],
+   "robots": [
+    "Kodiak Driver-equipped commercial truck (vehicle model not disclosed)"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-12-14",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_leju_lixing_rugao_roller_loading_2026",
+   "path": "/deployments/leju-lixing-rugao-roller-loading-2026/",
+   "organisations": [
+    {
+     "id": "org_jiangsu_lixing_general_steel_ball",
+     "name": "Jiangsu Lixing General Steel Ball",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Leju Robotics"
+   ],
+   "robots": [
+    "Kuavo (variant not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-12-15",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_lotte_world_tower_parking_guidance_2026",
+   "path": "/deployments/lotte-world-tower-parking-guidance-2026/",
+   "organisations": [
+    {
+     "id": "org_lotte_property_development",
+     "name": "Lotte Property & Development",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Humanoid parking guide (model not disclosed)"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-11-30",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_aeirobot_kgsteel_dangjin_2026",
+   "path": "/deployments/aeirobot-kgsteel-dangjin-2026/",
+   "organisations": [
+    {
+     "id": "org_kg_steel",
+     "name": "KG Steel",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "AeiRobot"
+   ],
+   "robots": [
+    "ALICE M2"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-11-24",
+   "reported_by": "customer_confirmed",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []
