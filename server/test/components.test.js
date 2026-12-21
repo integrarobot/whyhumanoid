@@ -480,6 +480,24 @@ test('linkify keeps an escaped ampersand inside a source address (7 Dec 2026)', 
   assert.ok(html.includes('</a>; checked.'), 'a semicolon after the address still ends it');
 });
 
+test('published touch-sensing approach lists exclude other families even when their text mentions vision or magnets', () => {
+  const html = readFileSync(new URL('components/index.html', root), 'utf8');
+  const section = html.match(/<section[^>]*id="approaches"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, 'published approach section exists');
+  const products = read('data/preview/hardware.json').rows;
+  const byPath = new Map(products.map(r => [W.pathOf(r.component_id), r]));
+  let linked = 0;
+  for (const card of section.matchAll(/<li class="ap" data-principle="([^"]+)"[\s\S]*?<p class="ap-p">([\s\S]*?)<\/p>/g)) {
+    for (const link of card[2].matchAll(/href="([^"]+)"/g)) {
+      const product = byPath.get(link[1]);
+      assert.ok(product, `published product exists: ${link[1]}`);
+      assert.equal(W.facetsOf(product).principle, card[1], `${product.component_id} belongs to this touch-sensing approach`);
+      linked += 1;
+    }
+  }
+  assert.ok(linked > 0, 'real touch-sensing products remain linked');
+});
+
 test('ultrasonic ranging imports as an acoustic component without optical or tactile measurements', () => {
   const fixture = row({ name: 'Synthetic acoustic sensor', component_id: 'CMP-ULS-901', family: '3D ultrasonic sensing',
     component_class: 'ultrasonic_sensor', principle: 'Acoustic detection and ranging',
