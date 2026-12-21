@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-18T10:31:37.000Z",
+   "snapshot": "2026-12-18T13:19:29.821Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 207,
-   "canonical_entries": 204,
+   "entries_total": 212,
+   "canonical_entries": 209,
    "memberships": 3,
-   "source_rows_total": 186,
-   "preview_entries": 207,
-   "preview_source_rows": 186,
+   "source_rows_total": 191,
+   "preview_entries": 212,
+   "preview_source_rows": 191,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 186,
+    "software": 191,
     "world_model": 21
    },
    "reconciliation": {
-    "source_entries": 213,
-    "rows": 207,
-    "entries": 204,
+    "source_entries": 218,
+    "rows": 212,
+    "entries": 209,
     "excluded": [
      {
       "sheet_row": 110,
@@ -519,10 +519,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 441,
-   "source_rows_total": 441,
-   "preview_entries": 441,
-   "preview_source_rows": 440,
+   "entries_total": 442,
+   "source_rows_total": 442,
+   "preview_entries": 442,
+   "preview_source_rows": 441,
    "fields": [
     "name",
     "group",
@@ -1050,6 +1050,12 @@
       "CMP-BRG-059"
      ],
      "snapshot": "2026-12-18T10:19:25.311Z"
+    },
+    {
+     "ids": [
+      "CMP-ULS-001"
+     ],
+     "snapshot": "2026-12-18T13:19:29.821Z"
     }
    ],
    "public": "all",
@@ -1350,12 +1356,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-16T14:43:34.432Z",
+   "snapshot": "2026-12-18T13:19:29.821Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 582,
+   "entries_total": 585,
    "source_rows_total": 489,
-   "preview_entries": 582,
+   "preview_entries": 585,
    "preview_source_rows": 489,
    "fields": [
     "list",
@@ -1374,12 +1380,12 @@
    "public": "all",
    "lists": {
     "edubot": 489,
-    "other_robot": 93
+    "other_robot": 96
    },
    "reconciliation": {
-    "source_entries": 582,
-    "rows": 582,
-    "entries": 582,
+    "source_entries": 585,
+    "rows": 585,
+    "entries": 585,
     "excluded": [],
     "merged": [],
     "memberships": [],

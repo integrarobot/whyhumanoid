@@ -1,0 +1,42 @@
+{
+  "plan_id": "WP-20261217-nordics-catalogue",
+  "main_commit": "b32ec2a76c1b3f8262c0e0dd2bf5abfa235baea6",
+  "plan_sha256": "3f76ecace8482494ca7e378b24a623fe70fded6a49f45b1d047dbe76c8087c2f",
+  "private_payload_sha256": "c48bacf86e67ad3d065613e65e5932df425c342c0a5f709a69a4e0f0ac16f837",
+  "approved_head": "b4143d620b94cc402e3de9251c6e1fe99c943834",
+  "ci_run": 50295261635,
+  "ci_conclusion": "success",
+  "independent_review": "approve",
+  "explicit_user_authorisation": true,
+  "master_content_write_performed": true,
+  "writer": "Codex native Google Sheets connector",
+  "written_at": "2026-12-18T13:17:27.830Z",
+  "cells_written": 615,
+  "already_written": 0,
+  "conflicts": 0,
+  "cells_read_back": 615,
+  "differences": 0,
+  "neighbour_cells_checked": 1084,
+  "neighbour_metadata_differences": 0,
+  "complete_export_tabs": 74,
+  "complete_export_unexpected_changes": 0,
+  "independent_fresh_export_live_market_numeric_changes": {
+    "Investment": 107
+  },
+  "tables": {
+    "Components": "A1:AS443",
+    "Other Robot Models": "A1:V213",
+    "Other Robot Cases": "A1:S34",
+    "Other Robot Providers": "A1:N64",
+    "Other Robot Links": "A1:I116",
+    "Other Robots": "A1:C105"
+  },
+  "notes_and_parallel_lists_preserved": true,
+  "first_batch": "Rejected atomically by Sheets due to copyPaste banding overlap before any value change; all targets and neighbours reread unchanged.",
+  "successful_batch": "Explicit native formats/validation and existing-table extensions; same 615 planned value requests applied once.",
+  "neighbour_format_restoration": "Two blank pre-existing case cells took the table TEXT format during coverage extension; cleared to their original native formatting and reread with zero differences. No value rewrite.",
+  "native_visual_review": "No foreground or visual Google Sheets inspection; native values, links, validation, chips, formats, notes and table ranges checked.",
+  "credentials_sharing_or_identities_changed": false,
+  "d1_import_performed": false,
+  "publication_performed": false
+}

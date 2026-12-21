@@ -1,17 +1,17 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-18T10:31:37.000Z",
- "directory_snapshot": "2026-12-18T10:31:37.000Z",
+ "snapshot": "2026-12-18T13:19:29.821Z",
+ "directory_snapshot": "2026-12-18T13:19:29.821Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 207,
-  "entries": 204,
-  "classified": 195,
+  "memberships": 212,
+  "entries": 209,
+  "classified": 200,
   "not_classified": 12,
-  "with_task": 162,
+  "with_task": 167,
   "without_task": 42,
   "type_unknown": 35,
-  "profiles": 48
+  "profiles": 53
  },
  "tasks": [
   {
@@ -24,13 +24,13 @@
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 84
+   "count": 85
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 77
+   "count": 79
   },
   {
    "id": "data-collection",
@@ -42,13 +42,13 @@
    "id": "fleet-operations",
    "label": "Operate and inspect fleets",
    "definition": "Explicit fleet management, mission orchestration or fleet-data operations. OSMO workload orchestration is excluded from this task.",
-   "count": 11
+   "count": 12
   },
   {
    "id": "development",
    "label": "Develop robot software",
    "definition": "Frameworks, SDKs, IDEs, authoring tools and development/testing infrastructure.",
-   "count": 34
+   "count": 38
   },
   {
    "id": "evaluation-safety",
@@ -85,12 +85,12 @@
   },
   {
    "id": "operations-platform",
-   "count": 12,
+   "count": 14,
    "label": "Operations platform"
   },
   {
    "id": "company",
-   "count": 23,
+   "count": 26,
    "label": "Company"
   },
   {
@@ -123,7 +123,7 @@
   {
    "id": "provider-system",
    "label": "Provider-controlled system",
-   "count": 23
+   "count": 28
   },
   {
    "id": "source-code",
@@ -7118,6 +7118,187 @@
    "robots": [],
    "identity": "e206",
    "no_task": false
+  },
+  {
+   "key": "swe_61648fe31e22bd5e",
+   "list": "software",
+   "name": "Intui (IntuiCell AB)",
+   "url": "https://www.intui.ai/",
+   "description": "IntuiCell AB is a Swedish learning-software company with roots at Lund University. The historical Luna context is a provider quadruped learning demonstration, not a delivered robot, evaluated general capability or customer operation. Sources: https://www.intui.ai/ ; https://www.intui.ai/research ; https://www.youtube.com/watch?v=CBqBTEYSEmA. Reviewed 2026-12-17.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "company",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "IntuiCell AB is a Swedish learning-software company with roots at Lund University.",
+    "reason": "Classification follows the stated civil product/research scope, not deployment readiness."
+   },
+   "classified_at": "2026-12-17",
+   "profile": "intui-learning-software",
+   "profile_type": "company",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e207",
+   "no_task": false
+  },
+  {
+   "key": "swe_664b9e085e749ffa",
+   "list": "software",
+   "name": "Mimic (Nordbo Robotics)",
+   "url": "https://www.nordbo-robotics.com/mimic-1",
+   "description": "Nordbo Robotics in Denmark presents Mimic software for teaching robot motions from operator demonstrations. This is distinct from mimic robotics, FLUX-mimic and Black Forest Labs. Demonstrated or listed industrial uses do not establish independently verified customer operation, accuracy or setup time. Sources: https://www.nordbo-robotics.com/mimic-1 ; https://www.nordbo-robotics.com/documents/content/wZG6W010Qdq_8YUwagKYDAo2c?download=0. Reviewed 2026-12-17.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control",
+    "development"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Nordbo Robotics in Denmark presents Mimic software for teaching robot motions from operator demonstrations.",
+    "reason": "Classification follows the stated civil product/research scope, not deployment readiness."
+   },
+   "classified_at": "2026-12-17",
+   "profile": "nordbo-mimic",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "motion-control",
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e208",
+   "no_task": false
+  },
+  {
+   "key": "swe_f3503b529b051216",
+   "list": "software",
+   "name": "GIM Robotics",
+   "url": "https://gimrobotics.fi/",
+   "description": "GIM Robotics is a Finnish provider of industrial localisation, situational awareness and navigation software, including PAIKKA. This profile is limited to civil industrial navigation. A product/compatibility list is not deployment evidence; safety, operating domain and human intervention remain task-specific. Sources: https://gimrobotics.fi/ ; https://gimrobotics.fi/about-us/. Reviewed 2026-12-17.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control",
+    "development"
+   ],
+   "resource_type": "company",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "GIM Robotics is a Finnish provider of industrial localisation, situational awareness and navigation software, including PAIKKA.",
+    "reason": "Classification follows the stated civil product/research scope, not deployment readiness."
+   },
+   "classified_at": "2026-12-17",
+   "profile": "gim-industrial-navigation",
+   "profile_type": "company",
+   "profile_task_ids": [
+    "motion-control",
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e209",
+   "no_task": false
+  },
+  {
+   "key": "swe_04971362e0c05257",
+   "list": "software",
+   "name": "Nordic Forestry Automation (NFA)",
+   "url": "https://www.nordicforestryautomation.com/",
+   "description": "Nordic Forestry Automation is a Swedish provider of perception and driver-assistance software for forestry harvesters. The first product assists the human operator. Future automation or semiautonomy is not presented as current autonomous harvesting; investor-reported operating quantities and productivity were not independently verified here. Sources: https://www.nordicforestryautomation.com/ ; https://www.kth.se/en/om/innovation/alumner/alumnistartups/nordic-forestry-automation-1.1411725 ; https://www.almi.se/riskkapital/portfolio/nordic-forestry-automation/. Reviewed 2026-12-17.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "company",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Nordic Forestry Automation is a Swedish provider of perception and driver-assistance software for forestry harvesters.",
+    "reason": "Classification follows the stated civil product/research scope, not deployment readiness."
+   },
+   "classified_at": "2026-12-17",
+   "profile": "nfa-driver-assistance",
+   "profile_type": "company",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e210",
+   "no_task": false
+  },
+  {
+   "key": "swe_a019040345063c35",
+   "list": "software",
+   "name": "Factory OS (120ft)",
+   "url": "https://120ft.com/technology",
+   "description": "120ft Factory AB, based in Stockholm Sweden, describes Factory OS for coordinating robots, tools, AI models and quality checks in modular assembly. The service and initial pilots are provider-described offerings, not verified customer operations. Illustrative programming-time curves and future intelligence forecasts are not measured results. Factory OS is not an evaluated benchmark or a delivered humanoid model. Sources: https://120ft.com/technology ; https://120ft.com/. Reviewed 2026-12-17.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "fleet-operations",
+    "development"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "120ft Factory AB, based in Stockholm Sweden, describes Factory OS for coordinating robots, tools, AI models and quality checks in modular assembly.",
+    "reason": "Classification follows the stated civil product/research scope, not deployment readiness."
+   },
+   "classified_at": "2026-12-17",
+   "profile": "120ft-factory-os",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "fleet-operations",
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e211",
+   "no_task": false
   }
  ],
  "profiles": [
@@ -7574,6 +7755,122 @@
    }
   },
   {
+   "id": "120ft-factory-os",
+   "name": "Factory OS (120ft)",
+   "provider": "120ft Factory AB",
+   "version_scope": "Publicly described system at review on 2026-12-17; no independently verified release number.",
+   "summary": "120ft Factory AB, based in Stockholm Sweden, describes Factory OS for coordinating robots, tools, AI models and quality checks in modular assembly.",
+   "resource_type_label": "Robotic factory orchestration software",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "fleet-operations",
+    "development"
+   ],
+   "classification_source_ids": [
+    "120ft-os"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Robotic factory orchestration software",
+      "kind": "provider-claim",
+      "source_ids": [
+       "120ft-os"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Provider-described use: 120ft Factory AB, based in Stockholm Sweden, describes Factory OS for coordinating robots, tools, AI models and quality checks in modular assembly.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "120ft-os"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Exact robot, sensor, integration and task requirements must be scoped with the provider; compatibility is not inferred from a company or product list.",
+      "kind": "not-verified",
+      "source_ids": [
+       "120ft-os"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Price, current access, delivery terms and customer operating scope were not verified in this source review.",
+      "kind": "not-verified",
+      "source_ids": [
+       "120ft-os"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Code, weights and usage rights are not established by a public marketing or research page; confirm the relevant provider terms.",
+      "kind": "not-verified",
+      "source_ids": [
+       "120ft-os"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The sources establish the provider’s description and stated scope, not an independent physical robot evaluation.",
+      "kind": "documented",
+      "source_ids": [
+       "120ft-os"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The service and initial pilots are provider-described offerings, not verified customer operations. Illustrative programming-time curves and future intelligence forecasts are not measured results. Factory OS is not an evaluated benchmark or a delivered humanoid model.",
+      "kind": "not-verified",
+      "source_ids": [
+       "120ft-os"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "120ft-os",
+     "url": "https://120ft.com/technology",
+     "title": "Factory OS and robotic assembly orchestration",
+     "accessed": "2026-12-17",
+     "locator": "The Orchestrator; illustrative curve; footer"
+    },
+    {
+     "id": "120ft-service",
+     "url": "https://120ft.com/",
+     "title": "Modular robotic assembly service",
+     "accessed": "2026-12-17",
+     "locator": "What we do; initial pilots; About us; corporate footer"
+    }
+   ],
+   "enrichment_id": "swe_a019040345063c35",
+   "reviewed_at": "2026-12-17",
+   "catalogue": {
+    "list": "software",
+    "name": "Factory OS (120ft)",
+    "url": "https://120ft.com/technology",
+    "description": "120ft Factory AB, based in Stockholm Sweden, describes Factory OS for coordinating robots, tools, AI models and quality checks in modular assembly. The service and initial pilots are provider-described offerings, not verified customer operations. Illustrative programming-time curves and future intelligence forecasts are not measured results. Factory OS is not an evaluated benchmark or a delivered humanoid model. Sources: https://120ft.com/technology ; https://120ft.com/. Reviewed 2026-12-17.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "fleet-operations",
+     "development"
+    ]
+   }
+  },
+  {
    "id": "eprosima-fast-dds",
    "name": "Fast DDS (eProsima)",
    "provider": "eProsima",
@@ -7955,6 +8252,122 @@
     "task_ids": [
      "data-collection",
      "fleet-operations",
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "gim-industrial-navigation",
+   "name": "GIM Robotics",
+   "provider": "GIM Robotics",
+   "version_scope": "Publicly described system at review on 2026-12-17; no independently verified release number.",
+   "summary": "GIM Robotics is a Finnish provider of industrial localisation, situational awareness and navigation software, including PAIKKA.",
+   "resource_type_label": "Civil industrial localisation and navigation",
+   "filter_type": "company",
+   "task_ids": [
+    "motion-control",
+    "development"
+   ],
+   "classification_source_ids": [
+    "gim-civil"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Civil industrial localisation and navigation",
+      "kind": "provider-claim",
+      "source_ids": [
+       "gim-civil"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Provider-described use: GIM Robotics is a Finnish provider of industrial localisation, situational awareness and navigation software, including PAIKKA.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "gim-civil"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Exact robot, sensor, integration and task requirements must be scoped with the provider; compatibility is not inferred from a company or product list.",
+      "kind": "not-verified",
+      "source_ids": [
+       "gim-civil"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Price, current access, delivery terms and customer operating scope were not verified in this source review.",
+      "kind": "not-verified",
+      "source_ids": [
+       "gim-civil"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Code, weights and usage rights are not established by a public marketing or research page; confirm the relevant provider terms.",
+      "kind": "not-verified",
+      "source_ids": [
+       "gim-civil"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The sources establish the provider’s description and stated scope, not an independent physical robot evaluation.",
+      "kind": "documented",
+      "source_ids": [
+       "gim-civil"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "This profile is limited to civil industrial navigation. A product/compatibility list is not deployment evidence; safety, operating domain and human intervention remain task-specific.",
+      "kind": "not-verified",
+      "source_ids": [
+       "gim-civil"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "gim-civil",
+     "url": "https://gimrobotics.fi/",
+     "title": "Industrial localisation and navigation",
+     "accessed": "2026-12-17",
+     "locator": "Products and Tools; civil industries"
+    },
+    {
+     "id": "gim-company",
+     "url": "https://gimrobotics.fi/about-us/",
+     "title": "About GIM Robotics",
+     "accessed": "2026-12-17",
+     "locator": "Company history; address"
+    }
+   ],
+   "enrichment_id": "swe_f3503b529b051216",
+   "reviewed_at": "2026-12-17",
+   "catalogue": {
+    "list": "software",
+    "name": "GIM Robotics",
+    "url": "https://gimrobotics.fi/",
+    "description": "GIM Robotics is a Finnish provider of industrial localisation, situational awareness and navigation software, including PAIKKA. This profile is limited to civil industrial navigation. A product/compatibility list is not deployment evidence; safety, operating domain and human intervention remain task-specific. Sources: https://gimrobotics.fi/ ; https://gimrobotics.fi/about-us/. Reviewed 2026-12-17.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "company",
+    "task_ids": [
+     "motion-control",
      "development"
     ]
    }
@@ -8447,6 +8860,127 @@
    }
   },
   {
+   "id": "intui-learning-software",
+   "name": "Intui (IntuiCell AB)",
+   "provider": "Intui / IntuiCell AB",
+   "version_scope": "Publicly described system at review on 2026-12-17; no independently verified release number.",
+   "summary": "IntuiCell AB is a Swedish learning-software company with roots at Lund University.",
+   "resource_type_label": "Neuroscience-inspired learning-software research",
+   "filter_type": "company",
+   "task_ids": [
+    "robot-learning"
+   ],
+   "classification_source_ids": [
+    "intui-software"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Neuroscience-inspired learning-software research",
+      "kind": "research-demo",
+      "source_ids": [
+       "intui-software"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Provider-described use: IntuiCell AB is a Swedish learning-software company with roots at Lund University.",
+      "kind": "research-demo",
+      "source_ids": [
+       "intui-software"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Exact robot, sensor, integration and task requirements must be scoped with the provider; compatibility is not inferred from a company or product list.",
+      "kind": "not-verified",
+      "source_ids": [
+       "intui-software"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Price, current access, delivery terms and customer operating scope were not verified in this source review.",
+      "kind": "not-verified",
+      "source_ids": [
+       "intui-software"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Code, weights and usage rights are not established by a public marketing or research page; confirm the relevant provider terms.",
+      "kind": "not-verified",
+      "source_ids": [
+       "intui-software"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The sources establish the provider’s description and stated scope, not an independent physical robot evaluation.",
+      "kind": "documented",
+      "source_ids": [
+       "intui-software"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The historical Luna context is a provider quadruped learning demonstration, not a delivered robot, evaluated general capability or customer operation.",
+      "kind": "not-verified",
+      "source_ids": [
+       "intui-software"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "intui-software",
+     "url": "https://www.intui.ai/",
+     "title": "Intui learning-software overview",
+     "accessed": "2026-12-17",
+     "locator": "Software statement and corporate footer"
+    },
+    {
+     "id": "intui-research",
+     "url": "https://www.intui.ai/research",
+     "title": "Research and university origins",
+     "accessed": "2026-12-17",
+     "locator": "Opening research statement"
+    },
+    {
+     "id": "intui-demo",
+     "url": "https://www.youtube.com/watch?v=CBqBTEYSEmA",
+     "title": "Introducing IntuiCell",
+     "accessed": "2026-12-17",
+     "locator": "Official channel video description"
+    }
+   ],
+   "enrichment_id": "swe_61648fe31e22bd5e",
+   "reviewed_at": "2026-12-17",
+   "catalogue": {
+    "list": "software",
+    "name": "Intui (IntuiCell AB)",
+    "url": "https://www.intui.ai/",
+    "description": "IntuiCell AB is a Swedish learning-software company with roots at Lund University. The historical Luna context is a provider quadruped learning demonstration, not a delivered robot, evaluated general capability or customer operation. Sources: https://www.intui.ai/ ; https://www.intui.ai/research ; https://www.youtube.com/watch?v=CBqBTEYSEmA. Reviewed 2026-12-17.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "company",
+    "task_ids": [
+     "robot-learning"
+    ]
+   }
+  },
+  {
    "id": "lerobot",
    "name": "LeRobot",
    "provider": "Hugging Face",
@@ -8622,6 +9156,122 @@
    }
   },
   {
+   "id": "nordbo-mimic",
+   "name": "Mimic (Nordbo Robotics)",
+   "provider": "Nordbo Robotics",
+   "version_scope": "Publicly described system at review on 2026-12-17; no independently verified release number.",
+   "summary": "Nordbo Robotics in Denmark presents Mimic software for teaching robot motions from operator demonstrations.",
+   "resource_type_label": "Robot teaching by demonstration",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "motion-control",
+    "development"
+   ],
+   "classification_source_ids": [
+    "nordbo-mimic"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Robot teaching by demonstration",
+      "kind": "provider-claim",
+      "source_ids": [
+       "nordbo-mimic"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Provider-described use: Nordbo Robotics in Denmark presents Mimic software for teaching robot motions from operator demonstrations.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "nordbo-mimic"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Exact robot, sensor, integration and task requirements must be scoped with the provider; compatibility is not inferred from a company or product list.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nordbo-mimic"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Price, current access, delivery terms and customer operating scope were not verified in this source review.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nordbo-mimic"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Code, weights and usage rights are not established by a public marketing or research page; confirm the relevant provider terms.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nordbo-mimic"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The sources establish the provider’s description and stated scope, not an independent physical robot evaluation.",
+      "kind": "documented",
+      "source_ids": [
+       "nordbo-mimic"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "This is distinct from mimic robotics, FLUX-mimic and Black Forest Labs. Demonstrated or listed industrial uses do not establish independently verified customer operation, accuracy or setup time.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nordbo-mimic"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "nordbo-mimic",
+     "url": "https://www.nordbo-robotics.com/mimic-1",
+     "title": "Mimic robot teaching platform",
+     "accessed": "2026-12-17",
+     "locator": "Teach by demonstration; programming modes"
+    },
+    {
+     "id": "nordbo-datasheet",
+     "url": "https://www.nordbo-robotics.com/documents/content/wZG6W010Qdq_8YUwagKYDAo2c?download=0",
+     "title": "Mimic with IR Tracker datasheet",
+     "accessed": "2026-12-17",
+     "locator": "System description; manufacturer footer"
+    }
+   ],
+   "enrichment_id": "swe_664b9e085e749ffa",
+   "reviewed_at": "2026-12-17",
+   "catalogue": {
+    "list": "software",
+    "name": "Mimic (Nordbo Robotics)",
+    "url": "https://www.nordbo-robotics.com/mimic-1",
+    "description": "Nordbo Robotics in Denmark presents Mimic software for teaching robot motions from operator demonstrations. This is distinct from mimic robotics, FLUX-mimic and Black Forest Labs. Demonstrated or listed industrial uses do not establish independently verified customer operation, accuracy or setup time. Sources: https://www.nordbo-robotics.com/mimic-1 ; https://www.nordbo-robotics.com/documents/content/wZG6W010Qdq_8YUwagKYDAo2c?download=0. Reviewed 2026-12-17.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "motion-control",
+     "development"
+    ]
+   }
+  },
+  {
    "id": "model-hardware-standard",
    "name": "Model Hardware Standard (MHS)",
    "provider": "Anthropic, HHMI Janelia and Arm",
@@ -8785,6 +9435,127 @@
     "description": "Model Hardware Standard (MHS) lets AI agents discover devices, their capabilities and their commands, with high-level orchestration through MCP, command-line tools and APIs. Anthropic, HHMI Janelia and Arm are developing it as a research preview. Universal Robots reports a proof of concept in which Claude used MHS and PolyScope X to coordinate four cobots.",
     "group": "Robotics research and industrial software",
     "resource_type": "framework",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "nfa-driver-assistance",
+   "name": "Nordic Forestry Automation (NFA)",
+   "provider": "Nordic Forestry Automation AB",
+   "version_scope": "Publicly described system at review on 2026-12-17; no independently verified release number.",
+   "summary": "Nordic Forestry Automation is a Swedish provider of perception and driver-assistance software for forestry harvesters.",
+   "resource_type_label": "Forestry machine perception and operator assistance",
+   "filter_type": "company",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "nfa-assistance"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Forestry machine perception and operator assistance",
+      "kind": "provider-claim",
+      "source_ids": [
+       "nfa-assistance"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Provider-described use: Nordic Forestry Automation is a Swedish provider of perception and driver-assistance software for forestry harvesters.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "nfa-assistance"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Exact robot, sensor, integration and task requirements must be scoped with the provider; compatibility is not inferred from a company or product list.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nfa-assistance"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Price, current access, delivery terms and customer operating scope were not verified in this source review.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nfa-assistance"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Code, weights and usage rights are not established by a public marketing or research page; confirm the relevant provider terms.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nfa-assistance"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The sources establish the provider’s description and stated scope, not an independent physical robot evaluation.",
+      "kind": "documented",
+      "source_ids": [
+       "nfa-assistance"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The first product assists the human operator. Future automation or semiautonomy is not presented as current autonomous harvesting; investor-reported operating quantities and productivity were not independently verified here.",
+      "kind": "not-verified",
+      "source_ids": [
+       "nfa-assistance"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "nfa-assistance",
+     "url": "https://www.nordicforestryautomation.com/",
+     "title": "Forestry machine perception and operator assistance",
+     "accessed": "2026-12-17",
+     "locator": "First Product; driver assistance"
+    },
+    {
+     "id": "nfa-kth",
+     "url": "https://www.kth.se/en/om/innovation/alumner/alumnistartups/nordic-forestry-automation-1.1411725",
+     "title": "Nordic Forestry Automation alumni profile",
+     "accessed": "2026-12-17",
+     "locator": "Company description and KTH support"
+    },
+    {
+     "id": "nfa-country",
+     "url": "https://www.almi.se/riskkapital/portfolio/nordic-forestry-automation/",
+     "title": "Nordic Forestry Automation AB portfolio facts",
+     "accessed": "2026-12-17",
+     "locator": "Fakta: registered seat Lund"
+    }
+   ],
+   "enrichment_id": "swe_04971362e0c05257",
+   "reviewed_at": "2026-12-17",
+   "catalogue": {
+    "list": "software",
+    "name": "Nordic Forestry Automation (NFA)",
+    "url": "https://www.nordicforestryautomation.com/",
+    "description": "Nordic Forestry Automation is a Swedish provider of perception and driver-assistance software for forestry harvesters. The first product assists the human operator. Future automation or semiautonomy is not presented as current autonomous harvesting; investor-reported operating quantities and productivity were not independently verified here. Sources: https://www.nordicforestryautomation.com/ ; https://www.kth.se/en/om/innovation/alumner/alumnistartups/nordic-forestry-automation-1.1411725 ; https://www.almi.se/riskkapital/portfolio/nordic-forestry-automation/. Reviewed 2026-12-17.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "company",
     "task_ids": [
      "development"
     ]

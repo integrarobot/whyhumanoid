@@ -483,6 +483,12 @@
      "CMP-BRG-059"
     ],
     "exported_at": "2026-12-18T10:19:25.311Z"
+   },
+   {
+    "ids": [
+     "CMP-ULS-001"
+    ],
+    "exported_at": "2026-12-18T13:19:29.821Z"
    }
   ],
   "revisions": [
@@ -723,11 +729,11 @@
   ]
  },
  "counts": {
-  "products": 441,
+  "products": 442,
   "software": 1,
-  "references": 1012,
+  "references": 1013,
   "by_class": {
-   "commercial": 425,
+   "commercial": 426,
    "early_access": 1,
    "discontinued": 1,
    "research": 14
@@ -740,7 +746,7 @@
    "optical_photodiode": 1,
    "capacitive": 2,
    "fluid": 1,
-   "not_applicable": 420
+   "not_applicable": 421
   },
   "by_family": {
    "Tactile sensor": 19,
@@ -838,7 +844,8 @@
    "Vision or depth sensor": 4,
    "Battery management electronics": 1,
    "SMC composite sheet": 2,
-   "Custom robot enclosure set": 1
+   "Custom robot enclosure set": 1,
+   "3D ultrasonic sensing": 1
   },
   "by_component_class": {
    "tactile_sensor": 20,
@@ -864,12 +871,14 @@
    "heater": 1,
    "industrial_gateway": 1,
    "fluid_component": 1,
-   "structural_part": 1
+   "structural_part": 1,
+   "ultrasonic_sensor": 1
   },
   "by_review": {
    "partial": 24,
    "checked": 413,
-   "pending": 4
+   "pending": 4,
+   "unknown": 1
   },
   "notes_rows": 24
  },
@@ -1315,7 +1324,8 @@
    "CMP-BRG-056",
    "CMP-BRG-057",
    "CMP-BRG-058",
-   "CMP-BRG-059"
+   "CMP-BRG-059",
+   "CMP-ULS-001"
   ],
   "software": [
    "CMP-TAC-008"

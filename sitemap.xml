@@ -27,15 +27,20 @@
   <url><loc>https://whyhumanoid.com/software/carbon-sanctuary-ai/</loc></url>
   <url><loc>https://whyhumanoid.com/software/dactyl-openai/</loc></url>
   <url><loc>https://whyhumanoid.com/software/diffusion-policy/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/120ft-factory-os/</loc></url>
   <url><loc>https://whyhumanoid.com/software/eprosima-fast-dds/</loc></url>
   <url><loc>https://whyhumanoid.com/software/fieldlink-trimble/</loc></url>
   <url><loc>https://whyhumanoid.com/software/foxglove/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/gim-industrial-navigation/</loc></url>
   <url><loc>https://whyhumanoid.com/software/gmr/</loc></url>
   <url><loc>https://whyhumanoid.com/software/helix-02/</loc></url>
   <url><loc>https://whyhumanoid.com/software/inrobics-rehab-clinic/</loc></url>
   <url><loc>https://whyhumanoid.com/software/insaion/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/intui-learning-software/</loc></url>
   <url><loc>https://whyhumanoid.com/software/lerobot/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/nordbo-mimic/</loc></url>
   <url><loc>https://whyhumanoid.com/software/model-hardware-standard/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/nfa-driver-assistance/</loc></url>
   <url><loc>https://whyhumanoid.com/software/cosmos-3/</loc></url>
   <url><loc>https://whyhumanoid.com/software/curobo/</loc></url>
   <url><loc>https://whyhumanoid.com/software/deepstream/</loc></url>
@@ -650,6 +655,7 @@
   <url><loc>https://whyhumanoid.com/companies/canadian-tire/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/capgemini/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/capitol-aggregates/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/capra-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/carbon-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/cargogate-munich-airport/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/carnegie-mellon-university/</loc></url>
@@ -681,6 +687,7 @@
   <url><loc>https://whyhumanoid.com/companies/cobot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/coco-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/cognex/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/cognibotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/coherent/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/columbia-university/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/stretch-commercial-customer-cohort/</loc></url>
@@ -765,6 +772,7 @@
   <url><loc>https://whyhumanoid.com/companies/fanuc/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/faraday-future/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/faraday-technology/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/farmdroid/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/fauna/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/faw-hongqi/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/feather/</loc></url>
@@ -966,6 +974,7 @@
   <url><loc>https://whyhumanoid.com/companies/maflow/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/magiclab/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/magna/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/makiina/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mangdang/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/manifest/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/martur-fompak/</loc></url>
@@ -1183,6 +1192,7 @@
   <url><loc>https://whyhumanoid.com/companies/rte/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ruway/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/saft/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/saga-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/saic-gm/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/samsara/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/samsung-heavy-industries/</loc></url>
@@ -1232,6 +1242,7 @@
   <url><loc>https://whyhumanoid.com/companies/socionext/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/sodexo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/softbank-group/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/sonair/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/sony-semiconductor-solutions/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/spg/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/spirit/</loc></url>
@@ -1339,6 +1350,7 @@
   <url><loc>https://whyhumanoid.com/companies/jrwest/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/westlake-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/westwood/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/wheel-me/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/white-castle/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/wiredworkers/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/wirobotics/</loc></url>
@@ -1566,8 +1578,11 @@
   <url><loc>https://whyhumanoid.com/other-robots/cosi-measure/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/roobot-hyprlabs/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cubli-armonia-reaction-wheel-cube/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/cota-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/dengfoc-inverted-pendulum/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/airforestry/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/esp32-stepper-self-balancing-robot/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/einride/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/ewu-asme-sdc-2026-robot/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/g-arm/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/m5stack-walk-chan/</loc></url>
@@ -2419,6 +2434,7 @@
   <url><loc>https://whyhumanoid.com/components/cmp-brg-057/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-brg-058/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-brg-059/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-uls-001/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc></url>
   <url><loc>https://whyhumanoid.com/components/actuation-supply-chain/</loc></url>
   <url><loc>https://whyhumanoid.com/components/tactile-sensing-supply-chain/</loc></url>
@@ -2888,6 +2904,14 @@
   <url><loc>https://whyhumanoid.com/other-robots/models/airob-brio/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/deep-robotics-p50/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/hakuou-autofork-walkie/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/makiina-dual-arm/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/cognibotics-hkm1800/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/wheel-me-genius-2/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/capra-500/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/rope-robotics-br-8/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/saga-thorvald/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/farmdroid-fd20/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/farmdroid-fd60/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/warehouse/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/factory/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/hospitality/</loc></url>

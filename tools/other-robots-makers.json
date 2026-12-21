@@ -73,6 +73,68 @@
       "url": "https://www.robokind.com/",
       "source_url": "https://www.robokind.com/",
       "checked_at": "2026-12-14"
+    },
+    {
+      "provider_id": "OR-P-MAKIINA",
+      "company_id": "orm_makiina",
+      "slug": "makiina",
+      "name": "Makiina / AQL Robotics Oy",
+      "url": "https://makiina.com/dual-arm-system",
+      "aliases": [
+        "AQL Robotics Oy"
+      ],
+      "source_url": "https://makiina.com/dual-arm-system",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "provider_id": "OR-P-COGNIBOTICS",
+      "company_id": "orm_cognibotics",
+      "slug": "cognibotics",
+      "name": "Cognibotics",
+      "url": "https://www.cognibotics.com/en/products/hkm",
+      "aliases": [],
+      "source_url": "https://www.cognibotics.com/en/products/hkm",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "provider_id": "OR-P-WHEEL-ME",
+      "company_id": "orm_wheel_me",
+      "slug": "wheel-me",
+      "name": "wheel.me",
+      "url": "https://www.wheel.me/news/wheel-me-and-item-partner-on-material-handling-automation",
+      "aliases": [],
+      "source_url": "https://www.wheel.me/news/wheel-me-and-item-partner-on-material-handling-automation",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "provider_id": "OR-P-CAPRA",
+      "company_id": "orm_capra_robotics",
+      "slug": "capra-robotics",
+      "name": "Capra Robotics",
+      "url": "https://caprarobotics.com/robots/",
+      "aliases": [],
+      "source_url": "https://caprarobotics.com/robots/",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "provider_id": "OR-P-SAGA",
+      "company_id": "orm_saga_robotics",
+      "slug": "saga-robotics",
+      "name": "Saga Robotics",
+      "url": "https://www.sagarobotics.com/",
+      "aliases": [],
+      "source_url": "https://www.sagarobotics.com/",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "provider_id": "OR-P-FARMDROID",
+      "company_id": "orm_farmdroid",
+      "slug": "farmdroid",
+      "name": "FarmDroid",
+      "url": "https://farmdroid.com/products/farmdroid-fd20/",
+      "aliases": [],
+      "source_url": "https://farmdroid.com/products/farmdroid-fd20/",
+      "checked_at": "2026-12-17"
     }
   ]
 }

@@ -386,6 +386,20 @@ test('an explicit primary-manufacturer webpage review is a source review, never 
   assert.equal(W.reviewState({ review_status: 'Manufacturer says its product was reviewed' }), 'unknown');
 });
 
+test('an unclassified review scope stays unknown and visible without an evidence upgrade', () => {
+  const status = 'Primary manufacturer source reviewed; performance and certification not independently audited.';
+  const row = { review_status: status };
+  assert.equal(W.reviewState(row), 'unknown');
+  const html = W.reviewBadge(row);
+  assert.match(html, /class="ev ev-unknown"/);
+  assert.match(html, /Review classification pending/);
+  assert.ok(html.includes(status), 'the recorded scope and audit limit remain verbatim');
+  assert.doesNotMatch(html, /ev-(checked|partial)/);
+  assert.match(W.reviewBadge({}), /ev-unknown">Review state not recorded/);
+  assert.ok(W.reviewBadge({ review_status: '<img src=x onerror=alert(1)>' }).includes('&lt;img'));
+  assert.ok(!W.reviewBadge({ review_status: '<img src=x onerror=alert(1)>' }).includes('<img'));
+});
+
 test('public pages: a public summary at every product address, the full passport offered, makers link back', () => {
   const c = read('data/components/coverage.json');
   const pub = new Set(read('data/preview/hardware.json').rows.map((r) => r.component_id).concat(read('data/preview/component-software.json').rows.map((r) => r.component_id)));
@@ -397,7 +411,7 @@ test('public pages: a public summary at every product address, the full passport
     const html = readFileSync(file, 'utf8');
     assert.ok(pub.has(id), `${id} is public at its public fields`);
     assert.match(html, /class="pp"/);
-    assert.match(html, /class="ev ev-(pending|partial|checked)"/, `${id}: its review state is shown`);
+    assert.match(html, /class="ev ev-(unknown|pending|partial|checked)"/, `${id}: its review state is shown`);
     assert.doesNotMatch(html, /<meta name="robots" content="noindex">/);
     assert.doesNotMatch(html, /class="pp-lockbox"/);
   }
@@ -464,6 +478,24 @@ test('linkify keeps an escaped ampersand inside a source address (7 Dec 2026)', 
   const html = W.linkify(`See ${u}; checked.`);
   assert.ok(html.includes(`href="${u.replace('&', '&amp;')}"`), html);
   assert.ok(html.includes('</a>; checked.'), 'a semicolon after the address still ends it');
+});
+
+test('published touch-sensing approach lists exclude other families even when their text mentions vision or magnets', () => {
+  const html = readFileSync(new URL('components/index.html', root), 'utf8');
+  const section = html.match(/<section[^>]*id="approaches"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, 'published approach section exists');
+  const products = read('data/preview/hardware.json').rows;
+  const byPath = new Map(products.map(r => [W.pathOf(r.component_id), r]));
+  let linked = 0;
+  for (const card of section.matchAll(/<li class="ap" data-principle="([^"]+)"[\s\S]*?<p class="ap-p">([\s\S]*?)<\/p>/g)) {
+    for (const link of card[2].matchAll(/href="([^"]+)"/g)) {
+      const product = byPath.get(link[1]);
+      assert.ok(product, `published product exists: ${link[1]}`);
+      assert.equal(W.facetsOf(product).principle, card[1], `${product.component_id} belongs to this touch-sensing approach`);
+      linked += 1;
+    }
+  }
+  assert.ok(linked > 0, 'real touch-sensing products remain linked');
 });
 
 test('ultrasonic ranging imports as an acoustic component without optical or tactile measurements', () => {

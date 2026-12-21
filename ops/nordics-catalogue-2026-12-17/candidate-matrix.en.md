@@ -1,5 +1,6 @@
 # Nordic catalogue intake: all 17 candidates
 
+Current execution, 18 December: the same sixteen candidates are now written and reread in the master. NestAI remains excluded. Publication is in review and D1 is deferred for read quota; historical draft statements below describe their dated earlier stage. See [current publication review](publication-review.en.md).
 Review proposal, assessed 2026-12-17. No master write, import or publication. Proposed identifiers are not a write receipt.
 
 | # | Company | Country | Proposed destination / IDs or profile slugs | State | Primary sources |

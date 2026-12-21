@@ -13,12 +13,13 @@
 //
 // <export.json> maps each tab name to its rows (header row first), as the Sheets API returns them. It stays outside
 // Git. The rows come from the backend's own import (server/src/import/run.js) in an in-memory database, so the site
-// preview is exactly what GET /v1/datasets/<tab>/preview returns. Left out, as internal data: rows the sheet marks as
+// preview uses the same production normalisation and public projection. Independent directory refreshes and id-scoped
+// Components additions use the existing scoped importer; full exports keep full validation. Left out: rows the sheet marks as
 // internal, the backend's row key (id), raw sheet-row pointers (source_rows) and identity_status bookkeeping.
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { DATASETS_BY_ID, DATASETS, publicDatasetList } from '../server/src/datasets.js';
+import { DATASETS_BY_ID, DATASETS, publicDatasetList, tabValues } from '../server/src/datasets.js';
 import {seedPrivateExportHistory,historyFilesFromArgs} from './private-export-history.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -77,18 +78,38 @@ export function readDatabase() {
   return { index, tabs };
 }
 
-async function build(from, snapshot, historyFrom = []) {
+// Only independent free directories, or the physical/related-software Components pair, may use this local scope.
+// Every selected tab still passes the production scoped importer and the same public projection below.
+export async function build(from, snapshot, historyFrom = [], independentDatasets = null) {
+  if (independentDatasets !== null) {
+    if (!Array.isArray(independentDatasets)) throw new Error('Unsupported independent preview scope');
+    const directory = independentDatasets.length > 0 && independentDatasets.every(id => ['software', 'other-robots'].includes(id));
+    const components = independentDatasets.length === 2 && ['hardware', 'component-software'].every(id => independentDatasets.includes(id));
+    if ((!directory && !components) || new Set(independentDatasets).size !== independentDatasets.length) throw new Error('Unsupported independent preview scope');
+  }
   const { createTestDb } = await import('../server/test/helpers.js');
   const { runImport } = await import('../server/src/import/run.js');
   const values = JSON.parse(readFileSync(from, 'utf8'));
   const db = createTestDb();
-  await seedPrivateExportHistory(db, historyFrom, Math.floor(Date.parse(snapshot) / 1000));
-  const result = await runImport(db, values, Math.floor(Date.parse(snapshot) / 1000));
+  let result;
+  if (independentDatasets) {
+    const { runScopedImport } = await import('../server/src/import/scoped.js');
+    const { normalizeTab } = await import('../server/src/import/normalize.js');
+    result = await runScopedImport(db, values, Math.floor(Date.parse(snapshot) / 1000), { datasets: independentDatasets });
+    // The full importer reports these directory statistics; retain exactly that metadata in a partial refresh.
+    result.reconciliation = result.ok ? Object.fromEntries(independentDatasets.flatMap(id => {
+      const spec = DATASETS_BY_ID.get(id), normalized = normalizeTab(spec, tabValues(values, spec));
+      return normalized.reconciliation ? [[id, normalized.reconciliation]] : [];
+    })) : {};
+  } else {
+    await seedPrivateExportHistory(db, historyFrom, Math.floor(Date.parse(snapshot) / 1000));
+    result = await runImport(db, values, Math.floor(Date.parse(snapshot) / 1000));
+  }
   if (!result.ok) throw new Error(`import failed: ${result.error}`);
   const list = new Map(publicDatasetList().map((d) => [d.id, d]));
   const index = { note: INDEX_NOTE, snapshot, tabs: [] };
   const tabs = {};
-  for (const spec of DATASETS.filter((d) => d.id !== 'humanoids' && !d.publicSnapshot && d.staticExport !== false)) {
+  for (const spec of DATASETS.filter((d) => d.id !== 'humanoids' && !d.publicSnapshot && d.staticExport !== false && (!independentDatasets || independentDatasets.includes(d.id)))) {
     const { results } = await db
       .prepare("SELECT preview_rank, data, preview_data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' ORDER BY position")
       .bind(spec.id)
@@ -197,10 +218,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else if (arg('--only') && arg('--add-ids')) {
     // Id-scoped addition (30 Nov 2026): the published Components preview plus only the named new products of the export,
     // at their public fields. Every published row stays as it is and none is removed, whatever else the workbook's
-    // product table holds or lacks (PX-6AX, the unreviewed batch). The whole workbook is still imported in memory.
+    // product table holds or lacks (PX-6AX, the unreviewed batch). Only the native Components pair is validated in memory.
     if (arg('--only') !== 'hardware') throw new Error('--add-ids works with --only hardware');
     const ids = arg('--add-ids').split(',').map((x) => x.trim()).filter(Boolean);
-    const fresh = await build(arg('--from'), arg('--snapshot') ?? new Date().toISOString(), historyFilesFromArgs());
+    const fresh = await build(arg('--from'), arg('--snapshot') ?? new Date().toISOString(), [], ['hardware', 'component-software']);
     const current = readDatabase();
     const tab = current.tabs.hardware;
     const published = new Set(tab.rows.map((r) => r.component_id));
@@ -220,12 +241,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`hardware: added ${ids.join(', ')}; ${next.rows.length} public products.`);
   } else if (arg('--only')) {
     // A controlled refresh (Components, 23 Nov 2026): rebuild only the named tabs from the export (the whole workbook
-    // is still imported and validated in memory, exactly as production would) and keep every other committed preview,
+    // uses the production scoped importer for independent directories, and the full importer otherwise) and keep every other committed preview,
     // with its own snapshot, untouched. Each refreshed tab records its own export time.
     const only = arg('--only').split(',').map((x) => x.trim()).filter(Boolean);
     for (const id of only) if (!OTHER_TABS.includes(id)) throw new Error(`--only: ${id} is not a preview tab`);
     const snapshot = arg('--snapshot') ?? new Date().toISOString();
-    const fresh = await build(arg('--from'), snapshot, historyFilesFromArgs());
+    const independent = only.every(id => ['software', 'other-robots'].includes(id)) ? only : null;
+    const fresh = await build(arg('--from'), snapshot, historyFilesFromArgs(), independent);
     const current = readDatabase();
     const keep = new Map((current?.index.tabs ?? []).map((t) => [t.id, t]));
     const index = { ...(current?.index ?? fresh.index), note: INDEX_NOTE, tabs: OTHER_TABS.map((id) => (only.includes(id) ? { ...fresh.index.tabs.find((t) => t.id === id), snapshot } : keep.get(id))).filter(Boolean) };
