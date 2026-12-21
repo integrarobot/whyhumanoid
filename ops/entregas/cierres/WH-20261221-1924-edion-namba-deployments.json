@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261221-1924-edion-namba-deployments",
+  "tarea": "Incorporar y publicar el piloto EDION Namba en Deployments, comprobando web, API y MCP",
+  "origen": "Encargo de Javier Martín y seguimiento temporal autorizado",
+  "fecha": "2026-12-21T19:24:21+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Un único piloto de tienda con dos funciones y tres evidencias; 141 celdas escritas y releídas una vez.",
+    "714 registros anteriores preservados, sin bajas; catálogo público de 717 registros y 295 casos al cierre del producto.",
+    "Ficha con fuentes, diagrama de evidencia y distinción entre presentación del 18 e inicio previsto para el 19.",
+    "Estado editorial enviado y contenido congelado de la newsletter preservados; turno propio cerrado y entregado al siguiente propietario."
+  ],
+  "urls": [
+    {
+      "etiqueta": "EDION Namba",
+      "url": "https://whyhumanoid.com/deployments/edion-namba-humanoid-retail-pilot/"
+    },
+    {
+      "etiqueta": "Compañía EDION",
+      "url": "https://whyhumanoid.com/companies/edion/"
+    },
+    {
+      "etiqueta": "Publicación PR 1048",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1048"
+    }
+  ],
+  "despliegue": [
+    "PR 1048; head a7bd033196ad0b96b7194a21391ee2d5f2ba93da; CI 50862984280; merge 439cb3869e535a7fe7d7353145e3474c83db73aa; Pages 50867605353 correctos.",
+    "Una importación real 50861704344, precedida de dry 50861420327 y seguida de post 50861918710 sin diferencias. Sin despliegue Worker ni cambio del plan de Cloudflare."
+  ],
+  "verificaciones": [
+    "Maestro: 141 celdas y vecinos, tabla y estilos; exportación independiente y readback con anterior: cero diferencias o cambios ajenos salvo valores financieros vivos admitidos.",
+    "Auditoría local completa: 717 registros, 47 columnas y 28.737 valores no vacíos preservados; lista pública limitada a los 18 campos existentes.",
+    "Web pública: 390 y 1440 px con y sin JavaScript, tres fuentes y sin desbordamientos ni errores; capturas inspeccionadas.",
+    "API real: 717 registros públicos exactos. EDION: 54 valores exactos tanto en API como en MCP nativo. Búsqueda EDION Japan y filtro público de humanoides/Japón verificados.",
+    "Cinco archivos públicos contrastados; HTML coincide tras descontar únicamente las cuatro etiquetas de descubrimiento de agentes ya añadidas por Cloudflare.",
+    "Inspección de Sheets limitada a metadatos: CUA y alternativa de render no disponibles. No se afirma prueba física ni inspección de la vista privada de un suscriptor."
+  ],
+  "pendientes": [
+    "Las fuentes no identifican los modelos exactos ni acreditan la operación posterior al inicio anunciado, autonomía, rendimiento medido o controles de seguridad. Son lagunas de evidencia, sin bloqueo de publicación."
+  ],
+  "siguiente_accion": "Mantener el seguimiento ordinario del catálogo; ampliar el caso solo con nuevas fuentes verificables. No repetir escrituras o importaciones."
+}
