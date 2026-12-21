@@ -103,3 +103,11 @@
 .econ-sources h3{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-2);margin:0 0 6px}
 .econ-sources ul{margin:0 0 8px;padding-left:18px;color:var(--bone-2)}
 @media print{.econ-calc{display:none}}
+
+#deal-model{margin:28px 0 16px;padding:0 16px 10px;overflow-wrap:anywhere}
+#deal-model>summary{height:auto;list-style:inside disclosure-closed;display:list-item;padding-left:0;color:var(--amber-hi)}
+#deal-model[open]>summary{list-style-type:disclosure-open}
+#deal-model .deal-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px 18px}
+#commercial-alerts [data-event]{border-bottom:1px solid var(--line-2);padding:10px 0}
+#commercial-alerts summary{cursor:pointer;line-height:1.55}
+#commercial-alerts select{font:inherit;color:var(--bone);background:var(--ink-1);min-height:44px;max-width:100%}

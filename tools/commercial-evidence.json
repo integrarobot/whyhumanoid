@@ -1,0 +1,2065 @@
+{
+ "version": 1,
+ "reviewed_on": "2026-12-21",
+ "relationships": [
+  {
+   "relationship_id": "cr_agco_agility",
+   "buyer": "AGCO",
+   "supplier": "Agility Robotics",
+   "programme_id": "dpg_007",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agility_digit_agco_hesston"
+   ],
+   "parties": [
+    {
+     "name": "AGCO",
+     "role": "buyer",
+     "basis": "cev_agco_agreement_2026"
+    },
+    {
+     "name": "Agility Robotics",
+     "role": "supplier",
+     "basis": "cev_agco_agreement_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_agco_agreement_2026",
+     "kind": "signed_agreement",
+     "case_ids": [
+      "dep_agility_digit_agco_hesston"
+     ],
+     "statement": "Agility said AGCO had signed a commercial agreement for a Digit deployment at one U.S. factory, expected to begin in 2027.",
+     "terms": "Expected to begin in 2027; price, robot numbers and duration are not stated.",
+     "source": {
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai",
+      "publisher": "Agility Robotics",
+      "title": "Agility Robotics highlights growing commercial momentum and advances in physical AI",
+      "published": "2026-12-16",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Nothing is reported as installed.",
+    "The joint October 2026 release is linked in the case, but its page could not be opened in this review."
+   ],
+   "next_checks": [
+    "In 2027, check for an AGCO statement that work has started."
+   ]
+  },
+  {
+   "relationship_id": "cr_asd_agibot",
+   "buyer": "ASD",
+   "supplier": "AgiBot",
+   "programme_id": "dpg_004",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agibot_asd_retail_network_2026"
+   ],
+   "parties": [
+    {
+     "name": "ASD",
+     "role": "buyer",
+     "basis": "cev_asd_2026"
+    },
+    {
+     "name": "AgiBot",
+     "role": "supplier",
+     "basis": "cev_asd_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_asd_2026",
+     "kind": "partnership",
+     "case_ids": [
+      "dep_agibot_asd_retail_network_2026"
+     ],
+     "statement": "AgiBot announced a partnership with cookware maker ASD to place X2 robots in stores as sales assistants.",
+     "quantities": [
+      {
+       "text": "100 X2 robots across 100 stores",
+       "number": 100,
+       "qualifier": "exact",
+       "unit": "robots",
+       "stage": "announced"
+      }
+     ],
+     "source": {
+      "url": "https://www.agibot.com/article/231/detail/124.html",
+      "publisher": "AGIBOT",
+      "title": "AGIBOT and ASD deploy 100 AGIBOT X2 humanoid robots across 100 retail stores",
+      "published": "2026-09-28",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "A later media report describes a pilot, so the 100 stores are not confirmed as working sites.",
+    "No price or contract form was found."
+   ],
+   "next_checks": [
+    "Look for an ASD filing or statement with the number of stores using the robot."
+   ]
+  },
+  {
+   "relationship_id": "cr_bmw_figure",
+   "buyer": "BMW Group",
+   "supplier": "Figure AI",
+   "programme_id": "dpg_010",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_figure_bmw_spartanburg_2024",
+    "dep_figure_bmw_spartanburg_2025",
+    "dep_figure03_bmw_hall52_2026"
+   ],
+   "parties": [
+    {
+     "name": "BMW Group",
+     "role": "buyer",
+     "basis": "cev_bmw_figure_next_2026"
+    },
+    {
+     "name": "Figure AI",
+     "role": "supplier",
+     "basis": "cev_bmw_figure_retired_2025"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_bmw_figure_retired_2025",
+     "kind": "closure",
+     "case_ids": [
+      "dep_figure_bmw_spartanburg_2025"
+     ],
+     "statement": "Figure said the 11-month Figure 02 deployment had ended and the robots were returned as that generation was retired.",
+     "source": {
+      "url": "https://figure.ai/news/production-at-bmw",
+      "publisher": "Figure AI",
+      "title": "F.02 Contributed to the Production of 30,000 Cars at BMW",
+      "published": "2025-11-19",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_bmw_figure_next_2026",
+     "kind": "replacement",
+     "case_ids": [
+      "dep_figure03_bmw_hall52_2026"
+     ],
+     "statement": "BMW called the Figure 02 pilot completed and said its successor, Figure 03, would start at Spartanburg.",
+     "source": {
+      "url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg",
+      "publisher": "BMW Group",
+      "title": "BMW Group advances the use of Physical AI in production with Figure 03 project in Spartanburg",
+      "published": "2026-06-25",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_bmw_figure_task_2026",
+     "kind": "new_task",
+     "case_ids": [
+      "dep_figure03_bmw_hall52_2026"
+     ],
+     "statement": "Figure 03 is assigned to parts sequencing in logistics, a different task from the earlier body-shop work.",
+     "source": {
+      "url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg",
+      "publisher": "BMW Group",
+      "title": "BMW Group advances the use of Physical AI in production with Figure 03 project in Spartanburg",
+      "published": "2026-06-25",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "No purchase, lease or service terms are public.",
+    "A finished pilot is not a failure, and a new robot generation is not a repeat order."
+   ],
+   "next_checks": [
+    "Look for a BMW statement that Figure 03 has moved from project to series use.",
+    "Check whether either party publishes commercial terms."
+   ]
+  },
+  {
+   "relationship_id": "cr_bmw_hexagon",
+   "buyer": "BMW Group",
+   "supplier": "Hexagon Robotics",
+   "programme_id": "dpg_012",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_hexagon_aeon_bmw_leipzig_2025"
+   ],
+   "parties": [
+    {
+     "name": "BMW Group",
+     "role": "buyer",
+     "basis": "rec_hexagon_bmw_leipzig_001"
+    },
+    {
+     "name": "Hexagon Robotics",
+     "role": "supplier",
+     "basis": "cev_bmw_hexagon_pilot_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_bmw_hexagon_pilot_2026",
+     "kind": "pilot",
+     "case_ids": [
+      "dep_hexagon_aeon_bmw_leipzig_2025"
+     ],
+     "statement": "Hexagon said AEON had begun production tasks at the Leipzig plant while training on others.",
+     "source": {
+      "url": "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/",
+      "publisher": "Hexagon Robotics",
+      "title": "New milestone with BMW Group: industrial humanoid deployment",
+      "published": "2026-06-12",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_bmw_hexagon_plan_2026",
+     "kind": "planned_expansion",
+     "case_ids": [
+      "dep_hexagon_aeon_bmw_leipzig_2025"
+     ],
+     "statement": "Hexagon expected AEON to be deployed in production by the end of 2026.",
+     "source": {
+      "url": "https://robotics.hexagon.com/new-milestone-with-bmw-group-industrial-humanoid-deployment/",
+      "publisher": "Hexagon Robotics",
+      "title": "New milestone with BMW Group: industrial humanoid deployment",
+      "published": "2026-06-12",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "No order or commercial terms were found.",
+    "The end-of-2026 production date has not been confirmed in these records."
+   ],
+   "next_checks": [
+    "In early 2027, check whether BMW confirms production use at Leipzig."
+   ]
+  },
+  {
+   "relationship_id": "cr_catalyst_figure",
+   "buyer": "Catalyst Brands",
+   "supplier": "Figure AI",
+   "programme_id": "dpg_011",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_figure_catalyst_reno"
+   ],
+   "parties": [
+    {
+     "name": "Catalyst Brands",
+     "role": "buyer",
+     "basis": "cev_catalyst_figure_2026"
+    },
+    {
+     "name": "Figure AI",
+     "role": "supplier",
+     "basis": "cev_catalyst_figure_2026"
+    },
+    {
+     "name": "Brookfield",
+     "role": "shared_investor",
+     "basis": "cev_catalyst_figure_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_catalyst_figure_2026",
+     "kind": "partnership",
+     "case_ids": [
+      "dep_figure_catalyst_reno"
+     ],
+     "statement": "Catalyst Brands announced a commercial partnership, starting with an initial phase at one distribution centre. The parties will identify the best uses as it begins.",
+     "terms": "The customer has an option to scale; no quantity, price or start date is stated.",
+     "source": {
+      "url": "https://corporate.jcpenney.com/2026/05/26/catalyst-brands-taps-figure-ai-for-humanoid-automation/",
+      "publisher": "Catalyst Brands",
+      "title": "Catalyst Brands taps Figure AI for humanoid automation",
+      "published": "2026-05-26",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Brookfield holds significant positions in both companies.",
+    "An option to scale is not an order. No robot is reported as working there."
+   ],
+   "next_checks": [
+    "Look for a Catalyst statement that the first phase has started."
+   ]
+  },
+  {
+   "relationship_id": "cr_catl_spirit",
+   "buyer": "CATL",
+   "supplier": "Spirit AI",
+   "programme_id": "dpg_021",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_spiritai_catl_zhongzhou_2025"
+   ],
+   "parties": [
+    {
+     "name": "CATL",
+     "role": "buyer",
+     "basis": "cev_catl_spirit_2025"
+    },
+    {
+     "name": "Spirit AI",
+     "role": "supplier",
+     "basis": "cev_catl_spirit_2025"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_catl_spirit_2025",
+     "kind": "operation",
+     "case_ids": [
+      "dep_spiritai_catl_zhongzhou_2025"
+     ],
+     "statement": "A Beijing public innovation portal relayed Spirit AI’s announcement that its robot had started work on a CATL battery-pack line.",
+     "source": {
+      "url": "https://www.ncsti.gov.cn/kjdt/xwjj/202512/t20251219_232737.html",
+      "publisher": "Beijing International Science and Technology Innovation Center",
+      "title": "全球首条！北京人形具身智能机器人，在这条产线规模化“上岗”",
+      "published": "2025-12-19",
+      "speaker": "partner"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The report repeats the supplier’s announcement; no CATL statement was found.",
+    "Robot numbers, price and contract form are not established."
+   ],
+   "next_checks": [
+    "Look for a CATL statement or supplier filing that names the contract."
+   ]
+  },
+  {
+   "relationship_id": "cr_chimelong_agibot",
+   "buyer": "Chimelong Group",
+   "supplier": "AgiBot",
+   "programme_id": "dpg_003",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agibot_chimelong_spaceship_2026"
+   ],
+   "parties": [
+    {
+     "name": "Chimelong Group",
+     "role": "buyer",
+     "basis": "cev_chimelong_2026"
+    },
+    {
+     "name": "AgiBot",
+     "role": "supplier",
+     "basis": "cev_chimelong_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_chimelong_2026",
+     "kind": "operation",
+     "case_ids": [
+      "dep_agibot_chimelong_spaceship_2026"
+     ],
+     "statement": "AgiBot announced the first phase of a mixed robot fleet for shows, education, visitor services and hotels at Chimelong’s park.",
+     "quantities": [
+      {
+       "text": "More than 300 robots in the first phase",
+       "number": 300,
+       "qualifier": "more_than",
+       "unit": "robots",
+       "stage": "deployed"
+      }
+     ],
+     "source": {
+      "url": "https://www.prnewswire.com/apac/news-releases/agibot-and-chimelong-launch-large-scale-embodied-ai-theme-park-with-more-than-300-robots-302888863.html",
+      "publisher": "AGIBOT (PR Newswire)",
+      "title": "AGIBOT and Chimelong launch large-scale embodied AI theme park with more than 300 robots",
+      "published": "2026-09-24",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The count comes from the supplier and mixes robot types; it is not a count of humanoids.",
+    "Whether the robots were bought, leased or provided as a service is not stated."
+   ],
+   "next_checks": [
+    "Look for a Chimelong statement on ownership, numbers and later phases."
+   ]
+  },
+  {
+   "relationship_id": "cr_china_post_robotera",
+   "buyer": "China Post Group Guangdong Branch",
+   "supplier": "Robotera",
+   "programme_id": "dpg_020",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_robotera_chinapost_guangdong_2026"
+   ],
+   "parties": [
+    {
+     "name": "China Post Group Guangdong Branch",
+     "role": "buyer",
+     "basis": "cev_chinapost_2026"
+    },
+    {
+     "name": "Robotera",
+     "role": "supplier",
+     "basis": "cev_chinapost_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_chinapost_2026",
+     "kind": "extension",
+     "case_ids": [
+      "dep_robotera_chinapost_guangdong_2026"
+     ],
+     "statement": "Robotera said its robots had spread from a pilot begun in March 2026 to 11 postal hubs in eight cities.",
+     "source": {
+      "url": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
+      "publisher": "ROBOTERA (PR Newswire)",
+      "title": "ROBOTERA expands humanoid robot deployment across China Post’s Guangdong network, reaching eight cities province-wide",
+      "published": "2026-11-17",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The hub count comes from the supplier; robot numbers are not stated.",
+    "No order, price or China Post confirmation was found."
+   ],
+   "next_checks": [
+    "Look for a China Post tender or award notice."
+   ]
+  },
+  {
+   "relationship_id": "cr_fedex_dexterity",
+   "buyer": "FedEx",
+   "supplier": "Dexterity",
+   "programme_id": "dpg_019",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_dexterity_fedex_hagerstown"
+   ],
+   "parties": [
+    {
+     "name": "FedEx",
+     "role": "buyer",
+     "basis": "cev_fedex_extension_2026"
+    },
+    {
+     "name": "Dexterity",
+     "role": "supplier",
+     "basis": "cev_fedex_extension_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_fedex_extension_2026",
+     "kind": "extension",
+     "case_ids": [
+      "dep_dexterity_fedex_hagerstown"
+     ],
+     "statement": "FedEx said the Hagerstown deployment takes the trailer-loading programme beyond its earlier pilot site, to production at a larger scale.",
+     "terms": "Described as an expansion of a multi-year collaboration; no contract value, robot count or duration is stated.",
+     "source": {
+      "url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
+      "publisher": "FedEx",
+      "title": "FedEx and Dexterity Expand Physical AI Deployment for Autonomous Trailer Loading at Hagerstown Hub",
+      "published": "2026-07-30",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_fedex_open_2026",
+     "kind": "uncertainty",
+     "case_ids": [
+      "dep_dexterity_fedex_hagerstown"
+     ],
+     "statement": "A day later, FreightWaves described the work as continued evaluation. A FedEx spokesperson said future deployment decisions depend on safety, performance, reliability and business needs.",
+     "source": {
+      "url": "https://www.freightwaves.com/news/fedex-moves-closer-to-deploying-robots-that-can-load-trailers",
+      "publisher": "FreightWaves",
+      "title": "FedEx moves closer to deploying robots that can load trailers",
+      "published": "2026-07-31",
+      "speaker": "media"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The number of robots, the price and the contract form are not public.",
+    "FedEx reports production; trade press reports testing at larger scale. Both are shown because neither settles steady daily use."
+   ],
+   "next_checks": [
+    "Look for a FedEx statement on robot numbers or a decision to add hubs.",
+    "Check for a later report on whether evaluation has ended."
+   ]
+  },
+  {
+   "relationship_id": "cr_fulin_agibot",
+   "buyer": "Fulin Precision",
+   "supplier": "AgiBot",
+   "programme_id": "dpg_001",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agibot_a2w_fulin_mianyang"
+   ],
+   "parties": [
+    {
+     "name": "Fulin Precision",
+     "role": "buyer",
+     "basis": "cev_fulin_pilot_2025"
+    },
+    {
+     "name": "AgiBot",
+     "role": "supplier",
+     "basis": "cev_fulin_pilot_2025"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_fulin_pilot_2025",
+     "kind": "pilot",
+     "case_ids": [
+      "dep_agibot_a2w_fulin_mianyang"
+     ],
+     "statement": "Yicai reported seeing the A2-W robot move boxes at Fulin Precision’s plant during a three-hour livestream.",
+     "source": {
+      "url": "https://www.yicai.com/news/102718732.html",
+      "publisher": "Yicai",
+      "title": "实探智元机器人落地工厂：三小时搬800箱，能否打通最后一百米？",
+      "published": "2025-07-11",
+      "speaker": "media"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The supplier’s announcement of an agreement did not open in this review, so its terms are not repeated here.",
+    "A livestream does not show steady use."
+   ],
+   "next_checks": [
+    "Find a working copy of the August 2025 announcement, then check quantity and terms.",
+    "Look in Fulin Precision’s filings for the purchase."
+   ]
+  },
+  {
+   "relationship_id": "cr_globalfoundries_boston_dynamics",
+   "buyer": "GlobalFoundries",
+   "supplier": "Boston Dynamics",
+   "programme_id": null,
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_bd_spot_gf_burlington",
+    "dep_bd_spot_gf_singapore",
+    "dep_bd_spot_gf_inspection_program",
+    "dep_bd_spot_gf_malta",
+    "dep_bd_spot_gf_dresden",
+    "dep_bd_atlas_gf_2027"
+   ],
+   "parties": [
+    {
+     "name": "GlobalFoundries",
+     "role": "buyer",
+     "basis": "cev_gf_agreement_2026"
+    },
+    {
+     "name": "Boston Dynamics",
+     "role": "supplier",
+     "basis": "cev_gf_agreement_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_gf_agreement_2026",
+     "kind": "signed_agreement",
+     "case_ids": [
+      "dep_bd_spot_gf_burlington",
+      "dep_bd_spot_gf_singapore",
+      "dep_bd_spot_gf_inspection_program",
+      "dep_bd_spot_gf_malta",
+      "dep_bd_spot_gf_dresden"
+     ],
+     "statement": "GlobalFoundries announced an agreement to expand Spot across its manufacturing sites in the U.S., Europe and Asia, after more than four years of use at Burlington.",
+     "terms": "Price, robot numbers and duration are not stated.",
+     "source": {
+      "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+      "publisher": "GlobalFoundries",
+      "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+      "published": "2026-11-17",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_gf_singapore_2026",
+     "kind": "extension",
+     "case_ids": [
+      "dep_bd_spot_gf_singapore"
+     ],
+     "statement": "GlobalFoundries had already extended its Spot programme to Singapore, working there since April 2026.",
+     "quantities": [
+      {
+       "text": "Two Spot robots in Singapore",
+       "number": 2,
+       "qualifier": "exact",
+       "unit": "robots",
+       "stage": "deployed"
+      }
+     ],
+     "source": {
+      "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+      "publisher": "GlobalFoundries",
+      "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+      "published": "2026-11-17",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_gf_sites_2026",
+     "kind": "planned_expansion",
+     "case_ids": [
+      "dep_bd_spot_gf_malta",
+      "dep_bd_spot_gf_dresden"
+     ],
+     "statement": "Malta and Dresden are named as sites for the expansion; the release does not report work there yet.",
+     "source": {
+      "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+      "publisher": "GlobalFoundries",
+      "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+      "published": "2026-11-17",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_gf_atlas_2026",
+     "kind": "planned_expansion",
+     "case_ids": [
+      "dep_bd_atlas_gf_2027"
+     ],
+     "statement": "On-site tests of the Atlas humanoid are planned from early 2027. This is a test programme, not a purchase.",
+     "source": {
+      "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+      "publisher": "GlobalFoundries",
+      "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+      "published": "2026-11-17",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The customer describes years of use and an expansion, but does not say whether it renewed a contract or bought again.",
+    "Total robots and price are not public."
+   ],
+   "next_checks": [
+    "Check for confirmation that Spot has started at Malta or Dresden.",
+    "In 2027, look for the results of the Atlas tests."
+   ]
+  },
+  {
+   "relationship_id": "cr_gxo_agility",
+   "buyer": "GXO Logistics",
+   "supplier": "Agility Robotics",
+   "programme_id": "dpg_005",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agility_digit_gxo_spanx",
+    "dep_agility_digit_gxo_statesville_2027",
+    "dep_agility_digit_gxo_lebanon_2027"
+   ],
+   "parties": [
+    {
+     "name": "GXO Logistics",
+     "role": "buyer",
+     "basis": "cev_gxo_agility_raas_2024"
+    },
+    {
+     "name": "Agility Robotics",
+     "role": "supplier",
+     "basis": "cev_gxo_agility_raas_2024"
+    },
+    {
+     "name": "SPANX",
+     "role": "end_client",
+     "basis": "cev_gxo_agility_pilot_2023"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_gxo_agility_pilot_2023",
+     "kind": "pilot",
+     "case_ids": [
+      "dep_agility_digit_gxo_spanx"
+     ],
+     "statement": "GXO said it was running a proof-of-concept pilot of Digit at a warehouse it manages for SPANX.",
+     "source": {
+      "url": "https://gxo.com/news_article/gxo-conducting-industry-leading-pilot-of-human-centric-robot/",
+      "publisher": "GXO Logistics",
+      "title": "GXO conducting industry-leading pilot of human-centric robot",
+      "published": "2023-12-06",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_gxo_agility_raas_2024",
+     "kind": "signed_agreement",
+     "case_ids": [
+      "dep_agility_digit_gxo_spanx"
+     ],
+     "statement": "After the pilot, GXO and Agility said they had signed a multi-year Robots-as-a-Service agreement to begin deploying Digit in live operations.",
+     "model": "raas",
+     "terms": "Multi-year; the number of years, the fee and the fleet size are not stated.",
+     "source": {
+      "url": "https://gxo.com/news_article/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics/",
+      "publisher": "GXO Logistics",
+      "title": "Industry-first multi-year agreement with Agility Robotics",
+      "published": "2024-06-27",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_gxo_agility_work_2026",
+     "kind": "operation",
+     "case_ids": [
+      "dep_agility_digit_gxo_spanx"
+     ],
+     "statement": "GXO described Digit as having worked in live operations at the first site since the 2024 agreement.",
+     "source": {
+      "url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+      "publisher": "GXO Logistics",
+      "title": "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
+      "published": "2026-10-26",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_gxo_agility_two_sites_2026",
+     "kind": "planned_expansion",
+     "case_ids": [
+      "dep_agility_digit_gxo_statesville_2027",
+      "dep_agility_digit_gxo_lebanon_2027"
+     ],
+     "statement": "Under an expanded agreement, GXO plans Digit at two more sites, Statesville and Lebanon, from early 2027. They start with Digit 4 and are due to move to Digit 5 once it is on sale.",
+     "terms": "Expected to begin in early 2027; robot numbers, price and duration are not stated.",
+     "source": {
+      "url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+      "publisher": "GXO Logistics",
+      "title": "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
+      "published": "2026-10-26",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Fleet size, fee and length of the 2024 agreement are not public.",
+    "GXO calls the 2026 step an expanded agreement. It does not call it a renewal, so none is recorded.",
+    "No work has been reported yet at the two new sites."
+   ],
+   "next_checks": [
+    "In early 2027, look for a GXO statement that Digit has started at Statesville or Lebanon.",
+    "Check whether GXO or Agility states the term or a renewal of the 2024 agreement."
+   ]
+  },
+  {
+   "relationship_id": "cr_gxo_apptronik",
+   "buyer": "GXO Logistics",
+   "supplier": "Apptronik",
+   "programme_id": null,
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_apptronik_gxo_lab_2024",
+    "dep_apptronik_gxo_us_pilot_2026",
+    "dep_apptronik_gxo_loi_rollout_2027",
+    "dep_apptronik_gxo_robot_park"
+   ],
+   "parties": [
+    {
+     "name": "GXO Logistics",
+     "role": "buyer",
+     "basis": "cev_gxo_apptronik_loi_2026"
+    },
+    {
+     "name": "Apptronik",
+     "role": "supplier",
+     "basis": "cev_gxo_apptronik_loi_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_gxo_apptronik_pilot_closed_2026",
+     "kind": "closure",
+     "case_ids": [
+      "dep_apptronik_gxo_us_pilot_2026"
+     ],
+     "statement": "GXO said a U.S. pilot of Apollo had finished earlier in 2026 and called it successful.",
+     "source": {
+      "url": "https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/",
+      "publisher": "GXO Logistics",
+      "title": "GXO and Apptronik expand humanoid robotics partnership",
+      "published": "2026-11-12",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_gxo_apptronik_loi_2026",
+     "kind": "letter_of_intent",
+     "case_ids": [
+      "dep_apptronik_gxo_loi_rollout_2027"
+     ],
+     "statement": "GXO signed a letter of intent to widen live trials from 2027. A later rollout depends on agreed productivity, safety and operating results.",
+     "model": "raas",
+     "terms": "Up to four years, conditional on trial results; first North American deployment expected in late 2027.",
+     "quantities": [
+      {
+       "text": "Up to 1,000 Apollo robots over four years",
+       "number": 1000,
+       "qualifier": "up_to",
+       "unit": "robots",
+       "stage": "ceiling"
+      }
+     ],
+     "source": {
+      "url": "https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/",
+      "publisher": "GXO Logistics",
+      "title": "GXO and Apptronik expand humanoid robotics partnership",
+      "published": "2026-11-12",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "A letter of intent is not an order: no contracted quantity, price or start date is stated.",
+    "The 2026 pilot result is described by the parties; no measured outcome is published with it."
+   ],
+   "next_checks": [
+    "Look for a signed service agreement that replaces the letter of intent.",
+    "In 2027, check whether the trials met the agreed targets."
+   ]
+  },
+  {
+   "relationship_id": "cr_gxo_reflex",
+   "buyer": "GXO Logistics",
+   "supplier": "Reflex Robotics",
+   "programme_id": null,
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_reflex_gxo_raas_pilot"
+   ],
+   "parties": [
+    {
+     "name": "GXO Logistics",
+     "role": "buyer",
+     "basis": "cev_gxo_reflex_2024"
+    },
+    {
+     "name": "Reflex Robotics",
+     "role": "supplier",
+     "basis": "cev_gxo_reflex_2024"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_gxo_reflex_2024",
+     "kind": "pilot_agreement",
+     "case_ids": [
+      "dep_reflex_gxo_raas_pilot"
+     ],
+     "statement": "GXO announced an agreement to pilot the Reflex robot in an operation for an unnamed Fortune 100 retailer. Wider use was a long-term objective, not an order.",
+     "model": "raas",
+     "source": {
+      "url": "https://gxo.com/news_article/gxo-partners-with-reflex-robotics-to-deploy-new-warehouse-automation/",
+      "publisher": "GXO Logistics",
+      "title": "GXO partners with Reflex Robotics to deploy new warehouse automation",
+      "published": "2024-09-18",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "No result, extension or end of the pilot has been found in the public records.",
+    "The end client is not named."
+   ],
+   "next_checks": [
+    "Ask GXO or Reflex whether the pilot ended, continued or became a service contract."
+   ]
+  },
+  {
+   "relationship_id": "cr_hitachi_ubtech",
+   "buyer": "Hitachi",
+   "supplier": "UBTECH",
+   "programme_id": "dpg_014",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_ubtech_hitachi_elevator_2026"
+   ],
+   "parties": [
+    {
+     "name": "Hitachi",
+     "role": "buyer",
+     "basis": "cev_hitachi_ubtech_2026"
+    },
+    {
+     "name": "UBTECH",
+     "role": "supplier",
+     "basis": "cev_hitachi_ubtech_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_hitachi_ubtech_2026",
+     "kind": "partnership",
+     "case_ids": [
+      "dep_ubtech_hitachi_elevator_2026"
+     ],
+     "statement": "UBTECH announced a strategic cooperation agreement with Hitachi (China) and on-site tests of Walker S2 in elevator manufacturing.",
+     "source": {
+      "url": "https://www.ubtrobot.com/en/about/news/826577556529221",
+      "publisher": "UBTECH",
+      "title": "UBTECH and Hitachi enter into strategic partnership to jointly explore intelligent solutions across multiple fields",
+      "published": "2026-07-13",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Joint exploration is not an order. No quantity, price or date for regular use is stated."
+   ],
+   "next_checks": [
+    "Look for a Hitachi decision after the tests."
+   ]
+  },
+  {
+   "relationship_id": "cr_hkc_ai2",
+   "buyer": "HKC Corporation",
+   "supplier": "AI2 Robotics",
+   "programme_id": "dpg_022",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_ai2_hkc_three_year_agreement_2025"
+   ],
+   "parties": [
+    {
+     "name": "HKC Corporation",
+     "role": "buyer",
+     "basis": "cev_hkc_ai2_2025"
+    },
+    {
+     "name": "AI2 Robotics",
+     "role": "supplier",
+     "basis": "cev_hkc_ai2_2025"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_hkc_ai2_2025",
+     "kind": "order",
+     "case_ids": [
+      "dep_ai2_hkc_three_year_agreement_2025"
+     ],
+     "statement": "AI2 Robotics said it had secured a three-year contract with display maker HKC, Reuters reported.",
+     "terms": "Three years.",
+     "quantities": [
+      {
+       "text": "More than 1,000 robots over three years, as stated by the supplier",
+       "number": 1000,
+       "qualifier": "more_than",
+       "unit": "robots",
+       "stage": "contracted"
+      }
+     ],
+     "value": {
+      "text": "About US$70 million, estimated by the supplier’s chief executive",
+      "amount": 70000000,
+      "currency": "USD",
+      "basis": "supplier_estimate"
+     },
+     "source": {
+      "url": "https://economictimes.indiatimes.com/tech/technology/chinas-ai2-robotics-hopes-to-go-public-within-two-years/articleshow/123832596.cms",
+      "publisher": "Reuters, published by The Economic Times",
+      "title": "China’s AI2 Robotics hopes to go public within two years",
+      "published": "2025-09-11",
+      "speaker": "media"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The contract is reported from the supplier’s side; no HKC statement was found.",
+    "Robots delivered or working are not reported."
+   ],
+   "next_checks": [
+    "Look in HKC’s own filings for the contract and deliveries so far."
+   ]
+  },
+  {
+   "relationship_id": "cr_hyundai_boston_dynamics",
+   "buyer": "Hyundai Motor Group",
+   "supplier": "Boston Dynamics",
+   "programme_id": "dpg_017",
+   "context": "related_group",
+   "case_ids": [
+    "dep_bd_atlas_hmgma_rmac_2026"
+   ],
+   "parties": [
+    {
+     "name": "Hyundai Motor Group",
+     "role": "related_group",
+     "basis": "cev_hyundai_atlas_2026"
+    },
+    {
+     "name": "Boston Dynamics",
+     "role": "supplier",
+     "basis": "cev_hyundai_atlas_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_hyundai_atlas_2026",
+     "kind": "planned_expansion",
+     "case_ids": [
+      "dep_bd_atlas_hmgma_rmac_2026"
+     ],
+     "statement": "Automotive World reported that Hyundai Motor Group plans to use Atlas across its plants over the next few years. A training centre is open; component assembly is planned by 2030.",
+     "quantities": [
+      {
+       "text": "25,000 Atlas robots across group plants",
+       "number": 25000,
+       "qualifier": "unspecified",
+       "unit": "robots",
+       "stage": "planned"
+      }
+     ],
+     "source": {
+      "url": "https://www.automotiveworld.com/news/boston-dynamics-opens-atlas-training-hub-at-hyundai-plant/",
+      "publisher": "Automotive World",
+      "title": "Boston Dynamics opens Atlas training hub at Hyundai plant",
+      "published": "2026-09",
+      "speaker": "media"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Hyundai controls Boston Dynamics, so this is a plan within one group, not demand from an outside buyer.",
+    "The 25,000 robots are planned; none of them is counted as sold."
+   ],
+   "next_checks": [
+    "Look for group filings that separate installed robots from the plan."
+   ]
+  },
+  {
+   "relationship_id": "cr_longcheer_agibot",
+   "buyer": "Longcheer Technology",
+   "supplier": "AgiBot",
+   "programme_id": "dpg_002",
+   "context": "development_partner",
+   "case_ids": [
+    "dep_agibot_longcheer_nanchang_2026"
+   ],
+   "parties": [
+    {
+     "name": "Longcheer Technology",
+     "role": "buyer",
+     "basis": "cev_longcheer_line_2026"
+    },
+    {
+     "name": "Longcheer Technology",
+     "role": "development_partner",
+     "basis": "cev_longcheer_task_2026"
+    },
+    {
+     "name": "AgiBot",
+     "role": "supplier",
+     "basis": "cev_longcheer_line_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_longcheer_line_2026",
+     "kind": "operation",
+     "case_ids": [
+      "dep_agibot_longcheer_nanchang_2026"
+     ],
+     "statement": "Longcheer reported a six-day public run with robots working in its tablet inspection section.",
+     "quantities": [
+      {
+       "text": "Eight G2 robots during the June 2026 run",
+       "number": 8,
+       "qualifier": "exact",
+       "unit": "robots",
+       "stage": "deployed"
+      }
+     ],
+     "source": {
+      "url": "https://www.longcheer.com/en/col76/281.html",
+      "publisher": "Longcheer Technology",
+      "title": "Longcheer Technology × AgiBot “On the Job” livestream wraps up",
+      "published": "2026-07-11",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_longcheer_task_2026",
+     "kind": "new_task",
+     "case_ids": [
+      "dep_agibot_longcheer_nanchang_2026"
+     ],
+     "statement": "Longcheer said the work had grown from loading and unloading at test stations to installing speaker boxes.",
+     "source": {
+      "url": "https://www.longcheer.com/en/col76/303.html",
+      "publisher": "Longcheer Technology",
+      "title": "Longcheer × AGIBOT G2 Genie: Production Line Collaboration Wins UNIDO Deployable Solutions Award",
+      "published": "2026-12-11",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Longcheer co-develops the solution, so it is a partner as well as a user.",
+    "No order, price or number of robots bought was found."
+   ],
+   "next_checks": [
+    "Look for a purchase or service contract in Longcheer’s filings."
+   ]
+  },
+  {
+   "relationship_id": "cr_medline_symbotic",
+   "buyer": "Medline",
+   "supplier": "Symbotic",
+   "programme_id": null,
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_medline_symbotic_us_pilot"
+   ],
+   "parties": [
+    {
+     "name": "Medline",
+     "role": "buyer",
+     "basis": "cev_medline_symbotic_2026"
+    },
+    {
+     "name": "Symbotic",
+     "role": "supplier",
+     "basis": "cev_medline_symbotic_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_medline_symbotic_2026",
+     "kind": "signed_agreement",
+     "case_ids": [
+      "dep_medline_symbotic_us_pilot"
+     ],
+     "statement": "Medline announced a strategic agreement to implement Symbotic’s warehouse automation in its U.S. distribution network.",
+     "terms": "Contract value and duration are not stated in the release.",
+     "source": {
+      "url": "https://newsroom.medline.com/releases/ai-robotics-symbotic/",
+      "publisher": "Medline",
+      "title": "Medline announces first-in-healthcare AI robotics partnership with Symbotic",
+      "published": "2026-04-16",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Value and number of systems are not stated.",
+    "No working installation is reported yet in these records."
+   ],
+   "next_checks": [
+    "Look for a Medline statement on the first live site."
+   ]
+  },
+  {
+   "relationship_id": "cr_mercado_libre_agility",
+   "buyer": "Mercado Libre",
+   "supplier": "Agility Robotics",
+   "programme_id": "dpg_009",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agility_digit_mercadolibre_sanantonio"
+   ],
+   "parties": [
+    {
+     "name": "Mercado Libre",
+     "role": "buyer",
+     "basis": "cev_meli_agreement_2025"
+    },
+    {
+     "name": "Agility Robotics",
+     "role": "supplier",
+     "basis": "cev_meli_agreement_2025"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_meli_agreement_2025",
+     "kind": "signed_agreement",
+     "case_ids": [
+      "dep_agility_digit_mercadolibre_sanantonio"
+     ],
+     "statement": "Mercado Libre and Agility announced a commercial agreement to use Digit in one Texas facility. Other tasks and Latin American warehouses are to be explored.",
+     "terms": "Robot numbers, price and duration are not stated.",
+     "source": {
+      "url": "https://www.agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
+      "publisher": "Agility Robotics",
+      "title": "Mercado Libre and Agility Robotics Announce Commercial Agreement to Deploy Humanoid Robots",
+      "published": "2025-12-10",
+      "speaker": "supplier",
+      "customer_quoted": true
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Mercado Libre said it was excited to test the robots; steady use is claimed only by the supplier.",
+    "Latin American use is an idea to explore, not a plan with dates."
+   ],
+   "next_checks": [
+    "Look for a Mercado Libre statement after the first year."
+   ]
+  },
+  {
+   "relationship_id": "cr_mercedes_apptronik",
+   "buyer": "Mercedes-Benz",
+   "supplier": "Apptronik",
+   "programme_id": "dpg_013",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_apptronik_mercedes_2024",
+    "dep_apptronik_mercedes_berlin_kecskemet",
+    "dep_apptronik_apollo2_mercedes_sindelfingen_2026"
+   ],
+   "parties": [
+    {
+     "name": "Mercedes-Benz",
+     "role": "buyer",
+     "basis": "cev_mercedes_apptronik_2024"
+    },
+    {
+     "name": "Apptronik",
+     "role": "supplier",
+     "basis": "cev_mercedes_apptronik_2024"
+    },
+    {
+     "name": "Mercedes-Benz",
+     "role": "investor",
+     "basis": "rec_apptronik_mercedes_002"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_mercedes_apptronik_2024",
+     "kind": "pilot_agreement",
+     "case_ids": [
+      "dep_apptronik_mercedes_2024"
+     ],
+     "statement": "Apptronik announced a commercial agreement with Mercedes-Benz to identify uses for Apollo and pilot it in manufacturing.",
+     "source": {
+      "url": "https://apptronik.com/news-collection/apptronik-and-mercedes-benz-enter-commercial-agreement",
+      "publisher": "Apptronik",
+      "title": "Apptronik and Mercedes-Benz enter commercial agreement",
+      "published": "2024-03-15",
+      "speaker": "supplier",
+      "customer_quoted": true
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_mercedes_apptronik_poc_2026",
+     "kind": "pilot",
+     "case_ids": [
+      "dep_apptronik_mercedes_berlin_kecskemet",
+      "dep_apptronik_apollo2_mercedes_sindelfingen_2026"
+     ],
+     "statement": "Google DeepMind described a proof of concept with Apollo 2 on active Mercedes-Benz production lines in Hungary and Germany.",
+     "source": {
+      "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+      "publisher": "Google DeepMind",
+      "title": "Gemini Robotics 2.5: Accelerating Physical Intelligence",
+      "published": "2026-11-10",
+      "speaker": "partner"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Mercedes-Benz is also an investor in Apptronik.",
+    "No fleet order, price or move from pilot to regular use was found."
+   ],
+   "next_checks": [
+    "Look for a Mercedes-Benz statement on robot numbers or series use."
+   ]
+  },
+  {
+   "relationship_id": "cr_meta_watney",
+   "buyer": "Meta",
+   "supplier": "Watney Robotics",
+   "programme_id": "dpg_025",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_watney_meta_altoona_2025"
+   ],
+   "parties": [
+    {
+     "name": "Meta",
+     "role": "buyer",
+     "basis": "cev_meta_watney_2026"
+    },
+    {
+     "name": "Watney Robotics",
+     "role": "supplier",
+     "basis": "cev_meta_watney_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_meta_watney_2026",
+     "kind": "pilot",
+     "case_ids": [
+      "dep_watney_meta_altoona_2025"
+     ],
+     "statement": "WIRED reported, citing unnamed workers, that Meta has been trying two Watney robots for some data-centre cabling work under human supervision.",
+     "quantities": [
+      {
+       "text": "Two dual-arm robots on trial",
+       "number": 2,
+       "qualifier": "exact",
+       "unit": "robots",
+       "stage": "deployed"
+      }
+     ],
+     "source": {
+      "url": "https://www.wired.com/story/inside-metas-experiments-with-data-center-robots/",
+      "publisher": "WIRED",
+      "title": "Inside Meta’s Push to Put Robots to Work in Data Centers",
+      "published": "2026-08-28",
+      "speaker": "media"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The report relies on unnamed sources; Watney did not reply to WIRED.",
+    "No purchase or service terms are known."
+   ],
+   "next_checks": [
+    "Look for a named Meta statement or a second report."
+   ]
+  },
+  {
+   "relationship_id": "cr_midea_own",
+   "buyer": "Midea Group",
+   "supplier": "Midea",
+   "programme_id": "dpg_015",
+   "context": "own_operations",
+   "case_ids": [
+    "dep_midea_jingzhou_2025",
+    "dep_midea_wuxi_2025"
+   ],
+   "parties": [
+    {
+     "name": "Midea Group",
+     "role": "own_operator",
+     "basis": "cev_midea_results_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_midea_results_2026",
+     "kind": "operation",
+     "case_ids": [
+      "dep_midea_jingzhou_2025"
+     ],
+     "statement": "Midea’s results announcement said its MIRO robot had been deployed at its own washing-machine factory.",
+     "source": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf#page=78",
+      "publisher": "Midea Group",
+      "title": "2025 annual results announcement",
+      "published": "2026-03-30",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_midea_wuxi_2026",
+     "kind": "pilot",
+     "case_ids": [
+      "dep_midea_wuxi_2025"
+     ],
+     "statement": "The same announcement described MIRO U as in pilot use at another Midea factory.",
+     "source": {
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001928.pdf#page=78",
+      "publisher": "Midea Group",
+      "title": "2025 annual results announcement",
+      "published": "2026-03-30",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Midea makes and uses these robots, so there is no outside sale to record."
+   ],
+   "next_checks": [
+    "Look for a first external customer for MIRO."
+   ]
+  },
+  {
+   "relationship_id": "cr_robros_four_companies",
+   "buyer": "Nepes, Sungwoo Hitech, HD Hyundai Samho and Delivery Lab",
+   "supplier": "Robros",
+   "programme_id": "dpg_018",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_robros_nepes_sandbox_2026",
+    "dep_robros_sungwoo_hitech_sandbox_2026",
+    "dep_robros_hd_hyundai_samho_sandbox_2026",
+    "dep_robros_delivery_lab_sandbox_2026"
+   ],
+   "parties": [
+    {
+     "name": "Nepes",
+     "role": "buyer",
+     "basis": "rec_robros_nepes_001"
+    },
+    {
+     "name": "Sungwoo Hitech",
+     "role": "buyer",
+     "basis": "rec_robros_sungwoo_hitech_001"
+    },
+    {
+     "name": "HD Hyundai Samho",
+     "role": "buyer",
+     "basis": "rec_robros_hd_hyundai_samho_001"
+    },
+    {
+     "name": "Delivery Lab",
+     "role": "buyer",
+     "basis": "rec_robros_delivery_lab_001"
+    },
+    {
+     "name": "Robros",
+     "role": "supplier",
+     "basis": "cev_robros_permit_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_robros_permit_2026",
+     "kind": "uncertainty",
+     "case_ids": [
+      "dep_robros_nepes_sandbox_2026",
+      "dep_robros_sungwoo_hitech_sandbox_2026",
+      "dep_robros_hd_hyundai_samho_sandbox_2026",
+      "dep_robros_delivery_lab_sandbox_2026"
+     ],
+     "statement": "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
+     "source": {
+      "url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+      "publisher": "Ministry of Trade, Industry and Resources (Korea)",
+      "title": "Regulatory sandbox certificate 884",
+      "published": "2026-11-02",
+      "speaker": "public_authority"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The 20 robots are one allowance for all four companies. The split is not stated.",
+    "No commercial agreement with any of the four was found."
+   ],
+   "next_checks": [
+    "Look for a notice that the tests have started, company by company."
+   ]
+  },
+  {
+   "relationship_id": "cr_nepstar_galbot",
+   "buyer": "Nepstar pharmacy, with Meituan",
+   "supplier": "Galbot",
+   "programme_id": "dpg_016",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_galbot_meituan_ciftis_2024",
+    "dep_galbot_nepstar_danling_2026"
+   ],
+   "parties": [
+    {
+     "name": "Beijing Nepstar Pharmacy",
+     "role": "buyer",
+     "basis": "rec_galbot_nepstar_001"
+    },
+    {
+     "name": "Meituan",
+     "role": "platform_partner",
+     "basis": "rec_galbot_meituan_demo_001"
+    },
+    {
+     "name": "Galbot",
+     "role": "supplier",
+     "basis": "rec_galbot_nepstar_001"
+    }
+   ],
+   "events": [],
+   "gaps": [
+    "The demonstration with Meituan and the pharmacy deployment are separate cases, not one contract.",
+    "Who pays for the robot, and on what terms, is not established."
+   ],
+   "next_checks": [
+    "Reopen the Beijing district notice and check the operator’s role and terms."
+   ]
+  },
+  {
+   "relationship_id": "cr_schaeffler_agility",
+   "buyer": "Schaeffler Group",
+   "supplier": "Agility Robotics",
+   "programme_id": "dpg_006",
+   "context": "development_partner",
+   "case_ids": [
+    "dep_agility_digit_schaeffler_cheraw"
+   ],
+   "parties": [
+    {
+     "name": "Schaeffler Group",
+     "role": "buyer",
+     "basis": "cev_schaeffler_agility_intent_2024"
+    },
+    {
+     "name": "Agility Robotics",
+     "role": "supplier",
+     "basis": "cev_schaeffler_agility_intent_2024"
+    },
+    {
+     "name": "Schaeffler Group",
+     "role": "investor",
+     "basis": "cev_schaeffler_agility_intent_2024"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_schaeffler_agility_intent_2024",
+     "kind": "purchase_intent",
+     "case_ids": [
+      "dep_agility_digit_schaeffler_cheraw"
+     ],
+     "statement": "Agility announced an agreement in which Schaeffler intends to buy humanoid robots for use across its plants. Schaeffler also took a minority stake in Agility.",
+     "terms": "Potential use by 2030; no quantity, price or delivery schedule is stated.",
+     "source": {
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-strategic-investment-and-agreement-with-motion-technology-company-schaeffler-group",
+      "publisher": "Agility Robotics",
+      "title": "Agility Robotics announces strategic investment and agreement with motion technology company Schaeffler Group",
+      "published": "2024-11-13",
+      "speaker": "supplier",
+      "customer_quoted": true
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Schaeffler is also an investor in Agility, so this is not an arm’s-length customer signal.",
+    "No purchase quantity or price is public."
+   ],
+   "next_checks": [
+    "Check Schaeffler’s next annual report for robots in use and a purchase statement."
+   ]
+  },
+  {
+   "relationship_id": "cr_schaeffler_hexagon",
+   "buyer": "Schaeffler Group",
+   "supplier": "Hexagon Robotics",
+   "programme_id": null,
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_hexagon_aeon_schaeffler_global_2026"
+   ],
+   "parties": [
+    {
+     "name": "Schaeffler Group",
+     "role": "buyer",
+     "basis": "cev_schaeffler_hexagon_2026"
+    },
+    {
+     "name": "Hexagon Robotics",
+     "role": "supplier",
+     "basis": "cev_schaeffler_hexagon_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_schaeffler_hexagon_2026",
+     "kind": "partnership",
+     "case_ids": [
+      "dep_hexagon_aeon_schaeffler_global_2026"
+     ],
+     "statement": "Hexagon said AEON had entered Schaeffler’s training facility as a step towards a planned rollout across Schaeffler’s factories.",
+     "quantities": [
+      {
+       "text": "At least 1,000 AEON robots in the coming years",
+       "number": 1000,
+       "qualifier": "at_least",
+       "unit": "robots",
+       "stage": "planned"
+      }
+     ],
+     "source": {
+      "url": "https://robotics.hexagon.com/aeon-trains-at-schaeffler-humanoid-gym/",
+      "publisher": "Hexagon Robotics",
+      "title": "AEON trains at Schaeffler’s Humanoid Gym before deployment",
+      "published": "2026-08-19",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The 1,000 robots are planned. An order, price or delivery schedule was not found.",
+    "Training is not factory operation."
+   ],
+   "next_checks": [
+    "Look for a signed order or a first factory installation confirmed by Schaeffler."
+   ]
+  },
+  {
+   "relationship_id": "cr_schaeffler_humanoid",
+   "buyer": "Schaeffler Group",
+   "supplier": "Humanoid",
+   "programme_id": null,
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_humanoid_schaeffler_global_2026"
+   ],
+   "parties": [
+    {
+     "name": "Schaeffler Group",
+     "role": "buyer",
+     "basis": "cev_schaeffler_humanoid_2026"
+    },
+    {
+     "name": "Humanoid",
+     "role": "supplier",
+     "basis": "cev_schaeffler_humanoid_2026"
+    },
+    {
+     "name": "Schaeffler Group",
+     "role": "component_supplier",
+     "basis": "cev_schaeffler_humanoid_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_schaeffler_humanoid_2026",
+     "kind": "signed_agreement",
+     "case_ids": [
+      "dep_humanoid_schaeffler_global_2026"
+     ],
+     "statement": "Humanoid announced a binding, phased deployment agreement with Schaeffler. In return, Humanoid will buy actuators from Schaeffler as a preferred supplier.",
+     "model": "raas",
+     "terms": "First phase from December 2026 to June 2027 at two German sites; target date 2032. The service includes maintenance, support and updates.",
+     "quantities": [
+      {
+       "text": "A four-digit number of wheeled robots by 2032",
+       "number": null,
+       "qualifier": "unspecified",
+       "unit": "robots",
+       "stage": "target"
+      }
+     ],
+     "source": {
+      "url": "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/",
+      "publisher": "Humanoid",
+      "title": "Humanoid secures landmark deal with Schaeffler to deploy thousands of humanoid robots",
+      "published": "2026-05-13",
+      "speaker": "supplier",
+      "customer_quoted": true
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The four-digit figure is a target for 2032. The units that are firmly committed are not stated.",
+    "Each company is a customer of the other, which matters when reading demand.",
+    "No public report confirms that the first phase has started."
+   ],
+   "next_checks": [
+    "Check for a Schaeffler statement that the first systems went live in December 2026.",
+    "After June 2027, look for a decision on the second phase."
+   ]
+  },
+  {
+   "relationship_id": "cr_bedrock_contractors",
+   "buyer": "Sundt, Champion Site Prep and Zachry",
+   "supplier": "Bedrock Robotics",
+   "programme_id": "dpg_024",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_bedrock_sundt_2026",
+    "dep_bedrock_champion_2026",
+    "dep_bedrock_zachry_2026"
+   ],
+   "parties": [
+    {
+     "name": "Sundt Construction",
+     "role": "buyer",
+     "basis": "rec_bedrock_sundt_001"
+    },
+    {
+     "name": "Champion Site Prep",
+     "role": "buyer",
+     "basis": "rec_bedrock_champion_001"
+    },
+    {
+     "name": "Zachry Construction Corporation",
+     "role": "buyer",
+     "basis": "rec_bedrock_zachry_001"
+    },
+    {
+     "name": "Bedrock Robotics",
+     "role": "supplier",
+     "basis": "rec_bedrock_sundt_001"
+    }
+   ],
+   "events": [],
+   "gaps": [
+    "The supplier reports work with three contractors. Its release did not open in this review, so no commercial term is repeated.",
+    "No contractor statement on price, fleet or contract form was found in the public records."
+   ],
+   "next_checks": [
+    "Ask each contractor whether it pays per project, per machine or per hour."
+   ]
+  },
+  {
+   "relationship_id": "cr_toyota_canada_agility",
+   "buyer": "Toyota Motor Manufacturing Canada",
+   "supplier": "Agility Robotics",
+   "programme_id": "dpg_008",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agility_digit_tmmc"
+   ],
+   "parties": [
+    {
+     "name": "Toyota Motor Manufacturing Canada",
+     "role": "buyer",
+     "basis": "cev_tmmc_raas_2026"
+    },
+    {
+     "name": "Agility Robotics",
+     "role": "supplier",
+     "basis": "cev_tmmc_raas_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_tmmc_raas_2026",
+     "kind": "signed_agreement",
+     "case_ids": [
+      "dep_agility_digit_tmmc"
+     ],
+     "statement": "After a pilot, Toyota Motor Manufacturing Canada signed a Robots-as-a-Service agreement and planned to deploy Digit in its facilities, Agility said.",
+     "model": "raas",
+     "terms": "Duration, fee and robot numbers are not stated.",
+     "source": {
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-commercial-agreement-with-toyota-motor-manufacturing-canada",
+      "publisher": "Agility Robotics",
+      "title": "Agility Robotics announces commercial agreement with Toyota Motor Manufacturing Canada",
+      "published": "2026-02-19",
+      "speaker": "supplier",
+      "customer_quoted": true
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Work after the agreement is reported by the supplier; the customer has not published its own confirmation in these records.",
+    "Robot numbers and price are not public."
+   ],
+   "next_checks": [
+    "Look for a Toyota Canada statement on robots in daily use."
+   ]
+  },
+  {
+   "relationship_id": "cr_usaf_asylon_agility",
+   "buyer": "U.S. Air Force",
+   "supplier": "Agility Robotics",
+   "programme_id": null,
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_agility_digit_asylon_robins_afb"
+   ],
+   "parties": [
+    {
+     "name": "U.S. Air Force",
+     "role": "buyer",
+     "basis": "cev_usaf_award_2026"
+    },
+    {
+     "name": "Asylon Robotics",
+     "role": "prime_contractor",
+     "basis": "cev_usaf_award_2026"
+    },
+    {
+     "name": "Agility Robotics",
+     "role": "supplier",
+     "basis": "cev_usaf_award_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_usaf_award_2026",
+     "kind": "award",
+     "case_ids": [
+      "dep_agility_digit_asylon_robins_afb"
+     ],
+     "statement": "Asylon won a U.S. Air Force small-business research contract to bring Digit into aircraft inspection. The contract is with Asylon, not Agility.",
+     "model": "services_contract",
+     "terms": "18-month development effort.",
+     "value": {
+      "text": "Multi-million-dollar; exact amount not stated",
+      "amount": null,
+      "currency": "USD",
+      "basis": "stated_contract_value"
+     },
+     "source": {
+      "url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
+      "publisher": "Agility Robotics",
+      "title": "Asylon Robotics wins multi-million-dollar U.S. Air Force contract to bring Agility’s humanoid to aircraft inspections",
+      "published": "2026-12-03",
+      "speaker": "supplier"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The share of the contract that reaches Agility and the number of Digits are not stated.",
+    "This funds development and integration; it is not evidence of routine use."
+   ],
+   "next_checks": [
+    "Check the public U.S. contract record for the award amount and dates."
+   ]
+  },
+  {
+   "relationship_id": "cr_ubtech_undisclosed",
+   "buyer": "Undisclosed Chinese company",
+   "supplier": "UBTECH",
+   "programme_id": null,
+   "context": "undisclosed_buyer",
+   "case_ids": [
+    "dep_ubtech_walker_s2_250m_order"
+   ],
+   "parties": [
+    {
+     "name": "Undisclosed Chinese company",
+     "role": "buyer",
+     "basis": "cev_ubtech_250m_2025"
+    },
+    {
+     "name": "UBTECH",
+     "role": "supplier",
+     "basis": "cev_ubtech_250m_2025"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_ubtech_250m_2025",
+     "kind": "order",
+     "case_ids": [
+      "dep_ubtech_walker_s2_250m_order"
+     ],
+     "statement": "UBTECH announced a procurement contract for humanoid robots and related solutions, mainly Walker S2. The buyer asked to stay anonymous.",
+     "model": "purchase",
+     "value": {
+      "text": "250 million yuan",
+      "amount": 250000000,
+      "currency": "CNY",
+      "basis": "stated_contract_value"
+     },
+     "source": {
+      "url": "https://global.chinadaily.com.cn/a/202509/09/WS68bf7e39a3108622abc9f971.html",
+      "publisher": "China Daily",
+      "title": "UBTech secures large humanoid robots order",
+      "published": "2025-09-09",
+      "speaker": "media"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "The buyer is unnamed, so it cannot confirm the order.",
+    "The number of robots, the share for services and deliveries are not stated."
+   ],
+   "next_checks": [
+    "Check UBTECH’s annual report for revenue recognised on this contract."
+   ]
+  },
+  {
+   "relationship_id": "cr_zalando_nomagic",
+   "buyer": "Zalando",
+   "supplier": "Nomagic",
+   "programme_id": "dpg_023",
+   "context": "named_buyer",
+   "case_ids": [
+    "dep_nomagic_zalando_lahr",
+    "dep_nomagic_zalando_moenchengladbach",
+    "dep_nomagic_zalando_verona",
+    "dep_nomagic_zalando_europe_rollout"
+   ],
+   "parties": [
+    {
+     "name": "Zalando",
+     "role": "buyer",
+     "basis": "cev_zalando_first_ten_2026"
+    },
+    {
+     "name": "Nomagic",
+     "role": "supplier",
+     "basis": "cev_zalando_first_ten_2026"
+    }
+   ],
+   "events": [
+    {
+     "event_id": "cev_zalando_first_ten_2026",
+     "kind": "extension",
+     "case_ids": [
+      "dep_nomagic_zalando_europe_rollout"
+     ],
+     "statement": "After tests and a first ten units, Zalando said it had decided to scale up the partnership and that the rollout was under way.",
+     "quantities": [
+      {
+       "text": "First ten units deployed, across the network",
+       "number": 10,
+       "qualifier": "exact",
+       "unit": "robots",
+       "stage": "deployed"
+      }
+     ],
+     "source": {
+      "url": "https://corporate.zalando.com/en/node/10970",
+      "publisher": "Zalando",
+      "title": "Zalando to install up to 50 AI-powered Nomagic robots in its European fulfilment centres",
+      "published": "2026-03-19",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_zalando_sites_2026",
+     "kind": "operation",
+     "case_ids": [
+      "dep_nomagic_zalando_lahr",
+      "dep_nomagic_zalando_moenchengladbach",
+      "dep_nomagic_zalando_verona"
+     ],
+     "statement": "Zalando said the first systems were already in use at Lahr, Mönchengladbach and Verona. It did not split the units by site.",
+     "source": {
+      "url": "https://corporate.zalando.com/de/technologie/effizienz-der-logistik-zalando-rollt-ki-roboter-von-nomagic-europaweit-aus",
+      "publisher": "Zalando",
+      "title": "Effizienz in der Logistik: Zalando rollt KI-Roboter von Nomagic europaweit aus",
+      "published": "2026-03-19",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    },
+    {
+     "event_id": "cev_zalando_ceiling_2026",
+     "kind": "planned_expansion",
+     "case_ids": [
+      "dep_nomagic_zalando_europe_rollout"
+     ],
+     "statement": "Zalando plans to add robots gradually across its European network, up to a stated maximum of 50.",
+     "quantities": [
+      {
+       "text": "Up to 50 robots across the network",
+       "number": 50,
+       "qualifier": "up_to",
+       "unit": "robots",
+       "stage": "ceiling"
+      }
+     ],
+     "source": {
+      "url": "https://corporate.zalando.com/en/node/10970",
+      "publisher": "Zalando",
+      "title": "Zalando to install up to 50 AI-powered Nomagic robots in its European fulfilment centres",
+      "published": "2026-03-19",
+      "speaker": "customer"
+     },
+     "checked_on": "2026-12-21"
+    }
+   ],
+   "gaps": [
+    "Fifty is a maximum for the network, not robots ordered or installed. The ten already deployed may be part of it.",
+    "Price, contract form and a completion date are not stated."
+   ],
+   "next_checks": [
+    "Look for an updated number of installed robots from Zalando.",
+    "Check whether the further sites named in March 2026 have started."
+   ]
+  }
+ ],
+ "supplier_statements": [
+  {
+   "statement_id": "css_agility_digit5_orders_2026",
+   "supplier": "Agility Robotics",
+   "statement": "Agility says it has secured more than US$300 million in committed multi-year orders for Digit 5.",
+   "limitation": "Subject to contractual milestones, product features and specifications. The buyers and robot numbers are not listed, so it is not assigned to any customer here.",
+   "source": {
+    "url": "https://www.agilityrobotics.com/content/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai",
+    "publisher": "Agility Robotics",
+    "title": "Agility Robotics highlights growing commercial momentum and advances in physical AI",
+    "published": "2026-12-16",
+    "speaker": "supplier"
+   },
+   "checked_on": "2026-12-21"
+  },
+  {
+   "statement_id": "css_ubtech_units_2025",
+   "supplier": "UBTECH",
+   "statement": "UBTECH says it sold 1,079 full-sized humanoid robots in 2025, with 820 million yuan in revenue from them.",
+   "limitation": "A company total. It does not say how many robots went to each customer or remain in use.",
+   "source": {
+    "url": "https://www.ubtrobot.com/en/about/news/826577556529221",
+    "publisher": "UBTECH",
+    "title": "UBTECH and Hitachi enter into strategic partnership to jointly explore intelligent solutions across multiple fields",
+    "published": "2026-07-13",
+    "speaker": "supplier"
+   },
+   "checked_on": "2026-12-21"
+  }
+ ]
+}

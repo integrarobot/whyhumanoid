@@ -10672,6 +10672,9 @@
     "/deployments/humanoids/",
     "/deployments/other-robots/"
   ],
+  "deployment_commercial": [
+    "/deployments/buyers/"
+  ],
   "investment": [
     "/investment/etf-overlap/2026-12-02/",
     "/investment/etf-overlap/",
