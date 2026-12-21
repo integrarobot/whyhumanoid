@@ -45,7 +45,6 @@ export function requestPageBody() {
 <label class="dv-field">Domicilio fiscal con localidad y provincia<input type="text" name="address" maxlength="250" required></label>
 <label class="dv-field">Código postal<input name="postcode" type="text" autocomplete="billing postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
 </fieldset>
-<label class="dv-field dv-ack"><input type="checkbox" required name="area"> Solicito el informe en nombre de una empresa con domicilio fiscal en la Península o Baleares.</label>
 <p class="svc-small">Usaremos estos datos para gestionar tu solicitud y la facturación. <a href="/privacy/" hreflang="en">Política de privacidad</a> (en inglés).</p>
 <button type="submit" class="svc-button" disabled>Enviar solicitud</button></form>
 <p id="dv-result" tabindex="-1" role="status" aria-live="polite"></p></div>
