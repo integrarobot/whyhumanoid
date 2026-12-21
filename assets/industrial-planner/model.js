@@ -18,6 +18,8 @@
   var S = function (id, label, options, def) { return { id: id, label: L(label), kind: 'select', options: options, def: def === undefined ? '' : def }; };
   var D = function (id, label) { return { id: id, label: L(label), kind: 'date' }; };
   var U = function (id, label) { return { id: id, label: L(label), kind: 'url' }; };
+  // Added after contract 1 was in use: a file or version without the field stays valid, unchanged and with the same digest.
+  var opt = function (f) { f.opt = true; return f; };
 
   var BASIS = tr([['measured', 'Medido'], ['quoted', 'Presupuestado'], ['vendor_claim', 'Declarado por un tercero'], ['user_assumption', 'Supuesto propio'], ['illustrative', 'Ilustrativo'], ['unknown', 'Sin determinar']]);
   var NATURE = tr([['observed', 'Observado'], ['declared', 'Declarado'], ['inference', 'Inferencia'], ['hypothesis', 'Hipótesis']]);
@@ -38,7 +40,14 @@
   var OPP = [
     T('title', 'Pieza o componente'), T('subsystem', 'Subsistema del robot'), P('description', 'Función y alcance'),
     P('process', 'Proceso de fabricación'), P('material', 'Material'), P('tolerances', 'Tolerancias y requisitos'),
-    P('qualification', 'Homologación y ensayos'), P('investment_notes', 'Inversiones y capacidad que falta')
+    P('qualification', 'Homologación y ensayos'), P('investment_notes', 'Inversiones y capacidad que falta'),
+    opt(P('analysis', 'Lectura estratégica', 'Por qué interesa o no esta pieza a la planta. Abre su capítulo en el informe.'))
+  ];
+  // The author's own text for the report. Every field is optional; without it the report uses the recorded data alone.
+  var REPORT = [
+    opt(P('summary', 'Conclusión para la dirección', 'Qué recomiendas y por qué, en un párrafo.')), opt(P('strategy', 'Razonamiento estratégico', 'Qué ventaja tiene la planta y por dónde conviene empezar.')),
+    opt(P('market', 'Lectura del mercado', 'Qué muestran las fuentes y qué no acreditan.')), opt(P('economics', 'Lectura económica', 'Qué supuestos deciden el resultado.')),
+    opt(P('pilot', 'Propuesta de piloto', 'Qué se prueba primero y qué se decide con el resultado.'))
   ];
   // Economic inputs. unit C is the project currency. optional: a blank is a declared exclusion, not a missing input.
   var E = function (id, group, label, unit, check, optional, hint) { return { id: id, group: group, label: L(label), unit: L(unit), check: check, optional: !!optional, hint: L(hint || '') }; };
@@ -68,7 +77,7 @@
   var LISTS = {
     evidence: { label: L('Evidencia'), fields: [S('type', 'Tipo', tr([['technical', 'Fabricación'], ['demand', 'Demanda']]), 'technical'), S('level', 'Qué acredita', LADDER.technical.concat(LADDER.demand)), P('statement', 'Hecho'), S('nature', 'Naturaleza', NATURE, 'hypothesis'), S('stance', 'Sentido', STANCE, 'supports'), T('source', 'Fuente'), U('url', 'Enlace'), D('date', 'Fecha')] },
     competitors: { label: L('Competidores'), fields: [T('name', 'Fabricante'), T('country', 'País'), P('capability', 'Capacidad comparable'), P('customers', 'Clientes documentados'), P('position', 'Posición de la planta frente a él'), T('source', 'Fuente'), U('url', 'Enlace'), D('date', 'Fecha')] },
-    buyers: { label: L('Compradores posibles'), fields: [T('name', 'Empresa'), T('role', 'Quién decide fabricar o comprar'), P('reason', 'Motivo para contactar'), S('status', 'Estado', tr([['possible', 'Posible, sin contacto'], ['contacted', 'Contactado'], ['interested', 'Interés confirmado'], ['requested', 'Ha pedido oferta'], ['ordered', 'Ha hecho un pedido'], ['rejected', 'Descartado']]), 'possible'), T('source', 'Fuente'), U('url', 'Enlace'), D('date', 'Fecha')] },
+    buyers: { label: L('Compradores posibles'), fields: [T('name', 'Empresa'), opt(T('country', 'País')), T('role', 'Quién decide fabricar o comprar'), P('reason', 'Motivo para contactar'), S('status', 'Estado', tr([['possible', 'Posible, sin contacto'], ['contacted', 'Contactado'], ['interested', 'Interés confirmado'], ['requested', 'Ha pedido oferta'], ['ordered', 'Ha hecho un pedido'], ['rejected', 'Descartado']]), 'possible'), T('source', 'Fuente'), U('url', 'Enlace'), D('date', 'Fecha')] },
     unknowns: { label: L('Incógnitas'), fields: [P('question', 'Qué falta saber'), P('impact', 'Qué decisión cambia'), T('owner', 'Responsable'), D('due', 'Fecha límite'), S('status', 'Estado', tr([['open', 'Abierta'], ['resolved', 'Resuelta']]), 'open'), P('answer', 'Respuesta')] }
   };
   var TEST = [T('title', 'Prueba'), P('hypothesis', 'Qué se quiere comprobar'), P('acceptance', 'Criterio para seguir'), P('stop', 'Criterio para parar'), T('max_cost', 'Coste máximo aceptado'), T('owner', 'Responsable'), D('due', 'Fecha límite')];
@@ -154,6 +163,7 @@
     Object.keys(o).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(known, k)) errors.push(at + '.' + k + ': ' + L('campo desconocido')); });
     fields.forEach(function (f) {
       var v = o[f.id], p = at + '.' + f.id;
+      if (f.opt && v === undefined) return;
       if (f.kind === 'number') { if (v !== null && !(isNum(v) && v >= 0)) errors.push(p + ': ' + L('debe ser un número, cero o más, o null')); return; }
       if (typeof v !== 'string') { errors.push(p + ': ' + L('debe ser texto')); return; }
       if (v.length > (f.kind === 'paragraph' ? LIMITS.paragraph : f.kind === 'url' ? LIMITS.url : LIMITS.text)) errors.push(p + ': ' + L('texto demasiado largo'));
@@ -179,6 +189,7 @@
     if (!validDate(p.plan_start)) errors.push('plan_start: ' + L('fecha no válida'));
     if (p.investment_ceiling !== null && !(isNum(p.investment_ceiling) && p.investment_ceiling >= 0)) errors.push('investment_ceiling: ' + L('debe ser cero o más, o null'));
     checkFields(PLANT, p.plant, 'plant', errors);
+    if (p.report !== undefined) checkFields(REPORT, p.report, 'report', errors);
     var wIds = CRITERIA.map(function (c) { return c[0]; });
     if (!isObj(p.weights) || Object.keys(p.weights).some(function (k) { return wIds.indexOf(k) < 0; }) || wIds.some(function (k) { return !(isNum(p.weights[k]) && p.weights[k] >= 0 && p.weights[k] <= 100); })) errors.push('weights: ' + L('cada peso debe estar entre 0 y 100'));
     var seen = {};
@@ -210,7 +221,7 @@
     if (!isObj(p.action_overrides)) errors.push('action_overrides: ' + L('falta el registro'));
     else Object.keys(p.action_overrides).forEach(function (k) { checkFields(OVERRIDE, p.action_overrides[k], 'action_overrides.' + k, errors, ['title']); if (isObj(p.action_overrides[k]) && typeof p.action_overrides[k].title !== 'string') errors.push('action_overrides.' + k + '.title: ' + L('debe ser texto')); });
   }
-  var CORE_KEYS = ['schema_version', 'id', 'synthetic', 'created_at', 'updated_at', 'revision', 'currency', 'plan_start', 'investment_ceiling', 'plant', 'weights', 'opportunities', 'actions', 'action_overrides'];
+  var CORE_KEYS = ['schema_version', 'id', 'synthetic', 'created_at', 'updated_at', 'revision', 'currency', 'plan_start', 'investment_ceiling', 'plant', 'weights', 'opportunities', 'actions', 'action_overrides', 'report'];
 
   function validateProject(p) {
     var errors = [];
@@ -303,8 +314,8 @@
     var out = [], old = content.project;
     var show = function (v) { return v === null || v === undefined || v === '' ? L('Sin dato') : typeof v === 'number' ? v.toLocaleString(LOCALE, { maximumFractionDigits: 4, useGrouping: 'always' }) : String(v); };
     var add = function (scope, field, a, b) { if (JSON.stringify(a) !== JSON.stringify(b)) out.push({ scope: scope, field: field, before: show(a), after: show(b) }); };
-    var fields = function (scope, spec, a, b) { spec.forEach(function (f) { add(scope, f.label, f.options ? optionLabel(f.options, a[f.id]) : a[f.id], f.options ? optionLabel(f.options, b[f.id]) : b[f.id]); }); };
-    fields(L('Planta'), PLANT, old.plant, p.plant);
+    var fields = function (scope, spec, a, b) { spec.forEach(function (f) { var x = a[f.id], y = b[f.id]; if (f.opt) { x = x || ''; y = y || ''; } add(scope, f.label, f.options ? optionLabel(f.options, x) : x, f.options ? optionLabel(f.options, y) : y); }); };
+    fields(L('Planta'), PLANT, old.plant, p.plant); fields(L('Informe'), REPORT, old.report || {}, p.report || {});
     add(L('Planta'), L('Techo de inversión'), old.investment_ceiling, p.investment_ceiling); add(L('Planta'), L('Moneda'), old.currency, p.currency); add(L('Plan'), L('Inicio'), old.plan_start, p.plan_start);
     CRITERIA.forEach(function (c) { add(L('Pesos'), c[1], old.weights[c[0]], p.weights[c[0]]); });
     var was = {}; old.opportunities.forEach(function (o) { was[o.id] = o; });
@@ -334,7 +345,7 @@
     return { changes: out, results: results, plan: plan };
   }
 
-  return { lang: lang, LOCALE: LOCALE, CORE_KEYS: CORE_KEYS, SCHEMA: SCHEMA, LIMITS: LIMITS, BASIS: BASIS, NATURE: NATURE, STANCE: STANCE, LADDER: LADDER, PLANT: PLANT, OPP: OPP, ECON: ECON, ECON_GROUPS: ECON_GROUPS, CHECK_TEXT: CHECK_TEXT, LISTS: LISTS, TEST: TEST, RATINGS: RATINGS, DECISION: DECISION, CRITERIA: CRITERIA, ACTION: ACTION, ACTION_STATUS: ACTION_STATUS, OVERRIDE: OVERRIDE, TRACK: TRACK,
+  return { lang: lang, LOCALE: LOCALE, CORE_KEYS: CORE_KEYS, SCHEMA: SCHEMA, LIMITS: LIMITS, BASIS: BASIS, NATURE: NATURE, STANCE: STANCE, LADDER: LADDER, PLANT: PLANT, OPP: OPP, REPORT: REPORT, ECON: ECON, ECON_GROUPS: ECON_GROUPS, CHECK_TEXT: CHECK_TEXT, LISTS: LISTS, TEST: TEST, RATINGS: RATINGS, DECISION: DECISION, CRITERIA: CRITERIA, ACTION: ACTION, ACTION_STATUS: ACTION_STATUS, OVERRIDE: OVERRIDE, TRACK: TRACK,
     isNum: isNum, clone: clone, uid: uid, validDate: validDate, addDays: addDays, daysBetween: daysBetween, localToday: localToday, httpsUrl: httpsUrl, optionLabel: optionLabel, checkValue: checkValue, parseNumber: parseNumber, emptyRecord: emptyRecord, newRow: newRow, newOpportunity: newOpportunity, newProject: newProject, validateProject: validateProject, canonical: canonical, sha256: sha256, issueProblems: issueProblems, createSnapshot: createSnapshot, verifySnapshot: verifySnapshot, freezeSnapshots: freezeSnapshots, exportJson: exportJson, parseImport: parseImport, copyProject: copyProject, csvCell: csvCell, csv: csv, compare: compare };
   }
   return { en: build('en'), es: build('es') };

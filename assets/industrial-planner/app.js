@@ -227,7 +227,7 @@
     return h || `<p class="na">${tx('No records.', 'Sin registros.')}</p>`;
   }
   const add = (list, label, type) => btn('add-row', label, `data-list="${list}"${type ? ` data-type="${type}"` : ''}`);
-  const SEC_ICO = { part: 'cards', econ: 'calculator', evidence: 'caliper', market: 'people', test: 'test', decision: 'decision' };
+  const SEC_ICO = { part: 'cards', econ: 'calculator', evidence: 'caliper', market: 'people', test: 'test', decision: 'decision', report: 'report' };
   const section = (id, title, inner) => `<details class="idp-sec" data-sec="${id}"${openSec[id] ? ' open' : ''}><summary>${ico(SEC_ICO[id])}<span>${title}</span></summary><div>${inner}</div></details>`;
   function vCard(o) {
     const p = S.project, b = `opportunities.${p.opportunities.indexOf(o)}`, of = (a, x) => `${a} ${tx('of', 'de')} ${x}`;
@@ -287,7 +287,9 @@
   }
   async function vReport(id) {
     const r = await reportInput(id); if (!r) return `<p class="notice error">${tx('This version could not be opened.', 'No se ha podido abrir esta versión.')}</p>`;
-    return `<style>${R.CSS}</style><div class="idp-bar noprint"><label class="idp-f"><span>${tx('Content', 'Contenido')}</span><select id="idp-rep"><option value="">${tx('Current draft', 'Borrador actual')}</option>${S.versions.map((v) => `<option value="${esc(v.id)}"${v.id === id ? ' selected' : ''}>${vName(v)}</option>`).join('')}</select></label>${btn('print', tx('Print or save PDF', 'Imprimir o guardar PDF'), '', '')}${btn('html', tx('Download HTML', 'Descargar HTML'), `data-id="${esc(id || '')}"`)}</div><div lang="${r.l}">${Rs[r.l].body(r.input)}</div>`;
+    // Texts the author adds to the draft. An issued version keeps the ones it was issued with.
+    const own = id || S.plan?.archived ? '' : (S.project.report ??= M.emptyRecord(M.REPORT), `<div class="noprint">${section('report', tx('Your text for the report', 'Tu texto para el informe'), `<p>${tx('Optional. It opens the matching chapter. State only what your sources support.', 'Opcional. Abre el capítulo correspondiente. Afirma solo lo que acreditan tus fuentes.')}</p>${fields(M.REPORT, 'report', S.project.report)}`)}</div>`);
+    return `<style>${R.CSS}</style><div class="idp-bar noprint"><label class="idp-f"><span>${tx('Content', 'Contenido')}</span><select id="idp-rep"><option value="">${tx('Current draft', 'Borrador actual')}</option>${S.versions.map((v) => `<option value="${esc(v.id)}"${v.id === id ? ' selected' : ''}>${vName(v)}</option>`).join('')}</select></label>${btn('print', tx('Print or save PDF', 'Imprimir o guardar PDF'), '', '')}${btn('html', tx('Download HTML', 'Descargar HTML'), `data-id="${esc(id || '')}"`)}</div><p class="noprint"><small>${tx('For a PDF, print from Chrome or Edge with background graphics on.', 'Para obtener un PDF, imprime desde Chrome o Edge con los gráficos de fondo activados.')}</small></p>${own}<div id="idp-doc" lang="${r.l}">${Rs[r.l].body(r.input)}</div>`;
   }
   function vTracking() {
     const p = S.project, prep = p.tracking.reduce((n, t) => n + (t.kind === 'prep' && t.minutes ? t.minutes : 0), 0), lastV = S.versions[S.versions.length - 1], issued = lastV && M.localToday(new Date(lastV.issued_at));
@@ -475,6 +477,7 @@
       if (!t.dataset.path || !edit(t)) return;
       if (t.dataset.t === 'number') t.value = show(read(t).value);
       if (t.dataset.redraw) redraw();
+      const doc = /^report\./.test(t.dataset.path) && root.querySelector('#idp-doc'); if (doc) doc.innerHTML = R.body({ project: S.project, evaluation: evaluate(), version: null, today: today() });
     });
     el.addEventListener('toggle', (e) => { if (e.target.dataset?.sec) openSec[e.target.dataset.sec] = e.target.open; }, true);
   }

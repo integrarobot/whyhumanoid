@@ -47,7 +47,7 @@ export function industrialRoutes({ db, config, provider, requireSession, fetchPu
       if (versionId !== null && !new RegExp(`^${VERSION}$`).test(versionId)) throw new HttpError(404, 'version_not_found');
       const r = await planReport(db, account, m[1], now, { ...o, versionId, language: lang(request) });
       // A download, and inert even if a browser is made to open it on this origin.
-      return new Response(r.html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'content-disposition': `attachment; filename="industrial-report-${m[1]}-${r.suffix}.html"`, 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox", 'cache-control': 'private, no-store', vary: 'Authorization, Cookie', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' } });
+      return new Response(r.html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'content-disposition': `attachment; filename="industrial-report-${m[1]}-${r.suffix}.html"`, 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox", 'cache-control': 'private, no-store', vary: 'Authorization, Cookie', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' } });
     }),
     // The planning assistant: the same provider, consent rule, daily budget and catalogue scope as the Deployment Planner.
     route('GET', '/assistant', async (account, request, now) => privateJson(200, {

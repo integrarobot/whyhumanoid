@@ -4012,7 +4012,7 @@
 
   // ---- Industrial Diversification Planner (21 Dec 2026, assets/industrial-planner/) ----
   // Its files load the first time the section opens. IDP_V changes with their content (tools/test-industrial-planner.mjs).
-  const IDP_V = 'e08656777fee';
+  const IDP_V = '07bea4b36e5b';
   const plSwitch = '<nav class="pl-tabs" aria-label="Planners"><a href="#planner" aria-current="page">Deployment Planner</a><a href="#industrial">Industrial Diversification Planner</a></nav>';
   let idpFiles = null;
   function idpLoad() {
@@ -4020,7 +4020,7 @@
     const add = (tag, attrs) => new Promise((resolve, reject) => { const n = Object.assign(document.createElement(tag), attrs); n.onload = resolve; n.onerror = () => { n.remove(); reject(new Error('not loaded')); }; document.head.append(n); });
     idpFiles ??= (async () => {
       await add('link', { rel: 'stylesheet', href: `/assets/industrial-planner/app.css?v=${IDP_V}` });
-      for (const f of ['economics-core', 'industrial-planner/text', 'industrial-planner/model', 'industrial-planner/calc', 'industrial-planner/report', 'industrial-planner/examples', 'industrial-planner/app']) await add('script', { src: `/assets/${f}.js?v=${IDP_V}` });
+      for (const f of ['economics-core', 'industrial-planner/text', 'industrial-planner/model', 'industrial-planner/calc', 'industrial-planner/fonts', 'industrial-planner/report', 'industrial-planner/examples', 'industrial-planner/app']) await add('script', { src: `/assets/${f}.js?v=${IDP_V}` });
     })().catch((e) => { idpFiles = null; throw e; });
     return idpFiles;
   }
