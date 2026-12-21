@@ -1,3 +1,4 @@
+import { otherField } from './model-field.mjs';
 // Other Robots, task-led section (Javier, 1 Dec 2026, phase 1): the landing /other-robots/, six family pages, the model
 // directory and model pages, the cases and providers pages and the workflow pages, rendered only from the public
 // snapshot data/other-robots/atlas.json (tools/export-other-robots.mjs, from six optional master tabs). The legacy list
@@ -347,7 +348,7 @@ export function renderModelProfile(m, x, { asSection = false } = {}) {
     ['Website', x.official_url ? ext(x.official_url) : na('Not recorded')],
   ];
   return `${asSection ? `<section class="orx-sec" id="model-profile"><h2>Model profile</h2>` : ''}
-<dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>
+${otherField(x,cases,h)}<dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>
 <${h}>Capabilities as the sources state them</${h}>${x.capabilities?.length ? `<ul>${x.capabilities.map((c) => `<li>${esc(c)}</li>`).join('')}</ul><p class="key">Maker statements or results as their sources report them, not verified by Why Humanoid?.</p>` : `<p>${na('No capability recorded')}</p>`}
 <${h}>Requirements</${h}>${x.requirements?.length ? `<ul>${x.requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : `<p>${na()}</p>`}
 <${h}>With humanoids</${h}><p><b>${esc(HUMANOID_RELATIONSHIP[hr.kind] ?? '')}.</b> ${esc(hr.note ?? '')}</p>
