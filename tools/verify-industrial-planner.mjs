@@ -114,6 +114,18 @@ try {
   await go(`#industrial/${id}/cards/pla-guia`, 'Terms, costs'); await set('[data-path="opportunities.0.econ.buyer_tooling.value"]', '50'); await has('Prepare the quotation', '#idp-live'); await has('Saved in your account', '#idp-save');
   await js('location.hash="#industrial/"+location.hash.split("/")[1]+"/versions"'); await has('Compare with now'); await click('.idp .pl-list a[href*="/versions/idv_"]'); await has('Tooling paid by the buyer'); await has('Resolve the blockers → Prepare the quotation'); await shot('06-compare');
   await js('history.back()'); await has('Read report'); await click('.idp .pl-list a[href*="/report/"]'); await has('Version 1, First <b>delivery</b>'); await has('36.4 months', '.rep'); await shot('07-report');
+  // Author text: saved with the draft, shown at once, absent from the issued version.
+  await go(`#industrial/${id}/report`, 'Your text for the report'); await js('document.querySelector("[data-sec=report]").open=true'); await set('[data-path="report.summary"]', 'Quote the cable guide first.');
+  await has('Quote the cable guide first.', '#idp-doc .memo'); await has('Saved in your account', '#idp-save'); await reload('Quote the cable guide first.');
+  assert.ok(await js('document.querySelectorAll("#idp-doc figure svg[role=img]").length===2'), 'charts');
+  // On paper: A4, the workspace hidden, nothing wider than the page and no blank page.
+  await send('Emulation.setEmulatedMedia', { media: 'print' }); await send('Emulation.setDeviceMetricsOverride', { width: 673, height: 1000, deviceScaleFactor: 1, mobile: false });
+  assert.equal(await js('[...document.querySelectorAll("body *")].filter(e=>e.offsetParent&&!e.closest(".rep")&&!e.querySelector(".rep")&&e.innerText?.trim()).length'), 0, 'only the report is printed');
+  assert.equal(await js('[...document.querySelectorAll(".rep section *")].filter(e=>e.getBoundingClientRect().right>document.querySelector(".rep").getBoundingClientRect().right+1).length'), 0, 'print overflow');
+  assert.ok(await js('document.querySelector(".rep .cover svg").getBoundingClientRect().height>0&&document.querySelector(".rep .cover").offsetHeight>980'), 'the cover is printed as a full page');
+  await send('Emulation.setEmulatedMedia', { media: '' }); await send('Emulation.clearDeviceMetricsOverride');
+  const pdf = Buffer.from((await send('Page.printToPDF', { preferCSSPageSize: true, printBackground: true })).data, 'base64').toString('latin1'), pages = pdf.match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+  assert.ok(pages >= 6 && pages <= 20, `PDF pages: ${pages}`); assert.match(pdf, /\/MediaBox\s*\[0 0 59[45][.\d]* 84[12]/);
   if (shots) writeFileSync(path.join(shots, 'report.pdf'), Buffer.from((await send('Page.printToPDF', { preferCSSPageSize: true, printBackground: true })).data, 'base64'));
 
   step = 'files';

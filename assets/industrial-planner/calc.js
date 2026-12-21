@@ -97,6 +97,21 @@
     return { unit_cost: unit === null ? { status: 'not_estimable', missing: miss(varIds) } : ok(unit), margin: margin, capacity: capacity, hours_required: required, initial: initial, annual: annual, break_even: breakEven, break_even_invest: breakEvenInvest, min_price: minPrice, payback: payback, net_horizon: netHorizon, table: table, notes: notes, missing: miss(annualIds.concat(invest)) };
   }
 
+  // How the result over the horizon moves when one input changes and the rest stay. Calculated with the evaluation, so an
+  // issued version stores it and is never recalculated. Null when the base case is not estimable.
+  var DRIVERS = [['price', 10], ['volume', 20], ['cycle', 20], ['rate', 10], ['material', 20], ['investment', 20]];
+  function sensitivity(o, eco) {
+    if (eco.net_horizon.status !== 'ok') return null;
+    var run = function (changes) {
+      var q = { econ: {} };
+      M.ECON.forEach(function (f) { q.econ[f.id] = { value: o.econ[f.id].value }; });
+      changes.forEach(function (c) { (c[0] === 'investment' ? ['capex', 'tooling', 'qualification_cost'] : [c[0]]).forEach(function (k) { var v = q.econ[k].value * (1 + c[1] / 100); q.econ[k].value = k === 'volume' ? Math.round(v) : v; }); });
+      var e = economics(q, []); return { net: e.net_horizon.value, payback: e.payback.status === 'ok' ? e.payback.value : null, status: e.payback.status };
+    };
+    var worst = [['price', -10], ['volume', -20], ['cycle', 20]];
+    return { base: eco.net_horizon.value, drivers: DRIVERS.map(function (d) { return { key: d[0], change: d[1], down: run([[d[0], -d[1]]]), up: run([[d[0], d[1]]]) }; }), combined: { changes: worst, result: run(worst) } };
+  }
+
   // Evidence counts only when it can be traced: a statement, a level, a source and a date. A hypothesis scores 0 and an
   // inference at most 1, whatever level is chosen. Contradicting evidence never adds; it blocks until resolved.
   function counts(e) { return !!(e.statement.trim() && e.level && e.source.trim() && e.date); }
@@ -203,7 +218,7 @@
     var rows = p.opportunities.map(function (o) {
       var volumes = o.volumes.slice(), v = o.econ.volume.value; if (isNum(v) && v > 0 && volumes.indexOf(v) < 0) volumes.push(v);
       var eco = economics(o, volumes), s = scores(o, eco, p.investment_ceiling);
-      return { id: o.id, title: o.title, status: o.decision.status, reason: o.decision.reason, economics: eco, scores: s, score: range(s, p.weights), assessment: assess(o, eco, s, p.investment_ceiling), rank: null };
+      return { id: o.id, title: o.title, status: o.decision.status, reason: o.decision.reason, economics: eco, scores: s, score: range(s, p.weights), sensitivity: sensitivity(o, eco), assessment: assess(o, eco, s, p.investment_ceiling), rank: null };
     });
     var order = { active: 0, postponed: 1, discarded: 2 };
     rows.sort(function (a, b) {
@@ -214,7 +229,7 @@
     var retired = Object.keys(p.action_overrides).filter(function (k) { return !live[k]; }).map(function (k) { var o = p.action_overrides[k]; return { key: k, title: o.title, owner: o.owner, status: o.status, note: o.note }; });
     return M.clone({ language: lang, evaluated_on: today || '', opportunities: rows, actions: actions, retired_actions: retired });
   }
-  return { economics: economics, minVolume: minVolume, evaluate: evaluate, evidenceCounts: counts, LABEL: LABEL, ADVICE: ADVICE, fmt: fmt, fmtUp: fmtUp };
+  return { economics: economics, sensitivity: sensitivity, minVolume: minVolume, evaluate: evaluate, evidenceCounts: counts, LABEL: LABEL, ADVICE: ADVICE, fmt: fmt, fmtUp: fmtUp };
   }
   return { en: build('en'), es: build('es') };
 });

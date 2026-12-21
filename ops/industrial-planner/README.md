@@ -45,7 +45,7 @@ Limits: 50 plans per account, 700 KB per working plan, 1.8 MB per version, 6.5 M
 
 ## Code
 
-- `assets/industrial-planner/`: record model, calculations, report, examples, dictionary, workspace and styles. The browser
+- `assets/industrial-planner/`: record model, calculations, report, its fonts, examples, dictionary, workspace and styles. The browser
   and the Worker run the same model, calculations and report. The base formula is `assets/economics-core.js`.
 - `server/src/planner/industrial/`: `plans.js` (storage and access), `routes.js` (`/v1/industrial-planner/…`),
   `assistant.js` (context, instructions and answer checks).
@@ -54,6 +54,28 @@ Limits: 50 plans per account, 700 KB per working plan, 1.8 MB per version, 6.5 M
 
 After editing a file of `assets/industrial-planner/` or `economics-core.js`: run the core tests, copy the hash they ask for
 into `IDP_V` in `server/public/premium.js`, then `node tools/build-app.mjs`.
+
+## Report
+
+`report.js` writes the report for the app, the API and the downloaded file. Dark A4 pages with the house logo, colours and
+type: cover, decision, plant, comparison (with postponed and discarded parts), one chapter per part, market by country,
+economic scenario, pilot, 90-day plan, inputs, sources and method.
+
+- Evidence and economics stay apart. The decision page shows no amounts; a blocker that comes from the calculation is
+  introduced as such. The economic chapter opens with how many inputs are measured or quoted.
+- A company marked as possible is a contact to propose, never a customer. Companies are grouped by their recorded country.
+- Sources are numbered in order of first use and each number links to its page (https only).
+- Optional fields, added on 21 December 2026 within contract 1: `report` (summary, strategy, market, economics, pilot; paid
+  part, edited in the Report tab), `analysis` on a card and `country` on a buyer. Files and versions without them stay valid
+  and keep their digest. A Worker older than this change refuses a file that has them, so the Worker is deployed first.
+- Sensitivity (one input at a time, and price, volume and cycle together) is calculated with the evaluation and stored in the
+  version. An earlier version says it has none; it is never recalculated. Its stored content is unchanged, shown in the
+  current layout.
+- `fonts.js` holds the brand fonts for the downloaded file, which makes no network request. The app page uses its own.
+- PDF: print from Chrome or Edge with background graphics on. Other browsers may leave white margins and no page numbers.
+
+To review a report outside the app: `documentHtml({ project, evaluation, version: null, today })` with `calc.js` and
+`report.js` in Node, then print the HTML from Chrome.
 
 ## Assistant
 

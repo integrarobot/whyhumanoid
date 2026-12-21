@@ -34,13 +34,14 @@ export const languageOf = (v) => (v === 'es' ? 'es' : 'en');
 const blankEcon = () => Models.en.newOpportunity('x').econ;
 const defaults = () => { const p = Models.en.newProject('x', '2026-01-01T00:00:00.000Z'); return { weights: p.weights, investment_ceiling: null, actions: [], action_overrides: {}, tracking: [] }; };
 // What an account without an active Planner reads: the free parts, with the rest blank.
-export const redact = (p) => ({ ...p, ...defaults(), opportunities: p.opportunities.map((o) => ({ ...o, econ: blankEcon(), volumes: [] })) });
+export const redact = ({ report, ...p }) => ({ ...p, ...defaults(), opportunities: p.opportunities.map((o) => ({ ...o, econ: blankEcon(), volumes: [] })) });
 // What that account may write: its free parts over the stored plan. A card it removes takes its own economics with it.
 export function mergeFree(stored, incoming) {
   const was = new Map(stored.opportunities.map((o) => [o.id, o]));
   const ids = new Set(incoming.opportunities.map((o) => o.id));
+  const { report, ...free } = incoming; // the text of the report belongs to the paid part
   return {
-    ...incoming, currency: stored.currency, plan_start: stored.plan_start, investment_ceiling: stored.investment_ceiling, weights: stored.weights,
+    ...free, ...(stored.report ? { report: stored.report } : {}), currency: stored.currency, plan_start: stored.plan_start, investment_ceiling: stored.investment_ceiling, weights: stored.weights,
     action_overrides: stored.action_overrides, tracking: stored.tracking,
     actions: stored.actions.map((a) => (a.opportunity && !ids.has(a.opportunity) ? { ...a, opportunity: '' } : a)),
     opportunities: incoming.opportunities.map((o) => ({ ...o, econ: was.get(o.id)?.econ ?? blankEcon(), volumes: was.get(o.id)?.volumes ?? [] })),
@@ -147,6 +148,7 @@ function changeSummary(a, b) {
   for (const o of b.opportunities) { const w = was.get(o.id); if (!w) out.push(`Card added: ${o.title}`); else if (!same(w, o)) out.push(`Card “${o.title}”`); was.delete(o.id); }
   for (const o of was.values()) out.push(`Card removed: ${o.title}`);
   if (!same([a.actions, a.action_overrides, a.plan_start], [b.actions, b.action_overrides, b.plan_start])) out.push('90-day plan');
+  if (!same(a.report ?? null, b.report ?? null)) out.push('Report text');
   if (!same(a.tracking, b.tracking)) out.push('Tracking');
   return `Changed: ${out.slice(0, 5).map((s) => s.slice(0, 90)).join('; ') || 'project data'}${out.length > 5 ? ` and ${out.length - 5} more` : ''}`;
 }

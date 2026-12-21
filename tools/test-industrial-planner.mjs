@@ -195,7 +195,7 @@ test('digest matches Node crypto', () => {
 
 // ---- Both languages ----
 const LANGS = ['en', 'es'];
-const FILES = ['text', 'model', 'calc', 'report', 'examples', 'app'].map((f) => `assets/industrial-planner/${f}.js`);
+const FILES = ['text', 'model', 'calc', 'fonts', 'report', 'examples', 'app'].map((f) => `assets/industrial-planner/${f}.js`);
 
 test('every text has an English version with the same placeholders, and none is left untranslated', () => {
   const marks = (t) => (t.match(/\{\d\}/g) ?? []).sort().join();
@@ -238,6 +238,68 @@ test('English number entry refuses a decimal comma instead of guessing', () => {
   const E = Models.en;
   for (const [t, v] of [['12.5', 12.5], ['1,250', 1250], ['1,234.56', 1234.56], ['0.125', 0.125], ['', null], ['60000', 60000]]) assert.equal(E.parseNumber(t).value, v, t);
   for (const t of ['12,5', '1.234,56', 'abc', '1,2,3', '1e5']) assert.ok(E.parseNumber(t).error, t);
+});
+
+// ---- The report ----
+const visible = (h) => h.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+const html = (l, p, version = null, evaluation = Calcs[l].evaluate(p, DAY)) => Reports[l].documentHtml({ project: p, evaluation, version, today: DAY });
+
+test('a project or version from before the report fields stays valid, with the same digest, and still renders', () => {
+  for (const l of LANGS) {
+    const p = Examples[l].machining();
+    for (const o of p.opportunities) { delete o.analysis; for (const b of o.buyers) delete b.country; }
+    assert.deepEqual(Models[l].validateProject(p), []);
+    const ev = Calcs[l].evaluate(p, DAY); for (const r of ev.opportunities) delete r.sensitivity; // as stored before 21 Dec 2026
+    const v = Models[l].createSnapshot(p, ev, 'old', '', NOW), digest = v.sha256, h = html(l, v.content.project, v, v.content.evaluation);
+    assert.equal(Object.hasOwn(v.content.project, 'report'), false); assert.equal(v.sha256, digest); assert.ok(Models[l].verifySnapshot(v));
+    assert.match(h, l === 'es' ? /No se recalcula/ : /It is not recalculated/); assert.doesNotMatch(visible(h), /undefined|NaN/);
+    assert.match(h, l === 'es' ? /País sin indicar/ : /Country not recorded/);
+    const now = Models[l].clone(p); for (const o of now.opportunities) { o.analysis = ''; for (const b of o.buyers) b.country = ''; } now.report = Models[l].emptyRecord(Models[l].REPORT);
+    assert.deepEqual(Models[l].compare(v.content, now, Calcs[l].evaluate(now, DAY)).changes, [], 'a blank new field is not a change');
+  }
+});
+
+test('author texts are optional, validated, escaped and kept by a version', () => {
+  const p = Examples.en.machining(); p.report = { summary: 'Start with <b>the shaft</b>.' };
+  assert.deepEqual(Models.en.validateProject(p), []);
+  const v = Models.en.createSnapshot(p, Calcs.en.evaluate(p, DAY), '', '', NOW); p.report.summary = 'Changed';
+  const h = html('en', v.content.project, v, v.content.evaluation); assert.match(h, /Start with &lt;b&gt;the shaft/); assert.doesNotMatch(h, /Changed/);
+  p.report.claim = 'x'; assert.ok(Models.en.validateProject(p).length); p.report = null; assert.ok(Models.en.validateProject(p).length);
+});
+
+test('sensitivity is the calculation itself with one input changed, and null when the base is unknown', () => {
+  const p = X.machining(), o = opp(p, 'mec-eje'), s = row(p, 'mec-eje').sensitivity, q = M.clone(o);
+  assert.equal(s.base, row(p, 'mec-eje').economics.net_horizon.value);
+  q.econ.price.value *= 0.9; near(s.drivers.find((d) => d.key === 'price').down.net, C.economics(q, []).net_horizon.value);
+  q.econ.volume.value *= 0.8; q.econ.cycle.value *= 1.2; near(s.combined.result.net, C.economics(q, []).net_horizon.value, 1e-4);
+  assert.equal(row(X.plastics(), 'pla-yema').sensitivity, null);
+});
+
+test('the report keeps evidence apart from the scenario, and names no contact as a customer', () => {
+  const p = X.plastics(); p.opportunities[0].buyers[0].status = 'possible'; const h = html('es', p), at = (t) => h.indexOf(`<h2>${t}</h2>`);
+  assert.ok(at('Decisión') > 0 && at('Decisión') < at('Comparación de piezas') && at('Mercado y competencia') < at('Escenario económico') && at('Escenario económico') < at('Fuentes y método'));
+  const memo = visible(h.slice(at('Decisión'), at('La planta'))); assert.doesNotMatch(memo, /EUR/); assert.match(memo, /Según el escenario económico: La inversión se recupera/);
+  assert.match(h, /0 de \d+ datos económicos están medidos o presupuestados/); assert.match(h, /Ninguna de estas empresas consta como cliente/);
+});
+
+test('sources are numbered once, linked only over https, and the file needs no network', () => {
+  const p = X.machining(), url = 'https://example.com/a?b=1&c=2';
+  for (const o of p.opportunities) { o.evidence[0].url = url; o.evidence[0].source = 'Doc'; }
+  const h = html('es', p), list = h.slice(h.indexOf('<ol class="src">'));
+  assert.equal(list.split('>https://example.com/a?b=1&amp;c=2<').length, 2); assert.ok(h.includes('class="cite" href="https://example.com/a?b=1&amp;c=2"'));
+  assert.ok(!/\ssrc=|@import|url\((?!data:font)/.test(h)); assert.ok([...h.matchAll(/href="([^"]*)/g)].every((m) => m[1].startsWith('https://')));
+});
+
+test('every printed page has the same margins', () => {
+  assert.equal(Reports.en.CSS.match(/@page[^@]*?margin:/g).length, 1); assert.doesNotMatch(Reports.en.CSS, /@page idpcover\{margin/);
+});
+
+test('extreme plans still give a complete report: nothing entered, thirty cards, a loss, long names', () => {
+  for (const l of LANGS) {
+    const E = Models[l], p = E.newProject('N'.repeat(300), NOW); assert.doesNotMatch(visible(html(l, p)), /undefined|NaN|Infinity/);
+    for (let i = 0; i < 30; i += 1) { const o = E.clone(Examples[l].machining().opportunities[i % 2]); o.id = `c_${i}`; o.econ.price.value = i; o.econ.ramp_months.value = i * 2; p.opportunities.push(o); }
+    assert.doesNotMatch(visible(html(l, p)), /undefined|NaN|Infinity/);
+  }
 });
 
 // ---- The app ----

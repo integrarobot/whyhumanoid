@@ -167,7 +167,7 @@ test('reports and spreadsheets: escaped, inert, in both languages', async () => 
   assert.equal(r.status, 200);
   assert.equal(/<script/i.test(r.body), false); assert.ok(r.body.includes('&lt;script&gt;'));
   assert.match(r.headers.get('content-disposition'), /attachment/); assert.match(r.headers.get('content-security-policy'), /sandbox/);
-  assert.match(r.body, /90-day plan/);
+  assert.match(r.body, /90-day plan/); assert.match(r.headers.get('content-security-policy'), /default-src 'none'.*font-src data:/); assert.match(r.body, /<h2>Economic scenario<\/h2>/);
   assert.match((await a.call('GET', `/plans/${v.plan.id}/report.html?lang=es`)).body, /Plan de 90 días/);
   assert.match((await a.call('GET', `/plans/${v.plan.id}/export/priorities.csv`)).body, /"'=HYPERLINK/);
   assert.equal((await a.call('GET', `/plans/${v.plan.id}/report.html?version=x`)).status, 404);
