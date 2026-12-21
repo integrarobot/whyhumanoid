@@ -7896,6 +7896,15 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_edion": {
+      "slugs": [
+        "edion"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_edion"
+      ]
     }
   },
   "other_robots": {
@@ -10639,6 +10648,9 @@
     ],
     "dep_b_loony_bunting": [
       "b-loony-bunting"
+    ],
+    "dep_edion_namba_humanoid_retail_pilot": [
+      "edion-namba-humanoid-retail-pilot"
     ]
   },
   "software": [

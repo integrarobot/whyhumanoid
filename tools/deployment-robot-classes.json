@@ -444,6 +444,15 @@
    "other_robots_model_id": null,
    "basis": "Collaborative arm at a sewing station.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Humanoid trial units (exact models not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "EDION explicitly describes humanoid trial units at Namba. This records their stated form only; manufacturer, exact model and version remain undisclosed.",
+   "review_state": "reviewed"
   }
  ]
 }

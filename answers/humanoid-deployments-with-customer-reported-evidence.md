@@ -1,8 +1,8 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-162f5895c57a` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-1cbb8615cdec` · Editorial review 2026-12-07 by Claude
 
-42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 93 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
+42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 94 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
 ## Cases with a customer-reported record and a catalogue humanoid
 
@@ -51,6 +51,7 @@
 
 ## Listed separately (robot not resolved to a catalogue humanoid)
 
+- [EDION](<https://whyhumanoid.com/deployments/edion-namba-humanoid-retail-pilot/>): Humanoid trial units (exact models not disclosed) (version as recorded: Not disclosed)
 - [GXO Logistics](<https://whyhumanoid.com/deployments/locus-gxo-roermond-gbbrands-2026/>): Locus Robotics Locus mobile robots (model not disclosed) (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-frederick/>): Automated fulfillment system (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-groveland/>): Automated fulfillment system (version as recorded: Not disclosed)
@@ -147,7 +148,7 @@
 
 ## How this answer is derived
 
-- Universe: all 714 public Deployments records in 294 cases (one case per deployment id). 201 records in 135 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 717 public Deployments records in 295 cases (one case per deployment id). 202 records in 136 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.

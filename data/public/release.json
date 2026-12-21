@@ -1,11 +1,11 @@
 {
  "version": 1,
- "release_id": "676b22132dbca5690a11850c6cc4d5ef3f0824d5dc486723f77a56908949402e",
+ "release_id": "e0f4365939399185fcc5b5a03810bf6b9ec0a9f747f92678c24939e7844455df",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
   "humanoids": "2642bfc3e3c35c2b7846c35b2c3c37ea7703542dfa0dc9d7a120216139c40d7f",
-  "deployments": "5732c259c4bfcda1dd54e7a722c39812c813c51b128f47a232cbe36f1044b7a2",
+  "deployments": "39917406ae44ffffc411768488ed46d2eb8a45b90cec03a6744c82427ba8b276",
   "hardware": "5e8015794f480337a419a9913a3ff0ef0bca5258ec447b18929b9ec9baf25452",
   "integrators": "95e19537aa00b2bcb6a8e7586a72c9352544bb9ad3dc3e9e9abac2bb96786a7c",
   "datasets": "d359d1e16d0c106de0bd6546fdccc9a5ca28bd683daece20c3222c6f948de416",
@@ -13,13 +13,13 @@
   "reports": "c22e864e088a29bc598be38cff05fe728722784cd98a3f8848601ddf9351be35",
   "software": "86d5a37629000a6e09a4a56f08c456d67b7cd22346f6f7037b87f0375a0bc9d1",
   "simulators": "1e87e082e254cc54b8c647a9a4dc847a26c912cefc3f8b7593451f0c121f9a08",
-  "index": "a285283e616fc1be99db48d0cba7fcf1cd8f22a46b3a73333aa1a337fb847784",
+  "index": "564f03ba464bd931b1b2bc9e669202626fedf6fa6b79e3498dbea30c8a415f42",
   "otherRobots": "07edac68b39478669d09db05e131b71afb7d96cfef18a81d9e77a8cb52ebf3d5",
   "offers": "a51b5d19488f964c2f72d7be1ac1d484855697df1e42c0a7314c3ce039fa97b7"
  },
  "counts": {
   "humanoids": 262,
-  "deployments": 294,
+  "deployments": 295,
   "components": 442,
   "integrators": 70,
   "software": 209,
@@ -31,13 +31,13 @@
   "reports": 24
  },
  "deployments": {
-  "cases": 294,
-  "records": 714,
-  "dated_cases": 275,
+  "cases": 295,
+  "records": 717,
+  "dated_cases": 276,
   "undated_cases": 19,
   "status": {
    "op": 55,
-   "pilot": 102,
+   "pilot": 103,
    "ann": 51,
    "unc": 67
   }

@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-21",
  "counts": {
-  "cases": 294,
+  "cases": 295,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -35376,6 +35376,32 @@
    "status_detail": "Operation claimed by the vendor, unconfirmed",
    "status_as_of": null,
    "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_edion_namba_humanoid_retail_pilot",
+   "outcome": null,
+   "path": "/deployments/edion-namba-humanoid-retail-pilot/",
+   "organisations": [
+    {
+     "id": "org_edion",
+     "name": "EDION",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Humanoid trial units (exact models not disclosed)"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-12-18",
+   "reported_by": "customer_confirmed",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

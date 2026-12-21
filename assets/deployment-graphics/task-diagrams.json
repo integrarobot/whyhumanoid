@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-21T15:38:20.245Z",
+  "catalogue_snapshot": "2026-12-21T17:44:38.491Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [
@@ -1904,6 +1904,58 @@
           "title": "智元精灵G2机器人落地蓝思科技手机测试产线",
           "url": "https://www.chnfund.com/article/AR143535eb-3e73-1194-5fb0-3a250f527963",
           "date": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/edion-namba-humanoid-retail-pilot/#task-diagram",
+      "title": "EDION Namba: press preview and announced store trial",
+      "steps": [
+        {
+          "label": "Announced store trial",
+          "explanation": "On December 18, EDION announced a trial from December 19 at its Namba store in Osaka. Two trial humanoids have separate roles: counter guidance and selected-product explanations within a designated area.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Provider attribution",
+          "explanation": "Happyell covered the December 18 press preview and attributed the product demonstrator to Donut Robotics and the counter robot to THERE REBO. These are the reporter's provider attributions; EDION's announcement does not identify the exact models.",
+          "basis": "cited_source",
+          "reference": 2
+        },
+        {
+          "label": "Press demonstration limits",
+          "explanation": "In MBS's December 18 report, an EDION NEXT manager said preparing explanations for two products took trial and error and that the system could not answer general questions. This describes the press demonstration, without establishing later store performance.",
+          "basis": "cited_source",
+          "reference": 3
+        },
+        {
+          "label": "Check the store trial",
+          "explanation": "Obtain dated evidence after the scheduled start, identify both units and record accepted answers, failed requests and staff interventions separately for each function.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which exact units served shoppers after the scheduled start, with what staff assistance and measured answer accuracy?",
+      "safety": "Proposed checks: visitor separation, stopping and staff recovery for each unit; network access, audio/video notices, consent and data retention. The sources do not establish these controls.",
+      "refs": [
+        {
+          "publisher": "EDION",
+          "title": "Announcement of the Namba humanoid store-guidance trial",
+          "url": "https://www.edion.co.jp/system/files/news-release/pdf/ja/2026-12/20261218_pr_2.pdf",
+          "date": "2026-12-18"
+        },
+        {
+          "publisher": "Happyell",
+          "title": "On-site coverage of the EDION Namba press preview",
+          "url": "https://happyell.co.jp/video/UWNh7YZtbdw",
+          "date": "2026-12-18"
+        },
+        {
+          "publisher": "MBS News",
+          "title": "EDION humanoid press demonstration and the limits of product explanations",
+          "url": "https://newsdig.tbs.co.jp/articles/mbs/3168609?display=1",
+          "date": "2026-12-18"
         }
       ]
     }
