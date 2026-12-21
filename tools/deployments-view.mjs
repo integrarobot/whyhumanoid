@@ -1,3 +1,4 @@
+import { commercialAlerts } from './commercial-alerts-view.mjs';
 // Deployments, complete public listing (Javier, 24 Nov 2026): every deployment case with its public summary, basic
 // search and filters, adoption views from the same cases, and one permanent page per case (/deployments/<slug>/).
 // Built only from the public Deployments rows (data/preview/deployments.json: the fields of server/src/access/fields.js)
@@ -176,7 +177,7 @@ export function renderHomeAdoption(cases, companies, snapshot) {
   return renderAdoptionSummary(cases, { home: true, snapshot, table });
 }
 
-export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', documentation = '', robotTypes = '', offersPath = null }) {
+export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', documentation = '', robotTypes = '', commercial = '', offersPath = null }) {
   const byStatus = statusCounts(cases.filter((c) => c.status.dated));
   const operation = deploymentOperationCases(cases, snapshot);
   const sectors = sectorCounts(cases);
@@ -187,8 +188,8 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
   return `${head}
 <p class="lede-2">We bring together <b>${records} evidence records</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several evidence records may describe the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
 <p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
-<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
-${robotTypes ? `${robotTypes}\n` : ''}${programmes}
+<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${commercial ? '<a href="#buyers">Buyers and orders</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#commercial-alerts">Commercial alerts</a><a href="#deal-model">Buyer and provider economics</a><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
+${robotTypes ? `${robotTypes}\n` : ''}${commercial ? `${commercial}\n` : ''}${programmes}
 ${dataPilot ? `${dataPilot}\n` : ''}${offer}
 ${documentation}
 ${renderAdoptionSummary(cases)}
@@ -196,6 +197,7 @@ ${renderHomeDeploymentOperation(operation)}
 ${renderOperationCaseLists(operation)}
 ${renderAgenteFramework()}
 ${safety ? `${safety}\n` : ''}${renderEconomics({ offersPath })}
+${commercialAlerts()}
 ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
 <form class="dc-filters" id="dc-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Agility, BMW, Digit"></label>

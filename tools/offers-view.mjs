@@ -79,6 +79,20 @@ function card(m, o) {
 }
 
 // /offers/
+function commercialPrecedents(m) {
+  const file = new URL('../data/deployments/commercial.json',import.meta.url);
+  if (!existsSync(file)) return '';
+  const cases = JSON.parse(readFileSync(file,'utf8')).cases;
+  const links = [['Spot','Boston Dynamics',['off_boston_dynamics_spot_lease','off_boston_dynamics_spot_purchase']],['Moxi','Diligent Robotics',['off_diligent_moxi_hospital_raas']]];
+  return `<details id="offer-precedents"><summary>Compare published offers with field evidence for Spot and Moxi</summary>
+  <p>These are model-family examples. A case does not establish that the operator bought this version or paid the advertised rate. Unknown dates and territories need supplier confirmation.</p>
+  ${links.map(([model,maker,ids])=>{
+    const offers=m.offers.filter(o=>ids.includes(o.id));
+    const sites=cases.filter(c=>c.robots.includes(model)&&c.suppliers.includes(maker));
+    return `<h3>${esc(maker)} · ${esc(model)}</h3><ul>${offers.map(({path,v})=>`<li><a href="${esc(path)}">${esc(v.title)}</a> · ${esc(v.offer_version_id)} · Territory: ${esc(v.territories.join(', ')||'unknown')} · From ${esc(v.valid_from||'unknown')} to ${esc(v.valid_to||'unknown')}</li>`).join('')}</ul><ul>${sites.map(c=>`<li><a href="${esc(c.path)}">${esc(c.organisations.map(o=>o.name).join(', '))}</a> · ${esc(c.countries.join(', ')||'country unknown')} · Source date: ${esc(c.status_as_of||'unknown')}</li>`).join('')}</ul>`;
+  }).join('')}</details>`;
+}
+
 export function renderOffersIndex(m) {
   const tasks = [...new Set(m.offers.map((o) => o.v.task_ref).filter(Boolean))].sort();
   const countries = [...new Set(m.offers.flatMap((o) => (o.v.territories ?? []).filter((t) => !t.startsWith('region:'))))].sort((a, b) => country(a).localeCompare(country(b)));
@@ -90,6 +104,8 @@ export function renderOffersIndex(m) {
   return `<p class="kicker">Commercial offers</p>
 <h1>Ways to get robot work done</h1>
 <p class="lede">Buy the equipment, rent it, subscribe to robots as a service, or pay a provider for the result: each offer as its sources state it, with its charges, who does what, the territory it claims and what is still unknown. Free to read; not a quotation, an availability check or a recommendation.</p>
+<p><a href="/deployments/#deal-model">Model the fee both sides can afford</a> · <a href="/deployments/#commercial-alerts">Look for evidence of customer commitments</a>. Match the territory, version and effective date before using a published price. A quoted tariff need not be the negotiated fee.</p>
+${commercialPrecedents(m)}
 <section class="ofr-read" aria-labelledby="ofr-read-h"><h2 id="ofr-read-h">How to read an offer</h2>
 <ul class="ofr-modes">${['equipment_purchase', 'equipment_rental', 'raas', 'robotized_service'].map((k) => `<li>${badge({ modality: k })}<span>${esc({ equipment_purchase: 'You own the robots; the offer says who maintains them.', equipment_rental: 'You use the robots for an agreed term; ownership and end-of-term options depend on the agreement.', raas: 'A recurring fee for robots and services; who operates them is stated separately.', robotized_service: 'The provider delivers a result with robots; you pay for the result or the service.' }[k])}</span></li>`).join('')}</ul>
 <p class="key">Ownership, operation and billing are separate questions: robots as a service does not mean the provider operates them, and an hourly price does not mean a rental. An empty price is unknown, never zero. Territory is what the provider states; a country where a project is documented is not service coverage. Cost comparisons sit next to <a href="/deployments/#economics">deployment economics</a>.</p>

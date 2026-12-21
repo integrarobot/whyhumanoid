@@ -134,6 +134,17 @@ ${core.TASK_FIELDS.map((s) => fieldRow(s, 'task')).join('')}${core.BASELINE_FIEL
 </section>
 </details>
 </div>
+<details id="deal-model" class="econ-calc">
+<summary>Can both buyer and provider break even?</summary>
+<p>Model a fee per accepted task in one currency for one year. Compare a first site with the same work at a second site. Only engineering effort changes. The example is fictional. Figures stay in this browser.</p>
+<p>Count only costs that disappear. Value released capacity separately. Include downtime and rejects in the accepted rate. Exclude remote assistance from the other costs. For peak cover, add standby costs to fixed service. Include removal costs in the capital charge and avoid double counting depreciation.</p>
+<form hidden autocomplete="off"><div class="econ-actions"><button type="button">Load fictional contract</button><button type="reset">Clear contract</button></div>
+<div class="econ-guide">${require('../assets/deal-economics.js').fields.map(([id,label])=>`<div class="econ-field"><label for="deal-${id}">${esc(label)}</label><input id="deal-${id}" name="${id}" type="number" step="any" min="0" required></div>`).join('')}</div>
+<div class="econ-actions"><button type="submit">Calculate both sides</button></div></form>
+<output aria-live="polite"></output>
+<p>Break-even tasks assume constant unit costs. Compare thresholds with feasible volume. Cash is upfront outlay less advance plus variable and field costs spread evenly until payment. Include prepaid engineering in cash outlay. Results are partial contributions before tax, excluding unmet work. Only include net data proceeds with documented rights. <a href="#deployment-data">Check data terms</a>.</p>
+<noscript>For each side divide annual fixed cost by positive contribution per accepted task to find break-even volume. Enable JavaScript for the interactive model.</noscript>
+</details>
 <div class="econ-sources"><h3>Further reading</h3><ul>
 <li><a href="https://corematter.com/topics/robot-deployment-reality" rel="noopener noreferrer">CoreMatter: robot deployment reality</a></li>
 <li><a href="https://read.corematter.com/p/home-robot-economics-101-what-1x" rel="noopener noreferrer">CoreMatter: home robot economics 101</a></li>

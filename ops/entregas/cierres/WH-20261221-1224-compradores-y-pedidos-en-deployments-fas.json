@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261221-1224-compradores-y-pedidos-en-deployments-fas",
+  "tarea": "Compradores y pedidos en Deployments, fases 1 y 2",
+  "origen": "Javier Martín, por el coordinador",
+  "fecha": "2026-12-21T12:24:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Página /deployments/buyers/ con 33 relaciones revisadas, los 25 programas y los 282 casos públicos. Compromiso, operación y cambios van separados, con fecha y fuente.",
+    "Datos reutilizables en data/deployments/commercial.json, enlaces desde Deployments y desde 57 fichas de caso, contrato en ops/deployments/commercial-evidence.md y paso de CI."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Compradores y pedidos (sin publicar)",
+      "url": "https://whyhumanoid.com/deployments/buyers/"
+    }
+  ],
+  "despliegue": [
+    "Sin desplegar. Implementación local en la rama commercial-evidence-21, sin commit ni PR."
+  ],
+  "verificaciones": [
+    "8 pruebas propias y 24 comprobaciones de navegador superadas, con móvil, teclado y sin JavaScript."
+  ],
+  "pendientes": [
+    "Faltan check-reserved con la exportación privada y las comprobaciones de la web completa, que esta copia parcial no permite.",
+    "Varias fuentes no se pudieron abrir. Sus condiciones no se usan y la página indica lo que falta."
+  ],
+  "siguiente_accion": "El coordinador revisa, integra con las fases posteriores, ejecuta CI y despliega."
+}

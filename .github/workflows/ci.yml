@@ -116,6 +116,8 @@ jobs:
         run: node --no-warnings tools/export-robot-history.mjs --check
       - name: Deployment case history (optional Deployment Updates tab; public projection only, append-only receipts; absent until its first reviewed export)
         run: node --no-warnings tools/export-deployment-updates.mjs --check
+      - name: Buyers and orders (reviewed commercial evidence; no plan counted as a sale, no paid field, every public case and programme covered)
+        run: node --no-warnings tools/commercial-evidence.mjs --check && node --no-warnings --test tools/test-commercial-evidence.mjs tools/test-deal-economics.mjs
       - name: Other Robots atlas (six optional tabs, strict JSON cells, vocabularies, references, sources; valid before its first export) and the icon-led task, family and category navigation
         run: node --no-warnings tools/export-other-robots.mjs --check && node --no-warnings --test tools/test-other-robots.mjs tools/test-nav-icons.mjs && node --no-warnings tools/export-robot-scope.mjs --check && node --no-warnings --test tools/test-robot-scope.mjs
       - name: Commercial offers (four optional tabs, contract 1.0.0, versions, references, sources; no unknown price as zero; comparisons without totals unless complete)
