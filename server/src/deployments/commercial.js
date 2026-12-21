@@ -10,6 +10,14 @@ import { STATUS_DETAIL, publicCases } from '../public/cases.js';
 export const COMMERCIAL_FILE = 'data/deployments/commercial.json';
 export const COMMERCIAL_PATH = '/deployments/buyers/';
 export const COMMERCIAL_VERSION = 1;
+export const OUTCOME_STAGES = Object.freeze({
+  trial: 'Trial reported', operating: 'In use', expanded: 'Use expanded', ended: 'Phase ended',
+  paused: 'Paused', planned: 'Planned', unclear: 'Unresolved',
+});
+export const PRICE_BASES = Object.freeze({
+  paid: 'Payment reported', quoted: 'Quoted rate', contract: 'Contract value', estimate: 'Estimate',
+  other: 'Other amount', unknown: 'Amount unknown',
+});
 
 // One kind per event. A commitment never implies operation, and operation never implies a purchase.
 export const EVENT_KINDS = Object.freeze({
@@ -65,10 +73,27 @@ const QUALIFIERS = ['exact', 'about', 'more_than', 'at_least', 'up_to', 'unspeci
 // review: tools/commercial-evidence.json. rows: public Deployments rows. programmes: data/deployments/programs.json.
 export function reviewProblems(review, rows, programmes) {
   const out = [];
-  if (!exact(review, ['version', 'reviewed_on', 'relationships', 'supplier_statements']) || review.version !== COMMERCIAL_VERSION || !Array.isArray(review.relationships) || !Array.isArray(review.supplier_statements)) return ['Invalid commercial review'];
+  if (!exact(review, ['version', 'reviewed_on', 'relationships', 'supplier_statements', 'outcomes']) || review.version !== COMMERCIAL_VERSION || !Array.isArray(review.relationships) || !Array.isArray(review.supplier_statements)) return ['Invalid commercial review'];
   if (!day(review.reviewed_on)) out.push('Invalid review date');
   const cases = new Set(rows.map((r) => r.deployment_id).filter(Boolean));
   const records = new Map(rows.map((r) => [r.record_id, r]));
+  const followed = new Set();
+  if (!Array.isArray(review.outcomes)) return ['Invalid outcomes'];
+  for (const x of review.outcomes) {
+    if (!exact(x, ['case_id','stage','after','price_type','price','result','reason','support','sources','checked_on'])
+      || !cases.has(x.case_id) || followed.has(x.case_id) || !Object.hasOwn(OUTCOME_STAGES, x.stage)
+      || !Object.hasOwn(PRICE_BASES, x.price_type) || !Object.hasOwn(SPEAKERS, x.support)
+      || !day(x.checked_on) || x.checked_on > review.reviewed_on || !text(x.after, 450)
+      || (x.price_type === 'unknown') !== (x.price === null)
+      || [x.price,x.result,x.reason].some(v => v !== null && !text(v, 350))
+      || !Array.isArray(x.sources) || !x.sources.length || x.sources.some(s =>
+        !exact(s, ['url','publisher','date']) || !httpsUrl(s.url) || !text(s.publisher, 160)
+        || (s.date !== null && (!sourcePeriod(s.date) || sourcePeriod(s.date).start > x.checked_on)))) {
+      out.push('Invalid follow-up: ' + x?.case_id);
+      continue;
+    }
+    followed.add(x.case_id);
+  }
   const programmeById = new Map(programmes.programs.map((p) => [p.program_id, p]));
   const ids = new Set(), eventIds = new Set(), casesSeen = new Map(), programmesSeen = new Set();
   const source = (s, at) => {
@@ -172,12 +197,13 @@ export function buildCommercial(review, rows, programmes) {
     };
   });
   const relByCase = new Map(relationships.flatMap((r) => r.cases.map((c) => [c.case_id, r])));
+  const outcomes = new Map(review.outcomes.map(o => [o.case_id, o]));
   const listed = cases.map((c) => {
     const rel = relByCase.get(c.id) ?? null;
     const events = rel?.events.filter((e) => e.case_ids.includes(c.id)) ?? [];
     const head = commitmentOf(events);
     return {
-      case_id: c.id, path: `/deployments/${c.slug}/`,
+      case_id: c.id, outcome: outcomes.get(c.id) ?? null, path: `/deployments/${c.slug}/`,
       organisations: c.organisations.map((o) => ({ id: o.id, name: o.name, role: o.role })),
       suppliers: [...new Set(c.robots.map((x) => x.manufacturer).filter(Boolean))],
       robots: [...new Set(c.robots.map((x) => x.model).filter(Boolean))],
@@ -191,7 +217,7 @@ export function buildCommercial(review, rows, programmes) {
   return {
     version: COMMERCIAL_VERSION, reviewed_on: review.reviewed_on,
     counts: {
-      cases: listed.length, relationships: relationships.length, programmes: programmes.programs.length, cases_reviewed: relByCase.size,
+      cases: listed.length, followed: outcomes.size, relationships: relationships.length, programmes: programmes.programs.length, cases_reviewed: relByCase.size,
       commitment: count([...COMMITMENT_ORDER, 'own_operations', 'not_established'], (r, k) => r.commitment.state === k),
       changes: count(Object.keys(EVENT_KINDS).filter((k) => EVENT_KINDS[k].axis === 'change'), (r, k) => r.changes.includes(k)),
     },
@@ -200,13 +226,19 @@ export function buildCommercial(review, rows, programmes) {
 }
 
 // The same selection the page offers, for later API, MCP and alert consumers. Unknown values are refused, not ignored.
-export function filterCommercial(snapshot, { buyer, supplier, status, commitment, change } = {}) {
+export function outcomeFlags(o) {
+  return o ? [o.result && 'result', o.reason && 'reason', o.support === 'customer' && 'buyer', o.price && 'amount'].filter(Boolean) : [];
+}
+export function filterCommercial(snapshot, { buyer, supplier, status, commitment, change, stage, price, evidence } = {}) {
+  if ((stage !== undefined && !Object.hasOwn(OUTCOME_STAGES,stage)) || (price !== undefined && !Object.hasOwn(PRICE_BASES,price)) || (evidence !== undefined && !['result','reason','buyer','amount'].includes(evidence))) throw new Error('unsupported_commercial_filter');
   const states = [...COMMITMENT_ORDER, ...Object.keys(NO_COMMITMENT)];
   if ((status !== undefined && !['op', 'pilot', 'unc', 'ann'].includes(status)) || (commitment !== undefined && !states.includes(commitment)) || (change !== undefined && EVENT_KINDS[change]?.axis !== 'change')) throw new Error('unsupported_commercial_filter');
   const has = (xs, q) => q === undefined || xs.some((x) => String(x ?? '').toLowerCase().includes(String(q).trim().toLowerCase()));
   const relById = new Map(snapshot.relationships.map((r) => [r.relationship_id, r]));
   const cases = snapshot.cases.filter((c) => {
     const rel = relById.get(c.relationship_id);
+    const o = c.outcome;
+    if (stage && o?.stage !== stage || price && o?.price_type !== price || evidence && !outcomeFlags(o).includes(evidence)) return false;
     return has([...c.organisations.map((o) => o.name), rel?.buyer], buyer) && has([...c.suppliers, rel?.supplier], supplier) && (status === undefined || c.status === status) && (commitment === undefined || c.commitment === commitment) && (change === undefined || c.changes.includes(change));
   });
   const ids = new Set(cases.map((c) => c.relationship_id));

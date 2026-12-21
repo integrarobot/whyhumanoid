@@ -6,13 +6,13 @@
   if (!form) return;
   var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
   var rels = all('.cx-rel'), cases = all('.cx-case');
-  var TEXT = ['buyer', 'supplier'], KEYS = ['buyer', 'supplier', 'status', 'commitment', 'change'];
+  var TEXT = ['buyer', 'supplier'], KEYS = ['buyer', 'supplier', 'status', 'commitment', 'change', 'stage', 'price', 'evidence'];
   var count = document.getElementById('cx-count');
   var value = function (k) { return form.elements[k].value.trim(); };
-  var filter = function (items) {
+  var filter = function (items, keys) {
     var n = 0;
     items.forEach(function (el) {
-      var ok = KEYS.every(function (k) {
+      var ok = keys.every(function (k) {
         var v = value(k), d = el.getAttribute('data-' + k);
         return !v || (TEXT.indexOf(k) >= 0 ? d.indexOf(v.toLowerCase()) >= 0 : d.split(' ').indexOf(v) >= 0);
       });
@@ -22,7 +22,11 @@
     return n;
   };
   var apply = function () {
-    var r = filter(rels), c = filter(cases);
+    var c = filter(cases, KEYS), r = 0;
+    if (value('stage') || value('price') || value('evidence')) {
+      var matched = new Set(cases.filter(function (el) { return !el.hidden; }).map(function (el) { return el.dataset.relationship; }));
+      rels.forEach(function (el) { el.hidden = !matched.has(el.id); if (!el.hidden) r++; });
+    } else r = filter(rels, KEYS.slice(0, 5));
     count.textContent = r + ' of ' + rels.length + ' relationships and ' + c + ' of ' + cases.length + ' cases.';
     document.getElementById('cx-rels-empty').hidden = r > 0;
     document.getElementById('cx-cases-empty').hidden = c > 0;

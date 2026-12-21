@@ -41,8 +41,21 @@ try {
   await p.goto(`${url}?commitment=unknown`); check(await visible(p, '.cx-case') === total, 'an unknown filter value is ignored');
   await p.goto('about:blank'); await p.goto(`${url}?buyer=Zalando#cev_gxo_agility_raas_2024`); check(await p.locator('#cev_gxo_agility_raas_2024').isVisible(), 'a direct link opens its evidence even against a filter');
   await p.goto(url); await p.focus('[name=buyer]'); await p.keyboard.press('Tab'); check(await p.evaluate(() => document.activeElement.name) === 'supplier', 'keyboard order in the form');
+  await p.goto(url + '?buyer=Kroger&stage=ended&price=paid&evidence=reason#outcomes');
+  check(await visible(p, '.cx-case') === 3 && await visible(p, '.cx-rel') === 1, 'closed Kroger facilities share a single relationship');
+  check((await p.locator('.cx-case:visible').first().textContent()).includes('350 million'), 'termination scope is visible');
+  await p.reload();
+  check(await visible(p, '.cx-case') === 3, 'outcome filters survive reload');
+  await p.selectOption('[name=stage]', 'planned');
+  check(await visible(p, '.cx-case') === 0, 'planned facilities do not inherit termination costs');
+  await p.click('.dcf-clear');
+  await p.waitForFunction(n => document.querySelectorAll('.cx-case:not([hidden])').length === n, total);
+  check(await visible(p, '.cx-case') === total, 'reset clears outcome filters');
+  await p.goto(url + '?stage=ended#case-agility-digit-gxo-spanx');
+  check(await p.locator('#case-agility-digit-gxo-spanx .cx-out').isVisible(), 'deep link reveals the original deployment');
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } }); const q = await ctx.newPage(); await q.goto(url);
   check(await q.locator('.cx-case').count() === total && await q.locator('.cx-case').last().isVisible(), 'without JavaScript every case is readable'); check(!await q.locator('#cx-filters').isVisible(), 'without JavaScript the filters are not shown');
+  check(await q.locator('#case-ocado-kroger-groveland .cx-out a').count() >= 2, 'sources work without JavaScript');
   await q.locator('#cr_fedex_dexterity summary').click(); check(await q.locator('#cev_fedex_extension_2026').isVisible(), 'without JavaScript the evidence opens');
 } finally { await browser.close(); server?.close(); }
 console.log(`${n - fails.length} of ${n} checks passed`);
