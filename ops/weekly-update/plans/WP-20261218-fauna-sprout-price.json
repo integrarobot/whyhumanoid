@@ -1,0 +1,90 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261218-fauna-sprout-price",
+  "created_at": "2026-12-18T15:17:56Z",
+  "created_by": "Codex daily source reconciliation",
+  "basis": {
+    "workbook_modified_time": "2026-12-18T13:18:37.167Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-01-27:fauna-sprout-price",
+      "url": "https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers",
+      "title": "Sprout Creator Edition price reported by Rob Cochran",
+      "published": "2026-01-27",
+      "section": "Manufacturer interview",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "fauna-sprout-price",
+      "edition_id": "source:2026-01-27:fauna-sprout-price",
+      "order": 1,
+      "title": "Sprout Creator Edition price reported by Rob Cochran",
+      "link": "https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers",
+      "new_information": "Direct co-founder attribution and edition scope for the existing approximate price, no new price announcement.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids A105:B105 Fauna Sprout"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "fauna-sprout-price",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 105,
+      "header_row": 1,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Lab",
+          "value": "Fauna"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "Robot",
+            "value": "Sprout"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "Creator Edition; manufacturer claims shipping; price by quotation, about USD 50,000 according to eWeek. Amazon acquired Fauna Robotics in March 2026: confirm that new orders are accepted",
+          "proposed": "Sprout Creator Edition for developers costs about USD 50,000, according to Fauna co-founder Rob Cochran. This estimate covers the developer platform only. Fauna confirmed continued sales after joining Amazon in March 2026. Contact Fauna for a current quote and delivery dates."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://faunarobotics.com/product\nhttps://faunarobotics.com/\n2026-11-19 | Added: U | https://faunarobotics.com/\n2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/\n2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.\n2026-12-15 | Updated: Payload/carry (kg), Battery / charging, Software, Price / availability, Buyer checks | https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf ; https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/",
+          "proposed": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://faunarobotics.com/product\nhttps://faunarobotics.com/\n2026-11-19 | Added: U | https://faunarobotics.com/\n2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/\n2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.\n2026-12-15 | Updated: Payload/carry (kg), Battery / charging, Software, Price / availability, Buyer checks | https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf ; https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/\n2026-12-18 | Price / availability | Sprout Creator Edition | Rob Cochran interview, A3 | https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers | https://faunarobotics.com/news/fauna-robotics-joins-amazon"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers",
+          "publisher": "Association for Advancing Automation",
+          "published": "2026-01-27",
+          "reviewed": "2026-12-18"
+        },
+        {
+          "url": "https://faunarobotics.com/news/fauna-robotics-joins-amazon",
+          "publisher": "Fauna Robotics",
+          "published": "2026-03-24",
+          "reviewed": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

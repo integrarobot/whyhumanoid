@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261218-1555-despliegues-transferencia",
+  "tarea": "Contratación del informe de despliegue de robots en español e inglés",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-18T15:55:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "1.000 € más IVA por empresa y pago por transferencia. Se envía el cuestionario por correo. Al recibirlo cumplimentado se factura y se inicia el plazo máximo de siete días.",
+    "Enlaces desde Reports y acceso para otras empresas mediante contacto. Se conserva el histórico de pedidos pagados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Reports",
+      "url": "https://whyhumanoid.com/reports/"
+    },
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/"
+    },
+    {
+      "etiqueta": "PR 999",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/999"
+    },
+    {
+      "etiqueta": "PR 1003",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1003"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en 98b6690050. Fusión 56be87670a. Pages 50310218064 completado.",
+    "Aviso de Deployments verificado tras el PR 1003, fusión c3b89cb726, Pages 50320058627.",
+    "Worker de producción 0b07a049-1b34-47da-9554-c96a11f6f681. Se aplicaron los ocho archivos del servicio sobre la versión activa ac122a43.  Contratación probada primero en el entorno de pruebas."
+  ],
+  "verificaciones": [
+    "59 comprobaciones públicas, 24 PDF, ocho pruebas de navegador y recorridos desde Reports y el área privada en ambos idiomas. Se simuló el error y el reintento de la solicitud."
+  ],
+  "pendientes": [
+    "El envío de la solicitud se simuló. No se tramitaron pedidos, correos ni cobros reales."
+  ],
+  "siguiente_accion": "Cuando llegue una solicitud, enviar por correo el cuestionario en el idioma indicado y registrar la fecha de recepción de las respuestas."
+}

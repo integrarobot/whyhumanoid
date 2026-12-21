@@ -1,3 +1,4 @@
+import { landscape, roles, themeOptions, themeTags } from './investment-landscape.mjs';
 import { INVESTMENT_THESIS, INVESTMENT_THESIS_BEFORE_PAYMENT, INVESTMENT_THESIS_LIMITS } from '../server/src/orders/services.js';
 // Investment research desk views (26 Nov 2026): the /investment/ directory (search, filters, sorting, counters,
 // watchlist, comparison, every thesis record) and, on each listed company's page, its market data (TradingView widgets
@@ -51,13 +52,13 @@ function options(values, label) {
   return `<option value="">${esc(label)}</option>${values.map(([v, l]) => `<option value="${esc(v)}">${esc(l ?? v)}</option>`).join('')}`;
 }
 
-export function renderInvestmentDesk(desk, { rows, companyOf, fundingEvents = null, etf = false }) {
+export function renderInvestmentDesk(desk, { casesFor = () => [], rows, companyOf, fundingEvents = null, etf = false }) {
   const ix = deskIndex(desk);
   const items = rows.map((r) => {
     const x = ix.byKey.get(r.gf_symbol);
     const theses = ix.thesesOf(r.gf_symbol);
     const co = companyOf(r);
-    return { r, x, theses, path: co?.path ?? null };
+    return { r, x, theses, cases: casesFor(r), path: co?.path ?? null };
   });
   const withT = items.filter((i) => i.theses.length).length;
   const charts = items.filter((i) => i.x.tradingview.chart.status !== 'unavailable').length;
@@ -67,23 +68,23 @@ export function renderInvestmentDesk(desk, { rows, companyOf, fundingEvents = nu
   const etfs = uniq(items.flatMap((i) => i.x.etf)).sort();
   const publishers = uniq(desk.theses.map((t) => t.publisher)).sort((a, b) => a.localeCompare(b));
   const types = uniq(desk.theses.map((t) => t.type)).sort();
-  const row = ({ r, x, theses, path }) => {
+  const row = ({ r, x, theses, path, cases }) => {
     const stances = uniq(theses.map((t) => t.stance_group));
     const pubs = uniq(theses.map((t) => t.publisher));
     const venue = x.tradingview.venue ?? r.exchange;
     const search = [r.name, r.ticker, r.exchange, venue, x.key, r.isin, ...pubs].filter(Boolean).join(' ').toLowerCase();
     const data = {
-      key: x.key, name: r.name, path: path ?? '', ticker: r.ticker, exchange: venue, isin: r.isin ?? '', country: r.country ?? '', segment: x.segment ?? '',
+      key: x.key, roles: roles({x}).join('|'), cases: String(cases.length), name: r.name, path: path ?? '', ticker: r.ticker, exchange: venue, isin: r.isin ?? '', country: r.country ?? '', segment: x.segment ?? '',
       etf: x.etf.join('|'), theses: String(theses.length), stances: stances.join('|'), publishers: pubs.join('|'), chart: x.tradingview.chart.status, fin: x.tradingview.financials.status, cur: r.currency ?? '', tv: x.tradingview.symbol ?? '', tvurl: x.tradingview.url ?? '', search,
     };
     const attrs = Object.entries(data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ');
-    return `<tr ${attrs}><td><span class="inv-row-tools"></span> ${path ? `<a href="${esc(path)}">${esc(r.name)}</a>` : esc(r.name)}</td><td>${esc(r.ticker ?? '')}<br><span class="dim">${esc(venue)}</span></td><td>${esc(r.country ?? '')}</td><td>${x.segment ? esc(x.segment) : na()}</td><td>${x.etf.length ? x.etf.map((e) => pill('', e)).join('') : na('None')}</td><td>${theses.length ? `${theses.length} ${stances.map((s) => pill(s, STANCE[s])).join('')}` : '<span class="na">0</span>'}</td><td>${pill(x.tradingview.chart.status, CHART_LABEL[x.tradingview.chart.status])}</td></tr>`;
+    return `<tr ${attrs}><td><span class="inv-row-tools"></span> ${path ? `<a href="${esc(path)}">${esc(r.name)}</a>` : esc(r.name)}</td><td>${esc(r.ticker ?? '')}<br><span class="dim">${esc(venue)}</span></td><td>${esc(r.country ?? '')}</td><td>${x.segment ? esc(x.segment) : na()}${cases.length ? `<br><a href="#cases-${esc(x.key)}">${cases.length} deployment record${cases.length===1?'':'s'}</a>` : ''}${EXPOSURE_SECURITIES.includes(x.key) && path ? `<br><a href="${esc(path)}#humanoid-exposure">Reviewed exposure</a>` : ''}</td><td>${x.etf.length ? x.etf.map((e) => pill('', e)).join('') : na('None')}</td><td>${theses.length ? `${theses.length} ${stances.map((s) => pill(s, STANCE[s])).join('')}` : '<span class="na">0</span>'}</td><td>${pill(x.tradingview.chart.status, CHART_LABEL[x.tradingview.chart.status])}</td></tr>`;
   };
   const tRow = (t) => {
     const x = ix.byKey.get(t.security);
     const item = items.find((i) => i.x === x);
     const search = [t.company, t.publisher, t.title, t.type, t.exposure, x.ticker].join(' ').toLowerCase();
-    const attrs = { key: t.id, company: t.company, publisher: t.publisher, date: t.published ?? '', stance: t.stance_group, type: t.type, search };
+    const attrs = { key: t.id, theme: themeTags(item), company: t.company, publisher: t.publisher, date: t.published ?? '', stance: t.stance_group, type: t.type, search };
     return `<tr ${Object.entries(attrs).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}><td>${item?.path ? `<a href="${esc(item.path)}#theses">${esc(t.company)}</a>` : esc(t.company)}</td><td>${esc(t.publisher)}</td><td>${t.published ? esc(t.published) : `<span class="na">Not stated</span>`}<br><span class="dim">${esc(t.period)}</span></td><td>${pill(t.stance_group, t.stance)}</td><td>${esc(t.type)}</td><td>${ext(t.source_url, t.title)}</td></tr>`;
   };
   return `<nav class="jump" aria-label="On this page"><a href="#desk">Companies (${items.length})</a><a href="#comparator">Company comparator</a><a href="#theses">Investment theses (${desk.theses.length})</a>${etf ? '<a href="#etf-comparator">ETF holdings &amp; overlap</a>' : ''}${fundingEvents === null ? '' : `<a href="#funding-history">Funding history (${fundingEvents})</a>`}<a href="#funding">Funding of humanoid makers</a></nav>
@@ -92,6 +93,8 @@ export function renderInvestmentDesk(desk, { rows, companyOf, fundingEvents = nu
 ${comparatorHtml(items.length, readFundamentals())}
 <form class="inv-filters" data-for="inv-companies" data-count="inv-count" hidden>
 <label class="wide">Search company, ticker, ISIN or publisher<input type="search" name="q" autocomplete="off" placeholder="e.g. Tesla, 6954, Baillie Gifford"></label>
+<label>Role or evidence<select id="inv-role" name="roles" data-mode="tokens">${options(uniq(items.flatMap(roles)).sort().map(v=>[v]), 'Any role or evidence')}</select></label>
+<label>Deployment links<select name="cases" data-mode="has"><option value="">All listings</option><option value="with">With linked cases</option><option value="without">No linked cases</option></select></label>
 <label>Segment<select name="segment">${options(segments.map((v) => [v]), 'All segments')}</select></label>
 <label>ETF membership<select name="etf" data-mode="tokens">${options(etfs.map((v) => [v]), 'Any or none')}</select></label>
 <label>Country<select name="country">${options(countries.map((v) => [v]), 'All countries')}</select></label>
@@ -113,13 +116,15 @@ ${caveatsHtml(desk)}
 <label class="wide">Search company, publisher, title or exposure<input type="search" name="q" autocomplete="off"></label>
 <label>Stance<select name="stance">${options(Object.entries(STANCE), 'Any stance')}</select></label>
 <label>Publisher<select name="publisher">${options(publishers.map((v) => [v]), 'Any publisher')}</select></label>
+<label class="wide">Sector hypothesis · by company<select id="inv-theme" name="theme" data-mode="tokens">${options(themeOptions.map(v=>[v]), 'All hypotheses')}</select></label>
 <label>Type<select name="type">${options(types.map((v) => [v]), 'Any type')}</select></label>
 <span><button type="reset">Clear filters</button></span>
 </form>
 <p class="inv-bar"><span id="inv-theses-count" aria-live="polite"></span></p>
 <div class="scroll"><table class="dir" id="inv-theses"><thead><tr><th scope="col" data-sort="company">Company</th><th scope="col" data-sort="publisher">Publisher as stated</th><th scope="col" data-sort="date">Published (period below)</th><th scope="col" data-sort="stance">Stance as recorded</th><th scope="col" data-sort="type">Type</th><th scope="col">Source</th></tr></thead><tbody>${desk.theses.map(tRow).join('')}</tbody></table></div>
 <p class="key">${desk.counts.publisher_names} publisher names as the sources give them; several are funds of the same management firm. Each company page shows its theses in full, with the publisher's conclusions, valuation or rationale, horizon, limits and where in the source to find them.</p>
-</section>`;
+</section>
+${landscape(items,items.filter(i=>i.cases.length).map(i=>`<details><summary id="cases-${esc(i.x.key)}">${esc(i.r.name)} (${i.cases.length})</summary><ul>${i.cases.map(a=>`<li>${a}</li>`).join('')}</ul></details>`).join(''))}`;
 }
 
 // ---------- company comparator ----------
@@ -146,7 +151,7 @@ function comparatorHtml(total, fundamentals, exposure = readExposure()) {
 <p class="inv-cmp-nojs">The comparator needs JavaScript. The directory below lists every company.</p>
 <p class="dim" id="cmp-hint" hidden>Choose up to three of the ${total} listed companies. Type a name, ticker, ISIN or exchange, or open the full list; each company can be in one slot only.</p>
 <p class="dim inv-cmp-method">Revenue: latest full fiscal year, not trailing twelve months, for ${covered} of the ${total} companies (${bySec} from SEC filings, ${covered - bySec} from annual reports), in the reporting currency and never converted; checked on ${esc(fundamentals?.as_of ?? '')}, not real time. Market cap and P/E: TradingView, with its own currencies and periods. <a href="/method/#comparator">Method</a>.</p>
-<p class="dim inv-cmp-method">Documented humanoid exposure: reviewed for ${EXPOSURE_SECURITIES.length} of the ${total} companies on ${esc(exposure.reviewed_on)}, with each relationship's role and stage as its cited sources report them: not verified, no score. Other companies read “Not yet reviewed”.</p>
+<p class="dim inv-cmp-method">Documented humanoid exposure: reviewed for ${EXPOSURE_SECURITIES.length} of the ${total} companies as of ${esc(exposure.reviewed_on)}, with each relationship's role and stage as its cited sources report them: not verified, no score. Other companies read “Not yet reviewed”.</p>
 <script type="application/json" id="inv-fundamentals">${fundamentalsJson(fundamentals)}</script>
 <script type="application/json" id="inv-exposure">${exposureSummaryJson(exposure)}</script>
 <div class="inv-cmp-slots" hidden>${Array.from({ length: COMPARATOR_SLOTS }, (_, k) => slot(k + 1)).join('')}</div>

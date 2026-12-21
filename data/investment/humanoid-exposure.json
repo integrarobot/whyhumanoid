@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Documented Humanoid Exposure",
-  "reviewed_on": "2026-12-03",
+  "reviewed_on": "2026-12-18",
   "note": "Relationships of listed companies with humanoid robots, as the cited sources report them. Statuses are as reported: not verified, no score. An economic scope of null means the cited source discloses none.",
   "securities": {
     "NASDAQ:AGLT": { "slug": "agility-robotics", "relationships": [1, 2] },
@@ -15,7 +15,11 @@
     "NYSE:JBL": { "slug": "jabil", "relationships": [12, 13] },
     "NASDAQ:GOOGL": { "slug": "alphabet", "relationships": [14, 15] },
     "NYSE:DE": { "slug": "deere-and-co", "relationships": [16] },
-    "NYSE:XPEV": { "slug": "xpeng", "relationships": [17] }
+    "NYSE:XPEV": { "slug": "xpeng", "relationships": [17] },
+    "SHA:688836": {"slug": "unitree", "relationships": [18]},
+    "ETR:SIE": {"slug": "siemens", "relationships": [19]},
+    "HKG:1810": {"slug": "xiaomi", "relationships": [20]},
+    "BIT:STMMI": {"slug": "stmicro", "relationships": [21, 22]}
   },
   "relationships": [
     {
@@ -204,7 +208,12 @@
       "economic_scope": null,
       "limits": "The cited releases give no recognised IRON revenue or commercial shipment volume.",
       "sources": ["O", "P"]
-    }
+    },
+    {"id": 18, "security": "SHA:688836", "role": "manufacturer", "counterparty": "G1 humanoid", "stage": "Unitree announced the production version of G1 at the 2024 launch.", "stage_group": "planned_announced", "economic_scope": null, "limits": "Product launch only. No G1 sales or margins inferred.", "sources": ["Q"]},
+    {"id": 19, "security": "ETR:SIE", "role": "customer/operator", "counterparty": "Humanoid HMND 01 Alpha at Erlangen", "stage": "Siemens reported logistics tests with the wheeled Alpha in its electronics factory.", "stage_group": "proof_of_concept", "economic_scope": null, "limits": "A trial gives no recurring savings or fleet commitment.", "sources": ["R"]},
+    {"id": 20, "security": "HKG:1810", "role": "customer/operator", "counterparty": "Xiaomi Auto factory", "stage": "Electrek covered company footage of humanoid robots sorting vehicle components.", "stage_group": "in_use", "economic_scope": null, "limits": "Company account. Human assistance and cost savings remain unclear.", "sources": ["S"]},
+    {"id": 21, "security": "BIT:STMMI", "role": "customer/operator", "counterparty": "Oversonic RoBee", "stage": "Oversonic announced a supply agreement with STMicroelectronics.", "stage_group": "planned_announced", "economic_scope": null, "limits": "The agreement alone gives no basis for calculating savings.", "sources": ["T"]},
+    {"id": 22, "security": "BIT:STMMI", "role": "investor", "counterparty": "Oversonic Robotics", "stage": "Oversonic named STMicroelectronics among its new shareholders.", "stage_group": "investment", "economic_scope": null, "limits": "No individual investment amount attributed.", "sources": ["U"]}
   ],
   "sources": [
     { "key": "A", "publisher": "Agility", "date": "2026-11-16", "locator": "S-1/A, Business and Risk Factors", "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm" },
@@ -222,6 +231,11 @@
     { "key": "M", "publisher": "Apptronik", "date": "2026-02-11", "locator": null, "url": "https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a?audit=1" },
     { "key": "N", "publisher": "QIA", "date": "2026-02-11", "locator": null, "url": "https://qia.qa/en/Newsroom/Pages/QIA-Participates-in-Apptronik-Series-A-Funding-Round-to-Support-Scaled-Production-and-Global-Deployment-of-Apollo%E2%84%A2-Humanoid-Robots.aspx" },
     { "key": "O", "publisher": "XPENG", "date": "2026-09-08", "locator": null, "url": "https://www.xpeng.com/pressroom/news/01a080371029a057bc8e8a02a2c6012b" },
-    { "key": "P", "publisher": "XPENG", "date": "2026-11-27", "locator": null, "url": "https://www.xpeng.com/pressroom/news/01a22aa946a7a1e838d68a02a211027f" }
+    { "key": "P", "publisher": "XPENG", "date": "2026-11-27", "locator": null, "url": "https://www.xpeng.com/pressroom/news/01a22aa946a7a1e838d68a02a211027f" },
+    {"key": "Q", "publisher": "Unitree Robotics", "date": "2024-08-19", "locator": "G1 launch date, reported in the World Robot Conference recap", "url": "https://www.unitree.com/news1/"},
+    {"key": "R", "publisher": "Siemens", "date": "2026-04-16", "locator": null, "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416"},
+    {"key": "S", "publisher": "Electrek", "date": "2026-11-04", "locator": null, "url": "https://electrek.co/2026/11/04/xiaomi-humanoid-robot-8-hour-shift-ev-factory/"},
+    {"key": "T", "publisher": "Oversonic Robotics via PR Newswire", "date": "2025-12-22", "locator": null, "url": "https://www.prnewswire.com/news-releases/oversonic-robotics-signs-humanoid-robots-supply-agreement-with-stmicroelectronics-302647593.html"},
+    {"key": "U", "publisher": "Oversonic Robotics via PR Newswire", "date": "2026-06-23", "locator": null, "url": "https://www.prnewswire.com/news-releases/oversonic-robotics-stmicroelectronics-fondazione-enea-tech-biomedical-and-spotinvest-acquire-a-stake-in-the-company-302806639.html"}
   ]
 }

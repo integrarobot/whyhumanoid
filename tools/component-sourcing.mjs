@@ -16,7 +16,7 @@ const questions = {
   force_torque_sensor: 'Which calibration covers simultaneous loads on all six axes? Request the calibration matrix, cross-axis error and zero drift after warm-up.',
   dexterous_hand: 'Which joints can move independently under load? Ask for sustained fingertip force at a specified posture and cycles to first maintenance.',
   gripper: 'How does grip force change with finger length and stroke? Ask for a cycle test with the intended part, orientation and fingertip material.',
-  ultrasonic_sensor: 'Which detection coverage, distance error and response time were tested with the intended materials, angles, occlusions and acoustic interference? Request timestamped trials and assess the sensor safety claim separately from validation of the integrated robot or cell.',
+  ultrasonic_sensor: 'What are the blind zone, detection range, distance error and response time for our target materials, angles, occlusions and temperature range? Request timestamped coverage and accuracy trials plus interference tests with adjacent sensors; assess the sensor safety claim separately from validation of the integrated robot or cell.',
   vision_sensor: 'What accuracy, latency and dropped-frame rate can we expect at the required distance and lighting? Request raw frames with timestamps and calibration data.',
   compute_module: 'Which model, numerical precision and software stack were benchmarked? Request sustained latency and power after thermal stabilisation, including memory use.',
   power_battery: 'What operating limits apply at our current profile and temperature? Ask for the protection boundary, test conditions and derating curves for the selected revision.',

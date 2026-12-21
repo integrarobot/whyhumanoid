@@ -1,0 +1,11 @@
+.inv-guide{margin:36px 0;overflow-wrap:anywhere;line-height:1.55}
+.inv-guide h3{margin-top:32px}
+.inv-guide p{max-width:83ch;margin-block:10px 16px}
+.inv-guide details{border-top:1px solid var(--line-2);min-width:0}
+.inv-guide summary{padding:14px 6px;cursor:pointer;color:var(--bone);font-weight:600}
+.inv-guide summary::marker,.inv-guide summary:hover,.inv-guide details[open]>summary{color:var(--amber-hi)}
+.inv-guide summary:focus-visible{outline:2px solid var(--amber)}
+.inv-guide details[open]{background:var(--ink-1);padding:0 14px 14px}
+.inv-guide summary,.inv-guide [id]{scroll-margin-top:100px}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:0 22px;align-items:start}
+.inv-guide dd{margin:0 0 12px}

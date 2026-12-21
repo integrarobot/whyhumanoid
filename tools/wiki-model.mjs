@@ -2,8 +2,9 @@
 // structure (lead, contents, infobox, sections, numbered references, see also, categories) inside the existing site
 // and its native black design. Free to read, without an account or JavaScript.
 //
-// Source: knowledge/wiki/articles.json, outside the published site (_config.yml), byte-identical to the reviewed packet
-// ops/wiki/2026-12-14-simulation-evaluation/articles.en.json (R2 addition: 33 articles). The first collection's packet,
+// Source: knowledge/wiki/articles.json, outside the published site (_config.yml), byte-identical to the packet
+// ops/wiki/2026-12-18-concepts/articles.en.json (robotics concepts glossary: 29 articles appended to the 33 reviewed in
+// ops/wiki/2026-12-14-simulation-evaluation/, which stay unchanged; 62 articles). The first collection's packet,
 // ops/wiki/2026-11-30/articles.en.json (10 actuation articles), stays as history; its articles and sources are unchanged
 // in the combined corpus. This module loads and validates it; tools/wiki-view.mjs renders it.
 // Validation is separate from rendering and fails on anything a reader could not follow: invalid or duplicate slugs and
@@ -13,15 +14,20 @@
 import { readFileSync } from 'node:fs';
 
 export const WIKI_SOURCE = 'knowledge/wiki/articles.json';
-export const WIKI_PACKET = 'ops/wiki/2026-12-14-simulation-evaluation/articles.en.json';
+export const WIKI_PACKET = 'ops/wiki/2026-12-18-concepts/articles.en.json';
 // The first reviewed collection (10 actuation articles, 17 sources), kept as history.
 export const WIKI_FIRST_PACKET = 'ops/wiki/2026-11-30/articles.en.json';
-export const WIKI_CATEGORIES_PACKET = 'ops/wiki/2026-11-30-course/categories.en.json';
+// The ten articles of the first collection, whose topics follow the editorial seed (the main page says so).
+export const WIKI_FIRST_SLUGS = Object.freeze(['actuator', 'rotary-actuator', 'linear-actuator', 'mechanical-transmission', 'gear-ratio', 'strain-wave-gearing', 'planetary-gearbox', 'planetary-roller-screw', 'cycloidal-drive', 'backdrivability']);
+export const WIKI_CATEGORIES_PACKET = 'ops/wiki/2026-12-18-concepts/categories.en.json';
+// The six categories reviewed with the course expansion, kept as history; the concepts glossary appends a seventh.
+export const WIKI_COURSE_CATEGORIES_PACKET = 'ops/wiki/2026-11-30-course/categories.en.json';
 export const WIKI_BASE = '/wiki/';
 
 // Category identities: the name the articles use, its permanent slug and a one-line description for its page. The first
 // two identities are stable since the first collection; the course expansion adds four (ops/wiki/2026-11-30-course/
-// categories.en.json, which tools/test-wiki.mjs checks this list against).
+// categories.en.json) and the concepts glossary of 18 Dec 2026 appends Deployment and operations
+// (ops/wiki/2026-12-18-concepts/categories.en.json, which tools/test-wiki.mjs checks this list against).
 export const WIKI_CATEGORIES = Object.freeze([
   { name: 'Actuation', slug: 'actuation', description: 'How robots produce force and motion: actuators and the mechanical transmissions that adapt torque, speed and force to a joint.' },
   { name: 'Humanoid robotics', slug: 'humanoid-robotics', description: 'Foundations of humanoid robot bodies, perception, movement, control and learning.' },
@@ -29,6 +35,7 @@ export const WIKI_CATEGORIES = Object.freeze([
   { name: 'Perception and sensing', slug: 'perception-and-sensing', description: 'How robots measure their own motion and estimate properties of their surroundings.' },
   { name: 'Locomotion and control', slug: 'locomotion-and-control', description: 'How legged robots coordinate contact, body motion and balance.' },
   { name: 'Robot learning', slug: 'robot-learning', description: 'How robot policies and predictive models are trained, demonstrated and transferred to physical systems.' },
+  { name: 'Deployment and operations', slug: 'deployment-and-operations', description: 'How robots are specified, supervised, bought and measured in real operations: ratings, reliability, utilization, service contracts and human involvement.' },
 ]);
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

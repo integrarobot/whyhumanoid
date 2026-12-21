@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261218-1453-daily-humanoid-skills-enviada-y-publicad",
+  "tarea": "Publicar en News la edición de whyhumanoid del18 de diciembre, incluido el bloque de Humanoid Skills Lab, desde su copia realmente enviada.",
+  "origen": "Automatización comprobar-why-humanoid-daily e instrucciones permanentes de Javier.",
+  "fecha": "2026-12-18T14:53:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Trece noticias publicadas arriba de News con texto, orden y fuentes exactos respecto al correo.",
+    "Bloque What’s new in whyhumanoid con título, resumen, URL y etiqueta exactos del Humanoid Skills Lab, independiente del recuento de noticias.",
+    "Once noticias del17 archivadas y961direcciones anteriores conservadas.",
+    "Trece asociaciones revisadas: seis noticias vinculadas, cinco sin coincidencia canónica y dos no específicas de empresa. No se asigna versión a Atlas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición del18",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-18/"
+    },
+    {
+      "etiqueta": "Humanoid Skills Lab",
+      "url": "https://whyhumanoid.com/simulators/labs/humanoid-skills/"
+    },
+    {
+      "etiqueta": "PR996",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/996"
+    }
+  ],
+  "despliegue": [
+    "PR996 headf33e1eca5a1023ae5eba831159b7bb0e9602f1d4, CI50303543445correcta en primer intento.",
+    "Fusión79622ef510188235d45c47d468d98a17f3214922. Pages50308454584cancelado al ser sustituido por otro despliegue de main.",
+    "Pages50308594336correcto en feddbfbf2571a9c8967bf40d0281d23c30537298, descendiente comprobado de la fusión y con fuente Daily idéntica.",
+    "Producción comprobada a14:52Madrid: portada, edición permanente, noticias, fuentes, bloque de producto y archivo."
+  ],
+  "verificaciones": [
+    "Resend sent14:00:41Madrid, misma copia congelada; no acredita recepción individual.",
+    "64pruebas focalizadas y controles de construcción, editorial, empresas, CSP y datos públicos correctos.",
+    "390/1440px con y sin JavaScript: trece textos y fuentes exactos y los cuatro campos de producto, sin duplicación ni desbordamientos.",
+    "961direcciones anteriores preservadas, once noticias del17 archivadas y27URLs200, incluida la del laboratorio.",
+    "Los cambios concurrentes de componentes/operaciones y los registros previos se conservan; no se modifican maestro, Worker, D1, contactos, claves, audiencia ni automatizaciones y no se reenvía correo."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las comprobaciones existentes, releer el cierre en main y conservar separadas publicación, envío y entrega individual."
+}

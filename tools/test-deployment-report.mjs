@@ -19,6 +19,14 @@ test('one bilingual case per operator, with primary sources and matching assets'
     }
   }
 });
+test('the Deployments banner and report links use the same questionnaire terms',()=>{
+  const page=read('deployments/index.html');
+  const banner=page.split('aria-label="Robot deployment report">')[1].split('</aside>')[0];
+  assert.match(banner,/EUR 1,000 plus VAT.*bank transfer.*7 days of receiving your completed questionnaire/);
+  assert.ok(banner.includes('href="'+paths.en+order+'"'));
+  assert.ok(banner.includes('href="'+paths.es+'"'));
+  assert.doesNotMatch(page,/US\$1,000|#reports\?service=humanoid-adoption-assessment/);
+});
 for(const [lang,path] of Object.entries(paths)){
   test('deployment report '+lang+' has matching downloads, language links, sitemap and diagnostic route',()=>{
     const page = read(path.slice(1)+'index.html');
