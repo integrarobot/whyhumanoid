@@ -8,6 +8,7 @@ import { commercialAlerts } from './commercial-alerts-view.mjs';
 import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } from '../server/src/public/cases.js';
 import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/status.js';
 import { STATUS_KEYS, STATUS_LABELS, statusKey } from '../server/src/public/projection.js';
+import { mini } from './deployment-graphics/view.mjs';
 import { renderAgenteFramework } from './agente-view.mjs';
 import { renderEconomics } from './economics-view.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
@@ -62,7 +63,7 @@ export function caseCard(c, links, { level = 3 } = {}) {
 <div><dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)} · ${c.records} record${c.records === 1 ? '' : 's'}</dd></div>
 </dl>
 <details class="dc-more"><summary>${c.sources.length} source${c.sources.length === 1 ? '' : 's'}</summary>${sourcesHtml(c)}</details>
-${recordsHtml(c)}
+${recordsHtml(c)}${mini(c)}
 </li>`;
 }
 
@@ -217,12 +218,12 @@ ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-
 
 // historyLine: the public latest-update line and coverage label (tools/deployment-updates-view.mjs), or '' without the
 // public history snapshot.
-export function renderCasePage(c, links, { historyLine = '' } = {}) {
+export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}) {
   return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
 <h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
 <p class="caveat">${esc(CASE_CAVEAT)}</p>
-<section><h2>Public summary</h2>
+${graphic}<section><h2>Public summary</h2>
 <dl class="kv">
 <dt>Organisation</dt><dd>${c.organisations.map((o) => orgHtml(o, links)).join('<br>')}</dd>
 <dt>Robot as recorded</dt><dd>${robotHtml(c, links)}${c.robots.some((r) => !r.version) ? '<br><span class="dim">Version not disclosed in the sources where it is missing.</span>' : ''}</dd>

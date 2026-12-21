@@ -22,7 +22,8 @@ import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AG
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
 import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
-import { casePaths, novaresArticle, trialCsv } from './deployment-report/novares.mjs';
+import { graphicFiles, humanoidCases, evidenceChart, overview } from './deployment-graphics/view.mjs';
+import { series, studyPaths, edition } from './deployment-report/series.mjs';
 import { deploymentReportBody } from './deployment-report/page-view.mjs';
 import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
 import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
@@ -458,6 +459,7 @@ const nav = (section) => CATEGORIES.map((c) => `<a href="${c.path}"${c.id === se
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap';
 function page({ title, description, path, body, type = 'website', noindex = false, refresh = null, section = null, head = '', wide = false, tail = '', lang = 'en', alternates = null }) {
   const url = SITE + path;
+  if (body.includes('class="ev-')) head += `<link rel="stylesheet" href="/assets/deployment-graphics.css?v=${assetVersion('assets/deployment-graphics.css')}">\n`;
   // BreadcrumbList only where the page shows a breadcrumb, read back from that breadcrumb (tools/structured-data.mjs).
   const trail = visibleCrumbs(body);
   if (trail) head += `${jsonLdScript(breadcrumbList(trail))}\n`;
@@ -1171,7 +1173,7 @@ function robotScopePages(model) {
   const titles = read('tools/robot-scope-card-titles.json');
   const problems = cardTitleProblems(s, titles);
   if (problems.length) throw new Error(`robot-type card titles:\n  ${problems.join('\n  ')}`);
-  const ctx = { titles, cases: new Map(model.cases.map((c) => [c.id, c])) };
+  const ctx = { titles, cases: new Map(model.cases.map((c) => [c.id, c])), overview: overview(humanoidCases(model.cases, s)) };
   for (const view of ROBOT_SCOPE_VIEWS) {
     const path = robotScopePath(view);
     const clash = model.cases.find((k) => casePath(k) === path);
@@ -1238,7 +1240,7 @@ function casePages(model) {
     const name = `${k.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Deployment case'}`;
     const body = `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, name]])}
 <article class="entity">
-${renderCasePage(k, model.caseLinks, { historyLine: caseHistoryLine(historySnapshot(), history, k.id) + caseRobotTypeHtml(robotScopeEntry(k.id)) + commercialCaseLine(commercialSnapshot(), k.id) })}
+${renderCasePage(k, model.caseLinks, { graphic: robotScopeEntry(k.id)?.scopes.includes('humanoid') ? evidenceChart(k) : '', historyLine: caseHistoryLine(historySnapshot(), history, k.id) + caseRobotTypeHtml(robotScopeEntry(k.id)) + commercialCaseLine(commercialSnapshot(), k.id) })}
 ${offerLine()}
 <p class="meta">Public summary of ${k.records} Deployments record${k.records === 1 ? '' : 's'}, snapshot ${esc(String(model.depSnapshot).slice(0, 10))}. <a href="/deployments/">All cases</a>.</p>
 </article>`;
@@ -2152,7 +2154,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...Object.values(deploymentPaths), ...Object.values(casePaths), ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), COMMERCIAL_PATH, ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2250,6 +2252,7 @@ export function buildPages(registry = readRegistry()) {
   // The ten categories, in the confirmed order (access matrix, 23 Nov 2026).
   files.set('humanoids/index.html', humanoidsCategory(model));
   files.set('deployments/index.html', deploymentsCategory(model));
+  for (const [f, content] of graphicFiles(humanoidCases(model.cases, robotScopeSnapshot()),model.depSnapshot)) files.set(f,content);
   for (const [f, html] of casePages(model)) files.set(f, html);
   for (const [f, html] of commercialPages(model)) files.set(f, html);
   for (const [f, contents] of documentDeploymentFiles({ page, crumbs, assetVersion })) {
@@ -2295,19 +2298,21 @@ export function buildPages(registry = readRegistry()) {
   files.set('research/index.html', reportsCategory(model));
   files.set('reports/index.html', reportsServicePage());
   const caseStyle = `<link rel="stylesheet" href="/assets/novares-sesena.css?v=${assetVersion('assets/novares-sesena.css')}">\n`;
-  files.set('assets/novares-sesena/novares-g1-d.csv',trialCsv());
+  for (const study of series) files.set(study.file,study.csv());
   for (const [lang,path] of Object.entries(deploymentPaths)) {
     const t = deploymentCopy(lang);
     const head = servicesHead() + diversificationReportHead() + `<link rel="stylesheet" href="/assets/diversification-campaign.css?v=${assetVersion('assets/diversification-campaign.css')}">\n`;
     const body = crumbs([['/', 'whyhumanoid'], ['/reports/', t.crumbs[0]], [null, t.crumbs[1]]]) + deploymentReportBody(lang,t,assetVersion);
     const tail = `<script src="/assets/deployment-report.js?v=${assetVersion('assets/deployment-report.js')}" defer></script>`;
     files.set(path.slice(1)+'index.html',page({title:t.title,description:t.description,path,body,head:head+caseStyle,lang,tail,alternates:{...deploymentPaths,'x-default':deploymentPaths.en}}));
-    const study = novaresArticle(lang,assetVersion);
-    const trail = crumbs([['/', 'whyhumanoid'], ['/reports/',t.crumbs[0]], [path,t.crumbs[1]], [null,'Novares · Seseña']]);
-    files.set(casePaths[lang].slice(1)+'index.html',page({
-      ...study, path:casePaths[lang], body:trail+study.body, type:'article', lang, head:caseStyle,
-      alternates:{...casePaths,'x-default':casePaths.en}
-    }));
+    for (const item of series) {
+      const study = edition(item,lang,assetVersion);
+      const trail = crumbs([['/', 'whyhumanoid'], ['/reports/',t.crumbs[0]], [path,t.crumbs[1]], [null,item.crumb[lang]]]);
+      files.set(item.paths[lang].slice(1)+'index.html',page({
+        ...study, path:item.paths[lang], body:trail+study.body, type:'article', lang, head:caseStyle,
+        alternates:{...item.paths,'x-default':item.paths.en}
+      }));
+    }
   }
   for (const [f, html] of diversificationPages()) files.set(f, html);
   files.set('planner/index.html', plannerServicePage());

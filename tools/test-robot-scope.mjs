@@ -1,6 +1,7 @@
 // Deployments by robot type (16 Dec 2026). node --no-warnings --test tools/test-robot-scope.mjs
 // Uses the repository snapshots and, for the Veho pilot, a synthetic atlas case in memory that is never published.
 import test from 'node:test';
+import './deployment-graphics/tests.mjs';
 import assert from 'node:assert/strict';
 import { buildRobotScope, classTableProblems, filterRobotScope, robotScopeProblems } from '../server/src/deployments/robot-scope.js';
 import { buildFromRepository, robotScopeInputs } from './export-robot-scope.mjs';
