@@ -1,3 +1,4 @@
+import { taskData, taskDiagram, taskFile, taskFiles, taskIndex, taskStyleFile, validateTasks } from './task-view.mjs';
 // Public graphics and daily report regression tests. Imported by test-robot-scope.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -214,4 +215,47 @@ test('Pilot graphics preserve distinct denominators and separate planned from ob
     assert(!c.chart.rows.some(r=>Object.hasOwn(r,'amount')));
   }
   assert.match(pilots['bd-atlas-hmgma-rmac-2026'].limit,/overlap/);
+});
+
+const taskFixture=slug=>({[slug]:{title:'Move <totes>',question:'How many arrive?',safety:'Who restarts it?',
+  steps:[['Pick','Lift a tote',1],['Carry','Walk to the belt',2],['Check','Count correct arrivals',0]],
+  refs:[['Publisher & Co','A "report"','https://example.com/a?x=1&y=2','2026-05-04'],['Trade paper','Site visit','https://example.com/b',null]]}});
+test('Task diagrams separate cited steps from proposed checks and escape their input',()=>{
+  const c=humans[0], data=validateTasks(taskFixture(c.slug)), html=taskDiagram(c.slug,data);
+  assert.equal((html.match(/tk-node tk-sourced/g)||[]).length,2);
+  assert.equal((html.match(/tk-node tk-proposed/g)||[]).length,1);
+  const proposed=html.slice(html.indexOf('tk-node tk-proposed')).split('</li>')[0];
+  assert(proposed.includes('Proposed check')&&proposed.includes('No result is claimed')&&!proposed.includes('<a '));
+  assert(html.includes('Move &lt;totes&gt;')&&html.includes('https://example.com/a?x=1&amp;y=2'));
+  assert(html.includes('datetime="2026-05-04"')&&html.includes('Undated'));
+  assert(!/<script|undefined|null/.test(html));
+  assert(taskIndex(humans,data).includes('/deployments/'+c.slug+'/#task-diagram'));
+  const files=new Map(taskFiles(humans,'test',data)), out=JSON.parse(files.get(taskFile));
+  assert.deepEqual(out.items[0].steps.map(s=>[s.basis,s.reference]),[['cited_source',1],['cited_source',2],['proposed_check',null]]);
+  assert.equal(out.items[0].refs[1].date,null);
+  assert(files.get(taskStyleFile).includes('.tk-proposed'));
+  assert.equal(taskDiagram('constructor',data)+taskIndex([],data),'');
+});
+test('Task data rejects missing references, unsafe links and incomplete sequences',()=>{
+  const broken=change=>{const data=taskFixture('x');change(data.x);return ()=>validateTasks(data);};
+  for(const change of [d=>d.steps[0][2]=3,d=>d.steps[0][2]=-1,d=>d.steps[0][2]='1',d=>d.steps.pop(),d=>d.steps.push(d.steps[0],d.steps[0]),
+    d=>d.refs[0][2]='javascript:alert(1)',d=>d.refs[0][2]='https://user:pass@example.com/',d=>d.refs=[],d=>d.safety=' '])
+    assert.throws(broken(change),/Task diagram x/);
+});
+test('Every humanoid case without an earlier study has a task diagram above its source chart',()=>{
+  const slugs=Object.keys(taskData);
+  for(const slug of slugs)assert(!pilots[slug]&&!studies[slug]&&!fieldNotes[slug]&&humans.some(c=>c.slug===slug),'Not a public humanoid case: '+slug);
+  const missing=humans.filter(c=>!studies[c.slug]&&!fieldNotes[c.slug]&&!pilots[c.slug]&&!taskData[c.slug]).map(c=>c.slug);
+  assert.deepEqual(missing,[]);
+  for(const slug of slugs){
+    const html=evidenceChart(humans.find(c=>c.slug===slug));
+    assert(html.indexOf('id="task-diagram"')>0&&html.indexOf('id="task-diagram"')<html.indexOf('class="ev-sources"'),slug);
+  }
+  assert.equal(JSON.parse(graphicFiles(humans,'test').get(taskFile)).items.length,slugs.length);
+});
+test('Editorial inferences are distinguished from publisher claims in both formats',()=>{
+  const item=JSON.parse(graphicFiles(humans,'test').get(taskFile)).items.find(i=>i.steps.some(s=>s.label==='Scope and limits'));
+  assert(item);
+  assert.equal(item.steps.find(s=>s.label==='Scope and limits').basis,'editorial_interpretation');
+  assert(taskDiagram(new URL(item.url).pathname.split('/')[2]).includes('Our reading'));
 });

@@ -1,0 +1,1682 @@
+{
+  "agility-digit-tmmc": {
+    "title": "Toyota’s plans for Digit",
+    "steps": [
+      [
+        "Signed agreement",
+        "After a pilot, Toyota Motor Manufacturing Canada signed a Robots-as-a-Service agreement and planned to deploy Digit in its facilities, Agility said.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Duration, fee and robot numbers are not stated.",
+        1
+      ],
+      [
+        "Test the result",
+        "Pair each factory acceptance date with a hardware generation and a service invoice.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Agility Robotics",
+        "Agility Robotics announces commercial agreement with Toyota Motor Manufacturing Canada",
+        "https://www.agilityrobotics.com/content/agility-robotics-announces-commercial-agreement-with-toyota-motor-manufacturing-canada",
+        "2026-02-19"
+      ]
+    ],
+    "question": "How many paid robot-hours produced accepted transfers at each plant?",
+    "safety": "Check aisle crossings after each layout change."
+  },
+  "apptronik-mercedes-2024": {
+    "title": "Apollo’s first Mercedes station",
+    "steps": [
+      [
+        "Pilot agreement",
+        "Apptronik announced a commercial agreement with Mercedes-Benz to identify uses for Apollo and pilot it in manufacturing.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Identify the first application chosen from the proposed uses.",
+        0
+      ],
+      [
+        "Test the result",
+        "Match the pilot agreement to a signed station handover and the first shift log.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Apptronik",
+        "Apptronik and Mercedes-Benz enter commercial agreement",
+        "https://apptronik.com/news-collection/apptronik-and-mercedes-benz-enter-commercial-agreement",
+        "2024-03-15"
+      ]
+    ],
+    "question": "Which station accepted Apollo and for how many shifts?",
+    "safety": "Review access to the line during manual recovery."
+  },
+  "humanoid-schaeffler-global-2026": {
+    "title": "Schaeffler’s phased intake",
+    "steps": [
+      [
+        "Signed agreement",
+        "Humanoid announced a binding, phased deployment agreement with Schaeffler. In return, Humanoid will buy actuators from Schaeffler as a preferred supplier.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "First phase from December 2026 to June 2027 at two German sites; target date 2032. The service includes maintenance, support and updates.",
+        1
+      ],
+      [
+        "Test the result",
+        "Reconcile units scheduled in each phase with signed receipts at each factory.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Humanoid",
+        "Humanoid secures landmark deal with Schaeffler to deploy thousands of humanoid robots",
+        "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/",
+        "2026-05-13"
+      ]
+    ],
+    "question": "How many machines entered shifts under the reciprocal agreement?",
+    "safety": "Verify the stop circuit separately at each installation."
+  },
+  "schaeffler-multi-oem-factories": {
+    "title": "One group, several suppliers",
+    "steps": [
+      [
+        "Operation",
+        "Schaeffler says on its humanoid robotics page that humanoid robots are already being used in several of its plants. The page does not name the suppliers or models.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The page describes Schaeffler's own adoption, not one purchase. Supplier, quantities and contracts are not stated, and the page is undated (read in December 2026).",
+        1
+      ],
+      [
+        "Test the result",
+        "Map site, supplier and task to a dated work order before adding fleet counts.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Schaeffler Group",
+        "Humanoid robots",
+        "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+        null
+      ]
+    ],
+    "question": "Which plants can identify the robot doing each task?",
+    "safety": "Compare restart permissions across suppliers."
+  },
+  "humanoid-bosch-contract-manufacturing": {
+    "title": "Building HMND versus using it",
+    "steps": [
+      [
+        "Partnership",
+        "Humanoid said on 21 May 2026 that it had entered into a manufacturing agreement with Bosch. Bosch will act as contract manufacturer of HMND 01 robots for the European market.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Bosch is the contract manufacturer in this agreement. It is not a purchase of robots by Bosch. The parties did not disclose production volumes or prices.",
+        1
+      ],
+      [
+        "Test the result",
+        "Keep a manufacturing shipment ledger separate from Bosch’s internal equipment register.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Humanoid",
+        "Humanoid Secures Partnership with Bosch Following a Successful POC",
+        "https://thehumanoid.ai/humanoid-secures-partnership-with-bosch-following-a-successful-poc/",
+        "2026-05-21"
+      ]
+    ],
+    "question": "How many units built by Bosch also worked on a Bosch line?",
+    "safety": "Check commissioning records for each internal unit."
+  },
+  "ant-guoda-shanghai-trial": {
+    "title": "Guoda’s dispensing chain",
+    "steps": [
+      [
+        "Pilot",
+        "Tide News reported on 19 July 2026 that Guoda Pharmacy had begun using a wheeled humanoid robot from Ant Group's Robbyant at a store in Shanghai. The report does not identify the model.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Reports describe joint development and use at one store. No purchase, fee or rollout commitment by Guoda is disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Link the authorised order, selected pack and pharmacist release by transaction ID.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Tide News (published by Zhejiang Online)",
+        "WAIC highlight already at work: reporter visits Guoda Pharmacy's Dongjing Road branch",
+        "https://hangzhou.zjol.com.cn/202607/t20260719_31796102.shtml",
+        "2026-07-19"
+      ]
+    ],
+    "question": "Which handovers required a pharmacist to correct the selection?",
+    "safety": "Restrict access to prescription and patient records."
+  },
+  "galbot-pharmacy-network-wrc": {
+    "title": "What counts as a pharmacy?",
+    "steps": [
+      [
+        "Operation",
+        "The Paper reported on 30 September 2026 that Galbot's robot pharmacy service had been deployed at more than 100 storage locations in over 30 Chinese cities. It did not identify the operator of every location.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The figure covers locations, not robots sold or contracts signed. Ownership, fees and the split between pharmacy operators are not disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Match each storage location to a licensed branch and a dated order log.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "The Paper",
+        "Galbot robot and pharmacist team up: 24-hour opening, 400 orders a day (Chinese)",
+        "https://m.thepaper.cn/newsDetail_forward_34179567",
+        "2026-09-30"
+      ]
+    ],
+    "question": "How many distinct branches fulfilled orders during the same week?",
+    "safety": "Check separation of restricted stock."
+  },
+  "galbot-retail-network-wrc": {
+    "title": "Retail pods by city",
+    "steps": [
+      [
+        "Operation",
+        "Galbot said on 9 December 2026 that its robot retail pods were present in 60 Chinese cities at more than 230 locations. The report does not name the operators.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Both Galbot retail reviews use this network total. Count the locations once. They do not measure robot sales.",
+        1
+      ],
+      [
+        "Test the result",
+        "Deduplicate pod addresses and check completed sales against opening dates.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Sina Finance (syndicated report)",
+        "Galaxy Space Capsule upgraded, robot retail range widened (Chinese)",
+        "https://cj.sina.com.cn/articles/view/1893892941/70e2834d020025hbu",
+        "2026-12-09"
+      ]
+    ],
+    "question": "How many sites recorded purchases on consecutive days?",
+    "safety": "Review access to camera footage at unattended pods."
+  },
+  "galbot-catl-production-wrc": {
+    "title": "Checking proposed CATL routes",
+    "steps": [
+      [
+        "Partnership",
+        "CATL said on 24 June 2026, as reported by CnEVPost, that it had signed a strategic cooperation agreement with Galbot. The agreement aims to scale the use of embodied-AI robots and focuses on the Galbot S1, already in use on a CATL production line in China.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "CATL is also an investor in Galbot. The reports read give no purchase quantity, price or duration for the agreement.",
+        1
+      ],
+      [
+        "Test the result",
+        "Assign a load ID to a dispatch point, destination and signed receipt.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "CnEVPost",
+        "CATL teams with Galbot to scale humanoid robots in battery factories",
+        "https://cnevpost.com/2026/06/24/catl-galbot-scale-humanoid-robots-battery-factories/",
+        "2026-06-24"
+      ]
+    ],
+    "question": "Which routes have completed deliveries under the agreement?",
+    "safety": "Verify segregation around battery materials."
+  },
+  "engineai-luxshare-suzhou-reported": {
+    "title": "Identifying the Luxshare robot",
+    "steps": [
+      [
+        "Pilot",
+        "EngineAI founder Zhao Tongyang said in August 2026 that the company's robots were in a trial deployment at a Luxshare factory in China. He described the work as joint development and commissioning.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Luxshare is also an EngineAI shareholder. No unit count, purchase order or fee is disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Compare the model plate and site in the original footage with the supplier’s wording.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Lanjing Technology, republished by Eastmoney",
+        "对话｜众擎创始人赵同阳：人形机器人单台成本已降至十万元以下",
+        "https://finance.eastmoney.com/a/202608233850414529.html",
+        "2026-08-23"
+      ]
+    ],
+    "question": "Does the operator identify the trial unit as T800?",
+    "safety": "Check whether the tested controller matches the identified model."
+  },
+  "ubtech-cruzr-y1-fuao-reported": {
+    "title": "Fuao’s warehouse stations",
+    "steps": [
+      [
+        "Operation",
+        "Yangcheng Evening News reported on 19 August 2026 that UBTech's Cruzr Y1 was in use at a warehouse of Fuao Weitaike in China. The customer name is transliterated from 富奥威泰克.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The report does not say whether the robot was bought, leased or supplied for a trial. Quantity and contract terms are not disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Match each reported workstation to an inbound scan and an outbound scan.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Yangcheng Evening News, republished by Sina",
+        "Shenzhen robots at WRC: from stunts to workplace tasks",
+        "https://finance.sina.com.cn/wm/2026-08-19/doc-ininvwqs2651500.shtml",
+        "2026-08-19"
+      ]
+    ],
+    "question": "Which stations can show a full pallet movement by Y1?",
+    "safety": "Check clearance between pallets and people."
+  },
+  "leju-kuavo-5w-unidentified-wrc": {
+    "title": "Tracing the Kuavo 5W customer",
+    "steps": [
+      [
+        "Uncertainty",
+        "STAR Market Daily reported on 21 August 2026 that Leju staff said a loading system shown with the Kuavo 5W had been used on automotive and logistics lines in China. The customers were not named.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The statement came from exhibition staff. It identifies no buyer, order, quantity or commercial terms.",
+        1
+      ],
+      [
+        "Test the result",
+        "Follow the exhibitor’s claim back to a named plant and a dated acceptance record.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "STAR Market Daily, republished by Dazhong News",
+        "Robot teams at WRC: factory inspection, home assistance and real work demonstrations",
+        "https://m.dzplus.dzng.com/share/general/0/NEWS3622764MXLONTEPZAITT",
+        "2026-08-21"
+      ]
+    ],
+    "question": "Can a customer confirm use of the loading system shown?",
+    "safety": "Check interlocks on the actual loading cell."
+  },
+  "leju-faw-hongqi-2025": {
+    "title": "Hongqi site allocation",
+    "steps": [
+      [
+        "Award",
+        "The Paper reported on 7 April 2025 that Leju had won an open FAW tender for a humanoid robot project in China, dating the link to November 2024. Its Kuavo robots were later used at a FAW Hongqi factory.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The tender report does not disclose project value, equipment count or contract duration. An award alone does not demonstrate routine operation.",
+        1
+      ],
+      [
+        "Test the result",
+        "Match the tender to delivery notes and a separate trial log for each plant.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "The Paper (澎湃新闻)",
+        "人形机器人“打工仔”来了，批量进厂",
+        "https://www.thepaper.cn/newsDetail_forward_30582771",
+        "2025-04-07"
+      ]
+    ],
+    "question": "Which Hongqi site tested which Kuavo version?",
+    "safety": "Require site-specific limits for motion near operators."
+  },
+  "agility-digit-gxo-statesville-2027": {
+    "title": "Statesville start date",
+    "steps": [
+      [
+        "Planned expansion",
+        "Under an expanded agreement, GXO plans Digit at two more sites, Statesville and Lebanon, from early 2027. They start with Digit 4 and are due to move to Digit 5 once it is on sale.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The same announcement covers Statesville and Lebanon. The expected start in early 2027 does not confirm acceptance at either site.",
+        1
+      ],
+      [
+        "Test the result",
+        "Look for a local commissioning record and the first outbound shift in Statesville.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "GXO Logistics",
+        "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
+        "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+        "2026-10-26"
+      ]
+    ],
+    "question": "When did the first paid shift begin at this site?",
+    "safety": "Check the local conveyor stop interface."
+  },
+  "agility-digit-gxo-lebanon-2027": {
+    "title": "Lebanon start date",
+    "steps": [
+      [
+        "Planned expansion",
+        "Under an expanded agreement, GXO plans Digit at two more sites, Statesville and Lebanon, from early 2027. They start with Digit 4 and are due to move to Digit 5 once it is on sale.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The same announcement covers Statesville and Lebanon. The expected start in early 2027 does not confirm acceptance at either site.",
+        1
+      ],
+      [
+        "Test the result",
+        "Isolate Lebanon’s receiving logs from the two-site rollout schedule.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "GXO Logistics",
+        "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
+        "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+        "2026-10-26"
+      ]
+    ],
+    "question": "How many totes reached a destination on the first live day here?",
+    "safety": "Test safe recovery from a blocked tote lane."
+  },
+  "persona-hdhyundai-shipyards": {
+    "title": "Persona by shipyard",
+    "steps": [
+      [
+        "Partnership",
+        "HD Hyundai said on 23 March 2026 that two of its companies had signed a joint development agreement with Persona AI in South Korea. It covers welding humanoid robots for shipyards, with gradual deployment planned.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "This is a development and commercialisation agreement. No purchase quantity, price or firm delivery commitment is disclosed. It builds on a May 2025 partnership.",
+        1
+      ],
+      [
+        "Test the result",
+        "Assign each development milestone to a yard, weld type and inspected joint.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "The Korea Herald",
+        "HD Hyundai to develop welding humanoids for shipyards",
+        "https://www.koreaherald.com/article/10700457",
+        "2026-03-23"
+      ]
+    ],
+    "question": "Which yard accepted a weld on a production vessel?",
+    "safety": "Review arc shielding and exclusion zones."
+  },
+  "agility-digit-mercadolibre-sanantonio": {
+    "title": "Confirming the Texas facility",
+    "steps": [
+      [
+        "Signed agreement",
+        "Mercado Libre and Agility announced a commercial agreement to use Digit in one Texas facility. Other tasks and Latin American warehouses are to be explored.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Robot numbers, price and duration are not stated.",
+        1
+      ],
+      [
+        "Test the result",
+        "Reconcile the operator’s address with the first local Digit service report.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Agility Robotics",
+        "Mercado Libre and Agility Robotics Announce Commercial Agreement to Deploy Humanoid Robots",
+        "https://www.agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
+        "2025-12-10"
+      ]
+    ],
+    "question": "Can the operator confirm San Antonio and a live task there?",
+    "safety": "Review access rights to warehouse routing systems."
+  },
+  "ubtech-walker-s2-mass-delivery-2025": {
+    "title": "Where did the Walker S2 units go?",
+    "steps": [
+      [
+        "Uncertainty",
+        "UBTech said on 17 November 2025 that it had begun mass delivery of its Walker S2 humanoid robot in China. It listed BYD, Geely Auto, Foxconn, SF Express and several other companies as collaborators.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "UBTech reported more than CNY 800 million of Walker-series orders since early 2025. It did not say which of the listed companies had placed orders or received Walker S2 robots.",
+        1
+      ],
+      [
+        "Test the result",
+        "Match shipping serials to customer receipts and then to commissioning certificates.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "UBTech via PR Newswire",
+        "UBTECH Humanoid Robot Walker S2 Begins Mass Production and Delivery, with Orders Exceeding 800 Million Yuan",
+        "https://www.prnewswire.com/apac/news-releases/ubtech-humanoid-robot-walker-s2-begins-mass-production-and-delivery-with-orders-exceeding-800-million-yuan-302616942.html",
+        "2025-11-17"
+      ]
+    ],
+    "question": "How many distinct units were accepted by named customers?",
+    "safety": "Confirm local safety approval before counting commissioned units."
+  },
+  "spiritai-catl-zhongzhou-2025": {
+    "title": "CATL battery-pack stations",
+    "steps": [
+      [
+        "Operation",
+        "A Beijing public innovation portal relayed Spirit AI’s announcement that its robot had started work on a CATL battery-pack line.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Confirm the pack line and shift where work began.",
+        0
+      ],
+      [
+        "Test the result",
+        "Join every assembly attempt to the downstream quality result for that pack.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Beijing International Science and Technology Innovation Center",
+        "全球首条！北京人形具身智能机器人，在这条产线规模化“上岗”",
+        "https://www.ncsti.gov.cn/kjdt/xwjj/202512/t20251219_232737.html",
+        "2025-12-19"
+      ]
+    ],
+    "question": "Which station maintained first-pass yield for a full shift?",
+    "safety": "Check isolation procedures for live battery components."
+  },
+  "1x-neo-eqt-portfolio-2026": {
+    "title": "NEO allocation through EQT",
+    "steps": [
+      [
+        "Partnership",
+        "Pulse 2.0 reported on 11 December 2025 that 1X and EQT intended to make up to 10,000 humanoid robots available to EQT portfolio companies between 2026 and 2030. Each company would decide for itself whether to use them.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The figure is an upper limit on availability. Decisions rest with individual portfolio companies and no firm order is specified.",
+        1
+      ],
+      [
+        "Test the result",
+        "Track availability, signed orders and installations separately for each portfolio company.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Pulse 2.0",
+        "1X Forms Strategic Partnership With EQT To Enable Large Scale Deployment Of Humanoid Robots",
+        "https://pulse2.com/1x-forms-strategic-partnership-with-eqt-to-enable-large-scale-deployment-of-humanoid-robots/",
+        "2025-12-11"
+      ]
+    ],
+    "question": "How many units reached an end user under a firm order?",
+    "safety": "Check who can access remote assistance video at each site."
+  },
+  "humanoid-sap-embodied-ai-partnership": {
+    "title": "SAP command execution",
+    "steps": [
+      [
+        "Partnership",
+        "Humanoid said on 6 November 2025 that it was working with SAP to explore linking its HMND 01 robots with SAP software through proofs of concept.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "SAP is a technology partner in this arrangement, not a disclosed buyer of robots. Financial terms, exclusivity and commercial availability are not stated.",
+        1
+      ],
+      [
+        "Test the result",
+        "Trace one authorised software request through robot action and acknowledgement.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Humanoid",
+        "Humanoid Explores Integration of Humanoid Robotics with SAP's Embodied AI for Industrial Applications",
+        "https://thehumanoid.ai/humanoid-explores-integration-of-humanoid-robotics-with-saps-embodied-ai-for-industrial-applications/",
+        "2025-11-06"
+      ]
+    ],
+    "question": "Can the system reconcile a failed action without a duplicate movement?",
+    "safety": "Review command permissions and audit logs."
+  },
+  "xpeng-iron-stores-plan-2027": {
+    "title": "IRON’s planned showroom rollout",
+    "steps": [
+      [
+        "Planned expansion",
+        "XPeng said on 27 November 2026 that it would place its IRON humanoid robot in its own showrooms in China in the first quarter of 2027. It plans to extend this to overseas showrooms in the second half of 2027.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "XPeng is both the manufacturer and the user, so this is planned internal use and not a sale. The number of robots and showrooms is not disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Compare opening schedules with dated customer interactions at named branches.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "XPeng",
+        "XPENG Accelerates Global Physical AI Expansion at the 2026 Guangzhou International Automobile Exhibition",
+        "https://www.xpeng.com/pressroom/news/01a22aa946a7a1e838d68a02a211027f",
+        "2026-11-27"
+      ]
+    ],
+    "question": "Which showrooms actually ran public sessions?",
+    "safety": "Check visitor consent and emergency access in crowded stores."
+  },
+  "apptronik-jabil-pilot-2025": {
+    "title": "Jabil’s two roles",
+    "steps": [
+      [
+        "Pilot agreement",
+        "Jabil and Apptronik announced on 25 February 2025 a pilot and collaboration under which Jabil would build Apollo humanoid robots and test them in some of its own manufacturing operations.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Jabil is mainly the manufacturing partner, with a pilot in its own operations. No robot purchase by Jabil, quantity, price or start date for the pilot is disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Split Apollo units shipped to customers from units assigned to Jabil workstations.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Jabil",
+        "Apptronik and Jabil Collaborate to Scale Production of Apollo Humanoid Robots and Deploy in Manufacturing Operations",
+        "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx",
+        "2025-02-25"
+      ]
+    ],
+    "question": "Which internal tasks have a signed production handover?",
+    "safety": "Review guarding at the line where Apollo itself is built."
+  },
+  "figure-catalyst-reno": {
+    "title": "Reno distribution milestones",
+    "steps": [
+      [
+        "Partnership",
+        "Catalyst Brands announced a commercial partnership, starting with an initial phase at one distribution centre. The parties will identify the best uses as it begins.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The customer has an option to scale; no quantity, price or start date is stated.",
+        1
+      ],
+      [
+        "Test the result",
+        "Connect the first phase to an inbound order, a completed move and a dispatch scan.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Catalyst Brands",
+        "Catalyst Brands taps Figure AI for humanoid automation",
+        "https://corporate.jcpenney.com/2026/05/26/catalyst-brands-taps-figure-ai-for-humanoid-automation/",
+        "2026-05-26"
+      ]
+    ],
+    "question": "Which step in Reno has a dated operator sign-off?",
+    "safety": "Check separation at the dispatch dock."
+  },
+  "neura-schaeffler-global-2025": {
+    "title": "NEURA’s potential allocations",
+    "steps": [
+      [
+        "Signed agreement",
+        "Schaeffler announced on 4 November 2025 a technology partnership with NEURA Robotics that includes an offtake agreement on humanoid robots for Schaeffler's global production network.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Schaeffler plans to integrate a mid-four-digit number of humanoids by 2035 and says it is also working with other manufacturers, so that figure should not be read as a NEURA-only order. Schaeffler will also supply actuators to NEURA. No price was published by either company.",
+        1
+      ],
+      [
+        "Test the result",
+        "Compare the offtake schedule with release orders and local acceptance dates.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Schaeffler",
+        "Schaeffler and Neura Robotics launch future-oriented technology partnership",
+        "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88136515",
+        "2025-11-04"
+      ]
+    ],
+    "question": "How many units have a firm plant allocation?",
+    "safety": "Verify the approved operating envelope for each model."
+  },
+  "bd-atlas-gf-2027": {
+    "title": "Atlas qualification milestones",
+    "steps": [
+      [
+        "Planned tests",
+        "On-site tests of the Atlas humanoid are planned from early 2027. This is a test programme, not a purchase.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Obtain a signed test plan before looking for a purchase.",
+        0
+      ],
+      [
+        "Test the result",
+        "Record site entry, process qualification and first accepted factory task separately.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "GlobalFoundries",
+        "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+        "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+        "2026-11-17"
+      ]
+    ],
+    "question": "Which test would qualify Atlas for a live fabrication area?",
+    "safety": "Review contamination controls before entry."
+  },
+  "apptronik-gxo-loi-rollout-2027": {
+    "title": "GXO’s letter of intent",
+    "steps": [
+      [
+        "Letter of intent",
+        "GXO signed a letter of intent to widen live trials from 2027. A later rollout depends on agreed productivity, safety and operating results.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Up to four years, conditional on trial results; first North American deployment expected in late 2027.",
+        1
+      ],
+      [
+        "Test the result",
+        "Match each trial criterion to a signed result and any subsequent purchase order.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "GXO Logistics",
+        "GXO and Apptronik expand humanoid robotics partnership",
+        "https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/",
+        "2026-11-12"
+      ]
+    ],
+    "question": "Which productivity threshold would trigger a firm order?",
+    "safety": "Verify the sign-off for work alongside warehouse staff."
+  },
+  "robotera-chinapost-guangdong-2026": {
+    "title": "Postal hubs by shipment type",
+    "steps": [
+      [
+        "Extension",
+        "Robotera said its robots had spread from a pilot begun in March 2026 to 11 postal hubs in eight cities.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Obtain the start date for each of the eleven hubs.",
+        0
+      ],
+      [
+        "Test the result",
+        "Cross-tabulate hubs and parcel types using accepted outbound scans.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "ROBOTERA (PR Newswire)",
+        "ROBOTERA expands humanoid robot deployment across China Post’s Guangdong network, reaching eight cities province-wide",
+        "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
+        "2026-11-17"
+      ]
+    ],
+    "question": "How many hubs handled irregular parcels across a full shift?",
+    "safety": "Check how damaged packages are isolated."
+  },
+  "galbot-g1-beijing-pharmacies": {
+    "title": "Beijing pharmacy orders",
+    "steps": [
+      [
+        "Operation",
+        "China News Service reported on 12 March 2026 that a Galbot G1 was working at a Beijing pharmacy of the Nepstar chain (海王星辰), after the local regulator licensed the store.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "One operator is identified. This does not establish the size of the wider network or the number of paying customers.",
+        1
+      ],
+      [
+        "Test the result",
+        "Identify the branch before attributing a chain-wide order count to one robot.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "China News Service, via Beijing Daily",
+        "拓展具身智能应用场景，药品零售机器人在北京“上岗”",
+        "https://news.bjd.com.cn/2026/03/12/11627498.shtml",
+        "2026-03-12"
+      ]
+    ],
+    "question": "How many orders at that address needed a second pick?",
+    "safety": "Check access to prescription identifiers in order logs."
+  },
+  "galbot-g1-space-capsule-retail": {
+    "title": "Retail pods by hour",
+    "steps": [
+      [
+        "Operation",
+        "Galbot said on 9 December 2026 that its robot retail pods were present in 60 Chinese cities at more than 230 locations. The report does not name the operators.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Both Galbot retail reviews use this network total. Count the locations once. They do not measure robot sales.",
+        1
+      ],
+      [
+        "Test the result",
+        "Group initiated baskets, payments and successful collections into hourly intervals.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Sina Finance (syndicated report)",
+        "Galaxy Space Capsule upgraded, robot retail range widened (Chinese)",
+        "https://cj.sina.com.cn/articles/view/1893892941/70e2834d020025hbu",
+        "2026-12-09"
+      ]
+    ],
+    "question": "What fraction of overnight purchases ended in a collection?",
+    "safety": "Check the release mechanism when a customer reaches inside."
+  },
+  "ubtech-walker-s1-dongfeng-liuzhou": {
+    "title": "From Dongfeng’s announcement to acceptance",
+    "steps": [
+      [
+        "Planned expansion",
+        "Dongfeng Liuzhou Motor announced a rollout of at least 20 Walker S1 robots in May 2025.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The customer announced a rollout. The statement does not confirm the final number accepted or identify the buyer in separate UBTECH order announcements.",
+        1
+      ],
+      [
+        "Test the result",
+        "Reconcile rollout serials with service rosters and task logs for the same date.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Dongfeng Forthing",
+        "Global First: Dongfeng Liuzhou Motor to Deploy No Fewer Than 20 UBTECH Humanoid Robots Within 30 Days",
+        "https://www.dongfengforthing.com/news/global-first-dongfeng-liuzhou-motor-to-deploy-no-fewer-than-20-ub/",
+        "2025-05-14"
+      ]
+    ],
+    "question": "How many distinct units completed work that day?",
+    "safety": "Review simultaneous stops across the fleet."
+  },
+  "ubtech-walker-s2-fangchenggang": {
+    "title": "Fangchenggang handover",
+    "steps": [
+      [
+        "Award",
+        "UBTECH said in November 2025 that it had won the Fangchenggang humanoid robot data collection and testing centre and AI education project, worth RMB 264 million, mainly with Walker S2.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The amount covers the whole project, not only robots, and no unit count was given. Delivery was expected in December 2025. The contracting entity is not named in the coverage reviewed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Separate equipment for data collection, testing and teaching in the delivery ledger.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Jiemian News",
+        "再获2.64亿元人形机器人订单，优必选全年总订单达11亿",
+        "https://m.jiemian.com/article/13677481.html",
+        "2025-11-25"
+      ]
+    ],
+    "question": "Which units have a signed handover for each intended use?",
+    "safety": "Check supervision rules for student access."
+  },
+  "ubtech-walker-s2-zigong": {
+    "title": "Zigong delivery trail",
+    "steps": [
+      [
+        "Award",
+        "Cailianshe reported in November 2025 that UBTECH had won the equipment purchase for the Zigong Shutou humanoid robot data collection centre, worth RMB 159 million, with Walker S2.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The figure covers the equipment procurement. It cannot be divided by other reports of robots at the centre to obtain a unit price.",
+        1
+      ],
+      [
+        "Test the result",
+        "Track the award through factory dispatch to receipt at the data centre.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Cailianshe",
+        "再获1.59亿元订单！Walker系列人形机器人全年订单突破8亿元",
+        "https://www.cls.cn/detail/2191860",
+        "2025-11-05"
+      ]
+    ],
+    "question": "Which serial numbers arrived at the contracted destination?",
+    "safety": "Inspect permissions for collection and reuse of motion data."
+  },
+  "ubtech-walker-s2-250m-order": {
+    "title": "An unnamed buyer’s order",
+    "steps": [
+      [
+        "Order",
+        "UBTECH announced a procurement contract for humanoid robots and related solutions, mainly Walker S2. The buyer asked to stay anonymous.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Request an anonymised breakdown by model.",
+        0
+      ],
+      [
+        "Test the result",
+        "Separate robot line items from services and confirm receipt using redacted records.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "China Daily",
+        "UBTech secures large humanoid robots order",
+        "https://global.chinadaily.com.cn/a/202509/09/WS68bf7e39a3108622abc9f971.html",
+        "2025-09-09"
+      ]
+    ],
+    "question": "How many Walker S2 units can be attributed to this contract?",
+    "safety": "Request evidence of site acceptance without exposing the buyer."
+  },
+  "tesla-optimus-internal-battery": {
+    "title": "Optimus over time",
+    "steps": [
+      [
+        "Uncertainty",
+        "Electrek reported on 28 January 2026 that Elon Musk said Tesla was not using Optimus robots in its factories in a material way.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The statement concerns Tesla’s own factories. It gives no count of accepted tasks or hours worked.",
+        1
+      ],
+      [
+        "Test the result",
+        "Align each dated statement with the same period’s accepted factory output.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Electrek",
+        "Musk admits no Optimus robots are doing 'useful work' at Tesla",
+        "https://electrek.co/?p=453318",
+        "2026-01-29"
+      ]
+    ],
+    "question": "Which generation contributed measurable work after the latest statement?",
+    "safety": "Verify human access controls for the generation observed."
+  },
+  "sanctuary-phoenix-magna": {
+    "title": "Magna’s development stages",
+    "steps": [
+      [
+        "Partnership",
+        "Sanctuary AI announced on 11 April 2024 a strategic partnership with Magna to develop general-purpose robots for Magna's manufacturing operations.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The partnership includes an equity investment by Magna and a study of robot cost and scale. No robot order, quantity, price or start date was disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Connect a jointly developed skill to a workstation trial and an accepted component.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Sanctuary AI",
+        "Sanctuary AI Expands General Purpose Robot Footprint in Automotive Manufacturing Industry",
+        "https://sanctuary.ai/news/sanctuary-ai-expands-general-purpose-robot-footprint-in-automotive-manufacturing-industry/",
+        "2024-04-11"
+      ]
+    ],
+    "question": "Which milestone has a dated factory result?",
+    "safety": "Check authority for software changes on the line."
+  },
+  "agibot-a2w-fulin-mianyang": {
+    "title": "Mianyang beyond the livestream",
+    "steps": [
+      [
+        "Pilot",
+        "Yicai reported seeing the A2-W robot move boxes at Fulin Precision’s plant during a three-hour livestream.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Record the scheduled time outside the three-hour broadcast.",
+        0
+      ],
+      [
+        "Test the result",
+        "Compare box transfers during the broadcast with equivalent unfilmed shifts.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Yicai",
+        "实探智元机器人落地工厂：三小时搬800箱，能否打通最后一百米？",
+        "https://www.yicai.com/news/102718732.html",
+        "2025-07-11"
+      ]
+    ],
+    "question": "Did the same units sustain the observed rate overnight?",
+    "safety": "Check stack stability after repeated transfers."
+  },
+  "leju-kuavo-zhaofeng-hangzhou": {
+    "title": "Zhaofeng’s active fleet",
+    "steps": [
+      [
+        "Operation",
+        "Zhejiang Zhaofeng Mechanical and Electronic said in October 2026 that robots developed with Leju were working on a regular basis in its production.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "This is a joint development. The statement alone cannot establish the price a separate buyer would pay.",
+        1
+      ],
+      [
+        "Test the result",
+        "Deduplicate serial numbers across daily station logs before counting active units.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Zhejiang Zhaofeng Mechanical & Electronic Co., Ltd.",
+        "走出实验室，扎根生产一线！兆丰股份携手乐聚智能交出行业新答卷",
+        "https://www.hzfb.com/news/newsinfo/379.html",
+        "2026-10-16"
+      ]
+    ],
+    "question": "How many robots worked in every scheduled week?",
+    "safety": "Check shared work zones when several units move together."
+  },
+  "leju-kuavo-baic-offroad": {
+    "title": "BAIC’s delivery count",
+    "steps": [
+      [
+        "Order",
+        "MyDrivers reported on 17 January 2025 that Leju had handed its 100th full-size humanoid to BAIC Off-Road Vehicle and had won orders from companies including BAIC.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The figure of 100 is Leju's cumulative total, not BAIC's quantity. The companies also signed a strategic cooperation. BAIC's order size and price were not disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Separate the supplier’s cumulative production milestone from the buyer’s delivery notes.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "MyDrivers",
+        "First Shenzhen company to deliver 100 humanoid robots (Chinese)",
+        "https://news.mydrivers.com/1/1025/1025925.htm",
+        "2025-01-17"
+      ]
+    ],
+    "question": "How many machines did BAIC itself receive?",
+    "safety": "Match acceptance tests to the delivered configuration."
+  },
+  "oversonic-robee-st": {
+    "title": "RoBee validation at ST",
+    "steps": [
+      [
+        "Signed agreement",
+        "Oversonic Robotics announced on 22 December 2025 a supply agreement with STMicroelectronics for custom RoBee humanoid robots at several ST plants.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Oversonic reported a first deployment. The release gives no fleet size or price.",
+        1
+      ],
+      [
+        "Test the result",
+        "Record the route, payload and accepted transfers for each physical installation.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Oversonic Robotics (PR Newswire)",
+        "Oversonic Robotics signs humanoid robots supply agreement with STMicroelectronics",
+        "https://www.prnewswire.com/news-releases/oversonic-robotics-signs-humanoid-robots-supply-agreement-with-stmicroelectronics-302647593.html",
+        "2025-12-22"
+      ]
+    ],
+    "question": "Which ST facilities can document a completed transfer?",
+    "safety": "Check compatibility with controlled production environments."
+  },
+  "agility-digit-agco-hesston": {
+    "title": "AGCO’s planned Digit deployment",
+    "steps": [
+      [
+        "Signed agreement",
+        "Agility said AGCO had signed a commercial agreement for a Digit deployment at one U.S. factory, expected to begin in 2027.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Expected to begin in 2027; price, robot numbers and duration are not stated.",
+        1
+      ],
+      [
+        "Test the result",
+        "Link the US agreement to a named site, delivery date and acceptance run.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Agility Robotics",
+        "Agility Robotics highlights growing commercial momentum and advances in physical AI",
+        "https://www.agilityrobotics.com/content/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai",
+        "2026-12-16"
+      ]
+    ],
+    "question": "Can AGCO confirm Hesston and the first completed task?",
+    "safety": "Review interaction with large agricultural components."
+  },
+  "1x-eve-everon-security": {
+    "title": "From a security agreement to verified patrols",
+    "steps": [
+      [
+        "Signed agreement",
+        "Halodi Robotics, now 1X, said in March 2022 that it had signed an agreement to provide 140 humanoid robots to ADT Commercial, now Everon.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The agreement was announced by the supplier. Delivery of the 140 robots is not confirmed in the sources reviewed, and no price was published.",
+        1
+      ],
+      [
+        "Test the result",
+        "Reconcile patrol routes with guard-verified incidents and false alerts.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Buildings",
+        "ISC West sees humanoid robots for commercial premises security",
+        "https://buildings.com/smart-buildings/article/33018420/isc-west-sees-humanoid-robots-for-commercial-premises-security",
+        "2022-03-23"
+      ]
+    ],
+    "question": "How many alerts required a guard per completed round?",
+    "safety": "Audit access to recorded security footage."
+  },
+  "hexagon-aeon-fill-gurten-2026": {
+    "title": "Fill’s Gurten trials",
+    "steps": [
+      [
+        "Partnership",
+        "Austrian machine builder Fill announced a strategic partnership with Hexagon Robotics in April 2026 to test the AEON humanoid robot in industrial production.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Fill describes a pilot project to assess technical and economic value. No purchase, quantity or price was announced.",
+        1
+      ],
+      [
+        "Test the result",
+        "Map each proposed use to a dated trial and an inspected workpiece.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Fill",
+        "Fill und Hexagon Robotics gehen strategische Partnerschaft ein",
+        "https://www.fill.co.at/de/news-und-events/presse/fill-und-hexagon-robotics-gehen-strategische-partnerschaft-ein",
+        "2026-04-30"
+      ]
+    ],
+    "question": "Which tasks reached a physical test at Gurten?",
+    "safety": "Check interaction with moving machine tools."
+  },
+  "hexagon-aeon-schaeffler-global-2026": {
+    "title": "AEON programme conversion",
+    "steps": [
+      [
+        "Partnership",
+        "Hexagon said AEON had entered Schaeffler’s training facility as a step towards a planned rollout across Schaeffler’s factories.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Define the qualification required to leave the training facility.",
+        0
+      ],
+      [
+        "Test the result",
+        "Compare training-centre admissions with subsequent factory assignments.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Hexagon Robotics",
+        "AEON trains at Schaeffler’s Humanoid Gym before deployment",
+        "https://robotics.hexagon.com/aeon-trains-at-schaeffler-humanoid-gym/",
+        "2026-08-19"
+      ]
+    ],
+    "question": "How many trained units reached a customer production cell?",
+    "safety": "Repeat validation following each site transfer."
+  },
+  "robros-nepes-sandbox-2026": {
+    "title": "Nepes site authorisation",
+    "steps": [
+      [
+        "Shared test permit",
+        "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Find the Nepes allocation within the shared ceiling of 20.",
+        0
+      ],
+      [
+        "Test the result",
+        "Match the shared permit to an individual Nepes test record and unit number.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Ministry of Trade, Industry and Resources (Korea)",
+        "Regulatory sandbox certificate 884",
+        "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+        "2026-11-02"
+      ]
+    ],
+    "question": "How many permitted units physically began testing at Nepes?",
+    "safety": "Check restrictions for entry into process areas."
+  },
+  "robros-sungwoo-hitech-sandbox-2026": {
+    "title": "Sungwoo site authorisation",
+    "steps": [
+      [
+        "Shared test permit",
+        "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Check the test window agreed with Sungwoo.",
+        0
+      ],
+      [
+        "Test the result",
+        "Look for a local trial date and a workpiece linked to an IGRIS-C serial.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Ministry of Trade, Industry and Resources (Korea)",
+        "Regulatory sandbox certificate 884",
+        "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+        "2026-11-02"
+      ]
+    ],
+    "question": "Which automotive task has a signed test result at Sungwoo?",
+    "safety": "Review contact hazards around metal edges."
+  },
+  "robros-hd-hyundai-samho-sandbox-2026": {
+    "title": "Samho site authorisation",
+    "steps": [
+      [
+        "Shared test permit",
+        "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Identify the Samho supervisor responsible for site access.",
+        0
+      ],
+      [
+        "Test the result",
+        "Connect the permit to a shipyard zone, shift and supervised trial log.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Ministry of Trade, Industry and Resources (Korea)",
+        "Regulatory sandbox certificate 884",
+        "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+        "2026-11-02"
+      ]
+    ],
+    "question": "Which shipyard area hosted an actual run under this permit?",
+    "safety": "Check uneven surfaces and nearby lifting operations."
+  },
+  "robros-delivery-lab-sandbox-2026": {
+    "title": "Delivery Lab route clearance",
+    "steps": [
+      [
+        "Shared test permit",
+        "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Confirm whether public routes are covered by the permit.",
+        0
+      ],
+      [
+        "Test the result",
+        "Compare approved test boundaries with a recorded trip and recipient handoff.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Ministry of Trade, Industry and Resources (Korea)",
+        "Regulatory sandbox certificate 884",
+        "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
+        "2026-11-02"
+      ]
+    ],
+    "question": "Which route was completed within the permitted area?",
+    "safety": "Check pedestrian priority and parcel access."
+  },
+  "ai2-hkc-three-year-agreement-2025": {
+    "title": "HKC’s three-year agreement",
+    "steps": [
+      [
+        "Order",
+        "AI2 Robotics said it had secured a three-year contract with display maker HKC, Reuters reported.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The term covers three years. It does not show how many units arrived in each year.",
+        1
+      ],
+      [
+        "Test the result",
+        "Allocate contract releases, deliveries and accepted installations to separate years.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Reuters, published by The Economic Times",
+        "China’s AI2 Robotics hopes to go public within two years",
+        "https://economictimes.indiatimes.com/tech/technology/chinas-ai2-robotics-hopes-to-go-public-within-two-years/articleshow/123832596.cms",
+        "2025-09-11"
+      ]
+    ],
+    "question": "How many units were commissioned in each contract year?",
+    "safety": "Verify safe handling of fragile displays."
+  },
+  "galbot-nepstar-danling-2026": {
+    "title": "Danling order attribution",
+    "steps": [
+      [
+        "Reported scope",
+        "The Paper describes a 24-hour pharmacy with a robot and pharmacist working together and reports an average of 400 orders a day.",
+        1
+      ],
+      [
+        "Define the scope",
+        "Separate the branch’s daily volume from work performed by the robot.",
+        0
+      ],
+      [
+        "Test the result",
+        "Split pharmacy orders into robot picks, pharmacist checks and customer collections.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "The Paper",
+        "Galbot robot and pharmacist team up: 24-hour opening, 400 orders a day (Chinese)",
+        "https://m.thepaper.cn/newsDetail_forward_34179567",
+        "2026-09-30"
+      ]
+    ],
+    "question": "How many of the reported daily orders involved a robot pick?",
+    "safety": "Restrict dispensing authority and protect prescription data."
+  },
+  "agility-digit-asylon-robins-afb": {
+    "title": "Digit aircraft inspection",
+    "steps": [
+      [
+        "Award",
+        "Asylon won a U.S. Air Force small-business research contract to bring Digit into aircraft inspection. The contract is with Asylon, not Agility.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "18-month development effort.",
+        1
+      ],
+      [
+        "Test the result",
+        "Trace the research award to an approved airfield test and an inspector’s verdict.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Agility Robotics",
+        "Asylon Robotics wins multi-million-dollar U.S. Air Force contract to bring Agility’s humanoid to aircraft inspections",
+        "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
+        "2026-12-03"
+      ]
+    ],
+    "question": "Which aircraft inspection step has been accepted by the operator?",
+    "safety": "Check airside exclusion zones and tool accountability."
+  },
+  "bigwave-samsung-heavy-hyper-foundry-development": {
+    "title": "Samsung shipyard validation",
+    "steps": [
+      [
+        "Signed agreement",
+        "Bigwave Robotics announced in December 2026 that it would supply Samsung Heavy Industries with humanoid robots and its Hyper Foundry development platform.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "Finance Scope describes a supply contract covering both hardware and software. The robot model, quantity, price and delivery date are not disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Separate platform supply, development work and a supervised run at the yard.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Finance Scope",
+        "빅웨이브로보틱스, 삼성重에 휴머노이드·‘하이퍼 파운드리’ 공급",
+        "https://www.finance-scope.com/article/view/scp202612080004",
+        "2026-12-08"
+      ]
+    ],
+    "question": "Which shipyard process has a completed acceptance record?",
+    "safety": "Review movement near suspended loads."
+  },
+  "agibot-lingyi-aoi-tray-handling": {
+    "title": "Lingyi inspection trays",
+    "steps": [
+      [
+        "Operation",
+        "Xinmin Evening News reported in December 2026 that Lingyi iTech had put AGIBOT Genie G2 robots into operation and carried out the deployment itself.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "An internal installation does not tell an outside buyer how much integration support would cost.",
+        1
+      ],
+      [
+        "Test the result",
+        "Trace each tray from loading through inspection and return by identifier.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Xinmin Evening News / Shangguan, republished by Sina",
+        "Xinmin Evening News report on Genie G2 customer-led AOI integration at Lingyi iTech",
+        "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
+        "2026-12-10"
+      ]
+    ],
+    "question": "How many trays completed the loop without manual alignment?",
+    "safety": "Check the machine interlock at tray insertion."
+  },
+  "agibot-g2-huatian-nanjing-chip-testing-2026": {
+    "title": "Huatian machine tending",
+    "steps": [
+      [
+        "Operation",
+        "AGIBOT said in December 2026 that its first Genie G2 robots had been integrated at Huatian Technology in a joint project with Huazhi Tiancheng.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "AGIBOT supplies the robots and Huazhi Tiancheng leads the overall solution and installation. No order, unit count or price is disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Match robot loading events to completed chip tests and unloading records.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "AGIBOT",
+        "AGIBOT, Huatian Technology and Huazhi Tiancheng integrate an end-to-end embodied solution into chip packaging and testing",
+        "https://www.agibot.com.cn/news/company/article-nbf38d",
+        "2026-12-08"
+      ]
+    ],
+    "question": "How many test cycles required a technician to clear a fault?",
+    "safety": "Check machine isolation during fault recovery."
+  },
+  "galbot-g1-laobaixing-hongcao-shanghai-2026": {
+    "title": "Hongcao pharmacy workflow",
+    "steps": [
+      [
+        "Operation",
+        "The Beijing News reported on 28 September 2026 that Galbot's G1 robot had entered regular operation at a Lao Baixing Pharmacy shop in China, in a digital pilot built jointly by the two companies.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The report covers one shop. Equipment ownership, fees and any commitment to further shops are not disclosed.",
+        1
+      ],
+      [
+        "Test the result",
+        "Reconcile pack selection with pharmacist approval and final customer receipt.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "The Beijing News (新京报)",
+        "北京机器人企业银河通用落地上海，开启人机协同智慧医药零售",
+        "https://m.bjnews.com.cn/detail/1790598880129653.html",
+        "2026-09-28"
+      ]
+    ],
+    "question": "What fraction of orders required a corrected pack at Hongcao?",
+    "safety": "Audit access to medication histories."
+  },
+  "agibot-g2-lens-technology-phone-test-2026": {
+    "title": "Lens phone testing",
+    "steps": [
+      [
+        "Partnership",
+        "China Fund reported on 21 November 2026 that Lens Technology had announced a strategic cooperation with AgiBot and planned to deploy dozens of G2 robots on its production lines.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The article describes the deployment as planned. It gives no exact quantity, contract value or delivery schedule.",
+        1
+      ],
+      [
+        "Test the result",
+        "Separate planned cooperation from test logs by handset model and software version.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "China Fund (中国基金报)",
+        "智元精灵G2机器人落地蓝思科技手机测试产线",
+        "https://www.chnfund.com/article/AR143535eb-3e73-1194-5fb0-3a250f527963",
+        "2026-11-21"
+      ]
+    ],
+    "question": "Which models passed repeated tests without operator input?",
+    "safety": "Ensure test devices contain no personal customer data."
+  }
+}
