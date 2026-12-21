@@ -1193,7 +1193,7 @@ function deploymentsCategory(model) {
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
     head: categoryHead(c, model, '', `<aside class="note" aria-label="Robot deployment report">
 <strong>Which robot could work at your company?</strong> <span class="study-description">Compare robots, integrators and costs. Get a study with a robot deployment plan tailored to your company’s needs.</span>
-<div class="cta"><a href="${deploymentPaths.en}${deploymentOrder}">Request a study</a> <a href="${deploymentPaths.es}" lang="es" hreflang="es">Informe en español</a></div>
+<div class="cta"><a href="${deploymentPaths.en}${deploymentOrder}">Request a study</a> <a href="${deploymentPaths.es}" lang="es" hreflang="es">Estudio en español</a></div>
 </aside>`), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
