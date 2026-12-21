@@ -1,23 +1,23 @@
 {
  "version": 1,
- "snapshot": "2026-12-16T18:58:34.963Z",
+ "snapshot": "2026-12-21T14:14:23.486Z",
  "totals": {
-  "records": 698,
-  "deployments": 282,
-  "organisations": 180
+  "records": 707,
+  "deployments": 287,
+  "organisations": 184
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 87,
-   "pilot": 281,
+   "op": 88,
+   "pilot": 286,
    "ann": 117,
-   "unc": 213
+   "unc": 216
   },
   "by_sector": [
    {
     "key": "logistics",
-    "records": 140
+    "records": 146
    },
    {
     "key": "automotive_manufacturing",
@@ -25,7 +25,7 @@
    },
    {
     "key": "manufacturing",
-    "records": 61
+    "records": 63
    },
    {
     "key": "retail",
@@ -169,17 +169,17 @@
    },
    {
     "key": "other",
-    "records": 22
+    "records": 23
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 223
+    "records": 224
    },
    {
     "key": "United States",
-    "records": 187
+    "records": 190
    },
    {
     "key": "Germany",
@@ -191,7 +191,11 @@
    },
    {
     "key": "South Korea",
-    "records": 18
+    "records": 20
+   },
+   {
+    "key": "France",
+    "records": 15
    },
    {
     "key": "Japan",
@@ -200,10 +204,6 @@
    {
     "key": "Spain",
     "records": 14
-   },
-   {
-    "key": "France",
-    "records": 13
    },
    {
     "key": "Canada",
@@ -231,7 +231,7 @@
    },
    {
     "key": "other",
-    "records": 106
+    "records": 107
    }
   ],
   "by_year": [
@@ -261,7 +261,7 @@
    },
    {
     "key": "2026",
-    "records": 473
+    "records": 482
    },
    {
     "key": "other",
@@ -332,39 +332,6 @@
    "years": [
     2025,
     2025
-   ]
-  },
-  {
-   "stage": "op",
-   "dated": true,
-   "tie": true,
-   "status": {
-    "op": 2,
-    "pilot": 0,
-    "ann": 1,
-    "unc": 0
-   },
-   "records": 3,
-   "organisation": {
-    "company": "org_atlas_energy_solutions",
-    "name": "Atlas Energy Solutions"
-   },
-   "maker": {
-    "company": "mfr_kodiak",
-    "name": "Kodiak"
-   },
-   "robot_recorded": "Kodiak Kodiak-equipped driverless trucks",
-   "robot": null,
-   "level": null,
-   "sector": "logistics",
-   "countries": [
-    "United States"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
    ]
   },
   {
@@ -1051,6 +1018,39 @@
    "country_multiple": false,
    "years": [
     2023,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_gxo",
+    "name": "GXO Logistics"
+   },
+   "maker": {
+    "company": "mfr_locus_robotics",
+    "name": "Locus Robotics"
+   },
+   "robot_recorded": "Locus Robotics Locus mobile robots (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "Netherlands"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
     2026
    ]
   },
@@ -3388,11 +3388,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 1,
+    "pilot": 3,
     "ann": 0,
     "unc": 0
    },
-   "records": 1,
+   "records": 3,
    "organisation": {
     "company": "org_gxo",
     "name": "GXO Logistics"
@@ -3685,6 +3685,72 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_jiangsu_lixing_general_steel_ball",
+    "name": "Jiangsu Lixing General Steel Ball"
+   },
+   "maker": {
+    "company": "mfr_leju_robotics",
+    "name": "Leju Robotics"
+   },
+   "robot_recorded": "Leju Robotics Kuavo (variant not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_kg_steel",
+    "name": "KG Steel"
+   },
+   "maker": {
+    "company": "mfr_aeirobot",
+    "name": "AeiROBOT"
+   },
+   "robot_recorded": "AeiRobot ALICE M2",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "South Korea"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 4,
     "ann": 0,
     "unc": 0
@@ -3775,6 +3841,39 @@
    "country_multiple": false,
    "years": [
     2025,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_lotte_property_development",
+    "name": "Lotte Property & Development"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid parking guide (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "hospitality_and_property",
+   "countries": [
+    "South Korea"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
     2026
    ]
   },
@@ -5499,6 +5598,39 @@
    "dated": true,
    "tie": false,
    "status": {
+    "op": 2,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 2
+   },
+   "records": 5,
+   "organisation": {
+    "company": "org_atlas_energy_solutions",
+    "name": "Atlas Energy Solutions"
+   },
+   "maker": {
+    "company": "mfr_kodiak",
+    "name": "Kodiak"
+   },
+   "robot_recorded": "Kodiak Kodiak-equipped driverless trucks",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
     "op": 0,
     "pilot": 0,
     "ann": 0,
@@ -6503,6 +6635,39 @@
    "sector": "semiconductor_manufacturing",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_inter_ikea_group",
+    "name": "Inter IKEA Group"
+   },
+   "maker": {
+    "company": "mfr_kodiak_ai",
+    "name": "Kodiak AI"
+   },
+   "robot_recorded": "Kodiak AI Kodiak Driver-equipped commercial truck (vehicle model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United States"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -9606,16 +9771,66 @@
    "slug": "aeirobot",
    "name": "AeiROBOT",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 1
+   },
    "countries": [],
    "robots": [
     2
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "KG Steel",
+      "company": "org_kg_steel",
+      "robot_recorded": "AeiRobot ALICE M2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "KG Steel",
+    "robot_recorded": "AeiRobot ALICE M2",
+    "country": "South Korea",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "KG Steel",
+    "source_url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+    "publication_date": "2026-11-24",
+    "match_level": null
+   }
   },
   {
    "id": "mfr_aeolus",
@@ -19706,17 +19921,17 @@
    "name": "KION Group",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 1
+    "maker": 3
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 1,
+    "records": 3,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 3,
      "ann": 0,
      "unc": 0
     },
@@ -19739,7 +19954,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 1,
+       "pilot": 3,
        "ann": 0,
        "unc": 0
       },
@@ -19747,7 +19962,7 @@
        2026,
        2026
       ],
-      "records": 1
+      "records": 3
      }
     ]
    },
@@ -19905,16 +20120,16 @@
    "name": "Locus Robotics",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 2
+    "maker": 3
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 2,
+    "records": 3,
     "status": {
-     "op": 1,
+     "op": 2,
      "pilot": 0,
      "ann": 1,
      "unc": 0
@@ -19922,10 +20137,12 @@
     "sectors": [
      "logistics"
     ],
-    "site_countries": [],
+    "site_countries": [
+     "Netherlands"
+    ],
     "years": [
      2022,
-     2022
+     2026
     ],
     "counterparts": [
      {
@@ -19945,19 +20162,37 @@
        2022
       ],
       "records": 2
+     },
+     {
+      "name": "GXO Logistics",
+      "company": "org_gxo",
+      "robot_recorded": "Locus Robotics Locus mobile robots (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "GEODIS",
-    "robot_recorded": "Locus Robotics LocusBots",
-    "country": "Multiple",
+    "organization_name": "GXO Logistics",
+    "robot_recorded": "Locus Robotics Locus mobile robots (model not disclosed)",
+    "country": "Netherlands",
     "status": "op",
     "verification_status": "customer_confirmed",
-    "source_publisher": "GEODIS",
-    "source_url": "https://geodis.com/in-en/newsroom/geodis-signs-expanded-agreement-locus-robotics-deploy-1000-locusbots-global-warehouse",
-    "publication_date": "2022-08-25",
+    "source_publisher": "GXO Logistics",
+    "source_url": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html",
+    "publication_date": "2026-12-16",
     "match_level": null
    }
   },
@@ -21435,12 +21670,158 @@
    }
   },
   {
+   "id": "mfr_kodiak_ai",
+   "slug": "kodiak-ai",
+   "name": "Kodiak AI",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 3
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 3,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 3
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Atlas Energy Solutions",
+      "company": "org_atlas_energy_solutions",
+      "robot_recorded": "Kodiak AI Kodiak-equipped driverless trucks",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
+     {
+      "name": "Inter IKEA Group",
+      "company": "org_inter_ikea_group",
+      "robot_recorded": "Kodiak AI Kodiak Driver-equipped commercial truck (vehicle model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Inter IKEA Group",
+    "robot_recorded": "Kodiak AI Kodiak Driver-equipped commercial truck (vehicle model not disclosed)",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Kodiak AI",
+    "source_url": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+    "publication_date": "2026-12-14",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_leju_robotics",
+   "slug": "leju-robotics",
+   "name": "Leju Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Jiangsu Lixing General Steel Ball",
+      "company": "org_jiangsu_lixing_general_steel_ball",
+      "robot_recorded": "Leju Robotics Kuavo (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Jiangsu Lixing General Steel Ball",
+    "robot_recorded": "Leju Robotics Kuavo (variant not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Shanghai Securities News via Sina Finance",
+    "source_url": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+    "publication_date": "2026-12-15",
+    "match_level": null
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 18
+    "customer_operator": 21
    },
    "countries": [
     "United States"
@@ -21457,10 +21838,10 @@
    },
    "as_maker": null,
    "as_organisation": {
-    "records": 18,
+    "records": 21,
     "status": {
-     "op": 2,
-     "pilot": 8,
+     "op": 3,
+     "pilot": 10,
      "ann": 3,
      "unc": 5
     },
@@ -21470,6 +21851,7 @@
     ],
     "site_countries": [
      "France",
+     "Netherlands",
      "United States"
     ],
     "years": [
@@ -21514,6 +21896,24 @@
       "records": 5
      },
      {
+      "name": "KION Group",
+      "company": "mfr_kion_group",
+      "robot_recorded": "KION Group Autonomous industrial truck",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 3,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
       "name": "Reflex",
       "company": "mfr_reflex",
       "robot_recorded": "Reflex Reflex",
@@ -21532,14 +21932,14 @@
       "records": 2
      },
      {
-      "name": "KION Group",
-      "company": "mfr_kion_group",
-      "robot_recorded": "KION Group Autonomous industrial truck",
+      "name": "Locus Robotics",
+      "company": "mfr_locus_robotics",
+      "robot_recorded": "Locus Robotics Locus mobile robots (model not disclosed)",
       "robot": null,
       "level": null,
       "status": {
-       "op": 0,
-       "pilot": 1,
+       "op": 1,
+       "pilot": 0,
        "ann": 0,
        "unc": 0
       },
@@ -21553,14 +21953,14 @@
    },
    "evidence": {
     "organization_name": "GXO Logistics",
-    "robot_recorded": "Agility Robotics Digit",
-    "country": "United States",
+    "robot_recorded": "Locus Robotics Locus mobile robots (model not disclosed)",
+    "country": "Netherlands",
     "status": "op",
     "verification_status": "customer_confirmed",
-    "source_publisher": "GXO Logistics and Agility Robotics",
-    "source_url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
-    "publication_date": "2026-10-26",
-    "match_level": "family"
+    "source_publisher": "GXO Logistics",
+    "source_url": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html",
+    "publication_date": "2026-12-16",
+    "match_level": null
    }
   },
   {
@@ -32399,7 +32799,7 @@
    "name": "Atlas Energy Solutions",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 3
+    "customer_operator": 5
    },
    "countries": [
     "United States"
@@ -32411,12 +32811,12 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 3,
+    "records": 5,
     "status": {
      "op": 2,
      "pilot": 0,
      "ann": 1,
-     "unc": 0
+     "unc": 2
     },
     "sectors": [
      "logistics"
@@ -32446,6 +32846,24 @@
        2026
       ],
       "records": 3
+     },
+     {
+      "name": "Kodiak AI",
+      "company": "mfr_kodiak_ai",
+      "robot_recorded": "Kodiak AI Kodiak-equipped driverless trucks",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      }
     ]
    },
@@ -34599,6 +35017,276 @@
     "source_publisher": "Dyna Robotics",
     "source_url": "https://www.prnewswire.com/news-releases/dyna-robotics-unveils-dyna-1-the-first-commercial-ready-robot-foundation-model-offering-fully-autonomous-round-the-clock-dexterity-302441437.html",
     "publication_date": "2025-04-29",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_inter_ikea_group",
+   "slug": "inter-ikea-group",
+   "name": "Inter IKEA Group",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_inter_ikea_group"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Kodiak AI",
+      "company": "mfr_kodiak_ai",
+      "robot_recorded": "Kodiak AI Kodiak Driver-equipped commercial truck (vehicle model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Inter IKEA Group",
+    "robot_recorded": "Kodiak AI Kodiak Driver-equipped commercial truck (vehicle model not disclosed)",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Kodiak AI",
+    "source_url": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html",
+    "publication_date": "2026-12-14",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_jiangsu_lixing_general_steel_ball",
+   "slug": "jiangsu-lixing-general-steel-ball",
+   "name": "Jiangsu Lixing General Steel Ball",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_jiangsu_lixing_general_steel_ball"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Leju Robotics",
+      "company": "mfr_leju_robotics",
+      "robot_recorded": "Leju Robotics Kuavo (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Jiangsu Lixing General Steel Ball",
+    "robot_recorded": "Leju Robotics Kuavo (variant not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Shanghai Securities News via Sina Finance",
+    "source_url": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
+    "publication_date": "2026-12-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_lotte_property_development",
+   "slug": "lotte-property-development",
+   "name": "Lotte Property & Development",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_lotte_property_development"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "hospitality_and_property"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid parking guide (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Lotte Property & Development",
+    "robot_recorded": "Humanoid parking guide (model not disclosed)",
+    "country": "South Korea",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "News1",
+    "source_url": "https://www.news1.kr/industry/general-industry/6370790",
+    "publication_date": "2026-11-30",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_kg_steel",
+   "slug": "kg-steel",
+   "name": "KG Steel",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_kg_steel"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "South Korea"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "AeiROBOT",
+      "company": "mfr_aeirobot",
+      "robot_recorded": "AeiRobot ALICE M2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "KG Steel",
+    "robot_recorded": "AeiRobot ALICE M2",
+    "country": "South Korea",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "KG Steel",
+    "source_url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+    "publication_date": "2026-11-24",
     "match_level": null
    }
   }
