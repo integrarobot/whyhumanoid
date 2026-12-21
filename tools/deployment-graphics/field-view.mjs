@@ -126,3 +126,5 @@ export function reviewFile(cases){
   return JSON.stringify({reviewed:reviewedOn,scope:'Selected public reports interpreted by whyhumanoid. Safety checks and questions are proposals. Review groups refer to the selection date.',
     guide:{sources:'Reference numbers start at 1 in the refs array of each review.',sequence:'Date, label, explanation, reference, optional open marker.',routes:'Route name, three actions, reference.',matrix:'Model followed by reported actions in column order. False means unspecified.',milestones:'Date, exclusive lower bound on cumulative deliveries, fleet size, reference.',fleet:'Groups are counts and labels. Counts are exclusive lower bounds and labels.',rounding:'Illustration only. Task denominator and rounding method are assumptions.',sensitivity:'Minutes per task are illustrative except for the reported assumption.',window:'The threshold is a lower bound in seconds, not an exact measurement.'},items},null,2)+'\n';
 }
+
+export { esc, source, fill };

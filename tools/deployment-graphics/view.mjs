@@ -2,6 +2,7 @@
 import { studies, reviewed } from './unitree.mjs';
 import { fieldNotes } from './field-notes.mjs';
 import { fieldFile, fieldStudy as fieldStudyBySlug, reviewFile, reviewIndex } from './field-view.mjs';
+import { pilotFile, pilotStudy, pilotIndex, pilotData } from './pilot-view.mjs';
 import { runs, casePaths } from '../deployment-report/novares.mjs';
 import { STATUS_DETAIL } from '../../server/src/public/cases.js';
 
@@ -66,13 +67,13 @@ function listBars(pairs,n){
 }
 export function overview(cases) {
   if(!cases?.length) return '';
-  const g=groups(cases),fieldIndex=reviewIndex(cases);
+  const g=groups(cases),fieldIndex=reviewIndex(cases),pilotList=pilotIndex(cases);
   const known=Object.entries(studies).map(([slug,study])=>({study,c:cases.find(c=>c.slug===slug)})).filter(r=>r.c);
   const same=known.filter(r=>r.c.status.key==='pilot'&&!r.c.status.tie).length;
   return `<section class="ev-overview" id="evidence" aria-labelledby="ev-h">
   <span class="ev-label">Humanoid evidence · all ${g.n} cases</span>
   <h2 id="ev-h">How far has the work progressed?</h2>
-  <div class="ev-tools"><a href="#cases">Browse and filter cases ↓</a>${known.length?'<a href="#unitree">Go to Unitree ↓</a>':''}${fieldIndex?'<a href="#field-reviews">Explore field reviews ↓</a>':''}</div>
+  <div class="ev-tools"><a href="#cases">Browse and filter cases ↓</a>${known.length?'<a href="#unitree">Go to Unitree ↓</a>':''}${pilotList?'<a href="#pilot-reviews">Explore the pilots ↓</a>':''}${fieldIndex?'<a href="#field-reviews">Explore field reviews ↓</a>':''}</div>
   <div class="ev-grid"><figure><figcaption>Latest reported stage</figcaption>${listBars(g.phase,g.n)}</figure>
   <figure><figcaption>Documents per case</figcaption>${listBars(g.breadth,g.n)}
   <p>${plural(g.breadth[0][1],'case')} ${g.breadth[0][1]===1?'has':'have'} a single listed source. Different articles can repeat one announcement. Each dot on a case card stands for one source. An open dot means the date is missing.</p></figure></div>
@@ -82,7 +83,7 @@ export function overview(cases) {
   <h3>Unitree in the field</h3><p>${same===known.length?'All '+known.length:same+' of '+known.length} cases describe pilots or tests. Explore each task, the evidence and what a buyer still needs to measure.</p>
   <div class="ev-tiles">${known.map(({c,study:s})=>`<a href="${caseURL(c)}#evidence-chart"><b>${esc(s.org)} ↗</b><span>${esc(s.task)}</span><small>${esc(s.model)} · ${plural(c.sources.length,'source')}</small></a>`).join('')}</div>
   <div class="ev-end"><p>Each site keeps its own record. The two German teams trained in parallel. The guide excludes quadrupeds and unassigned orders.</p><a href="${assets+dataFile}" download>Field guide · JSON ↓</a></div></div>`:''}
-  ${fieldIndex}</section>`;
+  ${pilotList}${fieldIndex}</section>`;
 }
 
 const extra = {
@@ -136,7 +137,7 @@ export function evidenceChart(c) {
   const max=Math.max(...rows.map(r=>r.count),1);
   const n=rows.length;
   const question=c.status.tie?'What do the conflicting reports cover?':n===1?'What does the single source cover?':'Who reported what, and when?';
-  return `<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence">${s?fieldStudy(c,s):fieldStudyBySlug(c.slug)}
+  return `<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence">${s?fieldStudy(c,s):fieldStudyBySlug(c.slug)||pilotStudy(c.slug)}
   <figure class="ev-sources">
     <figcaption><span class="ev-label">Source history · ${plural(n,'document')} · ${plural(c.records,'record')}</span><strong>${question}</strong></figcaption>
     <div class="ev-doc-head"><span>Publication</span><span>Source and reported stage</span><span>Records</span></div>
@@ -161,6 +162,6 @@ export function graphicFiles(cases, snapshot) {
     const d=studies[c.slug];
     if(d)items.push({url:url+'#evidence-chart',...d,figure:extra[d.kind]??null});
   }
-  return new Map([[fieldFile,reviewFile(cases)], [assets.slice(1)+chartFile,csv.map(row=>row.map(csvCell).join(',')).join('\n')+'\n'],
+  return new Map([[pilotFile,pilotData(cases)],[fieldFile,reviewFile(cases)], [assets.slice(1)+chartFile,csv.map(row=>row.map(csvCell).join(',')).join('\n')+'\n'],
     [assets.slice(1)+dataFile,JSON.stringify({reviewed,scope:'Editorial case notes from public sources. Research questions and safety checks are proposed by whyhumanoid.',items},null,2)+'\n']]);
 }
