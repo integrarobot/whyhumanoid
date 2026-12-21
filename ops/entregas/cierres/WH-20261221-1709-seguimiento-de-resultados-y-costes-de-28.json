@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261221-1709-seguimiento-de-resultados-y-costes-de-28",
+  "tarea": "Seguimiento de resultados y costes de 282 despliegues",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T17:09:21+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Ocho lotes y 496 direcciones citadas. Hay 149 casos con resultados y 25 con un motivo de decisión. Se distinguen pagos, contratos, estimaciones, precios ofertados y otros importes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Seguimiento",
+      "url": "https://whyhumanoid.com/deployments/buyers/#outcomes"
+    },
+    {
+      "etiqueta": "Motivos",
+      "url": "https://whyhumanoid.com/deployments/buyers/?evidence=reason#outcomes"
+    }
+  ],
+  "despliegue": [
+    "PR #1037 integrado en 4a5e2d2f2b. Pages 50841832692. API y MCP activos en producción."
+  ],
+  "verificaciones": [
+    "282 fichas comprobadas, 258 hechos anteriores conservados y 31 controles de navegador superados. API y MCP cotejados con la versión revisada."
+  ],
+  "pendientes": [
+    "226 fichas sin importe. El único pago documentado es una rescisión vinculada a tres fichas. Cinco altas semanales quedan fuera del lote original."
+  ],
+  "siguiente_accion": "Priorizar precios efectivos de renovación y causas confirmadas por clientes."
+}
