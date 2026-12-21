@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-21T14:14:23.486Z",
+   "snapshot": "2026-12-21T15:38:20.245Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 315,
+  "all": 322,
   "humanoid": 129,
-  "other": 60,
+  "other": 67,
   "both": 2,
   "not_established": 128,
-  "deployment_cases": 287,
+  "deployment_cases": 294,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -18067,6 +18067,476 @@
    },
    "first_date": "2026-11-24",
    "last_date": "2026-11-24"
+  },
+  {
+   "entry_id": "dep_sartex_denim",
+   "kind": "deployment_case",
+   "title": "Sartex · Universal Robots UR5 / UR10 (exact pair unspecified)",
+   "path": "/deployments/sartex-denim/",
+   "deployment_case": {
+    "deployment_id": "dep_sartex_denim",
+    "path": "/deployments/sartex-denim/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Sartex"
+   ],
+   "robots": [
+    {
+     "name": "Universal Robots UR5 / UR10 (exact pair unspecified)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Universal Robots|UR5 / UR10 (exact pair unspecified)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "apparel_manufacturing"
+   ],
+   "countries": [
+    "Tunisia"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_huesker_twine",
+   "kind": "deployment_case",
+   "title": "HUESKER · ABB IRB 6700",
+   "path": "/deployments/huesker-twine/",
+   "deployment_case": {
+    "deployment_id": "dep_huesker_twine",
+    "path": "/deployments/huesker-twine/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "HUESKER"
+   ],
+   "robots": [
+    {
+     "name": "ABB IRB 6700",
+     "scope": "other",
+     "families": [
+      "industrial-robot"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ABB|IRB 6700",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "industrial-robot"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "technical_textiles"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2021-09-02",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2021-09-02",
+   "last_date": "2021-09-02"
+  },
+  {
+   "entry_id": "dep_bespoke_manufacturing_on_demand",
+   "kind": "deployment_case",
+   "title": "Bespoke Manufacturing Co. · Fetch Robotics (Zebra Technologies) RollerTop AMR",
+   "path": "/deployments/bespoke-manufacturing-on-demand/",
+   "deployment_case": {
+    "deployment_id": "dep_bespoke_manufacturing_on_demand",
+    "path": "/deployments/bespoke-manufacturing-on-demand/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Bespoke Manufacturing Co."
+   ],
+   "robots": [
+    {
+     "name": "Fetch Robotics (Zebra Technologies) RollerTop AMR",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Fetch Robotics (Zebra Technologies)|RollerTop AMR",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "apparel_manufacturing"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2023-08-07",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2023-08-07",
+   "last_date": "2023-08-07"
+  },
+  {
+   "entry_id": "dep_denim_forward_urban",
+   "kind": "deployment_case",
+   "title": "Denim Forward, Inc. · Jeanologia Handman",
+   "path": "/deployments/denim-forward-urban/",
+   "deployment_case": {
+    "deployment_id": "dep_denim_forward_urban",
+    "path": "/deployments/denim-forward-urban/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Denim Forward, Inc."
+   ],
+   "robots": [
+    {
+     "name": "Jeanologia Handman",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Jeanologia|Handman",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "apparel_manufacturing"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2022-02-01",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2022-02-01",
+   "last_date": "2022-02-01"
+  },
+  {
+   "entry_id": "dep_bru_textiles_furnishing",
+   "kind": "deployment_case",
+   "title": "Bru Textiles · Cartesian robot (model not disclosed)",
+   "path": "/deployments/bru-textiles-furnishing/",
+   "deployment_case": {
+    "deployment_id": "dep_bru_textiles_furnishing",
+    "path": "/deployments/bru-textiles-furnishing/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Bru Textiles"
+   ],
+   "robots": [
+    {
+     "name": "Cartesian robot (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "industrial-robot"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "|Cartesian robot (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "industrial-robot"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "textile_distribution"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2020-09-28",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2020-09-28",
+   "last_date": "2020-09-28"
+  },
+  {
+   "entry_id": "dep_fashiocube_northern",
+   "kind": "deployment_case",
+   "title": "Fashiocube · Fairino FR5 and FR10",
+   "path": "/deployments/fashiocube-northern/",
+   "deployment_case": {
+    "deployment_id": "dep_fashiocube_northern",
+    "path": "/deployments/fashiocube-northern/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Fashiocube"
+   ],
+   "robots": [
+    {
+     "name": "Fairino FR5 and FR10",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Fairino|FR5 and FR10",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "machine_tending",
+     "label": "Machine tending",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "apparel_manufacturing"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-07-03",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-07-03",
+   "last_date": "2026-07-03"
+  },
+  {
+   "entry_id": "dep_b_loony_bunting",
+   "kind": "deployment_case",
+   "title": "B-Loony Ltd · Universal Robots UR3",
+   "path": "/deployments/b-loony-bunting/",
+   "deployment_case": {
+    "deployment_id": "dep_b_loony_bunting",
+    "path": "/deployments/b-loony-bunting/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "B-Loony Ltd"
+   ],
+   "robots": [
+    {
+     "name": "Universal Robots UR3",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Universal Robots|UR3",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "machine_tending",
+     "label": "Machine tending",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "promotional_products"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

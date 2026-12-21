@@ -7805,6 +7805,97 @@
       "organization_ids": [
         "org_lotte_property_development"
       ]
+    },
+    "org_b_loony": {
+      "slugs": [
+        "b-loony"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_b_loony"
+      ]
+    },
+    "org_bespoke_manufacturing": {
+      "slugs": [
+        "bespoke-manufacturing"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_bespoke_manufacturing"
+      ]
+    },
+    "org_bru_textiles": {
+      "slugs": [
+        "bru-textiles"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_bru_textiles"
+      ]
+    },
+    "org_denim_forward": {
+      "slugs": [
+        "denim-forward"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_denim_forward"
+      ]
+    },
+    "mfr_fairino": {
+      "slugs": [
+        "fairino"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_fashiocube": {
+      "slugs": [
+        "fashiocube"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fashiocube"
+      ]
+    },
+    "mfr_fetch_robotics": {
+      "slugs": [
+        "fetch-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_huesker": {
+      "slugs": [
+        "huesker"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_huesker"
+      ]
+    },
+    "mfr_jeanologia": {
+      "slugs": [
+        "jeanologia"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_sartex": {
+      "slugs": [
+        "sartex"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sartex"
+      ]
+    },
+    "mfr_universal_robots": {
+      "slugs": [
+        "universal-robots"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -10527,6 +10618,27 @@
     ],
     "dep_aeirobot_kgsteel_dangjin_2026": [
       "aeirobot-kgsteel-dangjin-2026"
+    ],
+    "dep_sartex_denim": [
+      "sartex-denim"
+    ],
+    "dep_huesker_twine": [
+      "huesker-twine"
+    ],
+    "dep_bespoke_manufacturing_on_demand": [
+      "bespoke-manufacturing-on-demand"
+    ],
+    "dep_denim_forward_urban": [
+      "denim-forward-urban"
+    ],
+    "dep_bru_textiles_furnishing": [
+      "bru-textiles-furnishing"
+    ],
+    "dep_fashiocube_northern": [
+      "fashiocube-northern"
+    ],
+    "dep_b_loony_bunting": [
+      "b-loony-bunting"
     ]
   },
   "software": [

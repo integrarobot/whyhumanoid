@@ -381,6 +381,69 @@
    "other_robots_model_id": null,
    "basis": "Sanctuary AI's general-purpose robots are humanoids; this generation precedes Phoenix.",
    "review_state": "proposed"
+  },
+  {
+   "manufacturer": "Universal Robots",
+   "model": "UR5 / UR10 (exact pair unspecified)",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "Collaborative arms in a denim spraying cell.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "ABB",
+   "model": "IRB 6700",
+   "class": "other",
+   "family": "industrial-robot",
+   "other_robots_model_id": null,
+   "basis": "Industrial arm for twine reels.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Fetch Robotics (Zebra Technologies)",
+   "model": "RollerTop AMR",
+   "class": "other",
+   "family": "transport-logistics",
+   "other_robots_model_id": null,
+   "basis": "Mobile conveyor robot for tote transport.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Jeanologia",
+   "model": "Handman",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "Robotic laser finishing cell.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Cartesian robot (model not disclosed)",
+   "class": "other",
+   "family": "industrial-robot",
+   "other_robots_model_id": null,
+   "basis": "Cartesian handling system for rolls.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Fairino",
+   "model": "FR5 and FR10",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "Collaborative arms in a sewing line.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Universal Robots",
+   "model": "UR3",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "Collaborative arm at a sewing station.",
+   "review_state": "reviewed"
   }
  ]
 }
