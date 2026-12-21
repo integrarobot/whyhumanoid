@@ -80,6 +80,7 @@ import { runProcurementSchema, validProcurementSchemaRequest } from './planner/p
 import { acceptanceRoutes } from './planner/acceptance/routes.js';
 import { runAcceptanceSchema, validAcceptanceSchemaRequest } from './planner/acceptance/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
+import { industrialRoutes } from './planner/industrial/routes.js';
 import { automationView,acceptScope } from './reports/automation.js';
 import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
 import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
@@ -1102,6 +1103,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // WH-EVAL3: acceptance-trial drafts from a published benchmark result (owner session, or an agent with the write scope).
     ...acceptanceRoutes({ db, config, requireAuth, fetchPublic }),
     ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
+
+    // Industrial Diversification Planner (21 Dec 2026, server/src/planner/industrial/): private plans per plant, owner session
+    // only, with the Deployment Planner's rights and the same assistant provider, budget and catalogue scope.
+    ...industrialRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
 
     // ---- Watchlists (WH-WATCHLISTS-20261207, server/src/watchlists/): account-owned lists and change summaries. Content
     // follows the one catalogue access decision; an OAuth connection reads full detail only with catalogue:read.
