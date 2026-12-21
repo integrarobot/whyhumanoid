@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261221-1514-daily-planner-publicada",
+  "tarea": "Publicar en News la edición de whyhumanoid del 21 de diciembre, incluido el bloque del Industrial Diversification Planner, desde su copia realmente enviada.",
+  "origen": "Automatización comprobar-why-humanoid-daily e instrucciones permanentes de Javier.",
+  "fecha": "2026-12-21T15:14:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Diecisiete noticias publicadas arriba de News, con texto, orden y fuentes exactos respecto al correo.",
+    "Bloque What’s new in whyhumanoid con título, resumen, URL y etiqueta exactos del nuevo Industrial Diversification Planner, separado del recuento de noticias.",
+    "Trece noticias del 18 de diciembre archivadas y 974 direcciones anteriores conservadas.",
+    "Diecisiete asociaciones revisadas: seis noticias vinculadas mediante siete relaciones, nueve sin coincidencia canónica y dos no específicas de empresa. No se asignan variantes de G1 ni se inventan operadores."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición del 21",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-21/"
+    },
+    {
+      "etiqueta": "Industrial Diversification Planner",
+      "url": "https://whyhumanoid.com/planner/"
+    },
+    {
+      "etiqueta": "PR 1028",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1028"
+    }
+  ],
+  "despliegue": [
+    "PR 1028, head b0a2c1a9973f613ba999b3d4e9e1537ac571ec99, CI 50809943685 completa correcta en segundo intento del mismo head.",
+    "Fusión bde37df44303921062da0b0094dbc712eb1be321. Pages 50818736323 correcto en ese mismo commit.",
+    "Producción comprobada a las 15:12 de Madrid: portada, edición permanente, 17 noticias, fuentes, bloque de producto y archivo."
+  ],
+  "verificaciones": [
+    "Resend confirma sent a las 14:00:57 de Madrid; no acredita recepción en cada buzón.",
+    "82 pruebas locales focalizadas y controles de construcción, editorial, empresas, CSP y datos públicos correctos.",
+    "La primera CI falló en una comprobación temporal del simulador ajeno al cambio: 0,49 s frente al umbral mayor que 0,5 s. El verificador intacto pasó 58/58 localmente. Una única repetición del job fallido en el mismo head terminó correctamente, sin modificar código, umbrales o guardas.",
+    "390 y 1440 píxeles con y sin JavaScript: textos, fuentes y orden exactos, fecha actual, producto completo, sin duplicados ni desbordamientos.",
+    "974 direcciones anteriores preservadas, 13 noticias del 18 archivadas y 33 rutas HTTP 200, incluida la del Planner.",
+    "Los cambios concurrentes de despliegues y del Planner se conservan; no se modifican maestro, Worker, D1, contactos, claves, audiencia ni automatizaciones y no se reenvía correo."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Integrar y releer este cierre en main; terminar las comprobaciones de CI y Pages. Mantener el control existente y distinguir envío, publicación y recepción individual."
+}
