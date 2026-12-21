@@ -199,6 +199,13 @@ test('Pilot graphics preserve distinct denominators and separate planned from ob
   assert.equal(target.variant,'target');
   assert.equal(100*(reported.amount-target.amount)/target.amount,66);
   assert(ford.limit.includes('60%')&&ford.limit.includes('66%'));
+  assert.match(ford.finding,/one hour of uninterrupted operation/);
+  assert.match(ford.limit,/six weeks.*first discussion.*demonstration/);
+  assert(ford.refs.some(r=>r.label.includes('Euronews')));
+  const leak=pilots['ubtech-walker-s1-audi-faw-changchun-2025'];
+  const vision=leak.chart.rows.find(r=>r.value==='<70 ms');
+  assert.equal(vision.label,'Visual recognition');
+  assert.match(leak.refs[vision.ref-1].url,/^https:\/\/www\.audi-faw-nev\.com\.cn\//);
   const thresholds=Object.values(pilots).filter(s=>s.chart.type==='threshold');
   assert.equal(thresholds.length,2);
   for(const c of thresholds){

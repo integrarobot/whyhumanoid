@@ -487,7 +487,7 @@ export const pilots = {
         }
       ]
     },
-    "limit": "A stack of empties demonstrates a handoff. The accounts give no sustained return rate or evidence of routine staffing at a fulfilment centre.",
+    "limit": "TechCrunch reported in April 2024 that those pilots had ended. The accounts give no sustained return rate or evidence of routine staffing at a fulfilment centre.",
     "next": "Count accepted stacks and damaged totes per hour with uneven arrivals, nested totes and blocked drop zones.",
     "safety": "Check stack stability and the stop and restart procedure when a picker enters the route.",
     "gap": "Empty totes returned per hour",
@@ -502,6 +502,10 @@ export const pilots = {
       {
         "label": "IEEE Spectrum · 2026-10-19",
         "url": "https://spectrum.ieee.org/agility-robotics-digit-5-redesign"
+      },
+      {
+        "label": "TechCrunch · 2024-04-04",
+        "url": "https://techcrunch.com/2024/04/04/agility-robotics-lays-off-some-staff-amid-commercialization-focus/"
       }
     ]
   },
@@ -1182,7 +1186,7 @@ export const pilots = {
     "site": "Putian, China",
     "short": "Shoe production",
     "group": "rate",
-    "finding": "Two published cycle times describe shoe operations other than the W2 feeding test.",
+    "finding": "CASBOT tested sole feeding with W2. The two published cycle times cover stamping and pressing.",
     "title": "Can either timing be assigned to W2?",
     "chart": {
       "type": "lanes",
@@ -1201,15 +1205,15 @@ export const pilots = {
           "detail": "Pressing uses a pair as its unit. The operation and denominator both change."
         },
         {
-          "ref": 1,
+          "ref": 2,
           "value": "Unreported",
           "label": "W2 · feed soles",
-          "detail": "The report identifies the wheeled robot for feeding without giving that station a cycle time.",
+          "detail": "The Chinese account describes a small feeding test. It gives no cycle time for the wheeled robot.",
           "variant": "gap"
         }
       ]
     },
-    "limit": "An earlier insole-stamping test helps identify the evolution of this project. A timed W2 feeding run is still missing.",
+    "limit": "Jushen Home names Xinbai for the PA model work in Putian. It describes the W2 feeding test separately. The exact station and its timing still need confirmation.",
     "next": "Time accepted feeds by size and orientation, including double feeds, changeovers, rejects and downstream waiting.",
     "safety": "Verify the feed permissive and the procedure for clearing a jam before the press can restart.",
     "gap": "Cycle time for W2 feeding",
@@ -1222,6 +1226,10 @@ export const pilots = {
       {
         "label": "Gasgoo · 2026-10-28",
         "url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817"
+      },
+      {
+        "label": "Jushen Home · 2026-10-27",
+        "url": "https://www.jushenhome.com/news/2134"
       }
     ]
   },
@@ -1569,14 +1577,14 @@ export const pilots = {
           "detail": "The input step follows the existing equipment sequence."
         },
         {
-          "ref": 1,
+          "ref": 2,
           "value": "≈10 m",
           "label": "Walk and unload",
-          "detail": "The biped moves between work areas and transfers finished output to a cart."
+          "detail": "The biped walks to the machine outlet and stacks the finished engine parts on a cart."
         }
       ]
     },
-    "limit": "Bigwave describes a connected cycle at an unnamed plant. Walking distance alone cannot predict finished parts per hour. The robot model is also undisclosed.",
+    "limit": "Both accounts come from Bigwave. They describe a connected cycle at an unnamed plant. Walking distance alone cannot predict finished parts per hour. The robot model is also undisclosed.",
     "next": "Time repeated cycles from ready signal to next ready signal, including the return walk, cart changes and machine waiting.",
     "safety": "Validate a safe stop on loss of the machine signal and restrict who can authorise a restart.",
     "gap": "Time to return ready for the next part",
@@ -1587,6 +1595,10 @@ export const pilots = {
       {
         "label": "Bigwave Robotics · 2026-11-24",
         "url": "https://us.bigwaverobotics.com/investors/news/RKGuvR96jlmIkTbVccTq"
+      },
+      {
+        "label": "Bigwave Robotics · Korean edition · 2026-11-26",
+        "url": "https://www.myrobotsolution.com/contents/marosol-story/OglbELmrz9HkB0vpm8O4"
       }
     ]
   },
@@ -2100,7 +2112,7 @@ export const pilots = {
         }
       ]
     },
-    "limit": "The test uses two arms on a fixed base. The planned mobile version and individual successful grasps cannot establish complete kits on time.",
+    "limit": "ASUS is testing two arms on a fixed base in its own factory. The company plans customer pilots for the second half of 2027. A successful grasp alone cannot establish that the entire kit was correct and on time.",
     "next": "Count a pass only when every required item is correct, intact and packed within 20 seconds. Include rework and publish the number of kits tested.",
     "safety": "Check hand clearance at replenishment and prevent a recipe change from silently mixing board variants.",
     "gap": "Complete kits on time",
@@ -2111,6 +2123,10 @@ export const pilots = {
       {
         "label": "ASUS · 2026-11-13",
         "url": "https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot"
+      },
+      {
+        "label": "ASUS · 2026-11-16 · Customer pilot plans",
+        "url": "https://press.asus.com/blog/asus-co-ceo-cnbc-q3-ai-servers-agentic-ai-gallop-robot/"
       }
     ]
   },
@@ -2170,17 +2186,17 @@ export const pilots = {
     "site": "Changchun, China",
     "short": "Air-conditioning leak checks",
     "group": "rate",
-    "finding": "The published millisecond figure covers one step in a physical inspection.",
+    "finding": "Audi FAW tested Walker S1 on air conditioning pipes. Its timing covers visual recognition.",
     "title": "How long does a leak check take?",
     "chart": {
       "type": "flow",
-      "caption": "Where the supplier’s timing belongs",
+      "caption": "What Audi FAW timed during the leak check",
       "rows": [
         {
           "ref": 1,
           "value": "<70 ms",
           "label": "Visual recognition",
-          "detail": "UBTECH reports this time for recognising the inspection features."
+          "detail": "Audi FAW reports this time for vision during the pipe and joint inspection."
         },
         {
           "ref": 1,
@@ -2189,14 +2205,14 @@ export const pilots = {
           "detail": "A custom wrist attachment connects the robot to a leak detector for pipes and joints."
         },
         {
-          "ref": 1,
+          "ref": 2,
           "value": "Report",
           "label": "Send the result",
           "detail": "The account describes feedback to the factory system without a complete vehicle inspection time."
         }
       ]
     },
-    "limit": "Visual latency does not measure detector dwell, repositioning or missed leaks. The total station time and detection sensitivity are open.",
+    "limit": "The operator confirms the test. The timing excludes detector dwell and movement between joints. Total station time and the fraction of leaks detected remain open.",
     "next": "Use calibrated leaks and known good joints. Record misses by leak size, false calls and time from vehicle arrival to decision.",
     "safety": "Check detector calibration, exposure controls and who can override a failed inspection.",
     "gap": "Full test time and missed leaks",
@@ -2206,6 +2222,10 @@ export const pilots = {
       "scope": "Recognition step only"
     },
     "refs": [
+      {
+        "label": "Audi FAW NEV · 2025-03-25",
+        "url": "https://www.audi-faw-nev.com.cn/zh/Company_information/company_news/2025_03_25.html"
+      },
       {
         "label": "Science and Technology Daily · 2025-03-25",
         "url": "https://www.stdaily.com/web/gdxw/2025-03/25/content_314324.html"
@@ -2234,7 +2254,7 @@ export const pilots = {
           "ref": 1,
           "value": "5 sizes",
           "label": "Adapt the transfer",
-          "detail": "The mix varied in footprint, height and weight. Five counts sizes, not successful attempts."
+          "detail": "The boxes varied in footprint, height and weight. The count describes variety."
         },
         {
           "ref": 1,
@@ -2244,7 +2264,7 @@ export const pilots = {
         }
       ]
     },
-    "limit": "The supplier says the trial met its objectives. The results do not give a per-size breakdown or a continuous unloading rate.",
+    "limit": "SWR reported plans to assemble the robots in Bühl from 2027. That is a manufacturing commitment. The unloading trial still lacks a rate by size and a count of damaged boxes.",
     "next": "Randomise the five sizes and report first-pass transfers, drops, damaged packaging and backlog by size and conveyor speed.",
     "safety": "Check safe access for trolley swaps and stop behaviour when a box shifts during lifting.",
     "gap": "Transfer performance by box size",
@@ -2255,6 +2275,10 @@ export const pilots = {
       {
         "label": "Humanoid · 2026-05-21",
         "url": "https://thehumanoid.ai/humanoid-secures-partnership-with-bosch-following-a-successful-poc/"
+      },
+      {
+        "label": "SWR · 2026-08-21",
+        "url": "https://www.swr.de/swraktuell/baden-wuerttemberg/bosch-will-in-buehl-humanoide-roboter-bauen-102.html"
       }
     ]
   },
@@ -2412,7 +2436,7 @@ export const pilots = {
     "site": "Cologne Innovation Centre, Germany",
     "short": "Handling rate versus target",
     "group": "rate",
-    "finding": "Humanoid reported 83 units per hour against a target of 50 in a six-week proof of concept.",
+    "finding": "Humanoid reported 83 units per hour against a target of 50. It also reported one hour of uninterrupted operation.",
     "title": "By how much did the reported rate beat the target?",
     "chart": {
       "type": "bars",
@@ -2435,7 +2459,7 @@ export const pilots = {
         }
       ]
     },
-    "limit": "The release says 60%. Its published counts give (83 − 50) ÷ 50 = 66%. The supplier also reports one uninterrupted hour and 97% reliability. Neither establishes sustained shift output or the rate for sheet-metal handling.",
+    "limit": "Humanoid says 60%. Its published counts give (83 − 50) ÷ 50 = 66%. The six weeks quoted by Euronews ran from the first discussion to the on-site demonstration. The reported 97% reliability applies to autonomous pick-and-place under test conditions. Full-shift output remains open.",
     "next": "Obtain the unrounded timing log and repeat the tote run with 8 kg payloads. Track correct transfers per scheduled hour separately from the dual-arm panel task.",
     "safety": "Check load stability during stops and define a separate exclusion zone for sharp-edged panels.",
     "gap": "Repeatable output over full shifts",
@@ -2447,6 +2471,10 @@ export const pilots = {
       {
         "label": "Humanoid · 2026-01-20",
         "url": "https://thehumanoid.ai/humanoid-shows-how-robots-will-work-in-tomorrows-factories/"
+      },
+      {
+        "label": "Euronews · 2026-01-20 · Project timeline",
+        "url": "https://www.euronews.com/2026/01/20/can-humanoid-ai-robots-really-handle-arduous-factory-work-a-new-ford-factory-trial-exceeds"
       }
     ]
   },
