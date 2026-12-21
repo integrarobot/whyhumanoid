@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { renderEdition } from './daily-edition-render.mjs';
 import { publicationRecord, savePublication } from './publish-daily-web.mjs';
-import { dailyGroupId, dailyNewsGroup, dailyPath, readDailyWeb } from './daily-web-model.mjs';
+import { dailyGroupId, dailyNewsGroup, dailyPath, dailyWebProblems, readDailyWeb } from './daily-web-model.mjs';
 import { renderDailyWeb } from './daily-web-view.mjs';
 import { editorialPages, editorialUrls } from './editorial-view.mjs';
 
@@ -16,6 +16,7 @@ function packet(date = '2026-12-04', transform = () => {}) {
   const e = structuredClone(real().edition);
   e.date = date; e.edition_id = `wh-daily-${date}`; e.review.reviewed_at = `${date}T10:00:00Z`;
   e.lead.id = 'news_' + '1'.repeat(20); e.lead.intake_id = e.lead.id;
+  delete e.lead_media; // the latest real edition may carry it; each test adds its own
   e.stories = [e.stories[0]]; e.stories[0].id = 'news_' + '2'.repeat(20); e.stories[0].intake_id = e.stories[0].id;
   transform(e);
   const r = renderEdition(e);
@@ -91,4 +92,29 @@ test('a sent product update survives public projection without becoming another 
   assert.ok(html.includes('href="' + update.url + '"'));
   const altered = structuredClone(p); altered.e.product_update.summary = 'Unreviewed replacement'; assert.throws(() => publish(altered));
   const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
+});
+
+test('sent lead media is projected exactly, shown once in the lead as a linked still, and is not another story', () => {
+  const media = { type: 'video', image_url: 'https://pbs.twimg.com/amplify_video_thumb/1234567890/img/SyntheticPoster_1.jpg', url: 'https://x.com/synthetic/status/1234567890', alt: 'Synthetic "bench" view.', credit: 'Synthetic Lab', credit_url: 'https://x.com/synthetic', width: 2000, height: 720 };
+  const p = packet('2026-12-22', (e) => { e.lead_media = { ...media }; });
+  const record = publish(p);
+  assert.deepEqual(record.edition.lead_media, media);
+  const plain = structuredClone(record); delete plain.edition.lead_media;
+  assert.deepEqual(dailyNewsGroup(record), dailyNewsGroup(plain));
+  const html = renderDailyWeb(record);
+  const figure = html.match(/<figure data-lead-media="video"[\s\S]*?<\/figure>/)[0];
+  assert.equal(html.replace(figure, ''), renderDailyWeb(plain));
+  // Media attribution must not be interpreted as another story source by the
+  // publication verifier's .dp-sources extraction.
+  assert.doesNotMatch(figure, /class="dp-sources"/);
+  const sourceBlocks = (s) => s.match(/<[^>]+class="dp-sources"[^>]*>[\s\S]*?<\/p>/g);
+  assert.deepEqual(sourceBlocks(html), sourceBlocks(renderDailyWeb(plain)));
+  assert.ok(html.indexOf('class="dp-lead"') < html.indexOf(figure) && html.indexOf(figure) < html.indexOf('data-daily-story="daily-2026-12-22-02"'));
+  assert.match(figure, /<a href="https:\/\/x\.com\/synthetic\/status\/1234567890"[^>]*><img src="https:\/\/pbs\.twimg\.com\/[^"]+" width="680" height="245" alt="Synthetic &quot;bench&quot; view\."/);
+  assert.match(figure, />Watch the video<\/a> · Credit: <a href="https:\/\/x\.com\/synthetic"[^>]*>Synthetic Lab<\/a>/);
+  assert.doesNotMatch(html, /<(?:video|iframe|script|object|embed)\b|autoplay/i);
+  const altered = structuredClone(p); altered.e.lead_media.alt = 'Unreviewed replacement'; assert.throws(() => publish(altered));
+  const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
+  const tampered = structuredClone(record); tampered.edition.lead_media.image_url = 'https://cdn.evil.org/a.jpg';
+  assert.ok(dailyWebProblems(tampered).some((x) => x.startsWith('lead_media.image_url:')));
 });
