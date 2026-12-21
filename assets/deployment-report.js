@@ -37,7 +37,7 @@
     const fields = ['name','email','company','tax','address','postcode','activity'].map(k=>String(data.get(k)||'').trim());
     const [name,email,company,tax,address,postcode,activity] = fields;
     const task = String(data.get('task')||'').trim();
-    if(fields.some(v=>!v) || !data.has('area') || !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(postcode)) {
+    if(fields.some(v=>!v) || !/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(postcode)) {
       result.textContent=l('Revisa los datos y el código postal. Si tu domicilio fiscal está fuera de la Península y Baleares, escríbenos desde Contacto.', 'Check your details and postcode. For other tax addresses please use the contact link above.');
       result.focus();
       return;
@@ -49,12 +49,12 @@
         body: JSON.stringify({name,email,subject:l('Solicitud de informe de despliegue · ES','Robot deployment report request · EN')+' · '+company.slice(0,60),
           message:[l('Enviar el cuestionario de despliegue en español.', 'Send the deployment questionnaire in English.'),
             'Al recibir el cuestionario cumplimentado, iniciar el informe y facturar 1.000 € más IVA por transferencia bancaria. Entrega en 7 días desde la recepción del cuestionario cumplimentado.',
-            'Razón social: '+company,'NIF: '+tax,'Domicilio fiscal: '+address,'Código postal: '+postcode,'Península o Baleares.',
-            'Actividad: '+activity,'Tarea: '+task].join('\n')})});
+            'Razón social: '+company,'NIF: '+tax,'Domicilio fiscal: '+address,'Código postal: '+postcode,
+            'Actividad: '+activity,'Trabajo: '+task].join('\n')})});
       if(r.status===200 && (await r.json()).ok===true) {
         form.reset();
         form.hidden=true;
-        result.textContent=l('Solicitud recibida. Te enviaremos el cuestionario en español a ', 'Request received. We will send the English questionnaire to ')+email+'.';
+        result.textContent=l('Gracias por ponerte en contacto con nosotros. Revisaremos tu solicitud y te responderemos en breve. Te enviaremos el cuestionario en español a ', 'Thank you for contacting us. We will review your request and get back to you shortly. We will send the English questionnaire to ')+email+'.';
       } else throw new Error('unconfirmed');
     } catch {
       result.textContent=l('No hemos podido confirmar el envío. Conservamos el texto en esta pantalla para que puedas volver a intentarlo.', 'We could not confirm delivery. Your text is still here so you can try again.');

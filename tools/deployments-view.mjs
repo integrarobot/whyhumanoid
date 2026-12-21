@@ -1,3 +1,4 @@
+import { commercialAlerts } from './commercial-alerts-view.mjs';
 // Deployments, complete public listing (Javier, 24 Nov 2026): every deployment case with its public summary, basic
 // search and filters, adoption views from the same cases, and one permanent page per case (/deployments/<slug>/).
 // Built only from the public Deployments rows (data/preview/deployments.json: the fields of server/src/access/fields.js)
@@ -7,6 +8,8 @@
 import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } from '../server/src/public/cases.js';
 import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/status.js';
 import { STATUS_KEYS, STATUS_LABELS, statusKey } from '../server/src/public/projection.js';
+import { mini } from './deployment-graphics/view.mjs';
+import { fieldNotes } from './deployment-graphics/field-notes.mjs';
 import { renderAgenteFramework } from './agente-view.mjs';
 import { renderEconomics } from './economics-view.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
@@ -61,7 +64,7 @@ export function caseCard(c, links, { level = 3 } = {}) {
 <div><dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)} · ${c.records} record${c.records === 1 ? '' : 's'}</dd></div>
 </dl>
 <details class="dc-more"><summary>${c.sources.length} source${c.sources.length === 1 ? '' : 's'}</summary>${sourcesHtml(c)}</details>
-${recordsHtml(c)}
+${recordsHtml(c)}${mini(c)}
 </li>`;
 }
 
@@ -176,7 +179,7 @@ export function renderHomeAdoption(cases, companies, snapshot) {
   return renderAdoptionSummary(cases, { home: true, snapshot, table });
 }
 
-export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', documentation = '', robotTypes = '', offersPath = null }) {
+export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', documentation = '', robotTypes = '', commercial = '', offersPath = null }) {
   const byStatus = statusCounts(cases.filter((c) => c.status.dated));
   const operation = deploymentOperationCases(cases, snapshot);
   const sectors = sectorCounts(cases);
@@ -187,8 +190,9 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
   return `${head}
 <p class="lede-2">We bring together <b>${records} evidence records</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several evidence records may describe the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
 <p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
-<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
-${robotTypes ? `${robotTypes}\n` : ''}${programmes}
+<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${commercial ? '<a href="#buyers">Buyers and orders</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#commercial-alerts">Commercial alerts</a><a href="#deal-model">Buyer and provider economics</a><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
+${robotTypes ? `${robotTypes}\n` : ''}${commercial ? `${commercial}\n` : ''}${commercialAlerts()}
+${programmes}
 ${dataPilot ? `${dataPilot}\n` : ''}${offer}
 ${documentation}
 ${renderAdoptionSummary(cases)}
@@ -215,12 +219,18 @@ ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-
 
 // historyLine: the public latest-update line and coverage label (tools/deployment-updates-view.mjs), or '' without the
 // public history snapshot.
-export function renderCasePage(c, links, { historyLine = '' } = {}) {
-  return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
-<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
+export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}) {
+  // Dated editorial findings and the historical catalogue state are different layers.
+  // Keep the full original identities, versions and status in the public summary.
+  const review = graphic && fieldNotes[c.slug];
+  const intro = review ? `<h1 class="deployment-case-title">${esc(review.org)} <em>· ${esc(review.model)}</em></h1>
+<p class="lede">${esc(review.finding)}</p>` : `<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
-<p class="caveat">${esc(CASE_CAVEAT)}</p>
-<section><h2>Public summary</h2>
+<p class="caveat">${esc(CASE_CAVEAT)}</p>`;
+  const scope = review ? `<p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries${c.status.tie ? ', which carry different stages. The most advanced stage is displayed below' : ''}. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>` : '';
+  return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
+${intro}
+${graphic}<section><h2>Public summary</h2>${scope}
 <dl class="kv">
 <dt>Organisation</dt><dd>${c.organisations.map((o) => orgHtml(o, links)).join('<br>')}</dd>
 <dt>Robot as recorded</dt><dd>${robotHtml(c, links)}${c.robots.some((r) => !r.version) ? '<br><span class="dim">Version not disclosed in the sources where it is missing.</span>' : ''}</dd>

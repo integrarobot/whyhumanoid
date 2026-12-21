@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261221-1355-informe-profesional-planner-industrial",
+  "tarea": "Generador de informes profesional en el Industrial Diversification Planner y nueva pasada del caso de prueba",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T13:55:38+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Informe A4 con la identidad de la casa, común a la app, la API y el HTML descargado: portada, decisión, comparación, capítulo por pieza, mercado por país, escenario económico con gráficos y sensibilidad, piloto, plan de 90 días, supuestos y fuentes numeradas.",
+    "Campos opcionales compatibles: textos del informe, lectura estratégica por pieza y país del comprador. Los archivos y versiones anteriores siguen siendo válidos y conservan su huella.",
+    "La sensibilidad se guarda en cada versión nueva. Las anteriores no se recalculan.",
+    "El HTML descargado lleva las tipografías dentro y no hace peticiones de red."
+  ],
+  "urls": [],
+  "despliegue": [
+    "No aplica: el encargo pide un commit local, sin push ni despliegue. Nada de esto está publicado."
+  ],
+  "verificaciones": [
+    "Núcleo: 34 de 34 pruebas. API del planificador industrial: 12 de 12.",
+    "Recorrido en Chrome real con la API local, con impresión a PDF desde la app, sin errores ni peticiones a otros orígenes.",
+    "PDF del caso de prueba revisado visualmente, 16 páginas.",
+    "build-app --check en verde."
+  ],
+  "pendientes": [
+    "Pasar CI completo; en local solo se han ejecutado las pruebas del planificador industrial y build-app.",
+    "Desplegar el Worker antes que la web y comprobar producción.",
+    "Repetir el caso de prueba en producción con el informe nuevo."
+  ],
+  "siguiente_accion": "Javier o Codex autorizan el push de feature/idp-pro-21, el PR y el despliegue según ops/industrial-planner/README.md."
+}

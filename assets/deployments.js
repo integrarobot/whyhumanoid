@@ -3,6 +3,17 @@
    JavaScript; this only hides what does not match. */
 (function () {
   'use strict';
+  var report = document.querySelector('.deployment-intro .note');
+  if (report && /^es(-|$)/i.test(navigator.language)) {
+    report.lang = 'es';
+    report.translate = false;
+    report.setAttribute('aria-label', 'Estudio de implantación de robots');
+    report.querySelector('strong').textContent = '¿Qué robot podría trabajar en tu empresa?';
+    report.querySelector('.study-description').textContent = 'Compara robots, integradores y costes. Obtén un estudio con un plan de implantación de robots a medida para las necesidades de tu empresa.';
+    var request = report.querySelector('.cta a');
+    request.textContent = 'Solicitar estudio';
+    request.href = report.querySelector('[hreflang="es"]').href + request.hash;
+  }
   var form = document.getElementById('dc-filters');
   var list = document.getElementById('dcs');
   if (!form || !list) return;

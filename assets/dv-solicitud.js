@@ -20,14 +20,16 @@
       const [name,email,company,tax,address,postcode,activity]=fields;
       const report=text=>{result.textContent=text; result.focus()};
       if(fields.some(v=>!v))return report('Indica la actividad de la empresa y completa los datos de contacto y facturación.');
-      if(!/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(postcode)||!data.has('area'))return report('Comprueba el código postal. El servicio está disponible para empresas de la Península y Baleares.');
+      if(!/^(?:0[1-9]|[12]\d|3[0-46-79]|4\d|50)\d{3}$/.test(postcode))return report('Comprueba el código postal. El servicio está disponible para empresas de la Península y Baleares.');
       submit.disabled=true;
       result.textContent='Enviando la solicitud…';
       const response=await api('contact',{name,email,subject:'Solicitud de informe de diversificación industrial · '+company.slice(0,60),
-        message:['Enviar el cuestionario por correo. Al recibir las respuestas, comenzar el informe y emitir la factura. Plazo máximo de entrega de 7 días desde la recepción del cuestionario cumplimentado.','Razón social: '+company,'NIF: '+tax,'Domicilio fiscal: '+address,'Código postal: '+postcode,'Empresa de Península o Baleares. Pago por transferencia. 1.000 € más IVA.','Actividad de la empresa: '+activity].join('\n')});
+        message:['Enviar el cuestionario por correo. Al recibir las respuestas, comenzar el informe y emitir la factura. Plazo máximo de entrega de 7 días desde la recepción del cuestionario cumplimentado.','Razón social: '+company,'NIF: '+tax,'Domicilio fiscal: '+address,'Código postal: '+postcode,'Pago por transferencia. 1.000 € más IVA.','Actividad de la empresa: '+activity].join('\n')});
       if(response.status===200 && response.data.ok===true){
         lead.hidden=true;
+        document.querySelector('.dv-request-head h1').after($('inquiry'));
         report('Hemos recibido tu solicitud. Te enviaremos el cuestionario sobre la actividad de tu empresa a '+email+'.');
+        window.scrollTo({top:0,behavior:'instant'});
       }else{
         submit.disabled=false;
         report(response.status===429?'Has alcanzado el límite de solicitudes. Inténtalo más tarde.':'No hemos podido confirmar el envío. Conservamos los datos en esta pantalla para que puedas volver a intentarlo.');

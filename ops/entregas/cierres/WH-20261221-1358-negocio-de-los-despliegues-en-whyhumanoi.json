@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261221-1358-negocio-de-los-despliegues-en-whyhumanoi",
+  "tarea": "Negocio de los despliegues en whyhumanoid",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T13:58:51+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Historial de compradores y pedidos, simulación económica, licencias de datos, alertas locales, API, MCP y análisis del reparto de valor."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Compradores y pedidos",
+      "url": "https://whyhumanoid.com/deployments/buyers/"
+    },
+    {
+      "etiqueta": "Simulador",
+      "url": "https://whyhumanoid.com/deployments/#deal-model"
+    }
+  ],
+  "despliegue": [
+    "PR #1022 integrado en 7a01fc4eaa. Pages 50805389792 publicado. Worker probado y activo en producción."
+  ],
+  "verificaciones": [
+    "En producción pasaron 24 pruebas de compradores y 83 de economía. Verificados 57 enlaces, siete páginas a dos anchos y 47 eventos por API y MCP."
+  ],
+  "pendientes": [
+    "Quedan 225 casos sin revisión comercial individual. La alerta funciona al volver desde el mismo navegador."
+  ],
+  "siguiente_accion": "Priorizar la confirmación de entregas y recompras por los compradores."
+}

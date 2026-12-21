@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261221-1151-integrar-el-industrial-diversification-p",
+  "tarea": "Integrar el Industrial Diversification Planner en Why Humanoid? junto al Deployment Planner",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T11:51:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Nueva sección #industrial en la app, junto al Deployment Planner, con planes privados por planta guardados en la cuenta. En inglés, con español opcional.",
+    "API /v1/industrial-planner en el Worker, solo para la sesión del propietario. Usa las tablas del Planner, sin migración.",
+    "Mismo reparto que el Deployment Planner: planta y fichas gratis; economía, prioridades, plan de 90 días, versiones, informes, exportaciones y seguimiento con Planner activo.",
+    "Asistente con el mismo proveedor, consentimiento, permisos y límites diarios compartidos. Solo propone borradores.",
+    "Dos plantas ficticias, de mecanizado y de plásticos, abiertas sin cuenta.",
+    "Sección de presentación en /planner/. El informe de diversificación industrial conserva sus condiciones.",
+    "Pruebas nuevas en CI, regla en AGENTS.md y procedimiento en ops/industrial-planner/README.md."
+  ],
+  "urls": [],
+  "despliegue": [
+    "No aplica: el encargo pide un commit local, sin push ni despliegue. Nada de esto está publicado."
+  ],
+  "verificaciones": [
+    "Núcleo: 27 de 27 pruebas. API del planificador industrial: 12 de 12, con sustitutos locales de los paquetes npm.",
+    "Recorrido en Chrome real con la API local: ejemplos, cuenta gratuita y de pago, versiones, informe, importación, asistente simulado, conflicto entre pestañas y anchos de 320 y 390 px.",
+    "Un archivo exportado desde el prototipo, con una versión emitida, se importa y conserva su huella.",
+    "Suite del servidor con sustitutos: ninguna prueba falla por este cambio, pero 123 de 880 ya fallan en ese entorno sin él porque faltan dependencias. No equivale a una suite en verde."
+  ],
+  "pendientes": [
+    "Pasar CI con las dependencias reales, incluidas las comprobaciones de CSP, build-app, build-pages y entradas de servicio, que no se han podido ejecutar en local.",
+    "Desplegar el Worker, publicar la web y comprobar producción, incluida una pregunta real al asistente."
+  ],
+  "siguiente_accion": "Javier o Codex autorizan el push de feature/industrial-planner-21, el PR y el despliegue según ops/industrial-planner/README.md."
+}
