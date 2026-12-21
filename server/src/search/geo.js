@@ -41,7 +41,7 @@ export const COUNTRY_GEO = Object.freeze({
   malta: ['europe', 'eu'],
   china: ['asia'], japan: ['asia'], south_korea: ['asia'], taiwan: ['asia'], hong_kong: ['asia'], singapore: ['asia'],
   vietnam: ['asia'], india: ['asia'], malaysia: ['asia'], indonesia: ['asia'], israel: ['asia'], turkiye: ['asia'], united_arab_emirates: ['asia'],
-  australia: ['oceania'], south_africa: ['africa'],
+  australia: ['oceania'], south_africa: ['africa'], tunisia: ['africa'],
 });
 
 // Integrators service-coverage territories (server/src/integrators/catalogue.js TERRITORIES) to regions. A stated
