@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { publicCases } from '../../server/src/public/cases.js';
 import { documentRows, evidenceChart, graphicFiles, groups, humanoidCases, mini, overview } from './view.mjs';
 import { studies } from './unitree.mjs';
+import { renderCasePage } from '../deployments-view.mjs';
 import { fieldNotes } from './field-notes.mjs';
 import { fieldFile, fieldStudy, possibleFailures, reviewIndex } from './field-view.mjs';
 import { series, publicationOrder, edition, seriesBlock } from '../deployment-report/series.mjs';
@@ -103,6 +104,9 @@ test('December field reviews resolve to public cases and preserve the source rec
     assert(d.refs.length>=2&&d.next&&d.safety&&d.reading);
     assert(index.includes('/deployments/'+slug+'/#evidence-chart'));
     const output=evidenceChart(c);
+    const page=renderCasePage(c,{company:()=>null,robots:()=>[]},{graphic:output});
+    assert.match(page,/<h2>Public summary<\/h2><p class="caveat">[^<]*not facts verified by whyhumanoid\./);
+    assert.equal(page.includes('The most advanced stage is displayed below'),!!c.status.tie);
     assert.equal((output.match(/class="fr-chart"/g)||[]).length,1);
     assert(output.includes(d.title)&&output.includes('class="ev-sources"'));
     assert(d.refs.every(r=>r.url.startsWith('https://')&&output.includes(r.url)));
