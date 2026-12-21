@@ -461,6 +461,7 @@ function page({ title, description, path, body, type = 'website', noindex = fals
   const url = SITE + path;
   if (body.includes('class="ev-')) head += `<link rel="stylesheet" href="/assets/deployment-graphics.css?v=${assetVersion('assets/deployment-graphics.css')}">\n`;
   if (body.includes('class="fr-')) head += `<link rel="stylesheet" href="/assets/deployment-studies.css?v=${assetVersion('assets/deployment-studies.css')}">\n`;
+  if (body.includes('class="ev-study fr-study pt-study"') || body.includes('id="pilot-reviews"')) head += `<link rel="stylesheet" href="/assets/deployment-pilots.css?v=${assetVersion('assets/deployment-pilots.css')}">\n`;
   // BreadcrumbList only where the page shows a breadcrumb, read back from that breadcrumb (tools/structured-data.mjs).
   const trail = visibleCrumbs(body);
   if (trail) head += `${jsonLdScript(breadcrumbList(trail))}\n`;
