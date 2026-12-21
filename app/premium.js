@@ -75,9 +75,9 @@
     const planner = ['planner', 'opsPlanner', 'industrial'].includes(view);
     const reports = ['reports', 'order', 'request'].includes(view) || planner;
     document.title = view === 'search' ? 'Search · whyhumanoid' : industrial ? 'Industrial Diversification Planner · Why Humanoid?' : planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
-    $('acc-anon-title').textContent = industrial ? 'Industrial Diversification Planner' : planner ? 'Deployment Planner' : reports ? 'Request a company report' : 'The full Why Humanoid? database';
+    $('acc-anon-title').textContent = industrial ? 'Sign in to save your plans' : planner ? 'Deployment Planner' : reports ? 'Request a company report' : 'The full Why Humanoid? database';
     $('access-data-copy').hidden = reports;
-    $('access-report-copy').hidden = !reports;
+    $('access-report-copy').hidden = !reports || industrial;
     $('access').hidden = reports && Boolean(me);
     $('gs-form').hidden = reports;
     $('db-index').hidden = reports;
@@ -4012,7 +4012,7 @@
 
   // ---- Industrial Diversification Planner (21 Dec 2026, assets/industrial-planner/) ----
   // Its files load the first time the section opens. IDP_V changes with their content (tools/test-industrial-planner.mjs).
-  const IDP_V = 'cce115fad8c9';
+  const IDP_V = 'e08656777fee';
   const plSwitch = '<nav class="pl-tabs" aria-label="Planners"><a href="#planner" aria-current="page">Deployment Planner</a><a href="#industrial">Industrial Diversification Planner</a></nav>';
   let idpFiles = null;
   function idpLoad() {
