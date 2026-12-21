@@ -449,5 +449,9 @@ Unmatched names stay explicit. Build with `build-site.mjs` and `build-pages.mjs`
 editorial, Daily web, company, CSP and public-data checks, then PR, green CI, merge and
 verify Pages, root placement, full text, source links, archive and stable edition URL.
 This publishes editorial HTML only: no Worker, D1 or catalogue import and no second email.
+When the sent edition has `lead_media`, the projection copies its eight reviewed fields
+exactly and the lead shows the linked image, or a video's still, with its credit (contract:
+`ops/daily-newsletter/sender.md`, "Lead media"). Item pages and archives stay text only, and
+editions without the field render exactly as before.
 The existing 14:15 Daily status task performs this publication after confirming sent,
 and resumes unverified prior editions without resending or overwriting them.

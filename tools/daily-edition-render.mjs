@@ -7,7 +7,7 @@
 // placeholder, {{{RESEND_UNSUBSCRIBE_URL}}}, is written by the template footer and never comes from content (the model
 // refuses {{ and }} anywhere in an edition). There is no "view online" link: editions are not published on the web.
 import { createHash } from 'node:crypto';
-import { assertEdition, canonicalJson, populatedTopics, TIME_ZONE } from './daily-edition-model.mjs';
+import { assertEdition, canonicalJson, leadMediaLabel, leadMediaSize, populatedTopics, TIME_ZONE } from './daily-edition-model.mjs';
 
 export const RENDERER_VERSION = 2;
 export const UNSUBSCRIBE_PLACEHOLDER = '{{{RESEND_UNSUBSCRIBE_URL}}}';
@@ -59,6 +59,16 @@ ${para(s.summary)}
 ${sourcesHtml(s.sources)}
 </td></tr>`;
 
+// The lead's image, or a video's official still, as a linked static image: no player, script or embed, which email clients
+// drop. The width and height attributes size it in Outlook; the inline style scales it elsewhere. With images blocked
+// the styled alt text and the text link and credit below it remain. 531 px is the lead column of the 600 px email.
+const LEAD_COLUMN = 531;
+const leadMediaHtml = (m) => {
+  const { width, height } = leadMediaSize(m, LEAD_COLUMN);
+  return `<p style="margin:0 0 8px 0;${SANS}font-size:15px;line-height:23px;"><a href="${esc(m.url)}" style="color:${C.amberHi};text-decoration:underline;"><img src="${esc(m.image_url)}" width="${width}" height="${height}" alt="${esc(m.alt)}" style="display:block;width:100%;max-width:${width}px;height:auto;border:0;outline:none;text-decoration:none;background-color:${C.ink0};${SANS}font-size:15px;line-height:23px;color:${C.bone};"></a></p>
+<p style="margin:0 0 14px 0;${MONO}font-size:12px;line-height:19px;letter-spacing:0.5px;color:${C.bone3};${WRAP}"><a href="${esc(m.url)}" style="color:${C.amberHi};text-decoration:underline;">${leadMediaLabel(m)}</a> <span style="color:${C.amber};">&middot;</span> Credit: <a href="${esc(m.credit_url)}" style="color:${C.amberHi};text-decoration:underline;">${esc(m.credit)}</a></p>`;
+};
+
 const glanceHtml = (lines) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.ink0}" style="background-color:${C.ink0};border:1px solid ${C.line2};">
 <tr><td style="padding:14px 18px 8px 18px;">
 ${label('Today at a glance', C.neon)}
@@ -87,7 +97,7 @@ ${e.intro ? `${spacer(14)}${para(e.intro)}` : ''}`, '22px 24px 14px 24px'),
     row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:2px 0 2px 16px;border-left:3px solid ${C.neon};">
 ${label('Lead story', C.neon)}
 <h2 style="margin:2px 0 10px 0;${SERIF}font-size:27px;line-height:32px;font-weight:400;color:${C.bone};${WRAP}">${esc(e.lead.title)}</h2>
-${para(e.lead.summary, 16.5)}
+${e.lead_media ? `${leadMediaHtml(e.lead_media)}\n` : ''}${para(e.lead.summary, 16.5)}
 ${sourcesHtml(e.lead.sources)}
 </td></tr></table>`, '18px 24px 10px 24px'),
     // Topics: numbered amber label, serif title, compact rows.
@@ -151,7 +161,8 @@ const wrap = (text, width = 72) => {
   if (line) lines.push(line);
   return lines.join('\n');
 };
-const storyText = (s) => [s.title, '', wrap(s.summary), '', ...s.sources.map((u) => `Source: ${u}`)].join('\n');
+const leadMediaText = (m) => [wrap(`${m.type === 'video' ? 'Video' : 'Image'}: ${m.alt}`), `${leadMediaLabel(m)}: ${m.url}`, `Credit: ${m.credit} (${m.credit_url})`];
+const storyText = (s, media) => [s.title, '', ...(media ? [...leadMediaText(media), ''] : []), wrap(s.summary), '', ...s.sources.map((u) => `Source: ${u}`)].join('\n');
 
 export function renderText(e) {
   const topics = populatedTopics(e);
@@ -166,8 +177,8 @@ export function renderText(e) {
     '',
     'LEAD STORY',
     '',
-    storyText(e.lead),
-    ...topics.flatMap((t, i) => ['', '', `${pad(i + 1)} · ${t.title.toUpperCase()}`, '', t.stories.map(storyText).join('\n\n')]),
+    storyText(e.lead, e.lead_media),
+    ...topics.flatMap((t, i) => ['', '', `${pad(i + 1)} · ${t.title.toUpperCase()}`, '', t.stories.map((s) => storyText(s)).join('\n\n')]),
     ...(e.product_update ? ['', '', PRODUCT_UPDATE_LABEL, '', e.product_update.title, '', wrap(e.product_update.summary), '', `${e.product_update.link_label}: ${e.product_update.url}`] : []),
   ].join('\n');
   const footer = `${TEXT_FOOTER_MARK.slice(1)}Each story summarizes its linked sources. Company statements, targets and plans are reported as such, not as verified results.

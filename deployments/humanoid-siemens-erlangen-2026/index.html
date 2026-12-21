@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
 <link rel="stylesheet" href="/assets/deployment-graphics.css?v=0d369ba4a1">
+<link rel="stylesheet" href="/assets/deployment-studies.css?v=9afb4d4b27">
+<link rel="stylesheet" href="/assets/deployment-pilots.css?v=7a21e76f9b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"Siemens"}]}</script>
 </head>
 <body>
@@ -44,25 +46,29 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/deployments/">Deployments</a> <span aria-hidden="true">/</span> <span aria-current="page">Siemens</span></nav>
 <article class="entity">
 <p class="kicker">Deployment case · 9 records</p>
-<h1 class="deployment-case-title">Siemens <em>· Humanoid HMND 01 Alpha Wheeled (version Alpha)</em></h1>
-<p class="lede"><span class="st pilot">Pilot</span> as of 24 Jun 2026. Reported by the customer or operator.</p>
-<p class="caveat">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.</p>
-<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><link rel="stylesheet" href="/assets/deployment-graphics/task-diagrams.css?v=6fcbd9a3be"><div class="ev-study tk-study" id="task-diagram">
-    <span class="ev-label">Task diagram · 3 steps</span>
-    <h2>Siemens route comparison</h2>
-    <ul class="tk-key"><li><i aria-hidden="true"></i>2 steps with a cited source</li><li><i class="tk-dash" aria-hidden="true"></i>1 proposed check, no result claimed</li></ul>
-    <ol class="tk-flow tk-n3"><li class="tk-node tk-sourced"><span class="tk-head"><span class="tk-num">1</span>Source cited</span>
-    <b>Pilot</b><p>Siemens said on 16 April 2026 that Humanoid&#39;s wheeled HMND 01 Alpha had been successfully tested in logistics operations at one of its factories in Germany.</p>
-    <span class="tk-cite"><a href="https://press.siemens.com/jp/en/pressrelease/pr-20260416" aria-label="Source 1: Siemens, Siemens and Humanoid bring Physical AI to the factory floor">[1] Siemens ↗</a> · <time datetime="2026-04-16">2026-04-16</time></span></li><li class="tk-node tk-sourced"><span class="tk-head"><span class="tk-num">2</span>Source cited</span>
-    <b>Reported scope</b><p>Siemens describes a completed test. Humanoid said in January 2026 that a broader rollout might follow, but no order or rollout commitment is disclosed.</p>
-    <span class="tk-cite"><a href="https://press.siemens.com/jp/en/pressrelease/pr-20260416" aria-label="Source 1: Siemens, Siemens and Humanoid bring Physical AI to the factory floor">[1] Siemens ↗</a> · <time datetime="2026-04-16">2026-04-16</time></span></li><li class="tk-node tk-proposed"><span class="tk-head"><span class="tk-num">3</span>Proposed check</span>
-    <b>Test the result</b><p>Group trips by origin, destination and load before comparing elapsed times.</p>
-    <span class="tk-cite">Our proposal. No result is claimed.</span></li></ol>
-    <p class="tk-note">Cited steps repeat what the publisher says. whyhumanoid has not verified them on site. Arrows show our reading order and do not measure time or performance.</p>
-    <div class="ev-ask"><div><span class="ev-label">Question to answer</span><p>Which route met its delivery window throughout a shift?</p></div><div><span class="ev-label">Safety review</span><p>Inspect blind crossings and stopping distances under load.</p></div></div>
-    <div class="tk-refs"><span class="ev-label">Diagram sources</span>
-    <ol><li><span>[1]</span><div>Siemens · <a href="https://press.siemens.com/jp/en/pressrelease/pr-20260416">Siemens and Humanoid bring Physical AI to the factory floor ↗</a></div><span><time datetime="2026-04-16">2026-04-16</time></span></li></ol></div>
-    <div class="ev-tools"><a href="/deployments/humanoids/#task-diagrams">All task diagrams ↗</a><a href="/assets/deployment-graphics/task-diagrams.json" download>Diagram data · JSON ↓</a></div>
+<h1 class="deployment-case-title">Siemens <em>· Humanoid · HMND 01 Alpha Wheeled</em></h1>
+<p class="lede">A two-week trial covered two crate sizes. Siemens and its supplier timed different things.</p>
+<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><div class="ev-study fr-study pt-study">
+    <span class="ev-label">Pilot review · Rates and timing</span>
+    <h2>How long did the robot work without help?</h2>
+    <div class="fr-sub">Siemens · Erlangen, Germany</div>
+    <figure class="fr-chart"><figcaption>Four measures from the same electronics factory</figcaption>
+      <ol class="pt-grid pt-figures"><li><span>60 / h</span><b>Tote moves</b>
+      <p>Siemens reports a handling rate during the test. <a class="fr-cite" aria-label="Source 1, Siemens · 2026-04-16" href="https://press.siemens.com/jp/en/pressrelease/pr-20260416">[1]</a></p></li><li><span>&gt;90%</span><b>Pick-and-place success</b>
+      <p>This counts successful handling attempts. <a class="fr-cite" aria-label="Source 1, Siemens · 2026-04-16" href="https://press.siemens.com/jp/en/pressrelease/pr-20260416">[1]</a></p></li><li><span>&gt;8 h</span><b>Uptime</b>
+      <p>Being available over the day need not mean continuous task execution. <a class="fr-cite" aria-label="Source 1, Siemens · 2026-04-16" href="https://press.siemens.com/jp/en/pressrelease/pr-20260416">[1]</a></p></li><li><span>&gt;30 min</span><b>Continuous autonomy</b>
+      <p>Humanoid separately reports a stretch of autonomous work. <a class="fr-cite" aria-label="Source 2, Humanoid · 2026-01-15" href="https://thehumanoid.ai/humanoid-and-siemens-completed-a-proof-of-concept-to-test-humanoidrobots-in-industrial-logistics/">[2]</a></p></li></ol>
+      <p class="fr-note">Each figure has its own unit and scope.</p>
+      <div class="pt-question"><span class="ev-label">Still to establish</span><strong>Accepted moves per scheduled hour</strong></div>
+    </figure>
+    <p class="fr-reading">An uninterrupted stretch is a lower bound for that run. Multiplying the rate by uptime would assume the same load and speed throughout the day.</p>
+    <div class="ev-ask"><div><span class="ev-label">What to measure next</span><p>Reconcile tote IDs with the clock for each shift. Report good moves per scheduled hour and the distribution of time between interventions.</p></div>
+      <div><span class="ev-label">Safety review</span><p>Check emergency stops around moving crates and authorisation for remote recovery.</p></div></div>
+    <div class="fr-bibliography"><span class="ev-label">Editorial sources · 2026-12-21</span>
+      <ol><li><a href="https://press.siemens.com/jp/en/pressrelease/pr-20260416">[1] Siemens · 2026-04-16 ↗</a></li><li><a href="https://thehumanoid.ai/humanoid-and-siemens-completed-a-proof-of-concept-to-test-humanoidrobots-in-industrial-logistics/">[2] Humanoid · 2026-01-15 ↗</a></li><li><a href="https://news.siemens.com/en-us/humanoids-loading-crates-robot-dogs-sniffing-out-gas-leaks/">[3] Siemens · 2026-06-24 ↗</a></li></ol>
+      <small>These publications may share a source. The checks above are proposals from whyhumanoid. The history below counts only the original catalogue documents.</small></div>
+    <div class="ev-tools">
+      <a href="/deployments/humanoids/#pilot-reviews">Explore all pilot reviews ↗</a><a href="/assets/deployment-graphics/pilots.json" download>Pilot data · JSON ↓</a></div>
   </div>
   <figure class="ev-sources">
     <figcaption><span class="ev-label">Source history · 3 documents · 9 records</span><strong>Who reported what, and when?</strong></figcaption>
@@ -71,7 +77,7 @@
     <p>Bar length shows records per source, from zero to 4 in this case. One document can support several records. A publication date does not establish a start date or time in service.</p>
 
     <div class="ev-tools"><a href="/deployments/humanoids/#evidence">All humanoid cases ↗</a><a href="/assets/deployment-graphics/humanoid-evidence.csv" download>Source data for all cases · CSV ↓</a></div>
-  </figure></section><section><h2>Public summary</h2>
+  </figure></section><section><h2>Public summary</h2><p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>
 <dl class="kv">
 <dt>Organisation</dt><dd><a href="/companies/siemens/">Siemens</a> <span class="dim">customer or operator, Germany</span></dd>
 <dt>Robot as recorded</dt><dd>Humanoid HMND 01 Alpha Wheeled (version Alpha) · <a href="/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/">HMND 01 (Alpha Wheeled / Bipedal) by The Humanoid</a></dd>

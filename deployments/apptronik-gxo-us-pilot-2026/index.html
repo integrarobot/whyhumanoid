@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
 <link rel="stylesheet" href="/assets/deployment-graphics.css?v=0d369ba4a1">
+<link rel="stylesheet" href="/assets/deployment-studies.css?v=9afb4d4b27">
+<link rel="stylesheet" href="/assets/deployment-pilots.css?v=7a21e76f9b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"GXO Logistics"}]}</script>
 </head>
 <body>
@@ -44,25 +46,28 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/deployments/">Deployments</a> <span aria-hidden="true">/</span> <span aria-current="page">GXO Logistics</span></nav>
 <article class="entity">
 <p class="kicker">Deployment case · 1 record</p>
-<h1 class="deployment-case-title">GXO Logistics <em>· Apptronik Apollo</em></h1>
-<p class="lede"><span class="st pilot">Pilot</span> as of 12 Nov 2026. Reported by the customer or operator.</p>
-<p class="caveat">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.</p>
-<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><link rel="stylesheet" href="/assets/deployment-graphics/task-diagrams.css?v=6fcbd9a3be"><div class="ev-study tk-study" id="task-diagram">
-    <span class="ev-label">Task diagram · 3 steps</span>
-    <h2>Apollo’s assisted work</h2>
-    <ul class="tk-key"><li><i aria-hidden="true"></i>1 step with a cited source</li><li><i class="tk-dash" aria-hidden="true"></i>2 proposed checks, no result claimed</li></ul>
-    <ol class="tk-flow tk-n3"><li class="tk-node tk-sourced"><span class="tk-head"><span class="tk-num">1</span>Source cited</span>
-    <b>Closure</b><p>GXO said a U.S. pilot of Apollo had finished earlier in 2026 and called it successful.</p>
-    <span class="tk-cite"><a href="https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/" aria-label="Source 1: GXO Logistics, GXO and Apptronik expand humanoid robotics partnership">[1] GXO Logistics ↗</a> · <time datetime="2026-11-12">2026-11-12</time></span></li><li class="tk-node tk-proposed"><span class="tk-head"><span class="tk-num">2</span>Proposed check</span>
-    <b>Define the scope</b><p>Ask GXO to define what counted as success.</p>
-    <span class="tk-cite">Our proposal. No result is claimed.</span></li><li class="tk-node tk-proposed"><span class="tk-head"><span class="tk-num">3</span>Proposed check</span>
-    <b>Test the result</b><p>Code each pilot intervention as a prompt, remote takeover or physical reset.</p>
-    <span class="tk-cite">Our proposal. No result is claimed.</span></li></ol>
-    <p class="tk-note">Cited steps repeat what the publisher says. whyhumanoid has not verified them on site. Arrows show our reading order and do not measure time or performance.</p>
-    <div class="ev-ask"><div><span class="ev-label">Question to answer</span><p>How many minutes of assistance went into each completed order?</p></div><div><span class="ev-label">Safety review</span><p>Check the transfer of control during a takeover.</p></div></div>
-    <div class="tk-refs"><span class="ev-label">Diagram sources</span>
-    <ol><li><span>[1]</span><div>GXO Logistics · <a href="https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/">GXO and Apptronik expand humanoid robotics partnership ↗</a></div><span><time datetime="2026-11-12">2026-11-12</time></span></li></ol></div>
-    <div class="ev-tools"><a href="/deployments/humanoids/#task-diagrams">All task diagrams ↗</a><a href="/assets/deployment-graphics/task-diagrams.json" download>Diagram data · JSON ↓</a></div>
+<h1 class="deployment-case-title">GXO Logistics <em>· Apptronik · Apollo</em></h1>
+<p class="lede">GXO reports that Apollo completed a US pilot picking small consumer goods earlier in 2026.</p>
+<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><div class="ev-study fr-study pt-study">
+    <span class="ev-label">Pilot review · Tasks and handoffs</span>
+    <h2>How much of the order did Apollo complete?</h2>
+    <div class="fr-sub">GXO Logistics · US pilot</div>
+    <figure class="fr-chart"><figcaption>Scope of the customer-site statement</figcaption>
+      <ol class="pt-grid pt-lanes"><li><span>US pilot</span><b>Partner account</b>
+      <p>GXO describes the earlier pilot in a November 2026 announcement. <a class="fr-cite" aria-label="Source 1, GXO Logistics · 2026-11-12" href="https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/">[1]</a></p></li><li><span>Picking</span><b>Autonomous action</b>
+      <p>The partners identify picking small consumer goods as the tested task. <a class="fr-cite" aria-label="Source 2, Apptronik · GXO partnership, 2026" href="https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment">[2]</a></p></li><li class="pt-gap"><span>Open</span><b>Order completion</b>
+      <p>The statement supplies no item mix, attempt count or rate of complete orders. <a class="fr-cite" aria-label="Source 1, GXO Logistics · 2026-11-12" href="https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/">[1]</a></p></li></ol>
+      <p class="fr-note">Read each row separately. These accounts can cover different tasks, versions or settings.</p>
+      <div class="pt-question"><span class="ev-label">Still to establish</span><strong>Correct picks on unfamiliar products</strong></div>
+    </figure>
+    <p class="fr-reading">The same announcement mentions over 50 tasks at a training facility. That count cannot be assigned to this customer pilot. The announcements share a source.</p>
+    <div class="ev-ask"><div><span class="ev-label">What to measure next</span><p>Count correct first picks, substitutions, damaged goods, human touches and completed orders per hour on unfamiliar products.</p></div>
+      <div><span class="ev-label">Safety review</span><p>Check recovery when an item falls or a worker enters the picking area and protect customer order data.</p></div></div>
+    <div class="fr-bibliography"><span class="ev-label">Editorial sources · 2026-12-21</span>
+      <ol><li><a href="https://gxo.com/news_article/gxo-apptronik-expand-humanoid-robotics-partnership/">[1] GXO Logistics · 2026-11-12 ↗</a></li><li><a href="https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment">[2] Apptronik · GXO partnership, 2026 ↗</a></li></ol>
+      <small>These publications may share a source. The checks above are proposals from whyhumanoid. The history below counts only the original catalogue documents.</small></div>
+    <div class="ev-tools"><a href="/deployments/apptronik-gxo-robot-park/#evidence-chart">Compare · Training coverage ↗</a><a href="/deployments/apptronik-gxo-lab-2024/#evidence-chart">Compare · Initial feasibility study ↗</a>
+      <a href="/deployments/humanoids/#pilot-reviews">Explore all pilot reviews ↗</a><a href="/assets/deployment-graphics/pilots.json" download>Pilot data · JSON ↓</a></div>
   </div>
   <figure class="ev-sources">
     <figcaption><span class="ev-label">Source history · 1 document · 1 record</span><strong>What does the single source cover?</strong></figcaption>
@@ -71,7 +76,7 @@
     <p>Bar length shows records per source, from zero to 1 in this case. One document can support several records. A publication date does not establish a start date or time in service.</p>
 
     <div class="ev-tools"><a href="/deployments/humanoids/#evidence">All humanoid cases ↗</a><a href="/assets/deployment-graphics/humanoid-evidence.csv" download>Source data for all cases · CSV ↓</a></div>
-  </figure></section><section><h2>Public summary</h2>
+  </figure></section><section><h2>Public summary</h2><p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>
 <dl class="kv">
 <dt>Organisation</dt><dd><a href="/companies/gxo/">GXO Logistics</a> <span class="dim">customer or operator, United States</span></dd>
 <dt>Robot as recorded</dt><dd>Apptronik Apollo · <a href="/humanoids/apptronik-apollo-2-7/">Apollo 2 by Apptronik (model line)</a><br><span class="dim">Version not disclosed in the sources where it is missing.</span></dd>

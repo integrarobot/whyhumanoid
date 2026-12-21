@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assertEdition, TOPICS } from './daily-edition-model.mjs';
+import { assertEdition, LEAD_MEDIA_KEYS, TOPICS } from './daily-edition-model.mjs';
 import { contentDigest } from './daily-edition-render.mjs';
 import { dailyWebProblems } from './daily-web-model.mjs';
 
@@ -28,6 +28,7 @@ export function publicationRecord(edition, manifest, receipt, frozen) {
     subject: edition.subject, preheader: edition.preheader, review: edition.review,
     ...(edition.intro ? { intro: edition.intro } : {}), ...(edition.glance ? { glance: edition.glance } : {}),
     ...(edition.product_update ? { product_update: { title: edition.product_update.title, summary: edition.product_update.summary, url: edition.product_update.url, link_label: edition.product_update.link_label } } : {}),
+    ...(edition.lead_media ? { lead_media: Object.fromEntries(LEAD_MEDIA_KEYS.map((k) => [k, edition.lead_media[k]])) } : {}),
     lead: project(edition.lead, 0), stories: TOPICS.flatMap(([topic]) => edition.stories.filter((s) => s.topic === topic)).map((s, i) => project(s, i + 1)) };
   const record = { version: 1, source_digest: manifest.digest, edition: e };
   assert.deepEqual(dailyWebProblems(record), []);

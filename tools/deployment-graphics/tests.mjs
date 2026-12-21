@@ -1,3 +1,4 @@
+import { taskData, taskDiagram, taskFile, taskFiles, taskIndex, taskStyleFile, validateTasks } from './task-view.mjs';
 // Public graphics and daily report regression tests. Imported by test-robot-scope.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,8 +8,9 @@ import { documentRows, evidenceChart, graphicFiles, groups, humanoidCases, mini,
 import { studies } from './unitree.mjs';
 import { renderCasePage } from '../deployments-view.mjs';
 import { fieldNotes } from './field-notes.mjs';
+import { pilots } from './pilot-notes.mjs';
+import { pilotData, pilotFile, pilotIndex, pilotStudy } from './pilot-view.mjs';
 import { fieldFile, fieldStudy, possibleFailures, reviewIndex } from './field-view.mjs';
-import { taskData, taskDiagram, taskFile, taskFiles, taskIndex, taskStyleFile, validateTasks } from './task-view.mjs';
 import { series, publicationOrder, edition, seriesBlock } from '../deployment-report/series.mjs';
 
 const read = file=>readFileSync(new URL('../../'+file,import.meta.url),'utf8');
@@ -141,6 +143,80 @@ test('Different scopes keep different units, unknown results and original estima
   assert.match(fieldStudy('diligent-moxi-chla'),/neither a local handover date/);
 });
 
+test('Pilot reviews resolve to public evidence, preserve history and keep editorial checks separate',()=>{
+  const all=JSON.parse(graphicFiles(humans,'test').get(pilotFile));
+  const index=pilotIndex(humans);
+  assert.equal(all.items.length,53);
+  assert.equal(new Set(all.items.map(d=>d.url)).size,all.items.length);
+  const entries=index.split('<div class="pt-groups">')[1];
+  assert.equal((entries.match(/#evidence-chart"/g)||[]).length,all.items.length);
+  assert.equal((index.match(/<i><\/i>/g)||[]).length,all.items.length);
+  assert.deepEqual(['task','context','other'].map(kind=>all.items.filter(s=>s.measure.kind===kind).length),[11,6,36]);
+  for(const s of all.items){
+    const row=s.chart.rows[s.measure.exampleRow-1];
+    if(s.measure.kind==='other')assert.equal(row,undefined);
+    else assert(row && !row.variant && /[0-9]/.test(row.value));
+  }
+  assert(overview(humans).includes('href="#pilot-reviews"'));
+  for(const [slug,d] of Object.entries(pilots)){
+    const c=humans.find(c=>c.slug===slug);
+    assert(c&&!studies[slug]&&!fieldNotes[slug],slug);
+    const output=evidenceChart(c), link='/deployments/'+slug+'/#evidence-chart';
+    const page=renderCasePage(c,{company:()=>null,robots:()=>[]},{graphic:output});
+    assert.match(page,/<h2>Public summary<\/h2><p class="caveat">[^<]*not facts verified by whyhumanoid\./);
+    assert.equal((output.match(/class="fr-chart"/g)||[]).length,1);
+    assert.equal((output.match(/class="ev-doc"/g)||[]).length,c.sources.length);
+    assert(!/NaN|undefined|<script/.test(output));
+    assert(index.includes(link)&&d.next&&d.gap&&d.safety&&d.limit&&d.finding);
+    assert(d.refs.length>0&&d.chart.rows.length>=2);
+    assert.equal(new Set(d.refs.map(r=>r.url)).size,d.refs.length);
+    for(const row of d.chart.rows){
+      assert(Number.isInteger(row.ref)&&row.ref>0&&d.refs[row.ref-1]?.label);
+      if(row.variant==='gap'||row.variant==='plan')assert(!Object.hasOwn(row,'amount'));
+      if(d.chart.type==='percent'&&row.amount!=null)assert.equal(row.value,row.amount+'%');
+      if(d.chart.type==='bars')assert.equal(row.value,String(row.amount));
+    }
+    const item=all.items.find(r=>r.url==='https://whyhumanoid.com'+link);
+    assert.deepEqual(item.chart,d.chart);
+    for(const ref of item.refs)assert.equal(new URL(ref.url).protocol,'https:');
+    for(const [other] of d.related||[])assert(pilots[other]?.related?.some(([id])=>id===slug));
+    assert.equal(item.related.length,d.related?.length||0);
+  }
+  assert.equal(pilotStudy('unknown-slug'),'');
+  assert.equal(pilotIndex([]),'');
+  assert.deepEqual(JSON.parse(pilotData([])).items,[]);
+  const subset=humans.filter(c=>c.slug==='humanoid-ford-cologne-2026');
+  const data=pilotData(subset.map(c=>({...c,notes:'restricted_payload',claim_text:'restricted_payload'})));
+  assert.equal(JSON.parse(data).items.length,1);
+  assert(!data.includes('restricted_payload'));
+});
+test('Pilot graphics preserve distinct denominators and separate planned from observed results',()=>{
+  const x=pilots['agibot-g2-xuhui-retail-trial-2026'].chart;
+  assert.equal(sum(x.rows.map(r=>r.amount)),1730);
+  assert.equal(x.robotTest.passed,4);
+  assert.equal(x.robotTest.tested,6);
+  const ford=pilots['humanoid-ford-cologne-2026'];
+  const [target,reported]=ford.chart.rows;
+  assert.equal(target.variant,'target');
+  assert.equal(100*(reported.amount-target.amount)/target.amount,66);
+  assert(ford.limit.includes('60%')&&ford.limit.includes('66%'));
+  assert.match(ford.finding,/one hour of uninterrupted operation/);
+  assert.match(ford.limit,/six weeks.*first discussion.*demonstration/);
+  assert(ford.refs.some(r=>r.label.includes('Euronews')));
+  const leak=pilots['ubtech-walker-s1-audi-faw-changchun-2025'];
+  const vision=leak.chart.rows.find(r=>r.value==='<70 ms');
+  assert.equal(vision.label,'Visual recognition');
+  assert.match(leak.refs[vision.ref-1].url,/^https:\/\/www\.audi-faw-nev\.com\.cn\//);
+  const thresholds=Object.values(pilots).filter(s=>s.chart.type==='threshold');
+  assert.equal(thresholds.length,2);
+  for(const c of thresholds){
+    assert(c.chart.rows.some(r=>r.variant==='target'));
+    assert(c.chart.rows.some(r=>r.variant==='gap'));
+    assert(!c.chart.rows.some(r=>Object.hasOwn(r,'amount')));
+  }
+  assert.match(pilots['bd-atlas-hmgma-rmac-2026'].limit,/overlap/);
+});
+
 const taskFixture=slug=>({[slug]:{title:'Move <totes>',question:'How many arrive?',safety:'Who restarts it?',
   steps:[['Pick','Lift a tote',1],['Carry','Walk to the belt',2],['Check','Count correct arrivals',0]],
   refs:[['Publisher & Co','A "report"','https://example.com/a?x=1&y=2','2026-05-04'],['Trade paper','Site visit','https://example.com/b',null]]}});
@@ -168,8 +244,8 @@ test('Task data rejects missing references, unsafe links and incomplete sequence
 });
 test('Every humanoid case without an earlier study has a task diagram above its source chart',()=>{
   const slugs=Object.keys(taskData);
-  for(const slug of slugs)assert(humans.some(c=>c.slug===slug),'Not a public humanoid case: '+slug);
-  const missing=humans.filter(c=>!studies[c.slug]&&!fieldNotes[c.slug]&&!taskData[c.slug]).map(c=>c.slug);
+  for(const slug of slugs)assert(!pilots[slug]&&!studies[slug]&&!fieldNotes[slug]&&humans.some(c=>c.slug===slug),'Not a public humanoid case: '+slug);
+  const missing=humans.filter(c=>!studies[c.slug]&&!fieldNotes[c.slug]&&!pilots[c.slug]&&!taskData[c.slug]).map(c=>c.slug);
   assert.deepEqual(missing,[]);
   for(const slug of slugs){
     const html=evidenceChart(humans.find(c=>c.slug===slug));
