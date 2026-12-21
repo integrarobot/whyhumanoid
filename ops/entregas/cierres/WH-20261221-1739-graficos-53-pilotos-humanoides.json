@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261221-1739-graficos-53-pilotos-humanoides",
+  "tarea": "Investigar los 53 pilotos y pruebas de humanoides y explicar en cada ficha qué se consiguió y qué falta por demostrar",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T17:39:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "31 pilotos y 22 pruebas o demostraciones con gráfico en inglés, fuentes, límites, siguiente medición y una comprobación de seguridad por caso.",
+    "11 fichas aportan una medida local de la tarea, 6 una cifra parcial o compartida y 36 carecen de un dato de rendimiento que representar. Se conservan los 164 registros de partida y se añaden 127 referencias a 120 direcciones en los análisis."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Los 53 análisis",
+      "url": "https://whyhumanoid.com/deployments/humanoids/#pilot-reviews"
+    },
+    {
+      "etiqueta": "Datos y referencias",
+      "url": "https://whyhumanoid.com/assets/deployment-graphics/pilots.json"
+    },
+    {
+      "etiqueta": "Revisión 1039",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1039"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en 6193661391bd. Fusión 0ca41e4360e4. Pages 50846625177 completado."
+  ],
+  "verificaciones": [
+    "61 pruebas locales superadas. Verificadas 137 direcciones públicas y 216 visitas en cuatro anchuras, 108 sin JavaScript. Se mantienen los gráficos de fuentes de las 129 fichas. Sin diferencias en la comparación documental de 707 registros del maestro."
+  ],
+  "pendientes": [
+    "La investigación es documental. Faltan, según cada caso, datos de turnos completos, ayuda humana, calidad y coste por unidad aceptada. Hay 73 gráficos específicos de 129 casos. Quedan fuera de este lote 28 anuncios y 28 usos por confirmar."
+  ],
+  "siguiente_accion": "Contrastar las cifras con el registro del operador durante turnos completos, empezando por los pilotos con resultados cuantificados cuya fase ya terminó."
+}
