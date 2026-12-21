@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "source_digest": "a0eebe738b4e3f88ddca9d2a29b34a0e8b00c048e73e0f9bf1e489737d856614",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-21",
+    "edition_id": "wh-daily-2026-12-21",
+    "subject": "SuperSONIC’s physical tests; Tesco’s cleaning-robot rollout",
+    "preheader": "NVIDIA’s test protocols, new robotics data, industrial pilots and funding. Plus our new Industrial Diversification Planner.",
+    "review": {
+      "reviewed_at": "2026-12-21T12:14:27.095+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Monday’s briefing leads with NVIDIA’s physical SuperSONIC tests, then follows robot training, factory and retail trials, funding and policy. We include two dated resources and an October ABB announcement selected for this edition. Our new Industrial Diversification Planner is now available to explore.",
+    "glance": [
+      "SuperSONIC: separate pickup, navigation and stair protocols, with retries and collisions reported.",
+      "In the field: EDION’s retail pilot, Rhoda’s factory account and Gausium’s Tesco rollout.",
+      "New on whyhumanoid: assess candidate robot components with the Industrial Diversification Planner."
+    ],
+    "product_update": {
+      "title": "Assess robot-component opportunities with our new planner",
+      "summary": "Our new Industrial Diversification Planner helps manufacturers explore which robot parts their plant could make. Keep one card per candidate component, test cost and volume assumptions, compare priorities and build a 90-day action plan. You can try fictional machining and plastics examples without an account. Plant profiles and part cards are free with an account; economics, priorities, plans, versions and reports require a subscription. Results are scenarios based on your inputs, not evidence of customer demand.",
+      "url": "https://whyhumanoid.com/planner/",
+      "link_label": "Explore the Industrial Diversification Planner"
+    },
+    "lead": {
+      "id": "daily-2026-12-21-01",
+      "title": "NVIDIA tests SuperSONIC across stairs, navigation and manipulation",
+      "summary": "NVIDIA GEAR’s December 18 SuperSONIC release brings visual navigation, object handling and whole-body control to a modified Unitree G1 with onboard computing. Operators can select a target in the camera view and give the robot an instruction. In the team’s physical tests, it picked up 94 of 100 objects from a table and 78 of 100 from the floor; each trial allowed up to two retries. It completed 171 of 176 full stair flights on the first attempt. Navigation succeeded in 178 of 184 runs, stopping within 1.7 metres of the target; the tests recorded five major collisions. These are research results under separate protocols, not a factory reliability figure. The setup includes a custom neck, cameras and grippers. The code and tablet app are still listed as coming soon.",
+      "sources": [
+        "https://nvlabs.github.io/SuperSONIC/"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-21-02",
+        "title": "Resource: Argus labels robot training recordings",
+        "summary": "Pantheon’s Argus produces timelines of tasks, outcomes, mistakes and recoveries, and flags faults such as frozen camera feeds. Its October introduction now carries a December update: the code is no longer distributed as open source. Argus is available as a hosted service for labelling recordings.",
+        "sources": [
+          "https://pantheon.inc/blog/argus",
+          "https://data.pantheon.inc/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-21-03",
+        "title": "Lamport shares 300 simulated Imago demonstrations",
+        "summary": "Lamport Robotics released 300 selected demonstrations of putting a can into a tote in MuJoCo. The dataset card says 486 scripted attempts produced those 300 retained successes. Imago currently exists in simulation; the company says work on its first physical prototype starts in January. These are not physical-robot results.",
+        "sources": [
+          "https://huggingface.co/datasets/LamportRobotics/imago_pack_can_cam",
+          "https://x.com/LamportRobotics/status/2134234405006938342"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-21-04",
+        "title": "HubWorld reconstructs motion from first-person video",
+        "summary": "Hub Labs’ December 19 HubWorld report describes reconstructing head pose and articulated hands in one stationary 3D coordinate frame from first-person video. The aim is to make human recordings more useful for robot training. The reported perception benchmarks do not establish that a robot can execute the recorded task.",
+        "sources": [
+          "https://hub.xyz/research/hubworld"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-21-05",
+        "title": "Resource: UBTECH’s Thinker Cosmos simulation baseline",
+        "summary": "UBTECH’s developer resources include a challenge baseline for collecting demonstrations and training manipulation policies in Isaac Sim. The repository models the Walker S2’s arms and grippers and exports LeRobot datasets. This is a practical simulation resource, rather than a new platform launch or evidence of physical deployment.",
+        "sources": [
+          "https://github.com/UBTECH-Robot/GlobalHumanoidRobotChallenge_2026_Baseline",
+          "https://thinkercosmos.ubtrobot.com/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-21-06",
+        "title": "SNU MOTIF connects whole-body motion, fingers and language",
+        "summary": "Seoul National University and NIPA announced MOTIF today. The research repository describes 7,620 motion clips combining body and finger movement, English captions and motions retargeted to Unitree G1. The release supports motion-learning research; retargeted animation alone does not demonstrate a physical robot completing those movements.",
+        "sources": [
+          "https://www.newswire.co.kr/newsRead.php?no=1049996",
+          "https://github.com/kyungrokrho/motif_dataset"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-21-07",
+        "title": "Taichu releases a 4B model and simulated robot trajectories",
+        "summary": "TaichuAI has published ZDTaichu5.1-4B weights and two RUA trajectory datasets. The model generates reasoning, plans and Python control code. Its card reports 85% on LIBERO-PRO and 64% on RoboTwin 2.0 using VLA tools. These are author-reported simulation benchmark scores. The SFT and RL datasets carry non-commercial licences.",
+        "sources": [
+          "https://huggingface.co/TaichuAI/ZDTaichu5.1-4B",
+          "https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT",
+          "https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-RL"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-21-08",
+        "title": "From the archive: ABB plans a Physical AI centre in Sabadell",
+        "summary": "In an October 9 announcement, ABB Robotics outlined a 15,000 m² campus intended to bring its Spanish and Portuguese operations together in Sabadell. It would combine engineering, vision, software and autonomous mobile robot teams, with training and customer testing spaces. Opening is planned for 2028.",
+        "sources": [
+          "https://new.abb.com/news/detail/139455/abb-robotics-abrira-un-centro-tecnologico-y-de-operaciones-en-sabadell"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-21-09",
+        "title": "Demo watch: DexForce W1 Pro handles phones",
+        "summary": "A shared clip shows the wheeled W1 Pro handling phones. DexForce documented a similar phone-line demonstration at a November trade show, but the clip does not establish its filming date or location. It is not evidence of a newly confirmed factory deployment or of sustained throughput.",
+        "sources": [
+          "https://dexforce.com/news/dexforce-education-equipment-expo",
+          "https://x.com/lumix_exe/status/2134405199825719408"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-21-10",
+        "title": "LionsBot raises US$84.4 million with Freudenberg backing",
+        "summary": "LionsBot’s December 18 release confirms a US$84.4 million Series B2 round backed by Germany’s Freudenberg Group. The Singapore company plans to broaden its autonomous cleaning robot range and expand research and engineering. It has not disclosed Freudenberg’s individual contribution or the round’s valuation.",
+        "sources": [
+          "https://www.lionsbot.com/news/series-b2-freudenberg-2026"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-21-11",
+        "title": "Donut Robotics and Nishimatsu sign a capital and business alliance",
+        "summary": "The partners will develop construction-specific Physical AI using cinnamon 2 and existing heavy machinery. Today’s alliance follows their December 2 excavator trial, which used engineers’ instructions. They plan boarding and operation checks in FY2026, further trials and AI development in FY2027, and results by late 2027. Investment terms are undisclosed.",
+        "sources": [
+          "https://prtimes.jp/main/html/rd/p/000000046.000057944.html"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-21-12",
+        "title": "Youibot opens its Hong Kong share offering",
+        "summary": "Youibot’s December 21 HKEX notice offers 34,733,600 H-shares at HK$16.20 each, before any over-allotment. Trading under code 03671 is expected to start December 30, subject to the offering becoming unconditional. An open offering is not completed fundraising or a trading debut.",
+        "sources": [
+          "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100016_c.pdf"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-21-13",
+        "title": "EDION schedules a two-humanoid retail pilot in Osaka",
+        "summary": "Electronics retailer EDION announced a pilot starting December 19 at its Namba flagship in Osaka. Two demonstration humanoids are assigned product explanations and floor guidance. The retailer says the robots are reference exhibits with no current sales plan; it has not published assistance levels, uptime or service-quality results.",
+        "sources": [
+          "https://digitalpr.jp/r_detail.php?release_id=151212"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-21-14",
+        "title": "Rhoda reports a bearing-handling installation in Germany",
+        "summary": "Rhoda says its system now opens bearing boxes, separates packaging and feeds machines on a drivetrain line at a German automaker. Its December 18 account calls this production use. The customer is unnamed, and the supplier has not published robot throughput, intervention figures or an operator confirmation.",
+        "sources": [
+          "https://www.rhoda.ai/news/rhoda-model-live-on-factory-floor"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-21-15",
+        "title": "Gausium announces a Mira rollout across 1,300 Tesco Express stores",
+        "summary": "Gausium and UK supply partner ICE say they are deploying Mira cleaning robots across 1,300 Tesco Express stores. Today’s supplier release describes mapping aisles and adapting cleaning routes around changing layouts. It does not disclose how many robots are already operational, measured labour savings or Tesco’s acceptance results.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/gausium-mira-cleaning-robots-roll-out-across-1-300-tesco-express-stores-302972595.html"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-21-16",
+        "title": "A robotic leg changes its mechanical response in 0.2 ms",
+        "summary": "Toshihiko Fukushima and colleagues report electrically tuning a bio-inspired leg’s stiffness and damping in 0.2 milliseconds during a landing test. Their experiment reduced peak impact force by 26%. The December 16 author summary describes a laboratory test of one leg, not a result for a walking humanoid.",
+        "sources": [
+          "https://tsfk.me/publication/advs_2026_fukushima/"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-21-17",
+        "title": "South Korea shares a draft Physical AI data guideline",
+        "summary": "South Korea’s science ministry presented a draft data guideline at today’s Physical AI Alliance meeting. It will seek feedback before finalising it. The ministry also described consulting and simulation work for 22 manufacturers and plans to connect that work with smart-factory support in 2027. These are programme plans, not 22 completed robot installations.",
+        "sources": [
+          "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794655",
+          "https://www.korea.kr/common/download.do?fileId=198615093&tblKey=GMN"
+        ],
+        "topic": "policy"
+      }
+    ]
+  }
+}

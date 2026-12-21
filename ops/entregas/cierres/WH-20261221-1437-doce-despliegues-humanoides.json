@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261221-1437-doce-despliegues-humanoides",
+  "tarea": "Investigar seis discrepancias y seis casos de operación declarada y añadir un gráfico a cada ficha",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T14:37:05+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Doce gráficos en inglés con 39 referencias, interpretación, pregunta al operador y comprobación de seguridad. Las fichas conservan los 64 registros iniciales y distinguen el periodo, la versión y el lugar de trabajo.",
+    "Índice de los doce casos y datos descargables. El plan editorial en español sigue la cobertura de 129 fichas. Veinte ya tienen análisis gráfico propio."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Los doce análisis",
+      "url": "https://whyhumanoid.com/deployments/humanoids/#field-reviews"
+    },
+    {
+      "etiqueta": "Datos y referencias",
+      "url": "https://whyhumanoid.com/assets/deployment-graphics/case-studies.json"
+    },
+    {
+      "etiqueta": "Revisión 1025",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1025"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en b169c45dad. Fusión e232015fd2. Pages 50811674610 completado."
+  ],
+  "verificaciones": [
+    "51 pruebas locales. Verificados los 129 gráficos de fuentes, 135 rutas públicas y 52 visitas de navegador en cuatro anchuras, 26 sin JavaScript. Recalculados los ejemplos de Longcheer y Medical City."
+  ],
+  "pendientes": [
+    "La revisión es documental. Quedan preguntas sobre operación actual, calidad y ayuda humana. El plan recoge otras 109 fichas que aún solo tienen el gráfico común."
+  ],
+  "siguiente_accion": "Contrastar las preguntas de cada gráfico con datos de turnos completos. El siguiente grupo del plan comprende 53 pilotos o pruebas."
+}
