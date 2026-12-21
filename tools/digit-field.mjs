@@ -8,6 +8,8 @@ const sources = {
  AMS:'https://www.automotivemanufacturingsolutions.com/automation/toyota-canada-signs-humanoid-robot-deal-with-agility/2611551',
  Agreement:ag+'mercado-libre-and-agility-robotics-announce-commercial-agreement',
  July:ag+'agility-opens-new-fremont-facility-to-accelerate-physical-ai-development',
+ June:ag+'agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi',
+ TechCrunch:'https://techcrunch.com/2024/04/04/agility-robotics-lays-off-some-staff-amid-commercialization-focus/',
  Amazon:'https://www.aboutamazon.com/news/operations/amazon-introduces-new-robotics-solutions',
  AGCO:'https://investors.agcocorp.com/node/27196',
  Asylon:'https://asylonrobotics.com/company/news/asylon-air-force-contract-agility-humanoid-aircraft-inspections/',
@@ -19,11 +21,11 @@ const sources = {
 };
 const labels=['Operator confirmed','Agility reports use','Research or trials','Future projects'];
 const cases=[
-[0,'GXO / SPANX','Flowery Branch, Georgia','Transfer warehouse totes','Mobile robot → Digit → conveyor','A 2023 pilot led to a multiyear service agreement in June 2024. GXO confirms more than 100,000 tote moves at this site. Agility reports about 98% on-task accuracy for Digit 4.','The cumulative count gives no hourly rate. The accuracy figure does not tell us how often people stepped in.','gxo-spanx','GXO Agility Footage'],
+[0,'GXO / SPANX','Flowery Branch, Georgia','Transfer warehouse totes','Mobile robot → Digit → conveyor','A 2023 pilot led to a multiyear service agreement in June 2024. GXO confirms more than 100,000 tote moves at this site. Agility reports about 98% on-task accuracy for Digit 4 specifically at Flowery Branch.','The cumulative count gives no hourly rate. The accuracy figure does not tell us how often people stepped in.','gxo-spanx','GXO Agility Footage'],
 [0,'Schaeffler','Cheraw, South Carolina','Feed an industrial washer','Bearing components → Digit → washer','Schaeffler describes loading and unloading a washer from early 2025. Its 2026 shareholder report also describes transporting heavy components.','The two descriptions may cover parts of one workflow. No separate throughput figures establish two production lines.','schaeffler-cheraw','Schaeffler AGM'],
 [1,'Toyota Motor Manufacturing Canada','Ontario, Canada','Load and unload a tugger','Parts containers ↔ Digit ↔ automated tugger','Toyota signed a service agreement after a pilot. Automotive Manufacturing Solutions places three trial robots in Woodstock and reports a plan for seven. Agility later names Toyota among Digit 4 users.','The operator has not confirmed seven units in service in the sources reviewed.','tmmc','Toyota AMS Agility'],
-[1,'Mercado Libre','San Antonio, Texas · agreement','Support order fulfilment','Warehouse task still undisclosed','The December 2025 agreement names San Antonio. Agility listed Mercado Libre as commercially deployed in June 2026 and active in July. Its July announcement names no warehouse.','The site of actual use, task and number of robots remain open. Potential expansion in Latin America is exploratory.','mercadolibre-sanantonio','Agreement July'],
-[2,'Amazon','South of Seattle, Washington','Return empty totes','Inventory removed → empty tote → reuse','Amazon reported tests in October 2023 at its robotics research facility. The job starts once products have been removed from the container.','The announcement does not establish routine use in fulfilment centres.','amazon-rd','Amazon'],
+[1,'Mercado Libre','San Antonio, Texas · agreement','Support order fulfilment','Warehouse task still undisclosed','The December 2025 agreement names San Antonio. Agility listed Mercado Libre as commercially deployed in June 2026 and active in July. Its July announcement names no warehouse.','The site of actual use, task and number of robots remain open. Potential expansion in Latin America is exploratory.','mercadolibre-sanantonio','Agreement June July'],
+[2,'Amazon','South of Seattle, Washington','Return empty totes · pilot ended','Inventory removed → empty tote → reuse','In October 2023 Amazon announced plans to test Digit for empty tote returns. TechCrunch reported in April 2024 that the pilots had ended.','The announcement does not establish routine use in fulfilment centres.','amazon-rd','Amazon TechCrunch'],
 [3,'GXO','Statesville, North Carolina','Handle goods for e-commerce','Digit 4 → planned Digit 5 transition','GXO announced this site in October 2026. Work is expected to start in early 2027 with Digit 4.','The exact handoff and commissioning date remain open. The Georgia tote count belongs to Flowery Branch.','gxo-statesville-2027','GXO'],
 [3,'GXO','Lebanon, Tennessee','Handle goods for e-commerce','Digit 4 → planned Digit 5 transition','The second site in the October expansion has its own planned start in early 2027. Migration depends on Digit 5 availability.','No site-specific robot count or operating result has been confirmed.','gxo-lebanon-2027','GXO'],
 [3,'AGCO','Hesston, Kansas','Sort and stack parts','Parts sorting → stacking → tote storage','AGCO plans to pilot Digit in 2027. The proposed work includes positioning totes for storage in its agricultural machinery plant.','The pilot has yet to establish payloads, cycle times and accepted placements.','agco-hesston','AGCO'],
@@ -35,7 +37,7 @@ const extra=[
 ];
 const links = keys => keys.split(' ').map(k=>`<a href="${sources[k]}">${({NN:'Nürnberger Nachrichten',CES:'Agility at CES',Research:'2019 partnership',July:'July update',AGM:'2026 AGM',Toyota:'Toyota agreement',Footage:'Watch the handoff',Update:'December update'})[k]||k} ↗</a>`).join(' ');
 function row([phase,org,site,task,flow,claim,limit,slug,refs],i){
- return `<details${i===0?' open':''}><summary><span><b>${org}</b><small>${site}</small></span><span>${task}<small class="df-status">${labels[phase]}</small></span></summary><div class="df-inner"><strong>${flow}</strong><p>${claim}</p><p><b>Evidence limit.</b> ${limit}</p><div class="df-links">${slug?`<a href="/deployments/agility-digit-${slug}/">View case →</a>`:''}${links(refs)}</div></div></details>`;
+ return `<details${i===0?' open':''}><summary><span><b>${org}</b><small>${site}</small></span><span>${task}<small class="df-status">${labels[phase]}</small></span></summary><div class="df-inner"><strong>${flow}</strong><p>${claim}</p><p><b>Evidence limit.</b> ${limit}</p><div class="df-links">${slug?`<a aria-label="View case for ${org}, ${site}" href="/deployments/agility-digit-${slug}/">View case →</a>`:''}${links(refs)}</div></div></details>`;
 }
 export function digitField(){
  return `<section class="df" id="digit-field">
@@ -73,7 +75,7 @@ ${cases.map(row).join('')}
 <h3>Research beyond the nine cases</h3>
 ${extra.map(c=>row(c,1)).join('')}
 <h3>Which generation did the work?</h3>
-<div class="df-gen"><div><b>Early Digit · 2020</b>Ford acquired two research robots to explore logistics and delivery.</div><div><b>Digit 4 · Field use</b>Agility names GXO, Schaeffler, Amazon and Toyota. Amazon describes a test.</div><div><b>Digit 5 · Planned</b>Early access is planned for the first half of 2027. GXO intends to upgrade two sites when the robot becomes available.</div></div>
+<div class="df-gen"><div><b>Early Digit · 2020</b>Ford acquired two research robots to explore logistics and delivery. ${links('Ford')}</div><div><b>Digit 4 · Field use</b>Agility names GXO, Schaeffler and Toyota. The Amazon pilots ended. ${links('Agility TechCrunch')}</div><div><b>Digit 5 · Planned</b>Early access is planned for the first half of 2027. GXO intends to upgrade two sites when the robot becomes available. ${links('Agility GXO')}</div></div>
 <p>Agility also reports three unnamed paid manufacturing programmes and eight facility agreements signed in 2026. These totals may overlap with named projects, so they are excluded from the count. ${links('Update')}</p>
 </section>`;
 }
