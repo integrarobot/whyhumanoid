@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261221-1718-daily-lead-media",
+  "tarea": "Activar imagen o miniatura de vídeo enlazado en la noticia principal del diario de whyhumanoid.",
+  "origen": "Petición expresa de Javier del 21 de diciembre; primer recurso para el 22.",
+  "fecha": "2026-12-21T17:18:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude CLI; revisión y activación por Codex",
+  "cambios": [
+    "Bloque opcional lead_media validado en HTML, texto plano y proyección pública desde sent, con miniatura, enlace visible, texto alternativo y atribución.",
+    "Control editorial privado exige recurso visual desde el 22 y ese día la noticia existente de OpenAI, sin duplicarla.",
+    "Vídeo oficial de OpenAI y miniatura de 1200 por 432 píxeles registrados para la cabecera del 22; no se crea todavía su edición o campaña."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR1040",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1040"
+    },
+    {
+      "etiqueta": "Vídeo oficial de OpenAI",
+      "url": "https://x.com/OpenAI/status/2135014457265009092"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    }
+  ],
+  "despliegue": [
+    "PR 1040, head 0acf646f2d6a7d91c515283a70972cb3fab6fd22, CI 50839348515 correcta.",
+    "Fusión a476db11025684ebd8d49925c16bcfa3754c74c6; Pages 50843727449 correcto.",
+    "Emisor privado fijado a esa fusión, seis módulos idénticos a los revisados; validación real local sin red del fragmento visual y de la copia histórica."
+  ],
+  "verificaciones": [
+    "132 pruebas enfocadas, siete regresiones privadas y ocho vistas reales de navegador, incluyendo imágenes bloqueadas.",
+    "Doce digests históricos y 24 vistas web idénticos. Control público, CSP y generadores correctos, sin cambiar CSP.",
+    "Edición del 21 releída en producción: 17 noticias, producto y 974 direcciones previas intactos.",
+    "Sin correos de prueba, llamadas al proveedor, cambios de contactos, audiencia, credenciales, automatizaciones, Worker, D1 o catálogo."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Integrar y releer este cierre; mantener la preparación habitual del 22 y no confundir el fragmento visual con una edición enviada."
+}
