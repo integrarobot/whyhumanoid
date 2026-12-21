@@ -22,3 +22,17 @@ test('The buyer event ledger agrees across HTTP and MCP without private fields',
   }
  }finally{await client.close();}
 });
+
+test('Public follow-up filters preserve the evidence for each case', () => {
+ const all=readCommercial().outcomes;
+ assert.equal(new Set(all.map(x=>x.case_id)).size,all.length);
+ assert.deepEqual(readCommercial('outcomes').outcomes,all);
+ for(const row of all){
+  assert(row.sources.length && row.sources.every(s=>/^https?:\/\//.test(s.url)));
+  assert(!('detail' in row));
+  assert.equal(row.price_type==='unknown',row.price===null);
+ }
+ for(const stage of new Set(all.map(x=>x.stage))){
+  assert.deepEqual(readCommercial(stage).outcomes,all.filter(x=>x.stage===stage));
+ }
+});

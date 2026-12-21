@@ -117,3 +117,31 @@ test('scope, dates and commercial evidence stay separate across sites', () => {
   const eqt = s.relationships.find(r => r.buyer === 'EQT');
   assert(eqt.events.some(e => e.quantities.some(q => q.number === 10000 && q.stage === 'ceiling')));
 });
+
+test('follow-up distinguishes customer outcomes, reasons, payments and commitments', () => {
+  const follow = s.cases.filter(c => c.outcome);
+  assert.equal(follow.length, s.counts.followed);
+  assert(follow.length > 0);
+  for (const c of follow) {
+    const o = c.outcome;
+    assert.equal(o.case_id, c.case_id);
+    assert(o.sources.length && o.sources.every(z => z.url.startsWith('https://')));
+    assert.equal(o.price_type === 'unknown', o.price === null);
+    assert(commercialCaseLine(s,c.case_id).includes('#case-' + c.path.split('/')[2]));
+  }
+  const kr = filterCommercial(s,{buyer:'Kroger',stage:'ended',price:'paid',evidence:'reason'});
+  assert.equal(kr.cases.length, 3);
+  assert.equal(new Set(kr.cases.map(c => c.outcome.price)).size,1);
+  assert(kr.cases.every(c => c.outcome.price.includes('350 million')));
+  assert.equal(filterCommercial(s,{buyer:'GXO',stage:'planned',price:'paid'}).cases.length,0);
+  assert(filterCommercial(s,{buyer:'Walmart',price:'contract'}).cases.some(c => c.outcome.price.includes('6 billion')));
+  for (const q of [{stage:'sold'},{price:'revenue'},{evidence:'hidden'}]) assert.throws(() => filterCommercial(s,q));
+  for (const change of [
+    x => x.outcomes.push(x.outcomes[0]),
+    x => { x.outcomes[0].sources=[]; },
+    x => { x.outcomes[0].detail='private'; },
+    x => { x.outcomes[0].sources[0].url='javascript:void(0)'; },
+    x => { x.outcomes[0].price_type='unknown'; x.outcomes[0].price='USD 1'; },
+    x => { x.outcomes[0].price_type='paid'; x.outcomes[0].price=null; },
+  ]) assert(problems(change).length);
+});
