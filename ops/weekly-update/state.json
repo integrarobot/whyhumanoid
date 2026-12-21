@@ -9221,7 +9221,7 @@
       "editions": [
         "source:2026-12-18:edion-namba"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 3,
       "cells": 141,
       "private_cells": 141,
@@ -9248,10 +9248,43 @@
         "differences": 0,
         "unexpected_changes": 0,
         "native_style_metadata_checked": true,
-        "google_rendered_visual_inspection": false
+        "google_rendered_visual_inspection": false,
+        "live_market_changes": {
+          "Humanoids": 1,
+          "Investment": 442
+        }
       },
       "scope": "One retail pilot, three source records. Two functions within one store trial; exact hardware identity and routine post-start operation are not established. Newsletter editorial state unchanged.",
-      "publication_pending": true
+      "publication_pending": false,
+      "publication": {
+        "pr": 1048,
+        "head": "a7bd033196ad0b96b7194a21391ee2d5f2ba93da",
+        "ci": 50862984280,
+        "merge": "439cb3869e535a7fe7d7353145e3474c83db73aa",
+        "pages": {
+          "conclusion": "success",
+          "databaseId": 50867605353,
+          "headSha": "439cb3869e535a7fe7d7353145e3474c83db73aa",
+          "status": "completed",
+          "workflowName": "pages-build-deployment"
+        },
+        "published": true,
+        "import_run": 50861704344,
+        "dry_run": 50861420327,
+        "post_check": 50861918710,
+        "production_snapshot": "2026-12-21T17:47:44.000Z",
+        "verified_at": "2026-12-21T18:22:44.522921+00:00",
+        "url": "https://whyhumanoid.com/deployments/edion-namba-humanoid-retail-pilot/",
+        "web_checks": 4,
+        "api_public_fields_exact": 54,
+        "native_mcp_public_fields_exact": 54,
+        "previous_records_preserved": 714,
+        "newsletter_editorial_changed": false,
+        "worker_deployment_required": false
+      },
+      "known_pending": [
+        "Exact hardware identities and post-start store operation remain unestablished. No autonomy, performance, economics or safety certification is inferred."
+      ]
     }
   ]
 }
