@@ -1,0 +1,57 @@
+{
+  "id": "WH-20261221-1620-maestro-nordicos-semanal-verificado",
+  "tarea": "Publicar y comprobar los lotes pendientes del maestro, incluidos Nordic, Grok, evidencias semanales y corrección de Sprout.",
+  "origen": "Tarea programada diaria y autorizaciones de Javier.",
+  "fecha": "2026-12-21T16:20:43+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicadas nueve evidencias en siete casos, cinco casos nuevos y siete hitos; cinco publicaciones nuevas y dos recuperaciones históricas.",
+    "Publicados el paquete Nordic, doce altas de Software compartidas con Grok, tres entradas de Other Robots y Sonair ADAR One.",
+    "Incorporados Neso-18K y XRZero-G1 y los cambios revisados de Digit5 y Kuavo; corrección de atribución del precio de Sprout.",
+    "Escritas y releídas119celdas de historial una sola vez; conservadas las237y615celdas escritas anteriormente.",
+    "Actualizado el paquete de datos del Worker en TEST y producción conservando código, activos,43y47bindings y dos horarios por entorno.",
+    "Registradas las revisiones de Grok, AIM y agentes; diez evaluaciones originales cerradas sin cambiar el estado editorial."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Sonair",
+      "url": "https://whyhumanoid.com/components/cmp-uls-001/"
+    },
+    {
+      "etiqueta": "Sprout",
+      "url": "https://whyhumanoid.com/robots/fauna-sprout-103/"
+    },
+    {
+      "etiqueta": "PR Nordic",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/998"
+    },
+    {
+      "etiqueta": "PR semanal y Sprout",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1033"
+    }
+  ],
+  "despliegue": [
+    "PR998: head509d2da9, CI50819467324, merge743c83b4 y Pages50825185363. PR1033: headae8f0bd8, CI50826657444, merge219e625c y Pages50830754634. Worker TEST331f5e4e-0703-4f76-a476-001e98cb7dc1 y PROD5cd7d8f4-19e6-425a-891a-258ce21ac9c4, misma fuente revisada. Ver ops/master-sync-2026-12-21/verified.json."
+  ],
+  "verificaciones": [
+    "Once recursos JSON exactos y73comprobaciones de navegador móvil/escritorio; casos con y sin JavaScript.",
+    "Siete importaciones aplicadas una vez y siete comprobaciones posteriores sin diferencias ni bajas.",
+    "162campos públicos de evidencias exactos en REST/MCP;2199campos de directorios y componente exactos en REST;158campos de humanoides/datos exactos en MCP.",
+    "Todos los perfiles de Software y el atlas completo de Other Robots exactos en API/MCP.",
+    "MCP encuentra KGSteel y conserva tres resultados para Emiratos sin confundir UAES.",
+    "Runtime, activos, configuración, bindings y horarios conservados. Una propagación inicial antigua de TEST se resolvió sin repetir despliegue.",
+    "Sin sesión real de suscriptor: no se acredita comprobación privada en vivo."
+  ],
+  "pendientes": [
+    "EDION y textil conservan su propio turno y no se incluyen en este cierre.",
+    "FaunaLab y consistencia de propiedad, SMASH/TARSBOT y las nuevas pistas requieren sus evidencias o planes acotados.",
+    "CSV AIM y revisión externa TheRobotReport siguen pendientes; no se acredita cobertura mundial."
+  ],
+  "siguiente_accion": "Conservar las publicaciones; entregar el turno al lote textil y después EDION. Continuar el seguimiento existente sin otra autorización y mantener la conciliación diaria del maestro."
+}

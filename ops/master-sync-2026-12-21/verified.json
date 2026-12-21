@@ -1,0 +1,152 @@
+{
+  "checked_at": "2026-12-21T15:19:41.309240+00:00",
+  "status": "published_verified",
+  "scope": "Daily master reconciliation and recovery of the reviewed18December publication batches; not a new deployment date or a claim that every radar candidate is verified.",
+  "native_source": {
+    "tabs": 74,
+    "visible_headers_exact": 70,
+    "modified_at": "2026-12-21T11:38:13.038Z",
+    "business_changes_after_morning": 0,
+    "volatile_financial_changes_not_published": 484
+  },
+  "native_history_write": {
+    "cells": 119,
+    "repeated": false,
+    "readback_differences": 0,
+    "neighbours_preserved": 51
+  },
+  "existing_grok237_and_nordic615_cells_replayed": false,
+  "nordic": {
+    "reviewed_head": "509d2da915ef557981ca704794c304c095cf7134",
+    "merge_commit": "743c83b4988d8e5708e9f32cae5b05ddfbde1750",
+    "head_ci_success": true,
+    "pages_success": true,
+    "head_ci": 50819467324,
+    "pages": 50825185363,
+    "pages_head": "743c83b4988d8e5708e9f32cae5b05ddfbde1750",
+    "static_content_verification_pending": true
+  },
+  "weekly": {
+    "reviewed_head": "ae8f0bd86b9e62a6a42d55ffc7724038a94121fd",
+    "merge_commit": "219e625cec876ad8ed8e9130f322dd4b1ce2c8f3",
+    "head_ci_success": true,
+    "pages_success": true,
+    "head_ci": 50826657444,
+    "pages": 50830754634,
+    "pages_head": "219e625cec876ad8ed8e9130f322dd4b1ce2c8f3",
+    "static_content_verification_pending": false,
+    "live_browser_checks": 32
+  },
+  "import_runs": [
+    {
+      "scope": "grok-datasets",
+      "apply": 50737615872,
+      "postdry": 50737896400,
+      "postdry_differences": 0
+    },
+    {
+      "scope": "grok-humanoids",
+      "apply": 50738444664,
+      "postdry": 50817891275,
+      "postdry_differences": 0
+    },
+    {
+      "scope": "weekly-deployments",
+      "apply": 50818439039,
+      "postdry": 50821373755,
+      "postdry_differences": 0
+    },
+    {
+      "scope": "weekly-history",
+      "apply": 50819014062,
+      "postdry": 50819315752,
+      "postdry_differences": 0
+    },
+    {
+      "scope": "sprout-price",
+      "apply": 50820066321,
+      "postdry": 50820356441,
+      "postdry_differences": 0
+    },
+    {
+      "scope": "nordic-directories",
+      "apply": 50827037000,
+      "postdry": 50827296602,
+      "postdry_differences": 0
+    },
+    {
+      "scope": "sonair-product",
+      "apply": 50827872131,
+      "postdry": 50828127634,
+      "postdry_differences": 0
+    }
+  ],
+  "public_web_checks": {
+    "nordic_json_exact": 5,
+    "weekly_json_exact": 6,
+    "browser_checks": 73,
+    "viewports": [
+      390,
+      1440
+    ],
+    "javascript_and_no_javascript_cases": true
+  },
+  "agent_checks": {
+    "all53software_profiles_exact": true,
+    "complete_other_robot_atlas_exact": true,
+    "weekly_public_fields_rest_and_mcp_exact": 162,
+    "directory_component_rest_fields_exact": 2199,
+    "humanoid_dataset_mcp_fields_exact": 158,
+    "new_company_and_country_search_passed": true,
+    "subscriber_live_session_claimed": false
+  },
+  "worker": {
+    "at": "2026-12-21T15:18:55.250740+00:00",
+    "head": "ae8f0bd86b9e62a6a42d55ffc7724038a94121fd",
+    "passed": true,
+    "environments": [
+      {
+        "environment": "test",
+        "version": "331f5e4e-0703-4f76-a476-001e98cb7dc1",
+        "bindings": 43,
+        "runtime_assets_bindings_preserved": true,
+        "service_settings_allowed_changes": [
+          "reviewed release note",
+          "STAGING_SITE_COMMIT only"
+        ],
+        "schedules_preserved": 2
+      },
+      {
+        "environment": "production",
+        "version": "5cd7d8f4-19e6-425a-891a-258ce21ac9c4",
+        "bindings": 47,
+        "runtime_assets_bindings_preserved": true,
+        "service_settings_allowed_changes": [
+          "reviewed release note"
+        ],
+        "schedules_preserved": 2
+      }
+    ],
+    "test_live_checks": 4,
+    "production_live_checks": 9,
+    "mcp_new_company_and_country_search": true,
+    "initial_test_propagation_resolved_without_redeployment": true,
+    "source_runtime": "918f9f618c88e33307430fa760fdc9d2ff892916"
+  },
+  "preserved": [
+    "Every previous permalink",
+    "Existing model/family graph218/53",
+    "Legacy component CMP-TAC-005",
+    "Runtime source and commercial behaviour918f9f618c88e33307430fa760fdc9d2ff892916",
+    "Static assets and all43TEST/47production bindings",
+    "Two schedules per Worker",
+    "Newsletter editorial state and frozen editions"
+  ],
+  "discovery_limits": [
+    "FaunaLab and ownership consistency remain separate pending assessments; Sprout price correction does not close them",
+    "SMASH/TARSBOT and unverified queue candidates retain their evidence gaps",
+    "AIM CSV and complete19page recovery not established; The Robot Report retry remains failed",
+    "EDION and textile are separate queued owners, no native write or publication claimed here"
+  ],
+  "operating_schedule": "Daily master15:00Europe/Madrid; Spanish weekly newsletter Wednesday; Xpaused"
+}
