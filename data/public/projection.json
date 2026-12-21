@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-21T14:14:23.486Z",
+ "snapshot": "2026-12-21T15:38:20.245Z",
  "totals": {
-  "records": 707,
-  "deployments": 287,
-  "organisations": 184
+  "records": 714,
+  "deployments": 294,
+  "organisations": 191
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 88,
+   "op": 90,
    "pilot": 286,
    "ann": 117,
-   "unc": 216
+   "unc": 221
   },
   "by_sector": [
    {
@@ -48,12 +48,12 @@
     "records": 22
    },
    {
-    "key": "consumer_electronics_manufacturing",
-    "records": 18
+    "key": "apparel_manufacturing",
+    "records": 20
    },
    {
-    "key": "apparel_manufacturing",
-    "records": 16
+    "key": "consumer_electronics_manufacturing",
+    "records": 18
    },
    {
     "key": "pharmacy_retail",
@@ -169,7 +169,7 @@
    },
    {
     "key": "other",
-    "records": 23
+    "records": 26
    }
   ],
   "by_country": [
@@ -179,11 +179,11 @@
    },
    {
     "key": "United States",
-    "records": 190
+    "records": 192
    },
    {
     "key": "Germany",
-    "records": 65
+    "records": 66
    },
    {
     "key": "Multiple countries (not named)",
@@ -195,7 +195,7 @@
    },
    {
     "key": "France",
-    "records": 15
+    "records": 16
    },
    {
     "key": "Japan",
@@ -231,25 +231,25 @@
    },
    {
     "key": "other",
-    "records": 107
+    "records": 110
    }
   ],
   "by_year": [
    {
     "key": "2020",
-    "records": 3
+    "records": 4
    },
    {
     "key": "2021",
-    "records": 9
+    "records": 10
    },
    {
     "key": "2022",
-    "records": 14
+    "records": 15
    },
    {
     "key": "2023",
-    "records": 19
+    "records": 20
    },
    {
     "key": "2024",
@@ -261,11 +261,11 @@
    },
    {
     "key": "2026",
-    "records": 482
+    "records": 483
    },
    {
     "key": "other",
-    "records": 33
+    "records": 35
    }
   ]
  },
@@ -365,6 +365,72 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_bespoke_manufacturing",
+    "name": "Bespoke Manufacturing Co."
+   },
+   "maker": {
+    "company": "mfr_fetch_robotics",
+    "name": "Fetch Robotics"
+   },
+   "robot_recorded": "Fetch Robotics (Zebra Technologies) RollerTop AMR",
+   "robot": null,
+   "level": null,
+   "sector": "apparel_manufacturing",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2023,
+    2023
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_denim_forward",
+    "name": "Denim Forward, Inc."
+   },
+   "maker": {
+    "company": "mfr_jeanologia",
+    "name": "Jeanologia"
+   },
+   "robot_recorded": "Jeanologia Handman",
+   "robot": null,
+   "level": null,
+   "sector": "apparel_manufacturing",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2022,
+    2022
    ]
   },
   {
@@ -5628,6 +5694,36 @@
   },
   {
    "stage": "unc",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_b_loony",
+    "name": "B-Loony Ltd"
+   },
+   "maker": {
+    "company": "mfr_universal_robots",
+    "name": "Universal Robots"
+   },
+   "robot_recorded": "Universal Robots UR3",
+   "robot": null,
+   "level": null,
+   "sector": "promotional_products",
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": null
+  },
+  {
+   "stage": "unc",
    "dated": true,
    "tie": false,
    "status": {
@@ -5756,6 +5852,39 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_bru_textiles",
+    "name": "Bru Textiles"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Cartesian robot (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "textile_distribution",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2020,
+    2020
    ]
   },
   {
@@ -6259,6 +6388,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_fashiocube",
+    "name": "Fashiocube"
+   },
+   "maker": {
+    "company": "mfr_fairino",
+    "name": "Fairino"
+   },
+   "robot_recorded": "Fairino FR5 and FR10",
+   "robot": null,
+   "level": null,
+   "sector": "apparel_manufacturing",
+   "countries": [
+    "France"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 1,
     "ann": 0,
     "unc": 4
@@ -6641,6 +6803,39 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_huesker",
+    "name": "HUESKER"
+   },
+   "maker": {
+    "company": "mfr_abb",
+    "name": "ABB"
+   },
+   "robot_recorded": "ABB IRB 6700",
+   "robot": null,
+   "level": null,
+   "sector": "technical_textiles",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2021,
+    2021
    ]
   },
   {
@@ -7199,6 +7394,36 @@
    "country_notes": [
     "Not disclosed"
    ],
+   "country_multiple": false,
+   "years": null
+  },
+  {
+   "stage": "unc",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_sartex",
+    "name": "Sartex"
+   },
+   "maker": {
+    "company": "mfr_universal_robots",
+    "name": "Universal Robots"
+   },
+   "robot_recorded": "Universal Robots UR5 / UR10 (exact pair unspecified)",
+   "robot": null,
+   "level": null,
+   "sector": "apparel_manufacturing",
+   "countries": [
+    "Tunisia"
+   ],
+   "country_notes": [],
    "country_multiple": false,
    "years": null
   },
@@ -19078,31 +19303,51 @@
    "name": "ABB",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 1
+    "maker": 2
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
      "pilot": 1,
      "ann": 0,
-     "unc": 0
+     "unc": 1
     },
     "sectors": [
-     "data centres"
+     "data centres",
+     "technical_textiles"
     ],
     "site_countries": [
+     "Germany",
      "United States"
     ],
     "years": [
-     2026,
+     2021,
      2026
     ],
     "counterparts": [
+     {
+      "name": "HUESKER",
+      "company": "org_huesker",
+      "robot_recorded": "ABB IRB 6700",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2021,
+       2021
+      ],
+      "records": 1
+     },
      {
       "name": "Meta",
       "company": "org_meta",
@@ -21812,6 +22057,273 @@
     "source_publisher": "Shanghai Securities News via Sina Finance",
     "source_url": "https://finance.sina.com.cn/roll/2026-12-15/doc-inkeemcr2623863.shtml",
     "publication_date": "2026-12-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_universal_robots",
+   "slug": "universal-robots",
+   "name": "Universal Robots",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 2
+    },
+    "sectors": [
+     "apparel_manufacturing",
+     "promotional_products"
+    ],
+    "site_countries": [
+     "Tunisia",
+     "United Kingdom"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "B-Loony Ltd",
+      "company": "org_b_loony",
+      "robot_recorded": "Universal Robots UR3",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     },
+     {
+      "name": "Sartex",
+      "company": "org_sartex",
+      "robot_recorded": "Universal Robots UR5 / UR10 (exact pair unspecified)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Sartex",
+    "robot_recorded": "Universal Robots UR5 / UR10 (exact pair unspecified)",
+    "country": "Tunisia",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Universal Robots",
+    "source_url": "https://www.universal-robots.com/case-stories/sartex-via-enova-robotics/",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_fetch_robotics",
+   "slug": "fetch-robotics",
+   "name": "Fetch Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "apparel_manufacturing"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "Bespoke Manufacturing Co.",
+      "company": "org_bespoke_manufacturing",
+      "robot_recorded": "Fetch Robotics (Zebra Technologies) RollerTop AMR",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Bespoke Manufacturing Co.",
+    "robot_recorded": "Fetch Robotics (Zebra Technologies) RollerTop AMR",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "DC Velocity",
+    "source_url": "https://www.dcvelocity.com/articles/57804-fashion-company-leaves-the-driving-to-robots",
+    "publication_date": "2023-08-07",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_jeanologia",
+   "slug": "jeanologia",
+   "name": "Jeanologia",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "apparel_manufacturing"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "Denim Forward, Inc.",
+      "company": "org_denim_forward",
+      "robot_recorded": "Jeanologia Handman",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Denim Forward, Inc.",
+    "robot_recorded": "Jeanologia Handman",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Specialty Fabrics Review",
+    "source_url": "https://specialtyfabricsreview.com/2022/02/01/urban-factory/",
+    "publication_date": "2022-02-01",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_fairino",
+   "slug": "fairino",
+   "name": "Fairino",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "apparel_manufacturing"
+    ],
+    "site_countries": [
+     "France"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Fashiocube",
+      "company": "org_fashiocube",
+      "robot_recorded": "Fairino FR5 and FR10",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Fashiocube",
+    "robot_recorded": "Fairino FR5 and FR10",
+    "country": "France",
+    "status": "unc",
+    "verification_status": "partner_reported",
+    "source_publisher": "Fairino Belgium",
+    "source_url": "https://www.fairino.be/cases/cobot-line-denim-jeans-production",
+    "publication_date": "2026-07-03",
     "match_level": null
    }
   },
@@ -35287,6 +35799,466 @@
     "source_publisher": "KG Steel",
     "source_url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
     "publication_date": "2026-11-24",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_sartex",
+   "slug": "sartex",
+   "name": "Sartex",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Tunisia"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_sartex"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "apparel_manufacturing"
+    ],
+    "site_countries": [
+     "Tunisia"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "Universal Robots",
+      "company": "mfr_universal_robots",
+      "robot_recorded": "Universal Robots UR5 / UR10 (exact pair unspecified)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Sartex",
+    "robot_recorded": "Universal Robots UR5 / UR10 (exact pair unspecified)",
+    "country": "Tunisia",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Universal Robots",
+    "source_url": "https://www.universal-robots.com/case-stories/sartex-via-enova-robotics/",
+    "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_huesker",
+   "slug": "huesker",
+   "name": "HUESKER",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_huesker"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "technical_textiles"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2021,
+     2021
+    ],
+    "counterparts": [
+     {
+      "name": "ABB",
+      "company": "mfr_abb",
+      "robot_recorded": "ABB IRB 6700",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2021,
+       2021
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "HUESKER",
+    "robot_recorded": "ABB IRB 6700",
+    "country": "Germany",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "ABB",
+    "source_url": "https://new.abb.com/news/detail/81439/cstmr-abb-robot-helps-take-the-load-off-workers-at-german-textiles-specialist",
+    "publication_date": "2021-09-02",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_bespoke_manufacturing",
+   "slug": "bespoke-manufacturing",
+   "name": "Bespoke Manufacturing Co.",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_bespoke_manufacturing"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "apparel_manufacturing"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "Fetch Robotics",
+      "company": "mfr_fetch_robotics",
+      "robot_recorded": "Fetch Robotics (Zebra Technologies) RollerTop AMR",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Bespoke Manufacturing Co.",
+    "robot_recorded": "Fetch Robotics (Zebra Technologies) RollerTop AMR",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "DC Velocity",
+    "source_url": "https://www.dcvelocity.com/articles/57804-fashion-company-leaves-the-driving-to-robots",
+    "publication_date": "2023-08-07",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_denim_forward",
+   "slug": "denim-forward",
+   "name": "Denim Forward, Inc.",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_denim_forward"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "apparel_manufacturing"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "Jeanologia",
+      "company": "mfr_jeanologia",
+      "robot_recorded": "Jeanologia Handman",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Denim Forward, Inc.",
+    "robot_recorded": "Jeanologia Handman",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Specialty Fabrics Review",
+    "source_url": "https://specialtyfabricsreview.com/2022/02/01/urban-factory/",
+    "publication_date": "2022-02-01",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_bru_textiles",
+   "slug": "bru-textiles",
+   "name": "Bru Textiles",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_bru_textiles"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "textile_distribution"
+    ],
+    "site_countries": [],
+    "years": [
+     2020,
+     2020
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Cartesian robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Bru Textiles",
+    "robot_recorded": "Cartesian robot (model not disclosed)",
+    "country": null,
+    "status": "unc",
+    "verification_status": "partner_reported",
+    "source_publisher": "Automha",
+    "source_url": "https://automha.com/case-history/bru-textiles/",
+    "publication_date": "2020-09-28",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_fashiocube",
+   "slug": "fashiocube",
+   "name": "Fashiocube",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "France"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_fashiocube"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "apparel_manufacturing"
+    ],
+    "site_countries": [
+     "France"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Fairino",
+      "company": "mfr_fairino",
+      "robot_recorded": "Fairino FR5 and FR10",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Fashiocube",
+    "robot_recorded": "Fairino FR5 and FR10",
+    "country": "France",
+    "status": "unc",
+    "verification_status": "partner_reported",
+    "source_publisher": "Fairino Belgium",
+    "source_url": "https://www.fairino.be/cases/cobot-line-denim-jeans-production",
+    "publication_date": "2026-07-03",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_b_loony",
+   "slug": "b-loony",
+   "name": "B-Loony Ltd",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United Kingdom"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_b_loony"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "promotional_products"
+    ],
+    "site_countries": [
+     "United Kingdom"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "Universal Robots",
+      "company": "mfr_universal_robots",
+      "robot_recorded": "Universal Robots UR3",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "B-Loony Ltd",
+    "robot_recorded": "Universal Robots UR3",
+    "country": "United Kingdom",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Universal Robots",
+    "source_url": "https://www.universal-robots.com/case-stories/b-loony-ltd/",
+    "publication_date": null,
     "match_level": null
    }
   }

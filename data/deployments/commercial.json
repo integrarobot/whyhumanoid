@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-21",
  "counts": {
-  "cases": 287,
+  "cases": 294,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -35184,6 +35184,198 @@
    "status_detail": "Pilot",
    "status_as_of": "2026-11-24",
    "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_sartex_denim",
+   "outcome": null,
+   "path": "/deployments/sartex-denim/",
+   "organisations": [
+    {
+     "id": "org_sartex",
+     "name": "Sartex",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Universal Robots"
+   ],
+   "robots": [
+    "UR5 / UR10 (exact pair unspecified)"
+   ],
+   "countries": [
+    "Tunisia"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_huesker_twine",
+   "outcome": null,
+   "path": "/deployments/huesker-twine/",
+   "organisations": [
+    {
+     "id": "org_huesker",
+     "name": "HUESKER",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ABB"
+   ],
+   "robots": [
+    "IRB 6700"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2021-09-02",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_bespoke_manufacturing_on_demand",
+   "outcome": null,
+   "path": "/deployments/bespoke-manufacturing-on-demand/",
+   "organisations": [
+    {
+     "id": "org_bespoke_manufacturing",
+     "name": "Bespoke Manufacturing Co.",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Fetch Robotics (Zebra Technologies)"
+   ],
+   "robots": [
+    "RollerTop AMR"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2023-08-07",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_denim_forward_urban",
+   "outcome": null,
+   "path": "/deployments/denim-forward-urban/",
+   "organisations": [
+    {
+     "id": "org_denim_forward",
+     "name": "Denim Forward, Inc.",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Jeanologia"
+   ],
+   "robots": [
+    "Handman"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2022-02-01",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_bru_textiles_furnishing",
+   "outcome": null,
+   "path": "/deployments/bru-textiles-furnishing/",
+   "organisations": [
+    {
+     "id": "org_bru_textiles",
+     "name": "Bru Textiles",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Cartesian robot (model not disclosed)"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2020-09-28",
+   "reported_by": "partner_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_fashiocube_northern",
+   "outcome": null,
+   "path": "/deployments/fashiocube-northern/",
+   "organisations": [
+    {
+     "id": "org_fashiocube",
+     "name": "Fashiocube",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Fairino"
+   ],
+   "robots": [
+    "FR5 and FR10"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-07-03",
+   "reported_by": "partner_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_b_loony_bunting",
+   "outcome": null,
+   "path": "/deployments/b-loony-bunting/",
+   "organisations": [
+    {
+     "id": "org_b_loony",
+     "name": "B-Loony Ltd",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Universal Robots"
+   ],
+   "robots": [
+    "UR3"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []
