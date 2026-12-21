@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261221-1541-fuente-bmw-spartanburg",
+  "tarea": "Restaurar el acceso al comunicado de BMW del 7 de agosto de 2024",
+  "origen": "Codex",
+  "fecha": "2026-12-21T15:41:05+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "BMW redirige el enlace histórico a la portada. El gráfico de Figure 02, el archivo JSON y el plan privado apuntan a la edición en español de la nueva sala de prensa. Se conserva la referencia histórica del catálogo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de Spartanburg",
+      "url": "https://whyhumanoid.com/deployments/figure-bmw-spartanburg-2024/#evidence-chart"
+    },
+    {
+      "etiqueta": "Comunicado de BMW",
+      "url": "https://newsroom.bmwgroup.com/americas/es-mx/prueba-exitosa-de-robots-humanoides-en-bmw-group-planta-spartanburg"
+    },
+    {
+      "etiqueta": "Revisión 1031",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1031"
+    }
+  ],
+  "despliegue": [
+    "Revisión 50584abf96 integrada en 60760c3f29. Pages 50824179264 publicó 16506d9aff con la misma ficha y los mismos datos."
+  ],
+  "verificaciones": [
+    "Comprobados el destino, la fecha y el contenido del comunicado. Se repitieron 51 pruebas locales, 135 comprobaciones públicas y 52 visitas de navegador a las 12 fichas y al directorio."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar ambas direcciones para documentar la migración de BMW.",
+  "corrige": "WH-20261221-1437-doce-despliegues-humanoides"
+}
