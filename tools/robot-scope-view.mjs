@@ -4,6 +4,7 @@
 // data/deployments/robot-scope.json (tools/export-robot-scope.mjs). Complete without JavaScript: every entry is in
 // the HTML; assets/robot-scope.js only filters what is already there and recounts it.
 
+import { mini } from './deployment-graphics/view.mjs';
 import { BASIS, FAMILY_LABELS, SCOPE_VIEWS, STATUS_LABELS, TASK_LABELS, robotScopePath } from '../server/src/deployments/robot-scope.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -34,6 +35,7 @@ export function renderRobotScopeSection(s) {
 <h2 id="robot-type-h">Deployments by <em>robot type</em></h2>
 <p>Compare humanoid deployments with the specialised robots that already do similar work. The Other robots view brings together the Deployments cases of non-humanoid robots and the cases of the <a href="/other-robots/">Other Robots</a> section, with links both ways.</p>
 ${renderRobotScopeEntries(s)}
+<p class="ev-tools"><a href="/deployments/humanoids/#evidence">Compare humanoid evidence ↗</a><a href="/deployments/humanoids/#unitree">Explore Unitree field charts ↗</a></p>
 <p class="key">The adoption charts, status counts and case list below cover the ${s.counts.deployment_cases} Deployments cases only. The ${s.counts.other_robots_cases} cases that come only from the Other Robots atlas are counted in the robot-type views above.</p>
 </section>`;
 }
@@ -160,7 +162,7 @@ ${title !== e.title ? `<p class="rs-org">${esc(e.organisations.join('; ') || 'Or
 </dl>
 </div>
 ${classLine}
-${detail}
+${detail}${e.scopes.includes('humanoid') && ctx.view!=='other' ? mini(c,true) : ''}
 <p class="rs-links">${links}</p>
 </li>`;
 }
@@ -189,7 +191,7 @@ export function renderRobotScopePage(s, view, ctx = {}) {
   return `<p class="kicker">Deployments · by robot type</p>
 <h1>${esc(title)} <em>· ${entries.length} cases</em></h1>
 <p class="lede">${esc(lede)}</p>
-${renderRobotScopeEntries(s, { current: view })}
+${renderRobotScopeEntries(s, { current: view })}${view==='humanoid' ? (ctx.overview||'') : ''}
 <p class="caveat">Records are claims as their sources state them, not facts verified by whyhumanoid. Each case says why it has its robot type: <b>documented</b> (a catalogue relation, a reviewed programme or an Other Robots case) or a <b>reading</b> of the robot name as recorded. A case without either is not given a type. Status and task keep each source's own words. The detail of a Deployments case comes with the <a href="/subscribe/">data subscription</a>; Other Robots cases are free.</p>
 <section class="dc-sec" id="cases" aria-labelledby="rs-cases-h"><h2 id="rs-cases-h">${esc(title)}: <span id="rs-total">${entries.length}</span> cases</h2>
 <form class="dc-filters" id="rs-filters" hidden role="search" aria-label="Filter the cases">
@@ -202,7 +204,7 @@ ${renderRobotScopeEntries(s, { current: view })}
 <button type="reset" class="dcf-clear">Clear</button>
 <p class="dcf-count" id="rs-count" role="status" aria-live="polite"></p>
 </form>
-<ol class="dcs" id="rs-list">${entries.map((e) => entryItem(e, ctx)).join('')}</ol>
+<ol class="dcs" id="rs-list">${entries.map((e) => entryItem(e, { ...ctx, view })).join('')}</ol>
 <p class="empty" id="rs-empty" hidden>No case matches every filter. Clear a filter to see more.</p>
 </section>
 <section id="by-task" aria-labelledby="rs-task-h"><h2 id="rs-task-h">Compare by task</h2>${taskTable(entries)}</section>

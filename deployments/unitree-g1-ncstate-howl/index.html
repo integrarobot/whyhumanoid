@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
+<link rel="stylesheet" href="/assets/deployment-graphics.css?v=0d369ba4a1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"NC State University (AIR Lab)"}]}</script>
 </head>
 <body>
@@ -46,7 +47,24 @@
 <h1 class="deployment-case-title">NC State University (AIR Lab) <em>· Unitree Robotics G1</em></h1>
 <p class="lede"><span class="st pilot">Testing or demonstration</span> as of 22 Nov 2026. Reported by the media.</p>
 <p class="caveat">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.</p>
-<section><h2>Public summary</h2>
+<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><div class="ev-study"><span class="ev-label">Workload range · G1 · Howl</span><h2>How much of the flock’s output needs collecting?</h2>
+    <p class="ev-intro">NC State estimates the fraction of eggs laid outside the nest in some cage-free settings. This range describes the farm workload. Researchers are training Howl to locate and handle eggs.</p>
+<figure class="ev-range"><figcaption>Floor eggs as a share of all eggs laid</figcaption><strong>2% to 15%</strong>
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 500 21" preserveAspectRatio="none"><rect class="ev-base" x="0" y="6" width="500" height="9"/><rect class="ev-fill" x="10" y="6" width="65" height="9"/><path stroke="#ffba5e" d="M10 1V20M75 1V20"/></svg>
+  <div class="ev-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><p>NC State’s range for some farms. Howl’s recovery rate remains unknown.</p></figure>
+    <ol class="ev-flow"><li><small>01 / Find</small><b>Detect an egg on the floor</b></li><li><small>02 / Handle</small><b>Control grip pressure</b></li><li><small>03 / Check</small><b>Confirm an intact egg</b></li></ol>
+    <p>The university describes a research goal. Later coverage describes training with virtual reality. Neither establishes how many floor eggs Howl can recover intact during a shift.</p>
+    <div class="ev-ask"><div><span class="ev-label">What to measure next</span><p>Out of all accessible floor eggs, how many reach the basket intact without a person stepping in?</p></div><div><span class="ev-label">Safety review</span><p>Track contact with birds, broken shells, cleaning time and human entries into the work area.</p></div></div>
+    <div class="ev-tools"><span>Reviewed 2026-12-21</span><a href="https://magazine.cals.ncsu.edu/code-to-coop/">NC State · From Code to Coop ↗</a><a href="https://www.khan.co.kr/en/article/202611220911007">Kyunghyang Shinmun · November update ↗</a><a href="/deployments/humanoids/#unitree">All Unitree charts ↗</a></div>
+  </div>
+  <figure class="ev-sources">
+    <figcaption><span class="ev-label">Source history · 3 documents · 3 records</span><strong>Who reported what, and when?</strong></figcaption>
+    <div class="ev-doc-head"><span>Publication</span><span>Source and reported stage</span><span>Records</span></div>
+    <div class="ev-doc"><div>2026-08-25</div><div><a href="https://magazine.cals.ncsu.edu/code-to-coop/">NC State College of Agriculture and Life Sciences (CALS Magazine) ↗</a><span>Customer or operator · Testing or demonstration</span></div><div><svg aria-hidden="true" focusable="false" viewBox="0 0 300 10" preserveAspectRatio="none"><path class="ev-base" d="M0 0H300V10H0Z"/><rect width="300" height="10" class="ev-fill"/></svg><b>1</b></div></div><div class="ev-doc"><div>2026-11-17</div><div><a href="https://interestingengineering.com/ai-robotics/us-humanoid-robot-collect-floor-eggs">Interesting Engineering ↗</a><span>Media · Testing or demonstration</span></div><div><svg aria-hidden="true" focusable="false" viewBox="0 0 300 10" preserveAspectRatio="none"><path class="ev-base" d="M0 0H300V10H0Z"/><rect width="300" height="10" class="ev-fill"/></svg><b>1</b></div></div><div class="ev-doc"><div>2026-11-22</div><div><a href="https://www.khan.co.kr/en/article/202611220911007">Kyunghyang Shinmun ↗</a><span>Media · Testing or demonstration</span></div><div><svg aria-hidden="true" focusable="false" viewBox="0 0 300 10" preserveAspectRatio="none"><path class="ev-base" d="M0 0H300V10H0Z"/><rect width="300" height="10" class="ev-fill"/></svg><b>1</b></div></div>
+    <p>Bar length shows records per source, from zero to 1 in this case. One document can support several records. A publication date does not establish a start date or time in service.</p>
+
+    <div class="ev-tools"><a href="/deployments/humanoids/#evidence">All humanoid cases ↗</a><a href="/assets/deployment-graphics/humanoid-evidence.csv" download>Source data for all cases · CSV ↓</a></div>
+  </figure></section><section><h2>Public summary</h2>
 <dl class="kv">
 <dt>Organisation</dt><dd><a href="/companies/nc-state-university/">NC State University (AIR Lab)</a> <span class="dim">customer or operator, United States</span></dd>
 <dt>Robot as recorded</dt><dd>Unitree Robotics G1 · <a href="/humanoids/unitree-g1-138/">G1 by Unitree</a><br><span class="dim">Version not disclosed in the sources where it is missing.</span></dd>
