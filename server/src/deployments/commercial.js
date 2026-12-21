@@ -73,20 +73,22 @@ export function reviewProblems(review, rows, programmes) {
   const ids = new Set(), eventIds = new Set(), casesSeen = new Map(), programmesSeen = new Set();
   const source = (s, at) => {
     if (!exact(s, ['url', 'publisher', 'title', 'published', 'speaker'], ['customer_quoted']) || !httpsUrl(s.url) || !text(s.publisher, 120) || !text(s.title, 240) || !Object.hasOwn(SPEAKERS, s.speaker) || (s.customer_quoted !== undefined && s.customer_quoted !== true)) out.push(`${at}: invalid source`);
-    else if (!sourcePeriod(s.published) || sourcePeriod(s.published).start > review.reviewed_on) out.push(`${at}: invalid publication date`);
+    else if (s.published !== null && (!sourcePeriod(s.published) || sourcePeriod(s.published).start > review.reviewed_on)) out.push(`${at}: invalid publication date`);
   };
   for (const r of review.relationships) {
     const at = r?.relationship_id ?? 'relationship';
-    if (!exact(r, ['relationship_id', 'buyer', 'supplier', 'case_ids', 'programme_id', 'context', 'parties', 'events', 'gaps', 'next_checks'])) { out.push(`${at}: unexpected fields`); continue; }
+    if (!exact(r, ['relationship_id', 'buyer', 'supplier', 'case_ids', 'programme_id', 'context', 'parties', 'events', 'gaps', 'next_checks'], ['outside_programme'])) { out.push(`${at}: unexpected fields`); continue; }
     if (!/^cr_[a-z0-9_]+$/.test(at) || ids.has(at)) out.push(`${at}: invalid or repeated id`);
     ids.add(at);
     if (!text(r.buyer, 120) || !text(r.supplier, 120) || !['named_buyer', 'undisclosed_buyer', 'own_operations', 'related_group', 'development_partner'].includes(r.context)) out.push(`${at}: invalid parties or context`);
     if (!texts(r.case_ids) || !r.case_ids.length || r.case_ids.some((id) => !cases.has(id))) { out.push(`${at}: unknown case`); continue; }
     for (const id of r.case_ids) { if (casesSeen.has(id)) out.push(`${at}: ${id} is already in ${casesSeen.get(id)}`); casesSeen.set(id, at); }
+    const outside = r.outside_programme ?? [];
+    if (!texts(outside) || outside.some(id => !r.case_ids.includes(id)) || (outside.length && !r.programme_id)) { out.push(`${at}: invalid additional case scope`); continue; }
     if (r.programme_id !== null) {
       const p = programmeById.get(r.programme_id);
       if (!p || programmesSeen.has(r.programme_id)) out.push(`${at}: unknown or repeated programme`);
-      else if ([...p.case_ids].sort().join() !== [...r.case_ids].sort().join()) out.push(`${at}: cases differ from ${r.programme_id}`);
+      else if ([...p.case_ids].sort().join() !== r.case_ids.filter(id => !outside.includes(id)).sort().join()) out.push(`${at}: cases differ from ${r.programme_id}`);
       programmesSeen.add(r.programme_id);
     }
     if (!texts(r.gaps) || !r.gaps.length || !texts(r.next_checks) || !r.next_checks.length) out.push(`${at}: gaps and next checks are required`);
@@ -141,7 +143,7 @@ export function strongestCustomerEvidence(records) {
 function latestReport(records, events) {
   const xs = records.filter((r) => start(r.publication_date));
   const rec = xs.length ? recordEvidence(currentStatus(xs, (r) => statusKey(r.operational_status)).record) : null;
-  const ev = [...events].filter((e) => e.kind !== 'uncertainty').sort(byDate).at(-1);
+  const ev = [...events].filter((e) => e.kind !== 'uncertainty' && e.source.published).sort(byDate).at(-1);
   if (ev && (!rec || start(ev.source.published) > sourcePeriod(rec.published).end)) return { kind: 'reviewed_event', id: ev.event_id, case_id: ev.case_ids.length === 1 ? ev.case_ids[0] : null, status: null, label: EVENT_KINDS[ev.kind].label, speaker: ev.source.speaker, published: ev.source.published, publisher: ev.source.publisher, url: ev.source.url };
   return rec;
 }
@@ -162,7 +164,7 @@ export function buildCommercial(review, rows, programmes) {
       relationship_id: r.relationship_id, buyer: r.buyer, supplier: r.supplier, context: r.context, programme_id: r.programme_id, parties: r.parties,
       commitment: head ? { state: head.kind, event_id: head.event_id, published: head.source.published, speaker: head.source.speaker } : { state: r.context === 'own_operations' ? 'own_operations' : 'not_established', event_id: null, published: null, speaker: null },
       changes: [...new Set(events.filter((e) => e.axis === 'change').map((e) => e.kind))],
-      cases: own.map((c) => ({ case_id: c.id, path: `/deployments/${c.slug}/`, status: c.status.key, status_detail: c.status.detail, status_as_of: c.status.as_of })),
+      cases: own.map((c) => ({ case_id: c.id, ...(r.outside_programme?.includes(c.id) ? { outside_programme: true } : {}), path: `/deployments/${c.slug}/`, status: c.status.key, status_detail: c.status.detail, status_as_of: c.status.as_of })),
       strongest_customer_evidence: strongestCustomerEvidence(records), latest_report: latestReport(records, r.events),
       events,
       programme_markers: r.programme_id ? programmeById.get(r.programme_id).milestones.map((m) => ({ phase: m.phase, evidence: m.record_ids.map((id) => recordEvidence(recordById.get(id))) })) : [],
