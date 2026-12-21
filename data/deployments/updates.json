@@ -2,20 +2,35 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-16T18:58:34.963Z",
+ "exported_at": "2026-12-21T14:14:23.486Z",
  "counts": {
-  "updates": 239,
-  "cases": 133,
-  "product_updates": 2,
-  "published": 2,
+  "updates": 246,
+  "cases": 138,
+  "product_updates": 7,
+  "published": 7,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_VdgwfLMnyj_9rE3s",
-  "at": "2026-12-16T18:58:10.000Z",
+  "import_run": "imp_MX_5HOoMQ12gM9JC",
+  "at": "2026-12-21T14:11:41.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
+  {
+   "update_id": "du_da8e447f1d53",
+   "deployment_id": "dep_aeirobot_kgsteel_dangjin_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_aeirobot_kgsteel_dangjin_001"
+   ],
+   "source_publication_dates": [
+    "2026-11-24"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
   {
    "update_id": "du_9b45339d09c1",
    "deployment_id": "dep_agibot_a2w_fulin_mianyang",
@@ -1022,6 +1037,22 @@
    ],
    "origin": "historical_backfill",
    "first_published_at": null
+  },
+  {
+   "update_id": "du_a5b92194ac1e",
+   "deployment_id": "dep_atlas_energy_kodiak_permian",
+   "change_types": [
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_atlas_energy_kodiak_permian_20261214_001",
+    "rec_atlas_energy_kodiak_permian_20261214_002"
+   ],
+   "source_publication_dates": [
+    "2026-12-14"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-21T14:11:41.000Z"
   },
   {
    "update_id": "du_295f6e79848e",
@@ -2371,6 +2402,38 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_7319a4791b1a",
+   "deployment_id": "dep_kion_gxo_epinoy",
+   "change_types": [
+    "additional_evidence",
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_kion_gxo_epinoy_pop_001",
+    "rec_kion_gxo_epinoy_pop_002"
+   ],
+   "source_publication_dates": [
+    "2026-12-17"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-21T14:11:41.000Z"
+  },
+  {
+   "update_id": "du_1734146c87de",
+   "deployment_id": "dep_kodiak_ikea_dallas_houston_driverless_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_kodiak_ikea_texas_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-14"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-21T14:11:41.000Z"
+  },
+  {
    "update_id": "du_bd7e90b0de70",
    "deployment_id": "dep_kroger_store_vision_network",
    "change_types": [
@@ -2399,6 +2462,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_cdb7cfb089ff",
+   "deployment_id": "dep_leju_lixing_rugao_roller_loading_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_leju_lixing_rugao_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-15"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-21T14:11:41.000Z"
+  },
+  {
    "update_id": "du_eab4009bef20",
    "deployment_id": "dep_lila_sciences_cambridge",
    "change_types": [
@@ -2424,6 +2502,37 @@
    ],
    "source_publication_dates": [
     "2026-01-12"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_1e2355306637",
+   "deployment_id": "dep_locus_gxo_roermond_gbbrands_2026",
+   "change_types": [
+    "additional_evidence",
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_locus_gxo_roermond_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-16"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-21T14:11:41.000Z"
+  },
+  {
+   "update_id": "du_5f5ceebb1cec",
+   "deployment_id": "dep_lotte_world_tower_parking_guidance_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_lotte_world_tower_parking_001"
+   ],
+   "source_publication_dates": [
+    "2026-11-30"
    ],
    "origin": "historical_backfill",
    "first_published_at": null

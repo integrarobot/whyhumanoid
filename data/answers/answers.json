@@ -2,18 +2,18 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-8675985554df",
+ "snapshot_id": "answers-14266282d21f",
  "inputs": [
   {
    "id": "humanoids",
    "label": "Humanoids catalogue",
-   "date": "2026-12-16",
+   "date": "2026-12-21",
    "meaning": "catalogue export (snapshot) date"
   },
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-16",
+   "date": "2026-12-21",
    "meaning": "public preview export date"
   },
   {
@@ -62,7 +62,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-16",
+     "date": "2026-12-21",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -531,7 +531,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-16",
+     "date": "2026-12-21",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -2097,28 +2097,28 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-16",
+     "date": "2026-12-21",
      "meaning": "catalogue export (snapshot) date"
     },
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-16",
+     "date": "2026-12-21",
      "meaning": "public preview export date"
     }
    ],
    "counts": {
-    "cases_total": 282,
-    "records_total": 698,
-    "customer_records_all": 199,
-    "customer_cases_all": 133,
+    "cases_total": 287,
+    "records_total": 707,
+    "customer_records_all": 201,
+    "customer_cases_all": 135,
     "humanoid_cases": 42,
     "humanoid_cases_exact": 26,
     "humanoid_cases_family": 16,
     "humanoid_customer_records": 67,
     "humanoid_records_publisher_is_org": 40,
-    "unresolved_cases": 91,
-    "unresolved_records": 129,
+    "unresolved_cases": 93,
+    "unresolved_records": 131,
     "humanoid_status": {
      "op": 4,
      "pilot": 24,
@@ -5613,6 +5613,64 @@
    ],
    "unresolved": [
     {
+     "id": "dep_locus_gxo_roermond_gbbrands_2026",
+     "path": "/deployments/locus-gxo-roermond-gbbrands-2026/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "GXO Logistics",
+       "role": "customer_operator",
+       "path": "/companies/gxo/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-16",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-16",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Locus Robotics",
+       "model": "Locus mobile robots (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Locus Robotics Locus mobile robots (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_locus_gxo_roermond_001",
+       "publisher": "GXO Logistics",
+       "title": "GXO Deploys Tailored Locus Robotics Solution to Boost Productivity and Support Growth for GB Brands in the Netherlands",
+       "url": "https://www.globenewswire.com/news-release/2026/12/16/3422358/0/en/gxo-deploys-tailored-locus-robotics-solution-to-boost-productivity-and-support-growth-for-gb-brands-in-the-netherlands.html",
+       "date": "2026-12-16",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "GXO Logistics",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-16"
+    },
+    {
      "id": "dep_ocado_kroger_frederick",
      "path": "/deployments/ocado-kroger-frederick/",
      "records": 2,
@@ -6358,6 +6416,64 @@
       ]
      ],
      "latest_customer_date": "2026-11-25"
+    },
+    {
+     "id": "dep_aeirobot_kgsteel_dangjin_2026",
+     "path": "/deployments/aeirobot-kgsteel-dangjin-2026/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "KG Steel",
+       "role": "customer_operator",
+       "path": "/companies/kg-steel/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-11-24",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-24",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "AeiRobot",
+       "model": "ALICE M2",
+       "version": "Not disclosed",
+       "text": "AeiRobot ALICE M2",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_aeirobot_kgsteel_dangjin_001",
+       "publisher": "KG Steel",
+       "title": "KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials",
+       "url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+       "date": "2026-11-24",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "KG Steel",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-24"
     },
     {
      "id": "dep_bleckmann_europe_humanoid_training_plan",
@@ -8156,7 +8272,7 @@
     {
      "id": "dep_atlas_energy_kodiak_permian",
      "path": "/deployments/atlas-energy-kodiak-permian/",
-     "records": 3,
+     "records": 5,
      "records_customer": 3,
      "organisations": [
       {
@@ -8166,28 +8282,24 @@
       }
      ],
      "status": {
-      "key": "op",
-      "label": "In operation",
-      "detail": "In operation",
-      "as_of": "2026-07-31",
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-12-14",
       "dated": true,
       "order": "same_day",
-      "tie": true,
+      "tie": false,
       "latest": [
        {
-        "date": "2026-07-31",
-        "key": "op"
+        "date": "2026-12-14",
+        "key": "unc"
        },
        {
-        "date": "2026-07-31",
-        "key": "op"
-       },
-       {
-        "date": "2026-07-31",
-        "key": "ann"
+        "date": "2026-12-14",
+        "key": "unc"
        }
       ],
-      "caveat": "The latest sources disagree (2026-07-31: in operation; 2026-07-31: in operation; 2026-07-31: announced); the most advanced is shown. This is a reading rule, not new evidence."
+      "caveat": null
      },
      "catalogue_references": [],
      "scope": null,
@@ -8238,7 +8350,12 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       2
+      ]
+     ],
      "latest_customer_date": "2026-07-31"
     },
     {
@@ -9120,7 +9237,7 @@
     {
      "id": "dep_kion_gxo_epinoy",
      "path": "/deployments/kion-gxo-epinoy/",
-     "records": 1,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -9133,13 +9250,17 @@
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Pilot",
-      "as_of": "2026-03-18",
+      "as_of": "2026-12-17",
       "dated": true,
-      "order": "clear",
+      "order": "same_day",
       "tie": false,
       "latest": [
        {
-        "date": "2026-03-18",
+        "date": "2026-12-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-17",
         "key": "pilot"
        }
       ],
@@ -9172,7 +9293,12 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       2
+      ]
+     ],
      "latest_customer_date": "2026-03-18"
     },
     {
@@ -11657,9 +11783,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 91 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 93 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 698 public Deployments records in 282 cases (one case per deployment id). 199 records in 133 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 707 public Deployments records in 287 cases (one case per deployment id). 201 records in 135 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
@@ -11687,7 +11813,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-16",
+     "date": "2026-12-21",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -13378,7 +13504,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-16",
+     "date": "2026-12-21",
      "meaning": "catalogue export (snapshot) date"
     },
     {

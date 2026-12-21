@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-21",
  "counts": {
-  "cases": 282,
+  "cases": 287,
   "relationships": 226,
   "programmes": 25,
   "cases_reviewed": 282,
@@ -16868,9 +16868,9 @@
     {
      "case_id": "dep_atlas_energy_kodiak_permian",
      "path": "/deployments/atlas-energy-kodiak-permian/",
-     "status": "op",
-     "status_detail": "In operation",
-     "status_as_of": "2026-07-31"
+     "status": "unc",
+     "status_detail": "Operation claimed by the vendor, unconfirmed",
+     "status_as_of": "2026-12-14"
     }
    ],
    "strongest_customer_evidence": {
@@ -16885,15 +16885,15 @@
     "url": "https://investors.kodiak.ai/news-releases/news-release-details/atlas-energy-solutions-expands-ai-enabled-digital-transformation"
    },
    "latest_report": {
-    "kind": "reviewed_event",
-    "id": "cev_atlas_energy_kodiak_permian",
+    "kind": "catalogue_record",
+    "id": "rec_atlas_energy_kodiak_permian_20261214_001",
     "case_id": "dep_atlas_energy_kodiak_permian",
-    "status": null,
-    "label": "Order or supply contract",
+    "status": "vendor_claimed_operational",
+    "label": "Operation claimed by the vendor, unconfirmed",
     "speaker": "supplier",
-    "published": "2026-11-03",
+    "published": "2026-12-14",
     "publisher": "Kodiak AI",
-    "url": "https://kodiak.ai/news/kodiak-delivers-western-star-49x-trucks-atlas"
+    "url": "https://www.globenewswire.com/news-release/2026/12/14/3421216/0/en/kodiak-ai-launches-daily-commercial-driverless-highway-service.html"
    },
    "events": [
     {
@@ -16957,7 +16957,7 @@
      "path": "/deployments/kion-gxo-epinoy/",
      "status": "pilot",
      "status_detail": "Pilot",
-     "status_as_of": "2026-03-18"
+     "status_as_of": "2026-12-17"
     }
    ],
    "strongest_customer_evidence": {
@@ -16973,14 +16973,14 @@
    },
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_kion_gxo_epinoy_84f222",
+    "id": "rec_kion_gxo_epinoy_pop_001",
     "case_id": "dep_kion_gxo_epinoy",
     "status": "pilot",
     "label": "Pilot",
-    "speaker": "customer",
-    "published": "2026-03-18",
-    "publisher": "GXO Logistics",
-    "url": "https://www.globenewswire.com/news-release/2026/03/18/3258015/0/en/gxo-pilots-new-ai-driven-autonomous-vehicle-in-warehouse-operations.html"
+    "speaker": "supplier",
+    "published": "2026-12-17",
+    "publisher": "Linde Material Handling",
+    "url": "https://www.linde-mh.com/en/technical/News-Detail_5384832.html"
    },
    "events": [
     {
@@ -26674,7 +26674,8 @@
     }
    ],
    "suppliers": [
-    "Kodiak"
+    "Kodiak",
+    "Kodiak AI"
    ],
    "robots": [
     "Kodiak-equipped driverless trucks"
@@ -26682,10 +26683,10 @@
    "countries": [
     "United States"
    ],
-   "status": "op",
-   "status_detail": "In operation",
-   "status_as_of": "2026-07-31",
-   "reported_by": "customer_confirmed",
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-12-14",
+   "reported_by": "vendor_reported",
    "relationship_id": "cr_atlas_energy_kodiak_permian",
    "commitment": "order",
    "changes": []
@@ -26711,8 +26712,8 @@
    ],
    "status": "pilot",
    "status_detail": "Pilot",
-   "status_as_of": "2026-03-18",
-   "reported_by": "customer_confirmed",
+   "status_as_of": "2026-12-17",
+   "reported_by": "vendor_reported",
    "relationship_id": "cr_kion_gxo_epinoy",
    "commitment": "not_established",
    "changes": []
@@ -28406,6 +28407,139 @@
    "changes": [
     "planned_expansion"
    ]
+  },
+  {
+   "case_id": "dep_locus_gxo_roermond_gbbrands_2026",
+   "path": "/deployments/locus-gxo-roermond-gbbrands-2026/",
+   "organisations": [
+    {
+     "id": "org_gxo",
+     "name": "GXO Logistics",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Locus Robotics"
+   ],
+   "robots": [
+    "Locus mobile robots (model not disclosed)"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-12-16",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_kodiak_ikea_dallas_houston_driverless_2026",
+   "path": "/deployments/kodiak-ikea-dallas-houston-driverless-2026/",
+   "organisations": [
+    {
+     "id": "org_inter_ikea_group",
+     "name": "Inter IKEA Group",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kodiak AI"
+   ],
+   "robots": [
+    "Kodiak Driver-equipped commercial truck (vehicle model not disclosed)"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-12-14",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_leju_lixing_rugao_roller_loading_2026",
+   "path": "/deployments/leju-lixing-rugao-roller-loading-2026/",
+   "organisations": [
+    {
+     "id": "org_jiangsu_lixing_general_steel_ball",
+     "name": "Jiangsu Lixing General Steel Ball",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Leju Robotics"
+   ],
+   "robots": [
+    "Kuavo (variant not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-12-15",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_lotte_world_tower_parking_guidance_2026",
+   "path": "/deployments/lotte-world-tower-parking-guidance-2026/",
+   "organisations": [
+    {
+     "id": "org_lotte_property_development",
+     "name": "Lotte Property & Development",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Humanoid parking guide (model not disclosed)"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-11-30",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_aeirobot_kgsteel_dangjin_2026",
+   "path": "/deployments/aeirobot-kgsteel-dangjin-2026/",
+   "organisations": [
+    {
+     "id": "org_kg_steel",
+     "name": "KG Steel",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "AeiRobot"
+   ],
+   "robots": [
+    "ALICE M2"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-11-24",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
   }
  ],
  "supplier_statements": [

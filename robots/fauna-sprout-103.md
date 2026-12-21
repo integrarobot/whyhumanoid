@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/fauna-sprout-103/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-16. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-21. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -28,7 +28,7 @@ Distinguish an application-development tool from household autonomy ready for an
 
 ## Market
 
-- **Price and availability**: Creator Edition; manufacturer claims shipping; price by quotation, about USD 50,000 according to eWeek. Amazon acquired Fauna Robotics in March 2026: confirm that new orders are accepted
+- **Price and availability**: Sprout Creator Edition for developers costs about USD 50,000, according to Fauna co-founder Rob Cochran. This estimate covers the developer platform only. Fauna confirmed continued sales after joining Amazon in March 2026. Contact Fauna for a current quote and delivery dates.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -56,11 +56,14 @@ Distinguish an application-development tool from household autonomy ready for an
 - 2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/
 - 2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse\_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.
 - 2026-12-15 | Updated: Payload/carry (kg), Battery / charging, Software, Price / availability, Buyer checks | https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413\_Sprout\_Specifications.pdf; https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/
+- 2026-12-18 | Price / availability | Sprout Creator Edition | Rob Cochran interview, A3 | https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers | https://faunarobotics.com/news/fauna-robotics-joins-amazon
 - <https://faunarobotics.com/product>
 - <https://faunarobotics.com/>
 - <https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block>
 - <https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf>
 - <https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/>
+- <https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers>
+- <https://faunarobotics.com/news/fauna-robotics-joins-amazon>
 
 ## Per-attribute verification
 

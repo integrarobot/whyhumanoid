@@ -7755,6 +7755,56 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_inter_ikea_group": {
+      "slugs": [
+        "inter-ikea-group"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_inter_ikea_group"
+      ]
+    },
+    "org_jiangsu_lixing_general_steel_ball": {
+      "slugs": [
+        "jiangsu-lixing-general-steel-ball"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_jiangsu_lixing_general_steel_ball"
+      ]
+    },
+    "org_kg_steel": {
+      "slugs": [
+        "kg-steel"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_kg_steel"
+      ]
+    },
+    "mfr_kodiak_ai": {
+      "slugs": [
+        "kodiak-ai"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_leju_robotics": {
+      "slugs": [
+        "leju-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_lotte_property_development": {
+      "slugs": [
+        "lotte-property-development"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lotte_property_development"
+      ]
     }
   },
   "other_robots": {
@@ -10462,6 +10512,21 @@
     ],
     "dep_ocado_kroger_phoenix": [
       "ocado-kroger-phoenix"
+    ],
+    "dep_locus_gxo_roermond_gbbrands_2026": [
+      "locus-gxo-roermond-gbbrands-2026"
+    ],
+    "dep_kodiak_ikea_dallas_houston_driverless_2026": [
+      "kodiak-ikea-dallas-houston-driverless-2026"
+    ],
+    "dep_leju_lixing_rugao_roller_loading_2026": [
+      "leju-lixing-rugao-roller-loading-2026"
+    ],
+    "dep_lotte_world_tower_parking_guidance_2026": [
+      "lotte-world-tower-parking-guidance-2026"
+    ],
+    "dep_aeirobot_kgsteel_dangjin_2026": [
+      "aeirobot-kgsteel-dangjin-2026"
     ]
   },
   "software": [

@@ -1,9 +1,9 @@
 {
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
-    "environment": "workbook export",
-    "snapshot": "2026-12-16T14:43:34.432Z",
-    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kuavo and Digit 5 evidence only, refreshed 2026-12-18T10:31:40.000Z from the workbook using the backend importer in memory (WP-20261218-robot-evidence)."
+    "environment": "production selective import; preserved base workbook snapshot",
+    "snapshot": "2026-12-21T14:17:16.000Z",
+    "import_run": "Base workbook snapshot 2026-12-16T14:43:34.432Z. Kuavo and Digit 5 evidence only, refreshed 2026-12-18T10:31:40.000Z from the workbook using the backend importer in memory (WP-20261218-robot-evidence). Sprout price/availability and source only: actual production import imp_hI3yS7QKfAfrxa2c at 2026-12-21T14:17:16.000Z, native MCP32-field parity exact on21Dec. Other values retained; volatile market valuations are not refreshed by this update."
   },
   "updated": [
     {
@@ -6200,6 +6200,16 @@
       "id": 133,
       "field": "Sources / checked",
       "value": "2026-11-19 | https://robotmabel.github.io/website/index.html\n2026-12-03 | Introduction-date review | 2026 | MABEL authors | MABEL public research platform introduction | https://arxiv.org/abs/2611.04083 | Scope: 2026 primary paper, distinct from older Michigan MABEL; year precision because IROS proceedings may precede November preprint.\n2026-12-15 | Updated: Height (cm), Weight (kg), Payload/carry (kg), Battery / charging, Power (hours), Sensors / compute | https://arxiv.org/html/2611.04083v1"
+    },
+    {
+      "id": 103,
+      "field": "Price / availability",
+      "value": "Sprout Creator Edition for developers costs about USD 50,000, according to Fauna co-founder Rob Cochran. This estimate covers the developer platform only. Fauna confirmed continued sales after joining Amazon in March 2026. Contact Fauna for a current quote and delivery dates."
+    },
+    {
+      "id": 103,
+      "field": "Sources / checked",
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://faunarobotics.com/product\nhttps://faunarobotics.com/\n2026-11-19 | https://faunarobotics.com/\n2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/\n2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.\n2026-12-15 | Updated: Payload/carry (kg), Battery / charging, Software, Price / availability, Buyer checks | https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf; https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/\n2026-12-18 | Price / availability | Sprout Creator Edition | Rob Cochran interview, A3 | https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers | https://faunarobotics.com/news/fauna-robotics-joins-amazon"
     }
   ],
   "inserted": [

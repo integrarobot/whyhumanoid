@@ -894,6 +894,7 @@
   <url><loc>https://whyhumanoid.com/companies/intbot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/intec/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/intel/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/inter-ikea-group/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/interroll-holding/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/intuitive-surgical/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/iothing/</loc></url>
@@ -909,6 +910,7 @@
   <url><loc>https://whyhumanoid.com/companies/jenoptik/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/jiangsu-hengli-hydraulic-c/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hengtong/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/jiangsu-lixing-general-steel-ball/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/jingchu-humanoid/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/joby-aviation/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/john-deere/</loc></url>
@@ -923,6 +925,7 @@
   <url><loc>https://whyhumanoid.com/companies/kepler/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/keybotic/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/keyence/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/kg-steel/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/khameleon/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kinco-automation-shanghai/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kinetix/</loc></url>
@@ -946,6 +949,7 @@
   <url><loc>https://whyhumanoid.com/companies/lattice-semiconductor/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/leader-harmonious-drive-systems/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/leju/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/leju-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lens-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lg/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lg-energy-solution/</loc></url>
@@ -962,6 +966,7 @@
   <url><loc>https://whyhumanoid.com/companies/locus-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/longcheer/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lotte-global-logistics/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/lotte-property-development/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/loxxess/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/luminar/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lumos/</loc></url>
@@ -2723,6 +2728,11 @@
   <url><loc>https://whyhumanoid.com/deployments/ocado-kroger-detroit/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/ocado-kroger-denver/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/ocado-kroger-phoenix/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/locus-gxo-roermond-gbbrands-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/kodiak-ikea-dallas-houston-driverless-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/leju-lixing-rugao-roller-loading-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/lotte-world-tower-parking-guidance-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/aeirobot-kgsteel-dangjin-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/all-robots/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/humanoids/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/other-robots/</loc></url>

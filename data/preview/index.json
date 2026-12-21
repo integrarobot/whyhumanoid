@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-16T18:58:34.963Z",
+   "snapshot": "2026-12-21T14:14:23.486Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 698,
-   "source_rows_total": 698,
-   "preview_entries": 698,
-   "preview_source_rows": 698,
+   "entries_total": 707,
+   "source_rows_total": 707,
+   "preview_entries": 707,
+   "preview_source_rows": 707,
    "fields": [
     "record_id",
     "organization_id",
@@ -127,7 +127,7 @@
   },
   {
    "id": "evidence-links",
-   "snapshot": "2026-11-26T06:38:00Z",
+   "snapshot": "2026-12-21T14:14:23.486Z",
    "title": "Evidence links",
    "description": "Links between robot models, tasks, deployments and claims, with stage and limitations.",
    "entries_total": 15,
@@ -215,7 +215,7 @@
   },
   {
    "id": "entities",
-   "snapshot": "2026-12-10T08:13:00Z",
+   "snapshot": "2026-12-21T14:14:23.486Z",
    "title": "Entities",
    "description": "Canonical organisations, models and resources with identity scope and review date.",
    "entries_total": 33,
