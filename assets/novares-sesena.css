@@ -76,7 +76,8 @@
   .nv-trials .nv-plot{display:block;width:100%;order:5;grid-column:1/-1;padding:0 12px 5px}
   .nv-trials .nv-plot svg{display:block;max-width:380px;margin:0 auto}
   .nv-trials thead .nv-plot{max-width:404px;margin:0 auto}
-  .nv-trials tbody td:nth-child(4){font-size:.91em}
+  html:lang(en) .nv-trials tr{grid-template-columns:1fr .95fr 1.28fr 1.09fr}
+  .nv-trials tbody td:nth-child(4),html:lang(en) .nv-trials tbody td:last-child{font-size:.91em}
   .nv-trials .nv-break{border-top:2px solid var(--bone-3)}
 }
 @media screen and (max-width:640px){
