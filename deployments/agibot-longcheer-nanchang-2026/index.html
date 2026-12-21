@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
 <link rel="stylesheet" href="/assets/deployment-graphics.css?v=0d369ba4a1">
+<link rel="stylesheet" href="/assets/deployment-studies.css?v=9afb4d4b27">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"Longcheer Technology"}]}</script>
 </head>
 <body>
@@ -44,10 +45,26 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/deployments/">Deployments</a> <span aria-hidden="true">/</span> <span aria-current="page">Longcheer Technology</span></nav>
 <article class="entity">
 <p class="kicker">Deployment case · 17 records</p>
-<h1 class="deployment-case-title">Longcheer Technology <em>· AgiBot G2</em></h1>
-<p class="lede"><span class="st op">In operation</span> as of 11 Dec 2026. Reported by the customer or operator.</p>
-<p class="caveat">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.</p>
-<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence">
+<h1 class="deployment-case-title">Longcheer <em>· AGIBOT · G2</em></h1>
+<p class="lede">Longcheer confirms line work. Assembly and tablet testing have separate evidence.</p>
+<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><div class="ev-study fr-study">
+    <span class="ev-label">Field review · Task success</span>
+    <h2>What does a 99.99% success rate count?</h2>
+    <div class="fr-sub">AGIBOT · G2 · Nanchang, China</div>
+    <p class="ev-intro">Eight G2 robots handled tablets at test stations during a six-day broadcast, 23–28 June 2026. Longcheer reports 64 hours of coverage. People supervised the line and handled exceptions.</p>
+    <figure class="fr-chart"><figcaption>Two counts from the same production line</figcaption><div class="fr-numbers"><div><b>64,828</b><span>production tasks <a class="fr-cite" aria-label="Source 2, AGIBOT · counters" href="https://www.agibot.com/article/231/detail/83.html">[2]</a></span></div><div><b>17,625</b><span>units of line output <a class="fr-cite" aria-label="Source 2, AGIBOT · counters" href="https://www.agibot.com/article/231/detail/83.html">[2]</a></span></div></div>
+    <div class="fr-calc"><strong>Can a rounded 99.99% tell us how many tasks failed?</strong>
+    <p>Only conditionally. If all 64,828 tasks were the denominator and the percentage was rounded to the nearest hundredth, <b>4 to 9 failures</b> would fit. The actual count is unknown.</p>
+    <div class="fr-marks" aria-hidden="true"><span class="fr-outside">0</span><span class="fr-outside">1</span><span class="fr-outside">2</span><span class="fr-outside">3</span><span class="fr-possible">4</span><span class="fr-possible">5</span><span class="fr-possible">6</span><span class="fr-possible">7</span><span class="fr-possible">8</span><span class="fr-possible">9</span><span class="fr-outside">10</span><span class="fr-outside">11</span></div><small>Possible failed-task counts under those assumptions are highlighted.</small>
+    <details><summary>Check the rounding</summary><p>Divide successful tasks by total tasks. With 3 failures the result rounds to 100.00%. With 10 it rounds to 99.98%. AGIBOT does not specify the rounding rule or which attempts were eligible.</p></details></div>
+    <p class="fr-note">The percentage describes tasks. The separate output count cannot tell us how many tablets passed inspection or how many required rework.</p></figure>
+    <p class="fr-reading">Longcheer reports uninterrupted production. Project staff told Jiemian that a conveyor failed to respond in time and one tablet was placed over another. A task exception can occur while the line keeps running. Longcheer later reported speaker-box assembly in December. That task needs its own results.</p>
+    <div class="ev-ask"><div><span class="ev-label">What to measure next</span><p>Ask for the task definition, failed attempts, interventions, battery changes and minutes lost, split by testing and assembly.</p></div><div><span class="ev-label">Safety review</span><p>Check how the robot detects an occupied station, how it responds to a missed signal and how operators authorise recovery.</p></div></div>
+    <div class="fr-bibliography"><span class="ev-label">Editorial sources · 2026-12-21</span>
+    <ol><li><a href="https://www.longcheer.com/en/col76/281.html">[1] Longcheer · coverage ↗</a></li><li><a href="https://www.agibot.com/article/231/detail/83.html">[2] AGIBOT · counters ↗</a></li><li><a href="https://m.jiemian.com/article/14641633.html">[3] Jiemian · conveyor incident ↗</a></li><li><a href="https://www.longcheer.com/en/col76/303.html">[4] Longcheer · December update ↗</a></li></ol>
+    <small>This review draws on the publications above. The catalogue history below counts only the documents attached to the original records.</small></div>
+    <div class="ev-tools"><a href="/deployments/humanoids/#field-reviews">Browse the field reviews ↗</a><a href="/assets/deployment-graphics/case-studies.json" download>Review data · JSON ↓</a></div>
+  </div>
   <figure class="ev-sources">
     <figcaption><span class="ev-label">Source history · 8 documents · 17 records</span><strong>Who reported what, and when?</strong></figcaption>
     <div class="ev-doc-head"><span>Publication</span><span>Source and reported stage</span><span>Records</span></div>
@@ -55,7 +72,7 @@
     <p>Bar length shows records per source, from zero to 6 in this case. One document can support several records. A publication date does not establish a start date or time in service.</p>
 
     <div class="ev-tools"><a href="/deployments/humanoids/#evidence">All humanoid cases ↗</a><a href="/assets/deployment-graphics/humanoid-evidence.csv" download>Source data for all cases · CSV ↓</a></div>
-  </figure></section><section><h2>Public summary</h2>
+  </figure></section><section><h2>Public summary</h2><p class="caveat">The catalogue records claims from named sources. Its status reflects the latest dated entries. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>
 <dl class="kv">
 <dt>Organisation</dt><dd><a href="/companies/longcheer/">Longcheer Technology</a> <span class="dim">customer or operator, China</span></dd>
 <dt>Robot as recorded</dt><dd>AgiBot G2 · <a href="/humanoids/agibot-g2-146/">G2 by Agibot</a><br><span class="dim">Version not disclosed in the sources where it is missing.</span></dd>

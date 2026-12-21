@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { publicCases } from '../../server/src/public/cases.js';
 import { documentRows, evidenceChart, graphicFiles, groups, humanoidCases, mini, overview } from './view.mjs';
 import { studies } from './unitree.mjs';
+import { fieldNotes } from './field-notes.mjs';
+import { fieldFile, fieldStudy, possibleFailures, reviewIndex } from './field-view.mjs';
 import { series, publicationOrder, edition, seriesBlock } from '../deployment-report/series.mjs';
 
 const read = file=>readFileSync(new URL('../../'+file,import.meta.url),'utf8');
@@ -85,4 +87,51 @@ test('A later bilingual report takes the lead, archives the original URLs and re
     assert(!seriesBlock(l,v).body.includes('fixture-only'));
     for(const entry of series)assert(edition(entry,l,v).body.includes(entry.paths[l==='es'?'en':'es']));
   }
+});
+
+test('December field reviews resolve to public cases and preserve the source records and the Unitree series',()=>{
+  const charts=graphicFiles(humans,'test');
+  const data=JSON.parse(charts.get(fieldFile));
+  const index=overview(humans);
+  assert.equal(data.items.length,Object.keys(fieldNotes).length);
+  assert.equal(new Set(data.items.map(s=>s.url)).size,data.items.length);
+  assert(index.includes('id="field-reviews"')&&index.includes('id="unitree"'));
+  for(const [slug,d] of Object.entries(fieldNotes)){
+    const c=humans.find(c=>c.slug===slug);
+    assert(c,slug);
+    assert(!studies[slug]);
+    assert(d.refs.length>=2&&d.next&&d.safety&&d.reading);
+    assert(index.includes('/deployments/'+slug+'/#evidence-chart'));
+    const output=evidenceChart(c);
+    assert.equal((output.match(/class="fr-chart"/g)||[]).length,1);
+    assert(output.includes(d.title)&&output.includes('class="ev-sources"'));
+    assert(d.refs.every(r=>r.url.startsWith('https://')&&output.includes(r.url)));
+    if(d.related)assert(humans.some(x=>x.slug===d.related[0]));
+    assert(data.items.some(r=>r.url==='https://whyhumanoid.com/deployments/'+slug+'/#evidence-chart'&&r.title===d.title));
+    assert(!output.includes('NaN'));
+  }
+  assert.equal(reviewIndex([]),'');
+  assert.equal(fieldStudy('unrelated-case'),'');
+  assert.equal(JSON.parse(graphicFiles([],'test').get(fieldFile)).items.length,0);
+  assert.equal(JSON.parse(charts.get('assets/deployment-graphics/unitree.json')).items.length,Object.keys(studies).length);
+});
+test('Conditional rounding is bounded by the integers on each side, without manufacturing a failure count',()=>{
+  const c=fieldNotes['agibot-longcheer-nanchang-2026'].chart;
+  const matches=[];
+  for(let n=0;n<=c.tasks;n++)if(Math.round((c.tasks-n)*10000/c.tasks)===c.reported*100)matches.push(n);
+  assert.deepEqual(matches,[4,5,6,7,8,9]);
+  assert.deepEqual(possibleFailures(c),{low:4,high:9});
+  assert.deepEqual(possibleFailures({tasks:20000,reported:100,decimals:2}),{low:0,high:1});
+  assert.throws(()=>possibleFailures({...c,tasks:0}));
+  assert.match(fieldStudy('agibot-longcheer-nanchang-2026'),/actual count is unknown/);
+});
+test('Different scopes keep different units, unknown results and original estimates',()=>{
+  const dallas=fieldStudy('moxi-medical-city-dallas');
+  assert(['833 h','1,667 h','2,500 h','Denton','illustrative'].every(s=>dallas.includes(s)));
+  const w=fieldStudy('voyah-xiaolan-wuhan-golden-factory-2026');
+  assert(w.includes('40+ s')&&w.includes('87 s')&&w.includes('known defects'));
+  assert.equal((fieldStudy('mitsubishi-estate-tokyo-agibot-hq-cargo-poc').match(/aria-label="Reported"/g)||[]).length,4);
+  assert.equal((fieldStudy('jrwest-multifunctional-railway-machinery').match(/class="fr-open"/g)||[]).length,2);
+  assert.equal((fieldStudy('agility-digit-gxo-spanx').match(/&gt;100,000 totes/g)||[]).length,2);
+  assert.match(fieldStudy('diligent-moxi-chla'),/neither a local handover date/);
 });
