@@ -253,3 +253,9 @@ test('Every humanoid case without an earlier study has a task diagram above its 
   }
   assert.equal(JSON.parse(graphicFiles(humans,'test').get(taskFile)).items.length,slugs.length);
 });
+test('Editorial inferences are distinguished from publisher claims in both formats',()=>{
+  const item=JSON.parse(graphicFiles(humans,'test').get(taskFile)).items.find(i=>i.steps.some(s=>s.label==='Scope and limits'));
+  assert(item);
+  assert.equal(item.steps.find(s=>s.label==='Scope and limits').basis,'editorial_interpretation');
+  assert(taskDiagram(new URL(item.url).pathname.split('/')[2]).includes('Our reading'));
+});

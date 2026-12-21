@@ -1,6 +1,6 @@
 {
   "agility-digit-tmmc": {
-    "title": "Digit across Toyota plants",
+    "title": "Toyota’s plans for Digit",
     "steps": [
       [
         "Signed agreement",
@@ -8,7 +8,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Duration, fee and robot numbers are not stated.",
         1
       ],
@@ -68,7 +68,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "First phase from December 2026 to June 2027 at two German sites; target date 2032. The service includes maintenance, support and updates.",
         1
       ],
@@ -98,7 +98,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The page describes Schaeffler's own adoption, not one purchase. Supplier, quantities and contracts are not stated, and the page is undated (read in December 2026).",
         1
       ],
@@ -128,7 +128,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Bosch is the contract manufacturer in this agreement. It is not a purchase of robots by Bosch. The parties did not disclose production volumes or prices.",
         1
       ],
@@ -158,7 +158,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Reports describe joint development and use at one store. No purchase, fee or rollout commitment by Guoda is disclosed.",
         1
       ],
@@ -188,7 +188,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The figure covers locations, not robots sold or contracts signed. Ownership, fees and the split between pharmacy operators are not disclosed.",
         1
       ],
@@ -218,8 +218,8 @@
         1
       ],
       [
-        "Reported scope",
-        "This is a count of locations disclosed by the supplier. It is not a count of robots sold, buyers or contracts.",
+        "Scope and limits",
+        "Both Galbot retail reviews use this network total. Count the locations once. They do not measure robot sales.",
         1
       ],
       [
@@ -240,7 +240,7 @@
     "safety": "Review access to camera footage at unattended pods."
   },
   "galbot-catl-production-wrc": {
-    "title": "CATL’s internal deliveries",
+    "title": "Checking proposed CATL routes",
     "steps": [
       [
         "Partnership",
@@ -248,7 +248,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "CATL is also an investor in Galbot. The reports read give no purchase quantity, price or duration for the agreement.",
         1
       ],
@@ -278,7 +278,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Luxshare is also an EngineAI shareholder. No unit count, purchase order or fee is disclosed.",
         1
       ],
@@ -308,7 +308,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The report does not say whether the robot was bought, leased or supplied for a trial. Quantity and contract terms are not disclosed.",
         1
       ],
@@ -338,7 +338,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The statement came from exhibition staff. It identifies no buyer, order, quantity or commercial terms.",
         1
       ],
@@ -368,7 +368,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The tender report does not disclose project value, equipment count or contract duration. An award alone does not demonstrate routine operation.",
         1
       ],
@@ -398,8 +398,8 @@
         1
       ],
       [
-        "Reported scope",
-        "Expected to begin in early 2027; robot numbers, price and duration are not stated.",
+        "Scope and limits",
+        "The same announcement covers Statesville and Lebanon. The expected start in early 2027 does not confirm acceptance at either site.",
         1
       ],
       [
@@ -428,8 +428,8 @@
         1
       ],
       [
-        "Reported scope",
-        "Expected to begin in early 2027; robot numbers, price and duration are not stated.",
+        "Scope and limits",
+        "The same announcement covers Statesville and Lebanon. The expected start in early 2027 does not confirm acceptance at either site.",
         1
       ],
       [
@@ -458,7 +458,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "This is a development and commercialisation agreement. No purchase quantity, price or firm delivery commitment is disclosed. It builds on a May 2025 partnership.",
         1
       ],
@@ -488,7 +488,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Robot numbers, price and duration are not stated.",
         1
       ],
@@ -518,7 +518,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "UBTech reported more than CNY 800 million of Walker-series orders since early 2025. It did not say which of the listed companies had placed orders or received Walker S2 robots.",
         1
       ],
@@ -578,7 +578,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The figure is an upper limit on availability. Decisions rest with individual portfolio companies and no firm order is specified.",
         1
       ],
@@ -608,7 +608,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "SAP is a technology partner in this arrangement, not a disclosed buyer of robots. Financial terms, exclusivity and commercial availability are not stated.",
         1
       ],
@@ -630,7 +630,7 @@
     "safety": "Review command permissions and audit logs."
   },
   "xpeng-iron-stores-plan-2027": {
-    "title": "IRON showroom openings",
+    "title": "IRON’s planned showroom rollout",
     "steps": [
       [
         "Planned expansion",
@@ -638,7 +638,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "XPeng is both the manufacturer and the user, so this is planned internal use and not a sale. The number of robots and showrooms is not disclosed.",
         1
       ],
@@ -668,7 +668,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Jabil is mainly the manufacturing partner, with a pilot in its own operations. No robot purchase by Jabil, quantity, price or start date for the pilot is disclosed.",
         1
       ],
@@ -698,7 +698,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The customer has an option to scale; no quantity, price or start date is stated.",
         1
       ],
@@ -720,7 +720,7 @@
     "safety": "Check separation at the dispatch dock."
   },
   "neura-schaeffler-global-2025": {
-    "title": "NEURA orders by site",
+    "title": "NEURA’s potential allocations",
     "steps": [
       [
         "Signed agreement",
@@ -728,7 +728,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Schaeffler plans to integrate a mid-four-digit number of humanoids by 2035 and says it is also working with other manufacturers, so that figure should not be read as a NEURA-only order. Schaeffler will also supply actuators to NEURA. No price was published by either company.",
         1
       ],
@@ -753,7 +753,7 @@
     "title": "Atlas qualification milestones",
     "steps": [
       [
-        "Planned expansion",
+        "Planned tests",
         "On-site tests of the Atlas humanoid are planned from early 2027. This is a test programme, not a purchase.",
         1
       ],
@@ -788,7 +788,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Up to four years, conditional on trial results; first North American deployment expected in late 2027.",
         1
       ],
@@ -848,7 +848,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "One operator is identified. This does not establish the size of the wider network or the number of paying customers.",
         1
       ],
@@ -878,8 +878,8 @@
         1
       ],
       [
-        "Reported scope",
-        "This is a count of locations disclosed by the supplier. It is not a count of robots sold, buyers or contracts.",
+        "Scope and limits",
+        "Both Galbot retail reviews use this network total. Count the locations once. They do not measure robot sales.",
         1
       ],
       [
@@ -900,7 +900,7 @@
     "safety": "Check the release mechanism when a customer reaches inside."
   },
   "ubtech-walker-s1-dongfeng-liuzhou": {
-    "title": "Dongfeng units in service",
+    "title": "From Dongfeng’s announcement to acceptance",
     "steps": [
       [
         "Planned expansion",
@@ -908,7 +908,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The customer announced a rollout. The statement does not confirm the final number accepted or identify the buyer in separate UBTECH order announcements.",
         1
       ],
@@ -938,7 +938,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The amount covers the whole project, not only robots, and no unit count was given. Delivery was expected in December 2025. The contracting entity is not named in the coverage reviewed.",
         1
       ],
@@ -968,7 +968,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The figure covers the equipment procurement. It cannot be divided by other reports of robots at the centre to obtain a unit price.",
         1
       ],
@@ -1028,8 +1028,8 @@
         1
       ],
       [
-        "Reported scope",
-        "Internal use: Tesla is developer and operator, so there is no external sale. This qualifies Tesla's July 2024 statement that Optimus had begun autonomous tasks in one of its facilities.",
+        "Scope and limits",
+        "The statement concerns Tesla’s own factories. It gives no count of accepted tasks or hours worked.",
         1
       ],
       [
@@ -1058,7 +1058,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The partnership includes an equity investment by Magna and a study of robot cost and scale. No robot order, quantity, price or start date was disclosed.",
         1
       ],
@@ -1114,12 +1114,12 @@
     "steps": [
       [
         "Operation",
-        "Zhejiang Zhaofeng Mechanical and Electronic said in October 2026 that robots developed with Leju were working on a regular basis in its production; press reports count 15 Kuavo units.",
+        "Zhejiang Zhaofeng Mechanical and Electronic said in October 2026 that robots developed with Leju were working on a regular basis in its production.",
         1
       ],
       [
-        "Reported scope",
-        "The two companies also have a joint venture, so this is not an arm's-length customer reference. No purchase price or ownership terms were disclosed.",
+        "Scope and limits",
+        "This is a joint development. The statement alone cannot establish the price a separate buyer would pay.",
         1
       ],
       [
@@ -1148,7 +1148,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The figure of 100 is Leju's cumulative total, not BAIC's quantity. The companies also signed a strategic cooperation. BAIC's order size and price were not disclosed.",
         1
       ],
@@ -1178,13 +1178,13 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Oversonic reported a first deployment. The release gives no fleet size or price.",
         1
       ],
       [
         "Test the result",
-        "Match simulated movements to physical runs using the same route and payload.",
+        "Record the route, payload and accepted transfers for each physical installation.",
         0
       ]
     ],
@@ -1196,11 +1196,11 @@
         "2025-12-22"
       ]
     ],
-    "question": "Which moves were reproduced inside an ST facility?",
+    "question": "Which ST facilities can document a completed transfer?",
     "safety": "Check compatibility with controlled production environments."
   },
   "agility-digit-agco-hesston": {
-    "title": "Digit commissioning at AGCO",
+    "title": "AGCO’s planned Digit deployment",
     "steps": [
       [
         "Signed agreement",
@@ -1208,7 +1208,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Expected to begin in 2027; price, robot numbers and duration are not stated.",
         1
       ],
@@ -1230,7 +1230,7 @@
     "safety": "Review interaction with large agricultural components."
   },
   "1x-eve-everon-security": {
-    "title": "EVE patrol quality",
+    "title": "From a security agreement to verified patrols",
     "steps": [
       [
         "Signed agreement",
@@ -1238,7 +1238,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The agreement was announced by the supplier. Delivery of the 140 robots is not confirmed in the sources reviewed, and no price was published.",
         1
       ],
@@ -1268,7 +1268,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Fill describes a pilot project to assess technical and economic value. No purchase, quantity or price was announced.",
         1
       ],
@@ -1323,7 +1323,7 @@
     "title": "Nepes site authorisation",
     "steps": [
       [
-        "Uncertainty",
+        "Shared test permit",
         "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
         1
       ],
@@ -1353,7 +1353,7 @@
     "title": "Sungwoo site authorisation",
     "steps": [
       [
-        "Uncertainty",
+        "Shared test permit",
         "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
         1
       ],
@@ -1383,7 +1383,7 @@
     "title": "Samho site authorisation",
     "steps": [
       [
-        "Uncertainty",
+        "Shared test permit",
         "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
         1
       ],
@@ -1413,7 +1413,7 @@
     "title": "Delivery Lab route clearance",
     "steps": [
       [
-        "Uncertainty",
+        "Shared test permit",
         "A Korean ministry certificate permits Robros to test 20 robots at four companies’ workplaces for two years. It is permission to test, not an order from any of them.",
         1
       ],
@@ -1440,7 +1440,7 @@
     "safety": "Check pedestrian priority and parcel access."
   },
   "ai2-hkc-three-year-agreement-2025": {
-    "title": "HKC annual intake",
+    "title": "HKC’s three-year agreement",
     "steps": [
       [
         "Order",
@@ -1448,8 +1448,8 @@
         1
       ],
       [
-        "Reported scope",
-        "Three years.",
+        "Scope and limits",
+        "The term covers three years. It does not show how many units arrived in each year.",
         1
       ],
       [
@@ -1508,7 +1508,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "18-month development effort.",
         1
       ],
@@ -1538,7 +1538,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "Finance Scope describes a supply contract covering both hardware and software. The robot model, quantity, price and delivery date are not disclosed.",
         1
       ],
@@ -1568,8 +1568,8 @@
         1
       ],
       [
-        "Reported scope",
-        "The report gives no number of robots, price or purchase order. Lingyi is also AGIBOT's manufacturing and joint venture partner, so this is not an arm's-length customer reference.",
+        "Scope and limits",
+        "An internal installation does not tell an outside buyer how much integration support would cost.",
         1
       ],
       [
@@ -1598,7 +1598,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "AGIBOT supplies the robots and Huazhi Tiancheng leads the overall solution and installation. No order, unit count or price is disclosed.",
         1
       ],
@@ -1628,7 +1628,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The report covers one shop. Equipment ownership, fees and any commitment to further shops are not disclosed.",
         1
       ],
@@ -1658,7 +1658,7 @@
         1
       ],
       [
-        "Reported scope",
+        "Scope and limits",
         "The article describes the deployment as planned. It gives no exact quantity, contract value or delivery schedule.",
         1
       ],

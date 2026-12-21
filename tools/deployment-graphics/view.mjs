@@ -74,7 +74,7 @@ export function overview(cases) {
   return `<section class="ev-overview" id="evidence" aria-labelledby="ev-h">
   <span class="ev-label">Humanoid evidence · all ${g.n} cases</span>
   <h2 id="ev-h">How far has the work progressed?</h2>
-  <div class="ev-tools"><a href="#cases">Browse and filter cases ↓</a>${known.length?'<a href="#unitree">Go to Unitree ↓</a>':''}${pilotList?'<a href="#pilot-reviews">Explore the pilots ↓</a>':''}${fieldIndex?'<a href="#field-reviews">Explore field reviews ↓</a>':''}${tasks?'<a href="#task-diagrams">Explore task diagrams ↓</a>':''}</div>
+  <div class="ev-tools"><a href="#cases">Browse and filter cases ↓</a>${known.length?'<a href="#unitree">Go to Unitree ↓</a>':''}${pilotList?'<a href="#pilot-reviews">Explore the pilots ↓</a>':''}${fieldIndex?'<a href="#field-reviews">Explore field reviews ↓</a>':''}${tasks?'<a href="#task-diagrams">Explore decision diagrams ↓</a>':''}</div>
   <div class="ev-grid"><figure><figcaption>Latest reported stage</figcaption>${listBars(g.phase,g.n)}</figure>
   <figure><figcaption>Documents per case</figcaption>${listBars(g.breadth,g.n)}
   <p>${plural(g.breadth[0][1],'case')} ${g.breadth[0][1]===1?'has':'have'} a single listed source. Different articles can repeat one announcement. Each dot on a case card stands for one source. An open dot means the date is missing.</p></figure></div>

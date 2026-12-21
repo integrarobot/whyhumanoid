@@ -46,7 +46,7 @@ const day = date => {
 };
 function node([label,text,ref],i,refs){
   const r=refs[ref-1];
-  return `<li class="tk-node ${ref?'tk-sourced':'tk-proposed'}"><span class="tk-head"><span class="tk-num">${i+1}</span>${ref?'Source cited':'Proposed check'}</span>
+  return `<li class="tk-node ${ref?'tk-sourced':'tk-proposed'}"><span class="tk-head"><span class="tk-num">${i+1}</span>${label==='Scope and limits'?'Our reading':ref?'Source cited':'Proposed check'}</span>
     <b>${esc(label)}</b><p>${esc(text)}</p>
     <span class="tk-cite">${ref?`<a href="${esc(r[2])}" aria-label="Source ${ref}: ${esc(r[0])}, ${esc(r[1])}">[${ref}] ${esc(r[0])} ↗</a> · ${day(r[3])}`:'Our proposal. No result is claimed.'}</span></li>`;
 }
@@ -55,15 +55,15 @@ export function taskDiagram(slug,data=taskData){
   if(!d)return '';
   const sourced=d.steps.filter(s=>s[2]).length, open=d.steps.length-sourced;
   return `${stylesheet}<div class="ev-study tk-study" id="task-diagram">
-    <span class="ev-label">Task diagram · ${d.steps.length} steps</span>
+    <span class="ev-label">Decision diagram · ${d.steps.length} steps</span>
     <h2>${esc(d.title)}</h2>
     <ul class="tk-key">${sourced?`<li><i aria-hidden="true"></i>${plural(sourced,'step')} with a cited source</li>`:''}${open?`<li><i class="tk-dash" aria-hidden="true"></i>${plural(open,'proposed check')}, no result claimed</li>`:''}</ul>
     <ol class="tk-flow tk-n${d.steps.length}">${d.steps.map((s,i)=>node(s,i,d.refs)).join('')}</ol>
-    <p class="tk-note">Cited steps repeat what the publisher says. whyhumanoid has not verified them on site. Arrows show our reading order and do not measure time or performance.</p>
+    <p class="tk-note">Our reading explains the limits of each report. whyhumanoid has not verified them on site. Arrows show our reading order and do not measure time or performance.</p>
     <div class="ev-ask"><div><span class="ev-label">Question to answer</span><p>${esc(d.question)}</p></div><div><span class="ev-label">Safety review</span><p>${esc(d.safety)}</p></div></div>
     <div class="tk-refs"><span class="ev-label">Diagram sources</span>
     <ol>${d.refs.map(([publisher,title,url,date],i)=>`<li><span>[${i+1}]</span><div>${esc(publisher)} · <a href="${esc(url)}">${esc(title)} ↗</a></div><span>${day(date)}</span></li>`).join('')}</ol></div>
-    <div class="ev-tools"><a href="/deployments/humanoids/#task-diagrams">All task diagrams ↗</a><a href="/${taskFile}" download>Diagram data · JSON ↓</a></div>
+    <div class="ev-tools"><a href="/deployments/humanoids/#task-diagrams">All decision diagrams ↗</a><a href="/${taskFile}" download>Diagram data · JSON ↓</a></div>
   </div>`;
 }
 
@@ -83,22 +83,22 @@ export function taskIndex(cases,data=taskData){
   const grouped=new Map(areas.map(([name])=>[name,[]]));
   for(const c of list)grouped.get(areas.find(([,match])=>match.test(c.sectors.join(' ')))[0]).push(c);
   const steps=list.flatMap(c=>data[c.slug].steps), open=steps.filter(s=>!s[2]).length;
-  return `${stylesheet}<div class="ev-focus tk-index" id="task-diagrams"><span class="ev-label">Task diagrams · ${plural(list.length,'case')}</span>
-    <h3>What does each robot have to do?</h3>
-    <p>Follow the work step by step. Across these cases, ${plural(steps.length-open,'step')} ${steps.length-open===1?'cites':'cite'} a source and ${plural(open,'step')} ${open===1?'is a check':'are checks'} we propose.</p>
+  return `${stylesheet}<div class="ev-focus tk-index" id="task-diagrams"><span class="ev-label">Decision diagrams · ${plural(list.length,'case')}</span>
+    <h3>What is documented and what still needs checking?</h3>
+    <p>Compare reported milestones, their limits and the checks we propose. Across these cases, ${plural(steps.length-open,'step')} ${steps.length-open===1?'cites':'cite'} a source and ${plural(open,'step')} ${open===1?'is a check':'are checks'} we propose.</p>
     <div class="ev-index">${[...grouped].filter(([,rows])=>rows.length).map(([name,rows])=>`<details><summary>${name} (${rows.length})</summary><ul>${rows.map(c=>
       `<li><a href="${path(c.slug)}"><b>${esc(c.organisations.map(o=>o.name).filter(Boolean).join(' / ')||'Organisation not recorded')} ↗</b></a><span>${esc(data[c.slug].title)}</span></li>`).join('')}</ul></details>`).join('')}</div>
-    <div class="ev-tools"><a href="/${taskFile}" download>All task diagrams · JSON ↓</a></div></div>`;
+    <div class="ev-tools"><a href="/${taskFile}" download>All decision diagrams · JSON ↓</a></div></div>`;
 }
 export function taskFiles(cases,snapshot,data=taskData){
   const items=present(cases,data).map(c=>{
     const d=data[c.slug];
     return {url:'https://whyhumanoid.com'+path(c.slug),title:d.title,
-      steps:d.steps.map(([label,explanation,ref])=>({label,explanation,basis:ref?'cited_source':'proposed_check',reference:ref||null})),
+      steps:d.steps.map(([label,explanation,ref])=>({label,explanation,basis:label==='Scope and limits'?'editorial_interpretation':ref?'cited_source':'proposed_check',reference:ref||null})),
       question:d.question,safety:d.safety,
       refs:d.refs.map(([publisher,title,url,date])=>({publisher,title,url,date:date?.trim()||null}))};
   });
   return [[taskStyleFile,css],[taskFile,JSON.stringify({catalogue_snapshot:snapshot,
-    scope:'Editorial task diagrams based on public sources. Cited steps repeat publisher claims and are not verified on site. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.',
+    scope:'Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.',
     guide:'Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.',items},null,2)+'\n']];
 }
