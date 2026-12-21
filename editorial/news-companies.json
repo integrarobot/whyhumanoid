@@ -6,6 +6,211 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-21-why-humanoid-daily/01": {
+      "content_sha256": "ecd4e4ca6b144a34309469fd2990e41911a503977b496463f0751c1dde3d2933",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject"
+        },
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "note": "Research setup uses a modified G1; exact catalogue variant is not established."
+        }
+      ],
+      "note": "Target is a navigation goal, not Target Corporation."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/02": {
+      "content_sha256": "f16b66162f1a43f52ac59874f5a2e3b968b3efe69ed2a00683763d366573a30f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Pantheon"
+      ],
+      "note": "Argus supplier has no canonical company profile in current public model."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/03": {
+      "content_sha256": "d49e03ef04f7269e940ba3d7f9172a4b0843578b2e5be19176f15cb91067d4c1",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Lamport Robotics"
+      ],
+      "note": "Imago is a simulation model, not a physical deployment."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/04": {
+      "content_sha256": "db48b9eeb9368edb9a3853d40bf8f874f04cdad86145697b2f6bd51e2e58fedd",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Hub Labs"
+      ],
+      "note": "HubWorld is a perception research model; no catalogue company identity."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/05": {
+      "content_sha256": "c9409f82bb55dfbb5c813cc4a64d56ef73c6e02d3ed4cfb852f28547dca2c946",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ubtech",
+          "company_path": "/companies/ubtech/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Walker S2 simulation resource. Exact physical EDU/industrial variant is not established. Isaac Sim is not Weave Isaac."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/06": {
+      "content_sha256": "df3ac0c45a56b72b3adcb5252c3136926d39961c18309c3f16d7c0b622391244",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "note": "MOTIF includes G1 retargeted motions; no exact physical G1 variant or field use implied."
+        }
+      ],
+      "unmatched_names": [
+        "Seoul National University",
+        "NIPA"
+      ],
+      "note": "Research dataset, not a Unitree deployment."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/07": {
+      "content_sha256": "340efbd555f8d8d27f6c9ab6d257cb706f08d222f225022e0b62fddf549a0e28",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "TaichuAI"
+      ],
+      "note": "Named model publisher has no canonical public company profile."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/08": {
+      "content_sha256": "5c5a6494c037e87c0fef13ac30d5d90f80297dad049a23fc237328fe9979fa79",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_abb",
+          "company_path": "/companies/abb/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Physical AI is a technology category, not Physical Robotics company."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/09": {
+      "content_sha256": "4334d715134fbc32f529384a5e1805699a905376bafd29bb69c5d88d05a56a07",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "DexForce"
+      ],
+      "note": "No canonical company profile in current model; do not identify this demo as an operator installation."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/10": {
+      "content_sha256": "7d4303ee1916533e01cf12ac35f3b527bbc8443ec6559dae0e8ce6b1e8506870",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "LionsBot",
+        "Freudenberg Group"
+      ],
+      "note": "Series and not disclosed are generic language, not company identities."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/11": {
+      "content_sha256": "53d26333d218188b5079f60064803d79d7d8cefa28493c144fe899dde50a1da8",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_donut_robotics",
+          "company_path": "/companies/donut-robotics/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "Nishimatsu Construction"
+      ],
+      "note": "Capital alliance. Physical AI is generic; cinnamon 2 catalogue variant not inferred."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/12": {
+      "content_sha256": "8e714194446d667cca488368c13c937886a8c0c7881af82c709b139584d8b161",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Youibot"
+      ],
+      "note": "Share-offer issuer has no canonical public company profile."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/13": {
+      "content_sha256": "b8fd037d188572ce466396632def813876430c2e9cb498bffbe8d3f9eb5eccd9",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "EDION"
+      ],
+      "note": "Operator pilot. Hardware makers are not named in sent copy; no invented relations."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/14": {
+      "content_sha256": "2cc22e83ac44abb84c6ebf4a521ec413d1b213ae575943e941a412c09c63ee5e",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_rhoda",
+          "company_path": "/companies/rhoda/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Customer unnamed. No automaker identity or model invented."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/15": {
+      "content_sha256": "07208ca26afbefcef350b4481743f7bfff056fbb0410b72312a1874ff0f37380",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Gausium",
+        "ICE",
+        "Tesco"
+      ],
+      "note": "No canonical profiles in current public model. Nabtesco is not Tesco."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/16": {
+      "content_sha256": "c6256def579fedf5ddf94dbf2da29930cf1871e86f50806626229861f9cfd2b7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "not_company_specific",
+      "note": "Academic single-leg research by named authors; no company-specific announcement."
+    },
+    "roundup-2026-12-21-why-humanoid-daily/17": {
+      "content_sha256": "1b3128ba7cbe391e26f808d17bac92b5b246afd9f6c0ab51e6d1122400a7440a",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-21",
+      "disposition": "not_company_specific",
+      "note": "Government programme and data guideline; Physical AI is not Physical Robotics company."
+    },
     "roundup-2026-12-18-why-humanoid-daily/01": {
       "content_sha256": "29a284bf00e04c18c974bd66fed778275c1e4b6ebe73983b72a183631fb300e4",
       "reviewer": "Codex",
