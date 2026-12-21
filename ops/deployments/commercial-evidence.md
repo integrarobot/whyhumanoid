@@ -33,3 +33,13 @@ Treat each relationship as an evidence grouping. It may cover unnamed operators,
 Use an explicit null publication date for an undated original. Keep checked_on as the actual review date. Never substitute it for publication or let an undated item displace a dated report. HTTP and MCP return null for that event date.
 
 The programme subset must still match exactly. If another independently documented case belongs to the same commercial relationship, include it in case_ids and explicitly enumerate it in outside_programme. The site marks each such case. A programme milestone or an order in one case never establishes a commitment at every other site. Scope event case_ids independently.
+
+## Following a pilot
+
+Each entry in the outcomes array links to one existing case. Use the latest evidenced phase for that case. A completed trial can lead to a separate project. Silence cannot establish a shutdown. Reserve expanded for an observed extension. Keep planned sites separate. An outcome is a dated observation, never a conversion rate.
+
+Record the reporting party, publication period when available, source URLs and date checked. Leave results and decision reasons null in the absence of specific evidence. Distinguish the customer’s own assessment from a supplier statement. Keep operational details and private notes out of the public record.
+
+Use paid only for an explicitly disclosed payment. A termination fee is a payment with a different purpose from a subscription. Distinguish quotes, estimates, contractual commitments and other figures. State the period, currency and scope where disclosed. Never sum figures across cases or infer a unit price from a network agreement. Unknown means the sources reviewed did not establish the amount.
+
+The buyers page supports stage, price and evidence filters. The commercial-evidence atlas exposes these records under outcomes. Request profile=outcomes for the full follow-up series. The same profile is available through get_atlas.
