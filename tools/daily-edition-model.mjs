@@ -26,7 +26,7 @@ export const TOPIC_IDS = TOPICS.map(([id]) => id);
 export const topicTitle = (id) => TOPICS.find(([k]) => k === id)?.[1];
 
 const TOP_KEYS = ['format', 'version', 'edition_id', 'date', 'subject', 'preheader', 'review', 'lead', 'stories'];
-const TOP_OPTIONAL = ['intro', 'glance', 'product_update'];
+const TOP_OPTIONAL = ['intro', 'glance', 'product_update', 'lead_media'];
 const REVIEW_KEYS = ['status', 'reviewer', 'reviewed_at'];
 const LEAD_KEYS = ['id', 'title', 'summary', 'sources'];
 const STORY_KEYS = ['id', 'topic', 'title', 'summary', 'sources'];
@@ -151,6 +151,66 @@ export function urlProblems(at, u) {
   return out;
 }
 
+// ---- Lead media (Javier, 21 Dec 2026): one reviewed image, or a video shown as its official still, for the lead only ----
+
+export const LEAD_MEDIA_KEYS = ['type', 'image_url', 'url', 'alt', 'credit', 'credit_url', 'width', 'height'];
+export const LEAD_MEDIA_LIMITS = { alt: 300, credit: 80, minSide: 200, maxSide: 8192, minRatio: 0.5, maxRatio: 4 };
+const youtubeId = (url) => {
+  if (url.hostname === 'www.youtube.com' && url.pathname === '/watch') return /^\?v=([\w-]{11})$/.exec(url.search)?.[1] ?? null;
+  return url.hostname === 'youtu.be' ? /^\/([\w-]{11})$/.exec(url.pathname)?.[1] ?? null : null;
+};
+const isXPost = (url) => url.hostname === 'x.com' && /^\/\w{1,15}\/status\/\d{1,20}$/.test(url.pathname);
+// The only image origins, each with its exact path shape (JPEG or PNG, which every email client draws), the media types
+// it may carry, and the link it must point to, so a platform's image always leads to the post or video it came from.
+const LEAD_IMAGE_SOURCES = [
+  { host: 'pbs.twimg.com', path: /^\/media\/[\w-]+\.(?:jpe?g|png)$/, types: ['image', 'video'], link: isXPost, linkRule: 'must be the X post the image comes from (https://x.com/<account>/status/<id>)' },
+  { host: 'pbs.twimg.com', path: /^\/(?:amplify_video_thumb\/\d+|ext_tw_video_thumb\/\d+\/pu)\/img\/[\w-]+\.(?:jpe?g|png)$/, types: ['video'], link: isXPost, linkRule: 'must be the X post the video comes from (https://x.com/<account>/status/<id>)' },
+  { host: 'i.ytimg.com', path: /^\/vi\/([\w-]{11})\/(?:maxres|sd|hq|mq)default\.jpg$/, types: ['video'], link: (url, m) => youtubeId(url) === m[1], linkRule: 'must be the YouTube video of the thumbnail (https://www.youtube.com/watch?v=<id> or https://youtu.be/<id>)' },
+  { host: 'whyhumanoid.com', path: /^\/assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpe?g|png)$/, types: ['image', 'video'], link: () => true },
+];
+
+// A media link is a plain canonical address: no fragment, and no query (so no tracking) except a YouTube video's own id.
+function mediaUrlProblems(at, u) {
+  const out = urlProblems(at, u);
+  if (out.length) return out;
+  const url = new URL(u);
+  if (url.href !== u) out.push(`${at}: must be written in its canonical form (${url.href})`);
+  if (u.includes('#') || (u.includes('?') && !youtubeId(url))) out.push(`${at}: must not carry a query, tracking parameters or a fragment`);
+  return out;
+}
+
+function leadMediaProblems(m) {
+  const at = 'lead_media';
+  if (!isObj(m)) return [`${at}: must be an object`];
+  const out = keysProblem(at, m, LEAD_MEDIA_KEYS);
+  if (!['image', 'video'].includes(m.type)) out.push(`${at}.type: must be image or video`);
+  out.push(...textProblems(`${at}.alt`, m.alt, LEAD_MEDIA_LIMITS.alt), ...textProblems(`${at}.credit`, m.credit, LEAD_MEDIA_LIMITS.credit));
+  const image = mediaUrlProblems(`${at}.image_url`, m.image_url);
+  const link = mediaUrlProblems(`${at}.url`, m.url);
+  out.push(...image, ...link, ...mediaUrlProblems(`${at}.credit_url`, m.credit_url));
+  if (!image.length) {
+    const url = new URL(m.image_url);
+    const source = LEAD_IMAGE_SOURCES.find((s) => s.host === url.hostname && s.path.test(url.pathname));
+    if (!source) out.push(`${at}.image_url: not an accepted image origin and path (JPEG or PNG on ${[...new Set(LEAD_IMAGE_SOURCES.map((s) => s.host))].join(', ')})`);
+    else {
+      if (!source.types.includes(m.type)) out.push(`${at}.type: this image is a video still, so the type must be video`);
+      if (!link.length && !source.link(new URL(m.url), source.path.exec(url.pathname))) out.push(`${at}.url: ${source.linkRule}`);
+    }
+  }
+  const { minSide, maxSide, minRatio, maxRatio } = LEAD_MEDIA_LIMITS;
+  const sides = ['width', 'height'].filter((k) => !(Number.isInteger(m[k]) && m[k] >= minSide && m[k] <= maxSide));
+  for (const k of sides) out.push(`${at}.${k}: must be the image's own size in whole pixels, ${minSide} to ${maxSide}`);
+  if (!sides.length && (m.width / m.height < minRatio || m.width / m.height > maxRatio)) out.push(`${at}: the width to height ratio must be between ${minRatio} and ${maxRatio}`);
+  return out;
+}
+
+// What both surfaces share: the link label, and a display size that keeps the aspect ratio and never enlarges the image.
+export const leadMediaLabel = (m) => (m.type === 'video' ? 'Watch the video' : 'View the original image');
+export function leadMediaSize(m, maxWidth, maxHeight = 640) {
+  const scale = Math.min(1, maxWidth / m.width, maxHeight / m.height);
+  return { width: Math.round(m.width * scale), height: Math.round(m.height * scale) };
+}
+
 function storyProblems(at, s, keys, maxSummary) {
   if (!isObj(s)) return [`${at}: must be an object`];
   const out = keysProblem(at, s, keys, STORY_OPTIONAL);
@@ -214,6 +274,7 @@ export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] }
       } catch {} // urlProblems reports malformed URLs.
     }
   }
+  if ('lead_media' in e) out.push(...leadMediaProblems(e.lead_media));
   if (SAMPLE_WORDS.test([e.subject, e.preheader, e.intro, ...(Array.isArray(e.glance) ? e.glance : [])].filter((x) => typeof x === 'string').join(' '))) out.push('subject: reads as a pilot, sample or placeholder');
 
   // Review: an unreviewed edition is refused.

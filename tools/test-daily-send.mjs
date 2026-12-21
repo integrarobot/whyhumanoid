@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { readDailyWeb } from './daily-web-model.mjs';
 import { DAILY_SECTIONS } from './daily-preview-view.mjs';
 import { INTAKE_ID, TOPICS, broadcastName, canonicalJson, editionProblems, isValidDate, madridDate, scheduleProblems, sendInstant } from './daily-edition-model.mjs';
 import { COLORS, FOOTER_MARK, ICON_URL, KICKER, TEXT_FOOTER_MARK, UNSUBSCRIBE_PLACEHOLDER, contentDigest, readingMinutes, renderEdition } from './daily-edition-render.mjs';
@@ -841,4 +843,86 @@ test('changing a product status note changes the frozen digest and provider drif
     const result = await run(['schedule'], { env, fetch: fake.fetch }); assert.notEqual(result.code, 0);
     assert.ok(!fake.calls.some(c => c.path.endsWith('/send')));
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ---------------- Lead media ----------------
+
+const VIDEO = { type: 'video', image_url: 'https://pbs.twimg.com/amplify_video_thumb/1234567890/img/SyntheticPoster_1.jpg', url: 'https://x.com/synthetic/status/1234567890', alt: 'Synthetic robot & "bench" view.', credit: 'Synthetic Lab', credit_url: 'https://x.com/synthetic/status/1234567890', width: 2000, height: 720 };
+const IMAGE = { ...VIDEO, type: 'image', image_url: 'https://pbs.twimg.com/media/Synthetic-1.png', width: 1000, height: 1600 };
+const withMedia = (patch = {}) => edition(DATE, { lead_media: { ...VIDEO, ...patch } });
+
+test('lead media: the accepted origins, each linked to the post or video it comes from', () => {
+  const yt = { image_url: 'https://i.ytimg.com/vi/abcdefghi_1/maxresdefault.jpg', width: 1280, height: 720 };
+  for (const patch of [{}, IMAGE, { ...yt, url: 'https://www.youtube.com/watch?v=abcdefghi_1' }, { ...yt, url: 'https://youtu.be/abcdefghi_1' },
+    { type: 'image', image_url: 'https://whyhumanoid.com/assets/daily/synthetic.jpg', url: 'https://news.fixture-source.org/article' }]) assert.deepEqual(editionProblems(withMedia(patch)), [], JSON.stringify(patch));
+  const mismatched = [{ url: 'https://news.fixture-source.org/article' }, { type: 'image' }, { ...yt, url: 'https://www.youtube.com/watch?v=zzzzzzzzzzz' }, { ...yt, type: 'image', url: 'https://youtu.be/abcdefghi_1' }];
+  for (const patch of mismatched) assert.ok(editionProblems(withMedia(patch)).some((x) => /^lead_media\.(?:url|type):/.test(x)), JSON.stringify(patch));
+});
+
+test('lead media: unsafe addresses, foreign origins, markup, missing or extra fields and unlikely sizes are refused, located', () => {
+  const poster = VIDEO.image_url;
+  const cases = {
+    image_url: [`${poster}?name=large`, `${poster}#x`, poster.replace('https:', 'http:'), poster.replace('https://', 'https://user:pw@'), poster.replace('.jpg', '.svg'), poster.replace('pbs.twimg.com', 'pbs.twimg.com.evil.org'), poster.replace('pbs.twimg.com', 'PBS.twimg.com'), poster.replace('/img/', '/img/../'), 'data:image/png;base64,AAAA', 'javascript:alert(1)', 'https://cdn.evil.org/a.jpg', 'https://whyhumanoid.com/app/a.jpg', 'https://pbs.twimg.com/media/a.jpg"onerror="x', null],
+    url: [`${VIDEO.url}?s=20`, `${VIDEO.url}?utm_source=x`, `${VIDEO.url}#t`, 'javascript:alert(1)', 'http://x.com/synthetic/status/1', 'https://user@x.com/synthetic/status/1', '<iframe src=x>', undefined],
+    credit_url: ['https://x.com/synthetic?ref=1', 'https://www.youtube.com/watch?v=abcdefghi_1&si=track', 'data:text/html,x', 'https://localhost/x', ''],
+    alt: ['', '<img src=x>', 'See https://a.org', '{{name}}', 'x'.repeat(301), 5],
+    credit: ['', '<b>Lab</b>', 'x'.repeat(81), null],
+    width: [0, 1, 199, 9000, 640.5, '2000', null],
+    height: [-720, NaN, '720'],
+    type: ['iframe', 'gif', '', null],
+  };
+  for (const [field, values] of Object.entries(cases)) for (const v of values) assert.ok(editionProblems(withMedia({ [field]: v })).some((x) => x.startsWith(`lead_media.${field}:`)), `${field}=${String(v)}`);
+  assert.ok(editionProblems(withMedia({ width: 4001, height: 1000 })).some((x) => /ratio/.test(x)));
+  assert.ok(editionProblems(withMedia({ html: '<video autoplay>' })).includes('lead_media: unknown field html'));
+  for (const v of [null, [], [VIDEO], 'https://x.com/a/status/1']) assert.deepEqual(editionProblems(edition(DATE, { lead_media: v })), ['lead_media: must be an object']);
+  for (const k of Object.keys(VIDEO)) { const e = withMedia(); delete e.lead_media[k]; assert.ok(editionProblems(e).includes(`lead_media: missing ${k}`), k); }
+  // Only the lead has media: neither the lead story object nor another story accepts it.
+  for (const at of ['lead', 'story']) { const e = clone(edition()); (at === 'lead' ? e.lead : e.stories[0]).lead_media = VIDEO; assert.ok(editionProblems(e).some((x) => /unknown field lead_media/.test(x)), at); }
+});
+
+test('lead media in the email: one linked still inside the lead, a text link and credit, and nothing else changes', () => {
+  const plain = renderEdition(edition());
+  const { html, text, json, digest } = renderEdition(withMedia());
+  assert.deepEqual(JSON.parse(json).lead_media, VIDEO);
+  assert.doesNotMatch(html, /<(?:video|iframe|script|object|embed|style|svg)\b|autoplay/i);
+  const linked = html.match(/<a href="([^"]+)"[^>]*><img src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]*)" style="([^"]*)"><\/a>/);
+  assert.deepEqual(linked.slice(1, 6), [VIDEO.url, VIDEO.image_url, '531', '191', 'Synthetic robot &amp; &quot;bench&quot; view.']);
+  assert.match(linked[6], /width:100%;max-width:531px;height:auto;/);
+  assert.match(html, new RegExp(`<a href="${VIDEO.url}"[^>]*>Watch the video</a>.*Credit: <a href="${VIDEO.credit_url}"[^>]*>Synthetic Lab</a>`));
+  assert.equal(html.split(VIDEO.image_url).length, 2);
+  const at = html.indexOf(VIDEO.image_url);
+  assert.ok(html.indexOf('Synthetic lead story</h2>') < at && at < html.indexOf('The synthetic lead summary') && at < html.indexOf('01 &middot;'));
+  assert.ok(text.includes(`Synthetic lead story\n\nVideo: ${VIDEO.alt}\nWatch the video: ${VIDEO.url}\nCredit: Synthetic Lab (${VIDEO.credit_url})\n\nThe synthetic lead summary.`));
+  // Removing the media block gives back the plain email: same count, reading time, topics and footer.
+  assert.equal(html.replace(/<p [^>]*><a [^>]*><img src="https:\/\/pbs[\s\S]*?<\/p>\n<p [\s\S]*?<\/p>\n/, ''), plain.html);
+  assert.equal(text.replace(/Video: [\s\S]*?\n\n/, ''), plain.text);
+  // Every reviewed field is in the digest, including the size.
+  const digests = [plain.digest, digest, ...[{ alt: 'Another view.' }, { credit: 'Another Lab' }, { credit_url: 'https://x.com/synthetic' }, { url: 'https://x.com/synthetic/status/2' }, { image_url: VIDEO.image_url.replace('_1', '_2') }, { width: 2001 }, { height: 721 }].map((x) => renderEdition(withMedia(x)).digest)];
+  assert.equal(new Set(digests).size, digests.length);
+  // A tall image keeps its proportions within the height limit; the label says it is an image.
+  const tall = renderEdition(withMedia(IMAGE));
+  assert.match(tall.html, /width="400" height="640"/);
+  assert.ok(tall.html.includes('>View the original image</a>') && tall.text.includes(`Image: ${IMAGE.alt}\nView the original image: ${IMAGE.url}`));
+});
+
+test('lead media: a provider copy whose image, link or credit differs is never scheduled', async () => {
+  for (const [field, from, to] of [['html', VIDEO.image_url, VIDEO.image_url.replace('_1', '_2')], ['html', '>Synthetic Lab<', '>Someone else<'], ['text', `Watch the video: ${VIDEO.url}`, 'Watch the video: https://x.com/other/status/1']]) {
+    const dir = privateDir(), env = ENV(dir), fake = fakeResend();
+    assert.equal((await run(['draft', editionFile(withMedia())], { env, fetch: fake.fetch })).code, 0);
+    assert.ok(fake.broadcasts[0][field].includes(from));
+    fake.broadcasts[0][field] = fake.broadcasts[0][field].replace(from, to);
+    const s = await run(['schedule'], { env, fetch: fake.fetch });
+    assert.equal(s.code, 3);
+    assert.match(s.out.error, new RegExp(`differs in ${field}`));
+    assert.equal(ledgerOf(dir).state, 'blocked');
+    assert.ok(!fake.calls.some((c) => c.path.endsWith('/send')));
+  }
+});
+
+test('editions from before lead media keep the exact bytes and digest of the renderer that preceded it', () => {
+  // One SHA-256 over "date digest" of each edition published up to 21 Dec 2026, computed before the field existed.
+  const old = readDailyWeb(new URL('../', import.meta.url)).filter((r) => r.edition.date <= '2026-12-21').reverse();
+  assert.equal(old.length, 12);
+  assert.ok(old.every((r) => !('lead_media' in r.edition)));
+  assert.equal(createHash('sha256').update(old.map((r) => `${r.edition.date} ${renderEdition(r.edition).digest}`).join('\n')).digest('hex'), '9efa717fbca308840cbccac6d2fc625e07c3c4d5975c579c194f707987c70192');
 });

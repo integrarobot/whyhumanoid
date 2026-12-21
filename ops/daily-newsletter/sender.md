@@ -31,7 +31,8 @@ is given for that first send. Neither the tests nor this PR send anything.
 
 ## The ready edition, version 1
 
-A strict JSON object: no unknown field. Every field is required except `intro`, `glance` and `intake_id`.
+A strict JSON object: no unknown field. Every field is required except `intro`, `glance`, `intake_id`,
+`product_update` and `lead_media` (the last two have their own sections below).
 
 ```json
 {
@@ -279,3 +280,35 @@ Still needs live verification (Codex), before the first real send:
 An optional `product_update` object carries `title`, `summary` (up to 1,000 characters), `url` and `link_label`. It renders as **What’s new in whyhumanoid**, after all news topics and before the footer in both email parts and the sent edition on News. The URL must be a public HTTPS page on whyhumanoid.com, without query or fragment. Content is plain text, reviewed with the edition, frozen and covered by the same digest/readback protections.
 
 This is a product status note, separate from the six news topics, news intake IDs and development count. It contributes to reading time. Use it when a substantive change is shipped and publicly verified; omit it when there is no new update. Say what readers can do, why it is useful and link to it. Plans and work in progress must not be presented as shipped. The first prepared item is the Asimov 1 browser lab, using its public release and capability evidence. A subsequent editorial correction from Javier takes precedence before freezing. The December14 campaign was already scheduled when this request arrived and must not be rewritten or resent. Historical editions without this field retain their exact renderer output and digest.
+
+## Lead media (Javier, 21 December 2026)
+
+From the edition of 22 December 2026, the leading story carries a relevant image or video. The optional top-level `lead_media` object holds it, with exactly these fields:
+
+```json
+"lead_media": {
+  "type": "video",
+  "image_url": "https://pbs.twimg.com/amplify_video_thumb/<id>/img/<name>.jpg",
+  "url": "https://x.com/<account>/status/<id>",
+  "alt": "What the image shows, in plain words.",
+  "credit": "Name of the source",
+  "credit_url": "https://x.com/<account>/status/<id>",
+  "width": 2000,
+  "height": 720
+}
+```
+
+The field is optional in the contract because earlier editions do not have it: they keep their normalised JSON, HTML, text and digest byte for byte, and `RENDERER_VERSION` stays at 2 because it is part of every digest. The sender therefore does **not** refuse an edition without media. Having it is part of the editorial review.
+
+**Email compatibility.** Email clients commonly drop or block `<video>`, `<iframe>` and scripts. A video is therefore its official still, linked to the video, with a **Watch the video** text link below. An image links to its source, with **View the original image**. There is no player, autoplay, widget or drawn play button: the source image is shown unaltered. Width and height attributes size it for Outlook; elsewhere the inline style scales it to the column with its own proportions (531 px wide and 640 px high at most, never enlarged). When a client blocks remote images, the alt text, the link and the credit stay readable. The plain-text part carries the same description, link and credit.
+
+**News** shows the same linked still, link and credit in the lead of the sent edition, at `/news/` and on its permanent page. It needs no CSP change (`img-src` already allows https images) and no stylesheet change. The story's own News page and the archives stay text only.
+
+Rules, checked with the rest of the edition:
+
+- Accepted images, JPEG or PNG only: X images and video stills (`pbs.twimg.com`), YouTube stills (`i.ytimg.com`, video only) and reviewed files already published under `https://whyhumanoid.com/assets/`. Another origin needs a reviewed code change.
+- An X image must link to an X post, and a YouTube still to that same video. The contract cannot know that an X image belongs to the linked post: the reviewer checks it.
+- All three addresses are https and in canonical form, without credentials, fragment or query. The only query accepted is a YouTube video's own `?v=<id>`, so remove `?s=20`, `utm_` and similar.
+- `alt` (300 characters at most) and `credit` (80) are plain text. `width` and `height` are the image's real size, 200 to 8,192 px a side, with a width to height ratio between 0.5 and 4.
+
+The media belongs to the lead: it is not a story or a seventh topic and changes neither the development count nor the reading time. It is frozen, covered by the digest and compared in the provider readback like the rest of the email, and only a `sent` receipt projects it to News. The bytes of a remote image are outside the digest: its host could change or remove it later. The reviewer opens the image and the link before freezing, and confirms that the alt text claims no more than the source does.
