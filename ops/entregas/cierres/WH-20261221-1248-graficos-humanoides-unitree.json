@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261221-1248-graficos-humanoides-unitree",
+  "tarea": "Gráficos en los despliegues de humanoides y publicación diaria de informes bilingües",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T12:48:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Gráficos de fuentes y fases en 129 fichas. Ocho casos de Unitree con análisis visual de la tarea, límites y comprobaciones de seguridad. Datos públicos en CSV y JSON. Plan privado con 129 preguntas.",
+    "La rutina de lunes a viernes empieza a las 08:00 de Madrid. Prepara el borrador privado de X y publica el informe de ese caso en español e inglés. La web destaca el último caso y conserva los anteriores."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Gráficos",
+      "url": "https://whyhumanoid.com/deployments/humanoids/#evidence"
+    },
+    {
+      "etiqueta": "Unitree",
+      "url": "https://whyhumanoid.com/deployments/humanoids/#unitree"
+    },
+    {
+      "etiqueta": "Informes en español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/"
+    },
+    {
+      "etiqueta": "Informes en inglés",
+      "url": "https://whyhumanoid.com/robot-deployment-report/"
+    },
+    {
+      "etiqueta": "PR 1021",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1021"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en de3c285c68. Fusión 2a927a85bb. Pages 50793375311 completado."
+  ],
+  "verificaciones": [
+    "52 pruebas locales. 152 rutas públicas y 60 visitas de navegador, 30 sin JavaScript. Comprobados 401 registros de evidencia, cinco ensayos de Novares y tres intervalos calculables. Rutina activa y archivo bilingüe probado con un segundo caso simulado."
+  ],
+  "pendientes": [
+    "Quedan 121 gráficos específicos en el plan. La primera ejecución de la rutina ampliada depende de que el Mac y Codex estén disponibles."
+  ],
+  "siguiente_accion": "Comprobar el primer informe automático en ambos idiomas. Para la siguiente tanda de gráficos, aclarar seis casos con fases en conflicto y documentar otros seis con actividad declarada."
+}
