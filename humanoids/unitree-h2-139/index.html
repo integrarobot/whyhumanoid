@@ -52,6 +52,43 @@
 <p class="lede">H2 is a humanoid robot by Unitree (China). Platform: Full-size bipedal humanoid with bionic head with facial features. Recorded weight ~70 kg. Price and availability: USD 29,900 for H2 (tax and shipping excluded, manufacturer page accessed 2026-11-19); H2 EDU: contact sales. Warranty 8 months (H2) / 12 months (EDU).</p></div>
 <figure class="robot-figure"><picture><source type="image/webp" srcset="/assets/robots/unitree-h2/unitree-h2-full-body.webp"><img src="/assets/robots/unitree-h2/unitree-h2-full-body.png" width="961" height="1887" alt="H2 by Unitree, full body, front view, standing in a fighting stance" decoding="async" fetchpriority="high"></picture><figcaption>Image: Unitree</figcaption></figure></div>
 <p class="note"><b>Before comparing:</b> Rated 7 kg vs peak 15 kg arm payload: use rated value for tasks. Base H2 does not support secondary development. Leg joint 360 N·m is peak torque</p>
+<section class="df" id="model-field">
+<style>
+.df{--edge:1px solid var(--line-2);font:16px/1.5 var(--f-sans);overflow-wrap:anywhere}
+.df .df-meta,.df small{display:block;color:var(--bone-2);font:13px/1.5 var(--f-mono)}
+.df .df-meta{color:var(--amber);text-transform:uppercase;letter-spacing:.07em}
+.df h2,.df h3{margin:12px 0;font:normal clamp(27px,4vw,40px)/1.1 var(--f-serif);text-transform:none;letter-spacing:0;color:var(--bone)}
+.df h3{font-size:27px;margin-top:30px}
+.df .df-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);border:var(--edge);margin:18px 0}
+.df .df-grid div{background:var(--ink-1);padding:16px;font-size:14px}
+.df .df-grid b{display:block;font:44px/1.15 var(--f-serif);color:var(--amber)}
+.df details{border-top:var(--edge);padding:0;margin:0}
+.df summary{display:grid;grid-template-columns:1fr 1fr 20px;align-items:center;gap:14px;cursor:pointer;padding:16px 4px;list-style:none}
+.df summary::-webkit-details-marker{display:none}
+.df summary:after{content:'+';color:var(--amber);font-size:22px}
+.df details[open] summary:after{content:'−'}
+.df summary:hover b,.df summary:focus-visible b,.df .df-status{color:var(--amber-hi)}
+.df .df-inner{padding:18px;background:var(--ink-1);border-left:2px solid var(--amber);margin-bottom:16px}
+.df strong{color:var(--neon)}
+.df .df-links{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:14px}
+.df .df-gen{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.df .df-gen div{border-top:var(--edge);padding-top:12px}
+.df .df-gen b{display:block;color:var(--amber);margin-bottom:6px}
+@media(max-width:680px){.df .df-grid{grid-template-columns:1fr 1fr}.df .df-gen{grid-template-columns:1fr}.df summary{grid-template-columns:1fr 20px;gap:6px}.df summary span{grid-column:1}.df summary:after{grid-column:2;grid-row:1/3}}
+</style>
+<div class="df-meta">Field review · 1 documented case</div>
+<h2>Where has this robot been reported?</h2>
+<div class="df-grid"><div><b>0</b>Reported in use</div><div><b>1</b>Trials or research</div><div><b>0</b>Announced</div><div><b>0</b>Use unconfirmed</div></div>
+<small>Counts cover cases, including programmes that may span several sites. A documented end or pause takes precedence over the original activity. Reports can overlap and do not establish current fleet size.</small>
+<h3>Tasks and evidence</h3>
+<details open><summary><span><b>Bawei Tong (八维通)</b><small>China</small></span><span>Substation work<small class="df-status">Trials or research</small></span></summary>
+<div class="df-inner"><strong>Pilot · Reported by the media · 2026-09-16</strong>
+<p>Guangming describes a Bawei Tong platform that interprets work orders, navigates a substation, performs a task and checks the result. The report attributes the workflow to an H2 with uRobot OS.</p><p>The account describes a continuous sequence. The public source gives no operator-signed log of completed jobs, exceptions or exposure hours.</p>
+<p><b>What to check.</b> Across eligible work orders, how often did an independent check agree with the robot’s reported result?</p>
+<div class="df-links"><a aria-label="View case for Bawei Tong (八维通): Substation work China" href="/deployments/unitree-h2-baweitong-substation/">View case →</a><a href="https://tech.gmw.cn/2026-09/16/content_39003907.htm">Guangming Online · field report ↗</a></div></div></details>
+<h3>Which model did the sources name?</h3>
+<div class="df-gen"><div><b>H2</b>Bawei Tong (八维通)</div></div>
+<p>When a source names only a model line, the results cannot be assigned to a specific generation.</p></section>
 <section><h2>Key facts</h2><dl class="kv"><dt>Height (cm)</dt><dd>182 (spec table; marketing copy says 180)</dd><dt>Weight (kg)</dt><dd>~70</dd><dt>Payload / carry claim (conditions unclassified)</dt><dd>Arm: ~7 rated / ~15 peak</dd><dt>Runtime claim (conditions unclassified)</dt><dd>~3</dd><dt>Walking speed (km/h)</dt><dd>Not separately identified as walking</dd><dt>Running speed (km/h)</dt><dd>≥7.2 max speed (≥2 m/s, manufacturer)</dd><dt>Unveiled</dt><dd>2025-10-20 (H2 public unveiling)</dd><dt>Platform and mobility</dt><dd>Full-size bipedal humanoid with bionic head with facial features</dd><dt>Degrees of freedom and grippers</dt><dd>31 total: 6 per leg, 7 per arm, 3 waist, 2 head; EDU adds optional dexterous hands</dd><dt>Sensors and compute</dt><dd>Wide-FOV humanoid binocular camera; Intel Core i5 (+ i7 on EDU); optional high-power module (e.g. Thor)</dd><dt>Battery and charging</dt><dd>15 Ah (0.972 kWh), quick-release; ~3 h</dd><dt>Software</dt><dd>Unitree SDK (EDU only); OTA; PC1 Intel Core i5 (platform), PC2 Intel Core i7 (custom development, EDU)</dd><dt>Voice</dt><dd>Array microphone + high-power speaker</dd><dt>Clothed</dt><dd>No</dd><dt>Autonomy and supervision</dt><dd>Motion control and OTA-updated algorithms; autonomy level not quantified</dd></dl><p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 <section class="verification" id="verification"><p class="kicker">Verification standard v1.0.0</p><h2>History and evidence</h2>
 <p>Verification belongs to each attribute and its stated conditions. 0 structured attributes have evidence recorded below. A source check of one attribute does not verify the whole robot.</p>
