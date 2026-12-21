@@ -2904,7 +2904,7 @@
       "dep_leju_faw_hongqi_2025"
      ],
      "statement": "The Paper reported on 7 April 2025 that Leju had won an open FAW tender for a humanoid robot project in China, dating the link to November 2024. Its Kuavo robots were later used at a FAW Hongqi factory.",
-     "terms": "The tender value, number of robots and contract period are not given in the sources read. Jiemian described the 2025 deployment as a proof of concept in May 2026.",
+     "terms": "The tender report does not disclose project value, equipment count or contract duration. An award alone does not demonstrate routine operation.",
      "source": {
       "url": "https://www.thepaper.cn/newsDetail_forward_30582771",
       "publisher": "The Paper (澎湃新闻)",
@@ -7318,11 +7318,11 @@
      "case_ids": [
       "dep_casbot_fujian_xinbai_putian"
      ],
-     "statement": "Gasgoo reported in October 2026 that CASBOT had placed its first shoemaking robot at Fujian Xinbai Sports in August 2025 for a proof-of-concept trial.",
+     "statement": "Gasgoo reported a CASBOT proof of concept at Xinbai in August 2025 and a further validation phase there in October 2026.",
      "terms": "The report does not attribute an order to Xinbai. CASBOT's claimed order book of more than 400 million yuan covers unnamed customers.",
      "source": {
-      "url": "https://topcarnews.net/en/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-s72539.html",
-      "publisher": "Gasgoo via TopCarNews",
+      "url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
+      "publisher": "Gasgoo",
       "title": "Seeds | With 400 Million Yuan in Shoemaking Orders in Hand, CASBOT Closes Hundreds of Millions of Yuan A++ Round",
       "published": "2026-10-28",
       "speaker": "media"
@@ -7331,7 +7331,7 @@
     }
    ],
    "gaps": [
-    "Has Xinbai bought any robots, and is the CASBOT W2 part of the trial there?"
+    "Has Xinbai signed a supply agreement following validation, and which hardware was accepted?"
    ],
    "next_checks": [
     "A Xinbai statement or CASBOT customer list identifying the buyer and model."
@@ -9832,7 +9832,7 @@
       "dep_ups_pickle_trailer_unloading"
      ],
      "statement": "Bloomberg reported on 15 December 2025 that UPS planned to buy about 400 truck-unloading robots from Pickle Robot for $120 million, citing people familiar with the matter.",
-     "terms": "UPS did not confirm the deal. It said it had not announced specific purchases or planned deployments of Pickle's systems. Deployment was reported for the second half of 2026 and 2027.",
+     "terms": "UPS said additional purchases often depend on testing. Pickle declined to comment. The reported sum and fleet size remain unconfirmed by the parties.",
      "source": {
       "url": "https://www.ttnews.com/articles/ups-robots-unload-trucks",
       "publisher": "Transport Topics (Bloomberg report)",
@@ -10146,27 +10146,27 @@
    "events": [
     {
      "event_id": "cev_nuro_cvs_houston",
-     "kind": "pilot_agreement",
+     "kind": "pilot",
      "case_ids": [
       "dep_nuro_cvs_houston"
      ],
-     "statement": "CVS Pharmacy and Nuro announced on 28 May 2020 a prescription delivery pilot in the Houston area, planned to start in June 2020.",
-     "terms": "The plan began with Toyota Prius vehicles, with Nuro's R2 to follow. Reports said the companies gave no financial details or expansion plan.",
+     "statement": "In its second-quarter results CVS Health confirmed that it was testing autonomous prescription delivery with Nuro.",
+     "terms": "The customer confirmed testing. No fleet order, commercial rollout, fee or extension is specified.",
      "source": {
-      "url": "https://cvshealth.com/news/pharmacy/nuro-securely-deliver-cvs-pharmacy-prescriptions-autonomous.html",
+      "url": "https://investors.cvshealth.com/news/news-details/2020/CVS-Health-Reports-Second-Quarter-Results-Diversified-Assets-Deliver-Strong-Enterprise-Results/default.aspx",
       "publisher": "CVS Health",
-      "title": "Nuro to Securely Deliver CVS Pharmacy Prescriptions with Autonomous Vehicles",
-      "published": "2020-05-28",
+      "title": "CVS Health reports second-quarter 2020 results",
+      "published": "2020-08-05",
       "speaker": "customer"
      },
      "checked_on": "2026-12-21"
     }
    ],
    "gaps": [
-    "Did the pilot start as planned, and was any paid service agreed afterwards?"
+    "Did CVS continue beyond the trial or pay Nuro a recurring fee?"
    ],
    "next_checks": [
-    "Ask CVS or Nuro for the start and end dates and whether R2 vehicles were used."
+    "Check later CVS filings for fleet commitments, delivery coverage or a follow-on agreement."
    ]
   },
   {
@@ -10897,7 +10897,7 @@
       "dep_target_auto_rebin_network"
      ],
      "statement": "Target told investors on 2 March 2021 that its Auto Re-bin robotic system was in use at some of its US warehouses.",
-     "terms": "Trade coverage of the meeting reported use at three warehouses and a plan for two more in 2021. The robot supplier, contract value and later total were not found.",
+     "terms": "The investor transcript documents the use of automation. Supplier identity, price and the subsequent installed base are not established here.",
      "source": {
       "url": "https://corporate.target.com/getmedia/9547368d-abe9-4999-9f02-f3042569254d/TGT-USQ_Transcript_2021-03-02.pdf#page=10",
       "publisher": "Target",
@@ -10909,7 +10909,7 @@
     }
    ],
    "gaps": [
-    "Who supplied Auto Re-bin, and did Target complete the two additional warehouses?"
+    "Who supplied Auto Re-bin and how far did Target extend it?"
    ],
    "next_checks": [
     "Read page 10 of the investor transcript and check Target's later annual reports for supplier and warehouse count."
