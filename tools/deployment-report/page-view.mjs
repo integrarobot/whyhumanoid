@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { caseTeaser } from './novares.mjs';
+import { seriesBlock } from './series.mjs';
 import { campaignBody } from '../report-campaign-view.mjs';
 import { paths, order as requestPath } from './offer.mjs';
 
@@ -42,6 +42,7 @@ export function deploymentReportBody(lang,t,version) {
     <button type="submit" class="svc-button">${l('Solicitar el cuestionario','Request the questionnaire')}</button></form>
     <p role="status" tabindex="-1" id="enquiry-result"></p>
     <noscript><a href="/contact/">${l('Solicita el cuestionario por correo','Request your questionnaire by email')}</a></noscript></section>`;
-  const jump = [['#novares',l('Caso Novares','Novares case')],...t.jump];
-  return campaignBody({lang,t:{...t,jump},caseStudy:caseTeaser(lang,version),alternate:paths[t.other.lang],amount:t.amount,order,pdf,orderNote,feature,rows,gallery,calculator,book,inquiry});
+  const featureStudy = seriesBlock(lang,version);
+  const jump = [featureStudy.jump,...t.jump];
+  return campaignBody({lang,t:{...t,jump},caseStudy:featureStudy.body,alternate:paths[t.other.lang],amount:t.amount,order,pdf,orderNote,feature,rows,gallery,calculator,book,inquiry});
 }

@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
+<link rel="stylesheet" href="/assets/deployment-graphics.css?v=0d369ba4a1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"Unitree Robotics"}]}</script>
 </head>
 <body>
@@ -46,7 +47,22 @@
 <h1 class="deployment-case-title">Unitree Robotics <em>· Unitree Robotics G1; Unitree Robotics</em></h1>
 <p class="lede"><span class="st pilot">Pilot</span> as of 31 Jul 2026. Reported by the vendor.</p>
 <p class="caveat">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.</p>
-<section><h2>Public summary</h2>
+<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><div class="ev-study"><span class="ev-label">Factory trial · G1 · in-house</span><h2>Did the assembled motor pass inspection?</h2>
+    <p class="ev-intro">Unitree reports a pilot of UnifoLM-X1-0 in its own factory. The filing describes assembly of joint motors. The G1 identification comes from coverage of the demonstration. The filing passage does not identify a robot version.</p>
+
+    <ol class="ev-flow"><li><small>01 / Setting</small><b>Manufacturer’s own line</b></li><li><small>02 / Task</small><b>Assemble a joint motor</b></li><li><small>03 / Evidence gap</small><b>Independent quality check</b></li></ol>
+    <p>An internal pilot can reveal integration problems. Its results cannot be transferred to a customer line without evidence on tooling, part tolerances and quality control.</p>
+    <div class="ev-ask"><div><span class="ev-label">What to measure next</span><p>How many motors passed end-of-line inspection on the first attempt, and how much rework was needed?</p></div><div><span class="ev-label">Safety review</span><p>Check fixture isolation, operator access during resets and policy version control.</p></div></div>
+    <div class="ev-tools"><span>Reviewed 2026-12-21</span><a href="https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF">Unitree · PDF p. 110 ↗</a><a href="https://www.humanoidsdaily.com/news/unitree-deploys-g1-humanoids-to-manufacture-robot-parts">Humanoids Daily · demonstration ↗</a><a href="/deployments/humanoids/#unitree">All Unitree charts ↗</a></div>
+  </div>
+  <figure class="ev-sources">
+    <figcaption><span class="ev-label">Source history · 2 documents · 2 records</span><strong>Who reported what, and when?</strong></figcaption>
+    <div class="ev-doc-head"><span>Publication</span><span>Source and reported stage</span><span>Records</span></div>
+    <div class="ev-doc"><div>2026-07-31</div><div><a href="https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF">Unitree Robotics, via CNINFO ↗</a><span>Vendor · Pilot</span></div><div><svg aria-hidden="true" focusable="false" viewBox="0 0 300 10" preserveAspectRatio="none"><path class="ev-base" d="M0 0H300V10H0Z"/><rect width="300" height="10" class="ev-fill"/></svg><b>1</b></div></div><div class="ev-doc"><div>Undated</div><div><a href="https://www.unitree.com/mobile/about/">Unitree Robotics ↗</a><span>Vendor · Pilot</span></div><div><svg aria-hidden="true" focusable="false" viewBox="0 0 300 10" preserveAspectRatio="none"><path class="ev-base" d="M0 0H300V10H0Z"/><rect width="300" height="10" class="ev-fill"/></svg><b>1</b></div></div>
+    <p>Bar length shows records per source, from zero to 1 in this case. One document can support several records. A publication date does not establish a start date or time in service.</p>
+
+    <div class="ev-tools"><a href="/deployments/humanoids/#evidence">All humanoid cases ↗</a><a href="/assets/deployment-graphics/humanoid-evidence.csv" download>Source data for all cases · CSV ↓</a></div>
+  </figure></section><section><h2>Public summary</h2>
 <dl class="kv">
 <dt>Organisation</dt><dd><a href="/companies/unitree/">Unitree Robotics</a> <span class="dim">customer or operator, China</span></dd>
 <dt>Robot as recorded</dt><dd>Unitree Robotics G1; Unitree Robotics · <a href="/humanoids/unitree-g1-138/">G1 by Unitree</a><br><span class="dim">Version not disclosed in the sources where it is missing.</span></dd>
