@@ -14,7 +14,7 @@ export function readCommercial(profile) {
       evidence:e.statement,model:e.model??null,terms:e.terms??null,value:e.value??null,quantities:e.quantities??[],
       next:r.next_checks.join(' '),gaps:r.gaps,checked_on:e.checked_on});
   }
-  events.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
+  events.sort((a,b)=>(b.date ?? '').localeCompare(a.date ?? '')||a.id.localeCompare(b.id));
   const supplier_statements=review.supplier_statements.filter(s=>!profile||slug(s.supplier).includes(profile));
-  return {supplier_statements,version:review.version,reviewed_on:review.reviewed_on,scope:'Selected public events by source date. Plans are not sales. Missing values are unknown. Events may overlap.',events};
+  return {supplier_statements,version:review.version,reviewed_on:review.reviewed_on,scope:'Public events by source date. An undated source has date null. Plans are not sales. Missing values are unknown. Events may overlap.',events};
 }
