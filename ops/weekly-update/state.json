@@ -343,7 +343,7 @@
     },
     {
       "claim_id": "C48",
-      "item": "NEURA software licences, Aura/Omnisensor and T\u00dcV PL e stack",
+      "item": "NEURA software licences, Aura/Omnisensor and TÜV PL e stack",
       "needs": "Version-specific NEURA documentation and the actual certificate with its exact certified scope; no whole-robot inference.",
       "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
       "found": "2026-12-10",
@@ -388,7 +388,7 @@
       "found": "2026-12-15",
       "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
       "outcome": "pending_verification",
-      "source_status": "The ENCOS category lists EC-A10020-P1-12, not the P2-24 version, and the maker detail and download pages return no content. A shop gives 360 N\u00b7m peak torque where the compilation gives 330 N\u00b7m."
+      "source_status": "The ENCOS category lists EC-A10020-P1-12, not the P2-24 version, and the maker detail and download pages return no content. A shop gives 360 N·m peak torque where the compilation gives 330 N·m."
     },
     {
       "item": "ENCOS EC-A13720-P1-11.4 (CMP-ACT-076): specifications from the maker",
@@ -397,7 +397,7 @@
       "found": "2026-12-15",
       "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
       "outcome": "pending_verification",
-      "source_status": "The ENCOS categories read do not list EC-A13720-P1-11.4, and the maker detail and download pages return no content. A shop gives 380 N\u00b7m peak torque where the compilation gives 400 N\u00b7m."
+      "source_status": "The ENCOS categories read do not list EC-A13720-P1-11.4, and the maker detail and download pages return no content. A shop gives 380 N·m peak torque where the compilation gives 400 N·m."
     },
     {
       "item": "LKMTech MG4010E-i10B-V3 (CMP-ACT-112): specifications from the maker",
@@ -9214,6 +9214,44 @@
         ]
       },
       "next": "After the UTC reset, check current quota and served rows, then dry-run only the outstanding software, datasets and humanoids-ids scopes. Do not write to the workbook again. No full import."
+    },
+    {
+      "plan_id": "WP-20261221-edion-namba-01",
+      "plan": "ops/weekly-update/plans/WP-20261221-edion-namba-01.json",
+      "editions": [
+        "source:2026-12-18:edion-namba"
+      ],
+      "status": "written",
+      "operations": 3,
+      "cells": 141,
+      "private_cells": 141,
+      "public_plan_sha256": "050a3918f9607931c25dfb16565ba0e01ae5461ce402d1f80d31e351c6c52cb6",
+      "private_payload": {
+        "sha256": "e6b6aaf9e047c4b715a1e2ce760f8763c2a8f934b0d314e717a3c58978cbf4d5",
+        "channel": "Private local writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_merge": "01af9ff379dbcacf9b771f83273a4a0b1099a204",
+        "cells_written": 141,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "neighbour_cells_checked": 141,
+        "neighbours_unchanged": true,
+        "native_table_range": "Deployments!A1:AU718",
+        "workbook_modified_time": "2026-12-21T17:44:38.491Z",
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "method": "Fresh native XLSX export, original tab titles restored, plan readback with previous export",
+        "cells_checked": 141,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "native_style_metadata_checked": true,
+        "google_rendered_visual_inspection": false
+      },
+      "scope": "One retail pilot, three source records. Two functions within one store trial; exact hardware identity and routine post-start operation are not established. Newsletter editorial state unchanged.",
+      "publication_pending": true
     }
   ]
 }

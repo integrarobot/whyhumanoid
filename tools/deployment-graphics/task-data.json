@@ -1678,5 +1678,52 @@
     ],
     "question": "Which models passed repeated tests without operator input?",
     "safety": "Ensure test devices contain no personal customer data."
+  },
+  "edion-namba-humanoid-retail-pilot": {
+    "title": "EDION Namba: press preview and announced store trial",
+    "steps": [
+      [
+        "Announced store trial",
+        "On December 18, EDION announced a trial from December 19 at its Namba store in Osaka. Two trial humanoids have separate roles: counter guidance and selected-product explanations within a designated area.",
+        1
+      ],
+      [
+        "Provider attribution",
+        "Happyell covered the December 18 press preview and attributed the product demonstrator to Donut Robotics and the counter robot to THERE REBO. These are the reporter's provider attributions; EDION's announcement does not identify the exact models.",
+        2
+      ],
+      [
+        "Press demonstration limits",
+        "In MBS's December 18 report, an EDION NEXT manager said preparing explanations for two products took trial and error and that the system could not answer general questions. This describes the press demonstration, without establishing later store performance.",
+        3
+      ],
+      [
+        "Check the store trial",
+        "Obtain dated evidence after the scheduled start, identify both units and record accepted answers, failed requests and staff interventions separately for each function.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "EDION",
+        "Announcement of the Namba humanoid store-guidance trial",
+        "https://www.edion.co.jp/system/files/news-release/pdf/ja/2026-12/20261218_pr_2.pdf",
+        "2026-12-18"
+      ],
+      [
+        "Happyell",
+        "On-site coverage of the EDION Namba press preview",
+        "https://happyell.co.jp/video/UWNh7YZtbdw",
+        "2026-12-18"
+      ],
+      [
+        "MBS News",
+        "EDION humanoid press demonstration and the limits of product explanations",
+        "https://newsdig.tbs.co.jp/articles/mbs/3168609?display=1",
+        "2026-12-18"
+      ]
+    ],
+    "question": "Which exact units served shoppers after the scheduled start, with what staff assistance and measured answer accuracy?",
+    "safety": "Proposed checks: visitor separation, stopping and staff recovery for each unit; network access, audio/video notices, consent and data retention. The sources do not establish these controls."
   }
 }

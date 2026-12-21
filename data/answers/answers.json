@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-162f5895c57a",
+ "snapshot_id": "answers-1cbb8615cdec",
  "inputs": [
   {
    "id": "humanoids",
@@ -2108,17 +2108,17 @@
     }
    ],
    "counts": {
-    "cases_total": 294,
-    "records_total": 714,
-    "customer_records_all": 201,
-    "customer_cases_all": 135,
+    "cases_total": 295,
+    "records_total": 717,
+    "customer_records_all": 202,
+    "customer_cases_all": 136,
     "humanoid_cases": 42,
     "humanoid_cases_exact": 26,
     "humanoid_cases_family": 16,
     "humanoid_customer_records": 67,
     "humanoid_records_publisher_is_org": 40,
-    "unresolved_cases": 93,
-    "unresolved_records": 131,
+    "unresolved_cases": 94,
+    "unresolved_records": 132,
     "humanoid_status": {
      "op": 4,
      "pilot": 24,
@@ -5612,6 +5612,77 @@
     }
    ],
    "unresolved": [
+    {
+     "id": "dep_edion_namba_humanoid_retail_pilot",
+     "path": "/deployments/edion-namba-humanoid-retail-pilot/",
+     "records": 3,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "EDION",
+       "role": "customer_operator",
+       "path": "/companies/edion/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-12-18",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-18",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-18",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": "Humanoid trial units (exact models not disclosed)",
+       "version": "Not disclosed",
+       "text": "Humanoid trial units (exact models not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_edion_namba_pilot_20261218_001",
+       "publisher": "EDION",
+       "title": "EDION announces humanoid store-guidance and product-explanation trial at Namba",
+       "url": "https://www.edion.co.jp/system/files/news-release/pdf/ja/2026-12/20261218_pr_2.pdf",
+       "date": "2026-12-18",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "EDION",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       2
+      ]
+     ],
+     "latest_customer_date": "2026-12-18"
+    },
     {
      "id": "dep_locus_gxo_roermond_gbbrands_2026",
      "path": "/deployments/locus-gxo-roermond-gbbrands-2026/",
@@ -11783,9 +11854,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 93 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 94 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 714 public Deployments records in 294 cases (one case per deployment id). 201 records in 135 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 717 public Deployments records in 295 cases (one case per deployment id). 202 records in 136 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",

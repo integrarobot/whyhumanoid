@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-21T15:38:20.245Z",
+ "snapshot": "2026-12-21T17:44:38.491Z",
  "totals": {
-  "records": 714,
-  "deployments": 294,
-  "organisations": 191
+  "records": 717,
+  "deployments": 295,
+  "organisations": 192
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 90,
-   "pilot": 286,
+   "pilot": 289,
    "ann": 117,
    "unc": 221
   },
@@ -164,6 +164,10 @@
     "records": 3
    },
    {
+    "key": "Retail",
+    "records": 3
+   },
+   {
     "key": "robot_manufacturing",
     "records": 3
    },
@@ -194,12 +198,12 @@
     "records": 20
    },
    {
-    "key": "France",
-    "records": 16
+    "key": "Japan",
+    "records": 18
    },
    {
-    "key": "Japan",
-    "records": 15
+    "key": "France",
+    "records": 16
    },
    {
     "key": "Spain",
@@ -261,7 +265,7 @@
    },
    {
     "key": "2026",
-    "records": 483
+    "records": 486
    },
    {
     "key": "other",
@@ -3209,6 +3213,39 @@
    "country_notes": [
     "Not disclosed"
    ],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 3,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_edion",
+    "name": "EDION"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid trial units (exact models not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "Retail",
+   "countries": [
+    "Japan"
+   ],
+   "country_notes": [],
    "country_multiple": false,
    "years": [
     2026,
@@ -36259,6 +36296,74 @@
     "source_publisher": "Universal Robots",
     "source_url": "https://www.universal-robots.com/case-stories/b-loony-ltd/",
     "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_edion",
+   "slug": "edion",
+   "name": "EDION",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 3
+   },
+   "countries": [
+    "Japan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_edion"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 3,
+    "status": {
+     "op": 0,
+     "pilot": 3,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "Retail"
+    ],
+    "site_countries": [
+     "Japan"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid trial units (exact models not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 3,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "EDION",
+    "robot_recorded": "Humanoid trial units (exact models not disclosed)",
+    "country": "Japan",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "EDION",
+    "source_url": "https://www.edion.co.jp/system/files/news-release/pdf/ja/2026-12/20261218_pr_2.pdf",
+    "publication_date": "2026-12-18",
     "match_level": null
    }
   }

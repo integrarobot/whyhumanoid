@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-21T15:38:20.245Z",
+   "snapshot": "2026-12-21T17:44:38.491Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 322,
-  "humanoid": 129,
+  "all": 323,
+  "humanoid": 130,
   "other": 67,
   "both": 2,
   "not_established": 128,
-  "deployment_cases": 294,
+  "deployment_cases": 295,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -18537,6 +18537,71 @@
    },
    "first_date": null,
    "last_date": null
+  },
+  {
+   "entry_id": "dep_edion_namba_humanoid_retail_pilot",
+   "kind": "deployment_case",
+   "title": "EDION · Humanoid trial units (exact models not disclosed)",
+   "path": "/deployments/edion-namba-humanoid-retail-pilot/",
+   "deployment_case": {
+    "deployment_id": "dep_edion_namba_humanoid_retail_pilot",
+    "path": "/deployments/edion-namba-humanoid-retail-pilot/",
+    "records": 3,
+    "sources": 3,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "EDION"
+   ],
+   "robots": [
+    {
+     "name": "Humanoid trial units (exact models not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Humanoid trial units (exact models not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-18",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-12-18",
+   "last_date": "2026-12-18"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",
