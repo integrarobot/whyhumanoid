@@ -115,6 +115,10 @@ assumptions, scenarios, pilot, decisions, exports and agent grants) opens with a
 3. Tests: `test/planner*.test.js` in `npm test` (routes, revisions and conflicts, the diagnostic flow, delivery, exports,
    agent grants with the MCP client, D1 calls per request, the schema operation).
 
+Industrial Diversification Planner (since 21 Dec 2026, `server/src/planner/industrial/`): private plans per plant in the
+same app (`#industrial`), in the same D1 tables, with no schema operation. Contract, release and rollback in
+`ops/industrial-planner/README.md`.
+
 The full rows published between 16 Nov 2026 (open database) and the paywall stay in this repository's history and in
 copies made then; they cannot be made secret again. See DEPLOYMENT.md, "Exposure of the open-database period".
 

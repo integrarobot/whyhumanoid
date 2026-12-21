@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { seriesBlock } from './series.mjs';
 import { campaignBody } from '../report-campaign-view.mjs';
 import { paths, order as requestPath } from './offer.mjs';
 
@@ -15,7 +16,7 @@ export function deploymentReportBody(lang,t,version) {
   const pdf = `<a class="svc-button secondary" href="${sample}" type="application/pdf" download>${t.casebookCta}</a>`;
   const order = `<a class="svc-button" href="${requestPath}">${t.orderCta}</a>`;
   const orderNote = `<p class="svc-small">${t.orderNote} <a href="/contact/">${l('Escríbenos y lo hablamos.','Contact us to discuss your case.')}</a></p>`;
-  const gallery = [1,6,15,18].map((n,i)=>`<a href="${sample}#page=${n}"><img src="${asset('sample-'+n)('webp')}" width="224" height="317" alt="" loading="lazy"><b>${String(n).padStart(2,'0')} / ${l(['La tarea','Los robots','Los costes','El plan de trabajo'],['The task','Robot choices','Costs','Action plan'])[i]}</b></a>`).join('');
+  const gallery = [1,6,15,18].map((n,i)=>`<a href="${sample}#page=${n}"><img src="${asset('sample-'+n)('webp')}" width="224" height="317" alt="" loading="lazy"><b>${String(n).padStart(2,'0')} / ${l(['El trabajo','Los robots','Los costes','El plan de trabajo'],['The task','Robot choices','Costs','Action plan'])[i]}</b></a>`).join('');
   const feature = `<a class="dv-feature" href="${asset('gxo')('pdf')}"><img src="${asset('gxo')('webp')}" width="82" height="116" alt=""><span><small>GXO · DIGIT · PDF ↗</small>${l('Cómo pasa una cubeta de un robot móvil a una cinta','How a tote gets from a mobile robot to a conveyor')}</span></a>`;
   const rows = cases.map(c=>`<a class="dv-sheet" href="${asset(c.id)('pdf')}" type="application/pdf" download><img loading="lazy" src="${asset(c.id)('webp')}" width="82" height="116" alt=""><span><b>${esc(c.name)}</b>${esc(c[lang][1])}<small>${esc(c[lang][0])} · ↓ PDF</small></span></a>`).join('');
   const book = `<div class="svc-actions"><a class="svc-button secondary" href="${asset('cases')('pdf')}" download>${l('Descargar las diez fichas en un PDF','Download all ten case studies in one PDF')}</a></div>`;
@@ -35,12 +36,13 @@ export function deploymentReportBody(lang,t,version) {
     <form class="dv-request-box" id="deployment-enquiry" method="post" hidden>
     <div class="dv-pair">${['name','email','company','tax','address','postcode'].map((key,i)=>`<div class="dv-field"><label for="lead-${key}">${l(['Persona de contacto','Correo electrónico','Razón social','NIF','Domicilio fiscal y localidad','Código postal'],['Contact name','Email','Legal company name','Tax ID (NIF)','Tax address and town','Postcode'])[i]}</label><input type="${i===1?'email':'text'}" name="${key}" id="lead-${key}" required maxlength="${[100,254,160,40,300,5][i]}"${i===5?' inputmode="numeric" pattern="[0-9]{5}"':''}></div>`).join('')}</div>
     <div class="dv-field"><label for="lead-activity">${l('Actividad de la empresa','Business activity')}</label><textarea id="lead-activity" name="activity" required maxlength="800"></textarea></div>
-    <div class="dv-field"><label for="lead-task">${l('¿Qué tarea quieres estudiar? (opcional)','Which task would you like to assess? (optional)')}</label><textarea id="lead-task" name="task" maxlength="1600"></textarea></div>
-    <label><input type="checkbox" name="area" required> ${l('Confirmo que la empresa tiene su domicilio fiscal en la Península o Baleares.', 'I confirm the company’s tax address is in mainland Spain or the Balearic Islands.')}</label>
+    <div class="dv-field"><label for="lead-task">${l('¿Qué trabajo quieres estudiar? (opcional)','Which task would you like to assess? (optional)')}</label><textarea id="lead-task" name="task" maxlength="1600"></textarea></div>
     <p>${t.amount} · ${t.priceUnit}</p><p>${t.priceNote}</p>
     <p class="svc-small"><a href="/privacy/">${l('Privacidad (en inglés)','Privacy')}</a></p>
     <button type="submit" class="svc-button">${l('Solicitar el cuestionario','Request the questionnaire')}</button></form>
     <p role="status" tabindex="-1" id="enquiry-result"></p>
     <noscript><a href="/contact/">${l('Solicita el cuestionario por correo','Request your questionnaire by email')}</a></noscript></section>`;
-  return campaignBody({lang,t,alternate:paths[t.other.lang],amount:t.amount,order,pdf,orderNote,feature,rows,gallery,calculator,book,inquiry});
+  const featureStudy = seriesBlock(lang,version);
+  const jump = [featureStudy.jump,...t.jump];
+  return campaignBody({lang,t:{...t,jump},caseStudy:featureStudy.body,alternate:paths[t.other.lang],amount:t.amount,order,pdf,orderNote,feature,rows,gallery,calculator,book,inquiry});
 }

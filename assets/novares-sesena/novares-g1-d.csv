@@ -1,0 +1,6 @@
+run,visit,duration_min,parts_packed,parts_received,packed_pct,ci95_low_pct,ci95_high_pct,successful_grasps,grasp_attempts,shoulder_c,temperature_relation,source
+1,1,36,90,97,92.8,85.6952,97.0495,,,100,peak,https://bleu-robotics.com/blog/novares-packing-1-hour-trial
+2,1,65,206,207,99.5,97.3379,99.9878,207,213,80,upper_bound,https://bleu-robotics.com/blog/novares-packing-1-hour-trial
+3,2,87,,,97.7,,,,,,,https://bleu-robotics.com/blog/novares-packing-1-hour-trial
+4,2,36,,,98.9,,,,,,,https://bleu-robotics.com/blog/novares-packing-1-hour-trial
+5,2,97,252,253,99.6,97.8176,99.9900,252,258,72,upper_bound,https://bleu-robotics.com/blog/novares-packing-1-hour-trial

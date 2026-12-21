@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261221-1134-novares-sesena",
+  "tarea": "Informe bilingüe sobre el Unitree G1-D en Novares, Seseña",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T11:34:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Caso en profundidad en ambas páginas de informes. Cinco ensayos, gráficos interactivos y propuesta de evaluación por turno con seguridad y costes.",
+    "Dos PDF de seis páginas y el CSV de los ensayos. Conservadas las diez fichas anteriores y las condiciones comerciales."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/novares-sesena/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/novares-sesena/"
+    },
+    {
+      "etiqueta": "PR 1017",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1017"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en a8a5646a08. Fusión 7cc5d7edac. Pages 50781146900 completado."
+  ],
+  "verificaciones": [
+    "38 pruebas locales. 11 comprobaciones HTTP y 12 recorridos públicos de navegador, cuatro sin JavaScript. Recalculados los tres intervalos con datos suficientes."
+  ],
+  "pendientes": [
+    "Faltan datos de turnos completos, intervenciones y coste por pieza aceptada. El informe identifica esos límites."
+  ],
+  "siguiente_accion": "whyhumanoid revisará la conclusión si se publican datos de operación por turno."
+}

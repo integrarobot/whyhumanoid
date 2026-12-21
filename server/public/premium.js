@@ -70,12 +70,13 @@
     const me = state.me;
     const view = parseHash()?.view;
     placeSearch();
-    const planner = ['planner', 'opsPlanner'].includes(view);
+    const industrial = view === 'industrial';
+    const planner = ['planner', 'opsPlanner', 'industrial'].includes(view);
     const reports = ['reports', 'order', 'request'].includes(view) || planner;
-    document.title = view === 'search' ? 'Search · whyhumanoid' : planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
-    $('acc-anon-title').textContent = planner ? 'Deployment Planner' : reports ? 'Request a company report' : 'The full Why Humanoid? database';
+    document.title = view === 'search' ? 'Search · whyhumanoid' : industrial ? 'Industrial Diversification Planner · Why Humanoid?' : planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
+    $('acc-anon-title').textContent = industrial ? 'Sign in to save your plans' : planner ? 'Deployment Planner' : reports ? 'Request a company report' : 'The full Why Humanoid? database';
     $('access-data-copy').hidden = reports;
-    $('access-report-copy').hidden = !reports;
+    $('access-report-copy').hidden = !reports || industrial;
     $('access').hidden = reports && Boolean(me);
     $('gs-form').hidden = reports;
     $('db-index').hidden = reports;
@@ -975,6 +976,8 @@
     // WH-EVAL3: a published benchmark result's link into an acceptance-trial draft: #planner/acceptance/<result_id>.
     if ((m = /^planner\/acceptance\/(res-[a-z0-9-]{1,200})$/.exec(h))) return { view: 'planner', id: null, tab: null, acceptanceResult: m[1] };
     if ((m = /^planner(?:\/(case_[A-Za-z0-9_-]{6,64})(?:\/([a-z]+))?)?(?:\?.*)?$/.exec(h))) return { view: 'planner', id: m[1] ?? null, tab: m[2] ?? null };
+    // Industrial Diversification Planner (21 Dec 2026): #industrial, #industrial/<plan or example>[/<section>[/<card or version>]].
+    if ((m = /^industrial(?:\/(idp_[A-Za-z0-9_-]{6,64}|example-(?:machining|plastics))(?:\/([a-z]+)(?:\/([A-Za-z0-9_-]{1,80}))?)?)?$/.exec(h))) return { view: 'industrial', id: m[1] ?? null, tab: m[2] ?? null, sub: m[3] ?? null };
     if ((m = /^ops\/planner\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'opsPlanner', id: m[1] };
     if ((m = /^oauth\/(moa_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'oauth', id: m[1] };
     if (h === 'keys') return { view: 'keys' };
@@ -1001,6 +1004,7 @@
     if (plDlg?.open) plCloseDlg(true);
     // Every pending Planner change lands in its own case before another view (or case) is drawn.
     await plFlush();
+    if (window.IDPApp) { window.IDPApp.leave(); await window.IDPApp.flush(); }
     const r = parseHash() || { view: 'dataset', id: 'deployments' };
     renderAccess();
     if (r.view === 'robot') await showRobot(r.id);
@@ -1014,6 +1018,7 @@
     else if (r.view === 'updates') await showUpdates(r.query);
     else if (r.view === 'case') await showCase(r.id, r.update);
     else if (r.view === 'planner') await showPlanner(r);
+    else if (r.view === 'industrial') await showIndustrial(r);
     else if (r.view === 'opsPlanner') await showOpsPlanner(r.id);
     else if (r.view === 'oauth') await showOAuth(r.id);
     else if (r.view === 'keys') await showKeys();
@@ -2635,7 +2640,7 @@
       <label>Acquisition <select data-econ="scenarios.${i}.kind" data-part="raw"><option value="purchase"${sc.kind === 'purchase' ? ' selected' : ''}>Purchase</option><option value="raas"${sc.kind === 'raas' ? ' selected' : ''}>Robots as a service (RaaS)</option></select></label>
       <label>Capacity entered as <select data-econ="scenarios.${i}.capacity_mode" data-part="raw"><option value="observed"${sc.capacity_mode === 'observed' ? ' selected' : ''}>Observed accepted units per hour</option><option value="factored"${sc.capacity_mode === 'factored' ? ' selected' : ''}>Availability, use, rate and accepted fraction</option></select></label>
       ${E.scenario_fields.filter((s) => !(sc.kind === 'purchase' && /^raas\./.test(s.path)) && !(sc.kind === 'raas' && /^purchase\./.test(s.path))).map((s) => num(s, sc, `scenarios.${i}.`)).join('')}</fieldset>`;
-    return `<fieldset class="q-f pl-econ" data-economics><legend>Scenario inputs</legend><p class="q-hint">One task, one currency, one period. Leave unknown values empty: they stay unknown and the results that need them are marked as not estimable. Released hours are not cash savings unless you say how they turn into cash.</p>
+    return `<fieldset class="q-f pl-econ" data-economics><legend>Scenario inputs</legend><p><a href="https://whyhumanoid.com/deployments/#deal-model" target="_blank" rel="noopener noreferrer">Check the contract from both sides in a separate calculator</a>. Copy only non-sensitive assumptions. No project data is transferred.</p><p class="q-hint">One task, one currency, one period. Leave unknown values empty: they stay unknown and the results that need them are marked as not estimable. Released hours are not cash savings unless you say how they turn into cash.</p>
       <div class="pl-econ-f"><label>Currency <input type="text" maxlength="3" data-econ="currency" data-part="raw" value="${esc(f.currency)}"></label><label>Task <input type="text" maxlength="500" data-econ="task.name" data-part="raw" value="${esc(f.task.name || '')}"></label><label>Unit <input type="text" maxlength="500" data-econ="task.unit" data-part="raw" value="${esc(f.task.unit || '')}"></label><label>Accepted result <input type="text" maxlength="500" data-econ="task.acceptance" data-part="raw" value="${esc(f.task.acceptance || '')}"></label></div>
       ${E.task_fields.concat(E.baseline_fields).map((s) => num(s, f, '')).join('')}
       ${f.scenarios.map(scen).join('')}${err}</fieldset>`;
@@ -4004,12 +4009,37 @@
     drawRecords();say('Ready. Choose a source; the original stays on this device.');
   }
 
+  // ---- Industrial Diversification Planner (21 Dec 2026, assets/industrial-planner/) ----
+  // Its files load the first time the section opens. IDP_V changes with their content (tools/test-industrial-planner.mjs).
+  const IDP_V = '07bea4b36e5b';
+  const plSwitch = '<nav class="pl-tabs" aria-label="Planners"><a href="#planner" aria-current="page">Deployment Planner</a><a href="#industrial">Industrial Diversification Planner</a></nav>';
+  let idpFiles = null;
+  function idpLoad() {
+    if (window.IDPApp) return Promise.resolve();
+    const add = (tag, attrs) => new Promise((resolve, reject) => { const n = Object.assign(document.createElement(tag), attrs); n.onload = resolve; n.onerror = () => { n.remove(); reject(new Error('not loaded')); }; document.head.append(n); });
+    idpFiles ??= (async () => {
+      await add('link', { rel: 'stylesheet', href: `/assets/industrial-planner/app.css?v=${IDP_V}` });
+      for (const f of ['economics-core', 'industrial-planner/text', 'industrial-planner/model', 'industrial-planner/calc', 'industrial-planner/fonts', 'industrial-planner/report', 'industrial-planner/examples', 'industrial-planner/app']) await add('script', { src: `/assets/${f}.js?v=${IDP_V}` });
+    })().catch((e) => { idpFiles = null; throw e; });
+    return idpFiles;
+  }
+  async function showIndustrial(r) {
+    const panel = $('db-panel');
+    mark('planner');
+    const t = claim('Industrial Diversification Planner');
+    try { await idpLoad(); } catch { if (!stale(t)) { loaded(); panel.innerHTML = '<h2 id="db-title">Industrial Diversification Planner</h2><p class="db-empty">The Planner could not be loaded. Reload the page to try again.</p>'; } return; }
+    if (stale(t)) return;
+    loaded();
+    await window.IDPApp.mount(panel, { api, signedIn: () => state.session, price: () => state.plan?.plan?.price || 'US$100 per year' }, r);
+  }
+  addEventListener('beforeunload', (e) => { if (window.IDPApp?.busy()) { window.IDPApp.flush(); e.preventDefault(); e.returnValue = ''; } });
+
   // ---- Views ----
   async function showPlanner(r) {
     const panel = $('db-panel');
     mark('planner');
     const t = claim('Deployment Planner');
-    if (!state.session) { if (r.compareDep) pdStore(r.compareDep); loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2>' + (r.acceptanceResult ? `<p>Sign in with your email to plan an acceptance trial from the published result <b>${esc(r.acceptanceResult)}</b> in one of your projects. Drafts open with an active Planner.</p>` : '') + (r.compareDep ? `<p>Sign in with your email to compare <b>${esc(r.compareDep)}</b> with one of your projects. No subscription is needed; the comparison uses the evidence your access allows. After signing in, you return here.</p>` : '') + '<p>Lead a robot deployment for your company or a client in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a> · <a href="https://whyhumanoid.com/planner/agents/">AGENTE and PERSONA agent packages</a></p>'; return; }
+    if (!state.session) { if (r.compareDep) pdStore(r.compareDep); loaded(); panel.innerHTML = plSwitch + '<h2 id="db-title">Deployment Planner</h2>' + (r.acceptanceResult ? `<p>Sign in with your email to plan an acceptance trial from the published result <b>${esc(r.acceptanceResult)}</b> in one of your projects. Drafts open with an active Planner.</p>` : '') + (r.compareDep ? `<p>Sign in with your email to compare <b>${esc(r.compareDep)}</b> with one of your projects. No subscription is needed; the comparison uses the evidence your access allows. After signing in, you return here.</p>` : '') + '<p>Lead a robot deployment for your company or a client in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a> · <a href="https://whyhumanoid.com/planner/agents/">AGENTE and PERSONA agent packages</a></p>'; return; }
     if (!(await plModel())) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p class="db-empty">The Planner could not be loaded. Reload the page to try again.</p>'; return; }
     if (stale(t)) return;
     if (r.compareDep) { pdStore(null); return plCompareChooser(r.compareDep, t); }
@@ -4032,7 +4062,7 @@
     const cases = r.status === 200 ? r.data.cases : [];
     const pl = { active: 'Planner open', pending: 'Diagnostic paid · Planner opens at delivery', none: 'Free workspace' };
     const clientProjects = PL.model.agent_intake_enabled === true;
-    $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>Start by describing the task and adding evidence about how it works today. When the plan is open, compare the cost of each option, assign preparation and decide what the pilot must prove. A subscription opens planning for your cases. A delivered Custom Report opens and populates the plan from the same case. <a href="https://whyhumanoid.com/deployment-planner/">How the Planner works and an example</a></p><p><a href="https://whyhumanoid.com/planner/agents/">AGENTE and PERSONA workflows and downloads</a></p></div></div>` +
+    $('db-panel').innerHTML = plSwitch + `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>Start by describing the task and adding evidence about how it works today. When the plan is open, compare the cost of each option, assign preparation and decide what the pilot must prove. A subscription opens planning for your cases. A delivered Custom Report opens and populates the plan from the same case. <a href="https://whyhumanoid.com/deployment-planner/">How the Planner works and an example</a></p><p><a href="https://whyhumanoid.com/planner/agents/">AGENTE and PERSONA workflows and downloads</a></p></div></div>` +
       `<form id="pl-new" class="pl-add pl-new"><label><span class="lbl">Project name</span><input name="name" type="text" maxlength="200" required placeholder="For example: packing line, store-to-ward deliveries"></label><label><span class="lbl">Objective (optional)</span><input name="objective" type="text" maxlength="4000"></label>${clientProjects ? `<label><span class="lbl">Deployment company or client (optional)</span><input name="client" type="text" maxlength="200"></label><label><span class="lbl">Planning role</span><select name="planning_role"><option value="company">Deployment company</option><option value="integrator">Integrator for a client</option><option value="consultant">Consultant</option><option value="other">Other project lead</option></select></label><label><span class="lbl">Your organisation (optional)</span><input name="planning_organisation" type="text" maxlength="200"></label>` : ''}<button class="btn" type="submit">Create a case</button></form>` +
       (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.client ? `<p class="lbl">Client: ${esc(c.client)}${c.planning_organisation ? ` · Led by ${esc(c.planning_organisation)}` : ''}</p>` : ''}${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
         `<p class="pl-figs">${c.planner === 'active' ? `<span>${c.overview.actions.open} open actions</span><span class="${c.overview.actions.overdue ? 'bad' : ''}">${c.overview.actions.overdue} overdue</span><span class="${c.overview.actions.blocked ? 'warn' : ''}">${c.overview.actions.blocked} blocked</span><span>${c.overview.next_milestone ? `Next milestone: ${esc(c.overview.next_milestone.title)}, ${esc(plFmtDate(c.overview.next_milestone.due_on))}` : 'No upcoming milestone'}</span>` : ''}<span>${c.overview.open_questions} open questions</span><span>${c.overview.requirement_unknowns} requirements with unknowns</span></p>` +
@@ -4797,6 +4827,8 @@
     if (signingOut) return;
     // Planner changes still waiting are sent first; a failed one is not dropped silently.
     await plFlush();
+    await window.IDPApp?.flush();
+    if (window.IDPApp?.busy() && !confirm('Some changes to an industrial plan could not be saved. Sign out anyway and lose them?')) return;
     if ([...PLC.values()].some((c) => c.failed.size) && !confirm('Some Planner changes could not be saved. Sign out anyway and lose them?')) return;
     if (PC_EDIT?.dirty && !confirm('This supplier record has not been saved. Sign out and discard it?')) return;
     signingOut = true;
@@ -4808,6 +4840,7 @@
         return;
       }
       state.session = false; state.me = null;
+      window.IDPApp?.reset();
       plAsstReset(); // no answer, question or conversation of this account survives sign-out
       PC_EDIT = null; // private supplier drafts do not survive sign-out
       notice(message);
@@ -4823,7 +4856,7 @@
   // acceptance-trial returns, #planner/acceptance/<result> and #planner/<case>/acceptance?result=<result>, exactly.
   function rememberReportDestination() {
     try {
-      if (['reports', 'order', 'request', 'planner', 'oauth'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
+      if (['reports', 'order', 'request', 'planner', 'industrial', 'oauth'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
       else localStorage.removeItem('wh_report_login_return');
     } catch { /* sign-in still works when storage is unavailable */ }
   }
@@ -4831,7 +4864,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
       localStorage.removeItem('wh_report_login_return');
-      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?|planner\/acceptance\/res-[a-z0-9-]{1,200}|planner\/case_[A-Za-z0-9_-]{6,64}\/acceptance\?result=res-[a-z0-9-]{1,200})$/.test(saved.hash)) return saved.hash;
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?|industrial(?:\/(?:idp_[A-Za-z0-9_-]{6,64}|example-(?:machining|plastics))(?:\/[a-z]+(?:\/[A-Za-z0-9_-]{1,80})?)?)?|planner\/acceptance\/res-[a-z0-9-]{1,200}|planner\/case_[A-Za-z0-9_-]{6,64}\/acceptance\?result=res-[a-z0-9-]{1,200})$/.test(saved.hash)) return saved.hash;
     } catch { /* ignore invalid or unavailable storage */ }
     return '';
   }

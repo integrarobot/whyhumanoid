@@ -175,7 +175,7 @@ export function readableRefs(text, registry, view, counter) {
 }
 
 // Removes links that are not destinations returned in this request (tools) or recorded in this case.
-function stripLinks(text, allowed, counter) {
+export function stripLinks(text, allowed, counter) {
   return text.replace(URL_RE, (u) => {
     const clean = u.replace(/[.,;:!?]+$/, '');
     if (allowed.has(clean)) return u;
@@ -226,14 +226,14 @@ export function validateAnswer(raw, view, registry) {
 }
 
 // Validates the request body (after the owner check). Returns the normalised question.
-export function checkQuestion(body) {
+export function checkQuestion(body, { sections = SECTIONS, chips = CHIPS } = {}) {
   const question = typeof body.question === 'string' ? body.question.trim() : '';
   const chip = body.chip === undefined || body.chip === null ? null : body.chip;
-  if (chip !== null && !Object.hasOwn(CHIPS, chip)) throw new HttpError(400, 'invalid_chip');
-  const text = question || (chip ? CHIPS[chip] : '');
+  if (chip !== null && !Object.hasOwn(chips, chip)) throw new HttpError(400, 'invalid_chip');
+  const text = question || (chip ? chips[chip] : '');
   if (!text) throw new HttpError(400, 'question_required');
   if (text.length > 2000) throw new HttpError(400, 'question_too_long');
-  if (!SECTIONS.includes(body.section)) throw new HttpError(400, 'invalid_section');
+  if (!sections.includes(body.section)) throw new HttpError(400, 'invalid_section');
   if (body.consent !== true) throw new HttpError(400, 'consent_required');
   if (body.revision !== undefined && !Number.isInteger(body.revision)) throw new HttpError(400, 'invalid_revision');
   return text;
@@ -243,18 +243,34 @@ export function checkQuestion(body) {
 // catalogueAccess } (config: the Planner right of the owner's case, entitlementOf; catalogueAccess: the caller's own
 // access decision, entitlements.accessOf, for the catalogue scope of the tools).
 export async function askAssistant(deps, { account, row, body, now }) {
-  const { db, provider, settings, log } = deps;
+  const { db } = deps;
   const question = checkQuestion(body);
   const view = await caseView(db, row, now, { events: 20, config: deps.config ?? null });
   const recordId = checkRecord(view, body.record_id);
   const draft = checkDraft(view, body.draft);
   const history = checkHistory(body.history);
+  const context = caseContext(view, { section: body.section, recordId });
+  const data = `<case_data>\n${JSON.stringify(context)}\n</case_data>${draft ? `\n<unsaved_draft>\n${JSON.stringify(draft)}\n</unsaved_draft>` : ''}`;
+  const { answer, usage, catalogueScope } = await runExchange(deps, { account, caseId: row.id, now, instructions: INSTRUCTIONS, schema: ANSWER_SCHEMA, data, question, history, validate: (raw, registry) => validateAnswer(raw, view, registry) });
+  return {
+    case_id: row.id, case_revision: view.case.revision, section: body.section, record_id: recordId, question,
+    used_unsaved_draft: Boolean(draft), catalogue_scope: catalogueScope,
+    ...answer,
+    basis_labels: BASIS_LABELS,
+    usage,
+    notice: 'Drafted by an AI model from your case and the catalogue. Check it before you rely on it: it is not a professional review and changes nothing in your plan.',
+  };
+}
+
+// The bounded exchange itself, shared with the Industrial Diversification Planner (../industrial/assistant.js): the
+// caller's catalogue scope, the budget reservation before every provider call, the read-only tools and the settlement.
+// validate(raw, registry) returns the checked answer, or null when it is not usable.
+export async function runExchange(deps, { account, caseId, now, instructions, schema, data, question, history, validate }) {
+  const { db, provider, settings, log } = deps;
   const access = await deps.catalogueAccess(account.accountId, now);
   const scope = access?.active ? 'full' : 'preview';
   const fullReason = access?.source === 'internal' ? 'internal access' : 'data subscription';
   const registry = createRegistry();
-  const context = caseContext(view, { section: body.section, recordId });
-  const data = `<case_data>\n${JSON.stringify(context)}\n</case_data>${draft ? `\n<unsaved_draft>\n${JSON.stringify(draft)}\n</unsaved_draft>` : ''}`;
   const input = [
     ...history.map((h) => ({ role: h.role, content: h.text })),
     { role: 'user', content: `${data}\n\n<question>\n${question}\n</question>` },
@@ -265,7 +281,7 @@ export async function askAssistant(deps, { account, row, body, now }) {
     const last = round >= settings.maxToolRounds;
     const request = {
       model: settings.model,
-      instructions: INSTRUCTIONS,
+      instructions,
       input,
       tools: TOOL_DEFS,
       tool_choice: last ? 'none' : 'auto',
@@ -278,12 +294,12 @@ export async function askAssistant(deps, { account, row, body, now }) {
       // reasoning comes back with each response and is returned with the tool outputs on the next call of the loop.
       store: false,
       include: ['reasoning.encrypted_content'],
-      text: { format: { type: 'json_schema', name: 'planning_assistant_answer', strict: true, schema: ANSWER_SCHEMA } },
+      text: { format: { type: 'json_schema', name: 'planning_assistant_answer', strict: true, schema } },
     };
     // A request over the adapter's size limit is refused here, before any reservation or paid call.
     if (new TextEncoder().encode(JSON.stringify(request)).byteLength > MAX_REQUEST_BYTES) throw new AssistantError(413, 'assistant_context_too_large', { retryable: false });
     const estimate = estimateTokens(request, settings.maxOutputTokens);
-    const held = await reserveCall(db, { accountId: account.accountId, caseId: row.id, tokens: estimate, now, settings });
+    const held = await reserveCall(db, { accountId: account.accountId, caseId, tokens: estimate, now, settings });
     if (!held.ok) {
       if (held.reason === 'busy') throw new AssistantError(429, 'assistant_busy', { retryable: true });
       throw new AssistantError(429, 'assistant_limit_reached', { scope: held.reason, retryable: false, resets_at: (Math.floor(now / 86400) + 1) * 86400 });
@@ -323,15 +339,8 @@ export async function askAssistant(deps, { account, row, body, now }) {
       }
       continue;
     }
-    const answer = validateAnswer(outputText(resp), view, registry);
+    const answer = validate(outputText(resp), registry);
     if (!answer) throw new AssistantError(502, 'assistant_invalid_output', { retryable: true });
-    return {
-      case_id: row.id, case_revision: view.case.revision, section: body.section, record_id: recordId, question,
-      used_unsaved_draft: Boolean(draft), catalogue_scope: scope === 'full' ? (access.source === 'internal' ? 'internal' : 'subscription') : 'public',
-      ...answer,
-      basis_labels: BASIS_LABELS,
-      usage: { provider_calls: calls, tokens },
-      notice: 'Drafted by an AI model from your case and the catalogue. Check it before you rely on it: it is not a professional review and changes nothing in your plan.',
-    };
+    return { answer, usage: { provider_calls: calls, tokens }, catalogueScope: scope === 'full' ? (access.source === 'internal' ? 'internal' : 'subscription') : 'public' };
   }
 }

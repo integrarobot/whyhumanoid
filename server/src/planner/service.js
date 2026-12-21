@@ -24,6 +24,10 @@ import { FREE_KINDS, KINDS, MAX_CASES_PER_ACCOUNT, MAX_ITEMS_PER_CASE, PHASES, L
 export const DIAGNOSTIC_SERVICE = 'humanoid-adoption-assessment';
 export const OWNER_PHASES = ['exploring', 'planning', 'pilot', 'scaling', 'paused'];
 const MAX_CONTEXT_BYTES = 160_000;
+// Industrial Diversification Planner plans (./industrial/plans.js) share these tables under their own id prefix. They are
+// never a Deployment Planner case: not listed, counted, read, granted or diagnosed as one.
+export const INDUSTRIAL_PREFIX = 'idp_';
+const DEPLOYMENT_ONLY = `substr(id, 1, 4) != '${INDUSTRIAL_PREFIX}'`;
 
 // The context of a case is the company and operating part of the diagnostic intake (same fields, same validation):
 // the candidate tasks come from the task records, and the authorisation is given when the diagnostic is requested.
@@ -50,7 +54,7 @@ export const economicsResults = (file) => {
 export async function findCase(db, caseId, accountId) {
   const row = await db.prepare('SELECT * FROM planner_cases WHERE id = ?').bind(caseId).first();
   // Another account's case answers exactly like a missing one.
-  if (!row || (accountId && row.account_id !== accountId)) throw new HttpError(404, 'case_not_found');
+  if (!row || row.id.startsWith(INDUSTRIAL_PREFIX) || (accountId && row.account_id !== accountId)) throw new HttpError(404, 'case_not_found');
   return row;
 }
 
@@ -134,7 +138,7 @@ export function validateContext(raw) {
 export async function createCase(db, account, body, now) {
   const name = text(body.name, LIMITS.text, 'name', true);
   const objective = text(body.objective ?? '', LIMITS.paragraph, 'objective') ?? '';
-  const n = await db.prepare('SELECT COUNT(*) AS n FROM planner_cases WHERE account_id = ? AND archived_at IS NULL').bind(account.accountId).first();
+  const n = await db.prepare(`SELECT COUNT(*) AS n FROM planner_cases WHERE account_id = ? AND archived_at IS NULL AND ${DEPLOYMENT_ONLY}`).bind(account.accountId).first();
   if (Number(n?.n ?? 0) >= MAX_CASES_PER_ACCOUNT) throw new HttpError(409, 'case_limit_reached');
   const id = newId('case');
   const context = body.context === undefined ? {context:{}} : validateContext(body.context);
@@ -363,8 +367,8 @@ export async function listCases(db, accountId, now, { caseIds = null, config = n
   const day = today(now);
   // Internal access of the account opens every case it owns (entitlementOf above).
   const accountAccess = await accessOfAccountId(db, config, accountId, now);
-  const { results: cases } = await db.prepare('SELECT id, name, objective, phase, revision, context_json, updated_at, archived_at FROM planner_cases WHERE account_id = ? ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100').bind(accountId).all();
-  const owned = "case_id IN (SELECT id FROM planner_cases WHERE account_id = ?)";
+  const { results: cases } = await db.prepare(`SELECT id, name, objective, phase, revision, context_json, updated_at, archived_at FROM planner_cases WHERE account_id = ? AND ${DEPLOYMENT_ONLY} ORDER BY archived_at IS NOT NULL, updated_at DESC LIMIT 100`).bind(accountId).all();
+  const owned = `case_id IN (SELECT id FROM planner_cases WHERE account_id = ? AND ${DEPLOYMENT_ONLY})`;
   const { results: rights } = await db.prepare(`SELECT case_id, status, term_ends_at FROM planner_entitlements WHERE ${owned}`).bind(accountId).all();
   const { results: counts } = await db.prepare(`SELECT case_id,
       SUM(kind = 'action') AS actions, SUM(kind = 'action' AND status = 'done') AS done, SUM(kind = 'action' AND status = 'blocked') AS blocked,

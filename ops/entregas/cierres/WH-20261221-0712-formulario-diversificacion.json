@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261221-0712-formulario-diversificacion",
+  "tarea": "Solicitud del informe de diversificación industrial",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T07:12:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Eliminada la casilla de declaración territorial. Se conserva la validación del código postal.",
+    "La confirmación aparece debajo del título y la página sube al principio."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Formulario",
+      "url": "https://whyhumanoid.com/es/diversificacion-industrial/solicitud/"
+    },
+    {
+      "etiqueta": "PR 1014",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1014"
+    }
+  ],
+  "despliegue": [
+    "Pages 50740799923 completado en 0372abc5a9922c87e6855f467a22bb23737bdce8"
+  ],
+  "verificaciones": [
+    "Seis pruebas locales y simulación de fallo y reintento en la web pública a 375 y 1440 px. Sin envío real."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener el envío habitual del cuestionario por correo."
+}

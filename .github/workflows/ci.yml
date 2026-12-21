@@ -116,10 +116,14 @@ jobs:
         run: node --no-warnings tools/export-robot-history.mjs --check
       - name: Deployment case history (optional Deployment Updates tab; public projection only, append-only receipts; absent until its first reviewed export)
         run: node --no-warnings tools/export-deployment-updates.mjs --check
+      - name: Buyers and orders (reviewed commercial evidence; no plan counted as a sale, no paid field, every public case and programme covered)
+        run: node --no-warnings tools/commercial-evidence.mjs --check && node --no-warnings --test tools/test-commercial-evidence.mjs tools/test-deal-economics.mjs
       - name: Other Robots atlas (six optional tabs, strict JSON cells, vocabularies, references, sources; valid before its first export) and the icon-led task, family and category navigation
         run: node --no-warnings tools/export-other-robots.mjs --check && node --no-warnings --test tools/test-other-robots.mjs tools/test-nav-icons.mjs && node --no-warnings tools/export-robot-scope.mjs --check && node --no-warnings --test tools/test-robot-scope.mjs
       - name: Commercial offers (four optional tabs, contract 1.0.0, versions, references, sources; no unknown price as zero; comparisons without totals unless complete)
         run: node --no-warnings tools/export-offers.mjs --check && node --no-warnings --test tools/test-offers.mjs
+      - name: Industrial Diversification Planner core (record model, calculations, versions, reports in English and Spanish, two fictional plants, app file version)
+        run: node --no-warnings --test tools/test-industrial-planner.mjs
       - name: Robot tasks and agent capabilities (dated sources, published references and pages, explicit unknowns; Software and For agents sections)
         run: node --no-warnings tools/capabilities.mjs --check && node --no-warnings --test tools/test-capabilities.mjs
       - name: Actuation supply chain pilot (four optional tabs, evidence distinctions, published product references, sources; page, entry links and passport back links)
@@ -186,6 +190,8 @@ jobs:
         run: node tools/verify-planner-physics.mjs --extended
       - name: Work scope, deployment applicability and intervention economics (fictional local browser flow, WH-PD3)
         run: node --no-warnings tools/verify-pd3.mjs
+      - name: Industrial Diversification Planner in the app (fictional local browser flow, free and paid account, published CSP, 320 px)
+        run: node --no-warnings tools/verify-industrial-planner.mjs
       - name: Answers and citations (derivations, recorded robot identity, Deployments status caveat, ledger history, public data guard; browser copy, fallback, day rollover, 320 px)
         run: node --no-warnings --test tools/test-answers.mjs && node tools/verify-answers.mjs
       - name: Agent access with the real clients over HTTP (CLI process, official MCP client; subscriber, visitor, revoked key)
