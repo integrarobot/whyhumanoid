@@ -1192,8 +1192,8 @@ function deploymentsCategory(model) {
   const body = renderDeploymentsCategory({
     cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
     head: categoryHead(c, model, '', `<aside class="note" aria-label="Robot deployment report">
-<strong>Which robot could handle your task?</strong> Compare robots, integrators and costs. Get a pilot plan for your site. EUR 1,000 plus VAT per company, payable by bank transfer. We deliver within 7 days of receiving your completed questionnaire. No subscription required.
-<div class="cta"><a href="${deploymentPaths.en}${deploymentOrder}">Request the questionnaire</a> <a href="${deploymentPaths.en}">Report and 10 examples</a> <a href="${deploymentPaths.es}" lang="es" hreflang="es">Informe en español</a></div>
+<strong>Which robot could work at your company?</strong> <span class="study-description">Compare robots, integrators and costs. Get a study with a robot deployment plan tailored to your company’s needs.</span>
+<div class="cta"><a href="${deploymentPaths.en}${deploymentOrder}">Request a study</a> <a href="${deploymentPaths.es}" lang="es" hreflang="es">Informe en español</a></div>
 </aside>`), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
