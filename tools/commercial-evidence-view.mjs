@@ -28,7 +28,7 @@ function eventHtml(e) {
     e.value ? `<div><dt>Value</dt><dd>${esc(e.value.text)}</dd></div>` : '',
     e.terms ? `<div><dt>Terms</dt><dd>${esc(e.terms)}</dd></div>` : '',
   ].join('');
-  return `<li id="${esc(e.event_id)}" class="cx-ev cx-ax-${esc(e.axis)}"><p class="cx-ev-h"><b>${esc(EVENT_KINDS[e.kind].label)}</b> <time datetime="${esc(e.source.published)}">${esc(dayText(e.source.published))}</time></p>
+  return `<li id="${esc(e.event_id)}" class="cx-ev cx-ax-${esc(e.axis)}"><p class="cx-ev-h"><b>${esc(EVENT_KINDS[e.kind].label)}</b> ${e.source.published ? `<time datetime="${esc(e.source.published)}">${esc(dayText(e.source.published))}</time>` : 'Undated source'}</p>
 <p>${esc(e.statement)}</p>${facts ? `<dl class="dc-kv">${facts}</dl>` : ''}${e.quantities.length ? `<ul class="cx-qs">${e.quantities.map(quantityHtml).join('')}</ul>` : ''}
 <p class="dim">Source: ${sourceHtml(e.source)}</p></li>`;
 }
@@ -44,7 +44,7 @@ function relationshipHtml(r, caseNames) {
 <h3 class="dc-h"><a href="#${esc(r.relationship_id)}">${esc(r.buyer)}${r.context === 'own_operations' ? '' : ` <span class="dim">and</span> ${esc(r.supplier)}`}</a></h3>
 <div class="cx-axes">
 <div><h4>Commitment</h4><p>${badge(r.commitment.state)}</p>${head ? `<p class="dim">${sourceHtml(head.source)}</p>` : `<p class="dim">${r.commitment.state === 'own_operations' ? 'No outside buyer is involved.' : 'The public sources reviewed do not state one.'}</p>`}</div>
-<div><h4>Operation</h4><ul class="cx-ops">${r.cases.map((c) => `<li><span class="st ${esc(c.status)}">${esc(c.status_detail)}</span> <a href="${esc(c.path)}">${esc(caseNames.get(c.case_id))}</a> <span class="dim cx-when">${c.status_as_of ? esc(dayText(c.status_as_of)) : 'source date unknown'}</span></li>`).join('')}</ul></div>
+<div><h4>Operation</h4><ul class="cx-ops">${r.cases.map((c) => `<li><span class="st ${esc(c.status)}">${esc(c.status_detail)}</span> <a href="${esc(c.path)}">${esc(caseNames.get(c.case_id))}</a>${c.outside_programme ? ' (separate case outside the listed programme)' : ''} <span class="dim cx-when">${c.status_as_of ? esc(dayText(c.status_as_of)) : 'source date unknown'}</span></li>`).join('')}</ul></div>
 <div><h4>What changed</h4>${changes.length ? `<ul class="cx-ops">${changes.map((e) => `<li><a href="#${esc(e.event_id)}">${esc(EVENT_KINDS[e.kind].label)}</a> <span class="dim">${esc(dayText(e.source.published))}</span></li>`).join('')}</ul>` : '<p class="dim">No extension, renewal, closure or replacement found.</p>'}</div>
 </div>
 <dl class="dc-kv cx-facts">
@@ -88,8 +88,8 @@ export function renderCommercialPage(s) {
   return `<p class="kicker">Deployments</p>
 <h1>Buyers and orders</h1>
 <p class="lede">See who has committed to using robots, what they agreed, and whether the robots are working. Search all ${s.counts.cases} public cases, or read the ${s.counts.relationships} buyer and supplier relationships reviewed so far.</p>
-<ul class="cx-score"><li><b>${contracts}</b><span>relationships with a contract, order or award stated</span></li><li><b>${s.counts.changes.extension}</b><span>with an extension reported</span></li><li><b>${s.counts.changes.planned_expansion}</b><span>with an expansion only planned</span></li><li><b>${s.counts.changes.renewal + s.counts.changes.repeat_purchase}</b><span>with a renewal or repeat purchase stated by the buyer</span></li></ul>
-<p class="key">Groups can overlap. Letters of intent, targets and “up to” figures are not orders, and robot numbers are never added together. Some contracts are known only from the supplier. Reviewed ${esc(dayText(s.reviewed_on))}.</p>
+<ul class="cx-score"><li><b>${contracts}</b><span>relationships with a contract, order or award stated</span></li><li><b>${s.counts.changes.extension}</b><span>with an extension reported</span></li><li><b>${s.counts.changes.planned_expansion}</b><span>with an expansion plan reported</span></li><li><b>${s.relationships.filter(r => r.changes.includes('renewal') || r.changes.includes('repeat_purchase')).length}</b><span>with a renewal or repeat purchase stated by the buyer</span></li></ul>
+<p class="key">Groups can overlap. A relationship may describe a trial, internal use or an unnamed customer group. A reported contract can cover services or capacity. It does not by itself establish a robot sale. Letters of intent, targets and “up to” figures are not orders, and robot numbers are never added together. Some contracts are known only from the supplier. Reviewed ${esc(dayText(s.reviewed_on))}.</p>
 <nav class="views dc-jump" aria-label="On this page"><a href="#relationships">Relationships</a><a href="#all-cases">All ${s.counts.cases} cases</a><a href="#supplier-totals">Supplier totals</a><a href="#reading">How to read this</a></nav>
 <form class="dc-filters" id="cx-filters" hidden role="search" aria-label="Filter buyers and orders">
 <label class="dcf"><span>Buyer or operator</span><input type="search" name="buyer" list="cx-buyers" autocomplete="off" placeholder="e.g. GXO"></label>

@@ -25,3 +25,11 @@ Public page `/deployments/buyers/` and `data/deployments/commercial.json`. Free,
 ## Checks
 
 `node --no-warnings --test tools/test-commercial-evidence.mjs` (CI) and `node tools/verify-commercial-evidence.mjs [--base <url>]` (browser).
+
+## Whole-catalogue review, 2026-12-21
+
+Treat each relationship as an evidence grouping. It may cover unnamed operators, internal use, tests or a wider service agreement. Counts of agreements include capacity, software and integrated projects. Never treat them as comparable robot sales. Keep an unverified claim as an attributed open question and explain what is missing.
+
+Use an explicit null publication date for an undated original. Keep checked_on as the actual review date. Never substitute it for publication or let an undated item displace a dated report. HTTP and MCP return null for that event date.
+
+The programme subset must still match exactly. If another independently documented case belongs to the same commercial relationship, include it in case_ids and explicitly enumerate it in outside_programme. The site marks each such case. A programme milestone or an order in one case never establishes a commitment at every other site. Scope event case_ids independently.

@@ -32,7 +32,7 @@ try {
   }
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.goto(url); const total = await visible(p, '.cx-case');
-  await p.fill('[name=buyer]', 'GXO'); check(await visible(p, '.cx-rel') === 3, 'GXO has three relationships');
+  await p.fill('[name=buyer]', 'GXO'); check(await visible(p, '.cx-rel') === 4, 'GXO has four relationships including KION');
   await p.selectOption('[name=commitment]', 'letter_of_intent'); check(await visible(p, '.cx-case') === 1 && await visible(p, '.cx-rel') === 1, 'GXO letter of intent: one case, one relationship');
   check(/buyer=GXO&commitment=letter_of_intent/.test(p.url()), 'the filters are in the address');
   await p.reload(); check(await visible(p, '.cx-case') === 1, 'the filters survive a reload');
