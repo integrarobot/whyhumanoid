@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261221-1524-revision-comercial-de-225-despliegues",
+  "tarea": "Revisión comercial de 225 despliegues",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-21T15:24:39+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Revisados los 225 casos pendientes en seis lotes. Se incorporaron 211 hechos a los 47 anteriores. Los 282 casos tienen revisión comercial en 226 relaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Compradores y pedidos",
+      "url": "https://whyhumanoid.com/deployments/buyers/"
+    },
+    {
+      "etiqueta": "Kroger",
+      "url": "https://whyhumanoid.com/deployments/buyers/?buyer=Kroger"
+    }
+  ],
+  "despliegue": [
+    "PR #1030 integrado en b1ebe04ca4. Pages 50821074046 publicado. API y MCP activos en producción."
+  ],
+  "verificaciones": [
+    "Verificados los 282 enlaces y los 258 hechos en la web pública, API y MCP. Pasaron 24 controles de navegador. Se conservaron los 47 hechos anteriores."
+  ],
+  "pendientes": [
+    "Nueve hechos nuevos se presentan como cuestiones abiertas. En 145 relaciones no se acredita un compromiso comercial en las categorías definidas."
+  ],
+  "siguiente_accion": "Priorizar confirmaciones de entrega, aceptación y renovación por parte de los compradores."
+}
