@@ -584,3 +584,22 @@ test('crop care has its own validated task and is offered only for a published m
   assert.doesNotMatch(html, /undefined/);
   has(edit(r => { r.models[1].TASKS = J(['unverified-harvest-autonomy']); }), /unknown TASKS/);
 });
+
+test('Education keeps separate collections, preserves partial evidence and rejects duplicate or unsafe project links', async () => {
+  const { renderEducation, normaliseProjects } = await import('./education-view.mjs');
+  const { checkEducation } = await import('./education-check.mjs');
+  const { readFileSync } = await import("node:fs");
+  const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  const projects = JSON.parse(read('data/education/projects.json'));
+  const archive = JSON.parse(read('data/preview/other-robots.json')).rows.filter(x => x.list === 'edubot');
+  assert.deepEqual(checkEducation(projects), []);
+  const html = renderEducation({ projects, archive: archive.map(r => ({ ...r, path: '/test/' })) });
+  assert.equal((html.match(/data-edu-row /g) ?? []).length, projects.length);
+  assert.equal((html.match(/data-edu-arch /g) ?? []).length, archive.length);
+  const a = projects.find(r => r.slug === 'acrobot-workshop-bot');
+  const example = renderEducation({ projects: [a] });
+  for (const token of ['3 of 6 available', 'Partial', 'Unknown', 'ESP32', a.repoCommit, a.url, 'Not stated']) assert.ok(example.includes(token), token);
+  assert.throws(() => normaliseProjects([a, a]), /duplicate slug/);
+  assert.throws(() => normaliseProjects([{ ...a, repoUrl: 'javascript:alert(1)' }]), /https/);
+  assert.ok(checkEducation([{ ...a, summary: 'Excluded editorial text' }]).length);
+});
