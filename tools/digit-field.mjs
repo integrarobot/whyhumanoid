@@ -1,6 +1,53 @@
 import { digitStyles } from './field-styles.mjs';
 import { fromCase } from './model-field.mjs';
 import { casePath } from './deployments-view.mjs';
+import { createHash } from 'node:crypto';
+function fingerprint(c) {
+  return createHash('sha256').update(JSON.stringify([c.public_records,c.organisations,c.countries,c.tasks,c.robots,c.status,c.review,c.sources])).digest('hex');
+}
+// Reviewed evidence snapshot. Refresh only after reading the new evidence.
+const reviewed = new Map([
+  [
+    "agility-digit-gxo-spanx",
+    "8365fd752a2998c5442aae63799f512141895a103d94e6c30093fd2c0182f1c4"
+  ],
+  [
+    "agility-digit-schaeffler-cheraw",
+    "f674f1313f1b1533a9b7717238db6f341e0d1e7069af9eeb346ae21edcfc93f6"
+  ],
+  [
+    "agility-digit-tmmc",
+    "ade96ab563bddad75182b1b18ee3c52401821717d9167c0f4fa14fe994bbacbc"
+  ],
+  [
+    "agility-digit-amazon-rd",
+    "4152f53371560776716d86ee888ef33fb959174ef3ac8aebcb4a218b176b11b5"
+  ],
+  [
+    "agility-digit-gxo-statesville-2027",
+    "902e4dc1836ffdaadf42a62d7a27255ea439cc38dcadd79fb9e72557e3100940"
+  ],
+  [
+    "agility-digit-gxo-lebanon-2027",
+    "97b58bdd37b58d89867767fcdaaa81c6abcde4a02b5f32f013f7379154b00c65"
+  ],
+  [
+    "agility-digit-mercadolibre-sanantonio",
+    "b896d103477fdd43f41ef78407a0ff8d27236adbec9712d99991a5bec65b5be4"
+  ],
+  [
+    "agility-digit-agco-hesston",
+    "0810b47ece6d5d537e63919dcb566bbbef4a8bfc93888ac26517d7fec0c45773"
+  ],
+  [
+    "agility-digit-asylon-robins-afb",
+    "c55352c53ca800f14fc3ffd9533dff15a765345a950a1641bf606d28daef9f72"
+  ],
+  [
+    "agility-digit-ford-last-mile",
+    "a457e8d0d4419709ba535f53ad06d1d412329dddfea7b8dd8332aab9991d6834"
+  ]
+]);
 const ag = 'https://www.agilityrobotics.com/content/';
 const expansion = 'https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/';
 const sources = {
@@ -50,23 +97,27 @@ function category(c, row) {
   if (row.phase==='op' && c.review.key==='customer_confirmed') return 'customer';
   if (c.review.key==='vendor_reported' && (row.phase==='op'||c.status.detail==='Operation claimed by the vendor, unconfirmed')) return 'vendor';
   if (row.phase==='op') return 'other';
-  if (c.slug==='agility-digit-ford-last-mile' && c.sources.length && c.sources.every(s=>[sources.Ford,sources.CES,'https://corporate.ford.com/microsites/sustainability-report-2020/creating-tomorrow-together.html'].includes(s.url))) return 'trial';
   return 'unresolved';
 }
 function detail(item, index) {
   const {c,row,phase,note} = item;
   const [org,site,task,flow,claim,limit,refs] = note ?? [row.org,row.place,row.task,'',row.finding,row.note,''];
+  const changed = note && c && reviewed.get(c.slug)!==fingerprint(c);
+  const currentOrg=c?row.org:org;
+  const currentPlace=c?(changed?c.countries.join(', '):row.place)||'Site unspecified':site;
+  const currentTask=c?(changed?c.tasks.join(', ')||'Task unspecified':row.task):task;
   const curated = refs ? refs.split(' ') : [];
   const seen = new Set(curated.map(k=>sources[k]));
   const extraSources = (c?.sources ?? []).filter(s=>/^https?:\/\//.test(s.url) && !seen.has(s.url) && seen.add(s.url));
-  const evidence = c ? `<p><b>${esc(phase==='trial' && row.phase==='unc'?'Research purchase confirmed · routine use unresolved':row.review)}</b></p><small>${c.records} evidence record${c.records===1?'':'s'} · ${esc(row.version)}</small>` : '';
-  return `<details${index===0?' open':''}><summary><span><b>${esc(org)}</b><small>${esc(site)}</small></span><span>${esc(task)}<small class="df-status">${esc(labels[phase])}</small></span></summary>
-<div class="df-inner">${flow?`<strong>${esc(flow)}</strong>`:''}${evidence}
-${note?'<small>Editorial context · 21 Dec 2026</small>':''}
+  const evidence = c ? `<p><b>${esc(row.review)}</b></p><small>${c.records} evidence record${c.records===1?'':'s'} · ${esc(row.version)}</small>` : '';
+  return `<details${index===0?' open':''}><summary><span><b>${esc(currentOrg)}</b><small>${esc(currentPlace)}</small></span><span>${esc(currentTask)}<small class="df-status">${esc(labels[phase])}</small></span></summary>
+<div class="df-inner">${evidence}
+${note?`<small>Editorial context · 21 Dec 2026${changed?" · Earlier assessment, catalogue evidence has changed":""}</small><p>${esc(org)} · ${esc(site)} · ${esc(task)}</p>`:""}
+${flow?`<strong>${esc(flow)}</strong>`:""}
 ${claim?`<p>${esc(claim)}</p>`:''}
 ${limit?`<p><b>Evidence limit.</b> ${esc(limit)}</p>`:''}
 ${!note&&row.question?`<p><b>What to check.</b> ${esc(row.question)}</p>`:''}
-<div class="df-links">${c?`<a aria-label="View case for ${esc(org)}, ${esc(site)}" href="${esc(casePath(c))}">View case →</a>`:''}
+<div class="df-links">${c?`<a aria-label="View case for ${esc(currentOrg)}, ${esc(currentPlace)}" href="${esc(casePath(c))}">View case →</a>`:''}
 ${refs?links(refs):''}
 ${extraSources.map(s=>`<a href="${esc(s.url)}">${esc(s.publisher||s.title)} ${esc(s.date)} ↗</a>`).join(' ')}</div></div></details>`;
 }
@@ -82,9 +133,9 @@ export function digitField(rb,model) {
   const groups=Object.entries(labels).map(([k,label])=>[label,items.filter(x=>x.phase===k).length]).filter(([,n])=>n);
   const versions=new Map();
   for(const {c,row,note} of items) {
-    const key=[...new Set(c.robots.map(r=>r.version).filter(Boolean))].join(' / ') || 'Generation unspecified in the record';
+    const key=[...new Set(c.robots.filter(r=>/^Digit\b/i.test(r.model)).map(r=>r.version).filter(Boolean))].join(' / ') || 'Generation unspecified in the record';
     if(!versions.has(key))versions.set(key,[]);
-    versions.get(key).push(`<a href="${esc(casePath(c))}">${esc(note?.[0]||row.org)}${note?.[1]?' · '+esc(note[1]):''}</a>`);
+    versions.get(key).push(`<a href="${esc(casePath(c))}">${esc(row.org)}${' · '+esc((note && reviewed.get(c.slug)!==fingerprint(c)?c.countries.join(', '):row.place)||c.slug)}</a>`);
   }
   return `<section class="df" id="digit-field">
 ${digitStyles}
@@ -102,8 +153,7 @@ ${digitStyles}
 <h3>What each site does</h3>
 <p>Open a case to see the workflow, supporting sources and remaining questions.</p>
 ${items.map(detail).join('')}
-<h3>Research outside the catalogue count</h3>
-${detail({note:research,phase:'trial'},1)}
+${items.some(({c,row})=>/frauenaurach/i.test(c.slug+' '+row.place))?'':'<h3>Research outside the catalogue count</h3>'+detail({note:research,phase:'trial'},1)}
 <h3>Which generation did the work?</h3>
 <p>Models and versions named in the catalogue include planned upgrades. Check the stage of each case before comparing results.</p>
 ${[...versions].map(([version,sites])=>`<p><b>${esc(version)}</b> · ${sites.join(' / ')}</p>`).join('')}
