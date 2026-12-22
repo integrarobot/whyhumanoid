@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261222-1737-infografias-informes-bilingues",
+  "tarea": "Descargar las infografías en español e inglés desde cada informe de despliegue",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-22T17:37:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Novares y Xuhui ofrecen ambos PNG desde cada edición. La plantilla incluye las descargas en los siguientes informes.",
+    "La rutina de lunes a viernes prepara y comprueba las dos versiones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Novares",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/novares-sesena/"
+    },
+    {
+      "etiqueta": "Xuhui",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/agibot-xuhui/"
+    },
+    {
+      "etiqueta": "Revisión 1083",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1083"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en 68aba961. Integración 17ea75ff y publicación verificada en Pages 51111132213."
+  ],
+  "verificaciones": [
+    "94 pruebas locales superadas. 24 direcciones públicas verificadas. Las 32 descargas desde la web coinciden con los originales, con y sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "La rutina diaria de Codex comprobará las cuatro descargas del próximo informe."
+}
