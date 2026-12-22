@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261222-1055-robot-sources",
+  "tarea": "Revisar las fuentes de los robots con casos documentados después de Digit",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-22T10:55:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "46 fichas revisadas por volumen previo de casos.",
+    "94 registros de fuente, 79 casos nuevos, 7 ampliados y 100 hitos históricos.",
+    "Se conserva la dirección de Robotnik como integrador y fabricante."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Moxi",
+      "url": "https://whyhumanoid.com/humanoids/diligent-moxi-23/#model-field"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1068"
+    }
+  ],
+  "despliegue": [
+    "PR 1068 con CI 51023018969, integración c4d5676f90396b392c99e33df58b2c356b5cdf1b y Pages 51027089289.",
+    "Dos importaciones con simulaciones previas y posteriores."
+  ],
+  "verificaciones": [
+    "6118 celdas cotejadas con exportación independiente y filas anteriores intactas.",
+    "1692 valores públicos contrastados en cada interfaz, API y MCP.",
+    "Web comprobada a 360 y 1280 px con y sin JavaScript."
+  ],
+  "pendientes": [
+    "Operación declarada por proveedores pendiente de contraste con los clientes."
+  ],
+  "siguiente_accion": "Revisar la fase de cada caso cuando el operador publique más datos."
+}
