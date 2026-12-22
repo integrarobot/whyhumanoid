@@ -14,6 +14,7 @@ import { pilots } from './deployment-graphics/pilot-notes.mjs';
 import { renderAgenteFramework } from './agente-view.mjs';
 import { renderEconomics } from './economics-view.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
+import { renderDeploymentStory, drawer } from './deployments-story-view.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const human = (v) => String(v ?? '').replace(/_/g, ' ');
@@ -51,12 +52,13 @@ export const recordsHtml = (c) => `<details class="dc-records"><summary>${c.reco
 ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || 'Not documented')}</dd></div>`).join('')}<div><dt>Source</dt><dd>${r.source_url && /^https?:\/\//.test(r.source_url) ? `<a href="${esc(r.source_url)}" rel="noopener noreferrer">Open source</a>` : 'Link not available'}</dd></div></dl><p><a href="/subscribe/">Full record with the data subscription</a></p></details></li>`).join('')}</ol></details>`;
 
 // One case as a card: the public summary in full, with its sources and its review state.
-export function caseCard(c, links, { level = 3 } = {}) {
+export function caseCard(c, links, { level = 3, directory = false, chart = false, title = null } = {}) {
   const text = [c.organisations.map((o) => o.name).join(' '), robotText(c), c.sectors.map(sectorLabel).join(' '), c.countries.join(' '), c.tasks.join(' ')].join(' ').toLowerCase();
   return `<li class="dc" id="${esc(c.slug)}" data-status="${esc(c.status.dated ? c.status.key : 'undated')}" data-sector="${esc(c.sectors.join('|'))}" data-country="${esc([...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])].join('|'))}" data-review="${esc(c.review.key ?? '')}" data-text="${esc(text)}">
-<h${level} class="dc-h"><a href="${casePath(c)}">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} · ${esc(robotText(c))}</a></h${level}>
+<h${level} class="dc-h"><a href="${casePath(c)}">${title ? esc(title) : `${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} · ${esc(robotText(c))}`}</a></h${level}>
 <p class="dc-s">${statusBadge(c)} <span class="dim">${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : 'source date unknown'}</span> · <span class="rv rv-${esc(c.review.key ?? 'none')}">${esc(c.review.label)}</span></p>${tieNote(c) ? `<p class="dim dc-tie">${esc(tieNote(c))}</p>` : ''}
-<dl class="dc-kv">
+${directory ? `<p class="dc-task">${esc(c.tasks.join(' · '))} <span>· ${esc(countryText(c))}</span></p>
+<details class="dc-info"><summary>Names, versions and sources (${c.sources.length})</summary>` : ''}<dl class="dc-kv">
 <div><dt>Organisation</dt><dd>${c.organisations.map((o) => orgHtml(o, links)).join('<br>')}</dd></div>
 <div><dt>Robot as recorded</dt><dd>${robotHtml(c, links)}</dd></div>
 <div><dt>Sector</dt><dd>${esc(c.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</dd></div>
@@ -65,7 +67,7 @@ export function caseCard(c, links, { level = 3 } = {}) {
 <div><dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)} · ${c.records} record${c.records === 1 ? '' : 's'}</dd></div>
 </dl>
 <details class="dc-more"><summary>${c.sources.length} source${c.sources.length === 1 ? '' : 's'}</summary>${sourcesHtml(c)}</details>
-${recordsHtml(c)}${mini(c)}
+${recordsHtml(c)}${directory ? '</details>' : ''}${mini(c, chart)}
 </li>`;
 }
 
@@ -180,7 +182,29 @@ export function renderHomeAdoption(cases, companies, snapshot) {
   return renderAdoptionSummary(cases, { home: true, snapshot, table });
 }
 
-export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', documentation = '', robotTypes = '', commercial = '', offersPath = null }) {
+// The two rates overlap. Keep the published metrics separate and on identical scales.
+function fieldExample(cases) {
+  const slug = 'bd-atlas-hmgma-rmac-2026';
+  const study = pilots[slug];
+  if (!study || !cases.some(c => c.slug === slug)) return '';
+  const measures = study.chart.rows;
+  const bars = measures.map(({ label, amount, value }) =>
+    `<div class="field-measure"><span>${esc(label)}</span><b>${esc(value)}</b>
+    <svg aria-hidden="true" viewBox="0 0 100 4" preserveAspectRatio="none"><rect width="100" height="4" fill="var(--line-2)"/><rect width="${Number(amount)}" height="4" fill="currentColor"/></svg></div>`
+  ).join('');
+  return `<section class="field-example" id="atlas-trial" aria-labelledby="atlas-trial-title">
+  <img loading="lazy" src="/assets/robots/boston-dynamics-atlas-industrial-electric/atlas-industrial-electric-full-body.webp" alt="Atlas, the industrial electric humanoid from Boston Dynamics" width="292" height="846">
+  <div><p class="kicker">Factory trial · Hyundai · Georgia, US</p>
+  <h2 id="atlas-trial-title">How much help did Atlas need?</h2>
+  <p>Atlas had to put the right parts in the right slots. A sequence could count as complete even when a person stepped in. Boston Dynamics reports one intervention roughly every 20 minutes, usually a spoken prompt.</p>
+  <a href="/deployments/${slug}/#evidence-chart">See the trial and its limits ↗</a></div>
+  <figure>${bars}<figcaption>Both rates can include the same sequence. The share completed unaided is unknown.<br>Source and image · <a href="${esc(study.refs[0].url)}">Boston Dynamics ↗</a></figcaption></figure>
+  </section>`;
+}
+
+// Page order (22 Dec 2026): compact intro, the three-chapter story, the evolution chart (when given), the page
+// navigation, then the tools. Long tools and essays sit in short native drawers; every section id is unchanged.
+export function renderDeploymentsCategory({ cases, chartCases = new Set(), cardTitles = new Map(), links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', documentation = '', robotTypes = '', commercial = '', offersPath = null, evolution = '' }) {
   const byStatus = statusCounts(cases.filter((c) => c.status.dated));
   const operation = deploymentOperationCases(cases, snapshot);
   const sectors = sectorCounts(cases);
@@ -189,29 +213,29 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
   const opt = (v, l, n) => `<option value="${esc(v)}">${esc(l)} (${n})</option>`;
   const REVIEW = Object.fromEntries(cases.map((c) => [c.review.key ?? 'none', c.review.label]));
   return `${head}
-<p class="lede-2">We bring together <b>${records} evidence records</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several evidence records may describe the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
-<p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
-<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${commercial ? '<a href="#buyers">Buyers and orders</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#commercial-alerts">Commercial alerts</a><a href="#deal-model">Buyer and provider economics</a><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
-${robotTypes ? `${robotTypes}\n` : ''}${commercial ? `${commercial}\n` : ''}${commercialAlerts()}
-${programmes}
-${dataPilot ? `${dataPilot}\n` : ''}${offer}
-${documentation}
-${renderAdoptionSummary(cases)}
-${renderHomeDeploymentOperation(operation)}
-${renderOperationCaseLists(operation)}
-${renderAgenteFramework()}
-${safety ? `${safety}\n` : ''}${renderEconomics({ offersPath })}
-${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
+${renderDeploymentStory(cases, { snapshot })}
+${fieldExample(cases)}
+${evolution ? `${evolution}\n` : ''}<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${commercial ? '<a href="#buyers">Buyers and orders</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#commercial-alerts">Commercial alerts</a><a href="#deal-model">Buyer and provider economics</a><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
+${robotTypes ? `${robotTypes}\n` : ''}${drawer('Buyers, orders and commercial alerts', 'Signed agreements, extensions and closures, and what buyers and providers pay', `${commercial ? `${commercial}\n` : ''}${commercialAlerts()}`)}
+${drawer('Programmes and data collection', 'Multi-site programmes, and cases that feed robot learning', `${programmes}${dataPilot ? `\n${dataPilot}` : ''}`)}
+${drawer('Subscriptions and studies', 'Full access, tailored reports and documenting your deployment', offer + documentation)}
+${drawer('Countries, sectors and adoption', 'Compare coverage and different measures of operation', renderAdoptionSummary(cases) + renderHomeDeploymentOperation(operation))}
+${drawer('The in-operation cases, one by one', 'Each case behind the three operation counts, with its source', renderOperationCaseLists(operation))}
+${drawer('The AGENTE framework', 'Six stages for planning, testing and evaluating a deployment', renderAgenteFramework())}
+${drawer('Safety and standards', 'Plan a site assessment and check manufacturer evidence', safety)}
+${drawer('Costs and ROI calculator', 'Compare the cost per accepted task', renderEconomics({ offersPath }))}
+${drawer('What changed', 'Recent reports and updates to existing cases', whatChanged)}
+<section class="dc-sec" id="cases" aria-labelledby="cases-h"><h2 id="cases-h">All ${cases.length} cases</h2>
 <form class="dc-filters" id="dc-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Agility, BMW, Digit"></label>
-<label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option>${byStatus.filter(([, n]) => n).map(([k, n]) => opt(k, STATUS_LABELS[k], n)).join('')}${opt('undated', 'Source date unknown', cases.filter((c) => !c.status.dated).length)}</select></label>
+<label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option>${byStatus.filter(([, n]) => n).map(([k, n]) => opt(k, STATUS_LABELS[k], n)).join('')}${opt('dated', 'All dated cases', cases.filter(c => c.status.dated).length)}${opt('undated', 'Source date unknown', cases.filter((c) => !c.status.dated).length)}</select></label>
 <label class="dcf"><span>Sector</span><select name="sector"><option value="">Any sector</option>${sectors.map(([k, n]) => opt(k, sectorLabel(k), n)).join('')}</select></label>
 <label class="dcf"><span>Country</span><select name="country"><option value="">Any country</option>${[...countries].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => opt(k, k, n)).join('')}</select></label>
 <label class="dcf"><span>Reported by</span><select name="review"><option value="">Anyone</option>${reviews.map(([k, n]) => opt(k, REVIEW[k], n)).join('')}</select></label>
 <button type="reset" class="dcf-clear">Clear</button>
 <p class="dcf-count" id="dc-count" role="status" aria-live="polite"></p>
 </form>
-<ol class="dcs" id="dcs">${cases.map((c) => caseCard(c, links)).join('')}</ol>
+<ol class="dcs" id="dcs">${cases.map((c) => caseCard(c, links, { directory: true, chart: chartCases.has(c.id), title: cardTitles.get(casePath(c)) })).join('')}</ol>
 <p class="empty" id="dcs-empty" hidden>No case matches every filter. Clear a filter to see more.</p>
 </section>
 <section id="paid"><h2>What the subscription adds to each case</h2><p>${esc(cap(PAID_CASE.join('; ')))}. Detailed evidence search and comparisons come with it too, where the research supports them. Missing information stays missing: the subscription does not fill gaps with estimates.</p></section>

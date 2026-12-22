@@ -259,3 +259,29 @@ test('Editorial inferences are distinguished from publisher claims in both forma
   assert.equal(item.steps.find(s=>s.label==='Scope and limits').basis,'editorial_interpretation');
   assert(taskDiagram(new URL(item.url).pathname.split('/')[2]).includes('Our reading'));
 });
+
+test('Deployment story marks, sector links and evidence match the public cases and their chart destinations', () => {
+  const page = read('deployments/index.html');
+  const story = page.split('id="deployment-story"')[1].split('</section>')[0];
+  const dated = cases.filter(c => c.status.dated);
+  const op = dated.filter(c => c.status.key === 'op');
+  assert.equal((story.match(/<i title=/g) || []).length, cases.length);
+  for (const [status,count] of Object.entries(cases.reduce((out,c) => {
+    const key = c.status.dated ? c.status.key : 'undated';
+    out[key] = (out[key] || 0) + 1;
+    return out;
+  }, {}))) {
+    const row = story.split('class="ds-lab" href="?status=' + status + '#cases"')[1].split('</li>')[0];
+    assert.equal((row.match(/<i title=/g) || []).length, count);
+  }
+  for (const [,value,operating,total] of story.matchAll(/class="ds-lab" href="\?sector=([^#]+)#cases"[^]*?<b>(\d+)<\/b> in operation of <b>(\d+)<\/b>/g)) {
+    const key = decodeURIComponent(value);
+    assert.equal(+total, cases.filter(c => c.sectors.includes(key)).length);
+    assert.equal(+operating, op.filter(c => c.sectors.includes(key)).length);
+  }
+  assert(story.includes('href="?status=op&amp;review=customer_confirmed#cases"'));
+  const directory = page.split('id="dcs"')[1];
+  const slugs = [...directory.matchAll(/href="\/deployments\/([^/]+)\/#evidence-chart"/g)].map(m => m[1]);
+  assert.deepEqual(slugs.sort(), humans.filter(c => c.sources.length).map(c => c.slug).sort());
+  assert(!read('assets/deployments.js').includes('navigator.language'));
+});

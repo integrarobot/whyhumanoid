@@ -80,7 +80,7 @@ for (const width of [320, 390, 768, 1440]) {
 // Results equal the shared core for the fictional example; the labels say what they are.
 {
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await p.goto(URL_, { waitUntil: 'networkidle' });
+  await p.goto(URL_ + '#economics', { waitUntil: 'networkidle' });
   await open(p); await example(p);
   const shown = await p.$$eval('.econ-card', (cards) => cards.map((c) => Object.fromEntries([...c.querySelectorAll('dt')].map((dt) => [dt.textContent, dt.nextElementSibling.textContent]))));
   check(/€16,000/.test(shown[0]['Annual net cash, steady state']) && /-€20,000/.test(shown[0]['Net cash over 5 years']) && shown[0]['Scenario ROI over 5 years (net benefit / total incremental cash cost)'] === '-10%', 'example A matches the reference fixture (0.5)');
@@ -175,6 +175,7 @@ for (const width of [320, 390, 768, 1440]) {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const p = await ctx.newPage();
   await p.goto(URL_, { waitUntil: 'load' });
+  await p.click('details.dk-drawer:has(#economics) > summary');
   await p.click('#economics-calculator > summary');
   check(await p.isVisible('[data-econ-nojs]') && await p.isHidden('#econ-form'), 'no JS: notice instead of a dead form');
   check(await p.locator('#economics .econ-guide article').count() === 5 && await p.isVisible('#economics .econ-formula'), 'no JS: the guide and formula read');
@@ -182,7 +183,7 @@ for (const width of [320, 390, 768, 1440]) {
   await ctx.close();
   const rm = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 768, height: 900 } });
   const q = await rm.newPage();
-  await q.goto(URL_, { waitUntil: 'networkidle' });
+  await q.goto(URL_ + '#economics', { waitUntil: 'networkidle' });
   await open(q); await example(q);
   const anim = await q.$$eval('#economics *', (xs) => xs.filter((x) => { const s = getComputedStyle(x); return parseFloat(s.transitionDuration) > 0 || s.animationName !== 'none'; }).length);
   check(anim === 0, `reduced motion: no transitions or animations in the section (${anim})`);

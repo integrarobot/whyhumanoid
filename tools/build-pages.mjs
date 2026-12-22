@@ -108,6 +108,7 @@ import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, 
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
+import { EDUCATION_PATH, educationDescription, renderEducation } from './education-view.mjs';
 import { isLive as editorialLive, readStore as readEditorialStore } from './editorial-model.mjs';
 import { readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
 import { dailyGroupId } from './daily-web-model.mjs';
@@ -969,13 +970,15 @@ function serviceHtml(id, { showSamples = false } = {}) {
   if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the questionnaire and invoice you for payment by bank transfer once we receive your answers. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="${sv.delivery ? deploymentPaths.en : '/reports/'}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
-function categoryHead(c, model, extra = '', aside = '') {
+// evolution: false leaves the section's evolution chart out, for a page that places it itself (Deployments, after its
+// story). Every other caller keeps the chart right after the header.
+function categoryHead(c, model, extra = '', aside = '', { evolution = true, summary = c.summary } = {}) {
   return `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity">
 ${aside ? '<div class="deployment-intro"><div>' : ''}<p class="kicker">Category ${CATEGORIES.indexOf(c) + 1} of ${CATEGORIES.length}${accessBadge(c)}</p>
 <h1>${esc(c.label)}</h1>
-<p class="lede">${esc(c.summary)}</p>
-${c.gap ? `<p class="gap"><b>Coverage:</b> ${esc(c.gap)}</p>` : ''}${extra}${aside ? `</div>${aside}</div>` : ''}${EVOLUTION.has(c.id) ? `\n${renderEvolutionSection(EVOLUTION.get(c.id))}` : ''}`;
+<p class="lede">${esc(summary)}</p>
+${c.gap ? `<p class="gap"><b>Coverage:</b> ${esc(c.gap)}</p>` : ''}${extra}${aside ? `</div>${aside}</div>` : ''}${evolution && EVOLUTION.has(c.id) ? `\n${renderEvolutionSection(EVOLUTION.get(c.id))}` : ''}`;
 }
 // Evolution charts (Javier, 24 Nov 2026): the large chart of each of the seven sections, first after the page header,
 // from data/evolution/charts.json (tools/export-evolution.mjs). The same chart model feeds the home carousel.
@@ -1217,12 +1220,18 @@ const economicsHead = () => `<link rel="stylesheet" href="/assets/economics.css?
 const economicsTail = () => `<script src="/assets/commercial-alerts.js?v=${assetVersion('assets/commercial-alerts.js')}" defer></script><script src="/assets/deal-economics.js?v=${assetVersion('assets/deal-economics.js')}" defer></script>\n<script src="/assets/economics-core.js?v=${assetVersion('assets/economics-core.js')}" defer></script>\n<script src="/assets/economics.js?v=${assetVersion('assets/economics.js')}" defer></script>`;
 function deploymentsCategory(model) {
   const c = CATEGORIES_BY_ID.get('deployments');
+  // The directory uses the same reviewed titles as the robot-type views. Full names stay in each disclosure.
+  const titles = read('tools/robot-scope-card-titles.json').titles;
   const body = renderDeploymentsCategory({
-    cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
+    cardTitles: new Map((robotScopeSnapshot()?.entries ?? []).map(e => [e.path, titles[e.path]?.title ?? e.title])),
+    chartCases: new Set(humanoidCases(model.cases, robotScopeSnapshot()).map(c => c.id)),
+    cases: model.cases, links: model.caseLinks, snapshot: model.depSnapshot,
+    // A compact English study call; Spanish is an explicit link, never a rewrite by browser language.
     head: categoryHead(c, model, '', `<aside class="note" aria-label="Robot deployment report">
-<strong>Which robot could work at your company?</strong> <span class="study-description">Compare robots, integrators and costs. Get a study with a robot deployment plan tailored to your company’s needs.</span>
+<strong>Which robot could work at your company?</strong> <span class="study-description">A study that compares robots, integrators and costs for your tasks.</span>
 <div class="cta"><a href="${deploymentPaths.en}${deploymentOrder}">Request a study</a> <a href="${deploymentPaths.es}" lang="es" hreflang="es">Estudio en español</a></div>
-</aside>`), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
+</aside>`, { evolution: false, summary: `${model.cases.length} cases · ${model.depPreview.length} evidence records` }), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
+    evolution: EVOLUTION.has(c.id) ? renderEvolutionSection(EVOLUTION.get(c.id)) : '',
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     commercial: renderCommercialEntry(commercialSnapshot()),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
@@ -1781,6 +1790,7 @@ ${tables}
 <p class="kicker">Other Robots · archive</p>
 <h1>The earlier Other Robots list</h1>
 <p class="lede">All ${counted(meta)} of the earlier list, free, each at its own address: ${legacyCounts(model).other} general entries and ${legacyCounts(model).edu} educational robots, with their descriptions as recorded. Some name a maker, a project or a kit rather than a robot model. The researched models, cases and providers are on <a href="${OR_PATH}">Other Robots</a>.</p>
+<nav class="orx-directories" aria-label="Education"><span>Learning and teaching</span><a href="${EDUCATION_PATH}">Education: search both collections</a></nav>
 ${tables}
 <p class="meta">Snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}.</p>
 </article>`;
@@ -1805,6 +1815,7 @@ function otherRobotsAtlasPages(model) {
   if (!m) return out;
   const wrap = (path, crumbsList, title, description, body, type = 'website', extraHead = '') => out.set(`${path.slice(1)}index.html`, page({ title: `${title} · whyhumanoid`, description: clip(description), path, type, section: 'other-robots', head: orHead() + extraHead, tail: orTail(), wide: true, body: `${crumbs([['/', 'whyhumanoid'], [OR_PATH, 'Other Robots'], ...crumbsList])}\n<article class="entity orx">\n${body}\n</article>` }));
   out.set(`${OR_PATHS.archive.slice(1)}index.html`, otherRobotsArchive(model, { asCategory: false }));
+  out.set(`${EDUCATION_PATH.slice(1)}index.html`, educationPage(model, m));
   for (const f of m.families) wrap(f.path, [[null, f.title]], `${f.title}: models, cases and providers`, `${f.title}: ${f.overview}`, renderFamily(m, f));
   wrap(OR_PATHS.models, [[null, 'Models']], 'Other Robots models: specialised robots and mobile manipulators', `${m.models.length} researched robot models beyond humanoids, by task and family, with their sources.`, renderModelsDirectory(m));
   wrap(OR_PATHS.cases, [[null, 'Cases']], 'Other Robots cases: documented uses of specialised robots', `${m.cases.length} cases of specialised robots from public sources, with status, who reports them and their limits.`, renderCasesPage(m));
@@ -1815,6 +1826,24 @@ function otherRobotsAtlasPages(model) {
   }
   for (const sc of m.scenarios) wrap(sc.path, [[`${OR_PATH}#workflows`, 'Workflows'], [null, sc.title]], `${sc.title}: ${sc.status} workflow`, `${sc.title}: task, robot or person, handoff, exception and oversight, step by step. ${sc.status === 'conceptual' ? 'A conceptual workflow, not a documented deployment.' : 'Documented by a related case.'}`, renderWorkflow(m, sc), 'article');
   return out;
+}
+// Education (22 Dec 2026): /other-robots/education/, a curated resource index in two separate sections, the open
+// projects of data/education/projects.json and the educational entries of the earlier list, linked to their own pages
+// (tools/education-view.mjs). Static and usable without JavaScript; assets/education.js adds search, filters and compare.
+const eduHead = () => `<link rel="stylesheet" href="/assets/education.css?v=${assetVersion('assets/education.css')}">\n`;
+const eduTail = () => `\n<script src="/assets/education.js?v=${assetVersion('assets/education.js')}" defer></script>`;
+function educationPage(model, m) {
+  const projects = read('data/education/projects.json');
+  const archive = model.otherRobots.filter((r) => r.list === 'edubot');
+  const known = new Set([...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...otherRobotsPaths(m)]);
+  const body = renderEducation({ projects, archive, knownPath: (p) => known.has(p) });
+  const n = Array.isArray(projects) ? projects.length : projects?.projects?.length ?? 0;
+  return page({
+    title: 'Education: open robot projects and educational robots to compare · whyhumanoid',
+    description: clip(educationDescription(n, archive.length)),
+    path: EDUCATION_PATH, section: 'other-robots', head: eduHead(), tail: eduTail(), wide: true,
+    body: `${crumbs([['/', 'whyhumanoid'], [OR_PATH, 'Other Robots'], [null, 'Education']])}\n<article class="entity edu">\n${body}\n</article>`,
+  });
 }
 // A legacy entry page that already IS a researched model shows its profile; one that a model only names (often its
 // maker) points to the model's own page and says what kind of entry it is.
