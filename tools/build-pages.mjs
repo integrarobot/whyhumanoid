@@ -108,6 +108,7 @@ import { OR_PATH, OR_PATHS, RESERVED_SLUGS, otherRobotsModel, otherRobotsPaths, 
 import { loadWiki, wikiUrls } from './wiki-model.mjs';
 import { wikiPages } from './wiki-view.mjs';
 import { TERMS_UPDATED, breadcrumbList, jsonLdScript, sitemapLastmods, visibleCrumbs } from './structured-data.mjs';
+import { EDUCATION_PATH, educationDescription, renderEducation } from './education-view.mjs';
 import { isLive as editorialLive, readStore as readEditorialStore } from './editorial-model.mjs';
 import { readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
 import { dailyGroupId } from './daily-web-model.mjs';
@@ -1789,6 +1790,7 @@ ${tables}
 <p class="kicker">Other Robots · archive</p>
 <h1>The earlier Other Robots list</h1>
 <p class="lede">All ${counted(meta)} of the earlier list, free, each at its own address: ${legacyCounts(model).other} general entries and ${legacyCounts(model).edu} educational robots, with their descriptions as recorded. Some name a maker, a project or a kit rather than a robot model. The researched models, cases and providers are on <a href="${OR_PATH}">Other Robots</a>.</p>
+<nav class="orx-directories" aria-label="Education"><span>Learning and teaching</span><a href="${EDUCATION_PATH}">Education: search both collections</a></nav>
 ${tables}
 <p class="meta">Snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}.</p>
 </article>`;
@@ -1813,6 +1815,7 @@ function otherRobotsAtlasPages(model) {
   if (!m) return out;
   const wrap = (path, crumbsList, title, description, body, type = 'website', extraHead = '') => out.set(`${path.slice(1)}index.html`, page({ title: `${title} · whyhumanoid`, description: clip(description), path, type, section: 'other-robots', head: orHead() + extraHead, tail: orTail(), wide: true, body: `${crumbs([['/', 'whyhumanoid'], [OR_PATH, 'Other Robots'], ...crumbsList])}\n<article class="entity orx">\n${body}\n</article>` }));
   out.set(`${OR_PATHS.archive.slice(1)}index.html`, otherRobotsArchive(model, { asCategory: false }));
+  out.set(`${EDUCATION_PATH.slice(1)}index.html`, educationPage(model, m));
   for (const f of m.families) wrap(f.path, [[null, f.title]], `${f.title}: models, cases and providers`, `${f.title}: ${f.overview}`, renderFamily(m, f));
   wrap(OR_PATHS.models, [[null, 'Models']], 'Other Robots models: specialised robots and mobile manipulators', `${m.models.length} researched robot models beyond humanoids, by task and family, with their sources.`, renderModelsDirectory(m));
   wrap(OR_PATHS.cases, [[null, 'Cases']], 'Other Robots cases: documented uses of specialised robots', `${m.cases.length} cases of specialised robots from public sources, with status, who reports them and their limits.`, renderCasesPage(m));
@@ -1823,6 +1826,24 @@ function otherRobotsAtlasPages(model) {
   }
   for (const sc of m.scenarios) wrap(sc.path, [[`${OR_PATH}#workflows`, 'Workflows'], [null, sc.title]], `${sc.title}: ${sc.status} workflow`, `${sc.title}: task, robot or person, handoff, exception and oversight, step by step. ${sc.status === 'conceptual' ? 'A conceptual workflow, not a documented deployment.' : 'Documented by a related case.'}`, renderWorkflow(m, sc), 'article');
   return out;
+}
+// Education (22 Dec 2026): /other-robots/education/, a curated resource index in two separate sections, the open
+// projects of data/education/projects.json and the educational entries of the earlier list, linked to their own pages
+// (tools/education-view.mjs). Static and usable without JavaScript; assets/education.js adds search, filters and compare.
+const eduHead = () => `<link rel="stylesheet" href="/assets/education.css?v=${assetVersion('assets/education.css')}">\n`;
+const eduTail = () => `\n<script src="/assets/education.js?v=${assetVersion('assets/education.js')}" defer></script>`;
+function educationPage(model, m) {
+  const projects = read('data/education/projects.json');
+  const archive = model.otherRobots.filter((r) => r.list === 'edubot');
+  const known = new Set([...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...otherRobotsPaths(m)]);
+  const body = renderEducation({ projects, archive, knownPath: (p) => known.has(p) });
+  const n = Array.isArray(projects) ? projects.length : projects?.projects?.length ?? 0;
+  return page({
+    title: 'Education: open robot projects and educational robots to compare · whyhumanoid',
+    description: clip(educationDescription(n, archive.length)),
+    path: EDUCATION_PATH, section: 'other-robots', head: eduHead(), tail: eduTail(), wide: true,
+    body: `${crumbs([['/', 'whyhumanoid'], [OR_PATH, 'Other Robots'], [null, 'Education']])}\n<article class="entity edu">\n${body}\n</article>`,
+  });
 }
 // A legacy entry page that already IS a researched model shows its profile; one that a model only names (often its
 // maker) points to the model's own page and says what kind of entry it is.

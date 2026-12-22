@@ -40,12 +40,13 @@ export const OR_PATHS = Object.freeze({
   cases: '/other-robots/cases/',
   providers: '/other-robots/providers/',
   archive: '/other-robots/archive/',
+  education: '/other-robots/education/',
   family: (id) => `/other-robots/families/${id}/`,
   model: (slug) => `/other-robots/models/${slug}/`,
   workflow: (slug) => `/other-robots/workflows/${slug}/`,
 });
 // Sub-paths reserved for the section: a legacy entry slug can never take one of them.
-export const RESERVED_SLUGS = Object.freeze(['models', 'cases', 'providers', 'archive', 'families', 'workflows', 'tasks']);
+export const RESERVED_SLUGS = Object.freeze(['models', 'cases', 'providers', 'archive', 'education', 'families', 'workflows', 'tasks']);
 
 // Tasks of the published cases that name the exact model, minus the model's own tasks. Shared by the pages and the
 // home page entry so a task count and a task filter always agree.
@@ -119,7 +120,7 @@ export function otherRobotsModel(snap, { registry = {}, legacy = [], integratorN
 
 // Every page path of the section (sitemap, registry). Models shown at a canonical page of their own are not listed.
 export function otherRobotsPaths(m) {
-  return [OR_PATHS.models, OR_PATHS.cases, OR_PATHS.providers, OR_PATHS.archive, ...m.families.map((f) => f.path), ...m.models.filter((x) => x.kind === 'page').map((x) => x.path), ...m.scenarios.map((s) => s.path)];
+  return [OR_PATHS.models, OR_PATHS.cases, OR_PATHS.providers, OR_PATHS.archive, OR_PATHS.education, ...m.families.map((f) => f.path), ...m.models.filter((x) => x.kind === 'page').map((x) => x.path), ...m.scenarios.map((s) => s.path)];
 }
 
 // ---- Shared pieces.
@@ -278,6 +279,7 @@ export function renderLanding(m, { legacyCounts, head }) {
   return `${head}
 <p class="orx-centre">Specialised robots can automate defined tasks today. Explore what they do, where they are used and how they could complement versatile humanoids. Deployment records link to dated sources; proposed shared workflows are marked conceptual.</p>
 <nav class="orx-jump" aria-label="On this page"><a href="#tasks">Tasks</a><a href="#families">Families</a><a href="#results">Models, cases, providers</a><a href="#workflows">Workflows</a><a href="#readiness">Readiness and economics</a><a href="#technology">Shared technology</a><a href="#archive">Archive</a></nav>
+<nav class="orx-directories" aria-label="Education"><span>Learning and teaching</span><a href="${OR_PATHS.education}">Education: open robot projects and educational robots</a></nav>
 <section id="tasks" class="orx-sec"><h2>Start with a task</h2>
 <ul class="orx-taskstrip">${m.tasks.map((k) => [k, TASKS[k]]).map(([k, v]) => { const n = taskCount(k); return `<li><a href="?task=${k}#results" data-orf-pick="${k}">${taskIcon(k, { size: 44, cls: 'orx-ti' })}<span class="orx-task-t">${esc(v)}</span><span class="orx-task-d">${esc(TASK_TEXT[k])}</span><span class="orx-task-n">${plural(n.models, 'model')} · ${plural(n.cases, 'case')}</span></a></li>`; }).join('')}</ul>
 <p class="key">Open a model to check its capabilities, operating conditions and evidence.</p></section>
@@ -290,7 +292,7 @@ ${filterBar('results', { families: m.families.map((f) => f.id), tasks: m.tasks }
 ${group('models', 'Robot models', models, 'No model matches this task and family yet.', '', { disclose: true })}
 ${group('cases', 'Real cases', cases, 'No documented case matches this task and family yet.', '', { disclose: true })}
 ${group('providers', 'Providers', providers, 'No provider matches this task and family yet.', '', { disclose: true })}
-<nav class="orx-directories" aria-label="Full directories"><span>Full directories</span><a href="${OR_PATHS.models}">Models</a><a href="${OR_PATHS.cases}">Cases</a><a href="${OR_PATHS.providers}">Providers</a></nav>
+<nav class="orx-directories" aria-label="Full directories"><span>Full directories</span><a href="${OR_PATHS.models}">Models</a><a href="${OR_PATHS.cases}">Cases</a><a href="${OR_PATHS.providers}">Providers</a><a href="${OR_PATHS.education}">Education</a></nav>
 </div>
 </section>
 
@@ -300,7 +302,7 @@ ${group('providers', 'Providers', providers, 'No provider matches this task and 
 <ul class="orx-ready">${Object.entries(READINESS).map(([k, v]) => `<li><b>${esc(v)}</b> ${esc(READINESS_TEXT[k])}</li>`).join('')}</ul>
 ${relatedNav}</section>
 <section id="technology" class="orx-sec"><h2>Shared technology</h2><p class="key">Many parts and tools are shared between specialised robots and humanoids: actuators and sensors, simulation, learning data and evaluation.</p>${techNav}</section>
-<section id="archive" class="orx-sec"><h2>Archive: the earlier list</h2><p>All ${legacyCounts.total} entries of the earlier Other Robots list stay free, each at its own address: ${legacyCounts.other} general entries and ${legacyCounts.edu} educational robots. Some are makers, projects or kits rather than robot models. <a href="${OR_PATHS.archive}">Open the archive</a>.</p></section>
+<section id="archive" class="orx-sec"><h2>Archive: the earlier list</h2><p>All ${legacyCounts.total} entries of the earlier Other Robots list stay free, each at its own address: ${legacyCounts.other} general entries and ${legacyCounts.edu} educational robots. Some are makers, projects or kits rather than robot models. <a href="${OR_PATHS.archive}">Open the archive</a>. The educational robots are also searchable with the open robot projects on <a href="${OR_PATHS.education}">Education</a>.</p></section>
 <p class="meta">Research as of ${esc(fmtDate(m.snap.exported_at.slice(0, 10)))}: ${m.models.length} models, ${m.cases.length} cases, ${m.providers.length} providers and ${m.scenarios.length} workflows, each with its sources. Free.</p>`;
 }
 
@@ -418,17 +420,17 @@ ${purchases ? `${purchases}\n` : ''}${renderModelProfile(m, x)}${deployments}
 export function renderModelsDirectory(m) {
   return `<header class="orx-head"><p class="kicker">Other Robots</p><h1>Robot models</h1><p class="lede">${m.models.length} researched models with their sources. Models that already have a Humanoids profile are shown there.</p></header>
 <section class="orx-sec" data-orf>${filterBar('models', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('models', 'Models', m.models.map((x) => modelCard(m, x)), 'No model matches this task and family yet.')}</section>
-<p class="orx-back"><a href="${OR_PATH}">Other Robots</a></p>`;
+<p class="orx-back"><a href="${OR_PATH}">Other Robots</a> · <a href="${OR_PATHS.education}">Education</a></p>`;
 }
 export function renderCasesPage(m) {
   return `<header class="orx-head"><p class="kicker">Other Robots</p><h1>Real cases</h1><p class="lede">${m.cases.length} cases from public sources, each with its status, who reports it and its limits. A case that does not name the exact model stays with its family.</p></header>
 <section class="orx-sec" data-orf>${filterBar('cases', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('cases', 'Cases', m.cases.map((c) => caseItem(m, c, { showId: true })), 'No case matches this task and family yet.')}</section>
-<p class="orx-back"><a href="${OR_PATH}">Other Robots</a></p>`;
+<p class="orx-back"><a href="${OR_PATH}">Other Robots</a> · <a href="${OR_PATHS.education}">Education</a></p>`;
 }
 export function renderProvidersPage(m) {
   return `<header class="orx-head"><p class="kicker">Other Robots</p><h1>Providers</h1><p class="lede">${m.providers.length} providers by role, platform and territory as their sources state them. Territory never comes from a headquarters.</p></header>
 <section class="orx-sec" data-orf>${filterBar('providers', { families: m.families.map((f) => f.id), tasks: m.tasks })}${group('providers', 'Providers', m.providers.map((p) => providerItem(m, p)), 'No provider matches this task and family yet.')}</section>
-<p class="orx-back"><a href="${OR_PATH}">Other Robots</a></p>`;
+<p class="orx-back"><a href="${OR_PATH}">Other Robots</a> · <a href="${OR_PATHS.education}">Education</a></p>`;
 }
 
 // ---- Workflow page.
