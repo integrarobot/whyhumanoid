@@ -392,8 +392,11 @@ export function renderFieldCases(profile = {}) {
     return a.index - b.index;
   });
 
-  const head = '<header class="fc-head"><p class="fc-kicker">Deployments</p>'
-    + `<h2 class="fc-title" id="fc-title">${esc(name)} in the field</h2>`;
+  const family = Boolean(p.familyOf && cases.length);
+  if(family) for(const c of cases)c.slug='family-'+c.slug;
+  const titleId = family ? 'fc-family-title' : 'fc-title';
+  const head = `<header class="fc-head"><p class="fc-kicker">${family?'Family deployments':'Deployments'}</p>`
+    + `<h2 class="fc-title" id="${titleId}">${esc(name)} in the field</h2>`;
 
   if (!cases.length) {
     return `<section id="field-cases" class="fc fc-empty" aria-labelledby="fc-title">${head}`
@@ -409,7 +412,8 @@ export function renderFieldCases(profile = {}) {
     ? `${cases.length} cases from public sources, grouped by the strongest stage each source records. Select a stage, country, sector or year to narrow the list.`
     : 'One case from public sources, with every source behind it.';
 
-  return `<section id="field-cases" class="fc" data-fc-root aria-labelledby="fc-title">${head}`
+  return `<section id="${family?'rf-family':'field-cases'}" class="fc" data-fc-root aria-labelledby="${titleId}">${head}`
+    + (family ? `<p class="fc-lede">All generations are included. ${p.modelCount||'None'} of these cases explicitly identify ${esc(p.familyOf)}. <a href="#digit-field">See the work at each site and which generation was used</a> · <a href="#rf-spec">${esc(p.familyOf)} specifications</a></p>` : '')
     + `<p class="fc-lede">${esc(lede)}</p></header>`
     + renderTotals(cases)
     + `<div class="fc-overview${many ? '' : ' fc-overview-one'}">`
