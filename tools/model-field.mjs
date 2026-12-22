@@ -28,7 +28,7 @@ export function fromCase(c, family=false) {
     sources:[...(closed?outcome.sources:[]),...(g?.refs||[]),...c.sources]
   };
 }
-function render(rows, h='h2') {
+function render(rows, h='h2', scopeNote='') {
   if(!rows.length)return '';
   const labels={...phases};
   for(const key of ['ended','paused'])if(rows.some(r=>r.phase===key))labels[key]=key==='ended'?'Completed or ended':'Paused';
@@ -46,7 +46,7 @@ function render(rows, h='h2') {
 ${digitStyles}
 <div class="df-meta">Field review · ${rows.length} documented case${rows.length===1?'':'s'}</div>
 <${h}>Where has this robot been reported?</${h}>
-<div class="df-grid">${Object.values(labels).map((label,i)=>`<div><b>${count[i]}</b>${label}</div>`).join('')}</div>
+${scopeNote}<div class="df-grid">${Object.values(labels).map((label,i)=>`<div><b>${count[i]}</b>${label}</div>`).join('')}</div>
 <small>Counts cover cases, including programmes that may span several sites. A documented end or pause takes precedence over the original activity. Reports can overlap and do not establish current fleet size.</small>
 <${sub}>Tasks and evidence</${sub}>
 ${rows.map((r,i)=>{
@@ -66,7 +66,7 @@ export function humanoidField(rb,model){
   return render(rb.cases.map(c=>fromCase(c,model.caseLinks.robots(c).find(x=>x.path===rb.path)?.family)));
 }
 let scope, deployments;
-export function otherField(x,cases,h){
+function otherFieldRows(x,cases){
   scope??=read('data/deployments/robot-scope.json').entries;
   deployments??=publicCases(read('data/preview/deployments.json').rows);
   const ids=new Set(scope.filter(e=>e.kind==='deployment_case'&&e.robots.some(r=>r.other_robots_model_id===x.model_id)).map(e=>e.entry_id));
@@ -81,5 +81,16 @@ export function otherField(x,cases,h){
       review:[c.evidence_origin.replaceAll('_',' '),c.reported_date].filter(Boolean).join(' · '),
       version:[x.name,x.version].filter(Boolean).join(' · '),sources:c.sources});
   }
-  return render(rows,h);
+  return rows;
+}
+// Reuse the reviewed model links and the same overlap rules as the full field review.
+export function otherFieldCount(x, cases){
+  return otherFieldRows(x,cases).length;
+}
+export function otherField(x,cases,h){
+  const rows=otherFieldRows(x,cases);
+  const scopeNote = rows.length > cases.length
+    ? `<p class="key">${cases.length ? `The ${cases.length} atlas case${cases.length===1?' is':'s are'} included in this total alongside linked reports from Deployments. Count each case once.` : 'These reports come from Deployments. The Other Robots atlas has no separate case for this model.'}</p>`
+    : '';
+  return render(rows,h,scopeNote);
 }

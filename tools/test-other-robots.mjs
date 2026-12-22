@@ -603,3 +603,49 @@ test('Education keeps separate collections, preserves partial evidence and rejec
   assert.throws(() => normaliseProjects([{ ...a, repoUrl: 'javascript:alert(1)' }]), /https/);
   assert.ok(checkEducation([{ ...a, summary: 'Excluded editorial text' }]).length);
 });
+
+test('archive distinguishes a canonical profile from a related model and an unlinked name', async () => {
+  const { archiveLink, archiveNavigation, archiveView } = await import('./other-archive-view.mjs');
+  const exact = { list: 'other_robot', name: 'Same name', path: '/other-robots/first/' };
+  const maker = { ...exact, path: '/other-robots/maker/' };
+  const other = { ...exact, path: '/other-robots/third/' };
+  const atlas = {
+    models: [{ kind: 'legacy', path: exact.path, name: exact.name, model_id: 'OR-M-EXAMPLE' }],
+    links: [{ relation: 'related_page', from_id: 'OR-M-EXAMPLE', to_id_or_url: maker.path }],
+  };
+  assert.equal(archiveLink(atlas, exact).status, 'profile');
+  assert.equal(archiveLink(atlas, maker).status, 'related');
+  assert.equal(archiveLink(atlas, other).status, 'entry');
+  assert.equal(archiveLink(null, exact).status, 'entry');
+  const body = archiveView(atlas, [['other_robot', 'Other robots']], [exact, maker, other],
+    (rows, cols) => rows.map(row => cols.at(-1)[1](row)).join(''), []);
+  assert.ok(body.includes(exact.path + '#model-profile'));
+  assert.ok(body.includes(maker.path + '#researched-models'));
+  assert.ok(!body.includes(other.path + '#'));
+  assert.ok(!archiveNavigation(atlas, { ...other, name: 'A & "B"' }, '2026-12-22').includes('"B"'));
+});
+
+test('model notes keep source scope, dated terms and explicit cases separate', async () => {
+  const { modelNotes } = await import('./other-model-notes.mjs');
+  const x = { name: 'Test [A]', manufacturer: 'Maker', path: '/other-robots/first/', model_id: 'OR-M-EXAMPLE',
+    commercial_terms: [{terms:'Pilot only',as_of:'2026-02-02',source_url:'https://example.org/offer'}],
+    sources:[{title:'Guide',url:'https://example.org/data',checked_at:'2026-02-03',claim_scope:'manufacturer claim'}] };
+  const doc = modelNotes('https://whyhumanoid.com', {snap:{exported_at:'2026-03-17'},casesOfModel:()=>[]}, x);
+  assert.ok(doc.includes('Test \\[A\\]'));
+  assert.ok(doc.includes('Pilot only · As of 2026-02-02'));
+  assert.ok(doc.includes('https://example.org/offer'));
+  assert.ok(doc.includes('manufacturer claim · Checked 2026-02-03'));
+  assert.ok(doc.includes('No atlas case explicitly names this model.'));
+});
+
+test('model coverage describes recorded fields and does not treat an unknown relationship or empty arrays as evidence', async () => {
+  const { modelCoverage, renderCoverage } = await import('./other-robots-view.mjs');
+  const cov = modelCoverage({ tasks: ['clean'], requirements: [], commercial_terms: [], architecture: null,
+    humanoid_relationship: {kind: 'none_stated'}, version: '2026' });
+  assert.deepEqual(cov.stated.map(x => x.key), ['version', 'tasks']);
+  assert.ok(cov.missing.some(x => x.key === 'humanoids'));
+  assert.equal(cov.missing.length + cov.stated.length, cov.total);
+  const html = renderCoverage(cov);
+  assert.match(html, /2 of /);
+  assert.doesNotMatch(html, /verified model|verified robot|overall score/i);
+});
