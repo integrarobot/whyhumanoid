@@ -4,7 +4,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { casePaths, runs, trialCsv, pdfPath, sources } from './deployment-report/novares.mjs';
 import { paths, order } from './deployment-report/offer.mjs';
 import * as xuhui from './deployment-report/xuhui.mjs';
-import { series, seriesBlock, publicationOrder } from './deployment-report/series.mjs';
+import { createHash } from 'node:crypto';
+import { series, seriesBlock, publicationOrder, infographicFile, checkInfographics } from './deployment-report/series.mjs';
 import { REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 
 const root = new URL('../',import.meta.url);
@@ -150,3 +151,26 @@ for(const [lang,path] of Object.entries(xuhui.casePaths)){
     assert.ok(page.includes(lang==='en'?'39.5%':'39,5 %'));
   });
 }
+
+test('every study offers both distinct language infographics in either edition',()=>{
+  const readImage=file=>readFileSync(new URL(file,root));
+  checkInfographics(series,readImage);
+  const fixture=readImage(infographicFile(series[0],'es'));
+  assert.throws(()=>checkInfographics(series,()=>fixture),/Identical/);
+  assert.throws(()=>checkInfographics(series,()=>fixture.subarray(0,32)),/Invalid PNG/);
+  const hashes=new Set();
+  for(const entry of series){
+    for(const l of ['es','en']){
+      const file=infographicFile(entry,l);
+      const digest=createHash('sha256').update(readImage(file)).digest('hex');
+      assert.ok(!hashes.has(digest),file);
+      hashes.add(digest);
+      for(const path of Object.values(entry.paths)){
+        const html=read(path.slice(1)+'index.html');
+        const href='href="/'+file+'?v='+digest.slice(0,10)+'"';
+        assert.equal(html.split(href).length,2,path+' '+l);
+        assert.ok(html.includes(href+' download="whyhumanoid-'+entry.key+'-'+l+'.png" type="image/png" hreflang="'+l+'"'));
+      }
+    }
+  }
+});
