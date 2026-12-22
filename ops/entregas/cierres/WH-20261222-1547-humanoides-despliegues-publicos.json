@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261222-1547-humanoides-despliegues-publicos",
+  "tarea": "Organizar whyhumanoid por humanoide y abrir la evidencia de despliegues",
+  "origen": "Encargo de Javier Martín del 2026-12-22",
+  "fecha": "2026-12-22T15:47:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Portada con 262 humanoides identificados por número de casos. Las 263 fichas se conservan. Se distingue cada modelo de su familia y se separan pilotos, operación declarada y planes.",
+    "Cada ficha reúne especificaciones, gráficos de casos con fuentes, integradores, enlaces al ecosistema, condiciones de compra, preguntas de operación y acceso al Planner y a los dos informes.",
+    "Datos de despliegues publicados sin suscripción en web, API y MCP. Guía para agentes e índice de casos por modelo. Sin nuevas suscripciones de datos. Se conservan contratos existentes y cuentas privadas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Moxi",
+      "url": "https://whyhumanoid.com/humanoids/diligent-moxi-23/#field-cases"
+    },
+    {
+      "etiqueta": "Agentes",
+      "url": "https://whyhumanoid.com/llms.txt"
+    },
+    {
+      "etiqueta": "Informes",
+      "url": "https://whyhumanoid.com/reports/"
+    }
+  ],
+  "despliegue": [
+    "PR 1077. CI https://github.com/integrarobot/whyhumanoid/actions/runs/51074667243/job/157721366881. Fusión 44a956dfe43ab9b7f701e3e3cb432e43fc909651. Pages verificado sobre la misma versión.",
+    "Worker de prueba y de producción activados y comprobados. Producción 65b02d0c-568b-46c6-b73e-3d0552ada7ac."
+  ],
+  "verificaciones": [
+    "Generación cotejada con Git. Despliegue de Pages comprobado en 301 direcciones y recursos, incluidas las 263 fichas.",
+    "Se probó el recorrido de la tarjeta al caso a 320, 390 y 1366 píxeles. Se abrió el historial y un registro completo sin cuenta en móvil y escritorio. Se buscó con Intro y con el botón.",
+    "La API y MCP coinciden en 814 registros de 375 casos y 348 actualizaciones, cotejados fila a fila. Se verificaron el acceso público al historial, el cierre de altas y la protección de proyectos personales."
+  ],
+  "pendientes": [
+    "La evidencia de familia queda separada del recuento por modelo. Faltan imágenes y condiciones comerciales documentadas para parte del catálogo."
+  ],
+  "siguiente_accion": "Verificar modelo y versión con fabricantes, clientes e integradores al incorporar cada caso. Comprobar el origen y la vigencia de precio, condiciones de servicio y disponibilidad."
+}
