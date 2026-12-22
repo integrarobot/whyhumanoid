@@ -412,6 +412,14 @@ export function applyWebsiteLd(html) {
   return html.replace(LD_BLOCK, '').replace('</head>', `${jsonLdScript(websiteNode())}\n</head>`);
 }
 
+export function removeHomeCategoryMenu(html) {
+  const header = /<header class="hud">[\s\S]*?<\/header>/;
+  if (!header.test(html)) throw new Error('index.html has no home header');
+  return html.replace(header, (block) => block
+    .replace(/\n?[ \t]*<button class="cat-toggle" id="cat-toggle"[^>]*>[\s\S]*?<\/button>/, '')
+    .replace(/\n?[ \t]*<nav class="hud-nav cats" id="cat-menu"[^>]*>[\s\S]*?<\/nav>/, ''));
+}
+
 export function renderIndex(html, data) {
   html = applyWebsiteLd(applySocialImage(applyBrand(html)));
   data.humanoidSummary = humanoidSummary(data);
@@ -425,12 +433,11 @@ export function renderIndex(html, data) {
   data.introductions = publication().introductions;
   data.categoryNavigation = CATEGORIES.map((c) => ({ id: c.id, label: c.label, path: c.path, count: publication().counts[c.id] }));
   html = html.replace(/(<nav class="db-index" id="db-index"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) => open + '<div class="grp"><span class="lbl">Categories</span>' + data.categoryNavigation.map((c) => `<a href="${c.path}">${escHtml(c.label)}<span class="n">${c.count}</span></a>`).join('') + '</div>' + close);
-  const links = CATEGORIES.filter(c=>c.id==='humanoids').map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
-    ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
-  html = html.replace(/(<nav class="hud-nav cats" id="cat-menu" aria-label="Categories">)[\s\S]*?(<\/nav>)/,
-    (_, open, close) => `${open}\n      ${links}\n    ${close}`);
-  html = html.replace(/(>Categories<span class="n">)\d+(<\/span>)/,
-    (_, open, close) => `${open}${CATEGORIES.length}${close}`);
+  // Home header (22 Dec 2026): logo, clock and checked date, then the services row. No category link and no
+  // Categories toggle here; every category stays in the footer directory and the categories block. Inner pages keep
+  // their own navigation (tools/build-pages.mjs). Removing both is idempotent, and the inline menu script in
+  // index.html returns early when they are absent, so its reviewed CSP hash does not change.
+  html = removeHomeCategoryMenu(html);
   const help = /<!-- footer-help:start -->[\s\S]*?<!-- footer-help:end -->/;
   if (!help.test(html)) throw new Error('index.html has no footer-help block');
   html = html.replace(help, () => renderFooterHelp());

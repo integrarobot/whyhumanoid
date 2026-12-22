@@ -205,7 +205,18 @@ test('robot-first catalogue: cards, profiles and sources agree, family evidence 
   assert.equal(robots.length, json('data/humanoids-catalogue.json').records.length);
   assert.equal(new Set(robots.map(r => r.id)).size, robots.length);
   const links = Array.from(home.matchAll(/<a class="rf-open" href="([^"]+)"/g), m => m[1]);
-  assert.deepEqual(links, robots.filter(r => r.identified).map(r => r.path));
+  const digit=robots.find(r=>r.id===6);
+  assert.equal(digit.name,'Digit 5');
+  const expected=robots.filter(r => r.identified).map(r=>r===digit && r.family_cases.length ? {...r,path:r.path+'#rf-family',n:r.cases.length+r.family_cases.length} : {...r,n:r.cases.length});
+  assert.deepEqual([...links].sort(),expected.map(r=>r.path).sort());
+  const counts=Array.from(home.matchAll(/class="rf-card" [^>]*data-count="(\d+)"/g),m=>Number(m[1]));
+  assert.deepEqual(counts,expected.map(r=>r.n).sort((a,b)=>b-a));
+  assert.deepEqual(counts,links.map(path=>expected.find(r=>r.path===path).n));
+  if(digit.family_cases.length){
+    const family=read(digit.path.slice(1)+'index.html').split('id="rf-family"')[1].split('</section>')[0];
+    assert.equal((family.match(/class="fc-card"/g)??[]).length,digit.family_cases.length+digit.cases.length);
+    for(const c of [...digit.family_cases,...digit.cases])assert.ok(family.includes(`href="${c.path}"`),c.id);
+  }
   let last = Infinity;
   for (const r of robots) {
     const page = read(r.path.slice(1) + 'index.html');

@@ -284,7 +284,7 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
 // Navigation (23 Nov 2026): the nine confirmed categories, in order, each at its own address.
 const { CATEGORIES } = await import('../server/src/access/matrix.js');
 const navLinks = [...document.querySelectorAll('footer .rf-directory a')];
-expect(document.querySelectorAll('.hud-nav a').length===1,'only humanoids in primary navigation');
+expect(!document.querySelector('.hud #cat-menu, .hud #cat-toggle, .hud a[href="/humanoids/"]'),'home header has a redundant category link or toggle');
 expect(JSON.stringify(navLinks.map((a) => [a.textContent.trim(), a.getAttribute('href')])) === JSON.stringify(CATEGORIES.map((c) => [c.label, c.path])), `navigation is not the confirmed categories in order: ${navLinks.map((a) => a.textContent.trim()).join(', ')}`);
 expect([...document.querySelectorAll('#categories .navdir a')].map((a) => a.getAttribute('href')).join() === CATEGORIES.map((c) => c.path).join(), 'home page categories block is not the confirmed categories in order');
 expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '#database'), 'no link to the database section');
@@ -298,7 +298,7 @@ const shared = new JSDOM(html, { resources: localResources, runScripts: 'dangero
 } });
 await wait(400);
 expect(shared.window.document.getElementById('db-title')?.textContent === dbIndex.tabs.find((t) => t.id === 'stocks').title, 'opening #db-stocks does not restore that category');
-const humanoidsLink = [...document.querySelectorAll('.hud-nav a')].find((a) => a.getAttribute('href') === '/humanoids/');
+const humanoidsLink = navLinks.find((a) => a.getAttribute('href') === '/humanoids/');
 expect(humanoidsLink?.textContent.trim() === 'Humanoids', 'navigation does not name the Humanoids section');
 expect(text('#humanoids .h2') === 'Humanoids', `Humanoids section title "${text('#humanoids .h2')}"`);
 expect(Boolean(document.getElementById('catalogue')), 'old #catalogue links no longer have a target');

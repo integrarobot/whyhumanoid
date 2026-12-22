@@ -59,8 +59,46 @@ try {
         };
       });
       check(Object.values(placement).every(Boolean), `${width} ${path}: subscriber controls below the divider and right-aligned`);
+      if (path === '/') {
+        // Home only (22 Dec 2026): logo, clock and checked date, services; no category link, toggle or empty nav.
+        const head = await page.locator('header.hud').evaluate(h => ({
+          toggle: !!h.querySelector('#cat-toggle, .cat-toggle, [aria-controls="cat-menu"]'),
+          menu: !!document.getElementById('cat-menu') || !!h.querySelector('nav.cats, .hud-nav.cats'),
+          links: [...h.querySelectorAll('a')].map(a => a.getAttribute('href')),
+          emptyNav: [...h.querySelectorAll('nav')].some(n => !n.querySelector('a')),
+          logo: !!h.querySelector('.brand img.wh-logo') && h.querySelector('.brand').getBoundingClientRect().width > 0,
+          clock: (() => { const r = h.querySelector('.hud-r'); return !!r && getComputedStyle(r).display !== 'none' && /\d{2}:\d{2}:\d{2}/.test(document.getElementById('clock').textContent) && /checked up to/.test(document.getElementById('age').textContent); })(),
+        }));
+        check(!head.toggle && !head.menu, `${width} /: no Categories toggle or category menu in the header`);
+        check(!head.links.includes('/humanoids/') && !head.emptyNav, `${width} /: no Humanoids link and no empty nav in the header`);
+        check(JSON.stringify(head.links.filter(h => h !== '#top')) === JSON.stringify(['/planner/', '/reports/', '/app/']), `${width} /: header links are the logo and the services only`);
+        check(head.logo, `${width} /: logo visible`);
+        if (width >= 1440) check(head.clock, `${width} /: clock and checked date visible`);
+        check(await page.locator('.rf-store a[href="/humanoids/#compare"]').isVisible(), `${width} /: Compare models stays`);
+        check(await page.locator('footer .rf-directory a[href="/humanoids/"]').count() === 1, `${width} /: Humanoids still reachable from the footer directory`);
+        const grid = async () => page.locator('.rf-store').evaluate(s => ({
+          shown: [...s.querySelectorAll('.rf-card')].filter(c => !c.hidden).length,
+          total: s.querySelectorAll('.rf-card').length,
+          columns: getComputedStyle(s.querySelector('.rf-grid')).gridTemplateColumns.split(' ').length,
+          rows: new Set([...s.querySelectorAll('.rf-card')].filter(c => !c.hidden).map(c => Math.round(c.getBoundingClientRect().top))).size,
+        }));
+        const g = await grid(), cols = width >= 1440 ? 3 : width >= 768 ? 2 : 1;
+        check(g.total > 9 && g.shown === 9, `${width} /: nine of ${g.total} cards first`);
+        check(g.columns === cols && g.rows === Math.ceil(9 / cols), `${width} /: ${cols} across (${g.columns} columns, ${g.rows} rows)`);
+        await page.locator('.rf-more').click();
+        check((await grid()).shown === Math.min(g.total, 33), `${width} /: Show more adds 24`);
+        const filter = page.locator('.rf-store select');
+        await filter.selectOption('operating');
+        const narrowed = await page.locator('.rf-store').evaluate(s => {
+          const cards = [...s.querySelectorAll('.rf-card')];
+          return { shown: cards.filter(c => !c.hidden).length, matching: cards.filter(c => Number(c.dataset.operating) > 0).length, stray: cards.some(c => !c.hidden && !(Number(c.dataset.operating) > 0)) };
+        });
+        check(narrowed.shown === Math.min(9, narrowed.matching) && !narrowed.stray, `${width} /: a filter change shows nine again (${narrowed.shown} of ${narrowed.matching})`);
+        await filter.selectOption('all');
+        check((await grid()).shown === 9, `${width} /: resetting the filter shows nine again`);
+      }
       const button = page.locator('#cat-toggle');
-      if (await button.isVisible()) {
+      if (path !== '/' && await button.isVisible()) {
         await button.click(); check(await page.locator('#cat-menu').isVisible(), `${width} ${path}: catalogue menu opens`);
         check(await page.locator('header .subscriber-bar').isVisible(), `${width} ${path}: services stay visible with catalogue open`);
         await page.keyboard.press('Escape'); check(await button.getAttribute('aria-expanded') === 'false', `${width} ${path}: Escape closes catalogue`);

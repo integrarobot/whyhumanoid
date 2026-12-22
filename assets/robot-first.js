@@ -2,7 +2,9 @@
   const panel=document.querySelector('.rf-store');
   if(panel){
     const cards=[...panel.querySelectorAll('.rf-card')], filter=panel.querySelector('select'), next=panel.querySelector('.rf-more');
-    let limit=8;
+    // Nine cards first (a 3 x 3 grid on desktop), nine again after a filter change, then 24 more per click.
+    const FIRST=9,STEP=24;
+    let limit=FIRST;
     const draw=()=>{
       let n=0;
       for(const card of cards){
@@ -12,8 +14,8 @@
       next.hidden=n<=limit;
       panel.querySelector('.rf-tally').textContent=Math.min(n,limit)+' of '+n+' models';
     };
-    filter.onchange=()=>{limit=8;draw()};
-    next.onclick=()=>{const old=cards.filter(x=>x.hidden);limit+=24;draw();old.find(x=>!x.hidden)?.querySelector('a').focus()};
+    filter.onchange=()=>{limit=FIRST;draw()};
+    next.onclick=()=>{const old=cards.filter(x=>x.hidden);limit+=STEP;draw();old.find(x=>!x.hidden)?.querySelector('a').focus()};
     filter.parentElement.hidden=false;
     draw();
   }

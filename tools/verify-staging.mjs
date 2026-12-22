@@ -69,8 +69,9 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   }
   const home = await page.goto(`${BASE}/`, { waitUntil: 'load' });
   check(home.status() === 200, `${label} home ${home.status()}`);
-  const homeNav = await page.$$eval('.hud-nav a', (as) => as.map((a) => a.getAttribute('href')));
-  check(JSON.stringify(homeNav) === JSON.stringify(CATEGORIES.map((x) => x.path)), `${label} home: navigation is the ten categories`);
+  check(!(await page.$('.hud #cat-menu, .hud #cat-toggle, .hud a[href="/humanoids/"]')), `${label} home: no redundant category navigation`);
+  const homeNav = await page.$$eval('footer .rf-directory a', (as) => as.map((a) => a.getAttribute('href')));
+  check(JSON.stringify(homeNav) === JSON.stringify(CATEGORIES.map((x) => x.path)), `${label} home: footer contains every category`);
   check((await page.$$('#categories .navdir > li')).length === CATEGORIES.length, `${label} home: categories block has ${CATEGORIES.length} entries`);
   const homeOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(homeOverflow <= 1, `${label} home: no horizontal page scroll (${homeOverflow}px)`);
