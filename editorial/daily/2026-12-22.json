@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "source_digest": "b1290886b342434a14ca687be0e4e7c33bf05413980d87cadd2e772ef900efad",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-22",
+    "edition_id": "wh-daily-2026-12-22",
+    "subject": "GPT-Ada’s robot tests; construction and hospital trials",
+    "preheader": "OpenAI’s official video, food-manipulation research and new robot hardware. Plus your free humanoid guide.",
+    "review": {
+      "reviewed_at": "2026-12-22T12:11:24+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Tuesday’s briefing leads with OpenAI’s robotics demonstrations, then follows new research, service robots, agreements and controlled trials. Dates below distinguish today’s announcements from earlier results. Existing subscribers can also download our free English guide.",
+    "glance": [
+      "OpenAI: GPT-Ada’s simulated and physical tests, with the official video.",
+      "In the field: aircraft inspection, hospital plans and construction-task trials.",
+      "For subscribers: download Humanoid Robots: The Opportunity directly."
+    ],
+    "product_update": {
+      "title": "Your free guide to humanoid robots",
+      "summary": "Already a subscriber? You can download Javier Martín’s free guide, Humanoid Robots: The Opportunity, right here. Explore how humanoids work, where companies are putting them to use and what to consider before starting a business, pursuing a career or investing in robotics. The English edition includes profiles of six humanoid robots.",
+      "url": "https://whyhumanoid.com/assets/humanoid-robots-the-opportunity.pdf",
+      "link_label": "Download the guide (PDF)"
+    },
+    "lead_media": {
+      "type": "video",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135011539891683328/img/06OEGCaJq395tpe4.jpg",
+      "url": "https://x.com/OpenAI/status/2135014457265009092",
+      "alt": "OpenAI robotics demonstration comparing simulated and physical task views.",
+      "credit": "OpenAI",
+      "credit_url": "https://x.com/OpenAI/status/2135014457265009092",
+      "width": 1200,
+      "height": 432
+    },
+    "lead": {
+      "id": "daily-2026-12-22-01",
+      "title": "OpenAI tests GPT-Ada on 50 robotics tasks",
+      "summary": "OpenAI’s December 21 Voyager announcement includes physical robot tests alongside simulation. The company says GPT-Ada outperformed its earlier models on the same 50 internal tasks, including opening a padlock and sorting blocks on a moving conveyor. Its demonstration video places simulated and physical task views side by side, with playback speed indicated. In a separate experiment, the model used a wrist-camera view to correct a tilted vase while unloading a 3D printer. OpenAI says that clip condenses roughly 73 minutes across four sessions, including connectivity interruptions. These are company-reported research results. Voyager offers selected partners access to emerging models; the announcement does not establish a public, generally available robotics product or sustained factory operation.",
+      "sources": [
+        "https://openai.com/index/voyager/",
+        "https://x.com/OpenAI/status/2135014457265009092"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-22-02",
+        "title": "Sharpa reports DexWLA results on dexterous manipulation",
+        "summary": "Sharpa’s December 21 preprint separates high-level visual-language reasoning from reactive hand control. On the physical Sharpa North platform, the authors report a 25 Hz controller and 65% success across ten zero-shot tasks. They evaluate fine-tuned tasks and simulated benchmarks separately. These are results on the tested configurations, not evidence that the same success rates transfer to other robot hands or customer workflows.",
+        "sources": [
+          "https://arxiv.org/abs/2612.35449"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-22-03",
+        "title": "WBC-Agent develops whole-body skills through simulation feedback",
+        "summary": "The December 20 WBC-Agent preprint describes agents that propose, refine and adapt humanoid skills using simulation feedback. The authors report around 200 skills after 1,300 agent-hours of self-improvement and show selected physical demonstrations on a Unitree G1. The agent-hours describe the development process; they are not 1,300 hours of autonomous work by a physical humanoid.",
+        "sources": [
+          "https://arxiv.org/abs/2612.32725"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-22-04",
+        "title": "BDM predicts contact forces alongside arm motion",
+        "summary": "A December 19 paper introduces a Bin Dynamics Model for sweeping objects to create space in a bin. From a pre-contact depth image, segmentation and a proposed sweep, it predicts force and torque traces together with end-effector motion and the resulting scene. Tests use physical robot cycles. The reported forecast improvements concern that task and its comparison models, rather than general-purpose manipulation reliability.",
+        "sources": [
+          "https://arxiv.org/abs/2612.31969"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-22-05",
+        "title": "X Square presents its wheeled, dual-arm XCOCOBOT",
+        "summary": "X Square Robot introduced XCOCOBOT for service settings such as hotels and care facilities. Launch coverage describes a wheeled platform using WALL-B, a rated 3 kg payload per arm and a choice of standard grippers or optional TwinDEX 3F three-finger hands. These are reported product specifications and demonstrations; the sources reviewed do not establish a commercial customer fleet or sustained service performance.",
+        "sources": [
+          "https://www.ifanr.com/1703310",
+          "https://www.ithome.com/1/045/577.htm"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-22-06",
+        "title": "Chef Robotics joins Gemini Robotics testing for food manipulation",
+        "summary": "Google DeepMind selected Chef Robotics as a trusted tester for Gemini Robotics. Chef’s research team plans to test two-arm food-handling tasks for varied, lower-volume kitchens, including restaurants and institutional catering. Chef separately reports more than 150 million servings assembled by its existing production robots. That operating history is not evidence that Gemini Robotics is already running those food-production lines.",
+        "sources": [
+          "https://www.chefrobotics.ai/post/using-google-deepminds-gemini-robotics-models-for-dexterous-food-manipulation"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-22-07",
+        "title": "Kawasaki and Foxconn partners plan a Taiwan robotics venture",
+        "summary": "Kawasaki, Foxconn and Pan-International signed a memorandum toward an AI-robotics joint venture in Taiwan. A Foxconn venture fund and Pan-International would jointly own 51%, with Kawasaki holding 49%. The initial focus is semi-humanoid robots for manufacturing and healthcare, combining equipment sales or leases with integration, maintenance and AI-agent subscriptions. This is an agreement toward establishing a business, not a confirmed operating fleet.",
+        "sources": [
+          "https://www.khi.co.jp/pressrelease/news_261222-2.pdf"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-22-08",
+        "title": "Asylon reports a C-130 inspection demonstration and follow-on funding",
+        "summary": "Asylon’s December 21 update reports that aerial and ground robots gathered C-130 inspection imagery in under three hours during a December 2 demonstration in Georgia. Air Force staff retained responsibility for evaluating defects and deciding repairs. The company also announced more than $30 million in follow-on funding. This is new inspection evidence, separate from the planned Digit integration we covered earlier; no comparable manual baseline was disclosed.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/asylon-robotics-completes-first-fully-automated-air-and-ground-inspection-of-a-us-air-force-c-130-secures-over-30-million-in-funding-302972249.html"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-22-09",
+        "title": "Generative Bionics plans supervised trials in Genoa hospitals",
+        "summary": "Generative Bionics announced two hospital agreements on December 16. Gaslini plans supervised pilot or simulated trials of humanoids moving supplies and cleaning hospital spaces. At San Martino, HealBot researchers will study physiotherapists’ movements and applied forces during stroke rehabilitation, with possible future use in humanoid control. Robot models, unit counts and operating results were not disclosed.",
+        "sources": [
+          "https://news.gbionics.ai/?article=humanoid-robots-in-hospitals-generative-bionics-partners-with-gaslini-and-san-martino&lang=en",
+          "https://www.humanoidsdaily.com/news/generative-bionics-gaslini-san-martino-hospital-humanoids"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-22-10",
+        "title": "SoftBank and Daiwa House test construction tasks in controlled settings",
+        "summary": "SoftBank and Daiwa House will collect robot training data in simulation and a test environment, starting with applying adhesive and placing supports for raised floor panels. The physical data collection includes remote operation; trained models will then be evaluated on task success. The announcement describes development and verification toward construction-site use, rather than routine work on a live building site.",
+        "sources": [
+          "https://www.softbank.jp/corp/news/press/sbkk/2026/20261222_01/"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-22-11",
+        "title": "LG CNS describes robot proofs of concept at more than 20 customers",
+        "summary": "LG CNS says it is running humanoid and quadruped proofs of concept across more than 20 customer companies, including a humanoid trial at Kurly’s logistics centre. Its December 21 update also discusses logistics automation and security robots as separate examples. The customer count refers to proofs of concept; it should not be read as more than 20 established humanoid production deployments.",
+        "sources": [
+          "https://www.lgcns.com/kr/newsroom/press/detail.rx-2612-1",
+          "https://www.newswire.co.kr/newsRead.php?no=1049990"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-22-12",
+        "title": "Lumotive and onsemi offer a programmable 3D-sensing evaluation kit",
+        "summary": "Lumotive’s new evaluation kit pairs its TX10 programmable illumination module with onsemi’s Hyperlux ID AF0130 depth sensor. Developers can adjust illumination for tasks such as aisle detection, mapping and floor-hazard sensing instead of using a fixed flood of light. The companies say kits are available. This is hardware for evaluation; no particular robot installation or independently measured operating range is established here.",
+        "sources": [
+          "https://www.businesswire.com/news/home/20261221336594/en/Lumotive-Introduces-Evaluation-Kit-for-Long-Range-High-Resolution-3D-Sensing-in-Autonomous-Robots"
+        ],
+        "topic": "hardware"
+      }
+    ]
+  }
+}
