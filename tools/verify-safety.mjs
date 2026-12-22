@@ -15,6 +15,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
 const root = fileURLToPath(new URL('../', import.meta.url));
+const profiles = JSON.parse(readFileSync(join(root, 'data/safety/atlas.json'), 'utf8')).profiles;
+const safetyLinks = ['#guide', '#standards', ...profiles.map(p => p.slug + '/')].map(path => '/deployments/safety/' + path).sort();
+const hasAllCards = async (p) => JSON.stringify(await p.locator('#safety .safe-card').evaluateAll(cards => cards.map(c => c.getAttribute('href')).sort())) === JSON.stringify(safetyLinks);
 const shots = arg('--shots');
 if (shots) mkdirSync(shots, { recursive: true });
 let base = arg('--base');
@@ -52,10 +55,14 @@ for (const width of [320, 390, 768, 1440]) {
     check(over <= 0, `${width} ${path}: no horizontal overflow (${over}px)`);
     check(errors.length === 0, `${width} ${path}: no JavaScript errors ${errors.join('; ')}`);
     if (name === 'deployments') {
+      for (const id of ['agente', 'safety', 'economics']) {
+        await p.locator(`details.dk-drawer:has(#${id}) > summary`).click();
+        check(await p.locator('#' + id).isVisible(), `${width} /deployments/: ${id} opens from its summary`);
+      }
       const order = await p.evaluate(() => ['agente', 'safety', 'economics', 'cases'].map((id) => document.getElementById(id)?.getBoundingClientRect().top ?? null));
       check(order.every((v, i) => v !== null && (i === 0 || v > order[i - 1])), `${width} /deployments/: AGENTE, Safety, economics, cases in order`);
       check(await p.locator('.econ-guide > article').count() === 5 && await p.locator('.econ-guide > details#economics-calculator').count() === 1, `${width} /deployments/: five ROI cards and the calculator card`);
-      check(await p.locator('#safety .safe-card').count() === 3, `${width} /deployments/: three Safety cards`);
+      check(await hasAllCards(p), `${width} /deployments/: guide, standards and every safety profile`);
       if (shots) await p.locator('#safety').screenshot({ path: `${shots}/section-${width}.png` });
     }
     if (name === 'hub') {
@@ -121,7 +128,7 @@ for (const width of [320, 390, 768, 1440]) {
   await p.goto(`${base}/deployments/safety/agility/`, { waitUntil: 'load' });
   check(await p.locator('.safe-ev').count() === 10, 'no JavaScript: ten profile records present');
   await p.goto(`${base}/deployments/`, { waitUntil: 'load' });
-  check(await p.locator('#safety .safe-card').count() === 3, 'no JavaScript: Safety section present on Deployments');
+  check(await hasAllCards(p), 'no JavaScript: Safety section present on Deployments');
   await ctx.close();
 }
 
