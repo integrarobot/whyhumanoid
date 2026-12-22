@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261222-1156-titulos-fiabilidad-novares",
+  "tarea": "Titular el informe y la infografía de Novares por el aprendizaje sobre fiabilidad en el embalaje",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-22T11:56:59+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Informe en español e inglés, títulos del archivo, metadatos, apartados y PDF centrados en cómo medir la fiabilidad por intento y por pieza.",
+    "Infografía en español actualizada. Se conservan las fuentes, las cifras y las direcciones originales."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/novares-sesena/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/novares-sesena/"
+    },
+    {
+      "etiqueta": "Revisión 1070",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1070"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en a9643fa5a634. Integración b77bc7c8300f. Pages 51039182378 completado."
+  ],
+  "verificaciones": [
+    "79 pruebas locales. Verificados los dos informes de seis páginas, la infografía, 18 direcciones públicas y 16 vistas. Selector de objetivos probado con y sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener el aprendizaje general en los títulos de los siguientes informes."
+}
