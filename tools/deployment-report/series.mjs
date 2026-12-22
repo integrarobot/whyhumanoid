@@ -3,7 +3,14 @@
 import { paths as offers } from './offer.mjs';
 import { casePaths, caseTeaser, novaresArticle, pdfPath, trialCsv } from './novares.mjs';
 
+import { casePaths as xuhuiPaths, caseTeaser as xuhuiTeaser, xuhuiArticle, pdfPath as xuhuiPdf, csvFile as xuhuiFile, trialCsv as xuhuiCsv } from './xuhui.mjs';
+
 const entries = [
+  {
+    key:'xuhui', date:'2026-12-22', paths:xuhuiPaths, crumb:{es:'AGIBOT · Xuhui',en:'AGIBOT · Xuhui'},
+    jump:{es:'Caso Xuhui',en:'Xuhui case'}, teaser:xuhuiTeaser, article:xuhuiArticle,
+    pdf:xuhuiPdf, file:xuhuiFile, csv:xuhuiCsv
+  },
   {
     key:'novares', date:'2026-12-21', paths:casePaths, crumb:{es:'Novares · Seseña',en:'Novares · Seseña'},
     jump:{es:'Caso Novares',en:'Novares case'}, teaser:caseTeaser, article:novaresArticle,

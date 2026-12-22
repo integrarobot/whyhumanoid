@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { casePaths, runs, trialCsv, pdfPath, sources } from './deployment-report/novares.mjs';
 import { paths, order } from './deployment-report/offer.mjs';
+import * as xuhui from './deployment-report/xuhui.mjs';
+import { series, seriesBlock, publicationOrder } from './deployment-report/series.mjs';
 import { REPORTS_LIVE_OPEN } from '../server/src/orders/services.js';
 
 const root = new URL('../',import.meta.url);
@@ -93,5 +95,46 @@ for(const [lang,path] of Object.entries(casePaths)){
     assert.ok(page.includes('href="/assets/novares-sesena/novares-g1-d.csv"'));
     for(const url of Object.values(sources)) assert.ok(page.includes('href="'+url+'"'),url);
     assert.ok(page.includes(lang==='en'?'97.34 to 99.99':'97,34 a 99,99'));
+  });
+}
+
+test('Xuhui keeps assessment, activity totals and unreported measures distinct',()=>{
+  const csv=read(xuhui.csvFile);
+  assert.equal(csv,xuhui.trialCsv());
+  const rows=csv.trim().split('\n').slice(1).map(s=>s.slice(1,-1).split('","'));
+  const scope=s=>rows.filter(r=>r[3]===s);
+  assert.ok(rows.every(r=>r.length===12 && r[7] && r[8] && r[11].startsWith('https://')));
+  assert.equal(scope('role').length,6);
+  assert.equal(scope('role').filter(r=>r[6]==='pass').length,4);
+  const counts=scope('fleet').map(r=>Number(r[6]));
+  assert.deepEqual(counts,[683,369,277,147,128,126,1730]);
+  assert.equal(counts.pop(),1730);
+  assert.equal(counts.reduce((a,b)=>a+b,0),1730);
+  assert.deepEqual(scope('derived')[0].slice(6,10),['39.5','percent of activities','porcentaje de actividades','1730']);
+  assert.deepEqual(scope('undisclosed').map(r=>r[6]),['','','']);
+});
+for(const [lang,path] of Object.entries(xuhui.casePaths)){
+  test('Xuhui '+lang+' is accessible in the dated series with all links and its own documents',()=>{
+    const page=read(path.slice(1)+'index.html'), offer=read(paths[lang].slice(1)+'index.html');
+    const other=lang==='es'?'en':'es', pdf=xuhui.pdfPath(lang);
+    const pair=publicationOrder(series.filter(e=>['novares','xuhui'].includes(e.key)).reverse());
+    const featured=seriesBlock(lang,()=>1,pair);
+    assert.deepEqual(pair.map(e=>e.key),['xuhui','novares']);
+    assert.equal(featured.jump[0],'#xuhui');
+    assert.match(featured.body,/id="case-archive".*id="novares"/s);
+    assert.ok(featured.body.includes('href="'+casePaths[lang]+'"'));
+    assert.equal((page.match(/class="nv-chapter"/g)||[]).length,7);
+    assert.ok(page.includes('<html lang="'+lang+'">'));
+    assert.ok(page.includes('rel="canonical" href="https://whyhumanoid.com'+path+'"'));
+    assert.ok(page.includes('hreflang="'+other+'" href="https://whyhumanoid.com'+xuhui.casePaths[other]+'"'));
+    assert.ok(page.includes('href="'+xuhui.casePaths[other]+'"'));
+    assert.ok(offer.includes('href="'+path+'"'));
+    for(const html of [offer,page]) assert.ok(html.includes('href="'+pdf+'?v='));
+    assert.equal(readFileSync(new URL(pdf.slice(1),root)).subarray(0,5).toString(),'%PDF-');
+    assert.ok(page.includes('href="/'+xuhui.csvFile+'"'));
+    assert.ok(page.includes('href="https://whyhumanoid.com'+xuhui.record+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    for(const [,,url] of xuhui.sources) assert.ok(page.includes('href="'+url+'"'),url);
+    assert.ok(page.includes(lang==='en'?'39.5%':'39,5 %'));
   });
 }
