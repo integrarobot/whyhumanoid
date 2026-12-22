@@ -3,17 +3,77 @@
    JavaScript; this only hides what does not match. */
 (function () {
   'use strict';
-  var report = document.querySelector('.deployment-intro .note');
-  if (report && /^es(-|$)/i.test(navigator.language)) {
-    report.lang = 'es';
-    report.translate = false;
-    report.setAttribute('aria-label', 'Estudio de implantación de robots');
-    report.querySelector('strong').textContent = '¿Qué robot podría trabajar en tu empresa?';
-    report.querySelector('.study-description').textContent = 'Compara robots, integradores y costes. Obtén un estudio con un plan de implantación de robots a medida para las necesidades de tu empresa.';
-    var request = report.querySelector('.cta a');
-    request.textContent = 'Solicitar estudio';
-    request.href = report.querySelector('[hreflang="es"]').href + request.hash;
+  /* The study call stays in English with an explicit Spanish link: no rewrite by browser language (22 Dec 2026). */
+
+  /* Drawers: an address or in-page link that points inside a closed <details> opens it (and its parents) first, so the
+     jump lands. On load, on hash change, on back and forward, and on a click on a link to the current hash. Browsers
+     that expand details on fragment navigation already do this without JavaScript. */
+  var reveal = function (hash, scroll) {
+    if (!hash || hash.length < 2) return;
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return; }
+    var el = document.getElementById(id);
+    if (!el) return;
+    var opened = false;
+    for (var d = el.parentElement && el.parentElement.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+      if (!d.open) { d.open = true; opened = true; }
+    }
+    if (opened && scroll) el.scrollIntoView();
+  };
+  reveal(location.hash, true);
+  window.addEventListener('hashchange', function () { reveal(location.hash, true); });
+  window.addEventListener('popstate', function () { reveal(location.hash, true); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search) return;
+    reveal(a.hash, a.hash === location.hash);
+  }, true);
+
+  /* Story: on wide screens with motion allowed, the three figures share one sticky stage and the one for the chapter in
+     view is shown. Without JavaScript, on narrow screens or with reduced motion, each figure stays inline after its text.
+     No scroll is intercepted. */
+  var story = document.getElementById('deployment-story');
+  var stage = story && story.querySelector('.ds-stage');
+  var steps = story ? Array.prototype.slice.call(story.querySelectorAll('.ds-step')) : [];
+  if (stage && steps.length && 'IntersectionObserver' in window && window.matchMedia) {
+    var wide = window.matchMedia('(min-width: 1000px)');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var figs = steps.map(function (s) { return s.querySelector('.ds-fig'); });
+    var observer = null;
+    var show = function (i) {
+      figs.forEach(function (f, j) {
+        if (!f) return;
+        f.classList.toggle('is-on', j === i);
+        if (j === i) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden', 'true');
+      });
+      steps.forEach(function (s, j) { s.classList.toggle('is-on', j === i); });
+    };
+    var on = function () {
+      if (story.classList.contains('ds-live')) return;
+      figs.forEach(function (f) { if (f) stage.appendChild(f); });
+      stage.hidden = false;
+      story.classList.add('ds-live');
+      show(0);
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) show(steps.indexOf(en.target)); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      steps.forEach(function (s) { observer.observe(s); });
+    };
+    var off = function () {
+      if (!story.classList.contains('ds-live')) return;
+      if (observer) observer.disconnect();
+      observer = null;
+      story.classList.remove('ds-live');
+      figs.forEach(function (f, i) { if (!f) return; f.classList.remove('is-on'); f.removeAttribute('aria-hidden'); steps[i].appendChild(f); });
+      steps.forEach(function (s) { s.classList.remove('is-on'); });
+      stage.hidden = true;
+    };
+    var sync = function () { if (wide.matches && !calm.matches) on(); else off(); };
+    var listen = function (mq) { if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync); };
+    listen(wide); listen(calm);
+    sync();
   }
+
   var form = document.getElementById('dc-filters');
   var list = document.getElementById('dcs');
   if (!form || !list) return;
@@ -34,7 +94,7 @@
     var shown = 0;
     items.forEach(function (el) {
       var ok = (!q || el.getAttribute('data-text').indexOf(q) >= 0)
-        && (!st || el.getAttribute('data-status') === st)
+        && (!st || (st === 'dated' ? el.getAttribute('data-status') !== 'undated' : el.getAttribute('data-status') === st))
         && (!se || el.getAttribute('data-sector').split('|').indexOf(se) >= 0)
         && (!co || el.getAttribute('data-country').split('|').indexOf(co) >= 0)
         && (!rv || (el.getAttribute('data-review') || 'none') === rv);

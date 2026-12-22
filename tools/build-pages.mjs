@@ -969,13 +969,15 @@ function serviceHtml(id, { showSamples = false } = {}) {
   if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the questionnaire and invoice you for payment by bank transfer once we receive your answers. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
   return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="${sv.delivery ? deploymentPaths.en : '/reports/'}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
-function categoryHead(c, model, extra = '', aside = '') {
+// evolution: false leaves the section's evolution chart out, for a page that places it itself (Deployments, after its
+// story). Every other caller keeps the chart right after the header.
+function categoryHead(c, model, extra = '', aside = '', { evolution = true, summary = c.summary } = {}) {
   return `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity">
 ${aside ? '<div class="deployment-intro"><div>' : ''}<p class="kicker">Category ${CATEGORIES.indexOf(c) + 1} of ${CATEGORIES.length}${accessBadge(c)}</p>
 <h1>${esc(c.label)}</h1>
-<p class="lede">${esc(c.summary)}</p>
-${c.gap ? `<p class="gap"><b>Coverage:</b> ${esc(c.gap)}</p>` : ''}${extra}${aside ? `</div>${aside}</div>` : ''}${EVOLUTION.has(c.id) ? `\n${renderEvolutionSection(EVOLUTION.get(c.id))}` : ''}`;
+<p class="lede">${esc(summary)}</p>
+${c.gap ? `<p class="gap"><b>Coverage:</b> ${esc(c.gap)}</p>` : ''}${extra}${aside ? `</div>${aside}</div>` : ''}${evolution && EVOLUTION.has(c.id) ? `\n${renderEvolutionSection(EVOLUTION.get(c.id))}` : ''}`;
 }
 // Evolution charts (Javier, 24 Nov 2026): the large chart of each of the seven sections, first after the page header,
 // from data/evolution/charts.json (tools/export-evolution.mjs). The same chart model feeds the home carousel.
@@ -1217,12 +1219,18 @@ const economicsHead = () => `<link rel="stylesheet" href="/assets/economics.css?
 const economicsTail = () => `<script src="/assets/commercial-alerts.js?v=${assetVersion('assets/commercial-alerts.js')}" defer></script><script src="/assets/deal-economics.js?v=${assetVersion('assets/deal-economics.js')}" defer></script>\n<script src="/assets/economics-core.js?v=${assetVersion('assets/economics-core.js')}" defer></script>\n<script src="/assets/economics.js?v=${assetVersion('assets/economics.js')}" defer></script>`;
 function deploymentsCategory(model) {
   const c = CATEGORIES_BY_ID.get('deployments');
+  // The directory uses the same reviewed titles as the robot-type views. Full names stay in each disclosure.
+  const titles = read('tools/robot-scope-card-titles.json').titles;
   const body = renderDeploymentsCategory({
-    cases: model.cases, records: model.depPreview.length, organisations: model.totals.organisations, links: model.caseLinks, snapshot: model.depSnapshot,
+    cardTitles: new Map((robotScopeSnapshot()?.entries ?? []).map(e => [e.path, titles[e.path]?.title ?? e.title])),
+    chartCases: new Set(humanoidCases(model.cases, robotScopeSnapshot()).map(c => c.id)),
+    cases: model.cases, links: model.caseLinks, snapshot: model.depSnapshot,
+    // A compact English study call; Spanish is an explicit link, never a rewrite by browser language.
     head: categoryHead(c, model, '', `<aside class="note" aria-label="Robot deployment report">
-<strong>Which robot could work at your company?</strong> <span class="study-description">Compare robots, integrators and costs. Get a study with a robot deployment plan tailored to your company’s needs.</span>
+<strong>Which robot could work at your company?</strong> <span class="study-description">A study that compares robots, integrators and costs for your tasks.</span>
 <div class="cta"><a href="${deploymentPaths.en}${deploymentOrder}">Request a study</a> <a href="${deploymentPaths.es}" lang="es" hreflang="es">Estudio en español</a></div>
-</aside>`), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
+</aside>`, { evolution: false, summary: `${model.cases.length} cases · ${model.depPreview.length} evidence records` }), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
+    evolution: EVOLUTION.has(c.id) ? renderEvolutionSection(EVOLUTION.get(c.id)) : '',
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     commercial: renderCommercialEntry(commercialSnapshot()),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
