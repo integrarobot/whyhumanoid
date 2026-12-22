@@ -141,3 +141,50 @@ test('real launch cohort and baseline counts agree with the public ledger, with 
   for (const a of archives.captures.filter((c) => c.status === 'captured' && cohort.records.some((r) => r.sources.some((s) => s.url === c.source_url)))) assert.match(d.body.textContent, new RegExp(a.sha256));
   assert.doesNotMatch(html, /\/Users\/|file:\/\//);
 });
+
+test('Humanoids overview distinguishes reviewed values from pending, disputed and missing attributes', async () => {
+  const { evidenceCoverage, renderCoverageBar } = await import('./humanoids-view.mjs');
+  const cov = evidenceCoverage({ metrics: {
+    documented: { value: 0, verification_tier: 'V2_Technical_Doc', verified_at: '2026-10-04' },
+    claim: { value: 20, verification_tier: 'V1_OEM_Claim' },
+    pending: { value: 5 }, absent: { value: null },
+    disputed: { value: 42, status: 'conflicting_evidence' }, withdrawn: { value: 54, status: 'retracted' },
+  } });
+  assert.equal(cov.total, 6);
+  assert.equal(cov.withValue, 3);
+  assert.equal(cov.latest, '2026-10-04');
+  assert.deepEqual(cov.values.map((m) => m.value), [0, 20, 5]);
+  const html = JSDOM.fragment(renderCoverageBar(cov));
+  assert.equal(html.querySelectorAll('.hx-c').length, 6);
+  for (const shape of ['doc', 'claim', 'none', 'void']) assert.ok(html.querySelector('.hx-f-' + shape));
+  assert.match(html.textContent, /Retracted: excluded/);
+  assert.match(html.textContent, /Conflicting evidence: excluded/);
+  assert.doesNotMatch(html.textContent, /verified robot|robot verified/i);
+});
+
+test('Humanoids card selection restores its origin, excludes incompatible claims and leaves the full directory intact', async () => {
+  const { renderDirectory } = await import('./humanoids-view.mjs');
+  const cards = Array.from({ length: 8 }, (_, i) => ({
+    name: 'Model ' + i, lab: 'Maker', slug: 'model-' + i, path: '/humanoids/model-' + i + '/',
+    countries: [], kind: 'humanoid', platformKind: 'Bipedal', payload: '30 sustained, 50 instantaneous', runtime: '4 h',
+  }));
+  const dom = new JSDOM(renderDirectory(cards), {
+    runScripts: 'outside-only',
+    url: 'https://whyhumanoid.com/humanoids/?compare=model-1,model-6,model-2,model-3,model-5&from=model-6',
+  });
+  const doc = dom.window.document;
+  assert.equal(doc.querySelectorAll('.hx-card:not([hidden])').length, 8);
+  dom.window.matchMedia = () => ({ matches: false });
+  dom.window.eval(readFileSync(new URL('../assets/humanoids.js', import.meta.url), 'utf8'));
+  assert.equal(doc.querySelectorAll('.hx-card:not([hidden])').length, 6);
+  assert.equal(doc.querySelectorAll('.hx-cmp-table thead a').length, 4);
+  assert.equal(doc.querySelector('.hx-cmp-table thead a').textContent, 'Model 6');
+  assert.doesNotMatch(doc.querySelector('.hx-cmp-table').textContent, /30 sustained/);
+  assert.match(doc.querySelector('.hx-specific').textContent, /30 sustained/);
+  assert.equal(doc.querySelector('#hx-add-model').disabled, true);
+  doc.querySelector('.hx-remove').click();
+  assert.equal(doc.querySelector('#hx-add-model').disabled, false);
+  assert.equal(doc.querySelectorAll('.hx-cmp-table thead a').length, 3);
+  assert.equal(doc.querySelectorAll('.hx-card').length, 8);
+  dom.window.close();
+});
