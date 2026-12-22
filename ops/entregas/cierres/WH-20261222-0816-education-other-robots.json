@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261222-0816-education-other-robots",
+  "tarea": "Crear Education dentro de Other Robots y estudiar el diseño de OpenRobotz",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-22T08:16:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Education reúne 489 entradas del archivo y 162 proyectos de OpenRobotz en dos colecciones con posibles solapamientos. Se conservan las páginas originales y los totales del atlas.",
+    "Búsqueda, filtros y comparación enlazable de hasta cuatro proyectos con costes, archivos, licencias, actividad y fuentes.",
+    "Análisis de diseño de Claude recibido y revisado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Education",
+      "url": "https://whyhumanoid.com/other-robots/education/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1054"
+    }
+  ],
+  "despliegue": [
+    "PR 1054. CI 50994219652. Fusión 9b68c698a867a267a76908ef0d9118d35739063d. Pages 50998060577."
+  ],
+  "verificaciones": [
+    "El mapa de OpenRobotz y el total de la API coinciden. Las 162 revisiones de repositorio respondieron.",
+    "Comprobación de las dos colecciones, los enlaces, la información de cada proyecto y la comparación de cuatro bípedos en móvil y escritorio.",
+    "Las fichas se pueden consultar sin JavaScript."
+  ],
+  "pendientes": [
+    "Los costes y las licencias se atribuyen a las fuentes. La inclusión no certifica idoneidad educativa ni seguridad. Las propuestas de diseño para otras secciones quedan separadas."
+  ],
+  "siguiente_accion": "Mantener las relaciones de navegación y revisar los cambios de las fuentes antes de renovar la instantánea."
+}
