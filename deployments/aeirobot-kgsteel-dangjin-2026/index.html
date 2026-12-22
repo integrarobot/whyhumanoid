@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
 <link rel="stylesheet" href="/assets/adoption-summary.css?v=afb46b9adf">
 <link rel="stylesheet" href="/assets/deployments.css?v=188a1df99a">
+<link rel="stylesheet" href="/assets/deployment-graphics.css?v=0d369ba4a1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Deployments","item":"https://whyhumanoid.com/deployments/"},{"@type":"ListItem","position":3,"name":"KG Steel"}]}</script>
 </head>
 <body>
@@ -46,7 +47,31 @@
 <h1 class="deployment-case-title">KG Steel <em>· AeiRobot ALICE M2</em></h1>
 <p class="lede"><span class="st pilot">Pilot</span> as of 24 Nov 2026. Reported by the customer or operator.</p>
 <p class="caveat">Records are claims from named sources, as recorded, not facts verified by Why Humanoid?. A case&#39;s status is the one recorded by its most recent dated source (when several sources share that date, the most advanced of them); it is not proof of results. Outcomes, metrics and site details are not part of the public summary, and what the sources do not say stays unknown.</p>
-<section><h2>Public summary</h2>
+<section class="ev-case" id="evidence-chart" aria-label="Deployment evidence"><link rel="stylesheet" href="/assets/deployment-graphics/task-diagrams.css?v=6fcbd9a3be"><div class="ev-study tk-study" id="task-diagram">
+    <span class="ev-label">Decision diagram · 3 steps</span>
+    <h2>ALICE M2 at the Dangjin steel plant</h2>
+    <ul class="tk-key"><li><i aria-hidden="true"></i>2 steps with a cited source</li><li><i class="tk-dash" aria-hidden="true"></i>1 proposed check, no result claimed</li></ul>
+    <ol class="tk-flow tk-n3"><li class="tk-node tk-sourced"><span class="tk-head"><span class="tk-num">1</span>Source cited</span>
+    <b>Move packaging rings</b><p>KG Steel describes a trial to pick up inner rings for steel coil packaging, move them and stack them on a pallet.</p>
+    <span class="tk-cite"><a href="https://www.kg-steel.co.kr/html/PR_view.html?bl=0&amp;ml=0&amp;no=884&amp;pc=0&amp;tab=C&amp;tb=news" aria-label="Source 1: KG Steel, KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials">[1] KG Steel ↗</a> · <time datetime="2026-11-24">2026-11-24</time></span></li><li class="tk-node tk-sourced"><span class="tk-head"><span class="tk-num">2</span>Our reading</span>
+    <b>Scope and limits</b><p>KG Steel sets targets of at least 90 successes in 100 attempts and 50 consecutive cycles without stopping. The announcement gives targets, not measured results.</p>
+    <span class="tk-cite"><a href="https://www.kg-steel.co.kr/html/PR_view.html?bl=0&amp;ml=0&amp;no=884&amp;pc=0&amp;tab=C&amp;tb=news" aria-label="Source 1: KG Steel, KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials">[1] KG Steel ↗</a> · <time datetime="2026-11-24">2026-11-24</time></span></li><li class="tk-node tk-proposed"><span class="tk-head"><span class="tk-num">3</span>Proposed check</span>
+    <b>Test the result</b><p>Ask the plant for a dated run log with grip failures, operator interventions and uninterrupted sequences.</p>
+    <span class="tk-cite">Our proposal. No result is claimed.</span></li></ol>
+    <p class="tk-note">Our reading explains the limits of each report. whyhumanoid has not verified them on site. Arrows show our reading order and do not measure time or performance.</p>
+    <div class="ev-ask"><div><span class="ev-label">Question to answer</span><p>How many rings were placed correctly over the complete run, including failed attempts?</p></div><div><span class="ev-label">Safety review</span><p>Who controls access to the pallet area during a dropped ring recovery?</p></div></div>
+    <div class="tk-refs"><span class="ev-label">Diagram sources</span>
+    <ol><li><span>[1]</span><div>KG Steel · <a href="https://www.kg-steel.co.kr/html/PR_view.html?bl=0&amp;ml=0&amp;no=884&amp;pc=0&amp;tab=C&amp;tb=news">KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials ↗</a></div><span><time datetime="2026-11-24">2026-11-24</time></span></li></ol></div>
+    <div class="ev-tools"><a href="/deployments/humanoids/#task-diagrams">All decision diagrams ↗</a><a href="/assets/deployment-graphics/task-diagrams.json" download>Diagram data · JSON ↓</a></div>
+  </div>
+  <figure class="ev-sources">
+    <figcaption><span class="ev-label">Source history · 1 document · 1 record</span><strong>What does the single source cover?</strong></figcaption>
+    <div class="ev-doc-head"><span>Publication</span><span>Source and reported stage</span><span>Records</span></div>
+    <div class="ev-doc"><div>2026-11-24</div><div><a href="https://www.kg-steel.co.kr/html/PR_view.html?bl=0&amp;ml=0&amp;no=884&amp;pc=0&amp;tab=C&amp;tb=news">KG Steel ↗</a><span>Customer or operator · Pilot</span></div><div><svg aria-hidden="true" focusable="false" viewBox="0 0 300 10" preserveAspectRatio="none"><path class="ev-base" d="M0 0H300V10H0Z"/><rect width="300" height="10" class="ev-fill"/></svg><b>1</b></div></div>
+    <p>Bar length shows records per source, from zero to 1 in this case. One document can support several records. A publication date does not establish a start date or time in service.</p>
+
+    <div class="ev-tools"><a href="/deployments/humanoids/#evidence">All humanoid cases ↗</a><a href="/assets/deployment-graphics/humanoid-evidence.csv" download>Source data for all cases · CSV ↓</a></div>
+  </figure></section><section><h2>Public summary</h2>
 <dl class="kv">
 <dt>Organisation</dt><dd><a href="/companies/kg-steel/">KG Steel</a> <span class="dim">customer or operator, South Korea</span></dd>
 <dt>Robot as recorded</dt><dd>AeiRobot ALICE M2 · <a href="/humanoids/aeirobot-alice-2/">Alice by AeiROBOT (model line)</a><br><span class="dim">Version not disclosed in the sources where it is missing.</span></dd>
@@ -57,7 +82,7 @@
 <dt>Reported by</dt><dd>Reported by the customer or operator</dd>
 <dt>Evidence dates</dt><dd>24 Nov 2026</dd>
 <dt>History</dt><dd>History reviewed (1 milestone). Latest update: Additional evidence (source published 24 nov 2026). <span class="dim">The full timeline, with summaries and limitations, is free.</span> <a class="dc-history" href="/app/#case/dep_aeirobot_kgsteel_dangjin_2026">Open this case&#39;s timeline and records in the app</a></dd>
-<dt>Robot type</dt><dd>Not established from the records</dd></dl></section>
+<dt>Robot type</dt><dd><a href="/deployments/humanoids/#aeirobot-kgsteel-dangjin-2026">Humanoids</a> <span class="dim">(documented)</span></dd></dl></section>
 <section><h2>Sources</h2><ul class="dc-src"><li><a href="https://www.kg-steel.co.kr/html/PR_view.html?bl=0&amp;ml=0&amp;no=884&amp;pc=0&amp;tab=C&amp;tb=news" rel="noopener noreferrer">KG Steel ↗</a> <span class="dim">KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials</span> <span class="dim">· 24 Nov 2026</span></li></ul><p class="key">Each source is a public document as recorded by the research team. Its claims are summarised above as a status, not quoted.</p></section>
 <section><h2>Evidence records</h2><details class="dc-records"><summary>1 evidence record</summary><ol><li><details><summary>Record 1 · 24 Nov 2026 · Pilot</summary><dl class="dc-kv"><div><dt>Organisation</dt><dd>KG Steel</dd></div><div><dt>Robot</dt><dd>AeiRobot ALICE M2 Not disclosed</dd></div><div><dt>Sector</dt><dd>manufacturing</dd></div><div><dt>Country</dt><dd>South Korea</dd></div><div><dt>Task category</dt><dd>material_handling</dd></div><div><dt>Reported status</dt><dd>Pilot</dd></div><div><dt>Reported by</dt><dd>Reported by the customer or operator</dd></div><div><dt>Source title</dt><dd>KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials</dd></div><div><dt>Publisher</dt><dd>KG Steel</dd></div><div><dt>Publication date</dt><dd>2026-11-24</dd></div><div><dt>Source</dt><dd><a href="https://www.kg-steel.co.kr/html/PR_view.html?bl=0&amp;ml=0&amp;no=884&amp;pc=0&amp;tab=C&amp;tb=news" rel="noopener noreferrer">Open source</a></dd></div></dl><p><a href="/deployments/aeirobot-kgsteel-dangjin-2026/#full-detail">Open the full case record</a></p></details></li></ol></details></section>
 <section class="dc-paid" id="full-detail"><h2>Full case detail</h2><p>For this case, free and without an account: site, city, region and environment; commercial relationship where documented; the full task description and workflow (from and to); integration dependencies; the detailed timeline and every source claim; metrics with operator, value, unit, period and conditions; claim and evidence relations; confidence and review notes; discrepancies and open questions, and its case history. Missing information stays missing.</p><p class="cta"><a href="/app/#case/dep_aeirobot_kgsteel_dangjin_2026">Open the full case detail, free →</a></p></section>
