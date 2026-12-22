@@ -221,6 +221,20 @@ if (!/href="\/companies\/"/.test(home)) fail('index.html: no static link to the 
 
 for (const problem of projectionProblems(JSON.parse(read('data/public/projection.json')))) fail(`data/public/projection.json: ${problem}`);
 const withPage = new Set(model.companies.map((c) => c.id));
+// Only these two unnamed customers have evidence addresses instead of company profiles.
+const anonymousRoutes = new Map([
+  ['not-disclosed-european-lighting-manufacturer', '/deployments/kairos-lighting-001/'],
+  ['not-disclosed-conveyor-automation-technologies-customer', '/deployments/otto1500-ca-001/'],
+]);
+for (const c of model.anonymousCustomers) {
+  const target = anonymousRoutes.get(c.slug);
+  const html = read('companies/' + c.slug + '/index.html');
+  if (!target || !files.has(target.slice(1) + 'index.html') ||
+      !html.includes('http-equiv="refresh" content="0; url=' + target + '"') ||
+      !html.includes('rel="canonical" href="' + SITE + target + '"')) {
+    fail('missing or incorrect anonymous customer redirect: ' + c.slug);
+  } else withPage.add(c.id);
+}
 if (JSON.parse(read('data/public/projection.json')).companies.some((c) => !withPage.has(c.id))) fail('not every company of the projection has a page');
 // English only: no Spanish country label of the snapshot, and no value of a field still pending translation, on any page.
 const display = JSON.parse(read('tools/display-translations.json'));

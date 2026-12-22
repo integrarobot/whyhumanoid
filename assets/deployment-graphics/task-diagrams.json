@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-22T06:45:44.904Z",
+  "catalogue_snapshot": "2026-12-22T08:59:29.782Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [
@@ -774,10 +774,10 @@
           "reference": 1
         },
         {
-          "label": "Scope and limits",
-          "explanation": "Jabil is mainly the manufacturing partner, with a pilot in its own operations. No robot purchase by Jabil, quantity, price or start date for the pilot is disclosed.",
-          "basis": "editorial_interpretation",
-          "reference": 1
+          "label": "Factory testing",
+          "explanation": "In March 2026 Jabil described integrating Apollo into selected operations on its own factory floor. Neither source discloses a purchase by Jabil, quantity, price, pilot start date or specific workstations.",
+          "basis": "cited_source",
+          "reference": 2
         },
         {
           "label": "Test the result",
@@ -794,6 +794,12 @@
           "title": "Apptronik and Jabil Collaborate to Scale Production of Apollo Humanoid Robots and Deploy in Manufacturing Operations",
           "url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx",
           "date": "2025-02-25"
+        },
+        {
+          "publisher": "Jabil",
+          "title": "Humanoid Robots: Mass Adoption Hinges on Affordability and Scale | Jabil",
+          "url": "https://www.jabil.com/blog/humanoid-robots-mass-adoption.html",
+          "date": "2026-03-26"
         }
       ]
     },
@@ -2014,6 +2020,590 @@
           "title": "Digit Attends CES 2020",
           "url": "https://www.agilityrobotics.com/content/digit-attends-ces-2020",
           "date": "2020-01-03"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/galbot-familymart-dinghao-001/#task-diagram",
+      "title": "Counter service in Beijing",
+      "steps": [
+        {
+          "label": "Store assignment",
+          "explanation": "Beijing Daily identifies the Dinghao branch of FamilyMart in Zhongguancun.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Food counter",
+          "explanation": "Its report places G1 at the drinks and hot food counter.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare completed orders with requests for staff assistance during peak hours.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which products can staff leave to the robot?",
+      "safety": "Check food-contact hygiene and shielding around heated equipment.",
+      "refs": [
+        {
+          "publisher": "Beijing Daily",
+          "title": "“春晚同款”！银河通用机器人正式入职这家便利店",
+          "url": "https://xinwen.bjd.com.cn/content/s69e216b4e4b0687a28942f1f.html",
+          "date": "2026-04-17"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/moxi-texas-dallas-001/#task-diagram",
+      "title": "Nursing research in Dallas",
+      "steps": [
+        {
+          "label": "Research setting",
+          "explanation": "Texas Health brought Moxi to its Dallas hospital for a study with Diligent.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Support duties",
+          "explanation": "The team wanted to find out which tasks could be taken off the nursing workload.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare nurse travel time before and during the trial.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which duties continued after the study?",
+      "safety": "Separate patient areas from supply routes and log staff overrides.",
+      "refs": [
+        {
+          "publisher": "Texas Health Resources",
+          "title": "Jobs at Texas Health",
+          "url": "https://jobs.texashealth.org/moxitheairobot/",
+          "date": "2018-09-18"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/moxi-avmc-001/#task-diagram",
+      "title": "Moving supplies in Lancaster",
+      "steps": [
+        {
+          "label": "Staff request",
+          "explanation": "Antelope Valley Medical Center describes staff calling on two Moxi robots.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Hospital errands",
+          "explanation": "The hospital identifies supplies and laboratory samples among the items Moxi can move.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Track receipt times and incomplete handoffs by department.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which deliveries require a staff escort?",
+      "safety": "Check drawer access, sample containment and chain of custody.",
+      "refs": [
+        {
+          "publisher": "Antelope Valley Medical Center",
+          "title": "AVMC is Revolutionizing Healthcare Operations with Innovative Collaboration",
+          "url": "https://www.avmc.org/news/press-release/2023/avmc-is-revolutionizing-healthcare-operations-wi/",
+          "date": "2023-12-07"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/moxi-rochester-001/#task-diagram",
+      "title": "Medication rounds at Rochester",
+      "steps": [
+        {
+          "label": "Pharmacy workflow",
+          "explanation": "Rochester Regional Health’s pharmacy lead describes Moxi supporting medication delivery.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Shift coverage",
+          "explanation": "The account specifically mentions work outside normal hours.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare late deliveries by shift and count exceptions requiring staff.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many wards use this service?",
+      "safety": "Verify recipient authentication and escalation of missed deliveries.",
+      "refs": [
+        {
+          "publisher": "Diligent Robotics",
+          "title": "Diligent Robotics Leads U.S. Adoption of Hospital Pharmacy Robotics, Redefines the Last Mile",
+          "url": "https://www.diligentrobots.com/blog/diligent-robotics-leads-us-adoption-of-hospital-pharmacy-robotics-redefines-the-last-mile",
+          "date": "2025-07-16"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/neura-bitzer-001/#task-diagram",
+      "title": "Testing warehouse commands",
+      "steps": [
+        {
+          "label": "Warehouse system",
+          "explanation": "NEURA and SAP tested an interface with SAP warehouse management at BITZER.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Robot response",
+          "explanation": "The proof of concept connected warehouse instructions to 4NE1 in Rottenburg.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Reconcile each command with completion or cancellation in the warehouse system.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Did BITZER retain this workflow?",
+      "safety": "Check authorisation, duplicate commands and safe stopping near staff.",
+      "refs": [
+        {
+          "publisher": "NEURA Robotics",
+          "title": "NEURA Robotics, SAP and Bitzer | Redefining Logistics",
+          "url": "https://neura-robotics.com/neura-sap-bitzer-redefining-logistics/",
+          "date": "2025-11-05"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/neura-samho-001/#task-diagram",
+      "title": "A shipbuilding research agreement",
+      "steps": [
+        {
+          "label": "Development partners",
+          "explanation": "NEURA announced joint development with HD Hyundai Samho and HD Hyundai Robotics.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Platform proposed",
+          "explanation": "The announcement names 4NE1 as a technology contribution to the programme.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Record which design reaches the yard and which tasks it completes.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Has a shipyard accepted a prototype?",
+      "safety": "Assess uneven surfaces and separation from moving loads before field tests.",
+      "refs": [
+        {
+          "publisher": "NEURA Robotics",
+          "title": "NEURA Robotics & Hyundai: Robots for the future of shipbuilding",
+          "url": "https://neura-robotics.com/neura-robotics-hd-hyundai-samho-and-hy-hyundai-robotics-partnership/",
+          "date": "2025-07-01"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/mirokai-lyon-001/#task-diagram",
+      "title": "Passenger guidance in Lyon",
+      "steps": [
+        {
+          "label": "Terminal trial",
+          "explanation": "Enchanted Tools tested Miroki in Terminal 1 at Lyon–Saint Exupéry.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Passenger questions",
+          "explanation": "The trial covered directions and later moved into the duty-free area.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Count correct answers and requests referred to airport staff.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Does the service continue during disruption?",
+      "safety": "Preserve accessible routes and refer safety questions to airport staff.",
+      "refs": [
+        {
+          "publisher": "Enchanted Tools",
+          "title": "ADL x Enchanted Tools",
+          "url": "https://enchanted.tools/events/adl/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/mirokai-mather-001/#task-diagram",
+      "title": "Daily activities in Evanston",
+      "steps": [
+        {
+          "label": "Study setting",
+          "explanation": "Mather Institute and Enchanted Tools ran a pilot at The Mather.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Group activities",
+          "explanation": "Miroka joined conversations and activities with residents and staff.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare staff preparation time and voluntary participation across sessions.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which activities did residents choose to repeat?",
+      "safety": "Document consent and how a participant can end an interaction.",
+      "refs": [
+        {
+          "publisher": "Enchanted Tools",
+          "title": "Enchanted Tools x Mather",
+          "url": "https://enchanted.tools/events/mather-study/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/mirokai-apreh-001/#task-diagram",
+      "title": "Social activities at La Marcelline",
+      "steps": [
+        {
+          "label": "Programme",
+          "explanation": "Enchanted Tools describes a project covering several APREH facilities.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "First site",
+          "explanation": "The manufacturer identifies a Miroka joining residents at Foyer La Marcelline.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Check acceptance dates and staffing separately for each facility.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which further sites have documented regular sessions?",
+      "safety": "Review accessibility and support for residents who decline participation.",
+      "refs": [
+        {
+          "publisher": "Enchanted Tools",
+          "title": "APREH with Enchanted Tools",
+          "url": "https://enchanted.tools/events/apreh/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/mirokai-girardot-001/#task-diagram",
+      "title": "Hydration prompts in residential care",
+      "steps": [
+        {
+          "label": "Care setting",
+          "explanation": "Enchanted Tools tested Miroki for several weeks at Annie Girardot.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Reminders",
+          "explanation": "The pilot explored reminders to drink and checks on resident wellbeing.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare reminders with staff-confirmed follow-up.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How often did a caregiver need to intervene?",
+      "safety": "A reminder cannot establish fluid intake. Keep clinical assessment with staff.",
+      "refs": [
+        {
+          "publisher": "Enchanted Tools",
+          "title": "Annie Girardot Nursing Home x Enchanted Tools",
+          "url": "https://enchanted.tools/events/ehpadanniegirardot/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/mirokai-icm-001/#task-diagram",
+      "title": "Waiting for radiotherapy in Montpellier",
+      "steps": [
+        {
+          "label": "Hospital setting",
+          "explanation": "Enchanted Tools places Miroki in the paediatric radiotherapy department at ICM.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Companionship",
+          "explanation": "The account describes interactions in waiting areas and corridors.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Track participation separately from any clinical outcome.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How do families and staff evaluate each encounter?",
+      "safety": "Check guardian consent, privacy and staff supervision.",
+      "refs": [
+        {
+          "publisher": "Enchanted Tools",
+          "title": "Miroki: Social Robot for Pediatric Radiotherapy | ICM",
+          "url": "https://enchanted.tools/events/icm/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/mirokai-liveoak-001/#task-diagram",
+      "title": "Day activities in San Jose",
+      "steps": [
+        {
+          "label": "Day services",
+          "explanation": "Live Oak Adult Day Services hosted Miroki in San Jose.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Recreation",
+          "explanation": "Enchanted Tools describes music, conversation and trivia with older adults.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Track repeat participation and caregiver workload.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How long did the programme run?",
+      "safety": "Make it easy to decline and avoid retaining personal conversations.",
+      "refs": [
+        {
+          "publisher": "Enchanted Tools",
+          "title": "LiveOak with Enchanted Tools",
+          "url": "https://enchanted.tools/events/liveoak/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/robee-santalucia-001/#task-diagram",
+      "title": "Rehabilitation research at Santa Lucia",
+      "steps": [
+        {
+          "label": "Clinical team",
+          "explanation": "Oversonic describes a research collaboration with Fondazione Santa Lucia.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Session support",
+          "explanation": "RoBee M accompanied therapists during rehabilitation sessions.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare supported and conventional sessions under a clinician-led protocol.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "What outcomes did clinicians measure?",
+      "safety": "Keep clinicians responsible for treatment and protect session records.",
+      "refs": [
+        {
+          "publisher": "Oversonic",
+          "title": "Humanoid Robots for Hospital Neurorehabilitation – Oversonic Robotics",
+          "url": "https://www.oversonicrobotics.com/collaboration-fsl/",
+          "date": "2025-10-01"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/moxi-rgh-001/#task-diagram",
+      "title": "Mapping routes at Rochester General Hospital",
+      "steps": [
+        {
+          "label": "Hospital plan",
+          "explanation": "Rochester Regional Health assigned four Moxi robots to the plan for Rochester General Hospital.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Route mapping",
+          "explanation": "In October 2023 the team was still mapping paths through the hospital.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare validated routes with completed deliveries at this hospital only.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "When did the hospital sign off on regular deliveries?",
+      "safety": "Check access to restricted floors and escalation when the robot is blocked.",
+      "refs": [
+        {
+          "publisher": "Rochester Regional Health",
+          "title": "Meet Moxi – The New Robot Supporting Rochester Regional Health Team Members | Rochester Regional Health",
+          "url": "https://www.rochesterregional.org/hub/moxi-robot-rgh-unity-hospital",
+          "date": "2023-10-02"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/moxi-unity-001/#task-diagram",
+      "title": "Mapping routes at Unity Hospital",
+      "steps": [
+        {
+          "label": "Hospital plan",
+          "explanation": "Rochester Regional Health assigned four Moxi robots to the plan for Unity Hospital.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Route mapping",
+          "explanation": "In October 2023 the team was still mapping paths through the hospital.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Compare validated routes with completed deliveries at this hospital only.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "When did the hospital sign off on regular deliveries?",
+      "safety": "Check access to restricted floors and escalation when the robot is blocked.",
+      "refs": [
+        {
+          "publisher": "Rochester Regional Health",
+          "title": "Meet Moxi – The New Robot Supporting Rochester Regional Health Team Members | Rochester Regional Health",
+          "url": "https://www.rochesterregional.org/hub/moxi-robot-rgh-unity-hospital",
+          "date": "2023-10-02"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/calvin-sapa-001/#task-diagram",
+      "title": "Heavy components at SAPA",
+      "steps": [
+        {
+          "label": "Industrial partnership",
+          "explanation": "Wandercraft and SAPA announced plans to introduce Calvin-40 into automotive parts manufacturing.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Initial scope",
+          "explanation": "The proposed first phase focuses on handling large, heavy parts repeatedly.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Request a signed acceptance record with loads, cycle times and stop events.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Has a specific plant confirmed regular use?",
+      "safety": "Check load retention, safe stops and staff separation during transfers.",
+      "refs": [
+        {
+          "publisher": "Wandercraft",
+          "title": "Wandercraft and SAPA Announce Deployment Partnership in Industrial Manufacturing, Cementing Europe’s Emerging Championship in the Humanoids Race | Wandercraft",
+          "url": "https://www.wandercraft.eu/articles/wandercraft-and-sapa-announce-deployment-partnership-in-industrial-manufacturing-cementing-europes-emerging-championship-in-the-humanoids-race",
+          "date": "2025-11-12"
+        },
+        {
+          "publisher": "SAPA",
+          "title": "Wandercraft and SAPA Announce Deployment Partnership in Industrial Manufacturing",
+          "url": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+          "date": "2025-11-12"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/sipivt-unitree-training/#task-diagram",
+      "title": "Two teaching platforms in Suzhou",
+      "steps": [
+        {
+          "label": "Laboratory equipment",
+          "explanation": "Xinhua Daily identifies the G1 humanoid and Go2 quadruped in the new teaching laboratories.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Training programme",
+          "explanation": "The institute plans practical projects that move from simulation to physical equipment.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "What to measure",
+          "explanation": "Count exercises completed on each physical platform separately.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which courses have run on the equipment?",
+      "safety": "Check student supervision and safe stop procedures separately for each platform.",
+      "refs": [
+        {
+          "publisher": "Xinhua Daily via Suzhou Industrial Park",
+          "title": "宇树具身智能产业学院在苏州揭牌 - 投资园区",
+          "url": "https://www.sipac.gov.cn/szgyyqtzyq/tzdt/202606/4de0aacaf0554cbeb5e28e368ba2e2e9.shtml",
+          "date": "2026-06-24"
         }
       ]
     }

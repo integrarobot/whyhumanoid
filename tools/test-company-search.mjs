@@ -60,3 +60,14 @@ test('real app rendering leads with the main profile for visitors and subscriber
     } finally { w.close(); }
   }
 });
+
+test('anonymous customer labels route to cases without creating a company identity', () => {
+  for (const [slug, target] of [
+    ['not-disclosed-european-lighting-manufacturer', 'kairos-lighting-001'],
+    ['not-disclosed-conveyor-automation-technologies-customer', 'otto1500-ca-001'],
+  ]) {
+    assert(!model.companies.some(c => c.slug === slug));
+    const page = readFileSync(new URL('../companies/' + slug + '/index.html', import.meta.url), 'utf8');
+    assert(page.includes('url=/deployments/' + target + '/'));
+  }
+});

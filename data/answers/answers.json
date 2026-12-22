@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-40481e7b0d7f",
+ "snapshot_id": "answers-d83a09dc0d2c",
  "inputs": [
   {
    "id": "humanoids",
@@ -2108,20 +2108,20 @@
     }
    ],
    "counts": {
-    "cases_total": 296,
-    "records_total": 720,
-    "customer_records_all": 203,
-    "customer_cases_all": 137,
-    "humanoid_cases": 43,
-    "humanoid_cases_exact": 26,
+    "cases_total": 375,
+    "records_total": 814,
+    "customer_records_all": 216,
+    "customer_cases_all": 148,
+    "humanoid_cases": 48,
+    "humanoid_cases_exact": 31,
     "humanoid_cases_family": 17,
-    "humanoid_customer_records": 68,
-    "humanoid_records_publisher_is_org": 41,
-    "unresolved_cases": 94,
-    "unresolved_records": 132,
+    "humanoid_customer_records": 74,
+    "humanoid_records_publisher_is_org": 47,
+    "unresolved_cases": 100,
+    "unresolved_records": 139,
     "humanoid_status": {
-     "op": 4,
-     "pilot": 24,
+     "op": 5,
+     "pilot": 28,
      "ann": 9,
      "unc": 6
     },
@@ -2226,7 +2226,7 @@
     {
      "id": "dep_agibot_longcheer_nanchang_2026",
      "path": "/deployments/agibot-longcheer-nanchang-2026/",
-     "records": 17,
+     "records": 18,
      "records_customer": 3,
      "organisations": [
       {
@@ -2317,7 +2317,7 @@
       ],
       [
        "vendor_reported",
-       9
+       10
       ]
      ],
      "latest_customer_date": "2026-12-11"
@@ -3846,7 +3846,7 @@
     {
      "id": "dep_humanoid_siemens_erlangen_2026",
      "path": "/deployments/humanoid-siemens-erlangen-2026/",
-     "records": 9,
+     "records": 10,
      "records_customer": 7,
      "organisations": [
       {
@@ -3985,7 +3985,7 @@
      "other_classifications": [
       [
        "vendor_reported",
-       2
+       3
       ]
      ],
      "latest_customer_date": "2026-06-24"
@@ -4253,6 +4253,85 @@
       ]
      ],
      "latest_customer_date": "2026-04-30"
+    },
+    {
+     "id": "dep_apptronik_jabil_pilot_2025",
+     "path": "/deployments/apptronik-jabil-pilot-2025/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Jabil",
+       "role": "customer_operator",
+       "path": "/companies/jabil/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-03-26",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-26",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 7,
+       "name": "Apollo 2 by Apptronik",
+       "path": "/humanoids/apptronik-apollo-2-7/",
+       "level": "family"
+      }
+     ],
+     "scope": "family",
+     "recorded_robots": [
+      {
+       "manufacturer": "Apptronik",
+       "model": "Apollo",
+       "version": "Not disclosed",
+       "text": "Apptronik Apollo",
+       "catalogue_reference": {
+        "id": 7,
+        "name": "Apollo 2 by Apptronik",
+        "path": "/humanoids/apptronik-apollo-2-7/",
+        "level": "family"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_apptronik_jabil_002",
+       "publisher": "Jabil",
+       "title": "Humanoid Robots: Mass Adoption Hinges on Affordability and Scale | Jabil",
+       "url": "https://www.jabil.com/blog/humanoid-robots-mass-adoption.html",
+       "date": "2026-03-26",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Jabil",
+       "robot_level": "family"
+      },
+      {
+       "record_id": "rec_apptronik_jabil_001",
+       "publisher": "Jabil",
+       "title": "Apptronik and Jabil Collaborate to Scale Production of Apollo Humanoid Robots and Deploy in Manufacturing Operations",
+       "url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx",
+       "date": "2025-02-25",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Jabil",
+       "robot_level": "family"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-03-26"
     },
     {
      "id": "dep_hexagon_aeon_bmw_leipzig_2025",
@@ -4743,6 +4822,83 @@
      "latest_customer_date": "2025-12-10"
     },
     {
+     "id": "dep_calvin_sapa_001",
+     "path": "/deployments/calvin-sapa-001/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "SAPA",
+       "role": "customer_operator",
+       "path": "/companies/sapa/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2025-11-12",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-11-12",
+        "key": "ann"
+       },
+       {
+        "date": "2025-11-12",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 97,
+       "name": "Calvin-40 by Wandercraft",
+       "path": "/humanoids/wandercraft-calvin-40-97/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Wandercraft",
+       "model": "Calvin",
+       "version": "Calvin-40",
+       "text": "Wandercraft Calvin",
+       "catalogue_reference": {
+        "id": 97,
+        "name": "Calvin-40 by Wandercraft",
+        "path": "/humanoids/wandercraft-calvin-40-97/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_calvin_sapa_002",
+       "publisher": "SAPA",
+       "title": "Wandercraft and SAPA Announce Deployment Partnership in Industrial Manufacturing",
+       "url": "https://sapagroup.net/wp-content/uploads/2025/11/2025_11_11_CS-SAPA-Wandercraft-EN.pdf#page=1",
+       "date": "2025-11-12",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "SAPA",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2025-11-12"
+    },
+    {
      "id": "dep_neura_schaeffler_global_2025",
      "path": "/deployments/neura-schaeffler-global-2025/",
      "records": 2,
@@ -5153,74 +5309,6 @@
      "latest_customer_date": "2025-03-18"
     },
     {
-     "id": "dep_apptronik_jabil_pilot_2025",
-     "path": "/deployments/apptronik-jabil-pilot-2025/",
-     "records": 1,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "Jabil",
-       "role": "customer_operator",
-       "path": "/companies/jabil/"
-      }
-     ],
-     "status": {
-      "key": "ann",
-      "label": "Announced",
-      "detail": "Announced (planned or agreed)",
-      "as_of": "2025-02-25",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2025-02-25",
-        "key": "ann"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [
-      {
-       "id": 7,
-       "name": "Apollo 2 by Apptronik",
-       "path": "/humanoids/apptronik-apollo-2-7/",
-       "level": "family"
-      }
-     ],
-     "scope": "family",
-     "recorded_robots": [
-      {
-       "manufacturer": "Apptronik",
-       "model": "Apollo",
-       "version": "Not disclosed",
-       "text": "Apptronik Apollo",
-       "catalogue_reference": {
-        "id": 7,
-        "name": "Apollo 2 by Apptronik",
-        "path": "/humanoids/apptronik-apollo-2-7/",
-        "level": "family"
-       }
-      }
-     ],
-     "unresolved_reasons": [],
-     "customer_sources": [
-      {
-       "record_id": "rec_apptronik_jabil_001",
-       "publisher": "Jabil",
-       "title": "Apptronik and Jabil Collaborate to Scale Production of Apollo Humanoid Robots and Deploy in Manufacturing Operations",
-       "url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx",
-       "date": "2025-02-25",
-       "status_recorded": "planned",
-       "publisher_is_organisation": true,
-       "organisation": "Jabil",
-       "robot_level": "family"
-      }
-     ],
-     "other_classifications": [],
-     "latest_customer_date": "2025-02-25"
-    },
-    {
      "id": "dep_diligent_moxi_northwestern_memorial",
      "path": "/deployments/diligent-moxi-northwestern-memorial/",
      "records": 4,
@@ -5457,6 +5545,74 @@
      "latest_customer_date": "2024-06-20"
     },
     {
+     "id": "dep_moxi_avmc_001",
+     "path": "/deployments/moxi-avmc-001/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Antelope Valley Medical Center",
+       "role": "customer_operator",
+       "path": "/companies/antelope-valley-medical-center/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2023-12-07",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-12-07",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 23,
+       "name": "Moxi by Diligent",
+       "path": "/humanoids/diligent-moxi-23/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Diligent Robotics",
+       "model": "Moxi",
+       "version": "Not disclosed",
+       "text": "Diligent Robotics Moxi",
+       "catalogue_reference": {
+        "id": 23,
+        "name": "Moxi by Diligent",
+        "path": "/humanoids/diligent-moxi-23/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_moxi_avmc_001",
+       "publisher": "Antelope Valley Medical Center",
+       "title": "AVMC is Revolutionizing Healthcare Operations with Innovative Collaboration",
+       "url": "https://www.avmc.org/news/press-release/2023/avmc-is-revolutionizing-healthcare-operations-wi/",
+       "date": "2023-12-07",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Antelope Valley Medical Center",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-12-07"
+    },
+    {
      "id": "dep_agility_digit_amazon_rd",
      "path": "/deployments/agility-digit-amazon-rd/",
      "records": 3,
@@ -5534,6 +5690,142 @@
      "latest_customer_date": "2023-10-18"
     },
     {
+     "id": "dep_moxi_rgh_001",
+     "path": "/deployments/moxi-rgh-001/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Rochester Regional Health",
+       "role": "customer_operator",
+       "path": "/companies/rochester-regional-health/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2023-10-02",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-10-02",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 23,
+       "name": "Moxi by Diligent",
+       "path": "/humanoids/diligent-moxi-23/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Diligent Robotics",
+       "model": "Moxi",
+       "version": "Not disclosed",
+       "text": "Diligent Robotics Moxi",
+       "catalogue_reference": {
+        "id": 23,
+        "name": "Moxi by Diligent",
+        "path": "/humanoids/diligent-moxi-23/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_moxi_rgh_001",
+       "publisher": "Rochester Regional Health",
+       "title": "Meet Moxi – The New Robot Supporting Rochester Regional Health Team Members | Rochester Regional Health",
+       "url": "https://www.rochesterregional.org/hub/moxi-robot-rgh-unity-hospital",
+       "date": "2023-10-02",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Rochester Regional Health",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-10-02"
+    },
+    {
+     "id": "dep_moxi_unity_001",
+     "path": "/deployments/moxi-unity-001/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Rochester Regional Health",
+       "role": "customer_operator",
+       "path": "/companies/rochester-regional-health/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2023-10-02",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-10-02",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 23,
+       "name": "Moxi by Diligent",
+       "path": "/humanoids/diligent-moxi-23/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Diligent Robotics",
+       "model": "Moxi",
+       "version": "Not disclosed",
+       "text": "Diligent Robotics Moxi",
+       "catalogue_reference": {
+        "id": 23,
+        "name": "Moxi by Diligent",
+        "path": "/humanoids/diligent-moxi-23/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_moxi_unity_001",
+       "publisher": "Rochester Regional Health",
+       "title": "Meet Moxi – The New Robot Supporting Rochester Regional Health Team Members | Rochester Regional Health",
+       "url": "https://www.rochesterregional.org/hub/moxi-robot-rgh-unity-hospital",
+       "date": "2023-10-02",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Rochester Regional Health",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-10-02"
+    },
+    {
      "id": "dep_agility_digit_ford_last_mile",
      "path": "/deployments/agility-digit-ford-last-mile/",
      "records": 2,
@@ -5609,6 +5901,74 @@
       ]
      ],
      "latest_customer_date": "2020"
+    },
+    {
+     "id": "dep_moxi_texas_dallas_001",
+     "path": "/deployments/moxi-texas-dallas-001/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Texas Health Resources",
+       "role": "customer_operator",
+       "path": "/companies/texas-health-resources/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2018-09-18",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2018-09-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 23,
+       "name": "Moxi by Diligent",
+       "path": "/humanoids/diligent-moxi-23/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Diligent Robotics",
+       "model": "Moxi",
+       "version": "Not disclosed",
+       "text": "Diligent Robotics Moxi",
+       "catalogue_reference": {
+        "id": 23,
+        "name": "Moxi by Diligent",
+        "path": "/humanoids/diligent-moxi-23/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_moxi_texas_dallas_001",
+       "publisher": "Texas Health Resources",
+       "title": "Jobs at Texas Health",
+       "url": "https://jobs.texashealth.org/moxitheairobot/",
+       "date": "2018-09-18",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Texas Health Resources",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2018-09-18"
     },
     {
      "id": "dep_cgworks_nutrimotion_upa_araguari_2026",
@@ -8244,6 +8604,64 @@
      "latest_customer_date": "2026-09-20"
     },
     {
+     "id": "dep_umd_go2",
+     "path": "/deployments/umd-go2/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "University of Maryland",
+       "role": "customer_operator",
+       "path": "/companies/umd/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-09-18",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-09-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Unitree",
+       "model": "Go2",
+       "version": "Not disclosed",
+       "text": "Unitree Go2",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_umd_go2_001",
+       "publisher": "University of Maryland",
+       "title": "One Robot, Many Bodies: New System Helps Four-Legged Robots Adapt",
+       "url": "https://www.umiacs.umd.edu/news-events/news/one-robot-many-bodies-new-system-helps-four-legged-robots-adapt",
+       "date": "2026-09-18",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "University of Maryland",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-09-18"
+    },
+    {
      "id": "dep_caterpillar_fieldai_inspection",
      "path": "/deployments/caterpillar-fieldai-inspection/",
      "records": 1,
@@ -9687,6 +10105,64 @@
      "latest_customer_date": "2026-02-05"
     },
     {
+     "id": "dep_sellafield_spot",
+     "path": "/deployments/sellafield-spot/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Sellafield Ltd",
+       "role": "customer_operator",
+       "path": "/companies/sellafield/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-01-29",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-01-29",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Spot",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Spot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_sellafield_spot_001",
+       "publisher": "Sellafield Ltd",
+       "title": "How are robot dogs helping clean up Sellafield?",
+       "url": "https://www.gov.uk/government/case-studies/how-are-robot-dogs-helping-clean-up-sellafield",
+       "date": "2026-01-29",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Sellafield Ltd",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-01-29"
+    },
+    {
      "id": "dep_persona_sse_steel_louisiana",
      "path": "/deployments/persona-sse-steel-louisiana/",
      "records": 2,
@@ -10489,6 +10965,73 @@
      "latest_customer_date": "2025-03-11"
     },
     {
+     "id": "dep_stretch_arvato_louisville_001",
+     "path": "/deployments/stretch-arvato-louisville-001/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Arvato",
+       "role": "customer_operator",
+       "path": "/companies/arvato/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-10-29",
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2024-10-29",
+        "key": "op"
+       },
+       {
+        "date": "2024-10-29",
+        "key": "unc"
+       }
+      ],
+      "caveat": "The latest sources disagree (2024-10-29: in operation; 2024-10-29: unconfirmed); the most advanced is shown. This is a reading rule, not new evidence."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Stretch",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Stretch",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_stretch_arvato_louisville_001",
+       "publisher": "Arvato",
+       "title": "Successful implementation of first Boston Dynamics robots –",
+       "url": "https://arvato.com/about/insights/successful-implementation-of-first-boston-dynamics-robots",
+       "date": "2024-10-29",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Arvato",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2024-10-29"
+    },
+    {
      "id": "dep_chipotle_autocado_huntington",
      "path": "/deployments/chipotle-autocado-huntington/",
      "records": 1,
@@ -10678,6 +11221,80 @@
      "latest_customer_date": "2024-08-07"
     },
     {
+     "id": "dep_stretch_nfi_savannah_001",
+     "path": "/deployments/stretch-nfi-savannah-001/",
+     "records": 3,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "NFI",
+       "role": "customer_operator",
+       "path": "/companies/nfi/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2024-01-16",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-01-16",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Stretch",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Stretch",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_stretch_nfi_savannah_003",
+       "publisher": "NFI",
+       "title": "2023 NFI Wrapped - NFI Industries",
+       "url": "https://www.nfiindustries.com/about-nfi/insights/2023-nfi-wrapped/",
+       "date": "2024-01-16",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "NFI",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_stretch_nfi_savannah_002",
+       "publisher": "NFI",
+       "title": "NFI to Deploy Boston Dynamics’ Stretch Robot in $10M Deal - NFI",
+       "url": "https://www.nfiindustries.com/about-nfi/news/nfi-deploys-boston-dynamics-stretch-robot-in-10-million-deal/",
+       "date": "2022-08-31",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "NFI",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2024-01-16"
+    },
+    {
      "id": "dep_ups_pickle_trailer_unloading",
      "path": "/deployments/ups-pickle-trailer-unloading/",
      "records": 1,
@@ -10792,6 +11409,122 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2023-09-27"
+    },
+    {
+     "id": "dep_m2pro_kobe_001",
+     "path": "/deployments/m2pro-kobe-001/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Kunimori Engineering Works",
+       "role": "customer_operator",
+       "path": "/companies/kunimori/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2023-06-30",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-06-30",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "CHASING",
+       "model": "M2 PRO",
+       "version": "Not disclosed",
+       "text": "CHASING M2 PRO",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_m2pro_kobe_001",
+       "publisher": "Kunimori Engineering Works",
+       "title": "Underwater Drone Demonstration Experiment for Ship Bottom Inspection | 株式会社 國森",
+       "url": "https://www.kunimori.co.jp/en/topics/20230630/",
+       "date": "2023-06-30",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Kunimori Engineering Works",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-06-30"
+    },
+    {
+     "id": "dep_m2pro_singapore_001",
+     "path": "/deployments/m2pro-singapore-001/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Kunimori Engineering Works",
+       "role": "customer_operator",
+       "path": "/companies/kunimori/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2023-06-30",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-06-30",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "CHASING",
+       "model": "M2 PRO",
+       "version": "Not disclosed",
+       "text": "CHASING M2 PRO",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_m2pro_singapore_001",
+       "publisher": "Kunimori Engineering Works",
+       "title": "Underwater Drone Demonstration Experiment for Ship Bottom Inspection | 株式会社 國森",
+       "url": "https://www.kunimori.co.jp/en/topics/20230630/",
+       "date": "2023-06-30",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Kunimori Engineering Works",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2023-06-30"
     },
     {
      "id": "dep_starship_george_mason_fairfax",
@@ -11931,9 +12664,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "43 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 17 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 6 unconfirmed. Another 94 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "48 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 31 to an exact model and 17 to a model line only. Their current status as recorded: 5 in operation, 28 pilot or trial, 9 announced, 6 unconfirmed. Another 100 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 720 public Deployments records in 296 cases (one case per deployment id). 203 records in 137 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 814 public Deployments records in 375 cases (one case per deployment id). 216 records in 148 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
@@ -11941,7 +12674,7 @@
    ],
    "dates": {
     "sources": {
-     "from": "2020",
+     "from": "2018-09-18",
      "to": "2026-12-14"
     }
    },

@@ -267,8 +267,13 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   const projection = read('data/public/projection.json');
   const makerOf = new Map(graph.robots.map((r) => [r.id, r.maker]));
   const previewNames = new Map(graph.companies.map((c) => [c.id, c.names]));
-  // Every company of the projection, with its slug from server/src/public/projection.js.
-  const companies = projection.companies.map((c) => ({ ...c, names: previewNames.get(c.id) ?? [c.name] }));
+  // Anonymous customer labels identify cases, not companies. Keep the underlying records.
+  const anonymousIds = new Set([
+    'org_not_disclosed_european_lighting_manufacturer',
+    'org_not_disclosed_conveyor_automation_technologies_customer',
+  ]);
+  const anonymousCustomers = projection.companies.filter(c => anonymousIds.has(c.id) && /^Not disclosed \(/.test(c.name) && !c.robots?.length && !c.as_maker);
+  const companies = projection.companies.filter(c => !anonymousCustomers.includes(c)).map((c) => ({ ...c, names: previewNames.get(c.id) ?? [c.name] }));
   const companyById = new Map();
   for (const c of companies) { companyById.set(c.id, c); for (const o of c.organization_ids || []) if (!companyById.has(o)) companyById.set(o, c); }
 
@@ -376,6 +381,9 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   for (const p of integrators.providers) {
     const legacy = Object.entries(registry.companies ?? {}).find(([id, v]) => id.startsWith('int_') && v.slugs.includes(slugify(p.name)))?.[0];
     const c = join(p.display_name, p.url, () => ({ id: legacy ?? `int_${companyHost(p.url) ?? slugify(p.name)}`, name: p.display_name }), { slugName: p.name, aliases: [p.name] });
+    // A supplier can acquire a maker profile after its integrator page was published.
+    // Preserve the registered integrator key on that same page.
+    if (legacy && legacy !== c.id) c.legacyIntegratorId = legacy;
     c.integrator = p;
     c.categories.add('integrators');
     providerCompany.set(p.id, c);
@@ -470,7 +478,7 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   }
 
   const companyByName = (n) => byName.get(companyNameKey(n)) ?? null;
-  return { cases, caseLinks, integrators, providerCompany, companyByName, robots, robotById, companies, companyById, otherRobots, directory, stocks, cm, makerPath, snapshot: exported.snapshot, depSnapshot: depPreview.snapshot, depTotal, depPreview: depPreview.rows, totals: projection.totals, aggregates: projection.aggregates, projSnapshot: projection.snapshot, previewSnapshot: read('data/preview/index.json').snapshot };
+  return { anonymousCustomers, cases, caseLinks, integrators, providerCompany, companyByName, robots, robotById, companies, companyById, otherRobots, directory, stocks, cm, makerPath, snapshot: exported.snapshot, depSnapshot: depPreview.snapshot, depTotal, depPreview: depPreview.rows, totals: projection.totals, aggregates: projection.aggregates, projSnapshot: projection.snapshot, previewSnapshot: read('data/preview/index.json').snapshot };
 }
 
 // ---------- layout ----------
@@ -2239,7 +2247,16 @@ function sitemap(model) {
 // Public map of current addresses: robot id -> path; company id (and its organisation ids) -> path.
 export function pageLinks(model = publicModel()) {
   const companies = {};
-  for (const c of model.companies) { companies[c.id] = c.path; for (const o of c.organization_ids || []) companies[o] ??= c.path; }
+  for (const c of model.companies) {
+    companies[c.id] = c.path;
+    for (const o of c.organization_ids || []) companies[o] ??= c.path;
+  }
+  for (const c of model.companies) {
+    if (!c.legacyIntegratorId) continue;
+    const previous = companies[c.legacyIntegratorId];
+    if (previous && previous !== c.path) throw Error('Conflicting integrator address for ' + c.legacyIntegratorId);
+    companies[c.legacyIntegratorId] = c.path;
+  }
   return {
     robots: Object.fromEntries(model.robots.map((r) => [r.id, r.path])),
     makers: Object.fromEntries(model.robots.filter((r) => r.maker).map((r) => [r.id, r.maker.path])),
@@ -2267,6 +2284,14 @@ export function companySearchDocuments(model = publicModel()) {
 export function buildPages(registry = readRegistry()) {
   const model = publicModel(registry);
   const files = agentDiscoveryFiles(SITE, API_ORIGIN, { answers: answers(model).answers.map((a) => ({ label: a.question, path: a.path, markdown: a.markdown, summary: a.description })) });
+  // The home adoption table and D1 search can link directly to a projection slug.
+  for (const customer of model.anonymousCustomers) {
+    const ids = new Set(model.depPreview.filter(r => r.organization_id === customer.id).map(r => r.deployment_id));
+    const matches = model.cases.filter(c => ids.has(c.id));
+    if (matches.length !== 1) throw Error('Review anonymous customer case mapping: ' + customer.id);
+    const to = casePath(matches[0]);
+    files.set(`companies/${customer.slug}/index.html`, redirectPage(to, 'deployment evidence'));
+  }
   files.set('data/companies/search.json', JSON.stringify({ version: 1, documents: companySearchDocuments(model) }) + '\n');
   for (const rb of model.robots) {
     files.set(`${rb.path.slice(1)}index.html`, robotPage(rb, model));

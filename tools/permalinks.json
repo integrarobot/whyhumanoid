@@ -7905,6 +7905,674 @@
       "organization_ids": [
         "org_edion"
       ]
+    },
+    "org_ab_inbev": {
+      "slugs": [
+        "ab-inbev"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ab_inbev"
+      ]
+    },
+    "org_acciona": {
+      "slugs": [
+        "acciona"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_acciona"
+      ]
+    },
+    "org_amway": {
+      "slugs": [
+        "amway"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_amway"
+      ]
+    },
+    "org_antelope_valley_medical_center": {
+      "slugs": [
+        "antelope-valley-medical-center"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_antelope_valley_medical_center"
+      ]
+    },
+    "mfr_anyware_robotics": {
+      "slugs": [
+        "anyware-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_apreh": {
+      "slugs": [
+        "apreh"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_apreh"
+      ]
+    },
+    "org_arvato": {
+      "slugs": [
+        "arvato"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_arvato"
+      ]
+    },
+    "org_ash_grove": {
+      "slugs": [
+        "ash-grove"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ash_grove"
+      ]
+    },
+    "org_basf": {
+      "slugs": [
+        "basf"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_basf"
+      ]
+    },
+    "org_bitzer": {
+      "slugs": [
+        "bitzer"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_bitzer"
+      ]
+    },
+    "org_caltrans": {
+      "slugs": [
+        "caltrans"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_caltrans"
+      ]
+    },
+    "org_cargill": {
+      "slugs": [
+        "cargill"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_cargill"
+      ]
+    },
+    "org_ccep": {
+      "slugs": [
+        "ccep"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ccep"
+      ]
+    },
+    "org_danfoss_power_solutions": {
+      "slugs": [
+        "danfoss-power-solutions"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_danfoss_power_solutions"
+      ]
+    },
+    "org_dominion_energy": {
+      "slugs": [
+        "dominion-energy"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_dominion_energy"
+      ]
+    },
+    "org_equinor": {
+      "slugs": [
+        "equinor"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_equinor"
+      ]
+    },
+    "org_familymart": {
+      "slugs": [
+        "familymart"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_familymart"
+      ]
+    },
+    "org_fondazione_santa_lucia_irccs": {
+      "slugs": [
+        "fondazione-santa-lucia-irccs"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fondazione_santa_lucia_irccs"
+      ]
+    },
+    "org_gap_inc": {
+      "slugs": [
+        "gap-inc"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_gap_inc"
+      ]
+    },
+    "org_hpa": {
+      "slugs": [
+        "hpa"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hpa"
+      ]
+    },
+    "org_harmon": {
+      "slugs": [
+        "harmon"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_harmon"
+      ]
+    },
+    "org_institut_du_cancer_de_montpellier": {
+      "slugs": [
+        "institut-du-cancer-de-montpellier"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_institut_du_cancer_de_montpellier"
+      ]
+    },
+    "org_iss": {
+      "slugs": [
+        "iss"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_iss"
+      ]
+    },
+    "org_j_power": {
+      "slugs": [
+        "j-power"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_j_power"
+      ]
+    },
+    "org_junior_k_hlk_rper_gmbh": {
+      "slugs": [
+        "junior-k-hlk-rper-gmbh"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_junior_k_hlk_rper_gmbh"
+      ]
+    },
+    "org_kia_georgia": {
+      "slugs": [
+        "kia-georgia"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_kia_georgia"
+      ]
+    },
+    "org_kirin": {
+      "slugs": [
+        "kirin"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_kirin"
+      ]
+    },
+    "org_live_oak_adult_day_services": {
+      "slugs": [
+        "live-oak-adult-day-services"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_live_oak_adult_day_services"
+      ]
+    },
+    "org_lkab": {
+      "slugs": [
+        "lkab"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lkab"
+      ]
+    },
+    "org_lyon_saint_exup_ry_airport": {
+      "slugs": [
+        "lyon-saint-exup-ry-airport"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lyon_saint_exup_ry_airport"
+      ]
+    },
+    "org_michelin": {
+      "slugs": [
+        "michelin"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_michelin"
+      ]
+    },
+    "mfr_mobile_industrial_robots": {
+      "slugs": [
+        "mobile-industrial-robots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_montgomery_county_sheriff_s_office": {
+      "slugs": [
+        "montgomery-county-sheriff-s-office"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_montgomery_county_sheriff_s_office"
+      ]
+    },
+    "org_national_grid": {
+      "slugs": [
+        "national-grid"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_national_grid"
+      ]
+    },
+    "org_nestle_purina": {
+      "slugs": [
+        "nestle-purina"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_nestle_purina"
+      ]
+    },
+    "org_nfi": {
+      "slugs": [
+        "nfi"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_nfi"
+      ]
+    },
+    "org_novo_nordisk": {
+      "slugs": [
+        "novo-nordisk"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_novo_nordisk"
+      ]
+    },
+    "org_opg": {
+      "slugs": [
+        "opg"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_opg"
+      ]
+    },
+    "org_opw_fluid_transfer_solutions": {
+      "slugs": [
+        "opw-fluid-transfer-solutions"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_opw_fluid_transfer_solutions"
+      ]
+    },
+    "org_ornua": {
+      "slugs": [
+        "ornua"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ornua"
+      ]
+    },
+    "org_oswego_county": {
+      "slugs": [
+        "oswego-county"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_oswego_county"
+      ]
+    },
+    "mfr_otto_motors": {
+      "slugs": [
+        "otto-motors"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_petrobras": {
+      "slugs": [
+        "petrobras"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_petrobras"
+      ]
+    },
+    "org_petronas": {
+      "slugs": [
+        "petronas"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_petronas"
+      ]
+    },
+    "org_pomerleau": {
+      "slugs": [
+        "pomerleau"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_pomerleau"
+      ]
+    },
+    "mfr_pudu_robotics": {
+      "slugs": [
+        "pudu-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_ratp": {
+      "slugs": [
+        "ratp"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ratp"
+      ]
+    },
+    "org_rochester_regional_health": {
+      "slugs": [
+        "rochester-regional-health"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_rochester_regional_health"
+      ]
+    },
+    "org_sellafield": {
+      "slugs": [
+        "sellafield"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sellafield"
+      ]
+    },
+    "org_shell_poland": {
+      "slugs": [
+        "shell-poland"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_shell_poland"
+      ]
+    },
+    "org_st_engineering_mras": {
+      "slugs": [
+        "st-engineering-mras"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_st_engineering_mras"
+      ]
+    },
+    "mfr_tennant": {
+      "slugs": [
+        "tennant"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_tepco": {
+      "slugs": [
+        "tepco"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_tepco"
+      ]
+    },
+    "org_texas_health_resources": {
+      "slugs": [
+        "texas-health-resources"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_texas_health_resources"
+      ]
+    },
+    "org_the_mather": {
+      "slugs": [
+        "the-mather"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_the_mather"
+      ]
+    },
+    "org_umd": {
+      "slugs": [
+        "umd"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_umd"
+      ]
+    },
+    "org_vale": {
+      "slugs": [
+        "vale"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_vale"
+      ]
+    },
+    "org_vibo": {
+      "slugs": [
+        "vibo"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_vibo"
+      ]
+    },
+    "org_western_post": {
+      "slugs": [
+        "western-post"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_western_post"
+      ]
+    },
+    "org_wien_energie": {
+      "slugs": [
+        "wien-energie"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_wien_energie"
+      ]
+    },
+    "org_woodside": {
+      "slugs": [
+        "woodside"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_woodside"
+      ]
+    },
+    "org_xxxlutz": {
+      "slugs": [
+        "xxxlutz"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_xxxlutz"
+      ]
+    },
+    "org_aker_bp": {
+      "slugs": [
+        "aker-bp"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_aker_bp"
+      ]
+    },
+    "org_arizona_state_university": {
+      "slugs": [
+        "arizona-state-university"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_arizona_state_university"
+      ]
+    },
+    "mfr_chasing": {
+      "slugs": [
+        "chasing"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_ga_vln_research_team": {
+      "slugs": [
+        "ga-vln-research-team"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ga_vln_research_team"
+      ]
+    },
+    "mfr_hello_robot": {
+      "slugs": [
+        "hello-robot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_istobal": {
+      "slugs": [
+        "istobal"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_istobal"
+      ]
+    },
+    "org_kunimori": {
+      "slugs": [
+        "kunimori"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_kunimori"
+      ]
+    },
+    "org_oakland_university_and_us_army": {
+      "slugs": [
+        "oakland-university-and-us-army"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_oakland_university_and_us_army"
+      ]
+    },
+    "mfr_robotnik": {
+      "slugs": [
+        "robotnik"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_sapa": {
+      "slugs": [
+        "sapa"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sapa"
+      ]
+    },
+    "org_stanford_university": {
+      "slugs": [
+        "stanford-university"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_stanford_university"
+      ]
+    },
+    "org_sipivt": {
+      "slugs": [
+        "sipivt"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sipivt"
+      ]
+    },
+    "org_university_of_illinois_urbana_champaign_and_university_of_waterloo": {
+      "slugs": [
+        "university-of-illinois-urbana-champaign-and-university-of-waterloo"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_university_of_illinois_urbana_champaign_and_university_of_waterloo"
+      ]
+    },
+    "org_university_of_tulsa": {
+      "slugs": [
+        "university-of-tulsa"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_university_of_tulsa"
+      ]
     }
   },
   "other_robots": {
@@ -10654,6 +11322,243 @@
     ],
     "dep_agility_digit_ford_last_mile": [
       "agility-digit-ford-last-mile"
+    ],
+    "dep_ab_inbev_spot": [
+      "ab-inbev-spot"
+    ],
+    "dep_acciona_spot": [
+      "acciona-spot"
+    ],
+    "dep_sellafield_spot": [
+      "sellafield-spot"
+    ],
+    "dep_umd_go2": [
+      "umd-go2"
+    ],
+    "dep_opg_spot": [
+      "opg-spot"
+    ],
+    "dep_nestle_purina_spot": [
+      "nestle-purina-spot"
+    ],
+    "dep_national_grid_spot": [
+      "national-grid-spot"
+    ],
+    "dep_novo_nordisk_spot": [
+      "novo-nordisk-spot"
+    ],
+    "dep_lkab_spot": [
+      "lkab-spot"
+    ],
+    "dep_dominion_energy_spot": [
+      "dominion-energy-spot"
+    ],
+    "dep_ratp_spot": [
+      "ratp-spot"
+    ],
+    "dep_hpa_spot": [
+      "hpa-spot"
+    ],
+    "dep_michelin_spot": [
+      "michelin-spot"
+    ],
+    "dep_tepco_spot": [
+      "tepco-spot"
+    ],
+    "dep_bmw_group_spot": [
+      "bmw-group-spot"
+    ],
+    "dep_woodside_spot": [
+      "woodside-spot"
+    ],
+    "dep_ash_grove_spot": [
+      "ash-grove-spot"
+    ],
+    "dep_j_power_spot": [
+      "j-power-spot"
+    ],
+    "dep_cargill_spot": [
+      "cargill-spot"
+    ],
+    "dep_posco_spot": [
+      "posco-spot"
+    ],
+    "dep_oswego_county_spot": [
+      "oswego-county-spot"
+    ],
+    "dep_caltrans_spot": [
+      "caltrans-spot"
+    ],
+    "dep_ccep_spot": [
+      "ccep-spot"
+    ],
+    "dep_kirin_spot": [
+      "kirin-spot"
+    ],
+    "dep_st_engineering_mras_spot": [
+      "st-engineering-mras-spot"
+    ],
+    "dep_wien_energie_spot": [
+      "wien-energie-spot"
+    ],
+    "dep_kia_georgia_spot": [
+      "kia-georgia-spot"
+    ],
+    "dep_vale_anymal": [
+      "vale-anymal"
+    ],
+    "dep_petronas_anymal": [
+      "petronas-anymal"
+    ],
+    "dep_basf_anymal": [
+      "basf-anymal"
+    ],
+    "dep_pomerleau_spot_001": [
+      "pomerleau-spot-001"
+    ],
+    "dep_montgomery_pa_spot_001": [
+      "montgomery-pa-spot-001"
+    ],
+    "dep_galbot_familymart_dinghao_001": [
+      "galbot-familymart-dinghao-001"
+    ],
+    "dep_moxi_texas_dallas_001": [
+      "moxi-texas-dallas-001"
+    ],
+    "dep_moxi_avmc_001": [
+      "moxi-avmc-001"
+    ],
+    "dep_moxi_rochester_001": [
+      "moxi-rochester-001"
+    ],
+    "dep_stretch_gap_gallatin_001": [
+      "stretch-gap-gallatin-001"
+    ],
+    "dep_stretch_arvato_louisville_001": [
+      "stretch-arvato-louisville-001"
+    ],
+    "dep_stretch_nfi_savannah_001": [
+      "stretch-nfi-savannah-001"
+    ],
+    "dep_neura_bitzer_001": [
+      "neura-bitzer-001"
+    ],
+    "dep_neura_samho_001": [
+      "neura-samho-001"
+    ],
+    "dep_ur20_ornua_001": [
+      "ur20-ornua-001"
+    ],
+    "dep_ur20_harmon_001": [
+      "ur20-harmon-001"
+    ],
+    "dep_ur20_opw_001": [
+      "ur20-opw-001"
+    ],
+    "dep_ur20_junior_001": [
+      "ur20-junior-001"
+    ],
+    "dep_mirokai_lyon_001": [
+      "mirokai-lyon-001"
+    ],
+    "dep_mirokai_mather_001": [
+      "mirokai-mather-001"
+    ],
+    "dep_mirokai_apreh_001": [
+      "mirokai-apreh-001"
+    ],
+    "dep_mirokai_girardot_001": [
+      "mirokai-girardot-001"
+    ],
+    "dep_mirokai_icm_001": [
+      "mirokai-icm-001"
+    ],
+    "dep_mirokai_liveoak_001": [
+      "mirokai-liveoak-001"
+    ],
+    "dep_robee_santalucia_001": [
+      "robee-santalucia-001"
+    ],
+    "dep_otto1500_danfoss_001": [
+      "otto1500-danfoss-001"
+    ],
+    "dep_otto1500_amway_001": [
+      "otto1500-amway-001"
+    ],
+    "dep_mir1200_vibo_001": [
+      "mir1200-vibo-001"
+    ],
+    "dep_bellabot_shell_wrzesnia_001": [
+      "bellabot-shell-wrzesnia-001"
+    ],
+    "dep_bellabot_xxxlutz_001": [
+      "bellabot-xxxlutz-001"
+    ],
+    "dep_anymalx_equinor_klab_001": [
+      "anymalx-equinor-klab-001"
+    ],
+    "dep_anymalx_petrobras_001": [
+      "anymalx-petrobras-001"
+    ],
+    "dep_t7amr_iss_adelaide_001": [
+      "t7amr-iss-adelaide-001"
+    ],
+    "dep_t7amr_walmart_001": [
+      "t7amr-walmart-001"
+    ],
+    "dep_pixmo_westernpost_001": [
+      "pixmo-westernpost-001"
+    ],
+    "dep_moxi_rgh_001": [
+      "moxi-rgh-001"
+    ],
+    "dep_moxi_unity_001": [
+      "moxi-unity-001"
+    ],
+    "dep_kairos_istobal_001": [
+      "kairos-istobal-001"
+    ],
+    "dep_kairos_lighting_001": [
+      "kairos-lighting-001"
+    ],
+    "dep_anymalx_valhall_001": [
+      "anymalx-valhall-001"
+    ],
+    "dep_m2pro_kobe_001": [
+      "m2pro-kobe-001"
+    ],
+    "dep_m2pro_singapore_001": [
+      "m2pro-singapore-001"
+    ],
+    "dep_stretch3_tulsa_001": [
+      "stretch3-tulsa-001"
+    ],
+    "dep_stretch3_oakland_001": [
+      "stretch3-oakland-001"
+    ],
+    "dep_stretch3_caregiver_001": [
+      "stretch3-caregiver-001"
+    ],
+    "dep_stretch3_stanford_001": [
+      "stretch3-stanford-001"
+    ],
+    "dep_stretch3_asu_001": [
+      "stretch3-asu-001"
+    ],
+    "dep_stretch3_gavln_001": [
+      "stretch3-gavln-001"
+    ],
+    "dep_calvin_sapa_001": [
+      "calvin-sapa-001"
+    ],
+    "dep_sipivt_unitree_training": [
+      "sipivt-unitree-training"
+    ],
+    "dep_spot_hyundai_group_001": [
+      "spot-hyundai-group-001"
+    ],
+    "dep_otto1500_ca_001": [
+      "otto1500-ca-001"
     ]
   },
   "software": [

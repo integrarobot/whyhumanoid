@@ -95,6 +95,8 @@ test('the earlier integrator addresses still resolve to the same providers', () 
     assert.ok(Object.entries(registry).some(([k, v]) => k.startsWith('int_') && v.slugs.includes(slug)), `${slug} in the registry`);
     assert.equal(profilePath(byId.get(id)), `/companies/${slug}/`, `${id} keeps /companies/${slug}/`);
   }
+  assert.equal(pages.companies['int_robotnik.eu'], '/companies/robotnik/');
+  assert.equal(pages.companies.mfr_robotnik, pages.companies['int_robotnik.eu']);
   assert.match(read('companies/syntech/index.html'), /<h1>Synergy Tech<\/h1>/);
   assert.match(read('companies/mine/index.html'), /<h1>MineTechnology<\/h1>/);
   assert.match(read('companies/bravo/index.html'), /<h1>Bravo Robots<\/h1>/);
