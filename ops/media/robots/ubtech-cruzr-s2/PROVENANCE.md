@@ -8,3 +8,5 @@ Reviewed 2026-12-22 for catalogue record 245 (Ubtech / Cruzr S2).
 - SHA-256 `872a567f99b44455bed54126350d12a538e64bf9ccab9b4f6ac1c318b93bafa6`
 
 This paired technical view is on the S2 product page. Its lower chassis differs from Y1 and 1S. The image is credited to UBTECH. No open licence is assumed.
+
+Delivery format: lossless WebP at the original dimensions. All alpha values and visible pixel colours checked against the PNG fallback. WebP SHA-256 `1a062c645acdbd521dcf82695c633adea5738fbe46e7d69676b14123f51e14b4`.

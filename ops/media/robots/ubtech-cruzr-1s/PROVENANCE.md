@@ -8,3 +8,5 @@ Reviewed 2026-12-22 for catalogue record 220 (Ubtech / Cruzr 1S).
 - SHA-256 `e3e9b84732613250332b74af2fa5303743340759f10bb95535fb883be65107b3`
 
 The 1S product section shows the white base and arms. S2 and Y1 have different chassis. The image is credited to UBTECH. No open licence is assumed.
+
+Delivery format: lossless WebP at the original dimensions. All alpha values and visible pixel colours checked against the PNG fallback. WebP SHA-256 `7b10941138a3a628dfd8b231bf15e0cbf34d762cf98631aeebbe6813d83179bd`.

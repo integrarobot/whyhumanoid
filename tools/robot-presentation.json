@@ -2544,12 +2544,13 @@
         "Robot": "Igris"
       },
       "image": {
-        "src": "/assets/robots/robros-igris-c/robros-igris-c-full-body.png",
+        "src": "/assets/robots/robros-igris-c/robros-igris-c-full-body.webp",
         "width": 762,
         "height": 2160,
         "alt": "ROBROS IGRIS-C, standing biped with both arms lowered, front view",
         "credit": "Image: ROBROS",
-        "provenance": "ops/media/robots/robros-igris-c/PROVENANCE.md"
+        "provenance": "ops/media/robots/robros-igris-c/PROVENANCE.md",
+        "fallback": "/assets/robots/robros-igris-c/robros-igris-c-full-body.png"
       }
     },
     "220": {
@@ -2558,12 +2559,13 @@
         "Robot": "Cruzr 1S"
       },
       "image": {
-        "src": "/assets/robots/ubtech-cruzr-1s/ubtech-cruzr-1s-full-body.png",
+        "src": "/assets/robots/ubtech-cruzr-1s/ubtech-cruzr-1s-full-body.webp",
         "width": 922,
         "height": 616,
         "alt": "UBTECH Cruzr 1S, full wheeled platform, front view",
         "credit": "Image: UBTECH",
-        "provenance": "ops/media/robots/ubtech-cruzr-1s/PROVENANCE.md"
+        "provenance": "ops/media/robots/ubtech-cruzr-1s/PROVENANCE.md",
+        "fallback": "/assets/robots/ubtech-cruzr-1s/ubtech-cruzr-1s-full-body.png"
       }
     },
     "228": {
@@ -2572,12 +2574,13 @@
         "Robot": "GRW"
       },
       "image": {
-        "src": "/assets/robots/fourier-grw/fourier-grw-full-body.png",
+        "src": "/assets/robots/fourier-grw/fourier-grw-full-body.webp",
         "width": 807,
         "height": 1191,
         "alt": "Fourier GRW, three-quarter view on its mobile base with grippers",
         "credit": "Image: Fourier",
-        "provenance": "ops/media/robots/fourier-grw/PROVENANCE.md"
+        "provenance": "ops/media/robots/fourier-grw/PROVENANCE.md",
+        "fallback": "/assets/robots/fourier-grw/fourier-grw-full-body.png"
       }
     },
     "237": {
@@ -2586,12 +2589,13 @@
         "Robot": "M7"
       },
       "image": {
-        "src": "/assets/robots/robotera-m7/robotera-m7-full-body.png",
+        "src": "/assets/robots/robotera-m7/robotera-m7-full-body.webp",
         "width": 382,
         "height": 572,
         "alt": "RobotEra Star M7, full robot on its extended mobile base",
         "credit": "Image: RobotEra",
-        "provenance": "ops/media/robots/robotera-m7/PROVENANCE.md"
+        "provenance": "ops/media/robots/robotera-m7/PROVENANCE.md",
+        "fallback": "/assets/robots/robotera-m7/robotera-m7-full-body.png"
       }
     },
     "239": {
@@ -2600,12 +2604,13 @@
         "Robot": "Panda"
       },
       "image": {
-        "src": "/assets/robots/ubtech-panda/ubtech-panda-full-body.png",
+        "src": "/assets/robots/ubtech-panda/ubtech-panda-full-body.webp",
         "width": 827,
         "height": 1620,
         "alt": "UBTECH Panda, front and rear views of the complete biped",
         "credit": "Image: UBTECH",
-        "provenance": "ops/media/robots/ubtech-panda/PROVENANCE.md"
+        "provenance": "ops/media/robots/ubtech-panda/PROVENANCE.md",
+        "fallback": "/assets/robots/ubtech-panda/ubtech-panda-full-body.png"
       }
     },
     "243": {
@@ -2614,12 +2619,13 @@
         "Robot": "Walker C1"
       },
       "image": {
-        "src": "/assets/robots/ubtech-walker-c1/ubtech-walker-c1-full-body.png",
+        "src": "/assets/robots/ubtech-walker-c1/ubtech-walker-c1-full-body.webp",
         "width": 942,
         "height": 2179,
         "alt": "UBTECH Walker C1, front and rear views of the complete biped",
         "credit": "Image: UBTECH",
-        "provenance": "ops/media/robots/ubtech-walker-c1/PROVENANCE.md"
+        "provenance": "ops/media/robots/ubtech-walker-c1/PROVENANCE.md",
+        "fallback": "/assets/robots/ubtech-walker-c1/ubtech-walker-c1-full-body.png"
       }
     },
     "245": {
@@ -2628,12 +2634,28 @@
         "Robot": "Cruzr S2"
       },
       "image": {
-        "src": "/assets/robots/ubtech-cruzr-s2/ubtech-cruzr-s2-full-body.png",
+        "src": "/assets/robots/ubtech-cruzr-s2/ubtech-cruzr-s2-full-body.webp",
         "width": 1339,
         "height": 850,
         "alt": "UBTECH Cruzr S2, complete wheeled robot, front and rear views",
         "credit": "Image: UBTECH",
-        "provenance": "ops/media/robots/ubtech-cruzr-s2/PROVENANCE.md"
+        "provenance": "ops/media/robots/ubtech-cruzr-s2/PROVENANCE.md",
+        "fallback": "/assets/robots/ubtech-cruzr-s2/ubtech-cruzr-s2-full-body.png"
+      }
+    },
+    "247": {
+      "recorded": {
+        "Lab": "Unitree",
+        "Robot": "H2 Plus"
+      },
+      "image": {
+        "src": "/assets/robots/unitree-h2-plus/unitree-h2-plus-full-body.webp",
+        "width": 800,
+        "height": 800,
+        "alt": "Unitree H2 Plus, full-body product view standing at an angle",
+        "credit": "Image: Unitree",
+        "provenance": "ops/media/robots/unitree-h2-plus/PROVENANCE.md",
+        "fallback": "/assets/robots/unitree-h2-plus/unitree-h2-plus-full-body.png"
       }
     },
     "252": {
@@ -2642,12 +2664,13 @@
         "Robot": "G1+"
       },
       "image": {
-        "src": "/assets/robots/unitree-g1-plus/unitree-g1-plus-full-body.png",
+        "src": "/assets/robots/unitree-g1-plus/unitree-g1-plus-full-body.webp",
         "width": 1102,
         "height": 1876,
         "alt": "Unitree G1+ full-body technical rendering with translucent limb covers",
         "credit": "Image: Unitree",
-        "provenance": "ops/media/robots/unitree-g1-plus/PROVENANCE.md"
+        "provenance": "ops/media/robots/unitree-g1-plus/PROVENANCE.md",
+        "fallback": "/assets/robots/unitree-g1-plus/unitree-g1-plus-full-body.png"
       }
     },
     "256": {
@@ -2656,12 +2679,13 @@
         "Robot": "Cruzr Y1"
       },
       "image": {
-        "src": "/assets/robots/ubtech-cruzr-y1/ubtech-cruzr-y1-full-body.png",
+        "src": "/assets/robots/ubtech-cruzr-y1/ubtech-cruzr-y1-full-body.webp",
         "width": 1800,
         "height": 1083,
         "alt": "UBTECH Cruzr Y1, front and rear views of the robot on its wheeled base",
         "credit": "Image: UBTECH",
-        "provenance": "ops/media/robots/ubtech-cruzr-y1/PROVENANCE.md"
+        "provenance": "ops/media/robots/ubtech-cruzr-y1/PROVENANCE.md",
+        "fallback": "/assets/robots/ubtech-cruzr-y1/ubtech-cruzr-y1-full-body.png"
       }
     },
     "263": {

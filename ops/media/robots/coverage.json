@@ -506,6 +506,20 @@
       "notes": [
         "Full-body assets from the manufacturer with native transparency. No generation or image retouching."
       ]
+    },
+    {
+      "batch": 20,
+      "opened": "2026-12-22",
+      "state": "integrated",
+      "target": 10,
+      "scope": "Manufacturer originals, exact model checks for the storefront",
+      "candidates": [
+        247
+      ],
+      "reserves": [],
+      "notes": [
+        "Full-body assets from the manufacturer with native transparency. No generation or image retouching."
+      ]
     }
   ],
   "robots": {
@@ -4880,11 +4894,21 @@
         "Lab": "Unitree",
         "Robot": "H2 Plus"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.unitree.com/H2plus/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/unitree-h2-plus/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://shop.unitree.com/cdn/shop/files/11.png?v=1780893658",
+          "page": "https://shop.unitree.com/products/unitree-h2-plus"
+        }
+      ]
     },
     "248": {
       "recorded": {

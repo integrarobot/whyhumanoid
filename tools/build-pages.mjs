@@ -673,7 +673,7 @@ function robotHead(rb, m, summary, routes, listings) {
   if (!p?.image) return text;
   const im = p.image;
   return `<div class="robot-head"><div class="robot-head-text">${text}</div>
-<figure class="robot-figure"><picture>${im.src.endsWith('.webp')?`<source type="image/webp" srcset="${esc(im.src)}">`:''}<img src="${esc(im.fallback ?? im.src)}" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" decoding="async" fetchpriority="high"></picture><figcaption>${esc(im.credit)}</figcaption></figure></div>`;
+<figure class="robot-figure"><picture><source type="image/webp" srcset="${esc(im.src)}"><img src="${esc(im.fallback ?? im.src)}" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" decoding="async" fetchpriority="high"></picture><figcaption>${esc(im.credit)}</figcaption></figure></div>`;
 }
 // An outbound link to the maker's own order page: no purchase or payment happens on Why Humanoid?.
 
