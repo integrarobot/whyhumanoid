@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261222-1222-other-robots-diseno",
+  "tarea": "Aplicar el diseño de Humanoids a las siete familias restantes de Other Robots y conservar la información existente",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-22T12:22:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Las siete familias y los 212 modelos muestran sus datos clave, condiciones, fechas, fuentes y límites. Las fichas distinguen los casos del atlas de la revisión de campo.",
+    "Se pueden comparar hasta cuatro modelos, compartir la selección y descargar fichas. El archivo conserva sus 585 entradas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "Spot",
+      "url": "https://whyhumanoid.com/other-robots/models/bd-spot/#decide"
+    },
+    {
+      "etiqueta": "Comparativa",
+      "url": "https://whyhumanoid.com/other-robots/models/?compare=OR-M-BD-SPOT,OR-M-MATIC,OR-M-BD-STRETCH,OR-M-UNITREE-GO2&from=OR-M-BD-SPOT#compare"
+    }
+  ],
+  "despliegue": [
+    "PR 1072. CI 51037940970. Fusión 9ca6b7f4083291dcab68b5b2d1dd6f2223a7113a. Pages 51043740237."
+  ],
+  "verificaciones": [
+    "En producción se han cotejado las 318 páginas rediseñadas, la portada de Education, 212 fichas Markdown y los datos y recursos de la sección.",
+    "En las 779 páginas se conservan 58.523 fragmentos de texto, 10.667 enlaces y las seis tablas originales. El atlas mantiene 30 casos, 63 proveedores y cuatro flujos.",
+    "Se verificó en el navegador el texto de los correos comerciales que Cloudflare transforma en 17 páginas. Pruebas en móvil y escritorio, con y sin JavaScript."
+  ],
+  "pendientes": [
+    "La búsqueda, los filtros y la comparación interactiva requieren JavaScript. Las fichas y los directorios completos se pueden consultar sin él."
+  ],
+  "siguiente_accion": "En próximas actualizaciones, mantener la fecha y la fuente de cada condición comercial y separar los casos que solo identifican la familia."
+}
