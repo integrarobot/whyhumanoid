@@ -133,6 +133,7 @@ import { SOCIAL_IMAGE_OG, SOCIAL_IMAGE_TWITTER } from './social-view.mjs';
 import { agentDiscoveryFiles, robotMarkdownPath, renderRobotMarkdown } from './agent-discovery.mjs';
 import { readRelationFile, renderCapabilities, renderCapabilitiesAgents } from './capabilities-view.mjs';
 import { buildVerificationView, validateLedger } from '../server/src/verification/standard.js';
+import { renderDecisionPanel, renderDirectory, renderProfileJump, renderQuickFind } from './humanoids-view.mjs';
 import { renderVerificationProfile, renderVerificationComparison, renderVerificationStandard, renderVerificationMarkdown, renderVerificationReport } from './verification-view.mjs';
 import { ANSWERS_JSON, ANSWERS_PATH, answersModel, answersProjection } from './answers-model.mjs';
 import { answerTitle, renderAnswerBody, renderAnswerMarkdown, renderAnswersIndex } from './answers-view.mjs';
@@ -150,6 +151,22 @@ const verificationDate = () => VERIFICATION.as_of ?? '2026-11-27';
 const verificationView = (rb) => buildVerificationView(rb.path.split('/')[2], VERIFICATION.events, verificationDate());
 const verificationHead = () => `<link rel="stylesheet" href="/assets/verification.css?v=${assetVersion('assets/verification.css')}">\n`;
 const verificationTail = () => `\n<script src="/assets/verification.js?v=${assetVersion('assets/verification.js')}" defer></script>`;
+// Humanoids directory cards, comparator and profile decision panel (tools/humanoids-view.mjs, 22 Dec 2026).
+const humanoidsHead = () => `<link rel="stylesheet" href="/assets/humanoids.css?v=${assetVersion('assets/humanoids.css')}">\n`;
+const humanoidsTail = () => `\n<script src="/assets/humanoids.js?v=${assetVersion('assets/humanoids.js')}" defer></script>`;
+const robotSlug = (rb) => rb.path.split('/')[2];
+// The values a card, the comparator and the decision panel show: the record as recorded, its facets and its view.
+function humanoidCard(rb) {
+  const r = rb.record, cls = classificationOf(rb);
+  return {
+    image: rb.present?.image, slug: robotSlug(rb), path: rb.path, name: robotDisplayName(rb.name), lab: rb.lab, makerPath: rb.maker?.path ?? null,
+    kind: cls ? 'uncertain' : 'humanoid', kindLabel: cls?.label ?? '', country: r.Country, countries: rb.facet.c ?? [],
+    platform: r['Platform / mobility'], platformKind: rb.facet.mob ?? '', height: r['Height (cm)'], weight: r['Weight (kg)'],
+    price: r['Price / availability'], release: r.Release, payload: r['Payload/carry (kg)'], runtime: r['Power (hours)'], walk: r['Walk (km/h)'],
+    checked: rb.facet.chk.date, h: rb.facet.h ?? null, w: rb.facet.w ?? null, view: verificationView(rb),
+    deployRecords: rb.summary?.records ?? 0, deployStatus: rb.summary ? statusText(rb.summary.status) : '', na: NA,
+  };
+}
 const REGISTRY = 'tools/permalinks.json';
 // Visit counts without cookies (approved split, phase 3): Cloudflare Web Analytics, free; the token is a public site id.
 const ANALYTICS = `<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->`;
@@ -653,22 +670,34 @@ function robotPage(rb, model) {
   const body = `${crumbs([['/', 'whyhumanoid'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
 ${robotHead(rb, m, summary, routes, listings)}
+${robotJump(rb, listings)}
+${robotDecision(rb, model, listings)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
-${Number(rb.id) === 6 ? `${digitField(rb, model)}\n` : rb.cases.length ? `${humanoidField(rb, model)}\n` : ''}<section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
+${Number(rb.id) === 6 ? `${digitField(rb, model)}\n` : rb.cases.length ? `${humanoidField(rb, model)}\n` : ''}<section id="key-facts"><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 ${renderVerificationProfile(rb, verificationView(rb), VERIFICATION_ARCHIVES)}
-${renderRobotHistory(robotHistory(rb))}<section><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
+${renderRobotHistory(robotHistory(rb))}<section id="market"><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
 ${renderRobotRoutes(routes)}
-${purchases ? `${purchases}\n` : ''}<section><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
-<section><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
+${purchases ? `${purchases}\n` : ''}<section id="company"><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
+<section id="deployment-records"><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
 ${evidenceHtml(rb.summary?.evidence, { robotPage: true })}
 ${casesHtml(rb.cases, model.caseLinks, { heading: 'Deployment cases that name this robot' })}
 ${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x) => x.id === rb.id)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name this robot', intro: `Providers in the Integrators category whose platform cell names ${rb.name}.` })}${rb.path==='/humanoids/unitree-g1-138/'?`<section class="card" id="measured-benchmark"><h2>Measured benchmark evidence</h2><p>Fraunhofer IPA reports tests on a G1 EDU-4 delivered in May 2025, firmware 1.04 and Dex3-1 hands: up to 169 minutes standing still and 109 minutes with mixed standing and walking; collision force exceeded 500 N. These are configuration-specific reported measurements, not generic G1 specifications, an exact force measurement or a safety certification. Repetition counts are not disclosed.</p><p><a href="/benchmarks/results/fraunhofer-humanoid/">Measured results, conditions and primary source</a> · <a href="/benchmarks/#evidence-expansion">Physical AI evidence explorer</a></p></section>`:''}${robotHardwareHtml(rb, model)}${robotModelExplorerHtml(explorerData(), rb.path, rb.lab)}${robotSafetyHtml(safetySnapshot(), rb.path)}${rb.cases.length ? `<p class="cta"><a href="${APP}#robot/${rb.id}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
-<section><h2>Sources and checks</h2>${kv([['Last checked', text(chk.date)], ['Checks recorded', chk.statements.length ? esc(chk.statements.join('; ')) : '<span class="na">Not recorded</span>'], ['Model identity', text(r['Model checked'])]])}${sourceNotes ? `<h3>Source updates and scope</h3><ul class="sources">${sourceNotes}</ul>` : ''}${sources ? `<ul class="sources">${sources}</ul>` : '<p class="na">No linked sources.</p>'}</section>
+<section id="sources-checks"><h2>Sources and checks</h2>${kv([['Last checked', text(chk.date)], ['Checks recorded', chk.statements.length ? esc(chk.statements.join('; ')) : '<span class="na">Not recorded</span>'], ['Model identity', text(r['Model checked'])]])}${sourceNotes ? `<h3>Source updates and scope</h3><ul class="sources">${sourceNotes}</ul>` : ''}${sources ? `<ul class="sources">${sources}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 ${RELATED_ANSWERS[rb.id] ? `<p class="key">Related answer: <a href="${RELATED_ANSWERS[rb.id][0]}">${esc(RELATED_ANSWERS[rb.id][1])}</a></p>\n` : ''}${renderCitation(robotCitation(rb, model), { id: 'cite', heading: 'Cite this robot page' })}
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · whyhumanoid`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${citationHead()}`, tail: `${verificationTail()}${citationTail()}` });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · whyhumanoid`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${humanoidsHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${citationHead()}`, tail: `${verificationTail()}${humanoidsTail()}${citationTail()}` });
+}
+// The profile's jump list (anchors that exist on every profile, plus the optional ones this robot has).
+function robotJump(rb, listings) {
+  return renderProfileJump([['decide', 'Overview'], ['key-facts', 'Key facts'], ['verification', 'Evidence'], ...(robotHistory(rb) ? [['history', 'History']] : []), ['market', 'Market'], ['routes', 'Maker and providers'], ...(listings.length ? [['where-to-buy', 'Where to buy']] : []), ['company', 'Company'], ['deployment-records', 'Deployments'], ['hardware', 'Hardware'], ['sources-checks', 'Sources']]);
+}
+function robotDecision(rb, model, listings) {
+  const d = humanoidCard(rb), r = rb.record;
+  return renderDecisionPanel({ ...d, id: rb.id, modelChecked: r['Model checked'], listings: listings.length > 0, snapshot: String(model.snapshot).slice(0, 10),
+    specsStatements: rb.facet.chk.statements ?? [], cases: rb.cases.length, markdown: robotMarkdownPath(rb), hasHistory: Boolean(robotHistory(rb)), historyJson: robotHistory(rb) ? historyJsonPath(rb.path) : null,
+    kindLabel: classificationOf(rb)?.label ?? '' });
 }
 // Copyable citation of a robot page (tools/citation-view.mjs): the page as a whole, with the catalogue snapshot (export
 // date) and the record's own last check (editorial check date) kept apart from the reader's retrieval date.
@@ -1116,16 +1145,19 @@ function humanoidsCategory(model) {
   const software = sorted.filter((rb) => classificationOf(rb)?.kind === 'software');
   const movedList = read('data/humanoids-catalogue.json').moved ?? [];
   const uncertain = sorted.filter((rb) => classificationOf(rb)?.kind === 'uncertain');
-  const rows = sorted.filter((rb) => classificationOf(rb)?.kind !== 'software').map((rb) =>
+  const listed = sorted.filter((rb) => classificationOf(rb)?.kind !== 'software');
+  const rows = listed.map((rb) =>
     `<tr><td><a href="${rb.path}">${esc(robotDisplayName(rb.name))}</a>${classificationOf(rb) ? ` <span class="dim">(${esc(classificationOf(rb).label.toLowerCase())})</span>` : ''}</td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${esc(rb.facet.c.join(' / ') || '')}</td><td>${esc(rb.record['Platform / mobility'] || '')}</td></tr>`).join('');
-  const body = `${categoryHead(c, model)}
+  const cards = listed.map(humanoidCard);
+  const body = `${categoryHead(c, model, renderQuickFind(cards.length))}
 <p>All ${model.robots.length} entries of the catalogue are free, each with its own page: specifications, maker, funding, sources and a summary of its deployment records. ${model.robots.length - software.length - uncertain.length} are humanoid robot models${uncertain.length ? `; ${uncertain.length} ${uncertain.length === 1 ? 'is' : 'are'} listed with an uncertain scope (${uncertain.map((rb) => `${esc(rb.name)} by ${esc(rb.lab)}: ${esc(classificationOf(rb).label.toLowerCase())}`).join('; ')})` : ''}${software.length ? `; ${software.length} are software or AI models recorded in the Humanoids catalogue, listed apart below and not counted as robots` : ''}. ${movedList.length} former entries were reclassified into other categories and keep a page at their address (listed below). The <a href="/#humanoids">interactive catalogue</a> adds search, filters and charts.</p>
+${renderDirectory(cards, { software: software.length })}
 ${renderVerificationComparison(sorted.filter((rb) => !classificationOf(rb)), new Map(sorted.map((rb) => [rb.id, verificationView(rb)])), verificationDate())}
-<div class="scroll"><table><thead><tr><th scope="col">Robot</th><th scope="col">Maker</th><th scope="col">Company country</th><th scope="col">Platform</th></tr></thead><tbody>${rows}</tbody></table></div>
-${software.length ? `<section><h2>Software and AI models in the Humanoids catalogue <span class="dim">(${software.length})</span></h2><p>Recorded in the Humanoids catalogue but, by their own records, software or AI models rather than robots. Their pages and addresses stay; they are not counted as humanoid robots.</p><div class="scroll"><table><thead><tr><th scope="col">Entry</th><th scope="col">Maker</th><th scope="col">What its record says</th></tr></thead><tbody>${software.map((rb) => `<tr><td><a href="${rb.path}">${esc(robotDisplayName(rb.name))}</a></td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${classificationOf(rb).excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+<details class="hx-table" id="catalogue-table" open><summary>Plain table of all ${listed.length} entries <span class="dim">(robot, maker, company country, platform)</span></summary><div class="scroll"><table><thead><tr><th scope="col">Robot</th><th scope="col">Maker</th><th scope="col">Company country</th><th scope="col">Platform</th></tr></thead><tbody>${rows}</tbody></table></div></details>
+${software.length ? `<section id="software-records"><h2>Software and AI models in the Humanoids catalogue <span class="dim">(${software.length})</span></h2><p>Recorded in the Humanoids catalogue but, by their own records, software or AI models rather than robots. Their pages and addresses stay; they are not counted as humanoid robots.</p><div class="scroll"><table><thead><tr><th scope="col">Entry</th><th scope="col">Maker</th><th scope="col">What its record says</th></tr></thead><tbody>${software.map((rb) => `<tr><td><a href="${rb.path}">${esc(robotDisplayName(rb.name))}</a></td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${classificationOf(rb).excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
 <section><h2>Moved to other categories <span class="dim">(${movedList.length})</span></h2><p>Former catalogue entries now reclassified in another category. Their pages stay at the same address as historical records with their last values; they are not counted here.</p><ul>${movedList.map((m) => `<li><a href="/humanoids/${esc((read('tools/permalinks.json').robots[m.id] ?? [])[0] ?? '')}/">${esc(m.record.Robot)}</a> by ${esc(m.record.Lab)}: now in <a href="${esc(m.to.path)}">${esc(m.to.label)}</a> as “${esc(m.to.name)}”</li>`).join('')}</ul></section>
 <p class="meta">Free catalogue snapshot ${esc(model.snapshot)}.</p>`;
-  return catPage(c, model, body, `All ${model.robots.length} humanoid robots in the free Why Humanoid? catalogue, each with specifications, maker, funding, sources and a deployment summary.`, { head: verificationHead(), tail: verificationTail() });
+  return catPage(c, model, body, `All ${model.robots.length} humanoid robots in the free Why Humanoid? catalogue, each with specifications, maker, funding, sources and a deployment summary.`, { head: `${verificationHead()}${humanoidsHead()}`, tail: `${verificationTail()}${humanoidsTail()}` });
 }
 
 // Deployments (Javier, 24 Nov 2026): every case public with its summary, filters and adoption views
