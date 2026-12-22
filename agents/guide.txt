@@ -4,7 +4,7 @@ layout: null
 ---
 # Why Humanoid? agent setup
 
-Public access needs no account or key. The free catalogue, including Components, is available in full. Deployments exposes its public summaries and sources to visitors. An active subscription and an API key provide complete Deployments. The subscription also includes the private Deployment Planner; agent access to a private case requires its own permission. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Public access needs no account or key. The whole catalogue is free, including complete Deployments with every case, its full detail and its case history, and Components, on the web, in the app, through the API, MCP and the CLI. Explicit /preview endpoints keep returning public summaries. Private Planner projects, personal watchlists and account API keys stay private to their owner; agent access to a private case needs its own permission. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## MCP
 
@@ -19,6 +19,10 @@ Connect to https://whyhumanoid-premium.javier-198.workers.dev/mcp using Streamab
 ```
 
 [Discovery manifest](https://whyhumanoid.com/.well-known/mcp.json) · [Domain AI Catalog](https://whyhumanoid.com/.well-known/ai-catalog.json)
+
+## Robot-first discovery
+
+Start from a robot when the question is "who uses this robot, and how?". [Robot deployments index](https://whyhumanoid.com/data/robot-deployments.json) lists each catalogue robot once with `id`, `name`, `lab` (maker), `path` (its permanent page), `cases` (each with `id`, `path`, `status` and `rows`, the Deployments records behind the case), `family_cases` (kept separate), `integrators` and `evidence`. Count unique cases that name the exact model. Never add `family_cases` to that count: a case that names only a maker or family is not evidence for a specific model. Never count plans, announcements or records as operation; read each case's `status` as its sources state it. Open a case at its public page or at https://whyhumanoid.com/app/#case/<deployment_id> for the full detail, free.
 
 ## Evaluated configurations and comparable results
 
@@ -38,7 +42,9 @@ Base URL: https://whyhumanoid-premium.javier-198.workers.dev
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/search?category=humanoids&tags=platform%3Abipedal%2Chq%3Aunited_states'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/humanoids?q=Atlas&limit=10'
+curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployments?limit=10'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployments/preview'
+curl -fsS 'https://whyhumanoid.com/data/robot-deployments.json'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/verification'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/other-robots'
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/manufacturing'
@@ -59,7 +65,7 @@ Search by site, case ID or maker before reading a large atlas. Check the followi
 
 ## Deployment case history
 
-The table `deployment-updates` lists reviewed milestones of deployment cases, each with a stable `update_id` and the Deployments `record_ids` it groups. `basis=product` filters by first publication on Why Humanoid? (historical backfill never matches) and `basis=source` by source publication date, with `from` and `to` as YYYY, YYYY-MM or YYYY-MM-DD. A source date that only overlaps the edge of the range returns `"match": "uncertain"`; `include_uncertain=false` leaves it out. Other filters: `deployment_id`, `change_type` (repeatable), `company`, `robot`, `sector`, `country`, `q` (MCP `query`), `limit` up to 100 and `offset`. Without a subscription the response holds public fields only; summaries, limitations and a case's `history` need one. General `known_at` is not supported.
+The table `deployment-updates` lists reviewed milestones of deployment cases, each with a stable `update_id` and the Deployments `record_ids` it groups. `basis=product` filters by first publication on Why Humanoid? (historical backfill never matches) and `basis=source` by source publication date, with `from` and `to` as YYYY, YYYY-MM or YYYY-MM-DD. A source date that only overlaps the edge of the range returns `"match": "uncertain"`; `include_uncertain=false` leaves it out. Other filters: `deployment_id`, `change_type` (repeatable), `company`, `robot`, `sector`, `country`, `q` (MCP `query`), `limit` up to 100 and `offset`. The full table, with summaries, limitations and a case's `history`, is free and needs no key; the `/preview` endpoint keeps returning public fields only. General `known_at` is not supported.
 
 ```sh
 curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployment-updates/preview?basis=source&from=2025'
@@ -86,7 +92,7 @@ Each profile keeps version scope, requirements, access, licence scope, attribute
 
 ## Deployment programmes
 
-Read the same reviewed programme grouping as the Deployments matrix with `GET /v1/atlases/deployment-programs`, MCP `get_atlas` with `name=deployment-programs`, or CLI `atlas deployment-programs`. Optional filters: `program`, `family`, `phase`. Progress markers reference public evidence record IDs; resolve them with `get_rows` in Deployments for dates, source links and attribution. Marker dates are source publication dates, not assumed operating starts. Programmes may contain an operating site, planned sites and closed earlier generations together; counts overlap and do not estimate market conversion. Full case details and histories keep their subscription permissions.
+Read the same reviewed programme grouping as the Deployments matrix with `GET /v1/atlases/deployment-programs`, MCP `get_atlas` with `name=deployment-programs`, or CLI `atlas deployment-programs`. Optional filters: `program`, `family`, `phase`. Progress markers reference public evidence record IDs; resolve them with `get_rows` in Deployments for dates, source links and attribution. Marker dates are source publication dates, not assumed operating starts. Programmes may contain an operating site, planned sites and closed earlier generations together; counts overlap and do not estimate market conversion. Full case details and histories are free through `get_rows` and `https://whyhumanoid.com/app/#case/<deployment_id>`.
 
 ## Deployment data pilot
 
@@ -167,8 +173,8 @@ node whyhumanoid.mjs search '' --category humanoids --tags 'platform:bipedal,hq:
 node whyhumanoid.mjs rows humanoids --query Atlas --limit 10
 ```
 
-## Subscriber access
+## Account API keys
 
-Create an API key in [Agent access](https://whyhumanoid.com/app/#keys). Send it as `Authorization: Bearer YOUR_API_KEY` to the API or MCP server, or set `WHYHUMANOID_API_KEY` for the CLI. Rates are 60 requests per minute and 5,000 per day per key. Follow `Retry-After` if you receive HTTP 429. Catalogue tools are read-only; private Planner and watchlist tools appear only with the grants you give.
+Catalogue data, including complete Deployments, needs no key. A key is only for private account features: Planner projects and watchlists you grant to it. Create one in [Agent access](https://whyhumanoid.com/app/#keys). Send it as `Authorization: Bearer YOUR_API_KEY` to the API or MCP server, or set `WHYHUMANOID_API_KEY` for the CLI. Rates are 60 requests per minute and 5,000 per day per key. Follow `Retry-After` if you receive HTTP 429. Catalogue tools are read-only; private Planner and watchlist tools appear only with the grants you give.
 
 [Catalogue index](https://whyhumanoid.com/llms.txt) · [Atlas in Markdown](https://whyhumanoid.com/robots/atlas.md) · [Method](https://whyhumanoid.com/method/) · [Terms](https://whyhumanoid.com/terms/)

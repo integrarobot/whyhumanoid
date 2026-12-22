@@ -44,6 +44,10 @@ Company claims &gt;1,000 units deployed, a 106.286 km Guinness walk and CR/CE-MD
 - [LinkedIn](<https://www.linkedin.com/company/agibot/>)
 - [YouTube](<https://www.youtube.com/channel/UCuKcqTxz_fe1PbrsIAQXr5A>)
 
+## Public deployment cases
+
+- [Fulin Precision (富临精工)](https://whyhumanoid.com/deployments/agibot-a2w-fulin-mianyang/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-11-19

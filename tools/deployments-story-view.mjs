@@ -108,7 +108,7 @@ ${s.fig}
 </div>
 <details class="ds-method"><summary>How these numbers are counted</summary>
 <p>Each case groups the public evidence records about one deployment. Its status is the one stated by its most recent dated source. When the latest sources disagree, the most advanced status is shown. Cases with no dated source are counted apart and never placed by date. A case can span several sectors. The reporter is whoever stands behind the latest dated source.</p>
-<p>The catalogue covers published reports. It cannot establish market share, fleet size or whether a robot is still working today. We attribute claims to their sources. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> for the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
+<p>The catalogue covers published reports. It cannot establish market share, fleet size or whether a robot is still working today. We attribute claims to their sources. Open any case for its sources, task, site, timeline and reported results where available. Full records are free. Definitions: <a href="/method/#deployments">method</a>.</p>
 </details>
 </section>`;
 }

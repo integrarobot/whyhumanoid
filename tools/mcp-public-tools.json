@@ -22,7 +22,7 @@
   {
     "name": "search_catalogue",
     "title": "Search the catalogue",
-    "description": "Full-text search across the categories, with common tags. Subscribers search every field; others search the public values. Region words in English or Spanish (Europe/Europa, European Union/UE, Asia, Africa/África, Oceania/Oceanía, Americas/América, North America/Norteamérica, South America/Sudamérica, Latin America) match recorded geography only: company country, deployment country, a provider's stated service coverage or a report finding's geography (UN M49 regions; the EU as its 27 member states); each result says which field and country matched. Search by site or maker before reading a large atlas, inspect identity_disambiguation and identity_gap before assigning a model version, and treat incomplete: true as unread sources, not absence.",
+    "description": "Full-text search across the categories, with common tags. Search includes published Deployment details for everyone. Region words in English or Spanish (Europe/Europa, European Union/UE, Asia, Africa/África, Oceania/Oceanía, Americas/América, North America/Norteamérica, South America/Sudamérica, Latin America) match recorded geography only: company country, deployment country, a provider's stated service coverage or a report finding's geography (UN M49 regions; the EU as its 27 member states); each result says which field and country matched. Search by site or maker before reading a large atlas, inspect identity_disambiguation and identity_gap before assigning a model version, and treat incomplete: true as unread sources, not absence.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -67,7 +67,7 @@
   {
     "name": "get_rows",
     "title": "Read rows of a table",
-    "description": "Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Free tables return every field; Deployments returns every field with an active subscription and its public fields otherwise. Components is free in full. The table deployment-updates (deployment case history milestones) also takes the history filters deployment_id, change_type, basis with from and to, include_uncertain, company, robot, sector and country, the same as GET /v1/datasets/deployment-updates; they are ignored for every other table.",
+    "description": "Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Every published table returns every field, Deployments and Components included, without a subscription. The table deployment-updates (deployment case history milestones) also takes the history filters deployment_id, change_type, basis with from and to, include_uncertain, company, robot, sector and country, the same as GET /v1/datasets/deployment-updates; they are ignored for every other table.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -95,7 +95,7 @@
           "maximum": 100000
         },
         "deployment_id": {
-          "description": "deployment-updates only: the milestones of one deployment case (its deployment_id); subscribers also get its case history",
+          "description": "deployment-updates only: the milestones of one deployment case (its deployment_id), with its case history",
           "type": "string",
           "maxLength": 200
         },
@@ -729,7 +729,7 @@
   {
     "name": "get_relations",
     "title": "Read the relations graph",
-    "description": "Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Subscribers get the full deployments graph; others the graph built from public values.",
+    "description": "Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Every connection gets the full deployments graph.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",
@@ -781,7 +781,7 @@
   {
     "name": "account_status",
     "title": "Account status",
-    "description": "Whether this connection reads the full catalogue (an active data subscription or internal access), and the fair-use limits.",
+    "description": "Credential status, existing account rights and fair-use limits. Public catalogue access does not require an account.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "type": "object",

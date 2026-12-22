@@ -34,13 +34,18 @@ test('MCP: a real client lists the read-only tools and reads public values witho
   const status = parse(await client.callTool({ name: 'account_status', arguments: {} }));
   assert.equal(status.subscription_active, false);
   assert.equal(status.limits.perMinute, 60);
+  // Since 22 Dec 2026 Deployments and its supporting tabs are open in full without a credential.
   const dep = parse(await client.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 5 } }));
-  assert.equal(dep.fields, 'public');
-  const allowed = new Set(['id', ...PUBLIC_FIELDS.deployments]);
-  assert.ok(dep.rows.length && dep.rows.every((r) => Object.keys(r).every((k) => allowed.has(k) || k === '_row')), 'public fields only');
-  const counted = parse(await client.callTool({ name: 'get_rows', arguments: { table: 'evidence-links' } }));
+  assert.equal(dep.fields, 'all');
+  assert.ok(dep.rows.length && Object.keys(dep.rows[0]).length > PUBLIC_FIELDS.deployments.length, 'more than the public fields');
+  assert.ok(dep.rows.every((r) => !('source_rows' in r) && !('identity_status' in r)), 'importer bookkeeping never served');
+  const links = parse(await client.callTool({ name: 'get_rows', arguments: { table: 'evidence-links' } }));
+  assert.equal(links.fields, 'all');
+  assert.ok(links.rows.length > 0);
+  const counted = parse(await client.callTool({ name: 'get_rows', arguments: { table: 'container-handling' } }));
   assert.equal(counted.fields, 'none');
   assert.equal(counted.rows, undefined);
+  assert.match(client.getInstructions(), /Deployments and Components included, in full/);
   const free = parse(await client.callTool({ name: 'get_rows', arguments: { table: 'humanoids', limit: 2 } }));
   assert.equal(free.fields, 'public');
   assert.equal(free.rows.length, 2);
@@ -61,13 +66,15 @@ test('MCP: a subscriber API key reads every field; a revoked key is refused; a n
   assert.equal(list.length, 1);
   assert.equal((await ctx.call('POST', `/v1/api-keys/${list[0].id}/revoke`, { token: session })).status, 200);
   await assert.rejects(connect(ctx, key));
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: key })).status, 401);
-  // Subscription ended: the same kind of key reads public values only.
+  assert.equal((await ctx.call('GET', '/v1/datasets/container-handling', { token: key })).status, 401);
+  // Subscription ended: the same kind of key loses the subscription tab; Deployments stays open to it (22 Dec 2026).
   const ctx2 = await setup();
   const s2 = await subscriberKey(ctx2);
   await sendWebhook(ctx2, subscriptionEvent({ id: 'evt_end', type: 'customer.subscription.deleted', status: 'canceled', created: T0 + 10, accountId: (await ctx2.db.prepare('SELECT id FROM accounts').first()).id }));
   const c2 = await connect(ctx2, s2.key);
-  assert.equal(parse(await c2.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 3 } })).fields, 'public');
+  assert.equal(parse(await c2.callTool({ name: 'get_rows', arguments: { table: 'container-handling', limit: 3 } })).fields, 'none');
+  assert.equal(parse(await c2.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 3 } })).fields, 'all');
+  assert.equal(parse(await c2.callTool({ name: 'account_status', arguments: {} })).subscription_active, false);
   await c2.close();
 });
 

@@ -1,6 +1,7 @@
 // Deployment case history (1 Dec 2026, ops/deployments/history-contract.md). Synthetic rows only: no real pilot text,
-// fx_ ids and example values. PRIVATE_FIXTURE markers stand for subscriber-only values and must never reach a public
-// response.
+// fx_ ids and example values. PRIVATE_FIXTURE markers stand for the former subscriber-only values: they never reach the
+// public model or the static preview route; since 22 Dec 2026 the full route and MCP serve them to every reader.
+// PRIVATE_FIXTURE_DRAFT (an unreviewed milestone) never reaches any reader.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -318,34 +319,41 @@ test('HTTP and MCP: the same model, the same ids in the same order; anonymous ne
   ];
   const qs = (p) => { const u = new URLSearchParams(); for (const [k, v] of Object.entries(p)) for (const x of [].concat(v)) u.append(k === 'q' ? 'q' : k, String(x)); return u.toString(); };
   const mcpArgs = (p) => { const { q, ...rest } = p; return { table: 'deployment-updates', ...rest, ...(q ? { query: q } : {}) }; };
+  // Since 22 Dec 2026 the full history is open: the anonymous full route and MCP answer exactly what a subscriber reads.
+  // The static preview route keeps its public shape for compatibility. Draft milestones are never served anywhere.
+  const DRAFT = `${MARK}_DRAFT`;
   for (const p of combos) {
-    const httpAnon = await (await ctx.call('GET', `/v1/datasets/deployment-updates/preview?${qs(p)}`)).json();
+    const httpPreview = await (await ctx.call('GET', `/v1/datasets/deployment-updates/preview?${qs(p)}`)).json();
+    const httpAnon = await (await ctx.call('GET', `/v1/datasets/deployment-updates?${qs(p)}`)).json();
     const mcpAnon = parse(await anon.callTool({ name: 'get_rows', arguments: mcpArgs(p) }));
     const httpSub = await (await ctx.call('GET', `/v1/datasets/deployment-updates?${qs(p)}`, { token: key })).json();
     const mcpSub = parse(await sub.callTool({ name: 'get_rows', arguments: mcpArgs(p) }));
     const ids = (b) => b.rows.map((r) => `${r.update_id}${r.match ? `:${r.match}` : ''}`);
-    assert.deepEqual(ids(httpAnon), ids(mcpAnon), `public ${JSON.stringify(p)}`);
+    assert.deepEqual(ids(httpPreview), ids(mcpAnon), `public ${JSON.stringify(p)}`);
     assert.deepEqual(ids(httpSub), ids(mcpSub), `subscriber ${JSON.stringify(p)}`);
-    assert.deepEqual(ids(httpAnon), ids(httpSub), `same matches in both scopes ${JSON.stringify(p)}`);
-    for (const body of [httpAnon, mcpAnon]) {
-      assert.ok(!JSON.stringify(body).includes(MARK), `no private value in public ${JSON.stringify(p)}`);
-      for (const r of body.rows) for (const k of Object.keys(r)) assert.ok(['id', 'match', ...DEPLOYMENT_UPDATES_PUBLIC].includes(k), k);
-    }
-    assert.equal(httpAnon.total, mcpAnon.total);
+    assert.deepEqual(ids(httpPreview), ids(httpSub), `same matches in both scopes ${JSON.stringify(p)}`);
+    assert.deepEqual(httpAnon.rows, httpSub.rows, `anonymous full route equals the subscriber answer ${JSON.stringify(p)}`);
+    assert.deepEqual(mcpAnon.rows, mcpSub.rows, `anonymous MCP equals the subscriber answer ${JSON.stringify(p)}`);
+    assert.ok(!JSON.stringify(httpPreview).includes(MARK), `the static preview stays at public values ${JSON.stringify(p)}`);
+    for (const r of httpPreview.rows) for (const k of Object.keys(r)) assert.ok(['id', 'match', ...DEPLOYMENT_UPDATES_PUBLIC].includes(k), k);
+    for (const body of [httpPreview, httpAnon, mcpAnon, httpSub, mcpSub]) assert.ok(!JSON.stringify(body).includes(DRAFT), `no draft milestone ${JSON.stringify(p)}`);
+    assert.equal(httpPreview.total, mcpAnon.total);
   }
-  const sample = await (await ctx.call('GET', '/v1/datasets/deployment-updates?deployment_id=fx_dep_alpha', { token: key })).json();
-  assert.match(sample.rows[0].summary, new RegExp(MARK), 'subscribers read summaries');
-  // Case history for subscribers; the qualified latest in every transport.
-  const beta = await (await ctx.call('GET', '/v1/datasets/deployment-updates?deployment_id=fx_dep_beta', { token: key })).json();
+  const sample = await (await ctx.call('GET', '/v1/datasets/deployment-updates?deployment_id=fx_dep_alpha')).json();
+  assert.match(sample.rows[0].summary, new RegExp(MARK), 'every reader reads summaries');
+  // Case history for every reader through the full route and MCP; the qualified latest in every transport.
+  const beta = await (await ctx.call('GET', '/v1/datasets/deployment-updates?deployment_id=fx_dep_beta')).json();
   assert.deepEqual(beta.history.milestones.map((m) => [m.update_id, m.order]), [['du_b00000000001', 'not_established'], ['du_b00000000002', 'not_established']]);
   assert.deepEqual(beta.history.latest, { established: false, update_ids: ['du_b00000000001', 'du_b00000000002'] });
+  const subBeta = await (await ctx.call('GET', '/v1/datasets/deployment-updates?deployment_id=fx_dep_beta', { token: key })).json();
+  assert.deepEqual(beta.history, subBeta.history);
   const anonBeta = await (await ctx.call('GET', '/v1/datasets/deployment-updates/preview?deployment_id=fx_dep_beta')).json();
-  assert.equal(anonBeta.history, undefined, 'no case history without a subscription');
+  assert.equal(anonBeta.history, undefined, 'the static preview keeps its shape: no case history');
   assert.equal(anonBeta.case.latest.established, false);
   assert.deepEqual(anonBeta.case.latest.candidates.map((c) => c.update_id), ['du_b00000000001', 'du_b00000000002']);
   const mcpBeta = parse(await anon.callTool({ name: 'get_rows', arguments: { table: 'deployment-updates', deployment_id: 'fx_dep_beta' } }));
-  assert.deepEqual(mcpBeta.case, anonBeta.case);
-  assert.equal(mcpBeta.history, undefined);
+  assert.equal(mcpBeta.fields, 'all');
+  assert.deepEqual(mcpBeta.history, beta.history);
   // Invalid filters.
   for (const q of ['basis=event', 'basis=source&from=2025-13', 'change_type=rumour', 'from=2025', 'limit=500']) {
     const r = await ctx.call('GET', `/v1/datasets/deployment-updates/preview?${q}`);
@@ -355,13 +363,16 @@ test('HTTP and MCP: the same model, the same ids in the same order; anonymous ne
   }
   assert.equal(parse(await anon.callTool({ name: 'get_rows', arguments: { table: 'deployment-updates', basis: 'event' } })).error, 'invalid_filter');
   assert.equal(parse(await anon.callTool({ name: 'get_rows', arguments: { table: 'deployment-updates', change_type: 'rumour' } })).error, 'invalid_filter');
-  // The full route still needs a subscription.
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployment-updates')).status, 401);
-  // Existing get_rows calls: unchanged, and the history parameters are ignored for other tables.
+  // The full route is open since 22 Dec 2026: no credential, a public cacheable answer.
+  const fullAnon = await ctx.call('GET', '/v1/datasets/deployment-updates');
+  assert.equal(fullAnon.status, 200);
+  assert.match(fullAnon.headers.get('cache-control'), /^public/);
+  // Existing get_rows calls: the history parameters are ignored for other tables; Deployments rows are complete.
   const plain = parse(await anon.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 5 } }));
   const withParams = parse(await anon.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 5, basis: 'event', change_type: 'rumour' } }));
   assert.deepEqual(withParams, plain);
-  assert.ok(!JSON.stringify(plain).includes(MARK));
+  assert.equal(plain.fields, 'all');
+  assert.ok(JSON.stringify(plain).includes(`${MARK}_CLAIM_`), 'claim texts are public since 22 Dec 2026');
   // Search never indexes milestones.
   const found = await (await ctx.call('GET', `/v1/search?q=${MARK}`)).json();
   assert.ok(!JSON.stringify(found).includes(`${MARK}_SUMMARY`));

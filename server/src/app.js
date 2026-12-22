@@ -26,7 +26,7 @@ import { accessOf, accessOfAccountId, describeAccess, hasAccess } from './entitl
 import { DATASETS, DATASETS_BY_ID, publicDatasetList, publicRowLimit, queryDatasetRows, queryPreview } from './datasets.js';
 import { checkoutState, handleStripeWebhook, startCheckout, startPortal } from './billing.js';
 import { PLAN } from './pricing.js';
-import { canReadFull, publicMatrix } from './access/matrix.js';
+import { canReadFull, isOpenDeploymentDataset, publicMatrix } from './access/matrix.js';
 import { buildTaskPlan, validateInputs } from './agent/task-plan.js';
 import { sha256Hex } from './crypto.js';
 import { verifyImportToken } from './import/github-oidc.js';
@@ -179,10 +179,12 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     return account;
   }
 
-  // Watchlist content scope (WH-WATCHLISTS-20261207): 'full' with the catalogue access decision, 'public' otherwise.
-  async function contentScope(account, now) {
+  // Watchlist content scope (WH-WATCHLISTS-20261207). Watchlists cover Deployments case-history milestones, open to
+  // everyone in full since 22 Dec 2026 (OPEN_DEPLOYMENT_DATASETS): 'full' for every account. An OAuth token without
+  // catalogue:read keeps the public scope, as before; list ownership and per-key grants are unchanged.
+  async function contentScope(account) {
     if (account?.oauthScopes && !account.oauthScopes.includes('catalogue:read')) return 'public';
-    return (await accessFor(account, now)).active ? 'full' : 'public';
+    return 'full';
   }
 
   // Search scope from the server-side entitlement check, decided before anything is searched: 'full' only for an
@@ -480,11 +482,12 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'GET',
       /^\/v1\/relations$/,
-      async (request, now) => {
-        await requireAccess(request, now);
+      async () => {
+        // Since 22 Dec 2026 the full graph is built from open Deployments values only, so it is public
+        // (OPEN_DEPLOYMENT_DATASETS). /v1/relations/preview keeps its static shape for compatibility.
         const data = await readRelations(db, 'full');
         if (!data) throw new HttpError(503, 'relations_not_ready');
-        return new Response(data, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store', vary: 'Authorization, Cookie', 'x-content-type-options': 'nosniff' } });
+        return new Response(data, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', vary: 'Authorization, Cookie', 'x-content-type-options': 'nosniff' } });
       },
     ],
 
@@ -514,19 +517,29 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if (!spec) throw new HttpError(404, 'unknown_dataset');
         // Access matrix: a free category is read by anyone with its public values; a subscription category only
         // after the entitlement check (401 without a credential, 403 without an active subscription).
-        const entitled = canReadFull(spec.id, { entitled: false }) ? await isEntitled(request, now) : (await requireAccess(request, now), true);
-        // Deployment Updates (1 Dec 2026): every field for subscribers through the shared history model, with the same
-        // filters as the public route and MCP get_rows; a call naming one deployment_id adds its case history.
+        // Since 22 Dec 2026 the Deployments tabs are open: every reader gets their complete stored customer values,
+        // without a credential (OPEN_DEPLOYMENT_DATASETS); a presented credential is still checked as before.
+        const open = isOpenDeploymentDataset(spec.id);
+        // Anonymous access is free. An explicitly supplied revoked API key must still fail closed.
+        const entitled = open && request.headers.has('authorization')
+          ? (await accessFor(await requireAuth(request, now), now)).active
+          : canReadFull(spec.id, { entitled: false }) ? await isEntitled(request, now) : (await requireAccess(request, now), true);
+        const full = entitled || open;
+        const access = open ? 'free' : spec.access;
+        // Deployment Updates (1 Dec 2026): every field through the shared history model, with the same filters as the
+        // public route and MCP get_rows; a call naming one deployment_id adds its case history. Withheld milestones and
+        // the private revision tables are never read (deployments/service.js).
         if (spec.id === 'deployment-updates') {
           const result = await queryUpdates(db, { scope: 'full', params: paramsFromSearch(url.searchParams) });
-          if (!result.ok) return privateJson(400, { error: result.error, detail: result.detail });
-          return privateJson(200, { dataset: { id: spec.id, title: spec.title, description: spec.description }, access: spec.access, scope: 'full', ...result, ok: undefined });
+          const reply = entitled ? privateJson : (status, body) => json(status, body, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+          if (!result.ok) return reply(400, { error: result.error, detail: result.detail });
+          return reply(200, { dataset: { id: spec.id, title: spec.title, description: spec.description }, access, scope: 'full', ...result, ok: undefined });
         }
         const limit = clampInt(url.searchParams.get('limit'), 1, 500, 100);
         const offset = clampInt(url.searchParams.get('offset'), 0, 1_000_000, 0);
         const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100) || null;
-        const page = await queryDatasetRows(db, spec.id, { limit, offset, q, publicValues: !entitled });
-        const body = { dataset: { id: spec.id, title: spec.title, description: spec.description }, access: spec.access, ...page, limit, offset, ...(spec.id === 'humanoids' ? { verification: verificationForRows(page.rows, new Date(now * 1000).toISOString().slice(0, 10)) } : {}) };
+        const page = await queryDatasetRows(db, spec.id, { limit, offset, q, publicValues: !full });
+        const body = { dataset: { id: spec.id, title: spec.title, description: spec.description }, access, ...page, limit, offset, ...(spec.id === 'humanoids' ? { verification: verificationForRows(page.rows, new Date(now * 1000).toISOString().slice(0, 10)) } : {}) };
         return entitled ? privateJson(200, body) : json(200, body, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
       },
     ],
@@ -1089,23 +1102,26 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['GET', /^\/v1\/ops\/mfa\/passkeys$/, async (request, now) => privateJson(200, { passkeys: await mfa.list(await operatorIdentity(request, now), now) })],
     ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
-    // Operational scope of a Deployments case (WH-PD3-20261207, ops/deployments/scope-contract.md). Subscribers read the
-    // reviewed steps; everyone else learns only that the detail and the Planner comparison exist. Never cached publicly.
+    // Operational scope of a Deployments case (WH-PD3-20261207, ops/deployments/scope-contract.md). Since 22 Dec 2026
+    // every reader gets the reviewed steps (OPEN_DEPLOYMENT_DATASETS), with no credential; a presented credential is
+    // still checked. Only reviewed customer rows are read.
     ['GET', /^\/v1\/deployments\/(dep_[a-z0-9_]{1,80})\/scope$/, async (request, now, match) => {
       const exists = await db.prepare("SELECT 1 FROM premium_rows WHERE dataset = 'deployments' AND visibility = 'customer' AND json_extract(COALESCE(preview_data, data), '$.deployment_id') = ? LIMIT 1").bind(match[1]).first();
       if (!exists) throw new HttpError(404, 'deployment_not_found');
       const compare = `/app/#planner/compare/${match[1]}`;
-      if (!(await isEntitled(request, now))) return privateJson(200, { deployment_id: match[1], access: 'subscription_required', compare_path: compare, note: 'The operational scope of a case (which steps the sources attribute to the robot, to people or leave open) comes with the Deployments subscription. Comparing the case with your own project in Planner is free with public evidence.' });
+      const entitled = await isEntitled(request, now);
       const { results } = await db.prepare("SELECT data FROM premium_rows WHERE dataset = 'deployment-scope' AND visibility = 'customer' AND json_extract(data, '$.deployment_id') = ? ORDER BY position").bind(match[1]).all();
-      return privateJson(200, { ...scopeView(match[1], (results ?? []).map((r) => parseScopeRow(JSON.parse(r.data)))), access: 'subscriber', compare_path: compare });
+      const body = { ...scopeView(match[1], (results ?? []).map((r) => parseScopeRow(JSON.parse(r.data)))), access: entitled ? 'subscriber' : 'public', compare_path: compare };
+      return entitled ? privateJson(200, body) : json(200, body, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
 
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
     ...oauthRoutes({db,config,requireSession}),
     ...intakeRoutes({ db, config, mailer, notify: flushOutbox, requireAuth, requireOperator }),
-    // Paid Deployments evidence in a Planner comparison: the same access decision as every premium path; a Planner-only
-    // OAuth token never reads catalogue detail it was not granted.
-    ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator, deploymentsAccess: async (account, now) => (account.oauthScopes && !account.oauthScopes.includes('catalogue:read') ? false : (await accessFor(account, now)).active) }),
+    // Deployments evidence in a Planner comparison: since 22 Dec 2026 the complete Deployments catalogue is public
+    // (OPEN_DEPLOYMENT_DATASETS), so every Planner owner compares against the same complete published evidence. Planner
+    // entitlements, case ownership and OAuth project scoping are unchanged; saved comparisons keep their recorded scope.
+    ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator, deploymentsAccess: async () => true }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
     ...visionRoutes({ db, config, provider: assistantProvider, requireSession }),
     ...procurementRoutes({ db, config, requireSession }),

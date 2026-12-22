@@ -113,8 +113,8 @@ test('checkout: needs a session (not an API key or nothing), the exact one-off p
   const again = await (await ctx.call('POST', '/v1/reports/orders', { token: session, body: { service: INTEGRATION, amount: 1, success_url: 'https://evil.example/' } })).json();
   assert.equal(again.order_id, first.order_id, 'a second click reuses the unpaid order');
   assert.equal(ctx.reportSessions.size, 1);
-  // A report payment never grants the data subscription.
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  // A report payment never grants the data subscription (probed on the tab still behind it since 22 Dec 2026).
+  assert.equal((await ctx.call('GET', '/v1/datasets/container-handling', { token: session })).status, 403);
 });
 
 test('checkout refuses a wrong price, a disabled switch or a missing price; never falls back to the subscription price', async () => {

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { T0, sendWebhook, setup, signIn, subscriptionEvent, fromSite } from './helpers.js';
 
 const DAY = 24 * 3600;
+// Since 22 Dec 2026 Deployments is open; the tab still behind the subscription probes the entitlement check.
+const SUBSCRIPTION_PROBE = '/v1/datasets/container-handling';
 
 async function grant(ctx, accountId, overrides = {}) {
   const res = await sendWebhook(ctx, subscriptionEvent({ accountId, ...overrides }));
@@ -19,14 +21,15 @@ test('dataset list is public and contains no rows', async () => {
   assert.deepEqual(datasets.slice(0, 3).map((d) => d.id), ['humanoids', 'deployments', 'integrators']);
   assert.ok(datasets.every((d) => !('rows' in d)));
   assert.equal(datasets[0].access.preview_rows, 'all', 'the Humanoids catalogue is free in full');
-  // Access matrix of 24 Nov 2026: Deployments and Components (Hardware tab) for subscribers, every row listed at its
-  // public fields; claim-to-evidence links and the tabs outside the categories counted only; every other tab free.
+  // Static preview contract of 24 Nov 2026, kept for compatibility: Deployments tabs listed at their public fields or
+  // counted only. Since 22 Dec 2026 every field of the Deployments tabs is public (full); only the two tabs outside the
+  // categories stay behind the subscription.
   const LISTED = ['deployments', 'entities', 'deployment-updates'];
   const COUNTED = ['evidence-links', 'container-handling', 'data-space', 'deployment-scope'];
+  const GATED = ['container-handling', 'data-space'];
   for (const d of datasets) {
-    const sub = LISTED.includes(d.id) || COUNTED.includes(d.id);
     assert.equal(d.access.preview_rows, COUNTED.includes(d.id) ? 'none' : 'all', d.id);
-    assert.equal(d.access.full, sub ? 'subscription' : 'public', d.id);
+    assert.equal(d.access.full, GATED.includes(d.id) ? 'subscription' : 'public', d.id);
     if (LISTED.includes(d.id)) assert.ok(d.access.public_fields.length > 0, d.id);
     else if (COUNTED.includes(d.id)) assert.deepEqual(d.access.public_fields, [], d.id);
     else assert.equal(d.access.public_fields, null, `${d.id}: every field public`);
@@ -42,12 +45,22 @@ test('dataset list is public and contains no rows', async () => {
   assert.equal(datasets.find((d) => d.id === 'data-space').offer, false);
 });
 
-test('no session: subscription rows are refused with 401; free categories are read with public values', async () => {
+test('no session: subscription rows are refused with 401; free and open categories are read without one', async () => {
   const ctx = await setup();
-  for (const id of ['deployments', 'evidence-links', 'entities']) {
+  for (const id of ['container-handling']) {
     const res = await ctx.call('GET', `/v1/datasets/${id}`);
     assert.equal(res.status, 401, id);
     assert.deepEqual(await res.json(), { error: 'authentication_required' });
+  }
+  // Open Deployments tabs (22 Dec 2026): every published customer row with every stored value, cacheable, never personal.
+  for (const id of ['deployments', 'evidence-links', 'entities']) {
+    const res = await ctx.call('GET', `/v1/datasets/${id}?limit=500`);
+    assert.equal(res.status, 200, id);
+    assert.match(res.headers.get('cache-control'), /^public/, id);
+    const body = await res.json();
+    assert.equal(body.access, 'free', id);
+    assert.equal(body.rows.length, body.total, `${id}: every row`);
+    assert.ok(body.rows.every((r) => !('source_rows' in r) && !('identity_status' in r)), `${id}: importer bookkeeping never served`);
   }
   for (const id of ['hardware', 'component-software', 'humanoids', 'integrators', 'software', 'datasets', 'task-evaluations', 'stocks', 'other-robots']) {
     const res = await ctx.call('GET', `/v1/datasets/${id}`);
@@ -57,14 +70,18 @@ test('no session: subscription rows are refused with 401; free categories are re
     assert.equal(body.access, 'free');
     assert.equal(body.rows.length, body.total, `${id}: every row`);
   }
-  const forged = await ctx.call('GET', '/v1/datasets/deployments', { token: 'whs_not_a_real_session' });
+  const forged = await ctx.call('GET', SUBSCRIPTION_PROBE, { token: 'whs_not_a_real_session' });
   assert.equal(forged.status, 401);
+  // The same route is anonymous without a key, but must reject a forged or revoked Bearer credential.
+  const open = await ctx.call('GET', '/v1/datasets/deployments', { token: 'whs_not_a_real_session' });
+  assert.equal(open.status, 401);
+  assert.deepEqual(await open.json(), { error: 'authentication_required' });
 });
 
 test('session without entitlement: 403 and no rows', async () => {
   const ctx = await setup();
   const { session } = await signIn(ctx);
-  const res = await ctx.call('GET', '/v1/datasets/deployments', { token: session });
+  const res = await ctx.call('GET', SUBSCRIPTION_PROBE, { token: session });
   assert.equal(res.status, 403);
   assert.deepEqual(await res.json(), { error: 'subscription_required' });
   const me = await (await ctx.call('GET', '/v1/me', { token: session })).json();
@@ -94,7 +111,7 @@ test('cancelled subscription: access ends immediately on deletion', async () => 
   const { session, accountId } = await signIn(ctx);
   await grant(ctx, accountId, { id: 'evt_a', created: T0 });
   await grant(ctx, accountId, { id: 'evt_b', created: T0 + 10, type: 'customer.subscription.deleted', status: 'canceled' });
-  const res = await ctx.call('GET', '/v1/datasets/deployments', { token: session });
+  const res = await ctx.call('GET', SUBSCRIPTION_PROBE, { token: session });
   assert.equal(res.status, 403);
 });
 
@@ -102,16 +119,16 @@ test('cancel at period end keeps access until the period ends, then expires', as
   const ctx = await setup();
   const { session, accountId } = await signIn(ctx);
   await grant(ctx, accountId, { cancelAtPeriodEnd: true, periodEnd: T0 + 5 * DAY });
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 200);
+  assert.equal((await ctx.call('GET', SUBSCRIPTION_PROBE, { token: session })).status, 200);
   ctx.setNow(T0 + 5 * DAY + 1);
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', SUBSCRIPTION_PROBE, { token: session })).status, 403);
 });
 
 test('expired period with a stale active status does not grant access', async () => {
   const ctx = await setup();
   const { session, accountId } = await signIn(ctx);
   await grant(ctx, accountId, { periodEnd: T0 - 1 });
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', SUBSCRIPTION_PROBE, { token: session })).status, 403);
 });
 
 test('past_due and incomplete subscriptions do not grant access', async () => {
@@ -119,7 +136,7 @@ test('past_due and incomplete subscriptions do not grant access', async () => {
     const ctx = await setup();
     const { session, accountId } = await signIn(ctx);
     await grant(ctx, accountId, { status });
-    assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403, status);
+    assert.equal((await ctx.call('GET', SUBSCRIPTION_PROBE, { token: session })).status, 403, status);
   }
 });
 
@@ -133,11 +150,11 @@ test('agent API keys are checked against the entitlement on every request', asyn
   assert.equal(created.status, 201);
   const { api_key: apiKey } = await created.json();
   assert.match(apiKey, /^whk_/);
-  assert.equal((await ctx.call('GET', '/v1/datasets/evidence-links', { token: apiKey })).status, 200);
+  assert.equal((await ctx.call('GET', SUBSCRIPTION_PROBE, { token: apiKey })).status, 200);
   const nested = await ctx.call('POST', '/v1/api-keys', { token: apiKey, body: {} });
   assert.equal(nested.status, 403);
   ctx.setNow(T0 + DAY + 1);
-  assert.equal((await ctx.call('GET', '/v1/datasets/evidence-links', { token: apiKey })).status, 403);
+  assert.equal((await ctx.call('GET', SUBSCRIPTION_PROBE, { token: apiKey })).status, 403);
 });
 
 test('login links work once; sessions expire and can be revoked', async () => {

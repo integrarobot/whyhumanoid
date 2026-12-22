@@ -115,11 +115,11 @@ for (const c of CATEGORIES) {
     const h1 = { benchmarks: 'Humanoid robotics benchmark aggregator', datasets: 'Robot Learning Data Atlas', reports: 'Research', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
     if (d.querySelector('h1')?.textContent !== h1) fail(`${c.path}: h1 is not "${h1}"`);
     if (['benchmarks', 'reports', 'simulators'].includes(c.id) && !new RegExp(c.label).test(d.querySelector('.kicker')?.textContent ?? '')) fail(`${c.path}: kicker does not name the category`);
-    const navLabels = [...d.querySelectorAll('nav.cats a')].map((a) => a.textContent.trim());
+    const navLabels = [...d.querySelectorAll('footer .rf-directory a')].map((a) => a.textContent.trim());
     if (JSON.stringify(navLabels) !== JSON.stringify(LABELS)) fail(`${c.path}: navigation is not the category list in order (${navLabels.join(', ')})`);
-    if (d.querySelector('nav.cats a[aria-current="page"]')?.getAttribute('href') !== c.path) fail(`${c.path}: navigation does not mark the current category`);
+    if (d.querySelector('footer .rf-directory a[aria-current="page"]')?.getAttribute('href') !== c.path) fail(`${c.path}: navigation does not mark the current category`);
     const badge = d.querySelector('.kicker .badge')?.textContent;
-    if (badge !== (c.access === 'subscription' ? 'Subscription' : 'Free')) fail(`${c.path}: access badge ${badge}`);
+    if (badge !== (c.access === 'subscription' && !c.open ? 'Subscription' : 'Free')) fail(`${c.path}: access badge ${badge}`);
     if (titles.has(d.title)) fail(`${c.path}: title also used by ${titles.get(d.title)}`); else titles.set(d.title, c.path);
     for (const a of d.querySelectorAll('a[href^="/"]')) if (!exists(a.getAttribute('href'))) fail(`${c.path}: broken link ${a.getAttribute('href')}`);
   } finally { d.defaultView.close(); }
@@ -159,7 +159,7 @@ for (const fig of reportsDoc.querySelectorAll('figure.rp-fig')) {
 }
 if (!reportsDoc.querySelector('#theme-market') || reportsDoc.querySelectorAll('.rp-theme').length !== ratlas.vocabulary.themes.length) fail('/reports/: a theme workspace is missing');
 if (!doc('/reports/anthropic-what-work-can-robots-do-2026/').querySelector('h1')) fail('/reports/anthropic-what-work-can-robots-do-2026/: the existing address no longer has its page');
-if (doc('/reports/deployment-records/').querySelector('nav.cats a[aria-current="page"]')?.getAttribute('href') !== '/research/') fail('/reports/deployment-records/: not shown under Reports');
+if (doc('/reports/deployment-records/').querySelector('footer .rf-directory a[aria-current="page"]')?.getAttribute('href') !== '/research/') fail('/reports/deployment-records/: not shown under Reports');
 for (const [f, html] of files) if (/docs\.google\.com|drive\.google\.com|\/spreadsheets\/d\//.test(html)) fail(`${f}: links a private Google file`);
 // Every legacy Other Robots entry stays listed: on the category page until the atlas is published, then in its archive.
 {
@@ -370,11 +370,11 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
     if (!/not facts verified/.test(pd.body.textContent)) fail(`/deployments/${slug}/: no caveat`);
   }
   const offer = d.getElementById('offer');
-  if (!offer || !/US\$100/.test(offer.textContent) || !offer.textContent.includes(BEFORE_PAYMENT) || !(REPORTS_LIVE_OPEN ? offer.querySelector('a[href="/reports/"]') : /Not available to order yet/.test(offer.textContent))) fail('/deployments/: the two paths are missing or do not match the report sales state');
+  if (!offer || /US\$100/.test(offer.textContent) || !offer.querySelector('a[href="/planner/"]') || !offer.textContent.includes(BEFORE_PAYMENT) || !(REPORTS_LIVE_OPEN ? offer.querySelector('a[href="/reports/"]') : /Not available to order yet/.test(offer.textContent))) fail('/deployments/: the two paths are missing or do not match the report sales state');
   if (!d.querySelector('script[src^="/assets/deployments.js?v="]')) fail('/deployments/: filter script missing');
   if (/No task description in the sheet|No metric in the sheet/.test(d.body.textContent)) fail('/deployments/: a paid field is shown as missing');
   const sub = doc('/subscribe/');
-  if (!/US\$100 per year/.test(sub.body.textContent) || !sub.getElementById('reports') || /€/.test(sub.body.textContent)) fail('/subscribe/: USD price or reports section missing, or a euro price left');
+  if (/US\$100 per year/.test(sub.body.textContent) || !/existing subscribers/i.test(sub.body.textContent) || !sub.getElementById('reports') || /€/.test(sub.body.textContent)) fail('/subscribe/: legacy contract help or report section missing, or old offer still present');
 }
 // Robot Learning Data Atlas (23 Nov 2026): /datasets/ shows the public snapshot, readable without JavaScript: every
 // resource in its lane and with its passport card (stable anchor), every quantity with its value, unit and scope, the

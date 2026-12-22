@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-d83a09dc0d2c",
+ "snapshot_id": "answers-dbf464bdd2ed",
  "inputs": [
   {
    "id": "humanoids",
@@ -2112,18 +2112,18 @@
     "records_total": 814,
     "customer_records_all": 216,
     "customer_cases_all": 148,
-    "humanoid_cases": 48,
-    "humanoid_cases_exact": 31,
-    "humanoid_cases_family": 17,
-    "humanoid_customer_records": 74,
-    "humanoid_records_publisher_is_org": 47,
-    "unresolved_cases": 100,
-    "unresolved_records": 139,
+    "humanoid_cases": 53,
+    "humanoid_cases_exact": 32,
+    "humanoid_cases_family": 21,
+    "humanoid_customer_records": 80,
+    "humanoid_records_publisher_is_org": 49,
+    "unresolved_cases": 95,
+    "unresolved_records": 132,
     "humanoid_status": {
      "op": 5,
-     "pilot": 28,
-     "ann": 9,
-     "unc": 6
+     "pilot": 31,
+     "ann": 10,
+     "unc": 7
     },
     "humanoid_undated_status": 0
    },
@@ -2597,6 +2597,151 @@
       ]
      ],
      "latest_customer_date": "2026-11-26"
+    },
+    {
+     "id": "dep_xpeng_iron_stores_plan_2027",
+     "path": "/deployments/xpeng-iron-stores-plan-2027/",
+     "records": 3,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "XPeng",
+       "role": "customer_operator",
+       "path": "/companies/xpeng/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-11-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-27",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 104,
+       "name": "Next-Gen IRON by Xpeng",
+       "path": "/humanoids/xpeng-next-gen-iron-104/",
+       "level": "family"
+      }
+     ],
+     "scope": "family",
+     "recorded_robots": [
+      {
+       "manufacturer": "XPeng",
+       "model": "IRON",
+       "version": "Advanced version shown at XPeng AI Day 2026",
+       "text": "XPeng IRON",
+       "catalogue_reference": {
+        "id": 104,
+        "name": "Next-Gen IRON by Xpeng",
+        "path": "/humanoids/xpeng-next-gen-iron-104/",
+        "level": "family"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_xpeng_iron_stores_002",
+       "publisher": "XPeng",
+       "title": "XPENG Unveils Turing Physical AI Architecture, and Debuts Advanced General-Purpose Humanoid Robot IRON",
+       "url": "https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174",
+       "date": "2026-11-25",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "XPeng",
+       "robot_level": "family"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ],
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-25"
+    },
+    {
+     "id": "dep_aeirobot_kgsteel_dangjin_2026",
+     "path": "/deployments/aeirobot-kgsteel-dangjin-2026/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "KG Steel",
+       "role": "customer_operator",
+       "path": "/companies/kg-steel/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-11-24",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-24",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 2,
+       "name": "Alice by AeiROBOT",
+       "path": "/humanoids/aeirobot-alice-2/",
+       "level": "family"
+      }
+     ],
+     "scope": "family",
+     "recorded_robots": [
+      {
+       "manufacturer": "AeiRobot",
+       "model": "ALICE M2",
+       "version": "Not disclosed",
+       "text": "AeiRobot ALICE M2",
+       "catalogue_reference": {
+        "id": 2,
+        "name": "Alice by AeiROBOT",
+        "path": "/humanoids/aeirobot-alice-2/",
+        "level": "family"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_aeirobot_kgsteel_dangjin_001",
+       "publisher": "KG Steel",
+       "title": "KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials",
+       "url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+       "date": "2026-11-24",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "KG Steel",
+       "robot_level": "family"
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-24"
     },
     {
      "id": "dep_unitree_g1_idlogistics_griesheim_2026",
@@ -3529,6 +3674,99 @@
      "latest_customer_date": "2026-10-16"
     },
     {
+     "id": "dep_robros_lotte_global_logistics_2026",
+     "path": "/deployments/robros-lotte-global-logistics-2026/",
+     "records": 3,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Lotte Global Logistics",
+       "role": "customer_operator",
+       "path": "/companies/lotte-global-logistics/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-10-07",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-07",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 79,
+       "name": "Igris by Robros",
+       "path": "/humanoids/robros-igris-79/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "ROBROS",
+       "model": "IGRIS-C",
+       "version": "Not disclosed",
+       "text": "ROBROS IGRIS-C",
+       "catalogue_reference": {
+        "id": 79,
+        "name": "Igris by Robros",
+        "path": "/humanoids/robros-igris-79/",
+        "level": "model"
+       }
+      },
+      {
+       "manufacturer": "ROBROS",
+       "model": "AI bipedal humanoid (model not named in this source)",
+       "version": "Not disclosed",
+       "text": "ROBROS AI bipedal humanoid (model not named in this source)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_robros_lotte_global_logistics_2026_003",
+       "publisher": "Byline Network",
+       "title": "롯데글로벌로지스, 휴머노이드 로봇 국책과제 선정…“완전자율 연속공정 가능성 검증”",
+       "url": "https://byline.network/?p=9004111222622495",
+       "date": "2026-10-07",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "Lotte Global Logistics",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_robros_lotte_global_logistics_2026_001",
+       "publisher": "Byline Network",
+       "title": "롯데글로벌로지스, 업계 첫 ‘AI 이족보행 휴머노이드 로봇’ 물류현장 실증",
+       "url": "https://byline.network/2026/01/14_9128737/",
+       "date": "2026-01-14",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "Lotte Global Logistics",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-10-07"
+    },
+    {
      "id": "dep_hexagon_aeon_pilatus_pilot_2025",
      "path": "/deployments/hexagon-aeon-pilatus-pilot-2025/",
      "records": 3,
@@ -3604,6 +3842,98 @@
       ]
      ],
      "latest_customer_date": "2026-10-01"
+    },
+    {
+     "id": "dep_agibot_a2w_fulin_mianyang",
+     "path": "/deployments/agibot-a2w-fulin-mianyang/",
+     "records": 6,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Fulin Precision (富临精工)",
+       "role": "customer_operator",
+       "path": "/companies/fulin-precision/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-09-20",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-09-20",
+        "key": "unc"
+       },
+       {
+        "date": "2026-09-20",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 143,
+       "name": "A2 by Agibot",
+       "path": "/humanoids/agibot-a2-a2-ultra-a2-lite-143/",
+       "level": "family"
+      }
+     ],
+     "scope": "family",
+     "recorded_robots": [
+      {
+       "manufacturer": "Agibot",
+       "model": "A2-W",
+       "version": "Expedition A2-W (wheeled)",
+       "text": "Agibot A2-W",
+       "catalogue_reference": {
+        "id": 143,
+        "name": "A2 by Agibot",
+        "path": "/humanoids/agibot-a2-a2-ultra-a2-lite-143/",
+        "level": "family"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_agibot_fulin_004",
+       "publisher": "Xinhua Finance",
+       "title": "【高端访谈】精密制造的“二次创业” 产业化逻辑“应变于新”: 专访富临精工股份有限公司总经理王军",
+       "url": "https://www.cnfin.com/gs-lb/detail/20260920/4472295_1.html",
+       "date": "2026-09-20",
+       "status_recorded": "not_disclosed",
+       "publisher_is_organisation": false,
+       "organisation": "Fulin Precision (富临精工)",
+       "robot_level": "family"
+      },
+      {
+       "record_id": "rec_agibot_fulin_006",
+       "publisher": "Ifeng Tech",
+       "title": "智元机器人与富临精工千万级合作落地 远征A2-W实现规模化应用",
+       "url": "https://tech.ifeng.com/c/8lj1FeeV3To",
+       "date": "2025-08-11",
+       "status_recorded": "vendor_claimed_operational",
+       "publisher_is_organisation": false,
+       "organisation": "Fulin Precision (富临精工)",
+       "robot_level": "family"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       3
+      ],
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-09-20"
     },
     {
      "id": "dep_unitree_g1_ncstate_howl",
@@ -5038,6 +5368,79 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2025-10-02"
+    },
+    {
+     "id": "dep_xhumanoid_lining_shoe_testing",
+     "path": "/deployments/xhumanoid-lining-shoe-testing/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Li-Ning (Sports Science Laboratory)",
+       "role": "customer_operator",
+       "path": "/companies/lining/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-01-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-01-09",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 204,
+       "name": "Tien Kung 3.0 by X-Humanoid",
+       "path": "/humanoids/x-humanoid-tien-kung-3-0-204/",
+       "level": "family"
+      }
+     ],
+     "scope": "family",
+     "recorded_robots": [
+      {
+       "manufacturer": "X-Humanoid",
+       "model": "Tien Kung",
+       "version": "Not disclosed",
+       "text": "X-Humanoid Tien Kung",
+       "catalogue_reference": {
+        "id": 204,
+        "name": "Tien Kung 3.0 by X-Humanoid",
+        "path": "/humanoids/x-humanoid-tien-kung-3-0-204/",
+        "level": "family"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_xhumanoid_lining_002",
+       "publisher": "China Daily",
+       "title": "Sportswear firms, robot makers team up for growth",
+       "url": "https://www.chinadaily.com.cn/a/202509/17/WS68ca0c56a3108622abca1278.html",
+       "date": "2025-09-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "Li-Ning (Sports Science Laboratory)",
+       "robot_level": "family"
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2025-09-17"
     },
     {
      "id": "dep_ubtech_walker_s1_dongfeng_liuzhou",
@@ -6859,131 +7262,6 @@
      "latest_customer_date": "2026-12-03"
     },
     {
-     "id": "dep_xpeng_iron_stores_plan_2027",
-     "path": "/deployments/xpeng-iron-stores-plan-2027/",
-     "records": 3,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "XPeng",
-       "role": "customer_operator",
-       "path": "/companies/xpeng/"
-      }
-     ],
-     "status": {
-      "key": "ann",
-      "label": "Announced",
-      "detail": "Announced (planned or agreed)",
-      "as_of": "2026-11-27",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-11-27",
-        "key": "ann"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "XPeng",
-       "model": "IRON",
-       "version": "Advanced version shown at XPeng AI Day 2026",
-       "text": "XPeng IRON",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "model_not_in_catalogue"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_xpeng_iron_stores_002",
-       "publisher": "XPeng",
-       "title": "XPENG Unveils Turing Physical AI Architecture, and Debuts Advanced General-Purpose Humanoid Robot IRON",
-       "url": "https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174",
-       "date": "2026-11-25",
-       "status_recorded": "planned",
-       "publisher_is_organisation": true,
-       "organisation": "XPeng",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [
-      [
-       "media_reported",
-       1
-      ],
-      [
-       "vendor_reported",
-       1
-      ]
-     ],
-     "latest_customer_date": "2026-11-25"
-    },
-    {
-     "id": "dep_aeirobot_kgsteel_dangjin_2026",
-     "path": "/deployments/aeirobot-kgsteel-dangjin-2026/",
-     "records": 1,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "KG Steel",
-       "role": "customer_operator",
-       "path": "/companies/kg-steel/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Pilot",
-      "as_of": "2026-11-24",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-11-24",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "AeiRobot",
-       "model": "ALICE M2",
-       "version": "Not disclosed",
-       "text": "AeiRobot ALICE M2",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "model_not_in_catalogue"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_aeirobot_kgsteel_dangjin_001",
-       "publisher": "KG Steel",
-       "title": "KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials",
-       "url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
-       "date": "2026-11-24",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": true,
-       "organisation": "KG Steel",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [],
-     "latest_customer_date": "2026-11-24"
-    },
-    {
      "id": "dep_bleckmann_europe_humanoid_training_plan",
      "path": "/deployments/bleckmann-europe-humanoid-training-plan/",
      "records": 1,
@@ -8243,87 +8521,6 @@
      "latest_customer_date": "2026-10-16"
     },
     {
-     "id": "dep_robros_lotte_global_logistics_2026",
-     "path": "/deployments/robros-lotte-global-logistics-2026/",
-     "records": 3,
-     "records_customer": 2,
-     "organisations": [
-      {
-       "name": "Lotte Global Logistics",
-       "role": "customer_operator",
-       "path": "/companies/lotte-global-logistics/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Pilot",
-      "as_of": "2026-10-07",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-10-07",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "ROBROS",
-       "model": "IGRIS-C",
-       "version": "Not disclosed",
-       "text": "ROBROS IGRIS-C",
-       "catalogue_reference": null
-      },
-      {
-       "manufacturer": "ROBROS",
-       "model": "AI bipedal humanoid (model not named in this source)",
-       "version": "Not disclosed",
-       "text": "ROBROS AI bipedal humanoid (model not named in this source)",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "model_not_in_catalogue"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_robros_lotte_global_logistics_2026_003",
-       "publisher": "Byline Network",
-       "title": "롯데글로벌로지스, 휴머노이드 로봇 국책과제 선정…“완전자율 연속공정 가능성 검증”",
-       "url": "https://byline.network/?p=9004111222622495",
-       "date": "2026-10-07",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": false,
-       "organisation": "Lotte Global Logistics",
-       "robot_level": null
-      },
-      {
-       "record_id": "rec_robros_lotte_global_logistics_2026_001",
-       "publisher": "Byline Network",
-       "title": "롯데글로벌로지스, 업계 첫 ‘AI 이족보행 휴머노이드 로봇’ 물류현장 실증",
-       "url": "https://byline.network/2026/01/14_9128737/",
-       "date": "2026-01-14",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": false,
-       "organisation": "Lotte Global Logistics",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [
-      [
-       "media_reported",
-       1
-      ]
-     ],
-     "latest_customer_date": "2026-10-07"
-    },
-    {
      "id": "dep_sereact_zalando_ceva_greven_swiebodzin_2026",
      "path": "/deployments/sereact-zalando-ceva-greven-swiebodzin-2026/",
      "records": 2,
@@ -8520,88 +8717,6 @@
       ]
      ],
      "latest_customer_date": "2026-09-28"
-    },
-    {
-     "id": "dep_agibot_a2w_fulin_mianyang",
-     "path": "/deployments/agibot-a2w-fulin-mianyang/",
-     "records": 6,
-     "records_customer": 2,
-     "organisations": [
-      {
-       "name": "Fulin Precision (富临精工)",
-       "role": "customer_operator",
-       "path": "/companies/fulin-precision/"
-      }
-     ],
-     "status": {
-      "key": "unc",
-      "label": "Unconfirmed",
-      "detail": "Operation claimed by the vendor, unconfirmed",
-      "as_of": "2026-09-20",
-      "dated": true,
-      "order": "same_day",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-09-20",
-        "key": "unc"
-       },
-       {
-        "date": "2026-09-20",
-        "key": "unc"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "Agibot",
-       "model": "A2-W",
-       "version": "Expedition A2-W (wheeled)",
-       "text": "Agibot A2-W",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "model_not_in_catalogue"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_agibot_fulin_004",
-       "publisher": "Xinhua Finance",
-       "title": "【高端访谈】精密制造的“二次创业” 产业化逻辑“应变于新”: 专访富临精工股份有限公司总经理王军",
-       "url": "https://www.cnfin.com/gs-lb/detail/20260920/4472295_1.html",
-       "date": "2026-09-20",
-       "status_recorded": "not_disclosed",
-       "publisher_is_organisation": false,
-       "organisation": "Fulin Precision (富临精工)",
-       "robot_level": null
-      },
-      {
-       "record_id": "rec_agibot_fulin_006",
-       "publisher": "Ifeng Tech",
-       "title": "智元机器人与富临精工千万级合作落地 远征A2-W实现规模化应用",
-       "url": "https://tech.ifeng.com/c/8lj1FeeV3To",
-       "date": "2025-08-11",
-       "status_recorded": "vendor_claimed_operational",
-       "publisher_is_organisation": false,
-       "organisation": "Fulin Precision (富临精工)",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [
-      [
-       "media_reported",
-       3
-      ],
-      [
-       "vendor_reported",
-       1
-      ]
-     ],
-     "latest_customer_date": "2026-09-20"
     },
     {
      "id": "dep_umd_go2",
@@ -10354,69 +10469,6 @@
       ]
      ],
      "latest_customer_date": "2025-11-06"
-    },
-    {
-     "id": "dep_xhumanoid_lining_shoe_testing",
-     "path": "/deployments/xhumanoid-lining-shoe-testing/",
-     "records": 2,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "Li-Ning (Sports Science Laboratory)",
-       "role": "customer_operator",
-       "path": "/companies/lining/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Pilot",
-      "as_of": "2026-01-09",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-01-09",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "X-Humanoid",
-       "model": "Tien Kung",
-       "version": "Not disclosed",
-       "text": "X-Humanoid Tien Kung",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "model_not_in_catalogue"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_xhumanoid_lining_002",
-       "publisher": "China Daily",
-       "title": "Sportswear firms, robot makers team up for growth",
-       "url": "https://www.chinadaily.com.cn/a/202509/17/WS68ca0c56a3108622abca1278.html",
-       "date": "2025-09-17",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": false,
-       "organisation": "Li-Ning (Sports Science Laboratory)",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [
-      [
-       "vendor_reported",
-       1
-      ]
-     ],
-     "latest_customer_date": "2025-09-17"
     },
     {
      "id": "dep_amazon_fulfillment_robot_network",
@@ -12664,7 +12716,7 @@
      "latest_customer_date": null
     }
    ],
-   "short": "48 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 31 to an exact model and 17 to a model line only. Their current status as recorded: 5 in operation, 28 pilot or trial, 9 announced, 6 unconfirmed. Another 100 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 95 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
     "Universe: all 814 public Deployments records in 375 cases (one case per deployment id). 216 records in 148 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",

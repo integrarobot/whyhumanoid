@@ -7,7 +7,7 @@ export const DOCUMENT_DEPLOYMENT_PATHS = [DOCUMENT_DEPLOYMENT_PATH, DOCUMENT_DEP
 export function renderDocumentDeploymentEntry() {
   return `<aside class="service" id="document-a-deployment" aria-labelledby="document-deployment-entry-title">
 <p class="kicker">For manufacturers and integrators</p><h3 id="document-deployment-entry-title">Give your next customer a deployment case they can examine.</h3>
-<p>Document one installation, site and task, with the evidence, human involvement and remaining gaps. A paid research and documentation pilot; editorial and catalogue decisions are separate.</p>
+<p>Document one installation, site and task, with the evidence, human involvement and remaining gaps. Send evidence by email for editorial review. There is no charge to contribute.</p>
 <p><a href="${DOCUMENT_DEPLOYMENT_PATH}">Document a deployment →</a></p></aside>`;
 }
 
@@ -16,10 +16,10 @@ const offerBody = `
   <div>
    <p class="kicker">Document a deployment · Research and documentation</p>
    <h1 id="offer-title">Make your deployment evidence useful to the next buyer.</h1>
-   <p class="lede">Give your next customer a deployment case they can take to their buying committee.</p>
-   <p class="intro">For manufacturers and integrators with a demonstrable installation. We research and check the evidence, then document one site and task: what ran, under which conditions, and what remains unknown.</p>
+   <p class="lede">Help buyers understand what happened at one site, who confirmed it and what remains uncertain.</p>
+   <p class="intro">Operators, manufacturers and integrators can submit evidence for review. We check one site and task, including what ran, under which conditions, and what remains unknown.</p>
    <div class="actions"><a class="button" href="#prepare">Document a deployment</a><a class="button secondary" href="/deployments/document-a-deployment/example/">View the public example</a></div>
-   <p class="small">Start by reviewing the example and preparing the case outline below. A fixed quote follows a scope and evidence review.</p>
+   <p class="small">Start by reviewing the example and preparing the case outline below. We handle the review by email. Please start with public information.</p>
   </div>
   <aside class="file" aria-labelledby="file-title">
    <p class="label">A case a buyer can examine</p>
@@ -43,27 +43,27 @@ const offerBody = `
   </div>
  </section>
  <section id="process" aria-labelledby="process-title">
-  <p class="section-label">The manual pilot</p>
-  <h2 class="section-head" id="process-title">Agree the scope. Check the case. Deliver.</h2>
+  <p class="section-label">Editorial review</p>
+  <h2 class="section-head" id="process-title">What we check before publication</h2>
   <div class="steps">
    <div class="step"><p class="label">01 · Scope</p><h3>Choose a bounded case</h3><p>Identify the operator, installation, task and intended buyer. Confirm which evidence can be examined and what can be shared.</p></div>
    <div class="step"><p class="label">02 · Research</p><h3>Trace each claim</h3><p>Review the available records and clarify the configuration, measurement basis and human involvement with the integrator and operator.</p></div>
-   <div class="step"><p class="label">03 · Delivery</p><h3>Review facts together</h3><p>One consolidated factual review, then the case sheet and evidence record. Unresolved claims retain their attribution or remain unknown.</p></div>
+   <div class="step"><p class="label">03 · Review</p><h3>Review facts together</h3><p>One consolidated factual review, then the case sheet and evidence record. Unresolved claims retain their attribution or remain unknown.</p></div>
   </div>
  </section>
- <section class="boundary" aria-labelledby="boundary-title"><h2 id="boundary-title">Commercial documentation. Separate editorial decisions.</h2><p>The fee covers research, verification against the agreed evidence, and documentation. Catalogue inclusion and editorial coverage follow a separate assessment. The service includes no purchased listing, ranking, endorsement, certification or promise of publication.</p></section>
+ <section class="boundary" aria-labelledby="boundary-title"><h2 id="boundary-title">Editorial independence</h2><p>We review submissions free of charge. Publication depends on evidence and permission to use it. Sending material does not guarantee inclusion, ranking, endorsement or certification.</p></section>
  <section class="prepare" id="prepare" aria-labelledby="prepare-title">
   <p class="label">Next step · Prepare locally</p>
   <h2 id="prepare-title">Is there a case we can document?</h2>
-  <p>Review the <a href="/deployments/document-a-deployment/example/">LOXXESS Bor example</a>, then prepare these points for a scoping conversation:</p>
+  <p>Review the <a href="/deployments/document-a-deployment/example/">LOXXESS Bor example</a>, then prepare these points for an email:</p>
   <ol>
    <li><strong>The case:</strong> operator, site, task, robot configuration and reported phase.</li>
    <li><strong>The evidence:</strong> a public reference or records you are authorised to share, with dates and measurement conditions.</li>
    <li><strong>The review:</strong> who can confirm technical facts and who can authorise use of names, statements and materials.</li>
    <li><strong>The use:</strong> intended audience, language, confidentiality and timing.</li>
   </ol>
-  <p class="actions"><a class="button" href="/contact/">Discuss a deployment case</a></p>
-  <p class="small">Mention “Document a deployment” in your enquiry. Start with a short description; we will agree evidence access, scope and a fixed quote.</p>
+  <p class="actions"><a class="button" href="/contact/">Email the editorial team</a></p>
+  <p class="small">Mention “Document a deployment” in your enquiry. Describe the task and include a dated source. Agree permissions before sharing further evidence.</p>
   <p class="small"><a href="/deployments/document-a-deployment/preparation.txt" download>Download the preparation outline</a>. Preparation stays with you until you choose to contact us.</p>
  </section>
 <p class="small">The LOXXESS example uses public evidence. LOXXESS is not a customer of this service.</p>`;
@@ -234,20 +234,20 @@ export const publicDeploymentDocumentationExample = {
 
 const preparation = `PREPARE A DEPLOYMENT CASE
 
-Research and documentation pilot · 14 December 2026
+Editorial evidence review · 22 December 2026
 
-Prepare this outline locally for a scoping conversation. Start with a short case description via https://whyhumanoid.com/contact/ and mention “Document a deployment”. Agree evidence access before sharing detailed records.
+Prepare this outline locally for an email. Start with a short case description via https://whyhumanoid.com/contact/ and mention “Document a deployment”. Agree evidence access before sharing detailed records.
 
 1. **Case:** operator, country/site, one task, robot/model/configuration and phase. Identify a demonstrable installation rather than a future product offer.
 2. **Evidence:** public references or records you are authorised to share; source, date, observation period and conditions for each claim. For a metric, retain the numerator, denominator, unit, exclusions and human interventions.
 3. **Review and rights:** identify the technical reviewer and the role authorised to confirm operator statements and approve use of names, quotations and materials. Permission is agreed separately for each asset and intended use.
 4. **Purpose:** next buyer/audience, language, confidentiality, target date and intended distribution. Publication on Why Humanoid? is not included.
 
-Proposed scope: one case, one site, one task; an executive case sheet and a structured evidence record; one consolidated factual review. Scope, evidence access, effort, price and delivery date must be agreed before work starts.
+Proposed scope: one case, one site, one task; an executive case sheet and a structured evidence record; one consolidated factual review. Agree evidence access and publication permissions in writing before sharing material.
 
-The fee is for research, verification against the agreed evidence and documentation. Listing, ranking, recommendation, certification and editorial coverage cannot be purchased through this service.
+Contributions are free and reviewed by the editorial team. Listing, ranking, recommendation, certification and editorial coverage cannot be purchased through this service.
 
-Offer: https://whyhumanoid.com/deployments/document-a-deployment/
+Guide: https://whyhumanoid.com/deployments/document-a-deployment/
 Example: https://whyhumanoid.com/deployments/document-a-deployment/example/
 `;
 
@@ -257,7 +257,7 @@ export function documentDeploymentFiles({ page, crumbs, assetVersion }) {
   return new Map([
     [`${DOCUMENT_DEPLOYMENT_PATH.slice(1)}index.html`, page({
       title: 'Document a deployment: an evidence-based case for your next buyer · whyhumanoid',
-      description: 'For manufacturers and integrators with a demonstrable installation. One site and task, an executive case sheet and a structured evidence record. Scope and quote agreed first.',
+      description: 'For manufacturers and integrators with a demonstrable installation. One site and task, an executive case sheet and a structured evidence record. Submit evidence by email for editorial review.',
       path: DOCUMENT_DEPLOYMENT_PATH, section: 'deployments', head,
       body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, 'Document a deployment']])}<article class="doc-service">${offerBody}</article>`,
     })],

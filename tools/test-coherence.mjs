@@ -198,3 +198,34 @@ test('moved Other Robots entries redirect to where they now live; software moves
   for (const name of ['Robonomics', 'Mujin', 'Eka']) assert.equal(software.filter((r) => r.name === name).length, 1, `${name} once in Software`);
   assert.equal(software.filter((r) => /rtr\.ai|intrinsic\.ai/.test(r.url)).length, 2, 'Realtime and Intrinsic once each in Software, not duplicated');
 });
+
+test('robot-first catalogue: cards, profiles and sources agree, family evidence never increases a model count', () => {
+  const robots = json('data/robot-deployments.json').robots;
+  const source = new Map(json('data/preview/deployments.json').rows.map(({ _row, ...r }) => [r.record_id, r]));
+  assert.equal(robots.length, json('data/humanoids-catalogue.json').records.length);
+  assert.equal(new Set(robots.map(r => r.id)).size, robots.length);
+  const links = Array.from(home.matchAll(/<a class="rf-open" href="([^"]+)"/g), m => m[1]);
+  assert.deepEqual(links, robots.filter(r => r.identified).map(r => r.path));
+  let last = Infinity;
+  for (const r of robots) {
+    const page = read(r.path.slice(1) + 'index.html');
+    assert.ok(r.cases.length <= last, r.name);
+    last = r.cases.length;
+    const all = [...r.cases, ...r.family_cases];
+    assert.equal(new Set(all.map(c => c.id)).size, all.length, r.name);
+    const field = page.split('id="field-cases"')[1]?.split('</section>')[0];
+    assert.ok(field, r.name);
+    assert.equal((field.match(/class="fc-card"/g) ?? []).length, last, r.name);
+    assert.equal(r.evidence.operation, r.cases.filter(c => c.rows.some(s => s.operational_status === 'operational')).length);
+    for (const c of all) {
+      assert.ok(c.rows.length > 0 && page.includes(`href="${c.path}"`), c.id);
+      assert.equal(field.includes(`href="${c.path}"`), r.cases.includes(c), c.id);
+      for (const row of c.rows) {
+        assert.equal(row.deployment_id, c.id);
+        assert.deepEqual(row, source.get(row.record_id), row.record_id);
+      }
+    }
+    for (const section of ['rf-spec','company','rf-operate','rf-links','sources-checks','verification']) assert.ok(page.includes(`id="${section}"`), r.name + ' ' + section);
+    for (const path of ['robot-deployment-report','industrial-diversification','planner']) assert.ok(page.includes(`href="/${path}/"`), r.name + ' ' + path);
+  }
+});

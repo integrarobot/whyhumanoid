@@ -44,6 +44,10 @@ Catalogue snapshot: 2026-12-21. Catalogue entries report what their sources say.
 - [LinkedIn](<https://www.linkedin.com/company/galbot-robotics/>)
 - [YouTube](<https://www.youtube.com/channel/UCtWK-1gf-HoocxS-DUirRow>)
 
+## Public deployment cases
+
+- [CATL](https://whyhumanoid.com/deployments/galbot-catl-production-wrc/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-11-19

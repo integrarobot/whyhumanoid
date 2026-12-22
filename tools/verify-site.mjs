@@ -174,7 +174,7 @@ for (const c of pageData.categoryNavigation) {
   expect(link?.querySelector('.n')?.textContent === String(c.count), `${c.id}: canonical index count or link wrong`);
 }
 expect(!/Data space|Task evaluations|Container handling|Entities/.test(text('#db-index')), 'internal tabs in the public category index');
-expect(pageData.access.open === false, 'page is not in paywall mode');
+expect(pageData.access.open === true, 'public catalogue access expected');
 const legacyTabs = dbIndex.tabs.filter((t) => !['deployments', 'hardware', 'component-software'].includes(t.id));
 for (const t of legacyTabs) {
   await go(`#db-${t.id}`);
@@ -207,7 +207,7 @@ for (const t of legacyTabs) {
       const v = r[dd.dataset.f];
       const has = v !== null && v !== undefined && String(v).trim() !== '';
       // A field the row does not publish (listed companies beyond row 10, approved split phase 3) says where it is.
-      const nil = dd.dataset.f in r ? 'Not documented' : t.access === 'free' ? 'Free, in the next public export' : 'With the subscription';
+      const nil = dd.dataset.f in r ? 'Not documented' : t.access === 'free' ? 'Free, in the next public export' : 'In the full catalogue';
       if (has ? dd.textContent !== String(v) : !(dd.classList.contains('nil') && dd.textContent === nil)) failures.push(`${t.id} row ${r._row} ${dd.dataset.f}: card shows "${dd.textContent.slice(0, 60)}"`);
       if (has) valuesChecked++;
       for (const u of String(has ? v : '').match(/https?:\/\/[^\s<]+/g) ?? []) {
@@ -240,22 +240,18 @@ for (const a of eco.filter((x) => x.getAttribute('href').startsWith('#db-'))) {
   const t = dbIndex.tabs.find((x) => `#db-${x.id}` === a.getAttribute('href'));
   expect(a.querySelector('b')?.textContent === String(t?.canonical_entries ?? t?.entries_total), `hero count for ${t?.id} is not the data's`);
 }
-expect(document.querySelector('#cta-h')?.getAttribute('href') === '#humanoids' && document.querySelector('#cta-db')?.getAttribute('href') === '#categories', 'hero calls to action missing');
-// The two premium paths (24 Nov 2026): both in the hero and in full right after it; the data subscription at US$100 a
-// year billed annually; reports at US$1,000, not available to order, with no order or checkout link of their own.
+// 22 Dec: robot first, open deployment evidence, two paid services.
 {
-  const mini = document.querySelector('.hero-paths');
-  const paths = document.getElementById('paths');
-  expect(Boolean(mini) && /US\$100 per year, billed annually/.test(mini.textContent) && (REPORTS_LIVE_OPEN ? /Integration diagnostic: EUR 1,000 plus VAT, one-off, ready to order · Industrial diversification: EUR 1,000 per company, excluding applicable taxes, by request/ : /not available to order yet/).test(mini.textContent), 'hero: the two paths are missing');
-  expect(Boolean(paths) && paths.compareDocumentPosition(document.getElementById('categories')) & 4, 'two paths block is not before the categories');
-  const data = paths?.querySelector('.p-data')?.textContent ?? '', rep = paths?.querySelector('.p-rep')?.textContent ?? '';
-  expect(/US\$100/.test(data) && /billed annually/.test(data) && /no free trial/.test(data) && /not include a personalised recommendation/.test(data), 'data path: price, billing or scope missing');
-  expect(data.includes('Deployment Planner') && !data.includes('Complete Components') && Boolean(paths?.querySelector('.p-data a[href="/planner/"]')), 'data path: subscription must offer the Planner rather than free Components');
-  // Reports: the exact wording before payment always; an order link only once live report sales are open.
-  expect(/EUR 1,000 plus VAT/.test(rep) && rep.includes(BEFORE_PAYMENT) && /Robot integration diagnostic/.test(rep) && /Industrial diversification report/.test(rep), 'reports path: price, names or the wording before payment missing');
-  const orderLinks = [...(paths?.querySelectorAll('.p-rep a') ?? [])].filter((a) => /checkout|order|app\/#/.test(a.getAttribute('href'))).map((a) => a.getAttribute('href'));
-  expect(REPORTS_LIVE_OPEN ? Boolean(paths?.querySelector('.p-rep a[href="/reports/"]')) : !orderLinks.length && /Not available to order yet/.test(rep), `reports path: order link ${JSON.stringify(orderLinks)} does not match the sales state`);
-  expect(!/€/.test(document.body.textContent), 'a euro price is still on the page');
+  const cards = [...document.querySelectorAll('#robot-index .rf-card')];
+  expect(cards.length===manifest.record_count-classified.length,'storefront coverage');
+  expect(cards.every((c,i)=>!i||Number(c.dataset.count)<=Number(cards[i-1].dataset.count)),'case order');
+  expect(new Set(cards.map(c=>c.querySelector('.rf-open').href)).size===cards.length,'unique canonical model links');
+  for(const path of ['/robot-deployment-report/','/industrial-diversification/','/planner/']){
+    for(const slot of ['.hero','#paths'])expect(Boolean(document.querySelector(`${slot} .rf-services a[href="${path}"]`)),slot+' lacks '+path);
+  }
+  const terms=text('#paths');
+  expect(terms.includes(BEFORE_PAYMENT)&&/Robot integration diagnostic/.test(terms)&&/Industrial diversification report/.test(terms),'retain both services and terms');
+  expect(!document.querySelector('a[href="/subscribe/"]')&&!/billed annually/.test(terms),'no subscription sale');
 }
 expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements still on the page');
 // The same three charts are built from the public cases on both pages.
@@ -265,8 +261,8 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   const cases = publicCases(publicRows);
   const depPage = new JSDOM(readFileSync(new URL('deployments/index.html', root), 'utf8'));
   expect(!document.getElementById('cuerpos') && !document.getElementById('bc'), 'retired height and mass chart still in the hero');
-  expect([...document.querySelectorAll('.hero #evo-car [role="tab"]')].map((t) => t.textContent).join() === 'Humanoids,Deployments,Integrators,Datasets,Benchmarks,Research', 'evolution carousel missing from the hero or out of order');
-  expect(document.querySelectorAll('.hero #evo-car .evo-slide').length === 6 && document.querySelectorAll('.hero #evo-car .evo-slide.on').length === 1, 'evolution carousel slides');
+  expect([...document.querySelectorAll('main #evo-car [role="tab"]')].map((t) => t.textContent).join() === 'Humanoids,Deployments,Integrators,Datasets,Benchmarks,Research', 'evolution carousel missing from the hero or out of order');
+  expect(document.querySelectorAll('main #evo-car .evo-slide').length === 6 && document.querySelectorAll('main #evo-car .evo-slide.on').length === 1, 'evolution carousel slides');
   expect(document.querySelector('#adoption .dv-grid')?.outerHTML === depPage.window.document.querySelector('#adoption .dv-grid')?.outerHTML, 'home and deployment adoption charts differ');
   for (const stage of ['op', 'pilot', 'unc', 'ann']) {
     const total = cases.filter((c) => c.status.dated && c.status.key === stage).length;
@@ -281,13 +277,14 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   expect(metrics.slice(0, 2).map((cell) => cell.dataset.metric).join() === 'humanoids,deployments', 'home statistics start out of order');
   expect(text('[data-metric="deployments"] b') === String(cases.length), 'deployment statistics count reports instead of cases');
   expect(metrics.map((cell) => [...cell.querySelectorAll('b, span')].map((e) => e.textContent).join('').replace(/\s+/g, '')).join('|') === [...document.querySelectorAll('.foot-stats li')].map((cell) => { const core = cell.cloneNode(true); core.querySelectorAll('small').forEach(e => e.remove()); return core.textContent.trim().replace(/\s+/g, ''); }).join('|'), 'statistics and footer differ');
-  expect(text('.hero .kicker') === 'Integrarobot database' && !document.querySelector('#quick'), 'old hero copy or quick links still present');
+  expect(text('.hero .kicker') === 'whyhumanoid · Field evidence' && !document.querySelector('#quick'), 'old hero copy or quick links still present');
   expect(document.querySelector('#count')?.hidden && !text('#count'), 'unfiltered Humanoids shows a redundant count');
   expect([...document.querySelectorAll('.foot .site-foot a')].slice(0, 3).map((a) => a.textContent).join() === 'About,Answers,Contact', 'footer links do not start with About, Answers and Contact');
 }
 // Navigation (23 Nov 2026): the nine confirmed categories, in order, each at its own address.
 const { CATEGORIES } = await import('../server/src/access/matrix.js');
-const navLinks = [...document.querySelectorAll('.hud-nav a')];
+const navLinks = [...document.querySelectorAll('footer .rf-directory a')];
+expect(document.querySelectorAll('.hud-nav a').length===1,'only humanoids in primary navigation');
 expect(JSON.stringify(navLinks.map((a) => [a.textContent.trim(), a.getAttribute('href')])) === JSON.stringify(CATEGORIES.map((c) => [c.label, c.path])), `navigation is not the confirmed categories in order: ${navLinks.map((a) => a.textContent.trim()).join(', ')}`);
 expect([...document.querySelectorAll('#categories .navdir a')].map((a) => a.getAttribute('href')).join() === CATEGORIES.map((c) => c.path).join(), 'home page categories block is not the confirmed categories in order');
 expect([...document.querySelectorAll('a')].some((a) => a.getAttribute('href') === '#database'), 'no link to the database section');
@@ -307,7 +304,7 @@ expect(text('#humanoids .h2') === 'Humanoids', `Humanoids section title "${text(
 expect(Boolean(document.getElementById('catalogue')), 'old #catalogue links no longer have a target');
 expect(![...document.querySelectorAll('.hud-nav a, .h2, label, [aria-label]')].some((e) => /^catalogue$/i.test(e.textContent.trim()) || /^catalogue$/i.test(e.getAttribute('aria-label') ?? '')), 'a section label still says Catalogue');
 
-const filters = [...document.querySelectorAll('select')];
+const filters = [...document.querySelectorAll('#humanoids select')];
 if (filters.length) {
   const select = filters[0];
   const option = [...select.options].find((o, i) => i > 0);

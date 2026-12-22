@@ -18,7 +18,7 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { z } from 'zod';
 import { HttpError } from './http.js';
 import { DATASETS_BY_ID, publicDatasetList, publicRowLimit, queryDatasetRows, queryPreview } from './datasets.js';
-import { canReadFull } from './access/matrix.js';
+import { canReadFull, readScopeFor } from './access/matrix.js';
 import { search } from './search/index.js';
 import { readRelations } from './relations/store.js';
 import { SUPPORT_EMAIL } from './support.js';
@@ -114,7 +114,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
     {
       instructions:
         'Why Humanoid? research catalogue of humanoid robots, deployments, components, integrators, software, datasets, benchmarks, investment, other robots and reports. ' +
-        `This connection reads ${entitled ? `the full catalogue (${fullReason})` : 'the public catalogue: free categories including Components in full, and Deployments at its public fields'}. ` +
+        `This connection reads ${entitled ? `the full catalogue (${fullReason})` : 'the public catalogue: every category, Deployments and Components included, in full'}. ` +
         'Records are claims as recorded from public sources. Humanoid row responses include attribute-scoped verification metadata and comparison caveats. Pending_Audit is not verified; never infer an entire robot is verified from one attribute. ' +
         `Explicitly granted private Planner tools may prepare drafts, transfer user-authorised project media and request report review within their stated scopes; they never authorise payment. Fair use: ${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay} a day per API key. Support: ${SUPPORT_EMAIL}.`,
       maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
@@ -135,7 +135,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
 
   server.registerTool('search_catalogue', {
     ...readOnly('Search the catalogue'),
-    description: 'Full-text search across the categories, with common tags. Subscribers search every field; others search the public values. Region words in English or Spanish (Europe/Europa, European Union/UE, Asia, Africa/África, Oceania/Oceanía, Americas/América, North America/Norteamérica, South America/Sudamérica, Latin America) match recorded geography only: company country, deployment country, a provider\'s stated service coverage or a report finding\'s geography (UN M49 regions; the EU as its 27 member states); each result says which field and country matched. Search by site or maker before reading a large atlas, inspect identity_disambiguation and identity_gap before assigning a model version, and treat incomplete: true as unread sources, not absence.',
+    description: 'Full-text search across the categories, with common tags. Search includes published Deployment details for everyone. Region words in English or Spanish (Europe/Europa, European Union/UE, Asia, Africa/África, Oceania/Oceanía, Americas/América, North America/Norteamérica, South America/Sudamérica, Latin America) match recorded geography only: company country, deployment country, a provider\'s stated service coverage or a report finding\'s geography (UN M49 regions; the EU as its 27 member states); each result says which field and country matched. Search by site or maker before reading a large atlas, inspect identity_disambiguation and identity_gap before assigning a model version, and treat incomplete: true as unread sources, not absence.',
     inputSchema: {
       query: z.string().max(200).describe('Words to look for'),
       category: z.string().max(40).optional().describe('Optional category id, e.g. deployments'),
@@ -146,13 +146,13 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
 
   server.registerTool('get_rows', {
     ...readOnly('Read rows of a table'),
-    description: 'Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Free tables return every field; Deployments returns every field with an active subscription and its public fields otherwise. Components is free in full. The table deployment-updates (deployment case history milestones) also takes the history filters deployment_id, change_type, basis with from and to, include_uncertain, company, robot, sector and country, the same as GET /v1/datasets/deployment-updates; they are ignored for every other table.',
+    description: 'Rows of one table (ids from list_categories), in catalogue order, optionally filtered by text. Every published table returns every field, Deployments and Components included, without a subscription. The table deployment-updates (deployment case history milestones) also takes the history filters deployment_id, change_type, basis with from and to, include_uncertain, company, robot, sector and country, the same as GET /v1/datasets/deployment-updates; they are ignored for every other table.',
     inputSchema: {
       table: z.string().max(40).describe('Table id, e.g. deployments, hardware, humanoids, software'),
       query: z.string().max(100).optional().describe('Optional text to search within row values, up to 100 characters; ignores case for A-Z letters'),
       limit: z.number().int().min(1).max(100).optional().describe('Optional number of rows to return, from 1 to 100; default 25'),
       offset: z.number().int().min(0).max(100000).optional().describe('Optional number of rows to skip before returning, from 0 to 100000; default 0'),
-      deployment_id: z.string().max(200).optional().describe('deployment-updates only: the milestones of one deployment case (its deployment_id); subscribers also get its case history'),
+      deployment_id: z.string().max(200).optional().describe('deployment-updates only: the milestones of one deployment case (its deployment_id), with its case history'),
       change_type: z.union([z.string().max(60), z.array(z.string().max(60)).max(7)]).optional().describe(`deployment-updates only: one change type or a list (any of them matches): ${CHANGE_TYPES.join(', ')}`),
       basis: z.string().max(10).optional().describe('deployment-updates only: date basis for from and to, product (first publication on Why Humanoid?; historical backfill never matches) or source (source publication date)'),
       from: z.string().max(10).optional().describe('deployment-updates only: start of the date range, YYYY, YYYY-MM or YYYY-MM-DD; needs basis'),
@@ -166,23 +166,25 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
   }, async ({ table, query, limit = 25, offset = 0, ...history }) => {
     const spec = DATASETS_BY_ID.get(table);
     if (!spec || spec.offer === false) return text({ error: 'unknown_table' });
-    // Deployment Updates (1 Dec 2026): the shared history model with the same access rule and filters as HTTP.
+    // Deployment Updates (1 Dec 2026): the shared history model with the same access rule and filters as HTTP. Since
+    // 22 Dec 2026 every connection reads it in full (OPEN_DEPLOYMENT_DATASETS); withheld milestones are never served.
+    const full = readScopeFor(spec.id, { entitled }) === 'full';
     if (spec.id === 'deployment-updates') {
-      const result = await queryUpdates(db, { scope: entitled ? 'full' : 'public', params: { ...history, q: query, limit, offset } });
+      const result = await queryUpdates(db, { scope: 'full', params: { ...history, q: query, limit, offset } });
       if (!result.ok) return text({ error: result.error, detail: result.detail });
       const { ok, ...page } = result;
-      return text({ table: spec.id, fields: entitled ? 'all' : 'public', ...(entitled ? {} : { public_fields: spec.publicFields ?? null, note: 'Public fields only. Summaries, limitations and the case history come with the data subscription (US$100 per year).' }), ...page });
+      return text({ table: spec.id, fields: 'all', ...page });
     }
     const q = (query ?? '').trim() || null;
     if (entitled || canReadFull(spec.id, { entitled: false })) {
-      const page = await queryDatasetRows(db, spec.id, { limit, offset, q, publicValues: !entitled });
-      return text({ table: spec.id, fields: entitled ? 'all' : 'public', ...page, limit, offset, ...(spec.id === 'humanoids' ? { verification: verificationForRows(page.rows, new Date(now * 1000).toISOString().slice(0, 10)) } : {}) });
+      const page = await queryDatasetRows(db, spec.id, { limit, offset, q, publicValues: !full });
+      return text({ table: spec.id, fields: full ? 'all' : 'public', ...page, limit, offset, ...(spec.id === 'humanoids' ? { verification: verificationForRows(page.rows, new Date(now * 1000).toISOString().slice(0, 10)) } : {}) });
     }
     // No subscription: exactly the public rows the preview route serves, never the stored full values.
-    if (publicRowLimit(spec) === 0) return text({ table: spec.id, fields: 'none', note: 'This table is counted only; its rows come with the data subscription.' });
+    if (publicRowLimit(spec) === 0) return text({ table: spec.id, fields: 'none', note: 'This table is counted only; its rows are not published.' });
     const preview = await queryPreview(db, spec);
     const rows = q ? preview.rows.filter((r) => JSON.stringify(r).toLowerCase().includes(q.toLowerCase())) : preview.rows;
-    return text({ table: spec.id, fields: 'public', public_fields: spec.publicFields ?? null, total: rows.length, rows: rows.slice(offset, offset + limit), limit, offset, note: 'Public fields only. Every field comes with the data subscription (US$100 per year).' });
+    return text({ table: spec.id, fields: 'public', public_fields: spec.publicFields ?? null, total: rows.length, rows: rows.slice(offset, offset + limit), limit, offset, note: 'Public fields only.' });
   });
 
   server.registerTool('get_atlas', {
@@ -329,10 +331,11 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
 
   server.registerTool('get_relations', {
     ...readOnly('Read the relations graph'),
-    description: 'Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Subscribers get the full deployments graph; others the graph built from public values.',
+    description: 'Links between deployment records, catalogue robots and companies, and the documented component-robot relations (component_robot: relation id, component and robot ids, evidence status, sources and limits). Every connection gets the full deployments graph.',
     inputSchema: {},
   }, async () => {
-    const data = await readRelations(db, entitled ? 'full' : 'preview');
+    // Since 22 Dec 2026 the full graph is built from open Deployments values only (OPEN_DEPLOYMENT_DATASETS).
+    const data = await readRelations(db, 'full');
     return data ? { content: [{ type: 'text', text: data }] } : text({ error: 'relations_not_ready' });
   });
 
@@ -344,7 +347,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
 
   server.registerTool('account_status', {
     ...readOnly('Account status'),
-    description: 'Whether this connection reads the full catalogue (an active data subscription or internal access), and the fair-use limits.',
+    description: 'Credential status, existing account rights and fair-use limits. Public catalogue access does not require an account.',
     inputSchema: {},
   }, async () => text({ authenticated: Boolean(account), credential: account?.kind ?? null, subscription_active: entitled && access.source === 'subscription', full_access: entitled, access: entitled ? access.source : 'public', limits: USAGE_LIMITS, manage: `${config.appUrl}#account`, support: SUPPORT_EMAIL }));
 

@@ -140,7 +140,7 @@ test('operators: the cookie is the identity, but the queue also needs a passkey 
 });
 
 // Codex review of 78018290 (1 Dec 2026): every optional-credential gate counts the browser cookie, not only Bearer.
-test('search scope: an active subscriber by cookie searches paid fields; cancelled, expired, invalid and absent cookies stay public', async () => {
+test('search scope: a subscriber cookie selects account scope while published deployments remain open; cancelled, expired, invalid and absent cookies stay public', async () => {
   const ctx = await setup({ workbook: paidWordWorkbook() });
   ctx.config.allowedOrigins.push(SELF);
   const { cookie, body } = await cookieSignIn(ctx, 'subscriber@example.com');
@@ -158,14 +158,14 @@ test('search scope: an active subscriber by cookie searches paid fields; cancell
   // The same credential as Bearer gives the same scope.
   const visitor = await search({});
   assert.equal(visitor.b.scope, 'preview');
-  assert.equal(visitor.b.total, 0, 'visitors never find a paid-only word');
+  assert.equal(visitor.b.total, active.b.total, 'visitors find published deployment details');
   assert.match(visitor.r.headers.get('vary') ?? '', /Cookie/, 'a public answer varies on the cookie too');
   assert.equal((await search(withCookie('whs_not_a_session'))).b.scope, 'preview', 'an invalid cookie is a visitor, never an error');
   assert.equal((await search(withCookie('whs_not_a_session'))).r.status, 200);
   // The paid period ends: public again.
   await sendWebhook(ctx, subscriptionEvent({ accountId, id: 'evt_end', type: 'customer.subscription.deleted', created: T0 + 10, status: 'canceled', periodEnd: T0 - 1 }));
   const ended = await search(withCookie(cookie));
-  assert.deepEqual([ended.b.scope, ended.b.total], ['preview', 0], 'cancelled and ended: public scope, paid word not found');
+  assert.deepEqual([ended.b.scope, ended.b.total], ['preview', active.b.total], 'cancellation keeps published deployment details');
   // An expired session cookie: public scope, no error.
   const late = await site();
   const s2 = await cookieSignIn(late, 'late@example.com');

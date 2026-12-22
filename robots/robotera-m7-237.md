@@ -30,6 +30,11 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 - [Website](<https://www.robotera.com/en/robotics/M7.html>)
 
+## Public deployment cases
+
+- [China Post Group Guangdong Branch](https://whyhumanoid.com/deployments/robotera-chinapost-guangdong-2026/)
+- [China Post Hangzhou Postal District Center](https://whyhumanoid.com/deployments/robotera-chinapost-hangzhou/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03

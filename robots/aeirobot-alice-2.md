@@ -43,6 +43,10 @@ Ask which generation is quoted: the maker lists ALICE 3 at 144 cm, 27.5 kg, 27 D
 - [LinkedIn](<https://www.linkedin.com/company/102106873/>)
 - [YouTube](<https://www.youtube.com/@arobotchannel>)
 
+## Public deployment cases
+
+- [KG Steel](https://whyhumanoid.com/deployments/aeirobot-kgsteel-dangjin-2026/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-10-29

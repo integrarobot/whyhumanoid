@@ -5,7 +5,7 @@ import companyProfiles from '../../../data/companies/search.json' with { type: '
 // BEFORE it searches, filters, counts or builds a snippet, so visitors never get premium content in any form.
 
 import { DATASETS, DATASETS_BY_ID, publicRowLimit, publicRowSql, publicValuesSql } from '../datasets.js';
-import { OPEN_COMPONENT_DATASETS } from '../access/matrix.js';
+import { OPEN_DEPLOYMENT_DATASETS, OPEN_FULL_DATASETS } from '../access/matrix.js';
 import { norm, normMap, likeEscape } from './normalize.js';
 import { COUNTRY_KEYS, FACETS, FACET_LABELS, SYNONYMS, STOPWORDS, isKnownTag, tagLabel, tagsFor } from './vocabulary.js';
 import { countriesIn, GEO_ALIASES, REGIONS, geoReasons, integratorInRegion, regionTagSql, reportRegions } from './geo.js';
@@ -327,18 +327,24 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     }
   }
 
-  // Use the full Components index in public search immediately, without a workbook re-import.
-  // Exclude its old preview documents so counts, facets and results never double-count it.
-  const open = OPEN_COMPONENT_DATASETS.map(() => '?').join(', ');
+  // Use the full Components index (3 Dec 2026) and the full Deployments index (22 Dec 2026) in public search
+  // immediately, without a workbook re-import. Exclude their old preview documents so counts, facets and results never
+  // double-count them.
+  const OPEN = OPEN_FULL_DATASETS;
+  const open = OPEN.map(() => '?').join(', ');
   const where = [scope === 'full' ? 'scope = ?' : `((scope = ? AND dataset NOT IN (${open})) OR (scope = 'full' AND dataset IN (${open})))`];
-  const params = scope === 'full' ? [scope] : [scope, ...OPEN_COMPONENT_DATASETS, ...OPEN_COMPONENT_DATASETS];
+  const params = scope === 'full' ? [scope] : [scope, ...OPEN, ...OPEN];
   // Access matrix at query time too (24 Nov 2026): outside the full scope, a row of a subscription tab is searchable
-  // only while it holds stored public values, whatever an older index holds; a counted-only tab never is.
+  // only while it holds stored public values, whatever an older index holds; a counted-only tab never is. An open
+  // Deployments tab is searchable at its full values, but only for a row that is still a published customer row.
   if (scope !== 'full') {
-    const gated = DATASETS.filter((d) => d.access !== 'free').map((d) => d.id);
-    const listed = DATASETS.filter((d) => d.access !== 'free' && publicRowLimit(d) !== 0).map((d) => d.id);
-    where.push(`(dataset NOT IN (${gated.map(() => '?').join(', ')}) OR (dataset IN (${listed.map(() => '?').join(', ')}) AND row_id IN (SELECT row_id FROM premium_rows WHERE premium_rows.dataset = search_docs.dataset AND visibility = 'customer' AND preview_data IS NOT NULL)))`);
+    const gated = DATASETS.filter((d) => d.access !== 'free' && !OPEN.includes(d.id)).map((d) => d.id);
+    const listed = DATASETS.filter((d) => d.access !== 'free' && !OPEN.includes(d.id) && publicRowLimit(d) !== 0).map((d) => d.id);
+    const openGated = OPEN_DEPLOYMENT_DATASETS;
+    where.push(`(dataset NOT IN (${gated.map(() => '?').join(', ')}) OR (dataset IN (${listed.length ? listed.map(() => '?').join(', ') : 'NULL'}) AND row_id IN (SELECT row_id FROM premium_rows WHERE premium_rows.dataset = search_docs.dataset AND visibility = 'customer' AND preview_data IS NOT NULL)))`);
     params.push(...gated, ...listed);
+    where.push(`(dataset NOT IN (${openGated.map(() => '?').join(', ')}) OR row_id IN (SELECT row_id FROM premium_rows WHERE premium_rows.dataset = search_docs.dataset AND visibility = 'customer'))`);
+    params.push(...openGated);
   }
   // What this scope may search, before any query word: also the set in which an exact version is looked up below.
   const accessible = { where: [...where], params: [...params] };
@@ -454,7 +460,8 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     // Dataset providers and atlas models and cases carry their own public values.
     const ids = slice.filter((x) => x.dataset === spec.id && !x.data).map((x) => x.row_id);
     if (!ids.length) continue;
-    const sql = scope === 'full'
+    // Open Deployments tabs (22 Dec 2026) give their full values in every scope, as their full documents were matched.
+    const sql = scope === 'full' || OPEN_DEPLOYMENT_DATASETS.includes(spec.id)
       ? `SELECT row_id, data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' AND row_id IN (${ids.map(() => '?').join(', ')})`
       : `SELECT row_id, ${publicValuesSql(spec)} AS data FROM premium_rows WHERE dataset = ? AND visibility = 'customer' AND ${publicRowSql(spec)} AND row_id IN (${ids.map(() => '?').join(', ')})`;
     const rows = (await db.prepare(sql).bind(spec.id, ...ids).all()).results ?? [];

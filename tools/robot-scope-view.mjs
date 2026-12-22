@@ -192,7 +192,7 @@ export function renderRobotScopePage(s, view, ctx = {}) {
 <h1>${esc(title)} <em>· ${entries.length} cases</em></h1>
 <p class="lede">${esc(lede)}</p>
 ${renderRobotScopeEntries(s, { current: view })}${view==='humanoid' ? (ctx.overview||'') : ''}
-<p class="caveat">Records are claims as their sources state them, not facts verified by whyhumanoid. Each case says why it has its robot type: <b>documented</b> (a catalogue relation, a reviewed programme or an Other Robots case) or a <b>reading</b> of the robot name as recorded. A case without either is not given a type. Status and task keep each source's own words. The detail of a Deployments case comes with the <a href="/subscribe/">data subscription</a>; Other Robots cases are free.</p>
+<p class="caveat">Records are claims as their sources state them, not facts verified by whyhumanoid. Each case says why it has its robot type: <b>documented</b> (a catalogue relation, a reviewed programme or an Other Robots case) or a <b>reading</b> of the robot name as recorded. A case without either is not given a type. Status and task keep each source's own words. The full detail of every Deployments case and every Other Robots case is free.</p>
 <section class="dc-sec" id="cases" aria-labelledby="rs-cases-h"><h2 id="rs-cases-h">${esc(title)}: <span id="rs-total">${entries.length}</span> cases</h2>
 <form class="dc-filters" id="rs-filters" hidden role="search" aria-label="Filter the cases">
 <label class="dcf dcf-q"><span>Company or robot</span><input type="search" name="q" autocomplete="off" placeholder="e.g. Spot, GXO, Digit"></label>

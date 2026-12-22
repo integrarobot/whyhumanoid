@@ -19,6 +19,8 @@ import { ASSISTANT_DEFAULTS } from '../src/planner/assistant/budget.js';
 const OWNER = 'owner@example.com';
 const ROOT = new URL('../../', import.meta.url);
 const DAY = 86400;
+// Since 22 Dec 2026 Deployments is open; the tab still behind the subscription probes the entitlement.
+const PROBE = '/v1/datasets/container-handling';
 
 async function mcp(ctx, token) {
   const fetchImpl = async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: { ...Object.fromEntries(new Headers(init.headers).entries()), ...(token ? { authorization: `Bearer ${token}` } : {}) } });
@@ -58,8 +60,8 @@ test('unconfigured: the owner address is an ordinary account (no full rows, keys
   const ctx = await setup();
   const o = await ownerWithCase(ctx, OWNER);
   assert.deepEqual(await me(ctx, o.session), { active: false, status: 'none', source: 'none' });
-  assert.equal(await status(ctx, 'GET', '/v1/datasets/deployments', o.session), 403);
-  assert.equal(await status(ctx, 'GET', '/v1/relations', o.session), 403);
+  // Deployments and the relations graph are open to every account since 22 Dec 2026; the subscription tab is not.
+  assert.equal(await status(ctx, 'GET', PROBE, o.session), 403);
   assert.equal(await status(ctx, 'POST', '/v1/agent/task-plan', o.session, { task_id: 'task_fx_x' }), 403);
   assert.equal(await status(ctx, 'POST', '/v1/api-keys', o.session, { label: 'x' }), 403);
   assert.equal((await write(ctx, o, '/items', { kind: 'action', data: { title: 'Plan step' } })).status, 403);
@@ -114,19 +116,23 @@ test('configured: the exact owner has full access by session, API key and MCP, w
   assert.equal(ctx.mailer.outbox.length, 2, 'only the two sign-in links');
 });
 
-test('relations: the full graph opens for internal access exactly as for a subscriber', async () => {
+test('relations: since 22 Dec 2026 the full graph is the same public answer for internal, ordinary and anonymous readers', async () => {
   const ctx = await setup({ internalAccessEmails: [OWNER] });
-  // A stored full graph (synthetic): only the access check in front of it is under test here.
+  // A stored full graph (synthetic): only the access decision in front of it is under test here.
   await ctx.db.prepare("INSERT INTO relation_graphs (scope, snapshot_id, data, coverage, config_version, created_at) VALUES ('full', 'snap_fx', ?, '{}', 'fx', ?)")
     .bind(JSON.stringify({ scope: 'full', records: [{ record_id: 'fx_rec_1' }], robots: [], companies: [] }), T0).run();
   const o = await signIn(ctx, OWNER);
   const plain = await signIn(ctx, 'reader@example.com');
-  const full = await ctx.call('GET', '/v1/relations', { token: o.session });
-  assert.equal(full.status, 200);
-  assert.match(full.headers.get('cache-control'), /private/);
-  assert.equal((await full.json()).records[0].record_id, 'fx_rec_1');
-  assert.equal(await status(ctx, 'GET', '/v1/relations', plain.session), 403);
-  assert.equal(await status(ctx, 'GET', '/v1/relations'), 401);
+  const bodies = [];
+  for (const token of [o.session, plain.session, undefined]) {
+    const res = await ctx.call('GET', '/v1/relations', { token });
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('cache-control'), /^public/);
+    bodies.push(await res.json());
+  }
+  assert.equal(bodies[0].records[0].record_id, 'fx_rec_1');
+  assert.deepEqual(bodies[1], bodies[0]);
+  assert.deepEqual(bodies[2], bodies[0]);
 });
 
 test('own Planner cases: every locked part opens without a diagnostic, order, release or delivery', async () => {
@@ -194,7 +200,7 @@ test('ownership is unchanged: internal access opens only the owner\'s own cases,
   for (const email of ['owner@example.co', 'xowner@example.com', 'owner+x@example.com', 'owner@sub.example.com']) {
     const s = await signIn(ctx, email);
     assert.equal((await me(ctx, s.session)).active, false, email);
-    assert.equal(await status(ctx, 'GET', '/v1/datasets/deployments', s.session), 403, email);
+    assert.equal(await status(ctx, 'GET', PROBE, s.session), 403, email);
   }
   // Internal access is not operator access: the queue still needs OPERATOR_EMAILS and a passkey.
   assert.equal(await status(ctx, 'GET', '/v1/ops/orders', owner.session), 403);
@@ -205,14 +211,16 @@ test('revoking the configuration ends internal access at once; stored records st
   const o = await ownerWithCase(ctx, OWNER);
   assert.equal((await write(ctx, o, '/items', { kind: 'action', data: { title: 'Kept record' } })).status, 201);
   const key = (await (await ctx.call('POST', '/v1/api-keys', { token: o.session, body: { label: 'agent' } })).json()).api_key;
-  assert.equal(await status(ctx, 'GET', '/v1/datasets/deployments', key), 200);
+  assert.equal(await status(ctx, 'GET', PROBE, key), 200);
   // The address leaves the secret (the next request reads the new configuration).
   ctx.config.internalAccessEmails = [];
   assert.deepEqual(await me(ctx, o.session), { active: false, status: 'none', source: 'none' });
-  assert.equal(await status(ctx, 'GET', '/v1/datasets/deployments', o.session), 403);
-  assert.equal(await status(ctx, 'GET', '/v1/datasets/deployments', key), 403);
+  assert.equal(await status(ctx, 'GET', PROBE, o.session), 403);
+  assert.equal(await status(ctx, 'GET', PROBE, key), 403);
   const client = await mcp(ctx, key);
-  assert.equal(parse(await client.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 1 } })).fields, 'public');
+  assert.equal(parse(await client.callTool({ name: 'get_rows', arguments: { table: 'container-handling', limit: 1 } })).fields, 'none');
+  // Deployments stays complete for the now ordinary key: it is open to everyone (22 Dec 2026).
+  assert.equal(parse(await client.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 1 } })).fields, 'all');
   await client.close();
   const view = (await getCase(ctx, o)).body;
   assert.equal(view.planner.active, false);
@@ -230,12 +238,12 @@ test('subscribers are unchanged: active, cancelled-at-period-end and expired sub
   const sub = await signIn(ctx, 'subscriber@example.com');
   await sendWebhook(ctx, subscriptionEvent({ accountId: sub.accountId, periodEnd: T0 + 30 * DAY, cancelAtPeriodEnd: true }));
   assert.deepEqual(await me(ctx, sub.session), { active: true, status: 'active', source: 'subscription', current_period_end: T0 + 30 * DAY, cancel_at_period_end: true });
-  assert.equal(await status(ctx, 'GET', '/v1/datasets/deployments', sub.session), 200);
+  assert.equal(await status(ctx, 'GET', PROBE, sub.session), 200);
   assert.equal((await (await ctx.call('POST', '/v1/billing/checkout', { token: sub.session, body: {} })).json()).error, 'already_subscribed');
   ctx.setNow(T0 + 31 * DAY);
   const again = await signIn(ctx, 'subscriber@example.com');
   assert.deepEqual(await me(ctx, again.session), { active: false, status: 'active', source: 'none', current_period_end: T0 + 30 * DAY, cancel_at_period_end: true });
-  assert.equal(await status(ctx, 'GET', '/v1/datasets/deployments', again.session), 403);
+  assert.equal(await status(ctx, 'GET', PROBE, again.session), 403);
   // An internal account that also holds a subscription keeps it described apart (billing stays truthful).
   const o = await signIn(ctx, OWNER);
   await sendWebhook(ctx, subscriptionEvent({ id: 'evt_owner_sub', accountId: o.accountId, customer: 'cus_owner', subscriptionId: 'sub_owner', created: T0 + 31 * DAY, periodEnd: T0 + 400 * DAY }));

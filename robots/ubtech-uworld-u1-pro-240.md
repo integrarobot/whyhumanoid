@@ -26,6 +26,10 @@ High-performance full-body tier; the maker uses high-dynamic only for U1 Ultra. 
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
 
+## Public deployment cases
+
+- [Yongda Auto](https://whyhumanoid.com/deployments/ubtech-u1pro-yongda/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03
