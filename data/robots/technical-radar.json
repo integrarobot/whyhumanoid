@@ -446,6 +446,47 @@
           "checked": "2026-12-22"
         }
       ]
+    },
+    {
+      "path": "/humanoids/diligent-moxi-23/",
+      "name": "Diligent Robotics Moxi",
+      "question": "Who checks the delivery and who may open the compartment?",
+      "scope": "Diligent describes non-patient-facing hospital logistics. Its UTMB case study is updated through September 2026. Hardware and software revisions are not identified; these workflows are not established for every Moxi installation.",
+      "checks": [
+        {
+          "system": "Site integration",
+          "variant": "Moxi product description; undated",
+          "kind": "manufacturer",
+          "fact": "Diligent says its implementation team configures workflows for the workspace and connects Moxi over the existing Wi-Fi.",
+          "impact": "A route depends on the hospital network and the handover process.",
+          "verify": "Confirm supported network settings, door and lift interfaces, outage behaviour and responsibility for recovering a delivery.",
+          "url": "https://www.diligentrobots.com/moxi",
+          "locator": "Initial set-up and From pilot to part of the team",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Specimen handover",
+          "variant": "UTMB Angleton Danbury; September 2026 cut",
+          "kind": "manufacturer",
+          "fact": "The vendor case study describes nurses scanning specimen labels before loading in the emergency department. Lab staff retrieve and process the delivered items.",
+          "impact": "Robot arrival is one stage of the clinical delivery. Staff still perform the handovers.",
+          "verify": "Define custody, receipt acknowledgement and the response to a missing, damaged or delayed specimen with the hospital.",
+          "url": "https://www.diligentrobots.com/s/Diligent_UTMB_Case_Study.pdf",
+          "locator": "Page 3, The Impact, specimen workflow",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Delivery access",
+          "variant": "UTMB; current loading control and future pharmacy plan",
+          "kind": "manufacturer",
+          "fact": "The same study reports badge access for loading and locking. Authorisation to unload restricted pharmacy deliveries is described as a future addition.",
+          "impact": "The planned unloading restriction cannot be assumed to protect the current workflow.",
+          "verify": "Check the installed access policy, authorised roles, logs and revocation. Establish the data retained without treating the study as a security assessment.",
+          "url": "https://www.diligentrobots.com/s/Diligent_UTMB_Case_Study.pdf",
+          "locator": "Page 4, The Future; updated through September 2026",
+          "checked": "2026-12-22"
+        }
+      ]
     }
   ]
 }
