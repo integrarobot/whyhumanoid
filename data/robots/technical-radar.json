@@ -1,0 +1,451 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "path": "/humanoids/agility-digit-5-in-development-6/",
+      "name": "Agility Digit",
+      "question": "What happens when the conveyor stops accepting totes?",
+      "scope": "The operator describes Digit at GXO. The sources below do not identify the installed units as Digit 5.",
+      "checks": [
+        {
+          "system": "Handover",
+          "variant": "Digit at SPANX",
+          "kind": "operator",
+          "fact": "GXO describes a workflow with mobile robots, tote transfers to a conveyor and Agility Arc orchestration.",
+          "impact": "The handover depends on several machines accepting the same job.",
+          "verify": "Who acknowledges pickup and delivery, and who resolves a missing acknowledgement?",
+          "url": "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics",
+          "locator": "GXO and Agility, SPANX facility paragraph",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Buffering",
+          "variant": "Digit workflow described by Agility",
+          "kind": "manufacturer",
+          "fact": "Agility describes setting totes aside during a downstream backlog.",
+          "impact": "A buffer takes floor space. A tote set aside still needs delivery.",
+          "verify": "Check buffer capacity, order tracking and recovery time after a blockage.",
+          "url": "https://www.agilityrobotics.com/content/digits-next-steps",
+          "locator": "Real-World Impact",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Navigation",
+          "variant": "Redesigned Digit navigation stack",
+          "kind": "manufacturer",
+          "fact": "Agility describes a footstep planner that minimises steps and a model-predictive controller that tracks the plan.",
+          "impact": "Turning with a bulky tote may change cycle time in narrow aisles.",
+          "verify": "Which software build was used? Compare loaded turns and interventions on the proposed route.",
+          "url": "https://www.agilityrobotics.com/content/digits-next-steps",
+          "locator": "Navigation redesign and loaded movement",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/figure-figure-03-30/",
+      "name": "Figure 03",
+      "question": "Did the wrist redesign fix the failure seen at BMW?",
+      "scope": "Figure reports a failure on Figure 02, a design change on Figure 03 and a different task on the later robot. Reliability remains an open question.",
+      "checks": [
+        {
+          "system": "Failure history",
+          "variant": "Figure 02 at BMW, 2025",
+          "kind": "manufacturer",
+          "fact": "Figure identifies the forearm as its leading hardware failure point. A board relayed commands between the main computer and wrist actuators.",
+          "impact": "This identifies a subsystem to investigate. The account gives no failure rate for each board.",
+          "verify": "Request failure counts by mode, operating hours and time to restore service.",
+          "url": "https://www.figure.ai/news/production-at-bmw",
+          "locator": "Production at BMW, forearm discussion",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Wrist electronics",
+          "variant": "Figure 03 redesign",
+          "kind": "manufacturer",
+          "fact": "Figure says the wrist motor controllers now communicate directly with the main computer. The redesign removed a distribution board and moving cabling.",
+          "impact": "The old repair procedure and spare inventory may no longer fit.",
+          "verify": "Compare the two revisions under the same load, duty cycle and fault definition.",
+          "url": "https://www.figure.ai/news/production-at-bmw",
+          "locator": "Production at BMW, wrist redesign",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Task control",
+          "variant": "Figure 03 demonstration at BMW, June 2026",
+          "kind": "manufacturer",
+          "fact": "Figure describes Helix 02 coordinating locomotion and manipulation in a sequencing demonstration, including moving a cart.",
+          "impact": "Sequencing adds travel and cart handling to the acceptance test.",
+          "verify": "Request sustained runs, assisted cycles and errors for sequencing itself.",
+          "url": "https://www.figure.ai/news/f-03-at-bmw",
+          "locator": "F.03 Arrives at BMW, demonstration and whole-body control",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Hand sensing",
+          "variant": "Figure 03",
+          "kind": "manufacturer",
+          "fact": "Figure describes a camera in each palm and tactile sensors in the fingertips.",
+          "impact": "Finger contact and close-range vision provide different feedback when a part obscures the head cameras.",
+          "verify": "Test grasp loss and recovery on the actual surfaces and lighting.",
+          "url": "https://www.figure.ai/news/introducing-figure-03",
+          "locator": "Introducing Figure 03, hand system",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/boston-dynamics-atlas-industrial-electric-16/",
+      "name": "Boston Dynamics Atlas",
+      "question": "How many battery packs and service windows does a shift need?",
+      "scope": "Industrial electric Atlas. These are supplier specifications. The duty cycle, queue at the station and local service terms determine actual availability.",
+      "checks": [
+        {
+          "system": "Power under load",
+          "variant": "Atlas, sheet revised 15 October 2026",
+          "kind": "manufacturer",
+          "fact": "Boston Dynamics lists four hours of battery life and two hours for heavy lifting.",
+          "impact": "A shift estimate based on light work could miss a charging stop.",
+          "verify": "Measure loaded travel, lifting and waiting separately over a representative shift.",
+          "url": "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+          "locator": "Page 2, Battery and charging",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Battery exchange",
+          "variant": "Atlas with swap station",
+          "kind": "manufacturer",
+          "fact": "The sheet lists a three-minute automatic swap and 1.5 hours to charge a pack.",
+          "impact": "A charged pack and an available station are separate constraints.",
+          "verify": "Include travel, queues and failed exchanges when sizing the pool.",
+          "url": "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+          "locator": "Page 2, Autonomous battery swap time",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Handling",
+          "variant": "Atlas, capacity by mode",
+          "kind": "manufacturer",
+          "fact": "The maker lists 50 kg instantaneous, 30 kg sustained and 20 kg one-handed capacity.",
+          "impact": "A peak rating cannot size a repeated one-handed lift.",
+          "verify": "Obtain the load envelope for the reach, grasp and repetition rate in the cell.",
+          "url": "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+          "locator": "Page 2, Weight capacity",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Field service",
+          "variant": "Atlas modular components",
+          "kind": "service",
+          "fact": "Boston Dynamics lists replaceable modules and a customer self-repair certification programme.",
+          "impact": "A replaceable module still needs an authorised technician and a spare.",
+          "verify": "Confirm part numbers, local stock, service coverage and return-to-work checks.",
+          "url": "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+          "locator": "Page 2, Serviceability",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Plant systems",
+          "variant": "Atlas and Orbit",
+          "kind": "manufacturer",
+          "fact": "Boston Dynamics describes Orbit as the link to manufacturing and warehouse systems.",
+          "impact": "Job assignment and completion records depend on the interfaces enabled at the site.",
+          "verify": "Confirm connector versions, duplicate job handling and recovery after a network outage.",
+          "url": "https://bostondynamics.com/products/atlas/",
+          "locator": "Atlas product page, Orbit",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/enactic-openarm-2-0-arms-25/",
+      "name": "Enactic OpenArm 2.0",
+      "question": "Which parts change when a pair of arms is upgraded from 1.0?",
+      "scope": "The upgrade list covers two arms. These selected references describe the conversion, not the contents of an individual installation. The linked tables include additional parts.",
+      "checks": [
+        {
+          "system": "Mechanical revision",
+          "variant": "OpenArm 1.0 to 2.0",
+          "kind": "service",
+          "fact": "Enactic keeps the arm structure, motors and electronics and changes the gripper and J5 bracket. The list specifies two J5_A_rotate90 brackets, MVTUP-ASN-4EW-3BJ7T-L.",
+          "impact": "Buying a complete arm would include assemblies the documented conversion retains.",
+          "verify": "Match the installed revision and both sides to the full change list.",
+          "url": "https://docs.openarm.dev/hardware/openarm-2.0/upgrade-from-1.0/",
+          "locator": "What changes and Manufactured parts",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Vision kit",
+          "variant": "Bimanual upgrade",
+          "kind": "service",
+          "fact": "The parts table lists two Arducam B0495 cameras and two UGREEN 20302 cables. The two camera mounts have different references.",
+          "impact": "A pair of identical mounts would miss the mirrored part.",
+          "verify": "Check left and right mounts, cable routing and post-change calibration requirements.",
+          "url": "https://docs.openarm.dev/hardware/openarm-2.0/upgrade-from-1.0/",
+          "locator": "Manufactured parts and Off-the-shelf parts",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Gripper parts",
+          "variant": "Bimanual upgrade",
+          "kind": "service",
+          "fact": "The list includes two B6802ZZ bearings and four module 1.0 spur gears, reference SL-GEAHS1.0-36-6-A-17-QFC24-M3.",
+          "impact": "Conversion quantities do not establish replacement intervals.",
+          "verify": "Confirm which parts are already fitted before ordering and ask for wear limits.",
+          "url": "https://docs.openarm.dev/hardware/openarm-2.0/upgrade-from-1.0/",
+          "locator": "Off-the-shelf parts",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Joint drives",
+          "variant": "OpenArm 2.0",
+          "kind": "manufacturer",
+          "fact": "Enactic distinguishes the DAMIAO 43 series and 8009P. Its warning identifies the installed design as 8009P while a linked sheet describes 8009.",
+          "impact": "The datasheet name alone is insufficient to identify a spare.",
+          "verify": "Match the motor plate, mounting drawing and controller revision before substitution.",
+          "url": "https://docs.openarm.dev/hardware/openarm-2.0/motor/",
+          "locator": "Motor location and warning below Detailed specifications",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Feedback and control",
+          "variant": "DM-J4310-2EC V1.1 in the OpenArm table",
+          "kind": "manufacturer",
+          "fact": "The motor table specifies CAN, two 14-bit magnetic encoders and a 10 to 1 reduction for this variant.",
+          "impact": "A shared bus type cannot establish drive interchangeability.",
+          "verify": "Check the particular joint, firmware, limits and calibration record against the as-built configuration.",
+          "url": "https://docs.openarm.dev/hardware/openarm-2.0/motor/",
+          "locator": "Detailed specifications, DM-J4310-2EC V1.1 column",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/unitree-g1-138/",
+      "name": "Unitree G1",
+      "question": "Which G1 configuration produced the runtime result?",
+      "scope": "Factory options, a research measurement and a simulation model answer different questions. Do not combine them into a single build.",
+      "checks": [
+        {
+          "system": "Duty cycle",
+          "variant": "G1 EDU-4, Dex3-1 hands, firmware 1.04",
+          "kind": "measurement",
+          "fact": "Fraunhofer IPA reports maxima of 169 minutes standing still and 109 minutes alternating standing and walking on one charge.",
+          "impact": "The 60-minute difference shows why the activity mix matters for shift planning.",
+          "verify": "Repeat the target route with its actual payload, idle time and interventions. Record the battery condition.",
+          "url": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+          "locator": "Fraunhofer IPA, test platform and energy efficiency",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "End effector",
+          "variant": "G1 EDU options",
+          "kind": "manufacturer",
+          "fact": "Unitree offers the three-finger Dex3-1 as an option and describes tactile arrays as a further option.",
+          "impact": "Specifying the hand alone leaves the feedback hardware unresolved.",
+          "verify": "Check the order line and sensor output on the delivered hand before designing the grasp test.",
+          "url": "https://www.unitree.com/g1/",
+          "locator": "Parameter table, Single hand degrees of freedom",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Development access",
+          "variant": "G1 and G1 EDU",
+          "kind": "manufacturer",
+          "fact": "Unitree lists secondary development for the EDU column only.",
+          "impact": "The selected package determines whether a custom control project has documented support.",
+          "verify": "Request the supported SDK, firmware and interface list for the quoted unit.",
+          "url": "https://www.unitree.com/g1/",
+          "locator": "Parameter table, Secondary development",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Simulation files",
+          "variant": "G1 description package",
+          "kind": "repository",
+          "fact": "Unitree lists 23 and 29 actuated joints for G1 model files and a separate 31-joint G1+ description.",
+          "impact": "A simulation may expose joints absent from the physical unit.",
+          "verify": "Pin the repository revision and compare its joint map and limits with the delivered robot.",
+          "url": "https://github.com/unitreerobotics/unitree_ros",
+          "locator": "Robot table and DOF counting note",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Perception",
+          "variant": "G1 and G1 EDU",
+          "kind": "manufacturer",
+          "fact": "Unitree lists a depth camera and 3D LiDAR for both variants.",
+          "impact": "Sensor types alone do not determine visibility at the point of grasp.",
+          "verify": "Check occlusion, the closest usable depth and data access for the intended task.",
+          "url": "https://www.unitree.com/g1/",
+          "locator": "Parameter table, sensing hardware",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/pollen-reachy-2-67/",
+      "name": "Pollen Robotics Reachy 2",
+      "question": "What needs to be on site to operate and service the arms?",
+      "scope": "The documentation separates the joint modules, local computer and external compute. Check the delivered options before planning support.",
+      "checks": [
+        {
+          "system": "Actuation",
+          "variant": "Reachy 2 arm",
+          "kind": "manufacturer",
+          "fact": "Each seven-axis arm uses Orbita 2D for the shoulder and elbow and Orbita 3D for the wrist. The neck also uses Orbita 3D.",
+          "impact": "A fault report needs the joint location as well as the module family.",
+          "verify": "Confirm revision, side and service reference. A shared family name alone does not establish interchangeability.",
+          "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+          "locator": "Specifications, arm architecture",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Compute",
+          "variant": "Reachy 2 with Bedrock V3000",
+          "kind": "manufacturer",
+          "fact": "Pollen lists a fanless CPU computer for the robot stack and assigns AI processing to customer computers in this configuration.",
+          "impact": "Inference hardware and the network path belong in the site budget.",
+          "verify": "Measure end-to-end delay with the intended model and document behaviour when the link is unavailable.",
+          "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+          "locator": "Computer",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Diagnostics",
+          "variant": "Reachy 2 startup",
+          "kind": "service",
+          "fact": "Pollen associates a repeating launch sound with a core startup error and points to service logs and joint indicators.",
+          "impact": "The symptom alone cannot identify a failed motor.",
+          "verify": "Record the service state and indicator evidence for support before attributing the stop to a part.",
+          "url": "https://docs.pollen-robotics.com/help/faq/robot-faq/",
+          "locator": "FAQ, repeating launch sound",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/ubtech-walker-s2-142/",
+      "name": "UBTECH Walker S2",
+      "question": "Can a swap station keep up with the planned work?",
+      "scope": "The vendor describes power management and vision. Continuous operation needs a site test with interruptions included.",
+      "checks": [
+        {
+          "system": "Battery exchange",
+          "variant": "Walker S2 with swap station",
+          "kind": "manufacturer",
+          "fact": "UBTECH describes coordinated use of both arms for an autonomous battery exchange within three minutes.",
+          "impact": "The stated exchange time leaves travel and station queues unresolved.",
+          "verify": "Time the full interruption from leaving the job to resuming it, including retries.",
+          "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+          "locator": "Autonomous battery swapping",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Power management",
+          "variant": "Walker S2 dual-battery system",
+          "kind": "manufacturer",
+          "fact": "The maker describes single and dual pack operation and a choice between charging and swapping according to task priorities.",
+          "impact": "Power scheduling can alter which jobs finish before a break.",
+          "verify": "Confirm available modes under load and how competing robots reserve the station.",
+          "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+          "locator": "Real-time battery monitoring",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Stereo perception",
+          "variant": "Walker S2 head",
+          "kind": "manufacturer",
+          "fact": "UBTECH describes estimating depth from a passive pair of RGB cameras using a learned stereo model.",
+          "impact": "Part appearance and lighting are relevant to the acceptance test.",
+          "verify": "Measure missed picks and retries on reflective and low-texture objects at the workstation.",
+          "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+          "locator": "Binocular stereo vision",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/apptronik-apollo-2-7/",
+      "name": "Apptronik Apollo 2",
+      "question": "Which base and power supply match the route?",
+      "scope": "Apptronik describes alternative configurations. A previous Apollo trial does not identify the base or battery arrangement for Apollo 2.",
+      "checks": [
+        {
+          "system": "Mobility",
+          "variant": "Apollo 2 base options",
+          "kind": "manufacturer",
+          "fact": "Apptronik describes both bipedal and wheeled configurations.",
+          "impact": "The choice changes how to test aisle turns, thresholds and docking.",
+          "verify": "Identify the base in the quotation and run the actual route with a representative load.",
+          "url": "https://apptronik.com/apollo/apollo-2",
+          "locator": "Apollo 2, modular design",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Energy",
+          "variant": "Apollo 2 charging options",
+          "kind": "manufacturer",
+          "fact": "Apptronik describes replaceable battery packs, opportunity charging and tethered power.",
+          "impact": "These options have different staffing and station requirements.",
+          "verify": "Ask which options ship together and measure interruption time for the selected mode.",
+          "url": "https://apptronik.com/apollo/apollo-2",
+          "locator": "Battery",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Operator interface",
+          "variant": "Apollo 2 front display",
+          "kind": "manufacturer",
+          "fact": "Apptronik describes a chest display for status, charge and task progress.",
+          "impact": "Operators need to interpret the displayed state during a handover.",
+          "verify": "Check visibility from the workstation and who handles a stalled task.",
+          "url": "https://apptronik.com/apollo/apollo-2",
+          "locator": "Apollo 2, communication and chest display",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "path": "/humanoids/1x-neo-home-robot-1/",
+      "name": "1X NEO",
+      "question": "Which home tasks need a remote operator?",
+      "scope": "Separate assisted completion from autonomous completion. Household consent and data handling need a task-specific review.",
+      "checks": [
+        {
+          "system": "Human assistance",
+          "variant": "NEO Scheduled Expert Mode",
+          "kind": "manufacturer",
+          "fact": "1X describes scheduled remote guidance by a company expert for unfamiliar chores.",
+          "impact": "A completed chore may include human assistance and remote access to a home.",
+          "verify": "Record assisted minutes separately. Confirm consent, visibility, retention and how to end a session.",
+          "url": "https://www.1x.tech/neo",
+          "locator": "Scheduled Expert Mode",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Charging",
+          "variant": "NEO home model",
+          "kind": "manufacturer",
+          "fact": "1X lists an 842 Wh battery, four hours of runtime and self-connection to power.",
+          "impact": "The usable interval depends on the activity and access to a charging location.",
+          "verify": "Observe the full routine, including failed returns, idle time and any help with charging.",
+          "url": "https://www.1x.tech/neo",
+          "locator": "Battery and Self-Charge",
+          "checked": "2026-12-22"
+        },
+        {
+          "system": "Joint drive",
+          "variant": "NEO home model",
+          "kind": "manufacturer",
+          "fact": "1X describes low-inertia tendon drives.",
+          "impact": "The drive design raises service questions about wear and inspection in home use.",
+          "verify": "Request inspection intervals, replacement coverage and expected service downtime.",
+          "url": "https://www.1x.tech/neo",
+          "locator": "Safety, Actuation",
+          "checked": "2026-12-22"
+        }
+      ]
+    }
+  ]
+}

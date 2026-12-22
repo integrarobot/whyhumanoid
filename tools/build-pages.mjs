@@ -99,6 +99,7 @@ import { renderEvolutionSection } from './evolution-view.mjs';
 import { OFFERS_PATH, offersModel, offersPaths, readOffersAtlas, renderOfferPage, renderOffersIndex } from './offers-view.mjs';
 import { marketplaceListingsByRobot, purchaseShortcutLabel, routeInputs, robotRoutes } from './robot-routes.mjs';
 import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
+import { validateTechnicalRadar, renderTechnicalRadarSection, renderTechnicalRadarIndex, technicalRadarHead } from './technical-radar-view.mjs';
 import { ROBOT_SCOPE_FILE, SCOPE_VIEWS, robotScopePath } from '../server/src/deployments/robot-scope.js';
 import { VIEWS as ROBOT_SCOPE_VIEWS, cardTitleProblems, caseRobotTypeHtml, modelDeploymentsHtml, renderRobotScopePage, renderRobotScopeSection } from './robot-scope-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
@@ -632,7 +633,7 @@ const hardwareFacts = () => (hardwareFactsCache ??= existsSync(new URL('data/rob
 export const robotFacts = (id) => hardwareFacts().filter((f) => f.robot_model_id === Number(id));
 function robotHardwareHtml(rb, model) {
   const publicIds = new Set(model.cm.products.map((p) => p.component_id));
-  return renderRobotHardware(robotFacts(rb.id), { componentsHtml: robotComponentsList(model.cm, rb.id), componentPath: (id) => (publicIds.has(id) ? `/components/${id.toLowerCase()}/` : null) });
+  return renderRobotHardware(robotFacts(rb.id), { hasRadar: !!technicalRadarOf(rb, model), componentsHtml: robotComponentsList(model.cm, rb.id), componentPath: (id) => (publicIds.has(id) ? `/components/${id.toLowerCase()}/` : null) });
 }
 // Development history (Javier, 7 Dec 2026): published Robot History (data/robots/history.json), by robot page path.
 let robotHistoryCache;
@@ -640,6 +641,13 @@ const robotHistorySnapshot = () => (robotHistoryCache ??= existsSync(new URL('da
 export const robotHistory = (rb) => robotHistorySnapshot().robots.find((h) => h.robot_path === rb.path) ?? null;
 const robotHistoryHead = () => `<link rel="stylesheet" href="/assets/robot-history.css?v=${assetVersion('assets/robot-history.css')}">\n`;
 const hardwareHead = () => `<link rel="stylesheet" href="/assets/robot-hardware.css?v=${assetVersion('assets/robot-hardware.css')}">\n`;
+// Technical radar (22 Dec 2026): reviewed deployment-first checks (data/robots/technical-radar.json, optional), validated
+// against the existing robot page paths. Without the file, or for robots without a profile, pages render as before.
+let technicalRadarCache;
+const technicalRadar = (model) => (technicalRadarCache ??= existsSync(new URL('data/robots/technical-radar.json', root))
+  ? validateTechnicalRadar(read('data/robots/technical-radar.json'), { knownPaths: new Set(model.robots.map((rb) => rb.path)), today: new Date().toISOString().slice(0, 10) }).profiles
+  : []);
+const technicalRadarOf = (rb, model) => technicalRadar(model).find((p) => p.path === rb.path) ?? null;
 
 // Maker and provider routes (Javier, 1 Dec 2026): tools/robot-routes.mjs over validated inputs only.
 let routeInputsCache;
@@ -672,13 +680,14 @@ function robotPage(rb, model) {
   const routes = routesOf(rb, model);
   const listings = marketplaceListings(rb.id);
   const purchases = renderPurchaseOptions(listings);
+  const radar = technicalRadarOf(rb, model);
   const links = LINK_FIELDS.filter(([, f]) => /^https?:\/\//.test(r[f] ?? '')).map(([l, f]) => ext(r[f], `${l} ↗`));
   const sources = chk.urls.map((u) => `<li>${ext(u, u)}</li>`).join('');
   const sourceNotes = (chk.notes ?? []).map((note) => `<li>${esc(note)}</li>`).join('');
   const body = `${crumbs([['/', 'whyhumanoid'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
 ${robotHead(rb, m, summary, routes, listings)}
-${robotJump(rb, listings)}
+${robotJump(rb, listings, radar)}
 ${robotDecision(rb, model, listings)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
 ${Number(rb.id) === 6 ? `${digitField(rb, model)}\n` : rb.cases.length ? `${humanoidField(rb, model)}\n` : ''}<section id="key-facts"><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
@@ -687,7 +696,7 @@ ${renderRobotHistory(robotHistory(rb))}<section id="market"><h2>Market</h2>${kv(
 ${renderRobotRoutes(routes)}
 ${purchases ? `${purchases}\n` : ''}<section id="company"><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
 <section id="deployment-records"><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
-${evidenceHtml(rb.summary?.evidence, { robotPage: true })}
+${radar ? renderTechnicalRadarSection(radar, esc) : ''}${evidenceHtml(rb.summary?.evidence, { robotPage: true })}
 ${casesHtml(rb.cases, model.caseLinks, { heading: 'Deployment cases that name this robot' })}
 ${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x) => x.id === rb.id)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name this robot', intro: `Providers in the Integrators category whose platform cell names ${rb.name}.` })}${rb.path==='/humanoids/unitree-g1-138/'?`<section class="card" id="measured-benchmark"><h2>Measured benchmark evidence</h2><p>Fraunhofer IPA reports tests on a G1 EDU-4 delivered in May 2025, firmware 1.04 and Dex3-1 hands: up to 169 minutes standing still and 109 minutes with mixed standing and walking; collision force exceeded 500 N. These are configuration-specific reported measurements, not generic G1 specifications, an exact force measurement or a safety certification. Repetition counts are not disclosed.</p><p><a href="/benchmarks/results/fraunhofer-humanoid/">Measured results, conditions and primary source</a> · <a href="/benchmarks/#evidence-expansion">Physical AI evidence explorer</a></p></section>`:''}${robotHardwareHtml(rb, model)}${robotModelExplorerHtml(explorerData(), rb.path, rb.lab)}${robotSafetyHtml(safetySnapshot(), rb.path)}${rb.cases.length ? `<p class="cta"><a href="${APP}#robot/${rb.id}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
 <section id="sources-checks"><h2>Sources and checks</h2>${kv([['Last checked', text(chk.date)], ['Checks recorded', chk.statements.length ? esc(chk.statements.join('; ')) : '<span class="na">Not recorded</span>'], ['Model identity', text(r['Model checked'])]])}${sourceNotes ? `<h3>Source updates and scope</h3><ul class="sources">${sourceNotes}</ul>` : ''}${sources ? `<ul class="sources">${sources}</ul>` : '<p class="na">No linked sources.</p>'}</section>
@@ -695,11 +704,11 @@ ${RELATED_ANSWERS[rb.id] ? `<p class="key">Related answer: <a href="${RELATED_AN
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · whyhumanoid`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${humanoidsHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${citationHead()}`, tail: `${verificationTail()}${humanoidsTail()}${citationTail()}` });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · whyhumanoid`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${humanoidsHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${radar ? technicalRadarHead(assetVersion) : ''}${citationHead()}`, tail: `${verificationTail()}${humanoidsTail()}${citationTail()}` });
 }
 // The profile's jump list (anchors that exist on every profile, plus the optional ones this robot has).
-function robotJump(rb, listings) {
-  return renderProfileJump([['decide', 'Overview'], ['key-facts', 'Key facts'], ['verification', 'Evidence'], ...(robotHistory(rb) ? [['history', 'History']] : []), ['market', 'Market'], ['routes', 'Maker and providers'], ...(listings.length ? [['where-to-buy', 'Where to buy']] : []), ['company', 'Company'], ['deployment-records', 'Deployments'], ['hardware', 'Hardware'], ['sources-checks', 'Sources']]);
+function robotJump(rb, listings, radar = null) {
+  return renderProfileJump([['decide', 'Overview'], ['key-facts', 'Key facts'], ['verification', 'Evidence'], ...(robotHistory(rb) ? [['history', 'History']] : []), ['market', 'Market'], ['routes', 'Maker and providers'], ...(listings.length ? [['where-to-buy', 'Where to buy']] : []), ['company', 'Company'], ['deployment-records', 'Deployments'], ...(radar ? [['technical-radar', 'Technical radar']] : []), ['hardware', 'Hardware'], ['sources-checks', 'Sources']]);
 }
 function robotDecision(rb, model, listings) {
   const d = humanoidCard(rb), r = rb.record;
@@ -1158,14 +1167,14 @@ function humanoidsCategory(model) {
     `<tr><td><a href="${rb.path}">${esc(robotDisplayName(rb.name))}</a>${classificationOf(rb) ? ` <span class="dim">(${esc(classificationOf(rb).label.toLowerCase())})</span>` : ''}</td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${esc(rb.facet.c.join(' / ') || '')}</td><td>${esc(rb.record['Platform / mobility'] || '')}</td></tr>`).join('');
   const cards = listed.map(humanoidCard);
   const body = `${categoryHead(c, model, renderQuickFind(cards.length))}
-<p>All ${model.robots.length} entries of the catalogue are free, each with its own page: specifications, maker, funding, sources and a summary of its deployment records. ${model.robots.length - software.length - uncertain.length} are humanoid robot models${uncertain.length ? `; ${uncertain.length} ${uncertain.length === 1 ? 'is' : 'are'} listed with an uncertain scope (${uncertain.map((rb) => `${esc(rb.name)} by ${esc(rb.lab)}: ${esc(classificationOf(rb).label.toLowerCase())}`).join('; ')})` : ''}${software.length ? `; ${software.length} are software or AI models recorded in the Humanoids catalogue, listed apart below and not counted as robots` : ''}. ${movedList.length} former entries were reclassified into other categories and keep a page at their address (listed below). The <a href="/#humanoids">interactive catalogue</a> adds search, filters and charts.</p>
+<p>All ${model.robots.length} entries of the catalogue are free, each with its own page: specifications, maker, funding, sources and a summary of its deployment records. ${model.robots.length - software.length - uncertain.length} are humanoid robot models${uncertain.length ? `; ${uncertain.length} ${uncertain.length === 1 ? 'is' : 'are'} listed with an uncertain scope (${uncertain.map((rb) => `${esc(rb.name)} by ${esc(rb.lab)}: ${esc(classificationOf(rb).label.toLowerCase())}`).join('; ')})` : ''}${software.length ? `; ${software.length} are software or AI models recorded in the Humanoids catalogue, listed apart below and not counted as robots` : ''}. ${movedList.length} former entries were reclassified into other categories and keep a page at their address (listed below). The <a href="/#humanoids">interactive catalogue</a> adds search, filters and charts. ${technicalRadar(model).length ? '<a href="#technical-radar">Search technical evidence by part, configuration or task</a>' : ''}</p>
 ${renderDirectory(cards, { software: software.length })}
-${renderVerificationComparison(sorted.filter((rb) => !classificationOf(rb)), new Map(sorted.map((rb) => [rb.id, verificationView(rb)])), verificationDate())}
+${renderTechnicalRadarIndex(technicalRadar(model), esc)}${renderVerificationComparison(sorted.filter((rb) => !classificationOf(rb)), new Map(sorted.map((rb) => [rb.id, verificationView(rb)])), verificationDate())}
 <details class="hx-table" id="catalogue-table" open><summary>Plain table of all ${listed.length} entries <span class="dim">(robot, maker, company country, platform)</span></summary><div class="scroll"><table><thead><tr><th scope="col">Robot</th><th scope="col">Maker</th><th scope="col">Company country</th><th scope="col">Platform</th></tr></thead><tbody>${rows}</tbody></table></div></details>
 ${software.length ? `<section id="software-records"><h2>Software and AI models in the Humanoids catalogue <span class="dim">(${software.length})</span></h2><p>Recorded in the Humanoids catalogue but, by their own records, software or AI models rather than robots. Their pages and addresses stay; they are not counted as humanoid robots.</p><div class="scroll"><table><thead><tr><th scope="col">Entry</th><th scope="col">Maker</th><th scope="col">What its record says</th></tr></thead><tbody>${software.map((rb) => `<tr><td><a href="${rb.path}">${esc(robotDisplayName(rb.name))}</a></td><td>${rb.maker ? `<a href="${rb.maker.path}">${esc(rb.lab)}</a>` : esc(rb.lab)}</td><td>${classificationOf(rb).excerpts.map((e) => `${esc(e.field)}: “${esc(e.text)}”`).join('; ')}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
 <section><h2>Moved to other categories <span class="dim">(${movedList.length})</span></h2><p>Former catalogue entries now reclassified in another category. Their pages stay at the same address as historical records with their last values; they are not counted here.</p><ul>${movedList.map((m) => `<li><a href="/humanoids/${esc((read('tools/permalinks.json').robots[m.id] ?? [])[0] ?? '')}/">${esc(m.record.Robot)}</a> by ${esc(m.record.Lab)}: now in <a href="${esc(m.to.path)}">${esc(m.to.label)}</a> as “${esc(m.to.name)}”</li>`).join('')}</ul></section>
 <p class="meta">Free catalogue snapshot ${esc(model.snapshot)}.</p>`;
-  return catPage(c, model, body, `All ${model.robots.length} humanoid robots in the free Why Humanoid? catalogue, each with specifications, maker, funding, sources and a deployment summary.`, { head: `${verificationHead()}${humanoidsHead()}`, tail: `${verificationTail()}${humanoidsTail()}` });
+  return catPage(c, model, body, `All ${model.robots.length} humanoid robots in the free Why Humanoid? catalogue, each with specifications, maker, funding, sources and a deployment summary.`, { head: `${verificationHead()}${humanoidsHead()}${technicalRadar(model).length ? technicalRadarHead(assetVersion) : ''}`, tail: `${verificationTail()}${humanoidsTail()}${technicalRadar(model).length ? `\n<script src="/assets/technical-radar.js?v=${assetVersion('assets/technical-radar.js')}" defer></script>` : ''}` });
 }
 
 // Deployments (Javier, 24 Nov 2026): every case public with its summary, filters and adoption views
