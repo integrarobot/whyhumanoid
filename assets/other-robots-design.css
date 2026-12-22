@@ -1,0 +1,162 @@
+/* Design layer (Javier, 22 Dec 2026), after the Humanoids pages: decision panels, profile-field coverage, summaries,
+   quick search, the filter sheet, the selection tray and the comparison. Every rule targets classes that only the Other
+   Robots views render, so company and earlier-list pages that load this file keep their look. assets/other-robots.js
+   sets html.orx-js; without it the controls that need a script stay hidden and every record is listed. Shapes and words,
+   never colour alone; no ranking colours. */
+html:not(.orx-js) :is(.orx-pick,.orx-quick,.orx-tray,.orx-cmp-form,.orx-sheet-open){display:none!important}
+.orx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.orx-lbl{font:500 var(--fs-caption) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3);margin:10px 0 2px}
+.orx-note{font-size:var(--fs-small);line-height:1.55;color:var(--bone-2);margin:6px 0}
+.orx-by{font:400 var(--fs-small) var(--f-sans);color:var(--bone-2)}
+/* Field coverage and status: one square per field or case; solid, hatched, dotted, dashed or struck through. */
+.orx-cov{display:flex;gap:2px;width:100%;max-width:300px;margin:6px 0}
+.orx-cov-wide{max-width:560px;flex-wrap:wrap}
+.orx-cov-c{flex:1 1 0;min-width:5px;height:12px;box-sizing:border-box;border-radius:1px}
+.orx-cov-wide .orx-cov-c{flex:0 0 14px;height:14px}
+.orx-k{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;box-sizing:border-box;border-radius:1px;flex:none}
+.orx-f-rec,.orx-f-solid{background:var(--bone);border:1px solid var(--bone)}
+.orx-f-some,.orx-f-hatch{border:1px solid var(--bone-2);background:repeating-linear-gradient(135deg,var(--bone-2) 0 1.5px,transparent 1.5px 4px)}
+.orx-f-dot{border:1px solid var(--bone-2);background:radial-gradient(circle,var(--bone-2) 1.2px,transparent 1.7px) 0 0/4px 4px}
+.orx-f-na,.orx-f-dash{border:1px dashed var(--bone-3);background:transparent}
+.orx-f-void{border:1px solid var(--bone-2);background:linear-gradient(to top right,transparent calc(50% - .8px),var(--bone) 50%,transparent calc(50% + .8px))}
+.orx-key{list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-small)}
+.orx-key li{display:flex;align-items:center}
+.orx-key b{margin-left:6px;font:600 var(--fs-caption) var(--f-mono)}
+.orx-cov-t{display:block;font-size:var(--fs-small);color:var(--bone-2)}
+.orx-method{margin:6px 0}
+.orx-method summary{cursor:pointer;color:var(--bone-2);font-size:var(--fs-small);min-height:32px;display:flex;align-items:center}
+.orx-fieldlist{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 16px;font-size:var(--fs-small)}
+.orx-fieldlist li{display:flex;align-items:center;min-width:0}
+.orx-fieldlist b{margin-left:auto;padding-left:8px;font:500 var(--fs-caption) var(--f-mono);color:var(--bone-2);white-space:nowrap}
+/* Cards: coverage line and the Compare tick, kept inside the card at every width. */
+.orx-card-cov{margin:4px 0 6px}
+.orx-card-act{margin:6px 0 0;font-size:var(--fs-small)}
+.orx-pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--bone-2)}
+.orx-pick input{width:18px;height:18px;margin:0;accent-color:var(--amber)}
+.orx-pick:has(input:checked){color:var(--amber-hi)}
+/* Decision panel: numbered horizontal rows, question on the left and the answer on the right; stacked when narrow. */
+.orx-decide{margin:24px 0 34px;scroll-margin-top:100px;min-width:0}
+.orx-decide > h2{margin:0 0 12px}
+.orx-qs{counter-reset:orxq;border:1px solid var(--line-2);background:var(--ink-1)}
+.orx-q{display:grid;grid-template-columns:clamp(170px,24%,280px) minmax(0,1fr);gap:22px;padding:18px 22px;border-bottom:1px solid var(--line-2);scroll-margin-top:100px;min-width:0}
+.orx-q:last-child{border-bottom:0}
+.orx-q h3{margin:0;display:flex;align-items:baseline;gap:10px;font:600 16px/1.35 var(--f-sans);color:var(--bone)}
+.orx-q h3::before{counter-increment:orxq;content:counter(orxq,decimal-leading-zero);font:500 13px var(--f-mono);color:var(--amber)}
+.orx-a{min-width:0;overflow-wrap:anywhere}
+.orx-a > :first-child{margin-top:0}
+.orx-a > :last-child{margin-bottom:0}
+.orx-verdict{margin:0 0 8px;font:400 clamp(20px,2vw,26px)/1.25 var(--f-serif);color:var(--bone)}
+.orx-verdict .orx-by{display:inline-block}
+.orx-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:8px 0}
+.orx-facts > div{flex:1 1 150px;min-width:0}
+.orx-facts dt{font:500 var(--fs-caption) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3)}
+.orx-facts dd{margin:3px 0 0;font-size:var(--fs-card-body);min-width:0}
+.orx-dates{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px;font-size:var(--fs-small)}
+.orx-dates li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.orx-dates .orx-lbl{margin:0}
+.orx-qlinks,.orx-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:10px 0 0;font-size:var(--fs-small)}
+.orx-actions{gap:8px 20px;margin-top:14px}
+.orx-qlinks a,.orx-actions a{display:inline-flex;align-items:center;min-height:36px}
+.orx-btn{display:inline-flex;align-items:center;border:1px solid var(--amber);color:var(--amber-hi);padding:8px 14px;min-height:44px;box-sizing:border-box;text-decoration:none;font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.orx-btn:hover,.orx-btn:focus-visible{background:var(--amber);color:#111}
+@media (max-width:719px){.orx-q{grid-template-columns:1fr;gap:10px;padding:16px}}
+/* Page jump list on model, directory and workflow pages (same look as the family jump list). */
+.orx-jump-page{margin-top:16px}
+/* Landing: counts at a glance and the quick search. */
+.orx-glance{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));column-gap:20px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.orx-glance li{padding:12px 0 14px;min-width:0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.orx-glance a{display:inline-flex;align-items:baseline;gap:8px;font:400 var(--fs-card-sub)/1.2 var(--f-serif);color:var(--bone);text-decoration:none;min-height:36px}
+.orx-glance a b{font:400 30px/1 var(--f-serif);color:var(--amber-hi)}
+.orx-glance a:hover,.orx-glance a:focus-visible{color:var(--amber-hi)}
+.orx-glance span{font-size:var(--fs-small);color:var(--bone-2)}
+.orx-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0}
+.orx-quick > label{flex-basis:100%;font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3)}
+.orx-quick-row{display:flex;gap:8px;flex:1 1 320px;max-width:560px;min-width:0}
+.orx-quick-links{font-size:var(--fs-small)}
+.orx-quick input,.orx-search input{flex:1;width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:9px 12px;font:var(--fs-control) var(--f-sans);color:var(--bone);background:var(--ink-2);border:1px solid var(--line-2);border-radius:0}
+.orx-quick button{min-height:44px;padding:9px 16px;border:0;background:var(--amber);color:#111;font:600 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+/* Directory summaries. */
+.orx-summary{border:1px solid var(--line-2);background:var(--ink-1);padding:16px 18px}
+.orx-summary > h2{margin:0 0 8px}
+.orx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px 24px}
+.orx-stats > div{min-width:0;overflow-wrap:anywhere}
+.orx-stats p{margin:4px 0;font-size:var(--fs-card-body)}
+.orx-stats .orx-lbl{margin:6px 0 2px;font-size:var(--fs-caption)}
+.orx-famnav{display:flex;flex-wrap:wrap;gap:6px 10px;margin:14px 0 4px}
+.orx-famnav a{display:inline-flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:4px 10px;border:1px solid var(--line-2);color:var(--bone);text-decoration:none;font-size:var(--fs-small);max-width:100%}
+.orx-famnav a b{font:500 var(--fs-caption) var(--f-mono);color:var(--bone-2)}
+.orx-famnav a:hover,.orx-famnav a:focus-visible,.orx-famnav a[aria-current="true"]{border-color:var(--amber-hi);color:var(--amber-hi)}
+.orx-otherflows{border-top:1px solid var(--line-2);padding-left:0;padding-right:0}
+/* Filter bar: search always visible; task and family inline on wide screens, a full-screen sheet on narrow ones. */
+.orx-search{display:flex;flex-direction:column;gap:4px;margin:0;flex:2 1 220px;min-width:0}
+.orx-search label{font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3)}
+.orx-sheet{display:contents}
+.orx-sheet-head,.orx-sheet-count,.orx-sheet-open{display:none}
+.orx-results-panel .orx-sheet > label{flex:1 1 120px;max-width:240px;min-width:0}
+.orx-results-panel .orx-sheet select{width:100%;min-width:0}
+.orx-results-panel > .orx-filter .orx-search{flex:2 1 200px}
+@media (max-width:719px){
+  .orx-filter .orx-sheet-open{display:inline-flex;align-items:center;gap:6px}
+  .orx-sheet{display:none}
+  .orx-sheet.is-open{display:flex;flex-direction:column;gap:14px;position:fixed;inset:0;z-index:70;max-width:100vw;box-sizing:border-box;background:var(--ink-1);padding:16px;overflow-y:auto;overscroll-behavior:contain}
+  .orx-sheet.is-open .orx-sheet-head{display:flex;justify-content:space-between;align-items:center;margin:0;font:600 18px var(--f-sans);color:var(--bone)}
+  .orx-sheet.is-open .orx-sheet-count{display:block;margin:0;font-size:var(--fs-small);color:var(--bone-2)}
+  .orx-sheet.is-open > label{max-width:none}
+  .orx-sheet.is-open select{width:100%;min-width:0}
+  html.orx-sheet-lock{overflow:hidden}
+}
+/* Selection tray: fixed to the bottom edge, never wider than the screen. */
+.orx-tray{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;max-width:100vw;box-sizing:border-box;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink-2);border-top:1px solid var(--amber)}
+.orx-tray p{margin:0;font-size:var(--fs-small);color:var(--bone);flex:1 1 200px;text-align:center}
+.orx-tray button{min-height:44px;padding:8px 14px;background:transparent;color:var(--amber-hi);border:1px solid var(--line-2);font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+html.orx-tray-on body{padding-bottom:96px}
+/* Comparison: a sticky first column and header, scrolling inside its own frame so the page never scrolls sideways. */
+.orx-compare{scroll-margin-top:100px}
+.orx-cmp-form{display:flex;flex-wrap:wrap;align-items:end;gap:8px 16px;margin:10px 0}
+.orx-cmp-form p{margin:0;min-width:0;max-width:100%}
+.orx-cmp-form label{display:block;margin-bottom:4px;font:500 var(--fs-label) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--bone-3)}
+.orx-cmp-form select{width:min(100%,440px);max-width:100%;min-height:44px;box-sizing:border-box;padding:9px 10px;font:var(--fs-control) var(--f-sans);color:var(--bone);background:var(--ink-2);border:1px solid var(--line-2)}
+.orx-cmp-status{flex-basis:100%;font-size:var(--fs-small);color:var(--bone-2)}
+.orx-cmp-out:focus{outline:none}
+.orx-cmp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0;font-size:var(--fs-small)}
+.orx-cmp-tools button,.orx-cmp-table button{min-height:40px;padding:6px 12px;background:transparent;color:var(--amber-hi);border:1px solid var(--line-2);font:500 var(--fs-caption) var(--f-mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.orx-cmp-scroll{max-width:100%;max-height:78vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line-2)}
+.orx-cmp-table{width:100%;min-width:max(620px,100%);border-collapse:collapse}
+.orx-cmp-table th,.orx-cmp-table td{padding:10px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line-2);font-size:var(--fs-small);line-height:1.5;overflow-wrap:anywhere}
+.orx-cmp-table td{min-width:200px}
+.orx-cmp-table thead th{position:sticky;top:0;z-index:2;background:var(--ink-1);font:400 var(--fs-card-sub)/1.2 var(--f-serif);color:var(--bone)}
+.orx-cmp-table tr > th:first-child{position:sticky;left:0;z-index:1;background:var(--ink-1);width:9rem;min-width:110px;font:500 var(--fs-caption)/1.45 var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--bone-3)}
+.orx-cmp-table thead tr > th:first-child{z-index:3}
+.orx-cmp-table .orx-cmp-pinned{background:var(--ink-2)}
+.orx-cmp-maker{display:block;margin-top:2px;font:400 var(--fs-small) var(--f-sans);color:var(--bone-2)}
+.orx-cmp-pin{display:inline-block;margin-top:6px;padding:1px 6px;border:1px solid var(--bone-2);font:500 var(--fs-caption) var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--bone)}
+.orx-cmp-head-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.orx-cmp-table ul,.orx-cmp-table ol{margin:0;padding-left:18px}
+.orx-cmp-table li{margin:0 0 4px}
+@media (max-width:599px){.orx-cmp-table tr > th:first-child{min-width:106px;width:106px;padding:8px;font-size:11px;letter-spacing:0}.orx-cmp-table td{min-width:172px}.orx-cmp-table thead th{font-size:17px}}
+.orx-decide :focus-visible,.orx-summary :focus-visible,.orx-compare :focus-visible,.orx-tray :focus-visible,.orx-quick :focus-visible,.orx-search :focus-visible,.orx-sheet :focus-visible,.orx-pick :focus-visible,.orx-glance :focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+@media print{.orx-pick,.orx-quick,.orx-tray,.orx-cmp-form,.orx-filter,.orx-cmp-tools{display:none!important}.orx-cmp-scroll{max-height:none;overflow:visible}}
+
+/* Match the Humanoids decision rows and leave space for the common navigation at every anchor. */
+.orx-overline{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-bottom:12px}
+.orx-decide .orx-overline h2{flex:1 1 270px;margin:0;padding:0;border:0}
+.orx-overline a{min-height:36px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.orx-qs,.orx-summary,.orx-cmp-scroll{border-radius:8px}
+.orx-decide .orx-q h3{letter-spacing:0;text-transform:none;font-size:16px}
+.orx-decide .orx-verdict{font:600 clamp(18px,1.55vw,22px)/1.32 var(--f-sans)}
+.orx-qs .orx-facts dd{font-size:15px;line-height:1.55}
+.orx-q .orx-by{font:400 15px var(--f-sans)}
+.orx-summary>h2{border:0;padding-top:0}
+.orx-method summary::after{content:' +';margin-left:8px}
+.orx-method[open] summary::after{content:' −'}
+.orx-card:has([data-orx-pick]:checked){border-color:var(--bone)}
+.orx-card{overflow-wrap:anywhere}
+.orx .orx-sec[id],.orx-decide,.orx-q,.orx-sec[id],.orx [id],#model-profile [id]{scroll-margin-top:124px}
+.orx-compare .orx-cmp-scroll{max-height:70vh;overscroll-behavior:auto}
+@media (max-width:760px){
+  .orx-sheet.is-open{z-index:9999}
+  .orx-filter :is(input,select),.orx-quick input,.orx-cmp-form select{font-size:16px}
+  .orx-qs .orx-facts dd{font-size:15px}
+}
+.orx-term{font-size:15px;line-height:1.55;margin:.6em 0;overflow-wrap:anywhere}
+.orx-cmp-visible .orx-tray{display:none}
