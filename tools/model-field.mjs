@@ -1,6 +1,6 @@
 // Only use published case summaries and the reviewed model links supplied by the catalogue.
 import { readFileSync } from 'node:fs';
-import { digitStyles } from './digit-field.mjs';
+import { digitStyles } from './field-styles.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 const read = file => JSON.parse(readFileSync(new URL('../'+file,import.meta.url),'utf8'));
 const guides = new Map(['task-diagrams','pilots','unitree','case-studies'].flatMap(file =>
@@ -9,7 +9,7 @@ const esc = s => String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').re
 const unique = a => [...new Set(a.filter(Boolean))];
 const outcomes=new Map(read('data/deployments/commercial.json').cases.map(c=>[c.case_id,c.outcome]));
 const phases = {op:'Reported in use',pilot:'Trials or research',ann:'Announced',unc:'Use unconfirmed'};
-function fromCase(c, family=false) {
+export function fromCase(c, family=false) {
   const path='/deployments/'+c.slug+'/';
   const g=guides.get(path);
   const outcome=outcomes.get(c.id);

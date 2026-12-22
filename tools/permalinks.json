@@ -10651,6 +10651,9 @@
     ],
     "dep_edion_namba_humanoid_retail_pilot": [
       "edion-namba-humanoid-retail-pilot"
+    ],
+    "dep_agility_digit_ford_last_mile": [
+      "agility-digit-ford-last-mile"
     ]
   },
   "software": [

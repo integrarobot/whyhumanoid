@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {digitField} from './digit-field.mjs';
+import {publicModel} from './build-pages.mjs';
+const m=publicModel(), robot=m.robots.find(r=>Number(r.id)===6);
+const render=cases=>digitField({...robot,cases},m);
+const ford=robot.cases.find(c=>c.slug==='agility-digit-ford-last-mile');
+const marketplace=robot.cases.find(c=>c.slug==='agility-digit-mercadolibre-sanantonio');
+test('Reviewed cases keep context, count once and remain linked to the public case',()=>{
+  const html=render(robot.cases);
+  for(const c of robot.cases) assert.equal(html.split('href="/deployments/'+c.slug+'/">View case').length,2);
+  assert.match(html,/two research robots/i);
+  assert.match(html,/Frauenaurach/);
+  assert.match(html,/July update/);
+  assert.match(html,/100,000 tote moves/);
+  if (ford.records===2) assert.match(html,/Research purchase confirmed/);
+  assert.equal(ford.records>=2,true);
+  assert.equal(marketplace.records>=3,true);
+  assert.equal((html.match(/<details/g)||[]).length,robot.cases.length+1);
+});
+test('New cases, source changes, versions and removals require no edits to the review',()=>{
+  const fresh={...ford,id:'fx_example',slug:'example-new-site',organisations:[{id:'fx_test',name:'A & B'}],robots:[{model:'Digit',version:'Example version'}],sources:[{url:'https://example.com/new',title:'New evidence',publisher:'A & B'}],status:{key:'op',detail:'In operation',as_of:'2026-12-22'},review:{key:'customer_confirmed',label:'Reported by the customer'}};
+  const html=render([fresh]);
+  assert.match(html,/1 catalogue case/);
+  assert.match(html,/A &amp; B/);
+  assert.match(html,/Example version/);
+  assert.match(html,/example-new-site/);
+  assert.match(html,/Operator confirmed/);
+  assert.doesNotMatch(html,/Explore last-mile delivery|View case for Ford/);
+  const updated=render([{...marketplace,status:fresh.status,review:fresh.review,sources:[...marketplace.sources,...fresh.sources]}]);
+  assert.match(updated,/Operator confirmed/);
+  assert.match(updated,/https:\/\/example.com\/new/);
+  assert.match(updated,/The December 2025 agreement/);
+});

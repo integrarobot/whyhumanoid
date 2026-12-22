@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-1cbb8615cdec",
+ "snapshot_id": "answers-40481e7b0d7f",
  "inputs": [
   {
    "id": "humanoids",
@@ -13,7 +13,7 @@
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "meaning": "public preview export date"
   },
   {
@@ -2103,27 +2103,27 @@
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "meaning": "public preview export date"
     }
    ],
    "counts": {
-    "cases_total": 295,
-    "records_total": 717,
-    "customer_records_all": 202,
-    "customer_cases_all": 136,
-    "humanoid_cases": 42,
+    "cases_total": 296,
+    "records_total": 720,
+    "customer_records_all": 203,
+    "customer_cases_all": 137,
+    "humanoid_cases": 43,
     "humanoid_cases_exact": 26,
-    "humanoid_cases_family": 16,
-    "humanoid_customer_records": 67,
-    "humanoid_records_publisher_is_org": 40,
+    "humanoid_cases_family": 17,
+    "humanoid_customer_records": 68,
+    "humanoid_records_publisher_is_org": 41,
     "unresolved_cases": 94,
     "unresolved_records": 132,
     "humanoid_status": {
      "op": 4,
      "pilot": 24,
      "ann": 9,
-     "unc": 5
+     "unc": 6
     },
     "humanoid_undated_status": 0
    },
@@ -4672,7 +4672,7 @@
     {
      "id": "dep_agility_digit_mercadolibre_sanantonio",
      "path": "/deployments/agility-digit-mercadolibre-sanantonio/",
-     "records": 2,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -4685,13 +4685,13 @@
       "key": "unc",
       "label": "Unconfirmed",
       "detail": "Operation claimed by the vendor, unconfirmed",
-      "as_of": "2026-06-24",
+      "as_of": "2026-07-17",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-06-24",
+        "date": "2026-07-17",
         "key": "unc"
        }
       ],
@@ -4737,7 +4737,7 @@
      "other_classifications": [
       [
        "vendor_reported",
-       1
+       2
       ]
      ],
      "latest_customer_date": "2025-12-10"
@@ -5532,6 +5532,83 @@
       ]
      ],
      "latest_customer_date": "2023-10-18"
+    },
+    {
+     "id": "dep_agility_digit_ford_last_mile",
+     "path": "/deployments/agility-digit-ford-last-mile/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Ford Motor Company",
+       "role": "customer_operator",
+       "path": "/companies/ford/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Unresolved",
+      "as_of": "2020",
+      "dated": true,
+      "order": "ambiguous",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2020",
+        "key": "unc"
+       },
+       {
+        "date": "2020-01-03",
+        "key": "unc"
+       }
+      ],
+      "caveat": "The latest sources' dates overlap (a year or month and a day inside it), so their order is not known; they agree on this status."
+     },
+     "catalogue_references": [
+      {
+       "id": 6,
+       "name": "Digit 5 by Agility",
+       "path": "/humanoids/agility-digit-5-in-development-6/",
+       "level": "family"
+      }
+     ],
+     "scope": "family",
+     "recorded_robots": [
+      {
+       "manufacturer": "Agility Robotics",
+       "model": "Digit",
+       "version": "Not disclosed",
+       "text": "Agility Robotics Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_agility_ford_001",
+       "publisher": "Ford Motor Company",
+       "title": "Creating Tomorrow, Together | Ford Sustainability Report 2019/20, p. 51",
+       "url": "https://corporate.ford.com/microsites/sustainability-report-2020/creating-tomorrow-together.html",
+       "date": "2020",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": true,
+       "organisation": "Ford Motor Company",
+       "robot_level": "family"
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2020"
     },
     {
      "id": "dep_cgworks_nutrimotion_upa_araguari_2026",
@@ -11854,9 +11931,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "42 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 16 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 5 unconfirmed. Another 94 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "43 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 17 to a model line only. Their current status as recorded: 4 in operation, 24 pilot or trial, 9 announced, 6 unconfirmed. Another 94 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 717 public Deployments records in 295 cases (one case per deployment id). 202 records in 136 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 720 public Deployments records in 296 cases (one case per deployment id). 203 records in 137 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
@@ -11864,7 +11941,7 @@
    ],
    "dates": {
     "sources": {
-     "from": "2023",
+     "from": "2020",
      "to": "2026-12-14"
     }
    },

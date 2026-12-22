@@ -1,6 +1,6 @@
 {
  "version": 1,
- "reviewed_on": "2026-12-21",
+ "reviewed_on": "2026-12-22",
  "relationships": [
   {
    "relationship_id": "cr_agco_agility",
@@ -12218,14 +12218,14 @@
   },
   {
    "stage": "unclear",
-   "after": "Agility listed Mercado Libre among its commercial deployments in June 2026. No Mercado Libre statement confirming working robots or results was found.",
+   "after": "Agility listed Mercado Libre among its commercial deployments in June 2026 and again in July without naming a site. No Mercado Libre statement confirming working robots or results was found.",
    "price_type": "unknown",
    "price": null,
    "result": null,
    "reason": null,
    "support": "supplier",
    "case_id": "dep_agility_digit_mercadolibre_sanantonio",
-   "checked_on": "2026-12-21",
+   "checked_on": "2026-12-22",
    "sources": [
     {
      "url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi",
@@ -12236,6 +12236,11 @@
      "url": "https://agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
      "publisher": "Mercado Libre and Agility Robotics",
      "date": "2025-12-10"
+    },
+    {
+     "url": "https://www.agilityrobotics.com/content/agility-opens-new-fremont-facility-to-accelerate-physical-ai-development",
+     "publisher": "Agility Robotics",
+     "date": "2026-07-17"
     }
    ]
   },

@@ -653,7 +653,7 @@ function robotPage(rb, model) {
 <article class="entity robot-profile">
 ${robotHead(rb, m, summary, routes, listings)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
-${Number(rb.id) === 6 ? `${digitField()}\n` : rb.cases.length ? `${humanoidField(rb, model)}\n` : ''}<section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
+${Number(rb.id) === 6 ? `${digitField(rb, model)}\n` : rb.cases.length ? `${humanoidField(rb, model)}\n` : ''}<section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 ${renderVerificationProfile(rb, verificationView(rb), VERIFICATION_ARCHIVES)}
 ${renderRobotHistory(robotHistory(rb))}<section><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
 ${renderRobotRoutes(routes)}

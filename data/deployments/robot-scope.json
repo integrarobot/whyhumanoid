@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-21T17:44:38.491Z",
+   "snapshot": "2026-12-22T06:45:44.904Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 323,
-  "humanoid": 130,
+  "all": 324,
+  "humanoid": 131,
   "other": 67,
   "both": 2,
   "not_established": 128,
-  "deployment_cases": 295,
+  "deployment_cases": 296,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -3133,8 +3133,8 @@
    "deployment_case": {
     "deployment_id": "dep_agility_digit_mercadolibre_sanantonio",
     "path": "/deployments/agility-digit-mercadolibre-sanantonio/",
-    "records": 2,
-    "sources": 2,
+    "records": 3,
+    "sources": 3,
     "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],
@@ -3187,11 +3187,11 @@
    "status": {
     "key": "unc",
     "label": "Unconfirmed",
-    "as_of": "2026-06-24",
+    "as_of": "2026-07-17",
     "as_recorded": "Operation claimed by the vendor, unconfirmed"
    },
    "first_date": "2025-12-10",
-   "last_date": "2026-06-24"
+   "last_date": "2026-07-17"
   },
   {
    "entry_id": "dep_apptronik_mercedes_berlin_kecskemet",
@@ -18602,6 +18602,68 @@
    },
    "first_date": "2026-12-18",
    "last_date": "2026-12-18"
+  },
+  {
+   "entry_id": "dep_agility_digit_ford_last_mile",
+   "kind": "deployment_case",
+   "title": "Ford Motor Company · Agility Robotics Digit",
+   "path": "/deployments/agility-digit-ford-last-mile/",
+   "deployment_case": {
+    "deployment_id": "dep_agility_digit_ford_last_mile",
+    "path": "/deployments/agility-digit-ford-last-mile/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Ford Motor Company"
+   ],
+   "robots": [
+    {
+     "name": "Agility Robotics Digit",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "org_agility_robotics",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2020",
+    "as_recorded": "Unresolved"
+   },
+   "first_date": "2020",
+   "last_date": "2020-01-03"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",
