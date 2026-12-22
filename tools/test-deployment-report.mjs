@@ -123,6 +123,11 @@ for(const [lang,path] of Object.entries(xuhui.casePaths)){
     assert.equal(featured.jump[0],'#xuhui');
     assert.match(featured.body,/id="case-archive".*id="novares"/s);
     assert.ok(featured.body.includes('href="'+casePaths[lang]+'"'));
+    const headline=page.match(/<h1>([^<]+)<\/h1>/)?.[1];
+    assert.match(headline,lang==='es'?/autonomía.*tiendas/:/autonomy.*retail/);
+    assert.ok(page.includes('<title>'+headline+' · whyhumanoid</title>'));
+    assert.ok(page.includes('property="og:title" content="'+headline+' · whyhumanoid"'));
+    assert.ok(featured.body.includes('<h2 id="xuhui-title">'+headline+'</h2>'));
     assert.equal((page.match(/class="nv-chapter"/g)||[]).length,7);
     assert.ok(page.includes('<html lang="'+lang+'">'));
     assert.ok(page.includes('rel="canonical" href="https://whyhumanoid.com'+path+'"'));
