@@ -483,6 +483,29 @@
         "Published with PR 255 (reviewed head c7f8000, CI 46069011828; merge 6df3a84), 27 Nov 2026; Pages 46069254164 and production verification by Claude and Codex recorded in the batch closeout."
       ],
       "published": "2026-11-27"
+    },
+    {
+      "batch": 19,
+      "opened": "2026-12-22",
+      "state": "integrated",
+      "target": 10,
+      "scope": "Manufacturer originals, exact model checks for the storefront",
+      "candidates": [
+        79,
+        220,
+        228,
+        237,
+        239,
+        243,
+        245,
+        252,
+        256,
+        263
+      ],
+      "reserves": [],
+      "notes": [
+        "Full-body assets from the manufacturer with native transparency. No generation or image retouching."
+      ]
     }
   ],
   "robots": {
@@ -3392,10 +3415,20 @@
         "Lab": "Robros",
         "Robot": "Igris"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://robros.co.kr/",
-      "result": "Source received 27 Nov 2026 (Robros homepage image ai-solution-04.jpg, whole biped directing parking): which Robros robot it shows is not established from the manufacturer's text; left out of batch 10 until the identity is confirmed.",
-      "notes": "Batch 14 (27 Nov 2026): the February 2025 IGRIS photograph shows the prototype suspended on a crane; a strap passes in front of the shoulder and the crane post meets the hand and feet, so it cannot be isolated by alpha alone. Rejected by Codex, not reconstructed; still queued."
+      "notes": "Batch 14 (27 Nov 2026): the February 2025 IGRIS photograph shows the prototype suspended on a crane; a strap passes in front of the shoulder and the crane post meets the hand and feet, so it cannot be isolated by alpha alone. Rejected by Codex, not reconstructed; still queued.",
+      "previous_result": "Source received 27 Nov 2026 (Robros homepage image ai-solution-04.jpg, whole biped directing parking): which Robros robot it shows is not established from the manufacturer's text; left out of batch 10 until the identity is confirmed.",
+      "sources": [
+        {
+          "file": "ops/media/robots/robros-igris-c/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://www.robros.co.kr/images/igrisc/igrisc-front.png",
+          "page": "https://www.robros.co.kr/en/igrisc"
+        }
+      ]
     },
     "80": {
       "recorded": {
@@ -4588,11 +4621,21 @@
         "Lab": "Fourier",
         "Robot": "GRW"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.fftai.com/grw",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/fourier-grw/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://www.fftai.com/images/grw/grw.png",
+          "page": "https://www.fftai.com/en/grw"
+        }
+      ]
     },
     "229": {
       "recorded": {
@@ -4687,11 +4730,21 @@
         "Lab": "Robotera",
         "Robot": "M7"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.robotera.com/en/robotics/M7.html",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/robotera-m7/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://www.robotera.com/img/M7.BEpn9qWb.png",
+          "page": "https://www.robotera.com/product/M7"
+        }
+      ]
     },
     "238": {
       "recorded": {
@@ -4709,11 +4762,21 @@
         "Lab": "Ubtech",
         "Robot": "Panda"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.ubtrobot.com/en/humanoid/products/panda-robot",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/ubtech-panda/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2024/08/27/584166712160325.png",
+          "page": "https://www.ubtrobot.com/en/humanoid/products/panda-robot"
+        }
+      ]
     },
     "240": {
       "recorded": {
@@ -4753,11 +4816,21 @@
         "Lab": "Ubtech",
         "Robot": "Walker C1"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.ubtrobot.com/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/ubtech-walker-c1/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2026/06/18/817671983050821.png",
+          "page": "https://www.ubtrobot.com/en/humanoid/products/walker-c1"
+        }
+      ]
     },
     "244": {
       "recorded": {
@@ -4775,11 +4848,21 @@
         "Lab": "Ubtech",
         "Robot": "Cruzr S2"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.ubtrobot.com/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/ubtech-cruzr-s2/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2025/08/20/710748495364165.png?type=resource&id=710748495364165&st=AliyunOSS&sid=433803009003589",
+          "page": "https://www.ubtrobot.com/en/humanoid/products/cruzr-s2"
+        }
+      ]
     },
     "246": {
       "recorded": {
@@ -4852,11 +4935,21 @@
         "Lab": "Unitree",
         "Robot": "G1+"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.unitree.com/G1pl/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/unitree-g1-plus/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://www.unitree.com/images/bc95c0482a3145939f8b623386beda7a_1102x1876.png",
+          "page": "https://www.unitree.com/G1pl/"
+        }
+      ]
     },
     "253": {
       "recorded": {
@@ -4896,11 +4989,21 @@
         "Lab": "Ubtech",
         "Robot": "Cruzr Y1"
       },
-      "status": "queued",
+      "status": "integrated",
       "page": "https://www.ubtrobot.com/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
-      "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+      "previous_result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images.",
+      "sources": [
+        {
+          "file": "ops/media/robots/ubtech-cruzr-y1/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2026/08/25/841740214788165.png",
+          "page": "https://www.ubtrobot.com/en/humanoid/products/cruzr-y1"
+        }
+      ]
     },
     "257": {
       "recorded": {
@@ -4983,9 +5086,18 @@
         "Lab": "Minerva Humanoids",
         "Robot": "Roger"
       },
-      "status": "queued",
-      "result": "New catalogue record added 2026-12-14. Image sourcing and identity review remain pending; this content update adds no image.",
-      "sources": []
+      "status": "integrated",
+      "sources": [
+        {
+          "file": "ops/media/robots/minerva-roger/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://www.minervahumanoids.com/assets/bf3545d47071d2e5c59d4460.webp",
+          "page": "https://www.minervahumanoids.com/"
+        }
+      ],
+      "previous_result": "New catalogue record added 2026-12-14. Image sourcing and identity review remain pending; this content update adds no image."
     },
     "264": {
       "recorded": {
@@ -5004,6 +5116,23 @@
       "status": "queued",
       "page": "https://www.didenrobotics.com/en/products",
       "result": "Queued 16 Dec 2026 after the sourced catalogue addition. No full-body image has been reviewed for publication; image sourcing remains pending."
+    },
+    "220": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Cruzr 1S"
+      },
+      "status": "integrated",
+      "sources": [
+        {
+          "file": "ops/media/robots/ubtech-cruzr-1s/PROVENANCE.md",
+          "by": "Codex",
+          "date": "2026-12-22",
+          "verdict": "usable_original",
+          "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2025/09/25/723611646771269.png",
+          "page": "https://www.ubtrobot.com/en/commercial/products/cruzr-1s"
+        }
+      ]
     }
   },
   "scopes": [

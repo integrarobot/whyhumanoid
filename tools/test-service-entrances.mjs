@@ -7,6 +7,7 @@ import { CATEGORIES, publicMatrix } from '../server/src/access/matrix.js';
 import { PLAN } from '../server/src/pricing.js';
 import { REPORT_PRICE, REPORT_SERVICES, INVESTMENT_THESIS_PRICE } from '../server/src/orders/services.js';
 import { applyBrand } from './brand-view.mjs';
+import { removeHomeCategoryMenu } from './build-site.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = f => readFileSync(new URL(f, root), 'utf8');
@@ -19,9 +20,26 @@ test('service entrances stay distinct from the ordered catalogue, including the 
     assert.equal(nav.querySelector('[aria-current]')?.getAttribute('href') ?? null, current, file);
     const bar = nav.closest('.subscriber-bar');
     assert.ok(bar.previousElementSibling.contains(d.querySelector('header .brand')), file);
-    assert.ok(bar.previousElementSibling.contains(d.getElementById('cat-menu')), file);
     assert.ok(nav.querySelector('.session-exit').hidden, file);
-    assert.deepEqual([...d.querySelectorAll('#cat-menu a')].map(a => a.getAttribute('href')), ['/humanoids/'],file);
+    if (file === 'index.html') {
+      // Home only (22 Dec 2026): no category link, no Categories toggle and no empty category nav in the header.
+      const header = d.querySelector('header.hud');
+      assert.equal(d.getElementById('cat-menu'), null, file);
+      assert.equal(d.getElementById('cat-toggle'), null, file);
+      assert.equal(header.querySelectorAll('nav.cats, .hud-nav.cats, .cat-toggle, [aria-controls="cat-menu"]').length, 0, file);
+      assert.ok(![...header.querySelectorAll('a')].some(a => CATEGORIES.some(c => a.getAttribute('href') === c.path)), file);
+      assert.deepEqual([...header.querySelectorAll('nav')].map(n => n.className), ['service-nav'], file);
+      for (const el of header.querySelectorAll('nav')) assert.ok(el.querySelector('a'), `${file}: no empty nav`);
+      // Kept: logo, clock and checked date, services.
+      assert.ok(bar.previousElementSibling.querySelector('.brand img.wh-logo'), file);
+      assert.ok(bar.previousElementSibling.contains(d.getElementById('clock')), file);
+      assert.match(d.getElementById('age').textContent, /^Humanoid records checked up to \d{1,2} [A-Z][a-z]{2} \d{4}$/, file);
+    } else {
+      // Inner pages keep their navigation as it is.
+      assert.ok(bar.previousElementSibling.contains(d.getElementById('cat-menu')), file);
+      assert.ok(d.getElementById('cat-toggle'), file);
+      assert.deepEqual([...d.querySelectorAll('#cat-menu a')].map(a => a.getAttribute('href')), ['/humanoids/'], file);
+    }
     assert.deepEqual([...d.querySelectorAll('footer .rf-directory a')].map(a => a.getAttribute('href')), CATEGORIES.map(c => c.path), file);
     d.defaultView.close();
   }
@@ -86,6 +104,101 @@ test('published prices and service-specific entry links retain their existing co
   assert.ok(!reports.querySelector('a[href="/app/#subscribe"]'));
   assert.match(reports.body.textContent, /integration diagnostic uses AI/);
   planner.defaultView.close(); reports.defaultView.close();
+});
+
+test('the home header generator removes only the category toggle and menu, idempotently', () => {
+  const sample = `<p><a href="/humanoids/">Humanoids</a></p><header class="hud">
+  <div class="page"><div class="wrap">
+    <a class="brand" href="#top">Why Humanoid?</a>
+    <button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="n">11</span><span class="chev" aria-hidden="true"></span></button>
+    <nav class="hud-nav cats" id="cat-menu" aria-label="Categories">
+      <a href="/humanoids/">Humanoids</a>
+    </nav>
+    <div class="hud-r"><span><b id="clock" class="tn">--:--:--</b> UTC</span><span class="age" id="age">Humanoid records checked up to 16 Dec 2026</span></div>
+  </div></div>
+  <div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area"><a href="/planner/">Planner</a></nav></div>
+</header><footer><nav class="rf-directory" aria-label="All categories"><a href="/humanoids/">Humanoids</a></nav></footer>`;
+  const once = removeHomeCategoryMenu(sample);
+  assert.equal(removeHomeCategoryMenu(once), once);
+  assert.doesNotMatch(once, /cat-toggle|cat-menu|hud-nav/);
+  assert.match(once, /<a class="brand" href="#top">Why Humanoid\?<\/a>\n    <div class="hud-r">/);
+  for (const kept of ['id="clock"', 'id="age"', 'class="service-nav"']) assert.ok(once.includes(kept), kept);
+  // Category links outside the home header (body, footer directory) are untouched.
+  assert.equal(once.split('<a href="/humanoids/">Humanoids</a>').length - 1, 2);
+  assert.throws(() => removeHomeCategoryMenu('<header class="top"></header>'), /no home header/);
+  // The checked-in page is already in its built form.
+  const home = read('index.html');
+  assert.equal(removeHomeCategoryMenu(home), home);
+});
+
+test('inner pages keep the category toggle and menu the home header no longer has', () => {
+  for (const file of ['humanoids/index.html', 'deployments/index.html', 'method/index.html']) {
+    const d = doc(file), header = d.querySelector('header.top');
+    assert.ok(header.querySelector('#cat-toggle[aria-controls="cat-menu"]'), file);
+    assert.deepEqual([...header.querySelectorAll('#cat-menu a')].map(a => a.getAttribute('href')), ['/humanoids/'], file);
+    d.defaultView.close();
+  }
+});
+
+// The storefront script against a list of n cards, every fourth one "operating".
+function storefront(n, extraOptions = '') {
+  const cards = Array.from({ length: n }, (_, i) => `<article class="rf-card" data-operating="${i % 4 === 0 ? 1 : 0}"><a href="/robots/r${i}/">R${i}</a></article>`).join('');
+  const dom = new JSDOM(`<section class="rf-store"><label hidden><select><option value="all">All</option><option value="operating">Operating</option>${extraOptions}</select></label><div class="rf-grid">${cards}</div><button hidden class="rf-more" type="button">Show more models</button><span class="rf-tally" role="status"></span></section>`, { runScripts: 'outside-only' });
+  dom.window.eval(read('assets/robot-first.js'));
+  const d = dom.window.document;
+  const visible = () => [...d.querySelectorAll('.rf-card')].filter(c => !c.hidden).length;
+  const select = d.querySelector('select'), more = d.querySelector('.rf-more'), tally = () => d.querySelector('.rf-tally').textContent;
+  const choose = (value) => { select.value = value; select.dispatchEvent(new dom.window.Event('change')); };
+  return { dom, d, visible, select, more, tally, choose };
+}
+
+test('the storefront shows nine cards first and after a filter reset, then 24 more per step', () => {
+  const s = storefront(70);
+  assert.equal(s.visible(), 9); assert.equal(s.tally(), '9 of 70 models'); assert.equal(s.more.hidden, false);
+  assert.equal(s.select.closest('label').hidden, false);
+  s.more.click(); assert.equal(s.visible(), 33); assert.equal(s.tally(), '33 of 70 models');
+  assert.equal(s.d.activeElement.getAttribute('href'), '/robots/r9/', 'focus moves to the first newly shown card');
+  s.more.click(); assert.equal(s.visible(), 57);
+  s.more.click(); assert.equal(s.visible(), 70); assert.equal(s.more.hidden, true); assert.equal(s.tally(), '70 of 70 models');
+  // A filter change resets to nine, whichever way it goes.
+  s.choose('operating'); assert.equal(s.visible(), 9); assert.equal(s.tally(), '9 of 18 models');
+  assert.ok([...s.d.querySelectorAll('.rf-card')].filter(c => !c.hidden).every(c => c.dataset.operating === '1'));
+  s.more.click(); assert.equal(s.visible(), 18); assert.equal(s.more.hidden, true);
+  s.choose('all'); assert.equal(s.visible(), 9); assert.equal(s.tally(), '9 of 70 models'); assert.equal(s.more.hidden, false);
+  s.dom.window.close();
+  // Exactly nine, or fewer: no Show more button.
+  for (const n of [9, 5]) { const t = storefront(n); assert.equal(t.visible(), n); assert.equal(t.more.hidden, true); t.dom.window.close(); }
+  const ten = storefront(10); assert.equal(ten.visible(), 9); assert.equal(ten.more.hidden, false); ten.more.click(); assert.equal(ten.visible(), 10); ten.dom.window.close();
+});
+
+test('the built home storefront opens on nine cards with the real list', () => {
+  const dom = new JSDOM(read('index.html'), { runScripts: 'outside-only' }), d = dom.window.document;
+  const cards = [...d.querySelectorAll('.rf-store .rf-card')];
+  assert.ok(cards.length > 9, `${cards.length} cards`);
+  assert.ok(d.querySelector('.rf-store a[href="/humanoids/#compare"]'), 'Compare models stays');
+  dom.window.eval(read('assets/robot-first.js'));
+  const first = cards.filter(c => !c.hidden);
+  assert.equal(first.length, 9);
+  for (const card of first) {
+    const photo = card.querySelector('.rf-photo img');
+    assert.ok(photo && photo.alt && photo.title && photo.getAttribute('src').startsWith('/assets/robots/'), card.querySelector('.rf-name').textContent);
+  }
+  const digit = first.find(c => c.querySelector('.rf-name').textContent === 'Digit');
+  assert.ok(digit?.querySelector('.rf-stat[href$="#rf-family"]'));
+  assert.match(digit.querySelector('.rf-photo img').alt, /Digit 5 by Agility Robotics/);
+  assert.match(digit.textContent, /Digit 5 pictured/);
+  assert.match(digit.textContent, /family deployment cases/);
+  assert.equal(d.querySelector('.rf-more').hidden, false);
+  dom.window.close();
+});
+
+test('the storefront grid is three across on desktop, then two, then one', () => {
+  const css = read('assets/robot-first.css');
+  const columns = (block) => [...block.matchAll(/\.rf-grid\{[^}]*grid-template-columns:([^;}]+)/g)].map(m => m[1]);
+  const base = css.replace(/@media\([^)]*\)\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, '');
+  assert.deepEqual(columns(base), ['repeat(3,minmax(0,1fr))']);
+  const media = Object.fromEntries([...css.matchAll(/@media\(max-width:(\d+)px\)\{((?:[^{}]*\{[^}]*\})*)[^{}]*\}/g)].map(m => [m[1], columns(m[2])]).filter(([, c]) => c.length));
+  assert.deepEqual(media, { 800: ['repeat(2,minmax(0,1fr))'], 540: ['1fr'] });
 });
 
 test('rebuilding the home page branding keeps one service menu and one external navigation script', () => {

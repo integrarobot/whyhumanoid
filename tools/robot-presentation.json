@@ -2537,6 +2537,146 @@
         "credit": "Image: Noble Machines, official Moby product image (2026)",
         "provenance": "ops/media/robots/noble-machines-moby/PROVENANCE.md"
       }
+    },
+    "79": {
+      "recorded": {
+        "Lab": "Robros",
+        "Robot": "Igris"
+      },
+      "image": {
+        "src": "/assets/robots/robros-igris-c/robros-igris-c-full-body.png",
+        "width": 762,
+        "height": 2160,
+        "alt": "ROBROS IGRIS-C, standing biped with both arms lowered, front view",
+        "credit": "Image: ROBROS",
+        "provenance": "ops/media/robots/robros-igris-c/PROVENANCE.md"
+      }
+    },
+    "220": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Cruzr 1S"
+      },
+      "image": {
+        "src": "/assets/robots/ubtech-cruzr-1s/ubtech-cruzr-1s-full-body.png",
+        "width": 922,
+        "height": 616,
+        "alt": "UBTECH Cruzr 1S, full wheeled platform, front view",
+        "credit": "Image: UBTECH",
+        "provenance": "ops/media/robots/ubtech-cruzr-1s/PROVENANCE.md"
+      }
+    },
+    "228": {
+      "recorded": {
+        "Lab": "Fourier",
+        "Robot": "GRW"
+      },
+      "image": {
+        "src": "/assets/robots/fourier-grw/fourier-grw-full-body.png",
+        "width": 807,
+        "height": 1191,
+        "alt": "Fourier GRW, three-quarter view on its mobile base with grippers",
+        "credit": "Image: Fourier",
+        "provenance": "ops/media/robots/fourier-grw/PROVENANCE.md"
+      }
+    },
+    "237": {
+      "recorded": {
+        "Lab": "Robotera",
+        "Robot": "M7"
+      },
+      "image": {
+        "src": "/assets/robots/robotera-m7/robotera-m7-full-body.png",
+        "width": 382,
+        "height": 572,
+        "alt": "RobotEra Star M7, full robot on its extended mobile base",
+        "credit": "Image: RobotEra",
+        "provenance": "ops/media/robots/robotera-m7/PROVENANCE.md"
+      }
+    },
+    "239": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Panda"
+      },
+      "image": {
+        "src": "/assets/robots/ubtech-panda/ubtech-panda-full-body.png",
+        "width": 827,
+        "height": 1620,
+        "alt": "UBTECH Panda, front and rear views of the complete biped",
+        "credit": "Image: UBTECH",
+        "provenance": "ops/media/robots/ubtech-panda/PROVENANCE.md"
+      }
+    },
+    "243": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Walker C1"
+      },
+      "image": {
+        "src": "/assets/robots/ubtech-walker-c1/ubtech-walker-c1-full-body.png",
+        "width": 942,
+        "height": 2179,
+        "alt": "UBTECH Walker C1, front and rear views of the complete biped",
+        "credit": "Image: UBTECH",
+        "provenance": "ops/media/robots/ubtech-walker-c1/PROVENANCE.md"
+      }
+    },
+    "245": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Cruzr S2"
+      },
+      "image": {
+        "src": "/assets/robots/ubtech-cruzr-s2/ubtech-cruzr-s2-full-body.png",
+        "width": 1339,
+        "height": 850,
+        "alt": "UBTECH Cruzr S2, complete wheeled robot, front and rear views",
+        "credit": "Image: UBTECH",
+        "provenance": "ops/media/robots/ubtech-cruzr-s2/PROVENANCE.md"
+      }
+    },
+    "252": {
+      "recorded": {
+        "Lab": "Unitree",
+        "Robot": "G1+"
+      },
+      "image": {
+        "src": "/assets/robots/unitree-g1-plus/unitree-g1-plus-full-body.png",
+        "width": 1102,
+        "height": 1876,
+        "alt": "Unitree G1+ full-body technical rendering with translucent limb covers",
+        "credit": "Image: Unitree",
+        "provenance": "ops/media/robots/unitree-g1-plus/PROVENANCE.md"
+      }
+    },
+    "256": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Cruzr Y1"
+      },
+      "image": {
+        "src": "/assets/robots/ubtech-cruzr-y1/ubtech-cruzr-y1-full-body.png",
+        "width": 1800,
+        "height": 1083,
+        "alt": "UBTECH Cruzr Y1, front and rear views of the robot on its wheeled base",
+        "credit": "Image: UBTECH",
+        "provenance": "ops/media/robots/ubtech-cruzr-y1/PROVENANCE.md"
+      }
+    },
+    "263": {
+      "recorded": {
+        "Lab": "Minerva Humanoids",
+        "Robot": "Roger"
+      },
+      "image": {
+        "src": "/assets/robots/minerva-roger/minerva-roger-full-body.webp",
+        "width": 674,
+        "height": 1800,
+        "alt": "Minerva Humanoids Roger, full-body white development platform, three-quarter view",
+        "credit": "Image: Minerva Humanoids",
+        "provenance": "ops/media/robots/minerva-roger/PROVENANCE.md"
+      }
     }
   }
 }

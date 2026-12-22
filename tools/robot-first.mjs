@@ -1,3 +1,4 @@
+import {renderFieldCases} from './field-cases.mjs';
 import {readFileSync} from 'node:fs';
 import {previewGraph} from './relations.mjs';
 import {robotDisplayName} from './robot-presentation.mjs';
@@ -12,6 +13,14 @@ const stage = rows=>{
   if(has('planned'))return 'plan';
   return 'other';
 };
+function caseEvidence(cases){
+  const operation=cases.filter(x=>x.status==='operation').length;
+  const customer=cases.filter(x=>x.rows.some(r=>r.verification_status==='customer_confirmed'&&r.organization_role==='customer_operator')).length;
+  const vendors=cases.filter(x=>x.status!=='operation'&&x.rows.some(r=>r.operational_status==='vendor_claimed_operational')).length;
+  const countries=unique(cases.flatMap(x=>x.rows.map(r=>r.country)).filter(x=>x&&!unknown.test(x)));
+  return {operation,customer,vendors,countries,trial:cases.filter(c=>c.status==='pilot').length};
+}
+const byCaseCount=(a,b)=>b.cases.length-a.cases.length||b.evidence.operation-a.evidence.operation||b.evidence.customer-a.evidence.customer||a.id-b.id;
 const catalogue = new WeakMap();
 export function robotIndex(model){
   if(catalogue.has(model))return catalogue.get(model);
@@ -31,15 +40,11 @@ export function robotIndex(model){
       (direct.length?cases:family_cases).push({id:c.id,path:'/deployments/'+c.slug+'/',status:stage(rows),rows,mixed});
     }
     const integrators=model.integrators.providers.filter(p=>p.links.robots.some(x=>x.id===rb.id)).map(p=>p.display_name||p.name);
-    const operation=cases.filter(x=>x.status==='operation').length;
-    const customer=cases.filter(x=>x.rows.some(r=>r.verification_status==='customer_confirmed'&&r.organization_role==='customer_operator')).length;
-    const vendors=cases.filter(x=>x.status!=='operation'&&x.rows.some(r=>r.operational_status==='vendor_claimed_operational')).length;
-    const countries=unique(cases.flatMap(x=>x.rows.map(r=>r.country)).filter(x=>x&&!unknown.test(x)));
-    const evidence={operation,customer,vendors,countries,trial:cases.filter(c=>c.status==='pilot').length};
+    const evidence=caseEvidence(cases);
     const components=parts.filter(p=>Number(p.robot_model_id)===rb.id);
     const terms=offers.filter(o=>o.model_refs.some(x=>x.kind==='humanoid'&&x.id===rb.id&&x.scope==='exact_model')).map(o=>({id:o.offer_id,mode:o.modality_label,url:o.enquiry_url,status:o.offer_status}));
     return {id:rb.id,name:robotDisplayName(rb.name),lab:rb.lab,path:rb.path,identified:!classed.has(rb.id),cases,family_cases,integrators,evidence,components,terms};
-  }).sort((a,b)=>b.cases.length-a.cases.length||b.evidence.operation-a.evidence.operation||b.evidence.customer-a.evidence.customer||a.id-b.id);
+  }).sort(byCaseCount);
   const result={version:1,snapshot:model.depSnapshot,method:'One deployment ID per model. The strongest reported stage in model-linked records is historical. Operation excludes supplier-only operational claims. Pilot includes tests. Family-only evidence stays separate. Integrators name the platform. No certification or endorsement is implied.',robots};
   catalogue.set(model,result);return result;
 }
@@ -71,24 +76,35 @@ function photo(rb,priority=false){
   const i=rb.present?.image;
   return i?`<img src="${esc(rb.id===35&&i.fallback?i.fallback:i.src)}" loading="${priority?'eager':'lazy'}" decoding="async" width="${i.width}" height="${i.height}" alt="${esc(i.alt)}" title="${esc(i.credit)}">`:'<span class="rf-missing">Photo unavailable</span>';
 }
+// The catalogue stores Digit 5. The public cases name Digit without a generation.
+// Keep the original model and its precise evidence in the API and on its profile.
+const isDigit = p => p.id===6 && p.lab==='Agility' && p.name==='Digit 5' && p.family_cases.length>0;
+function storefrontEntry(p){
+  if(!isDigit(p))return p;
+  const cases=[...p.cases,...p.family_cases];
+  return {...p,name:'Digit',family:true,modelCount:p.cases.length,cases,evidence:caseEvidence(cases)};
+}
 export function storefront(model){
-  const list=robotIndex(model).robots.filter(r=>r.identified);
+  const list=robotIndex(model).robots.filter(r=>r.identified).map(storefrontEntry).sort(byCaseCount);
   const cards=list.map((p,i)=>{
     const rb=model.robotById.get(p.id),n=p.cases.length,e=p.evidence;
     const count=p.family_cases.length;
-    return `<article class="rf-card" data-count="${n}" data-operating="${e.operation}" data-customer="${e.customer}">
-<a class="rf-open" href="${p.path}"><span class="rf-photo">${photo(rb,i<4)}</span>
-<span class="rf-maker">${esc(p.lab)}</span><strong class="rf-name">${esc(p.name)}</strong>
-<span class="rf-price" title="${esc(rb.record['Price / availability'])}">${esc(priceText(rb.record))}</span></a>
-<a class="rf-stat" href="${p.path}#field-cases"><b>${n}</b> deployment ${n===1?'case':'cases'} <span aria-hidden="true">↗</span></a>
+    const target=p.family?'#rf-family':'#field-cases';
+    const price=p.family?'RaaS · price undisclosed':priceText(rb.record);
+    const description=p.family?'GXO contracted Digit as a service. The image shows Digit 5.':rb.record['Price / availability'];
+    return `<article class="rf-card" data-model="${p.family?p.modelCount:n}" data-count="${n}" data-operating="${e.operation}" data-customer="${e.customer}">
+<a class="rf-open" href="${p.path}${p.family?target:''}"><span class="rf-photo">${photo(rb,i<3)}</span>
+<span class="rf-maker">${p.family?'Agility Robotics':esc(p.lab)}</span><strong class="rf-name">${esc(p.name)}</strong>
+<span class="rf-price" title="${esc(description)}">${esc(price)}</span></a>
+<a class="rf-stat" href="${p.path}${target}"><b>${n}</b> ${p.family?'family ':''}deployment ${n===1?'case':'cases'} <span aria-hidden="true">↗</span></a>
 <div class="rf-meter" aria-hidden="true">${Array.from({length:Math.max(1,list[0].cases.length)},(_,k)=>`<i class="${k<e.operation?'in-use':k<n?'logged':''}"></i>`).join('')}</div>
 <dl>${[['Reported in operation',e.operation],['Pilots & tests',e.trial],['Integrators naming it',p.integrators.length]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-${count?`<a href="${p.path}#rf-family">${count} more at family level</a>`:e.vendors?`<small>${e.vendors} with supplier claims of operation</small>`:''}</article>`;
+${p.family?`<small><a href="${p.path}#rf-spec">Digit 5 pictured</a> · All generations counted</small>`:count?`<a href="${p.path}#rf-family">${count} more at family level</a>`:e.vendors?`<small>${e.vendors} with supplier claims of operation</small>`:''}</article>`;
   }).join('');
-  return `<section class="rf-store" id="robot-index"><div class="rf-toolbar"><h2>${list.length} humanoids</h2><a href="/humanoids/#compare">Compare models ↗</a><label hidden id="rf-filter">Show <select><option value="all">Most deployment cases first</option><option value="operating">Reported in operation</option><option value="customer">With customer confirmation</option><option value="count">With model evidence</option></select></label></div>
-<p class="rf-caption">Cases include plans and trials. Green marks reported operation. Family-only evidence is counted separately. <a href="#rf-method">How to read this</a></p>
+  return `<section class="rf-store" id="robot-index"><div class="rf-toolbar"><h2>${list.length} humanoids</h2><a href="/humanoids/#compare">Compare models ↗</a><label hidden id="rf-filter">Show <select><option value="all">Most deployment cases first</option><option value="operating">Reported in operation</option><option value="customer">With customer confirmation</option><option value="model">With model evidence</option></select></label></div>
+<p class="rf-caption">Cases include plans and trials. Green marks reported operation. Digit is shown as a family. Other counts refer to individual models. <a href="#rf-method">How to read this</a></p>
 <div class="rf-grid">${cards}</div><button hidden class="rf-more" type="button">Show more models</button><span class="rf-tally" role="status"></span>
-<details id="rf-method"><summary>How to read these numbers</summary><p>${esc(robotIndex(model).method)} Counts describe catalogue coverage. Zero means no matching evidence here. A case may span several sites or units. A supplier claim alone does not establish operation. Ties use operation, then customer reports, then catalogue ID. Prices are indications only. Check the version, seller, date and conditions on the profile.</p></details></section>`;
+<details id="rf-method"><summary>How to read these numbers</summary><p>${esc(robotIndex(model).method)} The Digit card counts each case once across generations. Its profile separates family evidence from records specific to Digit 5. Counts describe catalogue coverage. Zero means no matching evidence here. A case may span several sites or units. A supplier claim alone does not establish operation. Ties use operation, then customer reports, then catalogue ID. Prices are indications only. Check the version, seller, date and conditions on the profile.</p></details></section>`;
 }
 
 export const serviceLinks = `<div class="rf-services"><a href="/robot-deployment-report/">Request a deployment report ↗</a><a href="/industrial-diversification/">Request a diversification report ↗</a><a href="/planner/">Planner</a></div>`;
@@ -101,7 +117,7 @@ const groups=[
 ];
 export function profileIntro(rb,p,shortcut){
   const r=rb.record,e=p.evidence;
-  return `<nav class="rf-nav"><a href="#rf-spec">Specifications</a><a href="#field-cases">Deployments (${p.cases.length})</a><a href="#rf-operate">Buying & support</a><a href="#rf-links">Ecosystem</a><a href="#company">Manufacturer</a><a href="#sources-checks">Sources</a></nav>
+  return `<nav class="rf-nav"><a href="#rf-spec">Specifications</a>${isDigit(p)?`<a href="#rf-family">Digit family (${p.family_cases.length+p.cases.length})</a>`:''}<a href="#field-cases">${isDigit(p)?'Digit 5 cases':'Deployments'} (${p.cases.length})</a><a href="#rf-operate">Buying & support</a><a href="#rf-links">Ecosystem</a><a href="#company">Manufacturer</a><a href="#sources-checks">Sources</a></nav>
 <section id="rf-spec"><div class="rf-lead"><div><a href="${rb.maker?.path||'#company'}" class="rf-maker">${esc(r.Country)} · Manufacturer ↗</a>
 <h1 class="robot-title">${esc(p.name)} <em>by ${esc(p.lab)}</em></h1>${shortcut}
 <p class="rf-price">${esc(r['Price / availability']||'No price or commercial terms documented.')}</p>
@@ -115,7 +131,7 @@ ${serviceLinks}</section>
 }
 export function profileAfter(rb,p){
   const all=[...p.cases,...p.family_cases], mixed=all.flatMap(x=>x.mixed);
-  const family=p.family_cases.length?`<section id="rf-family"><h2>Family evidence · ${p.family_cases.length}</h2><p>These cases concern the product line or another configuration. They do not establish use of this version.</p><ul>${p.family_cases.map(c=>`<li><a href="${c.path}">${esc(c.rows[0].organization_name)} · ${esc(c.rows[0].robot_model)}</a> · ${esc(c.rows[0].task_category?.replaceAll('_',' '))}</li>`).join('')}</ul></section>`:'';
+  const family=isDigit(p)?renderFieldCases({name:'Digit', cases:all, familyOf:p.name, modelCount:p.cases.length}):p.family_cases.length?`<section id="rf-family"><h2>Family evidence · ${p.family_cases.length}</h2><p>These cases concern the product line or another configuration. They do not establish use of this version.</p><ul>${p.family_cases.map(c=>`<li><a href="${c.path}">${esc(c.rows[0].organization_name)} · ${esc(c.rows[0].robot_model)}</a> · ${esc(c.rows[0].task_category?.replaceAll('_',' '))}</li>`).join('')}</ul></section>`:'';
   const terms=p.terms.map(x=>`<a href="/offers/#${esc(x.id)}">${esc(x.mode)} · ${esc(x.status)}</a>`);
   const rels=p.components.map(c=>`<li>${esc(c.component_name||c.transmission_mechanism||c.joint_or_subsystem)} · ${esc(c.configuration_kind?.replaceAll('_',' '))} · <a href="${esc(c.sources[0].url)}">Evidence</a></li>`);
   return `<p class="rf-caption">We review published sources and ask operators, integrators and manufacturers to confirm the task, results and limits. <a href="/deployments/document-a-deployment/">Submit evidence or correct a case ↗</a></p>${family}${mixed.length?`<h3>Working alongside other robots</h3>${mixed.map(m=>`<a href="${esc(m.path)}">${esc(m.title)}</a>`).join(' · ')}`:''}
