@@ -8513,24 +8513,6 @@
         "org_kunimori"
       ]
     },
-    "org_not_disclosed_conveyor_automation_technologies_customer": {
-      "slugs": [
-        "not-disclosed-conveyor-automation-technologies-customer"
-      ],
-      "robots": [],
-      "organization_ids": [
-        "org_not_disclosed_conveyor_automation_technologies_customer"
-      ]
-    },
-    "org_not_disclosed_european_lighting_manufacturer": {
-      "slugs": [
-        "not-disclosed-european-lighting-manufacturer"
-      ],
-      "robots": [],
-      "organization_ids": [
-        "org_not_disclosed_european_lighting_manufacturer"
-      ]
-    },
     "org_oakland_university_and_us_army": {
       "slugs": [
         "oakland-university-and-us-army"

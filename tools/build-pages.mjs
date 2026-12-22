@@ -267,8 +267,9 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   const projection = read('data/public/projection.json');
   const makerOf = new Map(graph.robots.map((r) => [r.id, r.maker]));
   const previewNames = new Map(graph.companies.map((c) => [c.id, c.names]));
-  // Every company of the projection, with its slug from server/src/public/projection.js.
-  const companies = projection.companies.map((c) => ({ ...c, names: previewNames.get(c.id) ?? [c.name] }));
+  // Anonymous customer labels identify cases, not companies. Keep the underlying records.
+  const anonymousCustomers = projection.companies.filter(c => c.id.startsWith('org_not_disclosed_') && !c.robots?.length && !c.as_maker);
+  const companies = projection.companies.filter(c => !anonymousCustomers.includes(c)).map((c) => ({ ...c, names: previewNames.get(c.id) ?? [c.name] }));
   const companyById = new Map();
   for (const c of companies) { companyById.set(c.id, c); for (const o of c.organization_ids || []) if (!companyById.has(o)) companyById.set(o, c); }
 
@@ -473,7 +474,7 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   }
 
   const companyByName = (n) => byName.get(companyNameKey(n)) ?? null;
-  return { cases, caseLinks, integrators, providerCompany, companyByName, robots, robotById, companies, companyById, otherRobots, directory, stocks, cm, makerPath, snapshot: exported.snapshot, depSnapshot: depPreview.snapshot, depTotal, depPreview: depPreview.rows, totals: projection.totals, aggregates: projection.aggregates, projSnapshot: projection.snapshot, previewSnapshot: read('data/preview/index.json').snapshot };
+  return { anonymousCustomers, cases, caseLinks, integrators, providerCompany, companyByName, robots, robotById, companies, companyById, otherRobots, directory, stocks, cm, makerPath, snapshot: exported.snapshot, depSnapshot: depPreview.snapshot, depTotal, depPreview: depPreview.rows, totals: projection.totals, aggregates: projection.aggregates, projSnapshot: projection.snapshot, previewSnapshot: read('data/preview/index.json').snapshot };
 }
 
 // ---------- layout ----------
@@ -2279,6 +2280,13 @@ export function companySearchDocuments(model = publicModel()) {
 export function buildPages(registry = readRegistry()) {
   const model = publicModel(registry);
   const files = agentDiscoveryFiles(SITE, API_ORIGIN, { answers: answers(model).answers.map((a) => ({ label: a.question, path: a.path, markdown: a.markdown, summary: a.description })) });
+  // The home adoption table and D1 search can link directly to a projection slug.
+  for (const customer of model.anonymousCustomers) {
+    const ids = new Set(model.depPreview.filter(r => r.organization_id === customer.id).map(r => r.deployment_id));
+    const matches = model.cases.filter(c => ids.has(c.id));
+    const to = matches.length === 1 ? casePath(matches[0]) : '/deployments/';
+    files.set(`companies/${customer.slug}/index.html`, redirectPage(to, 'deployment evidence'));
+  }
   files.set('data/companies/search.json', JSON.stringify({ version: 1, documents: companySearchDocuments(model) }) + '\n');
   for (const rb of model.robots) {
     files.set(`${rb.path.slice(1)}index.html`, robotPage(rb, model));
