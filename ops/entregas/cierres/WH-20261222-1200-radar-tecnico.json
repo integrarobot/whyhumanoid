@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261222-1200-radar-tecnico",
+  "tarea": "Ampliar la información técnica de los robots a partir de las decisiones que afectan a sus despliegues",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-22T12:00:26+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Búsqueda en Humanoids por componente, versión y tarea. Nueve perfiles enlazan 34 comprobaciones con 17 fuentes.",
+    "Cada comprobación distingue lo documentado, la implicación para el despliegue y la pregunta abierta. Se conserva la separación entre piezas, opciones y unidades instaladas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Radar técnico",
+      "url": "https://whyhumanoid.com/humanoids/#technical-radar"
+    },
+    {
+      "etiqueta": "Despiece de la actualización de OpenArm",
+      "url": "https://whyhumanoid.com/humanoids/enactic-openarm-2-0-arms-25/#radar-gripper-parts"
+    },
+    {
+      "etiqueta": "Cambios en la muñeca de Figure",
+      "url": "https://whyhumanoid.com/humanoids/figure-figure-03-30/#radar-wrist-electronics"
+    }
+  ],
+  "despliegue": [
+    "PR 1071. CI 51034657664. Fusión dc13e21d3af866703464bdb7b34c61e2a2ffbad5. Pages 51039766879."
+  ],
+  "verificaciones": [
+    "Comprobados el índice, las nueve secciones de perfil, JSON, CSS y JavaScript en producción.",
+    "Pruebas a 320 píxeles sin JavaScript y a 390 y 1366 con JavaScript. Validación de campos, referencias y enlaces."
+  ],
+  "pendientes": [
+    "Cobertura inicial. El filtro requiere JavaScript. El nuevo análisis editorial aún no cuenta con proyección nativa en API y MCP."
+  ],
+  "siguiente_accion": "Codex revisa las fuentes en las conciliaciones existentes y prioriza las fichas con casos documentados sin información técnica suficiente."
+}
