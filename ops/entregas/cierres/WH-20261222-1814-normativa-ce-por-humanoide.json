@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261222-1814-normativa-ce-por-humanoide",
+  "tarea": "Integrar normativa y evidencia CE en las fichas de whyhumanoid",
+  "origen": "Javier Martín, 2026-12-22",
+  "fecha": "2026-12-22T18:14:23+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Estado CE junto a las especificaciones y apartado Regulations en 263 fichas. El pie enlaza 27 referencias y un índice que devuelve al robot.",
+    "Investigados los 243 pendientes. Cuatro declaraciones en dos fichas y afirmaciones del fabricante en otras cuatro."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Normativa",
+      "url": "https://whyhumanoid.com/regulations/"
+    },
+    {
+      "etiqueta": "Iggy Rob",
+      "url": "https://whyhumanoid.com/humanoids/igus-iggy-rob-42/#regulations"
+    }
+  ],
+  "despliegue": [
+    "PR 1087 con CI favorable. https://github.com/integrarobot/whyhumanoid/actions/runs/51112270619/job/157835479202. Pages verificado en 46647e845151f6b4514cfc3b96b2a62326926eb9."
+  ],
+  "verificaciones": [
+    "Lectura completa del maestro. Contrastadas 263 fichas y otros diez recursos públicos. Pruebas a 320, 390, 768 y 1366 píxeles y consulta sin JavaScript."
+  ],
+  "pendientes": [
+    "35 revisiones incompletas. Ninguna placa física inspeccionada. La evidencia disponible no acredita la seguridad de una tarea compartida."
+  ],
+  "siguiente_accion": "Contrastar la declaración firmada, placa e instrucciones de la versión suministrada antes de evaluar su uso en planta."
+}
