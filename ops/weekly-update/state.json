@@ -881,7 +881,8 @@
         }
       },
       "editorial_send_states_unchanged": true
-    }
+    },
+    "ops/weekly-update/runs/2026-12-22-arturito-plan.json"
   ],
   "handoffs": [
     {
@@ -9633,6 +9634,81 @@
       },
       "known_pending": [
         "Routine operation and independent performance measurements remain unconfirmed."
+      ]
+    },
+    {
+      "plan_id": "WP-20261222-tienda-inglesa-arturito",
+      "plan": "ops/weekly-update/plans/WP-20261222-tienda-inglesa-arturito.json",
+      "editions": [
+        "source:2026-12-22:tienda-inglesa-arturito"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 1,
+      "cells": 47,
+      "private_cells": 47,
+      "public_plan_sha256": "ddf33f653a3ab57dec0d6ce0b134baba9d9ca93c1e967730c53ed7ed3df26448",
+      "private_payload": {
+        "sha256": "9144b6c53b49f1cf280b3ecd1c0ac52db842501dc5c6333835f8517eb92a3389",
+        "channel": "Private local writer payload outside Git"
+      },
+      "scope": "One developer-reported in-store demonstration case. No confirmed pilot, routine/commercial operation, model link, metrics, outreach or newsletter. No changes to other worksheets.",
+      "source_basis": "2026-12-22T16:36:54.556Z",
+      "preparation_required": true,
+      "preparation_request": {
+        "sheet": "Deployments",
+        "columns": "A:AU",
+        "slots": 1,
+        "reason": "Append after prior exclusive queue owners; fresh live capacity, table, column types and validation must be read. The current target is provisional and not reserved.",
+        "additional_dropdown_options_if_required": {
+          "task_category": [
+            "customer_assistance"
+          ],
+          "source_type": [
+            "social_media_post"
+          ]
+        },
+        "preserve": "Every previous value, dropdown option, native format, chip, link, note and table column. No whole-sheet rewrite or wider schema migration."
+      },
+      "local_simulation": {
+        "previous_records_preserved": 815,
+        "other_tabs_preserved": 74,
+        "new_records": 1,
+        "new_cases": 1,
+        "cells_checked": 47,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "local_http_mcp_queries_passed": 3,
+        "normal_scoped_import_changes": {
+          "deployments": {
+            "added": 1,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 815
+          },
+          "entities": {
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 33
+          },
+          "evidence-links": {
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 15
+          }
+        },
+        "native_or_D1_operation": false
+      },
+      "editorial_review": {
+        "reviewer": "Claude",
+        "verdict": "approve",
+        "scope": "Public-source content only; no native access or release permission. Minor precision edits applied without changing evidence, phase or scope."
+      },
+      "next": "Await the exclusive writer/import queue turn. Re-export and reconcile after preceding batches; inspect live table/validation and do the bounded preparation only when owner. Rebase and review this still-unwritten plan against that prepared source before applying, because its row is not reserved. Verify the reviewed main plan/payload hashes, write/reread once, then normal reviewed publication, scoped deployments import and actual web/API/MCP checks. Never replay a completed import or mark this source processed before completion.",
+      "known_pending": [
+        "No native write, actual readback, production import or published case yet.",
+        "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
       ]
     }
   ]
