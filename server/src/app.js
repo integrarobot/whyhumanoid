@@ -369,7 +369,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['POST', /^\/v1\/contact$/, (request, now) => submitContact(request, { db, config, mailer, now })],
     // Why Humanoid? Daily (2 Dec 2026): double opt-in signup and its confirmation (server/src/newsletter/).
     ['POST', /^\/v1\/newsletter\/subscribe$/, (request, now) => subscribeNewsletter(request, { db, config, mailer, now })],
-    ['POST', /^\/v1\/newsletter\/confirm$/, (request, now) => confirmNewsletter(request, { db, config, provider: newsletterProvider, now, waitUntil, log })],
+    ['POST', /^\/v1\/newsletter\/confirm$/, (request, now) => confirmNewsletter(request, { db, config, mailer, provider: newsletterProvider, now, waitUntil, log })],
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
     ['GET', /^\/v1\/reports\/automation$/, async () => {
       const schema=await db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('report_automation_jobs','report_automation_evidence')").first();

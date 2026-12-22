@@ -116,11 +116,29 @@ async function readSignup(request) {
   throw new HttpError(415, 'json_required');
 }
 
+const guideUrl = 'https://whyhumanoid.com/assets/humanoid-robots-the-opportunity.pdf';
+const guideLink = 'Download Humanoid Robots: The Opportunity (PDF)\n' + guideUrl;
+async function welcome(mailer, email, key, log) {
+  if (!mailer?.configured) return;
+  const message = {
+    to: email, subject: 'Your free guide from whyhumanoid',
+    text: `Thanks for confirming your subscription to whyhumanoid Daily.\n\n${guideLink}\n\nJavier Martín explores how to work, start a business or invest in robotics and physical AI. This is the November 2026 edition.\n\nYou can unsubscribe in any briefing. For help, contact ${SUPPORT_EMAIL}.`,
+    idempotencyKey: 'daily-guide-' + key,
+  };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { await mailer.send(message); return; }
+    catch {
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
+  }
+  log.error?.('newsletter guide delivery failed');
+}
+
 const confirmationEmail = (link) => ({
   subject: 'Confirm your Why Humanoid? Daily subscription',
   text:
     'Please confirm that you want to receive Why Humanoid? Daily, the weekday email briefing on humanoid robots and physical AI.\n\n' +
-    `Confirm your subscription:\n${link}\n\n` +
+    `Confirm your subscription to receive your free PDF guide:\n${link}\n\n` +
     'The link works once and expires in 48 hours. If you did not ask for this, ignore this email: the address will not be added to the list.\n\n' +
     'Every briefing includes a link to unsubscribe. How we handle your data: https://whyhumanoid.com/privacy/\n\n' +
     `Help: ${SUPPORT_EMAIL}`,
@@ -129,7 +147,7 @@ const alreadyConfirmedEmail = () => ({
   subject: 'Your Why Humanoid? Daily subscription',
   text:
     'Someone, probably you, asked to subscribe this address to Why Humanoid? Daily. This address has already confirmed its subscription, so nothing has changed and no action is needed.\n\n' +
-    `If you unsubscribed earlier and want to receive the briefing again, write to ${SUPPORT_EMAIL}.`,
+    `${guideLink}\n\nIf you unsubscribed earlier and want to receive the briefing again, write to ${SUPPORT_EMAIL}.`,
 });
 
 // POST /v1/newsletter/subscribe: JSON from the page's script, or a form post (no JavaScript) answered with 303.
@@ -309,7 +327,7 @@ export async function syncSubscriber({ db, provider, email, list, now }) {
 // as the atomic D1 confirmation is done; the provider sync runs in the background (waitUntil), and the scheduled
 // retry is the safety net. A confirmed token is kept as a hash until its original expiry, so posting it again (a lost
 // answer, a second click) gets a generic already_confirmed instead of a false "invalid or expired".
-export async function confirmNewsletter(request, { db, config, provider, now, waitUntil = null, log = console }) {
+export async function confirmNewsletter(request, { db, config, mailer, provider, now, waitUntil = null, log = console }) {
   requireSiteOrigin(request, config.allowedOrigins);
   requireJson(request);
   const body = await readJson(request, BODY_LIMIT);
@@ -334,6 +352,10 @@ export async function confirmNewsletter(request, { db, config, provider, now, wa
     if (done) return privateJson(200, { ok: true, status: 'already_confirmed', message: 'This subscription is already confirmed. No further action is needed.' });
     return invalid();
   }
+  // Only the winner of the atomic pending-to-confirmed transition sends the guide.
+  const delivery = welcome(mailer, row.email, tokenHash, log);
+  if (waitUntil) waitUntil(delivery);
+  else await delivery;
   await event(db, row.email, row.list, 'confirmed', now, row.consent_version);
   if (!provider?.configured) {
     await syncSubscriber({ db, provider, email: row.email, list: row.list, now });

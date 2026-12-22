@@ -38,6 +38,7 @@ export function renderDailySignup({ variant = 'news' } = {}) {
 <p class="ds-eyebrow">Why Humanoid? Daily</p>
 <h2 id="ds-h">Robotics, in your inbox.</h2>
 <p class="ds-about">A source-linked briefing on humanoid robotics and physical AI. Free, Monday to Friday at 14:00, Madrid time.</p>
+<p class="ds-about"><strong>Get the free PDF guide <em>Humanoid Robots: The Opportunity</em>.</strong> Confirm your subscription and we’ll email you a download link.</p>
 </div>
 <form class="ds-form" id="ds-form" method="post" action="${SUBSCRIBE_API_PATH}">
 ${fields(`<div class="ds-actions">${submit('Subscribe free')}<a class="ds-sample" href="${SAMPLE_HREF}">Read the latest briefing</a></div>`)}
@@ -49,6 +50,7 @@ ${fields(`<div class="ds-actions">${submit('Subscribe free')}<a class="ds-sample
 <p class="ds-eyebrow">Email briefing</p>
 <h2 id="ds-h">Get Why Humanoid? Daily</h2>
 <p class="ds-about">A short email on humanoid robots and physical AI, with the source of every story. Free, Monday to Friday at 14:00, Madrid time.</p>
+<p class="ds-about"><strong>Get the free PDF guide <em>Humanoid Robots: The Opportunity</em>.</strong> Confirm your subscription and we’ll email you a download link.</p>
 <form class="ds-form" id="ds-form" method="post" action="${SUBSCRIBE_API_PATH}">
 ${fields(submit())}
 </form>
