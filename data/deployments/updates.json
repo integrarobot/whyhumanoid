@@ -2,7 +2,7 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-22T08:59:29.782Z",
+ "exported_at": "2026-12-22T16:32:34.838Z",
  "counts": {
   "updates": 348,
   "cases": 223,
@@ -11,8 +11,8 @@
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_L1aZIhbbOf1j9IP4",
-  "at": "2026-12-22T09:04:49.000Z",
+  "import_run": "imp_Yv84jgPYknH-GvNY",
+  "at": "2026-12-22T16:35:19.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [

@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-22T08:59:29.782Z",
+   "snapshot": "2026-12-22T16:32:34.838Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 403,
+  "all": 404,
   "humanoid": 154,
-  "other": 130,
+  "other": 131,
   "both": 3,
   "not_established": 122,
-  "deployment_cases": 375,
+  "deployment_cases": 376,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -24253,6 +24253,67 @@
    },
    "first_date": null,
    "last_date": null
+  },
+  {
+   "entry_id": "dep_asylon_robins_c130",
+   "kind": "deployment_case",
+   "title": "U.S. Air Force · Asylon Robotics Aerial drones and ground robots",
+   "path": "/deployments/asylon-robins-c130/",
+   "deployment_case": {
+    "deployment_id": "dep_asylon_robins_c130",
+    "path": "/deployments/asylon-robins-c130/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "U.S. Air Force"
+   ],
+   "robots": [
+    {
+     "name": "Asylon Robotics Aerial drones and ground robots",
+     "scope": "other",
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Asylon Robotics|Aerial drones and ground robots",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "aerospace_defense"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-21",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-21",
+   "last_date": "2026-12-21"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

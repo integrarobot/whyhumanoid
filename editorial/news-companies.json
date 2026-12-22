@@ -107,7 +107,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "int_asylonrobotics.com",
+          "company": "mfr_asylon_robotics",
           "company_path": "/companies/asylon-robotics/",
           "relation": "subject"
         }
@@ -1873,7 +1873,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "int_asylonrobotics.com",
+          "company": "mfr_asylon_robotics",
           "company_path": "/companies/asylon-robotics/",
           "relation": "subject",
           "note": "Contract party"
@@ -2477,7 +2477,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "int_asylonrobotics.com",
+          "company": "mfr_asylon_robotics",
           "company_path": "/companies/asylon-robotics/",
           "relation": "subject",
           "note": "Asylon is the named contract recipient and integration provider."
