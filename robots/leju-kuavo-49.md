@@ -54,6 +54,7 @@ Kuavo is a family: height, weight, speed and battery here match the KUAVO 4 Pro 
 - [BAIC Off-Road Vehicle (北汽越野车)](https://whyhumanoid.com/deployments/leju-kuavo-baic-offroad/)
 - [NIO](https://whyhumanoid.com/deployments/leju-kuavo-nio-poc/)
 - [Jiangsu Hengtong (江苏亨通)](https://whyhumanoid.com/deployments/leju-kuavo-hengtong/)
+- [Not disclosed (Qianhai Shengang Hui business park operator)](https://whyhumanoid.com/deployments/leju-kuavo-qianhai-shenzhen-2026/)
 
 ## Sources and checks
 

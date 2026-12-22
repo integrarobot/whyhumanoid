@@ -132,6 +132,18 @@
       "names": [
         "XPeng"
       ]
+    },
+    "Sunday": {
+      "name": "Sunday",
+      "names": [
+        "Sunday Robotics"
+      ]
+    },
+    "AiMOGA": {
+      "name": "AiMOGA",
+      "names": [
+        "AiMOGA (Chery)"
+      ]
     }
   },
   "robots": {
@@ -237,7 +249,9 @@
       ],
       "family": [
         "Kuavo 5-W",
-        "Kuavo 5W"
+        "Kuavo 5W",
+        "Kuavo 5",
+        "Kuavo 4 Pro"
       ],
       "note": "Kuavo variants such as 5-W are the same model line."
     },
@@ -340,6 +354,62 @@
         "G1-D"
       ],
       "note": "Reviewed 22 Dec 2026 against the catalogue and deployment wording. Match only within this maker."
+    },
+    "240": {
+      "lab": "Ubtech",
+      "robot": "UWORLD U1 Pro",
+      "note": "The source records U1 Pro and UWORLD U1 series together.",
+      "model": [
+        "U1 Pro"
+      ]
+    },
+    "33": {
+      "lab": "GAC Group",
+      "robot": "GoMate",
+      "note": "Reviewed 22 Dec 2026. A related configuration or an unspecified version only supports a family link.",
+      "family": [
+        "GoMate Mini"
+      ]
+    },
+    "222": {
+      "lab": "AiMOGA",
+      "robot": "Mornine M1",
+      "note": "Reviewed 22 Dec 2026. A related configuration or an unspecified version only supports a family link.",
+      "family": [
+        "Mornine"
+      ]
+    },
+    "86": {
+      "lab": "Tesla",
+      "robot": "Optimus Gen 2",
+      "note": "Reviewed 22 Dec 2026. A related configuration or an unspecified version only supports a family link.",
+      "family": [
+        "Optimus"
+      ]
+    },
+    "204": {
+      "lab": "X-Humanoid",
+      "robot": "Tien Kung 3.0",
+      "note": "Reviewed 22 Dec 2026. A related configuration or an unspecified version only supports a family link.",
+      "family": [
+        "Tien Kung"
+      ]
+    },
+    "2": {
+      "lab": "AeiROBOT",
+      "robot": "Alice",
+      "note": "Reviewed 22 Dec 2026. A related configuration or an unspecified version only supports a family link.",
+      "family": [
+        "ALICE M2"
+      ]
+    },
+    "143": {
+      "lab": "Agibot",
+      "robot": "A2 (A2 Ultra / A2 Lite)",
+      "note": "Reviewed 22 Dec 2026. A related configuration or an unspecified version only supports a family link.",
+      "family": [
+        "A2-W"
+      ]
     }
   }
 }

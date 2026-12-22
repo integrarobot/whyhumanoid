@@ -41,6 +41,10 @@ Beta participation is not general retail or routine commercial operation. The ti
 - [LinkedIn](<https://www.linkedin.com/company/sundayrobotics/>)
 - [YouTube](<https://www.youtube.com/@SundayRobotics>)
 
+## Public deployment cases
+
+- [Not disclosed (Sunday Founding Family beta households)](https://whyhumanoid.com/deployments/sunday-memo-founding-family-beta-2026/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-10-29
