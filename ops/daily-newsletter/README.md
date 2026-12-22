@@ -20,7 +20,7 @@ dedicated retry trigger. It does not create, schedule or send briefings and does
    32-byte token (48-hour expiry) and emails `https://whyhumanoid.com/news/confirm/#t=<token>` through the existing
    transactional mailer (`RESEND_API_KEY`, `EMAIL_FROM`). The answer is always the same `202 {ok:true,status:'check_inbox'}`
    (or the 303), whether the address is new, pending or already confirmed. A confirmed address is never downgraded:
-   it gets a short neutral note instead of a link.
+   it gets a neutral note with the public PDF link and no new confirmation token.
 4. `/news/confirm/` (noindex, `<meta name="referrer" content="no-referrer">`, `assets/daily-confirm.js`) reads the
    token from the `#fragment`, removes it from the address bar at once, and posts it to `POST /v1/newsletter/confirm`
    only when the reader presses **Confirm subscription** (link scanners confirm nothing). One atomic `UPDATE ...
@@ -170,3 +170,12 @@ other trigger keeps its earlier behaviour exactly (the outbox on every trigger, 
 
 Broadcasts: create a draft with the segment id, topic id, HTML and text including `{{{RESEND_UNSUBSCRIBE_URL}}}`,
 then `POST /broadcasts/{id}/send` with `scheduled_at`; with the editorial queue that feeds it. Not part of this PR.
+
+## Subscriber guide (22 December 2026)
+
+Both forms promise the free English PDF *Humanoid Robots: The Opportunity*. Deploy and verify
+`/assets/humanoid-robots-the-opportunity.pdf` before activating the Worker. Anyone with the URL can share it.
+The first successful confirmation queues a transactional welcome email through the existing mailer.
+It retries twice with the same idempotency key in the same execution. No extra subscriber data is stored.
+The confirmation page also offers the PDF after either successful response, even if delivery fails.
+Provider sync, opt-outs, topic consent and daily campaign scheduling remain separate. No backfill.

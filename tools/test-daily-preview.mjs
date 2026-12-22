@@ -166,7 +166,8 @@ test('the home variant shares the /news/ fields, consent and honeypot, and links
   for (const html of [home, news]) assert.equal(html.split('<button').length - 1, 1, 'one call to action');
   assert.equal(SAMPLE_HREF, '/news/#daily-briefing');
   assert.match(home, /<a class="ds-sample" href="\/news\/#daily-briefing">Read the latest briefing<\/a>/);
-  assert.match(home, /^<section class="ds ds-home" id="daily-signup" aria-labelledby="ds-h">\n<div class="ds-copy">\n<p class="ds-eyebrow">Why Humanoid\? Daily<\/p>\n<h2 id="ds-h">Robotics, in your inbox\.<\/h2>\n<p class="ds-about">[^\n]*<\/p>\n<\/div>\n<form class="ds-form"/, 'the copy, then the form');
+  assert.match(home, /^<section class="ds ds-home" id="daily-signup" aria-labelledby="ds-h">\n<div class="ds-copy">\n<p class="ds-eyebrow">Why Humanoid\? Daily<\/p>\n<h2 id="ds-h">Robotics, in your inbox\.<\/h2>\n<p class="ds-about">[^\n]*<\/p>\n<p class="ds-about">[^\n]*<\/p>\n<\/div>\n<form class="ds-form"/, 'the copy, then the form');
+  for (const html of [home, news]) assert.ok(html.includes('Humanoid Robots: The Opportunity') && html.includes('email you a download link'));
   assert.match(home, /Free, Monday to Friday at 14:00, Madrid time\./);
   assert.doesNotMatch(home, /—|crucial|reading time|minutes? read|subscribers|readers|archive/i, 'no long dash, no readership or archive claim');
   assert.doesNotMatch(news, /ds-home|ds-sample/, '/news/ keeps its own form');

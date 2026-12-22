@@ -34,6 +34,11 @@
       const result = await response.json().catch(() => ({}));
       if (response.ok && (result.status === 'confirmed' || result.status === 'already_confirmed')) {
         button.hidden = true;
+        const guide = document.createElement('a');
+        guide.href = '/assets/humanoid-robots-the-opportunity.pdf';
+        guide.download = 'humanoid-robots-the-opportunity.pdf';
+        guide.textContent = 'Download Humanoid Robots: The Opportunity (PDF)';
+        status.after(guide);
         const fallback = result.status === 'confirmed' ? 'Your subscription is confirmed.' : 'This subscription is already confirmed. No further action is needed.';
         say('success', typeof result.message === 'string' && result.message ? result.message : fallback);
         return;

@@ -78,7 +78,11 @@ test('happy path: pending record, one email with a fragment link, confirmation, 
   const ev = await events(ctx);
   assert.deepEqual(ev.map((e) => e.event), ['requested', 'confirmed', 'provider_synced']);
   assert.ok(ev.every((e) => e.email_sha256 === HASH));
-  assert.equal(ctx.mailer.outbox.length, 1, 'confirmation sends no further email');
+  assert.equal(ctx.mailer.outbox.length, 2);
+  assert.equal(ctx.mailer.outbox[1].to, EMAIL);
+  assert.ok(ctx.mailer.outbox[1].text.includes('https://whyhumanoid.com/assets/humanoid-robots-the-opportunity.pdf'));
+  assert.ok(!mail.text.includes('.pdf'));
+  assert.ok(!ctx.mailer.outbox[1].text.includes(token));
 });
 
 test('the token is stored only as its SHA-256, and no address or IP is in the counters or the events', async () => {
@@ -158,7 +162,7 @@ test('posting a used link again answers already_confirmed (no email, no state ch
   assert.equal(again.status, 200);
   assert.deepEqual(await again.json(), { ok: true, status: 'already_confirmed', message: 'This subscription is already confirmed. No further action is needed.' });
   assert.equal(JSON.stringify(await row(ctx)), before);
-  assert.equal(ctx.mailer.outbox.length, 2);
+  assert.equal(ctx.mailer.outbox.length, 3, 'two requests and one guide');
   // After the original 48 hours the hash is forgotten and the link is simply invalid.
   ctx.setNow(T0 + 48 * 3600 + 1);
   assert.equal((await confirm(ctx, second)).status, 400);
@@ -180,7 +184,7 @@ test('confirm answers right after the D1 confirmation; the provider sync runs in
   assert.equal((await res.json()).delivery, 'list_pending');
   assert.equal((await row(ctx)).status, 'confirmed');
   assert.equal((await row(ctx)).provider_status, 'not_synced');
-  assert.equal(jobs.length, 1);
+  assert.equal(jobs.length, 2);
   release();
   await Promise.all(jobs);
   assert.equal((await row(ctx)).provider_status, 'synced');
@@ -196,9 +200,9 @@ test('a confirmed address is never downgraded and the answer does not reveal its
   const r = await row(ctx);
   assert.equal(r.status, 'confirmed');
   assert.equal(r.token_sha256, null);
-  assert.equal(ctx.mailer.outbox.length, 2);
-  assert.equal(tokenOf(ctx.mailer.outbox[1]), undefined, 'no new link for a confirmed address');
-  assert.match(ctx.mailer.outbox[1].text, /already confirmed/);
+  assert.equal(ctx.mailer.outbox.length, 3);
+  assert.equal(tokenOf(ctx.mailer.outbox[2]), undefined, 'no new link for a confirmed address');
+  assert.match(ctx.mailer.outbox[2].text, /already confirmed/);
 });
 
 test('an address that unsubscribed at the provider is only read, also after a new signup, confirmation and retries', async () => {
@@ -671,4 +675,23 @@ test('the memory provider never resets a topic by itself: a lost-answer state is
   assert.equal(await sync(ctx, provider, T0 + 3600), 'provider_topic_not_opted_in');
   assert.deepEqual(ops(provider), ['lookup', 'readTopic']);
   assert.equal(provider.contacts.get(EMAIL).topics.get(provider.topicId), 'opt_out');
+});
+
+test('guide delivery retries with the same idempotency key and does not repeat on a second click', async () => {
+  const ctx = await setup({ newsletterProvider: createMemoryNewsletterProvider() });
+  await signup(ctx);
+  const token = tokenOf(ctx.mailer.outbox[0]);
+  const keys = [];
+  const send = ctx.mailer.send.bind(ctx.mailer);
+  ctx.mailer.send = async (message) => {
+    keys.push(message.idempotencyKey);
+    if (keys.length === 1) throw new Error('temporary failure');
+    return send(message);
+  };
+  assert.equal((await confirm(ctx, token)).status, 200);
+  assert.equal((await confirm(ctx, token)).status, 200);
+  assert.equal(keys.length, 2);
+  assert.ok(keys[0] && keys[0] === keys[1]);
+  assert.equal(ctx.mailer.outbox.length, 2);
+  assert.equal((await row(ctx)).provider_status, 'synced');
 });
