@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261222-2042-arturito-plan-turno",
+  "tarea": "Publicar el caso de Arturito: plan revisado, pendiente del turno nativo",
+  "origen": "Encargo de Javier para el registro existente WH-20261222-TIENDA-INGLESA-ARTURITO",
+  "fecha": "2026-12-22T20:42:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex coordina y valida; Claude revisa el contenido y el plan público",
+  "cambios": [
+    "Preparado un plan condicional de una ficha y una evidencia principal, 47 celdas protegidas. No se ha escrito el maestro ni se han publicado datos o páginas del caso.",
+    "Texto con la etiqueta In-store demonstration, developer-reported y el estado conservador Unconfirmed. No se afirma piloto confirmado, operación habitual, autonomía, relación comercial o resultados.",
+    "Fabricante, modelo y variante se conservan sin confirmar. La atribución Ultra recibida queda como pista; el título accesible de Reddit no identifica este supermercado o a Arturito.",
+    "Conservados la cola original, las fuentes y los estados de los otros encargos. Sin contactos, newsletter, cambios de acceso o importaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR del plan y su traspaso",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1091"
+    },
+    {
+      "etiqueta": "Fuente principal del desarrollador",
+      "url": "https://x.com/raulgarreta/status/2135431786825965709"
+    },
+    {
+      "etiqueta": "Plan protegido revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/2e77ee656f42c2794cf49410aa15aa875bb2ab10/ops/weekly-update/plans/WP-20261222-tienda-inglesa-arturito.json"
+    },
+    {
+      "etiqueta": "Skill del flujo y cierre",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/2e77ee656f42c2794cf49410aa15aa875bb2ab10/.claude/skills/whyhumanoid-weekly-update/SKILL.md"
+    }
+  ],
+  "despliegue": [
+    "No aplica a producto: el PR solo contiene planificación protegida y documentación, sin ficha, datos nuevos, Worker o importación D1.",
+    "La publicación autorizada sigue pendiente del turno exclusivo, preparación y relectura reales del maestro, y los controles normales de publicación. No existe todavía una URL pública verificada del caso."
+  ],
+  "verificaciones": [
+    "Exportación completa revisada: 75 pestañas, 815 registros de Deployments y ningún duplicado del caso. Preview, tres consultas MCP y búsqueda de PRs sin coincidencias.",
+    "Un extracto oficial de X respalda el relato del desarrollador. Reddit solo proporciona un título; GitHub y PyPI documentan el plugin. No se han inspeccionado los medios adjuntos ni inferido identidad o funcionamiento por ellos.",
+    "Plan y carga privada comprobados. Simulación: 47 celdas exactas, cero diferencias o cambios inesperados; las 74 pestañas restantes y 815 registros anteriores se conservan.",
+    "Normalizador e importador acotado locales: una alta, cero cambios o bajas. Tres consultas por los controladores HTTP y el cliente MCP oficial devuelven exactamente la evidencia esperada. No acreditan producción.",
+    "Claude aprueba el contenido público y el plan de 2e77ee65, con límites explícitos y sin acceso al maestro o la carga privada. Guardia pública y controles de planes y cierres correctos."
+  ],
+  "pendientes": [
+    "Turno compartido asignado a china-quadrupeds-20261221. Arturito queda en la cola, sin adelantar ni interrumpir los trabajos anteriores.",
+    "Cuando corresponda el turno: exportación y metadatos frescos, preparar solo el espacio y las opciones necesarias, rebasar y revisar el plan aún no escrito, escribir y releer una vez. La posición actual no está reservada.",
+    "Después del recibo nativo: publicación revisada por PR y CI, importación de Deployments acotada y no redundante, y verificación real de ficha, API y MCP.",
+    "Siguen desconocidos sucursal, grabación/inicio, duración, supervisión, frecuencia, condiciones comerciales, precisión, rendimiento, autonomía e impacto."
+  ],
+  "siguiente_accion": "Codex debe retomar el mismo plan al recibir el turno exclusivo. No requiere que Javier copie celdas ni una autorización rutinaria nueva: debe respetar los controles y permisos ya vigentes. El flujo exige que Claude publique e importe solo tras el recibo de Codex; ese recibo todavía no existe."
+}
