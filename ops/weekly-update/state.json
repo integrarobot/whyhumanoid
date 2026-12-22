@@ -9529,6 +9529,41 @@
       "known_pending": [
         "Vendor-reported operation does not establish independent confirmation or fleet size."
       ]
+    },
+    {
+      "plan_id": "WP-20261222-fauna-lab-sprout",
+      "plan": "ops/weekly-update/plans/WP-20261222-fauna-lab-sprout.json",
+      "editions": [
+        "source:2026-12-02:fauna-lab"
+      ],
+      "status": "awaiting_write",
+      "operations": 2,
+      "cells": 5,
+      "private_cells": 0,
+      "public_plan_sha256": "523cde71784439034be14188db37951519554840b67fbea10040c19fc8e0bdce",
+      "scope": "SoftwareA199:C199 in the existing Robotics research and industrial software block; HumanoidsU105/AF105, exact Sprout103 relation. No preparation, row moves, ownership rewrite or new deployment.",
+      "source_basis": "2026-12-22T08:59:29.782Z",
+      "preparation_required": false,
+      "native_preconditions": {
+        "checked_at": "2026-12-22T14:56:30.649192+00:00",
+        "values_compared": 108,
+        "differences": 0,
+        "not_a_write_receipt": true
+      },
+      "local_simulation": {
+        "cells_checked": 5,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "neighbour_cells_checked": 50,
+        "existing_software_entries_preserved": 212,
+        "new_software_entries": 1,
+        "native_or_D1_operation": false
+      },
+      "next": "Await the exclusive fauna-lab-20261222 turn after preceding owners. Recheck account-wide quota, native values/metadata, source, table/links/chips/styles and this reviewed main plan before writing. If the still-unwritten basis needs updating, replan and review it; never rewrite a written plan. Then native readback, scoped publication and independent web/API/MCP checks. No request for Javier to copy cells or change permissions.",
+      "known_pending": [
+        "No native write, actual readback, import or Fauna publication yet.",
+        "Amazon ownership consistency is a separate assessment; do not close it with this toolkit change."
+      ]
     }
   ]
 }

@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-22T15:15:16.840500+00:00",
+  "status": "Moxi published and verified; native catalogue followups queued",
+  "source_reconciliation": {
+    "source_modified": "2026-12-22T08:59:29.782Z",
+    "tabs": 74,
+    "visible_native_headers_exact": 70,
+    "business_differences_against_latest_published_source": 0,
+    "volatile_financial_differences_excluded": 332,
+    "live_static_preview_files_exact": 12,
+    "native_writes": 0,
+    "d1_imports": 0,
+    "worker_deployments": 0,
+    "limit": "A dated source comparison is not a claim that every external news finding is incorporated."
+  },
+  "moxi_publication": {
+    "pr": 1079,
+    "reviewed_head": "7f35df18ab115bd955b09a4f3243ef626363e883",
+    "ci": 51085845470,
+    "merge": "f6b7744203d67c1e62ca84bf1492b38ec5366794",
+    "pages": {
+      "databaseId": 51091507933,
+      "headSha": "f6b7744203d67c1e62ca84bf1492b38ec5366794",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "url": "https://whyhumanoid.com/humanoids/diligent-moxi-23/#technical-radar",
+    "checks_added": 3,
+    "public_technical_sections_exact": 2,
+    "public_reviewed_json_exact": true,
+    "public_browser_checks": 8,
+    "visual_widths": [
+      390,
+      1440
+    ],
+    "api_mcp_technical_profile": "Outside the existing contract; static HTML/JSON only."
+  },
+  "agent_values": {
+    "moxi_fields_native_rest_mcp_exact": 32,
+    "edion_fields_native_rest_mcp_exact": 141,
+    "edion_records": 3,
+    "edion_permalink_preserved": true,
+    "fauna_lab_software_matches": 0,
+    "full_deployments_access_observed": "Other owner’s22Dec release; no Worker change by this cycle.",
+    "subscriber_session_claimed": false
+  },
+  "radars": {
+    "grok_received_through": 283,
+    "daily_stories_assessed": 12,
+    "explicit_reserve_groups_reviewed": 11,
+    "dexprism_reserve_received_without_scheduling": true,
+    "base_sources_reviewed": 12,
+    "technical_weekly_sources_added": 4,
+    "monthly_external_source": "The Robot Report failed; no baseline or absence-of-news claim.",
+    "aim_public_tracker_pages": 19,
+    "aim_public_tracker_identities_exact": 378,
+    "aim_sections_reviewed": 6,
+    "aim_latest_overlap_through": "2026-12-14",
+    "aim_last_complete_source_audit_retained": "2026-12-16",
+    "aim_limit": "Current list capture is not operator confirmation or complete primary-source validation of378historical records.",
+    "released_editorial_states_changed": false
+  },
+  "fauna_handoff": {
+    "plan": "ops/weekly-update/plans/WP-20261222-fauna-lab-sprout.json",
+    "sha256": "523cde71784439034be14188db37951519554840b67fbea10040c19fc8e0bdce",
+    "cells": 5,
+    "status": "awaiting_write",
+    "native_preconditions_exact": 108,
+    "local_simulation_existing_entries_exact": 212,
+    "native_preparation_required": false
+  },
+  "other_pending": [
+    "UTMB historical deployment candidate: one case/two source claims, independently recovered operator2023 source and vendorSeptember2026 cut. No native write or fresh-news claim.",
+    "Asylon/Gaslini and China quadrupeds preserve their owners and plans. Other current news keeps its own catalogue assessment.",
+    "Spot technical documentation reviewed privately; public module path compatibility is not expanded in this batch.",
+    "UR SDK0.23.311-preview-0 is a historical11Dec preview for PolyScopeX10.16, not a22Dec stable release."
+  ],
+  "privacy": "Private workbook exports, native metadata, current values and candidate deployment payloads remain outside Git."
+}
