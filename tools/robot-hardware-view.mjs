@@ -32,7 +32,7 @@ function factHtml(f, componentPath) {
 }
 
 // facts: the robot's published facts; componentsHtml: its documented relations (tools/components-view.mjs), or ''.
-export function renderRobotHardware(facts, { componentsHtml = '', componentPath = () => null } = {}) {
+export function renderRobotHardware(facts, { hasRadar = false, componentsHtml = '', componentPath = () => null } = {}) {
   const groups = [];
   for (const f of facts) {
     let g = groups.find((x) => x.subsystem === f.subsystem);
@@ -42,6 +42,7 @@ export function renderRobotHardware(facts, { componentsHtml = '', componentPath 
   const body = facts.length
     ? `<p class="hw-intro">What the cited sources state about this robot's actuators, motors, transmissions, encoders and bearings, for the version, configuration and subsystem each source covers. A checked source is the maker's or the authors' statement, not an independent engineering test, and nothing here applies to another robot or version.</p>
 ${groups.map((g) => `<div class="hw-group"><h3>${esc(g.subsystem)}</h3><ul class="hw-facts">${g.facts.map((f) => factHtml(f, componentPath)).join('')}</ul></div>`).join('\n')}`
+    : hasRadar ? `<p class="hw-empty">A complete parts list for the installed configuration is unavailable here. See the <a href="/humanoids/#technical-radar">technical radar</a> for selected evidence and <a href="/components/">Components</a> for product specifications.</p>`
     : `<p class="hw-empty">The internal hardware of this robot (actuators, motors, transmissions, encoders and bearings) is not documented in Why Humanoid? yet. That is a gap in our sources, not evidence about the robot. <a href="/components/">Browse Components</a> for actuators, reducers, encoders and sensors.</p>`;
   // General education (1 Dec 2026): every robot page links the generic anatomy, which shows no robot's internals.
   const anatomy = `<p class="hw-anatomy">To see where such parts sit in a humanoid and how a geared joint fits together, open the <a href="/components/#anatomy">Anatomy of a humanoid</a>. Its internal parts are generic teaching drawings and do not show this robot's internals.</p>`;

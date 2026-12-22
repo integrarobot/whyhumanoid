@@ -120,6 +120,7 @@ test('every robot page: one Internal hardware section, sourced facts or a gap, v
     assert.equal(new Set(ids).size, ids.length, `${path}: no duplicate ids`);
     const sec = d.getElementById('hardware');
     if (byRobot.has(rec.id)) assert.ok(sec.querySelector('.hw-fact'), `${path}: sourced facts`);
+    else if (d.getElementById("technical-radar")) assert.match(sec.textContent, /A complete parts list for the installed configuration is unavailable here/, `${path}: explicit gap for a partially documented configuration`);
     else assert.match(sec.textContent, /not documented in Why Humanoid\? yet/, `${path}: explicit gap`);
     for (const a of sec.querySelectorAll('a[href]')) {
       const href = a.getAttribute('href');

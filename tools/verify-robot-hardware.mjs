@@ -54,7 +54,8 @@ for (const width of [320, 390, 768, 1440]) {
     if (id !== null) {
       check(await p.locator('#hardware').count() === 1 && await p.locator('#components').count() <= 1, `${width} ${path}: one section, at most one #components`);
       check(await p.locator('#hardware .hw-fact').count() === count(id), `${width} ${path}: ${count(id)} sourced facts`);
-      if (!count(id)) check(/not documented in Why Humanoid\? yet/.test(await p.locator('#hardware').innerText()), `${width} ${path}: explicit gap`);
+      if (!count(id) && await p.locator('#technical-radar').count()) check((await p.locator('#hardware').innerText()).includes('A complete parts list for the installed configuration is unavailable here'), `${width} ${path}: explicit gap for partial evidence`);
+      else if (!count(id)) check(/not documented in Why Humanoid\? yet/.test(await p.locator('#hardware').innerText()), `${width} ${path}: explicit gap`);
       const src = await p.locator('#hardware .hw-src a').evaluateAll((a) => a.map((x) => x.href));
       check(src.every((h) => h.startsWith('https://')), `${width} ${path}: https sources`);
       check(await p.locator('#routes').count() === 1, `${width} ${path}: Maker and providers section still present`);
