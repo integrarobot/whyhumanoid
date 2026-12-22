@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261222-1455-daily-video-guia-publicada",
+  "tarea": "Publicar y comprobar la edición diaria del 22 de diciembre con vídeo de OpenAI y descarga de la guía",
+  "origen": "Tarea programada comprobar-why-humanoid-daily; instrucción permanente de Javier",
+  "fecha": "2026-12-22T14:55:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicada la copia enviada de 12 noticias arriba de News y en su dirección permanente, sin reenviar correo.",
+    "Conservados los ocho campos de la miniatura enlazada al vídeo de OpenAI y el bloque exacto Your free guide to humanoid robots.",
+    "Archivadas las 17 noticias del 21; conservadas las 991 URLs anteriores y las asociaciones editoriales revisadas con empresas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición del 22",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-22/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1076"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51074484685"
+    }
+  ],
+  "despliegue": [
+    "PR1076; head revisado 8042a671913a50f97216dc1eefa6948684edf672 con CI51068025946 correcto. Merge a6af7e80659e4c4dfe9fcefb92a6f188fd03f684; Pages51074484685 correcto para ese commit. Producción verificada el 22 a las 14:54 de Madrid."
+  ],
+  "verificaciones": [
+    "Recibo real del proveedor sent a las 14:01:05 de Madrid, identidad y contenido congelado concordantes; no acredita recepción individual.",
+    "84 pruebas editoriales y controles de construcción, CSP, asociaciones y datos públicos correctos.",
+    "Comparación íntegra de títulos, textos, fecha, orden, fuentes, vídeo y guía a 390 y 1440 píxeles, con y sin JavaScript.",
+    "Miniatura original cargada a 1200 por 432 y CTA visibles; inspección visual móvil y escritorio.",
+    "32 destinos HTTP200; 991 URLs previas y orden del archivo preservados, sin duplicar la edición destacada.",
+    "Sin cambios de contactos, claves, planes, guardas, catálogo, Worker o D1. Sin reenvío."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Codex conserva los controles diarios existentes y concilia cualquier incidencia futura sin reenviar el correo."
+}
