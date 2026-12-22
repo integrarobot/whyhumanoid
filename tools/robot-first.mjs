@@ -115,12 +115,13 @@ const groups=[
   ['Perception & intelligence',['Sensors / compute','Software','Autonomy / supervision','Voice']],
   ['Energy & charging',['Battery / charging','Power (hours)']]
 ];
-export function profileIntro(rb,p,shortcut){
+export function profileIntro(rb,p,shortcut,ceLine=''){
   const r=rb.record,e=p.evidence;
-  return `<nav class="rf-nav"><a href="#rf-spec">Specifications</a>${isDigit(p)?`<a href="#rf-family">Digit family (${p.family_cases.length+p.cases.length})</a>`:''}<a href="#field-cases">${isDigit(p)?'Digit 5 cases':'Deployments'} (${p.cases.length})</a><a href="#rf-operate">Buying & support</a><a href="#rf-links">Ecosystem</a><a href="#company">Manufacturer</a><a href="#sources-checks">Sources</a></nav>
+  return `<nav class="rf-nav"><a href="#rf-spec">Specifications</a>${isDigit(p)?`<a href="#rf-family">Digit family (${p.family_cases.length+p.cases.length})</a>`:''}<a href="#field-cases">${isDigit(p)?'Digit 5 cases':'Deployments'} (${p.cases.length})</a><a href="#regulations">Regulations</a><a href="#rf-operate">Buying & support</a><a href="#rf-links">Ecosystem</a><a href="#company">Manufacturer</a><a href="#sources-checks">Sources</a></nav>
 <section id="rf-spec"><div class="rf-lead"><div><a href="${rb.maker?.path||'#company'}" class="rf-maker">${esc(r.Country)} · Manufacturer ↗</a>
 <h1 class="robot-title">${esc(p.name)} <em>by ${esc(p.lab)}</em></h1>${shortcut}
 <p class="rf-price">${esc(r['Price / availability']||'No price or commercial terms documented.')}</p>
+${ceLine}
 <dl class="rf-specs">${[['Height','Height (cm)','cm'],['Mass','Weight (kg)','kg'],['Payload','Payload/carry (kg)','kg'],['Runtime','Power (hours)','h']].map(([l,k,u])=>fact(l+' · '+u,r[k])).join('')}</dl>
 <a href="/humanoids/?compare=${rb.path.split('/')[2]}&amp;from=${rb.path.split('/')[2]}#compare">Compare models ↗</a> · <a href="#verification">Evidence by attribute</a> · <a href="#company">Company data</a></div>
 <div class="rf-portrait">${photo(rb,true)}<small>${esc(rb.present?.image?.credit)}</small></div></div>
@@ -144,7 +145,7 @@ export function profileAfter(rb,p){
   ['Cybersecurity & data','Who can connect remotely? Ask for the update policy, access logs, camera retention, incident response and offline behaviour.'],
   ['Regulation & safety','Request the declaration for the exact version, market and intended use. Verify the installed task, stopping behaviour and recovery separately.']
 ].map(([l,q])=>`<details><summary>${l}</summary><p>${q}</p><a href="/deployments/safety/">Safety & standards</a></details>`).join('')}</div>
-<p class="rf-caption">Questions for the supplier. Check <a href="#sources-checks">model sources</a> before relying on any term.</p></section>
+<p class="rf-caption">See <a href="#regulations">CE evidence for this model</a>. Check <a href="#sources-checks">model sources</a> before relying on any term.</p></section>
 <section id="rf-links"><h2>Explore the ecosystem</h2>
 ${p.integrators.length?`<p>Providers naming ${esc(p.name)} · ${esc(p.integrators.join(' · '))}. Confirm their scope for your site.</p>`:''}
 ${rels.length?`<ul>${rels.join('')}</ul>`:''}
