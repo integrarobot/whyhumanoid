@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261222-0811-deployments-relato-visual",
+  "tarea": "Explicar los despliegues con gráficos y corregir el idioma del estudio",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-22T08:11:22+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code y Codex",
+  "cambios": [
+    "Tres gráficos enlazados a los casos, ejemplo de Atlas y acceso a 130 gráficos de fichas.",
+    "Botón en inglés y enlace independiente al estudio en español."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1053"
+    }
+  ],
+  "despliegue": [
+    "PR 1053 con CI 50992164704 correcto. GitHub Pages 50997031602 publicó e70be6ffc849."
+  ],
+  "verificaciones": [
+    "295 casos, 717 registros y 130 destinos de gráficos comprobados.",
+    "Escritorio y móvil, en español e inglés, con y sin JavaScript. Filtros, seguridad y ROI comprobados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "La portada recalculará los gráficos en la próxima actualización del catálogo."
+}
