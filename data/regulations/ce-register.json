@@ -180,15 +180,15 @@
     "maker": "Beyond Imagination",
     "robot": "Beomni",
     "profile": "https://whyhumanoid.com/humanoids/beyond-imagination-beomni-12/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Beomni · revision unconfirmed",
-    "evidence": "The search for Beyond Imagination Beomni did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Beyond Imagination Beomni. The link identifies the search context only.",
     "request": "Ask Beyond Imagination for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · beyondimagination.com": "https://www.beyondimagination.com/"
+      "Catalogue source · beyondimagination.com": "https://www.beyondimagination.com/ai/"
     }
   },
   {
@@ -421,15 +421,16 @@
     "maker": "Engineai",
     "robot": "SE01",
     "profile": "https://whyhumanoid.com/humanoids/engineai-se01-27/",
-    "status": "Review incomplete",
+    "status": "Third-party listing",
     "variant": "SE01 · revision unconfirmed",
-    "evidence": "The search for Engineai SE01 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "A third-party directory claims CE certification for SE01. The entry does not provide the signed declaration. We could not substantiate its claim from the manufacturer.",
     "request": "Ask Engineai for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · engineai.com.cn": "https://www.engineai.com.cn/"
+      "Catalogue source · engineai.com.cn": "https://www.engineai.com.cn/",
+      "RobotHub · directory": "https://robothub.lovable.app/robots/engineai-se01"
     }
   },
   {
@@ -639,14 +640,16 @@
     "maker": "Holiday",
     "robot": "Friday",
     "profile": "https://whyhumanoid.com/humanoids/holiday-friday-41/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Friday · revision unconfirmed",
-    "evidence": "The search for Holiday Friday did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Holiday Friday. The link identifies the search context only.",
     "request": "Ask Holiday for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
-    "sources": {}
+    "sources": {
+      "Catalogue source · mk.co.kr": "https://www.mk.co.kr/news/it/12097011"
+    }
   },
   {
     "id": 42,
@@ -783,14 +786,16 @@
     "maker": "LG",
     "robot": "KAPEX (co-developed with KIST and LG AI Research)",
     "profile": "https://whyhumanoid.com/humanoids/lg-kapex-co-developed-with-kist-and-lg-ai-research-50/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "KAPEX (co-developed with KIST and LG AI Research) · revision unconfirmed",
-    "evidence": "The search for LG KAPEX (co-developed with KIST and LG AI Research) did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for LG KAPEX (co-developed with KIST and LG AI Research). The link identifies the search context only.",
     "request": "Ask LG for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
-    "sources": {}
+    "sources": {
+      "Catalogue source · en.sedaily.com": "https://en.sedaily.com/news/2026/05/18/korea-launches-504-billion-won-push-to-develop-homegrown-ai"
+    }
   },
   {
     "id": 51,
@@ -845,15 +850,16 @@
     "maker": "Magiclab",
     "robot": "Magicbot",
     "profile": "https://whyhumanoid.com/humanoids/magiclab-magicbot-54/",
-    "status": "Review incomplete",
+    "status": "Variant unresolved",
     "variant": "Magicbot · revision unconfirmed",
-    "evidence": "The search for Magiclab Magicbot did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "MagicLab announced a target of Q4 2026 for CE-RED radio assessment. Its statement does not establish completion or identify a declaration covering Magicbot.",
     "request": "Ask Magiclab for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · magiclab.top": "https://www.magiclab.top/en/news/53"
+      "Catalogue source · magiclab.top": "https://www.magiclab.top/en/",
+      "MagicLab · IFA statement": "https://www.magiclabglobal.com/magiclab-brings-physical-ai-to-europes-factory-floors-at-ifa-2026-debuting-full-stack-embodied-intelligence-stack.html"
     }
   },
   {
@@ -1261,15 +1267,15 @@
     "maker": "Sharpa",
     "robot": "Droid D01 / Wave (hands)",
     "profile": "https://whyhumanoid.com/humanoids/sharpa-droid-d01-wave-hands-81/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Droid D01 / Wave (hands) · revision unconfirmed",
-    "evidence": "The search for Sharpa Droid D01 / Wave (hands) did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Sharpa Droid D01 / Wave (hands). The link identifies the search context only.",
     "request": "Ask Sharpa for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · sharpa.com": "https://www.sharpa.com/"
+      "Catalogue source · sharpa.com": "https://www.sharpa.com/blogs/news/sharpa-launches-three-flagship-products-at-iros-pushing-the-boundaries-of-dexterous-manipulation"
     }
   },
   {
@@ -1503,7 +1509,7 @@
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Wandercraft · other product": "https://en.wandercraft.eu/about-us"
+      "Wandercraft · other product": "https://www.wandercraft.eu/about-us"
     }
   },
   {
@@ -1527,9 +1533,9 @@
     "maker": "Westwood",
     "robot": "Themis",
     "profile": "https://whyhumanoid.com/humanoids/westwood-themis-99/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Themis · revision unconfirmed",
-    "evidence": "The search for Westwood Themis did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Westwood Themis. The link identifies the search context only.",
     "request": "Ask Westwood for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -1971,9 +1977,9 @@
     "maker": "RoboParty",
     "robot": "ROBOTO 01 / ROBOTO Origin",
     "profile": "https://whyhumanoid.com/humanoids/roboparty-roboto-01-roboto-origin-128/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "ROBOTO 01 / ROBOTO Origin · revision unconfirmed",
-    "evidence": "The search for RoboParty ROBOTO 01 / ROBOTO Origin did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for RoboParty ROBOTO 01 / ROBOTO Origin. The link identifies the search context only.",
     "request": "Ask RoboParty for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -2003,9 +2009,9 @@
     "maker": "Tuesday Labs",
     "robot": "Voxel Series-1",
     "profile": "https://whyhumanoid.com/humanoids/tuesday-labs-voxel-series-1-131/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Voxel Series-1 · revision unconfirmed",
-    "evidence": "The search for Tuesday Labs Voxel Series-1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Tuesday Labs Voxel Series-1. The link identifies the search context only.",
     "request": "Ask Tuesday Labs for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -2198,13 +2204,14 @@
     "profile": "https://whyhumanoid.com/humanoids/agibot-a2-a2-ultra-a2-lite-143/",
     "status": "Maker reports CE",
     "variant": "A2 Ultra only · biped",
-    "evidence": "AGIBOT lists CE-MD and CE-RED under International Certification for the A2 Ultra. The page does not establish a signed declaration for the supplied robot or extend this claim to A2 Lite.",
+    "evidence": "AGIBOT reports CE-MD and CE-RED for A2 in its launch announcement and identifies A2 Ultra in its product table. We did not locate the signed declaration for the supplied robot or confirm coverage for A2 Lite.",
     "request": "Request the declaration covering the exact A2 Ultra hardware, radio, software version and intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "AGIBOT · International Certification": "https://www.agibot.com/products/A2_Ultra"
+      "AGIBOT · International Certification": "https://www.agibot.com/products/A2_Ultra",
+      "AGIBOT · A2 launch": "https://www.agibot.com.cn/news/company/post-69"
     }
   },
   {
@@ -2470,15 +2477,16 @@
     "maker": "Magiclab",
     "robot": "MagicBot Z1",
     "profile": "https://whyhumanoid.com/humanoids/magiclab-magicbot-z1-160/",
-    "status": "Review incomplete",
+    "status": "Variant unresolved",
     "variant": "MagicBot Z1 · revision unconfirmed",
-    "evidence": "The search for Magiclab MagicBot Z1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "MagicLab announced a target of Q4 2026 for CE-RED radio assessment. Its statement does not establish completion or identify a declaration covering MagicBot Z1.",
     "request": "Ask Magiclab for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · magiclab.top": "https://www.magiclab.top/en/z1"
+      "Catalogue source · magiclab.top": "https://www.magiclab.top/en/z1",
+      "MagicLab · IFA statement": "https://www.magiclabglobal.com/magiclab-brings-physical-ai-to-europes-factory-floors-at-ifa-2026-debuting-full-stack-embodied-intelligence-stack.html"
     }
   },
   {
@@ -2582,15 +2590,15 @@
     "maker": "CASBOT",
     "robot": "CASBOT 02",
     "profile": "https://whyhumanoid.com/humanoids/casbot-casbot-02-167/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "CASBOT 02 · revision unconfirmed",
-    "evidence": "The search for CASBOT CASBOT 02 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for CASBOT CASBOT 02. The link identifies the search context only.",
     "request": "Ask CASBOT for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · casbot.tech": "https://casbot.tech/product/02"
+      "Catalogue source · cs.com.cn": "https://www.cs.com.cn/ssgs/01/2026/10/26/detail_2026102610047252.html"
     }
   },
   {
@@ -2598,9 +2606,9 @@
     "maker": "CASBOT",
     "robot": "CASBOT W1",
     "profile": "https://whyhumanoid.com/humanoids/casbot-casbot-w1-168/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "CASBOT W1 · revision unconfirmed",
-    "evidence": "The search for CASBOT CASBOT W1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for CASBOT CASBOT W1. The link identifies the search context only.",
     "request": "Ask CASBOT for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -2646,15 +2654,15 @@
     "maker": "Digit Robotics",
     "robot": "Xialan R03",
     "profile": "https://whyhumanoid.com/humanoids/digit-robotics-xialan-r03-171/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Xialan R03 · revision unconfirmed",
-    "evidence": "The search for Digit Robotics Xialan R03 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Digit Robotics Xialan R03. The link identifies the search context only.",
     "request": "Ask Digit Robotics for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · digit.com.cn": "https://www.digit.com.cn/ProductsDetail/250.html"
+      "Catalogue source · digit.com.cn": "https://www.digit.com.cn/"
     }
   },
   {
@@ -2662,9 +2670,9 @@
     "maker": "Digit Robotics",
     "robot": "XiaQi X02",
     "profile": "https://whyhumanoid.com/humanoids/digit-robotics-xiaqi-x02-172/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "XiaQi X02 · revision unconfirmed",
-    "evidence": "The search for Digit Robotics XiaQi X02 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Digit Robotics XiaQi X02. The link identifies the search context only.",
     "request": "Ask Digit Robotics for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -2774,9 +2782,9 @@
     "maker": "Glroad",
     "robot": "Laborer C1",
     "profile": "https://whyhumanoid.com/humanoids/glroad-laborer-c1-179/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Laborer C1 · revision unconfirmed",
-    "evidence": "The search for Glroad Laborer C1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Glroad Laborer C1. The link identifies the search context only.",
     "request": "Ask Glroad for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -2790,9 +2798,9 @@
     "maker": "Glroad",
     "robot": "Laborer M1",
     "profile": "https://whyhumanoid.com/humanoids/glroad-laborer-m1-180/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Laborer M1 · revision unconfirmed",
-    "evidence": "The search for Glroad Laborer M1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Glroad Laborer M1. The link identifies the search context only.",
     "request": "Ask Glroad for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -2870,9 +2878,9 @@
     "maker": "KAIST DRCD Lab",
     "robot": "KAIST Humanoid",
     "profile": "https://whyhumanoid.com/humanoids/kaist-drcd-lab-kaist-humanoid-185/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "KAIST Humanoid · revision unconfirmed",
-    "evidence": "The search for KAIST DRCD Lab KAIST Humanoid did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for KAIST DRCD Lab KAIST Humanoid. The link identifies the search context only.",
     "request": "Ask KAIST DRCD Lab for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -2886,9 +2894,9 @@
     "maker": "KIT H²T",
     "robot": "ARMAR-7",
     "profile": "https://whyhumanoid.com/humanoids/kit-h-t-armar-7-186/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "ARMAR-7 · revision unconfirmed",
-    "evidence": "The search for KIT H²T ARMAR-7 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for KIT H²T ARMAR-7. The link identifies the search context only.",
     "request": "Ask KIT H²T for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -3014,9 +3022,9 @@
     "maker": "Perceptyne",
     "robot": "PR-OMNI",
     "profile": "https://whyhumanoid.com/humanoids/perceptyne-pr-omni-194/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "PR-OMNI · revision unconfirmed",
-    "evidence": "The search for Perceptyne PR-OMNI did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Perceptyne PR-OMNI. The link identifies the search context only.",
     "request": "Ask Perceptyne for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -3094,9 +3102,9 @@
     "maker": "StarBot",
     "robot": "StarBot Astra",
     "profile": "https://whyhumanoid.com/humanoids/starbot-starbot-astra-199/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "StarBot Astra · revision unconfirmed",
-    "evidence": "The search for StarBot StarBot Astra did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for StarBot StarBot Astra. The link identifies the search context only.",
     "request": "Ask StarBot for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -3110,9 +3118,9 @@
     "maker": "StarBot",
     "robot": "StarBot Flex",
     "profile": "https://whyhumanoid.com/humanoids/starbot-starbot-flex-200/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "StarBot Flex · revision unconfirmed",
-    "evidence": "The search for StarBot StarBot Flex did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for StarBot StarBot Flex. The link identifies the search context only.",
     "request": "Ask StarBot for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -3126,9 +3134,9 @@
     "maker": "Svaya Robotics",
     "robot": "Bimanual Humanoid Robot",
     "profile": "https://whyhumanoid.com/humanoids/svaya-robotics-bimanual-humanoid-robot-201/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Bimanual Humanoid Robot · revision unconfirmed",
-    "evidence": "The search for Svaya Robotics Bimanual Humanoid Robot did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Svaya Robotics Bimanual Humanoid Robot. The link identifies the search context only.",
     "request": "Ask Svaya Robotics for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -3142,15 +3150,15 @@
     "maker": "Tlibot",
     "robot": "TLIBOT T1",
     "profile": "https://whyhumanoid.com/humanoids/tlibot-tlibot-t1-202/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "TLIBOT T1 · revision unconfirmed",
-    "evidence": "The search for Tlibot TLIBOT T1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Tlibot TLIBOT T1. The link identifies the search context only.",
     "request": "Ask Tlibot for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · tlibot.com": "https://www.tlibot.com/cpzx/6.html"
+      "Catalogue source · tlibot.com": "https://www.tlibot.com/news_d/127.html"
     }
   },
   {
@@ -3300,9 +3308,9 @@
     "maker": "Mirsee Robotics",
     "robot": "MH3",
     "profile": "https://whyhumanoid.com/humanoids/mirsee-robotics-mh3-212/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "MH3 · revision unconfirmed",
-    "evidence": "The search for Mirsee Robotics MH3 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Mirsee Robotics MH3. The link identifies the search context only.",
     "request": "Ask Mirsee Robotics for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -3316,15 +3324,15 @@
     "maker": "Geek+",
     "robot": "Gino 1",
     "profile": "https://whyhumanoid.com/humanoids/geek-gino-1-213/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Gino 1 · revision unconfirmed",
-    "evidence": "The search for Geek+ Gino 1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The Geekplus website mentions TÜV in general safety information. We did not locate a signed declaration or an assessment identifying Gino 1.",
     "request": "Ask Geek+ for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
     "reviewed": "2026-12-22",
     "sources": {
-      "Catalogue source · geekplus.com": "https://www.geekplus.com/"
+      "Catalogue source · geekplus.com": "https://www.geekplus.com/resources/news/geekplus-brings-pioneering-geekplus-brain-embodied-intelligence-and-integrated-robotics-platform-to-logimat-2026"
     }
   },
   {
@@ -4150,9 +4158,9 @@
     "maker": "Primus Robotics (Spain)",
     "robot": "Primus P1",
     "profile": "https://whyhumanoid.com/humanoids/primus-robotics-spain-primus-p1-265/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Primus P1 · revision unconfirmed",
-    "evidence": "The search for Primus Robotics (Spain) Primus P1 did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Primus Robotics (Spain) Primus P1. The link identifies the search context only.",
     "request": "Ask Primus Robotics (Spain) for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
@@ -4166,9 +4174,9 @@
     "maker": "Diden Robotics",
     "robot": "Diden Humanoid",
     "profile": "https://whyhumanoid.com/humanoids/diden-robotics-diden-humanoid-266/",
-    "status": "Review incomplete",
+    "status": "No declaration located",
     "variant": "Diden Humanoid · revision unconfirmed",
-    "evidence": "The search for Diden Robotics Diden Humanoid did not yield enough accessible, model-specific documentation to assess CE marking.",
+    "evidence": "The public search and linked material did not identify a signed EU declaration for Diden Robotics Diden Humanoid. The link identifies the search context only.",
     "request": "Ask Diden Robotics for the exact type code, a photo of the plate, the signed declaration covering this configuration and its intended use.",
     "physical_mark": "Not inspected",
     "shared_task": "Not established by this review",
