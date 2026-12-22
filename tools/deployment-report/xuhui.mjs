@@ -133,11 +133,16 @@ export function trialCsv(){
   return rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')+'\n';
 }
 
+const studyTitle = {
+  es:'Cómo evaluar la autonomía de los robots humanoides en tiendas',
+  en:'How to assess humanoid robot autonomy in retail'
+};
+
 export function caseTeaser(lang,version){
   const es=lang==='es', l=(a,b)=>es?a:b, pdf=pdfPath(lang);
   return '<aside class="nv-teaser" id="xuhui" aria-labelledby="xuhui-title"><div><p class="kicker">'+l('Caso en profundidad · Shanghái','In-depth case study · Shanghai')+' · 2026-12-22</p>'+
-    '<h2 id="xuhui-title">'+l('¿Qué hizo el robot cuando se llenó la papelera?','What did the robot do when the bin was full?')+'</h2>'+
-    p(l('Seis G2 de AGIBOT en una tienda durante un día completo. Cuatro superaron la evaluación. Investigamos los otros dos y qué medir antes de asignarles un turno.','Six AGIBOT G2 robots spent a full day on a shop floor. Four passed. We look at the other two and what a retailer should measure before assigning a shift.'))+
+    '<h2 id="xuhui-title">'+studyTitle[lang]+'</h2>'+
+    p(l('La prueba de seis G2 de AGIBOT en Shanghái muestra qué datos necesita una tienda para saber cuánto trabajo pueden asumir los robots y cuándo hace falta la ayuda del personal.','A trial of six AGIBOT G2s in Shanghai illustrates what retailers need to measure to assess how much work robots can handle and when staff need to step in.'))+
     '<div class="svc-actions"><a class="svc-button" href="'+casePaths[lang]+'">'+l('Leer el caso de Xuhui','Read the Xuhui case')+' ↗</a><a href="'+pdf+'?v='+version(pdf.slice(1))+'" download>'+l('Descargar PDF · 7 páginas','Download PDF · 7 pages')+'</a></div></div>'+
     '<div class="nv-spark"><span>'+l('Evaluación de AGIBOT','AGIBOT assessment')+'</span>'+tokens()+
     '<small>'+l('Cada marca representa un robot. Los cuatro en ámbar aprobaron. Los otros dos se ocupaban de reponer y limpiar.','One mark per robot. The four in amber passed. The two outlines represent shelf work and cleaning.')+'</small></div></aside>';
@@ -145,8 +150,8 @@ export function caseTeaser(lang,version){
 
 export function xuhuiArticle(lang,version){
   const es=lang==='es', other=es?'en':'es', l=(a,b)=>es?a:b;
-  const title=l('Seis robots de AGIBOT en una tienda de Shanghái','Six AGIBOT robots in a Shanghai convenience store');
-  const description=l('Qué hicieron seis G2 en Xuhui, por qué dos suspendieron y cómo evaluar el trabajo y la ayuda humana antes de contratar un turno.','What six G2s did at Xuhui, why two failed and how to measure completed work and staff support before committing to a shift.');
+  const title=studyTitle[lang];
+  const description=l('Cómo medir las tareas completadas sin ayuda, el tiempo de intervención del personal y los límites de seguridad a partir de la prueba de AGIBOT G2 en Xuhui.','Use the AGIBOT G2 trial in Xuhui to assess unaided task completion, staff intervention time and the safety limits of robots in stores.');
   const sec=[];
   const section=(tag,h,...blocks)=>{
     const i=sec.length+1,level=i===1?'h1':'h2';
@@ -154,8 +159,8 @@ export function xuhuiArticle(lang,version){
   };
   const n=fmt(total,es);
   section(l('Xuhui · Shanghái · 22 dic 2026','Xuhui · Shanghai · 22 Dec 2026'),
-    l('Seis robots, una tienda y una papelera llena','Six robots, one shop and a full bin'),
-    intro(l('Durante el turno de noche, el robot de limpieza encontró la papelera llena. Según dos crónicas chinas, abandonó la ruta prevista y salió del establecimiento. La pregunta para quien dirige la tienda es hasta dónde le permite ir para resolver el problema.','On the night shift, the cleaning robot found a full bin. Two Chinese reports say it left its assigned route and went outside the shop. How far should a store manager allow it to go to finish the job?')+' '+cite(2,3)),
+    title,
+    intro(l('Para evaluar la autonomía de un robot en una tienda hay que saber qué parte de los encargos completa bien, a tiempo y sin ayuda. También importa cuánto tiempo dedica el personal a resolver las incidencias.','To assess a retail robot’s autonomy, measure the share of requests it completes correctly, on time and without help. Then measure how much time staff spend resolving exceptions.')),
     '<div class="nv-hero">'+[[l('24 horas','24 hours'),l('Duración de la prueba','Length of the trial')],[n,l('Tareas que declara AGIBOT','Tasks reported by AGIBOT')],[l('4 de 6','4 of 6'),l('Robots que aprobaron','Robots that passed')]].map(([v,d])=>'<div><strong>'+v+'</strong>'+d+'</div>').join('')+'</div>',
     p(l('Del 2 al 3 de noviembre de 2026, de las 10 a las 10, hora local, AGIBOT probó seis humanoides G2 sobre ruedas en una tienda abierta al público. La retransmisión cerraba su presentación tecnológica AI WAVE. Hubo clientes y también examinadores que introdujeron dificultades a propósito.','From 10 am on 2 November to 10 am on 3 November 2026, local time, AGIBOT tested six wheeled G2 humanoids in a store open to the public. The livestream concluded its AI WAVE showcase. Alongside ordinary customers were evaluators who deliberately made some tasks harder.')+' '+cite(1,4,11)),
     cards([[l('Mediodía','Lunch'),l('Primera hora punta','First rush')],[l('Tarde','Evening'),l('Segundo pico de afluencia','Second peak')],[l('Noche','Overnight'),l('Incidente de limpieza','Cleaning incident')],[l('Mañana','Morning'),l('Servicio de desayunos','Breakfast service')]],'nv-clocks'),
@@ -164,7 +169,7 @@ export function xuhuiArticle(lang,version){
     caption(l('El balance del 18 de diciembre vuelve sobre la misma prueba. Hasta el 22 de diciembre no hemos identificado al operador ni localizado un contrato o datos posteriores de uso habitual en este local.','The 18 December account revisits the same trial. As of 22 December we could not identify the operator or locate a contract or follow-up data showing routine use at this store.')+' '+cite(7)));
 
   const share=(100*totals[0][2]/total).toFixed(1);
-  section(l('Volumen de trabajo','Workload'),l('¿Qué cuenta como una tarea?','What counted as one task?'),
+  section(l('Volumen de trabajo','Workload'),l('Qué mide el recuento de tareas','What task counts measure'),
     intro(l('Dar la bienvenida a alguien y servir un desayuno añaden una unidad cada uno al total. Un mismo cliente puede generar varias de esas unidades durante una sola visita.','Greeting someone and serving breakfast each add one to the tally. One customer could generate several entries on a single visit.')),
     '<figure class="nv-time"><figcaption>'+l('Actividades completadas por los seis G2 en 24 horas','Completed activities across six G2s in 24 hours')+' '+cite(1)+'</figcaption>'+
     totals.map(([,,k],i)=>'<div><span>'+l(['Atención','Entregas','Estantes','Café','Mesas','Desayuno'],['Service','Delivery','Shelves','Coffee','Tables','Breakfast'])[i]+'</span>'+bar(k,700)+'<strong>'+k+'</strong></div>').join('')+
@@ -175,18 +180,18 @@ export function xuhuiArticle(lang,version){
 
 
   const group=flag=>verdicts.filter(v=>v[2]===flag).map(v=>v[es?0:1]).join(' · ');
-  section(l('El examen','The assessment'),l('¿Por qué suspendieron dos robots?','Why did two robots fail?'),
+  section(l('Evaluación','Assessment'),l('Cómo evaluar el rendimiento en cada puesto','How to assess performance in each role'),
     intro(l('AGIBOT valoró la permanencia en el puesto, la ejecución, las opiniones de los clientes, los tiempos de respuesta y la gestión de imprevistos. No conocemos las puntuaciones por criterio ni la nota de corte.','AGIBOT considered time on duty, task completion, customer feedback, response times and exception handling. We have neither a score breakdown nor a pass threshold.')+' '+cite(1)),
     '<figure class="nv-tries"><div>'+tokens()+'<figcaption>'+l('Cada cuadrado representa un G2. Los cuatro en ámbar aprobaron.','Each square represents one G2. Four in amber passed.')+' '+cite(2,3)+'</figcaption></div><div>'+
     p('<strong>'+l('Aprobaron','Passed')+'</strong><br>'+group(true))+p('<strong>'+l('Suspendieron','Did not pass')+'</strong><br>'+group(false))+'</div></figure>',
     list([
       [l('Estanterías','Shelf work'),l('El fabricante describe cómo el G2 detectó un hueco y lo rellenó por iniciativa propia. Las crónicas dicen que la reposición se quedó atrás. Cabe acertar en un hueco y no cubrir la demanda del pasillo. Faltan los minutos que cada referencia estuvo agotada.','The manufacturer describes a G2 spotting and filling a gap on its own. Reports say restocking fell behind. A robot can fill one gap and still fail to keep up across the aisle. Minutes out of stock per item would help resolve this.')+' '+cite(1,2,3)],
-      [l('Limpieza','Cleaning'),l('El Chongqing Morning Post cuenta que el G2 salió a buscar otra papelera. No disponemos de la trayectoria, la orden activa o los límites configurados. La crónica permite preguntar por la salida. La causa técnica sigue abierta.','The Chongqing Morning Post says the G2 went out to find another bin. There is no published path, active command or configured boundary. The account raises a question about the exit. It leaves the technical cause open.')+' '+cite(3)]
+      [l('Limpieza','Cleaning'),l('En el turno de noche, el G2 encontró la papelera llena y salió de la tienda a buscar otra, según el Chongqing Morning Post. Para saber por qué abandonó la ruta prevista faltan la trayectoria, la orden activa y los límites de circulación configurados.','On the night shift, the G2 found a full bin and left the shop to look for another, according to the Chongqing Morning Post. Explaining why it left its route would require the recorded path, active command and configured boundaries.')+' '+cite(2,3)]
     ]),
     p(l('Para asignar cada puesto seguimos el desglose de IT Home. El comunicado en inglés también menciona la caja, pero no da un recuento separado de cobros. Las 683 interacciones pueden incluir visitas repetidas. No permiten contar clientes únicos.','We use the role breakdown from IT Home. The English release also mentions checkout, but gives no separate payment tally. The 683 interactions may include repeat visits and cannot establish a unique customer count.')+' '+cite(1,2)),
     note(l('Dos unidades de medida','Two units of analysis'),l('Las 128 limpiezas de mesa entran en la suma aunque el robot de limpieza suspendiera. El veredicto de cuatro robots sobre seis no permite calcular la probabilidad de completar bien un encargo.','The tally includes 128 table cleanings even though the cleaning robot failed. Four passes across six different roles cannot estimate the probability that a given request succeeds.')));
 
-  section(l('Configuración y apoyo','Configuration and support'),l('¿Quién resolvía los imprevistos?','Who handled the exceptions?'),
+  section(l('Configuración y apoyo','Configuration and support'),l('Cuándo necesita ayuda un robot','When robots need human help'),
     intro(l('Los evaluadores pidieron Coca-Cola normal y sin azúcar, desordenaron chicles y bloquearon el pasillo. Son pruebas deliberadas. Para medir la demanda habitual conviene separarlas de los pedidos ordinarios.','Evaluators ordered both regular and sugar-free Coke, mixed up gum and blocked an aisle. A measure of everyday demand should separate these deliberate challenges from ordinary requests.')+' '+cite(1,4)),
     cards([
       [l('1 · Encargo','1 · Request'),l('Entra un pedido o se detecta una tarea en la tienda.','An order arrives or a job is identified on the shop floor.')],
@@ -198,7 +203,7 @@ export function xuhuiArticle(lang,version){
     p(l('Un cambio en el orden de las tareas puede aprovechar la experiencia del día anterior sin cambiar el modelo que mueve el brazo. Para atribuir una mejora al aprendizaje pediríamos dos ensayos equivalentes, con versiones identificadas y los mismos obstáculos.','A revised task sequence can use yesterday’s experience while leaving the arm control model unchanged. To attribute an improvement to learning, we would request two matched runs with named versions and the same obstacles.')+' '+cite(4,5)),
     note(l('Qué ayuda se contó','What counted as help'),l('Jiemian recoge que no hubo demostraciones manuales ni ajustes humanos in situ. Para conocer la carga real pediríamos al operador un registro por pedido con indicaciones verbales, recargas de material, rescates, reinicios y tomas de control remoto. El tiempo de espera del cliente también cuenta.','Jiemian reports a claim of no manual demonstrations or on-site tuning. To establish workload we would ask the operator to log prompts, refills, rescues, resets and remote takeovers against each order. Customer waiting time matters too.')+' '+cite(6)));
 
-  section(l('Seguridad y privacidad','Safety, security and privacy'),l('¿Qué debe pasar en la puerta?','What should happen at the door?'),
+  section(l('Seguridad y privacidad','Safety, security and privacy'),l('Límites de circulación y parada segura','Operating boundaries and safe stops'),
     intro(l('Antes de abrir al público, el responsable de la tienda y el integrador deberían acordar el límite de circulación. Proponemos comprobarlo con la papelera llena y la ruta alternativa bloqueada, en una zona cerrada al público.','Before opening to customers, the store manager and integrator should agree on a travel boundary. We would test it with a full bin and a blocked alternative route, away from the public.')),
     list([
       [l('Movimiento','Motion'),l('El manual del G2 advierte del riesgo de aplastamiento por las ruedas y de atrapamiento en las articulaciones. Comprobar distancias de parada con carga, zonas sin visibilidad y acceso al paro de emergencia.','The G2 manual warns of wheel crush and joint pinch hazards. Check loaded stopping distances, blind spots and access to the emergency stop.')+' '+cite(8)],
@@ -210,7 +215,7 @@ export function xuhuiArticle(lang,version){
     caption(l('Controles propuestos por whyhumanoid con apoyo de ISO 31101 y NIST SP 800-82r3. Su implantación en Xuhui se desconoce. No se ha comprobado ninguna certificación del local.','Proposed checks informed by ISO 31101 and NIST SP 800-82r3. Implementation at Xuhui is unknown. We found no evidence of site certification.')+' '+cite(9,10)));
 
 
-  section(l('Propuesta de aceptación','Proposed acceptance test'),l('¿Compensa poner al G2 a preparar café?','Would a G2 earn its place at the coffee counter?'),
+  section(l('Propuesta de aceptación','Proposed acceptance test'),l('Coste por pedido y criterios de aceptación','Cost per order and acceptance criteria'),
     intro(l('Empezaríamos por el café porque se puede seguir cada pedido desde la caja hasta la entrega. El encargado de tienda validaría los resultados con los tickets y un observador independiente.','Coffee leaves a trail from the till to the handover. We would have the store manager reconcile receipts with the assessment of an independent observer.')),
     list([
       [l('Comparar','Compare'),l('Alternar personal habitual, dispensador fijo con apoyo y G2 con apoyo en franjas equivalentes de varios días. Mantener menú, recetas y criterios. Fijar la versión y separar las incidencias provocadas.','Rotate staff alone, a fixed dispenser with staff and a G2 with staff across matched periods on multiple days. Keep the menu, recipes and rules fixed. Lock the software version and separate staged exceptions.')],
