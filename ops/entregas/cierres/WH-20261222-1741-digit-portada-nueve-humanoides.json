@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261222-1741-digit-portada-nueve-humanoides",
+  "tarea": "Mostrar a Digit y nueve humanoides con sus imágenes en portada",
+  "origen": "Encargo de Javier Martín del 2026-12-22",
+  "fecha": "2026-12-22T17:41:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Nueve tarjetas iniciales y acceso al catálogo completo. Se retira el enlace Humanoids de la cabecera de portada y se conserva en el pie.",
+    "La tarjeta de Digit enlaza a los diez casos de la familia, con gráficos y filtros. Se indica qué versión aparece en la imagen. Ninguno de los diez casos se atribuye a Digit 5.",
+    "Se contrastaron las nueve imágenes con las referencias del fabricante y se añadieron once imágenes originales al catálogo. Hay 180 fichas con imagen."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Casos de la familia Digit",
+      "url": "https://whyhumanoid.com/humanoids/agility-digit-5-in-development-6/#rf-family"
+    },
+    {
+      "etiqueta": "Catálogo",
+      "url": "https://whyhumanoid.com/humanoids/"
+    }
+  ],
+  "despliegue": [
+    "PR 1084. CI https://github.com/integrarobot/whyhumanoid/actions/runs/51106530398. Fusión 58701f996f7c57beae76b3280c8e2e6bd405cb63. GitHub Pages comprobado en 58701f996f7c57beae76b3280c8e2e6bd405cb63."
+  ],
+  "verificaciones": [
+    "En producción se cotejaron 75 direcciones y recursos con la versión publicada, incluidos veinte perfiles, diez casos de Digit y las imágenes.",
+    "Se verificaron las nueve imágenes, el acceso a más robots y el filtro por modelo a 320, 390, 768 y 1366 píxeles. En los cuatro anchos el filtro de operación muestra dos de los diez casos de Digit."
+  ],
+  "pendientes": [
+    "Quedan 83 registros del catálogo sin imagen validada, fuera de las nueve tarjetas iniciales."
+  ],
+  "siguiente_accion": "Confirmar la variante y la procedencia de las imágenes pendientes, empezando por los modelos con casos publicados."
+}
