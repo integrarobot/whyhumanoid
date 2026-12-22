@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-21T17:44:38.491Z",
+  "catalogue_snapshot": "2026-12-22T06:45:44.904Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [
@@ -558,6 +558,12 @@
           "reference": 1
         },
         {
+          "label": "Manufacturer update",
+          "explanation": "In July 2026 Agility named Mercado Libre among active deployments without identifying the facility.",
+          "basis": "cited_source",
+          "reference": 2
+        },
+        {
           "label": "Scope and limits",
           "explanation": "Robot numbers, price and duration are not stated.",
           "basis": "editorial_interpretation",
@@ -578,6 +584,12 @@
           "title": "Mercado Libre and Agility Robotics Announce Commercial Agreement to Deploy Humanoid Robots",
           "url": "https://www.agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
           "date": "2025-12-10"
+        },
+        {
+          "publisher": "Agility Robotics",
+          "title": "Agility Opens New Fremont Facility to Accelerate Physical AI Development",
+          "url": "https://www.agilityrobotics.com/content/agility-opens-new-fremont-facility-to-accelerate-physical-ai-development",
+          "date": "2026-07-17"
         }
       ]
     },
@@ -1956,6 +1968,52 @@
           "title": "EDION humanoid press demonstration and the limits of product explanations",
           "url": "https://newsdig.tbs.co.jp/articles/mbs/3168609?display=1",
           "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/agility-digit-ford-last-mile/#task-diagram",
+      "title": "Ford’s delivery research",
+      "steps": [
+        {
+          "label": "Vehicle handoff",
+          "explanation": "Ford and Agility proposed a walking robot for the last part of a delivery route.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Two research robots",
+          "explanation": "Ford reported acquiring two Digit robots to explore delivery and warehousing.",
+          "basis": "cited_source",
+          "reference": 2
+        },
+        {
+          "label": "Test the handoff",
+          "explanation": "Measure successful transfers, pedestrian stops and recovery on the same route.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Did Ford document completed deliveries outside a research trial?",
+      "safety": "Check pedestrian detection, safe stopping and protection of delivery addresses.",
+      "refs": [
+        {
+          "publisher": "Agility Robotics",
+          "title": "Agility Robotics and Ford Motor Company Announce Partnership",
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-and-ford-motor-company-announce-partnership",
+          "date": "2019-05-22"
+        },
+        {
+          "publisher": "Ford Motor Company",
+          "title": "Creating Tomorrow, Together | Ford Sustainability Report 2019/20, p. 51",
+          "url": "https://corporate.ford.com/microsites/sustainability-report-2020/creating-tomorrow-together.html",
+          "date": "2020"
+        },
+        {
+          "publisher": "Agility Robotics",
+          "title": "Digit Attends CES 2020",
+          "url": "https://www.agilityrobotics.com/content/digit-attends-ces-2020",
+          "date": "2020-01-03"
         }
       ]
     }

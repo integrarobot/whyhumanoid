@@ -488,6 +488,11 @@
         1
       ],
       [
+        "Manufacturer update",
+        "In July 2026 Agility named Mercado Libre among active deployments without identifying the facility.",
+        2
+      ],
+      [
         "Scope and limits",
         "Robot numbers, price and duration are not stated.",
         1
@@ -504,6 +509,12 @@
         "Mercado Libre and Agility Robotics Announce Commercial Agreement to Deploy Humanoid Robots",
         "https://www.agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
         "2025-12-10"
+      ],
+      [
+        "Agility Robotics",
+        "Agility Opens New Fremont Facility to Accelerate Physical AI Development",
+        "https://www.agilityrobotics.com/content/agility-opens-new-fremont-facility-to-accelerate-physical-ai-development",
+        "2026-07-17"
       ]
     ],
     "question": "Can the operator confirm San Antonio and a live task there?",
@@ -1725,5 +1736,47 @@
     ],
     "question": "Which exact units served shoppers after the scheduled start, with what staff assistance and measured answer accuracy?",
     "safety": "Proposed checks: visitor separation, stopping and staff recovery for each unit; network access, audio/video notices, consent and data retention. The sources do not establish these controls."
+  },
+  "agility-digit-ford-last-mile": {
+    "title": "Ford’s delivery research",
+    "steps": [
+      [
+        "Vehicle handoff",
+        "Ford and Agility proposed a walking robot for the last part of a delivery route.",
+        1
+      ],
+      [
+        "Two research robots",
+        "Ford reported acquiring two Digit robots to explore delivery and warehousing.",
+        2
+      ],
+      [
+        "Test the handoff",
+        "Measure successful transfers, pedestrian stops and recovery on the same route.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Agility Robotics",
+        "Agility Robotics and Ford Motor Company Announce Partnership",
+        "https://www.agilityrobotics.com/content/agility-robotics-and-ford-motor-company-announce-partnership",
+        "2019-05-22"
+      ],
+      [
+        "Ford Motor Company",
+        "Creating Tomorrow, Together | Ford Sustainability Report 2019/20, p. 51",
+        "https://corporate.ford.com/microsites/sustainability-report-2020/creating-tomorrow-together.html",
+        "2020"
+      ],
+      [
+        "Agility Robotics",
+        "Digit Attends CES 2020",
+        "https://www.agilityrobotics.com/content/digit-attends-ces-2020",
+        "2020-01-03"
+      ]
+    ],
+    "question": "Did Ford document completed deliveries outside a research trial?",
+    "safety": "Check pedestrian detection, safe stopping and protection of delivery addresses."
   }
 }

@@ -1,9 +1,9 @@
 {
  "version": 1,
- "snapshot": "2026-12-21T17:44:38.491Z",
+ "snapshot": "2026-12-22T06:45:44.904Z",
  "totals": {
-  "records": 717,
-  "deployments": 295,
+  "records": 720,
+  "deployments": 296,
   "organisations": 192
  },
  "aggregates": {
@@ -12,12 +12,12 @@
    "op": 90,
    "pilot": 289,
    "ann": 117,
-   "unc": 221
+   "unc": 224
   },
   "by_sector": [
    {
     "key": "logistics",
-    "records": 146
+    "records": 148
    },
    {
     "key": "automotive_manufacturing",
@@ -100,6 +100,10 @@
     "records": 7
    },
    {
+    "key": "ecommerce_logistics",
+    "records": 6
+   },
+   {
     "key": "railway",
     "records": 6
    },
@@ -113,10 +117,6 @@
    },
    {
     "key": "air_cargo",
-    "records": 5
-   },
-   {
-    "key": "ecommerce_logistics",
     "records": 5
    },
    {
@@ -235,13 +235,13 @@
    },
    {
     "key": "other",
-    "records": 110
+    "records": 113
    }
   ],
   "by_year": [
    {
     "key": "2020",
-    "records": 4
+    "records": 6
    },
    {
     "key": "2021",
@@ -265,7 +265,7 @@
    },
    {
     "key": "2026",
-    "records": 486
+    "records": 487
    },
    {
     "key": "other",
@@ -6563,6 +6563,39 @@
    },
    "records": 2,
    "organisation": {
+    "company": "org_ford",
+    "name": "Ford Motor Company"
+   },
+   "maker": {
+    "company": "org_agility_robotics",
+    "name": "Agility Robotics"
+   },
+   "robot_recorded": "Agility Robotics Digit",
+   "robot": 6,
+   "level": "family",
+   "sector": "logistics",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2020,
+    2020
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "records": 2,
+   "organisation": {
     "company": null,
     "name": "Fuao Wei Taike (as supplied)"
    },
@@ -7078,9 +7111,9 @@
     "op": 0,
     "pilot": 0,
     "ann": 1,
-    "unc": 1
+    "unc": 2
    },
-   "records": 2,
+   "records": 3,
    "organisation": {
     "company": "org_mercado_libre",
     "name": "Mercado Libre"
@@ -10499,7 +10532,7 @@
    "name": "Agility Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 27
+    "maker": 30
    },
    "countries": [],
    "robots": [
@@ -10513,12 +10546,12 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 27,
+    "records": 30,
     "status": {
      "op": 4,
      "pilot": 4,
      "ann": 8,
-     "unc": 11
+     "unc": 14
     },
     "sectors": [
      "aerospace_defense",
@@ -10532,7 +10565,7 @@
      "United States"
     ],
     "years": [
-     2023,
+     2020,
      2026
     ],
     "counterparts": [
@@ -10618,11 +10651,29 @@
        "op": 0,
        "pilot": 0,
        "ann": 1,
-       "unc": 1
+       "unc": 2
       },
       "years": [
        2025,
        2026
+      ],
+      "records": 3
+     },
+     {
+      "name": "Ford Motor Company",
+      "company": "org_ford",
+      "robot_recorded": "Agility Robotics Digit",
+      "robot": 6,
+      "level": "family",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2020,
+       2020
       ],
       "records": 2
      },
@@ -23157,7 +23208,7 @@
    "name": "Ford Motor Company",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 7
+    "customer_operator": 9
    },
    "countries": [
     "United States"
@@ -23169,21 +23220,22 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 7,
+    "records": 9,
     "status": {
      "op": 0,
      "pilot": 7,
      "ann": 0,
-     "unc": 0
+     "unc": 2
     },
     "sectors": [
-     "automotive_manufacturing"
+     "automotive_manufacturing",
+     "logistics"
     ],
     "site_countries": [
      "Germany"
     ],
     "years": [
-     2025,
+     2020,
      2025
     ],
     "counterparts": [
@@ -23204,6 +23256,24 @@
        2025
       ],
       "records": 7
+     },
+     {
+      "name": "Agility Robotics",
+      "company": "org_agility_robotics",
+      "robot_recorded": "Agility Robotics Digit",
+      "robot": 6,
+      "level": "family",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2020,
+       2020
+      ],
+      "records": 2
      }
     ]
    },
@@ -24640,7 +24710,7 @@
    "name": "Mercado Libre",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 3
    },
    "countries": [
     "Uruguay"
@@ -24652,12 +24722,12 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 3,
     "status": {
      "op": 0,
      "pilot": 0,
      "ann": 1,
-     "unc": 1
+     "unc": 2
     },
     "sectors": [
      "ecommerce_logistics"
@@ -24680,13 +24750,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 1,
-       "unc": 1
+       "unc": 2
       },
       "years": [
        2025,
        2026
       ],
-      "records": 2
+      "records": 3
      }
     ]
    },
@@ -24697,8 +24767,8 @@
     "status": "unc",
     "verification_status": "vendor_reported",
     "source_publisher": "Agility Robotics",
-    "source_url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi",
-    "publication_date": "2026-06-24",
+    "source_url": "https://www.agilityrobotics.com/content/agility-opens-new-fremont-facility-to-accelerate-physical-ai-development",
+    "publication_date": "2026-07-17",
     "match_level": "family"
    }
   },
@@ -36419,12 +36489,12 @@
    }
   },
   "6": {
-   "records": 27,
+   "records": 30,
    "status": {
     "op": 4,
     "pilot": 4,
     "ann": 8,
-    "unc": 11
+    "unc": 14
    },
    "sectors": [
     "aerospace_defense",
@@ -36438,7 +36508,7 @@
     "United States"
    ],
    "years": [
-    2023,
+    2020,
     2026
    ],
    "counterparts": [
@@ -36524,11 +36594,29 @@
       "op": 0,
       "pilot": 0,
       "ann": 1,
-      "unc": 1
+      "unc": 2
      },
      "years": [
       2025,
       2026
+     ],
+     "records": 3
+    },
+    {
+     "name": "Ford Motor Company",
+     "company": "org_ford",
+     "robot_recorded": "Agility Robotics Digit",
+     "robot": 6,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 2
+     },
+     "years": [
+      2020,
+      2020
      ],
      "records": 2
     },

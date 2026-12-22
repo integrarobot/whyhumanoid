@@ -1,8 +1,8 @@
 {
  "version": 1,
- "reviewed_on": "2026-12-21",
+ "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 295,
+  "cases": 296,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -2852,7 +2852,7 @@
      "path": "/deployments/agility-digit-mercadolibre-sanantonio/",
      "status": "unc",
      "status_detail": "Operation claimed by the vendor, unconfirmed",
-     "status_as_of": "2026-06-24"
+     "status_as_of": "2026-07-17"
     }
    ],
    "strongest_customer_evidence": {
@@ -2868,14 +2868,14 @@
    },
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_agility_mercadolibre_002",
+    "id": "rec_agility_mercadolibre_003",
     "case_id": "dep_agility_digit_mercadolibre_sanantonio",
     "status": "vendor_claimed_operational",
     "label": "Operation claimed by the vendor, unconfirmed",
     "speaker": "supplier",
-    "published": "2026-06-24",
+    "published": "2026-07-17",
     "publisher": "Agility Robotics",
-    "url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi"
+    "url": "https://www.agilityrobotics.com/content/agility-opens-new-fremont-facility-to-accelerate-physical-ai-development"
    },
    "events": [
     {
@@ -23093,14 +23093,14 @@
    "case_id": "dep_agility_digit_mercadolibre_sanantonio",
    "outcome": {
     "stage": "unclear",
-    "after": "Agility listed Mercado Libre among its commercial deployments in June 2026. No Mercado Libre statement confirming working robots or results was found.",
+    "after": "Agility listed Mercado Libre among its commercial deployments in June 2026 and again in July without naming a site. No Mercado Libre statement confirming working robots or results was found.",
     "price_type": "unknown",
     "price": null,
     "result": null,
     "reason": null,
     "support": "supplier",
     "case_id": "dep_agility_digit_mercadolibre_sanantonio",
-    "checked_on": "2026-12-21",
+    "checked_on": "2026-12-22",
     "sources": [
      {
       "url": "https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi",
@@ -23111,6 +23111,11 @@
       "url": "https://agilityrobotics.com/content/mercado-libre-and-agility-robotics-announce-commercial-agreement",
       "publisher": "Mercado Libre and Agility Robotics",
       "date": "2025-12-10"
+     },
+     {
+      "url": "https://www.agilityrobotics.com/content/agility-opens-new-fremont-facility-to-accelerate-physical-ai-development",
+      "publisher": "Agility Robotics",
+      "date": "2026-07-17"
      }
     ]
    },
@@ -23133,7 +23138,7 @@
    ],
    "status": "unc",
    "status_detail": "Operation claimed by the vendor, unconfirmed",
-   "status_as_of": "2026-06-24",
+   "status_as_of": "2026-07-17",
    "reported_by": "vendor_reported",
    "relationship_id": "cr_mercado_libre_agility",
    "commitment": "signed_agreement",
@@ -35401,6 +35406,32 @@
    "status": "pilot",
    "status_detail": "Pilot",
    "status_as_of": "2026-12-18",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_agility_digit_ford_last_mile",
+   "outcome": null,
+   "path": "/deployments/agility-digit-ford-last-mile/",
+   "organisations": [
+    {
+     "id": "org_ford",
+     "name": "Ford Motor Company",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Agility Robotics"
+   ],
+   "robots": [
+    "Digit"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Unresolved",
+   "status_as_of": "2020",
    "reported_by": "customer_confirmed",
    "relationship_id": null,
    "commitment": "not_reviewed",

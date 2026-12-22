@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-21T17:44:38.491Z",
+ "exported_at": "2026-12-22T06:45:44.904Z",
  "counts": {
-  "updates": 246,
-  "cases": 138,
+  "updates": 248,
+  "cases": 139,
   "product_updates": 7,
   "published": 7,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_cHCJ3XFPOP1G2nuB",
-  "at": "2026-12-21T17:47:44.000Z",
+  "import_run": "imp_iP_7NgDi0mAFx9Ha",
+  "at": "2026-12-22T06:52:13.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -394,6 +394,23 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_56ca4313aef0",
+   "deployment_id": "dep_agility_digit_ford_last_mile",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_agility_ford_001",
+    "rec_agility_ford_002"
+   ],
+   "source_publication_dates": [
+    "2020",
+    "2020-01-03"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_26c9de108108",
    "deployment_id": "dep_agility_digit_gxo_lebanon_2027",
    "change_types": [
@@ -570,6 +587,21 @@
    ],
    "source_publication_dates": [
     "2026-06-24"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_421acf3a1de9",
+   "deployment_id": "dep_agility_digit_mercadolibre_sanantonio",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_agility_mercadolibre_003"
+   ],
+   "source_publication_dates": [
+    "2026-07-17"
    ],
    "origin": "historical_backfill",
    "first_published_at": null

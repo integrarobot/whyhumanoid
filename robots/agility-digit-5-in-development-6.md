@@ -58,6 +58,7 @@ certifications/CE still planned
 - [Mercado Libre](https://whyhumanoid.com/deployments/agility-digit-mercadolibre-sanantonio/)
 - [AGCO](https://whyhumanoid.com/deployments/agility-digit-agco-hesston/)
 - [U.S. Air Force](https://whyhumanoid.com/deployments/agility-digit-asylon-robins-afb/)
+- [Ford Motor Company](https://whyhumanoid.com/deployments/agility-digit-ford-last-mile/)
 
 ## Sources and checks
 
