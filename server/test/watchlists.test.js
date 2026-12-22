@@ -1,5 +1,6 @@
 // Watchlists and relevant change summaries (WH-WATCHLISTS-20261207). Synthetic rows only (fx_ ids, example.com).
-// PRIVATE_FIXTURE marks subscriber-only values: they must never reach a public-scope response.
+// PRIVATE_FIXTURE marks the former subscriber-only values: never in the static previews; since 22 Dec 2026 every
+// account's watchlist reads them in full (Deployments is open).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -358,7 +359,7 @@ test('filter edits: the rule revision invalidates tokens and cursors, keeps the 
   assert.ok((await changes(ctx, session, w.id, '?view=history&limit=50')).body.items.some((i) => i.event_id === 'du_b00000000002'));
 });
 
-test('redaction: public scope never carries a paid value; subscribers see summaries, limitations and open questions', async () => {
+test('since 22 Dec 2026 every account reads complete watchlist summaries, limitations and open questions', async () => {
   const ctx = await world();
   const visitor = await signIn(ctx, 'free@example.com');
   const sub = await subscriber(ctx, 'paid@example.com', 3);
@@ -366,10 +367,10 @@ test('redaction: public scope never carries a paid value; subscribers see summar
   const free = await create(ctx, visitor.session, b);
   const paid = await create(ctx, sub.session, b);
   const pub = (await changes(ctx, visitor.session, free.body.watchlist.id, '?view=history&limit=50')).body;
-  assert.equal(pub.scope, 'public');
-  assert.ok(!JSON.stringify(pub).includes(MARK), 'no paid value in a public summary');
-  assert.equal(pub.items[0].summary, undefined);
-  assert.match(pub.items[0].subscriber_detail, /subscription/);
+  assert.equal(pub.scope, 'full', 'an account without a subscription reads the open Deployments history in full');
+  const pa2 = pub.items.find((i) => i.event_id === 'du_a00000000002');
+  assert.equal(pa2.summary, `${MARK}_SUMMARY_du_a00000000002`);
+  assert.equal(pa2.subscriber_detail, undefined);
   const full = (await changes(ctx, sub.session, paid.body.watchlist.id, '?view=history&limit=50')).body;
   assert.equal(full.scope, 'full');
   const a2 = full.items.find((i) => i.event_id === 'du_a00000000002');
@@ -378,9 +379,11 @@ test('redaction: public scope never carries a paid value; subscribers see summar
   assert.equal(a2.evidence[0].open_questions, `${MARK}_OPEN_fx_rec_a3`);
   assert.deepEqual(a2.before_after.previous_record_ids, ['fx_rec_a1', 'fx_rec_a2']);
   assert.deepEqual(full.items.map((i) => i.event_id), pub.items.map((i) => i.event_id), 'the same matches for every reader');
-  // The list names and criteria never appear in public files or public routes.
+  assert.deepEqual(pa2.evidence, a2.evidence, 'the same evidence for every reader');
+  // The list names and criteria never appear in public files or public routes; the static preview keeps public values.
   const preview = await (await ctx.call('GET', '/v1/datasets/deployment-updates/preview')).text();
   assert.ok(!preview.includes(free.body.watchlist.id));
+  assert.ok(!preview.includes(MARK), 'the static preview stays at its public fields');
 });
 
 test('review-held and withdrawn evidence leave the summary at once; corrections and closures are flagged; deletion is safe', async () => {

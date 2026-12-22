@@ -90,7 +90,8 @@ test('agents read a case only through an explicit grant; catalogue keys inherit 
   let client = await mcp(ctx, key);
   assert.equal((await client.listTools()).tools.some((t) => t.name.startsWith('get_deployment_plan')), false);
   await client.close();
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: key })).status, 403, 'a Planner key does not open the paid catalogue');
+  assert.equal((await ctx.call('GET', '/v1/datasets/container-handling', { token: key })).status, 403, 'a Planner key does not open the subscription tab');
+  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: key })).status, 200, 'Deployments is open to every reader since 22 Dec 2026');
   // Grant read access to this case.
   let g = await ctx.call('POST', `/v1/planner/cases/${o.caseId}/grants`, { token: o.session, body: { key_id: keyId } });
   assert.equal(g.status, 201);

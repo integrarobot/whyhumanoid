@@ -28,7 +28,7 @@ const typesText = (types) => (types ?? []).map((t) => CHANGE_TYPE_LABELS[t] ?? t
 export function publicHistory(snapshot, depRows) {
   return buildHistory({ updates: snapshot?.updates ?? [], deployments: depRows, publications: [], scope: 'public', underReview: snapshot?.review_state?.under_review_deployment_ids ?? [] });
 }
-// The complete explorer: the subscriber app's What changed view, which serves public values without signing in.
+// The complete explorer: the app's What changed view, free with every field and no account (22 Dec 2026).
 export const EXPLORER = '/app/#deployment-updates';
 export const caseAppLink = (deploymentId) => `/app/#case/${encodeURIComponent(deploymentId)}`;
 // One milestone in the app's case history (scrolled to and highlighted). Entries carry data-update, never an id, so the
@@ -67,7 +67,7 @@ export function renderWhatChanged(snapshot, depRows, cases) {
   const used = CHANGE_TYPES.filter((t) => source.some((r) => r.change_types.includes(t)));
   return `<section class="dc-sec wc" id="what-changed" aria-labelledby="wc-h">
 <h2 id="wc-h">What changed</h2>
-<p class="dim">Reviewed milestones of deployment cases: each groups existing records about one event. Two dates stay apart: when Why Humanoid? first published an update, and when its sources were published. Historical backfill is not news, so it never appears among product updates. Summaries and limitations come with the data subscription.</p>
+<p class="dim">Reviewed milestones of deployment cases: each groups existing records about one event. Two dates stay apart: when Why Humanoid? first published an update, and when its sources were published. Historical backfill is not news, so it never appears among product updates. Summaries and limitations are free in each case's full detail in the app.</p>
 <form class="dc-filters wc-filters" id="wc-filters" hidden aria-label="Filter what changed">
 <fieldset class="dcf wc-basis"><legend>Date basis</legend><label><input type="radio" name="wc" value="product" checked> Published on Why Humanoid?</label> <label><input type="radio" name="wc" value="source"> Source publication date</label></fieldset>
 <label class="dcf"><span>Change type</span><select name="wct"><option value="">Any change type</option>${used.map((t) => `<option value="${esc(t)}">${esc(CHANGE_TYPE_LABELS[t])}</option>`).join('')}</select></label>
@@ -96,9 +96,9 @@ export function caseHistoryLine(snapshot, model, caseId) {
       ? ` Latest update: ${one(s.latest.candidates[0])}.`
       : ` Latest updates, in no established order by their source dates: ${s.latest.candidates.map(one).join('; ')}.`;
   }
-  // A contextual route to this case in the app: the timeline and original records (public fields without a subscription).
+  // A contextual route to this case in the app: the full timeline and records, free with every field.
   const LINK = {
-    reviewed: ['Open this case\'s timeline and records', 'The full timeline, with summaries and limitations, comes with the data subscription.'],
+    reviewed: ['Open this case\'s timeline and records', 'The full timeline, with summaries and limitations, is free.'],
     under_review: ['Open this case\'s records', 'Its history is being reviewed again after a source changed.'],
     single_record: ['Open this case\'s record', ''],
     not_reviewed: ['Open this case\'s records', ''],

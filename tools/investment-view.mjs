@@ -233,11 +233,11 @@ const agilityThesisDownload = () => `<a href="${AGILITY_THESIS_PDF}" download>Do
 
 export function renderThesisOffer() {
   return `<section class="service" id="investment-thesis" aria-labelledby="investment-thesis-heading">
-<h2 id="investment-thesis-heading">${esc(INVESTMENT_THESIS.name)}</h2>
+<h2 id="investment-thesis-heading">Investment thesis example</h2>
 <p>${esc(INVESTMENT_THESIS.summary)}</p>
-<p><strong>${esc(INVESTMENT_THESIS_BEFORE_PAYMENT)}</strong></p>
+<p>New investment thesis orders are closed. The sample and existing research remain available.</p>
 <p class="key">${esc(INVESTMENT_THESIS_LIMITS)}</p>
-<p class="links"><a href="/app/#reports?service=investment-thesis">View ordering options</a> ${agilityThesisDownload()}</p>
+<p class="links">${agilityThesisDownload()}</p>
 </section>`;
 }
 

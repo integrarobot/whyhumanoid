@@ -80,6 +80,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
       jar.signedIn = false;
     }
     if (path === '/v1/me' && !auth) return { status: 401, json: async () => ({ error: 'authentication_required' }) };
+    if(oldApi && path.startsWith('/v1/datasets/deployments?')) return {status:403,json:async()=>({error:'legacy'})};
     const datasets = [{ id: 'deployments', title: 'Deployments', description: 'fx' }, { id: 'humanoids', title: 'Humanoid robots' }, { id: 'software', title: 'Software and world models', description: 'fx' }];
     const body = path === '/v1/datasets' ? { datasets }
       : path === '/v1/billing/plan' ? { plan: { price: 'US$100 per year' }, checkout_available: true }
@@ -95,7 +96,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
       : path === '/v1/reports/requests' ? { requests: [] }
       : path === '/v1/relations' ? relationsBody()
       // Deployment case history (1 Dec 2026): two synthetic milestones; subscribers get summaries and a case history.
-      : path.startsWith('/v1/datasets/deployment-updates') ? updatesBody(path, Boolean(auth) && active)
+      : path.startsWith('/v1/datasets/deployment-updates') ? updatesBody(path, !path.includes('/preview'))
       : path.startsWith('/v1/search?') ? (searchOverride ?? searchBody)(new URLSearchParams(path.split('?')[1]), Boolean(auth) && active)
       : { rows: [], total_rows: 0, dataset: datasets[1] };
     return { status: path === '/v1/auth/magic-link' ? 202 : body?.error === 'invalid_filter' ? 400 : 200, json: async () => body };
@@ -178,18 +179,15 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   bad.dom.window.close();
 }
 
-// 2a. Signed in without a subscription: every record at its public fields, the rest named as paid, subscribe offered.
-{
-  const { d, calls, dom } = app({ url: 'https://test.example/#deployments', session: 'whs_fake', active: false });
+// 2a. Every visitor reads complete deployment records. No new subscription checkout.
+for (const session of [undefined,'whs_fake']) {
+  const {d,calls,dom}=app({url:'https://test.example/#deployments',session,active:false});
   await wait(300);
-  const rows = d.querySelectorAll('#db-rows tr.r').length;
-  if (rows !== 119) failures.push(`unpaid: ${rows} rows shown, expected every public record`);
-  if (!/Every field.*119 entries.*data subscription/.test(d.querySelector('#db-more:not([hidden])')?.textContent ?? '')) failures.push('unpaid: the paid fields are not named');
-  if (/No task description in the sheet|No metric in the sheet/.test(d.getElementById('db-rows')?.textContent ?? '')) failures.push('unpaid: a paid field is shown as missing from the sheet');
-  if (/fx_(claim_text|site_name|task_description)_/.test(d.body.textContent)) failures.push('unpaid: a paid value is on the page');
-  if (d.querySelector('#db-more')?.closest('.db-scroll, table')) failures.push('unpaid: subscription notice inside the table scroll');
-  if (calls.some((c) => /^\/v1\/datasets\/deployments\?/.test(c.path))) failures.push('unpaid: full rows requested');
-  if (d.getElementById('checkout').hidden || d.getElementById('checkout').disabled) failures.push('unpaid: subscribe button not offered');
+  const rows=d.querySelectorAll('#db-rows tr.r');
+  if(rows.length!==119||!calls.some(c=>c.path.startsWith('/v1/datasets/deployments?'))) failures.push('visitor: full catalogue missing');
+  rows[0]?.querySelector('button.db-open')?.click();
+  if(!d.querySelector('#db-dlg-body')?.textContent.includes('fx_task_description_1')) failures.push('visitor: task missing');
+  if(!d.getElementById('checkout').hidden||!d.getElementById('checkout').disabled) failures.push('visitor: new sale offered');
   dom.window.close();
 }
 
@@ -209,7 +207,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   const trs = [...d.querySelectorAll('#db-rows tr.r')];
   if (trs.length !== 119) failures.push(`subscriber: ${trs.length} rows shown, expected 119`);
   if (!calls.some((c) => /^\/v1\/datasets\/deployments\?limit=/.test(c.path) && c.auth === 'cookie')) failures.push('subscriber: full rows not requested with the session');
-  if (d.querySelector('#db-more:not([hidden])')) failures.push('subscriber: subscription notice shown');
+  if (/subscription|billed annually/i.test(d.querySelector('#db-more:not([hidden])')?.textContent||'')) failures.push('subscriber: subscription notice shown');
   if (d.getElementById('portal').hidden) failures.push('subscriber: manage subscription not offered');
   let bad = 0;
   for (const tr of [trs[0], trs[118]]) {
@@ -232,7 +230,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   if (!w.location.hash.startsWith('#search?q=totes')) failures.push(`search: ?q= did not open the search (${w.location.hash})`);
   if (!sc.length || sc.some((c) => c.auth)) failures.push('search: visitor search missing or sent with a session');
   if (d.querySelectorAll('.gs-res li').length !== 3) failures.push('search: visitor results not shown');
-  if (!/Free search covers/.test(d.getElementById('db-panel').textContent)) failures.push('search: free-data note missing for visitors');
+  if (!/Search covers the public catalogue/.test(d.getElementById('db-panel').textContent)) failures.push('search: free-data note missing for visitors');
   if (!/^3 results for “totes”/.test(d.getElementById('gs-head').textContent) || /results? below/.test(d.querySelector('main').textContent)) failures.push('search: result count missing, or a way down to the results is still offered');
   // The hits come right after the search box: no category list, account panel, subscription note or open filters before.
   const order = ['gs-form', 'db-panel', 'db-index', 'access'].map((id) => d.getElementById(id));
@@ -268,7 +266,7 @@ function app({ accessOverride = null, url, active, session, legacy = null, oldAp
   const sc = calls.filter((c) => c.path.startsWith('/v1/search?'));
   if (!sc.length || sc.some((c) => c.auth !== 'cookie') || !sc.at(-1).path.includes('page=2')) failures.push('search: subscriber search not sent with the session and page');
   if (d.querySelectorAll('.gs-res li').length !== 5 || !d.querySelector('.gs-pager')) failures.push('search: subscriber page 2 not shown with its pager');
-  if (/Free search covers/.test(d.getElementById('db-panel').textContent)) failures.push('search: free-data note shown to a subscriber');
+  if (!/Free search covers/.test(d.getElementById('db-panel').textContent)) failures.push('search: catalogue note missing for legacy subscriber');
   dom.window.close();
 }
 
@@ -374,12 +372,12 @@ for (const active of [false, true]) {
   const { w, d, calls, dom } = app({ url: 'https://test.example/#deployment-updates?basis=source&from=2025', session: 'whs_fake', active });
   await wait(300);
   const call = calls.find((c) => c.path.startsWith('/v1/datasets/deployment-updates'));
-  if (!call || !call.path.includes(active ? '/v1/datasets/deployment-updates?' : '/v1/datasets/deployment-updates/preview?') || !/basis=source/.test(call.path) || !/from=2025/.test(call.path)) failures.push(`history ${active}: filters not sent from the address (${call?.path})`);
-  if (Boolean(call?.auth) !== active) failures.push(`history ${active}: session sent ${call?.auth ? 'to a public call' : 'missing'}`);
+  if (!call || !call.path.includes('/v1/datasets/deployment-updates?') || !/basis=source/.test(call.path) || !/from=2025/.test(call.path)) failures.push(`history ${active}: filters not sent from the address (${call?.path})`);
+  if (!call?.auth) failures.push(`history ${active}: session sent ${call?.auth ? 'to a public call' : 'missing'}`);
   const text = d.getElementById('db-panel').textContent;
   if (d.querySelectorAll('.upd-l .upd').length !== 2) failures.push(`history ${active}: milestones not listed`);
-  if (active !== /fx_summary_/.test(text)) failures.push(`history ${active}: summaries ${active ? 'missing for a subscriber' : 'shown to a visitor'}`);
-  if (!active && !/come with the data subscription/.test(text)) failures.push('history: visitors are not told what the subscription adds');
+  if (! /fx_summary_/.test(text)) failures.push(`history ${active}: summaries ${active ? 'missing for a subscriber' : 'shown to a visitor'}`);
+  if (/come with the data subscription/.test(text)) failures.push('history: obsolete subscription pitch');
   if (!/Historical backfill: no product publication time/.test(text)) failures.push(`history ${active}: backfill shown with a product time`);
   const f = d.getElementById('upd-f');
   f.elements.basis.value = 'product';
@@ -394,8 +392,8 @@ for (const active of [false, true]) {
   await wait(300);
   const caseText = d.getElementById('db-panel').textContent;
   if (!/in no established order/.test(caseText) || /Latest milestone:/.test(caseText)) failures.push(`history ${active}: overlapping latest milestones presented as one`);
-  if (active && (!/Timeline by source publication/.test(caseText) || !/order is not established/.test(caseText) || !d.querySelector('a[href="#deployments/fx_record_id_1"]'))) failures.push('history: the subscriber timeline, order flags or record drill-down are missing');
-  if (!active && /fx_summary_|fx_limitations/.test(caseText)) failures.push('history: a visitor sees the case interpretation');
+  if ((!/Timeline by source publication/.test(caseText) || !/order is not established/.test(caseText) || !d.querySelector('a[href="#deployments/fx_record_id_1"]'))) failures.push('history: the subscriber timeline, order flags or record drill-down are missing');
+  if (!/fx_summary_|fx_limitations/.test(caseText)) failures.push('history: missing case interpretation');
   // Labels above their controls in the filter form (one label element per control, text first).
   w.location.hash = '#deployment-updates';
   await wait(300);
@@ -503,5 +501,5 @@ if (failures.length) {
   console.error(`Premium app check FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log('Premium app check passed: sign-in links are redeemed only on click; previews for non-subscribers, full rows and complete cards for subscribers; search sends the session only when there is one, keeps its state in the address and restores it on Back; company pages show each robot with its recorded status; report links show a report-specific sign-in or ordering view and keep the report destination across email sign-in in this browser; the case history keeps its filters in the address, never forces an unestablished latest milestone and shows interpretation to subscribers only.');
+console.log('Premium app check passed: sign-in links are redeemed only on click; complete records for visitors and account holders; search sends the session only when there is one, keeps its state in the address and restores it on Back; company pages show each robot with its recorded status; report links show a report-specific sign-in or ordering view and keep the report destination across email sign-in in this browser; the case history keeps its filters in the address, never forces an unestablished latest milestone and shows reviewed interpretations to every reader.');
 process.exit(0);

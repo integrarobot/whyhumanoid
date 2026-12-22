@@ -7,7 +7,8 @@ import { SUBSCRIPTION } from './access/matrix.js';
 import { communityState } from './community/access.js';
 import { isInternalEmail } from './access/internal.js';
 
-// The one subscription product (server/src/access/matrix.js): it unlocks complete Deployments and Components.
+// The one subscription product (server/src/access/matrix.js). Since 22 Dec 2026 Deployments and Components are free
+// to everyone; existing subscriptions keep this entitlement (Planner and agent access) unchanged.
 export const PRODUCT = SUBSCRIPTION.product;
 const ACTIVE_STATUSES = new Set(['active']);
 

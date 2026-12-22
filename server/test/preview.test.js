@@ -56,24 +56,29 @@ test('the empty sheet row does not count: public rows are every data row in work
   assert.deepEqual(humanoids.map((r) => r.Robot), Array.from({ length: 12 }, (_, i) => `Example Robot ${i + 1}`));
 });
 
-test('Deployments and Components beyond the preview, and their search, need a subscription; free categories do not', async () => {
+test('since 22 Dec 2026 Deployments beyond the preview, and its search, are open; the static preview keeps its shape', async () => {
   const ctx = await setup();
-  for (const id of ['deployments']) {
-    assert.equal((await ctx.call('GET', `/v1/datasets/${id}`)).status, 401, id);
-    assert.equal((await ctx.call('GET', `/v1/datasets/${id}?q=11`)).status, 401, id);
-  }
   const preview = await (await ctx.call('GET', '/v1/datasets/deployments/preview?q=fx_record_id_11&limit=500&offset=10')).json();
   assert.deepEqual(preview.rows.map((r) => r.id), Array.from({ length: 12 }, (_, i) => `fx_record_id_${i + 1}`), 'public rows ignore search and paging');
-  assert.doesNotMatch(JSON.stringify(preview), /fx_claim_text_|fx_site_name_|fx_metric_value_/);
+  assert.doesNotMatch(JSON.stringify(preview), /fx_claim_text_|fx_site_name_|fx_metric_value_/, 'the static preview stays at its public fields');
+  // A visitor searches every Deployments row with every stored value; the answer is the same for everyone.
+  const visitor = await ctx.call('GET', '/v1/datasets/deployments?q=fx_record_id_11');
+  assert.equal(visitor.status, 200);
+  assert.match(visitor.headers.get('cache-control'), /^public/);
+  const visitorBody = await visitor.json();
+  assert.deepEqual(visitorBody.rows.map((r) => r.record_id), ['fx_record_id_11']);
+  assert.match(JSON.stringify(visitorBody.rows), /fx_claim_text_11/, 'paid detail of 24 Nov 2026 is now public');
   // Humanoids is free: anyone searches every row, with the public values.
   const open = await (await ctx.call('GET', '/v1/datasets/humanoids?q=Robot%2011')).json();
   assert.deepEqual(open.rows.map((r) => r.Robot), ['Example Robot 11']);
   const { session, accountId } = await signIn(ctx);
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments?q=fx_record_id_11', { token: session })).status, 403);
+  const unpaid = await (await ctx.call('GET', '/v1/datasets/deployments?q=fx_record_id_11', { token: session })).json();
+  assert.deepEqual(unpaid.rows, visitorBody.rows, 'an unpaid account reads exactly what a visitor reads');
   assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 200);
   await sendWebhook(ctx, subscriptionEvent({ accountId }));
   const found = await (await ctx.call('GET', '/v1/datasets/deployments?q=fx_record_id_11', { token: session })).json();
   assert.deepEqual(found.rows.map((r) => r.record_id), ['fx_record_id_11']);
+  assert.deepEqual(found.rows, visitorBody.rows, 'a subscriber reads the same Deployments values as everyone');
   const comp = await ctx.call('GET', '/v1/datasets/hardware?limit=500', { token: session });
   assert.equal(comp.status, 200);
   const all = await comp.json();

@@ -1,0 +1,59 @@
+/* Shared, server-rendered robot catalogue */
+.rf-store,.rf-lead,.rf-nav,.rf-parts,.rf-services,.rf-kpis,#rf-operate,#rf-links{overflow-wrap:anywhere;--rf-line:#343639;--rf-muted:#b6b5b1;--rf-accent:#f0a23b}
+.rf-toolbar,.rf-nav,.rf-services{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.rf-toolbar h2{font:500 clamp(26px,3vw,38px)/1.1 var(--f-sans);letter-spacing:-.04em}
+.rf-toolbar label{margin-left:auto;font-size:14px}
+.rf-store select,.rf-more{padding:10px 12px;border:1px solid #525457;border-radius:4px;background:#141618;color:inherit;font:inherit;cursor:pointer}
+.rf-store a,.rf-services a,.rf-nav a{color:#ffb857;text-underline-offset:4px}
+.rf-caption,.rf-store details{font-size:14px;line-height:1.55;color:#b6b5b1;margin:10px 0 18px}
+.rf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rf-card{border:1px solid var(--rf-line);border-radius:8px;padding:0 18px 16px;position:relative;background:#111316;min-width:0;font:14px/1.45 var(--f-sans);content-visibility:auto;contain-intrinsic-size:auto 441px}
+.rf-card:hover,.rf-card:focus-within{border-color:var(--rf-accent)}
+.rf-card a{text-decoration:none}
+.rf-card a:hover{text-decoration:underline}
+.rf-card .rf-open{display:grid;grid-template-rows:auto auto 1fr auto;color:#eae6dd;min-height:294px}
+.rf-photo,.rf-portrait{display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at center,#2b3035,#15181b 75%);border-radius:7px;isolation:isolate}
+.rf-photo{height:184px;margin:0 -18px 14px;border-bottom:1px solid var(--rf-line)}
+.rf-photo:before,.rf-portrait:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 32px)}
+.rf-photo img,.rf-portrait img{display:block;width:94%;height:166px;object-fit:contain;filter:drop-shadow(0 8px 8px #0006)}
+.rf-maker,.rf-missing,.rf-tally{font:12px/1.35 var(--f-mono,monospace);letter-spacing:.07em;color:#d1cbc1;text-transform:uppercase}
+.rf-name{font:550 26px/1.15 var(--f-sans);letter-spacing:-.03em;margin:4px 0}
+.rf-price{color:#c6c5c1;font-size:14px}
+.rf-stat{display:flex;gap:9px;align-items:baseline;border-top:1px solid var(--rf-line);margin-top:13px;padding:6px 0}
+.rf-stat b{font-size:32px;font-weight:500;line-height:1.22}
+.rf-stat span{margin-left:auto;font-size:18px}
+.rf-meter{display:flex;gap:4px}
+.rf-meter i{flex:1;background:#35383a;height:6px}
+.rf-meter .logged{background:#f0a23b}.rf-meter .in-use{background:#8cc7a1}
+.rf-card dl{margin:12px 0 6px}.rf-card dl div{display:flex;justify-content:space-between;margin:3px 0;color:#c9c6c0}
+.rf-card dd{color:white;font-variant-numeric:tabular-nums}
+.rf-card small{color:#c9c6c0;font-size:13px}
+.rf-more{margin:20px 14px 0 0}.rf-store summary,.rf-parts summary{cursor:pointer;color:#ffb857}
+.rf-services a,.rf-nav a{font-size:15px;line-height:1.4}
+.rf-services a:first-child{color:#111316;background:#f0a23b;padding:10px 14px;text-decoration:none;border-radius:4px;font-weight:600}
+.rf-services{padding:14px 0}.rf-nav{margin:16px 0;padding:14px 0;border-block:1px solid #38393a}
+.rf-lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start}
+.rf-portrait{padding:16px;gap:12px}.rf-portrait img{height:284px}.rf-portrait small{font-size:12px;color:#ccc}
+.rf-specs,.rf-kpis,.rf-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.rf-specs div,.rf-kpis span,.rf-parts details{padding:14px;border:1px solid #36383c;border-radius:5px;background:#141619}
+.rf-specs dt,.rf-kpis span,.rf-parts dt{font-size:14px;color:#ccc}
+.rf-specs dd,.rf-parts dd{margin:5px 0 0;font-size:15px;line-height:1.45}
+.rf-parts details[open]{grid-column:1/-1}.rf-parts details[open] div{padding:10px 0}.rf-parts summary{font-weight:550;font-size:15px}
+.rf-kpis b{display:block;font:500 32px/1.2 var(--f-sans,system-ui);color:#ffb857}
+.rf-kpis{margin-top:26px}
+.rf-archive{margin:24px 0}.rf-archive>summary{cursor:pointer;font-size:20px;color:#ffba5e}
+body .hero.rf-hero{display:block;padding:28px 0 18px}
+.rf-hero .hero-text{max-width:none;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr);gap:6px 36px;align-items:center}
+.rf-hero .display{font-size:clamp(38px,4.3vw,64px);line-height:1.04;margin:0;letter-spacing:-.035em}
+.rf-hero .search{margin:0;max-width:none}.rf-hero .rf-services{grid-column:1/-1;padding-bottom:0}
+.rf-hero .cta-row{grid-column:1/-1;margin:0}
+.rf-hero .kicker{grid-column:1/-1;margin-bottom:8px}
+.rf-extras{display:block;margin:20px 0}.rf-extras>summary{cursor:pointer;font-size:20px;padding:15px 0;color:#ffba5e}
+.rf-directory{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0;font-size:14px}
+.rf-directory a{color:#dad5cc}
+@media(max-width:1050px){.rf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rf-specs,.rf-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.rf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-hero .hero-text,.rf-lead{grid-template-columns:1fr}.rf-hero .search{margin-top:10px}.rf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-portrait img{height:190px}.rf-toolbar label{margin:0}.rf-hero .rf-services{gap:10px 16px}.rf-services a{font-size:14px}}
+@media(max-width:540px){.rf-grid{grid-template-columns:1fr}.rf-card .rf-open{min-height:0;display:block;padding:20px 0 0 45%;min-height:150px}.rf-photo{position:absolute;left:12px;top:12px;width:40%;height:146px;margin:0}.rf-photo img{height:134px}.rf-card .rf-name,.rf-price{display:block}.rf-toolbar select{max-width:100%}.rf-nav{gap:10px 16px}.rf-parts{grid-template-columns:1fr}.rf-kpis span,.rf-specs div{padding:10px}.rf-hero .rf-services a:nth-child(3){display:none}.rf-card{contain-intrinsic-size:auto 335px}.rf-hero .kicker{display:none}.rf-hero .display{font-size:38px}}
+
+.rf-toolbar h2{margin:0}.rf-store{padding-top:14px}.rf-card .rf-open{min-height:274px}.rf-hero .hero-text{row-gap:0}.rf-hero .rf-services{padding-top:6px}
+@media(max-width:540px){.rf-card .rf-open{min-height:150px}.rf-store{padding-top:2px}.rf-toolbar{gap:10px}.rf-caption{font-size:13px}.rf-hero .rf-services a{font-size:13px}.rf-hero .rf-services{gap:8px}.rf-toolbar select{padding:7px}.rf-caption{margin-bottom:10px}}

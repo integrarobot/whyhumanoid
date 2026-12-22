@@ -111,7 +111,7 @@ ${table(['Case', 'Robot as recorded, with catalogue reference', 'Case status as 
     'The classification is the catalogue’s label as recorded, not an audit by Why Humanoid?, and not a quality scale.',
     'Cases only appear here when a public source was found and reviewed; the list is not every commercial humanoid deployment.',
   ])}</section>
-<section id="next"><h2>Next step</h2><p>Open any case for its public summary and every source. Sites, task descriptions, metrics, timelines and evidence relations of each case are in <a href="/deployments/">Deployments</a> with the data subscription; the <a href="/evidence/">evidence checks</a> count cases and typed gaps by robot and task.</p></section>`;
+<section id="next"><h2>Next step</h2><p>Open any case for its public summary and every source. Sites, task descriptions, metrics, timelines and evidence relations of each case are free in its full detail, linked from every case in <a href="/deployments/">Deployments</a>; the <a href="/evidence/">evidence checks</a> count cases and typed gaps by robot and task.</p></section>`;
 }
 
 // ---------- 4. Unitree G1 ----------

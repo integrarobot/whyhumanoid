@@ -74,12 +74,12 @@
     $('#q-rows').textContent = `Why ${N} records?`;
     $('#a-rows').textContent = `The catalogue counts ${N} identified robot models. Entries whose scope is uncertain are listed separately on the Humanoids page. Source records, software and duplicate identities are not additional robot models.`;
     const note = $('#preview-note');
-    note.textContent = `The complete catalogue is free: all ${N} records. This page presents ten selected robots. The subscription adds complete Deployments, the Deployment Planner and authenticated catalogue access for your agents, for ${DATA.access.price}${DATA.access.checkout_open ? '' : '; new subscriptions are temporarily unavailable'}. `;
+    note.textContent = `The complete catalogue is free: all ${N} records. This page presents ten selected robots. Full deployment records are free. `;
     if (DATA.access.url) {
       const link = document.createElement('a');
       link.href = DATA.access.url;
       link.rel = 'noopener';
-      link.textContent = 'Subscribe: Deployments and Planner';
+      link.textContent = 'Open the catalogue';
       note.append(link);
     }
   } else {
@@ -285,7 +285,7 @@
       ? `${list.length} deployment record${list.length === 1 ? '' : 's'} ${list.length === 1 ? 'names' : 'name'} this robot or its model line, in ${groups.size} case${groups.size === 1 ? '' : 's'}. Public summary below${page ? `; every case on <a href="${esc(page)}">its page</a>` : ''}.`
       : 'No deployment record names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that it has none.';
     return `<div class="d-sec" id="d-dep"><span class="lbl">Deployments · public summary</span><p class="dep-i">${intro}</p>${body}` +
-      (list.length ? `<a class="dep-cta" href="${esc(app)}">The detail of each case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(DATA.access.price || 'US$100 per year')} →</a>` : '') +
+      (list.length ? `<a class="dep-cta" href="${esc(app)}">The detail of each case (sites, task descriptions, timelines, metrics, claims and evidence) is free →</a>` : '') +
       (list.length ? '<p class="dep-k">Claims as recorded, not verified facts. Announced means planned or agreed, not evidence of work. Unconfirmed means claimed by a vendor or unresolved.</p>' : '') + '</div>';
   }
   // Full-body cutout and the maker's order link, for robots with reviewed values; an outbound link, no purchase here.

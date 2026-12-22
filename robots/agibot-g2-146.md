@@ -47,6 +47,7 @@ Claims 100% automotive-grade components and whole-machine IP42. DoF and weight c
 ## Public deployment cases
 
 - [Longcheer Technology](https://whyhumanoid.com/deployments/agibot-longcheer-nanchang-2026/)
+- [JCET Group](https://whyhumanoid.com/deployments/agibot-genie-g2-jcet-lingang/)
 - [Not disclosed (Xuhui convenience store operator)](https://whyhumanoid.com/deployments/agibot-g2-xuhui-retail-trial-2026/)
 - [deSter](https://whyhumanoid.com/deployments/agibot-g2-dester-motion1-2026/)
 - [Lingyi iTech](https://whyhumanoid.com/deployments/agibot-lingyi-aoi-tray-handling/)

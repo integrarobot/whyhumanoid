@@ -2,8 +2,9 @@ import { commercialAlerts } from './commercial-alerts-view.mjs';
 // Deployments, complete public listing (Javier, 24 Nov 2026): every deployment case with its public summary, basic
 // search and filters, adoption views from the same cases, and one permanent page per case (/deployments/<slug>/).
 // Built only from the public Deployments rows (data/preview/deployments.json: the fields of server/src/access/fields.js)
-// grouped by server/src/public/cases.js. The paid detail of each case (site, task description, workflow, integration,
-// timeline, metrics, claims, evidence relations, confidence, open questions) is never read here: it is not in the input.
+// grouped by server/src/public/cases.js. The full detail of each case (site, task description, workflow, integration,
+// timeline, metrics, claims, evidence relations, confidence, open questions) is free since 22 Dec 2026 but is not in
+// this static input: the pages link it at /app/#case/<deployment_id>, and the API, MCP and CLI serve it without a key.
 
 import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } from '../server/src/public/cases.js';
 import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/status.js';
@@ -25,7 +26,10 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export const dayText = (d) => { const [y, m, day] = String(d ?? '').split('-'); return day ? `${Number(day)} ${MONTHS[m - 1]} ${y}` : m ? `${MONTHS[m - 1]} ${y}` : y || 'date not recorded'; };
 export const casePath = (c) => `/deployments/${c.slug}/`;
 
-// Paid detail, named the same way on every page so a reader knows what the subscription adds to a case.
+// The full detail of a case (Javier, 22 Dec 2026: free for everyone, no account), named the same way on every page.
+// The static pages keep the public summary; the full detail opens in the app at /app/#case/<deployment_id>.
+export const appCasePath = (c) => `/app/#case/${encodeURIComponent(c.id)}`;
+const fullDetailLink = (c, text = 'Open the full case detail, free') => `<a href="${esc(appCasePath(c))}">${esc(text)} →</a>`;
 export const PAID_CASE = ['site, city, region and environment', 'commercial relationship where documented', 'the full task description and workflow (from and to)', 'integration dependencies', 'the detailed timeline and every source claim', 'metrics with operator, value, unit, period and conditions', 'claim and evidence relations', 'confidence and review notes', 'discrepancies and open questions'];
 
 const statusBadge = (c) => `<span class="st ${esc(c.status.key)}">${esc(c.status.detail)}</span>`;
@@ -49,7 +53,7 @@ export const recordsHtml = (c) => `<details class="dc-records"><summary>${c.reco
   ['Sector', r.sector], ['Country', r.country], ['Task category', r.task_category],
   ['Reported status', STATUS_DETAIL[r.operational_status]], ['Reported by', REVIEW_LABELS[r.verification_status]],
   ['Source title', r.source_title], ['Publisher', r.source_publisher], ['Publication date', r.publication_date],
-].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || 'Not documented')}</dd></div>`).join('')}<div><dt>Source</dt><dd>${r.source_url && /^https?:\/\//.test(r.source_url) ? `<a href="${esc(r.source_url)}" rel="noopener noreferrer">Open source</a>` : 'Link not available'}</dd></div></dl><p><a href="/subscribe/">Full record with the data subscription</a></p></details></li>`).join('')}</ol></details>`;
+].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || 'Not documented')}</dd></div>`).join('')}<div><dt>Source</dt><dd>${r.source_url && /^https?:\/\//.test(r.source_url) ? `<a href="${esc(r.source_url)}" rel="noopener noreferrer">Open source</a>` : 'Link not available'}</dd></div></dl><p><a href="${esc(casePath(c))}#full-detail">Open the full case record</a></p></details></li>`).join('')}</ol></details>`;
 
 // One case as a card: the public summary in full, with its sources and its review state.
 export function caseCard(c, links, { level = 3, directory = false, chart = false, title = null } = {}) {
@@ -215,10 +219,10 @@ export function renderDeploymentsCategory({ cases, chartCases = new Set(), cardT
   return `${head}
 ${renderDeploymentStory(cases, { snapshot })}
 ${fieldExample(cases)}
-${evolution ? `${evolution}\n` : ''}<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${commercial ? '<a href="#buyers">Buyers and orders</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#commercial-alerts">Commercial alerts</a><a href="#deal-model">Buyer and provider economics</a><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
+${evolution ? `${evolution}\n` : ''}<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${commercial ? '<a href="#buyers">Buyers and orders</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#commercial-alerts">Commercial alerts</a><a href="#deal-model">Buyer and provider economics</a><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Custom reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
 ${robotTypes ? `${robotTypes}\n` : ''}${drawer('Buyers, orders and commercial alerts', 'Signed agreements, extensions and closures, and what buyers and providers pay', `${commercial ? `${commercial}\n` : ''}${commercialAlerts()}`)}
 ${drawer('Programmes and data collection', 'Multi-site programmes, and cases that feed robot learning', `${programmes}${dataPilot ? `\n${dataPilot}` : ''}`)}
-${drawer('Subscriptions and studies', 'Full access, tailored reports and documenting your deployment', offer + documentation)}
+${drawer('Custom reports and studies', 'Tailored reports and documenting your deployment', offer + documentation)}
 ${drawer('Countries, sectors and adoption', 'Compare coverage and different measures of operation', renderAdoptionSummary(cases) + renderHomeDeploymentOperation(operation))}
 ${drawer('The in-operation cases, one by one', 'Each case behind the three operation counts, with its source', renderOperationCaseLists(operation))}
 ${drawer('The AGENTE framework', 'Six stages for planning, testing and evaluating a deployment', renderAgenteFramework())}
@@ -238,7 +242,7 @@ ${drawer('What changed', 'Recent reports and updates to existing cases', whatCha
 <ol class="dcs" id="dcs">${cases.map((c) => caseCard(c, links, { directory: true, chart: chartCases.has(c.id), title: cardTitles.get(casePath(c)) })).join('')}</ol>
 <p class="empty" id="dcs-empty" hidden>No case matches every filter. Clear a filter to see more.</p>
 </section>
-<section id="paid"><h2>What the subscription adds to each case</h2><p>${esc(cap(PAID_CASE.join('; ')))}. Detailed evidence search and comparisons come with it too, where the research supports them. Missing information stays missing: the subscription does not fill gaps with estimates.</p></section>
+<section id="paid"><h2>The full detail of each case, free</h2><p>Every case opens in full in the app, without an account: ${esc(PAID_CASE.join('; '))}, and its case history. The same detail is in the API, MCP and CLI without a key. Missing information stays missing: nothing fills gaps with estimates.</p></section>
 <p class="meta">Public summaries, data as of ${esc(String(snapshot).slice(0, 10))}. Cases group the research team's claim-level records by its own deployment id: several sources about one deployment are one case.</p>`;
 }
 
@@ -268,7 +272,7 @@ ${graphic}<section><h2>Public summary</h2>${scope}
 ${historyLine}</dl></section>${c.slug === 'ubtech-cruzr-s2-loxxess-bor-2026' ? '\n<section><h2>Try the workflow</h2><p><a href="/simulators/labs/palletizing-flow/">Palletizing flow lab</a>: compare stacking and transport with invented timings. This exercise is not a reconstruction or a measured result of the LOXXESS pilot.</p></section>' : ''}
 <section><h2>Sources</h2>${sourcesHtml(c)}<p class="key">Each source is a public document as recorded by the research team. Its claims are summarised above as a status, not quoted.</p></section>
 <section><h2>Evidence records</h2>${recordsHtml(c)}</section>
-<section class="dc-paid"><h2>With the data subscription</h2><p>For this case: ${esc(PAID_CASE.join('; '))}. Missing information stays missing.</p></section>`;
+<section class="dc-paid" id="full-detail"><h2>Full case detail</h2><p>For this case, free and without an account: ${esc(PAID_CASE.join('; '))}, and its case history. Missing information stays missing.</p><p class="cta">${fullDetailLink(c)}</p></section>`;
 }
 
 // Document titles of the case pages (SEO, 1 Dec 2026): one distinct, readable title per case, built only from the

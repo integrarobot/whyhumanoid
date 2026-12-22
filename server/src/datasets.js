@@ -15,7 +15,7 @@ import { CLASSIFICATION_HEADERS, CLASSIFICATION_TAB, RELATION_HEADERS, RELATIONS
 import { LIST_HEADERS as SOFTWARE_LIST_HEADERS, SOFTWARE_HEADERS, enrichmentRowsFromValues, readSoftwareEnrichment } from './catalogue/software-enrichment.js';
 import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from './integrators/catalogue.js';
 import { COMPONENT_BASE_HEADERS, COMPONENT_FIELDS, COMPONENT_HEADERS, COMPONENT_WITHHELD, scrubComponentText, selectProducts, selectSoftware } from './components/catalogue.js';
-import { DATASET_ACCESS, OPEN_COMPONENT_DATASETS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, publicFieldsFor } from './access/matrix.js';
+import { DATASET_ACCESS, OPEN_COMPONENT_DATASETS, PREVIEW_ROWS, categoryOfDataset, isFreeDataset, isOpenDeploymentDataset, publicFieldsFor } from './access/matrix.js';
 import { COMPONENT_FACETS } from './access/fields.js';
 import { DEPLOYMENT_HEADERS } from './deployments/records.js';
 import { UPDATES_TAB, UPDATE_HEADERS } from './deployments/updates.js';
@@ -462,7 +462,9 @@ export function publicDatasetList() {
     title: spec.title,
     description: spec.description,
     category: spec.category,
-    access: { preview_rows: publicRowLimit(spec) === 0 ? 'none' : 'all', public_fields: spec.publicFields ?? null, full: spec.access === 'free' ? 'public' : 'subscription' },
+    // preview_rows and public_fields describe the static preview (/preview); full says who reads every field (open
+    // Deployments tabs: everyone, since 22 Dec 2026).
+    access: { preview_rows: publicRowLimit(spec) === 0 ? 'none' : 'all', public_fields: spec.publicFields ?? null, full: spec.access === 'free' || isOpenDeploymentDataset(spec.id) ? 'public' : 'subscription' },
     offer: spec.offer !== false,
   }));
 }

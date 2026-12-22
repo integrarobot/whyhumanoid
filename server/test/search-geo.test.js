@@ -148,18 +148,17 @@ test('compound searches are AND; country searches still work in both languages; 
   if (p1.pages > 1) assert.equal((await get('q=europe&page=2')).page, 2);
 });
 
-test('public and subscriber scopes stay apart: no paid value in a geographic result; MCP returns the same', async () => {
+test('geographic search covers the same published deployment facts for visitors, subscribers and MCP', async () => {
   const ctx = await setup({ workbook: workbook() });
   const pub = await allSearch(ctx, 'q=europe');
   assert.equal(pub.scope, 'preview');
-  // Paid values never appear: the task description and sites as text, the evidence level as a whole value or field
-  // (a substring test for "E2" would also match random generated identifiers).
-  assert.doesNotMatch(JSON.stringify(pub), /Europe expansion planned|Site 1|Site 2/);
-  assert.doesNotMatch(JSON.stringify(pub), /"E2"|"evidence_level"/);
+  assert.match(JSON.stringify(pub), /Site 1|Site 2/);
+  assert.ok(!pub.results.some(r => r.title.startsWith('Geocorp 3')), 'geographic matching does not come from prose');
   const session = await subscriber(ctx);
   const full = await allSearch(ctx, 'q=europe', { token: session });
   assert.equal(full.scope, 'full');
   assert.deepEqual(ids(full, 'humanoids'), ids(pub, 'humanoids'));
+  assert.deepEqual(ids(full, 'deployments'), ids(pub, 'deployments'));
   assert.ok(!full.results.some((r) => r.title.startsWith('Geocorp 3')), 'the subscriber scope does not read prose either');
   const fetchImpl = async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: Object.fromEntries(new Headers(init.headers).entries()) });
   const client = new Client({ name: 'geo-test', version: '1.0.0' });

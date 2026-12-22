@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Why Humanoid? Subscriber app</title>
+<title>Why Humanoid? Database</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0C0E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0C0E'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23F0A23B'/%3E%3C/svg%3E">
@@ -177,6 +177,9 @@ a.db-open{display:inline-flex;align-items:center;text-decoration:none}
 .dep ul{list-style:none;margin:0;padding:0}
 .claim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:10px 14px;border-top:1px solid var(--line)}
 .claim:first-child{border-top:0}
+.claim>*{min-width:0;overflow-wrap:anywhere}
+.claim>p{grid-column:1/-1}
+@media(max-width:540px){.dep .claim{display:flex;flex-direction:column;align-items:stretch}.dep .claim .db-open{align-self:flex-start}}
 .claim-h{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:baseline;grid-column:1}
 .claim .task{color:var(--bone)}
 .claim .metric,.claim .facts{grid-column:1;margin:0;font-size:12.5px;color:var(--bone-3);overflow-wrap:anywhere}
@@ -453,7 +456,7 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
 <body>
 <header>
   <div class="app-brand-row"><a class="brand" href="https://whyhumanoid.com/"><span class="sq"></span>Why Humanoid? </a></div>
-  <nav class="acct subscriber-bar" aria-label="Subscriber area">
+  <nav class="acct subscriber-bar" aria-label="Account area">
     <a id="nav-planner" href="#planner">Planner</a>
     <a id="nav-reports" href="#reports">Reports</a>
     <a id="nav-watchlists" href="#watchlists">Watchlists</a>
@@ -476,8 +479,8 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
     <div id="acc-anon" hidden>
       <h1 id="acc-anon-title">The full Why Humanoid? database</h1>
       <div id="access-data-copy">
-      <p>Every category is free to browse: Humanoids, Integrators, Software, Datasets, Benchmarks, Investment, Other Robots and Research in full, Components in full, and every Deployments case with its public summary. The data subscription opens complete Deployments, the Deployment Planner and authenticated agent access. It is access to research and data, not a personalised recommendation.</p>
-      <p><b id="price">US$100 per year</b>, billed annually, no free trial, cancel any time from your account. The same subscription covers your agents, through the API, MCP and the command-line tool (<a href="https://whyhumanoid.com/agents/">setup</a>). Sign in to manage your subscription. <a href="#reports">Company reports</a> cost EUR 1,000 plus VAT by bank transfer, with no subscription needed. Help: <a href="mailto:javier@integrarobot.com">javier@integrarobot.com</a>.</p>
+      <p>The whole catalogue is free, with no account: Humanoids, complete Deployments with every case history, Components, Integrators, Software, Datasets, Benchmarks, Investment, Other Robots and Research. Your agents read the same data free through the API and MCP (<a href="https://whyhumanoid.com/agents/">setup</a>). It is research and data, not a personalised recommendation.</p>
+      <p><b>For your own site:</b> the <a href="https://whyhumanoid.com/robot-deployment-report/">Robot deployment report</a> and the <a href="https://whyhumanoid.com/industrial-diversification/">Industrial diversification report</a> are private reports from Integrarobot, EUR 1,000 plus VAT each by bank transfer. Sign in to save Planner projects and watchlists, or to manage an existing account. Help: <a href="mailto:javier@integrarobot.com">javier@integrarobot.com</a>.</p>
       </div>
       <p id="access-report-copy" hidden>For a robot deployment or industrial diversification report, request the questionnaire below. We invoice you by bank transfer for EUR 1,000 plus VAT and deliver within 7 days of receiving your completed questionnaire. No subscription required. Sign in here to view an existing request or delivery.</p>
       <form id="signin-form">
@@ -490,7 +493,7 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
       <p id="acc-text"></p>
       <div class="row acc-actions">
         <span id="acc-state" class="state acc-state"></span>
-        <button id="checkout" class="btn" type="button" hidden>Subscribe for US$100 per year</button>
+        <button id="checkout" class="btn" type="button" hidden disabled>Subscribe</button>
         <button id="portal" class="btn ghost" type="button" hidden>Manage subscription</button>
       </div>
     </div>

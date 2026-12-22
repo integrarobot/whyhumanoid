@@ -292,6 +292,54 @@
         "Cyber One",
         "CyberOne"
       ]
+    },
+    "79": {
+      "lab": "Robros",
+      "robot": "Igris",
+      "model": [
+        "IGRIS-C"
+      ],
+      "note": "Reviewed 22 Dec 2026 against the catalogue and deployment wording. Match only within this maker."
+    },
+    "157": {
+      "lab": "Galbot",
+      "robot": "S1",
+      "model": [
+        "Galbot S1"
+      ],
+      "note": "Reviewed 22 Dec 2026 against the catalogue and deployment wording. Match only within this maker."
+    },
+    "237": {
+      "lab": "Robotera",
+      "robot": "M7",
+      "model": [
+        "Star M7 (星动M7)"
+      ],
+      "note": "Reviewed 22 Dec 2026 against the catalogue and deployment wording. Match only within this maker."
+    },
+    "146": {
+      "lab": "Agibot",
+      "robot": "G2",
+      "family": [
+        "Genie G2"
+      ],
+      "note": "Reviewed 22 Dec 2026 against the catalogue and deployment wording. Match only within this maker."
+    },
+    "104": {
+      "lab": "Xpeng",
+      "robot": "Next-Gen IRON",
+      "family": [
+        "IRON"
+      ],
+      "note": "Reviewed 22 Dec 2026 against the catalogue and deployment wording. Match only within this maker."
+    },
+    "138": {
+      "lab": "Unitree",
+      "robot": "G1",
+      "family": [
+        "G1-D"
+      ],
+      "note": "Reviewed 22 Dec 2026 against the catalogue and deployment wording. Match only within this maker."
     }
   }
 }

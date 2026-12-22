@@ -2,11 +2,11 @@
 
 > Integrarobot's research catalogue on humanoid robots and the surrounding physical AI ecosystem, with source-linked specifications and evidence.
 
-Public access needs no account or key. The free catalogue, including Components, is available in full. Deployments exposes its public summaries and sources to visitors. An active subscription and an API key provide complete Deployments. The subscription also includes the private Deployment Planner; agent access to a private case requires its own permission. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Public access needs no account or key. The whole catalogue is free, including complete Deployments with every case, its full detail and its case history, and Components, on the web, in the app, through the API, MCP and the CLI. Explicit /preview endpoints keep returning public summaries. Private Planner projects, personal watchlists and account API keys stay private to their owner; agent access to a private case needs its own permission. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Agent access
 
-- [Setup guide in Markdown](https://whyhumanoid.com/agents.md): Public access, filters, examples, and subscriber authentication.
+- [Setup guide in Markdown](https://whyhumanoid.com/agents.md): Public access, filters, examples, and account API keys.
 - [MCP server](https://whyhumanoid-premium.javier-198.workers.dev/mcp): Streamable HTTP. Connect and call tools/list to discover the live schema.
 - [MCP discovery manifest](https://whyhumanoid.com/.well-known/mcp.json): Endpoint, tool schemas and example calls.
 - [AI Catalog](https://whyhumanoid.com/.well-known/ai-catalog.json): Domain discovery entry for the MCP server.
@@ -14,6 +14,10 @@ Public access needs no account or key. The free catalogue, including Components,
 - [Evidence checks](https://whyhumanoid.com/evidence/): Source-linked case counts and typed evidence gaps. POST structured operations to https://whyhumanoid-premium.javier-198.workers.dev/v1/evidence/query or call MCP query_evidence. Read https://whyhumanoid-premium.javier-198.workers.dev/v1/evidence/contract for fields and scope.
 - [Download the CLI](https://whyhumanoid.com/agents/whyhumanoid.mjs): Single JavaScript file for Node.js 18 or later.
 - [Atlas robot record in Markdown](https://whyhumanoid.com/robots/atlas.md): Example of a public robot specification.
+
+## Robot-first discovery
+
+Start from a robot when the question is "who uses this robot, and how?". [Robot deployments index](https://whyhumanoid.com/data/robot-deployments.json) lists each catalogue robot once with `id`, `name`, `lab` (maker), `path` (its permanent page), `cases` (each with `id`, `path`, `status` and `rows`, the Deployments records behind the case), `family_cases` (kept separate), `integrators` and `evidence`. Count unique cases that name the exact model. Never add `family_cases` to that count: a case that names only a maker or family is not evidence for a specific model. Never count plans, announcements or records as operation; read each case's `status` as its sources state it. Open a case at its public page or at https://whyhumanoid.com/app/#case/<deployment_id> for the full detail, free.
 
 ## Catalogue categories
 
@@ -161,4 +165,5 @@ Source-linked answers derived from the public snapshots, with filters, denominat
 - [Method](https://whyhumanoid.com/method/): Sources, evidence, and interpretation.
 - [Verification coverage baseline](https://whyhumanoid.com/reports/verification/): Initial 25-model source review and open evidence gaps, not independent robot audits.
 - [Terms of use](https://whyhumanoid.com/terms/): Terms for the catalogue and MCP connection.
-- [Subscriptions](https://whyhumanoid.com/subscribe/): Complete Deployments, Deployment Planner and authenticated agent access. Components is free.
+- [Custom reports](https://whyhumanoid.com/reports/): Robot integration diagnostic (https://whyhumanoid.com/robot-deployment-report/) and Industrial diversification report (https://whyhumanoid.com/industrial-diversification/), one-off and separate from the free catalogue.
+- [Existing subscriptions](https://whyhumanoid.com/subscribe/): Help for existing subscribers and Planner rights. New subscriptions are not sold; the catalogue, including Deployments, is free.

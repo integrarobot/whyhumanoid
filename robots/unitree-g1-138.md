@@ -50,6 +50,7 @@ Base G1 does not support secondary development; arm load varies greatly with pos
 - [NC State University (AIR Lab)](https://whyhumanoid.com/deployments/unitree-g1-ncstate-howl/)
 - [ID Logistics](https://whyhumanoid.com/deployments/unitree-g1-idlogistics-griesheim-2026/)
 - [Terra Robotics](https://whyhumanoid.com/deployments/unitree-g1-terra-loehne-2026/)
+- [Novares](https://whyhumanoid.com/deployments/unitree-novares-sesena-poc-2026/)
 - [AHBB (Associação Hospitalar Beneficente do Brasil)](https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/)
 - [Series](https://whyhumanoid.com/deployments/series-uri-harvard-campaign/)
 - [Suzhou Industrial Park Institute of Vocational Technology](https://whyhumanoid.com/deployments/sipivt-unitree-training/)

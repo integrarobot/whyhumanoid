@@ -2,10 +2,16 @@
 // belongs to and who may read it in full. The Worker (API, search, relations), the exporters (tools/export-*.mjs),
 // the page generator (tools/build-pages.mjs) and the catalogue page all read it; nothing else decides access.
 //
-// Current commercial decision (Javier, 3 Dec 2026): Components is free in full, without an account.
-// Premium covers complete Deployments, the Deployment Planner and authenticated agent access.
-// Existing EUR subscription contracts and report-based Planner rights remain unchanged.
+// Current commercial decision (Javier, 22 Dec 2026, superseding 3 Dec 2026): Components and Deployments are free in full,
+// without an account, through the API, MCP, search, relations, case histories, evidence and the CLI. No new data
+// subscription is sold (server/src/pricing.js, LIVE_SALES_OPEN). Existing subscriptions (USD and legacy EUR) keep their
+// contract, billing and entitlement; report-based Planner rights and authenticated agent access are unchanged.
 // Custom reports remain separate one-off services.
+//
+// The static public preview shapes (preview_data, data/preview/, GET /v1/datasets/{id}/preview, the public relations
+// graph) are kept for compatibility: DATASET_ACCESS keeps 'subscription' for the Deployments tabs so the importer and
+// the exporters keep writing exactly the allowlisted public fields of fields.js. Server readers open the complete stored
+// customer values of those tabs through OPEN_DEPLOYMENT_DATASETS below, as was done for Components.
 //
 // The nine category labels and their order are confirmed by Javier; Reports is the tenth (Javier, 23 Nov 2026), free. A category maps only to tabs that exist in the
 // master workbook; where no dedicated tab exists the gap is stated, never filled with invented records.
@@ -22,12 +28,22 @@ export const PREVIEW_ROWS = 10;
 // customer values even when preview_data and the search index predate that decision.
 export const OPEN_COMPONENT_DATASETS = Object.freeze(['hardware', 'component-software', 'component-classification', 'component-robot-relations']);
 
-// The one paid product. `product` is the entitlements.product value written by the Stripe webhook; existing
-// subscribers (product 'premium') keep their access unchanged.
+// Javier, 22 Dec 2026: the complete published Deployments catalogue is free, without an account. Server readers serve
+// the stored customer values of these tabs (premium_rows.data of visibility 'customer' rows, the values subscribers
+// already read: contacts removed at import, importer bookkeeping stripped on read) to everyone, with no D1 re-import.
+// Internal rows, withheld or unreviewed milestones and private revision tables stay unserved, as before.
+export const OPEN_DEPLOYMENT_DATASETS = Object.freeze(['deployments', 'evidence-links', 'entities', 'deployment-updates', 'deployment-scope']);
+export const isOpenDeploymentDataset = (datasetId) => OPEN_DEPLOYMENT_DATASETS.includes(datasetId);
+// Every tab whose complete stored customer values any reader may read.
+export const OPEN_FULL_DATASETS = Object.freeze([...OPEN_COMPONENT_DATASETS, ...OPEN_DEPLOYMENT_DATASETS]);
+
+// The paid product of existing subscriptions. `product` is the entitlements.product value written by the Stripe
+// webhook; existing subscribers (product 'premium', USD or legacy EUR) keep their access unchanged. Since 22 Dec 2026
+// it is no longer sold to new customers, and Deployments is no longer behind it.
 export const SUBSCRIPTION = Object.freeze({
   product: 'premium',
-  name: 'Why Humanoid? Deployments, Planner and agent access',
-  unlocks: ['deployments', 'planner', 'agents'],
+  name: 'Why Humanoid? Planner and agent access',
+  unlocks: ['planner', 'agents'],
 });
 
 // Website categories, in the confirmed order. `datasets` are the workbook tabs (server/src/datasets.js ids) shown
@@ -38,7 +54,9 @@ export const CATEGORIES = Object.freeze([
     summary: 'Compare every humanoid robot we track: what each can do on paper, who makes it, how it is funded and what to check before buying, with a source for every value.',
   },
   {
-    id: 'deployments', label: 'Deployments', path: '/deployments/', access: 'subscription', datasets: ['deployments'],
+    // access 'subscription' is the static preview contract only (see OPEN_DEPLOYMENT_DATASETS); publicMatrix() reports
+    // the effective access, 'free', since 22 Dec 2026.
+    id: 'deployments', label: 'Deployments', path: '/deployments/', access: 'subscription', open: true, datasets: ['deployments'],
     supporting: ['evidence-links', 'entities', 'deployment-updates', 'deployment-scope'], service: 'humanoid-adoption-assessment',
     summary: 'Where are robots moving beyond demonstrations? Explore the companies testing or using them, the jobs involved and the evidence behind each case.',
   },
@@ -156,25 +174,33 @@ export const publicFieldsFor = (datasetId) => (isFreeDataset(datasetId) ? null :
 export const publicRowLimitFor = (datasetId) => (isFreeDataset(datasetId) || publicFieldsFor(datasetId).length ? null : 0);
 
 // The decision itself. `entitled` must come from the server-side entitlement check (entitlements.hasAccess).
+// Since 22 Dec 2026 the open Deployments tabs are read in full by everyone as well.
 export function canReadFull(datasetId, { entitled }) {
-  return isFreeDataset(datasetId) || Boolean(entitled);
+  return isFreeDataset(datasetId) || isOpenDeploymentDataset(datasetId) || Boolean(entitled);
 }
+
+// The values a reader gets from a tab: 'full' (every stored customer value) or 'public' (the public values: all of a
+// free tab, the allowlist of a subscription tab). Open Deployments tabs are 'full' for every reader.
+export const readScopeFor = (datasetId, { entitled }) => (isOpenDeploymentDataset(datasetId) || Boolean(entitled) ? 'full' : 'public');
 
 export function categoryOfDataset(datasetId) {
   const id = datasetAccess(datasetId).category;
   return id ? CATEGORIES_BY_ID.get(id) : null;
 }
 
-// Public description of the matrix, served by GET /v1/access and embedded in the site: no data, only rules.
+// Public description of the matrix, served by GET /v1/access and embedded in the site: no data, only rules. `access`
+// is the effective access; for an open Deployments tab `preview_fields` keeps the static preview contract.
 export function publicMatrix() {
   return {
-    subscription: { name: SUBSCRIPTION.name, unlocks: SUBSCRIPTION.unlocks },
-    categories: CATEGORIES.map((c) => ({ id: c.id, label: c.label, path: c.path, access: c.access, datasets: c.datasets, service: c.service ?? null, gap: c.gap ?? null })),
-    datasets: Object.fromEntries(Object.entries(DATASET_ACCESS).map(([id, a]) => [id, {
-      category: a.category, access: a.access,
-      public_rows: a.access === 'free' ? 'all' : publicFieldsFor(id).length ? 'all' : 'none',
-      public_fields: a.access === 'free' ? 'all' : publicFieldsFor(id),
-    }])),
+    subscription: { name: SUBSCRIPTION.name, unlocks: SUBSCRIPTION.unlocks, new_sales: false },
+    categories: CATEGORIES.map((c) => ({ id: c.id, label: c.label, path: c.path, access: c.open ? 'free' : c.access, datasets: c.datasets, service: c.service ?? null, gap: c.gap ?? null })),
+    datasets: Object.fromEntries(Object.entries(DATASET_ACCESS).map(([id, a]) => [id, isOpenDeploymentDataset(id)
+      ? { category: a.category, access: 'free', public_rows: 'all', public_fields: 'all', preview_fields: publicFieldsFor(id) }
+      : {
+        category: a.category, access: a.access,
+        public_rows: a.access === 'free' ? 'all' : publicFieldsFor(id).length ? 'all' : 'none',
+        public_fields: a.access === 'free' ? 'all' : publicFieldsFor(id),
+      }])),
     services: SERVICES.map(({ id, category, name, price, status, included_in_subscription, orderable }) => ({ id, category, name, price, status, included_in_subscription, orderable })),
   };
 }

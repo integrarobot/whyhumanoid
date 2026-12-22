@@ -55,7 +55,7 @@ const buyer = await signIn(ctx, 'agent-owner@example.com');
 await sendWebhook(ctx, subscriptionEvent({ accountId: buyer.accountId }));
 const key = (await (await ctx.call('POST', '/v1/api-keys', { token: buyer.session, body: { label: 'cli' } })).json()).api_key;
 
-test('CLI: a subscriber key reads every field of Deployments; without a key, the public fields; help and errors are plain', async () => {
+test('CLI: a subscriber key reads every field of Deployments; without a key, the same fields; help and errors are plain', async () => {
   const full = await cli(['rows', 'deployments', '--limit', '2'], key);
   assert.equal(full.code, 0, full.err);
   const rows = JSON.parse(full.out).rows;
@@ -63,7 +63,7 @@ test('CLI: a subscriber key reads every field of Deployments; without a key, the
   assert.ok(Object.keys(rows[0]).includes('task_description'), 'a paid field is there for a subscriber');
   const pub = await cli(['rows', 'deployments', '--limit', '2']);
   assert.equal(pub.code, 0, pub.err);
-  assert.ok(!Object.keys(JSON.parse(pub.out).rows[0]).includes('task_description'), 'no paid field without a key');
+  assert.deepEqual(JSON.parse(pub.out).rows,rows,'every catalogue field without a key');
   const account = JSON.parse((await cli(['account'], key)).out);
   assert.equal(account.access.active, true);
   const help = await cli(['--help']);
@@ -176,7 +176,7 @@ test('MCP over HTTP with the official client: subscriber, visitor, then the same
   assert.equal(json(await sub.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 1 } })).fields, 'all');
   await sub.close();
   const visitor = await mcp(null);
-  assert.equal(json(await visitor.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 1 } })).fields, 'public');
+  assert.equal(json(await visitor.callTool({ name: 'get_rows', arguments: { table: 'deployments', limit: 1 } })).fields, 'all');
   const reports = json(await visitor.callTool({ name: 'get_atlas', arguments: { name: 'reports' } }));
   assert.ok(reports.title);
   const simulations = json(await visitor.callTool({ name: 'get_atlas', arguments: { name: 'simulators' } }));
@@ -193,7 +193,7 @@ test('MCP over HTTP with the official client: subscriber, visitor, then the same
   assert.match(revoked.err, /refused \(unknown, revoked or expired\)/);
 });
 
-test('CLI: community gift has full data with no Stripe subscription and loses paid fields exactly at expiry', async () => {
+test('CLI: community gift has full data with no Stripe subscription and retains free catalogue fields at expiry', async () => {
   const email='community-cli@example.com';
   ctx.config.communityAccessEmails=[email];
   const member=await signIn(ctx,email);
@@ -210,5 +210,5 @@ test('CLI: community gift has full data with no Stripe subscription and loses pa
   ctx.setNow(gift.expires_at);
   const expired=JSON.parse((await cli(['account'],giftKey)).out);assert.equal(expired.access.active,false);
   const after=await cli(['rows','deployments','--limit','1'],giftKey);
-  assert.notEqual(after.code,0);assert.match(after.err,/needs an active data subscription/);
+  assert.equal(after.code,0);assert.deepEqual(JSON.parse(after.out).rows,JSON.parse(full.out).rows);
 });

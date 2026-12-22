@@ -199,18 +199,21 @@ test('import builds both graphs; the public graph holds every record from its pu
   assert.doesNotMatch(JSON.stringify(pg), /fx_(site_name|claim_text|task_description|metric_value|open_questions_notes)_/, 'built from public values only');
   assert.equal(pg.robots.length, catalogue.length);
 
-  assert.equal((await ctx.call('GET', '/v1/relations')).status, 401);
+  // Since 22 Dec 2026 the full graph is open: visitors, unpaid accounts and subscribers get the same public answer.
+  const visitor = await ctx.call('GET', '/v1/relations');
+  assert.equal(visitor.status, 200);
+  assert.match(visitor.headers.get('cache-control'), /^public/);
+  const fg = await visitor.json();
+  assert.equal(fg.records.length, 14);
+  assert.equal(fg.coverage.robot_model, 7);
   const { session, accountId } = await signIn(ctx);
-  assert.equal((await ctx.call('GET', '/v1/relations', { token: session })).status, 403);
+  assert.deepEqual(await (await ctx.call('GET', '/v1/relations', { token: session })).json(), fg);
   await upsertStripeEntitlement(ctx.db, {
     accountId, subscriptionId: 'sub_fx', status: 'active', currentPeriodEnd: T0 + 365 * 86400, cancelAtPeriodEnd: false, eventCreated: T0, now: T0,
   });
   const full = await ctx.call('GET', '/v1/relations', { token: session });
   assert.equal(full.status, 200);
-  assert.match(full.headers.get('cache-control'), /private/);
-  const fg = await full.json();
-  assert.equal(fg.records.length, 14);
-  assert.equal(fg.coverage.robot_model, 7);
+  assert.deepEqual(await full.json(), fg);
 
   // A later import without a config reuses the last reviewed one; an invalid config fails the whole import.
   const again = await runImport(ctx.db, workbookWithDeployments(14), T0 + 60);
@@ -226,7 +229,7 @@ const RESERVED = ['site_name', 'city', 'region', 'environment', 'relationship_ty
   'workflow_from', 'workflow_to', 'integration_dependencies', 'metric_name', 'metric_value', 'metric_unit', 'metric_period', 'claim_id', 'claim_text',
   'claim_type', 'evidence_level', 'confidence', 'verification_status', 'source_id', 'source_title', 'source_url', 'source_publisher', 'source_role',
   'source_type', 'publication_date', 'accessed_at', 'language', 'open_questions_notes'];
-test('public projection: every company, allowlisted values only; visitor search finds dossiers, never reserved values', async () => {
+test('public projection: every company, allowlisted values only; visitor search finds dossiers and open deployment details', async () => {
   const spec = DATASETS_BY_ID.get('deployments');
   const rows = Array.from({ length: 14 }, (_, k) => {
     const r = row(k + 1, { robot_model: (k + 1) % 2 ? 'Strider 5' : 'Strider 4X', operational_status: k === 11 ? 'planned' : 'pilot' });
@@ -261,7 +264,7 @@ test('public projection: every company, allowlisted values only; visitor search 
   assert.equal(hit?.link, '/companies/fx-op-12/');
   assert.equal(hit.category_title, 'Companies');
   for (const q of ['fx_site_name_12', 'fx_task_description_12', 'fx_claim_text_12', 'fx_open_questions_notes_12']) {
-    assert.equal((await (await ctx.call('GET', `/v1/search?q=${q}`)).json()).total, 0, `visitor finds ${q}`);
+    assert.equal((await (await ctx.call('GET', `/v1/search?q=${q}`)).json()).total, 1, `visitor finds ${q}`);
   }
   const { session, accountId } = await signIn(ctx);
   await upsertStripeEntitlement(ctx.db, { accountId, subscriptionId: 'sub_fx', status: 'active', currentPeriodEnd: T0 + 365 * 86400, cancelAtPeriodEnd: false, eventCreated: T0, now: T0 });

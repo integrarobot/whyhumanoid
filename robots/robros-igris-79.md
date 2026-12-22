@@ -46,6 +46,14 @@ Match robot and SDK versions: robots on v2.1.3 return positive error codes, so c
 - [LinkedIn](<https://www.linkedin.com/company/robros/>)
 - [YouTube](<https://www.youtube.com/watch?v=RQBLrPunlHc>)
 
+## Public deployment cases
+
+- [Nepes](https://whyhumanoid.com/deployments/robros-nepes-sandbox-2026/)
+- [Sungwoo Hitech](https://whyhumanoid.com/deployments/robros-sungwoo-hitech-sandbox-2026/)
+- [HD Hyundai Samho](https://whyhumanoid.com/deployments/robros-hd-hyundai-samho-sandbox-2026/)
+- [Delivery Lab](https://whyhumanoid.com/deployments/robros-delivery-lab-sandbox-2026/)
+- [Lotte Global Logistics](https://whyhumanoid.com/deployments/robros-lotte-global-logistics-2026/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-10-29

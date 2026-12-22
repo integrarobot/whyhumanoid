@@ -118,13 +118,13 @@ test('home: Browse the catalogue is an icon-led directory keeping label, summary
     const want = known[c.id] ?? (c.datasets.length && c.datasets.every((d) => tabs.has(d)) ? c.datasets.reduce((n, d) => n + (tabs.get(d).canonical_entries ?? tabs.get(d).entries_total ?? 0), 0) : null);
     if (want !== null) assert.equal(count, want, `${c.id}: live count`);
     else assert.ok(count > 0, `${c.id}: a count`);
-    assert.ok(c.access === 'subscription' ? li.includes('All listed free · <span class="sub">detail with the subscription</span>') : / · Free<\/span>/.test(li), `${c.id}: access wording`);
+    assert.ok(c.access === 'subscription' && !c.open ? li.includes('All listed free · <span class="sub">detail with the subscription</span>') : / · Free<\/span>/.test(li), `${c.id}: access wording`);
     if (c.id !== 'simulators') assert.match(li, /<span class="meta fresh">(records checked up to|data snapshot of|originals checked) [^<]+<\/span>/, `${c.id}: freshness`);
   });
   // The two offers stay above, untouched in kind.
   assert.ok(home.indexOf('id="paths"') < home.indexOf('id="explore-by-task"') && home.indexOf('id="explore-by-task"') < home.indexOf('id="categories"'));
-  assert.match(home, /US\$100<\/b> per year/);
+  assert.doesNotMatch(home, /US\$100<\/b> per year/);
   // Each report with its own price (16 Dec 2026): the diagnostic in EUR, the diversification package in EUR.
-  assert.match(home, /EUR 1,000 plus VAT<\/b> integration diagnostic/);
+  assert.match(home, /Robot integration diagnostic<\/b> \(Deployments, EUR 1,000 plus VAT\)/);
   assert.match(home, /Industrial diversification report<\/b> \(Components, EUR 1,000 per company, excluding applicable taxes\)/);
 });
