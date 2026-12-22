@@ -268,7 +268,11 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   const makerOf = new Map(graph.robots.map((r) => [r.id, r.maker]));
   const previewNames = new Map(graph.companies.map((c) => [c.id, c.names]));
   // Anonymous customer labels identify cases, not companies. Keep the underlying records.
-  const anonymousCustomers = projection.companies.filter(c => c.id.startsWith('org_not_disclosed_') && !c.robots?.length && !c.as_maker);
+  const anonymousIds = new Set([
+    'org_not_disclosed_european_lighting_manufacturer',
+    'org_not_disclosed_conveyor_automation_technologies_customer',
+  ]);
+  const anonymousCustomers = projection.companies.filter(c => anonymousIds.has(c.id) && /^Not disclosed \(/.test(c.name) && !c.robots?.length && !c.as_maker);
   const companies = projection.companies.filter(c => !anonymousCustomers.includes(c)).map((c) => ({ ...c, names: previewNames.get(c.id) ?? [c.name] }));
   const companyById = new Map();
   for (const c of companies) { companyById.set(c.id, c); for (const o of c.organization_ids || []) if (!companyById.has(o)) companyById.set(o, c); }
@@ -2284,7 +2288,8 @@ export function buildPages(registry = readRegistry()) {
   for (const customer of model.anonymousCustomers) {
     const ids = new Set(model.depPreview.filter(r => r.organization_id === customer.id).map(r => r.deployment_id));
     const matches = model.cases.filter(c => ids.has(c.id));
-    const to = matches.length === 1 ? casePath(matches[0]) : '/deployments/';
+    if (matches.length !== 1) throw Error('Review anonymous customer case mapping: ' + customer.id);
+    const to = casePath(matches[0]);
     files.set(`companies/${customer.slug}/index.html`, redirectPage(to, 'deployment evidence'));
   }
   files.set('data/companies/search.json', JSON.stringify({ version: 1, documents: companySearchDocuments(model) }) + '\n');
