@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261221-1755-textil-verificado",
+  "tarea": "Publicar siete casos de robótica textil",
+  "origen": "Petición de Javier Martín",
+  "fecha": "2026-12-21T17:55:48+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Siete altas de robots no humanoides en Deployments."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Sartex",
+      "url": "https://whyhumanoid.com/deployments/sartex-denim/"
+    },
+    {
+      "etiqueta": "HUESKER",
+      "url": "https://whyhumanoid.com/deployments/huesker-twine/"
+    },
+    {
+      "etiqueta": "Bespoke Manufacturing Co.",
+      "url": "https://whyhumanoid.com/deployments/bespoke-manufacturing-on-demand/"
+    },
+    {
+      "etiqueta": "Denim Forward, Inc.",
+      "url": "https://whyhumanoid.com/deployments/denim-forward-urban/"
+    },
+    {
+      "etiqueta": "Bru Textiles",
+      "url": "https://whyhumanoid.com/deployments/bru-textiles-furnishing/"
+    },
+    {
+      "etiqueta": "Fashiocube",
+      "url": "https://whyhumanoid.com/deployments/fashiocube-northern/"
+    },
+    {
+      "etiqueta": "B-Loony Ltd",
+      "url": "https://whyhumanoid.com/deployments/b-loony-bunting/"
+    }
+  ],
+  "despliegue": [
+    "PR 1038. Importación 50836645895."
+  ],
+  "verificaciones": [
+    "Siete fichas con fuente e identidad, clasificación y 126 campos públicos por canal API y MCP."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener el seguimiento ordinario del catálogo."
+}
