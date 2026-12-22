@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261222-0842-digit-automatic",
+  "tarea": "Incorporar Ford y Mercado Libre y automatizar la ficha de Digit",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-22T08:42:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Tres evidencias, un caso nuevo y dos hitos históricos.",
+    "Digit reúne 10 casos de 8 organizaciones y 30 evidencias. La ficha conserva el análisis fechado y avisa cuando cambian las evidencias."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Digit",
+      "url": "https://whyhumanoid.com/humanoids/agility-digit-5-in-development-6/#digit-field"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1056"
+    }
+  ],
+  "despliegue": [
+    "PR 1056 con CI 50998645188, integración d255a166c7a69cd57b64cc4118afb79b61eb4f02 y Pages 51002511687.",
+    "Importaciones 50993760909 y 50994334414 con comprobaciones posteriores sin diferencias."
+  ],
+  "verificaciones": [
+    "175 celdas cotejadas con la exportación independiente y filas anteriores intactas.",
+    "54 valores públicos coincidentes en API y MCP. Historial y enlaces comprobados.",
+    "Web verificada a 360 y 1280 px con y sin JavaScript."
+  ],
+  "pendientes": [
+    "Siguen sin confirmarse el uso habitual en Ford y el centro efectivo de Mercado Libre."
+  ],
+  "siguiente_accion": "Revisar el análisis fechado cuando cambien las evidencias del catálogo."
+}
