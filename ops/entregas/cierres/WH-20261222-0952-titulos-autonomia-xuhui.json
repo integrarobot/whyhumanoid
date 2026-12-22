@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261222-0952-titulos-autonomia-xuhui",
+  "tarea": "Centrar los títulos del informe de Xuhui en cómo evaluar la autonomía de los robots en tiendas",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-22T09:52:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Títulos, introducción y apartados revisados en español e inglés. La anécdota se mantiene como evidencia dentro del análisis.",
+    "Portadas, metadatos y dos PDF actualizados. Se conservan las URL, el CSV, las fuentes y las cifras."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/agibot-xuhui/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/agibot-xuhui/"
+    },
+    {
+      "etiqueta": "Revisión 1063",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1063"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en 986b141f0e5c. Integración 959f7dc04423. Pages 51014866075 completado."
+  ],
+  "verificaciones": [
+    "79 pruebas locales, 14 páginas de PDF, 18 direcciones públicas y 16 vistas en cuatro anchuras, ocho sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Aplicar el criterio de aprendizaje general en los próximos informes de despliegue."
+}
