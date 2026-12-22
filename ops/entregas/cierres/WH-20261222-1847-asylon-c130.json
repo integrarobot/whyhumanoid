@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261222-1847-asylon-c130",
+  "tarea": "Publicar la demostración de Asylon en el C-130 de Warner Robins",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-22T18:47:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Alta de una prueba E2 de drones y robots terrestres, separada de Digit.",
+    "Se conserva la URL de Asylon y la anterior de Sunday Robotics redirige a Sunday."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Caso",
+      "url": "https://whyhumanoid.com/deployments/asylon-robins-c130/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1085"
+    }
+  ],
+  "despliegue": [
+    "PR 1085, CI 51120286631, integración fa0b1d056486f07c2cbd00505b9e30a35521b072 y Pages 51126772382 en 881baf7b93cb067132b6cda417dce9bb6c591050 con un cierre adicional sin cambios web.",
+    "Importación 51111219194 y comprobación posterior 51111533901."
+  ],
+  "verificaciones": [
+    "47 celdas verificadas y 814 registros previos intactos.",
+    "API y MCP coinciden en los 47 campos.",
+    "Ficha en móvil y escritorio con y sin JavaScript y detalle sin sesión."
+  ],
+  "pendientes": [
+    "Sin acreditación de uso rutinario ni duración de la revisión humana."
+  ],
+  "siguiente_accion": "Revisar el caso si la Fuerza Aérea publica resultados operativos."
+}

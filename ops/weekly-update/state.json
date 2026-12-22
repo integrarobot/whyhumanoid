@@ -9564,6 +9564,76 @@
         "No native write, actual readback, import or Fauna publication yet.",
         "Amazon ownership consistency is a separate assessment; do not close it with this toolkit change."
       ]
+    },
+    {
+      "plan_id": "WP-20261222-asylon-01",
+      "plan": "ops/weekly-update/plans/WP-20261222-asylon-01.json",
+      "editions": [
+        "source:2026-12-21:asylon"
+      ],
+      "status": "published",
+      "operations": 1,
+      "cells": 47,
+      "private_cells": 47,
+      "public_plan_sha256": "3f62a2e6e3143fba3d2d9150c0d468772888ecf4fe5819b067d04c6dc6fde5c1",
+      "private_payload": {
+        "sha256": "70c85a192a1f3b9c034ccc61c57d3ad7a1cc4b3f0c4fde11eef5bf2a59614132",
+        "channel": "Private local writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_merge": "af5c271fd6ffad1b7253b730d269fa808258ffa3",
+        "cells_written": 47,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "previous_rows_preserved": true,
+        "native_table_ranges": [
+          "Deployments!A1:AU816"
+        ],
+        "workbook_modified_time": "2026-12-22T16:32:34.838Z",
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "method": "Native XLSX export and before/after plan readback",
+        "cells_checked": 47,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "native_style_metadata_checked": true,
+        "google_rendered_visual_inspection": false,
+        "live_market_changes": {
+          "Investment": 290
+        }
+      },
+      "scope": "One Asylon air and ground inspection trial, separate from planned Digit integration.",
+      "publication_pending": false,
+      "publication": {
+        "pr": 1085,
+        "head": "50c62eb0bf91076a77e5f28ff772470fdefe0820",
+        "ci": 51120286631,
+        "merge": "fa0b1d056486f07c2cbd00505b9e30a35521b072",
+        "pages": {
+          "conclusion": "success",
+          "databaseId": 51126772382,
+          "headSha": "881baf7b93cb067132b6cda417dce9bb6c591050",
+          "status": "completed",
+          "workflowName": "pages-build-deployment"
+        },
+        "published": true,
+        "import_run": 51111219194,
+        "dry_run": 51110801845,
+        "post_check": 51111533901,
+        "verified_at": "2026-12-22T17:47:25.754197+00:00",
+        "url": "https://whyhumanoid.com/deployments/asylon-robins-c130/",
+        "web_checks": 8,
+        "api_public_fields_exact": 47,
+        "native_mcp_public_fields_exact": 47,
+        "previous_records_preserved": 814,
+        "newsletter_editorial_changed": false,
+        "worker_deployment_required": false
+      },
+      "known_pending": [
+        "Routine operation and independent performance measurements remain unconfirmed."
+      ]
     }
   ]
 }
