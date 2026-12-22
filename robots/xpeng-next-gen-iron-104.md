@@ -47,6 +47,12 @@ First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON 
 - [LinkedIn](<https://www.linkedin.com/company/xpengmotorsglobal/>)
 - [YouTube](<https://www.youtube.com/watch?v=BNSZ8Fwcd20>)
 
+## Public deployment cases
+
+- [XPeng](https://whyhumanoid.com/deployments/xpeng-iron-stores-plan-2027/)
+- [XPeng](https://whyhumanoid.com/deployments/xpeng-iron-guangzhou-factory/)
+- [XPeng](https://whyhumanoid.com/deployments/xpeng-iron-auto-guangzhou-2026/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-10-29

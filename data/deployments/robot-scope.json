@@ -34,10 +34,10 @@
  ],
  "counts": {
   "all": 403,
-  "humanoid": 148,
+  "humanoid": 154,
   "other": 130,
   "both": 3,
-  "not_established": 128,
+  "not_established": 122,
   "deployment_cases": 375,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
@@ -1445,6 +1445,15 @@
      ],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "S1 by Galbot",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/galbot-s1-157/",
+     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -1452,6 +1461,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "157",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "reviewed_class",
@@ -1826,6 +1841,12 @@
      "scope": "humanoid",
      "basis": "catalogue_relation",
      "ref": "49",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_leju",
      "evidence": "documented"
     }
    ],
@@ -4007,6 +4028,12 @@
    "class_basis": [
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_xpeng",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "reviewed_class",
      "ref": "XPeng|IRON",
      "review_state": "proposed",
@@ -5366,6 +5393,15 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "M7 by Robotera",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/robotera-m7-237/",
+     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -5373,6 +5409,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "237",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "programme_family",
@@ -5435,12 +5477,32 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "M7 by Robotera",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/robotera-m7-237/",
+     "other_robots_model_id": null
     }
    ],
-   "scopes": [],
-   "class_established": false,
-   "class_basis": [],
-   "families": [],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "237",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
    "tasks": [
     {
      "key": "material_handling",
@@ -6342,12 +6404,32 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "UWORLD U1 Pro by Ubtech",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/ubtech-uworld-u1-pro-240/",
+     "other_robots_model_id": null
     }
    ],
-   "scopes": [],
-   "class_established": false,
-   "class_basis": [],
-   "families": [],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "240",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
    "tasks": [
     {
      "key": "not_specified",
@@ -6420,6 +6502,12 @@
      "scope": "humanoid",
      "basis": "catalogue_relation",
      "ref": "86",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_tesla",
      "evidence": "documented"
     }
    ],
@@ -6618,6 +6706,12 @@
    "class_basis": [
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_xpeng",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "reviewed_class",
      "ref": "Xpeng|IRON",
      "review_state": "proposed",
@@ -6686,6 +6780,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_agibot",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "programme_family",
@@ -7451,6 +7551,12 @@
    "class_basis": [
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_x_humanoid",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "reviewed_class",
      "ref": "X-Humanoid|Tien Kung",
      "review_state": "proposed",
@@ -7701,10 +7807,21 @@
      "other_robots_model_id": null
     }
    ],
-   "scopes": [],
-   "class_established": false,
-   "class_basis": [],
-   "families": [],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_gac_group",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
    "tasks": [
     {
      "key": "not_specified",
@@ -7752,10 +7869,21 @@
      "other_robots_model_id": null
     }
    ],
-   "scopes": [],
-   "class_established": false,
-   "class_basis": [],
-   "families": [],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_aimoga",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
    "tasks": [
     {
      "key": "not_specified",
@@ -8652,6 +8780,12 @@
    "class_basis": [
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_agibot",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "reviewed_class",
      "ref": "AGIBOT|Genie G2",
      "review_state": "proposed",
@@ -9482,6 +9616,12 @@
    "class_basis": [
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_leju",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "reviewed_class",
      "ref": "Leju|Kuavo 5",
      "review_state": "proposed",
@@ -9923,12 +10063,32 @@
      "families": [],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "Memo by Sunday",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/sunday-memo-120/",
+     "other_robots_model_id": null
     }
    ],
-   "scopes": [],
-   "class_established": false,
-   "class_basis": [],
-   "families": [],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "120",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
    "tasks": [
     {
      "key": "material_handling",
@@ -10548,6 +10708,15 @@
      ],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "Igris by Robros",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/robros-igris-79/",
+     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -10555,6 +10724,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "79",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "programme_family",
@@ -10624,6 +10799,15 @@
      ],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "Igris by Robros",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/robros-igris-79/",
+     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -10631,6 +10815,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "79",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "programme_family",
@@ -10695,6 +10885,15 @@
      ],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "Igris by Robros",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/robros-igris-79/",
+     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -10702,6 +10901,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "79",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "programme_family",
@@ -10766,6 +10971,15 @@
      ],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "Igris by Robros",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/robros-igris-79/",
+     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -10773,6 +10987,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "79",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "programme_family",
@@ -12068,6 +12288,12 @@
    "class_basis": [
     {
      "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_unitree",
+     "evidence": "documented"
+    },
+    {
+     "scope": "humanoid",
      "basis": "reviewed_class",
      "ref": "Unitree|Humanoid (model not disclosed)",
      "review_state": "proposed",
@@ -12344,6 +12570,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_xpeng",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "reviewed_class",
@@ -12995,6 +13227,15 @@
      ],
      "page": null,
      "other_robots_model_id": null
+    },
+    {
+     "name": "Igris by Robros",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/robros-igris-79/",
+     "other_robots_model_id": null
     }
    ],
    "scopes": [
@@ -13002,6 +13243,12 @@
    ],
    "class_established": true,
    "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "79",
+     "evidence": "documented"
+    },
     {
      "scope": "humanoid",
      "basis": "reviewed_class",
@@ -18058,10 +18305,21 @@
      "other_robots_model_id": null
     }
    ],
-   "scopes": [],
-   "class_established": false,
-   "class_basis": [],
-   "families": [],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_family",
+     "ref": "mfr_aeirobot",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
    "tasks": [
     {
      "key": "material_handling",

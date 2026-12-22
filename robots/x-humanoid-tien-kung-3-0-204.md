@@ -45,6 +45,10 @@ Maker specification table is image-only: height, weight and DoF come from launch
 - [Website](<https://www.x-humanoid.com/detail/jstg.html>)
 - [LinkedIn](<https://www.linkedin.com/company/beijing-innovation-center-of-humanoid-robotics/>)
 
+## Public deployment cases
+
+- [Li-Ning (Sports Science Laboratory)](https://whyhumanoid.com/deployments/xhumanoid-lining-shoe-testing/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-11-19

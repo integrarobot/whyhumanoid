@@ -7,6 +7,9 @@ import assert from 'node:assert/strict';
 import { T0, VALID_PRICE, sendWebhook, setup, signIn, subscriptionEvent } from './helpers.js';
 import { checkStripePrice } from '../src/pricing.js';
 
+// Since 22 Dec 2026 Deployments is open; the tab still behind the subscription probes the entitlement.
+const PROBE = '/v1/datasets/container-handling';
+
 const withPortal = (ctx) => {
   const calls = [];
   ctx.gateway.createPortalSession = async (args) => {
@@ -20,7 +23,7 @@ test('a trialing subscription gives no access: there is no free trial', async ()
   const ctx = await setup();
   const { session, accountId } = await signIn(ctx);
   await sendWebhook(ctx, subscriptionEvent({ accountId, status: 'trialing' }));
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 403);
   const me = await (await ctx.call('GET', '/v1/me', { token: session })).json();
   assert.equal(me.access.active, false);
   assert.equal(me.access.status, 'trialing');
@@ -75,25 +78,26 @@ test('a returning customer checks out on the same Stripe customer, not a new one
 
 test('access by state: visitor, unpaid user, subscriber, cancelled at period end, expired', async () => {
   const ctx = await setup();
-  // Visitor: previews and the free catalogue only.
+  // Visitor: previews and the free catalogue, Deployments in full since 22 Dec 2026; the subscription tab is refused.
   assert.equal((await ctx.call('GET', '/v1/datasets/deployments/preview')).status, 200);
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments')).status, 401);
+  assert.equal((await ctx.call('GET', '/v1/datasets/deployments')).status, 200);
+  assert.equal((await ctx.call('GET', PROBE)).status, 401);
   // Signed in, no payment.
   const { session, accountId } = await signIn(ctx, 'unpaid@example.com');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 403);
   // Subscriber.
   await sendWebhook(ctx, subscriptionEvent({ id: 'evt_a', created: T0, accountId, customer: 'cus_s', periodEnd: T0 + 20 * 24 * 3600 }));
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 200);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 200);
   // Cancelled at period end: access until the paid period ends.
   await sendWebhook(ctx, subscriptionEvent({ id: 'evt_b', created: T0 + 1, accountId, customer: 'cus_s', cancelAtPeriodEnd: true, periodEnd: T0 + 20 * 24 * 3600 }));
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 200);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 200);
   // Past the period end: expired, no access even before Stripe sends the deletion.
   ctx.setNow(T0 + 20 * 24 * 3600 + 1);
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 403);
   // Payment failure on renewal (past_due) also closes access.
   ctx.setNow(T0 + 2);
   await sendWebhook(ctx, subscriptionEvent({ id: 'evt_c', created: T0 + 2, accountId, customer: 'cus_s', status: 'past_due', periodEnd: T0 + 20 * 24 * 3600 }));
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 403);
 });
 
 test('a subscription waiting for payment is not doubled by a second checkout', async () => {

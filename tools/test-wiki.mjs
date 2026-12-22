@@ -125,7 +125,7 @@ test('seventy pages in the shared shell: canonical, indexed, one h1, the confirm
     assert.equal(d.querySelectorAll('h1').length, 1, path);
     assert.equal(d.documentElement.lang, 'en');
     assert.ok(d.querySelector('meta[name=description]').content.length > 40, path);
-    assert.deepEqual([...d.querySelectorAll('nav.cats a')].map((a) => a.textContent), CATEGORY_ORDER, `${path}: catalogue order unchanged`);
+    assert.deepEqual([...d.querySelectorAll('footer .rf-directory a')].map((a) => a.textContent), CATEGORY_ORDER, `${path}: catalogue order unchanged`);
     assert.ok([...d.querySelectorAll('nav.site-foot a')].some((a) => a.getAttribute('href') === '/wiki/' && a.textContent === 'Wiki'), `${path}: Wiki in the shared footer`);
     assert.ok(d.querySelector('img.wh-logo'), `${path}: approved logo`);
     assert.ok(d.querySelector('link[href^="/assets/pages.css"]') && d.querySelector('link[href^="/assets/wiki.css"]'), `${path}: native stylesheet first, wiki layout second`);

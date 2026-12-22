@@ -174,13 +174,13 @@
       : (meta.fields.filter(function (f) { return f !== 'list' && nz(r[f]); }).map(function (f) { return r[f]; })[0] || meta.title);
     dlg.querySelector('#db-dlg-kicker').textContent = meta.title + ' · record ' + r._row + (isDep && nz(r.record_id) ? ' · ' + r.record_id : '');
     dlg.querySelector('#db-dlg-title').textContent = name;
-    dlg.querySelector('#db-dlg-count').textContent = meta.fields.length + ' fields · ' + withData + ' with data · ' + (meta.fields.length - withData - paid) + ' not documented' + (paid ? ' · ' + paid + ' with the subscription' : '');
+    dlg.querySelector('#db-dlg-count').textContent = meta.fields.length + ' fields · ' + withData + ' with data · ' + (meta.fields.length - withData - paid) + ' not documented' + (paid ? ' · ' + paid + ' in the full catalogue' : '');
     var body = dlg.querySelector('#db-dlg-body');
     body.innerHTML = (isDep ? '<p class="db-dlg-st"><span class="dst ' + status(r) + '">' + stLabel(status(r)) + '</span><span class="lbl">reported operational status: ' + esc(r.operational_status || 'empty') + '</span></p>' : '') +
       trace(meta.id, r) +
       groupsOf(meta).map(function (g) {
         return '<section class="db-sec"><h5 class="lbl">' + esc(g[0]) + '</h5><dl class="db-kv">' + g[1].map(function (k) {
-          return '<dt>' + esc(label(k)) + '</dt>' + (nz(r[k]) ? '<dd data-f="' + esc(k) + '">' + fmt(r[k]) + '</dd>' : '<dd data-f="' + esc(k) + '" class="nil">' + (k in r ? 'Not documented' : meta.access === 'free' ? 'Free, in the next public export' : 'With the subscription') + '</dd>');
+          return '<dt>' + esc(label(k)) + '</dt>' + (nz(r[k]) ? '<dd data-f="' + esc(k) + '">' + fmt(r[k]) + '</dd>' : '<dd data-f="' + esc(k) + '" class="nil">' + (k in r ? 'Not documented' : meta.access === 'free' ? 'Free, in the next public export' : 'In the full catalogue') + '</dd>');
         }).join('') + '</dl></section>';
       }).join('');
     body.scrollTop = 0;
@@ -210,15 +210,11 @@
     var cols = isDep ? DEP_COLS : meta.fields.filter(function (f) { return f !== 'list'; }).slice(0, 4).map(function (f) { return [label(f), function (r) { return fmt(r[f]); }]; });
     var locked = Math.max(0, meta.entries_total - meta.preview_entries);
     var app = (DATA.access && DATA.access.app_url) || 'https://whyhumanoid.com/app/';
-    // The paywall notice sits below the table, outside its horizontal scroll, so it always has the panel's width.
-    var price = (DATA.access && DATA.access.price) || 'US$100 per year';
-    var moreHtml = meta.public === 'summary' ? '<p><b>Every field</b> of these ' + meta.entries_total + ' entries comes with the subscription (complete Deployments, the Deployment Planner and authenticated agent access, ' + esc(price) + ', billed annually). Components is free in full.</p><a class="db-buy" href="/subscribe/">See the subscription</a>'
-      : meta.public === 'none' ? '<p><b>' + meta.entries_total + ' entries</b> of ' + esc(meta.title) + ' are detail of Deployments and come with the data subscription (' + esc(price) + ').</p><a class="db-buy" href="/subscribe/">See the subscription</a>'
-      : locked ? '<p><b>' + locked + (locked === 1 ? ' more entry</b> of ' : ' more entries</b> of ') + esc(meta.title) + ', with every field, ' + (locked === 1 ? 'comes' : 'come') + ' with the data subscription (' + esc(price) + ').</p><a class="db-buy" href="/subscribe/">See the subscription</a>' : '';
+    var moreHtml = meta.public === 'summary'||meta.public === 'none'||locked ? '<a class="db-buy" href="/app/">Open the free catalogue</a>' : '';
     panel.innerHTML =
       '<div class="db-panel-head"><div><h3 id="db-title">' + esc(meta.title) + '</h3><p>' + esc(meta.description || '') + '</p>' +
-      '<p class="db-hint">' + (meta.public === 'all' ? 'Free in full: all ' + entriesOf(meta) + ' entries' + rowsNote(meta) + ', with every field.' : meta.public === 'basic_fields' ? 'Free: ' + (meta.public_fields || []).join(', ') + ' of all ' + meta.entries_total + ' entries, and every field of the first 10 records. The other fields are free too and arrive with the next public export.' : meta.public === 'summary' ? 'Free: every one of the ' + meta.entries_total + ' entries, with its ' + (meta.public_fields || []).length + ' public fields. <b>View all data</b> shows them and names the ' + (meta.fields.length - (meta.public_fields || []).length) + ' fields that come with the subscription.' : meta.public === 'none' ? 'Counted, not listed: claim-level detail of Deployments.' : '') + '</p>' +
-      '<p class="lbl" id="db-count">' + (meta.public === 'none' ? meta.entries_total + ' entries with the subscription' : (meta.public === 'all' ? entriesOf(meta) : meta.preview_entries) + ' free entries') + '</p></div>' +
+      '<p class="db-hint">' + (meta.public === 'all' ? 'Free in full: all ' + entriesOf(meta) + ' entries' + rowsNote(meta) + ', with every field.' : meta.public === 'basic_fields' ? 'Free: ' + (meta.public_fields || []).join(', ') + ' of all ' + meta.entries_total + ' entries, and every field of the first 10 records. The other fields are free too and arrive with the next public export.' : meta.public === 'summary' ? 'Free: every one of the ' + meta.entries_total + ' entries, with its ' + (meta.public_fields || []).length + ' public fields. <b>View all data</b> shows them and names the ' + (meta.fields.length - (meta.public_fields || []).length) + ' fields available in the full catalogue.' : meta.public === 'none' ? 'Counted, not listed: claim-level detail of Deployments.' : '') + '</p>' +
+      '<p class="lbl" id="db-count">' + (meta.public === 'none' ? meta.entries_total + ' entries in the full catalogue' : (meta.public === 'all' ? entriesOf(meta) : meta.preview_entries) + ' free entries') + '</p></div>' +
       '<label class="db-search"><span class="lbl">Search the free entries</span><br><input id="db-q" type="search" autocomplete="off" placeholder="Filter every field"></label></div>' +
       (isDep ? '<div class="db-status" id="db-status" role="group" aria-label="Filter deployments by status"></div>' : '') +
       '<div class="db-scroll"><table class="db-table' + (isDep ? ' dep' : '') + '"><thead><tr><th scope="col">Row</th>' + (isDep ? '<th scope="col" class="stc">Status</th>' : '') + '<th scope="col" class="opc">Record</th>' +
@@ -242,7 +238,7 @@
         });
         // Entries, not rows: a membership row (canonical: false) repeats an entry of another list.
         var ent = function (xs) { return xs.filter(function (r) { return r.canonical !== false; }).length; };
-        countLine.textContent = (shown.length !== rows.length ? ent(shown) + ' of ' : '') + ent(rows) + (meta.public !== 'none' ? ' free entries' : ' preview entries · ' + meta.entries_total + ' with the subscription');
+        countLine.textContent = (shown.length !== rows.length ? ent(shown) + ' of ' : '') + ent(rows) + (meta.public !== 'none' ? ' free entries' : ' preview entries · ' + meta.entries_total + ' in the full catalogue');
         body.innerHTML = (shown.length ? shown.map(function (r) {
           return '<tr class="r" data-i="' + rows.indexOf(r) + '"><td class="src">' + r._row + '</td>' +
             (isDep ? '<td class="stc"><span class="dst ' + status(r) + '">' + stLabel(status(r)) + '</span></td>' : '') +

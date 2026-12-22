@@ -1,6 +1,7 @@
-// The single paid plan for NEW subscriptions: US$100 per year, billed annually, no free trial (Javier, 24 Nov 2026: the
-// currency changes from EUR to USD, not the interval). It unlocks complete Deployments and complete Components
-// (server/src/access/matrix.js); every other category is free. Checkout is refused unless the Stripe price behind
+// The data subscription plan: US$100 per year, billed annually, no free trial (Javier, 24 Nov 2026: the currency
+// changes from EUR to USD, not the interval). Since 22 Dec 2026 Deployments and Components are free in full
+// (server/src/access/matrix.js) and no new subscription is sold (LIVE_SALES_OPEN below); existing subscriptions keep
+// their Planner and agent access, contract and renewal. Checkout is refused unless the Stripe price behind
 // STRIPE_PRICE_ID matches this exactly. Subscriptions bought at the former EUR 100 per year price keep their contract,
 // currency and renewal price: their price ids are listed in STRIPE_LEGACY_PRICE_IDS so the webhook keeps granting and
 // ending their access (billing.js). They are never migrated, cancelled or charged by this code.
@@ -11,13 +12,17 @@ import { SUBSCRIPTION } from './access/matrix.js';
 // published and verified and a matching live USD price existed. All three held on 24 Nov 2026 (site and Worker
 // verified, live price price_1UfGNgAcMngkWs5CkdCMYC1j in server/wrangler.toml), so live checkout is open. Setting this
 // back to false closes new live sales (checkout answers 503 'offer_in_review') without touching existing subscriptions,
-// the webhook, the billing portal or Stripe test mode. Custom company reports stay not orderable (access/matrix.js).
-export const LIVE_SALES_OPEN = true;
+// the webhook, the billing portal or Stripe test mode. Custom company reports follow their own switch (orders/services.js).
+// Javier, 22 Dec 2026: new data-subscription checkouts stop, because the whole Deployments catalogue is now free.
+// Existing subscribers, legacy EUR contracts (STRIPE_LEGACY_PRICE_IDS), renewals, the webhook and the billing portal
+// are unaffected; nobody is charged, cancelled, refunded or migrated by this switch.
+export const LIVE_SALES_OPEN = false;
 
+// The plan id is kept: existing subscriptions and their records refer to it.
 export const PLAN = Object.freeze({
   id: 'deployments-components-annual',
   name: SUBSCRIPTION.name,
-  description: 'Complete Deployments, the Deployment Planner and authenticated agent access. Components and all other catalogue categories are free.',
+  description: 'Deployment Planner and authenticated agent access for existing subscribers. Deployments, Components and all other catalogue categories are free. Not sold to new customers since 22 Dec 2026.',
   currency: 'usd',
   unitAmount: 10000,
   interval: 'year',

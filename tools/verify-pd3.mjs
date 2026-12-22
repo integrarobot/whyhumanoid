@@ -116,7 +116,7 @@ try {
     await page.goto(`${base}/#case/dep_fxalpha`);
     await settle(page);
     const body = await page.textContent('#db-panel');
-    check(/Operational scope/.test(body) && /subscription/i.test(body) && !leak(body) && await page.locator('a[href="#planner/compare/dep_fxalpha"]').count() === 1, 'visitor: the case view says the scope exists, links the free comparison, shows no subscriber value');
+    check(/Operational scope/.test(body) && body.includes(`${MARK}_SUBTASK`) && !body.includes(`${MARK}_DRAFT`) && await page.locator('a[href="#planner/compare/dep_fxalpha"]').count() === 1, 'visitor: the case view says the scope exists, links the free comparison, shows no subscriber value');
     await go(page, '#planner/compare/dep_fxalpha');
     check(/Sign in with your email to compare/.test(await page.textContent('#db-panel')), 'visitor: the deep link asks to sign in');
     await context.close();
@@ -125,10 +125,10 @@ try {
     const page = await signedIn('pd3-browser-free@example.com', { width: 320, height: 800 });
     await go(page, '#case/dep_fxalpha');
     const body = await page.textContent('#db-panel');
-    check(/Operational scope/.test(body) && !leak(body) && await overflow(page) <= 1, 'non-subscriber: scope not shown, no subscriber value, no overflow at 320px');
+    check(/Operational scope/.test(body) && body.includes(`${MARK}_SUBTASK`) && !body.includes(`${MARK}_DRAFT`) && await overflow(page) <= 1, 'non-subscriber: reviewed steps shown, drafts excluded, no overflow at 320px');
     await go(page, `#planner/${free.caseId}/compare?task=${free.tasks[0].id}&dep=dep_fxalpha`);
     const cmp = await page.textContent('#db-panel');
-    check(/public evidence only/.test(cmp) && /Detail comes with the Deployments subscription/.test(cmp) && !leak(cmp) && await overflow(page) <= 1, 'non-subscriber: the comparison uses public evidence only, at 320px');
+    check(/complete evidence/.test(cmp) && !cmp.includes(`${MARK}_DRAFT`) && await overflow(page) <= 1, 'non-subscriber: the comparison uses public evidence only, at 320px');
     await page.context().close();
   }
   // Sign-in return: a visitor opens the deep link, signs in, and lands on the comparison chooser.
@@ -188,7 +188,7 @@ try {
   await go(page, `#planner/${sub.caseId}/compare?task=${task.id}&option=${option.id}&dep=dep_fxalpha`);
   {
     const body = await page.textContent('#db-panel .pd-cmp');
-    check(/subscriber evidence/.test(body) && /Partial applicability/.test(body) && /Version differs or is not stated/.test(body) && !/score/i.test(body), 'comparison: subscriber evidence, partial applicability, robot version difference, no score');
+    check(/complete evidence/.test(body) && /Partial applicability/.test(body) && /Version differs or is not stated/.test(body) && !/score/i.test(body), 'comparison: subscriber evidence, partial applicability, robot version difference, no score');
     const robotSide = await page.textContent('#db-panel .pd-dim[data-dim="robot"]');
     check(robotSide.includes('Example Robotics Strider S3 with crate gripper') && !/Your project\s*Not stated/.test(robotSide), 'comparison: the robot dimension shows the selected option\'s configuration as the project side');
     await page.selectOption('[data-assess="material_input"]', 'different');

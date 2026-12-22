@@ -72,7 +72,7 @@ test('same full data by cookie/API/MCP, ordinary account blocked, no operator or
   const client=new Client({name:'community-fixture',version:'1'});
   await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'),{fetch:async(url,init={})=>ctx.call(init.method??'GET',new URL(url).pathname,{body:init.body,headers:{...Object.fromEntries(new Headers(init.headers).entries()),authorization:'Bearer '+key.api_key}})}));
   try { const result=await client.callTool({name:'get_rows',arguments:{table:'deployments',limit:1}}); assert.equal(result.isError,undefined); assert.ok(JSON.parse(result.content[0].text).rows.length); } finally { await client.close(); }
-  const other=await signIn(ctx,'other@example.com'); assert.equal((await ctx.call('GET','/v1/datasets/deployments',{token:other.session})).status,403);
+  const other=await signIn(ctx,'other@example.com'); assert.equal((await ctx.call('GET','/v1/datasets/container-handling',{token:other.session})).status,403); assert.equal((await ctx.call('GET','/v1/datasets/deployments',{token:other.session})).status,200,'Deployments is open since 22 Dec 2026');
   assert.equal((await ctx.call('GET','/v1/ops/orders',{token:user.session})).status,403);
   const otherCase = await ownerWithCase(ctx, 'other-case@example.com');
   assert.equal((await ctx.call('GET','/v1/planner/cases/' + otherCase.caseId,{token:user.session})).status,404);

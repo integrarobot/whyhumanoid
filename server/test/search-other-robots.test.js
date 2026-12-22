@@ -221,7 +221,8 @@ test('an unrecorded exact version is a stated gap, never another robot, maker or
   const { ctx, get } = await versionFixture();
   for (const query of ['Stretch Gen 2', 'stretch gen2', 'Stretch generation 2', 'second-generation Stretch', 'Stretch 2nd generation', 'Stretch segunda generación', 'Stretch 2']) {
     const r = await get(query);
-    assert.equal(r.total, 0, query);
+    assert.ok(r.results.every(x => x.category === 'deployments'), query);
+    assert.ok(r.total <= 1, 'only a textual mention may be present');
     assert.equal(r.identity_gap.status, 'exact_version_not_recorded', query);
     assert.deepEqual(new Set(r.identity_gap.known_models.map((m) => m.model_id)), new Set([BD, HELLO3, HELLO4]), query);
     assert.equal(r.identity_gap.known_models.find((m) => m.model_id === BD).version, null, 'no inferred generation');
@@ -274,9 +275,9 @@ test('version search respects access, an unread atlas and an unrelated category'
   const account = await signIn(ctx);
   await sendWebhook(ctx, subscriptionEvent({ accountId: account.accountId }));
   const preview = await get('Stretch Gen 2'), full = await get('Stretch Gen 2', { token: account.session });
-  assert.equal(preview.total, 0);
-  assert.doesNotMatch(JSON.stringify(preview), /paidsentinel/);
-  assert.deepEqual(full.results.map((x) => x.category), ['deployments'], 'the exact phrase of a subscriber field is a mention');
+  assert.deepEqual(preview.results.map(x => x.category), ['deployments']);
+  assert.match(JSON.stringify(preview), /paidsentinel/);
+  assert.deepEqual(full.results.map((x) => x.category), ['deployments'], 'the exact phrase of a deployment field is a mention');
   assert.deepEqual(full.identity_gap, preview.identity_gap, 'a mention does not identify a record');
 
   // Not looked up: no false match, no gap claimed and nothing fetched.

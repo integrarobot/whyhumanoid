@@ -20,7 +20,11 @@ const searchableTags = {
   robotPlatform: 'platform:bipedal',
 };
 
-const publicAccess = 'Public access needs no account or key. The free catalogue, including Components, is available in full. Deployments exposes its public summaries and sources to visitors. An active subscription and an API key provide complete Deployments. The subscription also includes the private Deployment Planner; agent access to a private case requires its own permission.';
+const publicAccess = 'Public access needs no account or key. The whole catalogue is free, including complete Deployments with every case, its full detail and its case history, and Components, on the web, in the app, through the API, MCP and the CLI. Explicit /preview endpoints keep returning public summaries. Private Planner projects, personal watchlists and account API keys stay private to their owner; agent access to a private case needs its own permission.';
+const robotFirst = (site) => `## Robot-first discovery
+
+Start from a robot when the question is "who uses this robot, and how?". [Robot deployments index](${site}/data/robot-deployments.json) lists each catalogue robot once with \`id\`, \`name\`, \`lab\` (maker), \`path\` (its permanent page), \`cases\` (each with \`id\`, \`path\`, \`status\` and \`rows\`, the Deployments records behind the case), \`family_cases\` (kept separate), \`integrators\` and \`evidence\`. Count unique cases that name the exact model. Never add \`family_cases\` to that count: a case that names only a maker or family is not evidence for a specific model. Never count plans, announcements or records as operation; read each case's \`status\` as its sources state it. Open a case at its public page or at ${site}/app/#case/<deployment_id> for the full detail, free.
+`;
 const evidence = 'Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.';
 const payloadNote = `Humanoid row responses include verification.by_row_id keyed by the unchanged row id. Read metrics.${payloadField} for sustained bilateral payload; Pending_Audit and not_disclosed are not zero. Do not parse the legacy Payload/carry (kg) string into this metric. Apply client-side thresholds only to this exact metric with its evidence tier, freshness and conditions; compare only matching reviewed comparison_group values. Peak, single-arm and unclassified payload remain separate. The server has no numeric payload filter.`;
 const tagNote = 'Use comma-separated IDs from earlier search facets in tags. The hq: prefix filters company country, site: filters deployment country, and platform: filters robot mobility. Only records with the corresponding tags can match.';
@@ -80,7 +84,7 @@ ${publicAccess} ${evidence}
 
 ## Agent access
 
-- [Setup guide in Markdown](${site}/agents.md): Public access, filters, examples, and subscriber authentication.
+- [Setup guide in Markdown](${site}/agents.md): Public access, filters, examples, and account API keys.
 - [MCP server](${mcp}): Streamable HTTP. Connect and call tools/list to discover the live schema.
 - [MCP discovery manifest](${site}/.well-known/mcp.json): Endpoint, tool schemas and example calls.
 - [AI Catalog](${site}/.well-known/ai-catalog.json): Domain discovery entry for the MCP server.
@@ -89,6 +93,7 @@ ${publicAccess} ${evidence}
 - [Download the CLI](${site}/agents/whyhumanoid.mjs): Single JavaScript file for Node.js 18 or later.
 - [Atlas robot record in Markdown](${site}/robots/atlas.md): Example of a public robot specification.
 
+${robotFirst(site)}
 ## Catalogue categories
 
 ${entries(CATEGORIES.map((category) => ({ ...category, summary: summaries[category.id] ?? category.summary })))}
@@ -116,7 +121,8 @@ ${entries(wikiLlmsEntries(loadWiki()))}
 - [Method](${site}/method/): Sources, evidence, and interpretation.
 - [Verification coverage baseline](${site}/reports/verification/): Initial 25-model source review and open evidence gaps, not independent robot audits.
 - [Terms of use](${site}/terms/): Terms for the catalogue and MCP connection.
-- [Subscriptions](${site}/subscribe/): Complete Deployments, Deployment Planner and authenticated agent access. Components is free.
+- [Custom reports](${site}/reports/): Robot integration diagnostic (${site}/robot-deployment-report/) and Industrial diversification report (${site}/industrial-diversification/), one-off and separate from the free catalogue.
+- [Existing subscriptions](${site}/subscribe/): Help for existing subscribers and Planner rights. New subscriptions are not sold; the catalogue, including Deployments, is free.
 `;
 }
 
@@ -142,6 +148,7 @@ ${fence}
 
 [Discovery manifest](${site}/.well-known/mcp.json) · [Domain AI Catalog](${site}/.well-known/ai-catalog.json)
 
+${robotFirst(site)}
 ${evaluationsGuide(site, api)}
 ${decisionGuide(site)}
 ## HTTP API
@@ -152,7 +159,9 @@ ${fence}sh
 curl -fsS '${api}/v1/datasets'
 curl -fsS '${search}'
 curl -fsS '${api}/v1/datasets/humanoids?q=Atlas&limit=10'
+curl -fsS '${api}/v1/datasets/deployments?limit=10'
 curl -fsS '${api}/v1/datasets/deployments/preview'
+curl -fsS '${site}/data/robot-deployments.json'
 curl -fsS '${api}/v1/verification'
 curl -fsS '${api}/v1/atlases/other-robots'
 curl -fsS '${api}/v1/atlases/manufacturing'
@@ -173,7 +182,7 @@ Search by site, case ID or maker before reading a large atlas. Check the followi
 
 ## Deployment case history
 
-The table \`deployment-updates\` lists reviewed milestones of deployment cases, each with a stable \`update_id\` and the Deployments \`record_ids\` it groups. \`basis=product\` filters by first publication on Why Humanoid? (historical backfill never matches) and \`basis=source\` by source publication date, with \`from\` and \`to\` as YYYY, YYYY-MM or YYYY-MM-DD. A source date that only overlaps the edge of the range returns \`"match": "uncertain"\`; \`include_uncertain=false\` leaves it out. Other filters: \`deployment_id\`, \`change_type\` (repeatable), \`company\`, \`robot\`, \`sector\`, \`country\`, \`q\` (MCP \`query\`), \`limit\` up to 100 and \`offset\`. Without a subscription the response holds public fields only; summaries, limitations and a case's \`history\` need one. General \`known_at\` is not supported.
+The table \`deployment-updates\` lists reviewed milestones of deployment cases, each with a stable \`update_id\` and the Deployments \`record_ids\` it groups. \`basis=product\` filters by first publication on Why Humanoid? (historical backfill never matches) and \`basis=source\` by source publication date, with \`from\` and \`to\` as YYYY, YYYY-MM or YYYY-MM-DD. A source date that only overlaps the edge of the range returns \`"match": "uncertain"\`; \`include_uncertain=false\` leaves it out. Other filters: \`deployment_id\`, \`change_type\` (repeatable), \`company\`, \`robot\`, \`sector\`, \`country\`, \`q\` (MCP \`query\`), \`limit\` up to 100 and \`offset\`. The full table, with summaries, limitations and a case's \`history\`, is free and needs no key; the \`/preview\` endpoint keeps returning public fields only. General \`known_at\` is not supported.
 
 ${fence}sh
 curl -fsS '${api}/v1/datasets/deployment-updates/preview?basis=source&from=2025'
@@ -194,7 +203,7 @@ Each profile keeps version scope, requirements, access, licence scope, attribute
 
 ## Deployment programmes
 
-Read the same reviewed programme grouping as the Deployments matrix with \`GET /v1/atlases/deployment-programs\`, MCP \`get_atlas\` with \`name=deployment-programs\`, or CLI \`atlas deployment-programs\`. Optional filters: \`program\`, \`family\`, \`phase\`. Progress markers reference public evidence record IDs; resolve them with \`get_rows\` in Deployments for dates, source links and attribution. Marker dates are source publication dates, not assumed operating starts. Programmes may contain an operating site, planned sites and closed earlier generations together; counts overlap and do not estimate market conversion. Full case details and histories keep their subscription permissions.
+Read the same reviewed programme grouping as the Deployments matrix with \`GET /v1/atlases/deployment-programs\`, MCP \`get_atlas\` with \`name=deployment-programs\`, or CLI \`atlas deployment-programs\`. Optional filters: \`program\`, \`family\`, \`phase\`. Progress markers reference public evidence record IDs; resolve them with \`get_rows\` in Deployments for dates, source links and attribution. Marker dates are source publication dates, not assumed operating starts. Programmes may contain an operating site, planned sites and closed earlier generations together; counts overlap and do not estimate market conversion. Full case details and histories are free through \`get_rows\` and \`${site}/app/#case/<deployment_id>\`.
 
 ## Deployment data pilot
 
@@ -252,9 +261,9 @@ node whyhumanoid.mjs search '' --category humanoids --tags '${tagExample}'
 node whyhumanoid.mjs rows humanoids --query Atlas --limit 10
 ${fence}
 
-## Subscriber access
+## Account API keys
 
-Create an API key in [Agent access](${site}/app/#keys). Send it as \`Authorization: Bearer YOUR_API_KEY\` to the API or MCP server, or set \`WHYHUMANOID_API_KEY\` for the CLI. Rates are ${USAGE_LIMITS.perMinute} requests per minute and ${USAGE_LIMITS.perDay.toLocaleString('en-US')} per day per key. Follow \`Retry-After\` if you receive HTTP 429. Catalogue tools are read-only; private Planner and watchlist tools appear only with the grants you give.
+Catalogue data, including complete Deployments, needs no key. A key is only for private account features: Planner projects and watchlists you grant to it. Create one in [Agent access](${site}/app/#keys). Send it as \`Authorization: Bearer YOUR_API_KEY\` to the API or MCP server, or set \`WHYHUMANOID_API_KEY\` for the CLI. Rates are ${USAGE_LIMITS.perMinute} requests per minute and ${USAGE_LIMITS.perDay.toLocaleString('en-US')} per day per key. Follow \`Retry-After\` if you receive HTTP 429. Catalogue tools are read-only; private Planner and watchlist tools appear only with the grants you give.
 
 [Catalogue index](${site}/llms.txt) · [Atlas in Markdown](${site}/robots/atlas.md) · [Method](${site}/method/) · [Terms](${site}/terms/)
 `;

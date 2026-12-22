@@ -2300,5 +2300,185 @@
     ],
     "question": "Which courses have run on the equipment?",
     "safety": "Check student supervision and safe stop procedures separately for each platform."
+  },
+  "robotera-chinapost-hangzhou": {
+    "title": "Parcel induction at China Post in Hangzhou",
+    "steps": [
+      [
+        "Feed the sorting line",
+        "Robotera reports 45 robots at the Hangzhou test site. It describes picking parcels, changing their orientation and placing them on induction platforms.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The supplier account gives a fleet size. The model mix and sustained rate per machine need separate evidence.",
+        1
+      ],
+      [
+        "Test the result",
+        "Count accepted parcels by shift and node, including jams, retries and manual sorting.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "ROBOTERA (PR Newswire)",
+        "ROBOTERA Puts 45 Humanoid Robots into Large-Scale Fleet Operations at China Post",
+        "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
+        "2026-11-26"
+      ]
+    ],
+    "question": "How many parcels reached the correct destination per staffed hour at each site?",
+    "safety": "Where can staff clear a jam and who authorises a restart?"
+  },
+  "ubtech-u1pro-yongda": {
+    "title": "From a Yongda order to a dealership shift",
+    "steps": [
+      [
+        "Order recorded",
+        "Robot24 reports an order for 400 UBTECH U1 Pro units for Yongda, with demonstrations and customer service among the planned uses.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "An order gives a quantity. It does not establish how many units a dealership accepted or used.",
+        1
+      ],
+      [
+        "Test the result",
+        "Reconcile deliveries with store acceptance dates and completed customer sessions.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Robot24",
+        "UBTECH Secures Order for 400 Humanoids From Car Dealer Yongda",
+        "https://robot24.com/ubtech-secures-order-for-400-humanoids-from-car-dealer-yongda",
+        "2026-11-13"
+      ]
+    ],
+    "question": "Which branches report repeat use and how often does a member of staff take over?",
+    "safety": "How does the store handle crowded aisles and a visitor asking the robot to stop?"
+  },
+  "gac-gomate-mini-projects": {
+    "title": "GoMate Mini across seven projects",
+    "steps": [
+      [
+        "Projects reported",
+        "GAC reports seven GoMate Mini projects and describes possible work in factories and business parks.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The project count alone cannot show which task ran at each site, for how long or on which shift.",
+        1
+      ],
+      [
+        "Test the result",
+        "Obtain a site log for a single task and pair each run with the operating mode and interventions.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "GAC Group",
+        "广汽旗下人形机器人公司慧仑科技完成亿元融资",
+        "https://www.gacgroup.com/cn/news/detail?baseid=19182",
+        "2026-08-11"
+      ]
+    ],
+    "question": "How many sites repeated the same task after acceptance?",
+    "safety": "How are transitions between movement modes controlled around pedestrians?"
+  },
+  "aimoga-mornine-chery-dealers": {
+    "title": "Mornine in a Chery showroom",
+    "steps": [
+      [
+        "Dealership deployment",
+        "CNN Indonesia reports the presence of the Mornine humanoid at Chery dealerships in Indonesia.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "This report does not establish the M1 configuration or any effect on vehicle sales.",
+        1
+      ],
+      [
+        "Test the result",
+        "Track visitor requests, responses completed by the robot and handovers to sales staff.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "CNN Indonesia",
+        "Robot Humanoid Sudah Bertugas di Dealer Chery Indonesia",
+        "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
+        "2026-09-07"
+      ]
+    ],
+    "question": "What proportion of visitors obtained the information they requested before a handover?",
+    "safety": "How can visitors decline recording and speak directly to a member of staff?"
+  },
+  "sunday-memo-founding-family-beta-2026": {
+    "title": "Memo in a household laundry trial",
+    "steps": [
+      [
+        "One household task",
+        "Sunday describes laundry as the focus of the autumn 2026 Founding Family beta.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "A household trial does not establish performance across homes, garment types or other chores.",
+        1
+      ],
+      [
+        "Test the result",
+        "Record each attempted load, garment mix, retries and every intervention in the home or remotely.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Sunday Robotics",
+        "Sunday Founding Family beta: Fall 2026 laundry tasks and ongoing applications",
+        "https://www.sunday.ai/beta-program",
+        null
+      ]
+    ],
+    "question": "How many loads did Memo finish without help in a home it had not seen before?",
+    "safety": "How can a household pause the robot and check who has remote access?"
+  },
+  "aeirobot-kgsteel-dangjin-2026": {
+    "title": "ALICE M2 at the Dangjin steel plant",
+    "steps": [
+      [
+        "Move packaging rings",
+        "KG Steel describes a trial to pick up inner rings for steel coil packaging, move them and stack them on a pallet.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "KG Steel sets targets of at least 90 successes in 100 attempts and 50 consecutive cycles without stopping. The announcement gives targets, not measured results.",
+        1
+      ],
+      [
+        "Test the result",
+        "Ask the plant for a dated run log with grip failures, operator interventions and uninterrupted sequences.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "KG Steel",
+        "KG Steel introduces domestic humanoid to steel manufacturing for physical AI automation trials",
+        "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+        "2026-11-24"
+      ]
+    ],
+    "question": "How many rings were placed correctly over the complete run, including failed attempts?",
+    "safety": "Who controls access to the pallet area during a dropped ring recovery?"
   }
 }

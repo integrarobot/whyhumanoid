@@ -101,7 +101,7 @@ try {
   const id = (await js('location.hash')).split('/')[1];
 
   step = 'free account: cards open, figures locked, nothing lost';
-  await go(`#industrial/${id}/priorities`, 'Opens with an active Planner'); await has('US$100 per year'); await shot('05-locked');
+  await go(`#industrial/${id}/priorities`, 'Opens with an active Planner'); await has('No new data subscriptions are on sale'); await shot('05-locked');
   await go(`#industrial/${id}/cards/pla-guia`, 'Terms, costs and investment'); assert.equal(await js(`Boolean(document.querySelector('${price}'))`), false);
   await set('[data-path="opportunities.0.subsystem"]', 'Elbow cabling'); await has('Saved in your account', '#idp-save');
   await reload('Terms, costs and investment'); assert.equal(await js('document.querySelector(\'[data-path="opportunities.0.subsystem"]\').value'), 'Elbow cabling');

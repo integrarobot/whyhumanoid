@@ -44,6 +44,10 @@ Height depends on mode; weight not in GAC release; first deployment on GAC car l
 
 - [Website](<https://www.gac.com.cn/>)
 
+## Public deployment cases
+
+- [Not disclosed (7 GoMate Mini projects)](https://whyhumanoid.com/deployments/gac-gomate-mini-projects/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-10-29

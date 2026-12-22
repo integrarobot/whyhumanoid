@@ -33,7 +33,7 @@ test('an older event delivered late cannot restore a cancelled subscription', as
   await sendWebhook(ctx, subscriptionEvent({ id: 'evt_new', created: T0 + 100, type: 'customer.subscription.deleted', status: 'canceled', accountId }));
   const late = await (await sendWebhook(ctx, subscriptionEvent({ id: 'evt_old', created: T0 + 50, accountId }))).json();
   assert.equal(late.outcome, 'ignored_stale');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', '/v1/datasets/container-handling', { token: session })).status, 403);
 });
 
 test('only the configured test price grants access', async () => {
@@ -41,7 +41,7 @@ test('only the configured test price grants access', async () => {
   const { session, accountId } = await signIn(ctx);
   const res = await (await sendWebhook(ctx, subscriptionEvent({ accountId, priceId: 'price_other_product' }))).json();
   assert.equal(res.outcome, 'ignored_price');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', '/v1/datasets/container-handling', { token: session })).status, 403);
 });
 
 test('live-mode events are ignored while live checkout is not allowed', async () => {
@@ -66,7 +66,7 @@ test('checkout completion links the customer server-side; later events map by cu
   assert.equal((await (await sendWebhook(ctx, completed)).json()).outcome, 'customer_linked');
   const update = subscriptionEvent({ id: 'evt_sub', created: T0 + 1, customer: 'cus_mapped', metadata: {} });
   assert.equal((await (await sendWebhook(ctx, update)).json()).outcome, 'entitlement_updated');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 200);
+  assert.equal((await ctx.call('GET', '/v1/datasets/container-handling', { token: session })).status, 200);
 });
 
 test('a customer is never moved to another account', async () => {
@@ -76,7 +76,7 @@ test('a customer is never moved to another account', async () => {
   await sendWebhook(ctx, subscriptionEvent({ id: 'evt_a', accountId: a.accountId, customer: 'cus_shared' }));
   const hijack = await (await sendWebhook(ctx, subscriptionEvent({ id: 'evt_b', accountId: b.accountId, customer: 'cus_shared', subscriptionId: 'sub_other' }))).json();
   assert.equal(hijack.outcome, 'customer_conflict');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: b.session })).status, 403);
+  assert.equal((await ctx.call('GET', '/v1/datasets/container-handling', { token: b.session })).status, 403);
 });
 
 test('events that cannot be mapped to an account are acknowledged and grant nothing', async () => {

@@ -19,7 +19,8 @@ import { resolve } from 'node:path';
 import { readLegacySnapshot } from './export-humanoids.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { pageRelations } from './relations.mjs';
-import { pageLinks } from './build-pages.mjs';
+import { storefront, serviceLinks } from './robot-first.mjs';
+import { pageLinks, publicModel } from './build-pages.mjs';
 import { simulatorsAtlas, remainingSoftware } from './simulators-view.mjs';
 import { readSoftwareAtlas, softwareAtlasExists } from './software-view.mjs';
 import { CATEGORIES, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
@@ -51,7 +52,7 @@ export const PREMIUM_APP_URL = 'https://whyhumanoid.com/app/';
 // Whether new live subscriptions can be bought (server/src/pricing.js, LIVE_SALES_OPEN; open since 24 Nov 2026).
 export const CHECKOUT_OPEN = LIVE_SALES_OPEN;
 // Access (Javier, 24 Nov 2026): free tabs in full; Deployments and Components list every entry at its public fields.
-export const OPEN_DATABASE = false;
+export const OPEN_DATABASE = true;
 
 const root = new URL('../', import.meta.url);
 const OVERRIDES_FILE = new URL('tools/humanoids-facet-overrides.json', root);
@@ -327,30 +328,15 @@ export function renderCategories(data) {
     'other-robots': `data snapshot of ${copyOf('other-robots')}`,
     reports: reportsAtlas.snapshot?.exported_at ? `data snapshot of ${dmy(reportsAtlas.snapshot.exported_at)}` : null,
   };
-  const items = CATEGORIES.map((c) => `<li data-public-metric="${c.id}">${categoryIcon(c.id, { size: 32 })}<div class="nd-b"><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</div></li>`).join('');
+  const items = CATEGORIES.map((c) => `<li data-public-metric="${c.id}">${categoryIcon(c.id, { size: 32 })}<div class="nd-b"><a href="${c.path}">${escHtml(c.label)}</a><p>${escHtml(c.summary)}</p><span class="meta"><b>${count(c)}</b> ${unit[c.id]} · ${c.access === 'subscription' && !c.open ? 'All listed free · <span class="sub">detail with the subscription</span>' : 'Free'}</span>${fresh[c.id] ? `<span class="meta fresh">${escHtml(fresh[c.id])}</span>` : ''}</div></li>`).join('');
   const reportsList = SERVICES.map((sv) => `<li><b>${escHtml(sv.name)}</b> (${sv.category === 'deployments' ? 'Deployments' : 'Components'}, ${escHtml(reportPriceText(sv))}): ${escHtml(sv.summary)}</li>`).join('');
   return `<!-- categories:start -->
     ${PATHS_CSS}
     ${NAV_CSS}
-    <section class="paths-sec" id="paths" aria-labelledby="paths-h">
-      <div class="cats-head"><h2 class="h2" id="paths-h">Two ways to <em>go further</em></h2><p class="lbl">Every category stays free to browse</p></div>
-      <div class="paths">
-        <article class="path p-data"><p class="lbl hi">Planner · Do it yourself</p><h3>Your research, your plan, your agents.</h3>
-          <p class="pp"><b>US$100</b> per year · billed annually · no free trial</p>
-          <ul>${subscriptionBenefitsHtml()}</ul>
-          <p class="pn">${SUBSCRIPTION_NOTE}</p>
-          <p class="pa">${CHECKOUT_OPEN ? '<a class="btn primary" href="/planner/">Explore Planner</a>' : '<span class="soon">New subscriptions open soon</span>'} <a href="/planner/">What the subscription includes</a></p></article>
-        <article class="path p-rep"><p class="lbl hi">Reports · Let us do the research</p><h3>Your question, our analysis.</h3>
-          <p class="pp"><b>EUR 1,000 plus VAT</b> integration diagnostic · <b>${escHtml(DV_PRICE_EN)}</b> per company, ${escHtml(DV_PRICE.tax.en)}, for industrial diversification · one-off payment · no subscription needed</p>
-          <ul>${reportsList}</ul>
-          <p class="pn">Robot integration diagnostic: ${escHtml(BEFORE_PAYMENT)} Not included in the subscription.</p>
-          <p class="pn">${DIVERSIFICATION_NOTE}</p>
-          <p class="pa">${REPORTS_LIVE_OPEN ? '<a class="btn primary" href="/reports/">Explore Reports</a>' : '<span class="soon">Not available to order yet</span>'} <a href="/reports/#process">How reports work</a></p></article>
-      </div>
-    </section>
+    <section id="paths"><h2 class="h2">Research for your business</h2>${serviceLinks}<p>${escHtml(BEFORE_PAYMENT)}</p><ul>${reportsList}</ul><p>${DIVERSIFICATION_NOTE}</p></section>
 ${renderExploreByTask()}
     <section class="cats-sec" id="categories" aria-labelledby="cats-h">
-      <div class="cats-head"><h2 class="h2" id="cats-h">Browse <em>the catalogue</em></h2><p class="lbl">Components and all other catalogue categories are free · Full Deployments, Planner and agent access are premium</p></div>
+      <div class="cats-head"><h2 class="h2" id="cats-h">Browse <em>the catalogue</em></h2><p class="lbl">All catalogue records are free, including deployment details</p></div>
       <ul class="navdir">${items}</ul>
       <p class="lbl">Also: <a href="/blog/">Blog</a> · <a href="/news/">News</a> · <a href="#database">browse every category as a table</a> · <a href="/companies/">every company</a> · <a href="/reports/deployment-records/">deployment records report</a> · <a href="/method/">method</a></p>
     </section>
@@ -359,10 +345,7 @@ ${renderExploreByTask()}
 
 // Compact two paths inside the hero, so both are visible in the first screen on phones too; the full block follows.
 export function renderPathsMini() {
-  return `<!-- paths-mini:start --><div class="hero-paths" aria-label="Two ways to go further">
-          <a class="hp hp-data" href="#paths"><span class="lbl hi">Full data access</span><b>Use the evidence to make your own decisions.</b><span>US$100 per year, billed annually${CHECKOUT_OPEN ? '' : ' · opening soon'}</span></a>
-          <a class="hp hp-rep" href="#paths"><span class="lbl hi">Custom company reports</span><b>Our expertise, applied to your company’s decisions.</b><span>Integration diagnostic: EUR 1,000 plus VAT, one-off${REPORTS_LIVE_OPEN ? ', ready to order' : ', not available to order yet'} · Industrial diversification: ${escHtml(DV_PRICE_EN)} per company, ${escHtml(DV_PRICE.tax.en)}, by request</span></a>
-        </div><style>.hero-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:14px 0 18px}.hp{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--amber);box-shadow:inset 3px 0 0 var(--amber);background:var(--ink-1) var(--panel-pattern);text-decoration:none;color:var(--bone-2);font-size:13px;line-height:1.35}.hp b{color:var(--bone);font-weight:600;font-size:14px}.hp:hover,.hp:focus-visible{border-color:var(--amber-hi);background-color:var(--ink-2);box-shadow:inset 3px 0 0 var(--amber-hi)}</style><!-- paths-mini:end -->`;
+  return `<!-- paths-mini:start -->${serviceLinks}<!-- paths-mini:end -->`;
 }
 // The home footer's help line (Codex, 25 Nov 2026): the one public support address, as on every other page.
 // The shared site footer links (tools/footer-view.mjs, 25 Nov 2026): the same links as every other page, and no email
@@ -442,7 +425,7 @@ export function renderIndex(html, data) {
   data.introductions = publication().introductions;
   data.categoryNavigation = CATEGORIES.map((c) => ({ id: c.id, label: c.label, path: c.path, count: publication().counts[c.id] }));
   html = html.replace(/(<nav class="db-index" id="db-index"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) => open + '<div class="grp"><span class="lbl">Categories</span>' + data.categoryNavigation.map((c) => `<a href="${c.path}">${escHtml(c.label)}<span class="n">${c.count}</span></a>`).join('') + '</div>' + close);
-  const links = CATEGORIES.map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
+  const links = CATEGORIES.filter(c=>c.id==='humanoids').map((category) => `<a href="${category.path}">${escHtml(category.label)}${category.access === 'subscription'
     ? '<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span>' : ''}</a>`).join('');
   html = html.replace(/(<nav class="hud-nav cats" id="cat-menu" aria-label="Categories">)[\s\S]*?(<\/nav>)/,
     (_, open, close) => `${open}\n      ${links}\n    ${close}`);
@@ -451,6 +434,7 @@ export function renderIndex(html, data) {
   const help = /<!-- footer-help:start -->[\s\S]*?<!-- footer-help:end -->/;
   if (!help.test(html)) throw new Error('index.html has no footer-help block');
   html = html.replace(help, () => renderFooterHelp());
+  html=html.replace(/<nav class="rf-directory" aria-label="All categories">[\s\S]*?<\/nav>/,()=>`<nav class="rf-directory" aria-label="All categories">${CATEGORIES.map(c=>`<a href="${c.path}">${escHtml(c.label)}</a>`).join('')}</nav>`);
   const mini = /<!-- paths-mini:start -->[\s\S]*?<!-- paths-mini:end -->/;
   if (!mini.test(html)) throw new Error('index.html has no paths-mini block');
   html = html.replace(mini, () => renderPathsMini());
@@ -496,7 +480,8 @@ export function renderIndex(html, data) {
     .replace(counts, () => renderStatistics(metrics, visitsScript, evidenceSummaries))
     .replace(footer, () => renderFooterStatistics(metrics))
     .replace(block, (_, open, close) => `${open}${json}${close}`);
-  return applyHomeLayout(rendered, data, ver('assets/home-layout.css'));
+  const built=applyHomeLayout(rendered,data,ver('assets/home-layout.css'));
+  return built.replace(/<!-- robot-first:start -->[\s\S]*?<!-- robot-first:end -->/,()=>`<!-- robot-first:start --><link rel="stylesheet" href="/assets/robot-first.css?v=${ver('assets/robot-first.css')}"><script defer src="/assets/robot-first.js?v=${ver('assets/robot-first.js')}"></script>${storefront(publicModel())}<!-- robot-first:end -->`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -535,7 +520,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const access = {
     free: 'all',
     total_records: exported.records.length,
-    price: PLAN.display,
+    price: null,
     url: PREMIUM_APP_URL,
     app_url: PREMIUM_APP_URL,
     checkout_open: CHECKOUT_OPEN,

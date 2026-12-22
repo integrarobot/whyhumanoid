@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Why Humanoid? command-line tool (25 Nov 2026). One file, no dependencies, Node.js 18 or later.
-// Reads the catalogue through the public HTTP API with your agent API key, under the same subscription as the web app:
-// complete Deployments with an active subscription, the public catalogue without one.
+// Reads the catalogue through the public HTTP API with or without an API key.
+// All catalogue records are public. Private watchlists require a grant.
 //
 //   curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs
 //   export WHYHUMANOID_API_KEY=whk_...        # from https://whyhumanoid.com/app/#keys (optional for public data)
@@ -88,7 +88,7 @@ async function call(base, path, key, { method = 'GET', body: payload } = {}) {
   const body = await response.json().catch(() => ({}));
   if (response.status === 401) throw new Error('The API key was refused (unknown, revoked or expired). Create a new one at https://whyhumanoid.com/app/#keys');
   if (response.status === 403 && /^watchlist_/.test(body.error ?? '')) throw new Error(`${body.detail ?? 'This key has no watchlist access.'} Manage it at https://whyhumanoid.com/app/#keys`);
-  if (response.status === 403) throw new Error('This needs an active data subscription: https://whyhumanoid.com/subscribe/');
+  if (response.status === 403) throw new Error('Access refused for this request. Check the permissions at https://whyhumanoid.com/agents/');
   if (response.status === 429) throw new Error(`Fair-use limit reached; try again in ${response.headers.get('retry-after') ?? 'a few'} seconds.`);
   if (!response.ok) throw new Error(`The API answered ${response.status} (${body.error ?? 'error'}${body.detail ? `: ${typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)}` : ''}). Help: javier@integrarobot.com`);
   return body;
@@ -116,14 +116,14 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
     if (!/^[a-z0-9-]+$/.test(table ?? '')) throw new Error('rows needs a table id, e.g. deployments');
     const p = new URLSearchParams({ limit: opts.limit ?? '25', offset: opts.offset ?? '0' });
     if (opts.query) p.set('q', opts.query);
-    // Free tables and, with a subscription, Deployments and Components in full; otherwise their public rows.
+    // Read the complete public catalogue. Older servers may only offer a summary.
     try {
       result = await call(api, `/v1/datasets/${table}?${p}`, key);
     } catch (error) {
-      if (!/subscription|refused/.test(error.message) || key) throw error;
+      if (!/Access refused|refused/.test(error.message) || key) throw error;
       const preview = await call(api, `/v1/datasets/${table}/preview`, '');
       const offset = Number(opts.offset ?? 0);
-      result = { ...preview, rows: preview.rows.slice(offset, offset + Number(opts.limit ?? 25)), note: 'Public fields only. Every field comes with the data subscription.' };
+      result = { ...preview, rows: preview.rows.slice(offset, offset + Number(opts.limit ?? 25)), note: 'Fallback summary only. The full endpoint refused the request.' };
     }
   } else if (command === 'atlas') {
     const [name] = args;

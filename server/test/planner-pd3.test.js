@@ -1,6 +1,7 @@
 // WH-PD3-20261207: work scope, applicability of a published deployment to a private project, and intervention economics.
-// Every company, site, robot, rate and cost below is fictional. PRIVATE_PD3 marks subscriber-only Deployments values and
-// Deployment Scope statements: they must never reach an anonymous reader, a non-subscriber, an export or an agent view.
+// Every company, site, robot, rate and cost below is fictional. PRIVATE_PD3 marks the former subscriber-only Deployments
+// values and Deployment Scope statements: public since 22 Dec 2026 through the full routes, never in the static previews
+// or copied into a private Planner record. PRIVATE_PD3_DRAFT (unreviewed) never reaches any reader.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { T0, sendWebhook, setup, subscriptionEvent } from './helpers.js';
@@ -195,7 +196,7 @@ test('robot comparison: exact model and version, never manufacturer or family', 
 });
 
 // ---------- end to end through the real routes ----------
-test('applicability: subscriber compares a project with paid evidence; non-subscriber and anonymous never see it; managed comparisons cannot be forged', async () => {
+test('applicability: every Planner owner compares with the complete published evidence (22 Dec 2026); anonymous and foreign accounts never reach a case; managed comparisons cannot be forged', async () => {
   const ctx = await setup({ workbook: workbook() });
   const sub = await ownerWithCase(ctx, 'pd3-subscriber@example.com');
   await sendWebhook(ctx, subscriptionEvent({ accountId: sub.accountId, periodEnd: T0 + 86400 * 30 }));
@@ -225,26 +226,31 @@ test('applicability: subscriber compares a project with paid evidence; non-subsc
   assert.ok(dim.material_input.suggestion.requires_confirmation);
   assert.equal(live.applicability.validates_requirements, false);
   assert.doesNotMatch(JSON.stringify(live), /score|percent/i);
-  // A Planner owner without the subscription: public evidence only, paid state never revealed.
+  // A Planner owner without the subscription (22 Dec 2026: Deployments is open): the same complete evidence.
   const pub = await (await q(free)).json();
-  assert.equal(pub.evidence_access, 'public');
-  assert.doesNotMatch(JSON.stringify(pub), new RegExp(MARK));
-  assert.equal(Object.fromEntries(pub.dimensions.map((d) => [d.id, d])).material_input.state, 'subscriber_detail');
-  // Anonymous and foreign accounts.
+  assert.equal(pub.evidence_access, 'subscriber');
+  assert.ok(Object.fromEntries(pub.dimensions.map((d) => [d.id, d])).material_input.evidence.paid.some((x) => x.value === `${MARK}_FROM`));
+  assert.notEqual(Object.fromEntries(pub.dimensions.map((d) => [d.id, d])).material_input.state, 'subscriber_detail');
+  // Anonymous and foreign accounts still never reach a private Planner case.
   assert.equal((await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fxalpha`)).status, 401);
   assert.equal((await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fxalpha`, { token: free.session })).status, 404);
-  const anonScope = await (await ctx.call('GET', '/v1/deployments/dep_fxalpha/scope')).json();
-  assert.equal(anonScope.access, 'subscription_required');
-  assert.doesNotMatch(JSON.stringify(anonScope), new RegExp(MARK));
+  // The reviewed operational scope of a case is public; unreviewed drafts never reach any reader.
+  const anonScopeRes = await ctx.call('GET', '/v1/deployments/dep_fxalpha/scope');
+  assert.match(anonScopeRes.headers.get('cache-control'), /^public/);
+  const anonScope = await anonScopeRes.json();
+  assert.equal(anonScope.access, 'public');
+  assert.ok(JSON.stringify(anonScope).includes(`${MARK}_SUBTASK`));
+  assert.doesNotMatch(JSON.stringify(anonScope), /PRIVATE_PD3_DRAFT/);
   const subScope = await (await ctx.call('GET', '/v1/deployments/dep_fxalpha/scope', { token: sub.session })).json();
-  assert.ok(JSON.stringify(subScope).includes(`${MARK}_SUBTASK`));
+  assert.equal(subScope.access, 'subscriber');
+  assert.deepEqual({ ...subScope, access: 'public' }, anonScope, 'subscribers read the same scope');
   assert.doesNotMatch(JSON.stringify(subScope), /PRIVATE_PD3_DRAFT/);
-  for (const path of ['/v1/datasets/deployment-scope/preview', '/v1/datasets/deployments/preview', '/v1/search?q=PRIVATE_PD3']) {
-    const body = await (await ctx.call('GET', path)).text();
-    // The search response echoes the query; the private marker must not appear in any result, snippet or facet.
-    const scan = path.startsWith('/v1/search') ? (() => { const j = JSON.parse(body); assert.equal(j.total, 0, path); return JSON.stringify({ results: j.results, facets: j.facets, categories: j.categories }); })() : body;
-    assert.doesNotMatch(scan, new RegExp(MARK), path);
+  // The static previews keep their public shape; search never surfaces a draft.
+  for (const path of ['/v1/datasets/deployment-scope/preview', '/v1/datasets/deployments/preview']) {
+    assert.doesNotMatch(await (await ctx.call('GET', path)).text(), new RegExp(MARK), path);
   }
+  const found = await (await ctx.call('GET', '/v1/search?q=PRIVATE_PD3')).json();
+  assert.doesNotMatch(JSON.stringify({ results: found.results, facets: found.facets, categories: found.categories }), /PRIVATE_PD3_DRAFT/);
 
   // Save with assessments; forging the managed field through a generic write or a removed task is refused.
   r = await write(ctx, sub, '/comparisons', { task_ref: task.id, option_ref: option.id, deployment_id: 'dep_fxalpha', assessments: { material_input: { value: 'different', note: 'Our crates are wet and heavier' }, task: { value: 'similar' } } });

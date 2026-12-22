@@ -35,6 +35,10 @@ Maker page claims a hand grasp of up to 1 kg, a different figure from the 1.5 kg
 
 - [Website](<https://cherymotor.com.au/about-us/chery-robots>)
 
+## Public deployment cases
+
+- [Chery dealer network (Indonesia, Malaysia, South Africa)](https://whyhumanoid.com/deployments/aimoga-mornine-chery-dealers/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03

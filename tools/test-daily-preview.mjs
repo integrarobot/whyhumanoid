@@ -186,12 +186,11 @@ test('the built home page: one signup band after the hero and its charts, right 
   assert.ok(home.includes('<input id="ds-consent" name="consent" type="checkbox" value="yes" required>'), 'required and unchecked');
   assert.match(home, /<div class="ds-trap" aria-hidden="true">[\s\S]*?name="website" tabindex="-1"/);
   const at = (s) => { const i = home.indexOf(s); assert.ok(i > 0, s); return i; };
-  // The hero is back to its structure before the band (393572f0): introduction, search, actions and paths in .hero-text,
-  // the evolution carousel beside them, and no signup inside.
-  const hero = home.slice(at('<section class="hero">'), at('<!-- evolution:end -->\n    </section>\n'));
-  assert.doesNotMatch(hero, /daily-signup|ds-form|hero-find/, 'nothing of the signup in the hero');
-  assert.doesNotMatch(home, /hero-find|grid-area:(?:intro|signup|find|chart)/, 'no split hero and no grid areas');
-  assert.ok(at('<div class="hero-text">') < at('<p class="lede">') && at('<p class="lede">') < at('<input id="q"') && at('<input id="q"') < at('id="evo-car"'), 'introduction, search, then the carousel');
+  // Robot-first home: search, then the model cards, charts, newsletter and statistics.
+  const hero = home.slice(at('<section class="hero rf-hero">'), at('<!-- robot-first:start -->'));
+  assert.doesNotMatch(hero, /daily-signup|ds-form/, 'signup stays outside the hero');
+  assert.match(hero, /<input id="q"/);
+  assert.ok(at('<input id="q"') < at('id="robot-index"') && at('id="robot-index"') < at('id="evo-car"'));
   assert.match(home, /<!-- evolution:end -->\n    <\/section>\n\n    <!-- daily-signup:start -->\n/, 'the band starts right after the hero');
   assert.match(home, /<\/section>\n    <script src="\/assets\/daily-signup\.js\?v=[0-9a-f]{10}" defer><\/script>\n    <!-- daily-signup:end -->\n\n    <!-- statistics:start -->\n    <ul class="eco" id="eco"/, 'and ends right before the statistics');
   assert.ok(at('id="evo-car"') < at('id="daily-signup"') && at('id="daily-signup"') < at('<ul class="eco" id="eco"'), 'after the hero and its chart, before the statistics');

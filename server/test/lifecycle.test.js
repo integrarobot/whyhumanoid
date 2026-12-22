@@ -10,12 +10,13 @@ test('test-mode purchase and access lifecycle', async () => {
   const ctx = await setup({ checkoutEnabled: true });
   let { session, accountId } = await signIn(ctx, 'lifecycle@example.com');
   const signInAgain = async () => { ({ session } = await signIn(ctx, 'lifecycle@example.com')); };
-  // The one subscription unlocks complete Deployments and complete Components together (access matrix, 23 Nov 2026).
+  // Use a non-catalogue resource to exercise old contracts. Both public datasets stay available throughout.
   const full = async () => {
     const dep = await ctx.call('GET', '/v1/datasets/deployments?limit=500', { token: session });
     const comp = await ctx.call('GET', '/v1/datasets/hardware?limit=500', { token: session });
     assert.equal(comp.status, 200, 'Components remains public throughout the subscription lifecycle');
-    return dep;
+    assert.equal(dep.status, 200);
+    return ctx.call('GET', '/v1/datasets/container-handling?limit=500', { token: session });
   };
   const step = async (overrides) => (await (await sendWebhook(ctx, subscriptionEvent({ accountId, customer: 'cus_life', subscriptionId: 'sub_life', ...overrides }))).json()).outcome;
 

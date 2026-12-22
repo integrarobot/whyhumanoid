@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import { LEGACY_EUR_PRICE, T0, TEST_PRICE, VALID_PRICE, sendWebhook, setup, signIn, subscriptionEvent } from './helpers.js';
 import { PLAN, checkStripePrice } from '../src/pricing.js';
 
+// Since 22 Dec 2026 Deployments is open; the tab still behind the subscription probes the entitlement.
+const PROBE = '/v1/datasets/container-handling';
+
 test('the plan is one recurring price: USD 10000 minor units per year, billed annually, shown as US$100 per year', async () => {
   assert.equal(PLAN.currency, 'usd');
   assert.equal(PLAN.unitAmount, 10000);
@@ -35,7 +38,7 @@ test('in test mode, checkout verifies the Stripe price first and maps the accoun
   assert.deepEqual(ctx.priceLookups, [TEST_PRICE]);
   assert.equal(ctx.checkoutCalls[0].priceId, TEST_PRICE);
   assert.equal(ctx.checkoutCalls[0].accountId, accountId);
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403, 'redirect grants nothing');
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 403, 'redirect grants nothing');
 });
 
 test('a Stripe price that differs from USD 10000 per year blocks checkout, including the former EUR price', async () => {
@@ -103,7 +106,7 @@ test('a legacy EUR subscription keeps granting, renewing and ending access; an u
   const legacy = (over) => subscriptionEvent({ accountId, priceId: LEGACY_EUR_PRICE, subscriptionId: 'sub_legacy', customer: 'cus_legacy', ...over });
   let res = await sendWebhook(ctx, legacy({ id: 'evt_l1', status: 'active', periodEnd: T0 + 365 * DAY }));
   assert.equal((await res.json()).outcome, 'entitlement_updated');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 200, 'legacy EUR subscriber reads the full rows');
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 200, 'legacy EUR subscriber reads the full rows');
   // Renewal for another year at its own price.
   res = await sendWebhook(ctx, legacy({ id: 'evt_l2', created: T0 + 10, status: 'active', periodEnd: T0 + 730 * DAY }));
   assert.equal((await res.json()).outcome, 'entitlement_updated');
@@ -114,15 +117,15 @@ test('a legacy EUR subscription keeps granting, renewing and ending access; an u
   assert.equal(ctx.checkoutCalls.length, 0);
   // Cancellation at period end keeps access until then; deletion ends it.
   await sendWebhook(ctx, legacy({ id: 'evt_l3', created: T0 + 20, status: 'active', cancelAtPeriodEnd: true, periodEnd: T0 + 730 * DAY }));
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 200);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 200);
   res = await sendWebhook(ctx, legacy({ id: 'evt_l4', type: 'customer.subscription.deleted', created: T0 + 30, status: 'canceled', periodEnd: T0 + 730 * DAY }));
   assert.equal((await res.json()).outcome, 'entitlement_updated');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 403);
   // A price that is neither the plan nor a legacy price grants nothing.
   const other = await signIn(ctx, 'other@example.com');
   res = await sendWebhook(ctx, subscriptionEvent({ accountId: other.accountId, id: 'evt_x', priceId: 'price_unrelated', subscriptionId: 'sub_x', customer: 'cus_x', status: 'active', periodEnd: T0 + 365 * DAY }));
   assert.equal((await res.json()).outcome, 'ignored_price');
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: other.session })).status, 403);
+  assert.equal((await ctx.call('GET', PROBE, { token: other.session })).status, 403);
 });
 
 test('a new USD subscription: duplicate and late events change nothing; a failed payment closes access', async () => {
@@ -141,7 +144,7 @@ test('a new USD subscription: duplicate and late events change nothing; a failed
   assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 200);
   // A failed renewal (unpaid) closes access.
   await sendWebhook(ctx, ev({ id: 'evt_u2', created: T0 + 20, status: 'unpaid', periodEnd: T0 + 365 * DAY }));
-  assert.equal((await ctx.call('GET', '/v1/datasets/deployments', { token: session })).status, 403);
+  assert.equal((await ctx.call('GET', PROBE, { token: session })).status, 403);
   assert.equal((await ctx.call('GET', '/v1/datasets/hardware', { token: session })).status, 200);
 });
 

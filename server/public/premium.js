@@ -1,16 +1,17 @@
 // Full-database app. It holds no data. It runs at https://whyhumanoid.com/app/ (GitHub Pages, built by
 // tools/build-app.mjs, which names the API origin in <meta name="wh-api">) and, for local tests and the old address,
-// on the backend's own origin, where the meta tag is absent and the API is same-origin. Visitors and signed-in
-// users without a subscription get every free category in full and every Deployments and Components entry at its
-// public fields (server/src/access/fields.js); subscribers get every row and field, after a server-side entitlement
-// check on every request (Javier, 24 Nov 2026: US$100 per year billed annually for new subscriptions, no free trial;
-// existing EUR subscriptions keep their price). Same table and "View all data" card as whyhumanoid.com.
+// on the backend's own origin, where the meta tag is absent and the API is same-origin. Open catalogue (Javier, 22 Dec
+// 2026, superseding the 24 Nov 2026 data subscription): every category, Deployments included with its case history,
+// search and relations, is free without an account, for people and their agents (API and MCP). No new data
+// subscriptions are sold; existing accounts keep sign-in, the Stripe portal, their entitlements, keys and Planner.
+// The server still decides what it sends; if an older API refuses the full rows to a visitor (401/403), the app falls
+// back to the public rows (state.openDenied). Same table and "View all data" card as whyhumanoid.com.
 // Relations (Javier, 17 Nov 2026): each robot shows where it works, doing what and with which evidence; each record
 // links to its robot, maker and organisation; each company lists its robots and records by role. The server builds
 // the graph; visitors get the graph of the 10 public Deployments rows only. Stable links: #robot/<catalogue id>,
 // #company/<id>, #<category>/<record id> (any "View all data" card), all surviving reloads and back/forward.
 // Global search (Javier, 17 Nov 2026): #search?q=&tags=&category=&page= across the 13 categories, with common tags.
-// The server picks what may be searched (public rows for visitors, every row for subscribers) before searching.
+// The server picks what may be searched before searching (every row since the 22 Dec 2026 opening).
 (() => {
   // Never inside a frame: the page is static, so this replaces the frame-ancestors header the backend used to send.
   if (window.top !== window.self) { document.documentElement.hidden = true; return; }
@@ -23,10 +24,14 @@
   const legacySession = {
     take() { try { const v = localStorage.getItem('wh_session'); localStorage.removeItem('wh_session'); return v; } catch { return null; } },
   };
-  const state = { session: false, me: null, plan: null, datasets: [], current: null, pendingLogin: null };
+  const state = { session: false, me: null, plan: null, datasets: [], current: null, pendingLogin: null, openDenied: false };
   const cache = {};
   const totals = {};
+  // full(): the account holds a legacy entitlement (subscription, gift or internal access); kept for those accounts.
+  // catalogueOpen(): this browser reads the full catalogue, which is everyone's since 22 Dec 2026 unless an older API refused it.
   const full = () => Boolean(state.me?.access?.active);
+  const catalogueOpen = () => full() || !state.openDenied;
+  const REPORTS = '<a href="https://whyhumanoid.com/robot-deployment-report/">Robot deployment report</a> and <a href="https://whyhumanoid.com/industrial-diversification/">Industrial diversification report</a>';
   const HIDDEN = new Set(['id']); // the backend row key; the API never sends importer bookkeeping
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -73,7 +78,7 @@
     const industrial = view === 'industrial';
     const planner = ['planner', 'opsPlanner', 'industrial'].includes(view);
     const reports = ['reports', 'order', 'request'].includes(view) || planner;
-    document.title = view === 'search' ? 'Search · whyhumanoid' : industrial ? 'Industrial Diversification Planner · Why Humanoid?' : planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Subscriber app';
+    document.title = view === 'search' ? 'Search · whyhumanoid' : industrial ? 'Industrial Diversification Planner · Why Humanoid?' : planner ? 'Deployment Planner · Why Humanoid?' : reports ? 'Custom company reports · Why Humanoid?' : 'Why Humanoid? Database';
     $('acc-anon-title').textContent = industrial ? 'Sign in to save your plans' : planner ? 'Deployment Planner' : reports ? 'Request a company report' : 'The full Why Humanoid? database';
     $('access-data-copy').hidden = reports;
     $('access-report-copy').hidden = !reports || industrial;
@@ -95,7 +100,8 @@
     $('who').textContent = me.email;
     const a = me.access || {};
     const end = a.current_period_end ? day(a.current_period_end) : '';
-    const price = state.plan?.plan?.price || 'US$100 per year';
+    // No new data subscriptions (22 Dec 2026): existing ones keep their status, renewal and portal; nothing is sold here.
+    const openText = 'The whole catalogue, complete Deployments included, is free for you and your agents, with no subscription.';
     let title, text, cls, st;
     if (a.source === 'internal') {
       // Internal access (server/src/access/internal.js): no subscription, period, price or renewal to show.
@@ -116,25 +122,23 @@
       // Renewal at the subscription's own price: a subscription bought in EUR keeps its currency and amount.
       [title, text, cls, st] = ['Full access', 'Your subscription renews on ' + end + ' at the price of your subscription. Manage your card, invoices or cancellation in the Stripe portal.', 'ok', 'Active until ' + end];
     } else if (a.community && a.status === 'none') {
-      [title, text, cls, st] = ['Community gift ended', 'Your Integrarobot community gift ended on ' + day(a.community.expires_at) + '. It does not renew and you have not been charged for it. The free catalogue remains available; you can choose to subscribe for full access.', '', 'Gift ended'];
+      [title, text, cls, st] = ['Community gift ended', 'Your Integrarobot community gift ended on ' + day(a.community.expires_at) + '. It does not renew and you have not been charged for it. ' + openText, '', 'Gift ended'];
     } else if (a.status === 'past_due' || a.status === 'unpaid') {
-      [title, text, cls, st] = ['Payment needed', 'The last payment failed, so full access is paused. Update your card in the Stripe portal to restore it.', 'bad', 'Payment failed'];
+      [title, text, cls, st] = ['Payment needed', 'The last renewal payment of your subscription failed. Update your card or cancel in the Stripe portal. ' + openText, 'bad', 'Payment failed'];
     } else if (a.status && a.status !== 'none') {
-      [title, text, cls, st] = ['Subscription ended', 'Your subscription is no longer active' + (end ? ' (paid period ended ' + end + ')' : '') + '. Subscribe again to reopen complete Deployments.', 'bad', 'Expired'];
+      [title, text, cls, st] = ['Subscription ended', 'Your subscription is no longer active' + (end ? ' (paid period ended ' + end + ')' : '') + '. ' + openText, '', 'Ended'];
     } else {
-      [title, text, cls, st] = ['No subscription yet', 'You are seeing the free data: every free category in full, and every Deployments case with its public summary; Components is free in full. The data subscription, ' + price + ' billed annually with no free trial, adds the detail of every deployment case, the Deployment Planner and authenticated agent access; cancel any time.', '', 'No subscription'];
+      [title, text, cls, st] = ['Free access', openText + ' Your account keeps your Planner projects, watchlists and agent keys.', 'ok', 'Signed in'];
     }
     if (a.community?.activated_at && a.status !== 'none') text += ' Your separate community gift runs until ' + day(a.community.expires_at) + ', with no automatic renewal. Your paid subscription is unchanged.';
     $('acc-title').textContent = title;
     $('acc-text').textContent = text;
     $('acc-state').textContent = st;
     $('acc-state').className = 'state acc-state ' + cls;
-    // A failed renewal is fixed in the portal (update the card), not with a second subscription.
-    const canBuy = !a.active && a.source !== 'internal' && !['past_due', 'unpaid', 'incomplete'].includes(a.status);
-    $('checkout').hidden = !canBuy;
-    $('checkout').textContent = 'Subscribe for ' + price;
-    $('checkout').disabled = !me.checkout_available;
-    if (canBuy && !me.checkout_available) $('acc-text').textContent += ' New subscriptions are temporarily unavailable. Please try again later.';
+    // No subscription sales (22 Dec 2026): the checkout button stays hidden. A failed renewal of an existing
+    // subscription is still fixed in the Stripe portal, which remains for every account that has one.
+    $('checkout').hidden = true;
+    $('checkout').disabled = true;
     $('portal').hidden = !me.billing_portal;
   }
 
@@ -165,7 +169,7 @@
     const known = new Set(GROUPS.flatMap((g) => g[1]));
     const groups = GROUPS.concat([['More', state.datasets.map((d) => d.id).filter((id) => !known.has(id))]]);
     $('db-index').innerHTML = groups.map(([name, ids]) => {
-      const items = ids.filter((id) => by[id]).map((id) => `<a href="#${id}" data-id="${id}"${state.current === id ? ' aria-current="true"' : ''}>${esc(by[id].title)}${by[id].offer === false ? ' <span class="lbl">not in the subscription offer</span>' : ''}<span class="n" data-n="${id}">${totals[id] ?? ''}</span></a>`).join('');
+      const items = ids.filter((id) => by[id]).map((id) => `<a href="#${id}" data-id="${id}"${state.current === id ? ' aria-current="true"' : ''}>${esc(by[id].title)}<span class="n" data-n="${id}">${totals[id] ?? ''}</span></a>`).join('');
       return items ? `<div class="grp"><span class="lbl">${esc(name)}</span>${items}</div>` : '';
     }).join('') +
       // Reports (27 Nov 2026) is a free category that is not a table: it is browsed and searched here through the
@@ -178,13 +182,18 @@
   // "138 entries (141 rows: 3 are the same entry in a second list)", or "276 entries" when rows and entries agree.
   const countText = (data) => { const e = data.entries ?? data.total; return `${e} entr${e === 1 ? 'y' : 'ies'}${e !== data.total ? ` (${data.total} rows: ${data.total - e} ${data.total - e === 1 ? 'is' : 'are'} the same entry in a second list)` : ''}`; };
   async function load(id) {
-    const mode = full() ? 'full' : 'preview';
+    const mode = catalogueOpen() ? 'full' : 'preview';
     if (cache[id] && cache[id].mode === mode) return cache[id];
     let rows = [], total = 0, entries = null, snapshot = null, previewRows = null, publicFields = null;
     if (mode === 'full') {
       for (let offset = 0; ; offset += PAGE) {
         const { status, data } = await api(`/v1/datasets/${id}?limit=${PAGE}&offset=${offset}`);
-        if (status === 401 || status === 403) { await refreshMe(); return load(id); }
+        if (status === 401 || status === 403) {
+          // An API that still reserves full rows: re-check a legacy entitlement, otherwise use the public rows.
+          if (full()) await refreshMe();
+          if (!full()) state.openDenied = true;
+          return load(id);
+        }
         if (status !== 200) throw new Error('load');
         rows = rows.concat(data.rows);
         total = data.total; entries = data.entries ?? null; snapshot = data.snapshot;
@@ -213,14 +222,19 @@
     return cache[id];
   }
 
-  // Relations graph from the server: full for subscribers, the 10 public Deployments rows for everyone else.
+  // Relations graph from the server: the full graph for everyone since 22 Dec 2026 (the public graph only if an older
+  // API refuses it).
   const rel = { mode: null, g: null, error: null, rec: new Map(), co: new Map(), robots: new Map(), byRobot: new Map(), byCompany: new Map() };
   const push = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
   async function relations(retry = true) {
-    const mode = full() ? 'full' : 'preview';
+    const mode = catalogueOpen() ? 'full' : 'preview';
     if (rel.mode === mode && rel.g) return rel;
     const res = await api(mode === 'full' ? '/v1/relations' : '/v1/relations/preview', { auth: mode === 'full' });
-    if (mode === 'full' && (res.status === 401 || res.status === 403) && retry) { await refreshMe(); return relations(false); }
+    if (mode === 'full' && (res.status === 401 || res.status === 403) && retry) {
+      if (full()) await refreshMe();
+      if (!full()) state.openDenied = true;
+      return relations(false);
+    }
     if (res.status !== 200 || !res.data?.records) { Object.assign(rel, { mode: null, g: null, error: res.status }); return rel; }
     const g = res.data;
     Object.assign(rel, { mode: g.scope === 'full' ? 'full' : 'preview', g, error: null, rec: new Map(), co: new Map(), robots: new Map(), byRobot: new Map(), byCompany: new Map() });
@@ -256,10 +270,10 @@
   const levelNote = (rr) => (rr.level === 'model' ? 'names this model' : rr.level === 'family' ? 'names the same model line with another or an unstated version' : '');
   const recordedRobot = (r) => [r.manufacturer, r.robot_model].filter(nz).join(' · ') + (nz(r.robot_version) && !/^not disclosed$/i.test(r.robot_version) ? ` (version: ${r.robot_version})` : '');
   function relLock() {
-    if (rel.mode === 'full') return '';
-    const cta = !state.me ? 'Sign in above to subscribe' : state.me.checkout_available ? 'Subscribe above for full access' : 'New subscriptions are temporarily unavailable';
+    // No sales prompt (22 Dec 2026): only a factual note when the server sent the public graph.
+    if (rel.mode === 'full' || !rel.g) return '';
     const n = totals.deployments;
-    return `<p class="rel-lock"><b>Public summary.</b> Every${n ? ` one of the ${n}` : ''} Deployments records is linked here with its public fields and source. The data subscription adds each record's site, task description, timeline, metrics, claim and evidence (${esc(state.plan?.plan?.price || 'US$100 per year')}). ${cta}.</p>`;
+    return `<p class="rel-lock"><b>Public summary.</b> Every${n ? ` one of the ${n}` : ''} Deployments records is linked here with its public fields and source. Complete records are free for everyone; the server is sending the public fields only right now.</p>`;
   }
   // One deployment: its records (claims) in date order, each with status, task, evidence, source and its own card.
   function depGroups(list, rows, { robot = true, org = true, maker = false } = {}) {
@@ -436,7 +450,7 @@
     }
     body.innerHTML = (isDep ? `<p class="db-dlg-st"><span class="dst ${status(r)}">${stLabel(status(r))}</span><span class="lbl">operational status in the sheet: ${esc(r.operational_status || 'empty')}</span></p>` : '') + links +
       groupsOf(id, fields).map(([g, fs]) => `<section class="db-sec"><h4 class="lbl">${esc(g)}</h4><dl class="db-kv">` +
-        fs.map((k) => `<dt>${esc(label(k))}</dt>` + (nz(r[k]) ? `<dd data-f="${esc(k)}">${fmt(r[k])}</dd>` : `<dd data-f="${esc(k)}" class="nil">${data.mode === 'preview' && !(k in r) ? 'With the subscription' : 'Empty in the sheet'}</dd>`)).join('') + '</dl></section>').join('');
+        fs.map((k) => `<dt>${esc(label(k))}</dt>` + (nz(r[k]) ? `<dd data-f="${esc(k)}">${fmt(r[k])}</dd>` : `<dd data-f="${esc(k)}" class="nil">${data.mode === 'preview' && !(k in r) ? 'Not sent by the server right now' : 'Empty in the sheet'}</dd>`)).join('') + '</dl></section>').join('');
     body.scrollTop = 0;
     dlg.querySelector('#db-dlg-pos').textContent = `Record ${pos + 1} of ${list.length}`;
     if (r.id) setHash(`${id}/${encodeURIComponent(r.id)}`, false);
@@ -470,22 +484,25 @@
     const locked = preview ? Math.max(0, data.total - data.rows.length) : 0;
     panel.innerHTML =
       `<div class="db-panel-head"><div><h2>${esc(meta.title)}</h2><p>${esc(meta.description || '')}</p>` +
-      `<p class="db-hint">${preview ? `Counted, not listed: ${data.total} entries come with the subscription.` : summary ? `Free: ${data.rows.length === data.total ? `all ${countText(data)}` : `${data.rows.length} of ${data.total} entries`}, each with its public fields. <b>View all data</b> shows them and names the fields that come with the subscription.` : `${countText(data)}${data.mode === 'full' ? ', complete' : ''}. <b>View all data</b> opens every field of an entry (${data.fields.length} fields), in full.`}</p>` +
+      `<p class="db-hint">${preview ? `Counted, not listed: ${data.total} entries.` : summary ? `${data.rows.length === data.total ? `All ${countText(data)}` : `${data.rows.length} of ${data.total} entries`}, each with its public fields. <b>View all data</b> shows them.` : `Free: ${countText(data)}${data.mode === 'full' ? ', complete' : ''}. <b>View all data</b> opens every field of an entry (${data.fields.length} fields), in full.`}</p>` +
       `<p class="lbl" id="db-count"></p></div><label class="db-search"><span class="lbl">Search ${summary ? 'the public fields' : preview ? 'the free entries' : 'every field'}</span><br><input id="db-q" type="search" autocomplete="off" placeholder="Filter every field"></label></div>` +
       (isDep ? '<div class="db-status" id="db-status" role="group" aria-label="Filter by status"></div>' : '') +
       `<div class="db-scroll"><table class="db-table${isDep ? ' dep' : ''}"><thead><tr><th scope="col">#</th>${isDep ? '<th scope="col">Status</th>' : ''}<th scope="col">Record</th>` +
       cols.map((c) => `<th scope="col">${esc(c[0])}</th>`).join('') + '</tr></thead><tbody id="db-rows"></tbody></table></div>' +
-      // The subscription notice sits below the table, outside its horizontal scroll, with the panel's full width.
+      // The note below the table sits outside its horizontal scroll, with the panel's full width.
       '<div class="db-more" id="db-more" role="note" hidden></div>';
     const body = $('db-rows'), ncol = cols.length + (isDep ? 3 : 2);
     let q = '', st = 'all', shown = data.rows;
     const more = $('db-more');
+    // No subscription prompt (22 Dec 2026). A reduced answer is stated as a fact; Deployments points to the two paid
+    // one-off reports, which are unchanged.
     if (locked || summary) {
-      const cta = !state.me ? 'Sign in above to subscribe' : state.me.checkout_available ? 'Subscribe above for full access' : 'New subscriptions are temporarily unavailable';
-      const price = esc(state.plan?.plan?.price || 'US$100 per year');
       more.innerHTML = summary
-        ? `<p><b>Every field</b> of these ${data.total} entries comes with the data subscription (${price}, billed annually). ${cta}.</p>`
-        : `<p><b>${locked} more ${locked === 1 ? 'entry</b> comes' : 'entries</b> come'} with the subscription (${price}). ${cta}.</p>`;
+        ? `<p>The server sent the public fields of these ${data.total} entries only. Every field is free for everyone; reload later to read them in full.</p>`
+        : `<p>${locked} more ${locked === 1 ? 'entry is' : 'entries are'} counted but not listed by the server right now.</p>`;
+      more.hidden = false;
+    } else if (isDep) {
+      more.innerHTML = `<p><b>Need a decision for your own site?</b> The ${REPORTS} are private, one-off reports from Integrarobot, separate from this free data.</p>`;
       more.hidden = false;
     }
     function render() {
@@ -592,7 +609,7 @@
     if (!data || state.current !== datasetId) return;
     const i = data.rows.findIndex((r) => String(r.id) === rowId);
     if (i < 0) {
-      notice(data.mode === 'full' ? 'That record is not in the current copy of the database.' : 'That record is not public. Subscribers can open every record of Deployments.');
+      notice(data.mode === 'full' ? 'That record is not in the current copy of the database.' : 'That record is not in the rows the server sent. Reload the page in a moment to open it.');
       setHash(datasetId, false);
       return;
     }
@@ -620,7 +637,7 @@
     return `search${qs ? `?${qs}` : ''}`;
   }
   const currentSearch = () => (parseHash()?.view === 'search' ? parseHash() : { q: '', tags: [], category: '', page: 1 });
-  const searchKey = (s) => `${full() ? 'full' : 'preview'}|${searchHash(s)}`;
+  const searchKey = (s) => `${catalogueOpen() ? 'full' : 'preview'}|${searchHash(s)}`;
   function goSearch(s, pushEntry, how) {
     setHash(searchHash(s), pushEntry);
     if (how?.reveal) scrollMemo.delete(searchKey(s));
@@ -782,10 +799,11 @@
     if (document.activeElement !== input) input.value = s.q;
     const panel = $('db-panel');
     panel.removeAttribute('aria-busy');
-    const freeNote = 'Free search covers all categories, including public summaries of deployments.';
+    // Free search (22 Dec 2026): every row of every category, Deployments included, with no account.
+    const freeNote = 'Free search covers every row of every category, complete Deployments included, with no account.';
     if (!s.q.trim() && !s.tags.length && !s.category) {
       panel.innerHTML = `<div class="db-panel-head"><div><h2>Search the database</h2><p>Robots, companies, deployments, tasks, places and sectors across every category, with names, aliases and every field. Spanish words such as almacén, logística or EE. UU. work too.</p>` +
-        `<p class="db-hint">${full() ? 'You search every row of every category.' : `${freeNote} <b>Subscribers search every row.</b>`}</p></div></div>` +
+        `<p class="db-hint">${freeNote}</p></div></div>` +
         `<div class="gs-try"><span class="lbl">Try</span>${TRY.map((t) => `<a class="gs-chip" href="#${esc(searchHash({ q: t, tags: [], category: '', page: 1 }))}">${esc(t)}</a>`).join('')}</div>`;
       if (reveal) revealSearch();
       return;
@@ -870,7 +888,7 @@
       `<h2 id="gs-head" class="gs-head" tabindex="-1">${heading}</h2>` +
       partial + gapNote + activeChips + filters +
       (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none) +
-      `<p class="db-hint gs-note">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'You search every row and field of every category.'}</p>`;
+      `<p class="db-hint gs-note">${visitor ? 'Search covers the public catalogue. Open a deployment case to read the complete record and history.' : freeNote}</p>`;
     if (memo) { window.scrollTo(0, memo.y); scrollMemo.delete(key); } else if (reveal) revealSearch();
     if (data.total === 1) describeLoneHit(data, seq);
   }
@@ -1028,10 +1046,10 @@
   }
 
   // ---- Deployment case history (1 Dec 2026, ops/deployments/history-contract.md) ---------------------------------------
-  // What changed: reviewed milestones from GET /v1/datasets/deployment-updates (every field, subscribers) or its /preview
-  // (public fields), with the same filters as the API and MCP, kept in the hash (#deployment-updates?basis=source...).
-  // Case history (#case/<deployment_id>): the subscriber timeline with summaries, limitations, date bases, previous
-  // records and a link to every record; visitors get the coverage and the latest update only.
+  // What changed: reviewed milestones from GET /v1/datasets/deployment-updates (every field, free for everyone since
+  // 22 Dec 2026; its /preview only as a fallback), with the same filters as the API and MCP, kept in the hash.
+  // Case history (#case/<deployment_id>): the timeline with summaries, limitations, date bases, previous records and a
+  // link to every record.
   const CHANGE = { additional_evidence: 'Additional evidence', documented_stage_change: 'Documented stage change', new_task_or_expansion: 'New task or expansion', additional_corroboration: 'Additional corroboration', reported_results: 'Reported results', catalogue_correction: 'Catalogue correction', reported_pause_or_closure: 'Reported pause or closure' };
   const ORIGIN = { historical_backfill: 'Historical backfill', product_update: 'Product update' };
   const BASIS = { stated_in_source: 'Event date stated in a source', not_established_for_this_group: 'Event date not established for this group' };
@@ -1040,6 +1058,17 @@
   const dateList = (ds) => (ds || []).length ? (ds.length === 1 ? 'Source published ' + esc(ds[0]) : 'Sources published ' + ds.map(esc).join(', ')) : 'Source date not recorded';
   const typeList = (ts) => (ts || []).map((t) => esc(CHANGE[t] || human(t))).join(' · ');
   const recLinks = (ids) => (ids || []).map((r) => `<a href="#deployments/${encodeURIComponent(r)}">${esc(r)}</a>`).join(', ');
+  // Every field for everyone since 22 Dec 2026; the public /preview only if an older API refuses the full endpoint.
+  async function updatesFetch(qs) {
+    if (catalogueOpen()) {
+      const res = await api(`/v1/datasets/deployment-updates?${qs}`);
+      if (res.status !== 401 && res.status !== 403) return { res, all: true };
+      if (full()) await refreshMe();
+      if (!full()) state.openDenied = true;
+      if (catalogueOpen()) return { res: await api(`/v1/datasets/deployment-updates?${qs}`), all: true };
+    }
+    return { res: await api(`/v1/datasets/deployment-updates/preview?${qs}`, { auth: false }), all: false };
+  }
   function milestoneHtml(u, { caseLink = true } = {}) {
     const when = [dateList(u.source_publication_dates)];
     when.push(u.first_published_at ? 'Published on Why Humanoid? ' + esc(String(u.first_published_at).slice(0, 10)) : u.origin === 'historical_backfill' ? 'Historical backfill: no product publication time' : 'Not yet published on Why Humanoid?');
@@ -1061,9 +1090,7 @@
     const send = new URLSearchParams();
     UPD_FILTERS.forEach((k) => (k === 'change_type' ? p.getAll(k) : [p.get(k)]).forEach((v) => { if (nz(v)) send.append(k, v); }));
     send.set('limit', String(UPD_PAGE));
-    const sub_ = full();
-    let res = await api(`/v1/datasets/deployment-updates${sub_ ? '' : '/preview'}?${send}`, { auth: sub_ });
-    if (sub_ && (res.status === 401 || res.status === 403)) { await refreshMe(); res = await api(`/v1/datasets/deployment-updates/preview?${send}`, { auth: false }); }
+    const { res, all: sub_ } = await updatesFetch(send);
     if (stale(t)) return;
     loaded();
     const { status, data } = res;
@@ -1081,7 +1108,7 @@
       field('q', 'Text', `<input type="search" name="q" value="${val('q')}" autocomplete="off">`) +
       `<label class="upd-check"><input type="checkbox" name="include_uncertain" value="false"${p.get('include_uncertain') === 'false' ? ' checked' : ''}> <span>Leave out uncertain date matches</span></label>` +
       `<div class="upd-act"><button type="submit" class="btn">Apply filters</button><a href="#deployment-updates">Clear</a></div></form>`;
-    const intro = `<p>Reviewed milestones of deployment cases. Each groups existing records about one event. Product publication (when Why Humanoid? first published an update) and source publication are separate date bases; historical backfill never counts as a product update. ${sub_ ? 'Summaries and limitations are interpretation of the sources, not verified facts.' : '<b>Public fields only:</b> summaries, limitations and each case history come with the data subscription.'}</p>`;
+    const intro = `<p>Reviewed milestones of deployment cases. Each groups existing records about one event. Product publication (when Why Humanoid? first published an update) and source publication are separate date bases; historical backfill never counts as a product update. ${sub_ ? 'Summaries and limitations are interpretation of the sources, not verified facts.' : '<b>Public fields only:</b> the server sent no summaries, limitations or case histories right now. They are free for everyone; reload later.'}</p>`;
     let body;
     if (status === 400) body = `<p class="db-empty" role="alert">These filters are not valid: ${esc(data?.detail || data?.error || 'check the dates')}. Dates are YYYY, YYYY-MM or YYYY-MM-DD and need a date basis.</p>`;
     else if (status !== 200 || !Array.isArray(data?.rows)) body = '<p class="db-empty">The case history could not be loaded. Reload the page to try again.</p>';
@@ -1105,10 +1132,8 @@
     mark('deployment-updates');
     if (dlg && dlg.open) closeDlg();
     const t = claim('Case history');
-    const sub_ = full();
     const q = `deployment_id=${encodeURIComponent(depId)}&limit=100`;
-    let res = await api(`/v1/datasets/deployment-updates${sub_ ? '' : '/preview'}?${q}`, { auth: sub_ });
-    if (sub_ && (res.status === 401 || res.status === 403)) { await refreshMe(); res = await api(`/v1/datasets/deployment-updates/preview?${q}`, { auth: false }); }
+    const { res } = await updatesFetch(q);
     const dep = await load('deployments').catch(() => null);
     const scopeHtml = /^dep_[a-z0-9_]{1,80}$/.test(depId) ? await pdCaseScopeHtml(depId).catch(() => '') : '';
     if (stale(t)) return;
@@ -1219,7 +1244,7 @@
     if (state.session) { const r = await api('/v1/reports/orders'); if (r.status === 200) orders = r.data.orders || []; const q = await api('/v1/reports/requests'); if (q.status === 200) requests = q.data.requests || []; }
     if (stale(t)) return;
     loaded();
-    const services = service ? svc.services.filter((s) => s.id === service) : svc.services;
+    const services = svc.services.filter(s=>s.id!=='investment-thesis'&&(!service||s.id===service));
     if (services.length === 0) {
       panel.innerHTML = '<h2 id="db-title">Investment thesis on demand</h2><p>Orders are currently closed.</p>';
       return;
@@ -1482,14 +1507,16 @@
     $('q-form').addEventListener('submit', async (e) => { e.preventDefault(); if (await save()) showOrder(o.id, { review: true }); });
   }
 
-  // Agent access: the same subscription for people and their agents. Keys are created here (shown once), listed and
-  // revoked; setup for the API, MCP and the CLI is on /agents/.
+  // Agent access (22 Dec 2026): the whole catalogue is free through the HTTP API, MCP and the CLI with no key. Existing
+  // keys keep working; keys are created here (shown once), listed and revoked for private Planner cases and watchlists.
+  // Setup is on /agents/.
   async function showKeys(created = null) {
     const panel = $('db-panel');
     mark('keys');
     const t = claim('Agent access');
     const docs = '<p>Setup for the HTTP API, MCP clients and the command-line tool: <a href="https://whyhumanoid.com/agents/">whyhumanoid.com/agents</a>. Fair use: 60 requests a minute and 5,000 a day per key.</p>';
-    if (!state.session) { panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>Sign in to create API keys for your agents. They read the catalogue with your subscription: no extra charge.</p>${docs}`; return; }
+    const freeApi = '<p><b>The catalogue is free for agents.</b> The HTTP API and MCP serve every category, complete Deployments included, with no key and no charge.</p>';
+    if (!state.session) { panel.innerHTML = `<h2 id="db-title">Agent access</h2>${freeApi}<p>Sign in to manage API keys for your private Deployment Planner cases and watchlists.</p>${docs}`; return; }
     const [r, pc, wa] = await Promise.all([api('/v1/api-keys'), api('/v1/planner/cases'), api('/v1/watchlists/agents')]);
     if (stale(t)) return;
     loaded();
@@ -1498,9 +1525,9 @@
     const wlAccess = new Map(wa.status === 200 ? wa.data.keys.map((k) => [k.id, k.watchlists]) : []);
     const internal = state.me?.access?.source === 'internal';
     const community = state.me?.access?.source === 'community';
-    panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>${community ? 'Your agents read the catalogue with your community gift until its end date. When it ends, paid rows require a separate active data subscription.' : internal ? 'Your agents read the catalogue with your account: complete Deployments with its internal access. If internal access is removed, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.' : 'Your agents read the catalogue with your account: complete Deployments while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.'} No extra charge; a revoked key stops working at once.</p>${docs}` +
+    panel.innerHTML = `<h2 id="db-title">Agent access</h2>${freeApi}<p>${community ? 'Your existing keys keep working with your community gift until its end date, and with the free catalogue after it.' : internal ? 'Your existing keys keep working with your account\'s internal access.' : 'Your existing keys keep working, with no extra charge.'} Keys also reach what you grant them in your Deployment Planner cases and watchlists; a revoked key stops working at once.</p>${docs}` +
       (created ? `<div class="notice"><p><b>Your new key</b> (shown once; store it like a password):</p><p><code class="key">${esc(created)}</code></p></div>` : '') +
-      (full() || state.plannerKeys ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p><b>Keys need an active data subscription or an open Deployment Planner</b> (for read-only access to a case you choose). Without either, the public catalogue needs no key at all.</p>') +
+      (full() || state.plannerKeys ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p>New keys are for an open Deployment Planner case (read-only access to a case you choose). The catalogue itself needs no key.</p>') +
       `<h3>Your keys</h3>${keys.length ? `<ul class="ord-list">${keys.map((k) => `<li><code>${esc(k.id)}…</code> ${esc(k.label || '')} <span class="lbl">created ${when(k.created_at)}${k.last_used_at ? ' · last used ' + when(k.last_used_at) : ''}${k.revoked_at ? ' · revoked ' + when(k.revoked_at) : ''}</span>${k.revoked_at ? '' : ` <button class="btn ghost key-revoke" type="button" data-id="${esc(k.id)}">Revoke</button>`}${!k.revoked_at && wlAccess.has(k.id) ? `<label class="wl-grant"><span class="lbl">Watchlists</span> <select data-key="${esc(k.id)}" aria-label="Watchlist access for key ${esc(k.label || k.id)}">${[['none', 'No access'], ['read', 'Read only'], ['write', 'Read and change']].map(([v, l]) => `<option value="${v}"${wlAccess.get(k.id) === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}</li>`).join('')}</ul>` : '<p>No keys yet.</p>'}` +
       (wa.status === 200 && wlAccess.size ? '<p class="lbl">Watchlist access is off for every key until you choose it here. Read only lets an agent read your watchlists and their changes; read and change also lets it create, edit, delete and mark changes reviewed. It never changes what catalogue data the key can read, and it stops at once when you set it back to No access or revoke the key.</p>' : '');
     $('key-form')?.addEventListener('submit', async (e) => {
@@ -2527,7 +2554,7 @@
       } else if (r.status === 422) { if (active) plSetSave('Not saved: check the fields marked below.', true); }
       else {
         cs.failed.set(op, { path, body, label: plOpLabel(path, body), error: r.data.error || 'no connection' });
-        const text = r.status === 403 && r.data.error === 'planner_entitlement_required' ? 'Not saved: this part needs an active subscription or a delivered diagnostic.' : r.status === 409 && r.data.error === 'case_archived' ? 'Not saved: this case is archived. Restore it from the overview to edit.' : `Not saved (${r.data.error || 'no connection'}).`;
+        const text = r.status === 403 && r.data.error === 'planner_entitlement_required' ? 'Not saved: this part opens with a delivered diagnostic.' : r.status === 409 && r.data.error === 'case_archived' ? 'Not saved: this case is archived. Restore it from the overview to edit.' : `Not saved (${r.data.error || 'no connection'}).`;
         if (active) plFailed(text, caseId); else notice(text + ' Open that case again to retry.', true);
       }
       if (after) after(r, active);
@@ -2900,7 +2927,7 @@
   function plComparisonsHtml(item) {
     const list = item?.evidence_comparisons || [];
     const go = (c) => plUrl('compare', `?task=${encodeURIComponent(item.id)}${c?.option_ref ? '&option=' + encodeURIComponent(c.option_ref) : ''}${c ? '&dep=' + encodeURIComponent(c.deployment_id) : ''}`);
-    return `<section class="pl-cmp-list" aria-label="Comparisons with published deployments"><h4>Compared with published deployments</h4>${list.length ? `<ul>${list.map((c) => `<li><a href="${go(c)}">${esc(c.deployment_id)}</a>${c.option_ref ? ` · ${esc(plTitle(pdItem(c.option_ref) || { data: { title: 'removed option' } }))}` : ' · no option'} · <span class="${c.state === 'stale' ? 'warn' : ''}">${c.state === 'stale' ? 'Needs refresh: ' + esc(c.stale_reasons.map(human).join(', ')) : 'Current'}</span> · ${esc(c.evidence_scope === 'subscriber' ? 'subscriber evidence' : 'public evidence')}</li>`).join('')}</ul>` : '<p class="lbl">None yet.</p>'}<p><a href="${go(null)}">Compare this task with a published deployment</a></p></section>`;
+    return `<section class="pl-cmp-list" aria-label="Comparisons with published deployments"><h4>Compared with published deployments</h4>${list.length ? `<ul>${list.map((c) => `<li><a href="${go(c)}">${esc(c.deployment_id)}</a>${c.option_ref ? ` · ${esc(plTitle(pdItem(c.option_ref) || { data: { title: 'removed option' } }))}` : ' · no option'} · <span class="${c.state === 'stale' ? 'warn' : ''}">${c.state === 'stale' ? 'Needs refresh: ' + esc(c.stale_reasons.map(human).join(', ')) : 'Current'}</span> · ${esc(c.evidence_scope === 'public' ? 'public evidence' : 'complete evidence')}</li>`).join('')}</ul>` : '<p class="lbl">None yet.</p>'}<p><a href="${go(null)}">Compare this task with a published deployment</a></p></section>`;
   }
 
   // Scenario intervention analysis inputs: support breakdown (steady and installation), target and threshold input.
@@ -3242,19 +3269,19 @@
     const saved = v.saved_comparison_id;
     const stored = saved ? (pdItem(v.task.id)?.evidence_comparisons || []).find((c) => c.id === saved) : null;
     const scope = v.operational_scope;
-    const scopeHtml = scope?.steps ? `<h4>Operational scope of the case</h4><ul>${scope.steps.map((s) => `<li><b>${esc(s.label)}</b>: ${esc(s.status_label)}${s.entries.map((e) => `<br><span class="lbl">${esc(e.responsibility_label)} · ${esc(e.attribution_label)}</span> ${esc(e.statement)}${e.conditions ? ` <span class="lbl">Conditions:</span> ${esc(e.conditions)}` : ''} <span class="lbl">Limitations:</span> ${esc(e.limitations)} ${pdScopeSource(e.source_url)} (${esc(e.source_locator)})`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(scope.note)}</p>` : `<p class="notice">${esc(scope?.note || '')} <a href="#subscribe">See the subscription</a></p>`;
+    const scopeHtml = scope?.steps ? `<h4>Operational scope of the case</h4><ul>${scope.steps.map((s) => `<li><b>${esc(s.label)}</b>: ${esc(s.status_label)}${s.entries.map((e) => `<br><span class="lbl">${esc(e.responsibility_label)} · ${esc(e.attribution_label)}</span> ${esc(e.statement)}${e.conditions ? ` <span class="lbl">Conditions:</span> ${esc(e.conditions)}` : ''} <span class="lbl">Limitations:</span> ${esc(e.limitations)} ${pdScopeSource(e.source_url)} (${esc(e.source_locator)})`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(scope.note)}</p>` : `<p class="notice">${esc(scope?.note || '')}</p>`;
     const dims = v.dimensions.map((x) => {
       const ev = x.evidence;
       const canAssess = !['robot', 'operational_status'].includes(x.id) && (x.state === 'to_review' || x.state.startsWith('assessed_'));
       const sug = x.suggestion && saved ? `<p class="row"><button type="button" class="btn ghost" data-sug="${esc(x.id)}" data-type="question">Add as an open question</button>${x.suggestion.test ? `<button type="button" class="btn ghost" data-sug="${esc(x.id)}" data-type="requirement">Add as a pilot test requirement</button>` : ''}</p>` : x.suggestion ? '<p class="lbl">Save the comparison to turn this into a question or a pilot test.</p>' : '';
       return `<li class="panel pd-dim" data-dim="${esc(x.id)}"><h5>${esc(x.label)} · <span class="state">${esc(x.state_label)}</span></h5>${x.explanation ? `<p>${esc(x.explanation)}</p>` : ''}
-        <div class="pl-grid2"><div><span class="lbl">Your project</span><p>${x.project.value ? esc(x.project.value) : '<span class="lbl">Not stated</span>'}</p></div><div><span class="lbl">Published case</span>${ev.public.length || (ev.paid || []).length || (ev.scope || []).length ? `<ul>${pdEvidence(ev.public)}${pdEvidence(ev.paid || [])}${(ev.scope || []).map((s) => `<li><span class="lbl">${esc(s.label)}</span> ${esc(s.status_label)}${s.entries.map((e) => ': ' + esc(e.statement)).join(' ')}</li>`).join('')}</ul>` : `<p class="lbl">${ev.access === 'subscription_required' ? 'Detail comes with the Deployments subscription.' : 'Not documented.'}</p>`}</div></div>
+        <div class="pl-grid2"><div><span class="lbl">Your project</span><p>${x.project.value ? esc(x.project.value) : '<span class="lbl">Not stated</span>'}</p></div><div><span class="lbl">Published case</span>${ev.public.length || (ev.paid || []).length || (ev.scope || []).length ? `<ul>${pdEvidence(ev.public)}${pdEvidence(ev.paid || [])}${(ev.scope || []).map((s) => `<li><span class="lbl">${esc(s.label)}</span> ${esc(s.status_label)}${s.entries.map((e) => ': ' + esc(e.statement)).join(' ')}</li>`).join('')}</ul>` : `<p class="lbl">${ev.access === 'subscription_required' ? 'Detail not sent by the server right now.' : 'Not documented.'}</p>`}</div></div>
         ${canAssess ? `<div class="pl-grid2"><label>Your assessment <select data-assess="${esc(x.id)}">${pdOpts([['similar', 'Similar'], ['partly', 'Partly similar'], ['different', 'Different'], ['unknown', 'Unknown']], x.assessment?.value, 'Not assessed')}</select></label><label>Note <input type="text" maxlength="1000" data-assess-note="${esc(x.id)}" value="${esc(x.assessment?.note || '')}"></label></div>` : ''}
         ${x.suggestion ? `<details><summary>Suggested question and test</summary><p>${esc(x.suggestion.question || '')}</p>${x.suggestion.test ? `<p><span class="lbl">Pilot test:</span> ${esc(x.suggestion.test)}</p>` : ''}</details>${sug}` : ''}
         ${x.assessment?.created_items?.length ? `<p class="lbl">Created from this: ${x.assessment.created_items.map((c) => esc(`${c.kind} ${plTitle(pdItem(c.id) || { data: { title: c.id } })}`)).join(', ')}</p>` : ''}</li>`;
     }).join('');
     return `<section class="pd-cmp" aria-label="Comparison"><h4>${esc(d.organization_name || d.deployment_id)} · ${esc([d.manufacturer, d.robot_model, d.robot_version].filter(Boolean).join(' '))}</h4>
-      <p class="lbl">${esc(d.deployment_id)} · ${v.evidence_access === 'subscriber' ? 'subscriber evidence' : 'public evidence only'} · latest source ${esc(d.latest_source_publication || 'date not recorded')}${stored ? ` · saved, ${stored.state === 'stale' ? 'needs refresh (' + esc(stored.stale_reasons.map(human).join(', ')) + ')' : 'current'}` : ''}</p>
+      <p class="lbl">${esc(d.deployment_id)} · ${v.evidence_access === 'public' ? 'public evidence only' : 'complete evidence'} · latest source ${esc(d.latest_source_publication || 'date not recorded')}${stored ? ` · saved, ${stored.state === 'stale' ? 'needs refresh (' + esc(stored.stale_reasons.map(human).join(', ')) + ')' : 'current'}` : ''}</p>
       <ul>${d.records.map((r) => `<li>${esc(r.record_id)} · ${r.source_url ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">${esc(r.source_publisher || 'Source')}</a>` : esc(r.source_publisher || 'Source')} · ${esc(r.publication_date || 'date not recorded')}${r.operational_status ? ' · ' + esc(r.operational_status) : ''}</li>`).join('')}</ul>
       <div class="notice"><p><b>${esc(v.applicability.statement)}</b></p><p class="rel-note">${esc(v.note)} The comparison does not validate any requirement of this project.</p></div>
       ${scopeHtml}<ol class="pd-dims">${dims}</ol>
@@ -3424,13 +3451,14 @@
   // The cited source of a Deployment Scope row, in both the Deployments case view and the Planner comparison. A source
   // served only over plain HTTP (a genuine legacy public page) is labelled as such; the label never implies a check.
   function pdScopeSource(u) { return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${/^http:/i.test(String(u || '')) ? 'Source (HTTP)' : 'Source'}</a>`; }
-  // Deployments case view: the operational scope (subscribers) and the link into the Planner comparison.
+  // Deployments case view: the operational scope (free for everyone since 22 Dec 2026, whatever access label the
+  // server returns with its steps) and the link into the Planner comparison.
   async function pdCaseScopeHtml(depId) {
-    const r = await api(`/v1/deployments/${encodeURIComponent(depId)}/scope`, { auth: full() });
-    const link = `<p><a class="btn ghost" href="#planner/compare/${encodeURIComponent(depId)}">Compare with your project</a> <span class="lbl">Free in Deployment Planner, with the evidence your access allows.</span></p>`;
+    const r = await api(`/v1/deployments/${encodeURIComponent(depId)}/scope`);
+    const link = `<p><a class="btn ghost" href="#planner/compare/${encodeURIComponent(depId)}">Compare with your project</a> <span class="lbl">Free in Deployment Planner, with the published evidence.</span></p>`;
     if (r.status !== 200) return link;
     const v = r.data;
-    if (v.access !== 'subscriber') return `<h3>Operational scope</h3><p>${esc(v.note)}</p>${relLock()}${link}`;
+    if (!Array.isArray(v.steps)) return `<h3>Operational scope</h3><p>${esc(v.note)}</p>${relLock()}${link}`;
     return `<h3>Operational scope</h3>${v.reviewed ? '' : '<p class="lbl">No reviewed scope rows for this case yet: every step is not documented.</p>'}<ul class="dep">${v.steps.map((s) => `<li class="claim"><div class="claim-h"><span class="task">${esc(s.label)}</span> <span class="lbl">${esc(s.status_label)}</span></div>${s.entries.map((e) => `<p class="facts"><b>${esc(e.responsibility_label)}</b> · ${esc(e.attribution_label)} · reviewed ${esc(e.reviewed_on)}</p><p>${esc(e.statement)}</p>${e.conditions ? `<p><span class="lbl">Conditions</span> ${esc(e.conditions)}</p>` : ''}<p><span class="lbl">Limitations</span> ${esc(e.limitations)}</p><p class="lbl">${pdScopeSource(e.source_url)} · ${esc(e.source_locator)} · records ${esc(e.record_ids.join(', '))}</p>`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(v.note)}</p>${link}`;
   }
 
@@ -4011,7 +4039,7 @@
 
   // ---- Industrial Diversification Planner (21 Dec 2026, assets/industrial-planner/) ----
   // Its files load the first time the section opens. IDP_V changes with their content (tools/test-industrial-planner.mjs).
-  const IDP_V = '07bea4b36e5b';
+  const IDP_V = 'b43dd0c82f8e';
   const plSwitch = '<nav class="pl-tabs" aria-label="Planners"><a href="#planner" aria-current="page">Deployment Planner</a><a href="#industrial">Industrial Diversification Planner</a></nav>';
   let idpFiles = null;
   function idpLoad() {
@@ -4062,7 +4090,7 @@
     const cases = r.status === 200 ? r.data.cases : [];
     const pl = { active: 'Planner open', pending: 'Diagnostic paid · Planner opens at delivery', none: 'Free workspace' };
     const clientProjects = PL.model.agent_intake_enabled === true;
-    $('db-panel').innerHTML = plSwitch + `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>Start by describing the task and adding evidence about how it works today. When the plan is open, compare the cost of each option, assign preparation and decide what the pilot must prove. A subscription opens planning for your cases. A delivered Custom Report opens and populates the plan from the same case. <a href="https://whyhumanoid.com/deployment-planner/">How the Planner works and an example</a></p><p><a href="https://whyhumanoid.com/planner/agents/">AGENTE and PERSONA workflows and downloads</a></p></div></div>` +
+    $('db-panel').innerHTML = plSwitch + `<div class="db-panel-head"><div><h2 id="db-title">Deployment Planner</h2><p>Start by describing the task and adding evidence about how it works today. When the plan is open, compare the cost of each option, assign preparation and decide what the pilot must prove. An existing data subscription keeps planning open for your cases. A delivered Custom Report opens and populates the plan from the same case. <a href="https://whyhumanoid.com/deployment-planner/">How the Planner works and an example</a></p><p><a href="https://whyhumanoid.com/planner/agents/">AGENTE and PERSONA workflows and downloads</a></p></div></div>` +
       `<form id="pl-new" class="pl-add pl-new"><label><span class="lbl">Project name</span><input name="name" type="text" maxlength="200" required placeholder="For example: packing line, store-to-ward deliveries"></label><label><span class="lbl">Objective (optional)</span><input name="objective" type="text" maxlength="4000"></label>${clientProjects ? `<label><span class="lbl">Deployment company or client (optional)</span><input name="client" type="text" maxlength="200"></label><label><span class="lbl">Planning role</span><select name="planning_role"><option value="company">Deployment company</option><option value="integrator">Integrator for a client</option><option value="consultant">Consultant</option><option value="other">Other project lead</option></select></label><label><span class="lbl">Your organisation (optional)</span><input name="planning_organisation" type="text" maxlength="200"></label>` : ''}<button class="btn" type="submit">Create a case</button></form>` +
       (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.client ? `<p class="lbl">Client: ${esc(c.client)}${c.planning_organisation ? ` · Led by ${esc(c.planning_organisation)}` : ''}</p>` : ''}${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
         `<p class="pl-figs">${c.planner === 'active' ? `<span>${c.overview.actions.open} open actions</span><span class="${c.overview.actions.overdue ? 'bad' : ''}">${c.overview.actions.overdue} overdue</span><span class="${c.overview.actions.blocked ? 'warn' : ''}">${c.overview.actions.blocked} blocked</span><span>${c.overview.next_milestone ? `Next milestone: ${esc(c.overview.next_milestone.title)}, ${esc(plFmtDate(c.overview.next_milestone.due_on))}` : 'No upcoming milestone'}</span>` : ''}<span>${c.overview.open_questions} open questions</span><span>${c.overview.requirement_unknowns} requirements with unknowns</span></p>` +
@@ -4183,7 +4211,8 @@
   function plLocked(tab) {
     const what = { evidence: 'private operation evidence and capacity scenarios', plan: 'actions and milestones in list, board and timeline views', options: 'options, quotes, assumptions and economic scenarios', pilot: 'the pilot definition, declared progress and decisions', export: 'print view, CSV and JSON exports, and read-only access for your agents' }[tab];
     const st = PL.view.planner.status;
-    return `<div class="panel pl-locked"><h3>Opens with premium or a diagnostic</h3><p>This part holds ${esc(what)}. An active subscription opens it for your own projects. A delivered Robot integration diagnostic also opens it, populated from its professional release, without a subscription.</p><p><a class="btn" href="#subscribe">See the premium subscription</a></p><p>${st === 'pending' ? '<b>Your diagnostic is paid and in preparation.</b> This part opens at delivery.' : 'Your context, tasks and requirements are the information the diagnostic starts from. <a href="' + plUrl('diagnostic') + '">Request the diagnostic</a> (US$1,000, one-off, after we confirm the information is sufficient).'}</p></div>`;
+    // No subscription sales (22 Dec 2026): this part opens with a delivered diagnostic, or with an existing entitlement.
+    return `<div class="panel pl-locked"><h3>Opens with a delivered diagnostic</h3><p>This part holds ${esc(what)}. A delivered Robot integration diagnostic opens it, populated from its professional release. An existing data subscription or Planner access keeps it open.</p><p><a class="btn" href="https://whyhumanoid.com/robot-deployment-report/">See the Robot deployment report</a></p><p>${st === 'pending' ? '<b>Your diagnostic is paid and in preparation.</b> This part opens at delivery.' : 'Your context, tasks and requirements are the information the diagnostic starts from. <a href="' + plUrl('diagnostic') + '">Request the diagnostic</a> (US$1,000, one-off, after we confirm the information is sufficient).'}</p></div>`;
   }
   function plOverviewHtml() {
     const v = PL.view, o = v.overview, c = v.case, open = v.planner.active;
@@ -4814,10 +4843,10 @@
     try { await fetch(API + '/v1/auth/session/migrate', { method: 'POST', headers: { authorization: `Bearer ${old}` }, cache: 'no-store', credentials: 'same-origin' }); } catch { /* offline: sign in again */ }
   }
   async function refresh() {
-    const before = full();
+    const before = catalogueOpen();
     await refreshMe();
     if (!state.session) plAsstReset();
-    if (before !== full()) { Object.keys(cache).forEach((k) => delete cache[k]); rel.mode = null; rel.g = null; }
+    if (before !== catalogueOpen()) { Object.keys(cache).forEach((k) => delete cache[k]); rel.mode = null; rel.g = null; }
     await render(true);
   }
   // The session lives in an HttpOnly cookie only the server can end: wait for the server to revoke it and clear the
@@ -4906,7 +4935,7 @@
     if (list.status !== 200 && parseHash()?.view !== 'search') return notice(`The service is not available right now. Please try again in a few minutes, or write to ${SUPPORT}.`, true);
     state.datasets = list.status === 200 && Array.isArray(list.data.datasets) ? list.data.datasets : [];
     state.plan = plan.status === 200 ? plan.data : null;
-    if (state.plan) $('price').textContent = state.plan.plan.price;
+    // No subscription price is shown since 22 Dec 2026 (the #price element was removed from the page).
     if (!parseHash()) history.replaceState(null, '', location.pathname + location.search + '#deployments');
     await migrateLegacySession();
     await refresh();
@@ -4926,9 +4955,10 @@
     }));
     if (params.get('checkout') === 'cancelled') notice('Checkout was cancelled. Nothing was charged.');
     if (params.get('checkout') === 'success') {
-      notice('Payment received. Full access opens as soon as Stripe confirms the subscription.');
+      // A return from a Checkout started before 22 Dec 2026: still confirmed, never sold again.
+      notice('Payment received. Waiting for Stripe to confirm the subscription.');
       for (let i = 0; i < 20 && !full(); i++) { await new Promise((r) => setTimeout(r, 3000)); await refresh(); }
-      notice(full() ? 'Your subscription is active: complete Deployments are open, for you and your agents.' : `Stripe has not confirmed the subscription yet. Reload this page in a minute, or write to ${SUPPORT}.`);
+      notice(full() ? 'Your subscription is active.' : `Stripe has not confirmed the subscription yet. Reload this page in a minute, or write to ${SUPPORT}.`);
     }
     // Return from a report Checkout: the order is confirmed by Stripe's signed event or by the server asking Stripe,
     // never by this redirect.
@@ -4958,13 +4988,9 @@
     else if (data.error === 'email_not_configured') notice('Sign-in is not available yet.', true);
     else notice(`The sign-in link could not be sent. Check the address, or write to ${SUPPORT}.`, true);
   });
-  $('checkout').addEventListener('click', async () => {
-    $('checkout').disabled = true;
-    const { status, data } = await api('/v1/billing/checkout', { method: 'POST' });
-    if (status === 200 && data.url) return location.assign(data.url);
-    $('checkout').disabled = false;
-    if (data.error === 'already_subscribed') { notice('Your subscription is already active.'); return refresh(); }
-    notice(data.error === 'checkout_disabled' || data.error === 'live_checkout_disabled' ? 'Subscriptions are not open yet.' : `Checkout is not available right now. Nothing was charged. Write to ${SUPPORT} if this continues.`, true);
+  // No new data subscriptions (22 Dec 2026): the hidden checkout button never starts a Stripe Checkout.
+  $('checkout').addEventListener('click', () => {
+    notice('New data subscriptions are no longer offered: the whole catalogue is free for you and your agents.');
   });
   $('portal').addEventListener('click', async () => {
     $('portal').disabled = true;

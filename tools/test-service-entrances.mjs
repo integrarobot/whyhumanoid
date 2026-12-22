@@ -21,7 +21,8 @@ test('service entrances stay distinct from the ordered catalogue, including the 
     assert.ok(bar.previousElementSibling.contains(d.querySelector('header .brand')), file);
     assert.ok(bar.previousElementSibling.contains(d.getElementById('cat-menu')), file);
     assert.ok(nav.querySelector('.session-exit').hidden, file);
-    assert.deepEqual([...d.querySelectorAll('#cat-menu a')].map(a => a.getAttribute('href')), CATEGORIES.map(c => c.path), file);
+    assert.deepEqual([...d.querySelectorAll('#cat-menu a')].map(a => a.getAttribute('href')), ['/humanoids/'],file);
+    assert.deepEqual([...d.querySelectorAll('footer .rf-directory a')].map(a => a.getAttribute('href')), CATEGORIES.map(c => c.path), file);
     d.defaultView.close();
   }
   const app = doc('app/index.html'), appNav = app.querySelector('header nav.subscriber-bar');
@@ -30,7 +31,9 @@ test('service entrances stay distinct from the ordered catalogue, including the 
   assert.ok(appNav.querySelector('#nav-signin'));
   app.defaultView.close();
   const matrix = publicMatrix();
-  assert.deepEqual(matrix.subscription.unlocks, ['deployments', 'planner', 'agents']);
+  assert.deepEqual(matrix.subscription.unlocks, ['planner', 'agents']);
+  assert.equal(matrix.subscription.new_sales,false);
+  assert.equal(matrix.categories.find(x=>x.id==='deployments').access,'free');
   assert.deepEqual(matrix.categories.find(c => c.id === 'reports'), { id: 'reports', label: 'Research', path: '/research/', access: 'free', datasets: [], service: null, gap: CATEGORIES.find(c => c.id === 'reports').gap });
 });
 
@@ -49,9 +52,11 @@ test('Research retains every reviewed finding and permanent publication address'
 test('published prices and service-specific entry links retain their existing contracts', () => {
   const planner = doc('planner/index.html'), reports = doc('reports/index.html');
   assert.equal(PLAN.currency, 'usd'); assert.equal(PLAN.unitAmount, 10000); assert.equal(PLAN.interval, 'year');
-  assert.match(planner.querySelector('.svc-price').textContent, /US\$100/);
-  assert.match(planner.querySelector('.svc-price').textContent, /Billed annually · no free trial/);
-  assert.ok(planner.querySelector('a[href="/app/#subscribe"]'));
+  // Access decision of 22 Dec 2026: no new subscriptions are sold; existing subscribers keep their Planner.
+  assert.match(planner.querySelector('.svc-price').textContent, /Complete Deployments data: free/);
+  assert.match(planner.querySelector('.svc-price').textContent, /New subscriptions are not on sale/);
+  assert.ok(!planner.querySelector('a[href="/app/#subscribe"]'));
+  assert.doesNotMatch(planner.body.textContent, /US\$100|Billed annually/);
   assert.ok(planner.querySelector('a[href="/app/#planner"]'));
   assert.equal(REPORT_PRICE.unitAmount, 100000); assert.equal(INVESTMENT_THESIS_PRICE.unitAmount, 10000);
   for (const service of REPORT_SERVICES) {
@@ -62,8 +67,9 @@ test('published prices and service-specific entry links retain their existing co
       assert.match(card.textContent, /EUR 1,000/);
       assert.doesNotMatch(card.textContent, /US\$|more than 30/);
       assert.match(card.textContent, /within 7 days of receiving your completed questionnaire/);
-      assert.equal(Boolean(card.querySelector(`a[href="/app/#reports?service=${service.id}"]`)), dvOrderable());
-      assert.ok(card.querySelector('a[href="/industrial-diversification/"]'));
+      // Sold only through its dedicated page (22 Dec 2026), whether or not EUR ordering is open.
+      assert.ok(!card.querySelector(`a[href="/app/#reports?service=${service.id}"]`), `orderable: ${dvOrderable()}`);
+      assert.ok(card.querySelector('a.svc-button[href="/industrial-diversification/"]'));
       continue;
     }
     assert.match(card.textContent, /EUR 1,000 plus VAT/);
@@ -75,8 +81,9 @@ test('published prices and service-specific entry links retain their existing co
     assert.match(card.textContent, /bank transfer.*within 7 days of receiving your completed questionnaire/s);
   }
   assert.ok(reports.querySelector('a[href="/app/#reports"]'));
-  assert.ok(reports.querySelector('a[href="/app/#reports?service=investment-thesis"]'));
-  assert.match(reports.body.textContent, /within 72 hours/);
+  // Only the two custom reports are for sale on Reports (22 Dec 2026).
+  assert.ok(!reports.querySelector('a[href="/app/#reports?service=investment-thesis"]'));
+  assert.ok(!reports.querySelector('a[href="/app/#subscribe"]'));
   assert.match(reports.body.textContent, /integration diagnostic uses AI/);
   planner.defaultView.close(); reports.defaultView.close();
 });
