@@ -53,7 +53,7 @@
       "outcome": "planned",
       "entity": {
         "exists": true,
-        "where": "Deployments, rec_agility_mercadolibre_002"
+        "where": "Deployments, existing Mercado Libre agreement and June manufacturer statement"
       },
       "ops": [
         "op-003",
