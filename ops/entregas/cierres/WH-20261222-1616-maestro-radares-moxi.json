@@ -1,0 +1,56 @@
+{
+  "id": "WH-20261222-1616-maestro-radares-moxi",
+  "tarea": "Conciliar el corte diario del maestro, publicar controles técnicos de Moxi y preparar las escrituras verificadas pendientes",
+  "origen": "Tarea programada de actualización del maestro; autorización permanente de Javier para catálogo y radar",
+  "fecha": "2026-12-22T16:16:26+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicadas tres comprobaciones técnicas de Moxi con fuente, alcance y preguntas sobre integración, entrega y permisos.",
+    "Maestro de74 pestañas contrastado:70 cabeceras nativas y12 proyecciones públicas exactas, sin diferencias editoriales; no se repiten escrituras o importaciones anteriores.",
+    "Plan de cinco celdas de Fauna Lab y relación Sprout preparado, contrastado con108 valores nativos y simulación local. No necesita mover filas. Sin escribir.",
+    "Recuperadas19 páginas públicas de AIM,378 identidades exactas; registradas evaluaciones de catálogo y fuentes del radar con sus límites.",
+    "Preparado un candidato histórico UTMB, un caso y dos afirmaciones; separado de noticias actuales y del perfil técnico publicado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Controles de Moxi",
+      "url": "https://whyhumanoid.com/humanoids/diligent-moxi-23/#technical-radar"
+    },
+    {
+      "etiqueta": "EDION",
+      "url": "https://whyhumanoid.com/deployments/edion-namba-humanoid-retail-pilot/"
+    },
+    {
+      "etiqueta": "PR de producto",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1079"
+    },
+    {
+      "etiqueta": "CI del head revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51085845470"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51091507933"
+    }
+  ],
+  "despliegue": [
+    "PR1079, head7f35df18ab115bd955b09a4f3243ef626363e883, CI51085845470 correcta.",
+    "Fusiónf6b7744203d67c1e62ca84bf1492b38ec5366794; Pages51091507933 correcta.",
+    "JSON revisado y dos secciones técnicas exactos; ocho comprobaciones de navegador correctas. Sin nuevo Worker o importación D1."
+  ],
+  "verificaciones": [
+    "Moxi:32 valores del directorio coinciden entre maestro, REST y MCP. No constituye una auditoría física.",
+    "EDION:141 valores de tres registros coinciden entre maestro, REST y MCP; enlace permanente operativo.",
+    "Fauna Lab:cinco valores previstos, cero conflictos;108 valores nativos coinciden. Readback simulado local correcto, sin escritura real.",
+    "Pruebas del radar (2), CSP (7), guardia pública, generación y comprobación del sitio correctas; CI completa del head exacto y Pages correctos.",
+    "No se cambian permisos, credenciales, planes, contratos o estados de envío de newsletters."
+  ],
+  "pendientes": [
+    "La fase de escritura del catálogo sigue pendiente del turno compartido; el propietario actual es China quadrupeds. No se toma su turno.",
+    "Fauna Lab espera ejecución del plan publicado y verificación web/API/MCP; UTMB y otras noticias conservan sus propios seguimientos.",
+    "AIM mantiene pendientes de originales; The Robot Report sigue inaccesible. No se acredita cobertura completa ni que todas las noticias estén ya incorporadas."
+  ],
+  "siguiente_accion": "Codex continúa por la cola existente cuando los propietarios anteriores cedan el turno: fuente/cuota/precondiciones frescas, escritura acotada, lectura posterior, publicación e importaciones necesarias sin bajas y verificación web/API/MCP. No requiere que Javier copie celdas o vuelva a autorizar cada noticia."
+}

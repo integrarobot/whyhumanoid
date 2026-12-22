@@ -1,0 +1,149 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261222-fauna-lab-sprout",
+  "created_at": "2026-12-22T14:55:00.105Z",
+  "created_by": "Codex daily source reconciliation",
+  "basis": {
+    "workbook_modified_time": "2026-12-22T08:59:29.782Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-02:fauna-lab",
+      "url": "https://faunarobotics.com/news/introducing-fauna-lab",
+      "title": "Introducing fauna-lab",
+      "published": "2026-12-02",
+      "section": "Research release / catalogue reconciliation",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "fauna-lab-sprout",
+      "edition_id": "source:2026-12-02:fauna-lab",
+      "order": 1,
+      "title": "Fauna Lab and its exact Sprout relation",
+      "link": "https://faunarobotics.com/news/introducing-fauna-lab",
+      "new_information": "Sprout locomotion-training toolkit release, licences and research scope absent from Software and the existing Sprout software relation. No new deployment or safe physical transfer is inferred.",
+      "entity": {
+        "exists": true,
+        "where": "Sprout103 exists at Humanoids105. Fauna Lab toolkit is absent from Software. Preserve every existing entry and identity."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "fauna-lab-sprout",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 199,
+      "header_row": 1,
+      "group_expected": "Robotics research and industrial software",
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Fauna Lab"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://github.com/Fauna-Robotics/fauna-lab"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Fauna Lab"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/Fauna-Robotics/fauna-lab"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Fauna Robotics locomotion-policy training toolkit for Sprout, released on 2 December 2026. Built on Isaac Lab 3.0, with standard and compliant walking tasks, example policies and USD, URDF and MJCF robot models. Code: Apache-2.0; models and example policies: CC BY 4.0; dependencies retain their own licences. Research simulation and export do not establish safe transfer to a physical robot. Sources: https://faunarobotics.com/news/introducing-fauna-lab ; https://github.com/Fauna-Robotics/fauna-lab . Reviewed 2026-12-22."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://faunarobotics.com/news/introducing-fauna-lab",
+          "publisher": "Fauna Robotics",
+          "published": "2026-12-02",
+          "reviewed": "2026-12-22"
+        },
+        {
+          "url": "https://github.com/Fauna-Robotics/fauna-lab",
+          "publisher": "Fauna Robotics",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "fauna-lab-sprout",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 105,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Lab",
+          "value": "Fauna"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "Robot",
+            "value": "Sprout"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "Full SDK access, Python / C++ API, Foxglove integration; Isaac Sim, Gazebo and MuJoCo compatible; modular autonomy; whole-body teleoperation",
+          "proposed": "Full SDK access, Python / C++ API, Foxglove integration; Isaac Sim, Gazebo and MuJoCo compatible; modular autonomy; whole-body teleoperation; fauna-lab locomotion-policy training toolkit for Sprout (Isaac Lab 3.0; standard/compliant walking research; simulation does not establish safe physical transfer)"
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://faunarobotics.com/product\nhttps://faunarobotics.com/\n2026-11-19 | Added: U | https://faunarobotics.com/\n2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/\n2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.\n2026-12-15 | Updated: Payload/carry (kg), Battery / charging, Software, Price / availability, Buyer checks | https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf ; https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/\n2026-12-18 | Price / availability | Sprout Creator Edition | Rob Cochran interview, A3 | https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers | https://faunarobotics.com/news/fauna-robotics-joins-amazon",
+          "proposed": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://faunarobotics.com/product\nhttps://faunarobotics.com/\n2026-11-19 | Added: U | https://faunarobotics.com/\n2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/\n2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.\n2026-12-15 | Updated: Payload/carry (kg), Battery / charging, Software, Price / availability, Buyer checks | https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf ; https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/\n2026-12-18 | Price / availability | Sprout Creator Edition | Rob Cochran interview, A3 | https://www.automate.org/robotics/industry-insights/former-meta-employees-launch-sprout-an-adorable-humanoid-robot-for-developers | https://faunarobotics.com/news/fauna-robotics-joins-amazon; Fauna Lab release 2026-12-02: https://faunarobotics.com/news/introducing-fauna-lab ; repository: https://github.com/Fauna-Robotics/fauna-lab (reviewed 2026-12-22)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://faunarobotics.com/news/introducing-fauna-lab",
+          "publisher": "Fauna Robotics",
+          "published": "2026-12-02",
+          "reviewed": "2026-12-22"
+        },
+        {
+          "url": "https://github.com/Fauna-Robotics/fauna-lab",
+          "publisher": "Fauna Robotics",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-22"
+        }
+      ]
+    }
+  ]
+}
