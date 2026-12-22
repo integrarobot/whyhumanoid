@@ -106,6 +106,8 @@ jobs:
         run: node --no-warnings --test tools/test-daily-send.mjs tools/test-daily-web.mjs
       - name: Safety & Standards snapshot (strict tabs, ids, statuses, references, https sources, provenance, linked pages)
         run: node --no-warnings tools/export-safety.mjs --check
+      - name: Robot CE evidence and regulations
+        run: node tools/export-regulations.mjs --check && node --test tools/test-regulations.mjs
       - name: Component suppliers (source provenance, separate product counts, safe links, published profiles only)
         run: node tools/component-suppliers.mjs --check && node --test tools/test-component-suppliers.mjs
       - name: Robot Commercial Links snapshot (strict optional tab, robot and provider references, action and availability fit, https sources)

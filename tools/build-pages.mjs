@@ -102,6 +102,8 @@ import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './rob
 import { validateTechnicalRadar, renderTechnicalRadarSection, renderTechnicalRadarIndex, technicalRadarHead } from './technical-radar-view.mjs';
 import { ROBOT_SCOPE_FILE, SCOPE_VIEWS, robotScopePath } from '../server/src/deployments/robot-scope.js';
 import { VIEWS as ROBOT_SCOPE_VIEWS, cardTitleProblems, caseRobotTypeHtml, modelDeploymentsHtml, renderRobotScopePage, renderRobotScopeSection } from './robot-scope-view.mjs';
+import { REG_FRAMEWORKS, REG_PATH, REG_REGISTER, platformOf, recordFor, regulationsModel } from './regulations.mjs';
+import { renderCeEvidenceLine, renderRegulationsPage, renderRobotRegulations } from './regulations-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
 import { companyRoute, declaredMakerRoutes, makerChainProblems, readMakersConfig } from './other-robots-makers.mjs';
@@ -652,6 +654,31 @@ const technicalRadar = (model) => (technicalRadarCache ??= existsSync(new URL('d
   : []);
 const technicalRadarOf = (rb, model) => technicalRadar(model).find((p) => p.path === rb.path) ?? null;
 
+// Regulations and CE (Javier, 22 Dec 2026): tools/regulations.mjs over data/regulations/ce-register.json and
+// frameworks.json. A record reaches a robot page only by its exact page path or catalogue id; every humanoid page has
+// the section, with or without a record. Without the files, the section says no review is recorded.
+const regulationsCache = new WeakMap();
+export const regulationsFor = (model) => {
+  if (!regulationsCache.has(model)) regulationsCache.set(model, regulationsModel({
+    register: existsSync(new URL(REG_REGISTER, root)) ? read(REG_REGISTER) : [],
+    frameworks: existsSync(new URL(REG_FRAMEWORKS, root)) ? read(REG_FRAMEWORKS) : [],
+    knownPaths: new Set(model.robots.map((rb) => rb.path)),
+    idToPath: new Map(model.robots.map((rb) => [String(rb.id), rb.path])),
+  }));
+  return regulationsCache.get(model);
+};
+const regulationsHead = () => `<link rel="stylesheet" href="/assets/regulations.css?v=${assetVersion('assets/regulations.css')}">\n`;
+function robotRegulationsHtml(rb, model) {
+  const reg = regulationsFor(model);
+  return renderRobotRegulations({ rec: recordFor(reg, rb.path), name: robotDisplayName(rb.name), platform: platformOf(rb.record['Platform / mobility']), refs: reg.refs });
+}
+function regulationsPage(model) {
+  const v = renderRegulationsPage(regulationsFor(model));
+  return page({ title: `${v.title} · whyhumanoid`, description: v.description, path: REG_PATH, head: regulationsHead(),
+    body: `${crumbs([['/', 'whyhumanoid'], [null, 'Regulations and CE']])}\n<article class="entity reg-page">\n${v.html}\n</article>`,
+    tail: `\n<script src="/assets/regulations.js?v=${assetVersion('assets/regulations.js')}" defer></script>` });
+}
+
 // Maker and provider routes (Javier, 1 Dec 2026): tools/robot-routes.mjs over validated inputs only.
 let routeInputsCache;
 const routesOf = (rb, model) => (rb.routes ??= robotRoutes({
@@ -690,9 +717,10 @@ function robotPage(rb, model) {
   const sourceNotes = (chk.notes ?? []).map((note) => `<li>${esc(note)}</li>`).join('');
   const body = `${crumbs([['/', 'whyhumanoid'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
-${profileIntro(rb,p,`${listings.length ? `<p class="order"><a class="rt-btn rt-btn-strong purchase-shortcut" href="#where-to-buy">${purchaseShortcutLabel(listings)} <span aria-hidden="true">↓</span></a></p>\n` : ''}`)}
+${profileIntro(rb,p,`${listings.length ? `<p class="order"><a class="rt-btn rt-btn-strong purchase-shortcut" href="#where-to-buy">${purchaseShortcutLabel(listings)} <span aria-hidden="true">↓</span></a></p>\n` : ''}`,renderCeEvidenceLine(recordFor(regulationsFor(model), rb.path)))}
 ${renderFieldCases(p)}
 ${profileAfter(rb,p)}
+${robotRegulationsHtml(rb, model)}
 ${robotHead(rb, m, summary, routes, listings)}
 ${robotJump(rb, listings, radar)}
 ${robotDecision(rb, model, listings)}
@@ -711,11 +739,11 @@ ${RELATED_ANSWERS[rb.id] ? `<p class="key">Related answer: <a href="${RELATED_AN
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · whyhumanoid`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="stylesheet" href="/assets/robot-first.css?v=${assetVersion('assets/robot-first.css')}"><link rel="stylesheet" href="/assets/field-cases.css?v=${assetVersion('assets/field-cases.css')}"><script src="/assets/field-cases.js?v=${assetVersion('assets/field-cases.js')}" defer></script><link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${humanoidsHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${radar ? technicalRadarHead(assetVersion) : ''}${citationHead()}`, tail: `${verificationTail()}${humanoidsTail()}${citationTail()}` });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · whyhumanoid`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="stylesheet" href="/assets/robot-first.css?v=${assetVersion('assets/robot-first.css')}"><link rel="stylesheet" href="/assets/field-cases.css?v=${assetVersion('assets/field-cases.css')}"><script src="/assets/field-cases.js?v=${assetVersion('assets/field-cases.js')}" defer></script><link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${humanoidsHead()}${routesHead()}${regulationsHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}${radar ? technicalRadarHead(assetVersion) : ''}${citationHead()}`, tail: `${verificationTail()}${humanoidsTail()}${citationTail()}` });
 }
 // The profile's jump list (anchors that exist on every profile, plus the optional ones this robot has).
 function robotJump(rb, listings, radar = null) {
-  return renderProfileJump([['decide', 'Overview'], ['key-facts', 'Key facts'], ['verification', 'Evidence'], ...(robotHistory(rb) ? [['history', 'History']] : []), ['market', 'Market'], ['routes', 'Maker and providers'], ...(listings.length ? [['where-to-buy', 'Where to buy']] : []), ['company', 'Company'], ['deployment-records', 'Deployments'], ...(radar ? [['technical-radar', 'Technical radar']] : []), ['hardware', 'Hardware'], ['sources-checks', 'Sources']]);
+  return renderProfileJump([['decide', 'Overview'], ['key-facts', 'Key facts'], ['verification', 'Evidence'], ...(robotHistory(rb) ? [['history', 'History']] : []), ['market', 'Market'], ['routes', 'Maker and providers'], ...(listings.length ? [['where-to-buy', 'Where to buy']] : []), ['company', 'Company'], ['deployment-records', 'Deployments'], ['regulations', 'Regulations'], ...(radar ? [['technical-radar', 'Technical radar']] : []), ['hardware', 'Hardware'], ['sources-checks', 'Sources']]);
 }
 function robotDecision(rb, model, listings) {
   const d = humanoidCard(rb), r = rb.record;
@@ -2257,7 +2285,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), COMMERCIAL_PATH, ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), COMMERCIAL_PATH, ...safetyPaths(safetySnapshot()), REG_PATH, ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -2377,6 +2405,8 @@ export function buildPages(registry = readRegistry()) {
     files.set(f, contents);
   }
   for (const [f, html] of safetyPages(model)) files.set(f, html);
+  if (files.has(`${REG_PATH.slice(1)}index.html`)) throw new Error(`${REG_PATH} conflicts with another page`);
+  files.set(`${REG_PATH.slice(1)}index.html`, regulationsPage(model));
   for (const [f, html] of robotScopePages(model)) { if (files.has(f)) throw new Error(`Robot type page conflicts with ${f}`); files.set(f, html); }
   files.set('components/index.html', componentsCategory(model));
   if (model.cm.suppliers?.suppliers.length) files.set('components/suppliers/index.html', page({
