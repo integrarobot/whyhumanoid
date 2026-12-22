@@ -9285,6 +9285,82 @@
       "known_pending": [
         "Exact hardware identities and post-start store operation remain unestablished. No autonomy, performance, economics or safety certification is inferred."
       ]
+    },
+    {
+      "plan_id": "WP-20261222-digit-01",
+      "plan": "ops/weekly-update/plans/WP-20261222-digit-01.json",
+      "editions": [
+        "source:2020-01-03:digit",
+        "source:2026-07-17:agility"
+      ],
+      "status": "published",
+      "operations": 5,
+      "cells": 175,
+      "private_cells": 175,
+      "public_plan_sha256": "c5c2431f76c80fe549b0ca578a20a5087d4218acf7f39991841a57ae2265cc55",
+      "private_payload": {
+        "sha256": "6f1937ff4eaefa9ffd9264f01d8d8642afac04e48835a97180357892c928d4b6",
+        "channel": "Private local writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_merge": "3198fabdc24308ce236861bb6734b8d3b6931d82",
+        "cells_written": 175,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "previous_rows_preserved": true,
+        "native_table_ranges": [
+          "Deployments!A1:AU721",
+          "Deployment Updates!A1:Q250"
+        ],
+        "workbook_modified_time": "2026-12-22T06:45:44.904Z",
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "method": "Native XLSX export and before/after plan readback",
+        "cells_checked": 175,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "native_style_metadata_checked": true,
+        "google_rendered_visual_inspection": false,
+        "live_market_changes": {
+          "Humanoids": 1,
+          "Investment": 146
+        }
+      },
+      "scope": "Ford research purchase, additional Mercado Libre evidence, two backfilled milestones and automatic Digit summaries with dated editorial notes.",
+      "publication_pending": false,
+      "publication": {
+        "pr": 1056,
+        "head": "1a0815a7b1c33fb51e12172e135ad67e8314db92",
+        "ci": 50998645188,
+        "merge": "d255a166c7a69cd57b64cc4118afb79b61eb4f02",
+        "pages": {
+          "conclusion": "success",
+          "databaseId": 51002511687,
+          "headSha": "d255a166c7a69cd57b64cc4118afb79b61eb4f02",
+          "status": "completed",
+          "workflowName": "pages-build-deployment"
+        },
+        "published": true,
+        "import_run": 50993760909,
+        "dry_run": 50993493089,
+        "post_check": 50993961099,
+        "history_import_run": 50994334414,
+        "history_dry_run": 50994146788,
+        "history_post_check": 50994482207,
+        "verified_at": "2026-12-22T07:42:42.199010+00:00",
+        "url": "https://whyhumanoid.com/humanoids/agility-digit-5-in-development-6/#digit-field",
+        "web_checks": 4,
+        "api_public_fields_exact": 54,
+        "native_mcp_public_fields_exact": 54,
+        "previous_records_preserved": 717,
+        "newsletter_editorial_changed": false,
+        "worker_deployment_required": false
+      },
+      "known_pending": [
+        "Routine Ford use and the actual Mercado Libre site remain unconfirmed."
+      ]
     }
   ]
 }
