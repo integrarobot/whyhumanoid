@@ -55,6 +55,7 @@ The maker quotes 8 h runtime, while distributor Canada Satellite advertises 10 h
 - [Not disclosed (Galaxy Space Capsule retail stores)](https://whyhumanoid.com/deployments/galbot-g1-space-capsule-retail/)
 - [Beijing Nepstar Pharmacy](https://whyhumanoid.com/deployments/galbot-nepstar-danling-2026/)
 - [Lao Baixing Pharmacy (老百姓大药房)](https://whyhumanoid.com/deployments/galbot-g1-laobaixing-hongcao-shanghai-2026/)
+- [FamilyMart](https://whyhumanoid.com/deployments/galbot-familymart-dinghao-001/)
 
 ## Sources and checks
 

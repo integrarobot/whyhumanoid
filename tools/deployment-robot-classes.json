@@ -453,6 +453,105 @@
    "other_robots_model_id": null,
    "basis": "EDION explicitly describes humanoid trial units at Namba. This records their stated form only; manufacturer, exact model and version remain undisclosed.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "Go2",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-UNITREE-GO2",
+   "basis": "The published manufacturer and model identify Unitree Go2 in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "ANYbotics",
+   "model": "ANYmal X",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-ANYBOTICS-ANYMAL-X",
+   "basis": "The published manufacturer and model identify ANYbotics ANYmal X in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Universal Robots",
+   "model": "UR20",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": "OR-M-UR20",
+   "basis": "The published manufacturer and model identify Universal Robots UR20 in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "OTTO Motors",
+   "model": "OTTO 1500",
+   "class": "other",
+   "family": "transport-logistics",
+   "other_robots_model_id": "OR-M-OTTO-1500",
+   "basis": "The published manufacturer and model identify OTTO Motors OTTO 1500 in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Mobile Industrial Robots",
+   "model": "MiR1200 Pallet Jack",
+   "class": "other",
+   "family": "transport-logistics",
+   "other_robots_model_id": "OR-M-MIR1200-PALLET-JACK",
+   "basis": "The published manufacturer and model identify Mobile Industrial Robots MiR1200 Pallet Jack in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Pudu Robotics",
+   "model": "BellaBot",
+   "class": "other",
+   "family": "service-robots",
+   "other_robots_model_id": "OR-M-PUDU-BELLABOT",
+   "basis": "The published manufacturer and model identify Pudu Robotics BellaBot in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Tennant",
+   "model": "T7AMR",
+   "class": "other",
+   "family": "service-robots",
+   "other_robots_model_id": "OR-M-TENNANT-T7AMR",
+   "basis": "The published manufacturer and model identify Tennant T7AMR in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Anyware Robotics",
+   "model": "Pixmo",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": "OR-M-ANYWARE-PIXMO",
+   "basis": "The published manufacturer and model identify Anyware Robotics Pixmo in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Robotnik",
+   "model": "RB-KAIROS+",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": "OR-M-ROBOTNIK-RB-KAIROS-PLUS",
+   "basis": "The published manufacturer and model identify Robotnik RB-KAIROS+ in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "CHASING",
+   "model": "M2 PRO",
+   "class": "other",
+   "family": "underwater-robots",
+   "other_robots_model_id": "OR-M-CHASING-M2-PRO",
+   "basis": "The published manufacturer and model identify CHASING M2 PRO in the Other Robots atlas.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Hello Robot",
+   "model": "Stretch 3",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": "OR-M-HELLO-STRETCH-3",
+   "basis": "The published manufacturer and model identify Hello Robot Stretch 3 in the Other Robots atlas.",
+   "review_state": "reviewed"
   }
  ]
 }

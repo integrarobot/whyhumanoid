@@ -376,6 +376,9 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   for (const p of integrators.providers) {
     const legacy = Object.entries(registry.companies ?? {}).find(([id, v]) => id.startsWith('int_') && v.slugs.includes(slugify(p.name)))?.[0];
     const c = join(p.display_name, p.url, () => ({ id: legacy ?? `int_${companyHost(p.url) ?? slugify(p.name)}`, name: p.display_name }), { slugName: p.name, aliases: [p.name] });
+    // A supplier can acquire a maker profile after its integrator page was published.
+    // Preserve the registered integrator key on that same page.
+    if (legacy && legacy !== c.id) c.legacyIntegratorId = legacy;
     c.integrator = p;
     c.categories.add('integrators');
     providerCompany.set(p.id, c);
@@ -2239,7 +2242,16 @@ function sitemap(model) {
 // Public map of current addresses: robot id -> path; company id (and its organisation ids) -> path.
 export function pageLinks(model = publicModel()) {
   const companies = {};
-  for (const c of model.companies) { companies[c.id] = c.path; for (const o of c.organization_ids || []) companies[o] ??= c.path; }
+  for (const c of model.companies) {
+    companies[c.id] = c.path;
+    for (const o of c.organization_ids || []) companies[o] ??= c.path;
+  }
+  for (const c of model.companies) {
+    if (!c.legacyIntegratorId) continue;
+    const previous = companies[c.legacyIntegratorId];
+    if (previous && previous !== c.path) throw Error('Conflicting integrator address for ' + c.legacyIntegratorId);
+    companies[c.legacyIntegratorId] = c.path;
+  }
   return {
     robots: Object.fromEntries(model.robots.map((r) => [r.id, r.path])),
     makers: Object.fromEntries(model.robots.filter((r) => r.maker).map((r) => [r.id, r.maker.path])),

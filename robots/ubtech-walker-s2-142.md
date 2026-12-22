@@ -47,6 +47,7 @@ Catalogue snapshot: 2026-12-21. Catalogue entries report what their sources say.
 
 - [Airbus](https://whyhumanoid.com/deployments/ubtech-walker-s2-airbus-2026/)
 - [BYD; Geely Auto; FAW-Volkswagen; Dongfeng Liuzhou Motor; Audi FAW; BAIC New Energy; Foxconn; SF Express](https://whyhumanoid.com/deployments/ubtech-walker-s2-mass-delivery-2025/)
+- [ZEEKR (Geely)](https://whyhumanoid.com/deployments/ubtech-zeekr-5g-factory/)
 - [Fangchenggang humanoid robot centre (Guangxi)](https://whyhumanoid.com/deployments/ubtech-walker-s2-fangchenggang/)
 - [Not disclosed (company in Zigong, Sichuan)](https://whyhumanoid.com/deployments/ubtech-walker-s2-zigong/)
 - [Not disclosed (leading domestic enterprise)](https://whyhumanoid.com/deployments/ubtech-walker-s2-250m-order/)

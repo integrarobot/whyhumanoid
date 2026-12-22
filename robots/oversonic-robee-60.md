@@ -48,6 +48,7 @@ Series R is far heavier than older RoBee data (up to 293 kg against 120 kg): che
 ## Public deployment cases
 
 - [STMicroelectronics](https://whyhumanoid.com/deployments/oversonic-robee-st/)
+- [Fondazione Santa Lucia IRCCS](https://whyhumanoid.com/deployments/robee-santalucia-001/)
 
 ## Sources and checks
 

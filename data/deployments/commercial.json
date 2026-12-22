@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 296,
+  "cases": 375,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -3892,20 +3892,20 @@
      "path": "/deployments/hexagon-aeon-schaeffler-erlangen-gym-2026/",
      "status": "pilot",
      "status_detail": "Testing or demonstration",
-     "status_as_of": "2026-10-15"
+     "status_as_of": "2026-12-18"
     }
    ],
    "strongest_customer_evidence": null,
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_hexagon_schaeffler_gym_001",
+    "id": "rec_hexagon_schaeffler_gym_003",
     "case_id": "dep_hexagon_aeon_schaeffler_erlangen_gym_2026",
     "status": "testing",
     "label": "Testing or demonstration",
     "speaker": "supplier",
-    "published": "2026-10-15",
+    "published": "2026-12-18",
     "publisher": "Hexagon Robotics",
-    "url": "https://robotics.hexagon.com/schaeffler-humanoid-robotics-at-scale/"
+    "url": "https://robotics.hexagon.com/schaeffler-industrialising-multipurpose-humanoid-deployment/"
    },
    "events": [
     {
@@ -7974,32 +7974,32 @@
     {
      "case_id": "dep_apptronik_jabil_pilot_2025",
      "path": "/deployments/apptronik-jabil-pilot-2025/",
-     "status": "ann",
-     "status_detail": "Announced (planned or agreed)",
-     "status_as_of": "2025-02-25"
+     "status": "pilot",
+     "status_detail": "Testing or demonstration",
+     "status_as_of": "2026-03-26"
     }
    ],
    "strongest_customer_evidence": {
     "kind": "catalogue_record",
-    "id": "rec_apptronik_jabil_001",
+    "id": "rec_apptronik_jabil_002",
     "case_id": "dep_apptronik_jabil_pilot_2025",
-    "status": "planned",
-    "label": "Announced (planned or agreed)",
+    "status": "testing",
+    "label": "Testing or demonstration",
     "speaker": "customer",
-    "published": "2025-02-25",
+    "published": "2026-03-26",
     "publisher": "Jabil",
-    "url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx"
+    "url": "https://www.jabil.com/blog/humanoid-robots-mass-adoption.html"
    },
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_apptronik_jabil_001",
+    "id": "rec_apptronik_jabil_002",
     "case_id": "dep_apptronik_jabil_pilot_2025",
-    "status": "planned",
-    "label": "Announced (planned or agreed)",
+    "status": "testing",
+    "label": "Testing or demonstration",
     "speaker": "customer",
-    "published": "2025-02-25",
+    "published": "2026-03-26",
     "publisher": "Jabil",
-    "url": "https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx"
+    "url": "https://www.jabil.com/blog/humanoid-robots-mass-adoption.html"
    },
    "events": [
     {
@@ -8540,20 +8540,20 @@
      "path": "/deployments/asus-gallop-ems-packing-2026/",
      "status": "pilot",
      "status_detail": "Testing or demonstration",
-     "status_as_of": "2026-11-13"
+     "status_as_of": "2026-11-16"
     }
    ],
    "strongest_customer_evidence": null,
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_asus_asus_001",
+    "id": "rec_asus_asus_003",
     "case_id": "dep_asus_gallop_ems_packing_2026",
     "status": "testing",
     "label": "Testing or demonstration",
     "speaker": "supplier",
-    "published": "2026-11-13",
+    "published": "2026-11-16",
     "publisher": "ASUS",
-    "url": "https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot"
+    "url": "https://press.asus.com/blog/asus-co-ceo-cnbc-q3-ai-servers-agentic-ai-gallop-robot"
    },
    "events": [
     {
@@ -9001,21 +9001,21 @@
      "case_id": "dep_ubtech_zeekr_5g_factory",
      "path": "/deployments/ubtech-zeekr-5g-factory/",
      "status": "pilot",
-     "status_detail": "Pilot",
-     "status_as_of": "2025-04-23"
+     "status_detail": "Testing or demonstration",
+     "status_as_of": "2026-03-05"
     }
    ],
    "strongest_customer_evidence": null,
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_ubtech_zeekr_003",
+    "id": "rec_ubtech_zeekr_005",
     "case_id": "dep_ubtech_zeekr_5g_factory",
-    "status": "pilot",
-    "label": "Pilot",
+    "status": "testing",
+    "label": "Testing or demonstration",
     "speaker": "media",
-    "published": "2025-04-23",
-    "publisher": "People's Daily",
-    "url": "https://www.peopleapp.com/column/30048868900-500006217869"
+    "published": "2026-03-05",
+    "publisher": "Shenzhen Special Zone Daily via Shenzhen Development and Reform Commission",
+    "url": "https://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/mqfc/myqyfzdt/content/post_12671485.html"
    },
    "events": [
     {
@@ -9997,20 +9997,20 @@
      "path": "/deployments/kepler-k2-saicgm-shanghai/",
      "status": "pilot",
      "status_detail": "Testing or demonstration",
-     "status_as_of": "2025-04-28"
+     "status_as_of": "2025-12-12"
     }
    ],
    "strongest_customer_evidence": null,
    "latest_report": {
     "kind": "catalogue_record",
-    "id": "rec_kepler_saicgm_001",
+    "id": "rec_kepler_saicgm_002",
     "case_id": "dep_kepler_k2_saicgm_shanghai",
     "status": "testing",
     "label": "Testing or demonstration",
-    "speaker": "supplier",
-    "published": "2025-04-28",
-    "publisher": "Interesting Engineering",
-    "url": "https://interestingengineering.com/innovation/china-kepler-humanoid-robot-shanghai-plant"
+    "speaker": "media",
+    "published": "2025-12-12",
+    "publisher": "China Securities Journal via Securities Times",
+    "url": "https://www.stcn.com/article/detail/3536775.html"
    },
    "events": [
     {
@@ -23834,9 +23834,9 @@
     "Apollo"
    ],
    "countries": [],
-   "status": "ann",
-   "status_detail": "Announced (planned or agreed)",
-   "status_as_of": "2025-02-25",
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-03-26",
    "reported_by": "customer_confirmed",
    "relationship_id": "cr_apptronik_jabil_pilot_2025",
    "commitment": "pilot_agreement",
@@ -24656,7 +24656,7 @@
    "countries": [],
    "status": "pilot",
    "status_detail": "Testing or demonstration",
-   "status_as_of": "2026-11-13",
+   "status_as_of": "2026-11-16",
    "reported_by": "vendor_reported",
    "relationship_id": "cr_asus_gallop_ems_packing_2026",
    "commitment": "own_operations",
@@ -25111,14 +25111,15 @@
    ],
    "robots": [
     "Walker S Lite",
-    "Walker S1"
+    "Walker S1",
+    "Walker S2"
    ],
    "countries": [
     "China"
    ],
    "status": "pilot",
-   "status_detail": "Pilot",
-   "status_as_of": "2025-04-23",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-03-05",
    "reported_by": "media_reported",
    "relationship_id": "cr_ubtech_zeekr_5g_factory",
    "commitment": "not_established",
@@ -25902,8 +25903,8 @@
    ],
    "status": "pilot",
    "status_detail": "Testing or demonstration",
-   "status_as_of": "2025-04-28",
-   "reported_by": "vendor_reported",
+   "status_as_of": "2025-12-12",
+   "reported_by": "media_reported",
    "relationship_id": "cr_kepler_k2_saicgm_shanghai",
    "commitment": "not_established",
    "changes": []
@@ -27561,7 +27562,7 @@
    ],
    "status": "pilot",
    "status_detail": "Testing or demonstration",
-   "status_as_of": "2026-10-15",
+   "status_as_of": "2026-12-18",
    "reported_by": "vendor_reported",
    "relationship_id": "cr_schaeffler_hexagon",
    "commitment": "not_established",
@@ -35433,6 +35434,2171 @@
    "status_detail": "Unresolved",
    "status_as_of": "2020",
    "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ab_inbev_spot",
+   "outcome": null,
+   "path": "/deployments/ab-inbev-spot/",
+   "organisations": [
+    {
+     "id": "org_ab_inbev",
+     "name": "AB InBev",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Belgium"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2024-01-10",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_acciona_spot",
+   "outcome": null,
+   "path": "/deployments/acciona-spot/",
+   "organisations": [
+    {
+     "id": "org_acciona",
+     "name": "Acciona",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2021-11-05",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_sellafield_spot",
+   "outcome": null,
+   "path": "/deployments/sellafield-spot/",
+   "organisations": [
+    {
+     "id": "org_sellafield",
+     "name": "Sellafield Ltd",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-01-29",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_umd_go2",
+   "outcome": null,
+   "path": "/deployments/umd-go2/",
+   "organisations": [
+    {
+     "id": "org_umd",
+     "name": "University of Maryland",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Go2"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-09-18",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_opg_spot",
+   "outcome": null,
+   "path": "/deployments/opg-spot/",
+   "organisations": [
+    {
+     "id": "org_opg",
+     "name": "Ontario Power Generation",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-07-26",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_nestle_purina_spot",
+   "outcome": null,
+   "path": "/deployments/nestle-purina-spot/",
+   "organisations": [
+    {
+     "id": "org_nestle_purina",
+     "name": "Nestlé Purina",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2023-10-30",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_national_grid_spot",
+   "outcome": null,
+   "path": "/deployments/national-grid-spot/",
+   "organisations": [
+    {
+     "id": "org_national_grid",
+     "name": "National Grid",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2023-07-10",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_novo_nordisk_spot",
+   "outcome": null,
+   "path": "/deployments/novo-nordisk-spot/",
+   "organisations": [
+    {
+     "id": "org_novo_nordisk",
+     "name": "Novo Nordisk",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2024-07-01",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_lkab_spot",
+   "outcome": null,
+   "path": "/deployments/lkab-spot/",
+   "organisations": [
+    {
+     "id": "org_lkab",
+     "name": "LKAB",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Sweden"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2022-10-12",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_dominion_energy_spot",
+   "outcome": null,
+   "path": "/deployments/dominion-energy-spot/",
+   "organisations": [
+    {
+     "id": "org_dominion_energy",
+     "name": "Dominion Energy",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2022-10-19",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ratp_spot",
+   "outcome": null,
+   "path": "/deployments/ratp-spot/",
+   "organisations": [
+    {
+     "id": "org_ratp",
+     "name": "RATP",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2023-03-29",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_hpa_spot",
+   "outcome": null,
+   "path": "/deployments/hpa-spot/",
+   "organisations": [
+    {
+     "id": "org_hpa",
+     "name": "Hamburg Port Authority",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2024-01-18",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_michelin_spot",
+   "outcome": null,
+   "path": "/deployments/michelin-spot/",
+   "organisations": [
+    {
+     "id": "org_michelin",
+     "name": "Michelin",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2024-10-23",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_tepco_spot",
+   "outcome": null,
+   "path": "/deployments/tepco-spot/",
+   "organisations": [
+    {
+     "id": "org_tepco",
+     "name": "TEPCO",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2023-10-10",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_bmw_group_spot",
+   "outcome": null,
+   "path": "/deployments/bmw-group-spot/",
+   "organisations": [
+    {
+     "id": "org_bmw_group",
+     "name": "BMW Group (Plant Hams Hall)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2024-07-01",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_woodside_spot",
+   "outcome": null,
+   "path": "/deployments/woodside-spot/",
+   "organisations": [
+    {
+     "id": "org_woodside",
+     "name": "Woodside Energy",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Australia"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2023-10-10",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ash_grove_spot",
+   "outcome": null,
+   "path": "/deployments/ash-grove-spot/",
+   "organisations": [
+    {
+     "id": "org_ash_grove",
+     "name": "Ash Grove Cement",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-02-25",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_j_power_spot",
+   "outcome": null,
+   "path": "/deployments/j-power-spot/",
+   "organisations": [
+    {
+     "id": "org_j_power",
+     "name": "J-POWER",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-05-08",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cargill_spot",
+   "outcome": null,
+   "path": "/deployments/cargill-spot/",
+   "organisations": [
+    {
+     "id": "org_cargill",
+     "name": "Cargill",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2025-06-17",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_posco_spot",
+   "outcome": null,
+   "path": "/deployments/posco-spot/",
+   "organisations": [
+    {
+     "id": "org_posco",
+     "name": "POSCO",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-04-07",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_oswego_county_spot",
+   "outcome": null,
+   "path": "/deployments/oswego-county-spot/",
+   "organisations": [
+    {
+     "id": "org_oswego_county",
+     "name": "Oswego County",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-02-11",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_caltrans_spot",
+   "outcome": null,
+   "path": "/deployments/caltrans-spot/",
+   "organisations": [
+    {
+     "id": "org_caltrans",
+     "name": "Caltrans",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-04-08",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ccep_spot",
+   "outcome": null,
+   "path": "/deployments/ccep-spot/",
+   "organisations": [
+    {
+     "id": "org_ccep",
+     "name": "Coca-Cola Europacific Partners",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-07-08",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_kirin_spot",
+   "outcome": null,
+   "path": "/deployments/kirin-spot/",
+   "organisations": [
+    {
+     "id": "org_kirin",
+     "name": "Kirin Brewery",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-10-08",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_st_engineering_mras_spot",
+   "outcome": null,
+   "path": "/deployments/st-engineering-mras-spot/",
+   "organisations": [
+    {
+     "id": "org_st_engineering_mras",
+     "name": "ST Engineering MRAS",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-02-18",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_wien_energie_spot",
+   "outcome": null,
+   "path": "/deployments/wien-energie-spot/",
+   "organisations": [
+    {
+     "id": "org_wien_energie",
+     "name": "Wien Energie",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "Austria"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2024-01-29",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_kia_georgia_spot",
+   "outcome": null,
+   "path": "/deployments/kia-georgia-spot/",
+   "organisations": [
+    {
+     "id": "org_kia_georgia",
+     "name": "Kia Georgia",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-12-14",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_vale_anymal",
+   "outcome": null,
+   "path": "/deployments/vale-anymal/",
+   "organisations": [
+    {
+     "id": "org_vale",
+     "name": "Vale",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ANYbotics"
+   ],
+   "robots": [
+    "ANYmal"
+   ],
+   "countries": [
+    "Brazil"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2021-08-17",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_petronas_anymal",
+   "outcome": null,
+   "path": "/deployments/petronas-anymal/",
+   "organisations": [
+    {
+     "id": "org_petronas",
+     "name": "PETRONAS",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ANYbotics"
+   ],
+   "robots": [
+    "ANYmal"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2021-01-22",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_basf_anymal",
+   "outcome": null,
+   "path": "/deployments/basf-anymal/",
+   "organisations": [
+    {
+     "id": "org_basf",
+     "name": "BASF",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ANYbotics"
+   ],
+   "robots": [
+    "ANYmal X"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-08-04",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_pomerleau_spot_001",
+   "outcome": null,
+   "path": "/deployments/pomerleau-spot-001/",
+   "organisations": [
+    {
+     "id": "org_pomerleau",
+     "name": "Pomerleau",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2021-03-08",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_montgomery_pa_spot_001",
+   "outcome": null,
+   "path": "/deployments/montgomery-pa-spot-001/",
+   "organisations": [
+    {
+     "id": "org_montgomery_county_sheriff_s_office",
+     "name": "Montgomery County Sheriff's Office",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2024-10-22",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_galbot_familymart_dinghao_001",
+   "outcome": null,
+   "path": "/deployments/galbot-familymart-dinghao-001/",
+   "organisations": [
+    {
+     "id": "org_familymart",
+     "name": "FamilyMart",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Galbot"
+   ],
+   "robots": [
+    "G1"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-04-17",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_moxi_texas_dallas_001",
+   "outcome": null,
+   "path": "/deployments/moxi-texas-dallas-001/",
+   "organisations": [
+    {
+     "id": "org_texas_health_resources",
+     "name": "Texas Health Resources",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Diligent Robotics"
+   ],
+   "robots": [
+    "Moxi"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2018-09-18",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_moxi_avmc_001",
+   "outcome": null,
+   "path": "/deployments/moxi-avmc-001/",
+   "organisations": [
+    {
+     "id": "org_antelope_valley_medical_center",
+     "name": "Antelope Valley Medical Center",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Diligent Robotics"
+   ],
+   "robots": [
+    "Moxi"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2023-12-07",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_moxi_rochester_001",
+   "outcome": null,
+   "path": "/deployments/moxi-rochester-001/",
+   "organisations": [
+    {
+     "id": "org_rochester_regional_health",
+     "name": "Rochester Regional Health",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Diligent Robotics"
+   ],
+   "robots": [
+    "Moxi"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-07-16",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch_gap_gallatin_001",
+   "outcome": null,
+   "path": "/deployments/stretch-gap-gallatin-001/",
+   "organisations": [
+    {
+     "id": "org_gap_inc",
+     "name": "Gap Inc.",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Stretch"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-03-26",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch_arvato_louisville_001",
+   "outcome": null,
+   "path": "/deployments/stretch-arvato-louisville-001/",
+   "organisations": [
+    {
+     "id": "org_arvato",
+     "name": "Arvato",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Stretch"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-10-29",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch_nfi_savannah_001",
+   "outcome": null,
+   "path": "/deployments/stretch-nfi-savannah-001/",
+   "organisations": [
+    {
+     "id": "org_nfi",
+     "name": "NFI",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Stretch"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-01-16",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_neura_bitzer_001",
+   "outcome": null,
+   "path": "/deployments/neura-bitzer-001/",
+   "organisations": [
+    {
+     "id": "org_bitzer",
+     "name": "BITZER",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    "4NE1"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2025-11-05",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_neura_samho_001",
+   "outcome": null,
+   "path": "/deployments/neura-samho-001/",
+   "organisations": [
+    {
+     "id": "org_hd_hyundai_samho",
+     "name": "HD Hyundai Samho",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "NEURA Robotics"
+   ],
+   "robots": [
+    "4NE1"
+   ],
+   "countries": [],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2025-07-01",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ur20_ornua_001",
+   "outcome": null,
+   "path": "/deployments/ur20-ornua-001/",
+   "organisations": [
+    {
+     "id": "org_ornua",
+     "name": "Ornua",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Universal Robots"
+   ],
+   "robots": [
+    "UR20"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ur20_harmon_001",
+   "outcome": null,
+   "path": "/deployments/ur20-harmon-001/",
+   "organisations": [
+    {
+     "id": "org_harmon",
+     "name": "Harmon",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Universal Robots"
+   ],
+   "robots": [
+    "UR20"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ur20_opw_001",
+   "outcome": null,
+   "path": "/deployments/ur20-opw-001/",
+   "organisations": [
+    {
+     "id": "org_opw_fluid_transfer_solutions",
+     "name": "OPW Fluid Transfer Solutions",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Universal Robots"
+   ],
+   "robots": [
+    "UR20"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ur20_junior_001",
+   "outcome": null,
+   "path": "/deployments/ur20-junior-001/",
+   "organisations": [
+    {
+     "id": "org_junior_k_hlk_rper_gmbh",
+     "name": "Junior Kühlkörper GmbH",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Universal Robots"
+   ],
+   "robots": [
+    "UR20"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mirokai_lyon_001",
+   "outcome": null,
+   "path": "/deployments/mirokai-lyon-001/",
+   "organisations": [
+    {
+     "id": "org_lyon_saint_exup_ry_airport",
+     "name": "Lyon–Saint Exupéry Airport",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Enchanted"
+   ],
+   "robots": [
+    "Mirokai"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mirokai_mather_001",
+   "outcome": null,
+   "path": "/deployments/mirokai-mather-001/",
+   "organisations": [
+    {
+     "id": "org_the_mather",
+     "name": "The Mather",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Enchanted"
+   ],
+   "robots": [
+    "Mirokai"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mirokai_apreh_001",
+   "outcome": null,
+   "path": "/deployments/mirokai-apreh-001/",
+   "organisations": [
+    {
+     "id": "org_apreh",
+     "name": "APREH",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Enchanted"
+   ],
+   "robots": [
+    "Mirokai"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mirokai_girardot_001",
+   "outcome": null,
+   "path": "/deployments/mirokai-girardot-001/",
+   "organisations": [
+    {
+     "id": "org_aphp",
+     "name": "AP-HP (Assistance Publique - Hôpitaux de Paris)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Enchanted"
+   ],
+   "robots": [
+    "Mirokai"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mirokai_icm_001",
+   "outcome": null,
+   "path": "/deployments/mirokai-icm-001/",
+   "organisations": [
+    {
+     "id": "org_institut_du_cancer_de_montpellier",
+     "name": "Institut du Cancer de Montpellier",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Enchanted"
+   ],
+   "robots": [
+    "Mirokai"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mirokai_liveoak_001",
+   "outcome": null,
+   "path": "/deployments/mirokai-liveoak-001/",
+   "organisations": [
+    {
+     "id": "org_live_oak_adult_day_services",
+     "name": "Live Oak Adult Day Services",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Enchanted"
+   ],
+   "robots": [
+    "Mirokai"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robee_santalucia_001",
+   "outcome": null,
+   "path": "/deployments/robee-santalucia-001/",
+   "organisations": [
+    {
+     "id": "org_fondazione_santa_lucia_irccs",
+     "name": "Fondazione Santa Lucia IRCCS",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Oversonic"
+   ],
+   "robots": [
+    "RoBee"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2025-10-01",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_otto1500_danfoss_001",
+   "outcome": null,
+   "path": "/deployments/otto1500-danfoss-001/",
+   "organisations": [
+    {
+     "id": "org_danfoss_power_solutions",
+     "name": "Danfoss Power Solutions",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "OTTO Motors"
+   ],
+   "robots": [
+    "OTTO 1500"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_otto1500_amway_001",
+   "outcome": null,
+   "path": "/deployments/otto1500-amway-001/",
+   "organisations": [
+    {
+     "id": "org_amway",
+     "name": "Amway",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "OTTO Motors"
+   ],
+   "robots": [
+    "OTTO 1500"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mir1200_vibo_001",
+   "outcome": null,
+   "path": "/deployments/mir1200-vibo-001/",
+   "organisations": [
+    {
+     "id": "org_vibo",
+     "name": "Vibo",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Mobile Industrial Robots"
+   ],
+   "robots": [
+    "MiR1200 Pallet Jack"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-05-14",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_bellabot_shell_wrzesnia_001",
+   "outcome": null,
+   "path": "/deployments/bellabot-shell-wrzesnia-001/",
+   "organisations": [
+    {
+     "id": "org_shell_poland",
+     "name": "Shell Poland",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Pudu Robotics"
+   ],
+   "robots": [
+    "BellaBot"
+   ],
+   "countries": [
+    "Poland"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_bellabot_xxxlutz_001",
+   "outcome": null,
+   "path": "/deployments/bellabot-xxxlutz-001/",
+   "organisations": [
+    {
+     "id": "org_xxxlutz",
+     "name": "XXXLutz",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Pudu Robotics"
+   ],
+   "robots": [
+    "BellaBot"
+   ],
+   "countries": [
+    "Austria"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_anymalx_equinor_klab_001",
+   "outcome": null,
+   "path": "/deployments/anymalx-equinor-klab-001/",
+   "organisations": [
+    {
+     "id": "org_equinor",
+     "name": "Equinor",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ANYbotics"
+   ],
+   "robots": [
+    "ANYmal X"
+   ],
+   "countries": [
+    "Norway"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-06-01",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_anymalx_petrobras_001",
+   "outcome": null,
+   "path": "/deployments/anymalx-petrobras-001/",
+   "organisations": [
+    {
+     "id": "org_petrobras",
+     "name": "Petrobras",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ANYbotics"
+   ],
+   "robots": [
+    "ANYmal X"
+   ],
+   "countries": [],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2023-11-20",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_t7amr_iss_adelaide_001",
+   "outcome": null,
+   "path": "/deployments/t7amr-iss-adelaide-001/",
+   "organisations": [
+    {
+     "id": "org_iss",
+     "name": "ISS",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Tennant"
+   ],
+   "robots": [
+    "T7AMR"
+   ],
+   "countries": [
+    "Australia"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_t7amr_walmart_001",
+   "outcome": null,
+   "path": "/deployments/t7amr-walmart-001/",
+   "organisations": [
+    {
+     "id": "org_walmart",
+     "name": "Walmart Inc.",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Tennant"
+   ],
+   "robots": [
+    "T7AMR"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2019-04-10",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_pixmo_westernpost_001",
+   "outcome": null,
+   "path": "/deployments/pixmo-westernpost-001/",
+   "organisations": [
+    {
+     "id": "org_western_post",
+     "name": "Western Post",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Anyware Robotics"
+   ],
+   "robots": [
+    "Pixmo"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-10-04",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_moxi_rgh_001",
+   "outcome": null,
+   "path": "/deployments/moxi-rgh-001/",
+   "organisations": [
+    {
+     "id": "org_rochester_regional_health",
+     "name": "Rochester Regional Health",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Diligent Robotics"
+   ],
+   "robots": [
+    "Moxi"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-10-02",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_moxi_unity_001",
+   "outcome": null,
+   "path": "/deployments/moxi-unity-001/",
+   "organisations": [
+    {
+     "id": "org_rochester_regional_health",
+     "name": "Rochester Regional Health",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Diligent Robotics"
+   ],
+   "robots": [
+    "Moxi"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-10-02",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_kairos_istobal_001",
+   "outcome": null,
+   "path": "/deployments/kairos-istobal-001/",
+   "organisations": [
+    {
+     "id": "org_istobal",
+     "name": "ISTOBAL",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Robotnik"
+   ],
+   "robots": [
+    "RB-KAIROS+"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2025-09-30",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_kairos_lighting_001",
+   "outcome": null,
+   "path": "/deployments/kairos-lighting-001/",
+   "organisations": [
+    {
+     "id": "org_not_disclosed_european_lighting_manufacturer",
+     "name": "Not disclosed (European lighting manufacturer)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Robotnik"
+   ],
+   "robots": [
+    "RB-KAIROS+"
+   ],
+   "countries": [],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2022-12-07",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_anymalx_valhall_001",
+   "outcome": null,
+   "path": "/deployments/anymalx-valhall-001/",
+   "organisations": [
+    {
+     "id": "org_aker_bp",
+     "name": "Aker BP",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ANYbotics"
+   ],
+   "robots": [
+    "ANYmal X"
+   ],
+   "countries": [
+    "Norway"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-11-15",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_m2pro_kobe_001",
+   "outcome": null,
+   "path": "/deployments/m2pro-kobe-001/",
+   "organisations": [
+    {
+     "id": "org_kunimori",
+     "name": "Kunimori Engineering Works",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "CHASING"
+   ],
+   "robots": [
+    "M2 PRO"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-06-30",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_m2pro_singapore_001",
+   "outcome": null,
+   "path": "/deployments/m2pro-singapore-001/",
+   "organisations": [
+    {
+     "id": "org_kunimori",
+     "name": "Kunimori Engineering Works",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "CHASING"
+   ],
+   "robots": [
+    "M2 PRO"
+   ],
+   "countries": [
+    "Singapore"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2023-06-30",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch3_tulsa_001",
+   "outcome": null,
+   "path": "/deployments/stretch3-tulsa-001/",
+   "organisations": [
+    {
+     "id": "org_university_of_tulsa",
+     "name": "University of Tulsa",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Hello Robot"
+   ],
+   "robots": [
+    "Stretch 3"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2025-11-06",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch3_oakland_001",
+   "outcome": null,
+   "path": "/deployments/stretch3-oakland-001/",
+   "organisations": [
+    {
+     "id": "org_oakland_university_and_us_army",
+     "name": "Oakland University and US Army",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Hello Robot"
+   ],
+   "robots": [
+    "Stretch 3"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2025-11-06",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch3_caregiver_001",
+   "outcome": null,
+   "path": "/deployments/stretch3-caregiver-001/",
+   "organisations": [
+    {
+     "id": "org_university_of_illinois_urbana_champaign_and_university_of_waterloo",
+     "name": "University of Illinois Urbana-Champaign and University of Waterloo",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Hello Robot"
+   ],
+   "robots": [
+    "Stretch 3"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2025-11-06",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch3_stanford_001",
+   "outcome": null,
+   "path": "/deployments/stretch3-stanford-001/",
+   "organisations": [
+    {
+     "id": "org_stanford_university",
+     "name": "Stanford University",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Hello Robot"
+   ],
+   "robots": [
+    "Stretch 3"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-03-04",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch3_asu_001",
+   "outcome": null,
+   "path": "/deployments/stretch3-asu-001/",
+   "organisations": [
+    {
+     "id": "org_arizona_state_university",
+     "name": "Arizona State University",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Hello Robot"
+   ],
+   "robots": [
+    "Stretch 3"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-09-02",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_stretch3_gavln_001",
+   "outcome": null,
+   "path": "/deployments/stretch3-gavln-001/",
+   "organisations": [
+    {
+     "id": "org_ga_vln_research_team",
+     "name": "GA-VLN research team",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Hello Robot"
+   ],
+   "robots": [
+    "Stretch 3"
+   ],
+   "countries": [],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-09-02",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_calvin_sapa_001",
+   "outcome": null,
+   "path": "/deployments/calvin-sapa-001/",
+   "organisations": [
+    {
+     "id": "org_sapa",
+     "name": "SAPA",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Wandercraft"
+   ],
+   "robots": [
+    "Calvin"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2025-11-12",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_sipivt_unitree_training",
+   "outcome": null,
+   "path": "/deployments/sipivt-unitree-training/",
+   "organisations": [
+    {
+     "id": "org_sipivt",
+     "name": "Suzhou Industrial Park Institute of Vocational Technology",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "G1",
+    "Go2"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-06-24",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_spot_hyundai_group_001",
+   "outcome": null,
+   "path": "/deployments/spot-hyundai-group-001/",
+   "organisations": [
+    {
+     "id": "org_hyundai_motor_group",
+     "name": "Hyundai Motor Group",
+     "role": "customer_investor"
+    }
+   ],
+   "suppliers": [
+    "Boston Dynamics"
+   ],
+   "robots": [
+    "Spot"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-04-03",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_otto1500_ca_001",
+   "outcome": null,
+   "path": "/deployments/otto1500-ca-001/",
+   "organisations": [
+    {
+     "id": "org_not_disclosed_conveyor_automation_technologies_customer",
+     "name": "Not disclosed (Conveyor & Automation Technologies customer)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "OTTO Motors"
+   ],
+   "robots": [
+    "OTTO 1500"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

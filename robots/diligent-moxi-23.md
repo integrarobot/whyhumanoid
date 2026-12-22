@@ -52,6 +52,11 @@ Ask which generation is supplied: Moxi 2.0, unveiled in October 2025, uses NVIDI
 - [Children's Hospital Los Angeles](https://whyhumanoid.com/deployments/diligent-moxi-chla/)
 - [Northwestern Medicine](https://whyhumanoid.com/deployments/diligent-moxi-northwestern-memorial/)
 - [Medical City Healthcare](https://whyhumanoid.com/deployments/moxi-medical-city-dallas/)
+- [Texas Health Resources](https://whyhumanoid.com/deployments/moxi-texas-dallas-001/)
+- [Antelope Valley Medical Center](https://whyhumanoid.com/deployments/moxi-avmc-001/)
+- [Rochester Regional Health](https://whyhumanoid.com/deployments/moxi-rochester-001/)
+- [Rochester Regional Health](https://whyhumanoid.com/deployments/moxi-rgh-001/)
+- [Rochester Regional Health](https://whyhumanoid.com/deployments/moxi-unity-001/)
 
 ## Sources and checks
 

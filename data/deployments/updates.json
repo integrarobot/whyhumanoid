@@ -2,20 +2,50 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-22T06:45:44.904Z",
+ "exported_at": "2026-12-22T08:59:29.782Z",
  "counts": {
-  "updates": 248,
-  "cases": 139,
+  "updates": 348,
+  "cases": 223,
   "product_updates": 7,
   "published": 7,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_iP_7NgDi0mAFx9Ha",
-  "at": "2026-12-22T06:52:13.000Z",
+  "import_run": "imp_L1aZIhbbOf1j9IP4",
+  "at": "2026-12-22T09:04:49.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
+  {
+   "update_id": "du_010bbb798f19",
+   "deployment_id": "dep_ab_inbev_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ab_inbev_spot_001"
+   ],
+   "source_publication_dates": [
+    "2024-01-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_3db5e9d7360f",
+   "deployment_id": "dep_acciona_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_acciona_spot_001"
+   ],
+   "source_publication_dates": [
+    "2021-11-05"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
   {
    "update_id": "du_da8e447f1d53",
    "deployment_id": "dep_aeirobot_kgsteel_dangjin_2026",
@@ -330,6 +360,21 @@
    ],
    "source_publication_dates": [
     "2026-07-11"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_55425c946d45",
+   "deployment_id": "dep_agibot_longcheer_nanchang_2026",
+   "change_types": [
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_agibot_longcheer_018"
+   ],
+   "source_publication_dates": [
+    "2026-11-26"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -934,6 +979,51 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_c56675713391",
+   "deployment_id": "dep_anymalx_equinor_klab_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_anymalx_equinor_klab_001"
+   ],
+   "source_publication_dates": [
+    "2023-06-01"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_e056285753ed",
+   "deployment_id": "dep_anymalx_petrobras_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_anymalx_petrobras_001"
+   ],
+   "source_publication_dates": [
+    "2023-11-20"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_db1d49ed0b44",
+   "deployment_id": "dep_anymalx_valhall_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_anymalx_valhall_001"
+   ],
+   "source_publication_dates": [
+    "2023-11-15"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_91c9f222a299",
    "deployment_id": "dep_apptronik_apollo2_mercedes_sindelfingen_2026",
    "change_types": [
@@ -959,6 +1049,36 @@
    ],
    "source_publication_dates": [
     "2026-11-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_c9c62a23b578",
+   "deployment_id": "dep_apptronik_jabil_pilot_2025",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_apptronik_jabil_001"
+   ],
+   "source_publication_dates": [
+    "2025-02-25"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_b2469ca59bf5",
+   "deployment_id": "dep_apptronik_jabil_pilot_2025",
+   "change_types": [
+    "documented_stage_change"
+   ],
+   "record_ids": [
+    "rec_apptronik_jabil_002"
+   ],
+   "source_publication_dates": [
+    "2026-03-26"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -1021,6 +1141,66 @@
    ],
    "source_publication_dates": [
     "2026-11-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_05f5585a1619",
+   "deployment_id": "dep_ash_grove_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ash_grove_spot_001"
+   ],
+   "source_publication_dates": [
+    "2025-02-25"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_6cf49d1886eb",
+   "deployment_id": "dep_asus_gallop_ems_packing_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_asus_asus_001"
+   ],
+   "source_publication_dates": [
+    "2026-11-13"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_fddba810bb0c",
+   "deployment_id": "dep_asus_gallop_ems_packing_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_asus_asus_002"
+   ],
+   "source_publication_dates": [
+    "2026-11-13"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_155d372e1a3b",
+   "deployment_id": "dep_asus_gallop_ems_packing_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_asus_asus_003"
+   ],
+   "source_publication_dates": [
+    "2026-11-16"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -1097,6 +1277,21 @@
    ],
    "source_publication_dates": [
     "2026-04-21"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_5bb75d5f8d78",
+   "deployment_id": "dep_basf_anymal",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_basf_anymal_001"
+   ],
+   "source_publication_dates": [
+    "2023-08-04"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -1357,6 +1552,32 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_a5570e9a65fc",
+   "deployment_id": "dep_bellabot_shell_wrzesnia_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_bellabot_shell_wrzesnia_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_721cbc002977",
+   "deployment_id": "dep_bellabot_xxxlutz_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_bellabot_xxxlutz_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_e4b6ee546d4e",
    "deployment_id": "dep_bms_medra_protein_lab",
    "change_types": [
@@ -1372,6 +1593,67 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_eb78ebb02d01",
+   "deployment_id": "dep_bmw_group_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_bmw_group_spot_001"
+   ],
+   "source_publication_dates": [
+    "2024-07-01"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_3428f6e0eb21",
+   "deployment_id": "dep_caltrans_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_caltrans_spot_001"
+   ],
+   "source_publication_dates": [
+    "2026-04-08"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_a04b5941137b",
+   "deployment_id": "dep_calvin_sapa_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_calvin_sapa_001",
+    "rec_calvin_sapa_002"
+   ],
+   "source_publication_dates": [
+    "2025-11-12"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_68584894134e",
+   "deployment_id": "dep_cargill_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cargill_spot_001"
+   ],
+   "source_publication_dates": [
+    "2025-06-17"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_da36d53b0bf5",
    "deployment_id": "dep_caterpillar_fieldai_inspection",
    "change_types": [
@@ -1382,6 +1664,21 @@
    ],
    "source_publication_dates": [
     "2026-09-02"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_12b386980a40",
+   "deployment_id": "dep_ccep_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ccep_spot_001"
+   ],
+   "source_publication_dates": [
+    "2026-07-08"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -1717,6 +2014,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_e2be99db039f",
+   "deployment_id": "dep_dominion_energy_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_dominion_energy_spot_001"
+   ],
+   "source_publication_dates": [
+    "2022-10-19"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_dba83b1be51b",
    "deployment_id": "dep_doordash_air_northern_california",
    "change_types": [
@@ -2038,6 +2350,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_9d97e2813734",
+   "deployment_id": "dep_galbot_familymart_dinghao_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_galbot_familymart_dinghao_001"
+   ],
+   "source_publication_dates": [
+    "2026-04-17"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_214a312a5121",
    "deployment_id": "dep_galbot_meituan_ciftis_2024",
    "change_types": [
@@ -2336,6 +2663,66 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_d3681a5a3a24",
+   "deployment_id": "dep_hexagon_aeon_schaeffler_erlangen_gym_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_hexagon_schaeffler_gym_002"
+   ],
+   "source_publication_dates": [
+    "2026-08-19"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_dd7320467518",
+   "deployment_id": "dep_hexagon_aeon_schaeffler_erlangen_gym_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_hexagon_schaeffler_gym_001"
+   ],
+   "source_publication_dates": [
+    "2026-10-15"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_54ea8fef768a",
+   "deployment_id": "dep_hexagon_aeon_schaeffler_erlangen_gym_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_hexagon_schaeffler_gym_003"
+   ],
+   "source_publication_dates": [
+    "2026-12-18"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_042f6de4f527",
+   "deployment_id": "dep_hpa_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_hpa_spot_001"
+   ],
+   "source_publication_dates": [
+    "2024-01-18"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_a4bbb6fa23ef",
    "deployment_id": "dep_humanoid_siemens_erlangen_2026",
    "change_types": [
@@ -2386,6 +2773,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_898811408220",
+   "deployment_id": "dep_humanoid_siemens_erlangen_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_humanoid_siemens_010"
+   ],
+   "source_publication_dates": [
+    "2026-04-16"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_9144f823b768",
    "deployment_id": "dep_humanoid_siemens_erlangen_2026",
    "change_types": [
@@ -2404,6 +2806,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_5d5d586b335f",
+   "deployment_id": "dep_j_power_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_j_power_spot_001"
+   ],
+   "source_publication_dates": [
+    "2025-05-08"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_52c608aff628",
    "deployment_id": "dep_jpmorgan_ripcord_lockbox",
    "change_types": [
@@ -2414,6 +2831,81 @@
    ],
    "source_publication_dates": [
     "2026-05-27"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_7b1e3cb286dc",
+   "deployment_id": "dep_kairos_istobal_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_kairos_istobal_001"
+   ],
+   "source_publication_dates": [
+    "2025-09-30"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_92f34781eec1",
+   "deployment_id": "dep_kairos_lighting_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_kairos_lighting_001"
+   ],
+   "source_publication_dates": [
+    "2022-12-07"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_3be369b14ef4",
+   "deployment_id": "dep_kepler_k2_saicgm_shanghai",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_kepler_saicgm_001"
+   ],
+   "source_publication_dates": [
+    "2025-04-28"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_d980adb68d70",
+   "deployment_id": "dep_kepler_k2_saicgm_shanghai",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_kepler_saicgm_002"
+   ],
+   "source_publication_dates": [
+    "2025-12-12"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_92df015b23c8",
+   "deployment_id": "dep_kia_georgia_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_kia_georgia_spot_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-14"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -2449,6 +2941,21 @@
    ],
    "origin": "product_update",
    "first_published_at": "2026-12-21T14:11:41.000Z"
+  },
+  {
+   "update_id": "du_63d65797e995",
+   "deployment_id": "dep_kirin_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_kirin_spot_001"
+   ],
+   "source_publication_dates": [
+    "2026-10-08"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
   },
   {
    "update_id": "du_1734146c87de",
@@ -2539,6 +3046,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_bbc56f6edaef",
+   "deployment_id": "dep_lkab_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_lkab_spot_001"
+   ],
+   "source_publication_dates": [
+    "2022-10-12"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_1e2355306637",
    "deployment_id": "dep_locus_gxo_roermond_gbbrands_2026",
    "change_types": [
@@ -2570,6 +3092,36 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_c847152fc9f4",
+   "deployment_id": "dep_m2pro_kobe_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_m2pro_kobe_001"
+   ],
+   "source_publication_dates": [
+    "2023-06-30"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_f4dffc9bf172",
+   "deployment_id": "dep_m2pro_singapore_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_m2pro_singapore_001"
+   ],
+   "source_publication_dates": [
+    "2023-06-30"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_7105b2daac52",
    "deployment_id": "dep_macys_china_grove",
    "change_types": [
@@ -2595,6 +3147,21 @@
    ],
    "source_publication_dates": [
     "2026-04-16"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_4d0f9307ebf5",
+   "deployment_id": "dep_michelin_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_michelin_spot_001"
+   ],
+   "source_publication_dates": [
+    "2024-10-23"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -2676,6 +3243,129 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_a27f64872888",
+   "deployment_id": "dep_mir1200_vibo_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mir1200_vibo_001"
+   ],
+   "source_publication_dates": [
+    "2026-05-14"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_468efc20c1e3",
+   "deployment_id": "dep_mirokai_apreh_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mirokai_apreh_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_cf4a3f47685c",
+   "deployment_id": "dep_mirokai_girardot_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mirokai_girardot_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_1c357cfe4a77",
+   "deployment_id": "dep_mirokai_icm_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mirokai_icm_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_bf49a3232bcc",
+   "deployment_id": "dep_mirokai_liveoak_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mirokai_liveoak_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_7f3de6991cf9",
+   "deployment_id": "dep_mirokai_lyon_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mirokai_lyon_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_9a87453fa127",
+   "deployment_id": "dep_mirokai_mather_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mirokai_mather_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_361419107950",
+   "deployment_id": "dep_montgomery_pa_spot_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_montgomery_pa_spot_001"
+   ],
+   "source_publication_dates": [
+    "2024-10-22"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_bb70dc6cbe99",
+   "deployment_id": "dep_moxi_avmc_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_moxi_avmc_001"
+   ],
+   "source_publication_dates": [
+    "2023-12-07"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_2e66e0657540",
    "deployment_id": "dep_moxi_medical_city_dallas",
    "change_types": [
@@ -2686,6 +3376,141 @@
    ],
    "source_publication_dates": [
     "2020-12-20"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_7268b80b396c",
+   "deployment_id": "dep_moxi_rgh_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_moxi_rgh_001"
+   ],
+   "source_publication_dates": [
+    "2023-10-02"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_c260e4332ecf",
+   "deployment_id": "dep_moxi_rochester_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_moxi_rochester_001"
+   ],
+   "source_publication_dates": [
+    "2025-07-16"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_2ba951d1919c",
+   "deployment_id": "dep_moxi_texas_dallas_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_moxi_texas_dallas_001"
+   ],
+   "source_publication_dates": [
+    "2018-09-18"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_346c28095889",
+   "deployment_id": "dep_moxi_unity_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_moxi_unity_001"
+   ],
+   "source_publication_dates": [
+    "2023-10-02"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_30cbba3b3ea7",
+   "deployment_id": "dep_national_grid_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_national_grid_spot_002"
+   ],
+   "source_publication_dates": [
+    "2020-11-11"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_8fe2dde672e6",
+   "deployment_id": "dep_national_grid_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_national_grid_spot_001"
+   ],
+   "source_publication_dates": [
+    "2023-07-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_638d5c557032",
+   "deployment_id": "dep_nestle_purina_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_nestle_purina_spot_001"
+   ],
+   "source_publication_dates": [
+    "2023-10-30"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_e52b0c8d7dbc",
+   "deployment_id": "dep_neura_bitzer_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_neura_bitzer_001"
+   ],
+   "source_publication_dates": [
+    "2025-11-05"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_aba3b1d361eb",
+   "deployment_id": "dep_neura_samho_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_neura_samho_001"
+   ],
+   "source_publication_dates": [
+    "2025-07-01"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -2781,6 +3606,21 @@
    ],
    "source_publication_dates": [
     "2026-03-19"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_d2878b3f2722",
+   "deployment_id": "dep_novo_nordisk_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_novo_nordisk_spot_001"
+   ],
+   "source_publication_dates": [
+    "2024-07-01"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -3076,6 +3916,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_a8d315b67da9",
+   "deployment_id": "dep_opg_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_opg_spot_001"
+   ],
+   "source_publication_dates": [
+    "2023-07-26"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_4533c9aaa5e9",
    "deployment_id": "dep_osaro_zenni_novato",
    "change_types": [
@@ -3104,6 +3959,60 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_84131f2f668f",
+   "deployment_id": "dep_oswego_county_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_oswego_county_spot_001"
+   ],
+   "source_publication_dates": [
+    "2026-02-11"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_6493f6ee8af6",
+   "deployment_id": "dep_otto1500_amway_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_otto1500_amway_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_9d9e215462e9",
+   "deployment_id": "dep_otto1500_ca_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_otto1500_ca_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_6d6d7c66f3a1",
+   "deployment_id": "dep_otto1500_danfoss_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_otto1500_danfoss_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_966bf1b31011",
    "deployment_id": "dep_pdm_produce_laserweeder",
    "change_types": [
@@ -3113,6 +4022,66 @@
     "rec_pdm_produce_laserweeder_95a8a8"
    ],
    "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_9e35d3f7b91c",
+   "deployment_id": "dep_petronas_anymal",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_petronas_anymal_001"
+   ],
+   "source_publication_dates": [
+    "2021-01-22"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_67a340e75120",
+   "deployment_id": "dep_pixmo_westernpost_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_pixmo_westernpost_001"
+   ],
+   "source_publication_dates": [
+    "2026-10-04"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_c6023df8490a",
+   "deployment_id": "dep_pomerleau_spot_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_pomerleau_spot_001"
+   ],
+   "source_publication_dates": [
+    "2021-03-08"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_ec6938040163",
+   "deployment_id": "dep_posco_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_posco_spot_001"
+   ],
+   "source_publication_dates": [
+    "2025-04-07"
+   ],
    "origin": "historical_backfill",
    "first_published_at": null
   },
@@ -3147,6 +4116,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_2c635ee07390",
+   "deployment_id": "dep_ratp_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ratp_spot_001"
+   ],
+   "source_publication_dates": [
+    "2023-03-29"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_751aca2373aa",
    "deployment_id": "dep_richtech_adam_las_vegas",
    "change_types": [
@@ -3157,6 +4141,21 @@
    ],
    "source_publication_dates": [
     "2025-06-17"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_a468b3e9712d",
+   "deployment_id": "dep_robee_santalucia_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_robee_santalucia_001"
+   ],
+   "source_publication_dates": [
+    "2025-10-01"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -3422,6 +4421,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_92d74f733e6a",
+   "deployment_id": "dep_sellafield_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_sellafield_spot_001"
+   ],
+   "source_publication_dates": [
+    "2026-01-29"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_6a69c13e09a1",
    "deployment_id": "dep_series_uri_harvard_campaign",
    "change_types": [
@@ -3477,6 +4491,36 @@
    ],
    "source_publication_dates": [
     "2026-08-04"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_9005e7389768",
+   "deployment_id": "dep_sipivt_unitree_training",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_sipivt_g1_001"
+   ],
+   "source_publication_dates": [
+    "2026-06-24"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_f303bc7623a7",
+   "deployment_id": "dep_sipivt_unitree_training",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_sipivt_go2_001"
+   ],
+   "source_publication_dates": [
+    "2026-06-24"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -3604,6 +4648,36 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_33e95d678adb",
+   "deployment_id": "dep_spot_hyundai_group_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_spot_hyundai_group_001"
+   ],
+   "source_publication_dates": [
+    "2025-04-03"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_5bb66452575b",
+   "deployment_id": "dep_st_engineering_mras_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_st_engineering_mras_spot_001"
+   ],
+   "source_publication_dates": [
+    "2026-02-18"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_72a27cd7fc5c",
    "deployment_id": "dep_starship_george_mason_fairfax",
    "change_types": [
@@ -3619,6 +4693,187 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_c723cd557b13",
+   "deployment_id": "dep_stretch3_asu_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch3_asu_001"
+   ],
+   "source_publication_dates": [
+    "2026-09-02"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_8e1091a0b130",
+   "deployment_id": "dep_stretch3_caregiver_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch3_caregiver_001"
+   ],
+   "source_publication_dates": [
+    "2025-11-06"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_1f60ba0dc751",
+   "deployment_id": "dep_stretch3_gavln_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch3_gavln_001"
+   ],
+   "source_publication_dates": [
+    "2026-09-02"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_09612cfcace6",
+   "deployment_id": "dep_stretch3_oakland_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch3_oakland_001"
+   ],
+   "source_publication_dates": [
+    "2025-11-06"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_82fc1b033afb",
+   "deployment_id": "dep_stretch3_stanford_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch3_stanford_001"
+   ],
+   "source_publication_dates": [
+    "2026-03-04"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_fa47cd2f4497",
+   "deployment_id": "dep_stretch3_tulsa_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch3_tulsa_001"
+   ],
+   "source_publication_dates": [
+    "2025-11-06"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_e5c37f9c11fc",
+   "deployment_id": "dep_stretch_arvato_louisville_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch_arvato_louisville_001",
+    "rec_stretch_arvato_louisville_002"
+   ],
+   "source_publication_dates": [
+    "2024-10-29"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_6997a886371e",
+   "deployment_id": "dep_stretch_gap_gallatin_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch_gap_gallatin_001"
+   ],
+   "source_publication_dates": [
+    "2025-03-26"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_83a49e280159",
+   "deployment_id": "dep_stretch_nfi_savannah_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_stretch_nfi_savannah_001",
+    "rec_stretch_nfi_savannah_002"
+   ],
+   "source_publication_dates": [
+    "2022-08-30",
+    "2022-08-31"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_8087cc7585b4",
+   "deployment_id": "dep_stretch_nfi_savannah_001",
+   "change_types": [
+    "documented_stage_change"
+   ],
+   "record_ids": [
+    "rec_stretch_nfi_savannah_003"
+   ],
+   "source_publication_dates": [
+    "2024-01-16"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_5dcd2fc60eac",
+   "deployment_id": "dep_t7amr_iss_adelaide_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_t7amr_iss_adelaide_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_0556a8af535f",
+   "deployment_id": "dep_t7amr_walmart_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_t7amr_walmart_001"
+   ],
+   "source_publication_dates": [
+    "2019-04-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_2212a262dd02",
    "deployment_id": "dep_target_auto_rebin_network",
    "change_types": [
@@ -3629,6 +4884,21 @@
    ],
    "source_publication_dates": [
     "2021-03-02"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_ab710a2c4061",
+   "deployment_id": "dep_tepco_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_tepco_spot_001"
+   ],
+   "source_publication_dates": [
+    "2023-10-10"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
@@ -3664,6 +4934,111 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_2fa1b03c4d92",
+   "deployment_id": "dep_ubtech_zeekr_5g_factory",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ubtech_zeekr_001"
+   ],
+   "source_publication_dates": [
+    "2024-08-05"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_e0e1fe594810",
+   "deployment_id": "dep_ubtech_zeekr_5g_factory",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ubtech_zeekr_002"
+   ],
+   "source_publication_dates": [
+    "2025-03-03"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_fa0197d063e9",
+   "deployment_id": "dep_ubtech_zeekr_5g_factory",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ubtech_zeekr_006"
+   ],
+   "source_publication_dates": [
+    "2025-03-03"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_10550faefc25",
+   "deployment_id": "dep_ubtech_zeekr_5g_factory",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ubtech_zeekr_003"
+   ],
+   "source_publication_dates": [
+    "2025-04-23"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_31d29ee766f7",
+   "deployment_id": "dep_ubtech_zeekr_5g_factory",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ubtech_zeekr_004"
+   ],
+   "source_publication_dates": [
+    "2025-04-23"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_ecc02561aa50",
+   "deployment_id": "dep_ubtech_zeekr_5g_factory",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ubtech_zeekr_005"
+   ],
+   "source_publication_dates": [
+    "2026-03-05"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_5aa03902c46e",
+   "deployment_id": "dep_umd_go2",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_umd_go2_001"
+   ],
+   "source_publication_dates": [
+    "2026-09-18"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_22ad592be1b9",
    "deployment_id": "dep_ups_pickle_trailer_unloading",
    "change_types": [
@@ -3694,6 +5069,59 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_2aa21ce07770",
+   "deployment_id": "dep_ur20_harmon_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ur20_harmon_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_4118eeae4e39",
+   "deployment_id": "dep_ur20_junior_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ur20_junior_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_03b47a4d2f4a",
+   "deployment_id": "dep_ur20_opw_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ur20_opw_001"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_23ee51259002",
+   "deployment_id": "dep_ur20_ornua_001",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_ur20_ornua_001",
+    "rec_ur20_ornua_002"
+   ],
+   "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_bb03b34a94d3",
    "deployment_id": "dep_valdres_skog_norway",
    "change_types": [
@@ -3703,6 +5131,21 @@
     "rec_valdres_skog_norway_7b0b9e"
    ],
    "source_publication_dates": [],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_17fbf87371e5",
+   "deployment_id": "dep_vale_anymal",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_vale_anymal_001"
+   ],
+   "source_publication_dates": [
+    "2021-08-17"
+   ],
    "origin": "historical_backfill",
    "first_published_at": null
   },
@@ -3762,6 +5205,36 @@
    ],
    "source_publication_dates": [
     "2025-01-28"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_63bcba33c2e8",
+   "deployment_id": "dep_wien_energie_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_wien_energie_spot_001"
+   ],
+   "source_publication_dates": [
+    "2024-01-29"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_3dee347faa9f",
+   "deployment_id": "dep_woodside_spot",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_woodside_spot_001"
+   ],
+   "source_publication_dates": [
+    "2023-10-10"
    ],
    "origin": "historical_backfill",
    "first_published_at": null

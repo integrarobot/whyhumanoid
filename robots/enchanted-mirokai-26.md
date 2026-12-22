@@ -47,6 +47,12 @@ Maker in judicial liquidation with continued activity after failing to close its
 ## Public deployment cases
 
 - [AP-HP (Assistance Publique - Hôpitaux de Paris)](https://whyhumanoid.com/deployments/enchanted-mirokai-aphp/)
+- [Lyon–Saint Exupéry Airport](https://whyhumanoid.com/deployments/mirokai-lyon-001/)
+- [The Mather](https://whyhumanoid.com/deployments/mirokai-mather-001/)
+- [APREH](https://whyhumanoid.com/deployments/mirokai-apreh-001/)
+- [AP-HP (Assistance Publique - Hôpitaux de Paris)](https://whyhumanoid.com/deployments/mirokai-girardot-001/)
+- [Institut du Cancer de Montpellier](https://whyhumanoid.com/deployments/mirokai-icm-001/)
+- [Live Oak Adult Day Services](https://whyhumanoid.com/deployments/mirokai-liveoak-001/)
 
 ## Sources and checks
 

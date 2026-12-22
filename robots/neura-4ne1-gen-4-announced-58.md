@@ -50,6 +50,8 @@ The 180 cm / 80 kg figures are not confirmed for Gen 4; request signed configura
 
 - [Schaeffler](https://whyhumanoid.com/deployments/neura-schaeffler-global-2025/)
 - [Technical University of Munich (TUM)](https://whyhumanoid.com/deployments/neura-tum-robogym-gen4-2026/)
+- [BITZER](https://whyhumanoid.com/deployments/neura-bitzer-001/)
+- [HD Hyundai Samho](https://whyhumanoid.com/deployments/neura-samho-001/)
 
 ## Sources and checks
 

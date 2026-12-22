@@ -49,6 +49,7 @@ Work without barriers depends on a safety system the maker calls certifiable, no
 ## Public deployment cases
 
 - [Renault Group](https://whyhumanoid.com/deployments/wandercraft-calvin-renault-douai/)
+- [SAPA](https://whyhumanoid.com/deployments/calvin-sapa-001/)
 
 ## Sources and checks
 

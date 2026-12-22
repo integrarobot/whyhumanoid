@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-22T06:45:44.904Z",
+   "snapshot": "2026-12-22T08:59:29.782Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 324,
-  "humanoid": 131,
-  "other": 67,
-  "both": 2,
+  "all": 403,
+  "humanoid": 148,
+  "other": 130,
+  "both": 3,
   "not_established": 128,
-  "deployment_cases": 296,
+  "deployment_cases": 375,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -700,8 +700,8 @@
    "deployment_case": {
     "deployment_id": "dep_humanoid_siemens_erlangen_2026",
     "path": "/deployments/humanoid-siemens-erlangen-2026/",
-    "records": 9,
-    "sources": 3,
+    "records": 10,
+    "sources": 4,
     "reported_by": "Reported by the customer or operator"
    },
    "other_robots_cases": [],
@@ -1055,8 +1055,8 @@
    "deployment_case": {
     "deployment_id": "dep_agibot_longcheer_nanchang_2026",
     "path": "/deployments/agibot-longcheer-nanchang-2026/",
-    "records": 17,
-    "sources": 8,
+    "records": 18,
+    "sources": 9,
     "reported_by": "Reported by the customer or operator"
    },
    "other_robots_cases": [],
@@ -4111,8 +4111,8 @@
    "deployment_case": {
     "deployment_id": "dep_apptronik_jabil_pilot_2025",
     "path": "/deployments/apptronik-jabil-pilot-2025/",
-    "records": 1,
-    "sources": 1,
+    "records": 2,
+    "sources": 2,
     "reported_by": "Reported by the customer or operator"
    },
    "other_robots_cases": [],
@@ -4157,13 +4157,13 @@
     "Not disclosed or not confirmed"
    ],
    "status": {
-    "key": "ann",
-    "label": "Announced",
-    "as_of": "2025-02-25",
-    "as_recorded": "Announced (planned or agreed)"
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-03-26",
+    "as_recorded": "Testing or demonstration"
    },
    "first_date": "2025-02-25",
-   "last_date": "2025-02-25"
+   "last_date": "2026-03-26"
   },
   {
    "entry_id": "dep_figure_catalyst_reno",
@@ -5273,8 +5273,8 @@
    "deployment_case": {
     "deployment_id": "dep_asus_gallop_ems_packing_2026",
     "path": "/deployments/asus-gallop-ems-packing-2026/",
-    "records": 2,
-    "sources": 1,
+    "records": 3,
+    "sources": 2,
     "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],
@@ -5330,11 +5330,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2026-11-13",
+    "as_of": "2026-11-16",
     "as_recorded": "Testing or demonstration"
    },
    "first_date": "2026-11-13",
-   "last_date": "2026-11-13"
+   "last_date": "2026-11-16"
   },
   {
    "entry_id": "dep_robotera_chinapost_guangdong_2026",
@@ -5846,13 +5846,13 @@
   {
    "entry_id": "dep_ubtech_zeekr_5g_factory",
    "kind": "deployment_case",
-   "title": "ZEEKR (Geely) · Ubtech Walker S Lite; Ubtech Walker S1",
+   "title": "ZEEKR (Geely) · Ubtech Walker S Lite; Ubtech Walker S1; Ubtech Walker S2",
    "path": "/deployments/ubtech-zeekr-5g-factory/",
    "deployment_case": {
     "deployment_id": "dep_ubtech_zeekr_5g_factory",
     "path": "/deployments/ubtech-zeekr-5g-factory/",
-    "records": 4,
-    "sources": 3,
+    "records": 6,
+    "sources": 5,
     "reported_by": "Reported by the media"
    },
    "other_robots_cases": [],
@@ -5875,12 +5875,28 @@
      "other_robots_model_id": null
     },
     {
+     "name": "Ubtech Walker S2",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
      "name": "Walker S1 by Ubtech",
      "scope": "humanoid",
      "families": [
       "humanoid"
      ],
      "page": "/humanoids/ubtech-walker-s1-91/",
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Walker S2 by Ubtech",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/ubtech-walker-s2-142/",
      "other_robots_model_id": null
     }
    ],
@@ -5892,7 +5908,7 @@
     {
      "scope": "humanoid",
      "basis": "catalogue_relation",
-     "ref": "91",
+     "ref": "91, 142",
      "evidence": "documented"
     }
    ],
@@ -5925,11 +5941,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2025-04-23",
-    "as_recorded": "Pilot"
+    "as_of": "2026-03-05",
+    "as_recorded": "Testing or demonstration"
    },
    "first_date": "2024-08-05",
-   "last_date": "2025-04-23"
+   "last_date": "2026-03-05"
   },
   {
    "entry_id": "dep_ubtech_walker_s1_byd_changsha",
@@ -6894,9 +6910,9 @@
    "deployment_case": {
     "deployment_id": "dep_kepler_k2_saicgm_shanghai",
     "path": "/deployments/kepler-k2-saicgm-shanghai/",
-    "records": 1,
-    "sources": 1,
-    "reported_by": "Reported by the vendor"
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the media"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -6956,11 +6972,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2025-04-28",
+    "as_of": "2025-12-12",
     "as_recorded": "Testing or demonstration"
    },
    "first_date": "2025-04-28",
-   "last_date": "2025-04-28"
+   "last_date": "2025-12-12"
   },
   {
    "entry_id": "dep_leju_kuavo_zhaofeng_hangzhou",
@@ -9014,8 +9030,8 @@
    "deployment_case": {
     "deployment_id": "dep_hexagon_aeon_schaeffler_erlangen_gym_2026",
     "path": "/deployments/hexagon-aeon-schaeffler-erlangen-gym-2026/",
-    "records": 2,
-    "sources": 2,
+    "records": 3,
+    "sources": 3,
     "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],
@@ -9071,11 +9087,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2026-10-15",
+    "as_of": "2026-12-18",
     "as_recorded": "Testing or demonstration"
    },
    "first_date": "2026-08-19",
-   "last_date": "2026-10-15"
+   "last_date": "2026-12-18"
   },
   {
    "entry_id": "dep_humanoid_schaeffler_erlangen_poc_2025",
@@ -18664,6 +18680,5321 @@
    },
    "first_date": "2020",
    "last_date": "2020-01-03"
+  },
+  {
+   "entry_id": "dep_ab_inbev_spot",
+   "kind": "deployment_case",
+   "title": "AB InBev · Boston Dynamics Spot",
+   "path": "/deployments/ab-inbev-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_ab_inbev_spot",
+    "path": "/deployments/ab-inbev-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "AB InBev"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_and_beverage"
+   ],
+   "countries": [
+    "Belgium"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2024-01-10",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2024-01-10",
+   "last_date": "2024-01-10"
+  },
+  {
+   "entry_id": "dep_acciona_spot",
+   "kind": "deployment_case",
+   "title": "Acciona · Boston Dynamics Spot",
+   "path": "/deployments/acciona-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_acciona_spot",
+    "path": "/deployments/acciona-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Acciona"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "construction"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2021-11-05",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2021-11-05",
+   "last_date": "2021-11-05"
+  },
+  {
+   "entry_id": "dep_sellafield_spot",
+   "kind": "deployment_case",
+   "title": "Sellafield Ltd · Boston Dynamics Spot",
+   "path": "/deployments/sellafield-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_sellafield_spot",
+    "path": "/deployments/sellafield-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Sellafield Ltd"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "nuclear"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-01-29",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-01-29",
+   "last_date": "2026-01-29"
+  },
+  {
+   "entry_id": "dep_umd_go2",
+   "kind": "deployment_case",
+   "title": "University of Maryland · Unitree Go2",
+   "path": "/deployments/umd-go2/",
+   "deployment_case": {
+    "deployment_id": "dep_umd_go2",
+    "path": "/deployments/umd-go2/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "University of Maryland"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Go2",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/unitree-go2/",
+     "other_robots_model_id": "OR-M-UNITREE-GO2"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Go2",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-09-18",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-09-18",
+   "last_date": "2026-09-18"
+  },
+  {
+   "entry_id": "dep_opg_spot",
+   "kind": "deployment_case",
+   "title": "Ontario Power Generation · Boston Dynamics Spot",
+   "path": "/deployments/opg-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_opg_spot",
+    "path": "/deployments/opg-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Ontario Power Generation"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-07-26",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-07-26",
+   "last_date": "2023-07-26"
+  },
+  {
+   "entry_id": "dep_nestle_purina_spot",
+   "kind": "deployment_case",
+   "title": "Nestlé Purina · Boston Dynamics Spot",
+   "path": "/deployments/nestle-purina-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_nestle_purina_spot",
+    "path": "/deployments/nestle-purina-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Nestlé Purina"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2023-10-30",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2023-10-30",
+   "last_date": "2023-10-30"
+  },
+  {
+   "entry_id": "dep_national_grid_spot",
+   "kind": "deployment_case",
+   "title": "National Grid · Boston Dynamics Spot",
+   "path": "/deployments/national-grid-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_national_grid_spot",
+    "path": "/deployments/national-grid-spot/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "National Grid"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2023-07-10",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2020-11-11",
+   "last_date": "2023-07-10"
+  },
+  {
+   "entry_id": "dep_novo_nordisk_spot",
+   "kind": "deployment_case",
+   "title": "Novo Nordisk · Boston Dynamics Spot",
+   "path": "/deployments/novo-nordisk-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_novo_nordisk_spot",
+    "path": "/deployments/novo-nordisk-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Novo Nordisk"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "pharmaceuticals"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2024-07-01",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2024-07-01",
+   "last_date": "2024-07-01"
+  },
+  {
+   "entry_id": "dep_lkab_spot",
+   "kind": "deployment_case",
+   "title": "LKAB · Boston Dynamics Spot",
+   "path": "/deployments/lkab-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_lkab_spot",
+    "path": "/deployments/lkab-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "LKAB"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "mining"
+   ],
+   "countries": [
+    "Sweden"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2022-10-12",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2022-10-12",
+   "last_date": "2022-10-12"
+  },
+  {
+   "entry_id": "dep_dominion_energy_spot",
+   "kind": "deployment_case",
+   "title": "Dominion Energy · Boston Dynamics Spot",
+   "path": "/deployments/dominion-energy-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_dominion_energy_spot",
+    "path": "/deployments/dominion-energy-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Dominion Energy"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "nuclear"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2022-10-19",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2022-10-19",
+   "last_date": "2022-10-19"
+  },
+  {
+   "entry_id": "dep_ratp_spot",
+   "kind": "deployment_case",
+   "title": "RATP · Boston Dynamics Spot",
+   "path": "/deployments/ratp-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_ratp_spot",
+    "path": "/deployments/ratp-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "RATP"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "transport"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2023-03-29",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2023-03-29",
+   "last_date": "2023-03-29"
+  },
+  {
+   "entry_id": "dep_hpa_spot",
+   "kind": "deployment_case",
+   "title": "Hamburg Port Authority · Boston Dynamics Spot",
+   "path": "/deployments/hpa-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_hpa_spot",
+    "path": "/deployments/hpa-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hamburg Port Authority"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "infrastructure"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2024-01-18",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2024-01-18",
+   "last_date": "2024-01-18"
+  },
+  {
+   "entry_id": "dep_michelin_spot",
+   "kind": "deployment_case",
+   "title": "Michelin · Boston Dynamics Spot",
+   "path": "/deployments/michelin-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_michelin_spot",
+    "path": "/deployments/michelin-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Michelin"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2024-10-23",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2024-10-23",
+   "last_date": "2024-10-23"
+  },
+  {
+   "entry_id": "dep_tepco_spot",
+   "kind": "deployment_case",
+   "title": "TEPCO · Boston Dynamics Spot",
+   "path": "/deployments/tepco-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_tepco_spot",
+    "path": "/deployments/tepco-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "TEPCO"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "nuclear"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2023-10-10",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2023-10-10",
+   "last_date": "2023-10-10"
+  },
+  {
+   "entry_id": "dep_bmw_group_spot",
+   "kind": "deployment_case",
+   "title": "BMW Group (Plant Hams Hall) · Boston Dynamics Spot",
+   "path": "/deployments/bmw-group-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_bmw_group_spot",
+    "path": "/deployments/bmw-group-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "BMW Group (Plant Hams Hall)"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "automotive"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2024-07-01",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2024-07-01",
+   "last_date": "2024-07-01"
+  },
+  {
+   "entry_id": "dep_woodside_spot",
+   "kind": "deployment_case",
+   "title": "Woodside Energy · Boston Dynamics Spot",
+   "path": "/deployments/woodside-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_woodside_spot",
+    "path": "/deployments/woodside-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Woodside Energy"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Australia"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2023-10-10",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2023-10-10",
+   "last_date": "2023-10-10"
+  },
+  {
+   "entry_id": "dep_ash_grove_spot",
+   "kind": "deployment_case",
+   "title": "Ash Grove Cement · Boston Dynamics Spot",
+   "path": "/deployments/ash-grove-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_ash_grove_spot",
+    "path": "/deployments/ash-grove-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Ash Grove Cement"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-02-25",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-02-25",
+   "last_date": "2025-02-25"
+  },
+  {
+   "entry_id": "dep_j_power_spot",
+   "kind": "deployment_case",
+   "title": "J-POWER · Boston Dynamics Spot",
+   "path": "/deployments/j-power-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_j_power_spot",
+    "path": "/deployments/j-power-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "J-POWER"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-05-08",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-05-08",
+   "last_date": "2025-05-08"
+  },
+  {
+   "entry_id": "dep_cargill_spot",
+   "kind": "deployment_case",
+   "title": "Cargill · Boston Dynamics Spot",
+   "path": "/deployments/cargill-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_cargill_spot",
+    "path": "/deployments/cargill-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Cargill"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_processing"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-06-17",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-06-17",
+   "last_date": "2025-06-17"
+  },
+  {
+   "entry_id": "dep_posco_spot",
+   "kind": "deployment_case",
+   "title": "POSCO · Boston Dynamics Spot",
+   "path": "/deployments/posco-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_posco_spot",
+    "path": "/deployments/posco-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "POSCO"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "steel"
+   ],
+   "countries": [
+    "South Korea"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-04-07",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-04-07",
+   "last_date": "2025-04-07"
+  },
+  {
+   "entry_id": "dep_oswego_county_spot",
+   "kind": "deployment_case",
+   "title": "Oswego County · Boston Dynamics Spot",
+   "path": "/deployments/oswego-county-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_oswego_county_spot",
+    "path": "/deployments/oswego-county-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Oswego County"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "emergency_services"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-02-11",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-02-11",
+   "last_date": "2026-02-11"
+  },
+  {
+   "entry_id": "dep_caltrans_spot",
+   "kind": "deployment_case",
+   "title": "Caltrans · Boston Dynamics Spot",
+   "path": "/deployments/caltrans-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_caltrans_spot",
+    "path": "/deployments/caltrans-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Caltrans"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "infrastructure"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-04-08",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-04-08",
+   "last_date": "2026-04-08"
+  },
+  {
+   "entry_id": "dep_ccep_spot",
+   "kind": "deployment_case",
+   "title": "Coca-Cola Europacific Partners · Boston Dynamics Spot",
+   "path": "/deployments/ccep-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_ccep_spot",
+    "path": "/deployments/ccep-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Coca-Cola Europacific Partners"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_and_beverage"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-07-08",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-07-08",
+   "last_date": "2026-07-08"
+  },
+  {
+   "entry_id": "dep_kirin_spot",
+   "kind": "deployment_case",
+   "title": "Kirin Brewery · Boston Dynamics Spot",
+   "path": "/deployments/kirin-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_kirin_spot",
+    "path": "/deployments/kirin-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Kirin Brewery"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_and_beverage"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-10-08",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-10-08",
+   "last_date": "2026-10-08"
+  },
+  {
+   "entry_id": "dep_st_engineering_mras_spot",
+   "kind": "deployment_case",
+   "title": "ST Engineering MRAS · Boston Dynamics Spot",
+   "path": "/deployments/st-engineering-mras-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_st_engineering_mras_spot",
+    "path": "/deployments/st-engineering-mras-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "ST Engineering MRAS"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "aerospace"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-02-18",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-02-18",
+   "last_date": "2026-02-18"
+  },
+  {
+   "entry_id": "dep_wien_energie_spot",
+   "kind": "deployment_case",
+   "title": "Wien Energie · Boston Dynamics Spot",
+   "path": "/deployments/wien-energie-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_wien_energie_spot",
+    "path": "/deployments/wien-energie-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Wien Energie"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Austria"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2024-01-29",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2024-01-29",
+   "last_date": "2024-01-29"
+  },
+  {
+   "entry_id": "dep_kia_georgia_spot",
+   "kind": "deployment_case",
+   "title": "Kia Georgia · Boston Dynamics Spot",
+   "path": "/deployments/kia-georgia-spot/",
+   "deployment_case": {
+    "deployment_id": "dep_kia_georgia_spot",
+    "path": "/deployments/kia-georgia-spot/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Kia Georgia"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "automotive"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-14",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-12-14",
+   "last_date": "2026-12-14"
+  },
+  {
+   "entry_id": "dep_vale_anymal",
+   "kind": "deployment_case",
+   "title": "Vale · ANYbotics ANYmal",
+   "path": "/deployments/vale-anymal/",
+   "deployment_case": {
+    "deployment_id": "dep_vale_anymal",
+    "path": "/deployments/vale-anymal/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Vale"
+   ],
+   "robots": [
+    {
+     "name": "ANYbotics ANYmal",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ANYbotics|ANYmal",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "mining"
+   ],
+   "countries": [
+    "Brazil"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2021-08-17",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2021-08-17",
+   "last_date": "2021-08-17"
+  },
+  {
+   "entry_id": "dep_petronas_anymal",
+   "kind": "deployment_case",
+   "title": "PETRONAS · ANYbotics ANYmal",
+   "path": "/deployments/petronas-anymal/",
+   "deployment_case": {
+    "deployment_id": "dep_petronas_anymal",
+    "path": "/deployments/petronas-anymal/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "PETRONAS"
+   ],
+   "robots": [
+    {
+     "name": "ANYbotics ANYmal",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ANYbotics|ANYmal",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2021-01-22",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2021-01-22",
+   "last_date": "2021-01-22"
+  },
+  {
+   "entry_id": "dep_basf_anymal",
+   "kind": "deployment_case",
+   "title": "BASF · ANYbotics ANYmal X",
+   "path": "/deployments/basf-anymal/",
+   "deployment_case": {
+    "deployment_id": "dep_basf_anymal",
+    "path": "/deployments/basf-anymal/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "BASF"
+   ],
+   "robots": [
+    {
+     "name": "ANYbotics ANYmal X",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/anybotics-anymal-x/",
+     "other_robots_model_id": "OR-M-ANYBOTICS-ANYMAL-X"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ANYbotics|ANYmal X",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "chemicals"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-08-04",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-08-04",
+   "last_date": "2023-08-04"
+  },
+  {
+   "entry_id": "dep_pomerleau_spot_001",
+   "kind": "deployment_case",
+   "title": "Pomerleau · Boston Dynamics Spot",
+   "path": "/deployments/pomerleau-spot-001/",
+   "deployment_case": {
+    "deployment_id": "dep_pomerleau_spot_001",
+    "path": "/deployments/pomerleau-spot-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Pomerleau"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "construction"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2021-03-08",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2021-03-08",
+   "last_date": "2021-03-08"
+  },
+  {
+   "entry_id": "dep_montgomery_pa_spot_001",
+   "kind": "deployment_case",
+   "title": "Montgomery County Sheriff's Office · Boston Dynamics Spot",
+   "path": "/deployments/montgomery-pa-spot-001/",
+   "deployment_case": {
+    "deployment_id": "dep_montgomery_pa_spot_001",
+    "path": "/deployments/montgomery-pa-spot-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Montgomery County Sheriff's Office"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "public_safety"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2024-10-22",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2024-10-22",
+   "last_date": "2024-10-22"
+  },
+  {
+   "entry_id": "dep_galbot_familymart_dinghao_001",
+   "kind": "deployment_case",
+   "title": "FamilyMart · Galbot G1",
+   "path": "/deployments/galbot-familymart-dinghao-001/",
+   "deployment_case": {
+    "deployment_id": "dep_galbot_familymart_dinghao_001",
+    "path": "/deployments/galbot-familymart-dinghao-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "FamilyMart"
+   ],
+   "robots": [
+    {
+     "name": "Galbot G1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "G1 by Galbot",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/galbot-g1-35/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "35",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-04-17",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-04-17",
+   "last_date": "2026-04-17"
+  },
+  {
+   "entry_id": "dep_moxi_texas_dallas_001",
+   "kind": "deployment_case",
+   "title": "Texas Health Resources · Diligent Robotics Moxi",
+   "path": "/deployments/moxi-texas-dallas-001/",
+   "deployment_case": {
+    "deployment_id": "dep_moxi_texas_dallas_001",
+    "path": "/deployments/moxi-texas-dallas-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Texas Health Resources"
+   ],
+   "robots": [
+    {
+     "name": "Diligent Robotics Moxi",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Moxi by Diligent",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/diligent-moxi-23/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "23",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2018-09-18",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2018-09-18",
+   "last_date": "2018-09-18"
+  },
+  {
+   "entry_id": "dep_moxi_avmc_001",
+   "kind": "deployment_case",
+   "title": "Antelope Valley Medical Center · Diligent Robotics Moxi",
+   "path": "/deployments/moxi-avmc-001/",
+   "deployment_case": {
+    "deployment_id": "dep_moxi_avmc_001",
+    "path": "/deployments/moxi-avmc-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Antelope Valley Medical Center"
+   ],
+   "robots": [
+    {
+     "name": "Diligent Robotics Moxi",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Moxi by Diligent",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/diligent-moxi-23/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "23",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2023-12-07",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2023-12-07",
+   "last_date": "2023-12-07"
+  },
+  {
+   "entry_id": "dep_moxi_rochester_001",
+   "kind": "deployment_case",
+   "title": "Rochester Regional Health · Diligent Robotics Moxi",
+   "path": "/deployments/moxi-rochester-001/",
+   "deployment_case": {
+    "deployment_id": "dep_moxi_rochester_001",
+    "path": "/deployments/moxi-rochester-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Rochester Regional Health"
+   ],
+   "robots": [
+    {
+     "name": "Diligent Robotics Moxi",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Moxi by Diligent",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/diligent-moxi-23/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "23",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-07-16",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-07-16",
+   "last_date": "2025-07-16"
+  },
+  {
+   "entry_id": "dep_stretch_gap_gallatin_001",
+   "kind": "deployment_case",
+   "title": "Gap Inc. · Boston Dynamics Stretch",
+   "path": "/deployments/stretch-gap-gallatin-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch_gap_gallatin_001",
+    "path": "/deployments/stretch-gap-gallatin-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Gap Inc."
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Stretch",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/bd-stretch/",
+     "other_robots_model_id": "OR-M-BD-STRETCH"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Stretch",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-03-26",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-03-26",
+   "last_date": "2025-03-26"
+  },
+  {
+   "entry_id": "dep_stretch_arvato_louisville_001",
+   "kind": "deployment_case",
+   "title": "Arvato · Boston Dynamics Stretch",
+   "path": "/deployments/stretch-arvato-louisville-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch_arvato_louisville_001",
+    "path": "/deployments/stretch-arvato-louisville-001/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Arvato"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Stretch",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/bd-stretch/",
+     "other_robots_model_id": "OR-M-BD-STRETCH"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Stretch",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2024-10-29",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2024-10-29",
+   "last_date": "2024-10-29"
+  },
+  {
+   "entry_id": "dep_stretch_nfi_savannah_001",
+   "kind": "deployment_case",
+   "title": "NFI · Boston Dynamics Stretch",
+   "path": "/deployments/stretch-nfi-savannah-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch_nfi_savannah_001",
+    "path": "/deployments/stretch-nfi-savannah-001/",
+    "records": 3,
+    "sources": 3,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "NFI"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Stretch",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/bd-stretch/",
+     "other_robots_model_id": "OR-M-BD-STRETCH"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Stretch",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2024-01-16",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2022-08-30",
+   "last_date": "2024-01-16"
+  },
+  {
+   "entry_id": "dep_neura_bitzer_001",
+   "kind": "deployment_case",
+   "title": "BITZER · NEURA Robotics 4NE1",
+   "path": "/deployments/neura-bitzer-001/",
+   "deployment_case": {
+    "deployment_id": "dep_neura_bitzer_001",
+    "path": "/deployments/neura-bitzer-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "BITZER"
+   ],
+   "robots": [
+    {
+     "name": "NEURA Robotics 4NE1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "4NE1 (Gen 4 announced) by Neura",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/neura-4ne1-gen-4-announced-58/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "58",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-11-05",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-11-05",
+   "last_date": "2025-11-05"
+  },
+  {
+   "entry_id": "dep_neura_samho_001",
+   "kind": "deployment_case",
+   "title": "HD Hyundai Samho · NEURA Robotics 4NE1",
+   "path": "/deployments/neura-samho-001/",
+   "deployment_case": {
+    "deployment_id": "dep_neura_samho_001",
+    "path": "/deployments/neura-samho-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "HD Hyundai Samho"
+   ],
+   "robots": [
+    {
+     "name": "NEURA Robotics 4NE1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "4NE1 (Gen 4 announced) by Neura",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/neura-4ne1-gen-4-announced-58/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "58",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2025-07-01",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2025-07-01",
+   "last_date": "2025-07-01"
+  },
+  {
+   "entry_id": "dep_ur20_ornua_001",
+   "kind": "deployment_case",
+   "title": "Ornua · Universal Robots UR20",
+   "path": "/deployments/ur20-ornua-001/",
+   "deployment_case": {
+    "deployment_id": "dep_ur20_ornua_001",
+    "path": "/deployments/ur20-ornua-001/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Ornua"
+   ],
+   "robots": [
+    {
+     "name": "Universal Robots UR20",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": "/other-robots/models/ur20/",
+     "other_robots_model_id": "OR-M-UR20"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Universal Robots|UR20",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_ur20_harmon_001",
+   "kind": "deployment_case",
+   "title": "Harmon · Universal Robots UR20",
+   "path": "/deployments/ur20-harmon-001/",
+   "deployment_case": {
+    "deployment_id": "dep_ur20_harmon_001",
+    "path": "/deployments/ur20-harmon-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Harmon"
+   ],
+   "robots": [
+    {
+     "name": "Universal Robots UR20",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": "/other-robots/models/ur20/",
+     "other_robots_model_id": "OR-M-UR20"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Universal Robots|UR20",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "assembly",
+     "label": "Assembly",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_ur20_opw_001",
+   "kind": "deployment_case",
+   "title": "OPW Fluid Transfer Solutions · Universal Robots UR20",
+   "path": "/deployments/ur20-opw-001/",
+   "deployment_case": {
+    "deployment_id": "dep_ur20_opw_001",
+    "path": "/deployments/ur20-opw-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "OPW Fluid Transfer Solutions"
+   ],
+   "robots": [
+    {
+     "name": "Universal Robots UR20",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": "/other-robots/models/ur20/",
+     "other_robots_model_id": "OR-M-UR20"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Universal Robots|UR20",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_ur20_junior_001",
+   "kind": "deployment_case",
+   "title": "Junior Kühlkörper GmbH · Universal Robots UR20",
+   "path": "/deployments/ur20-junior-001/",
+   "deployment_case": {
+    "deployment_id": "dep_ur20_junior_001",
+    "path": "/deployments/ur20-junior-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Junior Kühlkörper GmbH"
+   ],
+   "robots": [
+    {
+     "name": "Universal Robots UR20",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": "/other-robots/models/ur20/",
+     "other_robots_model_id": "OR-M-UR20"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Universal Robots|UR20",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "machine_tending",
+     "label": "Machine tending",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_mirokai_lyon_001",
+   "kind": "deployment_case",
+   "title": "Lyon–Saint Exupéry Airport · Enchanted Mirokai",
+   "path": "/deployments/mirokai-lyon-001/",
+   "deployment_case": {
+    "deployment_id": "dep_mirokai_lyon_001",
+    "path": "/deployments/mirokai-lyon-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Lyon–Saint Exupéry Airport"
+   ],
+   "robots": [
+    {
+     "name": "Enchanted Mirokai",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Mirokai by Enchanted",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/enchanted-mirokai-26/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "26",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "social_assistance"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Pilot"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_mirokai_mather_001",
+   "kind": "deployment_case",
+   "title": "The Mather · Enchanted Mirokai",
+   "path": "/deployments/mirokai-mather-001/",
+   "deployment_case": {
+    "deployment_id": "dep_mirokai_mather_001",
+    "path": "/deployments/mirokai-mather-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "The Mather"
+   ],
+   "robots": [
+    {
+     "name": "Enchanted Mirokai",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Mirokai by Enchanted",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/enchanted-mirokai-26/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "26",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "social_assistance"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Pilot"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_mirokai_apreh_001",
+   "kind": "deployment_case",
+   "title": "APREH · Enchanted Mirokai",
+   "path": "/deployments/mirokai-apreh-001/",
+   "deployment_case": {
+    "deployment_id": "dep_mirokai_apreh_001",
+    "path": "/deployments/mirokai-apreh-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "APREH"
+   ],
+   "robots": [
+    {
+     "name": "Enchanted Mirokai",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Mirokai by Enchanted",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/enchanted-mirokai-26/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "26",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "social_assistance"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_mirokai_girardot_001",
+   "kind": "deployment_case",
+   "title": "AP-HP (Assistance Publique - Hôpitaux de Paris) · Enchanted Mirokai",
+   "path": "/deployments/mirokai-girardot-001/",
+   "deployment_case": {
+    "deployment_id": "dep_mirokai_girardot_001",
+    "path": "/deployments/mirokai-girardot-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "AP-HP (Assistance Publique - Hôpitaux de Paris)"
+   ],
+   "robots": [
+    {
+     "name": "Enchanted Mirokai",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Mirokai by Enchanted",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/enchanted-mirokai-26/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "26",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "social_assistance"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Pilot"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_mirokai_icm_001",
+   "kind": "deployment_case",
+   "title": "Institut du Cancer de Montpellier · Enchanted Mirokai",
+   "path": "/deployments/mirokai-icm-001/",
+   "deployment_case": {
+    "deployment_id": "dep_mirokai_icm_001",
+    "path": "/deployments/mirokai-icm-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Institut du Cancer de Montpellier"
+   ],
+   "robots": [
+    {
+     "name": "Enchanted Mirokai",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Mirokai by Enchanted",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/enchanted-mirokai-26/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "26",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "social_assistance"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_mirokai_liveoak_001",
+   "kind": "deployment_case",
+   "title": "Live Oak Adult Day Services · Enchanted Mirokai",
+   "path": "/deployments/mirokai-liveoak-001/",
+   "deployment_case": {
+    "deployment_id": "dep_mirokai_liveoak_001",
+    "path": "/deployments/mirokai-liveoak-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Live Oak Adult Day Services"
+   ],
+   "robots": [
+    {
+     "name": "Enchanted Mirokai",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Mirokai by Enchanted",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/enchanted-mirokai-26/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "26",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "social_assistance"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_robee_santalucia_001",
+   "kind": "deployment_case",
+   "title": "Fondazione Santa Lucia IRCCS · Oversonic RoBee",
+   "path": "/deployments/robee-santalucia-001/",
+   "deployment_case": {
+    "deployment_id": "dep_robee_santalucia_001",
+    "path": "/deployments/robee-santalucia-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Fondazione Santa Lucia IRCCS"
+   ],
+   "robots": [
+    {
+     "name": "Oversonic RoBee",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "RoBee by Oversonic",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/oversonic-robee-60/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "60",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-10-01",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2025-10-01",
+   "last_date": "2025-10-01"
+  },
+  {
+   "entry_id": "dep_otto1500_danfoss_001",
+   "kind": "deployment_case",
+   "title": "Danfoss Power Solutions · OTTO Motors OTTO 1500",
+   "path": "/deployments/otto1500-danfoss-001/",
+   "deployment_case": {
+    "deployment_id": "dep_otto1500_danfoss_001",
+    "path": "/deployments/otto1500-danfoss-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Danfoss Power Solutions"
+   ],
+   "robots": [
+    {
+     "name": "OTTO Motors OTTO 1500",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": "/other-robots/models/otto-1500/",
+     "other_robots_model_id": "OR-M-OTTO-1500"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "OTTO Motors|OTTO 1500",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_otto1500_amway_001",
+   "kind": "deployment_case",
+   "title": "Amway · OTTO Motors OTTO 1500",
+   "path": "/deployments/otto1500-amway-001/",
+   "deployment_case": {
+    "deployment_id": "dep_otto1500_amway_001",
+    "path": "/deployments/otto1500-amway-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Amway"
+   ],
+   "robots": [
+    {
+     "name": "OTTO Motors OTTO 1500",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": "/other-robots/models/otto-1500/",
+     "other_robots_model_id": "OR-M-OTTO-1500"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "OTTO Motors|OTTO 1500",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_mir1200_vibo_001",
+   "kind": "deployment_case",
+   "title": "Vibo · Mobile Industrial Robots MiR1200 Pallet Jack",
+   "path": "/deployments/mir1200-vibo-001/",
+   "deployment_case": {
+    "deployment_id": "dep_mir1200_vibo_001",
+    "path": "/deployments/mir1200-vibo-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Vibo"
+   ],
+   "robots": [
+    {
+     "name": "Mobile Industrial Robots MiR1200 Pallet Jack",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": "/other-robots/models/mir1200-pallet-jack/",
+     "other_robots_model_id": "OR-M-MIR1200-PALLET-JACK"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Mobile Industrial Robots|MiR1200 Pallet Jack",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-05-14",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-05-14",
+   "last_date": "2026-05-14"
+  },
+  {
+   "entry_id": "dep_bellabot_shell_wrzesnia_001",
+   "kind": "deployment_case",
+   "title": "Shell Poland · Pudu Robotics BellaBot",
+   "path": "/deployments/bellabot-shell-wrzesnia-001/",
+   "deployment_case": {
+    "deployment_id": "dep_bellabot_shell_wrzesnia_001",
+    "path": "/deployments/bellabot-shell-wrzesnia-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Shell Poland"
+   ],
+   "robots": [
+    {
+     "name": "Pudu Robotics BellaBot",
+     "scope": "other",
+     "families": [
+      "service-robots"
+     ],
+     "page": "/other-robots/models/pudu-bellabot/",
+     "other_robots_model_id": "OR-M-PUDU-BELLABOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Pudu Robotics|BellaBot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "service-robots"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "hospitality"
+   ],
+   "countries": [
+    "Poland"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_bellabot_xxxlutz_001",
+   "kind": "deployment_case",
+   "title": "XXXLutz · Pudu Robotics BellaBot",
+   "path": "/deployments/bellabot-xxxlutz-001/",
+   "deployment_case": {
+    "deployment_id": "dep_bellabot_xxxlutz_001",
+    "path": "/deployments/bellabot-xxxlutz-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "XXXLutz"
+   ],
+   "robots": [
+    {
+     "name": "Pudu Robotics BellaBot",
+     "scope": "other",
+     "families": [
+      "service-robots"
+     ],
+     "page": "/other-robots/models/pudu-bellabot/",
+     "other_robots_model_id": "OR-M-PUDU-BELLABOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Pudu Robotics|BellaBot",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "service-robots"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "hospitality"
+   ],
+   "countries": [
+    "Austria"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_anymalx_equinor_klab_001",
+   "kind": "deployment_case",
+   "title": "Equinor · ANYbotics ANYmal X",
+   "path": "/deployments/anymalx-equinor-klab-001/",
+   "deployment_case": {
+    "deployment_id": "dep_anymalx_equinor_klab_001",
+    "path": "/deployments/anymalx-equinor-klab-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Equinor"
+   ],
+   "robots": [
+    {
+     "name": "ANYbotics ANYmal X",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/anybotics-anymal-x/",
+     "other_robots_model_id": "OR-M-ANYBOTICS-ANYMAL-X"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ANYbotics|ANYmal X",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Norway"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-06-01",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-06-01",
+   "last_date": "2023-06-01"
+  },
+  {
+   "entry_id": "dep_anymalx_petrobras_001",
+   "kind": "deployment_case",
+   "title": "Petrobras · ANYbotics ANYmal X",
+   "path": "/deployments/anymalx-petrobras-001/",
+   "deployment_case": {
+    "deployment_id": "dep_anymalx_petrobras_001",
+    "path": "/deployments/anymalx-petrobras-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Petrobras"
+   ],
+   "robots": [
+    {
+     "name": "ANYbotics ANYmal X",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/anybotics-anymal-x/",
+     "other_robots_model_id": "OR-M-ANYBOTICS-ANYMAL-X"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ANYbotics|ANYmal X",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2023-11-20",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2023-11-20",
+   "last_date": "2023-11-20"
+  },
+  {
+   "entry_id": "dep_t7amr_iss_adelaide_001",
+   "kind": "deployment_case",
+   "title": "ISS · Tennant T7AMR",
+   "path": "/deployments/t7amr-iss-adelaide-001/",
+   "deployment_case": {
+    "deployment_id": "dep_t7amr_iss_adelaide_001",
+    "path": "/deployments/t7amr-iss-adelaide-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "ISS"
+   ],
+   "robots": [
+    {
+     "name": "Tennant T7AMR",
+     "scope": "other",
+     "families": [
+      "service-robots"
+     ],
+     "page": "/other-robots/models/tennant-t7amr/",
+     "other_robots_model_id": "OR-M-TENNANT-T7AMR"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Tennant|T7AMR",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "service-robots"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "cleaning"
+   ],
+   "countries": [
+    "Australia"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
+  },
+  {
+   "entry_id": "dep_t7amr_walmart_001",
+   "kind": "deployment_case",
+   "title": "Walmart Inc. · Tennant T7AMR",
+   "path": "/deployments/t7amr-walmart-001/",
+   "deployment_case": {
+    "deployment_id": "dep_t7amr_walmart_001",
+    "path": "/deployments/t7amr-walmart-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Walmart Inc."
+   ],
+   "robots": [
+    {
+     "name": "Tennant T7AMR",
+     "scope": "other",
+     "families": [
+      "service-robots"
+     ],
+     "page": "/other-robots/models/tennant-t7amr/",
+     "other_robots_model_id": "OR-M-TENNANT-T7AMR"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Tennant|T7AMR",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "service-robots"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "cleaning"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2019-04-10",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2019-04-10",
+   "last_date": "2019-04-10"
+  },
+  {
+   "entry_id": "dep_pixmo_westernpost_001",
+   "kind": "deployment_case",
+   "title": "Western Post · Anyware Robotics Pixmo",
+   "path": "/deployments/pixmo-westernpost-001/",
+   "deployment_case": {
+    "deployment_id": "dep_pixmo_westernpost_001",
+    "path": "/deployments/pixmo-westernpost-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Western Post"
+   ],
+   "robots": [
+    {
+     "name": "Anyware Robotics Pixmo",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/anyware-pixmo/",
+     "other_robots_model_id": "OR-M-ANYWARE-PIXMO"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Anyware Robotics|Pixmo",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-10-04",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-10-04",
+   "last_date": "2026-10-04"
+  },
+  {
+   "entry_id": "dep_moxi_rgh_001",
+   "kind": "deployment_case",
+   "title": "Rochester Regional Health · Diligent Robotics Moxi",
+   "path": "/deployments/moxi-rgh-001/",
+   "deployment_case": {
+    "deployment_id": "dep_moxi_rgh_001",
+    "path": "/deployments/moxi-rgh-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Rochester Regional Health"
+   ],
+   "robots": [
+    {
+     "name": "Diligent Robotics Moxi",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Moxi by Diligent",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/diligent-moxi-23/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "23",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-10-02",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-10-02",
+   "last_date": "2023-10-02"
+  },
+  {
+   "entry_id": "dep_moxi_unity_001",
+   "kind": "deployment_case",
+   "title": "Rochester Regional Health · Diligent Robotics Moxi",
+   "path": "/deployments/moxi-unity-001/",
+   "deployment_case": {
+    "deployment_id": "dep_moxi_unity_001",
+    "path": "/deployments/moxi-unity-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Rochester Regional Health"
+   ],
+   "robots": [
+    {
+     "name": "Diligent Robotics Moxi",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Moxi by Diligent",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/diligent-moxi-23/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "23",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-10-02",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-10-02",
+   "last_date": "2023-10-02"
+  },
+  {
+   "entry_id": "dep_kairos_istobal_001",
+   "kind": "deployment_case",
+   "title": "ISTOBAL · Robotnik RB-KAIROS+",
+   "path": "/deployments/kairos-istobal-001/",
+   "deployment_case": {
+    "deployment_id": "dep_kairos_istobal_001",
+    "path": "/deployments/kairos-istobal-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "ISTOBAL"
+   ],
+   "robots": [
+    {
+     "name": "Robotnik RB-KAIROS+",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/robotnik-rb-kairos-plus/",
+     "other_robots_model_id": "OR-M-ROBOTNIK-RB-KAIROS-PLUS"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Robotnik|RB-KAIROS+",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-09-30",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-09-30",
+   "last_date": "2025-09-30"
+  },
+  {
+   "entry_id": "dep_kairos_lighting_001",
+   "kind": "deployment_case",
+   "title": "Not disclosed (European lighting manufacturer) · Robotnik RB-KAIROS+",
+   "path": "/deployments/kairos-lighting-001/",
+   "deployment_case": {
+    "deployment_id": "dep_kairos_lighting_001",
+    "path": "/deployments/kairos-lighting-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Not disclosed (European lighting manufacturer)"
+   ],
+   "robots": [
+    {
+     "name": "Robotnik RB-KAIROS+",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/robotnik-rb-kairos-plus/",
+     "other_robots_model_id": "OR-M-ROBOTNIK-RB-KAIROS-PLUS"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Robotnik|RB-KAIROS+",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2022-12-07",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2022-12-07",
+   "last_date": "2022-12-07"
+  },
+  {
+   "entry_id": "dep_anymalx_valhall_001",
+   "kind": "deployment_case",
+   "title": "Aker BP · ANYbotics ANYmal X",
+   "path": "/deployments/anymalx-valhall-001/",
+   "deployment_case": {
+    "deployment_id": "dep_anymalx_valhall_001",
+    "path": "/deployments/anymalx-valhall-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Aker BP"
+   ],
+   "robots": [
+    {
+     "name": "ANYbotics ANYmal X",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/anybotics-anymal-x/",
+     "other_robots_model_id": "OR-M-ANYBOTICS-ANYMAL-X"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "ANYbotics|ANYmal X",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "Norway"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-11-15",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-11-15",
+   "last_date": "2023-11-15"
+  },
+  {
+   "entry_id": "dep_m2pro_kobe_001",
+   "kind": "deployment_case",
+   "title": "Kunimori Engineering Works · CHASING M2 PRO",
+   "path": "/deployments/m2pro-kobe-001/",
+   "deployment_case": {
+    "deployment_id": "dep_m2pro_kobe_001",
+    "path": "/deployments/m2pro-kobe-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Kunimori Engineering Works"
+   ],
+   "robots": [
+    {
+     "name": "CHASING M2 PRO",
+     "scope": "other",
+     "families": [
+      "underwater-robots"
+     ],
+     "page": "/other-robots/models/chasing-m2-pro/",
+     "other_robots_model_id": "OR-M-CHASING-M2-PRO"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "CHASING|M2 PRO",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "underwater-robots"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "maritime"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-06-30",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-06-30",
+   "last_date": "2023-06-30"
+  },
+  {
+   "entry_id": "dep_m2pro_singapore_001",
+   "kind": "deployment_case",
+   "title": "Kunimori Engineering Works · CHASING M2 PRO",
+   "path": "/deployments/m2pro-singapore-001/",
+   "deployment_case": {
+    "deployment_id": "dep_m2pro_singapore_001",
+    "path": "/deployments/m2pro-singapore-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Kunimori Engineering Works"
+   ],
+   "robots": [
+    {
+     "name": "CHASING M2 PRO",
+     "scope": "other",
+     "families": [
+      "underwater-robots"
+     ],
+     "page": "/other-robots/models/chasing-m2-pro/",
+     "other_robots_model_id": "OR-M-CHASING-M2-PRO"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "CHASING|M2 PRO",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "underwater-robots"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "maritime"
+   ],
+   "countries": [
+    "Singapore"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-06-30",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2023-06-30",
+   "last_date": "2023-06-30"
+  },
+  {
+   "entry_id": "dep_stretch3_tulsa_001",
+   "kind": "deployment_case",
+   "title": "University of Tulsa · Hello Robot Stretch 3",
+   "path": "/deployments/stretch3-tulsa-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch3_tulsa_001",
+    "path": "/deployments/stretch3-tulsa-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "University of Tulsa"
+   ],
+   "robots": [
+    {
+     "name": "Hello Robot Stretch 3",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/hello-stretch-3/",
+     "other_robots_model_id": "OR-M-HELLO-STRETCH-3"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Hello Robot|Stretch 3",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-11-06",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2025-11-06",
+   "last_date": "2025-11-06"
+  },
+  {
+   "entry_id": "dep_stretch3_oakland_001",
+   "kind": "deployment_case",
+   "title": "Oakland University and US Army · Hello Robot Stretch 3",
+   "path": "/deployments/stretch3-oakland-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch3_oakland_001",
+    "path": "/deployments/stretch3-oakland-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Oakland University and US Army"
+   ],
+   "robots": [
+    {
+     "name": "Hello Robot Stretch 3",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/hello-stretch-3/",
+     "other_robots_model_id": "OR-M-HELLO-STRETCH-3"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Hello Robot|Stretch 3",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-11-06",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2025-11-06",
+   "last_date": "2025-11-06"
+  },
+  {
+   "entry_id": "dep_stretch3_caregiver_001",
+   "kind": "deployment_case",
+   "title": "University of Illinois Urbana-Champaign and University of Waterloo · Hello Robot Stretch 3",
+   "path": "/deployments/stretch3-caregiver-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch3_caregiver_001",
+    "path": "/deployments/stretch3-caregiver-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "University of Illinois Urbana-Champaign and University of Waterloo"
+   ],
+   "robots": [
+    {
+     "name": "Hello Robot Stretch 3",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/hello-stretch-3/",
+     "other_robots_model_id": "OR-M-HELLO-STRETCH-3"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Hello Robot|Stretch 3",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-11-06",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2025-11-06",
+   "last_date": "2025-11-06"
+  },
+  {
+   "entry_id": "dep_stretch3_stanford_001",
+   "kind": "deployment_case",
+   "title": "Stanford University · Hello Robot Stretch 3",
+   "path": "/deployments/stretch3-stanford-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch3_stanford_001",
+    "path": "/deployments/stretch3-stanford-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Stanford University"
+   ],
+   "robots": [
+    {
+     "name": "Hello Robot Stretch 3",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/hello-stretch-3/",
+     "other_robots_model_id": "OR-M-HELLO-STRETCH-3"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Hello Robot|Stretch 3",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-03-04",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-03-04",
+   "last_date": "2026-03-04"
+  },
+  {
+   "entry_id": "dep_stretch3_asu_001",
+   "kind": "deployment_case",
+   "title": "Arizona State University · Hello Robot Stretch 3",
+   "path": "/deployments/stretch3-asu-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch3_asu_001",
+    "path": "/deployments/stretch3-asu-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Arizona State University"
+   ],
+   "robots": [
+    {
+     "name": "Hello Robot Stretch 3",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/hello-stretch-3/",
+     "other_robots_model_id": "OR-M-HELLO-STRETCH-3"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Hello Robot|Stretch 3",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-09-02",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-09-02",
+   "last_date": "2026-09-02"
+  },
+  {
+   "entry_id": "dep_stretch3_gavln_001",
+   "kind": "deployment_case",
+   "title": "GA-VLN research team · Hello Robot Stretch 3",
+   "path": "/deployments/stretch3-gavln-001/",
+   "deployment_case": {
+    "deployment_id": "dep_stretch3_gavln_001",
+    "path": "/deployments/stretch3-gavln-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "GA-VLN research team"
+   ],
+   "robots": [
+    {
+     "name": "Hello Robot Stretch 3",
+     "scope": "other",
+     "families": [
+      "mobile-manipulators"
+     ],
+     "page": "/other-robots/models/hello-stretch-3/",
+     "other_robots_model_id": "OR-M-HELLO-STRETCH-3"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Hello Robot|Stretch 3",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "mobile-manipulators"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-09-02",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-09-02",
+   "last_date": "2026-09-02"
+  },
+  {
+   "entry_id": "dep_calvin_sapa_001",
+   "kind": "deployment_case",
+   "title": "SAPA · Wandercraft Calvin",
+   "path": "/deployments/calvin-sapa-001/",
+   "deployment_case": {
+    "deployment_id": "dep_calvin_sapa_001",
+    "path": "/deployments/calvin-sapa-001/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "SAPA"
+   ],
+   "robots": [
+    {
+     "name": "Wandercraft Calvin",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Calvin-40 by Wandercraft",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/wandercraft-calvin-40-97/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "97",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "automotive_manufacturing"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2025-11-12",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2025-11-12",
+   "last_date": "2025-11-12"
+  },
+  {
+   "entry_id": "dep_sipivt_unitree_training",
+   "kind": "deployment_case",
+   "title": "Suzhou Industrial Park Institute of Vocational Technology · Unitree G1; Unitree Go2",
+   "path": "/deployments/sipivt-unitree-training/",
+   "deployment_case": {
+    "deployment_id": "dep_sipivt_unitree_training",
+    "path": "/deployments/sipivt-unitree-training/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Suzhou Industrial Park Institute of Vocational Technology"
+   ],
+   "robots": [
+    {
+     "name": "Unitree G1",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "Unitree Go2",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/unitree-go2/",
+     "other_robots_model_id": "OR-M-UNITREE-GO2"
+    },
+    {
+     "name": "G1 by Unitree",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/unitree-g1-138/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid",
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "138",
+     "evidence": "documented"
+    },
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Go2",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid",
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "education"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-06-24",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-06-24",
+   "last_date": "2026-06-24"
+  },
+  {
+   "entry_id": "dep_spot_hyundai_group_001",
+   "kind": "deployment_case",
+   "title": "Hyundai Motor Group · Boston Dynamics Spot",
+   "path": "/deployments/spot-hyundai-group-001/",
+   "deployment_case": {
+    "deployment_id": "dep_spot_hyundai_group_001",
+    "path": "/deployments/spot-hyundai-group-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hyundai Motor Group"
+   ],
+   "robots": [
+    {
+     "name": "Boston Dynamics Spot",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/bd-spot/",
+     "other_robots_model_id": "OR-M-BD-SPOT"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Boston Dynamics|Spot",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "automotive_manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-04-03",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-04-03",
+   "last_date": "2025-04-03"
+  },
+  {
+   "entry_id": "dep_otto1500_ca_001",
+   "kind": "deployment_case",
+   "title": "Not disclosed (Conveyor & Automation Technologies customer) · OTTO Motors OTTO 1500",
+   "path": "/deployments/otto1500-ca-001/",
+   "deployment_case": {
+    "deployment_id": "dep_otto1500_ca_001",
+    "path": "/deployments/otto1500-ca-001/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Not disclosed (Conveyor & Automation Technologies customer)"
+   ],
+   "robots": [
+    {
+     "name": "OTTO Motors OTTO 1500",
+     "scope": "other",
+     "families": [
+      "transport-logistics"
+     ],
+     "page": "/other-robots/models/otto-1500/",
+     "other_robots_model_id": "OR-M-OTTO-1500"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "OTTO Motors|OTTO 1500",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "transport-logistics"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "undated",
+    "label": "Source date unknown",
+    "as_of": null,
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": null,
+   "last_date": null
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",
