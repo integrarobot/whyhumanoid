@@ -23,7 +23,7 @@ import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
 import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
 import { graphicFiles, humanoidCases, evidenceChart, overview } from './deployment-graphics/view.mjs';
-import { series, studyPaths, edition } from './deployment-report/series.mjs';
+import { series, studyPaths, edition, checkInfographics } from './deployment-report/series.mjs';
 import { deploymentReportBody } from './deployment-report/page-view.mjs';
 import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
 import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
@@ -2419,6 +2419,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('research/index.html', reportsCategory(model));
   files.set('reports/index.html', reportsServicePage());
   const caseStyle = `<link rel="stylesheet" href="/assets/novares-sesena.css?v=${assetVersion('assets/novares-sesena.css')}">\n`;
+  checkInfographics(series,file=>readFileSync(new URL(file,root)));
   for (const study of series) files.set(study.file,study.csv());
   for (const [lang,path] of Object.entries(deploymentPaths)) {
     const t = deploymentCopy(lang);

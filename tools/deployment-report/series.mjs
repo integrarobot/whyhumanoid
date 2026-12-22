@@ -37,13 +37,43 @@ export function publicationOrder(list){
 }
 export const series=publicationOrder(entries);
 export const studyPaths=series.flatMap(s=>Object.values(s.paths));
+// The case CSV supplies a stable, unique file stem for both image downloads.
+export const infographicFile = (entry,lang) => entry.file.slice(0,-4)+'-infographic-'+lang+'.png';
+
+export function checkInfographics(list,read){
+  for(const entry of list){
+    const files=['es','en'].map(lang=>infographicFile(entry,lang));
+    const images=files.map(file=>{
+      const bytes=read(file);
+      if(bytes.length<45 || bytes.subarray(0,16).toString('hex')!=='89504e470d0a1a0a0000000d49484452' ||
+         !bytes.readUInt32BE(16) || !bytes.readUInt32BE(20) ||
+         bytes.subarray(-12).toString('hex')!=='0000000049454e44ae426082')throw Error('Invalid PNG '+file);
+      return bytes;
+    });
+    if(images[0].equals(images[1]))throw Error('Identical infographic translations for '+entry.key);
+  }
+}
+
+function infographicLinks(entry,lang,version){
+  const label=lang==='es'?'Infografía':'Infographic';
+  const links=[lang,lang==='es'?'en':'es'].map(l=>{
+    const f=infographicFile(entry,l);
+    const name=l==='es'?'Español':'English';
+    const action=lang==='es'?'Descargar infografía en '+(l==='es'?'español':'inglés'):'Download infographic in '+(l==='es'?'Spanish':'English');
+    return '<a href="/'+f+'?v='+version(f)+'" download="whyhumanoid-'+entry.key+'-'+l+'.png" type="image/png" hreflang="'+l+'" aria-label="'+action+' (PNG)"><span lang="'+l+'">'+name+'</span> <span aria-hidden="true">↓</span></a>';
+  });
+  return '<span class="nv-infographics" role="group" aria-label="'+label+' (PNG)"><strong>'+label+' · PNG</strong>'+links.join('')+'</span>';
+}
+
 export function edition(entry,lang,version){
   const other=lang==='en'?'es':'en',out=entry.article(lang,version);
   for(const h of [entry.paths[other],entry.pdf(lang)+'?v=','/'+entry.file]){
     if(!out.body.includes('href="'+h))throw Error('Missing study link '+h);
   }
   if(!out.title||!out.description||!out.body.includes('<h1>')||!out.body.includes('https://'))throw Error('Incomplete study '+entry.key);
-  return out;
+  const resources=/(<nav class="nv-actions"[^>]*>[^]*?)<\/nav>/;
+  if(!resources.test(out.body))throw Error('Missing study resource navigation '+entry.key);
+  return {...out,body:out.body.replace(resources,(_,nav)=>nav+infographicLinks(entry,lang,version)+'</nav>')};
 }
 export function seriesBlock(lang,version,list=series){
   const [lead,...archive]=list;
