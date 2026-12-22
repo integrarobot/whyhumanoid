@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261222-0958-humanoids-diseno",
+  "tarea": "Aplicar a Humanoids las mejoras de diseño de Education y conservar la información existente",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-22T09:58:57+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "El directorio incorpora tarjetas, búsqueda, filtros y comparación enlazable de hasta cuatro modelos.",
+    "Cada ficha reúne versión, evidencias, mediciones, precio, fechas y despliegues. Las condiciones de carga y autonomía se consultan por modelo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Humanoids",
+      "url": "https://whyhumanoid.com/humanoids/"
+    },
+    {
+      "etiqueta": "Atlas",
+      "url": "https://whyhumanoid.com/humanoids/boston-dynamics-atlas-industrial-electric-16/#decide"
+    },
+    {
+      "etiqueta": "Comparativa",
+      "url": "https://whyhumanoid.com/humanoids/?compare=boston-dynamics-atlas-industrial-electric-16,unitree-g1-138,1x-neo-home-robot-1,pal-talos-61&from=boston-dynamics-atlas-industrial-electric-16#compare"
+    }
+  ],
+  "despliegue": [
+    "PR 1065. CI 51012001693. Fusión 925dc794f4cc925c9271b4dcaa138b48c57504fb. Pages 51016064611."
+  ],
+  "verificaciones": [
+    "El directorio y las 263 fichas publicadas coinciden con la revisión local.",
+    "Se conservan los 32 campos del catálogo, 81.073 fragmentos de texto, 8.711 enlaces y 298 tablas.",
+    "Pruebas en móvil y escritorio, con y sin JavaScript."
+  ],
+  "pendientes": [
+    "La búsqueda, los filtros y la nueva comparación interactiva requieren JavaScript. La tabla y las fichas completas siguen disponibles sin él."
+  ],
+  "siguiente_accion": "Mantener las fuentes y las condiciones de ensayo junto a cada medición en las próximas actualizaciones."
+}
