@@ -487,7 +487,7 @@
     {
       "batch": 19,
       "opened": "2026-12-22",
-      "state": "integrated",
+      "state": "published",
       "target": 10,
       "scope": "Manufacturer originals, exact model checks for the storefront",
       "candidates": [
@@ -504,13 +504,15 @@
       ],
       "reserves": [],
       "notes": [
-        "Full-body assets from the manufacturer with native transparency. No generation or image retouching."
-      ]
+        "Full-body assets from the manufacturer with native transparency. No generation or image retouching.",
+        "PR #1084. Verified the product pages and original image files on whyhumanoid.com against 58701f996f7c57beae76b3280c8e2e6bd405cb63. Checked the nine homepage cards at 320, 390, 768 and 1366 px."
+      ],
+      "published": "2026-12-22"
     },
     {
       "batch": 20,
       "opened": "2026-12-22",
-      "state": "integrated",
+      "state": "published",
       "target": 10,
       "scope": "Manufacturer originals, exact model checks for the storefront",
       "candidates": [
@@ -518,8 +520,10 @@
       ],
       "reserves": [],
       "notes": [
-        "Full-body assets from the manufacturer with native transparency. No generation or image retouching."
-      ]
+        "Full-body assets from the manufacturer with native transparency. No generation or image retouching.",
+        "PR #1084. Verified the product pages and original image files on whyhumanoid.com against 58701f996f7c57beae76b3280c8e2e6bd405cb63. Checked the nine homepage cards at 320, 390, 768 and 1366 px."
+      ],
+      "published": "2026-12-22"
     }
   ],
   "robots": {
@@ -3429,7 +3433,7 @@
         "Lab": "Robros",
         "Robot": "Igris"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://robros.co.kr/",
       "notes": "Batch 14 (27 Nov 2026): the February 2025 IGRIS photograph shows the prototype suspended on a crane; a strap passes in front of the shoulder and the crane post meets the hand and feet, so it cannot be isolated by alpha alone. Rejected by Codex, not reconstructed; still queued.",
       "previous_result": "Source received 27 Nov 2026 (Robros homepage image ai-solution-04.jpg, whole biped directing parking): which Robros robot it shows is not established from the manufacturer's text; left out of batch 10 until the identity is confirmed.",
@@ -4635,7 +4639,7 @@
         "Lab": "Fourier",
         "Robot": "GRW"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.fftai.com/grw",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -4744,7 +4748,7 @@
         "Lab": "Robotera",
         "Robot": "M7"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.robotera.com/en/robotics/M7.html",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -4776,7 +4780,7 @@
         "Lab": "Ubtech",
         "Robot": "Panda"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.ubtrobot.com/en/humanoid/products/panda-robot",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -4830,7 +4834,7 @@
         "Lab": "Ubtech",
         "Robot": "Walker C1"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.ubtrobot.com/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -4862,7 +4866,7 @@
         "Lab": "Ubtech",
         "Robot": "Cruzr S2"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.ubtrobot.com/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -4894,7 +4898,7 @@
         "Lab": "Unitree",
         "Robot": "H2 Plus"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.unitree.com/H2plus/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -4959,7 +4963,7 @@
         "Lab": "Unitree",
         "Robot": "G1+"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.unitree.com/G1pl/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -5013,7 +5017,7 @@
         "Lab": "Ubtech",
         "Robot": "Cruzr Y1"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.ubtrobot.com/",
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
@@ -5110,7 +5114,7 @@
         "Lab": "Minerva Humanoids",
         "Robot": "Roger"
       },
-      "status": "integrated",
+      "status": "published",
       "sources": [
         {
           "file": "ops/media/robots/minerva-roger/PROVENANCE.md",
@@ -5146,7 +5150,7 @@
         "Lab": "Ubtech",
         "Robot": "Cruzr 1S"
       },
-      "status": "integrated",
+      "status": "published",
       "sources": [
         {
           "file": "ops/media/robots/ubtech-cruzr-1s/PROVENANCE.md",
