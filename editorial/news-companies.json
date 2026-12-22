@@ -6,6 +6,165 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-22-why-humanoid-daily/01": {
+      "content_sha256": "e5befc09cb6821ceb83bf027a28c8215f920a6e45f14f3585a37de68d395dc1d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "OpenAI"
+      ],
+      "note": "No published canonical OpenAI company profile. Do not infer the physical robot maker from footage."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/02": {
+      "content_sha256": "53e6284dd9641e24af0c204b17dc4f1ec7c057a6e7b4b36d5c6fc106419274fb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_sharpa",
+          "company_path": "/companies/sharpa/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Sharpa is the author/platform maker. On is an English preposition, not the company On. North does not establish a catalogue robot variant."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/03": {
+      "content_sha256": "8a3c062fd714bd682e9f546bd9ca9c826548885744e2c4a54cf26889adfde1eb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used"
+        }
+      ],
+      "note": "Third-party research uses a Unitree G1; no exact catalogue generation or modifications established."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/04": {
+      "content_sha256": "7dd270c7b4dba1a0648a268b6b9efd79ad2a5f387c19a82e5e106cc0376519d8",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "not_company_specific",
+      "note": "Research dynamics model. Model is a generic term, not the company Model."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/05": {
+      "content_sha256": "78ca707d4c6edfaa80292ea9f5d0ace634f31cafecc1e5cdfa8375da05c080f9",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_x_square",
+          "company_path": "/companies/x-square/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Use the reviewed canonical X Square mapping from the editorial contract; preserve the duplicate catalogue profile, no merge or inferred robot variant."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/06": {
+      "content_sha256": "404e9fc6598e0102e9e47f757a993bb26a5581044480fd8b02e22557d7785248",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_chef_robotics",
+          "company_path": "/companies/chef-robotics/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "Google DeepMind"
+      ],
+      "note": "Existing Chef production and planned Gemini testing remain distinct. No named model version or operating Gemini fleet."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/07": {
+      "content_sha256": "cd6d3aaea9e81ac94bb56e7f37173f785aa75d5c5e6769f9e643bdee295250e2",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_foxconn",
+          "company_path": "/companies/foxconn/",
+          "relation": "participant"
+        }
+      ],
+      "unmatched_names": [
+        "Kawasaki",
+        "Pan-International"
+      ],
+      "note": "Named participation in a planned venture; no new operating fleet or transfer of a prior hospital robot inferred."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/08": {
+      "content_sha256": "b50869ca1729d3b9c84246f63f12ae437420851ce76af597cea9c2981da0f053",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "int_asylonrobotics.com",
+          "company_path": "/companies/asylon-robotics/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Digit is a contextual reference to an earlier separate plan, not Digit Robotics or a platform used in this demonstration."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/09": {
+      "content_sha256": "34992f0fc239b112f1551aad3fdc02a29ebb1ce7f0d5b689fbafe13dc0b8907e",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_generative_bionics",
+          "company_path": "/companies/generative-bionics/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "Gaslini",
+        "San Martino"
+      ],
+      "note": "No hardware model inferred. Not disclosed is a limitation, not any unrelated unnamed customer in the catalogue."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/10": {
+      "content_sha256": "bee542044d6516a88cee337ba089dcb586b79628a528479394895080ccc8eee8",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "SoftBank Corp",
+        "Daiwa House"
+      ],
+      "note": "SoftBank operating company is not the listed parent SoftBank Group. Do not assign the parent or infer an embodiment from illustrative images."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/11": {
+      "content_sha256": "34f2f7ccd14b24b22e2abb45ac6263893b84b5ab8d9e6f9917ac7417440e27b4",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "LG CNS",
+        "Kurly"
+      ],
+      "note": "LG CNS is not the LG robot manufacturer. Separate PoCs from other logistics/security installations."
+    },
+    "roundup-2026-12-22-why-humanoid-daily/12": {
+      "content_sha256": "da2515bac0a71b2548cb047bd42a8b6c7c5c55b0efed95797670c10b85074c92",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-22",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Lumotive",
+        "onsemi"
+      ],
+      "note": "No published canonical company profiles for the named kit providers; no robot OEM fitment inferred."
+    },
     "roundup-2026-12-21-why-humanoid-daily/01": {
       "content_sha256": "ecd4e4ca6b144a34309469fd2990e41911a503977b496463f0751c1dde3d2933",
       "reviewer": "Codex",
