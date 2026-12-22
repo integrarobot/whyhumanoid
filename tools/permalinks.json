@@ -6119,7 +6119,9 @@
       "slugs": [
         "sunday-robotics"
       ],
-      "robots": [],
+      "robots": [
+        120
+      ],
       "organization_ids": []
     },
     "mfr_ai2_robotics": {
@@ -8573,6 +8575,13 @@
       "organization_ids": [
         "org_university_of_tulsa"
       ]
+    },
+    "mfr_asylon_robotics": {
+      "slugs": [
+        "asylon-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -11559,6 +11568,9 @@
     ],
     "dep_otto1500_ca_001": [
       "otto1500-ca-001"
+    ],
+    "dep_asylon_robins_c130": [
+      "asylon-robins-c130"
     ]
   },
   "software": [

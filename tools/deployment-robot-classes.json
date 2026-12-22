@@ -552,6 +552,15 @@
    "other_robots_model_id": "OR-M-HELLO-STRETCH-3",
    "basis": "The published manufacturer and model identify Hello Robot Stretch 3 in the Other Robots atlas.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Asylon Robotics",
+   "model": "Aerial drones and ground robots",
+   "class": "other",
+   "family": null,
+   "other_robots_model_id": null,
+   "basis": "Asylon identifies aerial drones and ground robots in this trial. The release does not identify individual models or place Digit in this run.",
+   "review_state": "reviewed"
   }
  ]
 }

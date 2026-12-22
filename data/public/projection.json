@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-22T08:59:29.782Z",
+ "snapshot": "2026-12-22T16:32:34.838Z",
  "totals": {
-  "records": 814,
-  "deployments": 375,
+  "records": 815,
+  "deployments": 376,
   "organisations": 262
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 95,
-   "pilot": 332,
+   "pilot": 333,
    "ann": 125,
    "unc": 262
   },
@@ -197,7 +197,7 @@
    },
    {
     "key": "other",
-    "records": 42
+    "records": 43
    }
   ],
   "by_country": [
@@ -207,7 +207,7 @@
    },
    {
     "key": "United States",
-    "records": 216
+    "records": 217
    },
    {
     "key": "Germany",
@@ -313,7 +313,7 @@
    },
    {
     "key": "2026",
-    "records": 508
+    "records": 509
    },
    {
     "key": "other",
@@ -1645,8 +1645,8 @@
     "name": "Leju"
    },
    "robot_recorded": "Leju Kuavo 5",
-   "robot": null,
-   "level": null,
+   "robot": 49,
+   "level": "family",
    "sector": "facilities_management",
    "countries": [
     "China"
@@ -3419,8 +3419,8 @@
     "name": "Robotera (Robot Era)"
    },
    "robot_recorded": "Robotera",
-   "robot": null,
-   "level": null,
+   "robot": 237,
+   "level": "model",
    "sector": "logistics",
    "countries": [
     "China"
@@ -4438,8 +4438,8 @@
     "name": "AgiBot"
    },
    "robot_recorded": "AGIBOT Genie G2",
-   "robot": null,
-   "level": null,
+   "robot": 146,
+   "level": "family",
    "sector": "semiconductors",
    "countries": [
     "China"
@@ -4570,8 +4570,8 @@
     "name": "AeiROBOT"
    },
    "robot_recorded": "AeiRobot ALICE M2",
-   "robot": null,
-   "level": null,
+   "robot": 2,
+   "level": "family",
    "sector": "manufacturing",
    "countries": [
     "South Korea"
@@ -4702,8 +4702,8 @@
     "name": "X-Humanoid"
    },
    "robot_recorded": "X-Humanoid",
-   "robot": null,
-   "level": null,
+   "robot": 204,
+   "level": "family",
    "sector": "manufacturing",
    "countries": [
     "China"
@@ -4798,8 +4798,8 @@
     "name": "Robros"
    },
    "robot_recorded": "ROBROS IGRIS-C",
-   "robot": null,
-   "level": null,
+   "robot": 79,
+   "level": "model",
    "sector": "logistics",
    "countries": [
     "South Korea"
@@ -5419,12 +5419,12 @@
     "name": "Not disclosed (Sunday Founding Family beta households)"
    },
    "maker": {
-    "company": "mfr_sunday_robotics",
-    "name": "Sunday Robotics"
+    "company": "mfr_sunday",
+    "name": "Sunday"
    },
    "robot_recorded": "Sunday Robotics Memo",
-   "robot": null,
-   "level": null,
+   "robot": 120,
+   "level": "model",
    "sector": "domestic_services",
    "countries": [],
    "country_notes": [
@@ -5489,8 +5489,8 @@
     "name": "Unitree Robotics"
    },
    "robot_recorded": "Unitree Humanoid (model not disclosed)",
-   "robot": null,
-   "level": null,
+   "robot": 138,
+   "level": "family",
    "sector": "automotive_manufacturing",
    "countries": [
     "Spain"
@@ -6563,6 +6563,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_us_air_force",
+    "name": "U.S. Air Force"
+   },
+   "maker": {
+    "company": "mfr_asylon_robotics",
+    "name": "Asylon Robotics"
+   },
+   "robot_recorded": "Asylon Robotics Aerial drones and ground robots",
+   "robot": null,
+   "level": null,
+   "sector": "aerospace_defense",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 3,
     "ann": 0,
     "unc": 0
@@ -6907,8 +6940,8 @@
     "name": "XPeng"
    },
    "robot_recorded": "Xpeng IRON",
-   "robot": null,
-   "level": null,
+   "robot": 104,
+   "level": "family",
    "sector": "automotive_manufacturing",
    "countries": [
     "China"
@@ -6940,8 +6973,8 @@
     "name": "XPeng"
    },
    "robot_recorded": "XPeng IRON",
-   "robot": null,
-   "level": null,
+   "robot": 104,
+   "level": "family",
    "sector": "retail",
    "countries": [
     "China"
@@ -7489,8 +7522,8 @@
     "name": "Galbot"
    },
    "robot_recorded": "Galbot Galbot S1",
-   "robot": null,
-   "level": null,
+   "robot": 157,
+   "level": "model",
    "sector": "battery_manufacturing",
    "countries": [
     "China"
@@ -7588,8 +7621,8 @@
     "name": "AiMOGA"
    },
    "robot_recorded": "AiMOGA (Chery) Mornine",
-   "robot": null,
-   "level": null,
+   "robot": 222,
+   "level": "family",
    "sector": "retail",
    "countries": [
     "Indonesia",
@@ -7722,8 +7755,8 @@
     "name": "Robotera (Robot Era)"
    },
    "robot_recorded": "Robotera Star M7 (星动M7)",
-   "robot": null,
-   "level": null,
+   "robot": 237,
+   "level": "model",
    "sector": "logistics",
    "countries": [
     "China"
@@ -8214,8 +8247,8 @@
     "name": "AgiBot"
    },
    "robot_recorded": "Agibot A2-W",
-   "robot": null,
-   "level": null,
+   "robot": 143,
+   "level": "family",
    "sector": "automotive_components",
    "countries": [
     "China"
@@ -9188,8 +9221,8 @@
     "name": "GAC Group"
    },
    "robot_recorded": "GAC Group GoMate Mini",
-   "robot": null,
-   "level": null,
+   "robot": 33,
+   "level": "family",
    "sector": "multiple",
    "countries": [
     "China"
@@ -11130,8 +11163,8 @@
     "name": "Robros"
    },
    "robot_recorded": "ROBROS IGRIS-C",
-   "robot": null,
-   "level": null,
+   "robot": 79,
+   "level": "model",
    "sector": "logistics",
    "countries": [
     "South Korea"
@@ -11557,8 +11590,8 @@
     "name": "Robros"
    },
    "robot_recorded": "ROBROS IGRIS-C",
-   "robot": null,
-   "level": null,
+   "robot": 79,
+   "level": "model",
    "sector": "manufacturing",
    "countries": [
     "South Korea"
@@ -11755,8 +11788,8 @@
     "name": "Robros"
    },
    "robot_recorded": "ROBROS IGRIS-C",
-   "robot": null,
-   "level": null,
+   "robot": 79,
+   "level": "model",
    "sector": "manufacturing",
    "countries": [
     "South Korea"
@@ -12279,8 +12312,8 @@
     "name": "Robros"
    },
    "robot_recorded": "ROBROS IGRIS-C",
-   "robot": null,
-   "level": null,
+   "robot": 79,
+   "level": "model",
    "sector": "manufacturing",
    "countries": [
     "South Korea"
@@ -12538,8 +12571,8 @@
     "name": "XPeng"
    },
    "robot_recorded": "XPeng IRON",
-   "robot": null,
-   "level": null,
+   "robot": 104,
+   "level": "family",
    "sector": "retail",
    "countries": [],
    "country_notes": [],
@@ -12569,8 +12602,8 @@
     "name": "UBTech"
    },
    "robot_recorded": "Ubtech U1 Pro",
-   "robot": null,
-   "level": null,
+   "robot": 240,
+   "level": "model",
    "sector": "retail",
    "countries": [
     "China"
@@ -12705,8 +12738,8 @@
       "name": "KG Steel",
       "company": "org_kg_steel",
       "robot_recorded": "AeiRobot ALICE M2",
-      "robot": null,
-      "level": null,
+      "robot": 2,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -12731,7 +12764,7 @@
     "source_publisher": "KG Steel",
     "source_url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
     "publication_date": "2026-11-24",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -12840,8 +12873,8 @@
       "name": "Fulin Precision (富临精工)",
       "company": "org_fulin_precision",
       "robot_recorded": "Agibot A2-W",
-      "robot": null,
-      "level": null,
+      "robot": 143,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 2,
@@ -12858,8 +12891,8 @@
       "name": "JCET Group",
       "company": "org_jcet",
       "robot_recorded": "AGIBOT Genie G2",
-      "robot": null,
-      "level": null,
+      "robot": 146,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 5,
@@ -15134,8 +15167,8 @@
       "name": "Not disclosed (7 GoMate Mini projects)",
       "company": "org_gac_gomate_customers",
       "robot_recorded": "GAC Group GoMate Mini",
-      "robot": null,
-      "level": null,
+      "robot": 33,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -15160,7 +15193,7 @@
     "source_publisher": "GAC Group",
     "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19182",
     "publication_date": "2026-08-11",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -15273,8 +15306,8 @@
       "name": "CATL",
       "company": "org_catl",
       "robot_recorded": "Galbot Galbot S1",
-      "robot": null,
-      "level": null,
+      "robot": 157,
+      "level": "model",
       "status": {
        "op": 1,
        "pilot": 0,
@@ -15497,7 +15530,7 @@
     "source_publisher": "CnEVPost",
     "source_url": "https://cnevpost.com/2026/06/24/catl-galbot-scale-humanoid-robots-battery-factories/",
     "publication_date": "2026-06-24",
-    "match_level": null
+    "match_level": "model"
    }
   },
   {
@@ -15980,8 +16013,8 @@
       "name": "Not disclosed (Qianhai Shengang Hui business park operator)",
       "company": null,
       "robot_recorded": "Leju Kuavo 5",
-      "robot": null,
-      "level": null,
+      "robot": 49,
+      "level": "family",
       "status": {
        "op": 1,
        "pilot": 0,
@@ -15998,8 +16031,8 @@
       "name": "FAW Hongqi",
       "company": "org_faw_hongqi",
       "robot_recorded": "Leju Kuavo 4 Pro",
-      "robot": null,
-      "level": null,
+      "robot": 49,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -17079,8 +17112,8 @@
       "name": "China Post Group Guangdong Branch",
       "company": "org_china_post_guangdong",
       "robot_recorded": "Robotera Star M7 (星动M7)",
-      "robot": null,
-      "level": null,
+      "robot": 237,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -17133,8 +17166,8 @@
       "name": "China Post Hangzhou Postal District Center",
       "company": "org_china_post_hangzhou",
       "robot_recorded": "Robotera Star M7 (星动M7)",
-      "robot": null,
-      "level": null,
+      "robot": 237,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -17234,8 +17267,8 @@
       "name": "Delivery Lab",
       "company": "org_delivery_lab",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -17252,8 +17285,8 @@
       "name": "HD Hyundai Samho",
       "company": "org_hd_hyundai_samho",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -17270,8 +17303,8 @@
       "name": "Lotte Global Logistics",
       "company": "org_lotte_global_logistics",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 2,
@@ -17288,8 +17321,8 @@
       "name": "Nepes",
       "company": "org_nepes",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -17306,8 +17339,8 @@
       "name": "Sungwoo Hitech",
       "company": "org_sungwoo_hitech",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -17613,8 +17646,8 @@
       "name": "Tesla",
       "company": "mfr_tesla",
       "robot_recorded": "Tesla Optimus",
-      "robot": null,
-      "level": null,
+      "robot": 86,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -18113,8 +18146,8 @@
       "name": "Yongda Auto",
       "company": "org_yongda_auto",
       "robot_recorded": "Ubtech U1 Pro",
-      "robot": null,
-      "level": null,
+      "robot": 240,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -18476,8 +18509,8 @@
       "name": "Novares",
       "company": "org_novares",
       "robot_recorded": "Unitree G1-D",
-      "robot": null,
-      "level": null,
+      "robot": 138,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 4,
@@ -19069,8 +19102,8 @@
       "name": "XPeng",
       "company": "mfr_xpeng",
       "robot_recorded": "XPeng IRON",
-      "robot": null,
-      "level": null,
+      "robot": 104,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 2,
@@ -19087,8 +19120,8 @@
       "name": "XPeng",
       "company": "mfr_xpeng",
       "robot_recorded": "Xpeng IRON",
-      "robot": null,
-      "level": null,
+      "robot": 104,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -19113,7 +19146,7 @@
     "source_publisher": "XPeng",
     "source_url": "https://www.youtube.com/watch?v=v4_X_7jFZcY",
     "publication_date": "2026-12-09",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -19348,16 +19381,64 @@
    "slug": "sunday",
    "name": "Sunday",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 12
+   },
    "countries": [],
    "robots": [
     120
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 12,
+    "status": {
+     "op": 0,
+     "pilot": 12,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "domestic_services"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed (Sunday Founding Family beta households)",
+      "company": "org_sunday_founding_family_beta_households",
+      "robot_recorded": "Sunday Robotics Memo",
+      "robot": 120,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 12,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 12
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": null,
+    "robot_recorded": "Sunday Robotics Memo",
+    "country": null,
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Sunday Robotics",
+    "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
+    "publication_date": "2026-12-03",
+    "match_level": "model"
+   }
   },
   {
    "id": "mfr_walden",
@@ -20535,8 +20616,8 @@
       "name": "Li-Ning (Sports Science Laboratory)",
       "company": "org_lining",
       "robot_recorded": "X-Humanoid Tien Kung",
-      "robot": null,
-      "level": null,
+      "robot": 204,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -20732,8 +20813,8 @@
       "name": "Chery dealer network (Indonesia, Malaysia, South Africa)",
       "company": "org_chery_dealers",
       "robot_recorded": "AiMOGA (Chery) Mornine",
-      "robot": null,
-      "level": null,
+      "robot": 222,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -20758,7 +20839,7 @@
     "source_publisher": "CNN Indonesia",
     "source_url": "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
     "publication_date": "2026-09-07",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -22134,68 +22215,6 @@
     "source_publisher": "Automated Warehouse",
     "source_url": "https://www.automatedwarehouseonline.com/highline-commerce-uses-ultra-robotics-op1-logistics-industry-city/",
     "publication_date": "2026-07-23",
-    "match_level": null
-   }
-  },
-  {
-   "id": "mfr_sunday_robotics",
-   "slug": "sunday-robotics",
-   "name": "Sunday Robotics",
-   "identity": "name_as_recorded",
-   "roles": {
-    "maker": 12
-   },
-   "countries": [],
-   "robots": [],
-   "organization_ids": [],
-   "entity": null,
-   "as_maker": {
-    "records": 12,
-    "status": {
-     "op": 0,
-     "pilot": 12,
-     "ann": 0,
-     "unc": 0
-    },
-    "sectors": [
-     "domestic_services"
-    ],
-    "site_countries": [],
-    "years": [
-     2026,
-     2026
-    ],
-    "counterparts": [
-     {
-      "name": "Not disclosed (Sunday Founding Family beta households)",
-      "company": "org_sunday_founding_family_beta_households",
-      "robot_recorded": "Sunday Robotics Memo",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 12,
-       "ann": 0,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 12
-     }
-    ]
-   },
-   "as_organisation": null,
-   "evidence": {
-    "organization_name": null,
-    "robot_recorded": "Sunday Robotics Memo",
-    "country": null,
-    "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Sunday Robotics",
-    "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
-    "publication_date": "2026-12-03",
     "match_level": null
    }
   },
@@ -26763,6 +26782,70 @@
    }
   },
   {
+   "id": "mfr_asylon_robotics",
+   "slug": "asylon-robotics",
+   "name": "Asylon Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "aerospace_defense"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "U.S. Air Force",
+      "company": "org_us_air_force",
+      "robot_recorded": "Asylon Robotics Aerial drones and ground robots",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "U.S. Air Force",
+    "robot_recorded": "Asylon Robotics Aerial drones and ground robots",
+    "country": "United States",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Asylon Robotics",
+    "source_url": "https://www.prnewswire.com/news-releases/asylon-robotics-completes-first-fully-automated-air-and-ground-inspection-of-a-us-air-force-c-130-secures-over-30-million-in-funding-302972249.html",
+    "publication_date": "2026-12-21",
+    "match_level": null
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -28120,8 +28203,8 @@
       "name": "Galbot",
       "company": "mfr_galbot",
       "robot_recorded": "Galbot Galbot S1",
-      "robot": null,
-      "level": null,
+      "robot": 157,
+      "level": "model",
       "status": {
        "op": 1,
        "pilot": 0,
@@ -28163,7 +28246,7 @@
     "source_publisher": "CnEVPost",
     "source_url": "https://cnevpost.com/2026/06/24/catl-galbot-scale-humanoid-robots-battery-factories/",
     "publication_date": "2026-06-24",
-    "match_level": null
+    "match_level": "model"
    }
   },
   {
@@ -28415,8 +28498,8 @@
       "name": "Leju",
       "company": "mfr_leju",
       "robot_recorded": "Leju Kuavo 4 Pro",
-      "robot": null,
-      "level": null,
+      "robot": 49,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -28440,7 +28523,7 @@
     "source_publisher": "Jiemian News",
     "source_url": "https://www.jiemian.com/article/14460835.html",
     "publication_date": "2026-05-21",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -30310,8 +30393,8 @@
       "name": "Robotera (Robot Era)",
       "company": "mfr_robotera",
       "robot_recorded": "Robotera Star M7 (星动M7)",
-      "robot": null,
-      "level": null,
+      "robot": 237,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -30414,8 +30497,8 @@
       "name": "Robotera (Robot Era)",
       "company": "mfr_robotera",
       "robot_recorded": "Robotera Star M7 (星动M7)",
-      "robot": null,
-      "level": null,
+      "robot": 237,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -31318,8 +31401,8 @@
       "name": "UBTech",
       "company": "mfr_ubtech",
       "robot_recorded": "Ubtech U1 Pro",
-      "robot": null,
-      "level": null,
+      "robot": 240,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -31361,7 +31444,7 @@
     "source_publisher": "Robot24",
     "source_url": "https://robot24.com/ubtech-secures-order-for-400-humanoids-from-car-dealer-yongda",
     "publication_date": "2026-11-13",
-    "match_level": null
+    "match_level": "model"
    }
   },
   {
@@ -31538,8 +31621,8 @@
       "name": "AgiBot",
       "company": "mfr_agibot",
       "robot_recorded": "Agibot A2-W",
-      "robot": null,
-      "level": null,
+      "robot": 143,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 2,
@@ -31563,7 +31646,7 @@
     "source_publisher": "Yicai (第一财经)",
     "source_url": "https://www.yicai.com/news/102718732.html",
     "publication_date": "2025-07-11",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -32326,8 +32409,8 @@
       "name": "X-Humanoid",
       "company": "mfr_x_humanoid",
       "robot_recorded": "X-Humanoid Tien Kung",
-      "robot": null,
-      "level": null,
+      "robot": 204,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -32598,8 +32681,8 @@
       "name": "GAC Group",
       "company": "mfr_gac_group",
       "robot_recorded": "GAC Group GoMate Mini",
-      "robot": null,
-      "level": null,
+      "robot": 33,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -32623,7 +32706,7 @@
     "source_publisher": "GAC Group",
     "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19182",
     "publication_date": "2026-08-11",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -32668,8 +32751,8 @@
       "name": "AiMOGA",
       "company": "mfr_aimoga",
       "robot_recorded": "AiMOGA (Chery) Mornine",
-      "robot": null,
-      "level": null,
+      "robot": 222,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -32693,7 +32776,7 @@
     "source_publisher": "CNN Indonesia",
     "source_url": "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
     "publication_date": "2026-09-07",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -33499,8 +33582,8 @@
       "name": "AgiBot",
       "company": "mfr_agibot",
       "robot_recorded": "AGIBOT Genie G2",
-      "robot": null,
-      "level": null,
+      "robot": 146,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 5,
@@ -33524,7 +33607,7 @@
     "source_publisher": "AGIBOT",
     "source_url": "https://www.agibot.com.cn/news/article-nwygky",
     "publication_date": "2026-11-28",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -34286,11 +34369,11 @@
     ],
     "counterparts": [
      {
-      "name": "Sunday Robotics",
-      "company": "mfr_sunday_robotics",
+      "name": "Sunday",
+      "company": "mfr_sunday",
       "robot_recorded": "Sunday Robotics Memo",
-      "robot": null,
-      "level": null,
+      "robot": 120,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 12,
@@ -34314,7 +34397,7 @@
     "source_publisher": "Sunday Robotics",
     "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
     "publication_date": "2026-12-03",
-    "match_level": null
+    "match_level": "model"
    }
   },
   {
@@ -34685,8 +34768,8 @@
       "name": "Robros",
       "company": "mfr_robros",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -34710,7 +34793,7 @@
     "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
     "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
     "publication_date": "2026-11-02",
-    "match_level": null
+    "match_level": "model"
    }
   },
   {
@@ -34753,8 +34836,8 @@
       "name": "Robros",
       "company": "mfr_robros",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -34778,7 +34861,7 @@
     "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
     "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
     "publication_date": "2026-11-02",
-    "match_level": null
+    "match_level": "model"
    }
   },
   {
@@ -34821,8 +34904,8 @@
       "name": "Robros",
       "company": "mfr_robros",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -34907,8 +34990,8 @@
       "name": "Robros",
       "company": "mfr_robros",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 0,
@@ -34932,7 +35015,7 @@
     "source_publisher": "Ministry of Trade, Industry and Resources (Korea)",
     "source_url": "https://www.motir.go.kr/attach/down/c26df36c4f964b1523b31be51e734922/112959eb9c9bc882ec89a63ae6bc6c26/778bdbf5db9ced7c8fd52756c00bf0cd#page=10",
     "publication_date": "2026-11-02",
-    "match_level": null
+    "match_level": "model"
    }
   },
   {
@@ -35585,7 +35668,7 @@
    "name": "U.S. Air Force",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "United States"
@@ -35597,10 +35680,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 0,
+     "pilot": 1,
      "ann": 1,
      "unc": 0
     },
@@ -35632,19 +35715,37 @@
        2026
       ],
       "records": 1
+     },
+     {
+      "name": "Asylon Robotics",
+      "company": "mfr_asylon_robotics",
+      "robot_recorded": "Asylon Robotics Aerial drones and ground robots",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "evidence": {
     "organization_name": "U.S. Air Force",
-    "robot_recorded": "Agility Robotics Digit",
+    "robot_recorded": "Asylon Robotics Aerial drones and ground robots",
     "country": "United States",
-    "status": "ann",
+    "status": "pilot",
     "verification_status": "vendor_reported",
-    "source_publisher": "Agility Robotics and Asylon Robotics",
-    "source_url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
-    "publication_date": "2026-12-03",
-    "match_level": "family"
+    "source_publisher": "Asylon Robotics",
+    "source_url": "https://www.prnewswire.com/news-releases/asylon-robotics-completes-first-fully-automated-air-and-ground-inspection-of-a-us-air-force-c-130-secures-over-30-million-in-funding-302972249.html",
+    "publication_date": "2026-12-21",
+    "match_level": null
    }
   },
   {
@@ -36057,8 +36158,8 @@
       "name": "Unitree Robotics",
       "company": "mfr_unitree",
       "robot_recorded": "Unitree G1-D",
-      "robot": null,
-      "level": null,
+      "robot": 138,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 4,
@@ -36787,8 +36888,8 @@
       "name": "Robros",
       "company": "mfr_robros",
       "robot_recorded": "ROBROS IGRIS-C",
-      "robot": null,
-      "level": null,
+      "robot": 79,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 2,
@@ -40343,8 +40444,8 @@
       "name": "AeiROBOT",
       "company": "mfr_aeirobot",
       "robot_recorded": "AeiRobot ALICE M2",
-      "robot": null,
-      "level": null,
+      "robot": 2,
+      "level": "family",
       "status": {
        "op": 0,
        "pilot": 1,
@@ -40368,7 +40469,7 @@
     "source_publisher": "KG Steel",
     "source_url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
     "publication_date": "2026-11-24",
-    "match_level": null
+    "match_level": "family"
    }
   },
   {
@@ -45581,6 +45682,57 @@
     "match_level": "model"
    }
   },
+  "2": {
+   "records": 1,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "manufacturing"
+   ],
+   "site_countries": [
+    "South Korea"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "KG Steel",
+     "company": "org_kg_steel",
+     "robot_recorded": "AeiRobot ALICE M2",
+     "robot": 2,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": true,
+   "evidence": {
+    "organization_name": "KG Steel",
+    "robot_recorded": "AeiRobot ALICE M2",
+    "country": "South Korea",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "KG Steel",
+    "source_url": "https://www.kg-steel.co.kr/html/PR_view.html?bl=0&ml=0&no=884&pc=0&tab=C&tb=news",
+    "publication_date": "2026-11-24",
+    "match_level": "family"
+   }
+  },
   "6": {
    "records": 30,
    "status": {
@@ -46262,6 +46414,57 @@
     "match_level": "model"
    }
   },
+  "33": {
+   "records": 3,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 3
+   },
+   "sectors": [
+    "multiple"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Not disclosed (7 GoMate Mini projects)",
+     "company": "org_gac_gomate_customers",
+     "robot_recorded": "GAC Group GoMate Mini",
+     "robot": 33,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 3
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 3
+    }
+   ],
+   "model_line_only": true,
+   "evidence": {
+    "organization_name": null,
+    "robot_recorded": "GAC Group GoMate Mini",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "GAC Group",
+    "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19182",
+    "publication_date": "2026-08-11",
+    "match_level": "family"
+   }
+  },
   "35": {
    "records": 14,
    "status": {
@@ -46551,16 +46754,17 @@
    }
   },
   "49": {
-   "records": 15,
+   "records": 18,
    "status": {
-    "op": 1,
-    "pilot": 3,
+    "op": 2,
+    "pilot": 4,
     "ann": 0,
-    "unc": 11
+    "unc": 12
    },
    "sectors": [
     "automotive_components",
     "automotive_manufacturing",
+    "facilities_management",
     "manufacturing",
     "not_disclosed"
    ],
@@ -46625,6 +46829,42 @@
       2025
      ],
      "records": 2
+    },
+    {
+     "name": "Not disclosed (Qianhai Shengang Hui business park operator)",
+     "company": null,
+     "robot_recorded": "Leju Kuavo 5",
+     "robot": 49,
+     "level": "family",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 1
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
+    {
+     "name": "FAW Hongqi",
+     "company": "org_faw_hongqi",
+     "robot_recorded": "Leju Kuavo 4 Pro",
+     "robot": 49,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2025,
+      2025
+     ],
+     "records": 1
     },
     {
      "name": "Jiangsu Hengtong (江苏亨通)",
@@ -46976,6 +47216,130 @@
     "match_level": "model"
    }
   },
+  "79": {
+   "records": 10,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 8,
+    "unc": 0
+   },
+   "sectors": [
+    "logistics",
+    "manufacturing"
+   ],
+   "site_countries": [
+    "South Korea"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Delivery Lab",
+     "company": "org_delivery_lab",
+     "robot_recorded": "ROBROS IGRIS-C",
+     "robot": 79,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 2,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
+    {
+     "name": "HD Hyundai Samho",
+     "company": "org_hd_hyundai_samho",
+     "robot_recorded": "ROBROS IGRIS-C",
+     "robot": 79,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 2,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
+    {
+     "name": "Lotte Global Logistics",
+     "company": "org_lotte_global_logistics",
+     "robot_recorded": "ROBROS IGRIS-C",
+     "robot": 79,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 2,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
+    {
+     "name": "Nepes",
+     "company": "org_nepes",
+     "robot_recorded": "ROBROS IGRIS-C",
+     "robot": 79,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 2,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
+    {
+     "name": "Sungwoo Hitech",
+     "company": "org_sungwoo_hitech",
+     "robot_recorded": "ROBROS IGRIS-C",
+     "robot": 79,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 2,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "Lotte Global Logistics",
+    "robot_recorded": "ROBROS IGRIS-C",
+    "country": "South Korea",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Byline Network",
+    "source_url": "https://byline.network/2026/01/14_9128737/",
+    "publication_date": "2026-01-14",
+    "match_level": "model"
+   }
+  },
   "80": {
    "records": 1,
    "status": {
@@ -47078,12 +47442,12 @@
    }
   },
   "86": {
-   "records": 1,
+   "records": 2,
    "status": {
     "op": 0,
     "pilot": 1,
     "ann": 0,
-    "unc": 0
+    "unc": 1
    },
    "sectors": [
     "battery_manufacturing"
@@ -47093,7 +47457,7 @@
    ],
    "years": [
     2024,
-    2024
+    2026
    ],
    "counterparts": [
     {
@@ -47111,6 +47475,24 @@
      "years": [
       2024,
       2024
+     ],
+     "records": 1
+    },
+    {
+     "name": "Tesla",
+     "company": "mfr_tesla",
+     "robot_recorded": "Tesla Optimus",
+     "robot": 86,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 1
+     },
+     "years": [
+      2026,
+      2026
      ],
      "records": 1
     }
@@ -47487,6 +47869,125 @@
     "match_level": "family"
    }
   },
+  "104": {
+   "records": 6,
+   "status": {
+    "op": 0,
+    "pilot": 3,
+    "ann": 3,
+    "unc": 0
+   },
+   "sectors": [
+    "automotive_manufacturing",
+    "retail"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2024,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "XPeng",
+     "company": "mfr_xpeng",
+     "robot_recorded": "XPeng IRON",
+     "robot": 104,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 2,
+      "ann": 3,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 5
+    },
+    {
+     "name": "XPeng",
+     "company": "mfr_xpeng",
+     "robot_recorded": "Xpeng IRON",
+     "robot": 104,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2024,
+      2024
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": true,
+   "evidence": {
+    "organization_name": "XPeng",
+    "robot_recorded": "XPeng IRON",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "XPeng",
+    "source_url": "https://www.youtube.com/watch?v=v4_X_7jFZcY",
+    "publication_date": "2026-12-09",
+    "match_level": "family"
+   }
+  },
+  "120": {
+   "records": 12,
+   "status": {
+    "op": 0,
+    "pilot": 12,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "domestic_services"
+   ],
+   "site_countries": [],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Not disclosed (Sunday Founding Family beta households)",
+     "company": "org_sunday_founding_family_beta_households",
+     "robot_recorded": "Sunday Robotics Memo",
+     "robot": 120,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 12,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 12
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": null,
+    "robot_recorded": "Sunday Robotics Memo",
+    "country": null,
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Sunday Robotics",
+    "source_url": "https://x.com/sundayrobotics/status/2128551148751851613",
+    "publication_date": "2026-12-03",
+    "match_level": "model"
+   }
+  },
   "135": {
    "records": 3,
    "status": {
@@ -47588,14 +48089,15 @@
    }
   },
   "138": {
-   "records": 15,
+   "records": 19,
    "status": {
     "op": 0,
-    "pilot": 15,
+    "pilot": 19,
     "ann": 0,
     "unc": 0
    },
    "sectors": [
+    "automotive_manufacturing",
     "education",
     "healthcare",
     "logistics",
@@ -47608,6 +48110,7 @@
     "Brazil",
     "China",
     "Germany",
+    "Spain",
     "United States"
    ],
    "years": [
@@ -47621,6 +48124,24 @@
      "robot_recorded": "Unitree G1",
      "robot": 138,
      "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 4,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 4
+    },
+    {
+     "name": "Novares",
+     "company": "org_novares",
+     "robot_recorded": "Unitree G1-D",
+     "robot": 138,
+     "level": "family",
      "status": {
       "op": 0,
       "pilot": 4,
@@ -47989,6 +48510,57 @@
     "match_level": "model"
    }
   },
+  "143": {
+   "records": 6,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 1,
+    "unc": 3
+   },
+   "sectors": [
+    "automotive_components"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2025,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Fulin Precision (富临精工)",
+     "company": "org_fulin_precision",
+     "robot_recorded": "Agibot A2-W",
+     "robot": 143,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 2,
+      "ann": 1,
+      "unc": 3
+     },
+     "years": [
+      2025,
+      2026
+     ],
+     "records": 6
+    }
+   ],
+   "model_line_only": true,
+   "evidence": {
+    "organization_name": "Fulin Precision (富临精工)",
+    "robot_recorded": "Agibot A2-W",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Yicai (第一财经)",
+    "source_url": "https://www.yicai.com/news/102718732.html",
+    "publication_date": "2025-07-11",
+    "match_level": "family"
+   }
+  },
   "145": {
    "records": 7,
    "status": {
@@ -48041,10 +48613,10 @@
    }
   },
   "146": {
-   "records": 30,
+   "records": 35,
    "status": {
     "op": 3,
-    "pilot": 5,
+    "pilot": 10,
     "ann": 1,
     "unc": 21
    },
@@ -48053,7 +48625,8 @@
     "electronics_manufacturing",
     "foodservice_packaging_manufacturing",
     "retail",
-    "semiconductor_manufacturing"
+    "semiconductor_manufacturing",
+    "semiconductors"
    ],
    "site_countries": [
     "China"
@@ -48080,6 +48653,24 @@
       2026
      ],
      "records": 18
+    },
+    {
+     "name": "JCET Group",
+     "company": "org_jcet",
+     "robot_recorded": "AGIBOT Genie G2",
+     "robot": 146,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 5,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 5
     },
     {
      "name": "Huatian Technology",
@@ -48254,6 +48845,108 @@
     "match_level": "model"
    }
   },
+  "157": {
+   "records": 6,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 5
+   },
+   "sectors": [
+    "battery_manufacturing"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "CATL",
+     "company": "org_catl",
+     "robot_recorded": "Galbot Galbot S1",
+     "robot": 157,
+     "level": "model",
+     "status": {
+      "op": 1,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 5
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 6
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "CATL",
+    "robot_recorded": "Galbot Galbot S1",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "CnEVPost",
+    "source_url": "https://cnevpost.com/2026/06/24/catl-galbot-scale-humanoid-robots-battery-factories/",
+    "publication_date": "2026-06-24",
+    "match_level": "model"
+   }
+  },
+  "204": {
+   "records": 1,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "manufacturing"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2025,
+    2025
+   ],
+   "counterparts": [
+    {
+     "name": "Li-Ning (Sports Science Laboratory)",
+     "company": "org_lining",
+     "robot_recorded": "X-Humanoid Tien Kung",
+     "robot": 204,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2025,
+      2025
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": true,
+   "evidence": {
+    "organization_name": "Li-Ning (Sports Science Laboratory)",
+    "robot_recorded": "X-Humanoid Tien Kung",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "China Daily",
+    "source_url": "https://www.chinadaily.com.cn/a/202509/17/WS68ca0c56a3108622abca1278.html",
+    "publication_date": "2025-09-17",
+    "match_level": "family"
+   }
+  },
   "205": {
    "records": 2,
    "status": {
@@ -48404,6 +49097,179 @@
     "source_publisher": "Mitsubishi Estate",
     "source_url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
     "publication_date": "2026-12-02",
+    "match_level": "model"
+   }
+  },
+  "222": {
+   "records": 2,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "sectors": [
+    "retail"
+   ],
+   "site_countries": [
+    "Indonesia",
+    "Malaysia",
+    "South Africa"
+   ],
+   "years": [
+    2025,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Chery dealer network (Indonesia, Malaysia, South Africa)",
+     "company": "org_chery_dealers",
+     "robot_recorded": "AiMOGA (Chery) Mornine",
+     "robot": 222,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 2
+     },
+     "years": [
+      2025,
+      2026
+     ],
+     "records": 2
+    }
+   ],
+   "model_line_only": true,
+   "evidence": {
+    "organization_name": "Chery dealer network (Indonesia, Malaysia, South Africa)",
+    "robot_recorded": "AiMOGA (Chery) Mornine",
+    "country": "Indonesia; Malaysia; South Africa",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "CNN Indonesia",
+    "source_url": "https://www.cnnindonesia.com/otomotif/20260907193157-579-1401174/robot-humanoid-sudah-bertugas-di-dealer-chery-indonesia",
+    "publication_date": "2026-09-07",
+    "match_level": "family"
+   }
+  },
+  "237": {
+   "records": 4,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 3
+   },
+   "sectors": [
+    "logistics"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "China Post Group Guangdong Branch",
+     "company": "org_china_post_guangdong",
+     "robot_recorded": "Robotera Star M7 (星动M7)",
+     "robot": 237,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 3
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 3
+    },
+    {
+     "name": "China Post Hangzhou Postal District Center",
+     "company": "org_china_post_hangzhou",
+     "robot_recorded": "Robotera Star M7 (星动M7)",
+     "robot": 237,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "China Post Hangzhou Postal District Center",
+    "robot_recorded": "Robotera Star M7 (星动M7)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Rui Caijing",
+    "source_url": "https://m.rccaijing.com/news-7531236756546057378.html",
+    "publication_date": "2026-11-25",
+    "match_level": "model"
+   }
+  },
+  "240": {
+   "records": 2,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 2,
+    "unc": 0
+   },
+   "sectors": [
+    "retail"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Yongda Auto",
+     "company": "org_yongda_auto",
+     "robot_recorded": "Ubtech U1 Pro",
+     "robot": 240,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 2,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "Yongda Auto",
+    "robot_recorded": "Ubtech U1 Pro",
+    "country": "China",
+    "status": "ann",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Robot24",
+    "source_url": "https://robot24.com/ubtech-secures-order-for-400-humanoids-from-car-dealer-yongda",
+    "publication_date": "2026-11-13",
     "match_level": "model"
    }
   },
