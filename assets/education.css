@@ -183,8 +183,8 @@
 .edu .edu-list{scroll-margin-top:11.5rem}
 .edu .edu-jump{margin-bottom:.55rem}
 .edu .edu-sec#projects{border-top:none;padding-top:0;margin-top:0}
-.edu .edu-head h1{font-size:clamp(2.5rem,5vw,3.8rem);margin:.3rem 0}
-.edu .edu-head .lede{margin:.5rem 0;font-size:1.1rem}
+.edu .edu-head h1{margin:.3rem 0}
+.edu .edu-head .lede{margin:.5rem 0}
 .edu .edu-key{font-size:.87rem;margin:.3rem 0 .65rem}
 .edu .edu-tools{gap:.55rem;padding:.65rem .9rem}
 .edu .edu-legend{margin-bottom:.55rem}
