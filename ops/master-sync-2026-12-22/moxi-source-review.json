@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-22T14:18:34.734253+00:00",
+  "scope": "One existing Moxi profile: three source-attributed technical checks; no new model, deployment, access policy, native write or import.",
+  "sources": [
+    {
+      "url": "https://www.diligentrobots.com/moxi",
+      "source_date": null,
+      "locator": "Initial set-up and From pilot to part of the team",
+      "attribution": "manufacturer"
+    },
+    {
+      "url": "https://www.diligentrobots.com/s/Diligent_UTMB_Case_Study.pdf",
+      "source_cut": "2026-09",
+      "locators": [
+        "Page3, specimen handover",
+        "Page4, The Future"
+      ],
+      "attribution": "manufacturer case study"
+    }
+  ],
+  "limits": "Installed hardware/software revisions are unspecified. Pharmacy unloading authorisation is future in this source. No independent safety, cyber, privacy, efficiency or autonomy claim; do not extend the workflow to all Moxi cases.",
+  "checks": 3,
+  "technical_surface": "Static HTML and reviewed JSON only; no API/MCP technical-profile contract.",
+  "validation": [
+    "Existing technical-radar tests:2 passed",
+    "build-pages --check: current",
+    "check-public: passed",
+    "CSP check and7tests passed",
+    "verify-site passed; existing public previews unchanged"
+  ],
+  "base": "a6af7e80659e4c4dfe9fcefb92a6f188fd03f684"
+}
