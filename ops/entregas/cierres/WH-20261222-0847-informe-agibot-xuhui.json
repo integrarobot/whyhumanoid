@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261222-0847-informe-agibot-xuhui",
+  "tarea": "Publicar el informe diario de despliegue sobre los seis AGIBOT G2 en Xuhui",
+  "origen": "Tarea programada de informes de despliegue",
+  "fecha": "2026-12-22T08:47:57+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Informe en español e inglés con gráficos, dos PDF de siete páginas y datos con fuentes. Novares permanece accesible en ambos idiomas.",
+    "Se distinguen las 1.730 actividades declaradas y los cuatro robots aprobados. Se propone medir la ayuda del personal y ensayar el límite de circulación."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/agibot-xuhui/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/agibot-xuhui/"
+    },
+    {
+      "etiqueta": "Datos y fuentes",
+      "url": "https://whyhumanoid.com/assets/agibot-xuhui/agibot-g2.csv"
+    },
+    {
+      "etiqueta": "Revisión 1059",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1059"
+    }
+  ],
+  "despliegue": [
+    "Pruebas y auditoría superadas en bf30ef254616. Integración 97e7ad332e7f. Pages 51003048043 completado."
+  ],
+  "verificaciones": [
+    "77 pruebas locales, 14 páginas de PDF, 18 direcciones públicas y 16 vistas de móvil y escritorio, ocho sin JavaScript. Descargas idénticas a las revisadas."
+  ],
+  "pendientes": [
+    "Faltan los intentos y los minutos de apoyo por franja. Sin confirmación de continuidad en esa tienda."
+  ],
+  "siguiente_accion": "En la siguiente revisión, contrastar si el operador publica registros de pedidos, incidencias y asistencia por turno."
+}
