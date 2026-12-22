@@ -29,13 +29,17 @@ export function trialCsv(){
 }
 const format = (lang,num,d=1) => num.toFixed(d).replace('.',lang==='es'?',':'.');
 const percent = (lang,num,d=1) => format(lang,num,d)+(lang==='es'?' %':'%');
+export const studyTitle = {
+  es:'Cómo medir la fiabilidad de un robot humanoide al embalar piezas',
+  en:'How to measure humanoid robot reliability in packing tasks'
+};
 export function caseTeaser(lang,version) {
   const es=lang==='es';
   const file=pdfPath(lang);
   return `<aside class="nv-teaser" id="novares" aria-labelledby="novares-title">
     <div><p class="kicker">${es?'Caso en profundidad':'In-depth case study'} · Seseña, Toledo</p>
-    <h2 id="novares-title">${es?'¿Qué aprendió Novares al probar el Unitree G1-D?':'What did Novares learn from testing the Unitree G1-D?'}</h2>
-    <p>${es?'El robot embaló 206 de 207 piezas en 65 minutos. Comparamos cinco ensayos y explicamos qué pedir al proveedor antes de ampliar la prueba a un turno completo.':'The robot packed 206 of 207 parts in 65 minutes. We compare five runs and explain what to ask a supplier before testing a full shift.'}</p>
+    <h2 id="novares-title">${studyTitle[lang]}</h2>
+    <p>${es?'Los cinco ensayos del Unitree G1-D en Novares muestran cómo distinguir los aciertos de la pinza de las piezas que llegan a la caja y qué medir durante un turno completo.':'Five Unitree G1-D trials at Novares show how to distinguish successful grasps from parts that reach the bin and what to measure over a full shift.'}</p>
     <div class="svc-actions"><a class="svc-button" href="${casePaths[lang]}">${es?'Leer el caso de Novares':'Read the Novares case'} ↗</a><a href="${file}?v=${version(file.slice(1))}" download>${es?'Descargar PDF · 6 páginas':'Download PDF · 6 pages'}</a></div></div>
     <div class="nv-spark"><span>${es?'Piezas embaladas':'Parts packed'}</span>${runs.map(r=>`<div><span>${r.min} min</span><svg viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6H120" stroke="#525457"/><path d="M108 0V12" stroke="#ffba5e"/><circle cx="${(r.rate-90)*12}" cy="6" r="3.5" fill="${r.rate>=99?'#f0a23b':'#eae6dd'}"/></svg><b>${percent(lang,r.rate)}</b></div>`).join('')}<small>${es?'Escala del 90 al 100 %. Marca en el 99 %.':'Scale 90 to 100%. Marker at 99%.'} · Bleu Robotics</small></div>
   </aside>`;
@@ -71,8 +75,8 @@ function trials(lang) {
 export function novaresArticle(lang,version) {
   const es=lang==='es', alt=es?'en':'es', l=(a,b)=>es?a:b;
   const pdf=pdfPath(lang);
-  const title=l('El Unitree G1-D en la planta de Novares en Seseña','The Unitree G1-D at Novares in Seseña');
-  const description=l('Cinco ensayos de embalaje en una línea de inyección de plástico. Qué permiten concluir los datos sobre fiabilidad, seguridad y trabajo pendiente.','Five packing trials on an injection moulding line. What the numbers say about reliability, safety and the work that remains.');
+  const title=studyTitle[lang];
+  const description=l('Cinco ensayos del Unitree G1-D en Novares, Seseña, muestran cómo medir los agarres, los reintentos y las piezas embaladas al ritmo de la línea.','Five Unitree G1-D trials at Novares in Seseña show how to measure successful grasps, retries and parts packed at production line speed.');
   const link=(url,txt)=>`<a href="${url}">${txt}</a>`;
   const src=(id,txt,anchor='')=>link(sources[id]+anchor,txt);
   const cards=(items,cls='')=>`<div class="nv-cards ${cls}">${items.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
@@ -88,11 +92,11 @@ export function novaresArticle(lang,version) {
   }).join('');
 
 
-  sections.push(section(1,l('Caso industrial · Toledo, España · Noviembre de 2026','Factory trial · Toledo, Spain · November 2026'),title.replace('G1-D','<span>G1-D</span>'),`
-    <p class="nv-intro">${l('Cada vez que se abre el molde salen cuatro piezas. Antes de que avance la cinta, el robot tiene que localizar cada una, cogerla y dejarla en la caja. ¿Cuánto margen le queda si falla un agarre?', 'Four parts come out every time the mould opens. Before the belt advances, the robot has to find each part, pick it up and place it in a bin. How much time is left if a grasp fails?')}</p>
+  sections.push(section(1,l('Novares · Seseña, Toledo · Noviembre de 2026','Novares · Seseña, Spain · November 2026'),title,`
+    <p class="nv-intro">${l('En una línea de embalaje conviene medir cuántos agarres acierta el robot y cuántas piezas llegan a la caja. En Novares, el Unitree G1-D pudo repetir algunos agarres antes de que avanzara la cinta.','On a packing line, measure both successful grasps and the number of parts that reach the bin. At Novares, the Unitree G1-D had time to retry some failed grasps before the belt moved on.')}</p>
     <div class="nv-hero"><div><strong>206 / 207</strong>${l('piezas embaladas en 65 minutos','parts packed in 65 minutes')}</div><div><strong>2 / 5</strong>${l('pruebas por encima del 99 %','runs above 99%')}</div><div><strong>97 min</strong>${l('duración del ensayo más largo','longest reported run')}</div></div>
     <p class="nv-caption">${l('Prueba de concepto en una línea en producción. Datos de Bleu Robotics. Análisis de whyhumanoid con fuentes públicas, revisado el 21 de diciembre de 2026.','Proof of concept on a live line. Data from Bleu Robotics. Public-source analysis by whyhumanoid, reviewed on 21 December 2026.')}</p>
-    <h3>${l('Del molde al palé, ¿qué trabajo hizo cada robot?','From mould to pallet, which robot did what?')}</h3>
+    <h3>${l('Qué parte del proceso se midió','Which part of the process was measured')}</h3>
     ${cards([
       [l('01 · Extracción','01 · Extraction'),l('Un robot cartesiano ya instalado sacaba cuatro piezas de plástico por ciclo. Las dejaba en dos orientaciones, con pequeñas variaciones de posición.','An existing Cartesian robot removed four plastic parts per cycle and put them on the conveyor in two orientations, with small variations in position.')],
       [l('02 · Embalaje','02 · Packing'),l('El G1-D sobre ruedas permaneció fijo. Localizaba cada pieza con una cámara de profundidad RealSense D435if y la pasaba a una caja con una pinza Unitree Dex1. Esta es la tarea medida.','The wheeled G1-D stayed in place. It located each part with a RealSense D435if depth camera and transferred it to a bin with a Unitree Dex1 gripper. This is the measured task.')],
@@ -102,7 +106,7 @@ export function novaresArticle(lang,version) {
     ${note(l('La decisión que permiten tomar los datos','What decision does the evidence support?'),l('Probaría el sistema durante turnos completos con varias referencias antes de comprometer una compra en serie. Falta medir la continuidad del servicio, la calidad de salida y el coste por pieza aceptada.','Test the station over full shifts with multiple part types before committing to a wider purchase. Sustained availability, outgoing quality and cost per accepted part remain open questions.'))}
     <p class="nv-caption">${src('novares',l('Comunicado de la planta','Plant statement'))} · ${src('bleu',l('Configuración y esquema de la línea','Line layout and configuration'),'#moulding-line-and-operation')} · ${src('obs',l('Visita a los dos puestos','On-site account of both stations'))}</p>`));
 
-  sections.push(section(2,l('Aprendizaje y recuperación','Teaching and recovery'),l('¿Cuánto tardó en aprender la tarea?','How long did it take to learn the task?'),`
+  sections.push(section(2,l('Aprendizaje y recuperación','Teaching and recovery'),l('Tiempo de preparación y margen para reintentar','Setup time and opportunities to retry'),`
     <p class="nv-intro">${l('Un ingeniero guio los brazos del robot por control remoto con la cinta parada. Grabó seis ejemplos por orientación. Cuando llegó la prueba de 65 minutos, había cambiado incluso la disposición de las piezas.','An engineer remotely guided the arms with the belt stopped and recorded six examples per orientation. By the 65-minute run, even the arrangement of the parts had changed.')}</p>
     ${cards([
       ['≈ 6 min',l('Datos útiles de 12 demostraciones. La grabación con las pausas duró 11 min y 22 s.','Usable data from 12 demonstrations. The recording including pauses lasted 11 min 22 s.')],
@@ -111,14 +115,14 @@ export function novaresArticle(lang,version) {
       [l('Menos de 36 h','Under 36 h'),l('Desde la llegada a planta hasta completar la prueba con un 99,5 % de piezas embaladas.','From arrival at the plant to completing the run with 99.5% of parts packed.')]
     ],'nv-clocks')}
     <p>${l('Durante la enseñanza había doce piezas a la vista en dos filas de seis. En el ensayo llegaron grupos de cuatro en dos filas de dos. Cambió el entorno visual. Sigue pendiente medir cuánto costaría enseñar una pieza de geometría distinta.','The demonstrations showed twelve parts in two rows of six. The trial used groups of four in two rows of two. The visual arrangement changed. Teaching a part with a different shape still needs to be timed and costed.')}</p>
-    <h3>${l('Dos formas de medir los mismos 65 minutos','Two ways to measure the same 65 minutes')}</h3>
+    <h3>${l('Éxito por intento y por pieza en 65 minutos','Success per attempt and per part over 65 minutes')}</h3>
     <div class="nv-tries"><figure><svg viewBox="0 0 300 120" aria-hidden="true">${dots}</svg><figcaption>${l('207 aciertos y 6 fallos, agrupados por resultado.','207 successes and 6 misses, grouped by outcome.')}</figcaption></figure>
       <div><p><strong>${percent(lang,100*207/213)}</strong> ${l('de los agarres. El robot acertó en 207 de 213 intentos.','of grasp attempts. The robot succeeded on 207 of 213 tries.')}</p>
       <p><strong>${percent(lang,runs[1].rate)}</strong> ${l('de las piezas. De las 207 recibidas, 206 llegaron a la caja.','of parts. Of 207 parts received, 206 reached the bin.')}</p></div></div>
     <p>${l('En cinco de los seis fallos quedó tiempo para volver a intentarlo. Una pieza puede requerir varios intentos. Sin un registro que vincule ambos, desconocemos cuántas piezas salieron bien a la primera.','Five of the six failed grasps left time for another try. One part can generate several attempts. Without a log linking them, we cannot calculate the share of parts packed on the first attempt.')}</p>
     <p class="nv-caption">${src('bleu',l('Vídeo 4 · Demostraciones','Video 4 · Teaching'),'#teaching-by-teleoperation')} · ${src('bleu',l('Vídeo 6 · Ensayo acelerado','Video 6 · Time-lapse'),'#results-of-a-1-hour-trial')}. ${l('Bleu sitúa la pérdida en el segundo 25 del vídeo, minuto 43 del ensayo. La grabación cubre los primeros 61 minutos.','Bleu locates the missed part at 00:25 in the video, minute 43 of the trial. The footage covers the first 61 minutes.')}</p>`));
 
-  sections.push(section(3,l('Resultados · Dos visitas','Results · Two visits'),l('¿Se mantuvo el rendimiento?','Did performance hold up?'),`
+  sections.push(section(3,l('Resultados · Dos visitas','Results · Two visits'),l('Variación del rendimiento entre ensayos','How performance varied across trials'),`
     <p class="nv-intro">${l('La primera prueba terminó con una parada por temperatura. Nueve días después, en la segunda visita, el equipo volvió a trabajar con los mismos once ejemplos seleccionados y una postura de espera revisada.','Heat ended the first run. Nine days later, the team returned with the same eleven selected examples and a revised waiting posture.')}</p>
     ${trials(lang)}
     <p class="nv-caption">${l('Cada fila representa un ensayo. La línea horizontal muestra el intervalo de confianza exacto del 95 %. El círculo hueco indica que faltan los recuentos para calcularlo. La línea vertical marca el objetivo. El signo ≤ indica un límite superior de temperatura.','Each row represents one trial. The horizontal line shows the exact 95% confidence interval. Open dots indicate missing counts, so the interval cannot be calculated. The vertical line marks the target. Values with ≤ are reported upper bounds for the shoulder.')}</p>
@@ -130,7 +134,7 @@ export function novaresArticle(lang,version) {
     <p class="nv-caption">${src('bleu',l('Ensayos de Bleu Robotics','Bleu Robotics trials'),'#first-trials')} · ${l('Cálculos de whyhumanoid. Método y supuestos en la sección 06.','Calculations by whyhumanoid. See section 06 for method and assumptions.')}</p>`));
 
 
-  sections.push(section(4,l('Cadencia y coste','Timing and cost'),l('¿Encajaría en otra línea?','Would it work on a different line?'),`
+  sections.push(section(4,l('Cadencia y coste','Timing and cost'),l('Cómo influye la velocidad de la línea','How line speed affects packing'),`
     <p class="nv-intro">${l('La máquina mueve la cinta por grupos de cuatro. Si el molde trabaja más deprisa, queda menos margen para localizar una pieza difícil y repetir un agarre.','The machine advances the belt in groups of four. A faster mould leaves less time to locate a difficult part and retry a grasp.')}</p>
     <figure class="nv-time">
       <figcaption>${l('Tiempo medio disponible por pieza dentro de cada ciclo de cuatro','Average time budget per part within a four-part cycle')}</figcaption>
@@ -138,7 +142,7 @@ export function novaresArticle(lang,version) {
       <p class="nv-caption">${l('74 s fue la mediana por ciclo en el ensayo de 65 minutos. En otras pruebas, Bleu registró ciclos de tan solo 50 s. Las barras muestran el tiempo medio disponible para cada pieza.','74 s was the median cycle time in the 65-minute run. Bleu observed cycles as short as 50 s in other trials. Bars show a theoretical time budget.')}</p>
     </figure>
     <p>${l('La diferencia equivale a seis segundos por pieza. El robot reparte el tiempo entre las cuatro, así que importa el orden de recogida. Dividir el ciclo por cuatro no mide la velocidad del brazo. Para saber por qué se pierde una pieza hacen falta los tiempos de llegada, agarre, reintento y avance de cinta.','The difference is six seconds per part. The robot shares time across all four parts, so pick order matters. Dividing the cycle by four cannot measure arm speed. To explain a loss, record arrival, grasp, retry and belt movement times.')}</p>
-    <h3>${l('Las alternativas que compararía','Options worth comparing')}</h3>
+    <h3>${l('Alternativas para el mismo puesto','Alternatives for the same task')}</h3>
     ${list([
       [l('Puesto actual','Current workstation'),l('Medir el trabajo de la persona en todo el ciclo, incluido revisar, cambiar la caja, paletizar y resolver excepciones. Registrar qué tareas simultáneas realiza.','Time the operator’s full cycle, including inspection, bin changes, palletising and exceptions. Record other tasks performed at the same time.')],
       [l('Brazo fijo con visión','Fixed arm with vision'),l('Pedir una oferta para las mismas piezas y la misma calidad de salida. Medir el tiempo de ajuste y el coste de las pinzas al cambiar de referencia.','Request a quote for the same part mix and output quality. Measure changeover time and gripper costs when switching to another part.')],
@@ -173,7 +177,7 @@ export function novaresArticle(lang,version) {
     <p>${l('Dividimos piezas embaladas entre piezas recibidas y redondeamos al final. Para cada prueba con recuentos calculamos un intervalo binomial bilateral exacto de Clopper y Pearson al 95 %. Suponemos piezas independientes y una probabilidad estable durante la prueba. Las piezas agrupadas y el calentamiento pueden incumplir esos supuestos.','We divide parts packed by parts received and round only at the end. For each run with counts we compute a two-sided 95% exact Clopper-Pearson binomial interval. This assumes independent parts and a stable success probability within each run. Grouped arrivals and thermal drift can violate those assumptions.')}</p>
     <p>${l('El intervalo refleja la incertidumbre de la estimación. Por sí solo no permite anticipar el resultado del próximo turno. El contraste con los objetivos es un análisis de whyhumanoid. Las fuentes revisadas no acreditan un contrato de aceptación, una compra en serie ni operación continuada.','The interval expresses uncertainty about the proportion. It cannot predict the next shift. The threshold comparison is our own analysis. The reviewed sources do not establish an acceptance contract, a fleet purchase or sustained operation.')}</p>
     <p class="nv-caption">${src('stats',l('Método estadístico · NIST','Statistical method · NIST'))} · ${link('https://whyhumanoid.com'+csvPath,l('Descargar datos de los cinco ensayos (CSV)','Download all five runs (CSV)'))}</p>
-    ${note(l('La pregunta para la planta','The question for the plant'),l('Desde la segunda visita, ¿cuántos turnos completos ha trabajado el G1-D, con cuántas referencias y con cuántas intervenciones por cada mil piezas?','Since the second visit, how many full shifts has the G1-D worked, across how many part types and with how many interventions per thousand parts?'))}
+    ${note(l('Datos necesarios para comprobar la continuidad','Evidence needed to assess sustained use'),l('Desde la segunda visita, ¿cuántos turnos completos ha trabajado el G1-D, con cuántas referencias y con cuántas intervenciones por cada mil piezas?','Since the second visit, how many full shifts has the G1-D worked, across how many part types and with how many interventions per thousand parts?'))}
     <p class="nv-caption">${l('Investigación editorial de whyhumanoid a partir de fuentes públicas. No implica relación comercial con las empresas citadas ni certifica la instalación.','Editorial research by whyhumanoid using public sources. Inclusion implies no commercial relationship with the companies mentioned. This study does not certify the installation.')}</p>`));
   const controls=`<nav class="nv-actions" aria-label="${l('Recursos del caso','Case resources')}">
     <a lang="${alt}" hreflang="${alt}" href="${casePaths[alt]}">${l('Read in English','Leer en español')}</a>

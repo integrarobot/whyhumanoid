@@ -92,6 +92,13 @@ for(const [lang,path] of Object.entries(casePaths)){
     assert.equal((page.match(/class="nv-chapter"/g)||[]).length,6);
     for(const html of [offer,page]) assert.ok(html.includes('href="'+pdf+'?v='));
     assert.ok(readFileSync(new URL(pdf.slice(1),root)).subarray(0,5).toString()==='%PDF-');
+    const headline=page.match(/<h1>([^<]+)<\/h1>/)?.[1];
+    assert.match(headline,lang==='es'?/fiabilidad.*embalar piezas/:/reliability.*packing tasks/);
+    assert.ok(page.includes('<title>'+headline+' · whyhumanoid</title>'));
+    assert.ok(page.includes('property="og:title" content="'+headline+' · whyhumanoid"'));
+    const record=series.find(s=>s.key==='novares');
+    assert.ok(seriesBlock(lang,()=>1,[record]).body.includes('<h2 id="novares-title">'+headline+'</h2>'));
+    assert.ok(offer.includes('href="'+path+'">'+headline+'</a> · Novares · Seseña'));
     assert.ok(page.includes('href="/assets/novares-sesena/novares-g1-d.csv"'));
     for(const url of Object.values(sources)) assert.ok(page.includes('href="'+url+'"'),url);
     assert.ok(page.includes(lang==='en'?'97.34 to 99.99':'97,34 a 99,99'));
