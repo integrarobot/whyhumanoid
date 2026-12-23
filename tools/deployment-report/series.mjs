@@ -5,7 +5,14 @@ import { casePaths, caseTeaser, novaresArticle, pdfPath, trialCsv, studyTitle as
 
 import { casePaths as xuhuiPaths, caseTeaser as xuhuiTeaser, xuhuiArticle, pdfPath as xuhuiPdf, csvFile as xuhuiFile, trialCsv as xuhuiCsv } from './xuhui.mjs';
 
+import * as moxi from './moxi.mjs';
+
 const entries = [
+  {
+    key:'moxi', date:'2026-12-23', paths:moxi.casePaths, title:moxi.studyTitle, crumb:{es:'Moxi · CHLA',en:'Moxi · CHLA'},
+    jump:{es:'Caso Moxi',en:'Moxi case'}, teaser:moxi.caseTeaser, article:moxi.moxiArticle,
+    pdf:moxi.pdfPath, file:moxi.csvFile, csv:moxi.trialCsv
+  },
   {
     key:'xuhui', date:'2026-12-22', paths:xuhuiPaths, crumb:{es:'AGIBOT · Xuhui',en:'AGIBOT · Xuhui'},
     jump:{es:'Caso Xuhui',en:'Xuhui case'}, teaser:xuhuiTeaser, article:xuhuiArticle,

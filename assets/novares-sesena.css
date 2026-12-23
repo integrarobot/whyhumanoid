@@ -114,3 +114,7 @@
   .nv-trials .nv-guide{transform:none!important}
   .nv-trials .nv-result:first-of-type{border-bottom:1px solid var(--line-2)}
 }
+/* Keep the lower-bound sign and full delivery count on one line. */
+#mx-1 .nv-time>div{grid-template-columns:4.2em minmax(0,1fr) 4.85em}
+#moxi .nv-spark>div{grid-template-columns:4em minmax(0,1fr) 5em}
+#moxi .nv-spark strong{text-align:right}
