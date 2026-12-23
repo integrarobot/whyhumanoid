@@ -8582,6 +8582,15 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_tienda_inglesa": {
+      "slugs": [
+        "tienda-inglesa"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_tienda_inglesa"
+      ]
     }
   },
   "other_robots": {
@@ -11571,6 +11580,9 @@
     ],
     "dep_asylon_robins_c130": [
       "asylon-robins-c130"
+    ],
+    "dep_tienda_inglesa_arturito_demo_2026": [
+      "tienda-inglesa-arturito-demo-2026"
     ]
   },
   "software": [

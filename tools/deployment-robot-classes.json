@@ -5,6 +5,15 @@
  "proposed_on": "2026-12-16",
  "entries": [
   {
+   "manufacturer": "",
+   "model": "Arturito (humanoid; exact model unconfirmed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded model label explicitly describes a humanoid. Manufacturer, exact hardware model and generation remain unconfirmed; this class creates no model-page link.",
+   "review_state": "reviewed"
+  },
+  {
    "manufacturer": "Boston Dynamics",
    "model": "Spot",
    "class": "other",

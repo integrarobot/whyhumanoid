@@ -14,6 +14,9 @@
 export const LEVELS = ['model', 'family'];
 
 const NOT_DISCLOSED = /\bnot disclosed\b|\bundisclosed\b|\bnot specified\b|\bunknown\b/i;
+// The bare manufacturer placeholder "Not confirmed" (any case, surrounding whitespace ignored) is not a maker name.
+// Only that exact value: a name that merely contains the phrase stays a name as recorded.
+const MAKER_PLACEHOLDER = /^not confirmed$/i;
 const NA = /^(not\b|to be (confirmed|identified)|same entity|do not add)/i;
 
 export const norm = (s) =>
@@ -121,7 +124,7 @@ export function compileConfig({ aliases, catalogue }) {
 function resolveMaker(compiled, value) {
   const text = String(value ?? '').trim();
   if (!text) return { reason: 'maker_missing' };
-  if (NOT_DISCLOSED.test(text)) return { reason: 'maker_not_disclosed' };
+  if (NOT_DISCLOSED.test(text) || MAKER_PLACEHOLDER.test(text)) return { reason: 'maker_not_disclosed' };
   if (text.includes(';') || /\bmultiple\b/i.test(text)) return { reason: 'several_makers' };
   for (const f of forms(text)) {
     const id = compiled.byName.get(f);

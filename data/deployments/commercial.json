@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 376,
+  "cases": 377,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -37627,6 +37627,32 @@
    "status_detail": "Testing or demonstration",
    "status_as_of": "2026-12-21",
    "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_tienda_inglesa_arturito_demo_2026",
+   "outcome": null,
+   "path": "/deployments/tienda-inglesa-arturito-demo-2026/",
+   "organisations": [
+    {
+     "id": "org_tienda_inglesa",
+     "name": "Tienda Inglesa",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Arturito (humanoid; exact model unconfirmed)"
+   ],
+   "countries": [
+    "Uruguay"
+   ],
+   "status": "unc",
+   "status_detail": "Unresolved",
+   "status_as_of": "2026-12-22",
+   "reported_by": "partner_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

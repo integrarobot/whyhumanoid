@@ -1,4 +1,34 @@
 {
+  "tienda-inglesa-arturito-demo-2026": {
+    "title": "What does Arturito's store demonstration establish?",
+    "steps": [
+      [
+        "Developer account",
+        "Raúl Garreta reports a humanoid called Arturito answering a product question at a Tienda Inglesa supermarket in Uruguay.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "He attributes the answer to a live catalogue lookup. One reported example does not establish a pilot, routine service, response accuracy or autonomy.",
+        1
+      ],
+      [
+        "Test the service",
+        "Confirm the store and control mode, then check repeated answers against current product data while logging human help.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Raúl Garreta (Solarian developer)",
+        "Arturito at Tienda Inglesa: developer-reported in-store demonstration",
+        "https://x.com/raulgarreta/status/2135431786825965709",
+        "2026-12-22"
+      ]
+    ],
+    "question": "Who confirms the branch, recording date and supervision arrangements?",
+    "safety": "Agree who stops the interaction and how staff correct wrong or unavailable product information before any pilot."
+  },
   "agility-digit-tmmc": {
     "title": "Toyota’s plans for Digit",
     "steps": [

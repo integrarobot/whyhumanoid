@@ -128,6 +128,30 @@ test('makers: undisclosed or several stay unlinked, homonyms and makers outside 
   assert.deepEqual(report.makers_as_recorded.sort(), ['mfr_example_one_robotic', 'mfr_other_maker', 'mfr_physical_example_intelligence']);
 });
 
+test('makers: the bare placeholder "Not confirmed" is undisclosed, a real name containing it stays as recorded', () => {
+  const compiled = compileConfig(config);
+  const rows = [
+    row(1, { manufacturer: 'Not confirmed', robot_model: 'Strider 5' }),
+    row(2, { manufacturer: '  NOT CONFIRMED  ', robot_model: 'Strider 5' }),
+    row(3, { manufacturer: '\tnot Confirmed\n', robot_model: 'Strider' }),
+    row(4, { manufacturer: 'Not Confirmed Robotics', robot_model: 'Strider 5' }),
+  ];
+  const before = structuredClone(rows);
+  const { graph, report } = buildGraph(compiled, { rows, scope: 'full' });
+  assert.deepEqual(rows, before, 'source rows are not rewritten');
+  const by = Object.fromEntries(graph.records.map((r) => [r.record_id, r]));
+  for (const id of ['fx_rec_1', 'fx_rec_2', 'fx_rec_3']) {
+    assert.deepEqual([by[id].maker, by[id].maker_reason, by[id].robot, by[id].level, by[id].robot_reason], [null, 'maker_not_disclosed', null, null, 'maker_not_disclosed'], id);
+  }
+  assert.ok(!graph.companies.some((c) => c.id === 'mfr_not_confirmed'), 'no false maker from the placeholder');
+  assert.deepEqual([by.fx_rec_4.maker, by.fx_rec_4.robot, by.fx_rec_4.robot_reason], ['mfr_not_confirmed_robotics', null, 'maker_not_in_catalogue']);
+  const named = graph.companies.find((c) => c.id === 'mfr_not_confirmed_robotics');
+  assert.deepEqual([named.identity, named.name], ['name_as_recorded', 'Not Confirmed Robotics']);
+  assert.deepEqual(report.makers_as_recorded, ['mfr_not_confirmed_robotics']);
+  assert.equal(report.maker_reasons.maker_not_disclosed, 3);
+  assert.equal(graph.coverage.maker_unresolved, 3);
+});
+
 test('organisations: sheet ids, roles, merges with a maker by exact name, entities only in scope', () => {
   const compiled = compileConfig(config);
   const rows = [

@@ -8,6 +8,38 @@ import { buildRobotScope, classTableProblems, filterRobotScope, robotScopeProble
 import { buildFromRepository, robotScopeInputs } from './export-robot-scope.mjs';
 import { renderRobotScopePage, renderRobotScopeSection, caseRobotTypeHtml } from './robot-scope-view.mjs';
 import { otherRobotsModel, renderLanding, renderModelPage } from './other-robots-view.mjs';
+import { publicCases } from '../server/src/public/cases.js';
+
+test('a customer-assistance source term uses the existing interaction filter without inventing hardware or a new task key', () => {
+  const inputs = robotScopeInputs();
+  const cases = publicCases([{
+    record_id: 'fx_rec_assistance', deployment_id: 'fx_dep_assistance',
+    organization_id: 'org_test_assistance', organization_name: 'Fictional Test Shop', organization_role: 'customer_operator',
+    organization_country: 'Spain', country: 'Spain', sector: 'Retail',
+    manufacturer: 'Not confirmed', robot_model: 'Test humanoid; hardware unidentified', robot_version: 'Not confirmed',
+    task_category: 'customer_assistance', operational_status: 'unresolved', verification_status: 'partner_reported',
+    source_title: 'Fictional developer-reported demonstration', source_url: 'https://example.com/test-assistance',
+    source_publisher: 'Fictional developer', publication_date: '2026-12-01',
+  }]);
+  const options = {
+    ...inputs, cases, graphRecords: [], robotPages: new Map(), atlas: { ...inputs.atlas, cases: [] },
+    classes: { contract: 'whyhumanoid/deployment-robot-classes@1', entries: [{
+      manufacturer: '', model: 'Test humanoid; hardware unidentified', class: 'humanoid', family: 'humanoid',
+      other_robots_model_id: null, basis: 'Fictional recorded description only; hardware remains unidentified.', review_state: 'reviewed',
+    }] },
+  };
+  const result = buildRobotScope(options);
+  assert.deepEqual(robotScopeProblems(result), []);
+  const entry = filterRobotScope(result, { scope: 'humanoid', task: 'interact' }).entries.find((e) => e.entry_id === 'fx_dep_assistance');
+  assert(entry);
+  assert.deepEqual(entry.tasks, [{ key: 'interact', label: 'Guide and interact', match: 'crosswalk' }]);
+  assert.equal(entry.status.key, 'unc');
+  assert(entry.robots.every((r) => r.page === null && r.other_robots_model_id === null));
+  assert.deepEqual(cases[0].tasks, ['Customer assistance']);
+  const unknown = { ...options, cases: structuredClone(cases) };
+  unknown.cases[0].tasks = ['Unmapped fictional task'];
+  assert(robotScopeProblems(buildRobotScope(unknown)).some((message) => message.includes('Invalid task')));
+});
 
 // A synthetic case shaped like the Veho pilot (WP-20261216-veho-spot-delivery-01), for tests only.
 const synthetic = {

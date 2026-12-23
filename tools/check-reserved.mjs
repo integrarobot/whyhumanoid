@@ -10,6 +10,7 @@
 //   node --no-warnings tools/check-reserved.mjs --from <export.json>
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { PUBLIC_FIELDS } from '../server/src/access/fields.js';
 import { readStore } from './editorial-model.mjs';
 import { newsInventory } from './news-companies-model.mjs';
@@ -20,6 +21,48 @@ const WORDY = /^(site_name|task_description|workflow_from|workflow_to|integratio
 // Values every product or record shares ("Not available", review boilerplate) say nothing about one item.
 const BOILER = /^(not available|n\/a|not disclosed|not recorded|imported|none)/i;
 
+// Fixed, independently reviewed public projections, checked by their existing builders and CI validators.
+// Do not use rendered pages, arbitrary data files or the private workbook as a public-input exemption.
+export const INDEPENDENT_PUBLIC_INPUTS = Object.freeze([
+  'data/other-robots/atlas.json',
+  'data/deployments/commercial.json',
+  'assets/deployment-graphics/case-studies.json',
+  'assets/deployment-graphics/pilots.json',
+  'assets/deployment-graphics/task-diagrams.json',
+]);
+
+export function independentPublicText(read) {
+  return INDEPENDENT_PUBLIC_INPUTS.map((path) => {
+    const text = read(path);
+    const value = JSON.parse(text);
+    if (!value || typeof value !== 'object') throw new Error(`Invalid reviewed public input: ${path}`);
+    return text;
+  }).join('\n');
+}
+
+export function scanReservedValues(sets, { publicText, published }) {
+  const publicTextFolded = publicText.toLowerCase();
+  const variants = (v) => [v, v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')];
+  let checked = 0;
+  const leaks = new Map();
+  for (const { id, rows } of sets) {
+    const pub = new Set(PUBLIC_FIELDS[id]);
+    for (const r of rows) {
+      for (const [f, raw] of Object.entries(r)) {
+        if (pub.has(f) || f === 'source_workbook' || f === 'no') continue;
+        const v = String(raw ?? '').trim();
+        if (v.length < MIN || BOILER.test(v)) continue;
+        if (WORDY.test(f) && v.split(/\s+/).length < 3) continue;
+        if (!/\s/.test(v) && !/^https?:\/\//.test(v)) continue;
+        checked += 1;
+        if (publicTextFolded.includes(v.toLowerCase())) continue;
+        if (variants(v).some((x) => published.includes(x))) leaks.set(`${id}.${f}`, (leaks.get(`${id}.${f}`) ?? 0) + 1);
+      }
+    }
+  }
+  return { checked, leaks };
+}
+
 function files(dir) {
   const base = new URL(dir, root);
   if (!existsSync(base)) return [];
@@ -29,48 +72,33 @@ function files(dir) {
   return out;
 }
 
-const at = process.argv.indexOf('--from');
-if (at < 0) { console.error('usage: node tools/check-reserved.mjs --from <export.json>'); process.exit(2); }
-const { DATASETS_BY_ID, tabValues } = await import('../server/src/datasets.js');
-const { normalizeTab } = await import('../server/src/import/normalize.js');
-const values = JSON.parse(readFileSync(process.argv[at + 1], 'utf8'));
-const rowsOf = (id) => { const spec = DATASETS_BY_ID.get(id); return normalizeTab(spec, tabValues(values, spec)).rows.filter((r) => r.visibility === 'customer').map((r) => r.data); };
-const SETS = ['deployments'].map((id) => ({ id, rows: rowsOf(id) }));
+async function main() {
+  const at = process.argv.indexOf('--from');
+  if (at < 0) { console.error('usage: node tools/check-reserved.mjs --from <export.json>'); process.exit(2); }
+  const { DATASETS_BY_ID, tabValues } = await import('../server/src/datasets.js');
+  const { normalizeTab } = await import('../server/src/import/normalize.js');
+  const values = JSON.parse(readFileSync(process.argv[at + 1], 'utf8'));
+  const rowsOf = (id) => { const spec = DATASETS_BY_ID.get(id); return normalizeTab(spec, tabValues(values, spec)).rows.filter((r) => r.visibility === 'customer').map((r) => r.data); };
+  const SETS = ['deployments'].map((id) => ({ id, rows: rowsOf(id) }));
 
-const publicText = [
-  'data/humanoids-catalogue.json', ...files('data/preview/'), 'data/public/projection.json', 'data/components/coverage.json',
-  // Integrators and their sourced project evidence are free in full. A task independently recorded there can also
-  // occur in a paid deployment row; its existing public company profile must not be mistaken for a new paid leak.
-  'data/integrators/atlas.json', 'data/integrators/evidence.json',
-].map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n')
-  // Reviewed, ready News is independently public and appears in company histories. A shared place name
-  // (for example British Columbia in an older Amazon item) is not disclosure of a paid deployment field.
-  + '\n' + newsInventory(readStore(root)).map((item) => item.text).join('\n');
-// Search attributes render public labels in lowercase. Case changes do not make a public value private.
-const publicTextFolded = publicText.toLowerCase();
-const published = [...files('robots/'), ...files('humanoids/'), ...files('companies/'), ...files('deployments/'), ...files('components/'), ...files('subscribe/'), ...files('method/'), 'data/pages.json', 'sitemap.xml', 'index.html', 'app/index.html', '404.html']
-  .map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n');
-const variants = (v) => [v, v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')];
-
-let checked = 0;
-const leaks = new Map();
-for (const { id, rows } of SETS) {
-  const pub = new Set(PUBLIC_FIELDS[id]);
-  for (const r of rows) {
-    for (const [f, raw] of Object.entries(r)) {
-      if (pub.has(f) || f === 'source_workbook' || f === 'no') continue;
-      const v = String(raw ?? '').trim();
-      if (v.length < MIN || BOILER.test(v)) continue;
-      if (WORDY.test(f) && v.split(/\s+/).length < 3) continue; // two-word values are generic
-      if (!/\s/.test(v) && !/^https?:\/\//.test(v)) continue; // one word ("warehouse", "pilot") is vocabulary, not an item's detail
-      checked += 1;
-      if (publicTextFolded.includes(v.toLowerCase())) continue;
-      if (variants(v).some((x) => published.includes(x))) leaks.set(`${id}.${f}`, (leaks.get(`${id}.${f}`) ?? 0) + 1);
-    }
+  const publicText = [
+    'data/humanoids-catalogue.json', ...files('data/preview/'), 'data/public/projection.json', 'data/components/coverage.json',
+    // Integrators and their sourced project evidence are free in full. A task independently recorded there can also
+    // occur in a paid deployment row; its existing public company profile must not be mistaken for a new paid leak.
+    'data/integrators/atlas.json', 'data/integrators/evidence.json',
+  ].map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n')
+    + '\n' + independentPublicText((f) => readFileSync(new URL(f, root), 'utf8'))
+    // Reviewed, ready News is independently public and appears in company histories. A shared place name
+    // (for example British Columbia in an older Amazon item) is not disclosure of a paid deployment field.
+    + '\n' + newsInventory(readStore(root)).map((item) => item.text).join('\n');
+  const published = [...files('robots/'), ...files('humanoids/'), ...files('companies/'), ...files('deployments/'), ...files('components/'), ...files('subscribe/'), ...files('method/'), 'data/pages.json', 'sitemap.xml', 'index.html', 'app/index.html', '404.html']
+    .map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n');
+  const { checked, leaks } = scanReservedValues(SETS, { publicText, published });
+  if (leaks.size) {
+    console.error(`Paid values FOUND in published files (field: count): ${[...leaks].map(([f, n]) => `${f}: ${n}`).join(', ')}`);
+    process.exit(1);
   }
+  console.log(`Paid values check passed: ${checked} paid values of ${SETS.map((x) => `${x.rows.length} ${x.id}`).join(', ')} rows checked; none appears in the published pages, projection, link map, sitemap, catalogue page or app shell, beyond what the public inputs already hold.`);
 }
-if (leaks.size) {
-  console.error(`Paid values FOUND in published files (field: count): ${[...leaks].map(([f, n]) => `${f}: ${n}`).join(', ')}`);
-  process.exit(1);
-}
-console.log(`Paid values check passed: ${checked} paid values of ${SETS.map((x) => `${x.rows.length} ${x.id}`).join(', ')} rows checked; none appears in the published pages, projection, link map, sitemap, catalogue page or app shell, beyond what the public inputs already hold.`);
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
