@@ -2,26 +2,26 @@
   "source": {
     "publication": "Integrarobot",
     "listing_url": "https://www.integrarobot.com/archive",
-    "retrieved_on": "2026-12-16",
+    "retrieved_on": "2026-12-23",
     "files": [
       {
-        "name": "los-robots-humanoides-van-a-disparar.body_html",
-        "sha256": "318cb6014ffe35696532f37948693dbee31c714d539c3d311d63fe6a268d6e58"
+        "name": "predicciones-robotica-2027-y-un-regalo.body_html",
+        "sha256": "e8add117899296ec2135f510660d0d1afbb4ecb679d94ebe46a27cbce9df3842"
       }
     ]
   },
   "pagination": {
     "pages": [
       "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA3LTIyVDEwOjAyOjQ3Ljg5MzA1NFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTE3VDExOjU0OjU1LjU4OTAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAyLTExVDExOjAzOjA4LjMwMjMxMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTE4VDA1OjU3OjI0LjY3NjAwMFoifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA2LTE4VDEwOjAyOjA3LjEzODQ1N1oifQ%3D%3D",
-      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAxLTI5VDExOjAxOjM0LjE2MzAwMFoifQ%3D%3D"
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA3LTI5VDEwOjAzOjE1LjY1MzU4MVoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTA0LTIyVDA5OjU3OjMzLjQzMDAwMFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI2LTAyLTEzVDEyOjE3OjE5LjQ1MDAwMFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTExLTE5VDExOjAxOjUzLjYyNjU3MVoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTA2LTI1VDEwOjAyOjQzLjE0OTk2MFoifQ%3D%3D",
+      "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAyLTA1VDExOjAzOjA3LjY3MjAwMFoifQ%3D%3D"
     ],
     "exhausted": true,
-    "note": "Public archive API paginated to exhaustion by Codex on 2026-12-16 with cursor pagination ({posts, nextCursor}; the offset parameter is retired): 7 pages, 124 editions, exactly one new beyond the 123 in main 7e50186c (Los robots humanoides van a disparar la demanda de expertos en robótica, 16 December 2026). Codex re-fetched the 123 historical URLs sequentially at 1.5-second spacing: 123 HTTP 200, no HTTP 429; 122 bodies available and one paid edition (vision-y-lenguaje-curso-robots-humanoides) with body_html null. 19 raw body hashes differ from 9 December, but all 19 have identical text, title, subtitle, ordinary source URLs and bold once image anchors are removed, and none has updated_at after 9 December: no substantive historical update was detected. Paid previews and unavailable bodies (28 overall) remain unrevalidated; past originals and translations are kept unchanged. This package changes only the new edition."
+    "note": "Public archive API paginated to exhaustion by Codex on 2026-12-23 with cursor pagination ({posts, nextCursor}): 7 pages, 125 unique editions, exactly one new beyond the 124 in main 7d35ae2a (Predicciones robótica 2027 y un regalo, 23 December 2026, post_date 2026-12-23T11:02:00.914Z); none of the 124 historical URLs disappeared from the listing. Codex re-fetched the 124 historical URLs at 1.5-second spacing: 124 HTTP 200, 0 HTTP failures, 0 raw body-hash changes and 0 changes of title, subtitle, publication date or canonical URL against the 16 December snapshots; 123 bodies are available and one paid edition (vision-y-lenguaje-curso-robots-humanoides) has body_html null. Paid previews and unavailable bodies (28 overall) remain unrevalidated: no full paid-text revalidation is claimed. Past originals, translations and corrections are kept unchanged. This package changes only the new edition."
   },
   "complete": false,
   "completeness": null,
@@ -891,6 +891,13 @@
       "edition_id": "nl-2026-12-16-los-robots-humanoides-van-a-disparar",
       "source_url": "https://www.integrarobot.com/p/los-robots-humanoides-van-a-disparar",
       "published_on": "2026-12-16",
+      "status": "ingested",
+      "note": null
+    },
+    {
+      "edition_id": "nl-2026-12-23-predicciones-robotica-2027-y-un-regalo",
+      "source_url": "https://www.integrarobot.com/p/predicciones-robotica-2027-y-un-regalo",
+      "published_on": "2026-12-23",
       "status": "ingested",
       "note": null
     }
