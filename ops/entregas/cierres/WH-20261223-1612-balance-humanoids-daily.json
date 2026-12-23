@@ -1,10 +1,10 @@
 {
   "id": "WH-20261223-1612-balance-humanoids-daily",
-  "tarea": "Preparar el maestro para el balance de Humanoids Daily",
+  "tarea": "Incorporar las novedades verificadas del balance de Humanoids Daily",
   "origen": "Javier Martín",
   "fecha": "2026-12-23T16:12:05+01:00",
   "zona": "Europe/Madrid",
-  "estado": "completado",
+  "estado": "bloqueado",
   "ejecuta": "Codex",
   "cambios": [
     "Preparación de 78 operaciones en diez pestañas. Se conservan por separado las pruebas, las aperturas, los acuerdos y las cifras declaradas.",
@@ -25,7 +25,7 @@
     "Tras la preparación se conservan las 75 pestañas, las listas paralelas y los contenidos de Components. Ningún conflicto en los destinos."
   ],
   "pendientes": [
-    "Incorporar las 1.229 celdas, releerlas y publicar las novedades verificadas."
+    "El plan necesita estar en main con los mismos valores y huellas antes de la escritura. Faltan 1.229 celdas, la relectura y la publicación."
   ],
   "siguiente_accion": "Codex tiene el turno por cesión temporal. Comprobará las huellas en main y la versión del maestro, aplicará los datos y coordinará con Claude la publicación."
 }
