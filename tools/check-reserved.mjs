@@ -11,6 +11,8 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { publishedClaims } from './deployment-graphics/public-evidence.mjs';
+import { isOpenDeploymentDataset } from '../server/src/access/matrix.js';
 import { PUBLIC_FIELDS } from '../server/src/access/fields.js';
 import { readStore } from './editorial-model.mjs';
 import { newsInventory } from './news-companies-model.mjs';
@@ -81,12 +83,18 @@ async function main() {
   const rowsOf = (id) => { const spec = DATASETS_BY_ID.get(id); return normalizeTab(spec, tabValues(values, spec)).rows.filter((r) => r.visibility === 'customer').map((r) => r.data); };
   const SETS = ['deployments'].map((id) => ({ id, rows: rowsOf(id) }));
 
+  // Since 22 Dec, some editorial reviews cite the already public free API.
+  // A local draft, exported workbook or rendered output cannot establish publication.
+  // Anonymous reads must succeed against the official origin and a single free snapshot.
+  const citedClaims = isOpenDeploymentDataset('deployments') ? await publishedClaims() : [];
+  console.log('Verified public claims from the anonymous catalogue:', citedClaims.length);
   const publicText = [
     'data/humanoids-catalogue.json', ...files('data/preview/'), 'data/public/projection.json', 'data/components/coverage.json',
     // Integrators and their sourced project evidence are free in full. A task independently recorded there can also
     // occur in a paid deployment row; its existing public company profile must not be mistaken for a new paid leak.
     'data/integrators/atlas.json', 'data/integrators/evidence.json',
   ].map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n')
+    + '\n' + citedClaims.join('\n')
     + '\n' + independentPublicText((f) => readFileSync(new URL(f, root), 'utf8'))
     // Reviewed, ready News is independently public and appears in company histories. A shared place name
     // (for example British Columbia in an older Amazon item) is not disclosure of a paid deployment field.

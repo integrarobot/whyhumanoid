@@ -22,6 +22,7 @@ import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AG
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
 import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
+import { outcomesFile, exportOutcomes } from './deployment-graphics/outcomes.mjs';
 import { graphicFiles, humanoidCases, evidenceChart, overview } from './deployment-graphics/view.mjs';
 import { series, studyPaths, edition, checkInfographics } from './deployment-report/series.mjs';
 import { deploymentReportBody } from './deployment-report/page-view.mjs';
@@ -718,7 +719,11 @@ function robotPage(rb, model) {
   const body = `${crumbs([['/', 'whyhumanoid'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
 ${profileIntro(rb,p,`${listings.length ? `<p class="order"><a class="rt-btn rt-btn-strong purchase-shortcut" href="#where-to-buy">${purchaseShortcutLabel(listings)} <span aria-hidden="true">↓</span></a></p>\n` : ''}`,renderCeEvidenceLine(recordFor(regulationsFor(model), rb.path)))}
-${renderFieldCases(p)}
+${renderFieldCases(p)}${Number(rb.id) === 58 ? `
+<section id="stuttgart-demo"><h2>What did 4NE1 demonstrate in Stuttgart?</h2>
+<p>At the Founders Forum in Leinfelden-Echterdingen, NEURA reports that 4NE1 Gen 4 and MAiRA palletised goods together. The company did not break down their individual contributions or report a cycle time. In a separate demonstration, MiPA prepared shopping baskets for click-and-collect orders.</p>
+<p>NEURA plans to open its training centre on the Bosch Power Tools campus in spring 2027. Companies will be able to keep skills for their own use or license them to others. The demonstrations do not establish production use at Bosch or a completed licensing deal.</p>
+<p class="key"><a href="https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/">NEURA Robotics · 17 December 2026 ↗</a></p></section>` : ''}
 ${profileAfter(rb,p)}
 ${robotRegulationsHtml(rb, model)}
 ${robotHead(rb, m, summary, routes, listings)}
@@ -1341,7 +1346,7 @@ ${renderCasePage(k, model.caseLinks, { graphic: robotScopeEntry(k.id)?.scopes.in
 ${offerLine()}
 <p class="meta">Public summary of ${k.records} Deployments record${k.records === 1 ? '' : 's'}, snapshot ${esc(String(model.depSnapshot).slice(0, 10))}. <a href="/deployments/">All cases</a>.</p>
 </article>`;
-    out.set(`${casePath(k).slice(1)}index.html`, page({ title: `${titles.get(k.slug)} · whyhumanoid`, description: clip(caseDescription(k, titles.get(k.slug))), path: casePath(k), body, type: 'article', section: 'deployments', head: deploymentsHead() }));
+    out.set(`${casePath(k).slice(1)}index.html`, page({ title: `${titles.get(k.slug)} · whyhumanoid`, description: clip(caseDescription(k, titles.get(k.slug))), path: casePath(k), body, type: 'article', section: 'deployments', head: deploymentsHead()+`<link rel="stylesheet" href="/assets/deployment-outcomes.css?v=${assetVersion('assets/deployment-outcomes.css')}">` }));
   }
   return out;
 }
@@ -2056,6 +2061,7 @@ function agentsPage() {
 <h1>Use the catalogue from your agents</h1>
 ${supplierGuide}
 <p class="lede">Your agents can read Why Humanoid? the way you do: the whole catalogue, including complete Deployments with every case and its history, without any key or charge.</p>
+<section id="outcome-data"><h2>Deployment objectives and results</h2><p>The <a href="/assets/deployment-graphics/outcomes.json">case reviews in JSON</a> use the slug in each deployment URL. Each entry separates the target, reported evidence, comparison and any attributed explanation. Empty fields mean the review could not establish that information. Check scope, units, dates and robot version before comparing results. A human baseline, an order and a future fleet ceiling are different from an operating threshold.</p></section>
 <section id="robot-first"><h2>Start from a robot</h2><p>To answer "who uses this robot, and how?", read <a href="/data/robot-deployments.json">the robot deployments index</a>. Each catalogue robot appears once with its <code>id</code>, <code>name</code>, <code>lab</code>, <code>path</code>, its <code>cases</code> (each with <code>id</code>, <code>path</code>, <code>status</code> and <code>rows</code>), its <code>family_cases</code> kept separate, its <code>integrators</code> and its <code>evidence</code>. Count unique cases that name the exact model; never add family cases to that count, and never count plans, announcements or records as operation. Each case opens in full at <code>/app/#case/&lt;deployment_id&gt;</code>, free.</p></section>
 <p><a href="/agents.md">Markdown setup guide</a> · <a href="/llms.txt">Catalogue index for agents</a> · <a href="/.well-known/mcp.json">MCP manifest</a></p>
 <p><a href="/agents/demo/">Watch a recorded ChatGPT session using the read-only connection →</a></p>
@@ -2397,6 +2403,7 @@ export function buildPages(registry = readRegistry()) {
   // The ten categories, in the confirmed order (access matrix, 23 Nov 2026).
   files.set('humanoids/index.html', humanoidsCategory(model));
   files.set('deployments/index.html', deploymentsCategory(model));
+  files.set(outcomesFile,exportOutcomes(model.cases));
   for (const [f, content] of graphicFiles(humanoidCases(model.cases, robotScopeSnapshot()),model.depSnapshot)) files.set(f,content);
   for (const [f, html] of casePages(model)) files.set(f, html);
   for (const [f, html] of commercialPages(model)) files.set(f, html);

@@ -1128,6 +1128,18 @@
       render(true).then(revealRoute);
     });
   }
+  // Read only reviewed public cases. Never interpret a status as a result.
+  function outcomeReviewHtml(data, slug) {
+    const r = data?.cases?.[slug];
+    if (!Array.isArray(r?.target) || !Array.isArray(r?.result)) return '';
+    const side = (title, items) => items.length ? `<h4>${title}</h4>${items.map(x =>
+      `<p>${esc(x.text)} <span class="lbl">${/^https?:\/\//i.test(x.url) ? link(x.url, x.publisher) : esc(x.publisher)} · ${esc(x.date || 'undated')}</span></p>`).join('')}` : '';
+    return `<section class="claim"><h3>Objectives and results · ${esc(r.label)}</h3>
+      ${side('Announced objective', r.target)}${side('Reported evidence', r.result)}
+      ${r.assessment ? `<p><b>Assessment</b> ${esc(r.assessment)}</p>` : ''}
+      ${r.cause ? `<p><b>Reported explanation</b> ${esc(r.cause)}</p>` : ''}
+      <p class="lbl"><a href="/deployments/${encodeURIComponent(slug)}/#outcomes">Case review · ${esc(data.reviewed)}</a></p></section>`;
+  }
   async function showCase(depId, updateId = null) {
     mark('deployment-updates');
     if (dlg && dlg.open) closeDlg();
@@ -1135,6 +1147,8 @@
     const q = `deployment_id=${encodeURIComponent(depId)}&limit=100`;
     const { res } = await updatesFetch(q);
     const dep = await load('deployments').catch(() => null);
+    const slug = depId.replace(/^dep_/, '').replace(/_/g, '-').toLowerCase();
+    const outcomeData = /^dep_[a-z0-9_]+$/.test(depId) ? await siteJson('/assets/deployment-graphics/outcomes.json').catch(() => null) : null;
     const scopeHtml = /^dep_[a-z0-9_]{1,80}$/.test(depId) ? await pdCaseScopeHtml(depId).catch(() => '') : '';
     if (stale(t)) return;
     loaded();
@@ -1143,7 +1157,7 @@
     const records = dep ? dep.rows.filter((r) => r.deployment_id === depId) : [];
     const head = records[0] ? [records[0].organization_name, [records[0].manufacturer, records[0].robot_model].filter(nz).join(' ')].filter(nz).join(' · ') : depId;
     const latest = c.latest ? (c.latest.established ? 'Latest milestone: ' + typeList(c.latest.candidates[0].change_types) + ' (' + dateList(c.latest.candidates[0].source_publication_dates) + ').' : 'Latest milestones, in no established order by their source dates: ' + c.latest.candidates.map((x) => typeList(x.change_types) + ' (' + dateList(x.source_publication_dates) + ')').join('; ') + '.') : '';
-    let body = `<p><b>${esc(c.coverage?.label || 'History not yet reviewed')}.</b> ${latest}</p>`;
+    let body = outcomeReviewHtml(outcomeData, slug) + `<p><b>${esc(c.coverage?.label || 'History not yet reviewed')}.</b> ${latest}</p>`;
     if (d.history) {
       const h = d.history;
       body += h.milestones.length || h.undated.length

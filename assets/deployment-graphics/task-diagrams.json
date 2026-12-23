@@ -73,35 +73,53 @@
     },
     {
       "url": "https://whyhumanoid.com/deployments/humanoid-schaeffler-global-2026/#task-diagram",
-      "title": "Schaeffler’s phased intake",
+      "title": "Can Humanoid cover a 16-hour day at Schaeffler?",
       "steps": [
         {
-          "label": "Signed agreement",
-          "explanation": "Humanoid announced a binding, phased deployment agreement with Schaeffler. In return, Humanoid will buy actuators from Schaeffler as a preferred supplier.",
+          "label": "Two German sites",
+          "explanation": "In May, Humanoid expected the first systems by year-end. Herzogenaurach would focus on box handling and Schweinfurt on integration and validation.",
           "basis": "cited_source",
           "reference": 1
         },
         {
-          "label": "Scope and limits",
-          "explanation": "First phase from December 2026 to June 2027 at two German sites; target date 2032. The service includes maintenance, support and updates.",
-          "basis": "editorial_interpretation",
-          "reference": 1
+          "label": "January target",
+          "explanation": "Reuters reports a January 2027 start. Humanoid wants to show reliable work for 16 hours a day over three to six months. Neither site has reported results in these sources.",
+          "basis": "cited_source",
+          "reference": 2
         },
         {
-          "label": "Test the result",
-          "explanation": "Reconcile units scheduled in each phase with signed receipts at each factory.",
+          "label": "Continuous runtime",
+          "explanation": "Humanoid lists up to four hours of uninterrupted operation for the Alpha Wheeled. The exact robot version for each plant remains unclear.",
+          "basis": "cited_source",
+          "reference": 3
+        },
+        {
+          "label": "Check the shift logs",
+          "explanation": "For each site, compare scheduled hours with time spent on accepted work. Account for charging, unit changes, human help, stops and restarts.",
           "basis": "proposed_check",
           "reference": null
         }
       ],
-      "question": "How many machines entered shifts under the reciprocal agreement?",
-      "safety": "Verify the stop circuit separately at each installation.",
+      "question": "Does the 16-hour target apply to one robot or a team covering a station? How many boxes does the Herzogenaurach line accept per scheduled hour?",
+      "safety": "If a robot stops while holding a box, what happens to the load? Who checks the area and authorises the restart?",
       "refs": [
         {
           "publisher": "Humanoid",
           "title": "Humanoid secures landmark deal with Schaeffler to deploy thousands of humanoid robots",
           "url": "https://thehumanoid.ai/humanoid-secures-landmark-deal-with-schaeffler-to-deploy-thousands-of-humanoid-robots/",
           "date": "2026-05-13"
+        },
+        {
+          "publisher": "Reuters via Investing.com",
+          "title": "Europe bets on factory know-how in AI robot race against US, China",
+          "url": "https://www.investing.com/news/stock-market-news/europe-bets-on-factory-knowhow-in-ai-robot-race-against-us-china-5101953",
+          "date": "2026-12-23"
+        },
+        {
+          "publisher": "Humanoid",
+          "title": "HMND 01 Alpha Wheeled operating time",
+          "url": "https://thehumanoid.ai/",
+          "date": null
         }
       ]
     },

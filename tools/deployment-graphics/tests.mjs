@@ -285,3 +285,5 @@ test('Deployment story marks, sector links and evidence match the public cases a
   assert.deepEqual(slugs.sort(), humans.filter(c => c.sources.length).map(c => c.slug).sort());
   assert(!read('assets/deployments.js').includes('navigator.language'));
 });
+
+import './outcomes.test.mjs';

@@ -9,6 +9,7 @@ import { commercialAlerts } from './commercial-alerts-view.mjs';
 import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } from '../server/src/public/cases.js';
 import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/status.js';
 import { STATUS_KEYS, STATUS_LABELS, statusKey } from '../server/src/public/projection.js';
+import { outcomeSection } from './deployment-graphics/outcomes.mjs';
 import { mini } from './deployment-graphics/view.mjs';
 import { fieldNotes } from './deployment-graphics/field-notes.mjs';
 import { pilots } from './deployment-graphics/pilot-notes.mjs';
@@ -255,10 +256,11 @@ export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}
   const intro = review ? `<h1 class="deployment-case-title">${esc(review.org)} <em>· ${esc(review.model)}</em></h1>
 <p class="lede">${esc(review.finding)}</p>` : `<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
-<p class="caveat">${esc(CASE_CAVEAT)}</p>`;
+<p class="caveat">The records are claims from named sources, not facts verified by whyhumanoid. Status reflects the latest dated reports. It does not establish current service or prove that a target was met.</p>`;
   const scope = review ? `<p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries${c.status.tie ? ', which carry different stages. The most advanced stage is displayed below' : ''}. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>` : '';
   return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
 ${intro}
+${outcomeSection(c.slug)}
 ${graphic}<section><h2>Public summary</h2>${scope}
 <dl class="kv">
 <dt>Organisation</dt><dd>${c.organisations.map((o) => orgHtml(o, links)).join('<br>')}</dd>
