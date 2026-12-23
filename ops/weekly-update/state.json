@@ -10333,6 +10333,102 @@
           "production": "c29c22e3-11c3-465e-9e84-104ba96810e8"
         }
       }
+    },
+    {
+      "plan_id": "WP-20261223-china-quadrupeds-01",
+      "plan": "ops/weekly-update/plans/WP-20261223-china-quadrupeds-01.json",
+      "editions": [
+        "source:2025-01-24:robot-case-1",
+        "source:2025-08-26:robot-case-2",
+        "source:2024-10-29:robot-case-3",
+        "source:2026-07-23:robot-case-4",
+        "source:2026-05-31:robot-case-5",
+        "source:2025-03-19:robot-case-6",
+        "source:2025-07-28:robot-case-7",
+        "source:2026-12-13:robot-case-8",
+        "source:2025-09-28:robot-case-9",
+        "source:2025-09-28:robot-case-10",
+        "source:2025-06-10:robot-case-11",
+        "source:2023-10-17:robot-case-12",
+        "source:2025-04-15:robot-case-13",
+        "source:2026-04-10:robot-case-14",
+        "source:2026-02-05:robot-case-15",
+        "source:2025-04-19:robot-case-16",
+        "source:2023-10-29:robot-case-17",
+        "source:2026-11-21:robot-case-18",
+        "source:2025-02-27:robot-case-19",
+        "source:2026-04-24:robot-case-20",
+        "source:2025-08-12:robot-case-21",
+        "source:2022-11-16:robot-case-22",
+        "source:2022-10-13:robot-case-23",
+        "source:2022-09-26:robot-case-24",
+        "source:2026-10-16:robot-case-25"
+      ],
+      "status": "published",
+      "operations": 50,
+      "cells": 1600,
+      "private_cells": 1600,
+      "public_plan_sha256": "5909f62ac82885db0577f3f3e30a9fdde6566b101b7470409d8166b374b79f44",
+      "private_payload": {
+        "sha256": "d12466fb7cee9123577f68e9fbd4897cb466c11d05cf91de49212facb0433a62",
+        "channel": "Private local writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_merge": "5aa89918a43573c50ffe141009377ec265a9c491",
+        "cells_written": 1600,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "previous_rows_preserved": true,
+        "native_table_ranges": [
+          "Deployments!A1:AU858",
+          "Deployment Updates!A1:Q386"
+        ],
+        "workbook_modified_time": "2026-12-23T18:17:46.708Z",
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "method": "Native Sheets full readback of both affected tabs and private plan verification",
+        "cells_checked": 1600,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "native_style_metadata_checked": true,
+        "google_rendered_visual_inspection": false,
+        "live_market_changes": {}
+      },
+      "scope": "Publish 23 quadruped cases in China with 25 source records and 25 dated milestones.",
+      "publication_pending": false,
+      "publication": {
+        "pr": 1122,
+        "head": "e99ac4d4266d0e4082ac17f43990518f2d4b0d33",
+        "ci": 51405918714,
+        "merge": "041db23a5cdf766e00a47c6224e917a4049bccfb",
+        "pages": {
+          "conclusion": "success",
+          "databaseId": 51411001748,
+          "headSha": "041db23a5cdf766e00a47c6224e917a4049bccfb",
+          "status": "completed",
+          "workflowName": "pages-build-deployment"
+        },
+        "published": true,
+        "import_run": 51405115997,
+        "dry_run": 51404829713,
+        "post_check": 51405756463,
+        "history_import_run": 51405495866,
+        "history_dry_run": 51405292062,
+        "history_post_check": 51405988647,
+        "verified_at": "2026-12-23T18:51:15.392614+00:00",
+        "url": "https://whyhumanoid.com/deployments/cn-dog-xiongan-grid/",
+        "web_checks": 96,
+        "api_public_fields_exact": 450,
+        "native_mcp_public_fields_exact": 450,
+        "previous_records_preserved": 832,
+        "newsletter_editorial_changed": false,
+        "worker_deployment_required": false
+      },
+      "known_pending": [
+        "Vendor-reported operation does not establish independent confirmation or fleet size."
+      ]
     }
   ]
 }
