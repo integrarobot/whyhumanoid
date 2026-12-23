@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261223-0837-moxi-chla",
+  "tarea": "Cómo medir el tiempo que ahorra un robot en un hospital",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-23T08:37:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Caso de Moxi en CHLA destacado en los dos idiomas, con dos PDF, dos infografías y datos descargables. Se conservan Novares y Xuhui.",
+    "Dos borradores privados de cinco tuits en la cola de la bandeja de Javier."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/moxi-chla/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/moxi-chla/"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/assets/moxi-chla/moxi.csv"
+    }
+  ],
+  "despliegue": [
+    "Revisión 1097 con pruebas y auditoría superadas en 9dc8dd6c. Integración 3e56fb61 y publicación verificada en Pages 51277199158."
+  ],
+  "verificaciones": [
+    "74 pruebas locales, 14 páginas PDF, 38 direcciones públicas y 16 descargas en navegador verificadas. Los PNG coinciden con los originales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier decide si publica los borradores en X."
+}
