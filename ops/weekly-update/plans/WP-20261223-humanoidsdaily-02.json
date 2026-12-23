@@ -1,0 +1,139 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261223-humanoidsdaily-02",
+  "created_at": "2026-12-23T15:56:00Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-23T15:52:50.787Z",
+    "preconditions": [
+      "Keep all existing identities. Replace only the two shared manufacturer links with distinct official model pages before selecting the new models for import."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-22:humanoids-daily-year-in-review",
+      "url": "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review",
+      "title": "Humanoids Daily 2026 year in review / targeted catalogue reconciliation",
+      "published": "2026-12-22",
+      "section": "Identity follow-up",
+      "item_count": 2
+    }
+  ],
+  "items": [
+    {
+      "item_id": "model-x-humanoid-tian-yi-3-0",
+      "edition_id": "source:2026-12-22:humanoids-daily-year-in-review",
+      "order": 1,
+      "title": "X-Humanoid Tian Yi 3.0",
+      "link": "https://www.x-humanoid.com/chanpinjishu/224",
+      "new_information": "The manufacturer identifies this model on a dedicated page. Use that address to distinguish the two previously shared links while preserving all existing identities.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 276"
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "model-x-humanoid-tiangong-ultra",
+      "edition_id": "source:2026-12-22:humanoids-daily-year-in-review",
+      "order": 2,
+      "title": "X-Humanoid TianGong Ultra",
+      "link": "https://www.x-humanoid.com/tiangong-ultra",
+      "new_information": "The manufacturer identifies this model on a dedicated page. Use that address to distinguish the two previously shared links while preserving all existing identities.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 278"
+      },
+      "ops": [
+        "op-002"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "model-x-humanoid-tian-yi-3-0",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 276,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Tian Yi 3.0"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "https://www.x-humanoid.com/",
+          "proposed": "https://www.x-humanoid.com/chanpinjishu/224"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/tech/shenji/2026-12-19/doc-inkerrvq5561515.shtml",
+          "publisher": "Sina Tech",
+          "published": "2026-12-19",
+          "reviewed": "2026-12-23"
+        },
+        {
+          "url": "https://www.x-humanoid.com/chanpinjishu/224",
+          "reviewed": "2026-12-23",
+          "published": "2026-12-23",
+          "publisher": "X-Humanoid"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "model-x-humanoid-tiangong-ultra",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 278,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "TianGong Ultra"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "https://www.x-humanoid.com/",
+          "proposed": "https://www.x-humanoid.com/tiangong-ultra"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.investing.com/news/economy-news/exclusiveafter-outrunning-bolt-chinas-robot-champion-races-towards-realworld-work-4894812",
+          "publisher": "Reuters via Investing.com",
+          "published": "2026-09-09",
+          "reviewed": "2026-12-23"
+        },
+        {
+          "url": "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review",
+          "publisher": "Humanoids Daily",
+          "published": "2026-12-22",
+          "reviewed": "2026-12-23"
+        },
+        {
+          "url": "https://www.x-humanoid.com/tiangong-ultra",
+          "reviewed": "2026-12-23",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "publisher": "X-Humanoid"
+        }
+      ]
+    }
+  ]
+}

@@ -9870,7 +9870,7 @@
       "editions": [
         "source:2026-12-22:humanoids-daily-year-in-review"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 78,
       "cells": 1229,
       "private_cells": 988,
@@ -9891,7 +9891,7 @@
         "new_history_rows": 11,
         "new_model_rows": 10
       },
-      "next": "Exclusive writer turn obtained. Verify main and live basis, apply the reviewed operations and read back all records. Extend seven issuer formulas separately. Publish only after the native receipt and scoped simulations.",
+      "next": "Scoped imports only. The broad dry run would remove nine IDs and was rejected. Complete the follow-up for two manufacturer links before selecting the humanoid imports.",
       "rebased_from": "b103ad8723851452a5ae1ff221a167016eac87aa78b8fee970406d8ec5b8dd69",
       "preparation_receipt": {
         "at": "2026-12-23T15:23:41Z",
@@ -9905,7 +9905,133 @@
         "preparation_requests": 14,
         "scope": "Table extensions and empty capacity only",
         "verified": true
-      }
+      },
+      "publication_pending": true,
+      "write_receipt": {
+        "plan_merge": "00a5941d8f113dc9f6e424cbd5c869b2c969f72f",
+        "cells_written": 1229,
+        "already_written": 0,
+        "conflicts": 0,
+        "differences": 0,
+        "previous_rows_preserved": true,
+        "native_table_ranges": {
+          "Humanoids": [
+            {
+              "sheetId": 973484009,
+              "startRowIndex": 0,
+              "endRowIndex": 279,
+              "startColumnIndex": 0,
+              "endColumnIndex": 32
+            }
+          ],
+          "Deployments": [
+            {
+              "sheetId": 1713122988,
+              "startRowIndex": 0,
+              "endRowIndex": 833,
+              "startColumnIndex": 0,
+              "endColumnIndex": 47
+            }
+          ],
+          "Software": [
+            {
+              "sheetId": 1417609496,
+              "startRowIndex": 0,
+              "endRowIndex": 214,
+              "startColumnIndex": 0,
+              "endColumnIndex": 3
+            }
+          ],
+          "Components": [
+            {
+              "sheetId": 100173846,
+              "startRowIndex": 0,
+              "endRowIndex": 445,
+              "startColumnIndex": 0,
+              "endColumnIndex": 45
+            }
+          ],
+          "Other Robots": [
+            {
+              "sheetId": 556385993,
+              "startRowIndex": 0,
+              "endRowIndex": 110,
+              "startColumnIndex": 0,
+              "endColumnIndex": 3
+            }
+          ],
+          "Investment": [
+            {
+              "sheetId": 1211512398,
+              "startRowIndex": 0,
+              "endRowIndex": 279,
+              "startColumnIndex": 0,
+              "endColumnIndex": 30
+            }
+          ],
+          "Robot Hardware Facts": [
+            {
+              "sheetId": 1900113066,
+              "startRowIndex": 0,
+              "endRowIndex": 19,
+              "startColumnIndex": 0,
+              "endColumnIndex": 19
+            }
+          ],
+          "Deployment Updates": [
+            {
+              "sheetId": 1900113067,
+              "startRowIndex": 0,
+              "endRowIndex": 361,
+              "startColumnIndex": 0,
+              "endColumnIndex": 17
+            }
+          ],
+          "Manufacturing Evidence": [
+            {
+              "sheetId": 1900113090,
+              "startRowIndex": 0,
+              "endRowIndex": 69,
+              "startColumnIndex": 0,
+              "endColumnIndex": 22
+            }
+          ],
+          "Robot CE Evidence": []
+        },
+        "workbook_modified_time": "2026-12-23T15:52:50.787Z",
+        "neighbours_checked": 1444,
+        "additional_quote_formulas": 7,
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "method": "Native reads plus separate 75-tab exports before and after the seven quote formulas. Workbook plan checked before quote propagation.",
+        "cells_checked": 1229,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "native_style_metadata_checked": true,
+        "google_rendered_visual_inspection": false,
+        "live_market_changes": {
+          "Humanoids": 1,
+          "Investment": 582
+        }
+      },
+      "quote_propagation_sha256": "e4d89c3efc91afa47f05d3ff77a11f2f25f61c9e4f69794c679dd6785b44a4c4"
+    },
+    {
+      "plan_id": "WP-20261223-humanoidsdaily-02",
+      "plan": "ops/weekly-update/plans/WP-20261223-humanoidsdaily-02.json",
+      "editions": [
+        "source:2026-12-22:humanoids-daily-year-in-review"
+      ],
+      "status": "awaiting_write",
+      "operations": 2,
+      "cells": 2,
+      "private_cells": 0,
+      "public_plan_sha256": "7c1fe7178d28bb05ca254ff48a03763ed2c9f6ad794d994dafa0f6d0a5f6b810",
+      "scope": "Use the official Tian Yi 3.0 launch page and the official TianGong Ultra page, preserving all existing keys.",
+      "source_basis": "2026-12-23T15:52:50.787Z",
+      "preparation_required": false,
+      "next": "Verify main, write the two URLs, read back, run a new selective dry run and review all IDs before applying."
     }
   ]
 }
