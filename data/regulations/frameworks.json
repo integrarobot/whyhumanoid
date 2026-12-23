@@ -90,7 +90,7 @@
       "Defense & Federal (NDAA)",
       "Home & Personal Care"
     ],
-    "question": "Does the FCC Covered List affect equipment authorization for this device? Check its origin, the definition of an advanced robotic device and any current conditional approval. The FCC notice gives a specific example.",
+    "question": "Does the FCC Covered List affect equipment authorization for this device? Check where it was made and whether the advanced robotics listing applies. Verify whether a current Conditional Approval exempts the specific device.",
     "origin": "https://humanoids.org/policy#fcc-rf-equipment-rules",
     "source": "https://docs.fcc.gov/public/attachments/DA-26-996A1.pdf"
   },
