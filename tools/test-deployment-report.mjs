@@ -174,3 +174,27 @@ test('every study offers both distinct language infographics in either edition',
     }
   }
 });
+
+test('CHLA preserves cumulative lower bounds and keeps unknown operating measures blank',()=>{
+  const entry=series.find(s=>s.key==='moxi');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  assert.equal(csv.split('\n').filter(r=>r.includes('"deliveries","gt"')).length,3);
+  assert.ok(csv.includes('"deliveries","gt","40000"'));
+  assert.ok(csv.includes('"transport_time","gt","16000"'));
+  for(const key of ['on_time','net_staff_time','generation_split','human_assistance','cost'])
+    assert.ok(csv.includes('"'+key+'","unknown",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#moxi');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
