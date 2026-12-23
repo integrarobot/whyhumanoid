@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check added text, workflow permissions, package sources and integrity
+        run: node --test tools/test-maintenance.mjs && node tools/check-maintenance.mjs
       - name: Unitree G1 workcell (OEM kinematics, joint limits, speed bounds, transfers and import validation)
         run: node --test tools/test-workcell.mjs
       - name: Public data guard (preview only, no workbook links, no premium rows)
