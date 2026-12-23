@@ -172,6 +172,7 @@ button{cursor:pointer}
 .display .ln:nth-child(3){animation-delay:.16s}
 .display em{font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--amber);font-size:1em;letter-spacing:-.01em}
 @keyframes rise{from{clip-path:inset(0 0 100% 0);transform:translateY(.18em)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+.rf-purpose{margin:12px 0 0;color:#dad5cc;font-size:clamp(16px,.9rem + .3vw,18px);line-height:1.5;text-wrap:balance}
 .lede{max-width:58ch;color:var(--bone-2);font-size:var(--fs-intro);line-height:1.5;margin:26px 0 34px}
 
 .search-row{display:flex;align-items:stretch;gap:8px;margin-top:8px}
@@ -608,7 +609,10 @@ html.cats-compact{scroll-padding-top:calc(var(--hud-h) + 16px)}
     <section class="hero rf-hero">
       <div class="hero-text">
         <p class="kicker lbl">whyhumanoid · Field evidence</p>
-        <h1 class="display">Humanoids <em>at work.</em></h1>
+        <div class="rf-intro">
+          <h1 class="display">Humanoids <em>at work.</em></h1>
+          <p class="rf-purpose">The definitive source of intelligence on humanoid robot deployments worldwide.</p>
+        </div>
         <form class="search" id="home-search" role="search" action="/app/" method="get" aria-label="Search every category">
           <label class="lbl" for="q">Search every category</label>
           <div class="search-row">
