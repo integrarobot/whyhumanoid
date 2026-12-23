@@ -883,7 +883,8 @@
       "editorial_send_states_unchanged": true
     },
     "ops/weekly-update/runs/2026-12-22-arturito-plan.json",
-    "ops/weekly-update/runs/2026-12-23-dimenso-plan.json"
+    "ops/weekly-update/runs/2026-12-23-dimenso-plan.json",
+    "ops/weekly-update/runs/2026-12-23-arturito-prepared.json"
   ],
   "handoffs": [
     {
@@ -9643,23 +9644,23 @@
       "editions": [
         "source:2026-12-22:tienda-inglesa-arturito"
       ],
-      "status": "awaiting_preparation",
+      "status": "awaiting_write",
       "operations": 1,
       "cells": 47,
       "private_cells": 47,
-      "public_plan_sha256": "ddf33f653a3ab57dec0d6ce0b134baba9d9ca93c1e967730c53ed7ed3df26448",
+      "public_plan_sha256": "cdd20250ec389de306e0a063c9f7162b8f490dbe461b9bc94a9efc01cdd04d5e",
       "private_payload": {
-        "sha256": "9144b6c53b49f1cf280b3ecd1c0ac52db842501dc5c6333835f8517eb92a3389",
+        "sha256": "8947304561606e5cc2cb3f0dda8ff06723bd91772ea7d390db2982e7bdcbabb1",
         "channel": "Private local writer payload outside Git"
       },
       "scope": "One developer-reported in-store demonstration case. No confirmed pilot, routine/commercial operation, model link, metrics, outreach or newsletter. No changes to other worksheets.",
-      "source_basis": "2026-12-22T16:36:54.556Z",
-      "preparation_required": true,
+      "source_basis": "2026-12-23T07:58:35.034Z",
+      "preparation_required": false,
       "preparation_request": {
         "sheet": "Deployments",
         "columns": "A:AU",
         "slots": 1,
-        "reason": "Append after prior exclusive queue owners; fresh live capacity, table, column types and validation must be read. The current target is provisional and not reserved.",
+        "reason": "Original conditional request completed: one empty row is inside the existing native table, with both required dropdown options appended. The native writer must still perform the immediate target/header/dedup preflight.",
         "additional_dropdown_options_if_required": {
           "task_category": [
             "customer_assistance"
@@ -9668,7 +9669,8 @@
             "social_media_post"
           ]
         },
-        "preserve": "Every previous value, dropdown option, native format, chip, link, note and table column. No whole-sheet rewrite or wider schema migration."
+        "preserve": "Every previous value, dropdown option, native format, chip, link, note and table column. No whole-sheet rewrite or wider schema migration.",
+        "status": "satisfied"
       },
       "local_simulation": {
         "previous_records_preserved": 815,
@@ -9699,18 +9701,45 @@
             "unchanged": 15
           }
         },
-        "native_or_D1_operation": false
+        "native_or_D1_operation": false,
+        "basis": "2026-12-22T16:36:54.556Z",
+        "provenance": "Retained pre-preparation simulation, including its local HTTP/MCP checks; not a new native or public check."
       },
       "editorial_review": {
         "reviewer": "Claude",
         "verdict": "approve",
         "scope": "Public-source content only; no native access or release permission. Minor precision edits applied without changing evidence, phase or scope."
       },
-      "next": "Await the exclusive writer/import queue turn. Re-export and reconcile after preceding batches; inspect live table/validation and do the bounded preparation only when owner. Rebase and review this still-unwritten plan against that prepared source before applying, because its row is not reserved. Verify the reviewed main plan/payload hashes, write/reread once, then normal reviewed publication, scoped deployments import and actual web/API/MCP checks. Never replay a completed import or mark this source processed before completion.",
+      "next": "Await same-head review and CI, merge this still-unwritten rebase, verify main plan and private payload hashes, fresh native target/header/dedup check, write/reread only the 47 planned cells once, then normal reviewed publication, scoped deployments import and actual web/API/MCP checks. Never replay a completed import or mark this source processed before completion.",
       "known_pending": [
-        "No native write, actual readback, production import or published case yet.",
+        "No native content write, actual readback, production import or published case yet.",
         "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
-      ]
+      ],
+      "rebased_from": "ddf33f653a3ab57dec0d6ce0b134baba9d9ca93c1e967730c53ed7ed3df26448",
+      "preparation_receipt": {
+        "recorded_at": "2026-12-23T08:01:41.382826+00:00",
+        "grid_and_table_rows": 817,
+        "empty_row": 817,
+        "previous_deployment_records_preserved": 815,
+        "unexpected_value_changes": 0,
+        "dropdown_options_added": {
+          "task_category": "customer_assistance",
+          "source_type": "social_media_post"
+        },
+        "native_content_written": false,
+        "prepared_source_modified_time": "2026-12-23T07:58:35.034Z",
+        "recorded_at_meaning": "Time the preparation proof and rebase were compiled; not an operation timestamp."
+      },
+      "post_preparation_simulation": {
+        "basis": "2026-12-23T07:58:35.034Z",
+        "recorded_at": "2026-12-23T08:05:25.656571+00:00",
+        "cells_checked": 47,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "previous_records_preserved": 815,
+        "native_content_write": false,
+        "public_or_D1_operation": false
+      }
     },
     {
       "plan_id": "WP-20261223-dimenso-data-provider",

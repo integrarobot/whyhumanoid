@@ -1,0 +1,40 @@
+{
+  "plan_id": "WP-20261222-tienda-inglesa-arturito",
+  "recorded_at": "2026-12-23T08:01:41.382826+00:00",
+  "phase": "verified_native_preparation_and_unwritten_rebase",
+  "rebased_from": "ddf33f653a3ab57dec0d6ce0b134baba9d9ca93c1e967730c53ed7ed3df26448",
+  "public_plan_sha256": "cdd20250ec389de306e0a063c9f7162b8f490dbe461b9bc94a9efc01cdd04d5e",
+  "operations": 1,
+  "cells": 47,
+  "private_cells": 47,
+  "prepared_basis": "2026-12-23T07:58:35.034Z",
+  "preparation": {
+    "recorded_at": "2026-12-23T08:01:41.382826+00:00",
+    "grid_and_table_rows": 817,
+    "empty_row": 817,
+    "previous_deployment_records_preserved": 815,
+    "unexpected_value_changes": 0,
+    "dropdown_options_added": {
+      "task_category": "customer_assistance",
+      "source_type": "social_media_post"
+    },
+    "native_content_written": false,
+    "prepared_source_modified_time": "2026-12-23T07:58:35.034Z",
+    "recorded_at_meaning": "Time the preparation proof and rebase were compiled; not an operation timestamp."
+  },
+  "native_write": false,
+  "native_readback": false,
+  "D1_import": false,
+  "published": false,
+  "pending": "Reviewed main rebase, native content write/readback and normal scoped publication/import gates.",
+  "simulation": {
+    "basis": "2026-12-23T07:58:35.034Z",
+    "recorded_at": "2026-12-23T08:05:25.656571+00:00",
+    "cells_checked": 47,
+    "differences": 0,
+    "unexpected_changes": 0,
+    "previous_records_preserved": 815,
+    "native_content_write": false,
+    "public_or_D1_operation": false
+  }
+}
