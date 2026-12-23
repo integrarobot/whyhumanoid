@@ -163,7 +163,14 @@
       ],
       "assessment": "Neither total gives the percentage of shifts meeting all three criteria. Calculating a cycle time from these two lower bounds would be misleading.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "BMW · Figure 02",
+        "question": "How many shifts met all three requirements together?",
+        "check": "Check cycle and loading times, correct placement of all three parts and human resets in the same shifts. Keep interrupted shifts in the sample.",
+        "calculation": "An uninterrupted 84-second cycle implies 3,600 ÷ 84 ≈ 42.9 cycles per hour. Loading takes 37 of those seconds, leaving 47 for other steps. In 100 cycles, 99 correct placements would still fall short of a target above 99%."
+      }
     },
     "humanoid-sap-martur-2025": {
       "target": [
@@ -190,7 +197,14 @@
       ],
       "assessment": "The figures cover different measures and stages. A matched comparison needs the earlier workload, staffing, hours and the share handled by each robot type.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "Martur Fompak · material handling",
+        "question": "Did each staff hour yield more completed orders?",
+        "check": "Compare shifts with similar demand. Count accepted orders separately from individual moves and identify which equipment handled each step.",
+        "calculation": ""
+      }
     },
     "asus-gallop-ems-packing-2026": {
       "target": [
@@ -217,7 +231,14 @@
       ],
       "assessment": "Internal line tests confirm the setting. The share of packs meeting both conditions has yet to be reported.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "ASUS · Gallop",
+        "question": "How often did a package pass inspection within 20 seconds?",
+        "check": "Count correct packs completed on time out of all attempts on the fixed station. Include jams and separate trials of the mobile version.",
+        "calculation": "At a joint target of 99.5%, at least 995 of 1,000 attempts must be correct and on time. Six misses would give 99.4%. This example illustrates the threshold only."
+      }
     },
     "aeirobot-kgsteel-dangjin-2026": {
       "target": [
@@ -238,7 +259,14 @@
       ],
       "assessment": "The installation establishes a trial. No published run log shows whether the ring-stacking task met the three criteria.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "KG Steel · ALICE M2",
+        "question": "Did one run satisfy the success, continuity and intervention criteria together?",
+        "check": "Review all 100 attempts in order and clarify how assisted failures count. Separate training data from evaluation runs.",
+        "calculation": "Imagine a stop and failure on every tenth attempt. The robot could still record 90 successes and 10% failures, but the longest uninterrupted success streak would be nine, short of 50."
+      }
     },
     "ubtech-walker-s2-rossmann-burgwedel-2026": {
       "target": [
@@ -271,7 +299,14 @@
       ],
       "assessment": "The operator describes isolated testing. The vendor describes a warehouse demonstration. Neither provides measured availability over scheduled time.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "ROSSMANN · Burgwedel",
+        "question": "How often was Walker S2 ready during scheduled time?",
+        "check": "Check which stops count against availability and how the site assessed shared traffic. The operator describes a segregated trial.",
+        "calculation": "At 95% availability, an eight-hour shift allows 480 × 0.05 = 24 unavailable minutes. Exceeding 95% requires fewer than 24. The operator has not specified exactly how much less."
+      }
     },
     "bd-atlas-hmgma-rmac-2026": {
       "target": [
@@ -296,9 +331,16 @@
           "date": "2026-12-16"
         }
       ],
-      "assessment": "No measured cycle times establish progress towards the speed goal. The two percentages have different definitions. Subtracting them would not give autonomous success.",
+      "assessment": "The test gives an indicative time per part. No comparable follow-up series shows how far the robot has moved towards its speed goal. The two percentages measure different things and cannot be subtracted to obtain an unaided success rate.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "Hyundai · Atlas sequencing",
+        "question": "Can Atlas double its pace without needing more help?",
+        "check": "Repeat comparable orders of 10 to 20 parts. Record time per correctly sequenced part and human prompts per trolley. Completion includes assisted work.",
+        "calculation": "Boston Dynamics describes one to two minutes per part in testing. Doubling throughput at the same task mix would mean about 30 to 60 seconds per part. This is a scenario, not a measured improvement."
+      }
     },
     "jrwest-multifunctional-railway-machinery": {
       "target": [
@@ -319,7 +361,14 @@
       ],
       "assessment": "The account identifies jobs completed. Comparable crew sizes for the same work before and after deployment are missing.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Staff time",
+        "title": "JR-West · track maintenance",
+        "question": "Did smaller crews also spend fewer hours on the job?",
+        "check": "Compare painting and tree work separately, including setup, supervision and removal of equipment.",
+        "calculation": "A 30% cut in crew size takes an index of 100 to 70. If a job then takes 100 ÷ 70 times as long, about 43% longer, total labour hours stay flat."
+      }
     },
     "kirin-spot": {
       "target": [
@@ -336,11 +385,24 @@
           "publisher": "Boston Dynamics",
           "url": "https://bostondynamics.com/case-studies/kirin-brewerys-chitose-plant-begins-full-scale-deployment-of-spot/",
           "date": "2026-10-08"
+        },
+        {
+          "text": "Tohoku Enterprise reports automated inspections on five routes covering about 100 points. Its summary lists 650 hours saved per year, while the plant representative describes the saving as expected.",
+          "publisher": "Tohoku Enterprise",
+          "url": "https://spot-teco.jp/case/kirin-brewery/",
+          "date": "2026-10-28"
         }
       ],
-      "assessment": "Inspection activity is documented. Annual hours saved have yet to be measured in the cited account.",
+      "assessment": "The inspections took place. The accounts give no observation period or calculation of net staff time saved. We treat 650 hours per year as a projection.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Staff time",
+        "title": "Kirin · Chitose",
+        "question": "How much staff time did the five routes save over a full year?",
+        "check": "Compare the same assets before and after deployment. Deduct preparation, incident handling and alarm review. Track actual cost changes separately.",
+        "calculation": "Spread evenly over 52 weeks, the 650-hour projection implies 12.5 hours saved per week. Use that benchmark to check time sheets before valuing the savings."
+      }
     },
     "agility-digit-asylon-robins-afb": {
       "target": [
@@ -375,7 +437,14 @@
       ],
       "assessment": "Seconds per tray stack cannot establish placement accuracy or the failure rate. The workshop schedule also cannot establish robot uptime.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Huatian · chip testing",
+        "question": "How often did trays miss the placement tolerance or sustain damage?",
+        "check": "Compare attempts, drops and measured placement error by port type. Keep stacks, individual trays and actions separate.",
+        "calculation": "Per 100,000 operations, 99.9% success allows 100 failures and 99.999% allows one. A short fault-free run cannot establish the higher rate."
+      }
     },
     "agibot-pia-ibot-siemens-amberg-2026": {
       "target": [
@@ -402,7 +471,14 @@
       ],
       "assessment": "The six-minute allowance is a constraint. No timed series shows how many cycles the robot completed within it.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "Siemens · Amberg",
+        "question": "How many complete feeding cycles took six minutes or less without help?",
+        "check": "Time each run from approaching the bin to returning it empty. Count material delays and check line integration separately.",
+        "calculation": "At exactly six minutes per cycle with no extra waits, 60 ÷ 6 gives ten cycles per hour. This is a reference pace, not measured capacity."
+      }
     },
     "hexagon-aeon-volvo-ghent-2026": {
       "target": [
@@ -423,7 +499,14 @@
       ],
       "assessment": "Learning to place parts in fixtures establishes training. Production acceptance still needs to be documented.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Volvo · Ghent",
+        "question": "When will AEON move from training to a line pilot?",
+        "check": "Look for separate acceptance criteria for both fixtures and a dated transition to the pilot planned for 2027.",
+        "calculation": ""
+      }
     },
     "wandercraft-calvin-renault-douai": {
       "target": [
@@ -456,7 +539,14 @@
       ],
       "assessment": "The June count predates the deadline. The reported tyre handling rate cannot establish how many robots entered service across Renault.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Renault · Douai",
+        "question": "How many Calvin units did Renault accept by year-end 2026?",
+        "check": "Check the closing inventory and staffed shifts per unit. Track supervision time per vehicle alongside tyre movements.",
+        "calculation": "At four tyres a minute and two tyres per transfer, the implied pace is two transfers per minute, or 30 seconds each if the flow is steady."
+      }
     },
     "hexagon-aeon-bmw-leipzig-2025": {
       "target": [
@@ -489,7 +579,14 @@
       ],
       "assessment": "Initial tasks and training do not confirm that both units passed production acceptance or that the pilot closed.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "BMW · Leipzig",
+        "question": "Which applications passed production acceptance in Leipzig?",
+        "check": "Match each AEON unit to a task and sign-off date at the end of 2026. Separate training, body inspection and planned battery work.",
+        "calculation": ""
+      }
     },
     "agibot-g2-xuhui-retail-trial-2026": {
       "target": [
@@ -582,7 +679,14 @@
       ],
       "assessment": "The site count predates the deadline. A success percentage cannot establish fleet size or recovery time.",
       "kind": "open",
-      "cause": "AGIBOT attributed a pile-up during the livestream to a missed exchange with the conveyor. The incident does not explain the entire downtime figure."
+      "cause": "AGIBOT attributed a pile-up during the livestream to a missed exchange with the conveyor. The incident does not explain the entire downtime figure.",
+      "research": {
+        "topic": "Rollout",
+        "title": "Longcheer · Nanchang",
+        "question": "How many G2 robots had the plant accepted by 30 September 2026?",
+        "check": "Check the site inventory by task and the recovery log for conveyor faults. A live demonstration measures a different part of the process.",
+        "calculation": "If 64,828 tasks were the denominator, a 0.01% failure rate would imply roughly 6.5 failures. Rounding prevents an exact count. The rate tells us nothing about time lost to each fault."
+      }
     },
     "oversonic-robee-st": {
       "target": [
@@ -609,7 +713,14 @@
       ],
       "assessment": "One robot at the Malta facility does not establish success on this cleaning task. The group-wide fleet plan has a separate scope.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "STMicroelectronics · Malta",
+        "question": "Which boards passed inspection without a second cleaning?",
+        "check": "Check residual defects for comparable batches under each test condition. Keep the wider group fleet plan separate.",
+        "calculation": "With a sample of 100 boards, exceeding 85% would require at least 86 accepted boards. The actual batch size remains unknown."
+      }
     },
     "nomagic-zalando-europe-rollout": {
       "target": [
@@ -690,7 +801,14 @@
       ],
       "assessment": "Fourteen sites and a target number of robots use different units. No closing fleet count is established for the 24-month period.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "GEODIS · LocusBots",
+        "question": "How many robots were active at the end of the 24-month agreement window?",
+        "check": "Reconcile additions and removals by site at the closing date. Separate temporary capacity from the permanent fleet.",
+        "calculation": ""
+      }
     },
     "bd-spot-gf-inspection-program": {
       "target": [
@@ -711,7 +829,14 @@
       ],
       "assessment": "The plan would take the total above 1,750. The initial 875 are the baseline. A later count is needed.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "GlobalFoundries · inspection programme",
+        "question": "How many distinct inspections did the expanded programme cover?",
+        "check": "Compare accepted inspection inventories after visual checks were added. Remove retired and duplicate checks and distinguish points from missions.",
+        "calculation": "Twice 875 is 1,750. More than double means at least 1,751 distinct inspections on a comparable basis. Two weeks describes the rollout period."
+      }
     },
     "galbot-g1-beijing-pharmacies": {
       "target": [
@@ -732,7 +857,14 @@
       ],
       "assessment": "The initial lower bound does not establish the year-end count. Other cities and retail formats are outside this comparison.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Galbot · Beijing pharmacies",
+        "question": "How many distinct Beijing pharmacies were operating at the end of 2025?",
+        "check": "Check dated store records for the service actually provided. Exclude other cities, retail demonstrations and unrelated warehouses.",
+        "calculation": ""
+      }
     },
     "tarsbot-aptiv-shanghai": {
       "target": [
@@ -759,7 +891,14 @@
       ],
       "assessment": "The November count covers the plant. A hundred-unit phase does not confirm 100 accepted A-Series units or use in all 33 scenarios.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Aptiv · Anting",
+        "question": "How many A-Series robots and distinct tasks passed acceptance by year-end 2026?",
+        "check": "Match units to the 33 planned applications. A single robot may serve multiple stations, and a plant total may include other models.",
+        "calculation": ""
+      }
     },
     "agility-digit-tmmc": {
       "target": [
@@ -786,7 +925,14 @@
       ],
       "assessment": "The three-robot pilot and the planned seven-robot service are separate phases. The later customer reference does not confirm a fleet of seven.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Toyota Canada · Woodstock",
+        "question": "How many of the seven planned Digit units entered paid service?",
+        "check": "Match monthly service records to active tugger assignments. Exclude standby units and the earlier three-robot trial.",
+        "calculation": ""
+      }
     },
     "1x-eve-everon-security": {
       "target": [
@@ -813,7 +959,14 @@
       ],
       "assessment": "The supply agreement, the pilot and a later media count use different definitions. The reports do not establish how many units a customer accepted for regular guard duty.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Everon · EVE",
+        "question": "How many units entered regular night patrols?",
+        "check": "Reconcile customer names, sites, acceptance dates and assistance. The agreement and later press estimate use different definitions.",
+        "calculation": ""
+      }
     },
     "figure-helix-home-eval-2026": {
       "target": [],
@@ -874,7 +1027,14 @@
       ],
       "assessment": "The trial covered five sizes. No measured success rate across conveyor inputs is available.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Bosch · Bühl",
+        "question": "Which box and conveyor combinations still need help?",
+        "check": "Compare correct scans and unaided deliveries to the right trolley against all attempts for each combination, including jams.",
+        "calculation": ""
+      }
     },
     "edion-namba-humanoid-retail-pilot": {
       "target": [
@@ -895,7 +1055,14 @@
       ],
       "assessment": "A press demonstration before the scheduled start does not verify subsequent shopper service or its accuracy.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "EDION · Namba",
+        "question": "Which shopper questions did each robot answer correctly after opening?",
+        "check": "Compare product explanations and directions from 19 December onward. Exclude the press preview and count staff handovers.",
+        "calculation": ""
+      }
     },
     "moxi-rgh-001": {
       "target": [
@@ -916,7 +1083,14 @@
       ],
       "assessment": "Mapping routes precedes service. The hospital has not given an accepted fleet count in this account.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Rochester General Hospital · Moxi",
+        "question": "How many of the four planned units completed accepted deliveries at Rochester General?",
+        "check": "Check commissioning dates and aggregate delivery logs for this hospital. Count route mapping separately from clinical service.",
+        "calculation": ""
+      }
     },
     "moxi-unity-001": {
       "target": [
@@ -937,7 +1111,14 @@
       ],
       "assessment": "Mapping routes precedes service. The hospital has not given an accepted fleet count in this account.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Unity Hospital · Moxi",
+        "question": "Which of Unity’s four planned units entered service and on what routes?",
+        "check": "Track site assignments and transfers. A network total cannot establish an equal split between Unity and Rochester General.",
+        "calculation": ""
+      }
     },
     "ocado-kroger-pleasant-prairie": {
       "target": [
@@ -1141,7 +1322,14 @@
       ],
       "assessment": "A visit on one date cannot establish coverage across the scheduled period.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "Lotte World Tower · parking",
+        "question": "How much of each scheduled day did the robot cover through 18 December?",
+        "check": "Compare daily service logs with staffed windows. Count corrected directions separately, without collecting images or vehicle identifiers.",
+        "calculation": "Five hours means 300 scheduled minutes per weekday. Divide in-window service minutes by 300 times the number of scheduled days to measure coverage."
+      }
     },
     "agility-digit-schaeffler-cheraw": {
       "target": [
@@ -1168,7 +1356,14 @@
       ],
       "assessment": "The sources describe plant work. They do not specify an agreed number of accepted transfers per shift.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "Schaeffler · Cheraw",
+        "question": "How many baskets did the washer accept per shift with Digit?",
+        "check": "Compare identical component mixes and count operator minutes, line stops and rejected transfers under both workflows.",
+        "calculation": ""
+      }
     },
     "schaeffler-multi-oem-factories": {
       "target": [
@@ -1195,7 +1390,14 @@
       ],
       "assessment": "Global plans and training in Germany cover different sites and suppliers. No common installed count is available.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Schaeffler · global programme",
+        "question": "Which plants have accepted humanoids for production?",
+        "check": "Count active systems by supplier, site and commissioning date. Exclude training units, replacements and duplicate reports from Cheraw.",
+        "calculation": ""
+      }
     },
     "diligent-moxi-chla": {
       "target": [
@@ -1228,7 +1430,14 @@
       ],
       "assessment": "The hospital’s earlier results cannot establish what the new generation achieved. Compare deliveries, assistance and staff time for the same routes.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Staff time",
+        "title": "Children’s Hospital Los Angeles · Moxi",
+        "question": "Which routes switched to Moxi 2.0 and how did staff time change?",
+        "check": "Compare staff minutes per accepted delivery on the same routes across the change. Separate time reassigned to patient care from payroll savings.",
+        "calculation": ""
+      }
     },
     "hexagon-aeon-schaeffler-pilot-2025": {
       "target": [
@@ -1276,7 +1485,14 @@
       ],
       "assessment": "The evaluation is documented. Results of the inspection checks and final production acceptance are still open.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Pilatus · Stans",
+        "question": "Which assembly defects did AEON miss or flag incorrectly?",
+        "check": "Compare the robot with an independent inspection on the same parts, grouped by defect type. Identify who cleared each part.",
+        "calculation": ""
+      }
     },
     "figure03-bmw-hall52-2026": {
       "target": [
@@ -1303,7 +1519,14 @@
       ],
       "assessment": "A demonstration confirms the workflow. It cannot show how many production orders reached the line on time.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "BMW · Hall 52",
+        "question": "How many orders reached assembly complete, in sequence and on time?",
+        "check": "Match each trolley to its order and delivery time. Separate Figure 03 picking errors from transport delays and manual corrections.",
+        "calculation": ""
+      }
     },
     "agility-digit-mercadolibre-sanantonio": {
       "target": [
@@ -1330,7 +1553,14 @@
       ],
       "assessment": "The later references identify the customer without confirming the number of robots or shifts at the named site.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Mercado Libre · San Antonio",
+        "question": "Which shifts did Digit actually cover in Texas?",
+        "check": "Match orders to site records, utilisation and any renewal at San Antonio. Keep prospective Latin American projects separate.",
+        "calculation": ""
+      }
     },
     "apptronik-jabil-pilot-2025": {
       "target": [
@@ -1351,7 +1581,14 @@
       ],
       "assessment": "The test role is documented. Manufacturing robots and using them on accepted production tasks are separate outcomes.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Jabil · Apollo",
+        "question": "Which task passed acceptance on a Jabil production line?",
+        "check": "Identify the station and count unaided work orders across complete shifts. Building Apollo and using it in production are separate activities.",
+        "calculation": ""
+      }
     },
     "bd-spot-gf-burlington": {
       "target": [
@@ -1378,7 +1615,14 @@
       ],
       "assessment": "Existing use in Burlington does not establish how much additional work the expansion delivered.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "GlobalFoundries · Burlington",
+        "question": "Which new inspection missions went live at Burlington after the agreement?",
+        "check": "Compare unique routes at this site before and after the expansion. Exclude previously active routes and missions at other plants.",
+        "calculation": ""
+      }
     },
     "ubtech-walker-s1-dongfeng-liuzhou": {
       "target": [
@@ -1399,7 +1643,14 @@
       ],
       "assessment": "The later account confirms activity on the line without a Walker S1 count. It cannot verify the minimum of 20.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Dongfeng · Liuzhou",
+        "question": "How many Walker S1 units were active on production lines?",
+        "check": "Match the target of at least 20 to a plant register by model and line, excluding training units and spares.",
+        "calculation": ""
+      }
     },
     "ubtech-walker-s2-fangchenggang": {
       "target": [
@@ -1426,7 +1677,14 @@
       ],
       "assessment": "The photographs document data collection. They do not establish regular operations at the border.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Fangchenggang · Walker S2",
+        "question": "Which border posts accepted Walker S2 for regular duty?",
+        "check": "Look for dated sign-off by location and task. Separate data collection and industrial inspection from shifts at a crossing.",
+        "calculation": ""
+      }
     },
     "ubtech-walker-s2-zigong": {
       "target": [
@@ -1459,7 +1717,14 @@
       ],
       "assessment": "The commissioning count is not a count of robots delivering full output in March. A later test and a sale cannot establish that date.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Zigong · data collection",
+        "question": "What validated output did the centre deliver in March?",
+        "check": "Compare commissioning dates with accepted daily samples. Track generated, validated and sold data separately.",
+        "calculation": "If all 150 robots averaged 100 valid samples on the same day, the total would be about 15,000. That scenario cannot establish March output or sales."
+      }
     },
     "ubtech-u1pro-yongda": {
       "target": [
@@ -1480,7 +1745,14 @@
       ],
       "assessment": "The recipient list names U1. It does not verify acceptance of 400 U1 Pro units.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Yongda · retail robots",
+        "question": "How many U1 Pro units did dealerships accept?",
+        "check": "Match delivery and return records to the exact model and outlet. Separate promotional appearances from regular customer service.",
+        "calculation": ""
+      }
     },
     "honda-avatar-robot-japan-plants": {
       "target": [
@@ -1501,7 +1773,14 @@
       ],
       "assessment": "Factory testing does not establish routine troubleshooting or line use.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Honda · Avatar Robot",
+        "question": "Which faults did remote operators resolve without a site visit?",
+        "check": "Compare total repair time and local assistance for equivalent incidents. Separate full-robot work from tests of the hand alone.",
+        "calculation": ""
+      }
     },
     "toyota-eley-japan-plants": {
       "target": [
@@ -1522,7 +1801,14 @@
       ],
       "assessment": "The trial confirms development work. It does not quantify failures or improvement after retraining.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Toyota · ELEY",
+        "question": "Which handling failures returned after retraining?",
+        "check": "Compare versions on previously unseen orders with the same parts, assistance rules and acceptance criteria.",
+        "calculation": ""
+      }
     },
     "persona-posco-steelworks": {
       "target": [
@@ -1549,7 +1835,14 @@
       ],
       "assessment": "A rigging trial is documented. The coil weight describes the assisted load, not the lifting capacity of one robot.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "POSCO · coil handling",
+        "question": "Which parts of the rigging operation did each robot control?",
+        "check": "Look for the site’s assessment of load sharing, human involvement and loss of coordination. The weight of a coil does not measure a robot’s lifting capacity.",
+        "calculation": ""
+      }
     },
     "persona-sse-steel-louisiana": {
       "target": [
@@ -1590,7 +1883,14 @@
       ],
       "assessment": "The reports do not establish completion of both stages or acceptance for production.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Fill · Gurten",
+        "question": "Which operation passed both phases of training?",
+        "check": "Compare engineering hours at the supplier and on site, changes needed at Gurten and work accepted by the plant.",
+        "calculation": ""
+      }
     },
     "mitsubishi-estate-tokyo-agibot-hq-cargo-poc": {
       "target": [
@@ -1617,7 +1917,14 @@
       ],
       "assessment": "Office validation and warehouse performance need separate results. Rated payload is a specification.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Mitsubishi Estate · cargo handling",
+        "question": "Which office tasks transferred to a logistics facility?",
+        "check": "Compare the same loads, route risks, staffing and processing times by site and robot model. Distinguish the A3 Ultra from the G2.",
+        "calculation": ""
+      }
     },
     "amazon-fulfillment-robot-network": {
       "target": [
@@ -1638,7 +1945,14 @@
       ],
       "assessment": "A fleet count cannot establish travel efficiency. Comparable route distances or times before and after the change are missing.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "Amazon · DeepFleet",
+        "question": "How did travel time change for comparable missions?",
+        "check": "Compare similar routes, traffic and order mixes with and without DeepFleet. Track total order preparation time separately.",
+        "calculation": "A 10% cut in travel time takes 100 minutes of travel to 90. The same ten minutes would be only 5% of a 200-minute job."
+      }
     },
     "schnucks-tally-network": {
       "target": [
@@ -1651,15 +1965,28 @@
       ],
       "result": [
         {
-          "text": "AIM describes routine aisle scans for stock, pricing and promotions following an initial three-store pilot.",
+          "text": "AIM reports that Schnucks expanded Tally from a three-store pilot to all 111 stores by 2021.",
           "publisher": "AIM Media House",
           "url": "https://aimmediahouse.com/retail/while-big-retailers-chased-ai-headlines-family-grocer-schnucks-actually-built-it",
           "date": "2026-04-14"
+        },
+        {
+          "text": "Simbe also says that Schnucks rolled Tally out to every store in 2021.",
+          "publisher": "Simbe Robotics",
+          "url": "https://www.simberobotics.com/resources/tally-at-schnucks",
+          "date": null
         }
       ],
-      "assessment": "The three-store pilot establishes a starting point. The report does not count how many of the 111 stores completed rollout.",
-      "kind": "open",
-      "cause": ""
+      "assessment": "The reported rollout matches the original scope. The accounts do not provide a store-by-store sign-off from Schnucks or establish how many robots are still in service.",
+      "kind": "milestone",
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "Schnucks · Tally",
+        "question": "Which of the original 111 stores had accepted Tally by the end of 2021?",
+        "check": "Compare dated store records with the supplier’s chainwide account. Check current coverage separately from the reported milestone.",
+        "calculation": ""
+      }
     },
     "stretch-nfi-savannah-001": {
       "target": [
@@ -1715,7 +2042,14 @@
       ],
       "assessment": "The wider evaluation is under way. No numerical threshold for a further rollout was disclosed.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "FedEx · Hagerstown",
+        "question": "Which results would justify expansion to another hub?",
+        "check": "Compare damage, safety incidents and intervention time per trailer for similar loads and departure windows. Review safety requirements separately.",
+        "calculation": ""
+      }
     },
     "agility-digit-ford-last-mile": {
       "target": [
@@ -1736,7 +2070,14 @@
       ],
       "assessment": "The purchase documents access to robots. The cited announcement does not measure work in service.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Ford · Digit",
+        "question": "Did either research unit enter routine delivery service?",
+        "check": "Look for an accepted route or a final trial report. Keep delivery and warehouse work separate and retain the original hardware generation.",
+        "calculation": ""
+      }
     },
     "robros-lotte-global-logistics-2026": {
       "target": [
@@ -1778,7 +2119,14 @@
       ],
       "assessment": "The training result concerns Longhua. It cannot confirm work at Zhengzhou.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Foxconn · Walker S1",
+        "question": "Did the second phase start in Zhengzhou?",
+        "check": "Look for a dated local acceptance record identifying the operation. Training at Longhua cannot establish activity at another plant.",
+        "calculation": ""
+      }
     },
     "reflex-gxo-raas-pilot": {
       "target": [
@@ -1799,7 +2147,14 @@
       ],
       "assessment": "Check whether the announced pilot led to accepted work at the same facility. A broader rollout needs separate evidence.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "GXO · Reflex",
+        "question": "Did the reported box-handling work take place at the original pilot site?",
+        "check": "Match the facility and task without identifying a confidential customer. Check what work continued under a paid service agreement.",
+        "calculation": ""
+      }
     },
     "tesla-optimus-internal-battery": {
       "target": [],
@@ -1918,7 +2273,14 @@
       ],
       "assessment": "The operator distinguishes the two tasks. Neither throughput nor a labour saving is measured.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "LOXXESS · pallet handling",
+        "question": "How many complete pallets reached dispatch per hour?",
+        "check": "Time stacking, transport and the wait between Cruzr S2 and MP2000. Include any manual restacking.",
+        "calculation": ""
+      }
     },
     "leju-faw-hongqi-2025": {
       "target": [
@@ -1945,7 +2307,14 @@
       ],
       "assessment": "The number of requirements is not the number passed. No matching acceptance report is available.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "FAW Hongqi · Kuavo",
+        "question": "Which of the 68 requirements did FAW sign off?",
+        "check": "Match each test to a hardware and software version and identify outstanding safety requirements. A stability percentage cannot answer that question.",
+        "calculation": ""
+      }
     },
     "robot-era-logistics-network-wrc": {
       "target": [],
@@ -2148,7 +2517,14 @@
       ],
       "assessment": "Commissioning and training at one facility cannot verify rollout across the network.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "SF Express · Chengdu",
+        "question": "How many parcels did SF accept during the November peak?",
+        "check": "Compare rejections and manual handovers during the peak with ordinary weeks at the same site. Check which sites continued operating.",
+        "calculation": ""
+      }
     },
     "agibot-lingyi-aoi-tray-handling": {
       "target": [
@@ -2169,7 +2545,14 @@
       ],
       "assessment": "A partnership does not quantify the work completed at this site.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Staff time",
+        "title": "Lingyi · tray handling",
+        "question": "How much engineering work did the first station and its replica require?",
+        "check": "Count preparation, local setup, remote support and stabilisation. One calendar week need not mean one week of engineering effort.",
+        "calculation": ""
+      }
     },
     "galbot-meituan-ciftis-2024": {
       "target": [
@@ -2190,7 +2573,14 @@
       ],
       "assessment": "The agreement covers several applications. A single observed use does not establish results across them.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "Meituan · pharmacy demo",
+        "question": "Which site fulfilled the first real order after the demonstration?",
+        "check": "Check acceptance by store, task and date, including pharmacist review. A simulated order cannot establish network performance.",
+        "calculation": ""
+      }
     },
     "leju-kuavo-baic-offroad": {
       "target": [
@@ -2211,7 +2601,14 @@
       ],
       "assessment": "The milestone counts robots delivered by Leju across its business. It is not a fleet count for this factory.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Rollout",
+        "title": "BAIC Off-Road · Kuavo",
+        "question": "How many units actually entered shifts at BAIC?",
+        "check": "Check the receiving plant’s inventory. The supplier’s hundredth delivery marks a milestone across customers.",
+        "calculation": ""
+      }
     },
     "unitree-g1-ncstate-howl": {
       "target": [
@@ -2238,7 +2635,14 @@
       ],
       "assessment": "The training evidence does not establish egg collection in an operating poultry house.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "NC State · Howl",
+        "question": "Can Howl retrieve intact eggs in a working poultry house?",
+        "check": "Distinguish simulation, controlled trials and live housing. Record missed eggs, breakage and encounters with birds.",
+        "calculation": ""
+      }
     },
     "amazon-rivr-austin-delivery-field-test-2026": {
       "target": [],
@@ -2285,7 +2689,14 @@
       ],
       "assessment": "No matched walking distance or time per shift is available.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Staff time",
+        "title": "Hawks Cay · Servi",
+        "question": "How far did staff walk per 100 diners with and without Servi?",
+        "check": "Match occupancy and table layout. Count loading and collection trips across roles using aggregate measurements.",
+        "calculation": ""
+      }
     },
     "rte-anymal-campus-transfo": {
       "target": [
@@ -2306,7 +2717,14 @@
       ],
       "assessment": "The trial is documented. The account does not give a pass threshold for routine use.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "RTE · Campus Transfo",
+        "question": "Which inspection rounds transferred from replicas to working sites?",
+        "check": "Compare readable inspection points, remote assistance and recovery after connection loss at each site.",
+        "calculation": ""
+      }
     },
     "xhumanoid-lining-shoe-testing": {
       "target": [
@@ -2327,7 +2745,14 @@
       ],
       "assessment": "Trial start is documented. Product test results have not been disclosed here.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Li-Ning · footwear testing",
+        "question": "Do robotic tests rank shoe wear the same way as the reference test?",
+        "check": "Repeat comparable pairs over the same distance and surface. Compare the spread of results and any changes in ranking.",
+        "calculation": ""
+      }
     },
     "lg-cloid-clarksville-laundry-poc": {
       "target": [
@@ -2354,7 +2779,14 @@
       ],
       "assessment": "The first test alone cannot establish closure of the subsequent phase.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Project stage",
+        "title": "LG · Clarksville",
+        "question": "Which task continued on the line after the first trial?",
+        "check": "Look for a second trial report with rejected parts and adjustment time for washer covers and drain pumps separately.",
+        "calculation": ""
+      }
     },
     "acciona-spot": {
       "target": [
@@ -2375,7 +2807,14 @@
       ],
       "assessment": "No measured deviations or survey acceptance limits are reported.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Acciona · tunnel survey",
+        "question": "How closely did the scan match the reference survey?",
+        "check": "Compare deviations and missing areas with project tolerances by tunnel section. Record repeat scans and acceptance by the project engineer.",
+        "calculation": ""
+      }
     },
     "umd-go2": {
       "target": [
@@ -2396,7 +2835,14 @@
       ],
       "assessment": "No matched simulation and hardware success rates are given.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "University of Maryland · Go2",
+        "question": "What share of matched trials did Go2 complete in simulation and on hardware?",
+        "check": "Hold the policy, terrain and failure criteria constant. Keep the Go1 completion rate separate from the Go2 results.",
+        "calculation": ""
+      }
     },
     "opg-spot": {
       "target": [
@@ -2417,7 +2863,14 @@
       ],
       "assessment": "The cited record does not quantify successful repetitions or interventions.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "Ontario Power Generation · Spot",
+        "question": "How many complete trials did the operator accept?",
+        "check": "Check aggregate repetition counts, interventions and site safety approval. Separate laboratory demonstrations from authorised field use.",
+        "calculation": ""
+      }
     },
     "novo-nordisk-spot": {
       "target": [
@@ -2438,7 +2891,14 @@
       ],
       "assessment": "The record gives no count of completed routes or protective stops.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "Novo Nordisk · Spot",
+        "question": "How many routes required a protective stop or intervention near forklifts?",
+        "check": "Count encounters by traffic level. Review separation with the site and distinguish correct protective stops from task failures.",
+        "calculation": ""
+      }
     },
     "dominion-energy-spot": {
       "target": [
@@ -2451,7 +2911,7 @@
       ],
       "result": [
         {
-          "text": "Dominion Energy tested Spot for the survey work.",
+          "text": "In a Boston Dynamics case study, a Dominion technician reports more consistent readings when Spot revisited the same positions and orientations.",
           "publisher": "Boston Dynamics",
           "url": "https://bostondynamics.com/case-studies/dominion-energy/",
           "date": "2022-10-19"
@@ -2459,7 +2919,14 @@
       ],
       "assessment": "No paired survey results are available here.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Dominion Energy · Spot",
+        "question": "How closely did repeated readings agree with a calibrated reference?",
+        "check": "Compare paired readings at the same locations and times against the operator’s tolerance. Consistent readings can still have a systematic bias.",
+        "calculation": ""
+      }
     },
     "hpa-spot": {
       "target": [
@@ -2480,7 +2947,14 @@
       ],
       "assessment": "No comparison with the required inspection coverage is available.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "Hamburg Port Authority · bridge scans",
+        "question": "What share of required points produced scans the inspector accepted?",
+        "check": "Compare the inspection plan with valid captures, including inaccessible areas and remaining manual checks.",
+        "calculation": ""
+      }
     },
     "petronas-anymal": {
       "target": [
@@ -2493,7 +2967,7 @@
       ],
       "result": [
         {
-          "text": "PETRONAS tested ANYmal in the offshore setting.",
+          "text": "In an ANYbotics account of the multi-week Dulang B trial, a PETRONAS manager reports day and night tests including autonomous charging.",
           "publisher": "ANYbotics",
           "url": "https://www.anybotics.com/news/anymal-robots-inspecting-petronas-offshore-platform/",
           "date": "2021-01-22"
@@ -2501,7 +2975,14 @@
       ],
       "assessment": "The record gives no accepted inspection count per shift.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "PETRONAS · Dulang B",
+        "question": "How many offshore inspection points produced usable readings without help?",
+        "check": "Compare day and night shifts. Separate onshore training, offshore tests and approval for each environment and robot version.",
+        "calculation": ""
+      }
     },
     "basf-anymal": {
       "target": [
@@ -2514,7 +2995,7 @@
       ],
       "result": [
         {
-          "text": "BASF tested ANYmal in areas of its steam cracker and oxo plant.",
+          "text": "ANYbotics describes visual and thermal inspections at the steam cracker and oxo plant, with 20 points per 20-minute mission.",
           "publisher": "ANYbotics",
           "url": "https://www.anybotics.com/news/anymal-x-basf-ludwigshafen-deployment/",
           "date": "2023-08-04"
@@ -2522,7 +3003,14 @@
       ],
       "assessment": "The record gives no measured detection or missed-alarm rate.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "BASF · Ludwigshafen",
+        "question": "Which anomalies did maintenance confirm, and which did the robot miss?",
+        "check": "Check flagged and unflagged equipment against independent inspections at each plant. Keep the two operating areas separate.",
+        "calculation": "ANYbotics describes 20 inspection points in a 20-minute mission. That averages one point per minute of mission time and says nothing about missed faults."
+      }
     },
     "cn-dog-taishan": {
       "target": [
@@ -2543,7 +3031,14 @@
       ],
       "assessment": "No accepted load count per hour or comparable crew time is given.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Throughput",
+        "title": "Taishan · waste transport",
+        "question": "Which model carried waste, and how many kilograms moved per staff hour?",
+        "check": "Separate uphill supplies from downhill waste. Include loading, return trips, battery changes and human assistance on steps.",
+        "calculation": ""
+      }
     },
     "cn-dog-binjiang": {
       "target": [
@@ -2564,7 +3059,14 @@
       ],
       "assessment": "This drill does not establish performance during an actual fire.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Safety",
+        "title": "Hangzhou · fire drill",
+        "question": "Which drill tasks passed the incident commander’s review?",
+        "check": "Compare exercise objectives with the debrief and any protocol changes. Keep real incidents and drills separate.",
+        "calculation": ""
+      }
     },
     "cn-dog-csg-digital": {
       "target": [
@@ -2585,7 +3087,14 @@
       ],
       "assessment": "The source record does not quantify the share of inspection points reached.",
       "kind": "open",
-      "cause": ""
+      "cause": "",
+      "research": {
+        "topic": "Quality",
+        "title": "China Southern Power Grid · X10",
+        "question": "Which planned inspection points yielded valid readings?",
+        "check": "Check aggregate coverage by instrument type and confirm the trial scope with the operator. Floor area alone cannot measure inspection completeness.",
+        "calculation": ""
+      }
     },
     "agility-digit-amazon-rd": {
       "target": [],

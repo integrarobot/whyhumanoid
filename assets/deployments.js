@@ -115,3 +115,24 @@
   window.addEventListener('popstate', function () { var x = params(); KEYS.forEach(function (k) { form.elements[k].value = x.get(k) || ''; }); apply(); });
   apply();
 }());
+
+(function () {
+  'use strict';
+  var box = document.getElementById('rn-model');
+  if (!box) return;
+  var delay = box.querySelector('#rn-delay'), quality = box.querySelector('#rn-quality');
+  function show() {
+    var seconds = Number(delay.value), pct = Number(quality.value);
+    var accepted = 18 * 3600 * (pct / 100) / (3600 / 95 + seconds);
+    box.querySelector('#rn-seconds').value = seconds.toFixed(1) + ' s';
+    box.querySelector('#rn-pct').value = pct + '%';
+    box.querySelector('#rn-result').textContent = 'Scenario: ' +
+      accepted.toLocaleString('en-US', {maximumFractionDigits: 1}) + ' usable napkins per shift, ' +
+      Math.abs(accepted - 1500).toFixed(1) + (accepted >= 1500 ? ' above' : ' below') + ' the target.';
+  }
+  box.addEventListener('input', show);
+  box.querySelector('#rn-try').onclick = function () { delay.value = '3'; show(); };
+  box.querySelector('#rn-reset').onclick = function () { delay.value = '0'; quality.value = '93'; show(); };
+  show();
+  box.hidden = false;
+}());
