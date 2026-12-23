@@ -9863,6 +9863,49 @@
         "scope": "Public pilot chart, model page and matching editorial JSON only."
       },
       "next": "At the exclusive turn, reconcile and review the prepared plan, write and verify both tabs, simulate and apply deployments then deployment-updates with quota checks. Refresh the catalogue and check the same case in the website, API and MCP."
+    },
+    {
+      "plan_id": "WP-20261223-humanoidsdaily-01",
+      "plan": "ops/weekly-update/plans/WP-20261223-humanoidsdaily-01.json",
+      "editions": [
+        "source:2026-12-22:humanoids-daily-year-in-review"
+      ],
+      "status": "awaiting_write",
+      "operations": 78,
+      "cells": 1229,
+      "private_cells": 988,
+      "public_plan_sha256": "2b66f29478707dcfa346db6ca63abc8aef014262ff9c8f6b9278b0c1302ab82e",
+      "private_payload": {
+        "sha256": "3fc0abb8270643bc779df75ce4f340a41bb94d3ac3b42052619023fdf96af8c5",
+        "channel": "Private local writer payload outside Git"
+      },
+      "scope": "Year-end review across ten master tabs. Preserve distinctions between tests, announcements, network aggregates, supplier reports and observed site activity. Exclude the separate Atlas HMGMA results batch.",
+      "source_basis": "2026-12-23T15:22:58.039Z",
+      "preparation_required": false,
+      "local_simulation": {
+        "synthetic_projection_only": true,
+        "native_write": false,
+        "production_import": false,
+        "new_cases": 10,
+        "new_evidence_rows": 16,
+        "new_history_rows": 11,
+        "new_model_rows": 10
+      },
+      "next": "Exclusive writer turn obtained. Verify main and live basis, apply the reviewed operations and read back all records. Extend seven issuer formulas separately. Publish only after the native receipt and scoped simulations.",
+      "rebased_from": "b103ad8723851452a5ae1ff221a167016eac87aa78b8fee970406d8ec5b8dd69",
+      "preparation_receipt": {
+        "at": "2026-12-23T15:23:41Z",
+        "source_modified": "2026-12-23T15:22:58.039Z",
+        "neighbour_differences": 0,
+        "blank_target_format": "Investment 279 acquired native table number formats, no values",
+        "workbook_differences": 0,
+        "volatile_values": 0,
+        "tabs": 75,
+        "components_rows_moved": "444:475 to 446:477",
+        "preparation_requests": 14,
+        "scope": "Table extensions and empty capacity only",
+        "verified": true
+      }
     }
   ]
 }
