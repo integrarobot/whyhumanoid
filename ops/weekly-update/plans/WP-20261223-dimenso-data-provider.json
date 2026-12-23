@@ -1,0 +1,243 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261223-dimenso-data-provider",
+  "created_at": "2026-12-23T06:50:13.627623Z",
+  "created_by": "Codex bounded draft; Claude public-content review approved after source-scope corrections",
+  "basis": {
+    "workbook_modified_time": "2026-12-22T16:36:54.556Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:dsp-dimenso",
+      "url": "https://www.dimenso.ai/ai-data",
+      "title": "Dimenso commercial expert-work data offer",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-23",
+      "section": "Direct catalogue request; not newsletter intake",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "dsp-dimenso",
+      "edition_id": "source:undated:dsp-dimenso",
+      "order": 1,
+      "title": "Dimenso data-provider offer and explicit unverified areas",
+      "link": "https://www.dimenso.ai/ai-data",
+      "new_information": "One source-reviewed commercial data provider, separately counted from datasets. Supplier-labelled draft annotations and collection-specific capabilities; no open corpus, robot results, deployment or regulatory compliance inferred.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No Dimenso or dimenso.ai match in the 75-tab source, revalidated unchanged native metadata and fresh Dataset Providers read, current published Data Atlas, catalogue search or PR search."
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "dsp-dimenso",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 11,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "d179f2c1634603b0037cad2ba130f75ca932e57ccdea8bf880b2ebea81408fcc"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE_URL",
+            "value_hmac": "27a800b784b174fc15fa0fd5fa2e2930d84ca2636ddbfcc3ada3822854deb0ad"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "048c40224e29e2810e94552bd47f326fd0e41ed45f20a01322be4b14c98150d0"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "02690d1e05fa7398987a3a7621cbb0890c2d93dd6c435a14920250111ceccbed"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "690d1957259ca01575453cd74cf7721a71f5f89a82ec80ae4ae33ef6d833ecc5"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68b1ae39b2707c4606f1de97359412f6e5ae6f1df3cd6e55f88748c5fe44c2b1"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "04bb4a2612013731ab32ef187c9e6730670f6b9ce3e42128fb0e91235d47ad6e"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b62f2198f52f541438da566f5f947dcd68251e0d5e08986a558f99b239719bf1"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3747977f752bf2693bf5e70df5daa9b0ec9c0000626f82f6fc824e7fbe4564fe"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "290ed4c6df87a37c46654245d47033ab9c4b9093a0b9f8999db2d13eba6d8715"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3ecee6a7ba610da2e4001dc139723e3044c23b2e24247e4d783bef4f695a164a"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c28071e8b84166c38cc1d06ea54f0f6b160e46c86a1e0da5fe27b675a3a9b30c"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "88699735ff63a3cb63cdaf60c6800da0e0c6cc4ec9675eea12d05b5325c9b2c8"
+        },
+        {
+          "column": "N",
+          "header": "LICENSE_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cf9c405a20a3a9f4b98dbc8d4a2de1ef53eac6134fa723cd64be85d3237d8c89"
+        },
+        {
+          "column": "P",
+          "header": "PRIVACY_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d7adc10a49135fba4309ec5a05549ccb3f7c008ac1d714e9279a6c387afeac4"
+        },
+        {
+          "column": "Q",
+          "header": "QUALITY_ASSURANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "40d215c131180546556531bd41fd4fdae8917f1f1838cd959f59da02c394ae7f"
+        },
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da77aaecacec9ff2bfe915acae991d76ef5c2e4f2b39b86a0dfe1279612b7638"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e219ff9af39b8a52e1ba331931fc1755a49b17a2ec5d3e0ce8c786715b0a876b"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "09bf9d9b6a936013b9966d87eb0514d2f36f39eac1bda2398877bb0e6e775d5b"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7d7885ca63a115128798797c4c5a0b4ab37d3b8bde974e93a8eb1329670a4e20"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d28f166e77da2873bff6315648dd075aebccd744767bef1e329fb18fb700948"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c48b63149276e845190335f90182e52517f33204014b58cfce59afed672e49b6"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "02ab74389257fc30e83570d5998ba0b269d264674c49efeaec8b08d70e51e244"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dimenso.ai/ai-data",
+          "publisher": "Dimenso",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-23",
+          "reviewed": "2026-12-23"
+        },
+        {
+          "url": "https://www.dimenso.ai/technology",
+          "publisher": "Dimenso",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-23",
+          "reviewed": "2026-12-23"
+        },
+        {
+          "url": "https://www.dimenso.ai/privacy",
+          "publisher": "Dimenso",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "observed_at": "2026-12-23",
+          "reviewed": "2026-12-23"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private project writer payload outside Git, provided through the authorised local handoff; no credentials or source workbook links.",
+    "cells": 21,
+    "sha256": "d8e5e93356e17eb2db8c65693438ee49229581ee5c8c08bd1ab20c8177eeaae7"
+  }
+}

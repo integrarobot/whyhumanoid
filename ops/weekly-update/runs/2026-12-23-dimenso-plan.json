@@ -1,0 +1,44 @@
+{
+  "plan_id": "WP-20261223-dimenso-data-provider",
+  "recorded_at": "2026-12-23T06:53:24.358544+00:00",
+  "phase": "public_source_review_and_conditional_plan",
+  "source_kind": "Direct catalogue request, not newsletter intake",
+  "source_url": "https://www.dimenso.ai/ai-data",
+  "operations": 1,
+  "cells": 21,
+  "private_cells": 21,
+  "public_plan_sha256": "012751b953e8a640bbe455a976c63b3fc608e1af6f5ed89285ad580914dd39c9",
+  "native_write": false,
+  "native_readback": false,
+  "D1_import": false,
+  "published": false,
+  "deduplication": {
+    "native_tabs_reconciled": 75,
+    "source_unchanged_modified_time_revalidated": true,
+    "fresh_native_provider_read": true,
+    "provider_count": 9,
+    "matches": 0,
+    "public_atlas_matches": 0,
+    "catalogue_search_matches": 0,
+    "prior_prs": 0
+  },
+  "simulation": {
+    "synthetic_projection_only": true,
+    "native_write": false,
+    "production_publication": false,
+    "resources": 49,
+    "quantities": 91,
+    "previous_providers_preserved": 9,
+    "simulated_provider_count": 10,
+    "other_tabs_preserved": 74,
+    "one_new_provider": "dsp-dimenso",
+    "no_new_dataset": true,
+    "visible_warning_and_primary_sources": true
+  },
+  "editorial_review": {
+    "reviewer": "Claude",
+    "verdict": "approve",
+    "scope": "Public editorial proposal and primary-source text only. Source-scope corrections applied; final technology locator further limits enterprise context. Native values, source export, writer payload and release permissions excluded."
+  },
+  "pending": "Await actual exclusive native turn, refresh/reconcile and review the still-unwritten plan, write/reread exactly once, then source-only Dataset Atlas publication with normal PR, CI, Pages and actual web/HTTP/MCP checks. Dataset Providers needs no D1 import."
+}
