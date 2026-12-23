@@ -5161,6 +5161,86 @@
           "page": "https://www.ubtrobot.com/en/commercial/products/cruzr-1s"
         }
       ]
+    },
+    "267": {
+      "recorded": {
+        "Lab": "Sharpa",
+        "Robot": "North"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "268": {
+      "recorded": {
+        "Lab": "Dyna Robotics",
+        "Robot": "Taku"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "269": {
+      "recorded": {
+        "Lab": "Ubtech",
+        "Robot": "Walker S3"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "270": {
+      "recorded": {
+        "Lab": "Agile",
+        "Robot": "ONE SN"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "271": {
+      "recorded": {
+        "Lab": "Neura",
+        "Robot": "4NE1 Mini"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "272": {
+      "recorded": {
+        "Lab": "Vesoma",
+        "Robot": "Vesoma 1"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "273": {
+      "recorded": {
+        "Lab": "X-Humanoid",
+        "Robot": "Tian Yi 3.0"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "274": {
+      "recorded": {
+        "Lab": "HONOR",
+        "Robot": "Lightning"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "275": {
+      "recorded": {
+        "Lab": "X-Humanoid",
+        "Robot": "TianGong Ultra"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
+    },
+    "276": {
+      "recorded": {
+        "Lab": "Unitree",
+        "Robot": "Superman"
+      },
+      "status": "queued",
+      "result": "New catalogue entry. Exact model image and reuse rights pending review."
     }
   },
   "scopes": [

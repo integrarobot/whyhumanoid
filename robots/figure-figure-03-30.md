@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/figure-figure-03-30/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-21. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -20,7 +20,7 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 - **Platform and mobility**: Electric bipedal humanoid
 - **Sensors and compute**: Embedded camera in each palm; fingertip sensors detect forces from 3 g (maker); redesigned vision and audio
 - **Battery and charging**: Inductive charging through feet, 2 kW; 5 h nominal runtime; battery certified to UN38.3 (maker)
-- **Software**: Helix 02 (whole-body control and manipulation); Helix family
+- **Software**: Helix 02 (whole-body control and manipulation); Helix family. Helix 2.5 is a later Figure research policy. Availability on this hardware version is unconfirmed.
 - **Voice**: Real-time speech-to-speech; upgraded audio system (speaker 2× size, ~4× power)
 - **Clothed**: Yes
 - **Autonomy and supervision**: Manufacturer-claimed household task autonomy
@@ -58,6 +58,7 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 - 2026-11-19 | Corrected: Voice Not disclosed → Real-time speech-to-speech; upgraded audio system (speaker 2× size, ~4× power) | https://www.figure.ai/news/introducing-figure-03
 - 2026-12-03 | Introduction-date review | 2025-10-09 | Figure AI | Figure 03 unveiling | https://www.figure.ai/news | Scope: Issuer news index names and dates Introducing Figure 03.
 - 2026-12-15 | Updated: Price / availability, Battery / charging, Sensors / compute | https://theresarobotforthat.com/blog/figure-03-price/ ; https://www.figure.ai/news/introducing-figure-03
+- 2026-12-23 | Updated: Software | https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization
 - <https://www.figure.ai/news/series-c>
 - <https://www.figure.ai/figure>
 - <https://www.figure.ai/>
@@ -65,6 +66,7 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 - <https://www.figure.ai/news/f-03-at-bmw>
 - <https://www.figure.ai/news>
 - <https://theresarobotforthat.com/blog/figure-03-price/>
+- <https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization>
 
 ## Per-attribute verification
 

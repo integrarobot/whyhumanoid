@@ -2510,5 +2510,101 @@
     ],
     "question": "How many rings were placed correctly over the complete run, including failed attempts?",
     "safety": "Who controls access to the pallet area during a dropped ring recovery?"
+  },
+  "sharpa-dq-shanghai-2026": {
+    "title": "Making a Blizzard in Shanghai",
+    "steps": [
+      [
+        "Prepare the order",
+        "Sharpa identifies North as the robot preparing a Blizzard at the Nanjing West Road shop.",
+        1
+      ],
+      [
+        "Time one serving",
+        "Yicai observed about six minutes per cup during the opening visit and cited two to three minutes for staff.",
+        2
+      ],
+      [
+        "Check the result",
+        "Time multiple flavours, including cleaning and replenishment, at peak demand.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Sharpa",
+        "Dairy Queen project",
+        "https://www.sharpa.com/pages/sharpa-dq",
+        null
+      ],
+      [
+        "Yicai",
+        "Robot service at the Shanghai DQ shop",
+        "https://www.yicaiglobal.com/news/dq-deploys-robot-at-24-hour-shop-on-shanghais-nanjing-west-road",
+        "2026-09-01"
+      ]
+    ],
+    "question": "How many acceptable cups can the shop serve in a busy hour, including staff help?",
+    "safety": "Who checks food-contact surfaces and keeps customers away from the mixing tool?"
+  },
+  "xiaomi-ev-nut-loading-2026": {
+    "title": "Loading two nuts at Xiaomi Auto",
+    "steps": [
+      [
+        "Pick from the feeder",
+        "The humanoid takes self-tapping nuts from a feeder and supplies both sides of the station.",
+        1
+      ],
+      [
+        "Place both nuts",
+        "Xiaomi reported 90.2% success placing both nuts together during a three-hour test. The station performs tightening.",
+        1
+      ],
+      [
+        "Check the result",
+        "Count paired placements, missed fixtures, retries and recovery time over a complete shift.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "IT Home",
+        "Xiaomi Auto nut-loading trial",
+        "https://www.ithome.com/0/925/002.htm",
+        "2026-03-02"
+      ]
+    ],
+    "question": "How many pairs meet the line cycle without rework?",
+    "safety": "How does the equipment prevent tightening while the robot or an operator reaches into the fixture?"
+  },
+  "xhumanoid-pilot-assembly-2026": {
+    "title": "Assembling Tien Kung components",
+    "steps": [
+      [
+        "Handle small parts",
+        "A live link from the pilot line showed Tian Yi robots working with chips and screws for Tien Kung 3.0.",
+        1
+      ],
+      [
+        "Fit the battery",
+        "The demonstration included battery installation. The report leaves the assembler revision and cycle time open.",
+        1
+      ],
+      [
+        "Check the result",
+        "Measure inspected assemblies and record manual corrections for each operation.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "MyDrivers via Sina",
+        "Pilot assembly at Beijing Humanoid Robot Innovation Center",
+        "https://finance.sina.com.cn/tech/discovery/2026-12-21/doc-inkevxvh1284030.shtml",
+        "2026-12-21"
+      ]
+    ],
+    "question": "How many assemblies passed inspection without a manual correction?",
+    "safety": "How is the battery isolated before a technician clears a fault?"
   }
 }

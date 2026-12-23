@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-22T16:32:34.838Z",
+ "exported_at": "2026-12-23T16:20:25.939Z",
  "counts": {
-  "updates": 348,
-  "cases": 223,
-  "product_updates": 7,
-  "published": 7,
+  "updates": 359,
+  "cases": 233,
+  "product_updates": 18,
+  "published": 18,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_Yv84jgPYknH-GvNY",
-  "at": "2026-12-22T16:35:19.000Z",
+  "import_run": "imp_Ge_kAPjWog0_yN-P",
+  "at": "2026-12-23T16:01:58.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -2164,6 +2164,24 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_185e50fb3512",
+   "deployment_id": "dep_dyna_din_tai_fung_2026",
+   "change_types": [
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_dyna_din_tai_fung_2026_rollout",
+    "rec_dyna_din_tai_fung_2026_rate",
+    "rec_dyna_din_tai_fung_2026_quality",
+    "rec_dyna_din_tai_fung_2026_output"
+   ],
+   "source_publication_dates": [
+    "2026-08"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
+  },
+  {
    "update_id": "du_aab2511d53b1",
    "deployment_id": "dep_exol_atlanta",
    "change_types": [
@@ -2350,6 +2368,22 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_2f8622bdc564",
+   "deployment_id": "dep_figure_helix_home_eval_2026",
+   "change_types": [
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_figure_helix_home_eval_2026_001",
+    "rec_figure_helix_home_eval_2026_002"
+   ],
+   "source_publication_dates": [
+    "2026-09-17"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
+  },
+  {
    "update_id": "du_9d97e2813734",
    "deployment_id": "dep_galbot_familymart_dinghao_001",
    "change_types": [
@@ -2363,6 +2397,51 @@
    ],
    "origin": "historical_backfill",
    "first_published_at": null
+  },
+  {
+   "update_id": "du_9f449919f231",
+   "deployment_id": "dep_galbot_hk_hung_hom_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_galbot_hk_hung_hom_2026_launch"
+   ],
+   "source_publication_dates": [
+    "2026-09-01"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
+  },
+  {
+   "update_id": "du_7a322aca939d",
+   "deployment_id": "dep_galbot_hk_kai_tak_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_galbot_hk_kai_tak_2026_launch"
+   ],
+   "source_publication_dates": [
+    "2026-09-01"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
+  },
+  {
+   "update_id": "du_f25a7e2eb254",
+   "deployment_id": "dep_galbot_hk_wan_chai_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_galbot_hk_wan_chai_2026_launch"
+   ],
+   "source_publication_dates": [
+    "2026-09-01"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
   },
   {
    "update_id": "du_214a312a5121",
@@ -2454,6 +2533,21 @@
    ],
    "origin": "historical_backfill",
    "first_published_at": null
+  },
+  {
+   "update_id": "du_bb407e030099",
+   "deployment_id": "dep_gb_fincantieri_sestri_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_gb_fincantieri_sestri_2026_plan"
+   ],
+   "source_publication_dates": [
+    "2026-02-11"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
   },
   {
    "update_id": "du_59e4b27b3e92",
@@ -4131,6 +4225,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_1dd0301e68b9",
+   "deployment_id": "dep_rhoda_bearings_germany_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_rhoda_bearings_germany_2026_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-18"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
+  },
+  {
    "update_id": "du_751aca2373aa",
    "deployment_id": "dep_richtech_adam_las_vegas",
    "change_types": [
@@ -4479,6 +4588,34 @@
    ],
    "origin": "historical_backfill",
    "first_published_at": null
+  },
+  {
+   "update_id": "du_307def33d119",
+   "deployment_id": "dep_sharpa_dq_shanghai_2026",
+   "change_types": [
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_sharpa_dq_shanghai_2026_time"
+   ],
+   "source_publication_dates": [
+    "2026-09-01"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
+  },
+  {
+   "update_id": "du_e09a8e693e52",
+   "deployment_id": "dep_sharpa_dq_shanghai_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_sharpa_dq_shanghai_2026_service"
+   ],
+   "source_publication_dates": [],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
   },
   {
    "update_id": "du_6cd0c8f43e68",
@@ -5238,6 +5375,37 @@
    ],
    "origin": "historical_backfill",
    "first_published_at": null
+  },
+  {
+   "update_id": "du_08f6931cfc1e",
+   "deployment_id": "dep_xhumanoid_pilot_assembly_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_xhumanoid_pilot_assembly_2026_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-21"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
+  },
+  {
+   "update_id": "du_51bb47922e63",
+   "deployment_id": "dep_xiaomi_ev_nut_loading_2026",
+   "change_types": [
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_xiaomi_ev_nut_loading_2026_success",
+    "rec_xiaomi_ev_nut_loading_2026_duration"
+   ],
+   "source_publication_dates": [
+    "2026-03-02"
+   ],
+   "origin": "product_update",
+   "first_published_at": "2026-12-23T16:01:58.000Z"
   },
   {
    "update_id": "du_a39171b09211",

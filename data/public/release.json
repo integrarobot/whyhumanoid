@@ -1,51 +1,51 @@
 {
  "version": 1,
- "release_id": "edaf7fbc7bd7115707190b8f2ce5a5cc7fa1066917fc5725dd58cae0a5d53e0f",
+ "release_id": "6628eb18a1ac08d1c4e52816bf3a25e66e6dd6cc0215839244b895b9afbd36d3",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
-  "humanoids": "2642bfc3e3c35c2b7846c35b2c3c37ea7703542dfa0dc9d7a120216139c40d7f",
-  "deployments": "31c3667be687bab025c3f1f8e44bb137a45e0c82c03818a07a061cdf512299d8",
-  "hardware": "5e8015794f480337a419a9913a3ff0ef0bca5258ec447b18929b9ec9baf25452",
+  "humanoids": "ec181e6315b8a5e50d917e7bb594df2116cccbd8bfe3a8a8b252a24f2ec0e36e",
+  "deployments": "2953897dcef362be6c5cce0d8db5bf38c0daee11079e0e98a1129934c0eb9bda",
+  "hardware": "632f5911c6179eb1ec0d8b246d5cf1ec84fba1bca25fa93b5a5f51b0b69a3a2f",
   "integrators": "95e19537aa00b2bcb6a8e7586a72c9352544bb9ad3dc3e9e9abac2bb96786a7c",
   "datasets": "a83404ba5a797634fb062b9eecadf0d02bfffbd1892a3538419d9dac7bd3b3b1",
   "benchmarks": "35532972b975a8bbc75988121c8c92a028cc6e7c8a6a02e2a5b9366ec86441b6",
   "reports": "c22e864e088a29bc598be38cff05fe728722784cd98a3f8848601ddf9351be35",
-  "software": "86d5a37629000a6e09a4a56f08c456d67b7cd22346f6f7037b87f0375a0bc9d1",
+  "software": "d07469b3f048cf3d58ca9b6ef389171dce9619b50a2c10b62a7a2cf5809f3fcb",
   "simulators": "1e87e082e254cc54b8c647a9a4dc847a26c912cefc3f8b7593451f0c121f9a08",
-  "index": "0158c9f4e39ed76be85fb1a0920e7260f663bb188abe88710a555565bbf965d9",
+  "index": "21e1d41c0768c5d8ed63f899777494a83625b68c0dce5a1782744bba04fcc9c5",
   "otherRobots": "07edac68b39478669d09db05e131b71afb7d96cfef18a81d9e77a8cb52ebf3d5",
   "offers": "a51b5d19488f964c2f72d7be1ac1d484855697df1e42c0a7314c3ce039fa97b7"
  },
  "counts": {
-  "humanoids": 262,
-  "deployments": 377,
-  "components": 442,
+  "humanoids": 272,
+  "deployments": 387,
+  "components": 444,
   "integrators": 70,
-  "software": 209,
+  "software": 224,
   "simulators": 36,
   "datasets": 49,
   "benchmarks": 41,
-  "investment": 277,
-  "other-robots": 585,
+  "investment": 278,
+  "other-robots": 590,
   "reports": 24
  },
  "deployments": {
-  "cases": 377,
-  "records": 816,
-  "dated_cases": 342,
+  "cases": 387,
+  "records": 832,
+  "dated_cases": 352,
   "undated_cases": 35,
   "status": {
-   "op": 60,
-   "pilot": 134,
-   "ann": 55,
-   "unc": 93
+   "op": 64,
+   "pilot": 137,
+   "ann": 56,
+   "unc": 95
   }
  },
  "introductions": {
-  "dated": 234,
-  "undated": 28,
-  "total": 262,
+  "dated": 239,
+  "undated": 33,
+  "total": 272,
   "by_year": {
    "2004": 1,
    "2005": 0,
@@ -69,7 +69,7 @@
    "2023": 10,
    "2024": 46,
    "2025": 75,
-   "2026": 84
+   "2026": 89
   }
  }
 }

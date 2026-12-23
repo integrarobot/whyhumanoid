@@ -4184,5 +4184,165 @@
     "sources": {
       "Catalogue source · didenrobotics.com": "https://www.didenrobotics.com/en/products"
     }
+  },
+  {
+    "id": 267,
+    "maker": "Sharpa",
+    "robot": "North",
+    "profile": "https://whyhumanoid.com/humanoids/sharpa-north-267/",
+    "status": "Review pending",
+    "variant": "North (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Sharpa": "https://www.sharpa.com/pages/north"
+    }
+  },
+  {
+    "id": 268,
+    "maker": "Dyna Robotics",
+    "robot": "Taku",
+    "profile": "https://whyhumanoid.com/humanoids/dyna-robotics-taku-268/",
+    "status": "Review pending",
+    "variant": "Taku (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Dyna Robotics": "https://www.dyna.co/dyna-2.1"
+    }
+  },
+  {
+    "id": 269,
+    "maker": "Ubtech",
+    "robot": "Walker S3",
+    "profile": "https://whyhumanoid.com/humanoids/ubtech-walker-s3-269/",
+    "status": "Maker reports CE",
+    "variant": "Walker S3 (exact type unconfirmed)",
+    "evidence": "Ubtech refers to CE in its Walker S3 material. A signed declaration remains unverified.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Ubtech": "https://www.ubtrobot.com/en/humanoid/products/walker-s3"
+    }
+  },
+  {
+    "id": 270,
+    "maker": "Agile",
+    "robot": "ONE SN",
+    "profile": "https://whyhumanoid.com/humanoids/agile-one-sn-270/",
+    "status": "Review pending",
+    "variant": "ONE SN (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Agile": "https://www.agile-robots.com/en/products/humanoid-robots/agile-one-sn/"
+    }
+  },
+  {
+    "id": 271,
+    "maker": "Neura",
+    "robot": "4NE1 Mini",
+    "profile": "https://whyhumanoid.com/humanoids/neura-4ne1-mini-271/",
+    "status": "Review pending",
+    "variant": "4NE1 Mini (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Neura": "https://neura-robotics.com/neura-robotics-at-ces-2026/"
+    }
+  },
+  {
+    "id": 272,
+    "maker": "Vesoma",
+    "robot": "Vesoma 1",
+    "profile": "https://whyhumanoid.com/humanoids/vesoma-vesoma-1-272/",
+    "status": "Review pending",
+    "variant": "Vesoma 1 (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Vesoma": "https://vesoma.com/news/introducing-vesoma"
+    }
+  },
+  {
+    "id": 273,
+    "maker": "X-Humanoid",
+    "robot": "Tian Yi 3.0",
+    "profile": "https://whyhumanoid.com/humanoids/x-humanoid-tian-yi-3-0-273/",
+    "status": "Review pending",
+    "variant": "Tian Yi 3.0 (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Sina Tech": "https://finance.sina.com.cn/tech/shenji/2026-12-19/doc-inkerrvq5561515.shtml"
+    }
+  },
+  {
+    "id": 274,
+    "maker": "HONOR",
+    "robot": "Lightning",
+    "profile": "https://whyhumanoid.com/humanoids/honor-lightning-274/",
+    "status": "Review pending",
+    "variant": "Lightning (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Beijing Municipal Government": "https://english.beijing.gov.cn/latest/news/202604/t20260419_4593508.html"
+    }
+  },
+  {
+    "id": 275,
+    "maker": "X-Humanoid",
+    "robot": "TianGong Ultra",
+    "profile": "https://whyhumanoid.com/humanoids/x-humanoid-tiangong-ultra-275/",
+    "status": "Review pending",
+    "variant": "TianGong Ultra (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Reuters via Investing.com": "https://www.investing.com/news/economy-news/exclusiveafter-outrunning-bolt-chinas-robot-champion-races-towards-realworld-work-4894812"
+    }
+  },
+  {
+    "id": 276,
+    "maker": "Unitree",
+    "robot": "Superman",
+    "profile": "https://whyhumanoid.com/humanoids/unitree-superman-276/",
+    "status": "Review pending",
+    "variant": "Superman (exact type unconfirmed)",
+    "evidence": "The linked source identifies the model. A declaration review is pending.",
+    "request": "Request the type code, signed declaration, plate and intended use for the supplied configuration.",
+    "physical_mark": "Not inspected",
+    "shared_task": "Not established by this review",
+    "reviewed": "2026-12-23",
+    "sources": {
+      "Unitree": "https://www.youtube.com/watch?v=O7OkiZfIlS4"
+    }
   }
 ]

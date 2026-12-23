@@ -142,7 +142,7 @@ test('comparator: the inline summary is the reviewed reading, with role and stag
   }
   assert.equal(Object.values(sum.securities).flatMap((s) => s.items).filter((i) => i[2] === null).length, 17);
   assert.match(read('assets/investment.js'), /'not disclosed in the cited source\.'/);
-  assert.match(html, /Documented humanoid exposure: reviewed for 16 of the 277 companies as of 2026-12-18/);
+  assert.match(html, /Documented humanoid exposure: reviewed for 16 of the 278 companies as of 2026-12-18/);
   const block = html.match(/<script type="application\/json" id="inv-exposure">[^<]*<\/script>/)[0];
   for (const p of OMITTED) assert.doesNotMatch(block, p);
   const js = read('assets/investment.js');

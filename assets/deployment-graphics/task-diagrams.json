@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-23T08:34:03.076Z",
+  "catalogue_snapshot": "2026-12-23T16:20:25.939Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [
@@ -2842,6 +2842,114 @@
           "title": "Arturito at Tienda Inglesa: developer-reported in-store demonstration",
           "url": "https://x.com/raulgarreta/status/2135431786825965709",
           "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/sharpa-dq-shanghai-2026/#task-diagram",
+      "title": "Making a Blizzard in Shanghai",
+      "steps": [
+        {
+          "label": "Prepare the order",
+          "explanation": "Sharpa identifies North as the robot preparing a Blizzard at the Nanjing West Road shop.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Time one serving",
+          "explanation": "Yicai observed about six minutes per cup during the opening visit and cited two to three minutes for staff.",
+          "basis": "cited_source",
+          "reference": 2
+        },
+        {
+          "label": "Check the result",
+          "explanation": "Time multiple flavours, including cleaning and replenishment, at peak demand.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many acceptable cups can the shop serve in a busy hour, including staff help?",
+      "safety": "Who checks food-contact surfaces and keeps customers away from the mixing tool?",
+      "refs": [
+        {
+          "publisher": "Sharpa",
+          "title": "Dairy Queen project",
+          "url": "https://www.sharpa.com/pages/sharpa-dq",
+          "date": null
+        },
+        {
+          "publisher": "Yicai",
+          "title": "Robot service at the Shanghai DQ shop",
+          "url": "https://www.yicaiglobal.com/news/dq-deploys-robot-at-24-hour-shop-on-shanghais-nanjing-west-road",
+          "date": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/xiaomi-ev-nut-loading-2026/#task-diagram",
+      "title": "Loading two nuts at Xiaomi Auto",
+      "steps": [
+        {
+          "label": "Pick from the feeder",
+          "explanation": "The humanoid takes self-tapping nuts from a feeder and supplies both sides of the station.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Place both nuts",
+          "explanation": "Xiaomi reported 90.2% success placing both nuts together during a three-hour test. The station performs tightening.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Check the result",
+          "explanation": "Count paired placements, missed fixtures, retries and recovery time over a complete shift.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many pairs meet the line cycle without rework?",
+      "safety": "How does the equipment prevent tightening while the robot or an operator reaches into the fixture?",
+      "refs": [
+        {
+          "publisher": "IT Home",
+          "title": "Xiaomi Auto nut-loading trial",
+          "url": "https://www.ithome.com/0/925/002.htm",
+          "date": "2026-03-02"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/xhumanoid-pilot-assembly-2026/#task-diagram",
+      "title": "Assembling Tien Kung components",
+      "steps": [
+        {
+          "label": "Handle small parts",
+          "explanation": "A live link from the pilot line showed Tian Yi robots working with chips and screws for Tien Kung 3.0.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Fit the battery",
+          "explanation": "The demonstration included battery installation. The report leaves the assembler revision and cycle time open.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Check the result",
+          "explanation": "Measure inspected assemblies and record manual corrections for each operation.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many assemblies passed inspection without a manual correction?",
+      "safety": "How is the battery isolated before a technician clears a fault?",
+      "refs": [
+        {
+          "publisher": "MyDrivers via Sina",
+          "title": "Pilot assembly at Beijing Humanoid Robot Innovation Center",
+          "url": "https://finance.sina.com.cn/tech/discovery/2026-12-21/doc-inkevxvh1284030.shtml",
+          "date": "2026-12-21"
         }
       ]
     }

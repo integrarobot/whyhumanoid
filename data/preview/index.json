@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-23T08:34:03.076Z",
+   "snapshot": "2026-12-23T16:20:25.939Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 816,
-   "source_rows_total": 816,
-   "preview_entries": 816,
-   "preview_source_rows": 816,
+   "entries_total": 832,
+   "source_rows_total": 832,
+   "preview_entries": 832,
+   "preview_source_rows": 832,
    "fields": [
     "record_id",
     "organization_id",
@@ -250,13 +250,13 @@
   },
   {
    "id": "stocks",
-   "snapshot": "2026-11-26T17:42:09Z",
+   "snapshot": "2026-12-23T16:20:25.939Z",
    "title": "Investment: listed companies",
    "description": "Listed companies exposed to humanoid robotics: tickers, ISIN, segment and ETF membership.",
-   "entries_total": 277,
-   "source_rows_total": 277,
-   "preview_entries": 277,
-   "preview_source_rows": 277,
+   "entries_total": 278,
+   "source_rows_total": 278,
+   "preview_entries": 278,
+   "preview_source_rows": 278,
    "fields": [
     "name",
     "url",
@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-18T13:19:29.821Z",
+   "snapshot": "2026-12-23T16:20:25.939Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 212,
-   "canonical_entries": 209,
+   "entries_total": 227,
+   "canonical_entries": 224,
    "memberships": 3,
-   "source_rows_total": 191,
-   "preview_entries": 212,
-   "preview_source_rows": 191,
+   "source_rows_total": 206,
+   "preview_entries": 227,
+   "preview_source_rows": 206,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 191,
+    "software": 206,
     "world_model": 21
    },
    "reconciliation": {
-    "source_entries": 218,
-    "rows": 212,
-    "entries": 209,
+    "source_entries": 233,
+    "rows": 227,
+    "entries": 224,
     "excluded": [
      {
       "sheet_row": 110,
@@ -519,10 +519,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 442,
-   "source_rows_total": 442,
-   "preview_entries": 442,
-   "preview_source_rows": 441,
+   "entries_total": 444,
+   "source_rows_total": 444,
+   "preview_entries": 444,
+   "preview_source_rows": 443,
    "fields": [
     "name",
     "group",
@@ -1056,6 +1056,13 @@
       "CMP-ULS-001"
      ],
      "snapshot": "2026-12-18T13:19:29.821Z"
+    },
+    {
+     "ids": [
+      "CMP-HND-009",
+      "CMP-HND-010"
+     ],
+     "snapshot": "2026-12-23T16:20:25.939Z"
     }
    ],
    "public": "all",
@@ -1356,12 +1363,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-18T13:19:29.821Z",
+   "snapshot": "2026-12-23T16:20:25.939Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 585,
+   "entries_total": 590,
    "source_rows_total": 489,
-   "preview_entries": 585,
+   "preview_entries": 590,
    "preview_source_rows": 489,
    "fields": [
     "list",
@@ -1380,12 +1387,12 @@
    "public": "all",
    "lists": {
     "edubot": 489,
-    "other_robot": 96
+    "other_robot": 101
    },
    "reconciliation": {
-    "source_entries": 585,
-    "rows": 585,
-    "entries": 585,
+    "source_entries": 590,
+    "rows": 590,
+    "entries": 590,
     "excluded": [],
     "merged": [],
     "memberships": [],

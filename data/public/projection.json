@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-23T08:34:03.076Z",
+ "snapshot": "2026-12-23T16:20:25.939Z",
  "totals": {
-  "records": 816,
-  "deployments": 377,
-  "organisations": 263
+  "records": 832,
+  "deployments": 387,
+  "organisations": 268
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 95,
-   "pilot": 333,
-   "ann": 125,
-   "unc": 263
+   "op": 100,
+   "pilot": 338,
+   "ann": 126,
+   "unc": 268
   },
   "by_sector": [
    {
@@ -21,18 +21,18 @@
    },
    {
     "key": "automotive_manufacturing",
-    "records": 107
+    "records": 110
    },
    {
     "key": "manufacturing",
     "records": 81
    },
    {
-    "key": "healthcare",
-    "records": 34
+    "key": "retail",
+    "records": 37
    },
    {
-    "key": "retail",
+    "key": "healthcare",
     "records": 34
    },
    {
@@ -68,6 +68,10 @@
     "records": 13
    },
    {
+    "key": "food_service",
+    "records": 13
+   },
+   {
     "key": "domestic_services",
     "records": 12
    },
@@ -100,11 +104,11 @@
     "records": 8
    },
    {
-    "key": "food_service",
+    "key": "metal_casting",
     "records": 7
    },
    {
-    "key": "metal_casting",
+    "key": "shipbuilding",
     "records": 7
    },
    {
@@ -113,10 +117,6 @@
    },
    {
     "key": "railway",
-    "records": 6
-   },
-   {
-    "key": "shipbuilding",
     "records": 6
    },
    {
@@ -197,21 +197,21 @@
    },
    {
     "key": "other",
-    "records": 43
+    "records": 46
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 231
+    "records": 239
    },
    {
     "key": "United States",
-    "records": 217
+    "records": 219
    },
    {
     "key": "Germany",
-    "records": 72
+    "records": 73
    },
    {
     "key": "Multiple countries (not named)",
@@ -246,12 +246,12 @@
     "records": 6
    },
    {
-    "key": "Malaysia",
+    "key": "Italy",
     "records": 6
    },
    {
-    "key": "Italy",
-    "records": 5
+    "key": "Malaysia",
+    "records": 6
    },
    {
     "key": "Austria",
@@ -283,7 +283,7 @@
    },
    {
     "key": "other",
-    "records": 134
+    "records": 138
    }
   ],
   "by_year": [
@@ -313,7 +313,7 @@
    },
    {
     "key": "2026",
-    "records": 510
+    "records": 526
    },
    {
     "key": "other",
@@ -516,6 +516,39 @@
    "years": [
     2023,
     2023
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 2,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_cfb_group",
+    "name": "CFB Group (Dairy Queen China)"
+   },
+   "maker": {
+    "company": "mfr_sharpa",
+    "name": "Sharpa"
+   },
+   "robot_recorded": "Sharpa North",
+   "robot": 267,
+   "level": "model",
+   "sector": "food_service",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -998,6 +1031,105 @@
    "robot_recorded": "Galbot G1",
    "robot": 35,
    "level": "model",
+   "sector": "retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_galbot_store_hk",
+    "name": "Galbot Store (Hong Kong)"
+   },
+   "maker": {
+    "company": "mfr_galbot",
+    "name": "Galbot"
+   },
+   "robot_recorded": "Galbot",
+   "robot": null,
+   "level": null,
+   "sector": "retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_galbot_store_hk",
+    "name": "Galbot Store (Hong Kong)"
+   },
+   "maker": {
+    "company": "mfr_galbot",
+    "name": "Galbot"
+   },
+   "robot_recorded": "Galbot",
+   "robot": null,
+   "level": null,
+   "sector": "retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_galbot_store_hk",
+    "name": "Galbot Store (Hong Kong)"
+   },
+   "maker": {
+    "company": "mfr_galbot",
+    "name": "Galbot"
+   },
+   "robot_recorded": "Galbot",
+   "robot": null,
+   "level": null,
    "sector": "retail",
    "countries": [
     "China"
@@ -3790,6 +3922,39 @@
    "years": [
     2023,
     2023
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_figure_ai",
+    "name": "Figure AI"
+   },
+   "maker": {
+    "company": "org_figure_ai",
+    "name": "Figure AI"
+   },
+   "robot_recorded": "Figure",
+   "robot": null,
+   "level": null,
+   "sector": "domestic",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -6893,6 +7058,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "mfr_x_humanoid",
+    "name": "X-Humanoid"
+   },
+   "maker": {
+    "company": "mfr_x_humanoid",
+    "name": "X-Humanoid"
+   },
+   "robot_recorded": "X-Humanoid Tian Yi",
+   "robot": null,
+   "level": null,
+   "sector": "robotics_manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 3,
     "ann": 0,
     "unc": 0
@@ -6907,6 +7105,39 @@
     "name": "Xiaomi"
    },
    "robot_recorded": "Xiaomi Full-size humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "mfr_xiaomi",
+    "name": "Xiaomi"
+   },
+   "maker": {
+    "company": "mfr_xiaomi",
+    "name": "Xiaomi"
+   },
+   "robot_recorded": "Xiaomi Humanoid (model not disclosed)",
    "robot": null,
    "level": null,
    "sector": "automotive_manufacturing",
@@ -7894,6 +8125,39 @@
    ],
    "country_multiple": false,
    "years": null
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 4
+   },
+   "records": 4,
+   "organisation": {
+    "company": "org_din_tai_fung",
+    "name": "Din Tai Fung"
+   },
+   "maker": {
+    "company": "mfr_dyna_robotics",
+    "name": "Dyna Robotics"
+   },
+   "robot_recorded": "Dyna Robotics",
+   "robot": null,
+   "level": null,
+   "sector": "food_service",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
@@ -10394,6 +10658,39 @@
     "op": 0,
     "pilot": 0,
     "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_undisclosed_rhoda_automotive_de",
+    "name": "Undisclosed automotive manufacturer (Rhoda reference)"
+   },
+   "maker": {
+    "company": "mfr_rhoda",
+    "name": "Rhoda"
+   },
+   "robot_recorded": "Rhoda",
+   "robot": null,
+   "level": null,
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
     "unc": 4
    },
    "records": 4,
@@ -11331,6 +11628,39 @@
    "sector": "manufacturing",
    "countries": [
     "Austria"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_fincantieri",
+    "name": "Fincantieri"
+   },
+   "maker": {
+    "company": "mfr_generative_bionics",
+    "name": "Generative Bionics"
+   },
+   "robot_recorded": "Generative Bionics",
+   "robot": null,
+   "level": null,
+   "sector": "shipbuilding",
+   "countries": [
+    "Italy"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -13143,7 +13473,8 @@
    },
    "countries": [],
    "robots": [
-    5
+    5,
+    270
    ],
    "organization_ids": [],
    "entity": null,
@@ -14976,13 +15307,18 @@
    "name": "Figure AI",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 14
+    "maker": 16,
+    "manufacturer_operator": 2
    },
-   "countries": [],
+   "countries": [
+    "United States"
+   ],
    "robots": [
     30
    ],
-   "organization_ids": [],
+   "organization_ids": [
+    "org_figure_ai"
+   ],
    "entity": {
     "canonical_name": "Figure AI",
     "entity_type": "manufacturer",
@@ -14990,15 +15326,16 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 14,
+    "records": 16,
     "status": {
      "op": 0,
-     "pilot": 10,
+     "pilot": 12,
      "ann": 3,
      "unc": 1
     },
     "sectors": [
      "automotive_manufacturing",
+     "domestic",
      "retail_logistics"
     ],
     "site_countries": [
@@ -15044,6 +15381,24 @@
        2026
       ],
       "records": 4
+     },
+     {
+      "name": "Figure AI",
+      "company": "org_figure_ai",
+      "robot_recorded": "Figure",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      },
      {
       "name": "Catalyst Brands",
@@ -15302,7 +15657,7 @@
    "name": "Galbot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 27
+    "maker": 30
    },
    "countries": [],
    "robots": [
@@ -15313,9 +15668,9 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 27,
+    "records": 30,
     "status": {
-     "op": 3,
+     "op": 6,
      "pilot": 1,
      "ann": 0,
      "unc": 23
@@ -15385,6 +15740,24 @@
       },
       "years": [
        2025,
+       2026
+      ],
+      "records": 3
+     },
+     {
+      "name": "Galbot Store (Hong Kong)",
+      "company": "org_galbot_store_hk",
+      "robot_recorded": "Galbot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 3,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
        2026
       ],
       "records": 3
@@ -15555,15 +15928,15 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "CATL",
-    "robot_recorded": "Galbot Galbot S1",
+    "organization_name": "Galbot Store (Hong Kong)",
+    "robot_recorded": "Galbot",
     "country": "China",
     "status": "op",
     "verification_status": "media_reported",
-    "source_publisher": "CnEVPost",
-    "source_url": "https://cnevpost.com/2026/06/24/catl-galbot-scale-humanoid-robots-battery-factories/",
-    "publication_date": "2026-06-24",
-    "match_level": "model"
+    "source_publisher": "South China Morning Post",
+    "source_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3365937/rain-internet-outages-hit-first-day-hong-kongs-robot-convenience-stores",
+    "publication_date": "2026-09-01",
+    "match_level": null
    }
   },
   {
@@ -15571,16 +15944,66 @@
    "slug": "generative-bionics",
    "name": "Generative Bionics",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 1
+   },
    "countries": [],
    "robots": [
     36
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "shipbuilding"
+    ],
+    "site_countries": [
+     "Italy"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Fincantieri",
+      "company": "org_fincantieri",
+      "robot_recorded": "Generative Bionics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "Fincantieri",
+    "robot_recorded": "Generative Bionics",
+    "country": "Italy",
+    "status": "ann",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Fincantieri",
+    "source_url": "https://www.fincantieri.com/en/newsroom/press-releases/2026/fincantieri-and-generative-bionics-launch-an-industrial-partnership-to-develop-a-humanoid-welding-robot-for-shipyards",
+    "publication_date": "2026-02-11",
+    "match_level": null
+   }
   },
   {
    "id": "mfr_goblin",
@@ -16450,7 +16873,8 @@
    },
    "countries": [],
    "robots": [
-    58
+    58,
+    271
    ],
    "organization_ids": [],
    "entity": null,
@@ -17058,16 +17482,66 @@
    "slug": "rhoda",
    "name": "Rhoda",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 1
+   },
    "countries": [],
    "robots": [
     75
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Undisclosed automotive manufacturer (Rhoda reference)",
+      "company": "org_undisclosed_rhoda_automotive_de",
+      "robot_recorded": "Rhoda",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "Undisclosed automotive manufacturer (Rhoda reference)",
+    "robot_recorded": "Rhoda",
+    "country": "Germany",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Rhoda AI",
+    "source_url": "https://www.rhoda.ai/news/rhoda-model-live-on-factory-floor",
+    "publication_date": "2026-12-18",
+    "match_level": null
+   }
   },
   {
    "id": "mfr_robotera",
@@ -17509,16 +17983,67 @@
    "slug": "sharpa",
    "name": "Sharpa",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 2
+   },
    "countries": [],
    "robots": [
-    81
+    81,
+    267
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 2,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "food_service"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "CFB Group (Dairy Queen China)",
+      "company": "org_cfb_group",
+      "robot_recorded": "Sharpa North",
+      "robot": 267,
+      "level": "model",
+      "status": {
+       "op": 2,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "CFB Group (Dairy Queen China)",
+    "robot_recorded": "Sharpa North",
+    "country": "China",
+    "status": "op",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Sharpa",
+    "source_url": "https://www.sharpa.com/pages/sharpa-dq",
+    "publication_date": null,
+    "match_level": "model"
+   }
   },
   {
    "id": "mfr_spirit",
@@ -17980,7 +18505,8 @@
     244,
     245,
     249,
-    256
+    256,
+    269
    ],
    "organization_ids": [],
    "entity": null,
@@ -18460,7 +18986,8 @@
     141,
     246,
     247,
-    252
+    252,
+    276
    ],
    "organization_ids": [
     "org_unitree"
@@ -19010,8 +19537,9 @@
    "name": "Xiaomi",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 3,
-    "customer_operator": 3
+    "maker": 5,
+    "customer_operator": 3,
+    "manufacturer_operator": 2
    },
    "countries": [
     "China"
@@ -19024,10 +19552,10 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 3,
+    "records": 5,
     "status": {
      "op": 0,
-     "pilot": 3,
+     "pilot": 5,
      "ann": 0,
      "unc": 0
     },
@@ -19059,6 +19587,24 @@
        2026
       ],
       "records": 3
+     },
+     {
+      "name": "Xiaomi",
+      "company": "mfr_xiaomi",
+      "robot_recorded": "Xiaomi Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      }
     ]
    },
@@ -20506,28 +21052,36 @@
    "name": "X-Humanoid",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 11
+    "maker": 12,
+    "manufacturer_operator": 1
    },
-   "countries": [],
+   "countries": [
+    "China"
+   ],
    "robots": [
     204,
     205,
-    206
+    206,
+    273,
+    275
    ],
-   "organization_ids": [],
+   "organization_ids": [
+    "org_xhumanoid"
+   ],
    "entity": null,
    "as_maker": {
-    "records": 11,
+    "records": 12,
     "status": {
      "op": 0,
-     "pilot": 7,
+     "pilot": 8,
      "ann": 2,
      "unc": 2
     },
     "sectors": [
      "automotive_components",
      "electricity_transmission",
-     "manufacturing"
+     "manufacturing",
+     "robotics_manufacturing"
     ],
     "site_countries": [
      "China"
@@ -20660,6 +21214,24 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "X-Humanoid",
+      "company": "mfr_x_humanoid",
+      "robot_recorded": "X-Humanoid Tian Yi",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      }
@@ -21045,6 +21617,121 @@
    "countries": [],
    "robots": [
     266
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_dyna_robotics",
+   "slug": "dyna-robotics",
+   "name": "Dyna Robotics",
+   "identity": "catalogue_lab",
+   "roles": {
+    "maker": 5
+   },
+   "countries": [],
+   "robots": [
+    268
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 5,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 5
+    },
+    "sectors": [
+     "commercial_services",
+     "food_service"
+    ],
+    "site_countries": [],
+    "years": [
+     2025,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Din Tai Fung",
+      "company": "org_din_tai_fung",
+      "robot_recorded": "Dyna Robotics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 4
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 4
+     },
+     {
+      "name": "Dyna commercial customers (unnamed cohort)",
+      "company": "org_dyna_customer_cohort",
+      "robot_recorded": "Dyna Robotics Paired stationary arms using DYNA-1",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Din Tai Fung",
+    "robot_recorded": "Dyna Robotics",
+    "country": null,
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Dyna Robotics",
+    "source_url": "https://www.dyna.co/research/scaling-customer-deployments",
+    "publication_date": "2026-08",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_vesoma",
+   "slug": "vesoma",
+   "name": "Vesoma",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    272
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_honor",
+   "slug": "honor",
+   "name": "HONOR",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    274
    ],
    "organization_ids": [],
    "entity": null,
@@ -25610,68 +26297,6 @@
     "source_publisher": "John Deere MachineFinder",
     "source_url": "https://edge.machinefinderpro.deere.com/ww/en-US/articles/advancing-weed-control-with-john-deeres-see--spray-technology-13794",
     "publication_date": "2025-11-28",
-    "match_level": null
-   }
-  },
-  {
-   "id": "mfr_dyna_robotics",
-   "slug": "dyna-robotics",
-   "name": "Dyna Robotics",
-   "identity": "name_as_recorded",
-   "roles": {
-    "maker": 1
-   },
-   "countries": [],
-   "robots": [],
-   "organization_ids": [],
-   "entity": null,
-   "as_maker": {
-    "records": 1,
-    "status": {
-     "op": 0,
-     "pilot": 0,
-     "ann": 0,
-     "unc": 1
-    },
-    "sectors": [
-     "commercial_services"
-    ],
-    "site_countries": [],
-    "years": [
-     2025,
-     2025
-    ],
-    "counterparts": [
-     {
-      "name": "Dyna commercial customers (unnamed cohort)",
-      "company": "org_dyna_customer_cohort",
-      "robot_recorded": "Dyna Robotics Paired stationary arms using DYNA-1",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 0,
-       "unc": 1
-      },
-      "years": [
-       2025,
-       2025
-      ],
-      "records": 1
-     }
-    ]
-   },
-   "as_organisation": null,
-   "evidence": {
-    "organization_name": "Dyna commercial customers (unnamed cohort)",
-    "robot_recorded": "Dyna Robotics Paired stationary arms using DYNA-1",
-    "country": null,
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Dyna Robotics",
-    "source_url": "https://www.prnewswire.com/news-releases/dyna-robotics-unveils-dyna-1-the-first-commercial-ready-robot-foundation-model-offering-fully-autonomous-round-the-clock-dexterity-302441437.html",
-    "publication_date": "2025-04-29",
     "match_level": null
    }
   },
@@ -45731,6 +46356,340 @@
     "publication_date": "2026-12-22",
     "match_level": null
    }
+  },
+  {
+   "id": "org_din_tai_fung",
+   "slug": "din-tai-fung",
+   "name": "Din Tai Fung",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 4
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_din_tai_fung"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 4,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 4
+    },
+    "sectors": [
+     "food_service"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Dyna Robotics",
+      "company": "mfr_dyna_robotics",
+      "robot_recorded": "Dyna Robotics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 4
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 4
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Din Tai Fung",
+    "robot_recorded": "Dyna Robotics",
+    "country": null,
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Dyna Robotics",
+    "source_url": "https://www.dyna.co/research/scaling-customer-deployments",
+    "publication_date": "2026-08",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_cfb_group",
+   "slug": "cfb-group",
+   "name": "CFB Group (Dairy Queen China)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_cfb_group"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 2,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "food_service"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Sharpa",
+      "company": "mfr_sharpa",
+      "robot_recorded": "Sharpa North",
+      "robot": 267,
+      "level": "model",
+      "status": {
+       "op": 2,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "CFB Group (Dairy Queen China)",
+    "robot_recorded": "Sharpa North",
+    "country": "China",
+    "status": "op",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Sharpa",
+    "source_url": "https://www.sharpa.com/pages/sharpa-dq",
+    "publication_date": null,
+    "match_level": "model"
+   }
+  },
+  {
+   "id": "org_galbot_store_hk",
+   "slug": "galbot-store-hk",
+   "name": "Galbot Store (Hong Kong)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 3
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_galbot_store_hk"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 3,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "retail"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Galbot",
+      "company": "mfr_galbot",
+      "robot_recorded": "Galbot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 3,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Galbot Store (Hong Kong)",
+    "robot_recorded": "Galbot",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "South China Morning Post",
+    "source_url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3365937/rain-internet-outages-hit-first-day-hong-kongs-robot-convenience-stores",
+    "publication_date": "2026-09-01",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_fincantieri",
+   "slug": "fincantieri",
+   "name": "Fincantieri",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Italy"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_fincantieri"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "shipbuilding"
+    ],
+    "site_countries": [
+     "Italy"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Generative Bionics",
+      "company": "mfr_generative_bionics",
+      "robot_recorded": "Generative Bionics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Fincantieri",
+    "robot_recorded": "Generative Bionics",
+    "country": "Italy",
+    "status": "ann",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Fincantieri",
+    "source_url": "https://www.fincantieri.com/en/newsroom/press-releases/2026/fincantieri-and-generative-bionics-launch-an-industrial-partnership-to-develop-a-humanoid-welding-robot-for-shipyards",
+    "publication_date": "2026-02-11",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_undisclosed_rhoda_automotive_de",
+   "slug": "undisclosed-rhoda-automotive-de",
+   "name": "Undisclosed automotive manufacturer (Rhoda reference)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_undisclosed_rhoda_automotive_de"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Rhoda",
+      "company": "mfr_rhoda",
+      "robot_recorded": "Rhoda",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Undisclosed automotive manufacturer (Rhoda reference)",
+    "robot_recorded": "Rhoda",
+    "country": "Germany",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Rhoda AI",
+    "source_url": "https://www.rhoda.ai/news/rhoda-model-live-on-factory-floor",
+    "publication_date": "2026-12-18",
+    "match_level": null
+   }
   }
  ],
  "robots": {
@@ -49542,6 +50501,57 @@
     "source_publisher": "Gasgoo",
     "source_url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
     "publication_date": "2026-10-28",
+    "match_level": "model"
+   }
+  },
+  "267": {
+   "records": 2,
+   "status": {
+    "op": 2,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "food_service"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "CFB Group (Dairy Queen China)",
+     "company": "org_cfb_group",
+     "robot_recorded": "Sharpa North",
+     "robot": 267,
+     "level": "model",
+     "status": {
+      "op": 2,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "CFB Group (Dairy Queen China)",
+    "robot_recorded": "Sharpa North",
+    "country": "China",
+    "status": "op",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Sharpa",
+    "source_url": "https://www.sharpa.com/pages/sharpa-dq",
+    "publication_date": null,
     "match_level": "model"
    }
   }

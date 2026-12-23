@@ -3166,6 +3166,20 @@
         "role": "Manufacturer",
         "url": "https://www.sonair.com/"
       }
+    ],
+    "CMP-HND-009": [
+      {
+        "name": "Unitree",
+        "role": "Manufacturer",
+        "url": "https://www.unitree.com/"
+      }
+    ],
+    "CMP-HND-010": [
+      {
+        "name": "AGILINK",
+        "role": "Manufacturer",
+        "url": "https://www.agilink-ai.com/"
+      }
     ]
   },
   "related": [

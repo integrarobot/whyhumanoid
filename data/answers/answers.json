@@ -2,12 +2,12 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-b8e35523a7cf",
+ "snapshot_id": "answers-b2dab85f08e6",
  "inputs": [
   {
    "id": "humanoids",
    "label": "Humanoids catalogue",
-   "date": "2026-12-21",
+   "date": "2026-12-23",
    "meaning": "catalogue export (snapshot) date"
   },
   {
@@ -38,7 +38,7 @@
   {
    "id": "software",
    "label": "Software profiles",
-   "date": "2026-12-18",
+   "date": "2026-12-23",
    "meaning": "snapshot export date"
   },
   {
@@ -62,7 +62,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-21",
+     "date": "2026-12-23",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -80,7 +80,7 @@
     }
    ],
    "counts": {
-    "catalogue_robots": 262,
+    "catalogue_robots": 272,
     "catalogue_with_amount": 93,
     "humanoid_links": 364,
     "humanoid_links_with_price": 271,
@@ -505,7 +505,7 @@
    ],
    "short": "A published humanoid robot price usually covers one hardware configuration and little else that is certain. In the 7 attributed examples below, tax and shipping are sometimes included, sometimes excluded and sometimes charged separately; developer software can be a different configuration or an optional extra; and none of them states import charges. Installation, integration and operation are rarely priced. A list price is not the installed or operating cost.",
    "filters": [
-    "Catalogue denominator: 262 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 93 of them contain a currency amount in Price / availability. The count includes order totals and estimates. Only a price tied to a specific configuration can tell you what one robot costs.",
+    "Catalogue denominator: 272 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 93 of them contain a currency amount in Price / availability. The count includes order totals and estimates. Only a price tied to a specific configuration can tell you what one robot costs.",
     "Listing denominator: 364 reviewed commercial links for catalogue humanoids, 271 with an observed price and its currency. Prices are as observed on the review date, in their original currency; nothing is converted, averaged or ranked.",
     "Examples: selected to show different inclusions, not a sample of the market; every inclusion shown is quoted from the record it cites."
    ],
@@ -531,7 +531,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-21",
+     "date": "2026-12-23",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -2097,7 +2097,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-21",
+     "date": "2026-12-23",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -2108,17 +2108,17 @@
     }
    ],
    "counts": {
-    "cases_total": 377,
-    "records_total": 816,
-    "customer_records_all": 216,
-    "customer_cases_all": 148,
+    "cases_total": 387,
+    "records_total": 832,
+    "customer_records_all": 217,
+    "customer_cases_all": 149,
     "humanoid_cases": 53,
     "humanoid_cases_exact": 32,
     "humanoid_cases_family": 21,
     "humanoid_customer_records": 80,
     "humanoid_records_publisher_is_org": 49,
-    "unresolved_cases": 95,
-    "unresolved_records": 132,
+    "unresolved_cases": 96,
+    "unresolved_records": 133,
     "humanoid_status": {
      "op": 5,
      "pilot": 31,
@@ -10157,6 +10157,64 @@
      "latest_customer_date": "2026-02-25"
     },
     {
+     "id": "dep_gb_fincantieri_sestri_2026",
+     "path": "/deployments/gb-fincantieri-sestri-2026/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Fincantieri",
+       "role": "customer_operator",
+       "path": "/companies/fincantieri/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-02-11",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-02-11",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Generative Bionics",
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Generative Bionics",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_gb_fincantieri_sestri_2026_plan",
+       "publisher": "Fincantieri",
+       "title": "Fincantieri and Generative Bionics launch an industrial partnership to develop a humanoid welding robot for shipyards",
+       "url": "https://www.fincantieri.com/en/newsroom/press-releases/2026/fincantieri-and-generative-bionics-launch-an-industrial-partnership-to-develop-a-humanoid-welding-robot-for-shipyards",
+       "date": "2026-02-11",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Fincantieri",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-02-11"
+    },
+    {
      "id": "dep_persona_posco_steelworks",
      "path": "/deployments/persona-posco-steelworks/",
      "records": 3,
@@ -12716,9 +12774,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 95 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 96 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 816 public Deployments records in 377 cases (one case per deployment id). 216 records in 148 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 832 public Deployments records in 387 cases (one case per deployment id). 217 records in 149 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
@@ -12746,7 +12804,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-21",
+     "date": "2026-12-23",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -12764,7 +12822,7 @@
     {
      "id": "software",
      "label": "Software profiles",
-     "date": "2026-12-18",
+     "date": "2026-12-23",
      "meaning": "snapshot export date"
     },
     {
@@ -14437,7 +14495,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-21",
+     "date": "2026-12-23",
      "meaning": "catalogue export (snapshot) date"
     },
     {

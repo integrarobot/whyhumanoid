@@ -489,6 +489,13 @@
      "CMP-ULS-001"
     ],
     "exported_at": "2026-12-18T13:19:29.821Z"
+   },
+   {
+    "ids": [
+     "CMP-HND-009",
+     "CMP-HND-010"
+    ],
+    "exported_at": "2026-12-23T16:20:25.939Z"
    }
   ],
   "revisions": [
@@ -729,11 +736,11 @@
   ]
  },
  "counts": {
-  "products": 442,
+  "products": 444,
   "software": 1,
-  "references": 1013,
+  "references": 1017,
   "by_class": {
-   "commercial": 426,
+   "commercial": 428,
    "early_access": 1,
    "discontinued": 1,
    "research": 14
@@ -746,7 +753,7 @@
    "optical_photodiode": 1,
    "capacitive": 2,
    "fluid": 1,
-   "not_applicable": 421
+   "not_applicable": 423
   },
   "by_family": {
    "Tactile sensor": 19,
@@ -812,7 +819,7 @@
    "Integrated rotary actuator platform": 3,
    "Brushless servo motor": 1,
    "Precision reducer": 1,
-   "Dexterous hand": 2,
+   "Dexterous hand": 4,
    "Adaptive gripper finger": 1,
    "Robotics battery cell family": 1,
    "Lithium-ion battery cell": 1,
@@ -853,7 +860,7 @@
    "actuator": 196,
    "reducer": 29,
    "motion_controller": 3,
-   "dexterous_hand": 8,
+   "dexterous_hand": 10,
    "gripper": 11,
    "force_torque_sensor": 6,
    "vision_sensor": 20,
@@ -876,7 +883,7 @@
   },
   "by_review": {
    "partial": 24,
-   "checked": 413,
+   "checked": 415,
    "pending": 4,
    "unknown": 1
   },
@@ -1325,7 +1332,9 @@
    "CMP-BRG-057",
    "CMP-BRG-058",
    "CMP-BRG-059",
-   "CMP-ULS-001"
+   "CMP-ULS-001",
+   "CMP-HND-009",
+   "CMP-HND-010"
   ],
   "software": [
    "CMP-TAC-008"

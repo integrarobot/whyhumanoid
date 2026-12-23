@@ -2,14 +2,14 @@
  "title": "Robot Hardware Facts",
  "version": 1,
  "note": "Sourced statements about the internal hardware of humanoid robots (actuators, motors, transmissions, encoders, bearings), each scoped to one robot, version, configuration and subsystem, with its source, locator and review date. A checked source is not an independent engineering test, and a fact about one robot or version does not apply to another. Free.",
- "exported_at": "2026-12-01T16:02:24.595Z",
+ "exported_at": "2026-12-23T16:20:25.939Z",
  "source": {
   "tab": "Robot Hardware Facts",
   "present": true
  },
  "counts": {
-  "facts": 17,
-  "robots": 4,
+  "facts": 18,
+  "robots": 5,
   "linked_components": 2
  },
  "facts": [
@@ -352,6 +352,26 @@
    "source_date": "",
    "checked_at": "2026-12-01",
    "limitations": "Bearing maker, exact part and size are not specified. No supplier is inferred from this bearing technology."
+  },
+  {
+   "fact_id": "RHF-042",
+   "robot_model_id": 16,
+   "robot_recorded": "Atlas (industrial electric)",
+   "robot_version": "New Atlas hand described by Boston Dynamics",
+   "configuration_kind": "unknown",
+   "subsystem": "Hand joints",
+   "hardware_aspect": "actuator",
+   "fact_status": "documented",
+   "statement": "Boston Dynamics describes direct actuation at the joints of its four-finger hand with 13 degrees of freedom.",
+   "named_part": "",
+   "component_id": "",
+   "relation_id": "",
+   "evidence_type": "maker_declaration",
+   "source_url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/",
+   "source_locator": "Hand design and direct actuation",
+   "source_date": "",
+   "checked_at": "2026-12-23",
+   "limitations": "No actuator vendor or part number inferred. The source does not identify the hand fitted to the HMGMA trial robot."
   }
  ]
 }

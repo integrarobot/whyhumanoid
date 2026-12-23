@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-23T08:34:03.076Z",
+   "snapshot": "2026-12-23T16:20:25.939Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 405,
-  "humanoid": 155,
+  "all": 415,
+  "humanoid": 158,
   "other": 131,
   "both": 3,
-  "not_established": 122,
-  "deployment_cases": 377,
+  "not_established": 129,
+  "deployment_cases": 387,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -24379,6 +24379,574 @@
    },
    "first_date": "2026-12-22",
    "last_date": "2026-12-22"
+  },
+  {
+   "entry_id": "dep_dyna_din_tai_fung_2026",
+   "kind": "deployment_case",
+   "title": "Din Tai Fung · Dyna Robotics",
+   "path": "/deployments/dyna-din-tai-fung-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_dyna_din_tai_fung_2026",
+    "path": "/deployments/dyna-din-tai-fung-2026/",
+    "records": 4,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Din Tai Fung"
+   ],
+   "robots": [
+    {
+     "name": "Dyna Robotics",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "Not disclosed or not confirmed"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-08",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-08",
+   "last_date": "2026-08"
+  },
+  {
+   "entry_id": "dep_sharpa_dq_shanghai_2026",
+   "kind": "deployment_case",
+   "title": "CFB Group (Dairy Queen China) · Sharpa North",
+   "path": "/deployments/sharpa-dq-shanghai-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_sharpa_dq_shanghai_2026",
+    "path": "/deployments/sharpa-dq-shanghai-2026/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "CFB Group (Dairy Queen China)"
+   ],
+   "robots": [
+    {
+     "name": "Sharpa North",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    },
+    {
+     "name": "North by Sharpa",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": "/humanoids/sharpa-north-267/",
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "catalogue_relation",
+     "ref": "267",
+     "evidence": "documented"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "food_service"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-09-01",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-09-01",
+   "last_date": "2026-09-01"
+  },
+  {
+   "entry_id": "dep_galbot_hk_hung_hom_2026",
+   "kind": "deployment_case",
+   "title": "Galbot Store (Hong Kong) · Galbot",
+   "path": "/deployments/galbot-hk-hung-hom-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_galbot_hk_hung_hom_2026",
+    "path": "/deployments/galbot-hk-hung-hom-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Galbot Store (Hong Kong)"
+   ],
+   "robots": [
+    {
+     "name": "Galbot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-09-01",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-09-01",
+   "last_date": "2026-09-01"
+  },
+  {
+   "entry_id": "dep_galbot_hk_wan_chai_2026",
+   "kind": "deployment_case",
+   "title": "Galbot Store (Hong Kong) · Galbot",
+   "path": "/deployments/galbot-hk-wan-chai-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_galbot_hk_wan_chai_2026",
+    "path": "/deployments/galbot-hk-wan-chai-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Galbot Store (Hong Kong)"
+   ],
+   "robots": [
+    {
+     "name": "Galbot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-09-01",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-09-01",
+   "last_date": "2026-09-01"
+  },
+  {
+   "entry_id": "dep_galbot_hk_kai_tak_2026",
+   "kind": "deployment_case",
+   "title": "Galbot Store (Hong Kong) · Galbot",
+   "path": "/deployments/galbot-hk-kai-tak-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_galbot_hk_kai_tak_2026",
+    "path": "/deployments/galbot-hk-kai-tak-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Galbot Store (Hong Kong)"
+   ],
+   "robots": [
+    {
+     "name": "Galbot",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-09-01",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-09-01",
+   "last_date": "2026-09-01"
+  },
+  {
+   "entry_id": "dep_xiaomi_ev_nut_loading_2026",
+   "kind": "deployment_case",
+   "title": "Xiaomi · Xiaomi Humanoid (model not disclosed)",
+   "path": "/deployments/xiaomi-ev-nut-loading-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_xiaomi_ev_nut_loading_2026",
+    "path": "/deployments/xiaomi-ev-nut-loading-2026/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Xiaomi"
+   ],
+   "robots": [
+    {
+     "name": "Xiaomi Humanoid (model not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "Xiaomi|Humanoid (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "machine_tending",
+     "label": "Machine tending",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "automotive_manufacturing"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-03-02",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-03-02",
+   "last_date": "2026-03-02"
+  },
+  {
+   "entry_id": "dep_gb_fincantieri_sestri_2026",
+   "kind": "deployment_case",
+   "title": "Fincantieri · Generative Bionics",
+   "path": "/deployments/gb-fincantieri-sestri-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_gb_fincantieri_sestri_2026",
+    "path": "/deployments/gb-fincantieri-sestri-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Fincantieri"
+   ],
+   "robots": [
+    {
+     "name": "Generative Bionics",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "shipbuilding"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-02-11",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-02-11",
+   "last_date": "2026-02-11"
+  },
+  {
+   "entry_id": "dep_figure_helix_home_eval_2026",
+   "kind": "deployment_case",
+   "title": "Figure AI · Figure",
+   "path": "/deployments/figure-helix-home-eval-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_figure_helix_home_eval_2026",
+    "path": "/deployments/figure-helix-home-eval-2026/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Figure AI"
+   ],
+   "robots": [
+    {
+     "name": "Figure",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "domestic"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-09-17",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-09-17",
+   "last_date": "2026-09-17"
+  },
+  {
+   "entry_id": "dep_xhumanoid_pilot_assembly_2026",
+   "kind": "deployment_case",
+   "title": "Beijing Humanoid Robot Innovation Center · X-Humanoid Tian Yi",
+   "path": "/deployments/xhumanoid-pilot-assembly-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_xhumanoid_pilot_assembly_2026",
+    "path": "/deployments/xhumanoid-pilot-assembly-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Beijing Humanoid Robot Innovation Center"
+   ],
+   "robots": [
+    {
+     "name": "X-Humanoid Tian Yi",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "X-Humanoid|Tian Yi",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "assembly",
+     "label": "Assembly",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "robotics_manufacturing"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-21",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-21",
+   "last_date": "2026-12-21"
+  },
+  {
+   "entry_id": "dep_rhoda_bearings_germany_2026",
+   "kind": "deployment_case",
+   "title": "Undisclosed automotive manufacturer (Rhoda reference) · Rhoda",
+   "path": "/deployments/rhoda-bearings-germany-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_rhoda_bearings_germany_2026",
+    "path": "/deployments/rhoda-bearings-germany-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Undisclosed automotive manufacturer (Rhoda reference)"
+   ],
+   "robots": [
+    {
+     "name": "Rhoda",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "automotive_manufacturing"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-18",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-12-18",
+   "last_date": "2026-12-18"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

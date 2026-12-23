@@ -807,6 +807,36 @@
     ],
     "266": [
       "diden-robotics-diden-humanoid-266"
+    ],
+    "267": [
+      "sharpa-north-267"
+    ],
+    "268": [
+      "dyna-robotics-taku-268"
+    ],
+    "269": [
+      "ubtech-walker-s3-269"
+    ],
+    "270": [
+      "agile-one-sn-270"
+    ],
+    "271": [
+      "neura-4ne1-mini-271"
+    ],
+    "272": [
+      "vesoma-vesoma-1-272"
+    ],
+    "273": [
+      "x-humanoid-tian-yi-3-0-273"
+    ],
+    "274": [
+      "honor-lightning-274"
+    ],
+    "275": [
+      "x-humanoid-tiangong-ultra-275"
+    ],
+    "276": [
+      "unitree-superman-276"
     ]
   },
   "companies": {
@@ -857,7 +887,8 @@
         "agile"
       ],
       "robots": [
-        5
+        5,
+        270
       ],
       "organization_ids": []
     },
@@ -1092,7 +1123,9 @@
       "robots": [
         30
       ],
-      "organization_ids": []
+      "organization_ids": [
+        "org_figure_ai"
+      ]
     },
     "mfr_foundation": {
       "slugs": [
@@ -1354,7 +1387,8 @@
         "neura"
       ],
       "robots": [
-        58
+        58,
+        271
       ],
       "organization_ids": []
     },
@@ -1576,7 +1610,8 @@
         "sharpa"
       ],
       "robots": [
-        81
+        81,
+        267
       ],
       "organization_ids": []
     },
@@ -1680,7 +1715,8 @@
         244,
         245,
         249,
-        256
+        256,
+        269
       ],
       "organization_ids": []
     },
@@ -1705,7 +1741,8 @@
         141,
         246,
         247,
-        252
+        252,
+        276
       ],
       "organization_ids": [
         "org_unitree"
@@ -4974,9 +5011,13 @@
       "robots": [
         204,
         205,
-        206
+        206,
+        273,
+        275
       ],
-      "organization_ids": []
+      "organization_ids": [
+        "org_xhumanoid"
+      ]
     },
     "org_yongda_auto": {
       "slugs": [
@@ -7260,7 +7301,9 @@
       "slugs": [
         "dyna-robotics"
       ],
-      "robots": [],
+      "robots": [
+        268
+      ],
       "organization_ids": []
     },
     "org_eli_lilly": {
@@ -8591,6 +8634,83 @@
       "organization_ids": [
         "org_tienda_inglesa"
       ]
+    },
+    "cmp_agilink-ai.com": {
+      "slugs": [
+        "agilink"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_cfb_group": {
+      "slugs": [
+        "cfb-group"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_cfb_group"
+      ]
+    },
+    "org_din_tai_fung": {
+      "slugs": [
+        "din-tai-fung"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_din_tai_fung"
+      ]
+    },
+    "org_fincantieri": {
+      "slugs": [
+        "fincantieri"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fincantieri"
+      ]
+    },
+    "org_galbot_store_hk": {
+      "slugs": [
+        "galbot-store-hk"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_galbot_store_hk"
+      ]
+    },
+    "mfr_honor": {
+      "slugs": [
+        "honor"
+      ],
+      "robots": [
+        274
+      ],
+      "organization_ids": []
+    },
+    "lst_tuya-inc": {
+      "slugs": [
+        "tuya-inc"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_undisclosed_rhoda_automotive_de": {
+      "slugs": [
+        "undisclosed-rhoda-automotive-de"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_undisclosed_rhoda_automotive_de"
+      ]
+    },
+    "mfr_vesoma": {
+      "slugs": [
+        "vesoma"
+      ],
+      "robots": [
+        272
+      ],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -10376,6 +10496,21 @@
     ],
     "other_robot|einride.tech": [
       "einride"
+    ],
+    "other_robot|tuya.com/news-details/kfx9813ozlbff": [
+      "doova"
+    ],
+    "other_robot|unitree.com/cn/about": [
+      "unitree-gd01"
+    ],
+    "other_robot|mavenrobotics.ai": [
+      "maven-robotics-industrial-robot"
+    ],
+    "other_robot|familiarmachines.com/news/roomba-pioneer-colin-angle-unveils-new-venture": [
+      "familiars"
+    ],
+    "other_robot|dynamiccreatures.com/company": [
+      "dynamic-creatures-mobile-characters"
     ]
   },
   "reports": {
@@ -11583,6 +11718,36 @@
     ],
     "dep_tienda_inglesa_arturito_demo_2026": [
       "tienda-inglesa-arturito-demo-2026"
+    ],
+    "dep_dyna_din_tai_fung_2026": [
+      "dyna-din-tai-fung-2026"
+    ],
+    "dep_sharpa_dq_shanghai_2026": [
+      "sharpa-dq-shanghai-2026"
+    ],
+    "dep_galbot_hk_hung_hom_2026": [
+      "galbot-hk-hung-hom-2026"
+    ],
+    "dep_galbot_hk_wan_chai_2026": [
+      "galbot-hk-wan-chai-2026"
+    ],
+    "dep_galbot_hk_kai_tak_2026": [
+      "galbot-hk-kai-tak-2026"
+    ],
+    "dep_xiaomi_ev_nut_loading_2026": [
+      "xiaomi-ev-nut-loading-2026"
+    ],
+    "dep_gb_fincantieri_sestri_2026": [
+      "gb-fincantieri-sestri-2026"
+    ],
+    "dep_figure_helix_home_eval_2026": [
+      "figure-helix-home-eval-2026"
+    ],
+    "dep_xhumanoid_pilot_assembly_2026": [
+      "xhumanoid-pilot-assembly-2026"
+    ],
+    "dep_rhoda_bearings_germany_2026": [
+      "rhoda-bearings-germany-2026"
     ]
   },
   "software": [

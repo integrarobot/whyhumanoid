@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/boston-dynamics-atlas-industrial-electric-16/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-21. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -18,7 +18,7 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 - **Running speed (km/h)**: Not published in this specification sheet
 - **Unveiled**: 2026-01-05 (Industrial Atlas product-version unveiling)
 - **Platform and mobility**: Electric bipedal humanoid
-- **Degrees of freedom and grippers**: 56 DoF; tactile fingers and palms
+- **Degrees of freedom and grippers**: Boston Dynamics lists 56 DoF for industrial Atlas in the product specifications checked on 23 December 2026. A separate hand design has four fingers, 13 directly actuated DoF per hand and pressure sensing on the palm and fingertips. Its effect on the published total and its use at HMGMA are unconfirmed.
 - **Sensors and compute**: 360° vision; tactile sensors
 - **Battery and charging**: Autonomous swap: 3 min; charging: 1.5 h
 - **Software**: Orbit integration with MES/WMS; autonomous, VR and tablet modes
@@ -60,12 +60,14 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 - 2026-11-19 | Added: Careers | https://bostondynamics.com/
 - 2026-12-03 | Introduction-date review | 2026-01-05 | Boston Dynamics | Industrial Atlas product-version unveiling | https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/ | Scope: Product version at CES 2026, not hydraulic Atlas or the 2024 electric prototype.
 - 2026-12-15 | Updated: Autonomy / supervision, Buyer checks | https://bostondynamics.com/products/atlas/
+- 2026-12-23 | Updated: DoF / grippers | https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/
 - <https://www.hyundai.com/worldwide/en/newsroom/detail/0000001225.html>
 - <https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf>
 - <https://bostondynamics.com/products/atlas/>
 - <https://bostondynamics.com/news/boston-dynamics-globalfoundries-expand-robotics-collaboration/>
 - <https://bostondynamics.com/>
 - <https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/>
+- <https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/>
 
 ## Per-attribute verification
 
