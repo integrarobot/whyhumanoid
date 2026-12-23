@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-22T16:32:34.838Z",
+   "snapshot": "2026-12-23T08:34:03.076Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 404,
-  "humanoid": 154,
+  "all": 405,
+  "humanoid": 155,
   "other": 131,
   "both": 3,
   "not_established": 122,
-  "deployment_cases": 376,
+  "deployment_cases": 377,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -24314,6 +24314,71 @@
    },
    "first_date": "2026-12-21",
    "last_date": "2026-12-21"
+  },
+  {
+   "entry_id": "dep_tienda_inglesa_arturito_demo_2026",
+   "kind": "deployment_case",
+   "title": "Tienda Inglesa · Arturito (humanoid; exact model unconfirmed)",
+   "path": "/deployments/tienda-inglesa-arturito-demo-2026/",
+   "deployment_case": {
+    "deployment_id": "dep_tienda_inglesa_arturito_demo_2026",
+    "path": "/deployments/tienda-inglesa-arturito-demo-2026/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by a partner"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Tienda Inglesa"
+   ],
+   "robots": [
+    {
+     "name": "Arturito (humanoid; exact model unconfirmed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Arturito (humanoid; exact model unconfirmed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "interact",
+     "label": "Guide and interact",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "retail"
+   ],
+   "countries": [
+    "Uruguay"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-12-22",
+    "as_recorded": "Unresolved"
+   },
+   "first_date": "2026-12-22",
+   "last_date": "2026-12-22"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

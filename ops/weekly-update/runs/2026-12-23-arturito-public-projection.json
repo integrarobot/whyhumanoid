@@ -1,0 +1,21 @@
+{
+  "plan_id": "WP-20261222-tienda-inglesa-arturito",
+  "recorded_at": "2026-12-23T08:56:32.738750+00:00",
+  "phase": "native_readback_complete_actual_public_projection",
+  "native_write": true,
+  "native_readback": true,
+  "cells_written": 47,
+  "readback_differences": 0,
+  "unexpected_changes": 0,
+  "previous_records_preserved": 815,
+  "resulting_records": 816,
+  "new_cases": 1,
+  "resulting_deployment_cases": 377,
+  "public_plan_sha256": "cdd20250ec389de306e0a063c9f7162b8f490dbe461b9bc94a9efc01cdd04d5e",
+  "private_payload_sha256": "8947304561606e5cc2cb3f0dda8ff06723bd91772ea7d390db2982e7bdcbabb1",
+  "public_native_receipt": "ops/arturito-2026-12-23/native-write-receipt.json",
+  "D1_import": false,
+  "published": false,
+  "pending": "Normal same-head review/CI/merge/Pages, scoped quota-safe dry/apply and actual web/API/MCP readback.",
+  "native_plan_is_written_and_immutable": true
+}

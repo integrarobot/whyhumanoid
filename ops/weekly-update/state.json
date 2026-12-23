@@ -884,7 +884,8 @@
     },
     "ops/weekly-update/runs/2026-12-22-arturito-plan.json",
     "ops/weekly-update/runs/2026-12-23-dimenso-plan.json",
-    "ops/weekly-update/runs/2026-12-23-arturito-prepared.json"
+    "ops/weekly-update/runs/2026-12-23-arturito-prepared.json",
+    "ops/weekly-update/runs/2026-12-23-arturito-public-projection.json"
   ],
   "handoffs": [
     {
@@ -9644,7 +9645,7 @@
       "editions": [
         "source:2026-12-22:tienda-inglesa-arturito"
       ],
-      "status": "awaiting_write",
+      "status": "awaiting_publication",
       "operations": 1,
       "cells": 47,
       "private_cells": 47,
@@ -9710,9 +9711,9 @@
         "verdict": "approve",
         "scope": "Public-source content only; no native access or release permission. Minor precision edits applied without changing evidence, phase or scope."
       },
-      "next": "Await same-head review and CI, merge this still-unwritten rebase, verify main plan and private payload hashes, fresh native target/header/dedup check, write/reread only the 47 planned cells once, then normal reviewed publication, scoped deployments import and actual web/API/MCP checks. Never replay a completed import or mark this source processed before completion.",
+      "next": "Do not rewrite or rebase the completed 47-cell plan. Review/CI this actual public projection, merge and verify Pages. Then one scoped deployments dry/apply only if no unrelated changes and quota safe, followed by actual web/API/MCP readback. Never replay a completed import or mark this source processed before completion.",
       "known_pending": [
-        "No native content write, actual readback, production import or published case yet.",
+        "Native write/readback is complete. Public review/CI/merge/Pages, one bounded production import and live web/API/MCP checks remain.",
         "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
       ],
       "rebased_from": "ddf33f653a3ab57dec0d6ce0b134baba9d9ca93c1e967730c53ed7ed3df26448",
@@ -9739,7 +9740,14 @@
         "previous_records_preserved": 815,
         "native_content_write": false,
         "public_or_D1_operation": false
-      }
+      },
+      "native_write_complete": true,
+      "actual_readback_complete": true,
+      "native_receipt": "ops/arturito-2026-12-23/native-write-receipt.json",
+      "native_written_cells": 47,
+      "native_readback_differences": 0,
+      "native_unexpected_changes": 0,
+      "source_after_write": "2026-12-23T08:34:03.076Z"
     },
     {
       "plan_id": "WP-20261223-dimenso-data-provider",

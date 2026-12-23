@@ -1,0 +1,15 @@
+# Arturito: actual source publication review
+
+The reviewed plan from PR1100 is written and immutable. Native and fresh-export readback verified all 47 planned cells, the 47 cells of the previous native row and all 815 prior deployment evidence records, with zero differences or unexpected changes. Only permitted live market values changed elsewhere. The existing native table, option lists, types and prior formatting were retained; Sheets added the correct source URL as a native text link. Native formatting was checked through API metadata, without a Google-rendered visual inspection.
+
+The public projection adds one evidence row and one case. All previous public rows are exact. The phase remains Unconfirmed, with “In-store demonstration, developer-reported” visible; the exact hardware, manufacturer and variant stay unknown and there is no model-page link. The existing robot-type explorer classifies the explicit recorded humanoid description as an editorial reading. Its task adapter maps the source term customer_assistance to the existing Guide and interact filter with crosswalk provenance; the literal stays in the source record. No public schema key is added, and unsupported unmapped terms still fail validation. The normal case diagram separates the developer's report from a proposed check. No operation, autonomous result or commercial arrangement is inferred.
+
+## Static reserved-field guard
+
+The full-source guard reported 17 matches that already existed in five reviewed public projections at base badb182cab7eb09e718b287c52acec3aae34e5db: Other Robots, commercial evidence and the field/pilot/task graphic JSONs. Independent local comparison confirmed every match pre-existed in those inputs, without publishing private values or record identifiers in the diagnosis. The guard now recognises only those five fixed JSON inputs. It does not trust arbitrary files or rendered pages as exemptions. Missing or malformed inputs fail. Seven synthetic regression tests confirm that new reserved text and escaped variants remain detectable, unlisted files cannot exempt it, and diagnostics contain counts rather than values. Existing access decisions, static preview fields and all independent snapshot validators stay in force. Since 22 December the full published Deployments API/MCP catalogue is free; the static projection still uses its existing limited shape.
+
+## Construction and remaining gates
+
+Codex exported the allowlisted public projection from the actual written source, retaining authentic historical revisions for the exporter's isolated cache. Claude ran the normal local public builders in the isolated worktree; final artifacts are independently checked by Codex. The parallel CHLA closure and HMGMA update remain in the base. The separate Dimenso Planner prototype is unmerged and is not included.
+
+No site publication or D1 operation is claimed here. Same-head independent review, CI, merge and Pages, one bounded deployments dry/apply with fresh quota and no unrelated changes, and actual web/API/MCP readback are still required. The initial native write must never be repeated.
