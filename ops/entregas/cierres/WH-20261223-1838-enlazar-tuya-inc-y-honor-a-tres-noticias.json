@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261223-1838-enlazar-tuya-inc-y-honor-a-tres-noticias",
+  "tarea": "Enlazar Tuya Inc. y HONOR a tres noticias históricas de News cuyos nombres ya casan con identidades canónicas del catálogo",
+  "origen": "Integración complementaria pedida por Codex el 23 de diciembre de 2026, después de la publicación y el cierre de la edición semanal (WH-20261223-1658, sin cambios) y de las altas de catálogo que llevaron main a 675aaec1",
+  "fecha": "2026-12-23T18:38:43+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code: aplicación de las evaluaciones, construcción, PR y fusión; Codex: lectura de las tres noticias y sus fuentes, decisiones de relación, revisión del head exacto y verificación pública independiente",
+  "cambios": [
+    "Sobre main 675aaec1, la revisión incremental de empresas mostraba exactamente tres noticias anteriores con nombres que ya casan con fichas existentes: Tuya (lst_tuya-inc) y Honor (mfr_honor). No había ningún PR abierto que las cubriera.",
+    "Se aplican las tres evaluaciones revisadas por Codex, ligadas al SHA-256 del contenido de cada noticia, que no cambia. En la noticia de junio de 2026, Tuya Inc. pasa a protagonista junto a Zeroth Robotics, que conserva su relación: Tuya aporta la plataforma de IA e IoT y no se le atribuye ningún robot. HONOR es protagonista de la noticia del MWC de marzo de 2026, con un humanoide sin nombre que no es el Robot Phone ni se identifica con el modelo Lightning, y de la de junio de 2025, que recoge un plan de inversión anunciado, no un gasto ni un despliegue.",
+    "No se asigna ningún modelo de robot (Doova, M1 ni Lightning). La identidad se apoya en las páginas oficiales de Tuya (ir.tuya.com) y de HONOR (honor.com) que leyó Codex. Esas fuentes no se añaden a los cuerpos históricos ni introducen afirmaciones nuevas.",
+    "Se regeneran los historiales de Tuya Inc. y HONOR, el directorio de empresas y la sección Related companies de las tres fichas de News. El historial de Zeroth Robotics no cambia porque su relación ya existía. Las empresas con noticias pasan de 191 a 193.",
+    "Sin cambios en cuerpos, titulares, fuentes, fechas, correcciones, direcciones ni en el resto de evaluaciones. No hay ingesta nueva, retraducción, artículo ni noticia nueva, ni cambios en el catálogo, el maestro, el Worker, D1, la API ni las importaciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Tuya Inc., historial de noticias",
+      "url": "https://whyhumanoid.com/companies/tuya-inc/#news"
+    },
+    {
+      "etiqueta": "HONOR, historial de noticias",
+      "url": "https://whyhumanoid.com/companies/honor/#news"
+    },
+    {
+      "etiqueta": "Noticia de Tuya y Zeroth",
+      "url": "https://whyhumanoid.com/news/nl-2026-06-17-te-enseno-a-usar-agentes-de-ia-como/12/"
+    },
+    {
+      "etiqueta": "PR1117",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1117"
+    }
+  ],
+  "despliegue": [
+    "PR1117, head aceptado por Codex 436b82a0e23c30e496a200ef55eee9cde3437f11 sobre main 675aaec14f26153e891d27a2e72425e24cb7aab0: siete ficheros (las tres evaluaciones y seis páginas generadas). CI 51389576252 correcto (trabajos 158780334329 test y 158780335228 dependency-audit). Fusión normal fijada a ese head como 1611fbb2bab7e5081341c60fe537d5bfbe505bd5.",
+    "Pages 51395991847 correcto. El CI de main 51395995435 sobre la fusión seguía en curso en la última lectura antes de este cierre.",
+    "Sin cambios en el catálogo, el maestro, el Worker, D1, la API, el MCP, el acceso, los pagos, los correos ni las importaciones."
+  ],
+  "verificaciones": [
+    "Locales sobre el head aceptado: la repetición de la evaluación no registra nada; la revisión incremental queda con 0 noticias nuevas, 0 cambiadas, 0 nombres resolubles, 0 cambios de correspondencia y 0 pendientes; relaciones de empresa con 1017 noticias, 0 errores y 193 empresas. Historiales: Tuya Inc. 1 noticia, HONOR 2 y Zeroth Robotics 1. build-pages y build-site al día; tienda editorial con 125 ediciones y headlines --missing vacío; fuentes editoriales sin cambios frente a main; pruebas de editorial 33/33, empresas 18/18, Daily web 7/7, vista previa del Daily 19/19 y CSP 7/7; check-csp sin problemas y guardia pública correcta.",
+    "Comprobación pública propia tras Pages: las 6 páginas HTML cambiadas coinciden byte a byte con la compilación, salvo las etiquetas meta agent:* que añade Cloudflare en el borde.",
+    "Codex revisó el head exacto: siete ficheros, decisiones idénticas a su paquete revisado, Zeroth conservado y sin modelos de robot. Su verificación de producción, a las 17:37:36 UTC, cubrió 12 rutas, 1.012 cuerpos completos y 1.159 enlaces de fuente: 125 artículos en Blog, 1.017 noticias y 193 empresas con noticias. Coinciden con el candidato las tres fichas de News, los historiales, el directorio y los enlaces recíprocos. Fechas, negritas, cuerpos y URL de fuente sin cambios; sin imágenes ni rótulos sustitutos; el Daily del 23 de diciembre y su vídeo de Figure intactos. Los 231 ficheros de fuentes y las 838 entradas de titulares siguen sin cambios."
+  ],
+  "pendientes": [
+    "El alcance se limita a las tres noticias resolubles en main 675aaec1. Las altas de catálogo posteriores y los nombres que se vuelvan resolubles después corresponden a sus responsables o a la próxima revisión.",
+    "El cierre semanal WH-20261223-1658 y su aviso no se modifican.",
+    "El aviso de Codex lo aporta Codex en el mismo PR de registros. La entrega a Javier no se acredita aquí."
+  ],
+  "siguiente_accion": "En la próxima edición o alta de catálogo, ejecutar news-companies incremental sobre el main vigente y revisar cada nombre que pase a ser resoluble antes de construir."
+}
