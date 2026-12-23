@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-23T16:20:25.939Z",
+ "exported_at": "2026-12-23T18:17:46.708Z",
  "counts": {
-  "updates": 359,
-  "cases": 233,
+  "updates": 384,
+  "cases": 256,
   "product_updates": 18,
   "published": 18,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_Ge_kAPjWog0_yN-P",
-  "at": "2026-12-23T16:01:58.000Z",
+  "import_run": "imp_fPzZCr0oOo00xGk7",
+  "at": "2026-12-23T18:22:21.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -1750,6 +1750,381 @@
    ],
    "source_publication_dates": [
     "2024-09-16"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_77ff4a79782f",
+   "deployment_id": "dep_cn_dog_anji",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_anji_001"
+   ],
+   "source_publication_dates": [
+    "2025-04-19"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_fa5d6e965722",
+   "deployment_id": "dep_cn_dog_asian_games",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_asian_games_001"
+   ],
+   "source_publication_dates": [
+    "2023-10-17"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_722d32d657c0",
+   "deployment_id": "dep_cn_dog_baoding",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_baoding_001"
+   ],
+   "source_publication_dates": [
+    "2022-09-26"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_ffb140689520",
+   "deployment_id": "dep_cn_dog_beijing_cable",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_beijing_cable_001"
+   ],
+   "source_publication_dates": [
+    "2025-01-24"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_70a3a8467b62",
+   "deployment_id": "dep_cn_dog_binjiang",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_binjiang_001"
+   ],
+   "source_publication_dates": [
+    "2025-04-15"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_aea08ecffdc2",
+   "deployment_id": "dep_cn_dog_csg_digital",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_csg_digital_001"
+   ],
+   "source_publication_dates": [
+    "2022-11-16"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_c73cbf8ffc8a",
+   "deployment_id": "dep_cn_dog_ctg_wind",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_ctg_wind_001"
+   ],
+   "source_publication_dates": [
+    "2025-02-27"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_80fb4875980c",
+   "deployment_id": "dep_cn_dog_fangshan",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_fangshan_001"
+   ],
+   "source_publication_dates": [
+    "2026-05-31"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_2df06d79c955",
+   "deployment_id": "dep_cn_dog_faw_tooling",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_faw_tooling_001"
+   ],
+   "source_publication_dates": [
+    "2026-04-24"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_89fdac56a7f0",
+   "deployment_id": "dep_cn_dog_funiu",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_funiu_001"
+   ],
+   "source_publication_dates": [
+    "2026-11-21"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_d222a913a23f",
+   "deployment_id": "dep_cn_dog_hangzhou_grid",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_hangzhou_grid_001"
+   ],
+   "source_publication_dates": [
+    "2023-10-29"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_82b8d584870b",
+   "deployment_id": "dep_cn_dog_hoh_xil",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_hoh_xil_001"
+   ],
+   "source_publication_dates": [
+    "2025-08-12"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_f6947cd46e5a",
+   "deployment_id": "dep_cn_dog_huzhou",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_huzhou_001"
+   ],
+   "source_publication_dates": [
+    "2022-10-13"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_bb5777b18d4b",
+   "deployment_id": "dep_cn_dog_nanda",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_nanda_001"
+   ],
+   "source_publication_dates": [
+    "2025-09-28"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_da4eec20fb66",
+   "deployment_id": "dep_cn_dog_nanda",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_nanda_002"
+   ],
+   "source_publication_dates": [
+    "2025-09-28"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_deb7fe86f39a",
+   "deployment_id": "dep_cn_dog_nanjing_ai",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_nanjing_ai_001"
+   ],
+   "source_publication_dates": [
+    "2026-10-16"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_c41e896b7ebd",
+   "deployment_id": "dep_cn_dog_shunyi",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_shunyi_001"
+   ],
+   "source_publication_dates": [
+    "2025-03-19"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_511bc4353b56",
+   "deployment_id": "dep_cn_dog_taishan",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_taishan_001"
+   ],
+   "source_publication_dates": [
+    "2024-10-29"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_fb1cfbc60d2f",
+   "deployment_id": "dep_cn_dog_taishan",
+   "change_types": [
+    "documented_stage_change"
+   ],
+   "record_ids": [
+    "rec_cn_dog_taishan_002"
+   ],
+   "source_publication_dates": [
+    "2026-07-23"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_c373803f8424",
+   "deployment_id": "dep_cn_dog_tieli",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_tieli_001"
+   ],
+   "source_publication_dates": [
+    "2025-06-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_b24fbe10282d",
+   "deployment_id": "dep_cn_dog_tieling",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_tieling_001"
+   ],
+   "source_publication_dates": [
+    "2026-02-05"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_f41ca8c42c28",
+   "deployment_id": "dep_cn_dog_weihai",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_weihai_001"
+   ],
+   "source_publication_dates": [
+    "2025-07-28"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_e10e93b94391",
+   "deployment_id": "dep_cn_dog_wuhan_fire",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_wuhan_fire_001"
+   ],
+   "source_publication_dates": [
+    "2026-04-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_7962aa908763",
+   "deployment_id": "dep_cn_dog_xiongan_grid",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_xiongan_grid_001"
+   ],
+   "source_publication_dates": [
+    "2025-08-26"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_148d805bfbad",
+   "deployment_id": "dep_cn_dog_yuexiu",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_cn_dog_yuexiu_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-13"
    ],
    "origin": "historical_backfill",
    "first_published_at": null

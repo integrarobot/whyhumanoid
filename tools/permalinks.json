@@ -8711,6 +8711,234 @@
         272
       ],
       "organization_ids": []
+    },
+    "org_anji": {
+      "slugs": [
+        "anji"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_anji"
+      ]
+    },
+    "org_csg_digital": {
+      "slugs": [
+        "csg-digital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_csg_digital"
+      ]
+    },
+    "org_ctg_wind": {
+      "slugs": [
+        "ctg-wind"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ctg_wind"
+      ]
+    },
+    "mfr_deep_robotics": {
+      "slugs": [
+        "deep-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_fangshan": {
+      "slugs": [
+        "fangshan"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fangshan"
+      ]
+    },
+    "org_faw_tooling": {
+      "slugs": [
+        "faw-tooling"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_faw_tooling"
+      ]
+    },
+    "org_asian_games": {
+      "slugs": [
+        "asian-games"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_asian_games"
+      ]
+    },
+    "org_binjiang": {
+      "slugs": [
+        "binjiang"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_binjiang"
+      ]
+    },
+    "org_funiu": {
+      "slugs": [
+        "funiu"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_funiu"
+      ]
+    },
+    "mfr_lenovo": {
+      "slugs": [
+        "lenovo"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_nanda": {
+      "slugs": [
+        "nanda"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_nanda"
+      ]
+    },
+    "org_nanjing_ai": {
+      "slugs": [
+        "nanjing-ai"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_nanjing_ai"
+      ]
+    },
+    "org_hoh_xil": {
+      "slugs": [
+        "hoh-xil"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hoh_xil"
+      ]
+    },
+    "org_shunyi": {
+      "slugs": [
+        "shunyi"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_shunyi"
+      ]
+    },
+    "org_baoding": {
+      "slugs": [
+        "baoding"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_baoding"
+      ]
+    },
+    "org_beijing_cable": {
+      "slugs": [
+        "beijing-cable"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_beijing_cable"
+      ]
+    },
+    "org_hangzhou_grid": {
+      "slugs": [
+        "hangzhou-grid"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hangzhou_grid"
+      ]
+    },
+    "org_tieling": {
+      "slugs": [
+        "tieling"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_tieling"
+      ]
+    },
+    "org_xiongan_grid": {
+      "slugs": [
+        "xiongan-grid"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_xiongan_grid"
+      ]
+    },
+    "org_taishan": {
+      "slugs": [
+        "taishan"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_taishan"
+      ]
+    },
+    "org_tieli": {
+      "slugs": [
+        "tieli"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_tieli"
+      ]
+    },
+    "org_weihai": {
+      "slugs": [
+        "weihai"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_weihai"
+      ]
+    },
+    "mfr_weilan": {
+      "slugs": [
+        "weilan"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_wuhan_fire": {
+      "slugs": [
+        "wuhan-fire"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_wuhan_fire"
+      ]
+    },
+    "org_yuexiu": {
+      "slugs": [
+        "yuexiu"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_yuexiu"
+      ]
+    },
+    "org_huzhou": {
+      "slugs": [
+        "huzhou"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_huzhou"
+      ]
     }
   },
   "other_robots": {
@@ -11748,6 +11976,75 @@
     ],
     "dep_rhoda_bearings_germany_2026": [
       "rhoda-bearings-germany-2026"
+    ],
+    "dep_cn_dog_beijing_cable": [
+      "cn-dog-beijing-cable"
+    ],
+    "dep_cn_dog_xiongan_grid": [
+      "cn-dog-xiongan-grid"
+    ],
+    "dep_cn_dog_taishan": [
+      "cn-dog-taishan"
+    ],
+    "dep_cn_dog_fangshan": [
+      "cn-dog-fangshan"
+    ],
+    "dep_cn_dog_shunyi": [
+      "cn-dog-shunyi"
+    ],
+    "dep_cn_dog_weihai": [
+      "cn-dog-weihai"
+    ],
+    "dep_cn_dog_yuexiu": [
+      "cn-dog-yuexiu"
+    ],
+    "dep_cn_dog_nanda": [
+      "cn-dog-nanda"
+    ],
+    "dep_cn_dog_tieli": [
+      "cn-dog-tieli"
+    ],
+    "dep_cn_dog_asian_games": [
+      "cn-dog-asian-games"
+    ],
+    "dep_cn_dog_binjiang": [
+      "cn-dog-binjiang"
+    ],
+    "dep_cn_dog_wuhan_fire": [
+      "cn-dog-wuhan-fire"
+    ],
+    "dep_cn_dog_tieling": [
+      "cn-dog-tieling"
+    ],
+    "dep_cn_dog_anji": [
+      "cn-dog-anji"
+    ],
+    "dep_cn_dog_hangzhou_grid": [
+      "cn-dog-hangzhou-grid"
+    ],
+    "dep_cn_dog_funiu": [
+      "cn-dog-funiu"
+    ],
+    "dep_cn_dog_ctg_wind": [
+      "cn-dog-ctg-wind"
+    ],
+    "dep_cn_dog_faw_tooling": [
+      "cn-dog-faw-tooling"
+    ],
+    "dep_cn_dog_hoh_xil": [
+      "cn-dog-hoh-xil"
+    ],
+    "dep_cn_dog_csg_digital": [
+      "cn-dog-csg-digital"
+    ],
+    "dep_cn_dog_huzhou": [
+      "cn-dog-huzhou"
+    ],
+    "dep_cn_dog_baoding": [
+      "cn-dog-baoding"
+    ],
+    "dep_cn_dog_nanjing_ai": [
+      "cn-dog-nanjing-ai"
     ]
   },
   "software": [

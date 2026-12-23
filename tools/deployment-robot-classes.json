@@ -588,6 +588,96 @@
    "other_robots_model_id": null,
    "basis": "The pilot-line report identifies the wheeled Tian Yi humanoid family. The 3.0 label describes the product being assembled. No exact assembler version is inferred.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "B2",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-UNITREE-B2",
+   "basis": "The deployment source identifies a quadruped (B2). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "Quadruped with Unitree chassis technology",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The deployment source identifies a quadruped (Quadruped with Unitree chassis technology). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "B series quadruped",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The deployment source identifies a quadruped (B series quadruped). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Unitree",
+   "model": "B1",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-UNITREE-B1",
+   "basis": "The deployment source identifies a quadruped (B1). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "DEEP Robotics",
+   "model": "X20",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-DEEP-ROBOTICS-X20",
+   "basis": "The deployment source identifies a quadruped (X20). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "DEEP Robotics",
+   "model": "M20",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-DEEP-ROBOTICS-M20",
+   "basis": "The deployment source identifies a quadruped (M20). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "DEEP Robotics",
+   "model": "X30",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": "OR-M-DEEP-ROBOTICS-X30",
+   "basis": "The deployment source identifies a quadruped (X30). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "DEEP Robotics",
+   "model": "X10",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The deployment source identifies a quadruped (X10). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Lenovo",
+   "model": "Daystar Bot Q1",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The deployment source identifies a quadruped (Daystar Bot Q1). No humanoid association is inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "WEILAN",
+   "model": "BabyAlpha",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The deployment source identifies a quadruped (BabyAlpha). No humanoid association is inferred.",
+   "review_state": "reviewed"
   }
  ]
 }
