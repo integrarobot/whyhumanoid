@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "source_digest": "e8602ea277ff88feec3c47c8cd57762bd75e975233b7611e322dbfc699b1a923",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-23",
+    "edition_id": "wh-daily-2026-12-23",
+    "subject": "Figure’s 400-robot learning lab; a new emergency-stockpile pilot",
+    "preheader": "The Loop’s official video, Alpha task counts, new research and robot-joint hardware.",
+    "review": {
+      "reviewed_at": "2026-12-23T12:09:53+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Wednesday’s briefing opens inside Figure’s learning lab, then follows research, manufacturing claims and field tests. We separate physical task counts from autonomous successes, and new agreements from completed deployments. Earlier announcements carry their original dates.",
+    "glance": [
+      "Figure: 400 robots share experience inside The Loop, with the official video.",
+      "Field evidence: an emergency-stockpile pilot in Japan and a supplier’s Marbella scanning report.",
+      "Hardware and policy: GaN joints, sensorless force feedback and Daegu’s robot investment MOU."
+    ],
+    "lead_media": {
+      "type": "video",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2135403280939294721/img/xCf_G6YdCkxYRreM.jpg",
+      "url": "https://x.com/Figure_robot/status/2135405145169047564",
+      "alt": "Figure robots at home-style kitchen stations inside The Loop research facility.",
+      "credit": "Figure",
+      "credit_url": "https://x.com/Figure_robot/status/2135405145169047564",
+      "width": 1200,
+      "height": 675
+    },
+    "lead": {
+      "id": "daily-2026-12-23-01",
+      "title": "Figure introduces The Loop, a 400-robot learning lab",
+      "summary": "Figure’s December 22 announcement describes 400 robots washing dishes and loading dishwashers at home-style kitchen stations inside The Loop. Every five minutes, the fleet uploads its successes and failures. Researchers use that experience to fine-tune models and send updated control policies back to the robots. The company says this lets it compare learning methods in parallel under similar physical conditions. Figure identifies the fleet as F.03 in its official post. The Loop is an internal research facility, rather than a rollout to 400 customers’ homes. Figure has not published task success rates, the facility’s location or a start date for continuous operation. The announcement describes the learning cycle; it does not establish that a newly trained policy is deployed every five minutes.",
+      "sources": [
+        "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+        "https://x.com/Figure_robot/status/2135405145169047564"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-23-02",
+        "title": "LITCHI describes simulation from fingertip tasks to city navigation",
+        "summary": "LITCHI’s December white paper presents a shared physics engine and agent-assisted workflow spanning dexterous manipulation, mobile manipulation and navigation. In initial held-out physical trials under matched conditions, it reports 30 of 30 lemon-rotation tests and 19 of 20 cucumber-peeling tests succeeding. These are small, task-specific evaluations. The LitchiCore repository still describes its open-source release as coming soon.",
+        "sources": [
+          "https://www.litchibot.com/world",
+          "https://www.litchibot.com/assets/Litchi_WhitePaper.pdf",
+          "https://github.com/Litchi-AI/LitchiCore"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-23-03",
+        "title": "RUA-Arena tests what robot agents retain after practice",
+        "summary": "The December 22 RUA-Arena preprint compares seven software harnesses around three base models. Its simulated evaluation freezes learned code, skills and memory before testing transfer across new scenes, objects, instructions and robot embodiments. The strongest combination reaches 68.9% held-out success; gains vary with the base model and time budget. That result is a benchmark score, not a physical-fleet operating rate.",
+        "sources": [
+          "https://arxiv.org/abs/2612.37516",
+          "https://xwzhang221.github.io/RUA-Arena/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-23-04",
+        "title": "KIT preserves hand contact when learning from generated video",
+        "summary": "Keep-In-Touch, submitted on December 22, tracks where a demonstrated body touches objects and the floor while reconstructing and retargeting a generated human video. The researchers evaluate three carrying and manipulation tasks and demonstrate them on a physical Unitree G1. Its contact criteria distinguish reproducing a demonstrated grasp from merely delivering the load. The abstract does not establish a sustained operating rate for physical robots.",
+        "sources": [
+          "https://arxiv.org/abs/2612.37691"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-23-05",
+        "title": "PipeKV overlaps observation processing with action generation",
+        "summary": "PipeKV’s December 22 preprint reuses part of the previous observation’s cache while processing the next one. On two RTX 3090 GPUs, its project page reports a 27.9% reduction in p95 model-call latency for π₀.₅. In a separate physical moving-target test, it completes 25 of 30 placements versus 18 of 30 for the baseline. Model-call latency does not measure an entire robot work cycle.",
+        "sources": [
+          "https://arxiv.org/abs/2612.37657",
+          "https://wu-didi.github.io/PipeKV/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-23-06",
+        "title": "Body-of-Thought examines whole-body reasoning by coding agents",
+        "summary": "A December 22 preprint introduces BoTBench, covering 20 humanoid task domains, and BoTSys, a ROS2 stack for the Unitree G1. The researchers use feedback from physical execution to revise simulated solutions and redeploy them. They report that this refinement matters for longer tasks while generalization and contact-heavy interaction remain difficult. This is a research framework, not evidence of unattended industrial work.",
+        "sources": [
+          "https://arxiv.org/abs/2612.37604"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-23-07",
+        "title": "Humanoid counts 222,000 Alpha runs and targets a new wheeled robot",
+        "summary": "Humanoid’s December 22 anniversary video reports more than 222,000 physical task runs across bottle picking, metal rings and totes, plus nine completed proofs of concept. Only bottle picking has a disclosed fully-AI subset: more than 10,000 runs. The other autonomy shares and overall success rate are unspecified. A new wheeled generation and first commercial deployments are now targeted for Q1 2027.",
+        "sources": [
+          "https://www.youtube.com/watch?v=dbXW5Tx4H9o",
+          "https://x.com/TheHumanoidAI/status/2135325450553397569",
+          "https://www.humanoidsdaily.com/news/humanoid-alpha-wheeled-222000-task-runs-new-robot-q1-2027"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-23-08",
+        "title": "Lingyi says humanoid assembly lines are producing and delivering",
+        "summary": "Finet and Guandian report a December 23 investor-platform statement from Lingyi iTech saying assembly lines in Beijing, Chengdu, Zhengzhou, Dongguan and overseas bases are in production. The statement covers components, joint modules and complete humanoids, without disclosing volumes or customers. This is a manufacturing claim, separate from the Genie G2 inspection-line application we covered on December 10.",
+        "sources": [
+          "https://www.finet.hk/newscenter/news_content/6b2b805c23082955d1d1a6de",
+          "https://www.guandian.hk/article/20261223/10105941.html"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-23-09",
+        "title": "Physical Intelligence reportedly raises more than $1.5 billion",
+        "summary": "Reuters reported on December 16 that Physical Intelligence raised more than $1.5 billion at a $20.6 billion valuation, citing a person familiar with the financing. Avenir and Lux Capital led the round. This is the funding reported alongside π₁, whose model announcement we covered on December 17; it is not a new financing announcement dated today.",
+        "sources": [
+          "https://www.reuters.com/technology/physical-intelligence-launches-new-model-after-raising-15-billion-new-round-2026-12-16/",
+          "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-23-10",
+        "title": "Fukuyama tests robots for rotating emergency supplies",
+        "summary": "GMO’s December 23 release documents a two-day field test at a Fukuyama emergency-stockpile warehouse. A wheeled Unitree G1-D and an AGV were used to examine which supply-moving steps robots could handle and which needed human operation or assistance. SoftBank coordinated the project; GMO AIR supported the humanoid and software, while Asratec supported the AGV. No quantitative results or regular operating contract are reported.",
+        "sources": [
+          "https://group.gmo/news/article/10296/",
+          "https://ai-robotics.gmo/news/article/gmoair_fukuyamashi2026/"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-23-11",
+        "title": "Galileo reports C1-W construction scanning in Marbella",
+        "summary": "Galileo says its wheel-legged C1-W is collecting LiDAR scans and photographs inside luxury-property developments in Marbella. A December 22 release describes integration with a Spanish inspection-software partner and using the records to assess progress before payments. The partner, construction sites, robot count and start date are unnamed. This remains a supplier-reported deployment without customer confirmation or published reliability measures.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/galileo-c1w-robot-dog-brings-reliable-verification-inside-europes-luxury-building-sites-302973239.html"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-23-12",
+        "title": "Innoscience and Uniontec put GaN electronics into Dexa Cyclo joints",
+        "summary": "A December 22 company release describes cycloidal joint modules using Innoscience’s INN100EBD018EAD power device. The partners claim 50% lower conversion losses, a 75% smaller main power stage and a 15–20% smaller overall module. Those percentages refer to different parts of the design. Torque ratings, mass, pricing and independently measured robot runtime are not disclosed in the release.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/innoscience-and-uniontec-intelligent-target-the-138-billion-humanoid-robotics-market-with-gan-technology-302973462.html"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-23-13",
+        "title": "A roughly $3,000 teleoperation rig adds force feedback without force sensors",
+        "summary": "A December 22 paper uses motor current to resist the operator’s hand when a follower arm encounters a load. Fourteen participants with complete records detected 91% of hidden obstacles, with a 20% false-alarm rate. Gravity also produces unwanted resistance, particularly with the arm extended. The bimanual prototype demonstrates low-cost feedback, rather than a validated force-measurement or safety system.",
+        "sources": [
+          "https://arxiv.org/abs/2612.37569",
+          "https://leocamacho.co/teleop"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-23-14",
+        "title": "South Korea links a robot strategy to a KRW 1.2 trillion Daegu MOU",
+        "summary": "Korean business press reports that the industry ministry, Daegu and five companies signed a KRW 1.2 trillion memorandum for robot manufacturing and component development on December 23. The wider strategy also includes a planned 2027 public purchase of 1,400 robots for KRW 310 billion. The procurement budget predates today’s event; neither figure represents robots already delivered or investment already spent.",
+        "sources": [
+          "https://www.fnnews.com/news/202612231058445171",
+          "https://biz.heraldcorp.com/article/10978767"
+        ],
+        "topic": "policy"
+      }
+    ]
+  }
+}
