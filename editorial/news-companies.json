@@ -490,13 +490,18 @@
     },
     "roundup-2026-12-21-why-humanoid-daily/13": {
       "content_sha256": "b8fd037d188572ce466396632def813876430c2e9cb498bffbe8d3f9eb5eccd9",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-21",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "EDION"
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_edion",
+          "company_path": "/companies/edion/",
+          "relation": "subject",
+          "note": "Retailer running the pilot at its Namba flagship; the sent copy names no hardware maker, so no maker relation or robot."
+        }
       ],
-      "note": "Operator pilot. Hardware makers are not named in sent copy; no invented relations."
+      "note": "EDION page (/companies/edion/, edion.co.jp, Japan) is the electronics retailer of the item. Demonstration humanoids, no sales plan, no results published: the relation records the announced pilot only."
     },
     "roundup-2026-12-21-why-humanoid-daily/14": {
       "content_sha256": "2cc22e83ac44abb84c6ebf4a521ec413d1b213ae575943e941a412c09c63ee5e",
@@ -671,16 +676,23 @@
     },
     "roundup-2026-12-18-why-humanoid-daily/10": {
       "content_sha256": "a99a7e94917ef196d59cc627ed461edb3ebed5109d936f22d435aaa90a2458a3",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-18",
-      "disposition": "no_catalogue_match",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_universal_robots",
+          "company_path": "/companies/universal-robots/",
+          "relation": "participant",
+          "note": "Named as having demonstrated agents writing robot programs through MHS; no robot model named."
+        }
+      ],
       "unmatched_names": [
         "Anthropic",
         "Arm",
-        "HHMI Janelia",
-        "Universal Robots"
+        "HHMI Janelia"
       ],
-      "note": "Named MHS participants have no canonical match here. Model is a generic word, not the catalogue manufacturer Model."
+      "note": "Item is about the Model Hardware Standard stage described by Anthropic, Arm and HHMI Janelia, none of which has a catalogue page. Model is the standard's generic word, not the manufacturer Model."
     },
     "roundup-2026-12-18-why-humanoid-daily/11": {
       "content_sha256": "8a3d001e4d526a31ca80bb1d5265dca1102bd987790e498711ccd520c6a24660",
@@ -5224,11 +5236,17 @@
     "nl-2026-09-09-toda-empresa-industrial-se-convertira/06": {
       "content_sha256": "ba5433f0f3de7a0c5127c9b09b7b88f6428c8188c3f8233fa4bb25d226f1e727",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Dyna Robotics"
-      ]
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_dyna_robotics",
+          "company_path": "/companies/dyna-robotics/",
+          "relation": "subject",
+          "note": "Dyna Robotics (dyna.co) describing its Dyna-2 training infrastructure; figures are company claims."
+        }
+      ],
+      "note": "Same Dyna Robotics as the catalogue page (DYNA-1 maker). No catalogue robot for Dyna-2."
     },
     "nl-2026-09-09-toda-empresa-industrial-se-convertira/07": {
       "content_sha256": "3e456b28755c2c1d068c614b2572ed1ca1d7da804213681ce7fa6a710a353bff",
@@ -6615,10 +6633,15 @@
     "nl-2026-06-10-datos-para-entrenar-robots-el-resurgir/07": {
       "content_sha256": "a5531a4a44a6a2ec4d5c789cc136c2bd8ba6045f3f1110ddc11e760cb972b3cb",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Hello Robot"
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_hello_robot",
+          "company_path": "/companies/hello-robot/",
+          "relation": "subject",
+          "note": "Hello Robot presents Stretch 4; not Boston Dynamics Stretch. No catalogue robot for Stretch 4."
+        }
       ]
     },
     "nl-2026-06-10-datos-para-entrenar-robots-el-resurgir/08": {
@@ -6797,10 +6820,17 @@
     "nl-2026-05-27-4-formas-de-empezar-con-la-ia-fisica/01": {
       "content_sha256": "0af6910141506bff15dd07bfd94ca09efab4c08ef5d7ffca10cc369131fd3e0f",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_locus_robotics",
+          "company_path": "/companies/locus-robotics/",
+          "relation": "subject",
+          "note": "Acquirer of Nexera Robotics (NeuraGrasp into Locus Array)."
+        }
+      ],
       "unmatched_names": [
-        "Locus Robotics",
         "Nexera Robotics"
       ]
     },
@@ -6916,17 +6946,22 @@
     "nl-2026-05-27-4-formas-de-empezar-con-la-ia-fisica/11": {
       "content_sha256": "447108214975ccf0586c4de9acb59fa1c7ab7859adc7b4024d4c11831ba3e432",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-23",
       "disposition": "matched",
       "relations": [
         {
           "company": "mfr_anybotics",
           "company_path": "/companies/anybotics/",
           "relation": "subject"
+        },
+        {
+          "company": "org_equinor",
+          "company_path": "/companies/equinor/",
+          "relation": "participant",
+          "note": "Operator of the Northern Lights CO2 facility where ANYmal is deployed; no robot generation named."
         }
       ],
       "unmatched_names": [
-        "Equinor",
         "Northern Lights"
       ]
     },
@@ -7516,10 +7551,17 @@
     "nl-2026-04-22-lo-que-la-nueva-mano-de-optimus-puede/07": {
       "content_sha256": "70c52b414d5010d626bffb48dfa9aab98847dba327516fbb94219c3afca733bf",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_coco_robotics",
+          "company_path": "/companies/coco-robotics/",
+          "relation": "subject",
+          "note": "Coco delivery robots (Coco Robotics) with BlindSquare; fleet size and city count as the item states them."
+        }
+      ],
       "unmatched_names": [
-        "Coco Robotics",
         "BlindSquare"
       ]
     },
@@ -9462,11 +9504,17 @@
     "nl-2026-01-07-el-ces-de-la-robotica/08": {
       "content_sha256": "6ad9054c24028ab663f107c98bda4c75c8ad237a45b5fc25c75a406e9002a20d",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Medra"
-      ]
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_medra",
+          "company_path": "/companies/medra/",
+          "relation": "subject",
+          "note": "Medra (medra.ai) Series A funding for autonomous laboratories."
+        }
+      ],
+      "note": "Physical is a generic phrase (Physical AI), not the company Physical Robotics."
     },
     "nl-2026-01-07-el-ces-de-la-robotica/09": {
       "content_sha256": "49b5723c6d68cf08e93cdfa69236b531f483b4c8cb405ed4d0cc2fa384d6f4d7",
@@ -9741,10 +9789,15 @@
     "nl-2025-12-10-la-semana-que-viene-tenemos-curso/02": {
       "content_sha256": "2b584c2f442aa4a726d6677e1ae3f122b53677c70a938eb800c924e5a0a0ef9c",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Stanford University"
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_stanford_university",
+          "company_path": "/companies/stanford-university/",
+          "relation": "subject",
+          "note": "Institutional and project context only: the official Pupper v3 documentation, read by Codex on 2026-12-23, connects the robot's labs and curriculum to course instruction at Stanford University. No commercial manufacture and no robot generation is inferred; the body keeps its original spelling Standford."
+        }
       ]
     },
     "nl-2025-12-10-la-semana-que-viene-tenemos-curso/03": {
@@ -10227,11 +10280,17 @@
     "nl-2025-11-05-estas-preparado-para-la-salida-a/05": {
       "content_sha256": "4391f955786832f6e1dda3573332676bdba2804170ca0fb89f56e22e2c145595",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Starship Technologies"
-      ]
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_starship_technologies",
+          "company_path": "/companies/starship-technologies/",
+          "relation": "subject",
+          "note": "Starship Technologies Series C funding; delivery figures are company claims."
+        }
+      ],
+      "note": "Series is the funding stage, not the organisation Series."
     },
     "nl-2025-11-05-estas-preparado-para-la-salida-a/06": {
       "content_sha256": "8d34079c6d4f47218184a28482ccd69aeb2c97f69c37b1ce56077ba17d246cb1",
@@ -11998,11 +12057,17 @@
     "nl-2025-04-09-por-que-es-tan-importante-la-mano/02": {
       "content_sha256": "13317d4e84370b2511c2b43b781789a5b5a4b2f245dc26dc6f6bb4d89603431b",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Chef Robotics"
-      ]
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_chef_robotics",
+          "company_path": "/companies/chef-robotics/",
+          "relation": "subject",
+          "note": "Chef Robotics (chefrobotics.ai) Series A funding."
+        }
+      ],
+      "note": "Series is the funding stage, not the organisation Series."
     },
     "nl-2025-04-09-por-que-es-tan-importante-la-mano/03": {
       "content_sha256": "e5a9ed0ac76f87bbfd2967a586aabfad221af44b4abea93c2d298b506d48cd4d",
@@ -12038,7 +12103,7 @@
     "nl-2025-04-02-ese-robot-no-es-lo-que-parece/02": {
       "content_sha256": "845b1e640accb9a61aa1362325537a46ae1a34e973d3f6f9dc62b74033e699e0",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-23",
       "disposition": "matched",
       "relations": [
         {
@@ -12051,10 +12116,13 @@
           "company_path": "/companies/mercedes-benz/",
           "relation": "participant",
           "note": "customer, commercial agreement"
+        },
+        {
+          "company": "mfr_dyna_robotics",
+          "company_path": "/companies/dyna-robotics/",
+          "relation": "subject",
+          "note": "Second, separate funding story in the item (23.5 million dollars); Dyna is not a partner of Apptronik or Mercedes-Benz."
         }
-      ],
-      "unmatched_names": [
-        "Dyna Robotics"
       ],
       "note": "Two news items; Apollo generation not stated, no robot id."
     },
@@ -12165,10 +12233,15 @@
     "nl-2025-03-19-la-llegada-de-los-vla/05": {
       "content_sha256": "93cdaa6ebe9d420abf60bda6c89f4fad1c415449e72543f960d4d4daa07d08f6",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Lila Sciences"
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_lila_sciences",
+          "company_path": "/companies/lila-sciences/",
+          "relation": "subject",
+          "note": "Lila Sciences funding for AI science factories, announced through Flagship Pioneering."
+        }
       ]
     },
     "nl-2025-03-19-la-llegada-de-los-vla/06": {
@@ -12559,17 +12632,20 @@
     "nl-2025-02-05-10-000-millones-de-robots/01": {
       "content_sha256": "3413d792729f29a2762df7b1c8793660de0b69d059fc29e329dd4c60a8c83d43",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-23",
       "disposition": "matched",
       "relations": [
         {
           "company": "mfr_lg",
           "company_path": "/companies/lg/",
           "relation": "subject"
+        },
+        {
+          "company": "mfr_bear_robotics",
+          "company_path": "/companies/bear-robotics/",
+          "relation": "participant",
+          "note": "Acquired: LG bought 51% of Bear Robotics."
         }
-      ],
-      "unmatched_names": [
-        "Bear Robotics"
       ],
       "note": "LG acquires majority of Bear Robotics."
     },
