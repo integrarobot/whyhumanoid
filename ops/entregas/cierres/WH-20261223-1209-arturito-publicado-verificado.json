@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261223-1209-arturito-publicado-verificado",
+  "tarea": "Publicar una ficha conservadora de Arturito en Tienda Inglesa y verificar web, API y MCP",
+  "origen": "Javier; encargo WH-20261222-TIENDA-INGLESA-ARTURITO y continuación autorizada",
+  "fecha": "2026-12-23T12:09:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Opus 5.5 (construcción y revisión independiente); Codex (escritura nativa, publicación, coordinación y verificación)",
+  "cambios": [
+    "Una ficha y una evidencia como demostración en tienda declarada por el desarrollador, estado Unconfirmed; sin confirmar operador, fabricante, modelo, variante, autonomía o resultados.",
+    "Escritura nativa única de 47 celdas y relectura exacta; se conservan las 815 evidencias anteriores.",
+    "PR1102 revisado, fusionado y publicado. Correcciones mínimas de la proyección y del marcador exacto de fabricante desconocido; ningún fabricante ficticio ni vínculo al robot.",
+    "Worker probado en TEST y producción conservando configuración, activos y bindings; un dry-run y una importación acotada añaden la evidencia, sin cambios ni bajas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha pública",
+      "url": "https://whyhumanoid.com/deployments/tienda-inglesa-arturito-demo-2026/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1102"
+    },
+    {
+      "etiqueta": "CI del commit aprobado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51296765717"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51302240492"
+    },
+    {
+      "etiqueta": "Importación única",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51304403761"
+    }
+  ],
+  "despliegue": [
+    "PR1102, commit f9236c219542564c0b01f8d471d4b539f665d1e6. CI del head aprobado 51296765717 y CI de main 51302244793 correctas. Pages 51302240492 correcta. Un único dry-run 51303845634 y apply 51304403761, importación imp_sVDGRjrHDG695DMs. Verificación pública 23/12/2026 a las 11:08 de Madrid."
+  ],
+  "verificaciones": [
+    "Web, API canónica, proxy web y conector MCP: una ficha, una evidencia y los 47 campos del maestro exactos, cero diferencias.",
+    "Búsqueda pública Arturito: un resultado; fabricante y robot sin identificar en relaciones, sin empresa ficticia.",
+    "21 comprobaciones de navegador real a 1440, 390 y 320 píxeles, navegación sin JavaScript y lectura completa; cero errores de página.",
+    "Tres JSON públicos coinciden con el merge revisado; no se repite ninguna escritura o importación."
+  ],
+  "pendientes": [
+    "La confirmación del operador y los datos de hardware, sucursal, fechas, duración, supervisión, frecuencia, condiciones comerciales y resultados permanecen desconocidos y se muestran como límites. No son un fallo de publicación."
+  ],
+  "siguiente_accion": "Mantener estas limitaciones y revisar solo si se aporta evidencia nueva; no repetir la escritura o la importación.",
+  "corrige": "WH-20261222-2042-arturito-plan-turno"
+}

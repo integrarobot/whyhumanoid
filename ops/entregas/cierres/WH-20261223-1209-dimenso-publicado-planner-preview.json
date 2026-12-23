@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261223-1209-dimenso-publicado-planner-preview",
+  "tarea": "Incorporar Dimenso como proveedor de datos y probar Current process baseline en el Planner",
+  "origen": "Javier; encargo WH-20261223-DIMENSO",
+  "fecha": "2026-12-23T12:09:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Opus 5.5 (construcción y revisión independiente); Codex (escritura nativa, publicación, coordinación y verificación)",
+  "cambios": [
+    "Una ficha comercial dsp-dimenso, sin nuevo dataset, benchmark, robot, despliegue o acreditación de cumplimiento; fuentes y desconocidos explícitos.",
+    "21 celdas escritas una sola vez y relectura sin diferencias; nueve proveedores, 49 recursos y 91 cantidades anteriores exactos.",
+    "PR1103 revisado, CI completa del head final, fusión normal y Pages; Worker TEST y producción conservando código, activos y configuración para búsqueda global y MCP.",
+    "Prototipo acotado y reversible del Planner en PR1095, solo local/preview, con ejemplo ficticio normal/excepción/aceptación y sin conexión al proveedor, datos de clientes o dependencias nuevas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha pública",
+      "url": "https://whyhumanoid.com/datasets/providers/dimenso/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1103"
+    },
+    {
+      "etiqueta": "CI del commit aprobado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51310562915"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51315292344"
+    },
+    {
+      "etiqueta": "Prototipo del Planner en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1095"
+    }
+  ],
+  "despliegue": [
+    "Catálogo: PR1103, commit f221c8810dfa3d3ac42ae4173a420bc7c15eff77; CI51310562915 y Pages51315292344 correctas. Worker TEST668bccac-017c-405e-aea8-7a0e248ee6be antes de producción c6fc14e8-7bbb-447a-b195-ca32ef861717. Relectura pública completa después del despliegue. Ninguna importación D1 para Dimenso. Planner: no aplica despliegue, prototipo local separado en PR1095."
+  ],
+  "verificaciones": [
+    "HTTP, SDK MCP y el conector MCP real de Javier: diez proveedores, 49 recursos, 91 cantidades y los 25 campos de Dimenso exactos; un resultado canónico, tres fuentes y limitaciones completas.",
+    "32 comprobaciones de navegador real en producción: ficha, filtro, buscador global con Enter/botón Search a 1440/390/320 px, sin desbordamiento ni errores, y ficha sin JavaScript.",
+    "Código del Worker sin cambios en 209 archivos; cuatro fuentes tipográficas y activos estáticos exactos, runtime y bindings conservados y bytes subidos iguales al dry-run. TEST verificado antes de producción; acceso privado sigue cerrado.",
+    "Planner: 37 pruebas y 23 comprobaciones de navegador correctas, CI51271565386 del mismo head y PR1095 abierto en borrador; preview local comprobada con respuesta 200. Cero llamadas a modelos."
+  ],
+  "pendientes": [
+    "Volumen por tarea, formatos, validación/rechazo, referencias independientes y rendimiento de entrenamiento siguen no verificados y se muestran como límites.",
+    "El prototipo del Planner permanece en borrador y no está publicado; cualquier promoción a producción queda fuera de esta entrega y exige revisión propia."
+  ],
+  "siguiente_accion": "Mantener las fuentes y limitaciones; Javier puede revisar el prototipo local. No repetir escritura, importación D1 o despliegue del proveedor.",
+  "corrige": "WH-20261223-0805-dimenso-plan-preview"
+}
