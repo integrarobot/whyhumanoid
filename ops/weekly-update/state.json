@@ -9870,42 +9870,18 @@
       "editions": [
         "source:2026-12-22:humanoids-daily-year-in-review"
       ],
-      "status": "awaiting_preparation",
+      "status": "awaiting_write",
       "operations": 78,
       "cells": 1229,
       "private_cells": 988,
-      "public_plan_sha256": "b103ad8723851452a5ae1ff221a167016eac87aa78b8fee970406d8ec5b8dd69",
+      "public_plan_sha256": "2b66f29478707dcfa346db6ca63abc8aef014262ff9c8f6b9278b0c1302ab82e",
       "private_payload": {
-        "sha256": "ec0717b803c6be2c6a5d99c7eede6d71123088097f8ff3d57dff2044cd81347e",
+        "sha256": "3fc0abb8270643bc779df75ce4f340a41bb94d3ac3b42052619023fdf96af8c5",
         "channel": "Private local writer payload outside Git"
       },
       "scope": "Year-end review across ten master tabs. Preserve distinctions between tests, announcements, network aggregates, supplier reports and observed site activity. Exclude the separate Atlas HMGMA results batch.",
-      "source_basis": "2026-12-23T10:13:38.359Z",
-      "preparation_required": true,
-      "preparation_request": {
-        "sheet": "Deployments",
-        "columns": "A:AU",
-        "slots": 16,
-        "history": {
-          "sheet": "Deployment Updates",
-          "columns": "A:Q",
-          "slots": 11
-        },
-        "operations_by_tab": {
-          "Deployments": 16,
-          "Deployment Updates": 11,
-          "Humanoids": 13,
-          "Robot CE Evidence": 10,
-          "Robot Hardware Facts": 1,
-          "Other Robots": 5,
-          "Software": 15,
-          "Components": 2,
-          "Manufacturing Evidence": 2,
-          "Investment": 3
-        },
-        "reason": "Another batch holds the shared native writer turn. All targets are provisional. Rebase against live headers, source and case identities, available list slots, profile IDs and native tables. Review again after preparation.",
-        "preserve": "Existing IDs, sources, evidence, tables, formatting, adjacent lists, formulas and all prior releases. Insert two empty rows before the existing component separator, preserving the notes and related software. Extend only the intended tables. Verify the new issuer quote formulas independently."
-      },
+      "source_basis": "2026-12-23T15:22:58.039Z",
+      "preparation_required": false,
       "local_simulation": {
         "synthetic_projection_only": true,
         "native_write": false,
@@ -9915,7 +9891,21 @@
         "new_history_rows": 11,
         "new_model_rows": 10
       },
-      "next": "Codex must obtain the writer turn, rebase and verify native readback before Claude publishes the matching selective updates. Check quota, no deletions, website, API, MCP, access rules, profile links and previous case identities."
+      "next": "Exclusive writer turn obtained. Verify main and live basis, apply the reviewed operations and read back all records. Extend seven issuer formulas separately. Publish only after the native receipt and scoped simulations.",
+      "rebased_from": "b103ad8723851452a5ae1ff221a167016eac87aa78b8fee970406d8ec5b8dd69",
+      "preparation_receipt": {
+        "at": "2026-12-23T15:23:41Z",
+        "source_modified": "2026-12-23T15:22:58.039Z",
+        "neighbour_differences": 0,
+        "blank_target_format": "Investment 279 acquired native table number formats, no values",
+        "workbook_differences": 0,
+        "volatile_values": 0,
+        "tabs": 75,
+        "components_rows_moved": "444:475 to 446:477",
+        "preparation_requests": 14,
+        "scope": "Table extensions and empty capacity only",
+        "verified": true
+      }
     }
   ]
 }

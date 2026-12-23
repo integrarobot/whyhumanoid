@@ -1,10 +1,10 @@
 {
   "id": "WH-20261223-1612-balance-humanoids-daily",
-  "tarea": "Incorporar las novedades verificadas del balance de Humanoids Daily",
+  "tarea": "Preparar el maestro para el balance de Humanoids Daily",
   "origen": "Javier Martín",
   "fecha": "2026-12-23T16:12:05+01:00",
   "zona": "Europe/Madrid",
-  "estado": "bloqueado",
+  "estado": "completado",
   "ejecuta": "Codex",
   "cambios": [
     "Preparación de 78 operaciones en diez pestañas. Se conservan por separado las pruebas, las aperturas, los acuerdos y las cifras declaradas.",
@@ -17,14 +17,15 @@
     }
   ],
   "despliegue": [
-    "Entrega condicional para el responsable del maestro. Sin cambios en los datos publicados."
+    "Capacidad ampliada en el maestro y releída. No se ha publicado contenido de este lote."
   ],
   "verificaciones": [
     "El importador en memoria acepta 16 registros de diez casos y once hitos. Se verifican 752 campos de evidencia.",
-    "En la simulación se validan 273 perfiles de regulación, la nueva observación de hardware de Atlas y 68 registros de fabricación."
+    "En la simulación se validan 273 perfiles de regulación, la nueva observación de hardware de Atlas y 68 registros de fabricación.",
+    "Tras la preparación se conservan las 75 pestañas, las listas paralelas y los contenidos de Components. Ningún conflicto en los destinos."
   ],
   "pendientes": [
-    "El turno único de escritura está ocupado. Faltan la preparación nativa, escritura, relectura, publicación y comprobación del producto."
+    "Incorporar las 1.229 celdas, releerlas y publicar las novedades verificadas."
   ],
-  "siguiente_accion": "Codex revisará de nuevo las posiciones e identificadores al obtener turno y coordinará con Claude la publicación tras acreditar la escritura."
+  "siguiente_accion": "Codex tiene el turno por cesión temporal. Comprobará las huellas en main y la versión del maestro, aplicará los datos y coordinará con Claude la publicación."
 }
