@@ -3,8 +3,8 @@
  "subtitle": "Where robot learning data comes from, what it contains, and how it can be used.",
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
-  "exported_at": "2026-12-18T10:31:37.000Z",
-  "built_at": "2026-12-18T10:31:40.468Z"
+  "exported_at": "2026-12-23T10:14:54.084Z",
+  "built_at": "2026-12-23T10:20:21.571Z"
  },
  "vocabulary": {
   "lanes": [
@@ -5578,7 +5578,7 @@
   "contract": "whyhumanoid/data-supply@1",
   "note": "Source-reviewed provider offers. Capabilities are provider claims, not independently tested performance, availability or a quotation. Signals cover different services and configurations; confirm the selected scope. Empty fields remain unknown. Provider profiles are counted separately from data resources.",
   "counts": {
-   "providers": 9,
+   "providers": 10,
    "linked_resources": 4
   },
   "vocabulary": {
@@ -5844,6 +5844,93 @@
     ],
     "related_dataset_ids": [],
     "limitations": "Capture signals and formats depend on the programme. Published scale, sensor-accuracy and commercial-availability claims were not independently tested. Specific country coverage, licensing and accepted-hour pricing require confirmation.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-dimenso",
+    "name": "Dimenso",
+    "website_url": "https://www.dimenso.ai/",
+    "summary": "Commercial egocentric recordings of expert physical work in regulated environments, collected through separately authorised programmes and offered for licensing.",
+    "roles": [
+     "data_provider",
+     "collection",
+     "annotation"
+    ],
+    "service_modes": [
+     "existing_data"
+    ],
+    "capture_methods": [
+     "egocentric_video"
+    ],
+    "signals": [
+     "human_video",
+     "depth",
+     "hand_pose"
+    ],
+    "tasks": [
+     "micropipetting (public sample)"
+    ],
+    "collection_geography": null,
+    "service_coverage": null,
+    "delivery_formats": [],
+    "access_terms": "Commercial licensing by enquiry; terms discussed with the provider.",
+    "license_terms": "The provider describes authorised collection programmes with agreed collection and licensing rights. No specific licence grant was reviewed.",
+    "exclusivity_terms": null,
+    "privacy_terms": "Dimenso states that its separate data-collection programmes have participant consent and site permission. It says enterprise customer recordings are excluded from these datasets, and its privacy policy excludes customer data from AI-model training. These statements were not audited.",
+    "quality_assurance": "The public excerpt is labelled as having model-generated hand keypoints, object boxes and draft action labels before human review. Batch validation criteria and results are not established.",
+    "sample_access": "The AI-data page presents a supplier-described 20-second micropipetting excerpt. The recording and numeric annotations were not independently evaluated in this review.",
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-23",
+    "sources": [
+     {
+      "id": "ai-data",
+      "title": "AI and robotics data from expert work",
+      "url": "https://www.dimenso.ai/ai-data",
+      "publisher": "Dimenso",
+      "published_at": null,
+      "locator": "Public micropipetting excerpt caption; modalities and coverage qualification; Collected with permission; Enterprise customer data stays separate; licensing enquiry",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "capture_methods",
+       "signals",
+       "tasks",
+       "access_terms",
+       "license_terms",
+       "privacy_terms",
+       "quality_assurance",
+       "sample_access"
+      ]
+     },
+     {
+      "id": "technology",
+      "title": "Dimenso technology",
+      "url": "https://www.dimenso.ai/technology",
+      "publisher": "Dimenso",
+      "published_at": null,
+      "locator": "Procedure guidance, execution tracking and data capture through smart glasses and computer vision; platform description, not robot evaluation (enterprise platform context; capture hardware of licensable collections not established)",
+      "fields": [
+       "capture_methods"
+      ]
+     },
+     {
+      "id": "privacy",
+      "title": "Dimenso Privacy Policy",
+      "url": "https://www.dimenso.ai/privacy",
+      "publisher": "Dimenso",
+      "published_at": null,
+      "locator": "Last updated September 2026; sections 2b and 3: customer scientific and operational data and the no-model-training statement",
+      "fields": [
+       "privacy_terms"
+      ]
+     }
+    ],
+    "related_dataset_ids": [],
+    "limitations": "Modalities, sensors, annotations, formats and coverage depend on the collection; depth is an advertised option, not a verified channel in the excerpt. Not yet verified: volume per task, delivery formats, validation and rejection criteria, independent references, or downstream robot-training performance. This profile covers a commercial data offer. It creates no open dataset, benchmark or deployment, assesses no robot, and establishes no regulatory compliance. Hand keypoints are not force, tactile or robot-trajectory measurements.",
     "status": "published"
    },
    {

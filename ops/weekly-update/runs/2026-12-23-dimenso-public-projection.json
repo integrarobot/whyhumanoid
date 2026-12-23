@@ -1,0 +1,21 @@
+{
+  "plan_id": "WP-20261223-dimenso-data-provider",
+  "recorded_at": "2026-12-23T10:23:06.130277+00:00",
+  "phase": "actual_native_provider_readback_public_projection",
+  "native_write": true,
+  "native_readback": true,
+  "cells_written": 21,
+  "differences": 0,
+  "previous_providers_preserved": 9,
+  "providers_after": 10,
+  "resources_unchanged": 49,
+  "quantities_unchanged": 91,
+  "public_plan_sha256": "012751b953e8a640bbe455a976c63b3fc608e1af6f5ed89285ad580914dd39c9",
+  "private_payload_sha256": "d8e5e93356e17eb2db8c65693438ee49229581ee5c8c08bd1ab20c8177eeaae7",
+  "public_native_receipt": "ops/dimenso-2026-12-23/native-write-receipt.json",
+  "native_plan_is_written_and_immutable": true,
+  "D1_imports": 0,
+  "D1_import_required": false,
+  "public_record_verified": false,
+  "pending": "Same-head review/CI, normal merge/Pages and live provider verification, then TEST-first Worker data-bundle refresh for global search and search_catalogue. No D1 import. PR1095 Planner prototype remains draft/local preview only."
+}
