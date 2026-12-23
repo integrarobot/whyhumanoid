@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261223-2028-objetivos-despliegues",
+  "tarea": "Incorporar objetivos, resultados y desviaciones a las fichas de despliegues.",
+  "origen": "Javier",
+  "fecha": "2026-12-23T20:28:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "410 fichas revisadas. 140 documentan objetivos y 86 de ellas incluyen evidencia de ejecución. Siete recogen explicaciones atribuidas.",
+    "Actualizados Schaeffler, las demostraciones de NEURA, la app y el archivo público para agentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Schaeffler",
+      "url": "https://whyhumanoid.com/deployments/humanoid-schaeffler-global-2026/#outcomes"
+    },
+    {
+      "etiqueta": "Ford",
+      "url": "https://whyhumanoid.com/deployments/humanoid-ford-cologne-2026/#outcomes"
+    }
+  ],
+  "despliegue": [
+    "PR 1124, CI 51412499948, fusión ae108c7c5f y Pages 51418381861 correctos."
+  ],
+  "verificaciones": [
+    "410 fichas y 648 referencias comprobadas en producción. App y muestra de seis casos en móvil y escritorio. La API conserva sus 857 registros."
+  ],
+  "pendientes": [
+    "Las ampliaciones del maestro para Schaeffler y NEURA siguen en su turno independiente."
+  ],
+  "siguiente_accion": "Revisar las nuevas evidencias con el mismo criterio al actualizar cada ficha."
+}
