@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261223-1504-daily-figure-publicada",
+  "tarea": "Publicar y comprobar la edición diaria del 23 de diciembre con el vídeo oficial de Figure",
+  "origen": "Tarea programada comprobar-why-humanoid-daily; instrucción permanente de Javier",
+  "fecha": "2026-12-23T15:04:38+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicada la copia enviada de 14 noticias y seis temas arriba de News y en su dirección permanente, sin reenviar correo.",
+    "Conservados los ocho campos de la miniatura enlazada al vídeo de The Loop de Figure; no se repiten productos ya enviados.",
+    "Archivadas las 12 noticias del 22; preservadas las 1.003 URLs anteriores y las 1.003 evaluaciones previas de empresas. Catorce decisiones nuevas, siete relaciones y cinco perfiles afectados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición del 23",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-23/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1106"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51350091374"
+    }
+  ],
+  "despliegue": [
+    "PR1106, head 251e6e57cf96aeccd93533eb476fdde8a9900ff3; CI 51342697381 correcta al segundo intento de la misma revisión.",
+    "Merge f2bdb5428a63eba1f915b7021ae49d2b5b858dce y Pages 51350091374 correctos para ese commit. Producción comprobada el 23 a las 15:02 de Madrid."
+  ],
+  "verificaciones": [
+    "Recibo real sent a las 14:01:30 de Madrid, identidad y copia congelada concordantes; no acredita recepción individual.",
+    "84 pruebas editoriales/Daily/empresas/preview/CSP y controles de generadores, CSP y datos públicos correctos.",
+    "Cuatro modos a 390 y 1440 píxeles, con y sin JavaScript comparan fecha, asunto, textos íntegros, titulares, orden, fuentes y los ocho campos multimedia.",
+    "Miniatura 1200 por 675, crédito y enlace visibles; inspección visual móvil y escritorio, incluida la zona de fuentes en móvil.",
+    "28 destinos HTTP 200; 1.003 URLs previas preservadas, 12 noticias anteriores archivadas sin duplicar la edición destacada.",
+    "Primer intento de CI agotó 30 segundos al pulsar un enlace de RoboBuilder. Su verificador original pasó 8/8 de forma independiente y el segundo intento del mismo head pasó sin modificar código, pruebas o guardas. Incidencia operativa cerrada.",
+    "Sin cambios de contactos, claves, plan, horarios, guardas, catálogo, Worker o D1. Sin reenvío."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Codex mantiene los controles diarios existentes y concilia incidencias futuras sin duplicar campañas o publicaciones."
+}
