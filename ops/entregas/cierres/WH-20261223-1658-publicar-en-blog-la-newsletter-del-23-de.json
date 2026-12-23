@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261223-1658-publicar-en-blog-la-newsletter-del-23-de",
+  "tarea": "Publicar en Blog la newsletter del 23 de diciembre de 2026 («Predicciones robótica 2027 y un regalo») y revisar las relaciones con empresas de 14 noticias anteriores",
+  "origen": "Encargo de Codex WH-EDITORIAL-WEEKLY-2026-12-23, dentro de la actualización semanal autorizada por Javier",
+  "fecha": "2026-12-23T16:58:22+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code: traducción, paquete, ingesta, evaluación de empresas, construcción, PR y fusión; Codex: revisión del head exacto y verificación pública independiente",
+  "cambios": [
+    "Blog: traducción fiel al inglés de toda la edición como artículo («Robotics predictions for 2027 and a gift»), solo texto. Incluye la sección de la guía con su enlace a Tally (https://tally.so/r/e5E2jx), la introducción del análisis, las diez predicciones en su orden, la vuelta el 13 de enero, la felicitación y la firma. Se quitan la imagen de cabecera y las dos líneas horizontales. El original español queda archivado sin cambios de texto.",
+    "Las diez predicciones numeradas forman una sola lista ordenada en la traducción y en el original (un elemento por línea), de modo que se numeran del 1 al 10 en el orden de la fuente. Se conservan las 10 negritas, todas las cifras y sus salvedades, siempre como previsiones del autor: 486 publicaciones de 377 personas, unas 120 predicciones, unas 60 concretas, el rango de envíos de menos de 90.000 a cerca de 300.000 unidades con punto medio en torno a 200.000, al menos tres años según los escépticos, menos de 150 dólares por eje actuado y primeros humanoides por debajo de 1.000 dólares. No se añaden fuentes ni afirmaciones.",
+    "La edición no tiene bloque Más noticias: more_news queda como ausente con una nota interna, y no se crean noticias, titulares ni direcciones en News. El Blog no muestra ninguna nota, recuento ni sección de noticias. El título de la guía se traduce como Humanoid Robots: The Opportunity, igual que en la edición del 16 de diciembre.",
+    "Historiales por empresa: 14 noticias anteriores cuyos nombres ya casan con identidades canónicas se revisan una a una. Se añaden EDION, Dyna Robotics (dos noticias, una de ellas como segunda noticia de financiación separada de Apptronik y Mercedes-Benz), Hello Robot (Stretch 4, que no es el Stretch de Boston Dynamics), Locus Robotics, Coco Robotics, Medra, Starship Technologies, Chef Robotics y Lila Sciences como protagonistas. Universal Robots, Equinor y Bear Robotics figuran como participantes, y Stanford University solo como contexto institucional del proyecto Pupper, apoyado en la documentación oficial de Pupper v3 que leyó Codex. Se conservan todas las relaciones previas (ANYbotics, Apptronik, Mercedes-Benz y LG) y no se asigna ningún modelo de robot. Se rechazan Model, Series y Physical por ser palabras genéricas.",
+    "El inventario pasa a 125 ediciones, con 7 páginas de cursor agotadas y exactamente una edición nueva. No se amplía scope.years por la mención a 2027. Sin cambios en cuerpos, titulares, correcciones, identificadores ni direcciones anteriores. El Daily del 23 de diciembre sigue destacado en /news/ con su texto, fuentes, bloque de producto y lead_media congelados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Artículo en Blog",
+      "url": "https://whyhumanoid.com/blog/nl-2026-12-23-predicciones-robotica-2027-y-un-regalo/"
+    },
+    {
+      "etiqueta": "Blog",
+      "url": "https://whyhumanoid.com/blog/"
+    },
+    {
+      "etiqueta": "Equinor, historial de noticias",
+      "url": "https://whyhumanoid.com/companies/equinor/#news"
+    },
+    {
+      "etiqueta": "PR1111",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1111"
+    }
+  ],
+  "despliegue": [
+    "PR1111, head aceptado por Codex 95137fd3011221d0106488aad05c953c18dac867: CI 51368248623 correcto (trabajos 158706033241 dependency-audit y 158706034279 test). Fusión normal fijada a ese head como d3b2eed5e1700d3c6b6ac632abebb57768c66856.",
+    "Pages 51374532746 correcto (build 158727884832, report-build-status 158729036533 y deploy 158729036813). El CI de main 51374534873 sobre la fusión seguía en curso al redactar este cierre.",
+    "Sin cambios en el catálogo, el maestro, el Worker, D1, la API, el MCP, el acceso, los pagos, los correos ni otras tareas programadas."
+  ],
+  "verificaciones": [
+    "Locales sobre el head aceptado: editorial 33/33, empresas 18/18, Daily web 7/7, vista previa del Daily 19/19, envío del Daily 48/48, CSP 7/7, SEO y Wiki 22/22. build-pages y build-site al día; check-csp sin problemas; guardia pública correcta; verify-editorial, verify-pages y verify-site correctos. Tienda editorial con 125 ediciones listadas, ingeridas y listas; relaciones de empresa con 1017 noticias, 191 empresas, 0 errores y 0 pendientes. headlines --missing vacío. La repetición exacta de la ingesta y de la evaluación de empresas no escribe nada.",
+    "Comprobación pública propia tras Pages: las 32 páginas HTML cambiadas y sitemap.xml coinciden byte a byte con la compilación, salvo las etiquetas meta agent:* que añade Cloudflare en el borde. El artículo publicado tiene una sola lista ordenada de 10 elementos y el enlace a Tally.",
+    "Codex revisó el head exacto y comprobó que las 33 páginas generadas coinciden byte a byte con su propia compilación. Su verificación de producción, a las 2026-12-23T15:57:02.033Z, cubrió 42 rutas, 2.078 cuerpos completos y 2.387 enlaces de fuente: 125 artículos en Blog, 1.017 noticias y 191 empresas con noticias. El artículo nuevo está completo, sin bloque Más noticias y sin noticias nuevas. Las 14 evaluaciones, los 17 historiales afectados, el directorio y los enlaces recíprocos coinciden con el candidato. También coinciden la búsqueda pública, las fechas originales y los alias. Los cuerpos de archivo no tienen imágenes ni rótulos sustitutos. El Daily del 23 de diciembre conserva su texto, fuentes, bloque de producto y vídeo de Figure y The Loop.",
+    "Codex volvió a leer la fuente a las 15:57:17 UTC: hash del cuerpo, título, subtítulo, fecha original y URL canónica idénticos. Los 229 ficheros de fuentes anteriores y las 838 entradas de titulares siguen sin cambios."
+  ],
+  "pendientes": [
+    "Límites de cobertura declarados por Codex: los 124 puntos de acceso históricos respondieron HTTP 200, con 123 cuerpos disponibles y uno solo de pago con cuerpo nulo; ningún cuerpo disponible ni sus metadatos cambian respecto al 16 de diciembre. Las 28 vistas previas de pago o cuerpos no disponibles quedan fuera de una revalidación completa del contenido.",
+    "La vuelta del autor el 13 de enero se refiere solo a la newsletter semanal de Integrarobot: no pausa el Daily en inglés ni esta tarea semanal.",
+    "El aviso de Codex lo aporta Codex en el mismo PR de registros. La entrega a Javier no se acredita aquí."
+  ],
+  "siguiente_accion": "La próxima newsletter sigue el mismo procedimiento: paquete, simulación, ingesta, titulares si hay noticias, evaluación de empresas, PR con revisión del head exacto y verificación pública antes del cierre."
+}
