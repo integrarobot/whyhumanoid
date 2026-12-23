@@ -9874,9 +9874,9 @@
       "operations": 78,
       "cells": 1229,
       "private_cells": 988,
-      "public_plan_sha256": "606b09c70e1c1fd03b38bd894dae762b3c68cb4a4e06bc86493d00b48765f8e1",
+      "public_plan_sha256": "b103ad8723851452a5ae1ff221a167016eac87aa78b8fee970406d8ec5b8dd69",
       "private_payload": {
-        "sha256": "6da0eb6277bd3a9e7f9786f4036a5944c46cb78cbbcb06c799ab481ce0ea931d",
+        "sha256": "ec0717b803c6be2c6a5d99c7eede6d71123088097f8ff3d57dff2044cd81347e",
         "channel": "Private local writer payload outside Git"
       },
       "scope": "Year-end review across ten master tabs. Preserve distinctions between tests, announcements, network aggregates, supplier reports and observed site activity. Exclude the separate Atlas HMGMA results batch.",
