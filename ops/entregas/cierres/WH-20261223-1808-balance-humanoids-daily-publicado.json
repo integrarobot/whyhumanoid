@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261223-1808-balance-humanoids-daily-publicado",
+  "tarea": "Incorporar al maestro los hallazgos del balance de Humanoids Daily y coordinar su publicación con Claude en whyhumanoid",
+  "origen": "Encargo de Javier Martín",
+  "fecha": "2026-12-23T18:08:02+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Diez modelos de humanoides nuevos, tres revisiones, diez casos de despliegue con 16 registros y once hitos.",
+    "Quince entradas de software, cinco robots de otras categorías, dos manos, datos de fabricación, hardware y evidencia CE. Alta de Tuya y cambios en Mobileye y Agility."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Din Tai Fung",
+      "url": "https://whyhumanoid.com/deployments/dyna-din-tai-fung-2026/"
+    },
+    {
+      "etiqueta": "Sharpa North",
+      "url": "https://whyhumanoid.com/humanoids/sharpa-north-267/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1116"
+    }
+  ],
+  "despliegue": [
+    "Planes 1110 y 1113. Publicación 1116, CI 51381270109, integración 675aaec14f26153e891d27a2e72425e24cb7aab0 y Pages 51387301021.",
+    "Importaciones selectivas 51375387030, 51376069155, 51376732644, 51378092048, 51378955162, 51380507468.",
+    "Versión activa de producción c29c22e3-11c3-465e-9e84-104ba96810e8."
+  ],
+  "verificaciones": [
+    "1.229 celdas, dos enlaces de modelo y siete fórmulas verificados. Las 75 pestañas se conservaron.",
+    "Seis importaciones verificadas sin bajas ni diferencias posteriores. Se mantienen los identificadores anteriores.",
+    "Se comprobaron los registros en API y MCP, las 36 páginas nuevas y 92 recorridos de navegador en producción."
+  ],
+  "pendientes": [
+    "Atlas HMGMA mantiene su propio expediente. Se conserva la distinción entre pruebas, planes, datos del fabricante y uso operativo."
+  ],
+  "siguiente_accion": "Revisar las afirmaciones pendientes cuando se publique documentación primaria adicional."
+}

@@ -9870,7 +9870,7 @@
       "editions": [
         "source:2026-12-22:humanoids-daily-year-in-review"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 78,
       "cells": 1229,
       "private_cells": 988,
@@ -9891,7 +9891,7 @@
         "new_history_rows": 11,
         "new_model_rows": 10
       },
-      "next": "Verify the merged catalogue, public pages, runtime, API and MCP before recording publication.",
+      "next": "Keep the independent Atlas HMGMA results batch separate. Monitor future model-specific evidence.",
       "rebased_from": "b103ad8723851452a5ae1ff221a167016eac87aa78b8fee970406d8ec5b8dd69",
       "preparation_receipt": {
         "at": "2026-12-23T15:23:41Z",
@@ -9906,7 +9906,7 @@
         "scope": "Table extensions and empty capacity only",
         "verified": true
       },
-      "publication_pending": true,
+      "publication_pending": false,
       "write_receipt": {
         "plan_merge": "00a5941d8f113dc9f6e424cbd5c869b2c969f72f",
         "cells_written": 1229,
@@ -10015,7 +10015,204 @@
           "Investment": 582
         }
       },
-      "quote_propagation_sha256": "e4d89c3efc91afa47f05d3ff77a11f2f25f61c9e4f69794c679dd6785b44a4c4"
+      "quote_propagation_sha256": "e4d89c3efc91afa47f05d3ff77a11f2f25f61c9e4f69794c679dd6785b44a4c4",
+      "publication": {
+        "pr": 1116,
+        "head": "9b1d6dbe734349e51c21126b8c8c1f55cd84aa5e",
+        "ci": 51381270109,
+        "merge": "675aaec14f26153e891d27a2e72425e24cb7aab0",
+        "pages": {
+          "conclusion": "success",
+          "databaseId": 51387301021,
+          "headSha": "675aaec14f26153e891d27a2e72425e24cb7aab0",
+          "status": "completed",
+          "workflowName": "pages-build-deployment"
+        },
+        "published": true,
+        "verified_at": "2026-12-23T17:08:02Z",
+        "url": "https://whyhumanoid.com/deployments/dyna-din-tai-fung-2026/",
+        "web_checks": 92,
+        "static_files_checked": 47,
+        "derived_indexes": {
+          "at": "2026-12-23T17:07:56Z",
+          "robots": 273,
+          "records": 832,
+          "relationships_updated": [
+            [
+              "rec_sharpa_dq_shanghai_2026_service",
+              null,
+              267
+            ],
+            [
+              "rec_sharpa_dq_shanghai_2026_time",
+              null,
+              267
+            ]
+          ],
+          "derived_refresh": {
+            "tag": {
+              "runs": {
+                "dry": 51388884658,
+                "apply": 51389084087,
+                "post": 51389345232
+              },
+              "snapshot": "2026-12-23T17:03:13.000Z",
+              "upserted_search_documents": 2,
+              "catalogue_data_changes": 0
+            },
+            "graph": {
+              "runs": {
+                "dry": 51389649544,
+                "apply": 51389881812,
+                "post": 51390103708
+              },
+              "snapshot": "2026-12-23T17:06:44.000Z",
+              "upserted_search_documents": 688,
+              "catalogue_data_changes": 0
+            }
+          },
+          "verified_mcp_entities": 10
+        },
+        "api_mcp_verified": {
+          "cases": {
+            "runs": {
+              "dry": 51375161315,
+              "apply": 51375387030,
+              "post": 51375560104
+            },
+            "snapshot": "2026-12-23T15:58:45.000Z",
+            "observed": {
+              "deployments": {
+                "old": 816,
+                "new": 832,
+                "retained": 816,
+                "added": 16,
+                "changed": 0,
+                "mcp_verified": 16,
+                "api_verified": 832,
+                "access": "free"
+              }
+            }
+          },
+          "updates": {
+            "runs": {
+              "dry": 51375728675,
+              "apply": 51376069155,
+              "post": 51376294801
+            },
+            "snapshot": "2026-12-23T16:01:58.000Z",
+            "observed": {
+              "deployment-updates": {
+                "old": 348,
+                "new": 359,
+                "retained": 348,
+                "added": 11,
+                "changed": 0,
+                "mcp_verified": 11,
+                "api_verified": 359,
+                "access": "free"
+              }
+            }
+          },
+          "other": {
+            "runs": {
+              "dry": 51376480686,
+              "apply": 51376732644,
+              "post": 51376956940
+            },
+            "snapshot": "2026-12-23T16:05:09.000Z",
+            "observed": {
+              "other-robots": {
+                "old": 585,
+                "new": 590,
+                "retained": 585,
+                "added": 5,
+                "changed": 0,
+                "mcp_verified": 5,
+                "api_verified": 590,
+                "access": "free"
+              },
+              "software": {
+                "old": 212,
+                "new": 227,
+                "retained": 212,
+                "added": 15,
+                "changed": 0,
+                "mcp_verified": 15,
+                "api_verified": 227,
+                "access": "free"
+              }
+            }
+          },
+          "hands": {
+            "runs": {
+              "dry": 51377792130,
+              "apply": 51378092048,
+              "post": 51378311694
+            },
+            "snapshot": "2026-12-23T16:11:21.000Z",
+            "observed": {
+              "hardware": {
+                "old": 442,
+                "new": 444,
+                "retained": 442,
+                "added": 2,
+                "changed": 0,
+                "mcp_verified": 2,
+                "api_verified": 444,
+                "access": "free"
+              }
+            }
+          },
+          "stock": {
+            "runs": {
+              "dry": 51378532226,
+              "apply": 51378955162,
+              "post": 51379269122
+            },
+            "snapshot": "2026-12-23T16:15:48.000Z",
+            "observed": {
+              "stocks": {
+                "old": 277,
+                "new": 278,
+                "retained": 277,
+                "added": 1,
+                "changed": 2,
+                "mcp_verified": 3,
+                "api_verified": 278,
+                "access": "free"
+              }
+            }
+          },
+          "models": {
+            "runs": {
+              "dry": 51380282976,
+              "apply": 51380507468,
+              "post": 51380941855
+            },
+            "snapshot": "2026-12-23T16:22:31.000Z",
+            "observed": {
+              "humanoids": {
+                "old": 263,
+                "new": 273,
+                "retained": 263,
+                "added": 10,
+                "changed": 3,
+                "mcp_verified": 13,
+                "api_verified": 273,
+                "access": "free"
+              }
+            }
+          }
+        },
+        "web_paths_added": 36,
+        "web_paths_removed": 0,
+        "newsletter_editorial_changed": false,
+        "worker_versions": {
+          "test": "e52ef0bd-b230-45f8-aa49-1646b1bcbc1c",
+          "production": "c29c22e3-11c3-465e-9e84-104ba96810e8"
+        }
+      }
     },
     {
       "plan_id": "WP-20261223-humanoidsdaily-02",
@@ -10023,7 +10220,7 @@
       "editions": [
         "source:2026-12-22:humanoids-daily-year-in-review"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 2,
       "cells": 2,
       "private_cells": 0,
@@ -10031,8 +10228,8 @@
       "scope": "Use the official Tian Yi 3.0 launch page and the official TianGong Ultra page, preserving all existing keys.",
       "source_basis": "2026-12-23T15:52:50.787Z",
       "preparation_required": false,
-      "next": "Verify the merged catalogue, public pages, runtime, API and MCP before recording publication.",
-      "publication_pending": true,
+      "next": "Keep the independent Atlas HMGMA results batch separate. Monitor future model-specific evidence.",
+      "publication_pending": false,
       "write_receipt": {
         "plan_merge": "7ea890964aa4fb2d83e0c6f6b014a555fb10ec8d",
         "cells_written": 2,
@@ -10061,6 +10258,93 @@
         "live_market_changes": {
           "Humanoids": 1,
           "Investment": 420
+        }
+      },
+      "publication": {
+        "pr": 1116,
+        "head": "9b1d6dbe734349e51c21126b8c8c1f55cd84aa5e",
+        "ci": 51381270109,
+        "merge": "675aaec14f26153e891d27a2e72425e24cb7aab0",
+        "pages": {
+          "conclusion": "success",
+          "databaseId": 51387301021,
+          "headSha": "675aaec14f26153e891d27a2e72425e24cb7aab0",
+          "status": "completed",
+          "workflowName": "pages-build-deployment"
+        },
+        "published": true,
+        "verified_at": "2026-12-23T17:08:02Z",
+        "url": "https://whyhumanoid.com/deployments/dyna-din-tai-fung-2026/",
+        "web_checks": 92,
+        "static_files_checked": 47,
+        "derived_indexes": {
+          "at": "2026-12-23T17:07:56Z",
+          "robots": 273,
+          "records": 832,
+          "relationships_updated": [
+            [
+              "rec_sharpa_dq_shanghai_2026_service",
+              null,
+              267
+            ],
+            [
+              "rec_sharpa_dq_shanghai_2026_time",
+              null,
+              267
+            ]
+          ],
+          "derived_refresh": {
+            "tag": {
+              "runs": {
+                "dry": 51388884658,
+                "apply": 51389084087,
+                "post": 51389345232
+              },
+              "snapshot": "2026-12-23T17:03:13.000Z",
+              "upserted_search_documents": 2,
+              "catalogue_data_changes": 0
+            },
+            "graph": {
+              "runs": {
+                "dry": 51389649544,
+                "apply": 51389881812,
+                "post": 51390103708
+              },
+              "snapshot": "2026-12-23T17:06:44.000Z",
+              "upserted_search_documents": 688,
+              "catalogue_data_changes": 0
+            }
+          },
+          "verified_mcp_entities": 10
+        },
+        "api_mcp_verified": {
+          "models": {
+            "runs": {
+              "dry": 51380282976,
+              "apply": 51380507468,
+              "post": 51380941855
+            },
+            "snapshot": "2026-12-23T16:22:31.000Z",
+            "observed": {
+              "humanoids": {
+                "old": 263,
+                "new": 273,
+                "retained": 263,
+                "added": 10,
+                "changed": 3,
+                "mcp_verified": 13,
+                "api_verified": 273,
+                "access": "free"
+              }
+            }
+          }
+        },
+        "web_paths_added": 36,
+        "web_paths_removed": 0,
+        "newsletter_editorial_changed": false,
+        "worker_versions": {
+          "test": "e52ef0bd-b230-45f8-aa49-1646b1bcbc1c",
+          "production": "c29c22e3-11c3-465e-9e84-104ba96810e8"
         }
       }
     }
