@@ -9711,7 +9711,7 @@
         "verdict": "approve",
         "scope": "Public-source content only; no native access or release permission. Minor precision edits applied without changing evidence, phase or scope."
       },
-      "next": "Do not rewrite or rebase the completed 47-cell plan. Review/CI this actual public projection, merge and verify Pages. Then one scoped deployments dry/apply only if no unrelated changes and quota safe, followed by actual web/API/MCP readback. Never replay a completed import or mark this source processed before completion.",
+      "next": "Do not replay the native write. Complete independent same-head review and CI, merge and verify Pages. Before any D1 import, release the reviewed importer placeholder fix to the Worker: TEST first and verify it, then production and verify it, preserving the active code, assets, runtime, variables, bindings, secrets and access policy. Only after that explicit gate, refresh quota and run one scoped deployments dry/apply with no unrelated differences or removals; independently reread the actual web/API/MCP entry points.",
       "known_pending": [
         "Native write/readback is complete. Public review/CI/merge/Pages, one bounded production import and live web/API/MCP checks remain.",
         "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
