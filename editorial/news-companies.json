@@ -6,6 +6,174 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-23-why-humanoid-daily/01": {
+      "content_sha256": "1ea70cdeab57628208dcd39c02133e1c10b5c0a8fd05719e877d14a06ea4b43e",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_figure_ai",
+          "company_path": "/companies/figure-ai/",
+          "relation": "subject",
+          "robot": 30,
+          "note": "The official Figure post explicitly calls the fleet F.03; Figure 03 is robot30. Internal research, not a 400-home deployment."
+        }
+      ]
+    },
+    "roundup-2026-12-23-why-humanoid-daily/02": {
+      "content_sha256": "4c3ae5f9eafacfb1d7407c924f70c0fe004cbfc7d8c655e0f3719f06b669a407",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "LITCHI"
+      ],
+      "note": "No canonical LITCHI company profile in the current reviewed model. Simulated venues and robot makers in the whitepaper are not attributed customer relations in this story."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/03": {
+      "content_sha256": "68bc91c815b61364a161c679259abac406613f183dc38c8f954319090648b740",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "not_company_specific",
+      "note": "Research benchmark and software harnesses; no named company is the subject of this item."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/04": {
+      "content_sha256": "c9598fc3607cf77ae9aab8c6b9eb2573811ab22bdfaddaafaf473d4599012fc7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "note": "Third-party KIT research demonstrates a G1. Exact catalogue variant and hand configuration unassigned; no operating-customer inference."
+        }
+      ]
+    },
+    "roundup-2026-12-23-why-humanoid-daily/05": {
+      "content_sha256": "3b73289b187f6418a5f0b6c4b9054d8d2ccf5c2bc04b4b6cce41e1ec9bfadc77",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "not_company_specific",
+      "note": "Research on robot-policy inference. On, target and model are ordinary words, not the proposed companies. RTX hardware context is not a company-relationship announcement."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/06": {
+      "content_sha256": "45dab72959d313a98c18fca44decedd246d461649946d3ced1e7cecb1a2561a7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "note": "Third-party BoTSys research uses G1. No exact catalogue variant or commercial deployment assigned."
+        }
+      ]
+    },
+    "roundup-2026-12-23-why-humanoid-daily/07": {
+      "content_sha256": "e06e73ba0a986b95c63601c9e6a4a9adc14b87289bdc9a8897fa3c7a15b9d180",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_humanoid",
+          "company_path": "/companies/humanoid/",
+          "relation": "subject",
+          "note": "The UK Humanoid company is identified by its official TheHumanoidAI post and linked Alpha Wheeled anniversary video. Wheeled research runs, not all autonomous successes; no new generation assigned to Beta or the mixed catalogue family."
+        }
+      ]
+    },
+    "roundup-2026-12-23-why-humanoid-daily/08": {
+      "content_sha256": "8f89b906d91b50bab77fa933f88054f05a8596e5f23cd7409cdda2a13f2e5c8f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_lingyi_itech",
+          "company_path": "/companies/lingyi-itech/",
+          "relation": "subject",
+          "note": "New manufacturing statement. The earlier G2 inspection application is context only and creates no platform relation for the unnamed robots being manufactured."
+        }
+      ]
+    },
+    "roundup-2026-12-23-why-humanoid-daily/09": {
+      "content_sha256": "581b104476a0c94d176ae1295a8d0d9a5739148b5c4c4ba03ed509330b5e69c1",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Physical Intelligence",
+        "Avenir",
+        "Lux Capital"
+      ],
+      "note": "Physical Intelligence is not Physical Robotics; Lux Capital is not the Lux robot manufacturer. None has the corresponding canonical company profile in this reviewed model."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/10": {
+      "content_sha256": "eab1e40142387d898a238ea3bc27dd12c3601108718711a3cdbd415de9fc9596",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "int_ai-robotics.gmo",
+          "company_path": "/companies/gmo-ai-and-robotics/",
+          "relation": "participant",
+          "note": "GMO AIR supplied and supported the humanoid and software in the municipal pilot, as named in its official release."
+        },
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "note": "The release names the wheeled G1-D. Do not select one of the separate G1 catalogue variants."
+        }
+      ],
+      "unmatched_names": [
+        "Fukuyama City",
+        "SoftBank Corp.",
+        "Asratec"
+      ],
+      "note": "SoftBank Corp. is not the proposed SoftBank Group listed-company profile. Roles are confined to the two-day pilot; no robot/AGV/software variant guessed."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/11": {
+      "content_sha256": "5b8926a698230683ea1b8d6d1f650c4d3294537815bada36d6082e1919ee0531",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Galileo Robotics"
+      ],
+      "note": "Galileo/Tianjin Galileo Technology has no canonical company profile in this reviewed model; the Spanish software partner and operating sites remain unnamed."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/12": {
+      "content_sha256": "3528e4145d3283b389c5a3f22f1fc7711d774a4dc9e77cc73dffd82d8d750e0c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Innoscience",
+        "Uniontec Intelligent"
+      ],
+      "note": "No corresponding canonical company profiles. Not disclosed is ordinary disclosure wording and identifies none of the proposed anonymous customers."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/13": {
+      "content_sha256": "0f973331e6e948cd4e57c0a2a01a7837c5d1a2f0f4e992a334ecbc57e4884dbc",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "not_company_specific",
+      "note": "Academic low-cost teleoperation prototype; no named company relationship in the item."
+    },
+    "roundup-2026-12-23-why-humanoid-daily/14": {
+      "content_sha256": "6fb0f743450ab44df6d1e2ff5a40265170acc45d5152bae488c22617e14cbf05",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "not_company_specific",
+      "note": "Public policy and an industry MOU. No named corporate signatory is asserted in the sent item, and no association is inferred from its source page."
+    },
     "roundup-2026-12-22-why-humanoid-daily/01": {
       "content_sha256": "e5befc09cb6821ceb83bf027a28c8215f920a6e45f14f3585a37de68d395dc1d",
       "reviewer": "Codex",
