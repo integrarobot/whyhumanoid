@@ -886,7 +886,9 @@
     "ops/weekly-update/runs/2026-12-23-dimenso-plan.json",
     "ops/weekly-update/runs/2026-12-23-arturito-prepared.json",
     "ops/weekly-update/runs/2026-12-23-arturito-public-projection.json",
-    "ops/weekly-update/runs/2026-12-23-dimenso-public-projection.json"
+    "ops/weekly-update/runs/2026-12-23-dimenso-public-projection.json",
+    "ops/weekly-update/runs/2026-12-23-arturito-published.json",
+    "ops/weekly-update/runs/2026-12-23-dimenso-published.json"
   ],
   "handoffs": [
     {
@@ -9646,7 +9648,7 @@
       "editions": [
         "source:2026-12-22:tienda-inglesa-arturito"
       ],
-      "status": "awaiting_publication",
+      "status": "published_verified",
       "operations": 1,
       "cells": 47,
       "private_cells": 47,
@@ -9712,7 +9714,7 @@
         "verdict": "approve",
         "scope": "Public-source content only; no native access or release permission. Minor precision edits applied without changing evidence, phase or scope."
       },
-      "next": "Do not replay the native write. Complete independent same-head review and CI, merge and verify Pages. Before any D1 import, release the reviewed importer placeholder fix to the Worker: TEST first and verify it, then production and verify it, preserving the active code, assets, runtime, variables, bindings, secrets and access policy. Only after that explicit gate, refresh quota and run one scoped deployments dry/apply with no unrelated differences or removals; independently reread the actual web/API/MCP entry points.",
+      "next": "No native write, import or publication remains. Retain the developer-reported demonstration and unresolved operator/hardware/operating facts; assess only genuinely new evidence.",
       "known_pending": [
         "Native write/readback is complete. Public review/CI/merge/Pages, one bounded production import and live web/API/MCP checks remain.",
         "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
@@ -9748,7 +9750,16 @@
       "native_written_cells": 47,
       "native_readback_differences": 0,
       "native_unexpected_changes": 0,
-      "source_after_write": "2026-12-23T08:34:03.076Z"
+      "source_after_write": "2026-12-23T08:34:03.076Z",
+      "native_write": true,
+      "native_readback": true,
+      "published": true,
+      "published_verified_at": "2026-12-23T10:08:31.097959+00:00",
+      "public_url": "https://whyhumanoid.com/deployments/tienda-inglesa-arturito-demo-2026/",
+      "publication_receipt": "ops/arturito-2026-12-23/published-verification.json",
+      "do_not_repeat_write": true,
+      "D1_import_completed_once": true,
+      "do_not_repeat_import": true
     },
     {
       "plan_id": "WP-20261223-dimenso-data-provider",
@@ -9756,7 +9767,7 @@
       "editions": [
         "source:undated:dsp-dimenso"
       ],
-      "status": "written_readback_complete_publication_pending",
+      "status": "published_verified",
       "operations": 1,
       "cells": 21,
       "private_cells": 21,
@@ -9794,14 +9805,14 @@
         "verdict": "approve",
         "scope": "Public editorial proposal and primary-source text only. Source-scope corrections applied; final technology locator further limits enterprise context. Native values, source export, writer payload and release permissions excluded."
       },
-      "next": "Same-head full review/CI, normal merge and Pages, live provider-page and Atlas check. Then a TEST-first Worker data-bundle refresh (verify TEST, then production) that preserves the active code, assets, runtime, variables, bindings, secrets and access policy. Then live readback of the provider page, HTTP/MCP get_atlas, global search and MCP search_catalogue for dsp-dimenso. Static Pages alone does not complete search publication. No D1 import. Do not repeat the native write. PR1095 remains draft/local preview only.",
+      "next": "No provider write, D1 import, Worker upload or publication remains. PR1095 stays draft/local preview only; any production Planner promotion requires its own normal review.",
       "native_write": true,
       "native_readback": true,
       "native_readback_at": "2026-12-23T10:14:54.166379+00:00",
       "native_receipt": "ops/dimenso-2026-12-23/native-write-receipt.json",
       "do_not_repeat_write": true,
       "D1_import_required": false,
-      "published": false,
+      "published": true,
       "native_preconditions": {
         "fresh_provider_source_matches_frozen_plan": true,
         "public_plan_and_payload_hashes_unchanged": true,
@@ -9812,7 +9823,11 @@
         "four_blank_neighbours_unchanged": true,
         "prior_providers_preserved": 9,
         "native_visual_review": "Google-rendered Sheet at 100%, hidden in-app browser; no additional edits."
-      }
+      },
+      "published_verified_at": "2026-12-23T11:07:12.949204+00:00",
+      "public_url": "https://whyhumanoid.com/datasets/providers/dimenso/",
+      "publication_receipt": "ops/dimenso-2026-12-23/published-verification.json",
+      "D1_imports": 0
     },
     {
       "plan_id": "WP-20261223-atlas-hmgma-results-01",

@@ -1,0 +1,19 @@
+{
+  "plan_id": "WP-20261222-tienda-inglesa-arturito",
+  "recorded_at": "2026-12-23T11:08:22.381384+00:00",
+  "phase": "published_verified",
+  "native_write": true,
+  "native_readback": true,
+  "cells": 47,
+  "differences": 0,
+  "receipt": "ops/arturito-2026-12-23/published-verification.json",
+  "PR": 1102,
+  "CI": 51296765717,
+  "merge": "f9236c219542564c0b01f8d471d4b539f665d1e6",
+  "pages": 51302240492,
+  "public_url": "https://whyhumanoid.com/deployments/tienda-inglesa-arturito-demo-2026/",
+  "published_verified": true,
+  "do_not_repeat_native_write": true,
+  "D1_imports": 1,
+  "product_operation_pending": false
+}

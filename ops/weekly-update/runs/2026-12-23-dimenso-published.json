@@ -1,0 +1,19 @@
+{
+  "plan_id": "WP-20261223-dimenso-data-provider",
+  "recorded_at": "2026-12-23T11:08:22.381384+00:00",
+  "phase": "published_verified",
+  "native_write": true,
+  "native_readback": true,
+  "cells": 21,
+  "differences": 0,
+  "receipt": "ops/dimenso-2026-12-23/published-verification.json",
+  "PR": 1103,
+  "CI": 51310562915,
+  "merge": "f221c8810dfa3d3ac42ae4173a420bc7c15eff77",
+  "pages": 51315292344,
+  "public_url": "https://whyhumanoid.com/datasets/providers/dimenso/",
+  "published_verified": true,
+  "do_not_repeat_native_write": true,
+  "D1_imports": 0,
+  "product_operation_pending": false
+}
