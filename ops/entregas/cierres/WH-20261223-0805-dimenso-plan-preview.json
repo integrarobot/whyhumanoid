@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261223-0805-dimenso-plan-preview",
+  "tarea": "Dimenso: plan de proveedor y prototipo local de Current process baseline",
+  "origen": "Encargo WH-20261223-DIMENSO de Javier trasladado desde Dot; continuación del proyecto actual",
+  "fecha": "2026-12-23T08:05:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude implementa el módulo y revisa el contenido; Codex integra, valida y coordina el flujo nativo",
+  "cambios": [
+    "Preparado un solo proveedor comercial, dsp-dimenso, en el plan protegido WP-20261223-dimenso-data-provider: una operación y 21 celdas propuestas. No es un dataset, benchmark o despliegue nuevo.",
+    "La ficha distingue la muestra etiquetada por el proveedor, anotaciones de borrador, oferta por licencia y programas de recogida separados de datos de clientes. Mantiene desconocidos volumen por tarea, formatos, validación, referencias independientes y rendimiento en robot. Sin conclusión de conformidad regulatoria.",
+    "Prototipo aislado de Current process baseline en Operation evidence. Referencia autorizada, pasos, ejecución normal, excepción, ayuda humana, criterio de aceptación y pregunta para el piloto. Ejemplo ficticio de un bloque y una bandeja.",
+    "El prototipo solo copia notas al formulario sin guardar. Reutiliza registro y exportación de evidencia; no crea observaciones ni resultados, no llama a modelos ni conecta Dimenso. Sin dependencias, esquema o acceso nuevos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR del plan de proveedor",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1096"
+    },
+    {
+      "etiqueta": "PR en borrador del prototipo del Planner",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1095"
+    },
+    {
+      "etiqueta": "Oferta primaria y descripción de la muestra",
+      "url": "https://www.dimenso.ai/ai-data"
+    },
+    {
+      "etiqueta": "Política de privacidad del proveedor",
+      "url": "https://www.dimenso.ai/privacy"
+    }
+  ],
+  "despliegue": [
+    "No hay escritura o relectura nativa, ficha pública nueva ni importación D1. Dataset Providers se publica como instantánea y no requiere importación D1.",
+    "El Planner permanece en preview local con datos ficticios. La entrada normal y la producción no tienen la bandera que activa el prototipo. Su PR permanece en borrador."
+  ],
+  "verificaciones": [
+    "Fuente de 75 pestañas conciliada con fecha nativa de modificación revalidada sin cambios y lectura nativa fresca de los nueve proveedores. Sin duplicado por nombre o dominio en maestro, Atlas publicado, MCP o PRs.",
+    "Plan y carga privada comprobados. Relectura simulada: 21 celdas exactas, cero diferencias y cero cambios inesperados; los otros 74 ámbitos se conservan. No acredita escritura real.",
+    "Proyección local: nueve proveedores anteriores, 49 recursos y 91 cantidades conservados; un solo proveedor adicional en la simulación. Texto visible con fuentes, fecha e incógnitas.",
+    "37 pruebas locales relevantes correctas, incluidas 16 nuevas; 23 comprobaciones de navegador en la entrada real del Planner local, a 1440, 390 y 320 píxeles. Sin errores de script, guardado automático, observaciones inventadas o llamadas a modelo.",
+    "Claude aprueba la propuesta editorial corregida y el commit ecde51a8 del prototipo solo para preview. Se conservan límites y mejoras no bloqueantes para una promoción futura. Guardia pública local correcta."
+  ],
+  "pendientes": [
+    "Turno exclusivo nativo todavía asignado a china-quadrupeds-20261221. No se adelantan ni interrumpen los lotes previos; Arturito permanece en su cola original.",
+    "Tras recibir turno: fuente y metadatos frescos, deduplicación, preparación acotada si procede, rebase y revisión del plan aún no escrito, escritura y relectura reales; después publicación revisada de Atlas y comprobación de ficha, HTTP y MCP. La posición provisional no está reservada.",
+    "Revisión del commit final del plan y CI de ambos PRs. No confundir CI o simulación con publicación.",
+    "El prototipo no acredita datos de entrenamiento, validación robótica, seguridad, mediciones operativas ni uso por clientes. No promoverlo a producción desde este encargo."
+  ],
+  "siguiente_accion": "Conservar ambos PRs separados y sus pruebas. Completar revisión/CI del plan, y retomar la escritura solo cuando corresponda el turno exclusivo y se hayan actualizado las precondiciones. Mantener el Planner en preview; sin contactos con el proveedor, newsletter, datos de clientes ni importaciones redundantes."
+}
