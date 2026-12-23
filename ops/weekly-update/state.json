@@ -882,7 +882,8 @@
       },
       "editorial_send_states_unchanged": true
     },
-    "ops/weekly-update/runs/2026-12-22-arturito-plan.json"
+    "ops/weekly-update/runs/2026-12-22-arturito-plan.json",
+    "ops/weekly-update/runs/2026-12-23-dimenso-plan.json"
   ],
   "handoffs": [
     {
@@ -9710,6 +9711,51 @@
         "No native write, actual readback, production import or published case yet.",
         "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
       ]
+    },
+    {
+      "plan_id": "WP-20261223-dimenso-data-provider",
+      "plan": "ops/weekly-update/plans/WP-20261223-dimenso-data-provider.json",
+      "editions": [
+        "source:undated:dsp-dimenso"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 1,
+      "cells": 21,
+      "private_cells": 21,
+      "public_plan_sha256": "012751b953e8a640bbe455a976c63b3fc608e1af6f5ed89285ad580914dd39c9",
+      "private_payload": {
+        "sha256": "d8e5e93356e17eb2db8c65693438ee49229581ee5c8c08bd1ab20c8177eeaae7",
+        "channel": "Private local writer payload outside Git"
+      },
+      "scope": "One source-reviewed commercial data provider, dsp-dimenso. No extra dataset, benchmark, deployment, robot record or regulatory certification; no supplier contact or customer data.",
+      "source_basis": "2026-12-22T16:36:54.556Z",
+      "preparation_required": true,
+      "preparation_request": {
+        "sheet": "Dataset Providers",
+        "columns": "A:Y",
+        "slots": 1,
+        "reason": "Exclusive shared native turn held by an earlier batch. Read fresh source, capacity, validation and aliases after handover. The planned slot is provisional and not reserved; rebase/review this unwritten plan if needed.",
+        "preserve": "Every previous provider, value, native formatting, validation and all other tabs. No whole-sheet rewrite."
+      },
+      "local_simulation": {
+        "synthetic_projection_only": true,
+        "native_write": false,
+        "production_publication": false,
+        "resources": 49,
+        "quantities": 91,
+        "previous_providers_preserved": 9,
+        "simulated_provider_count": 10,
+        "other_tabs_preserved": 74,
+        "one_new_provider": "dsp-dimenso",
+        "no_new_dataset": true,
+        "visible_warning_and_primary_sources": true
+      },
+      "editorial_review": {
+        "reviewer": "Claude",
+        "verdict": "approve",
+        "scope": "Public editorial proposal and primary-source text only. Source-scope corrections applied; final technology locator further limits enterprise context. Native values, source export, writer payload and release permissions excluded."
+      },
+      "next": "Await actual exclusive native turn, refresh/reconcile and review the still-unwritten plan, write/reread exactly once, then source-only Dataset Atlas publication with normal PR, CI, Pages and actual web/HTTP/MCP checks. Dataset Providers needs no D1 import."
     }
   ]
 }
