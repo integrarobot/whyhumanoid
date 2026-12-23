@@ -1,0 +1,37 @@
+{
+  "head": "2867e36c194ea3a92d6ecf19712533ae40b10709",
+  "base": "badb182cab7eb09e718b287c52acec3aae34e5db",
+  "mode": "five independent public exemption inputs read at base; all published artifacts read at head",
+  "source_rows": 816,
+  "checked_values": 4366,
+  "leak_count": 0,
+  "leaks_by_field": {},
+  "inputs": [
+    {
+      "path": "data/other-robots/atlas.json",
+      "base_sha256": "bcf74874dd58f1a643e897551d502913e0303acdfe3fd47ad6d0e2d44c8815b1",
+      "head_sha256": "bcf74874dd58f1a643e897551d502913e0303acdfe3fd47ad6d0e2d44c8815b1"
+    },
+    {
+      "path": "data/deployments/commercial.json",
+      "base_sha256": "bdf086f72a4302807ab36e0f83210de1019c36c9501250782334b6e3f66915bc",
+      "head_sha256": "9b00126d4b146bf09a6df8966c3855024186ba4ff8ef390062f723a1c6b15a38"
+    },
+    {
+      "path": "assets/deployment-graphics/case-studies.json",
+      "base_sha256": "2f8c9410fe277798f3b5e2a81e309c4200677ca1ae6a1206e358c3f05214774f",
+      "head_sha256": "2f8c9410fe277798f3b5e2a81e309c4200677ca1ae6a1206e358c3f05214774f"
+    },
+    {
+      "path": "assets/deployment-graphics/pilots.json",
+      "base_sha256": "0f837bcf807ede19a8e3c0e5e0280c322c8864cc5701571376aa7e8275ac8220",
+      "head_sha256": "0f837bcf807ede19a8e3c0e5e0280c322c8864cc5701571376aa7e8275ac8220"
+    },
+    {
+      "path": "assets/deployment-graphics/task-diagrams.json",
+      "base_sha256": "dbb1029ad7136a0bf4a9c271028815cd7693fc249584de9370520016b88a231a",
+      "head_sha256": "34f30a7f255480c90ab6fe90f570212e5e8795cf895be903e27301138125610c"
+    }
+  ],
+  "pass": true
+}

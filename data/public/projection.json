@@ -1,10 +1,10 @@
 {
  "version": 1,
- "snapshot": "2026-12-22T16:32:34.838Z",
+ "snapshot": "2026-12-23T08:34:03.076Z",
  "totals": {
-  "records": 815,
-  "deployments": 376,
-  "organisations": 262
+  "records": 816,
+  "deployments": 377,
+  "organisations": 263
  },
  "aggregates": {
   "min_cell": 3,
@@ -12,7 +12,7 @@
    "op": 95,
    "pilot": 333,
    "ann": 125,
-   "unc": 262
+   "unc": 263
   },
   "by_sector": [
    {
@@ -164,6 +164,10 @@
     "records": 4
    },
    {
+    "key": "Retail",
+    "records": 4
+   },
+   {
     "key": "robotics_research",
     "records": 4
    },
@@ -185,10 +189,6 @@
    },
    {
     "key": "poultry_farming",
-    "records": 3
-   },
-   {
-    "key": "Retail",
     "records": 3
    },
    {
@@ -283,7 +283,7 @@
    },
    {
     "key": "other",
-    "records": 133
+    "records": 134
    }
   ],
   "by_year": [
@@ -313,7 +313,7 @@
    },
    {
     "key": "2026",
-    "records": 509
+    "records": 510
    },
    {
     "key": "other",
@@ -10253,6 +10253,39 @@
    "country_notes": [],
    "country_multiple": false,
    "years": null
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_tienda_inglesa",
+    "name": "Tienda Inglesa"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not confirmed"
+   },
+   "robot_recorded": "Arturito (humanoid; exact model unconfirmed)",
+   "robot": null,
+   "level": null,
+   "sector": "Retail",
+   "countries": [
+    "Uruguay"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
@@ -45628,6 +45661,74 @@
     "source_publisher": "OTTO Motors",
     "source_url": "https://ottomotors.com/resources/case-studies/conveyor-and-automation/",
     "publication_date": null,
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_tienda_inglesa",
+   "slug": "tienda-inglesa",
+   "name": "Tienda Inglesa",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Uruguay"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_tienda_inglesa"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "Retail"
+    ],
+    "site_countries": [
+     "Uruguay"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not confirmed",
+      "company": null,
+      "robot_recorded": "Arturito (humanoid; exact model unconfirmed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Tienda Inglesa",
+    "robot_recorded": "Arturito (humanoid; exact model unconfirmed)",
+    "country": "Uruguay",
+    "status": "unc",
+    "verification_status": "partner_reported",
+    "source_publisher": "Raúl Garreta (Solarian developer)",
+    "source_url": "https://x.com/raulgarreta/status/2135431786825965709",
+    "publication_date": "2026-12-22",
     "match_level": null
    }
   }

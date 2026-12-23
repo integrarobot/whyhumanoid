@@ -8582,6 +8582,15 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_tienda_inglesa": {
+      "slugs": [
+        "tienda-inglesa"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_tienda_inglesa"
+      ]
     }
   },
   "other_robots": {
