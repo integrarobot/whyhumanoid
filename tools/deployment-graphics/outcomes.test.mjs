@@ -7,6 +7,8 @@ import { publishedClaims } from './public-evidence.mjs';
 const read = f=>readFileSync(new URL('../../'+f,import.meta.url),'utf8');
 const cases=publicCases(JSON.parse(read('data/preview/deployments.json')).rows);
 const extra=new Map([
+  ['schnucks-tally-network','https://www.simberobotics.com/resources/tally-at-schnucks'],
+  ['kirin-spot','https://spot-teco.jp/case/kirin-brewery/'],
   ['humanoid-schaeffler-global-2026','https://www.investing.com/news/stock-market-news/europe-bets-on-factory-knowhow-in-ai-robot-race-against-us-china-5101953'],
   ['bd-atlas-hmgma-rmac-2026','https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/']
 ]);
@@ -30,6 +32,10 @@ test('a missing result, a comparison and a reference remain distinct',()=>{
  assert.match(reviews['humanoid-ford-cologne-2026'].assessment,/66%/);
  assert.equal(reviews['dyna-din-tai-fung-2026'].kind,'above');
  assert.equal(reviews['sharpa-dq-shanghai-2026'].kind,'baseline');
+ assert.equal(reviews['schnucks-tally-network'].kind,'milestone');
+ assert.match(reviews['schnucks-tally-network'].result[0].text,/111 stores/);
+ assert.equal(reviews['kirin-spot'].kind,'open');
+ assert.match(reviews['kirin-spot'].assessment,/projection/);
  const fixture=structuredClone(reviews['humanoid-ford-cologne-2026']);
  const check=()=>validate({reviewed:'2026-12-23',cases:{demo:fixture}});
  check();

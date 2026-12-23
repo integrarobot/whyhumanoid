@@ -336,9 +336,15 @@
           "publisher": "Boston Dynamics",
           "url": "https://bostondynamics.com/case-studies/kirin-brewerys-chitose-plant-begins-full-scale-deployment-of-spot/",
           "date": "2026-10-08"
+        },
+        {
+          "text": "Tohoku Enterprise reports automated inspections on five routes covering about 100 points. Its summary lists 650 hours saved per year, while the plant representative describes the saving as expected.",
+          "publisher": "Tohoku Enterprise",
+          "url": "https://spot-teco.jp/case/kirin-brewery/",
+          "date": "2026-10-28"
         }
       ],
-      "assessment": "Inspection activity is documented. Annual hours saved have yet to be measured in the cited account.",
+      "assessment": "The inspections took place. The accounts give no observation period or calculation of net staff time saved. We treat 650 hours per year as a projection.",
       "kind": "open",
       "cause": ""
     },
@@ -1651,14 +1657,20 @@
       ],
       "result": [
         {
-          "text": "AIM describes routine aisle scans for stock, pricing and promotions following an initial three-store pilot.",
+          "text": "AIM reports that Schnucks expanded Tally from a three-store pilot to all 111 stores by 2021.",
           "publisher": "AIM Media House",
           "url": "https://aimmediahouse.com/retail/while-big-retailers-chased-ai-headlines-family-grocer-schnucks-actually-built-it",
           "date": "2026-04-14"
+        },
+        {
+          "text": "Simbe also says that Schnucks rolled Tally out to every store in 2021.",
+          "publisher": "Simbe Robotics",
+          "url": "https://www.simberobotics.com/resources/tally-at-schnucks",
+          "date": null
         }
       ],
-      "assessment": "The three-store pilot establishes a starting point. The report does not count how many of the 111 stores completed rollout.",
-      "kind": "open",
+      "assessment": "The reported rollout matches the original scope. The accounts do not provide a store-by-store sign-off from Schnucks or establish how many robots are still in service.",
+      "kind": "milestone",
       "cause": ""
     },
     "stretch-nfi-savannah-001": {
