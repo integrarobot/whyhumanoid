@@ -40,7 +40,7 @@
       "title": "How much help did Atlas need to finish a sequence?",
       "chart": {
         "type": "percent",
-        "caption": "Two overlapping measures from a one-week factory test",
+        "caption": "One week of parts sequencing in a test area at Hyundai’s Georgia plant",
         "rows": [
           {
             "ref": 1,
@@ -53,14 +53,14 @@
             "ref": 1,
             "value": "9.5%",
             "label": "Intervention rate",
-            "detail": "Boston Dynamics reports about one intervention every 20 minutes. Most were verbal prompts.",
+            "detail": "Boston Dynamics reports about one intervention every 20 minutes. Most were natural-language prompts.",
             "amount": 9.5
           }
         ]
       },
-      "limit": "The team tested order intake, barcode scans and placement during a proof of concept. Boston Dynamics says the robot was still too slow for production. Subtracting these rates cannot give an unaided completion rate without knowing which attempts overlap.",
+      "limit": "Atlas read orders, scanned barcodes and placed parts. Boston Dynamics says Atlas was still too slow for production and aims to roughly double its speed. The two rates overlap because assisted completions count towards the 98%. The figures do not tell us how often Atlas finished without help.",
       "next": "Match every prompt, reset and completion to a part ID. Count complete dollies delivered in order and on time per scheduled hour.",
-      "safety": "Check who can issue voice commands, how damaged parts are isolated and what happens after a dropped part.",
+      "safety": "Check who can issue prompts, how damaged parts are isolated and what happens after a dropped part.",
       "gap": "Complete dollies on time without help",
       "measure": {
         "kind": "task",
@@ -68,8 +68,8 @@
       },
       "refs": [
         {
-          "label": "Boston Dynamics · Actions and Agents for Long-Horizon Work",
-          "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work"
+          "label": "Boston Dynamics · Actions and Agents for Long-Horizon Work · 16 Dec 2026",
+          "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/"
         },
         {
           "label": "Boston Dynamics · 2026-09-21",
