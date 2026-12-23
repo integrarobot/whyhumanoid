@@ -10037,18 +10037,11 @@
           "at": "2026-12-23T17:07:56Z",
           "robots": 273,
           "records": 832,
-          "relationships_updated": [
-            [
-              "rec_sharpa_dq_shanghai_2026_service",
-              null,
-              267
-            ],
-            [
-              "rec_sharpa_dq_shanghai_2026_time",
-              null,
-              267
-            ]
-          ],
+          "relationships_updated": {
+            "count": 2,
+            "model_page": "https://whyhumanoid.com/humanoids/sharpa-north-267/",
+            "case_page": "https://whyhumanoid.com/deployments/sharpa-dq-shanghai-2026/"
+          },
           "derived_refresh": {
             "tag": {
               "runs": {
@@ -10281,18 +10274,11 @@
           "at": "2026-12-23T17:07:56Z",
           "robots": 273,
           "records": 832,
-          "relationships_updated": [
-            [
-              "rec_sharpa_dq_shanghai_2026_service",
-              null,
-              267
-            ],
-            [
-              "rec_sharpa_dq_shanghai_2026_time",
-              null,
-              267
-            ]
-          ],
+          "relationships_updated": {
+            "count": 2,
+            "model_page": "https://whyhumanoid.com/humanoids/sharpa-north-267/",
+            "case_page": "https://whyhumanoid.com/deployments/sharpa-dq-shanghai-2026/"
+          },
           "derived_refresh": {
             "tag": {
               "runs": {
