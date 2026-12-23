@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { publicCases } from '../../server/src/public/cases.js';
+import { reviews, outcomeSection, exportOutcomes, validate } from './outcomes.mjs';
+import { publishedClaims } from './public-evidence.mjs';
+const read = f=>readFileSync(new URL('../../'+f,import.meta.url),'utf8');
+const cases=publicCases(JSON.parse(read('data/preview/deployments.json')).rows);
+const extra=new Map([
+  ['humanoid-schaeffler-global-2026','https://www.investing.com/news/stock-market-news/europe-bets-on-factory-knowhow-in-ai-robot-race-against-us-china-5101953'],
+  ['bd-atlas-hmgma-rmac-2026','https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/']
+]);
+test('published outcomes use case sources or named independent updates',()=>{
+ const published=JSON.parse(exportOutcomes(cases)).cases;
+ for(const c of cases){
+   const item=published[c.slug];
+   if (!item) continue;
+   const sources=new Set(c.public_records.map(r=>r.source_url));
+   for(const claim of [...item.target,...item.result]) assert(sources.has(claim.url)||extra.get(c.slug)===claim.url,c.slug);
+   const html=read('deployments/'+c.slug+'/index.html');
+   assert(html.includes(outcomeSection(c.slug)), c.slug);
+   assert.equal(html.split('id="outcomes"').length,2);
+ }
+ assert.equal(outcomeSection('constructor'),'');
+ assert.equal(exportOutcomes([]).includes('humanoid-ford'),false);
+});
+test('a missing result, a comparison and a reference remain distinct',()=>{
+ assert.equal(reviews['humanoid-schaeffler-global-2026'].result.length,0);
+ assert.equal(reviews['agibot-a2w-fulin-mianyang'].kind,'below');
+ assert.match(reviews['humanoid-ford-cologne-2026'].assessment,/66%/);
+ assert.equal(reviews['dyna-din-tai-fung-2026'].kind,'above');
+ assert.equal(reviews['sharpa-dq-shanghai-2026'].kind,'baseline');
+ const fixture=structuredClone(reviews['humanoid-ford-cologne-2026']);
+ const check=()=>validate({reviewed:'2026-12-23',cases:{demo:fixture}});
+ check();
+ fixture.result[0].url='javascript:void(0)';assert.throws(check);
+ fixture.result=[];assert.throws(check);
+});
+test('only attributed public claims are independently verified, never unrelated fields',async()=>{
+ const page=(snapshot='one',access='free',total=1)=>({ok:true,json:async()=>({snapshot,total,access,rows:[{record_id:'one',source_url:'https://example.com/',claim_text:'published observation',other:'withheld'}]})});
+ assert.deepEqual(await publishedClaims(async(url,opts)=>{assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'error');return page();}),['published observation']);
+ await assert.rejects(publishedClaims(async()=>page('one','preview')));
+ await assert.rejects(publishedClaims(async()=>page('one','free',2)));
+ await assert.rejects(publishedClaims(async()=>({ok:false})));
+});
