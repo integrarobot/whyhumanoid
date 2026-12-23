@@ -3905,7 +3905,7 @@
     });
     return pvCvScript;
   }
-  function pvStop() { phStop(); if (PV) { PV.ctrl?.abort(); PV.cv?.destroy(); if (PV.url) URL.revokeObjectURL(PV.url); PV = null; } }
+  function pvStop() { phStop(); if (PV) { PV.ctrl?.abort(); PV.cv?.destroy(); PV.cp?.(); PV.cp=null; if (PV.url) URL.revokeObjectURL(PV.url); PV = null; } }
   function pvHtml() {
     return `<section id="pv" class="panel"><h3>Observe the real operation</h3><p>1. Connect a source to a task. 2. Capture and review evidence. 3. Test capacity assumptions.</p><p class="rel-note">The original stays on your device. Source metadata and observations are saved privately. Only the frames you choose are sent to OpenAI when you explicitly request analysis. Reopen the original file to review it later.</p><div id="pv-live" role="status" aria-live="polite">Loading evidence…</div><div id="pv-work" hidden></div></section>`;
   }
@@ -3946,6 +3946,23 @@
       s.media=null;s.file=null;if(s.url)URL.revokeObjectURL(s.url);s.url=null;$v('pv-player').innerHTML='';$v('pv-match').textContent='';clearFrames();$v('pv-source').reset();$v('pv-source-details').open=true;$v('pv-source').querySelector('button').disabled=false;drawRecords();say('Source and its dependent evidence removed.');
     };
     const form=$v('pv-source'), manual=$v('pv-manual');
+    // Opt-in local prototype only. The published app never includes this meta flag.
+    if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) && document.querySelector('meta[name="wh-preview"][content~="current-process"]')) {
+      import('/assets/planner-current-process.js?v=1').then(m=>{
+        if(!alive())return;
+        const box=document.createElement('div');box.id='pv-current-process';form.before(box);
+        s.cp=m.mountCurrentProcessBaseline(box,{
+          sourceContext:()=>form.elements.source_context.value,
+          sampling:()=>form.elements.sampling.value,
+          onApplied:({source_context,sampling})=>{
+            if(!alive()||s.media)return false;
+            form.elements.source_context.value=source_context;form.elements.sampling.value=sampling;
+            $v('pv-source-details').open=true;return true;
+          }
+        });
+      }).catch(()=>{if(alive())say('Current process preview could not be loaded. Existing evidence controls remain available.');});
+    }
+
     function drawSources(){const el=$v('pv-existing'),v=el.value;el.innerHTML='<option value="">New source</option>'+s.records.filter(r=>r.kind==='media').map(r=>`<option value="${esc(r.id)}">${esc(r.data.title)}</option>`).join('');el.value=v;}
     function source(){if(!s.media){say('Register or select a source first.');return null;}return s.media;}
     function drawRecords(){
