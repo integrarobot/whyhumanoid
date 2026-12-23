@@ -6541,19 +6541,23 @@
     },
     "nl-2026-06-17-te-enseno-a-usar-agentes-de-ia-como/12": {
       "content_sha256": "fcc7a2d86058bc02ec6a50a55bb376eed34708ff337a1474aa74ef9498bb456c",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
       "disposition": "matched",
       "relations": [
         {
           "company": "mfr_zeroth_robotics",
           "company_path": "/companies/zeroth-robotics/",
           "relation": "subject"
+        },
+        {
+          "company": "lst_tuya-inc",
+          "company_path": "/companies/tuya-inc/",
+          "relation": "subject",
+          "note": "Tuya Inc. (Tuya/tuya.com) is the named AI+IoT platform partner and joint subject of the Zeroth home-robot story. Retain Zeroth as subject; no Tuya-made robot or Doova/M1 model relation is inferred."
         }
       ],
-      "unmatched_names": [
-        "Tuya"
-      ]
+      "note": "Tuya Inc. (Tuya/tuya.com) is the named AI+IoT platform partner and joint subject of the Zeroth home-robot story. Retain Zeroth as subject; no Tuya-made robot or Doova/M1 model relation is inferred."
     },
     "nl-2026-06-10-datos-para-entrenar-robots-el-resurgir/01": {
       "content_sha256": "ef29f50d99d31185179b4702073d9321462ec3fc42e8f7eb25a7f01461a44533",
@@ -8468,12 +8472,18 @@
     },
     "nl-2026-03-04-como-subirse-a-la-ola-de-la-ia-fisica/10": {
       "content_sha256": "745a839e700b349ef9ec78ee638f322752f0e04aa67ae36fecde77fe58a653cc",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Honor"
-      ]
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_honor",
+          "company_path": "/companies/honor/",
+          "relation": "subject",
+          "note": "HONOR (honor.com) is the mobile-device company presenting the unnamed humanoid at MWC2026. Company subject only: not the separate Robot Phone and not proven to be the later Lightning model."
+        }
+      ],
+      "note": "HONOR (honor.com) is the mobile-device company presenting the unnamed humanoid at MWC2026. Company subject only: not the separate Robot Phone and not proven to be the later Lightning model."
     },
     "nl-2026-03-04-como-subirse-a-la-ola-de-la-ia-fisica/11": {
       "content_sha256": "82f7100fd484d55935ba086c52a3fd9fd1718faf6eddcbd3211cad11ceaa6716",
@@ -11460,12 +11470,18 @@
     },
     "nl-2025-06-04-como-se-fabrican-los-robots/02": {
       "content_sha256": "b995399d5bd2f3361fd6390787f9fb159655e7dc9e379a33ae1e37e2b7b1f107",
-      "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Honor"
-      ]
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-23",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_honor",
+          "company_path": "/companies/honor/",
+          "relation": "subject",
+          "note": "HONOR (honor.com) is the smartphone company named in this announced investment/entry plan. Company subject only; an announced plan is not actual expenditure or a deployment, and no robot model is inferred."
+        }
+      ],
+      "note": "HONOR (honor.com) is the smartphone company named in this announced investment/entry plan. Company subject only; an announced plan is not actual expenditure or a deployment, and no robot model is inferred."
     },
     "nl-2025-06-04-como-se-fabrican-los-robots/03": {
       "content_sha256": "9535f0bdcbbc47595d5d1c34be70a29864ea7e60c05a3ff541675a6837b27c3e",
