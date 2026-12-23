@@ -27,6 +27,8 @@
   "Worker_production": "c6fc14e8-7bbb-447a-b195-ca32ef861717",
   "TEST_verified_before_production": true,
   "worker_source_files_unchanged": 209,
+  "unchanged_font_files_per_target": 4,
+  "anonymous_private_planner_gate_status": 401,
   "runtime_assets_bindings_and_uploaded_bytes_verified": true,
   "D1_imports": 0,
   "D1_import_required": false,

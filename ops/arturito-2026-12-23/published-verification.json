@@ -24,6 +24,8 @@
   "other_scoped_tables_unchanged": true,
   "Worker_TEST": "8c2e02dd-f4ad-45f1-8d6e-85094dc2bdb2",
   "Worker_production": "fa6dc185-fcb4-4c86-ad0f-e40b590aa169",
+  "TEST_verified_before_production": true,
+  "public_JSON_files_exact_to_reviewed_merge": 3,
   "runtime_bindings_and_uploaded_bytes_verified": true,
   "editorial_phase": "In-store demonstration, developer-reported; Unconfirmed",
   "manufacturer_or_robot_link": null,

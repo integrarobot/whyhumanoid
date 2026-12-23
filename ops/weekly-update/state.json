@@ -9716,7 +9716,7 @@
       },
       "next": "No native write, import or publication remains. Retain the developer-reported demonstration and unresolved operator/hardware/operating facts; assess only genuinely new evidence.",
       "known_pending": [
-        "Native write/readback is complete. Public review/CI/merge/Pages, one bounded production import and live web/API/MCP checks remain.",
+        "Native write/readback, review/CI/merge/Pages, one scoped production import and live web/API/MCP checks are complete; do not repeat.",
         "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
       ],
       "rebased_from": "ddf33f653a3ab57dec0d6ce0b134baba9d9ca93c1e967730c53ed7ed3df26448",
