@@ -179,3 +179,19 @@ a.ds-lab:hover span,a.ds-lab:hover{color:var(--amber-hi);text-decoration:underli
   .field-example img{grid-row:2;height:125px}
   .field-example h2{margin:0}
 }
+
+/* Decision questions and an illustrative throughput calculation. */
+.rn{scroll-margin-top:110px;overflow-wrap:anywhere;padding-block:18px}
+.rn p{max-width:76ch;line-height:1.55}
+.rn-demo{margin:20px 0;padding:clamp(14px,3vw,26px);border:1px solid var(--line-2);background:var(--ink-1)}
+.rn-demo h3{margin-top:0;font-size:clamp(19px,2vw,24px)}
+.rn-demo label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.rn-demo input{display:block;width:100%;margin:12px 0 18px;accent-color:var(--amber)}
+.rn-demo output,.rn #rn-result,.rn a{color:var(--amber-hi)}
+.rn #rn-model{max-width:640px;margin:20px 0}
+.rn-demo button{font:inherit;color:var(--bone);padding:9px 13px;background:var(--ink-1);border:1px solid var(--amber);cursor:pointer;margin:4px 4px 4px 0}
+.rn-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:start;gap:12px}
+.rn-groups details{border:1px solid var(--line-2);padding:12px 16px}
+.rn-groups summary{cursor:pointer;font-weight:600}
+.rn-groups ul{list-style:none;padding:0}
+.rn-groups li{margin-top:14px;line-height:1.45}

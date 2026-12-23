@@ -1138,6 +1138,10 @@
       ${side('Announced objective', r.target)}${side('Reported evidence', r.result)}
       ${r.assessment ? `<p><b>Assessment</b> ${esc(r.assessment)}</p>` : ''}
       ${r.cause ? `<p><b>Reported explanation</b> ${esc(r.cause)}</p>` : ''}
+      ${r.research ? `<h4>What would change our assessment?</h4>
+        ${r.research.calculation ? `<p><b>whyhumanoid calculation</b> ${esc(r.research.calculation)}</p>` : ''}
+        <p><b>${esc(r.research.question)}</b></p><p>${esc(r.research.check)}</p>
+        <a href="/deployments/#research-notes">Browse research notes</a>` : ''}
       <p class="lbl"><a href="/deployments/${encodeURIComponent(slug)}/#outcomes">Case review · ${esc(data.reviewed)}</a></p></section>`;
   }
   async function showCase(depId, updateId = null) {

@@ -49,3 +49,22 @@ test('only attributed public claims are independently verified, never unrelated 
  await assert.rejects(publishedClaims(async()=>page('one','free',2)));
  await assert.rejects(publishedClaims(async()=>({ok:false})));
 });
+
+test('research questions keep scenarios separate from reported performance',()=>{
+ const published=JSON.parse(exportOutcomes(cases)).cases;
+ const browse=read('deployments/index.html');
+ const entries=Object.entries(published).filter(([,r])=>r.research);
+ assert.equal(entries.length,71);
+ assert.equal(entries.filter(([,r])=>r.research.calculation).length,17);
+ assert.equal(new Set(entries.map(([,r])=>r.research.question)).size,entries.length);
+ for (const [slug, r] of entries) {
+   assert(browse.includes('href="/deployments/'+slug+'/#outcomes"'),slug);
+   assert.match(outcomeSection(slug),/What would change our assessment/);
+   assert.equal(outcomeSection(slug).includes('whyhumanoid calculation'),!!r.research.calculation);
+ }
+ assert.match(published['kirin-spot'].research.calculation,/projection/);
+ assert.match(published['bd-atlas-hmgma-rmac-2026'].research.calculation,/scenario/);
+ const fixture=structuredClone(published['kirin-spot']);
+ fixture.research.internal='private';
+ assert.throws(()=>validate({reviewed:'2026-12-23',cases:{demo:fixture}}));
+});
