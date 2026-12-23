@@ -12,16 +12,39 @@
   const ALL_KEYS = { role: 'roles', service: 'services', task: 'tasks', delivery: 'delivery', platform: 'platforms', sector: 'sectors', territory: 'territories', evidence: 'group' };
   // Task and delivery filters exist only once linked evidence is published.
   const KEYS = Object.fromEntries(Object.entries(ALL_KEYS).filter(([k]) => form.elements[k]));
+  // Project filters (23 Dec 2026): country and stage of a project dossier, read together. Each provider carries one
+  // `<country>~<stage>` token per dossier and country (data-pjs); both filters must hold for the same token.
+  const PKEYS = ['pcountry', 'pstage'].filter((k) => form.elements[k]);
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
   for (const el of cards) el.dataset.qn = norm(el.dataset.q);
 
   const read = () => {
     const f = { q: norm(form.q.value), counted: form.counted.checked };
     for (const k of Object.keys(KEYS)) f[k] = form[k].value;
+    for (const k of PKEYS) f[k] = form[k].value;
+    f.psite = form.psite?.value.trim() || "";
     return f;
+  };
+  const projectOn = (f) => Boolean(f.pcountry || f.pstage || f.psite);
+  const tokenOk = (c, s, f) => (!f.pcountry || c.split(' ').includes(f.pcountry)) && (!f.pstage || s === f.pstage);
+  const locations = new WeakMap();
+  const sites = (el) => {
+    if (!locations.has(el)) locations.set(el, JSON.parse(el.dataset.sites || '[]'));
+    return locations.get(el);
+  };
+  const siteMatch = ([countries, stage, site], f) => tokenOk(countries, stage, f) && norm(site).includes(norm(f.psite));
+  const projectMatch = (el, f) => f.psite ? sites(el).some(s => siteMatch(s, f)) : (el.dataset.pjs || '').split(' ').filter(Boolean).some((t) => { const [c, s] = t.split('~'); return tokenOk(c, s, f); });
+  // On a card, list the dossiers that match; the list stays hidden when no project filter is set.
+  const showMatches = (card, f) => {
+    const box = card.querySelector('[data-pjm]');
+    if (!box) return;
+    const on = projectOn(f) && !card.hidden;
+    box.hidden = !on;
+    if (on) box.querySelectorAll('li').forEach((li,i) => { li.hidden = !siteMatch(sites(card)[i],f); });
   };
   const matches = (el, f) => {
     if (f.counted && el.dataset.status !== 'humanoid') return false;
+    if (projectOn(f) && !projectMatch(el, f)) return false;
     for (const [k, attr] of Object.entries(KEYS)) {
       if (!f[k]) continue;
       const vals = (el.dataset[attr] || '').split(' ');
@@ -37,6 +60,8 @@
     const p = new URLSearchParams();
     if (f.q) p.set('q', form.q.value.trim());
     for (const k of Object.keys(KEYS)) if (f[k]) p.set(k, f[k]);
+    for (const k of PKEYS) if (f[k]) p.set(k, f[k]);
+    if (f.psite) p.set("psite", f.psite);
     if (f.counted) p.set('counted', '1');
     const cmp = new URLSearchParams(location.search).get('cmp');
     if (cmp) p.set('cmp', cmp);
@@ -46,7 +71,7 @@
   const apply = (push) => {
     const f = read();
     let shown = 0;
-    for (const el of cards) { const ok = matches(el, f); el.hidden = !ok; if (ok) shown += 1; }
+    for (const el of cards) { const ok = matches(el, f); el.hidden = !ok; if (ok) shown += 1; showMatches(el, f); }
     for (const tr of rows) tr.hidden = !matches(tr, f);
     for (const list of ['counted', 'others']) {
       const any = cards.some((el) => !el.hidden && el.closest(`ul[data-list="${list}"]`));
@@ -54,16 +79,17 @@
     }
     const sep = document.querySelector('.cmp-others');
     if (sep) sep.hidden = !rows.some((tr) => !tr.hidden && tr.closest('.cmp-others'));
-    const active = f.q || f.counted || Object.keys(KEYS).some((k) => f[k]);
-    count.textContent = active ? `Showing ${shown} of ${total} providers` : `${total} providers`;
+    const active = f.q || f.counted || Object.keys(KEYS).some((k) => f[k]) || projectOn(f);
+    count.textContent = active ? `Showing ${shown} of ${total} providers${projectOn(f) ? ' with matching projects' : ''}` : `${total} providers`;
     empty.hidden = shown > 0;
     const url = toUrl(f);
     if (url !== `${location.pathname}${location.search}${location.hash}`) history[push ? 'pushState' : 'replaceState'](null, '', url);
   };
   const fromUrl = () => {
     const p = new URLSearchParams(location.search);
+    if (form.psite) form.psite.value = p.get('psite') || '';
     form.q.value = p.get('q') || '';
-    for (const k of Object.keys(KEYS)) {
+    for (const k of [...Object.keys(KEYS), ...PKEYS]) {
       const v = p.get(k) || '';
       form[k].value = [...form[k].options].some((o) => o.value === v) ? v : '';
     }
@@ -76,7 +102,8 @@
   apply(false);
   let t = null;
   form.q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => apply(false), 120); });
-  form.addEventListener('change', (e) => { if (e.target !== form.q) apply(true); });
+  form.psite?.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => apply(false), 120); });
+  form.addEventListener('change', (e) => { if (e.target !== form.psite && e.target !== form.q) apply(true); });
   form.addEventListener('submit', (e) => { e.preventDefault(); apply(true); });
   for (const b of document.querySelectorAll('.if-clear')) b.addEventListener('click', clear);
   let onPop = () => {};

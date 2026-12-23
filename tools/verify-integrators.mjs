@@ -106,8 +106,9 @@ check(await page.inputValue('#if-territory') === '', 'back restores the previous
 await page.goto(`${BASE}/integrators/`, { waitUntil: 'load' });
 await page.focus('#if-q');
 const order = [];
-for (let i = 0; i < 13; i += 1) { order.push(await page.evaluate(() => document.activeElement?.id || document.activeElement?.name)); await page.keyboard.press('Tab'); }
-check(['if-q', 'if-role', 'if-service', ...(atlas.counts.capabilities ? ['if-task', 'if-delivery'] : []), 'if-platform', 'if-sector', 'if-territory', 'if-evidence', 'if-counted', 'if-clear'].every((id) => order.includes(id)), `keyboard reaches every control (${order.join(', ')})`);
+const expectedFocus = ['if-q', 'if-role', 'if-service', ...(atlas.counts.capabilities ? ['if-task', 'if-delivery'] : []), 'if-platform', 'if-sector', 'if-territory', 'if-evidence', ...(atlas.projects.some(p=>p.dossier)?['if-pcountry','if-psite','if-pstage']:[]), 'if-counted', 'if-clear'];
+for (let i = 0; i < expectedFocus.length; i += 1) { order.push(await page.evaluate(() => document.activeElement?.id || document.activeElement?.name)); await page.keyboard.press('Tab'); }
+check(expectedFocus.every((id,i)=>order[i]===id), `keyboard reaches every control (${order.join(', ')})`);
 
 // Compare up to three.
 await page.goto(`${BASE}/integrators/`, { waitUntil: 'load' });
