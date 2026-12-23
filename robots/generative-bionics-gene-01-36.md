@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/generative-bionics-gene-01-36/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-21. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -26,7 +26,7 @@ The recorded payload, runtime and speed do not appear in the January or July 202
 
 ## Market
 
-- **Price and availability**: Functional prototype since July 2026; no price or order route published. The maker customises the platform per application; January 2026 release aimed at a robot launch in Q4 2026, not confirmed as of 2026-12-15.
+- **Price and availability**: Generative Bionics described a functional prototype in July 2026 after targeting a fourth-quarter launch in January. Humanoids Daily reported batch production on 11 December. Public pricing, order terms, volume, named customers and delivery of a welding variant remain unconfirmed.
 - **B2B clients**: Industrial, collaborative robotics
 
 ## Company
@@ -53,11 +53,13 @@ The recorded payload, runtime and speed do not appear in the January or July 202
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-12-03 | Introduction-date review | 2026-01-05 | Generative Bionics | GENE.01 concept unveiling at CES | https://gbionics.ai/downloads/CES/PressRelease\_GENE01\_Unveiling\_CES\_AMD.pdf#page=1 | Scope: Issuer explicitly calls it a concept, not a production or delivered robot.
 - 2026-12-15 | Updated: Price / availability, Platform / mobility, DoF / grippers, Sensors / compute, Software, Buyer checks | https://gbionics.ai/downloads/CES/PressRelease\_GENE01\_Unveiling\_CES\_AMD.pdf ; https://www.roboticstomorrow.com/news/2026/07/20/generative-bionics-introduces-gene01-a-fully-functional-smart-skin-humanoid-robot-platform-designed-for-safe-human-collaboration/26860/
+- 2026-12-23 | Updated: Price / availability | https://www.humanoidsdaily.com/news/generative-bionics-gene-01-batch-production-digital-twin-running
 - <https://gbionics.ai/downloads/PRESS_RELEASE.pdf>
 - <https://gbionics.ai/>
 - <https://gbionics.ai/downloads/CES/PressRelease_GENE01_Unveiling_CES_AMD.pdf#page=1>
 - <https://gbionics.ai/downloads/CES/PressRelease_GENE01_Unveiling_CES_AMD.pdf>
 - <https://www.roboticstomorrow.com/news/2026/07/20/generative-bionics-introduces-gene01-a-fully-functional-smart-skin-humanoid-robot-platform-designed-for-safe-human-collaboration/26860/>
+- <https://www.humanoidsdaily.com/news/generative-bionics-gene-01-batch-production-digital-twin-running>
 
 ## Per-attribute verification
 

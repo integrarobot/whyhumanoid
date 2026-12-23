@@ -156,7 +156,9 @@ test('the Humanoids country facet is the shared country reading; localities stay
   assert.deepEqual(facets.get(undisclosed.id), [], 'unknown stays unknown');
   const claimed = catalogue.records.find((r) => /claimed/.test(r.Country ?? ''));
   assert.deepEqual(facets.get(claimed.id), [], 'a claimed location is not a recorded country');
-  assert.equal(names.size, 22, [...names].sort().join(', '));
+  const vesoma = catalogue.records.find((r) => /Germany.*Cyprus/i.test(r.Country ?? ''));
+  assert.ok(vesoma && facets.get(vesoma.id).includes('Cyprus'));
+  assert.equal(names.size, 23, [...names].sort().join(', '));
 });
 
 // Method (27 Nov 2026): E0-E5 have no documented definition; they are not presented as a quality scale anywhere public.

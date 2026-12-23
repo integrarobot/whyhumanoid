@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-15T12:57:45.385Z",
+  "exported_at": "2026-12-23T16:20:25.939Z",
   "claims": [
     {
       "claim_id": "mfg_1x_hayward",
@@ -1585,6 +1585,54 @@
       "source_locator": "Launch and investment paragraphs",
       "limitations": "Production was launched on 2026-08-29 in the first phase; 20,000 is the planned capacity of the whole project and mixes humanoids and dogs. No output is given. The plant is run by partner Minth Group.",
       "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_figure_botq_four_lines",
+      "company_id": "org_figure_ai",
+      "company_name": "Figure AI",
+      "company_path": "/companies/figure-ai/",
+      "company_url": "https://www.figure.ai",
+      "facility": "BotQ, four lines",
+      "models": "Humanoid robots",
+      "metric": "capacity",
+      "value": 40000,
+      "qualifier": "approximately",
+      "unit": "robots/year",
+      "period": "Full-rate annual capacity",
+      "facility_status": "reported_operating",
+      "as_of": "2026-11",
+      "target_period": "",
+      "evidence": "company_statement_via_press",
+      "source_url": "https://www.humanoidsdaily.com/news/brett-adcock-moonshots-helix-3-homes-six-months",
+      "source_publisher": "Humanoids Daily",
+      "source_date": "2026-11-17",
+      "source_locator": "Interview section about the four lines at BotQ",
+      "limitations": "Estimate attributed to Brett Adcock at full rate. No measured annual output or utilisation. Keep separate from the earlier single-line estimate.",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "claim_id": "mfg_unitree_bipeds_july_2026",
+      "company_id": "mfr_unitree",
+      "company_name": "Unitree Robotics",
+      "company_path": "/companies/unitree/",
+      "company_url": "https://www.unitree.com",
+      "facility": "Company total, facilities unspecified",
+      "models": "Bipedal humanoids only",
+      "metric": "production_total",
+      "value": 18000,
+      "qualifier": "approximately",
+      "unit": "robots",
+      "period": "Cumulative through July 2026, exact day unknown",
+      "facility_status": "not_established",
+      "as_of": "2026-07",
+      "target_period": "",
+      "evidence": "company_statement_via_press",
+      "source_url": "https://www.humanoidsdaily.com/news/unitree-reclaims-the-spotlight-with-18-000-cumulative-bipedal-humanoids-produced",
+      "source_publisher": "Humanoids Daily",
+      "source_date": "2026-08-12",
+      "source_locator": "Reported cumulative bipedal humanoid production through July",
+      "limitations": "Unitree statement relayed by the press. Excludes wheeled platforms. No shipment, annual output or installation count inferred.",
+      "reviewed_on": "2026-12-23"
     }
   ]
 }

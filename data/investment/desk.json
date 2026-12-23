@@ -1,9 +1,9 @@
 {
  "id": "investment-desk",
- "exported_at": "2026-12-15T15:35:59.881Z",
- "stocks_snapshot": "2026-11-26T17:42:09Z",
+ "exported_at": "2026-12-23T16:20:25.939Z",
+ "stocks_snapshot": "2026-12-23T16:20:25.939Z",
  "counts": {
-  "securities": 277,
+  "securities": 278,
   "theses": 99,
   "companies_with_theses": 68,
   "publisher_names": 65
@@ -10547,7 +10547,7 @@
    "ticker": "MBLY",
    "exchange": "NASDAQ",
    "segment": "Automation / technology (RBOT)",
-   "description": "Included in the published holdings of RBOT as of 2026-10-23. Fund manager's sector: consumer discretionary. Its specific humanoid activity has not yet been checked.",
+   "description": "Develops driver assistance and autonomous driving technology. Mobileye acquired 100% of humanoid robotics developer Mentee Robotics on 3 February 2026.",
    "etf": [
     "RBOT"
    ],
@@ -12040,7 +12040,7 @@
    "ticker": "AGLT",
    "exchange": "Nasdaq",
    "segment": "Humanoids / logistics",
-   "description": "Develops Digit humanoid robots and Agility Arc fleet software for industrial logistics. Common stock began trading on Nasdaq as AGLT on 5 November 2026 after completing the combination with Churchill Capital Corp XI.",
+   "description": "Develops Digit humanoid robots and Agility Arc fleet software for industrial logistics. Common stock began trading on Nasdaq as AGLT on 5 November 2026 after completing the combination with Churchill Capital Corp XI. Agility disclosed a multi-year USD 300 million Digit 5 commitment from one customer, subject to contractual milestones, features and specifications. Revenue remains contingent.",
    "etf": [],
    "tradingview": {
     "symbol": "NASDAQ:AGLT",
@@ -12069,6 +12069,39 @@
     "google_finance": "https://www.google.com/finance/quote/AGLT:NASDAQ",
     "yahoo_finance": "https://finance.yahoo.com/quote/AGLT/",
     "website": "https://www.agilityrobotics.com/"
+   },
+   "theses": []
+  },
+  {
+   "key": "NYSE:TUYA",
+   "name": "Tuya Inc.",
+   "ticker": "TUYA",
+   "exchange": "NYSE",
+   "segment": "AI cloud and home robotics",
+   "description": "AI cloud platform provider based in Hangzhou. Introduced the Doova home companion at IFA 2026. Also listed in Hong Kong under 2391.",
+   "etf": [],
+   "tradingview": {
+    "symbol": "NYSE:TUYA",
+    "venue": "New York Stock Exchange",
+    "url": "https://www.tradingview.com/symbols/NYSE-TUYA/",
+    "chart": {
+     "status": "unverified"
+    },
+    "financials": {
+     "status": "unverified"
+    },
+    "profile": {
+     "status": "unverified"
+    },
+    "news": {
+     "status": "unverified"
+    },
+    "checked_at": null
+   },
+   "links": {
+    "google_finance": "https://www.google.com/finance/quote/TUYA:NYSE",
+    "yahoo_finance": "https://finance.yahoo.com/quote/TUYA/",
+    "website": "https://www.tuya.com/"
    },
    "theses": []
   }

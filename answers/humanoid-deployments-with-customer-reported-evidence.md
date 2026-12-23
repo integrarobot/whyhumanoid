@@ -1,8 +1,8 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-b8e35523a7cf` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-b2dab85f08e6` · Editorial review 2026-12-07 by Claude
 
-53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 95 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
+53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 96 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
 ## Cases with a customer-reported record and a catalogue humanoid
 
@@ -115,6 +115,7 @@
 - [DHL Supply Chain](<https://whyhumanoid.com/deployments/dhl-cobot-network/>): Multiple Collaborative robots (version as recorded: Not disclosed)
 - [On](<https://whyhumanoid.com/deployments/on-lightspray-busan/>): On LightSpray production robots (version as recorded: Not disclosed)
 - [On](<https://whyhumanoid.com/deployments/on-lightspray-zurich/>): On LightSpray production robots (version as recorded: Not disclosed)
+- [Fincantieri](<https://whyhumanoid.com/deployments/gb-fincantieri-sestri-2026/>): Generative Bionics (version as recorded: Not disclosed)
 - [POSCO Group (POSCO, POSCO DX, POSCO Investment)](<https://whyhumanoid.com/deployments/persona-posco-steelworks/>): Persona Inc (version as recorded: Not disclosed)
 - [Sellafield Ltd](<https://whyhumanoid.com/deployments/sellafield-spot/>): Boston Dynamics Spot (version as recorded: Not disclosed)
 - [SSE Steel Fabrication](<https://whyhumanoid.com/deployments/persona-sse-steel-louisiana/>): Persona Inc (version as recorded: Not disclosed)
@@ -160,7 +161,7 @@
 
 ## How this answer is derived
 
-- Universe: all 816 public Deployments records in 377 cases (one case per deployment id). 216 records in 148 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 832 public Deployments records in 387 cases (one case per deployment id). 217 records in 149 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.
@@ -168,7 +169,7 @@
 
 ## Dates
 
-- Humanoids catalogue: 2026-12-21 (catalogue export (snapshot) date)
+- Humanoids catalogue: 2026-12-23 (catalogue export (snapshot) date)
 - Deployments public records: 2026-12-23 (public preview export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 

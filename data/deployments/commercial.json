@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 377,
+  "cases": 387,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -37653,6 +37653,270 @@
    "status_detail": "Unresolved",
    "status_as_of": "2026-12-22",
    "reported_by": "partner_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_dyna_din_tai_fung_2026",
+   "outcome": null,
+   "path": "/deployments/dyna-din-tai-fung-2026/",
+   "organisations": [
+    {
+     "id": "org_din_tai_fung",
+     "name": "Din Tai Fung",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Dyna Robotics"
+   ],
+   "robots": [],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-08",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_sharpa_dq_shanghai_2026",
+   "outcome": null,
+   "path": "/deployments/sharpa-dq-shanghai-2026/",
+   "organisations": [
+    {
+     "id": "org_cfb_group",
+     "name": "CFB Group (Dairy Queen China)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Sharpa"
+   ],
+   "robots": [
+    "North"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-09-01",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_galbot_hk_hung_hom_2026",
+   "outcome": null,
+   "path": "/deployments/galbot-hk-hung-hom-2026/",
+   "organisations": [
+    {
+     "id": "org_galbot_store_hk",
+     "name": "Galbot Store (Hong Kong)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Galbot"
+   ],
+   "robots": [],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-09-01",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_galbot_hk_wan_chai_2026",
+   "outcome": null,
+   "path": "/deployments/galbot-hk-wan-chai-2026/",
+   "organisations": [
+    {
+     "id": "org_galbot_store_hk",
+     "name": "Galbot Store (Hong Kong)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Galbot"
+   ],
+   "robots": [],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-09-01",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_galbot_hk_kai_tak_2026",
+   "outcome": null,
+   "path": "/deployments/galbot-hk-kai-tak-2026/",
+   "organisations": [
+    {
+     "id": "org_galbot_store_hk",
+     "name": "Galbot Store (Hong Kong)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Galbot"
+   ],
+   "robots": [],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-09-01",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_xiaomi_ev_nut_loading_2026",
+   "outcome": null,
+   "path": "/deployments/xiaomi-ev-nut-loading-2026/",
+   "organisations": [
+    {
+     "id": "org_xiaomi",
+     "name": "Xiaomi",
+     "role": "manufacturer_operator"
+    }
+   ],
+   "suppliers": [
+    "Xiaomi"
+   ],
+   "robots": [
+    "Humanoid (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-03-02",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_gb_fincantieri_sestri_2026",
+   "outcome": null,
+   "path": "/deployments/gb-fincantieri-sestri-2026/",
+   "organisations": [
+    {
+     "id": "org_fincantieri",
+     "name": "Fincantieri",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Generative Bionics"
+   ],
+   "robots": [],
+   "countries": [
+    "Italy"
+   ],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2026-02-11",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_figure_helix_home_eval_2026",
+   "outcome": null,
+   "path": "/deployments/figure-helix-home-eval-2026/",
+   "organisations": [
+    {
+     "id": "org_figure_ai",
+     "name": "Figure AI",
+     "role": "manufacturer_operator"
+    }
+   ],
+   "suppliers": [
+    "Figure"
+   ],
+   "robots": [],
+   "countries": [
+    "United States"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-09-17",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_xhumanoid_pilot_assembly_2026",
+   "outcome": null,
+   "path": "/deployments/xhumanoid-pilot-assembly-2026/",
+   "organisations": [
+    {
+     "id": "org_xhumanoid",
+     "name": "Beijing Humanoid Robot Innovation Center",
+     "role": "manufacturer_operator"
+    }
+   ],
+   "suppliers": [
+    "X-Humanoid"
+   ],
+   "robots": [
+    "Tian Yi"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-12-21",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_rhoda_bearings_germany_2026",
+   "outcome": null,
+   "path": "/deployments/rhoda-bearings-germany-2026/",
+   "organisations": [
+    {
+     "id": "org_undisclosed_rhoda_automotive_de",
+     "name": "Undisclosed automotive manufacturer (Rhoda reference)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Rhoda"
+   ],
+   "robots": [],
+   "countries": [
+    "Germany"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-12-18",
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

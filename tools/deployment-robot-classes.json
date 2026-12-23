@@ -570,6 +570,24 @@
    "other_robots_model_id": null,
    "basis": "Asylon identifies aerial drones and ground robots in this trial. The release does not identify individual models or place Digit in this run.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Xiaomi",
+   "model": "Humanoid (model not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The recorded platform is a humanoid in the nut-loading trial. No hardware revision inferred.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "X-Humanoid",
+   "model": "Tian Yi",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The pilot-line report identifies the wheeled Tian Yi humanoid family. The 3.0 label describes the product being assembled. No exact assembler version is inferred.",
+   "review_state": "reviewed"
   }
  ]
 }

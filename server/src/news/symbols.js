@@ -1104,5 +1104,9 @@ export const NEWS_SYMBOLS = {
  "NASDAQ:AGLT": {
   "yahoo": "AGLT",
   "name": "Agility Robotics"
+ },
+ "NYSE:TUYA": {
+  "yahoo": "TUYA",
+  "name": "Tuya Inc."
  }
 };
