@@ -885,7 +885,8 @@
     "ops/weekly-update/runs/2026-12-22-arturito-plan.json",
     "ops/weekly-update/runs/2026-12-23-dimenso-plan.json",
     "ops/weekly-update/runs/2026-12-23-arturito-prepared.json",
-    "ops/weekly-update/runs/2026-12-23-arturito-public-projection.json"
+    "ops/weekly-update/runs/2026-12-23-arturito-public-projection.json",
+    "ops/weekly-update/runs/2026-12-23-dimenso-public-projection.json"
   ],
   "handoffs": [
     {
@@ -9755,7 +9756,7 @@
       "editions": [
         "source:undated:dsp-dimenso"
       ],
-      "status": "awaiting_preparation",
+      "status": "written_readback_complete_publication_pending",
       "operations": 1,
       "cells": 21,
       "private_cells": 21,
@@ -9766,13 +9767,14 @@
       },
       "scope": "One source-reviewed commercial data provider, dsp-dimenso. No extra dataset, benchmark, deployment, robot record or regulatory certification; no supplier contact or customer data.",
       "source_basis": "2026-12-22T16:36:54.556Z",
-      "preparation_required": true,
+      "preparation_required": false,
       "preparation_request": {
         "sheet": "Dataset Providers",
         "columns": "A:Y",
         "slots": 1,
         "reason": "Exclusive shared native turn held by an earlier batch. Read fresh source, capacity, validation and aliases after handover. The planned slot is provisional and not reserved; rebase/review this unwritten plan if needed.",
-        "preserve": "Every previous provider, value, native formatting, validation and all other tabs. No whole-sheet rewrite."
+        "preserve": "Every previous provider, value, native formatting, validation and all other tabs. No whole-sheet rewrite.",
+        "resolution": "Exclusive native turn received in order. Fresh provider source, destination, schema, uniqueness, native formats and filter inspected; one atomic 21-cell append and bounded new-row formatting/filter extension completed. Native/API/export readback has zero differences; all nine prior providers remain exact. No native table or schema change."
       },
       "local_simulation": {
         "synthetic_projection_only": true,
@@ -9792,7 +9794,25 @@
         "verdict": "approve",
         "scope": "Public editorial proposal and primary-source text only. Source-scope corrections applied; final technology locator further limits enterprise context. Native values, source export, writer payload and release permissions excluded."
       },
-      "next": "Await actual exclusive native turn, refresh/reconcile and review the still-unwritten plan, write/reread exactly once, then source-only Dataset Atlas publication with normal PR, CI, Pages and actual web/HTTP/MCP checks. Dataset Providers needs no D1 import."
+      "next": "Same-head full review/CI, normal merge and Pages, live provider-page and Atlas check. Then a TEST-first Worker data-bundle refresh (verify TEST, then production) that preserves the active code, assets, runtime, variables, bindings, secrets and access policy. Then live readback of the provider page, HTTP/MCP get_atlas, global search and MCP search_catalogue for dsp-dimenso. Static Pages alone does not complete search publication. No D1 import. Do not repeat the native write. PR1095 remains draft/local preview only.",
+      "native_write": true,
+      "native_readback": true,
+      "native_readback_at": "2026-12-23T10:14:54.166379+00:00",
+      "native_receipt": "ops/dimenso-2026-12-23/native-write-receipt.json",
+      "do_not_repeat_write": true,
+      "D1_import_required": false,
+      "published": false,
+      "native_preconditions": {
+        "fresh_provider_source_matches_frozen_plan": true,
+        "public_plan_and_payload_hashes_unchanged": true,
+        "provider_alias_domain_duplicates": 0,
+        "native_preflight_cells_to_write": 21,
+        "native_preflight_conflicts": 0,
+        "actual_native_readback_differences": 0,
+        "four_blank_neighbours_unchanged": true,
+        "prior_providers_preserved": 9,
+        "native_visual_review": "Google-rendered Sheet at 100%, hidden in-app browser; no additional edits."
+      }
     },
     {
       "plan_id": "WP-20261223-atlas-hmgma-results-01",

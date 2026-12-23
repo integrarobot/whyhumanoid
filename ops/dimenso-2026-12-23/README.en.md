@@ -1,0 +1,9 @@
+# Dimenso: actual provider publication
+
+This batch publishes one source-reviewed commercial data provider, `dsp-dimenso`, through the existing Data Supply taxonomy and canonical `/datasets/providers/dimenso/` route. The supplier-attributed excerpt, collection permissions and privacy statements remain provider claims. Collection-dependent signals, null unknowns, three primary sources, the 23 December review date and explicit not-yet-verified facts travel with the public record. There is no new dataset, quantity, benchmark, deployment, recommendation or regulatory-compliance claim.
+
+The immutable plan from PR1096 has been written once by the native writer and read back with zero differences: 21 values, four blank neighbours preserved and nine prior provider rows unchanged. Only the new row's existing body formats and the append filter range were extended; no other row was restyled, no table created and no schema changed. See `native-write-receipt.json`. The public Atlas was generated from that actual source, retaining all 49 resources and 91 quantities exactly. Private exports and payloads stay outside Git and Claude.
+
+Normal same-head review and full CI must pass before merge and Pages. Dataset Providers has no D1 import. The existing HTTP/MCP `datasets` Atlas loads the public snapshot, while global search and `search_catalogue` use a Worker-bundled provider copy. Completion therefore requires a separately guarded, TEST-first Worker data refresh that preserves the active runtime, assets, bindings and all existing code, followed by live page, Atlas, global search and MCP readback. A static page alone does not close search publication.
+
+The Current process baseline Planner prototype is separate in draft PR1095 and remains local/preview only. None of its source or fixtures is included here. No supplier contact, customer data, newsletter, payment, OAuth, permission or D1 changes belong to this batch.

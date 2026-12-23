@@ -11657,7 +11657,8 @@
     "/datasets/providers/mecka/",
     "/datasets/providers/toloka/",
     "/datasets/providers/rocknwool/",
-    "/datasets/providers/aktoria/"
+    "/datasets/providers/aktoria/",
+    "/datasets/providers/dimenso/"
   ],
   "wiki": [
     "/wiki/",

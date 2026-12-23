@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-12-23T10:20:41.595073+00:00",
+  "source_exported_at": "2026-12-23T10:14:54.084Z",
+  "native_source_modified_at": "2026-12-23T10:13:38.359Z",
+  "atlas_sha256": "7b84c193e7ab695943df657dd7ab6197dc6d4c178d4a65bd77cc5cad1eee4cbd",
+  "previous_providers_exact": 9,
+  "providers_after": 10,
+  "added_ids": [
+    "dsp-dimenso"
+  ],
+  "resources_exact": 49,
+  "quantities_exact": 91,
+  "resource_counts_exact": true,
+  "public_schema_unchanged": true,
+  "native_cells": 21,
+  "native_differences": 0,
+  "D1_imports": 0,
+  "public_record_verified": false,
+  "task_id": "WH-20261223-DIMENSO",
+  "plan_id": "WP-20261223-dimenso-data-provider",
+  "public_plan_sha256": "012751b953e8a640bbe455a976c63b3fc608e1af6f5ed89285ad580914dd39c9",
+  "private_payload_sha256": "d8e5e93356e17eb2db8c65693438ee49229581ee5c8c08bd1ab20c8177eeaae7",
+  "native_readback_complete": true,
+  "publish_scope": "One data provider and normally generated public artifacts. TEST-first Worker bundle refresh for catalogue search; no D1 import.",
+  "planner_scope": "PR1095 remains draft/local preview only; not included in this branch."
+}
