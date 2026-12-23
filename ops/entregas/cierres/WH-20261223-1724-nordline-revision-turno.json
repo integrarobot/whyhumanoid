@@ -1,0 +1,28 @@
+{
+  "id": "WH-20261223-1724-nordline-revision-turno",
+  "tarea": "Incorporar los casos contrastados de Nordline a Deployments",
+  "origen": "Encargo de Javier, WH-20261223-NORDLINE-DEPLOYMENTS",
+  "fecha": "2026-12-23T17:24:42+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex; Claude en la revisión editorial pública",
+  "cambios": [
+    "Revisadas 23 pistas: 17 casos nuevos y una ficha ampliada preparados con 20 evidencias; ARA retenido y ejemplo virtual excluido."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR de revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1115"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin escritura en el maestro, importación D1 ni casos nuevos publicados."
+  ],
+  "verificaciones": [
+    "Revisión editorial de Claude aprobada; simulación con el normalizador real y datos anteriores conservados."
+  ],
+  "pendientes": [
+    "Turno exclusivo ocupado; congelar el plan contra el maestro fresco, escribir y releer, revisar, pasar CI, comprobar cuota, publicar y verificar web/API/MCP."
+  ],
+  "siguiente_accion": "Codex retomará el lote cuando le corresponda el turno; ARA seguirá fuera hasta resolver su clasificación."
+}

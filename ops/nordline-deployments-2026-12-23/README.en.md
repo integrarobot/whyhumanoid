@@ -15,6 +15,7 @@ Planned projects remain announced/planned, launch demonstrations remain demonstr
 ## Review and validation
 
 - Independent Claude review is limited to this public-source packet; it does not read the master, verify native writes, execute tests or grant release permission.
+- The [editorial review receipt](review-receipt.en.json) records the approved research-file hashes, local simulation scope and actual unapplied state. The [blocked-stage delivery record](../entregas/cierres/WH-20261223-1724-nordline-revision-turno.json) preserves the next action.
 - The local candidate is run through the production tab normalizer and case grouping. It appends evidence while preserving previous values and all other tabs. Robot-class projections are proposals, not changes to production, and must be reviewed before release.
 - Master, pending plans, Other Robots and the actual public MCP entry points were checked for identity and source overlap. Existing public case links were read separately. These checks must be repeated against fresh state at the writer turn.
 - No private workbook, native positions, source-row pointers, credentials or private plan payload is included here. The actual workbook write plan is not frozen.
