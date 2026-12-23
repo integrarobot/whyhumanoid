@@ -1,0 +1,45 @@
+{
+  "review_id": "WH-20261223-NORDLINE-DEPLOYMENTS",
+  "reviewer": "Claude",
+  "verdict": "APPROVE",
+  "reviewed_at": "2026-12-23T16:21:12.372303+00:00",
+  "scope": "Public-source editorial packet only; no live-source, private-master, native-plan, runtime, CI, quota or release approval.",
+  "research_files": {
+    "review.en.json": {
+      "sha256": "5b512038c9c5824517480dd3bc04b0439fa5035f6e3048ba2108ab8ff0ca4238",
+      "bytes": 49380
+    },
+    "decisions.en.csv": {
+      "sha256": "fa5c5f1798cda4060a2b1a92951ef55c3752b0bfa66033e333ae241d226f1369",
+      "bytes": 6727
+    }
+  },
+  "material_dispositions": [
+    "ARA held outside native/import/public counts pending technical/catalogue classification.",
+    "Heavy Picker attributed only to the vendor, with the exact source paragraph; operator row retains model not disclosed.",
+    "DHL evidence appends to the existing global network, with no second installation or summed fleet."
+  ],
+  "candidate_validation": {
+    "kind": "private_local_simulation_using_production_normalizer_and_case_grouping",
+    "new_cases": 17,
+    "improved_existing_cases": 1,
+    "new_evidence_rows": 20,
+    "native_cells": 940,
+    "previous_values_preserved": true,
+    "other_tabs_preserved": true,
+    "classification": "Proposed entries only; in-memory projection is not a production class review."
+  },
+  "actual_state": {
+    "native_written": false,
+    "native_readback": false,
+    "production_imported": false,
+    "new_cases_public": 0,
+    "frozen_native_write_plan": false
+  },
+  "remaining": [
+    "Exclusive native turn and fresh deduplication/boundary/options/table checks.",
+    "Native contracted plan, connector write, exact readback and independent export.",
+    "Exact-platform class and public rendering review, exact-head CI and quota gate.",
+    "Reviewed publication and bounded import; public web/API/MCP readback."
+  ]
+}
