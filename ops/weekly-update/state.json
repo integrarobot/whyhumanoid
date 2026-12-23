@@ -9794,7 +9794,7 @@
         "verdict": "approve",
         "scope": "Public editorial proposal and primary-source text only. Source-scope corrections applied; final technology locator further limits enterprise context. Native values, source export, writer payload and release permissions excluded."
       },
-      "next": "Same-head review/CI, normal merge/Pages and live provider verification, then TEST-first Worker data-bundle refresh for global search and search_catalogue. No D1 import. PR1095 Planner prototype remains draft/local preview only.",
+      "next": "Same-head full review/CI, normal merge and Pages, live provider-page and Atlas check. Then a TEST-first Worker data-bundle refresh (verify TEST, then production) that preserves the active code, assets, runtime, variables, bindings, secrets and access policy. Then live readback of the provider page, HTTP/MCP get_atlas, global search and MCP search_catalogue for dsp-dimenso. Static Pages alone does not complete search publication. No D1 import. Do not repeat the native write. PR1095 remains draft/local preview only.",
       "native_write": true,
       "native_readback": true,
       "native_readback_at": "2026-12-23T10:14:54.166379+00:00",
