@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-23T14:12:25.732127+00:00",
+  "status": "native_source_matches_reviewed_publication_backlog_queued",
+  "scope": "Dated daily native master reconciliation; no product mutation by this cycle.",
+  "source": {
+    "tabs": 75,
+    "visible_headers_exact": 71,
+    "business_differences_vs_latest_published_owner": 0,
+    "volatile_financial_cells_excluded": 305
+  },
+  "published": {
+    "preview_tables_exact": 12,
+    "CE_profiles_exact": 263,
+    "dataset_atlas_exact": true,
+    "arturito_native_REST_MCP_fields_exact": 47,
+    "dimenso_provider_fields_exact": 25
+  },
+  "radars": {
+    "grok_received_through_seq": 292,
+    "current_events_assessed": 14,
+    "historical_agent_source_recovered": "Google Antigravity robotics18Dec; no fresh23Dec launch claim",
+    "AIM_tracker_pages": 20,
+    "AIM_snapshot_records": 381,
+    "AIM_new_records": 3,
+    "AIM_Atlas_reuses_existing_owner": true,
+    "AIM_JPMorgan_excluded_as_non_robotic": true,
+    "AIM_NVIDIA_article_unavailable": true,
+    "AIM_old_nine_pending_preserved": true,
+    "agent_sources_recorded": 17,
+    "technical_fingerprints_exact": 5,
+    "monthly_external_source_still_failed": true
+  },
+  "technical_review": {
+    "model": "Enchanted Mirokai",
+    "linked_cases": 7,
+    "outcome": "Installed hardware/software revision mapping pending; current vendor features not copied into historical units.",
+    "next_review": "2026-12-24"
+  },
+  "native_followups": "Queued behind the current exclusive owner; no duplicate Fauna, UTMB, Atlas, Arturito or Dimenso execution.",
+  "changes_this_cycle": {
+    "native_cells_written": 0,
+    "D1_imports": 0,
+    "Worker_deployments": 0,
+    "subscriber_sessions_claimed": 0
+  },
+  "limits": "Public field parity is not physical validation or a full audit of all original sources. Current Daily stories are assessed, not all incorporated; pending catalogue facts remain separate from sent editorial status."
+}

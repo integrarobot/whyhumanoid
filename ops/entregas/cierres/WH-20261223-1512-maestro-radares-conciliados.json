@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261223-1512-maestro-radares-conciliados",
+  "tarea": "Conciliación diaria del maestro completo y radares del23de diciembre",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid",
+  "fecha": "2026-12-23T15:12:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Conciliadas75pestañas y71cabeceras nativas;0diferencias editoriales frente al último propietario publicado,305variaciones financieras excluidas.",
+    "Verificadas12proyecciones públicas,263registros CE y AtlasDatasets. Arturito47campos y Dimenso25campos exactos con REST/MCP.",
+    "Registradas14evaluaciones actuales y recuperación histórica de Antigravity; AIM20páginas/381identidades,3altas revisadas sin duplicar Atlas.17fuentes de agentes registradas,5huellas exactas.",
+    "Sin nuevas escrituras nativas, importaciones D1 ni Worker. Cola y candidatos cedidos preservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Arturito",
+      "url": "https://whyhumanoid.com/deployments/tienda-inglesa-arturito-demo-2026/"
+    },
+    {
+      "etiqueta": "Dimenso",
+      "url": "https://whyhumanoid.com/datasets/providers/dimenso/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: auditoría y conciliación documental; ninguna nueva publicación de producto por este ciclo. Publicaciones previas verificadas y conservadas."
+  ],
+  "verificaciones": [
+    "Fuente10:13:38.359UTC inalterada en lectura final; fuente75pestañas igual al corte del propietario Dimenso salvo cotizaciones.",
+    "Native/REST/MCP de Arturito y AtlasDatasets exactos;263filasCE coinciden con la proyección revisada.",
+    "Tracker público actual20páginas/381identidades exactas; portadas del lector estaban retrasadas.",
+    "Registro técnico17fuentes, TheRobotReport sigue fallido sin baseline mensual."
+  ],
+  "pendientes": [
+    "Turno exclusivo China vigente: no adelantar Fauna, UTMB, Atlas ni otros candidatos. Las14historias revisadas no se declaran incorporadas.",
+    "Conservar los nueve pendientes previos de AIM y la auditoría de originales fechada16dic; artículo NVIDIA sin lectura completa y contraste mensual externo pendiente.",
+    "Mirokai: mapear revisión técnica instalada antes de trasladar capacidades actuales a los siete casos."
+  ],
+  "siguiente_accion": "El propietario China cierra o cede conforme a la cola. Codex revalida fuente, cuota y planes al recibir turno. Siguiente revisión diaria24dic; no contactos ni ejecución física."
+}
