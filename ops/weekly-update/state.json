@@ -9785,6 +9785,54 @@
         "scope": "Public editorial proposal and primary-source text only. Source-scope corrections applied; final technology locator further limits enterprise context. Native values, source export, writer payload and release permissions excluded."
       },
       "next": "Await actual exclusive native turn, refresh/reconcile and review the still-unwritten plan, write/reread exactly once, then source-only Dataset Atlas publication with normal PR, CI, Pages and actual web/HTTP/MCP checks. Dataset Providers needs no D1 import."
+    },
+    {
+      "plan_id": "WP-20261223-atlas-hmgma-results-01",
+      "plan": "ops/weekly-update/plans/WP-20261223-atlas-hmgma-results-01.json",
+      "editions": [
+        "source:2026-12-16:atlas-hmgma-results"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 4,
+      "cells": 158,
+      "private_cells": 158,
+      "public_plan_sha256": "3413a856dad014d40ae491832cf5f88e339784b28f6cc66b034f2f528f3a34c2",
+      "private_payload": {
+        "sha256": "c00525cd0263153363f4ad98d7228216383935f9b6958dce013ccd5eac5bd574",
+        "channel": "Private local writer payload outside Git"
+      },
+      "scope": "One additional Boston Dynamics source on the existing Atlas HMGMA sequencing pilot. Three measures and one results milestone. The speed objective is a target. Preserve all prior evidence and the undetermined hardware version.",
+      "source_basis": "2026-12-23T07:58:35.034Z",
+      "preparation_required": true,
+      "preparation_request": {
+        "sheet": "Deployments",
+        "columns": "A:AU",
+        "slots": 3,
+        "history": {
+          "sheet": "Deployment Updates",
+          "columns": "A:Q",
+          "slots": 1
+        },
+        "reason": "Another batch holds the shared native writer turn. Row positions are provisional. Re-read both tables, check IDs, source, versions and task, then rebase the unwritten plan with a fresh editorial timestamp after review.",
+        "preserve": "All prior records, history, options and formatting. No change to other tabs."
+      },
+      "local_simulation": {
+        "synthetic_projection_only": true,
+        "native_write": false,
+        "production_import": false,
+        "previous_case_records": 6,
+        "simulated_case_records": 9,
+        "new_cases": 0,
+        "new_history_rows": 1
+      },
+      "editorial_publication": {
+        "pr": 1099,
+        "merge": "ce1c87d47fb747f80af3e5ee2a933eefbb9a80f8",
+        "pages": 51285952782,
+        "verified": "2026-12-23T08:26:30.354Z",
+        "scope": "Public pilot chart, model page and matching editorial JSON only."
+      },
+      "next": "At the exclusive turn, reconcile and review the prepared plan, write and verify both tabs, simulate and apply deployments then deployment-updates with quota checks. Refresh the catalogue and check the same case in the website, API and MCP."
     }
   ]
 }

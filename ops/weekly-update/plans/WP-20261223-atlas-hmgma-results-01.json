@@ -1,0 +1,1256 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261223-atlas-hmgma-results-01",
+  "created_at": "2026-12-23T08:01:59Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-23T07:58:35.034Z",
+    "preconditions": [
+      "Conditional append positions only. Reconcile the current writer queue, live table bounds, headers, source, identities and blank destination rows before writing. Rebase and review again if occupied or displaced. Preserve all prior evidence and milestones."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-16:atlas-hmgma-results",
+      "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+      "title": "Actions and Agents for Long-Horizon Work",
+      "published": "2026-12-16",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "atlas-hmgma",
+      "edition_id": "source:2026-12-16:atlas-hmgma-results",
+      "order": 1,
+      "title": "Atlas sequencing results at HMGMA",
+      "link": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+      "new_information": "One manufacturer evaluation, three measures and a single milestone. Speed remains a target. Preserve pilot status and the undisclosed hardware version.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Atlas case /deployments/bd-atlas-hmgma-rmac-2026/ with six evidence records and six earlier milestones. Retain the same task and site."
+      },
+      "ops": [
+        "op-001",
+        "op-002",
+        "op-003",
+        "op-004"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "atlas-hmgma",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 818,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "c1ba08f8f2e8fb4037067666a1af6dc662b7b16e90d6397806604a5306260c3c"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "caff065ba633dff58db55d5e112b8a7c2b8af0bcabb4d6bcae5780a73d794621"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0db147d0e34118f4d478b3ca37390ba63c234c1a78655d20acf11d08d6155d1b"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1eda7dbd1a6e53bb13909425a9f90bce88c98af4d39085664f4e180fa73ed621"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9ab9e930c9800fea95caef0733a42db01d2b7d6c44b9458293f9b5158350e4a9"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "daf1df6c38ec5225f0d78dfea90ffc55d73e41e9cd00ae101dc2d4ee0ae8e483"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f01db6d9be5bb28d1e98c337606369bbc957538cc4a5c4b760b669c41f47280"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36b2a430dc27acba37aef6de48a6df6f0f26dfa0666ecffc709d19afa9335355"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "33afe587e481fc4252290f6f6dc151b74f0fe94351496b2c98840c0d9cb9f86f"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3a0079cd14303cd1fe888760d91bef65c6f28d4e0f5047ace774759e58ea6acf"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f2880edc373e88c8aec820a159a1910f4c84c68bb5b98d8fb376e18c1ec6f9e"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f518b3ee9d8c2b79cceca6db4cf607b4d745fad9291c5bf9f25f627d6f0a3f9"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af18f2291a054d99b72462e073de2f768ff8bf0ee7bfdbfea99c9f5c29667c41"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "82bbff2a495041cf78876b70f42b4b66d91af3c1560d3e3ba691c6ec77988c7b"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "85f0a490c5a0c32cfcb2340add3143912fa4286b8652d2e692a3eb3b31fa096f"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b533dee86c9381b12bcc87e5f35475f505c281d583a9419a4cc156885bae1ddf"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b19ffb2fc4efd607094dceb82c531ca2248bd7e282d2e9688f42969d5367a43"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3e2354fb440f5c17ee80fe977bd784ae5c01fc0dc8e69f93fbf9a4255c757828"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06374ba4f023bc30c5d3ca97eac03e3636a1ee6dfaa1553817b04e4340442bfe"
+        },
+        {
+          "column": "S",
+          "header": "observed_start",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8fc39f407e327bba18877b0941903c2b7c37e7c63d69381da60beec0969c95e2"
+        },
+        {
+          "column": "T",
+          "header": "observed_end",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bad530e09648672ced8537d9754e9c715d8a5841813428298f2f49cf51d77a89"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bc9f63810cfead72763a351459b5362165879e475eb71a14baf8c099f7e12828"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "811d551d14458fe68424bf979ad004c9d46183eab412862779cf3aab18775bb1"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1eb80915c8c229d9d2ac79707067deadee16c0250c9636add4d4ca1bfaf81b5a"
+        },
+        {
+          "column": "X",
+          "header": "workflow_from",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "521c94534306cc06bdd877bba618d51e5efbbf44867c23f04905db14a0281eff"
+        },
+        {
+          "column": "Y",
+          "header": "workflow_to",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95ccf72066698c563ef0513f5166a5ed5ac60e77c289d71259542a585247b947"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f5038787e292b3c951940824a2da529a431509af5ff5b3dd86765f111283ac9"
+        },
+        {
+          "column": "AA",
+          "header": "metric_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e033efd673dd5a8d5456016277d3fded44157f62c7cd0982dd233be8d251f2f7"
+        },
+        {
+          "column": "AB",
+          "header": "metric_operator",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a3ad2aea80310225b7aaa9fd39fbe6b683bde2e88a9a145c91a1f5cd4c3adca"
+        },
+        {
+          "column": "AC",
+          "header": "metric_value",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9e36522b6f8c55d76e07f18ea7e70d054f519eb5ca02ffffbf74fe0609789094"
+        },
+        {
+          "column": "AD",
+          "header": "metric_unit",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "efef86ee64169d8c816d3e8018763135612293d9c5f0599aa796e2fb903f696b"
+        },
+        {
+          "column": "AE",
+          "header": "metric_period",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc5eeff56f6698ea8ba0fdf703664ce0346e2772e7e0b7bef9079eda9f0a7a0b"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "31a8259d56ef84386d3a12b9132448e28c4a6d957dc5f7bfc9dc2ac6c4e9486c"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8937e2d32703a58dba4e9b0045855471f9412ef1da60d63e82ecadad65900337"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9b607320e29d38ddf40d31f8cc1a057ecb1bc3d987f5433b249d5278ff2a481a"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab76579978873226690020d290594c251b6d4a99b274940c4862a56bca968982"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a77597aeca30738c46b6bce68486a5678a32ca4109edef0ebaaf8aa0dc5b04f7"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "01619a9d3799892d2dd5717d21cf2b28f3e1035c07cc28345d249c0dfcb78c18"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1048e41b2d9ff83e13a9bb7e691017d4f3ea6b0206dbf222384fa90e6e2ad609"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5d07daccbaae0ff784a71c3fb2a8fe821c8d74e0b45515f16680c26815d39924"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "32401ef34d7c79f505fe968c2507561960b182bf51eeb0efb63f399820a6abb3"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "272ba2f49f9a68a9ae6fb12a33fbc06493493b0fd1b18b2a7c0534a5ca2d61ba"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b4d3d67792aa4ef4d43d67856ce3a20b7162eb3fcd509980bfdbeb0852b490f2"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc54a652cfe6ded2c5ef23e4d07e771eeeae6dd044a7a36d1b7125fbb24d06dc"
+        },
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eca0082228352fd9d1037ddced8254cdd1cb80e9bd365409418bf540f1411287"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec3dc0bf494e42438a2924520d23c43ab3270a79995a0840f666a5d1782083a3"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3bcffb10d65002da39a8ed870a483977ac4aa0dd2faec27e654e6b268a63d560"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc3c31baffdebf0c12c2520b15804af7750f8787b31154606eea3aa0458621b4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+          "publisher": "Boston Dynamics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "atlas-hmgma",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 819,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "c2f0e0c01335f863214b184298f3f130f7484d4785c1b46466f0d5b3c9f5a9ca"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5a5260ac251ef883dadcd7eb4e2c5f61a14661bebd0efc5348bf83ecbc8a3376"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "34b2732b3f59a7bb01bde446fd534028366db1cfdddb2ce14d74c29a6870f09e"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0aac42863a58bad4c9149603a42836683cb6611cf0c9a30d3f092c8ca6961805"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "15feba06ef27d51bfc347e359ad722d204dd11553978a15456ce522387f73c94"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4d949c9d77d712700dab3a2b9a36083453682681c7cf4bf3029c98d2f4ec4194"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d987f4725dd893eae4e32cdfe2193feb877914330cd37f65f35d965492bf995a"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ebf5453c38afbb7084baf0848e60ec21c6c1da39d94d6df7e3239f18fdf5b7d3"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f34f3112c9d0f5c8fba8bc7df3dd298d5635666bed60d415a202d5a8675d6749"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7db6c8b0f3a9548f124b3433399471ea8c04530c363158dae335d244f2e7eac7"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5bcd90362d0fb3a2be6220fe0bb8b1ea6b4a7a6b4859c40553eb9ddc31012dba"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f781a2896e146db01f6a93d7e5d078a26167161849bb32dac6b91ed9e4d3366f"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62d24df7da7371885681cd3b80a26d56cd48dce5d503a0ebdc14b82b4a052c6d"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6647b4ec69f0f3fd49d84104d655ed6ac3bb9b8b03d8f7f601afe75483b06fbd"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "82caf333dabbdc48f6f7e7aa89fb22085163e1ad92e5b514c5faa0525c0cbbcc"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f9a7bcd5b321e05c61c5fc537814156e4b3c14464ddc06c69773356ada3f3466"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "31e099ebffcf71fe724e4636d91b73625d9d27b0cb417e6a719262d85915bee1"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "503c07424a04fe051312f5a90b0a642468ecb9c61d07049255de3e57c5def11a"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1ce919b5df561e7f955476e2e7d25d97f6e7845e9a69633f77c921ac971b4208"
+        },
+        {
+          "column": "S",
+          "header": "observed_start",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42ee952dd8a8444deb5f7ce00ad3b7a4f3a4f6376d66dee96cbaee47dde5c510"
+        },
+        {
+          "column": "T",
+          "header": "observed_end",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba862a5f191fd92c53de0becb7dac7d0c624ba92713b590bceb6ae86c51f60f9"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61435bc1b657325f175a248d4792136254e2ee890ee99cec976d5d4c35d0b5e2"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "680ed5b8c3cdf475e1fea9bd2d34165d4397677632bbb804b911f0df1336bdde"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9eca5b91b5bcc1f190aabaac194c1d78194d9d407c370e61ebb49af3a6fab5da"
+        },
+        {
+          "column": "X",
+          "header": "workflow_from",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7679bc4ccd54772ce36a9340b34bc0b0a0c1eb702302834bf99b693adb48d18f"
+        },
+        {
+          "column": "Y",
+          "header": "workflow_to",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a8ae35250e3c03a688ea4b8b26b23bc4e79dcb9e8724e692e4b65d0bcd377d9"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61b4050c60c80b6d7507d963e626de37c95e6590a45be1fe8284823cca8bf0c4"
+        },
+        {
+          "column": "AA",
+          "header": "metric_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "492ad7725866fcdb951d4d8766b9949388b26891d1a9f0cc4709508a02353c63"
+        },
+        {
+          "column": "AB",
+          "header": "metric_operator",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6f7eb3dabfbc211e2f7a31cd9209de5b09c5693cc232964ba0eee4c4048dd6a"
+        },
+        {
+          "column": "AC",
+          "header": "metric_value",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "66da0af8f7db0162397b9e2316e1a720e06e132ec6aa7fd75d289f5350bf05da"
+        },
+        {
+          "column": "AD",
+          "header": "metric_unit",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c5d5ee6eb6791eefd179474b56b872b38d3cc20c540f32b688f16fb2d76802a"
+        },
+        {
+          "column": "AE",
+          "header": "metric_period",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07de4419c9df38c13de3ef7a6c95a708ffbc864d3df43c8c6339df7609741a10"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6899e77c799e2a93b414895f2b5b1ef092422b4c7870519ee5ba371c5808c167"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "707036497848606a40fff0176c1fa3d0a07f4b6aadaaa04a507a9167d429e71e"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b75e83953cda9be0fc4b26e78a699bbf84de9f36fe73cb85243918bea8b45f27"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aa26fb28d457f3d03077acd949eedb64415f6b4d5bb8377bc05f809fc13c8719"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d1ca1e9313c886fdb657ccb2b542c7d10c324cca5bfede2787fa8cc6a7bd6cd3"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3fdc2cee29b77aa50bc5284a2d1efc05fee7c3f6cf1df2f335b63340672343b9"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "88a2eb1ab6690e9c5f3d6cd26e3d3dfeec66958bdcee0f87bb518435105e3b9d"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc2865f2e43a69c5d213a984586b6a35b1d1e7d64c9e91aec621db45e81fc841"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "940fb2d537e499086968b3514973ba7b5201f38f31d7013cea6b2c40c0d6da31"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3fb0e9f19b50f75b1beaa76f144b853a16f4985df11502d640e3a6ffa95a69b6"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "db50fd6b51ba85c0c41c0039a9613d5bc5ae3336d073ba91cc79700798805df3"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "477db7fc4ff6513f52a953b0518dd74890b1fb52cbf0170066d213002990d2ba"
+        },
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e681e021494cf2d38c6d5de3effe0b87bfb9cce40cde569051a079f854f9ecfe"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "921bda54f8c6de3a6d2d6514651cf4c6ed8651b34d88e58a1c060eeda313b345"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d84b0ea56c749d2eca21614282b1af4b932e2f5be3c3715dfe5d3778ecc9f5a3"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3d8b57332e79299c34e38cecddb1416abfad7ff7f075294dca6724acb39417d"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+          "publisher": "Boston Dynamics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "atlas-hmgma",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 820,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "86f02c65f39bb74737914f4b81cf72e70dd1a514996030517842c94d185037aa"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0e67c0472e4f836e6faaa8403ba0e68a520de234b994e868b0aa930e3df7cded"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8da3e7d26deb172b8c60ecd0ef8fafe33719a773a3ca0881c4f65d1d63bbb063"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "92510d991450033516f630f483f81f6f9352582409dc60889a8e1cb19e573da5"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3bccc03de1bac0975ed58bae6874b19e424b704158b03a211092725d7ca2f43d"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2cc945960327bca9b152d45d1b8f7c01d962986d8e710a899379de98354da4a"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8c9f43c41c624f32d067a59337db252432a7ceed254eda4b7dc51a0f3fffbb3"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f0d413812e2ab0397a7eba1e3d0f2e11823db81e88045d3fe21b5454eae3e30"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0ba1147e204f2d514281c12bd5e0bbc355e48bed033e397b41ee6a9be117f946"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "10d2530a401f52fe6d3544f82d4078d7e0549568706c19d30cf13d260d0ed866"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "393ae2106dc9cbfee44494ebce5e3da5d8d71061279cdec50ee5344b4e97cc50"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "424877ac3bb722fae47dd50550ecccf8bcf25ecb5f5947802cf2a0572417ac65"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "149b2c3274e604c0e6dc4645e4f0a300e7ffdaec4c9858f7cab537a1056b0a18"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "89ce2181b630cf1d331aa4aaef7743571e54217211de68d6addd068a8311d59d"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "03d793ffec1d6999222aa0f4ec3d9cbe6e98a83a448176bfccfd3a200d785afe"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3f0b9b74f2a0aab1ae9e1c677425e79d291b38480d2a337f8798e73bc9259de"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00fed33ef95b76c567175523d86424974973f57f96ba10f7606441d9602ede90"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fb9c0c3625177e81c0e254e8be815ae0b1b7698b8da05b994249948f18253a20"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "769b41266f121c5d7f8ffa628ab8e6e1ce4026dfa77285c11e0b753bcf5420c4"
+        },
+        {
+          "column": "S",
+          "header": "observed_start",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bd693a207d7682edc2f5d763dc1b45f9aae9598529340e8e86ec0acfdd17c17b"
+        },
+        {
+          "column": "T",
+          "header": "observed_end",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "577fba681647dd66ca7cd4ae2ef6e30be192b2b7b5facc75f06ac5ae466e2d9b"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "09bfb456761815fdb738f64833a87b5f4cf21b6d7ab2f83a7adf7ac5d86f7cae"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50e3c2ed5831a136980531a45801b79f12b2ecd6b11a75990d7d2a9893ea3c0e"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c6189f38d037fe2a153e7b1d31c03b10ae90790d710fff7f8a73538de9937b8"
+        },
+        {
+          "column": "X",
+          "header": "workflow_from",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9bcaecc2141bc89f2a2038df398cc7a9ff9a5cc96c949932861b2aa211daf3ff"
+        },
+        {
+          "column": "Y",
+          "header": "workflow_to",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "86ed675cc5686e68ff47de70c4acabca35b61208140f121c7975449894dc1a38"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e210bb43e3c4185dd266afa7527643a2b6d71e7327609c3676eaf562ca8aad1"
+        },
+        {
+          "column": "AA",
+          "header": "metric_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "189b22935947d206b15ac3c9544728064bee6ad5dfb05e4d788675df8dcde8f5"
+        },
+        {
+          "column": "AB",
+          "header": "metric_operator",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6ecc0132333edd75aed26f147ca2890e316742ebf5925e5b5c2c5ecd0c0cd667"
+        },
+        {
+          "column": "AC",
+          "header": "metric_value",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e28c21072de00b09712d943a6c329c677f1766e8d89f0a23ba5618d83bb25b8"
+        },
+        {
+          "column": "AD",
+          "header": "metric_unit",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "16480e1ec2743db929c49c5314f083900d7baaa536516b30c6efcc194c3bfed1"
+        },
+        {
+          "column": "AE",
+          "header": "metric_period",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "73f499e6ff555f57a504f2b9161a27f4df996bd8c6e58003bb23d79ec9cc7540"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e8f277e299ea91cae9804aa59a36dfe05882bed524886ed488068c79d875b61"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a2f52fb00a37133cf53e39590b974e77d84054fb7fa6c36eb95be598cf33ccd1"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "78e854e29a34f4165bb50592e2c15d2994d189209b356cafb9fe1dba427d412f"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0d10b83978e89f0cde02a85357557e6f177912064db170f7b91fcd3e57d8e491"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "10bded1d4a7898134b7f1b2cfd5bfaea0f6b0a3dcc9bfe64c82c226399f439f6"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f976216d19fc5d1bcf7a6e0020b84131a70ed4b934457418d6b4d2d3792f0f83"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d066f0c19b8782b786b3915150b2c13ae9c388dc98b010c026a0df29c41410f5"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23295056da29c28d604da6da939633bd6433fd38715274822004064a9d7f1c08"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4891ddf9d69b02323fbb979611b896a5f81b6fd55b169f02cca8fd819ec35b75"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea9800966aa3ded78bf4c7e9dd4243d290ff854a39680cc6358a974d8ab20046"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6a6c0fc7a9295dd7896a07569aebb8df16c1676eb1e34423f34e78fcc0d0187"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eac75403062e4a53555be79d1e72f99e29ce7ee364f076a02e98f31eb3f3db3f"
+        },
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a41166200d0f1c9f7cb175271426ecfac8f1df98f2b21afa1d6dca95b290d189"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "359f8a25493f5002af3fa199fc61d9d2d9d7f7b4f18e7abc706665f7f995e7ab"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5eb76fc5c1262ac19e5ec783a05f130f61ad703df0668a658e4d9c81a0610e68"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "84f43ff257a55b4b7b8985195db5d376f52681b5fdbe3f0adec0a45122e7078a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+          "publisher": "Boston Dynamics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "atlas-hmgma",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 351,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "d93777370d1a9e1197d9f925bfa3a725ecc6332fd59960f16e7f80b8225a5a29"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba2ab77ad7de563822fe6d23c993239102ad29cecb435daa2ead52d2f568dcff"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6165e162d7a44c56b1203711e6ac68e4e24024115c753a988c2d4f729bafd6fc"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d213c63312d5901d9a67d2eca9e2a7563646a7ae87d9ac58010a7454281c3dd8"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "439a7584d63068b2d471702228172a773439eb093e32e3b2c635aff9a221b7de"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3bbd4cbd851a9c6bb4d4904a20ddc94bc8df9acc5469a4cb2e1637e35a6c9e0b"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "44ff3453fd1b58a645d61034c01d296ba062023ab2b78274970b2c1c201190d2"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ddb750d78ebc21335a530c2a21748bfe36aceec46122d2355664283638f7013c"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae6a2ee5669cfedecf58c0583e19992496fdf9fe50ff8b5da959e7ac82af4f7b"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bc39793913ece7c8664631723c6157b56b8e65b8feb0e3c4658cf11e76d5ed1a"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da861914ce9c8b457cd69c9af8f9dea790b7a4829860370060f5328745ad4be7"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e4e186592f8f9715d0742079af3167bbcb9211d22a4dd6964787c66e3a03393d"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2ed89a03f64016b94028d691d322353d837950bf817eb512776f91c51c768570"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "375733bb73a5cde4f767fc697eb0d89632009971c06920370cd5a3f57b410617"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "22d99a69a7fdfb8e8c7c5e8f950eafbd04ec55d3e3c807bce90d1642bd76b6a4"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c2a65c0e5dc78617586f2dbe50a9484b7c1e4040d0cfa712c733296c6bb7103"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4d9bd4cf1ade878916c8211704413717a25601bce0f9a06d00241ce62cb2cf41"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f73fc8e4e79e2cc1a5af00690500b81b537e49754c963d979ec0c19248dcaf6"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+          "publisher": "Boston Dynamics",
+          "published": "2026-12-16",
+          "reviewed": "2026-12-23"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Retained by the authorised native writer outside Git.",
+    "cells": 158,
+    "sha256": "c00525cd0263153363f4ad98d7228216383935f9b6958dce013ccd5eac5bd574"
+  }
+}
