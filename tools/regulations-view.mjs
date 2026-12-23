@@ -145,8 +145,21 @@ export function renderRegulationsPage(model) {
   const html = `<header class="reg-head"><h1>Regulations and CE</h1>
 <p class="lede">How CE marking, EU declarations and site assessments fit together for humanoid robots, the CE evidence found for each model, and the references to screen a robot for its market and use.</p>
 <p class="reg-meta">${model.records.length} models listed, ${reviewed} screened. Not legal advice or a certification.</p>
-<nav class="reg-jump" aria-label="On this page"><a href="#ce-explained">CE explained</a><a href="#models">By model</a><a href="#references">References</a><a href="${SAFETY_LINK}">Safety &amp; Standards</a></nav></header>
+<nav class="reg-jump" aria-label="On this page"><a href="#ce-explained">CE explained</a><a href="#deployment-checks">Deployment checks</a><a href="#models">By model</a><a href="#references">References</a><a href="${SAFETY_LINK}">Safety &amp; Standards</a></nav></header>
 ${explainer()}
+<section class="reg-section" id="deployment-checks">
+<h2>Before a robot leaves the lab</h2>
+<p class="reg-dim">Checked on 23 December 2026. These examples depend on the location, equipment and contract.</p>
+<h3>Can you ship it?</h3>
+<p>China’s ${ext('https://www.mofcom.gov.cn/zcfb/dwmygl/art/2026/art_4eb550b2111c437ba73954be696bd8f9.html', 'export notice No. 63')} takes effect on 29 December 2026. Check the configuration against 2B905.a. Its note excludes single-legged and bipedal robots that cannot be combined into a controlled system. Check integrated joints, software and technology separately.</p>
+<p>${ext('https://www.aa.com/web/i18n/travel-info/baggage/restricted-items.html?locale=en_US', 'American Airlines')} excludes human-like and animal-like robots from both the cabin and checked baggage. Ask the operating carrier about freight and battery requirements before booking.</p>
+<h3>Can you put it to work?</h3>
+<p>In the US, check the ${ext('https://docs.fcc.gov/public/attachments/DA-26-996A1.pdf', 'FCC equipment rules and conditional approvals')} for the specific device. Separately, a House subcommittee ${ext('https://energycommerce.house.gov/news/documentsingle.aspx?DocumentID=10006', 'forwarded H.R. 9129 to the full committee')} on 1 September 2026. That vote alone did not enact the bill.</p>
+<p>For a business in unincorporated San Mateo County, check whether ${ext('https://www.smcgov.org/ceo/news/san-mateo-county-supervisors-pass-new-public-safety-worker-protections-autonomous-robots', 'the local permit rules')} cover the robot’s sensors, degree of autonomy, battery and access to workers or the public. Ask the county about registration, fees and workforce planning before deployment.</p>
+<p>For traceability in China, ${ext('https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=47B53F742AD5665C919368CEACB79F51', 'GB/T 48541-2026')} sets out a ${ext('https://www.samr.gov.cn/xw/sj/art/2026/art_b7d2b3db7ce642debcbc6d2970a57129.html', '20-character robot identifier')} from 1 February 2027. This recommended standard does not establish a model’s safety.</p>
+<h3>What does home insurance cover?</h3>
+<p>In the UK, ${ext('https://www.tmhcc.com/en/news-and-articles/company-news/tokio-marine-hcc-international-and-adrian-flux-partner-to-launch-domestic-humanoid-robot-coverage', 'Tokio Marine HCC and Adrian Flux')} announced domestic humanoid cover on 29 October 2026. ${ext('https://www.adrianflux.co.uk/domestic-humanoid-robot-insurance/', 'The broker')} quotes up to £5,000 for sudden damage the robot causes to the home or insured belongings. Ask separately about the robot’s own value, personal liability, remote operation, exclusions and emergency recovery. Check the wording for your model and ownership arrangement.</p>
+</section>
 ${modelsSection(model.records)}
 ${referencesSection(model.refs)}`;
   return {
