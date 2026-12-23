@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261223-2125-research-notes-despliegues",
+  "tarea": "Publicar el método de investigación y sus primeras 71 notas en whyhumanoid.",
+  "origen": "Javier",
+  "fecha": "2026-12-23T21:25:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Research notes en Deployments agrupa 71 preguntas en seis temas. Las fichas y la app muestran qué evidencia cambiaría el juicio, con 17 cálculos diferenciados de resultados medidos.",
+    "Ejemplo interactivo de Dyna, notas para agentes y precisiones de Schnucks y Kirin."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Research notes",
+      "url": "https://whyhumanoid.com/deployments/#research-notes"
+    },
+    {
+      "etiqueta": "Simulador de Dyna",
+      "url": "https://whyhumanoid.com/deployments/#folding-example"
+    },
+    {
+      "etiqueta": "Kirin",
+      "url": "https://whyhumanoid.com/deployments/kirin-spot/#outcomes"
+    }
+  ],
+  "despliegue": [
+    "PR 1128, incluidas las precisiones del PR 1127. CI 51424957984, integración 9757d44dd6 y Pages 51429667278 correctos."
+  ],
+  "verificaciones": [
+    "71 fichas y 180 referencias cotejadas con la versión revisada. Las otras 339 fichas conservan su contenido. Directorio, simulador y aplicación comprobados en producción a 320, 390 y 1.366 píxeles.",
+    "Corregido el orden de navegación tras la primera ejecución de CI. Superadas las 285 pruebas locales de ese grupo y los controles de exposición de datos."
+  ],
+  "pendientes": [
+    "El seguimiento documental de cada caso continúa por separado."
+  ],
+  "siguiente_accion": "Revisar las conclusiones cuando se publique nueva evidencia comparable."
+}
