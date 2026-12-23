@@ -1,23 +1,23 @@
 {
  "version": 1,
- "snapshot": "2026-12-23T16:20:25.939Z",
+ "snapshot": "2026-12-23T18:17:46.708Z",
  "totals": {
-  "records": 832,
-  "deployments": 387,
-  "organisations": 268
+  "records": 857,
+  "deployments": 410,
+  "organisations": 291
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 100,
-   "pilot": 338,
+   "op": 111,
+   "pilot": 349,
    "ann": 126,
-   "unc": 268
+   "unc": 271
   },
   "by_sector": [
    {
     "key": "logistics",
-    "records": 155
+    "records": 157
    },
    {
     "key": "automotive_manufacturing",
@@ -25,7 +25,7 @@
    },
    {
     "key": "manufacturing",
-    "records": 81
+    "records": 82
    },
    {
     "key": "retail",
@@ -56,6 +56,10 @@
     "records": 19
    },
    {
+    "key": "energy",
+    "records": 16
+   },
+   {
     "key": "pharmacy_retail",
     "records": 15
    },
@@ -72,6 +76,10 @@
     "records": 13
    },
    {
+    "key": "research",
+    "records": 13
+   },
+   {
     "key": "domestic_services",
     "records": 12
    },
@@ -84,16 +92,8 @@
     "records": 11
    },
    {
-    "key": "research",
-    "records": 11
-   },
-   {
     "key": "retail logistics",
     "records": 11
-   },
-   {
-    "key": "energy",
-    "records": 10
    },
    {
     "key": "retail_logistics",
@@ -112,6 +112,10 @@
     "records": 7
    },
    {
+    "key": "agriculture",
+    "records": 6
+   },
+   {
     "key": "ecommerce_logistics",
     "records": 6
    },
@@ -122,10 +126,6 @@
    {
     "key": "social assistance",
     "records": 6
-   },
-   {
-    "key": "agriculture",
-    "records": 5
    },
    {
     "key": "air_cargo",
@@ -156,6 +156,10 @@
     "records": 4
    },
    {
+    "key": "education",
+    "records": 4
+   },
+   {
     "key": "hospitality and entertainment",
     "records": 4
    },
@@ -180,7 +184,15 @@
     "records": 3
    },
    {
+    "key": "emergency services",
+    "records": 3
+   },
+   {
     "key": "food and beverage",
+    "records": 3
+   },
+   {
+    "key": "forestry",
     "records": 3
    },
    {
@@ -189,6 +201,10 @@
    },
    {
     "key": "poultry_farming",
+    "records": 3
+   },
+   {
+    "key": "property management",
     "records": 3
    },
    {
@@ -203,7 +219,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 239
+    "records": 264
    },
    {
     "key": "United States",
@@ -297,23 +313,23 @@
    },
    {
     "key": "2022",
-    "records": 22
+    "records": 25
    },
    {
     "key": "2023",
-    "records": 35
+    "records": 37
    },
    {
     "key": "2024",
-    "records": 46
+    "records": 47
    },
    {
     "key": "2025",
-    "records": 128
+    "records": 139
    },
    {
     "key": "2026",
-    "records": 526
+    "records": 534
    },
    {
     "key": "other",
@@ -381,6 +397,39 @@
    "countries": [],
    "country_notes": [],
    "country_multiple": true,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_anji",
+    "name": "Anji County Library"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "education",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
    "years": [
     2025,
     2025
@@ -1054,6 +1103,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_fangshan",
+    "name": "Fangshan trail cleanup initiative"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "environment",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_galbot_store_hk",
     "name": "Galbot Store (Hong Kong)"
    },
@@ -1405,6 +1487,39 @@
   },
   {
    "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_asian_games",
+    "name": "Hangzhou Asian Games"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "sports",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2023,
+    2023
+   ]
+  },
+  {
+   "stage": "op",
    "dated": false,
    "tie": false,
    "status": {
@@ -1722,6 +1837,39 @@
    "years": [
     2024,
     2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hoh_xil",
+    "name": "Northwest Institute of Plateau Biology research team"
+   },
+   "maker": {
+    "company": "mfr_deep_robotics",
+    "name": "DEEP Robotics"
+   },
+   "robot_recorded": "DEEP Robotics X30",
+   "robot": null,
+   "level": null,
+   "sector": "research",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
    ]
   },
   {
@@ -2052,6 +2200,204 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_shunyi",
+    "name": "Shunyi Forest Fire Prevention Office"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "forestry",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_beijing_cable",
+    "name": "State Grid Beijing Cable"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree B2",
+   "robot": null,
+   "level": null,
+   "sector": "energy",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_tieling",
+    "name": "State Grid Tieling Power Supply"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "events",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_xiongan_grid",
+    "name": "State Grid Xiongan Power Supply"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped with Unitree chassis technology",
+   "robot": null,
+   "level": null,
+   "sector": "energy",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_taishan",
+    "name": "Taishan Cultural Tourism Property Management"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree B2",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2024,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_tieli",
+    "name": "Taoyuan Lake Scenic Area"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "tourism",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
    ]
   },
   {
@@ -2412,6 +2758,39 @@
    "years": [
     2020,
     2020
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_weihai",
+    "name": "Weihai High-Tech Zone Police"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "public services",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
    ]
   },
   {
@@ -3576,6 +3955,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_csg_digital",
+    "name": "China Southern Power Grid Digital Grid Research Institute"
+   },
+   "maker": {
+    "company": "mfr_deep_robotics",
+    "name": "DEEP Robotics"
+   },
+   "robot_recorded": "DEEP Robotics X10",
+   "robot": null,
+   "level": null,
+   "sector": "energy",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2022,
+    2022
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_chipotle",
     "name": "Chipotle Mexican Grill"
    },
@@ -4353,6 +4765,39 @@
    "years": [
     2024,
     2024
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_binjiang",
+    "name": "Hangzhou Fire and Rescue"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree B1",
+   "robot": null,
+   "level": null,
+   "sector": "emergency services",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
    ]
   },
   {
@@ -5401,6 +5846,72 @@
    "years": [
     2024,
     2024
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_nanda",
+    "name": "Nanda Smart City"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree B series quadruped",
+   "robot": null,
+   "level": null,
+   "sector": "property management",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_nanjing_ai",
+    "name": "Nanjing Education Bureau"
+   },
+   "maker": {
+    "company": "mfr_weilan",
+    "name": "WEILAN"
+   },
+   "robot_recorded": "WEILAN BabyAlpha",
+   "robot": null,
+   "level": null,
+   "sector": "education",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -6500,6 +7011,72 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_baoding",
+    "name": "State Grid Baoding Power Supply"
+   },
+   "maker": {
+    "company": "mfr_lenovo",
+    "name": "Lenovo"
+   },
+   "robot_recorded": "Lenovo Daystar Bot Q1",
+   "robot": null,
+   "level": null,
+   "sector": "energy",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2022,
+    2022
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hangzhou_grid",
+    "name": "State Grid Hangzhou Power Supply"
+   },
+   "maker": {
+    "company": "mfr_deep_robotics",
+    "name": "DEEP Robotics"
+   },
+   "robot_recorded": "DEEP Robotics X20",
+   "robot": null,
+   "level": null,
+   "sector": "energy",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2023,
+    2023
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 2,
     "ann": 0,
     "unc": 0
@@ -7064,6 +7641,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_wuhan_fire",
+    "name": "Wuhan Mobile Fire and Rescue Detachment"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Go2",
+   "robot": null,
+   "level": null,
+   "sector": "emergency services",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "mfr_x_humanoid",
     "name": "X-Humanoid"
    },
@@ -7223,6 +7833,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_yuexiu",
+    "name": "Yuexiu Services"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Quadruped (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "property management",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 6,
     "ann": 0,
     "unc": 0
@@ -7248,6 +7891,39 @@
    "years": [
     2024,
     2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_huzhou",
+    "name": "Zhejiang University Huzhou Research Institute"
+   },
+   "maker": {
+    "company": "mfr_deep_robotics",
+    "name": "DEEP Robotics"
+   },
+   "robot_recorded": "DEEP Robotics X20",
+   "robot": null,
+   "level": null,
+   "sector": "research",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2022,
+    2022
    ]
   },
   {
@@ -8044,6 +8720,39 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_ctg_wind",
+    "name": "China Three Gorges and Goldwind project"
+   },
+   "maker": {
+    "company": "mfr_deep_robotics",
+    "name": "DEEP Robotics"
+   },
+   "robot_recorded": "DEEP Robotics X30",
+   "robot": null,
+   "level": null,
+   "sector": "energy",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_ccep",
     "name": "Coca-Cola Europacific Partners"
    },
@@ -8355,6 +9064,39 @@
    "years": [
     2024,
     2025
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_faw_tooling",
+    "name": "FAW Tooling Die Manufacturing"
+   },
+   "maker": {
+    "company": "mfr_deep_robotics",
+    "name": "DEEP Robotics"
+   },
+   "robot_recorded": "DEEP Robotics X30",
+   "robot": null,
+   "level": null,
+   "sector": "manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -8713,6 +9455,39 @@
    "country_notes": [],
    "country_multiple": false,
    "years": null
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_funiu",
+    "name": "Henan Funiu Animal Husbandry"
+   },
+   "maker": {
+    "company": "mfr_deep_robotics",
+    "name": "DEEP Robotics"
+   },
+   "robot_recorded": "DEEP Robotics M20",
+   "robot": null,
+   "level": null,
+   "sector": "agriculture",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
@@ -18972,7 +19747,7 @@
    "name": "Unitree Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 36,
+    "maker": 52,
     "customer_operator": 2
    },
    "countries": [
@@ -18994,10 +19769,10 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 36,
+    "records": 52,
     "status": {
-     "op": 0,
-     "pilot": 35,
+     "op": 10,
+     "pilot": 41,
      "ann": 1,
      "unc": 0
     },
@@ -19005,16 +19780,25 @@
      "automotive_manufacturing",
      "education",
      "electricity_transmission",
+     "emergency services",
+     "energy",
+     "environment",
+     "events",
+     "forestry",
      "healthcare",
      "logistics",
      "logistics_technology",
      "marketing",
      "multiple",
      "poultry_farming",
+     "property management",
+     "public services",
      "railway",
      "research",
      "robot_manufacturing",
-     "robotics_research"
+     "robotics_research",
+     "sports",
+     "tourism"
     ],
     "site_countries": [
      "Brazil",
@@ -19025,7 +19809,7 @@
      "United States"
     ],
     "years": [
-     2025,
+     2023,
      2026
     ],
     "counterparts": [
@@ -19156,6 +19940,24 @@
       "records": 2
      },
      {
+      "name": "Anji County Library",
+      "company": "org_anji",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
       "name": "Bawei Tong (八维通)",
       "company": "org_baweitong",
       "robot_recorded": "Unitree H2",
@@ -19183,6 +19985,96 @@
        "op": 0,
        "pilot": 0,
        "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "Fangshan trail cleanup initiative",
+      "company": "org_fangshan",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Hangzhou Asian Games",
+      "company": "org_asian_games",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     },
+     {
+      "name": "Hangzhou Fire and Rescue",
+      "company": "org_binjiang",
+      "robot_recorded": "Unitree B1",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "Nanda Smart City",
+      "company": "org_nanda",
+      "robot_recorded": "Unitree Go2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "Nanda Smart City",
+      "company": "org_nanda",
+      "robot_recorded": "Unitree B series quadruped",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
        "unc": 0
       },
       "years": [
@@ -19228,6 +20120,78 @@
       "records": 1
      },
      {
+      "name": "Shunyi Forest Fire Prevention Office",
+      "company": "org_shunyi",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "State Grid Beijing Cable",
+      "company": "org_beijing_cable",
+      "robot_recorded": "Unitree B2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "State Grid Tieling Power Supply",
+      "company": "org_tieling",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "State Grid Xiongan Power Supply",
+      "company": "org_xiongan_grid",
+      "robot_recorded": "Unitree Quadruped with Unitree chassis technology",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
       "name": "Suzhou Industrial Park Institute of Vocational Technology",
       "company": "org_sipivt",
       "robot_recorded": "Unitree G1",
@@ -19260,6 +20224,60 @@
       "years": [
        2026,
        2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Taishan Cultural Tourism Property Management",
+      "company": "org_taishan",
+      "robot_recorded": "Unitree B2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Taishan Cultural Tourism Property Management",
+      "company": "org_taishan",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Taoyuan Lake Scenic Area",
+      "company": "org_tieli",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
       ],
       "records": 1
      },
@@ -19316,20 +20334,74 @@
        2026
       ],
       "records": 1
+     },
+     {
+      "name": "Weihai High-Tech Zone Police",
+      "company": "org_weihai",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "Wuhan Mobile Fire and Rescue Detachment",
+      "company": "org_wuhan_fire",
+      "robot_recorded": "Unitree Go2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Yuexiu Services",
+      "company": "org_yuexiu",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "ID Logistics",
-    "robot_recorded": "Unitree G1",
-    "country": "Germany",
-    "status": "pilot",
-    "verification_status": "customer_confirmed",
-    "source_publisher": "VerkehrsRundschau, article by Robin Otto, CEO of ID Logistics Germany",
-    "source_url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/was-humanoide-leisten-3936525",
-    "publication_date": "2026-11-24",
-    "match_level": "model"
+    "organization_name": "Taishan Cultural Tourism Property Management",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "CNMO",
+    "source_url": "https://m.cnmo.com/news/814022.html",
+    "publication_date": "2026-07-23",
+    "match_level": null
    }
   },
   {
@@ -27500,6 +28572,309 @@
     "source_publisher": "Asylon Robotics",
     "source_url": "https://www.prnewswire.com/news-releases/asylon-robotics-completes-first-fully-automated-air-and-ground-inspection-of-a-us-air-force-c-130-secures-over-30-million-in-funding-302972249.html",
     "publication_date": "2026-12-21",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_deep_robotics",
+   "slug": "deep-robotics",
+   "name": "DEEP Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 7
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 7,
+    "status": {
+     "op": 1,
+     "pilot": 3,
+     "ann": 0,
+     "unc": 3
+    },
+    "sectors": [
+     "agriculture",
+     "energy",
+     "manufacturing",
+     "research"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2022,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "China Southern Power Grid Digital Grid Research Institute",
+      "company": "org_csg_digital",
+      "robot_recorded": "DEEP Robotics X10",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     },
+     {
+      "name": "China Three Gorges and Goldwind project",
+      "company": "org_ctg_wind",
+      "robot_recorded": "DEEP Robotics X30",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "FAW Tooling Die Manufacturing",
+      "company": "org_faw_tooling",
+      "robot_recorded": "DEEP Robotics X30",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Henan Funiu Animal Husbandry",
+      "company": "org_funiu",
+      "robot_recorded": "DEEP Robotics M20",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Northwest Institute of Plateau Biology research team",
+      "company": "org_hoh_xil",
+      "robot_recorded": "DEEP Robotics X30",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "State Grid Hangzhou Power Supply",
+      "company": "org_hangzhou_grid",
+      "robot_recorded": "DEEP Robotics X20",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     },
+     {
+      "name": "Zhejiang University Huzhou Research Institute",
+      "company": "org_huzhou",
+      "robot_recorded": "DEEP Robotics X20",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Northwest Institute of Plateau Biology research team",
+    "robot_recorded": "DEEP Robotics X30",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "City Express",
+    "source_url": "https://www.hzzx.gov.cn/cshz/content/2025-08/12/content_9058562.htm",
+    "publication_date": "2025-08-12",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_lenovo",
+   "slug": "lenovo",
+   "name": "Lenovo",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "State Grid Baoding Power Supply",
+      "company": "org_baoding",
+      "robot_recorded": "Lenovo Daystar Bot Q1",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "State Grid Baoding Power Supply",
+    "robot_recorded": "Lenovo Daystar Bot Q1",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Lenovo",
+    "source_url": "https://brand.lenovo.com.cn/brand/SYAL00330.html",
+    "publication_date": "2022-09-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_weilan",
+   "slug": "weilan",
+   "name": "WEILAN",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "education"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Nanjing Education Bureau",
+      "company": "org_nanjing_ai",
+      "robot_recorded": "WEILAN BabyAlpha",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Nanjing Education Bureau",
+    "robot_recorded": "WEILAN BabyAlpha",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "People's Daily",
+    "source_url": "https://edu.people.com.cn/BIG5/n1/2026/1016/c1006-40815852.html",
+    "publication_date": "2026-10-16",
     "match_level": null
    }
   },
@@ -46688,6 +48063,1606 @@
     "source_publisher": "Rhoda AI",
     "source_url": "https://www.rhoda.ai/news/rhoda-model-live-on-factory-floor",
     "publication_date": "2026-12-18",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_beijing_cable",
+   "slug": "beijing-cable",
+   "name": "State Grid Beijing Cable",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_beijing_cable"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree B2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Beijing Cable",
+    "robot_recorded": "Unitree B2",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Future Network",
+    "source_url": "https://news.k618.cn/dj/202501/t20250124_19807938.html",
+    "publication_date": "2025-01-24",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_xiongan_grid",
+   "slug": "xiongan-grid",
+   "name": "State Grid Xiongan Power Supply",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_xiongan_grid"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped with Unitree chassis technology",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Xiongan Power Supply",
+    "robot_recorded": "Unitree Quadruped with Unitree chassis technology",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "People's Daily Overseas Edition",
+    "source_url": "https://society.people.com.cn/n1/2025/0826/c1008-40550146.html",
+    "publication_date": "2025-08-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_taishan",
+   "slug": "taishan",
+   "name": "Taishan Cultural Tourism Property Management",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_taishan"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 1,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2024,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree B2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     },
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taishan Cultural Tourism Property Management",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "CNMO",
+    "source_url": "https://m.cnmo.com/news/814022.html",
+    "publication_date": "2026-07-23",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_fangshan",
+   "slug": "fangshan",
+   "name": "Fangshan trail cleanup initiative",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_fangshan"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "environment"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Fangshan trail cleanup initiative",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "The Beijing News",
+    "source_url": "https://www.bjnews.com.cn/detail/1780200395129782.html",
+    "publication_date": "2026-05-31",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_shunyi",
+   "slug": "shunyi",
+   "name": "Shunyi Forest Fire Prevention Office",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_shunyi"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "forestry"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Shunyi Forest Fire Prevention Office",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Beijing Shunyi",
+    "source_url": "https://www.bjwmb.gov.cn/wmdt/syq/10093361.html",
+    "publication_date": "2025-03-19",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_weihai",
+   "slug": "weihai",
+   "name": "Weihai High-Tech Zone Police",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_weihai"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "public services"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Weihai High-Tech Zone Police",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Qilu Evening News",
+    "source_url": "https://m.dzplus.dzng.com/share/general/0/NEWS2594141PDQWYLTUFHUMP",
+    "publication_date": "2025-07-28",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_yuexiu",
+   "slug": "yuexiu",
+   "name": "Yuexiu Services",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_yuexiu"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "property management"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Yuexiu Services",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Nansha Media Center",
+    "source_url": "https://huacheng.gz-cmc.com/pages/2026/12/13/9ac888b25e8546089f703be36269e22b.html",
+    "publication_date": "2026-12-13",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_nanda",
+   "slug": "nanda",
+   "name": "Nanda Smart City",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_nanda"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 2,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "property management"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Go2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree B series quadruped",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Nanda Smart City",
+    "robot_recorded": "Unitree Go2",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Youth Daily",
+    "source_url": "https://www.why.com.cn/wx/article/2025/09/28/17590549781189928060.html",
+    "publication_date": "2025-09-28",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_tieli",
+   "slug": "tieli",
+   "name": "Taoyuan Lake Scenic Area",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_tieli"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "tourism"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taoyuan Lake Scenic Area",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Yichun Daily",
+    "source_url": "https://www.yc.gov.cn/ycsrmzf/c101986/202506/402542.shtml",
+    "publication_date": "2025-06-10",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_asian_games",
+   "slug": "asian-games",
+   "name": "Hangzhou Asian Games",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_asian_games"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "sports"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hangzhou Asian Games",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Hangzhou.com.cn",
+    "source_url": "https://hznews.hangzhou.com.cn/jingji/content/2023-10/17/content_8630198.htm",
+    "publication_date": "2023-10-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_binjiang",
+   "slug": "binjiang",
+   "name": "Hangzhou Fire and Rescue",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_binjiang"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "emergency services"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree B1",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Hangzhou Fire and Rescue",
+    "robot_recorded": "Unitree B1",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Hangzhou Daily",
+    "source_url": "https://mdaily.hangzhou.com.cn/hzrb/2025/04/15/article_detail_1_20250415A045.html",
+    "publication_date": "2025-04-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_wuhan_fire",
+   "slug": "wuhan-fire",
+   "name": "Wuhan Mobile Fire and Rescue Detachment",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_wuhan_fire"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "emergency services"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Go2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Wuhan Mobile Fire and Rescue Detachment",
+    "robot_recorded": "Unitree Go2",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Jingchu News",
+    "source_url": "https://m.cnhubei.com/content/2026-04/10/content_19916571.html",
+    "publication_date": "2026-04-10",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_tieling",
+   "slug": "tieling",
+   "name": "State Grid Tieling Power Supply",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_tieling"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "events"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Tieling Power Supply",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "CRI Online",
+    "source_url": "https://ln.cri.cn/n/20260205/09f7c66d-a51d-4f6d-a5ea-f9f9e4c23b69.html",
+    "publication_date": "2026-02-05",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_anji",
+   "slug": "anji",
+   "name": "Anji County Library",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_anji"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "education"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Quadruped (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Anji County Library",
+    "robot_recorded": "Unitree Quadruped (model not disclosed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "CICPHOTO",
+    "source_url": "https://www.cicphoto.com/cn/view14397448",
+    "publication_date": "2025-04-19",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hangzhou_grid",
+   "slug": "hangzhou-grid",
+   "name": "State Grid Hangzhou Power Supply",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hangzhou_grid"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2023,
+     2023
+    ],
+    "counterparts": [
+     {
+      "name": "DEEP Robotics",
+      "company": "mfr_deep_robotics",
+      "robot_recorded": "DEEP Robotics X20",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2023,
+       2023
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Hangzhou Power Supply",
+    "robot_recorded": "DEEP Robotics X20",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Jimu News",
+    "source_url": "https://www.ctdsb.net/c1673_202310/1936623.html",
+    "publication_date": "2023-10-29",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_funiu",
+   "slug": "funiu",
+   "name": "Henan Funiu Animal Husbandry",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_funiu"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "agriculture"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "DEEP Robotics",
+      "company": "mfr_deep_robotics",
+      "robot_recorded": "DEEP Robotics M20",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Henan Funiu Animal Husbandry",
+    "robot_recorded": "DEEP Robotics M20",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "DEEP Robotics",
+    "source_url": "https://www.deeprobotics.cn/news/detail/37.html",
+    "publication_date": "2026-11-21",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_ctg_wind",
+   "slug": "ctg-wind",
+   "name": "China Three Gorges and Goldwind project",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_ctg_wind"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "DEEP Robotics",
+      "company": "mfr_deep_robotics",
+      "robot_recorded": "DEEP Robotics X30",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "China Three Gorges and Goldwind project",
+    "robot_recorded": "DEEP Robotics X30",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "DEEP Robotics",
+    "source_url": "https://www.deeprobotics.cn/news/detail/25.html",
+    "publication_date": "2025-02-27",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_faw_tooling",
+   "slug": "faw-tooling",
+   "name": "FAW Tooling Die Manufacturing",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_faw_tooling"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "DEEP Robotics",
+      "company": "mfr_deep_robotics",
+      "robot_recorded": "DEEP Robotics X30",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "FAW Tooling Die Manufacturing",
+    "robot_recorded": "DEEP Robotics X30",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "DEEP Robotics",
+    "source_url": "https://www.deeprobotics.cn/news/detail/14.html",
+    "publication_date": "2026-04-24",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_hoh_xil",
+   "slug": "hoh-xil",
+   "name": "Northwest Institute of Plateau Biology research team",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_hoh_xil"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "research"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "DEEP Robotics",
+      "company": "mfr_deep_robotics",
+      "robot_recorded": "DEEP Robotics X30",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Northwest Institute of Plateau Biology research team",
+    "robot_recorded": "DEEP Robotics X30",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "City Express",
+    "source_url": "https://www.hzzx.gov.cn/cshz/content/2025-08/12/content_9058562.htm",
+    "publication_date": "2025-08-12",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_csg_digital",
+   "slug": "csg-digital",
+   "name": "China Southern Power Grid Digital Grid Research Institute",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_csg_digital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "DEEP Robotics",
+      "company": "mfr_deep_robotics",
+      "robot_recorded": "DEEP Robotics X10",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "China Southern Power Grid Digital Grid Research Institute",
+    "robot_recorded": "DEEP Robotics X10",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "21st Century Business Review",
+    "source_url": "https://www.stcn.com/article/detail/732828.html",
+    "publication_date": "2022-11-16",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_huzhou",
+   "slug": "huzhou",
+   "name": "Zhejiang University Huzhou Research Institute",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_huzhou"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "research"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "DEEP Robotics",
+      "company": "mfr_deep_robotics",
+      "robot_recorded": "DEEP Robotics X20",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Zhejiang University Huzhou Research Institute",
+    "robot_recorded": "DEEP Robotics X20",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Sohu contributor",
+    "source_url": "https://www.sohu.com/a/592426480_121123757",
+    "publication_date": "2022-10-13",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_baoding",
+   "slug": "baoding",
+   "name": "State Grid Baoding Power Supply",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_baoding"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "energy"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2022,
+     2022
+    ],
+    "counterparts": [
+     {
+      "name": "Lenovo",
+      "company": "mfr_lenovo",
+      "robot_recorded": "Lenovo Daystar Bot Q1",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2022,
+       2022
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Baoding Power Supply",
+    "robot_recorded": "Lenovo Daystar Bot Q1",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Lenovo",
+    "source_url": "https://brand.lenovo.com.cn/brand/SYAL00330.html",
+    "publication_date": "2022-09-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_nanjing_ai",
+   "slug": "nanjing-ai",
+   "name": "Nanjing Education Bureau",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_nanjing_ai"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "education"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "WEILAN",
+      "company": "mfr_weilan",
+      "robot_recorded": "WEILAN BabyAlpha",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Nanjing Education Bureau",
+    "robot_recorded": "WEILAN BabyAlpha",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "People's Daily",
+    "source_url": "https://edu.people.com.cn/BIG5/n1/2026/1016/c1006-40815852.html",
+    "publication_date": "2026-10-16",
     "match_level": null
    }
   }

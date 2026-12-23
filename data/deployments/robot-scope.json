@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-23T16:20:25.939Z",
+   "snapshot": "2026-12-23T18:17:46.708Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 415,
+  "all": 438,
   "humanoid": 158,
-  "other": 131,
+  "other": 154,
   "both": 3,
   "not_established": 129,
-  "deployment_cases": 387,
+  "deployment_cases": 410,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -24947,6 +24947,1538 @@
    },
    "first_date": "2026-12-18",
    "last_date": "2026-12-18"
+  },
+  {
+   "entry_id": "dep_cn_dog_beijing_cable",
+   "kind": "deployment_case",
+   "title": "State Grid Beijing Cable · Unitree B2",
+   "path": "/deployments/cn-dog-beijing-cable/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_beijing_cable",
+    "path": "/deployments/cn-dog-beijing-cable/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Beijing Cable"
+   ],
+   "robots": [
+    {
+     "name": "Unitree B2",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/unitree-b2/",
+     "other_robots_model_id": "OR-M-UNITREE-B2"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|B2",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-01-24",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-01-24",
+   "last_date": "2025-01-24"
+  },
+  {
+   "entry_id": "dep_cn_dog_xiongan_grid",
+   "kind": "deployment_case",
+   "title": "State Grid Xiongan Power Supply · Unitree Quadruped with Unitree chassis technology",
+   "path": "/deployments/cn-dog-xiongan-grid/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_xiongan_grid",
+    "path": "/deployments/cn-dog-xiongan-grid/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Xiongan Power Supply"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped with Unitree chassis technology",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped with Unitree chassis technology",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-08-26",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-08-26",
+   "last_date": "2025-08-26"
+  },
+  {
+   "entry_id": "dep_cn_dog_taishan",
+   "kind": "deployment_case",
+   "title": "Taishan Cultural Tourism Property Management · Unitree B2; Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-taishan/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_taishan",
+    "path": "/deployments/cn-dog-taishan/",
+    "records": 2,
+    "sources": 2,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Taishan Cultural Tourism Property Management"
+   ],
+   "robots": [
+    {
+     "name": "Unitree B2",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/unitree-b2/",
+     "other_robots_model_id": "OR-M-UNITREE-B2"
+    },
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|B2",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    },
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-07-23",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2024-10-29",
+   "last_date": "2026-07-23"
+  },
+  {
+   "entry_id": "dep_cn_dog_fangshan",
+   "kind": "deployment_case",
+   "title": "Fangshan trail cleanup initiative · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-fangshan/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_fangshan",
+    "path": "/deployments/cn-dog-fangshan/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Fangshan trail cleanup initiative"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "environment"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-05-31",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-05-31",
+   "last_date": "2026-05-31"
+  },
+  {
+   "entry_id": "dep_cn_dog_shunyi",
+   "kind": "deployment_case",
+   "title": "Shunyi Forest Fire Prevention Office · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-shunyi/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_shunyi",
+    "path": "/deployments/cn-dog-shunyi/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Shunyi Forest Fire Prevention Office"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "forestry"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-03-19",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-03-19",
+   "last_date": "2025-03-19"
+  },
+  {
+   "entry_id": "dep_cn_dog_weihai",
+   "kind": "deployment_case",
+   "title": "Weihai High-Tech Zone Police · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-weihai/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_weihai",
+    "path": "/deployments/cn-dog-weihai/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Weihai High-Tech Zone Police"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "public_services"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-07-28",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-07-28",
+   "last_date": "2025-07-28"
+  },
+  {
+   "entry_id": "dep_cn_dog_yuexiu",
+   "kind": "deployment_case",
+   "title": "Yuexiu Services · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-yuexiu/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_yuexiu",
+    "path": "/deployments/cn-dog-yuexiu/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Yuexiu Services"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "property_management"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-13",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-12-13",
+   "last_date": "2026-12-13"
+  },
+  {
+   "entry_id": "dep_cn_dog_nanda",
+   "kind": "deployment_case",
+   "title": "Nanda Smart City · Unitree Go2; Unitree B series quadruped",
+   "path": "/deployments/cn-dog-nanda/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_nanda",
+    "path": "/deployments/cn-dog-nanda/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Nanda Smart City"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Go2",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/unitree-go2/",
+     "other_robots_model_id": "OR-M-UNITREE-GO2"
+    },
+    {
+     "name": "Unitree B series quadruped",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Go2",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    },
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|B series quadruped",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "property_management"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-09-28",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2025-09-28",
+   "last_date": "2025-09-28"
+  },
+  {
+   "entry_id": "dep_cn_dog_tieli",
+   "kind": "deployment_case",
+   "title": "Taoyuan Lake Scenic Area · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-tieli/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_tieli",
+    "path": "/deployments/cn-dog-tieli/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Taoyuan Lake Scenic Area"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "tourism"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-06-10",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-06-10",
+   "last_date": "2025-06-10"
+  },
+  {
+   "entry_id": "dep_cn_dog_asian_games",
+   "kind": "deployment_case",
+   "title": "Hangzhou Asian Games · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-asian-games/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_asian_games",
+    "path": "/deployments/cn-dog-asian-games/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hangzhou Asian Games"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "sports"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2023-10-17",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2023-10-17",
+   "last_date": "2023-10-17"
+  },
+  {
+   "entry_id": "dep_cn_dog_binjiang",
+   "kind": "deployment_case",
+   "title": "Hangzhou Fire and Rescue · Unitree B1",
+   "path": "/deployments/cn-dog-binjiang/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_binjiang",
+    "path": "/deployments/cn-dog-binjiang/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Hangzhou Fire and Rescue"
+   ],
+   "robots": [
+    {
+     "name": "Unitree B1",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/unitree-b1/",
+     "other_robots_model_id": "OR-M-UNITREE-B1"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|B1",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "emergency_services"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2025-04-15",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2025-04-15",
+   "last_date": "2025-04-15"
+  },
+  {
+   "entry_id": "dep_cn_dog_wuhan_fire",
+   "kind": "deployment_case",
+   "title": "Wuhan Mobile Fire and Rescue Detachment · Unitree Go2",
+   "path": "/deployments/cn-dog-wuhan-fire/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_wuhan_fire",
+    "path": "/deployments/cn-dog-wuhan-fire/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Wuhan Mobile Fire and Rescue Detachment"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Go2",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/unitree-go2/",
+     "other_robots_model_id": "OR-M-UNITREE-GO2"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Go2",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "emergency_services"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-04-10",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-04-10",
+   "last_date": "2026-04-10"
+  },
+  {
+   "entry_id": "dep_cn_dog_tieling",
+   "kind": "deployment_case",
+   "title": "State Grid Tieling Power Supply · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-tieling/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_tieling",
+    "path": "/deployments/cn-dog-tieling/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Tieling Power Supply"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "events"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-02-05",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-02-05",
+   "last_date": "2026-02-05"
+  },
+  {
+   "entry_id": "dep_cn_dog_anji",
+   "kind": "deployment_case",
+   "title": "Anji County Library · Unitree Quadruped (model not disclosed)",
+   "path": "/deployments/cn-dog-anji/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_anji",
+    "path": "/deployments/cn-dog-anji/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Anji County Library"
+   ],
+   "robots": [
+    {
+     "name": "Unitree Quadruped (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Unitree|Quadruped (model not disclosed)",
+     "review_state": "proposed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "education"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-04-19",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-04-19",
+   "last_date": "2025-04-19"
+  },
+  {
+   "entry_id": "dep_cn_dog_hangzhou_grid",
+   "kind": "deployment_case",
+   "title": "State Grid Hangzhou Power Supply · DEEP Robotics X20",
+   "path": "/deployments/cn-dog-hangzhou-grid/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_hangzhou_grid",
+    "path": "/deployments/cn-dog-hangzhou-grid/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Hangzhou Power Supply"
+   ],
+   "robots": [
+    {
+     "name": "DEEP Robotics X20",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/deep-robotics-x20/",
+     "other_robots_model_id": "OR-M-DEEP-ROBOTICS-X20"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "DEEP Robotics|X20",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2023-10-29",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2023-10-29",
+   "last_date": "2023-10-29"
+  },
+  {
+   "entry_id": "dep_cn_dog_funiu",
+   "kind": "deployment_case",
+   "title": "Henan Funiu Animal Husbandry · DEEP Robotics M20",
+   "path": "/deployments/cn-dog-funiu/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_funiu",
+    "path": "/deployments/cn-dog-funiu/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Henan Funiu Animal Husbandry"
+   ],
+   "robots": [
+    {
+     "name": "DEEP Robotics M20",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/deep-robotics-m20/",
+     "other_robots_model_id": "OR-M-DEEP-ROBOTICS-M20"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "DEEP Robotics|M20",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "agriculture"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-11-21",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-11-21",
+   "last_date": "2026-11-21"
+  },
+  {
+   "entry_id": "dep_cn_dog_ctg_wind",
+   "kind": "deployment_case",
+   "title": "China Three Gorges and Goldwind project · DEEP Robotics X30",
+   "path": "/deployments/cn-dog-ctg-wind/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_ctg_wind",
+    "path": "/deployments/cn-dog-ctg-wind/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "China Three Gorges and Goldwind project"
+   ],
+   "robots": [
+    {
+     "name": "DEEP Robotics X30",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/deep-robotics-x30/",
+     "other_robots_model_id": "OR-M-DEEP-ROBOTICS-X30"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "DEEP Robotics|X30",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2025-02-27",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2025-02-27",
+   "last_date": "2025-02-27"
+  },
+  {
+   "entry_id": "dep_cn_dog_faw_tooling",
+   "kind": "deployment_case",
+   "title": "FAW Tooling Die Manufacturing · DEEP Robotics X30",
+   "path": "/deployments/cn-dog-faw-tooling/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_faw_tooling",
+    "path": "/deployments/cn-dog-faw-tooling/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "FAW Tooling Die Manufacturing"
+   ],
+   "robots": [
+    {
+     "name": "DEEP Robotics X30",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/deep-robotics-x30/",
+     "other_robots_model_id": "OR-M-DEEP-ROBOTICS-X30"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "DEEP Robotics|X30",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "manufacturing"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "unc",
+    "label": "Unconfirmed",
+    "as_of": "2026-04-24",
+    "as_recorded": "Operation claimed by the vendor, unconfirmed"
+   },
+   "first_date": "2026-04-24",
+   "last_date": "2026-04-24"
+  },
+  {
+   "entry_id": "dep_cn_dog_hoh_xil",
+   "kind": "deployment_case",
+   "title": "Northwest Institute of Plateau Biology research team · DEEP Robotics X30",
+   "path": "/deployments/cn-dog-hoh-xil/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_hoh_xil",
+    "path": "/deployments/cn-dog-hoh-xil/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Northwest Institute of Plateau Biology research team"
+   ],
+   "robots": [
+    {
+     "name": "DEEP Robotics X30",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/deep-robotics-x30/",
+     "other_robots_model_id": "OR-M-DEEP-ROBOTICS-X30"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "DEEP Robotics|X30",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2025-08-12",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2025-08-12",
+   "last_date": "2025-08-12"
+  },
+  {
+   "entry_id": "dep_cn_dog_csg_digital",
+   "kind": "deployment_case",
+   "title": "China Southern Power Grid Digital Grid Research Institute · DEEP Robotics X10",
+   "path": "/deployments/cn-dog-csg-digital/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_csg_digital",
+    "path": "/deployments/cn-dog-csg-digital/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "China Southern Power Grid Digital Grid Research Institute"
+   ],
+   "robots": [
+    {
+     "name": "DEEP Robotics X10",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "DEEP Robotics|X10",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2022-11-16",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2022-11-16",
+   "last_date": "2022-11-16"
+  },
+  {
+   "entry_id": "dep_cn_dog_huzhou",
+   "kind": "deployment_case",
+   "title": "Zhejiang University Huzhou Research Institute · DEEP Robotics X20",
+   "path": "/deployments/cn-dog-huzhou/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_huzhou",
+    "path": "/deployments/cn-dog-huzhou/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Zhejiang University Huzhou Research Institute"
+   ],
+   "robots": [
+    {
+     "name": "DEEP Robotics X20",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": "/other-robots/models/deep-robotics-x20/",
+     "other_robots_model_id": "OR-M-DEEP-ROBOTICS-X20"
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "DEEP Robotics|X20",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "research"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2022-10-13",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2022-10-13",
+   "last_date": "2022-10-13"
+  },
+  {
+   "entry_id": "dep_cn_dog_baoding",
+   "kind": "deployment_case",
+   "title": "State Grid Baoding Power Supply · Lenovo Daystar Bot Q1",
+   "path": "/deployments/cn-dog-baoding/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_baoding",
+    "path": "/deployments/cn-dog-baoding/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Baoding Power Supply"
+   ],
+   "robots": [
+    {
+     "name": "Lenovo Daystar Bot Q1",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Lenovo|Daystar Bot Q1",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "energy"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2022-09-26",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2022-09-26",
+   "last_date": "2022-09-26"
+  },
+  {
+   "entry_id": "dep_cn_dog_nanjing_ai",
+   "kind": "deployment_case",
+   "title": "Nanjing Education Bureau · WEILAN BabyAlpha",
+   "path": "/deployments/cn-dog-nanjing-ai/",
+   "deployment_case": {
+    "deployment_id": "dep_cn_dog_nanjing_ai",
+    "path": "/deployments/cn-dog-nanjing-ai/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Nanjing Education Bureau"
+   ],
+   "robots": [
+    {
+     "name": "WEILAN BabyAlpha",
+     "scope": "other",
+     "families": [
+      "legged-inspection"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "WEILAN|BabyAlpha",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "legged-inspection"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "education"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-10-16",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-10-16",
+   "last_date": "2026-10-16"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

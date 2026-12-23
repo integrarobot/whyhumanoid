@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-23T16:20:25.939Z",
+  "catalogue_snapshot": "2026-12-23T18:17:46.708Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [

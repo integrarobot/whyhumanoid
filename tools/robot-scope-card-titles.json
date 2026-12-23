@@ -153,6 +153,13 @@
         "Inter IKEA Group",
         "Kodiak Driver-equipped"
       ]
+    },
+    "/deployments/cn-dog-taishan/": {
+      "title": "Taishan Cultural Tourism · Unitree Quadruped",
+      "excerpts": [
+        "Taishan Cultural Tourism",
+        "Unitree Quadruped"
+      ]
     }
   }
 }
