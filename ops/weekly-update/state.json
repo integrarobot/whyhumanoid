@@ -9648,7 +9648,7 @@
       "operations": 1,
       "cells": 47,
       "private_cells": 47,
-      "public_plan_sha256": "89d604232a8d02e5e42e09c62b34d9b601c1577fdeca963eb2273eb8e3ab6458",
+      "public_plan_sha256": "cdd20250ec389de306e0a063c9f7162b8f490dbe461b9bc94a9efc01cdd04d5e",
       "private_payload": {
         "sha256": "8947304561606e5cc2cb3f0dda8ff06723bd91772ea7d390db2982e7bdcbabb1",
         "channel": "Private local writer payload outside Git"
@@ -9660,7 +9660,7 @@
         "sheet": "Deployments",
         "columns": "A:AU",
         "slots": 1,
-        "reason": "Append after prior exclusive queue owners; fresh live capacity, table, column types and validation must be read. The current target is provisional and not reserved.",
+        "reason": "Original conditional request completed: one empty row is inside the existing native table, with both required dropdown options appended. The native writer must still perform the immediate target/header/dedup preflight.",
         "additional_dropdown_options_if_required": {
           "task_category": [
             "customer_assistance"
@@ -9669,7 +9669,8 @@
             "social_media_post"
           ]
         },
-        "preserve": "Every previous value, dropdown option, native format, chip, link, note and table column. No whole-sheet rewrite or wider schema migration."
+        "preserve": "Every previous value, dropdown option, native format, chip, link, note and table column. No whole-sheet rewrite or wider schema migration.",
+        "status": "satisfied"
       },
       "local_simulation": {
         "previous_records_preserved": 815,
@@ -9700,14 +9701,16 @@
             "unchanged": 15
           }
         },
-        "native_or_D1_operation": false
+        "native_or_D1_operation": false,
+        "basis": "2026-12-22T16:36:54.556Z",
+        "provenance": "Retained pre-preparation simulation, including its local HTTP/MCP checks; not a new native or public check."
       },
       "editorial_review": {
         "reviewer": "Claude",
         "verdict": "approve",
         "scope": "Public-source content only; no native access or release permission. Minor precision edits applied without changing evidence, phase or scope."
       },
-      "next": "Await same-head review and CI, merge this still-unwritten rebase, verify main plan and private payload hashes, fresh native target/header/dedup check, write/reread only the 47 planned cells once, then normal reviewed publication and scoped import with quota checks.",
+      "next": "Await same-head review and CI, merge this still-unwritten rebase, verify main plan and private payload hashes, fresh native target/header/dedup check, write/reread only the 47 planned cells once, then normal reviewed publication, scoped deployments import and actual web/API/MCP checks. Never replay a completed import or mark this source processed before completion.",
       "known_pending": [
         "No native content write, actual readback, production import or published case yet.",
         "Exact hardware model/variant, branch, dates, duration, supervision, frequency, commercial terms, accuracy, performance, autonomy and results remain unconfirmed."
@@ -9723,7 +9726,19 @@
           "task_category": "customer_assistance",
           "source_type": "social_media_post"
         },
-        "native_content_written": false
+        "native_content_written": false,
+        "prepared_source_modified_time": "2026-12-23T07:58:35.034Z",
+        "recorded_at_meaning": "Time the preparation proof and rebase were compiled; not an operation timestamp."
+      },
+      "post_preparation_simulation": {
+        "basis": "2026-12-23T07:58:35.034Z",
+        "recorded_at": "2026-12-23T08:05:25.656571+00:00",
+        "cells_checked": 47,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "previous_records_preserved": 815,
+        "native_content_write": false,
+        "public_or_D1_operation": false
       }
     },
     {

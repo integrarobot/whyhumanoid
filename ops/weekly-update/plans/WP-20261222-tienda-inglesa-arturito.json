@@ -391,7 +391,7 @@
     }
   ],
   "private_payload": {
-    "delivery": "Private local writer payload outside Git; provided in this project review, never public.",
+    "delivery": "Private local writer payload outside Git, retained for the native writer; excluded from public review packets.",
     "cells": 47,
     "sha256": "8947304561606e5cc2cb3f0dda8ff06723bd91772ea7d390db2982e7bdcbabb1"
   }
