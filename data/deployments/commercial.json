@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 387,
+  "cases": 410,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -37917,6 +37917,652 @@
    "status_detail": "Operation claimed by the vendor, unconfirmed",
    "status_as_of": "2026-12-18",
    "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_beijing_cable",
+   "outcome": null,
+   "path": "/deployments/cn-dog-beijing-cable/",
+   "organisations": [
+    {
+     "id": "org_beijing_cable",
+     "name": "State Grid Beijing Cable",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "B2"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-01-24",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_xiongan_grid",
+   "outcome": null,
+   "path": "/deployments/cn-dog-xiongan-grid/",
+   "organisations": [
+    {
+     "id": "org_xiongan_grid",
+     "name": "State Grid Xiongan Power Supply",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped with Unitree chassis technology"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-08-26",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_taishan",
+   "outcome": null,
+   "path": "/deployments/cn-dog-taishan/",
+   "organisations": [
+    {
+     "id": "org_taishan",
+     "name": "Taishan Cultural Tourism Property Management",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "B2",
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-07-23",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_fangshan",
+   "outcome": null,
+   "path": "/deployments/cn-dog-fangshan/",
+   "organisations": [
+    {
+     "id": "org_fangshan",
+     "name": "Fangshan trail cleanup initiative",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-05-31",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_shunyi",
+   "outcome": null,
+   "path": "/deployments/cn-dog-shunyi/",
+   "organisations": [
+    {
+     "id": "org_shunyi",
+     "name": "Shunyi Forest Fire Prevention Office",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-03-19",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_weihai",
+   "outcome": null,
+   "path": "/deployments/cn-dog-weihai/",
+   "organisations": [
+    {
+     "id": "org_weihai",
+     "name": "Weihai High-Tech Zone Police",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-07-28",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_yuexiu",
+   "outcome": null,
+   "path": "/deployments/cn-dog-yuexiu/",
+   "organisations": [
+    {
+     "id": "org_yuexiu",
+     "name": "Yuexiu Services",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-12-13",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_nanda",
+   "outcome": null,
+   "path": "/deployments/cn-dog-nanda/",
+   "organisations": [
+    {
+     "id": "org_nanda",
+     "name": "Nanda Smart City",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Go2",
+    "B series quadruped"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2025-09-28",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_tieli",
+   "outcome": null,
+   "path": "/deployments/cn-dog-tieli/",
+   "organisations": [
+    {
+     "id": "org_tieli",
+     "name": "Taoyuan Lake Scenic Area",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-06-10",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_asian_games",
+   "outcome": null,
+   "path": "/deployments/cn-dog-asian-games/",
+   "organisations": [
+    {
+     "id": "org_asian_games",
+     "name": "Hangzhou Asian Games",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2023-10-17",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_binjiang",
+   "outcome": null,
+   "path": "/deployments/cn-dog-binjiang/",
+   "organisations": [
+    {
+     "id": "org_binjiang",
+     "name": "Hangzhou Fire and Rescue",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "B1"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2025-04-15",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_wuhan_fire",
+   "outcome": null,
+   "path": "/deployments/cn-dog-wuhan-fire/",
+   "organisations": [
+    {
+     "id": "org_wuhan_fire",
+     "name": "Wuhan Mobile Fire and Rescue Detachment",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Go2"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-04-10",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_tieling",
+   "outcome": null,
+   "path": "/deployments/cn-dog-tieling/",
+   "organisations": [
+    {
+     "id": "org_tieling",
+     "name": "State Grid Tieling Power Supply",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-02-05",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_anji",
+   "outcome": null,
+   "path": "/deployments/cn-dog-anji/",
+   "organisations": [
+    {
+     "id": "org_anji",
+     "name": "Anji County Library",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Unitree"
+   ],
+   "robots": [
+    "Quadruped (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-04-19",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_hangzhou_grid",
+   "outcome": null,
+   "path": "/deployments/cn-dog-hangzhou-grid/",
+   "organisations": [
+    {
+     "id": "org_hangzhou_grid",
+     "name": "State Grid Hangzhou Power Supply",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "DEEP Robotics"
+   ],
+   "robots": [
+    "X20"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2023-10-29",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_funiu",
+   "outcome": null,
+   "path": "/deployments/cn-dog-funiu/",
+   "organisations": [
+    {
+     "id": "org_funiu",
+     "name": "Henan Funiu Animal Husbandry",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "DEEP Robotics"
+   ],
+   "robots": [
+    "M20"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-11-21",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_ctg_wind",
+   "outcome": null,
+   "path": "/deployments/cn-dog-ctg-wind/",
+   "organisations": [
+    {
+     "id": "org_ctg_wind",
+     "name": "China Three Gorges and Goldwind project",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "DEEP Robotics"
+   ],
+   "robots": [
+    "X30"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-02-27",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_faw_tooling",
+   "outcome": null,
+   "path": "/deployments/cn-dog-faw-tooling/",
+   "organisations": [
+    {
+     "id": "org_faw_tooling",
+     "name": "FAW Tooling Die Manufacturing",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "DEEP Robotics"
+   ],
+   "robots": [
+    "X30"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-04-24",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_hoh_xil",
+   "outcome": null,
+   "path": "/deployments/cn-dog-hoh-xil/",
+   "organisations": [
+    {
+     "id": "org_hoh_xil",
+     "name": "Northwest Institute of Plateau Biology research team",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "DEEP Robotics"
+   ],
+   "robots": [
+    "X30"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-08-12",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_csg_digital",
+   "outcome": null,
+   "path": "/deployments/cn-dog-csg-digital/",
+   "organisations": [
+    {
+     "id": "org_csg_digital",
+     "name": "China Southern Power Grid Digital Grid Research Institute",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "DEEP Robotics"
+   ],
+   "robots": [
+    "X10"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2022-11-16",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_huzhou",
+   "outcome": null,
+   "path": "/deployments/cn-dog-huzhou/",
+   "organisations": [
+    {
+     "id": "org_huzhou",
+     "name": "Zhejiang University Huzhou Research Institute",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "DEEP Robotics"
+   ],
+   "robots": [
+    "X20"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2022-10-13",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_baoding",
+   "outcome": null,
+   "path": "/deployments/cn-dog-baoding/",
+   "organisations": [
+    {
+     "id": "org_baoding",
+     "name": "State Grid Baoding Power Supply",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Lenovo"
+   ],
+   "robots": [
+    "Daystar Bot Q1"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2022-09-26",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cn_dog_nanjing_ai",
+   "outcome": null,
+   "path": "/deployments/cn-dog-nanjing-ai/",
+   "organisations": [
+    {
+     "id": "org_nanjing_ai",
+     "name": "Nanjing Education Bureau",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "WEILAN"
+   ],
+   "robots": [
+    "BabyAlpha"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-10-16",
+   "reported_by": "media_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []
