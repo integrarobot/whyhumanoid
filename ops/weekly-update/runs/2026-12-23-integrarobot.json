@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-23",
+ "kind": "scheduled (phase 1: research and plan)",
+ "requested_by": "weekly scheduled task, Wednesday 14:00 Europe/Madrid",
+ "result": "no_changes",
+ "scope": "news section only of each edition after last_processed_edition (2026-12-16), plus known_pending",
+ "editions": [
+  {
+   "url": "https://www.integrarobot.com/p/predicciones-robotica-2027-y-un-regalo",
+   "edition_id": "integrarobot:2026-12-23:predicciones-robotica-2027-y-un-regalo",
+   "title": "Predicciones robótica 2027 y un regalo",
+   "published": "2026-12-23 (feed pubDate Wed, 23 Dec 2026 11:02:00 GMT)",
+   "section_processed": "none: the edition has no news section. Its body has two sections (guide download and ten 2027 predictions without external links) and ends with the sign-off; no paywall or truncation observed",
+   "found_via": "https://www.integrarobot.com/feed (newest item), read through the web fetcher"
+  }
+ ],
+ "items": [],
+ "plans": [],
+ "known_pending_rechecked": "not rechecked in this run; entries unchanged",
+ "next": "none for this edition. The next weekly run (Wednesday 2026-12-30, 14:00 Europe/Madrid) reads editions after this one."
+}

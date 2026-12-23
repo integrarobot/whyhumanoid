@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261223-1406-semanal-23-12-sin-noticias",
+  "tarea": "Actualización semanal de Why Humanoid? desde la newsletter de Integrarobot, fase 1 (investigación y plan) de la edición del 23/12/2026, solo la sección de noticias.",
+  "origen": "Tarea programada de los miércoles a las 14:00 (Europe/Madrid).",
+  "fecha": "2026-12-23T14:06:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "sin_novedades",
+  "ejecuta": "claude",
+  "cambios": [
+    "Edición leída: «Predicciones robótica 2027 y un regalo» (23/12/2026). No tiene sección de noticias: solo la descarga de la guía y diez predicciones para 2027 sin enlaces externos, completa y sin muro de pago.",
+    "Sin plan de escritura, sin celdas, sin publicación ni importación.",
+    "state.json: la edición pasa a last_processed_edition con 0 noticias; la del 16/12 queda como previous con sus pendientes, que siguen en known_pending. Fichero de la ejecución ops/weekly-update/runs/2026-12-23-integrarobot.json."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Edición",
+      "url": "https://www.integrarobot.com/p/predicciones-robotica-2027-y-un-regalo"
+    }
+  ],
+  "despliegue": [
+    "No aplica: no hay noticias que incorporar."
+  ],
+  "verificaciones": [
+    "Feed de integrarobot.com: única edición posterior a la del 16/12 es la del 23/12.",
+    "Lectura de la edición: encabezados del cuerpo (guía y predicciones 2027), cierre con la firma y ninguna lista de noticias con enlaces."
+  ],
+  "pendientes": [
+    "Los known_pending anteriores no se han revisado en esta ejecución y siguen abiertos."
+  ],
+  "siguiente_accion": "Ninguna para esta edición. La próxima ejecución semanal (miércoles 30/12, 14:00) lee las ediciones posteriores."
+}
