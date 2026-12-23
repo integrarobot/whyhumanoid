@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261223-1612-balance-humanoids-daily",
+  "tarea": "Incorporar las novedades verificadas del balance de Humanoids Daily",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-23T16:12:05+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Preparación de 78 operaciones en diez pestañas. Se conservan por separado las pruebas, las aperturas, los acuerdos y las cifras declaradas.",
+    "La propuesta excluye las métricas de Atlas en HMGMA que ya cuentan con un expediente propio."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Balance de Humanoids Daily",
+      "url": "https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review"
+    }
+  ],
+  "despliegue": [
+    "Entrega condicional para el responsable del maestro. Sin cambios en los datos publicados."
+  ],
+  "verificaciones": [
+    "El importador en memoria acepta 16 registros de diez casos y once hitos. Se verifican 752 campos de evidencia.",
+    "En la simulación se validan 273 perfiles de regulación, la nueva observación de hardware de Atlas y 68 registros de fabricación."
+  ],
+  "pendientes": [
+    "El turno único de escritura está ocupado. Faltan la preparación nativa, escritura, relectura, publicación y comprobación del producto."
+  ],
+  "siguiente_accion": "Codex revisará de nuevo las posiciones e identificadores al obtener turno y coordinará con Claude la publicación tras acreditar la escritura."
+}

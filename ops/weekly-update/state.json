@@ -9863,6 +9863,59 @@
         "scope": "Public pilot chart, model page and matching editorial JSON only."
       },
       "next": "At the exclusive turn, reconcile and review the prepared plan, write and verify both tabs, simulate and apply deployments then deployment-updates with quota checks. Refresh the catalogue and check the same case in the website, API and MCP."
+    },
+    {
+      "plan_id": "WP-20261223-humanoidsdaily-01",
+      "plan": "ops/weekly-update/plans/WP-20261223-humanoidsdaily-01.json",
+      "editions": [
+        "source:2026-12-22:humanoids-daily-year-in-review"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 78,
+      "cells": 1229,
+      "private_cells": 988,
+      "public_plan_sha256": "606b09c70e1c1fd03b38bd894dae762b3c68cb4a4e06bc86493d00b48765f8e1",
+      "private_payload": {
+        "sha256": "6da0eb6277bd3a9e7f9786f4036a5944c46cb78cbbcb06c799ab481ce0ea931d",
+        "channel": "Private local writer payload outside Git"
+      },
+      "scope": "Year-end review across ten master tabs. Preserve distinctions between tests, announcements, network aggregates, supplier reports and observed site activity. Exclude the separate Atlas HMGMA results batch.",
+      "source_basis": "2026-12-23T10:13:38.359Z",
+      "preparation_required": true,
+      "preparation_request": {
+        "sheet": "Deployments",
+        "columns": "A:AU",
+        "slots": 16,
+        "history": {
+          "sheet": "Deployment Updates",
+          "columns": "A:Q",
+          "slots": 11
+        },
+        "operations_by_tab": {
+          "Deployments": 16,
+          "Deployment Updates": 11,
+          "Humanoids": 13,
+          "Robot CE Evidence": 10,
+          "Robot Hardware Facts": 1,
+          "Other Robots": 5,
+          "Software": 15,
+          "Components": 2,
+          "Manufacturing Evidence": 2,
+          "Investment": 3
+        },
+        "reason": "Another batch holds the shared native writer turn. All targets are provisional. Rebase against live headers, source and case identities, available list slots, profile IDs and native tables. Review again after preparation.",
+        "preserve": "Existing IDs, sources, evidence, tables, formatting, adjacent lists, formulas and all prior releases. Insert two empty rows before the existing component separator, preserving the notes and related software. Extend only the intended tables. Verify the new issuer quote formulas independently."
+      },
+      "local_simulation": {
+        "synthetic_projection_only": true,
+        "native_write": false,
+        "production_import": false,
+        "new_cases": 10,
+        "new_evidence_rows": 16,
+        "new_history_rows": 11,
+        "new_model_rows": 10
+      },
+      "next": "Codex must obtain the writer turn, rebase and verify native readback before Claude publishes the matching selective updates. Check quota, no deletions, website, API, MCP, access rules, profile links and previous case identities."
     }
   ]
 }
