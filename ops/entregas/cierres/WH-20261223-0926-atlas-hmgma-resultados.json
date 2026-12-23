@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261223-0926-atlas-hmgma-resultados",
+  "tarea": "Publicar los resultados del piloto de Atlas en HMGMA",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-23T09:26:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El gráfico de Atlas ya mostraba el 98 %, el 9,5 % y una intervención cada 20 minutos. Se precisa la asistencia y se publica el objetivo de duplicar aproximadamente la velocidad.",
+    "Plan condicional para registrar las tres métricas y un hito en el mismo caso."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Piloto de Atlas",
+      "url": "https://whyhumanoid.com/deployments/bd-atlas-hmgma-rmac-2026/#evidence-chart"
+    },
+    {
+      "etiqueta": "Fuente",
+      "url": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/"
+    }
+  ],
+  "despliegue": [
+    "PR 1099, CI 51281733301, integración ce1c87d47fb747f80af3e5ee2a933eefbb9a80f8, Pages 51285952782. Ficha y datos editoriales comprobados en producción."
+  ],
+  "verificaciones": [
+    "El gráfico, la página del modelo y el JSON editorial coinciden. La ficha funciona en móvil y escritorio con y sin JavaScript.",
+    "La simulación conserva las seis evidencias y añade tres al mismo caso."
+  ],
+  "pendientes": [
+    "El turno compartido de escritura está ocupado. Quedan la incorporación en el maestro y la actualización de los registros estructurados de la web, la API y MCP."
+  ],
+  "siguiente_accion": "Codex retomará el plan al disponer del turno, revisará las filas libres y verificará las dos importaciones antes de cerrar el catálogo."
+}
