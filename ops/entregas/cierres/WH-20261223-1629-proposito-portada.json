@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261223-1629-proposito-portada",
+  "tarea": "Explicar el propósito de whyhumanoid bajo «Humanoids at work.»",
+  "origen": "Javier",
+  "fecha": "2026-12-23T16:29:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex con Claude Code",
+  "cambios": [
+    "The definitive source of intelligence on humanoid robot deployments worldwide."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1109"
+    }
+  ],
+  "despliegue": [
+    "PR 1109 integrado en 9c883cdfba, CI 51363282733 y Pages 51368591649 superados."
+  ],
+  "verificaciones": [
+    "Texto exacto bajo el titular, visible una sola vez en producción a 320, 390, 800, 801, 1024 y 1440 px, sin solapamientos ni desbordamiento. Pasaron las 12 pruebas del buscador."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna."
+}
