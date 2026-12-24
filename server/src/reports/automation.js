@@ -214,7 +214,18 @@ async function processJob(ctx,j) {
     p.verified_sha256=await sha256Hex(JSON.stringify(p.content));return checkpoint(db,j,'deliver',p,now);
   }
   if(j.stage==='deliver') {
-    p.content=checkGenerated(p.content,evidence);
+    // Review R2 (24 Dec 2026): content verified before the R1 rule has no justified absence. It is never fingerprinted
+    // again here: an already-issued release is done; otherwise the job returns once, in a controlled way, to verify with
+    // the absence added, keeping its calls, reservations, attempts, deadline, evidence and the previous fingerprint for
+    // traceability. Only a new independent verification sets verified_sha256 again.
+    if(p.content&&p.content.task_replay_absence==null){
+      const prior=await db.prepare('SELECT status FROM planner_releases WHERE order_id=?').bind(order.id).first();
+      if(prior?.status==='issued')return checkpoint(db,j,'done',p,now);
+      p.replay_reverification={previous_verified_sha256:p.verified_sha256??null,returned_at:now};
+      p.content=withReplayAbsence(p.content);delete p.verified_sha256;
+      return checkpoint(db,j,'verify',p,now);
+    }
+    checkGenerated(p.content,evidence);
     if(await sha256Hex(JSON.stringify(p.content))!==p.verified_sha256)throw new Error('verified_content_changed');
     await alive(db,j,now);
     let releaseRow=await db.prepare('SELECT * FROM planner_releases WHERE order_id=?').bind(order.id).first();

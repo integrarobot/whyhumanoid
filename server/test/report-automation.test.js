@@ -168,3 +168,74 @@ test('quote-budget repair handles every claim for the offending source and prese
  for(let i=0;i<7;i++){await process(ctx,provider,{fetchResearch});ctx.setNow(ctx.now()+60);}
  const issued=JSON.parse((await ctx.db.prepare('SELECT content_json FROM planner_releases WHERE order_id=?').bind(order).first()).content_json);assert.equal(issued.claims.length,4);assert.ok(issued.claims.every(c=>c.statement===content.claims[0].statement&&c.source_id==='S1'));assert.equal(issued.summary,content.summary);assert.deepEqual(issued.actions,checkGenerated(content,evidence).actions);assert.equal(provider.calls.length,4);
 });
+
+// Review R2 (24 Dec 2026): jobs verified before the justified-absence rule. They are never re-fingerprinted to slip past
+// verification: a job in deliver returns once, in a controlled way, to verify, keeping its budget, reservations, deadline
+// and evidence, and delivers exactly once.
+import {sha256Hex} from '../src/crypto.js';
+const R2_RESEARCH={...mockAnswer('Research'),output:[{type:'message',content:[{type:'output_text',text:'Research',annotations:evidence.map(s=>({type:'url_citation',url:s.url,title:s.title}))}]}]};
+const r2Fetch=async(url)=>url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});
+async function r2Job(ctx,order){return ctx.db.prepare("SELECT * FROM report_automation_jobs WHERE kind='report' AND order_id=?").bind(order).first();}
+async function r2Until(ctx,order,provider,stage,steps=12){for(let i=0;i<steps;i++){const j=await r2Job(ctx,order);if(j?.stage===stage)return j;await process(ctx,provider,{fetchResearch:r2Fetch});ctx.setNow(ctx.now()+60);}return r2Job(ctx,order);}
+async function r2Legacy(ctx,order,stage){
+ const j=await r2Job(ctx,order),p=JSON.parse(j.payload_json);
+ const {task_replay_absence,...legacy}=p.content;p.content=legacy;
+ if(stage==='deliver')p.verified_sha256=await sha256Hex(JSON.stringify(legacy));else delete p.verified_sha256;
+ await ctx.db.prepare('UPDATE report_automation_jobs SET stage=?,payload_json=?,next_attempt_at=0,last_error=NULL WHERE id=?').bind(stage,JSON.stringify(p),j.id).run();
+ return {job:await r2Job(ctx,order),legacySha:p.verified_sha256};
+}
+const r2Counts=async(ctx,order)=>({releases:(await ctx.db.prepare('SELECT COUNT(*) AS n FROM planner_releases WHERE order_id=?').bind(order).first()).n,outbox:(await ctx.db.prepare('SELECT COUNT(*) AS n FROM notification_outbox').first()).n,orders:(await ctx.db.prepare('SELECT COUNT(*) AS n FROM report_orders').first()).n});
+
+test('R2: a legacy job in deliver returns once to verify, survives two retries and delivers exactly once with the absence',async()=>{
+ const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);
+ let verdicts=0,fail=0;
+ const provider=createScriptedProvider((input,call)=>{if(call===1)return R2_RESEARCH;if(call===2)return mockAnswer(content);verdicts++;if(fail>0){fail--;throw Object.assign(new Error('upstream'),{kind:'server'});}return mockAnswer({pass:true,problems:[]});});
+ assert.equal((await r2Until(ctx,order,provider,'deliver')).stage,'deliver');
+ const {job:before,legacySha}=await r2Legacy(ctx,order,'deliver');
+ const due=(await ctx.db.prepare('SELECT due_at FROM report_orders WHERE id=?').bind(order).first()).due_at;
+ const verdictsBefore=verdicts;
+ await process(ctx,provider,{fetchResearch:r2Fetch});
+ let j=await r2Job(ctx,order),p=JSON.parse(j.payload_json);
+ assert.equal(j.stage,'verify');assert.equal(j.last_error,null,'controlled transition, not verified_content_changed or automation_retry');
+ assert.equal(j.calls,before.calls);assert.equal(j.reserved_tokens,before.reserved_tokens);assert.equal(verdicts,verdictsBefore,'no model call to move back');
+ assert.equal(p.verified_sha256,undefined,'the fingerprint is not recomputed to skip verification');
+ assert.equal(p.replay_reverification.previous_verified_sha256,legacySha);assert.deepEqual(p.content.task_replay_absence,AUTOMATED_ABSENCE);
+ assert.deepEqual(p.evidence??null,JSON.parse(before.payload_json).evidence??null);
+ assert.equal((await r2Counts(ctx,order)).releases,0);
+ fail=2;
+ for(let i=0;i<8&&(await r2Job(ctx,order)).stage!=='done';i++){await process(ctx,provider,{fetchResearch:r2Fetch});ctx.setNow(ctx.now()+3600);}
+ j=await r2Job(ctx,order);p=JSON.parse(j.payload_json);
+ assert.equal(j.stage,'done');assert.equal(verdicts,verdictsBefore+3,'two failed verifications, then one pass');
+ assert.equal(j.calls,before.calls+3,'the budget continues and is never reset');
+ assert.equal(p.verified_sha256,await sha256Hex(JSON.stringify(p.content)),'fingerprint from the new verification');
+ const row=await ctx.db.prepare('SELECT status,due_at FROM report_orders WHERE id=?').bind(order).first();assert.equal(row.status,'delivered');assert.equal(row.due_at,due);
+ const issued=JSON.parse((await ctx.db.prepare('SELECT content_json FROM planner_releases WHERE order_id=?').bind(order).first()).content_json);
+ assert.deepEqual(issued.task_replay_absence,AUTOMATED_ABSENCE);assert.equal(issued.summary,content.summary);
+ const once=await r2Counts(ctx,order);assert.equal(once.releases,1);assert.equal(once.orders,1);
+ for(let i=0;i<2;i++){await process(ctx,provider,{fetchResearch:r2Fetch});ctx.setNow(ctx.now()+3600);}
+ assert.deepEqual(await r2Counts(ctx,order),once,'no duplicate release, order or notification');
+});
+
+test('R2: a legacy job in deliver whose release is already issued finishes without re-verification or a second delivery',async()=>{
+ const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);
+ let verdicts=0;const provider=createScriptedProvider((input,call)=>{if(call===1)return R2_RESEARCH;if(call===2)return mockAnswer(content);verdicts++;return mockAnswer({pass:true,problems:[]});});
+ assert.equal((await r2Until(ctx,order,provider,'done')).stage,'done');
+ const once=await r2Counts(ctx,order),v=verdicts;
+ const {job:before}=await r2Legacy(ctx,order,'deliver');
+ await process(ctx,provider,{fetchResearch:r2Fetch});
+ const j=await r2Job(ctx,order);assert.equal(j.stage,'done');assert.equal(j.last_error,null);assert.equal(j.calls,before.calls);assert.equal(verdicts,v);
+ assert.deepEqual(await r2Counts(ctx,order),once);
+});
+
+test('R2: legacy and new jobs in verify both deliver once with the absence',async()=>{
+ for(const legacy of [true,false]){
+  const ctx=await setup(),o=await start(ctx,`r2-verify-${legacy}@example.com`);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);
+  const provider=createScriptedProvider((input,call)=>call===1?R2_RESEARCH:call===2?mockAnswer(content):mockAnswer({pass:true,problems:[]}));
+  assert.equal((await r2Until(ctx,order,provider,'verify')).stage,'verify');
+  if(legacy)await r2Legacy(ctx,order,'verify');
+  const j=await r2Until(ctx,order,provider,'done');
+  assert.equal(j.stage,'done',legacy?'legacy':'new');assert.equal(j.last_error,null);
+  const issued=JSON.parse((await ctx.db.prepare('SELECT content_json FROM planner_releases WHERE order_id=?').bind(order).first()).content_json);
+  assert.deepEqual(issued.task_replay_absence,AUTOMATED_ABSENCE);assert.equal((await r2Counts(ctx,order)).releases,1);
+ }
+});

@@ -53,6 +53,16 @@ test('a new release needs a scene or a justified absence, never both and never n
     s = await save({ ...CONTENT, task_replay_absence: absence });
     assert.equal(s.saved, false); assert.ok(codes(s.problems).includes(problem), problem);
   }
+  // Review R2: an empty or blank value is never a justified absence, through the route or the isolated final validator.
+  for (const empty of ['', '   ']) {
+    s = await save({ ...CONTENT, task_replay_absence: empty });
+    assert.ok(s.saved === false || s.complete === false, JSON.stringify(empty));
+    assert.equal((await deliver(s)).status === 200, false);
+    const v = validateRelease({ ...CONTENT, task_replay_absence: empty }, { final: true, requireReplay: true });
+    assert.equal(v.error, 'invalid_release'); assert.ok(codes(v.problems).includes('required_scene_or_justified_absence'));
+  }
+  for (const empty of [{}, null]) assert.ok(codes(validateRelease({ ...CONTENT, task_replay_absence: empty }, { final: true, requireReplay: true }).problems).includes('required_scene_or_justified_absence'));
+  assert.ok(codes(validateRelease({ ...CONTENT, task_replay: '' }, { final: true, requireReplay: true }).problems).includes('required_scene_or_justified_absence'));
   s = await save({ ...CONTENT, task_replay_absence: ABSENCE });
   assert.equal(s.complete, true, JSON.stringify(s.problems));
   assert.equal((await deliver(s)).status, 200);

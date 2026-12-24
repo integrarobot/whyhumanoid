@@ -129,8 +129,11 @@ export function validateRelease(raw, { final = false, audience, requireReplay = 
     }
   }
   if (final && content.task_replay) problems.push(...bindingProblems(content.task_replay, content));
-  if (raw.task_replay != null && raw.task_replay_absence != null) problems.push({ field: 'task_replay_absence', problem: 'scene_and_absence_both_present' });
-  if (final && requireReplay && !content.task_replay && !content.task_replay_absence && raw.task_replay == null && raw.task_replay_absence == null) problems.push({ field: 'task_replay', problem: 'required_scene_or_justified_absence' });
+  // Review R2: an empty string, an empty object or an invalid value is never an absence or a scene; only validated
+  // sections count toward the requirement.
+  const given = (v) => v != null && v !== '' && !(typeof v === 'string' && !v.trim());
+  if (given(raw.task_replay) && given(raw.task_replay_absence)) problems.push({ field: 'task_replay_absence', problem: 'scene_and_absence_both_present' });
+  if (final && requireReplay && !content.task_replay && !content.task_replay_absence) problems.push({ field: 'task_replay', problem: 'required_scene_or_justified_absence' });
   if (final) {
     if (audience === 'executive' && !content.business_summary) problems.push({ field: 'business_summary', problem: 'required_for_selected_audience' });
     if (audience === 'technical' && !content.technical_summary) problems.push({ field: 'technical_summary', problem: 'required_for_selected_audience' });

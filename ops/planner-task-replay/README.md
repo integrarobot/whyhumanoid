@@ -42,7 +42,13 @@ The scene never carries or derives cycle times, throughput, capacity, payload, s
 
   Text alone never binds.
 - **Scene or justified absence.** From 24 December 2026 (`TASK_REPLAY_REQUIRED_FROM`, the release's `created_at`), every new release must carry exactly one of two sections. One is `task_replay`. The other is `task_replay_absence`, with a reason of at least 20 characters and a list of the measurements still pending. Final checks and delivery refuse a release that has neither, and saving refuses one that has both. Issued releases and drafts created earlier keep their rules. The PDF renders the scene chapter or a "Conceptual task simulation: not included" chapter, in the report language.
-- **Autonomous flow.** It never receives authorised site measurements, so it never writes a scene. Both sections are left out of the model's output schema. `checkGenerated` replaces any scene with the fixed justified absence `AUTOMATED_ABSENCE` and saves the result back, so jobs already in flight at deploy time also deliver.
+- **Autonomous flow.** It never receives authorised site measurements, so it never writes a scene. Both sections are left out of the model's output schema. `checkGenerated` replaces any scene with the fixed justified absence `AUTOMATED_ABSENCE` and saves the result back.
+- **Jobs verified before the rule (review R2).** A job already in `deliver` whose content has no absence is never re-fingerprinted. If its release is already issued, it finishes as `done`. Otherwise it returns once, in a controlled way, to `verify` with the absence added:
+  - no error and no model call;
+  - calls, reservations, attempts, deadline and evidence are kept;
+  - the previous fingerprint is kept in `replay_reverification`.
+
+  Only the new independent verification sets `verified_sha256` again, and the job then delivers exactly once. A job in `verify` gets the absence before its fingerprint is taken. In the final check, an empty string, a blank string, an empty object or `null` never counts as an absence or a scene.
 
 ## Where it lives
 
@@ -81,7 +87,10 @@ The scene never carries or derives cycle times, throughput, capacity, payload, s
   - the PDF link;
   - negative access from another account, signed out, and from a case without the delivered diagnostic;
   - the scene and absence PDF chapters in English and Spanish.
-- `server/test/report-automation.test.js`: an autonomous delivery carries `AUTOMATED_ABSENCE` and no scene.
+- `server/test/report-automation.test.js`: an autonomous delivery carries `AUTOMATED_ABSENCE` and no scene. Three R2 regressions:
+  - a legacy job in `deliver` returns to `verify` without an error or a call, survives two failed verifications, keeps its budget and deadline, delivers once, and later runs duplicate nothing (this test fails on the previous code);
+  - a legacy `deliver` job with its release already issued finishes without re-verification;
+  - legacy and new jobs in `verify` deliver once with the absence.
 - `node tools/verify-task-replay.mjs [--shots <dir>]`, in a real browser:
   - 390 and 1280 px, the link from Diagnostic, the frozen label, terms, ledger and tests;
   - play, pause and restart, the editor conflict and reset, and no requests from the editor;
