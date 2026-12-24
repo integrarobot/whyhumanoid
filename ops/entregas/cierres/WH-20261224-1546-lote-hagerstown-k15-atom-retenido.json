@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261224-1546-lote-hagerstown-k15-atom-retenido",
+  "tarea": "Revisar el lote de Hagerstown, K15 y Renesas con Atom (fase 1)",
+  "origen": "Encargo de Javier del 24/12/2026",
+  "fecha": "2026-12-24T15:46:53+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Revisados una ampliación de Hagerstown, dos casos de K15 y un estudio de Renesas con Atom. Todo queda retenido: el paquete no incluye copias de las páginas y sus fuentes nuevas no son accesibles desde este entorno.",
+    "Preparada una propuesta privada con correcciones y la lista exacta de fuentes que faltan, sin plan de escritura ni números de fila."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador de los tres planes anteriores, sin cambios en ellos",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1132"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin escritura en el maestro, importación D1 ni publicación."
+  ],
+  "verificaciones": [
+    "El archivo recibido coincide en tamaño y SHA-256.",
+    "La nota de FedEx de julio coincide con el hash de Codex y ya está incorporada; no aporta datos nuevos.",
+    "Simulación sobre los 29 casos ya planificados, sin el estudio de Renesas: 2 casos, 4 evidencias y 3 hitos más, sin duplicados ni problemas y con las filas previas intactas."
+  ],
+  "pendientes": [
+    "Copias de las páginas que respaldan los datos nuevos de Hagerstown, las dos tiendas con K15 y el acuerdo de Renesas.",
+    "Unificar el nombre del fabricante de K15."
+  ],
+  "siguiente_accion": "Codex deja en Drive las copias que pide la propuesta; Claude las contrasta y, si se confirman, prepara un plan separado, el último de la cola."
+}
