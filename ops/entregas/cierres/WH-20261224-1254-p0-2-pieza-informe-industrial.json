@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261224-1254-p0-2-pieza-informe-industrial",
+  "tarea": "Why Humanoid? 2027, P0-2: de la pieza al informe industrial. Publicación y verificación",
+  "origen": "Javier, con dictamen independiente de Codex: PASS",
+  "fecha": "2026-12-24T12:54:18+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "La página de actuación enlaza la demo de mecanizado del Planner y el ejemplo del informe de diversificación, tras motor y transmisión",
+    "El ejemplo de Valdeoliva enlaza la misma demo, en inglés y español, y aclara que es otra planta ficticia",
+    "Pruebas de los enlaces, los destinos y la conservación de muestra y solicitud"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1133"
+    },
+    {
+      "etiqueta": "Cadena de suministro de actuación",
+      "url": "https://whyhumanoid.com/components/actuation-supply-chain/"
+    },
+    {
+      "etiqueta": "Diversificación industrial",
+      "url": "https://whyhumanoid.com/industrial-diversification/#example"
+    },
+    {
+      "etiqueta": "Diversificación industrial en español",
+      "url": "https://whyhumanoid.com/es/diversificacion-industrial/#example"
+    },
+    {
+      "etiqueta": "Demo de mecanizado",
+      "url": "https://whyhumanoid.com/app/#industrial/example-machining"
+    }
+  ],
+  "despliegue": [
+    "PR 1133, commit bbdfdd97, CI en verde; fusionado en main como 0f1125ea",
+    "Contenido nuevo visible en producción el 24/12/2026 a las 12:53 (Europe/Madrid)"
+  ],
+  "verificaciones": [
+    "Producción, recorrido anónimo a 390 y 1280 px: enlaces y destinos correctos, eje estriado y alojamiento en fichas separadas, muestra PDF disponible y formulario de solicitud visible",
+    "Comparación del HTML de producción antes y después: solo cambian los bloques añadidos; precio, plazo y condiciones iguales; solicitud, informe de despliegue y Planner sin cambios",
+    "Sin errores de página ni desbordamiento horizontal; no se envió ningún formulario"
+  ],
+  "pendientes": [
+    "P0-1, sin publicar: commit 831c35df en la rama claude/compassionate-bohr-09esqz, a la espera de revisión de Codex",
+    "Defecto separado y anterior a este lote: tools/verify-software.mjs falla igual en main. Espera la comparación Isaac/Genesis, que ahora redirige, y falla el filtro simulation más simulator a 320, 390 y 1366 px. Codex contó 358 aprobadas y 4 fallos idénticos en main. No está en CI y no se ha corregido"
+  ],
+  "siguiente_accion": "Codex revisa el commit 831c35df de P0-1; con su visto bueno, Claude abre el PR"
+}
