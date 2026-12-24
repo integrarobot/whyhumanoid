@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261224-1645-integrators-robotica-general-codigo-web",
+  "tarea": "Publicar solo el código que admite proveedores de robótica general en Integrators, sin datos nuevos.",
+  "origen": "Javier, con dictamen PASS de Codex sobre 004e25c585ef71c63c5cbc18db36510c1088f4a9",
+  "fecha": "2026-12-24T16:45:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Fusionado el PR 1137, fijado al SHA revisado. La web publicada lleva el código nuevo de Integrators.",
+    "El Worker nuevo no está desplegado: esta sesión no tiene credenciales de Cloudflare ni acceso de red a su API.",
+    "Sin importación, escritura en el libro o D1, fichas nuevas ni cambios de tarifas o accesos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "PR 1137",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1137"
+    }
+  ],
+  "despliegue": [
+    "CI 51611993145 correcta en 004e25c5. Fusión 09fb9addbdec5c643553ef9ca203397cd032a2ae, con contenido idéntico al SHA revisado.",
+    "Pages 51617156933 correcto. La CI de main 51617159446 seguía en curso al redactar este cierre.",
+    "Worker pendiente. Compilado desde 004e25c5 con esbuild 0.27.7: producción, 7872913 bytes, d6aaab00b981922577e3f83b17bc69801491ef08e7da6df1b9a7f9e413b9d426; TEST, 7271086 bytes, 0efab1e8d6de4e63c377dff0f1cf584d82a5ca3a323aa0ac92c3aaf97563deb7."
+  ],
+  "verificaciones": [
+    "En vivo: 70 proveedores, 99 capacidades y 57 dossiers. El atlas, la evidencia y los dos ficheros JavaScript coinciden byte a byte con main.",
+    "tools/verify-integrators.mjs contra la web y la API de producción: 290 comprobaciones correctas, con el Worker anterior.",
+    "Filtros en vivo a 375 y 1280 px: 16 proveedores en España, 23 con Unitree G1 y 5 con ambos, sin errores de página. El grupo de robótica general no aparece porque no hay datos.",
+    "Sin ficha de Inser Robótica (404) y con la página de Mecalux en su dirección."
+  ],
+  "pendientes": [
+    "Desplegar el Worker en TEST y después en producción, y verificarlo.",
+    "Escritor exclusivo del libro sin confirmar. Los datos siguen en revisión privada."
+  ],
+  "siguiente_accion": "Codex despliega el Worker según ops/worker-deploy.md y comprueba los hashes. Hasta entonces no se importa ningún proveedor general."
+}
