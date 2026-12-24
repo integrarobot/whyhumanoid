@@ -153,6 +153,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         log.warn?.('import token rejected', verdict.reason);
         throw new HttpError(401, 'import_token_rejected');
       }
+      return verdict.claims;
     } else if (!config.adminToken || !given || (await sha256Hex(given)) !== (await sha256Hex(config.adminToken))) {
       throw new HttpError(401, 'admin_token_required');
     }
@@ -755,7 +756,12 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       'POST',
       /^\/v1\/admin\/import$/,
       async (request, now) => {
-        await requireImportAuth(request, now);
+        const claims = await requireImportAuth(request, now);
+        if (config.guardWorkbook && (!claims || claims.ref !== 'refs/heads/main' ||
+            claims.run_attempt !== '1' || claims.event_name !== 'workflow_dispatch' ||
+            typeof claims.run_id !== 'string' || !/^[1-9][0-9]*$/.test(claims.run_id) ||
+            typeof claims.sha !== 'string' || !/^[a-f0-9]{40}$/.test(claims.sha) ||
+            !config.workbookId)) throw new HttpError(403, 'import_not_admitted');
         if (!importNow) throw new HttpError(503, 'import_not_configured');
         const accessToken = request.headers.get('x-google-access-token') || undefined;
         // Optional body: the reviewed relations config (node tools/relations.mjs --config). Counts only come back.
@@ -781,7 +787,30 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if ('dataset_ids' in body && !('datasets' in body)) throw new HttpError(400, 'dataset_ids_require_scope');
         if ('dataset_ids' in body && (!Array.isArray(body.dataset_ids) || !body.dataset_ids.length || body.dataset_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_dataset_ids');
         const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null, benchmarkIds: 'benchmark_ids' in body ? body.benchmark_ids : null, ...('humanoid_ids' in body ? { humanoidIds: body.humanoid_ids } : {}), ...('dataset_ids' in body ? { datasetIds: body.dataset_ids } : {}) } : null;
+        let ticket;
+        if (config.guardWorkbook) {
+          if (!accessToken || !['["deployments","entities","evidence-links"]', '["deployment-updates"]'].includes(JSON.stringify(scoped?.datasets))) {
+            throw new HttpError(403, 'import_not_admitted');
+          }
+          ticket = await db.prepare(`UPDATE import_admission SET state='pending'
+            WHERE generation=(SELECT MAX(generation) FROM import_admission)
+            AND state='ready' AND environment=? AND run=? AND sha=? AND body_hash=? AND source_hash=?
+            RETURNING generation, values_hash`).bind(config.importEnvironment, claims.run_id, claims.sha,
+              await sha256Hex(JSON.stringify(body)), await sha256Hex(config.workbookId)).first();
+          if (!ticket) throw new HttpError(409, 'import_not_admitted');
+          scoped.expectedValues = ticket.values_hash;
+          scoped.generation = ticket.generation;
+        }
         const result = await importNow(accessToken, body.relations_config ?? null, scoped);
+        if (ticket) {
+          // A crash before this second write leaves pending, never automatic replay.
+          const receipt = JSON.stringify({ ok: result.ok, run: result.runId ?? null,
+            snapshot: result.snapshotId ?? null, publications: result.publications ?? [] });
+          const saved = await db.prepare(`UPDATE import_admission SET state=?, receipt=?
+            WHERE generation=? AND state=?`).bind(result.ok ? 'done' : 'hold', receipt, ticket.generation,
+              result.ok && !scoped.dryRun ? 'committed' : 'pending').run();
+          if (saved.meta.changes !== 1) throw new HttpError(503, 'import_reconcile');
+        }
         return json(result.ok ? 200 : 422, {
           ok: result.ok,
           counts: result.counts,

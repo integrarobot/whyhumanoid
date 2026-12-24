@@ -122,3 +122,65 @@ test('the admin import route runs the import with the Google token only for an a
   assert.equal((await post({ 'x-admin-token': 'guess' })).status, 401);
   assert.equal(calls.length, 1);
 });
+
+import { readFileSync } from 'node:fs';
+import { sha256Hex } from '../src/crypto.js';
+async function admissionFixture() {
+  const db = createTestDb();
+  for (const sql of readFileSync(new URL('../migrations/0019_import_admission.sql', import.meta.url),'utf8')
+    .split(/;\s*(?=CREATE TRIGGER|$)/)) if (sql.trim()) await db.prepare(sql).run();
+  const body = JSON.stringify({datasets:['deployments','entities','evidence-links'], dry_run:false});
+  const sha = 'a'.repeat(40);
+  await db.prepare(`INSERT INTO import_admission
+    (generation,environment,run,sha,body_hash,source_hash,values_hash)
+    VALUES (2,'test','901',?,?,?,'fixture')`).bind(sha,await sha256Hex(body),await sha256Hex('book')).run();
+  let calls = 0;
+  const post = async (overrides={}, lose=false, data=body) => {
+    const app = createApp({
+      db, config:{allowedOrigins:[],guardWorkbook:true,workbookId:'book',importEnvironment:'test'},
+      importAuth:(token,opts)=>verifyImportToken(token,{...opts,fetchImpl:jwksFetch}),
+      clock:()=>T0, log:{error(){},warn(){}},
+      importNow: async (_,__,scope)=>{
+        calls++;
+        await db.batch([
+          db.prepare("INSERT INTO import_runs(id,started_at,status) VALUES('fx',1,'running')"),
+          db.prepare("UPDATE import_admission SET import_id='fx' WHERE generation=? AND state='pending'").bind(scope.generation),
+          db.prepare("UPDATE import_runs SET status='succeeded' WHERE id='fx'"),
+        ]);
+        if (lose) throw Error('simulated dropped result');
+        return {ok:true,runId:'fx'};
+      },
+    });
+    const token = await sign(claims({ref:'refs/heads/main',job_workflow_ref:IMPORT_WORKFLOW+'@refs/heads/main',
+      run_id:'901',run_attempt:'1',event_name:'workflow_dispatch',sha,...overrides}));
+    return app(new Request('https://api.test/v1/admin/import',{method:'POST',body:data,
+      headers:{authorization:'Bearer '+token,'x-google-access-token':'fixture','content-type':'application/json'}}));
+  };
+  return {post,db,calls:()=>calls};
+}
+test('signed stale dispatch, retry, changed SHA and changed input fail before import',async()=>{
+  const {post,calls}=await admissionFixture();
+  assert.equal((await post({run_id:'900'})).status,409);
+  assert.equal((await post({run_attempt:'2'})).status,403);
+  assert.equal((await post({sha:'b'.repeat(40)})).status,409);
+  assert.equal((await post({},false,'{"datasets":["deployment-updates"]}')).status,409);
+  assert.equal(calls(),0);
+  assert.deepEqual((await Promise.all([post(),post()])).map(r=>r.status).sort(),[200,409]);
+  assert.equal(calls(),1);
+});
+test('lost result after commit survives replay and blocks a new grant',async()=>{
+  const {post,calls,db}=await admissionFixture();
+  assert.equal((await post({},true)).status,500);
+  assert.equal((await post()).status,409);
+  assert.equal(calls(),1);
+  assert.deepEqual(await db.prepare('SELECT state,import_id FROM import_admission').first(),{state:'committed',import_id:'fx'});
+  await assert.rejects(db.prepare("INSERT INTO import_admission VALUES(3,'test','902','x','x','x','x','ready',NULL,NULL)").run(),/reconciled/);
+});
+test('an already running old batch rolls back including its first write',async()=>{
+  const {db}=await admissionFixture();
+  await assert.rejects(db.batch([
+    db.prepare("INSERT INTO import_runs(id,started_at,status) VALUES('old',1,'running')"),
+    db.prepare("UPDATE import_runs SET status='succeeded' WHERE id='old'"),
+  ]),/stale import/);
+  assert.equal(await db.prepare("SELECT id FROM import_runs WHERE id='old'").first(),null);
+});

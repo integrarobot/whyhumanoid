@@ -1338,3 +1338,25 @@ echo '{"ok":true}' > "$out"; printf 200
   assert.match(stale.stdout, /does not read dataset_ids/);
   assert.deepEqual(stale.calls, [probe], 'an older Worker never receives the import');
 });
+
+import { hmacSha256Hex } from '../src/crypto.js';
+test('Worker checks every tab against the generation before the real scoped batch',async t=>{
+  const db=createTestDb();
+  assert.equal((await runImport(db,base(),T0,{relationsConfig:config})).ok,true);
+  for (const sql of readFileSync(new URL('../migrations/0019_import_admission.sql', import.meta.url),'utf8')
+    .split(/;\s*(?=CREATE TRIGGER|$)/)) if (sql.trim()) await db.prepare(sql).run();
+  const tabs=GRAPH_DATASETS.map(id=>DATASETS_BY_ID.get(id).tab);
+  const values=edited();
+  const env={WORKBOOK_ID:'fixture',IMPORT_ENVIRONMENT:'test',IMPORT_MAC_KEY:'fixture',DB:db};
+  const tags=await Promise.all(tabs.map(tab=>hmacSha256Hex('fixture',JSON.stringify(['test',2,tab,values[tab]]))));
+  const scope={datasets:GRAPH_DATASETS,dryRun:false,generation:2,expectedValues:JSON.stringify(tags)};
+  await db.prepare("INSERT INTO import_admission VALUES(2,'test','901','x','x','x',?,'ready',NULL,NULL)").bind(scope.expectedValues).run();
+  await db.prepare("UPDATE import_admission SET state='pending'").run();
+  let changed=-1;
+  t.mock.method(globalThis,'fetch',async()=>Response.json({valueRanges:tabs.map((tab,i)=>({values:i===changed?[]:values[tab]}))}));
+  const run=()=>importFromWorkbook(env,T0+1,'fixture',config,scope);
+  for (changed=0;changed<tabs.length;changed++) assert.equal((await run()).error,'workbook_snapshot_mismatch');
+  const result=await run();
+  assert.equal(result.ok,true,result.error);
+  assert.deepEqual(await db.prepare('SELECT state,import_id FROM import_admission').first(),{state:'committed',import_id:result.runId});
+});
