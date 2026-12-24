@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261224-1722-integrators-robotica-general-plan-03",
+  "tarea": "Preparar el plan de datos 03 de robótica general en Integrators con las correcciones de Codex, sin escribir ni importar.",
+  "origen": "Javier, con revisión editorial de Codex",
+  "fecha": "2026-12-24T17:22:31+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Plan privado con 12 proveedores, 13 proyectos y 15 declaraciones, en 40 operaciones. Sustituye al plan 02.",
+    "Corregidas las fechas y las fuentes de Genebre y el reparto de papeles en EROSKI y Desigual. Añadidos el caso histórico de Ceuta y el de Siemens Gamesa en Benisanó.",
+    "Sin cambios en el libro, D1, el Worker, la web, el código ni los permisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: plan privado, sin escribir ni publicar."
+  ],
+  "verificaciones": [
+    "Contrato del plan válido y ensayo sin conflictos, diferencias ni cambios inesperados.",
+    "Siguen 70 proveedores, 99 capacidades y 57 dossiers; lo nuevo cuenta aparte.",
+    "Ningún cliente ni emplazamiento coincide con la parte pública de los planes del PR 1132."
+  ],
+  "pendientes": [
+    "Leer los originales de 11 referencias más: el paquete recibido supera el límite de 10 MB del conector.",
+    "Decidir si un municipio o región española escritos en la fuente bastan para indicar el país.",
+    "Desplegar y verificar el Worker, y confirmar el escritor exclusivo del libro."
+  ],
+  "siguiente_accion": "Entregar el paquete de originales en partes de menos de 10 MB y revisar el plan 03. Después se rehace con una lectura reciente del libro."
+}
