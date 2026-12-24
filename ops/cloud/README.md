@@ -12,7 +12,8 @@ Status: **prepared and closed**. Nothing here has deployed a Worker, held a cred
 | `release.mjs` | The release sequence, without network code |
 | `cloudflare.mjs` | Live adapter: Cloudflare and GitHub reads over REST, writes only through Wrangler |
 | `live.mjs`, `preflight.mjs` | Entry points |
-| `writer.js`, `manual.gs`, `appsscript.json` | Single writer and its synthetic trial for Apps Script |
+| `writer.js`, `manual.gs`, `appsscript.json` | Single writer and its synthetic trial for Apps Script, closed (`TRIAL_OPEN = false`) |
+| [`ensayo-escritor.md`](ensayo-escritor.md) | Minimum specification of the real trial, in Spanish. Not run |
 
 ## Worker
 
@@ -63,7 +64,7 @@ Then, in the same pull request: write both `accountSha256`, compare runtime and 
 Each step needs the previous one, Codex's review and Javier's authorization. None is authorized now.
 
 1. Dry rehearsal with both protected environments and no token.
-2. Synthetic writer on a new empty spreadsheet.
+2. Synthetic writer on a new empty spreadsheet ([`ensayo-escritor.md`](ensayo-escritor.md)). It does not depend on step 1.
 3. Read-only proofs: TEST database, active runtime, schedules, tags, shape of the real answers (versions list with its message, script settings).
 4. Shared lock with imports, as its own change.
 5. Real release **on TEST only**, with production still closed: once normally, once with a forced failed check to see the rollback, and once started from an outdated state to see the refusal.
@@ -83,9 +84,9 @@ Known limits. A new version may have a preview URL that uses the same database, 
 - After a timeout, the next run only reads. Cells and receipt present: verified. Anything else: held for a person, never sent again.
 - The next batch waits until someone records an independent readback and the public checks.
 - A lock turns away simultaneous runs, and the epoch turns away a writer of an earlier period **that uses this code**. It cannot stop the current writers, which do not read it.
-- A real queue therefore needs proof, writer by writer: when it was disabled, when its last run finished (after that), zero pending runs, zero offline retries, an attempt to resume that was refused, and who reviewed it. `REAL_WRITERS`, the list of who can write today, is `null` until it is reviewed: Codex's automation, sessions with the native connector, scripts on any computer, Apps Script triggers and people editing. A process on a computer that is switched off counts as pending until it is seen refused.
+- A real queue therefore needs proof, writer by writer: when it was disabled, when its last run finished (after that), zero pending runs, zero offline retries, an attempt to resume that was refused, and who reviewed it. One proof per writer, matched by exact name, with none missing, repeated or extra. `REAL_WRITERS`, the list of who can write today, is `null` until it is reviewed: Codex's automation, sessions with the native connector, scripts on any computer, Apps Script triggers and people editing. A process on a computer that is switched off counts as pending until it is seen refused.
 
-The trial uses a **new, empty, private** spreadsheet, never a copy of the workbook. There is no adapter for the real workbook. It would need: validation with `tools/workbook-plan.mjs`, fresh headers and previous values under the lock, exact ranges in one request, the receipt in the same workbook, quotas checked and its own authorization. Planned order: Atlas HMGMA, then the four plans of the confirmed queue (checking the overlap with [integrarobot/whyhumanoid#1132](https://github.com/integrarobot/whyhumanoid/pull/1132)), then Studies and Integrators after their corrections.
+The trial uses a **new, empty, private** spreadsheet, never a copy of the workbook. The script creates it and holds only the per-file permission `drive.file`, which does not reach the workbook. A real writer would need a wider permission and a separate decision. There is no adapter for the real workbook. It would need: validation with `tools/workbook-plan.mjs`, fresh headers and previous values under the lock, exact ranges in one request, the receipt in the same workbook, quotas checked and its own authorization. Codex reports (24 Dec 2026) that Atlas and pull request 1132 can use the existing official importer without migrating the Integrators Worker. What is missing is an authorised way to write the workbook from the cloud with exclusion. Planned order: Atlas HMGMA, then the four plans of the confirmed queue (checking the overlap with [integrarobot/whyhumanoid#1132](https://github.com/integrarobot/whyhumanoid/pull/1132)), then Studies and Integrators after their corrections.
 
 ## Tests
 

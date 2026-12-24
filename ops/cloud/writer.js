@@ -26,8 +26,13 @@ function checkFirst(kind, job) {
 
 /** Proof that every known writer stopped: disabled, then drained, nothing pending or offline, and a resume refused. */
 function provesStopped(writers, proof) {
+  var name = /^[a-z0-9][a-z0-9-]*$/
+  var unique = function (list) { return list.every(function (x) { return typeof x === 'string' && name.test(x) }) && new Set(list).size === list.length }
   if (!Array.isArray(writers) || !writers.length) throw Error('blocked: the list of current writers is not reviewed')
-  if (!Array.isArray(proof) || proof.map(function (p) { return p.writer }).sort().join() !== writers.slice().sort().join()) throw Error('a writer without proof, or an unknown one')
+  if (!unique(writers)) throw Error('blocked: the list of current writers has a repeated or malformed name')
+  // One proof per writer, matched name by name. Names are never joined: 'cloud,mac' is not 'cloud' and 'mac'.
+  var proved = Array.isArray(proof) ? proof.map(function (p) { return p && p.writer }) : []
+  if (proved.length !== writers.length || !unique(proved) || !writers.every(function (w) { return proved.indexOf(w) !== -1 })) throw Error('a writer without proof, a repeated one or an unknown one')
   proof.forEach(function (p) {
     var ok = Date.parse(p.disabledAt) <= Date.parse(p.drainedAt) && p.pendingRuns === 0 && p.offlineRetries === 0 && p.resumeAttempt === 'refused' && p.reviewer
     if (!ok) throw Error('not proved stopped: ' + p.writer)

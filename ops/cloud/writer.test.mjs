@@ -114,42 +114,73 @@ test('stopped writers need complete proof, one by one; today the real list itsel
   const ok = (writer) => ({ writer, disabledAt: '2026-12-24T10:00:00Z', drainedAt: '2026-12-24T11:00:00Z', pendingRuns: 0, offlineRetries: 0, resumeAttempt: 'refused', reviewer: 'fixture' });
   assert.equal(provesStopped(['a', 'b'], [ok('b'), ok('a')]), true);
   assert.throws(() => provesStopped(null, [ok('a')]), /not reviewed/);
-  for (const proof of [null, true, [], [ok('a')], [ok('a'), ok('a')], [ok('a'), ok('c')], [ok('a'), ok('b'), ok('c')]]) assert.throws(() => provesStopped(['a', 'b'], proof), /without proof/);
+  assert.equal(provesStopped(['cloud', 'mac'], [ok('cloud'), ok('mac')]), true);
+  for (const [name, proof] of Object.entries({
+    'one proof with both names': [ok('cloud,mac')], 'both names, twice': [ok('cloud,mac'), ok('cloud,mac')], 'a joined name beside a real one': [ok('cloud'), ok('cloud,mac')],
+    'a list as a name': [ok(['cloud', 'mac'])], 'lists as names': [ok(['cloud']), ok(['mac'])], 'none': [], 'nothing': null, 'a yes': true, 'an empty entry': [ok('cloud'), null],
+    'one missing': [ok('cloud')], 'one repeated': [ok('cloud'), ok('cloud')], 'one repeated and complete': [ok('cloud'), ok('mac'), ok('mac')],
+    'one unknown': [ok('cloud'), ok('phone')], 'one extra': [ok('cloud'), ok('mac'), ok('phone')], 'another spelling': [ok('cloud'), ok('Mac')], 'a space': [ok('cloud'), ok('mac ')],
+  })) assert.throws(() => provesStopped(['cloud', 'mac'], proof), /without proof/, name);
+  for (const writers of [['cloud', 'cloud'], ['cloud,mac'], ['cloud', ''], ['cloud', undefined]]) assert.throws(() => provesStopped(writers, writers.map(ok)), /repeated or malformed/);
   for (const bad of [{ pendingRuns: 1 }, { pendingRuns: undefined }, { offlineRetries: 2 }, { resumeAttempt: 'accepted' }, { drainedAt: '2026-12-24T09:00:00Z' }, { drainedAt: undefined }, { reviewer: '' }]) {
     assert.throws(() => provesStopped(['a'], [{ ...ok('a'), ...bad }]), /not proved stopped: a/);
   }
 });
 
-function sheet() {
-  const s = { row: [], calls: 0, actor: 'owner', viewers: [], lose: false };
+function sheet(open = true) {
+  const s = { row: [], calls: 0, created: 0, lose: false, file: { name: 'WH-SYNTHETIC-ONLY', ownedByMe: true, shared: false, trashed: false }, tabs: ['Synthetic'] };
   const props = {};
-  const owner = { getEmail: () => 'owner' };
-  const book = { getId: () => 'copy', getName: () => 'WH-SYNTHETIC-ONLY', getOwner: () => owner, getEditors: () => [owner], getViewers: () => s.viewers, getSheets: () => [{ getName: () => 'Synthetic', getSheetId: () => 7, getLastRow: () => (s.row.length ? 1 : 0) }] };
+  const known = (id) => { if (id !== 'new-file') throw Error('File not found'); }; // drive.file: only what the script created
   const ctx = vm.createContext({
     console: { log() {} },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] ?? null, setProperty: (k, v) => { props[k] = v; } }) },
-    Session: { getActiveUser: () => ({ getEmail: () => s.actor }), getEffectiveUser: () => owner },
-    SpreadsheetApp: { getActiveSpreadsheet: () => book },
+    Drive: { Files: { get: (id) => { known(id); return s.file; } } },
     Utilities: { DigestAlgorithm: {}, computeDigest: (_, text) => Array.from(new Int8Array(crypto.createHash('sha256').update(text).digest())) },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
-    Sheets: { Spreadsheets: { Values: { get: () => (s.row.length ? { values: [s.row] } : {}) }, batchUpdate: ({ requests }) => {
+    Sheets: { Spreadsheets: {
+      create: (body) => { s.created += 1; if (s.createFails) throw Error('create failed'); assert.equal(body.properties.title, 'WH-SYNTHETIC-ONLY'); return { spreadsheetId: 'new-file' }; },
+      get: (id) => { known(id); return { sheets: s.tabs.map((title) => ({ properties: { sheetId: 7, title } })) }; },
+      Values: { get: (id) => (known(id), s.row.length ? { values: [s.row] } : {}) }, batchUpdate: ({ requests }, id) => {
+      known(id);
       s.calls += 1;
-      assert.equal(requests.length, 1);
-      s.row = requests[0].updateCells.rows[0].values.map((v) => v.userEnteredValue.stringValue);
+      // As the Sheets API documents it: one invalid request and none of them applies. `s.partial` breaks that on purpose.
+      const next = [...s.row];
+      for (const { updateCells: u } of requests) {
+        if (u.start.sheetId !== 7) { if (s.partial) s.row = next; throw Error('invalid request'); }
+        u.rows[0].values.forEach((v, i) => { const x = v.userEnteredValue; next[u.start.columnIndex + i] = x ? x.stringValue ?? x.numberValue : ''; });
+      }
+      s.row = next;
       if (s.lose) throw Error('lost answer');
     } } },
   });
   for (const f of ['writer.js', 'manual.gs']) vm.runInContext(fs.readFileSync(new URL(f, import.meta.url), 'utf8'), ctx);
-  return Object.assign(s, { ctx });
+  assert.equal(ctx.TRIAL_OPEN, false, 'the shipped trial is closed');
+  if (open) ctx.TRIAL_OPEN = true;
+  return Object.assign(s, { ctx, props });
 }
 
-test('manual.gs: owner only, one atomic request with ids and receipt, lost answer recovered', () => {
+test('manual.gs asks only for the files it creates, and uses no service that needs more', () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL('appsscript.json', import.meta.url), 'utf8'));
+  assert.deepEqual(manifest.oauthScopes, ['https://www.googleapis.com/auth/drive.file']);
+  assert.ok(!manifest.webapp && !manifest.executionApi && !manifest.addOns);
+  const code = ['writer.js', 'manual.gs'].map((f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+  assert.doesNotMatch(code, /SpreadsheetApp|DriveApp|ScriptApp|UrlFetchApp|MailApp|GmailApp|Session\./);
+});
+
+test('manual.gs: only its own private file, one atomic request with ids and receipt, lost answer recovered', () => {
+  for (const change of [{ shared: true }, { shared: undefined }, { ownedByMe: false }, { trashed: true }, { name: 'other' }]) {
+    const other = sheet();
+    Object.assign(other.file, change);
+    assert.throws(other.ctx.setUpFixture, /fixture only/);
+    assert.equal(other.calls, 0);
+    assert.throws(other.ctx.setUpFixture, /already set up/, 'never a second file');
+  }
+  const failed = sheet();
+  failed.createFails = true;
+  assert.throws(failed.ctx.setUpFixture, /create failed/);
+  assert.throws(failed.ctx.setUpFixture, /already set up/);
+  assert.equal(failed.created, 1);
   const s = sheet(), { ctx } = s;
-  s.actor = 'other';
-  assert.throws(ctx.setUpFixture, /fixture only/);
-  s.actor = 'owner'; s.viewers = [{ getEmail: () => 'guest' }];
-  assert.throws(ctx.setUpFixture, /fixture only/);
-  s.viewers = [];
   assert.throws(ctx.manualCopy, /fixture only/, 'nothing runs before the setup');
   ctx.setUpFixture();
   assert.throws(ctx.setUpFixture, /already set up/);
@@ -158,6 +189,9 @@ test('manual.gs: owner only, one atomic request with ids and receipt, lost answe
   s.lose = false;
   assert.equal(ctx.manualCopy().status, 'verified');
   assert.equal(ctx.manualCopy(), 'already verified');
+  assert.equal(s.calls, 1);
+  s.props.fixtureId = 'workbook';
+  assert.throws(ctx.manualCopy, /File not found/, 'no other file can be reached');
   assert.equal(s.calls, 1);
   assert.deepEqual(JSON.parse(s.row[2]), { digest: atlas, ids: Array.from(s.row).slice(0, 2) });
 });
@@ -176,5 +210,39 @@ test('manual.gs: any value in a target cell, 0 and false included, stops without
     s.ctx.setUpFixture();
     s.row = empty;
     assert.equal(s.ctx.manualCopy().status, 'verified');
+  }
+});
+
+test('the trial is closed: no function reads or writes anything', () => {
+  const s = sheet(false);
+  for (const name of ['setUpFixture', 'manualCopy', 'trialPart1', 'trialPart2']) assert.throws(s.ctx[name], /not approved/);
+  assert.deepEqual([s.calls, s.created, s.row, s.props], [0, 0, [], {}]);
+});
+
+test('trial: atomicity, conflict, lost answer, then recovery in a second execution without a second write', () => {
+  const s = sheet();
+  assert.throws(s.ctx.trialPart2, /run trialPart1 first/);
+  assert.equal(s.ctx.trialPart1().result, 'PART 1 PASS');
+  assert.equal(JSON.parse(s.props['queue.v1']).phase, 'pending');
+  const [written, calls] = [[...s.row], s.calls];
+  assert.throws(s.ctx.trialPart1, /already set up/);
+  const report = s.ctx.trialPart2();
+  assert.equal(report.result, 'PART 2 PASS');
+  assert.equal(report.digest, atlas);
+  assert.deepEqual([s.row, s.calls], [written, calls], 'nothing is written again');
+  assert.throws(s.ctx.trialPart2, /run trialPart1 first/);
+});
+
+test('trial: a spreadsheet that applies half a request, or changes in between, is a failure and not a pass', () => {
+  const half = sheet();
+  half.partial = true;
+  assert.throws(half.ctx.trialPart1, /FAIL atomicity/);
+  for (const [column, value] of [[0, 'other'], [2, ''], [2, 'other']]) {
+    const s = sheet();
+    s.ctx.trialPart1();
+    s.row[column] = value;
+    const calls = s.calls;
+    assert.throws(s.ctx.trialPart2, /hold for reconciliation/);
+    assert.equal(s.calls, calls);
   }
 });
