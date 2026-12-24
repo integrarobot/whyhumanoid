@@ -83,7 +83,7 @@ export function selectIntegrators(values) {
     for (const u of sourceUrls(d.source_urls)) if (!HTTP.test(u)) throw new Error(`${where}: a source is not an http(s) address`);
     if (!DATE.test(d.reviewed_at)) throw new Error(`${where}: reviewed date "${d.reviewed_at}" is not YYYY-MM-DD`);
     if (!CATALOG_STATUS[d.catalog_status]) throw new Error(`${where}: catalogue status "${d.catalog_status}" is not reviewed in server/src/integrators/catalogue.js`);
-    if (CATALOG_STATUS[d.catalog_status] === 'general') for (const f of HUMANOID_CELLS) if (!d[f] || !isUnknown(d[f])) throw new Error(`${where}: ${FIELD_LABELS[f]} must say "Not established…" for a general robotics provider; humanoid evidence needs another catalogue status`);
+    if (CATALOG_STATUS[d.catalog_status] === 'general') for (const f of HUMANOID_CELLS) if (!/^not established(?: in (?:the )?reviewed sources)?[.]?$/i.test(d[f])) throw new Error(`${where}: ${FIELD_LABELS[f]} must say "Not established" or "Not established in reviewed sources" for a general robotics provider; humanoid evidence needs another catalogue status`);
     rows.push({ sheetRow, row });
   });
   if (!rows.length) throw new Error('Integrators: no provider rows');
@@ -232,13 +232,28 @@ export function territoriesOfStatement(v) {
   const ok = text(v).split(/\s*[;\n]\s*/).filter((c) => c && !TERRITORY_NEGATED.test(c)).join('; ');
   return TERRITORIES.filter((t) => t.re.test(ok)).map((t) => t.id);
 }
+// Stated service coverage of a general robotics provider: allowed wording only. A clause counts when, once the territory
+// names are taken out, nothing is left but these words. An address, an installation, a region of a country or an exclusion
+// ("excluding Spain", "headquarters in Spain") leaves other words, so it gives no territory.
+const COVERAGE_WORDS = /\b(all|of|and|the|in|across|throughout|nationwide|whole|service|coverage|stated|declared|by|provider|as)\b|[\s,.:()/&-]/gi;
+export function statedCoverageOf(v) {
+  if (isUnknown(v)) return [];
+  const found = new Set();
+  for (const clause of text(v).split(/\s*[;\n]\s*/)) {
+    const named = TERRITORIES.filter((t) => t.re.test(clause));
+    const rest = named.reduce((s, t) => s.replace(new RegExp(t.re.source, `g${t.re.flags.replace('g', '')}`), ' '), clause).replace(COVERAGE_WORDS, '');
+    if (!rest) named.forEach((t) => found.add(t.id));
+  }
+  return TERRITORIES.filter((t) => found.has(t.id)).map((t) => t.id);
+}
 export const platformsOf = (v) => PLATFORMS.filter((p) => p.test(text(v))).map((p) => p.id);
 
 // Every tag of one provider, from its own cells.
 export function tagsOf(d) {
-  const platformText = text(d.humanoid_platforms);
+  const general = statusClass(d) === 'general';
+  const platformText = general ? '' : text(d.humanoid_platforms);
   const platforms = PLATFORMS.filter((p) => p.test(platformText)).map((p) => p.id);
-  const territories = isUnknown(d.service_coverage) ? [] : TERRITORIES.filter((t) => t.re.test(text(d.service_coverage))).map((t) => t.id);
+  const territories = general ? statedCoverageOf(d.service_coverage) : isUnknown(d.service_coverage) ? [] : TERRITORIES.filter((t) => t.re.test(text(d.service_coverage))).map((t) => t.id);
   return {
     roles: ROLE_CLASSES.filter((r) => r.test(d)).map((r) => r.id),
     services: SERVICE_CLASSES.filter((s) => s.test(d)).map((s) => s.id),

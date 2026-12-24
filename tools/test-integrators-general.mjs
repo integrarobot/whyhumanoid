@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { HUMANOID_CELLS, INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators } from '../server/src/integrators/catalogue.js';
+import { HUMANOID_CELLS, INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, selectIntegrators, tagsOf } from '../server/src/integrators/catalogue.js';
 import { CAPABILITY_HEADERS, PROJECT_HEADERS, buildEvidenceSnapshot, readIntegratorEvidence } from '../server/src/integrators/evidence.js';
 import { selectIntegrators as proposeIntegrators } from '../assets/integrator-selection-core.js';
 import { buildAtlas } from './export-integrators.mjs';
@@ -47,7 +47,7 @@ test('the three tables keep their 26, 15 and 16 columns', () => {
 
 test('the reader accepts the general status only while no humanoid cell claims anything', () => {
   assert.equal(selectIntegrators([INTEGRATOR_HEADERS, ...generalSheetRows()]).rows.length, 4);
-  for (const f of HUMANOID_CELLS) for (const value of ['Unitree G1', '']) {
+  for (const f of HUMANOID_CELLS) for (const value of ['Unitree G1', '', 'Not established for Unitree G1', 'Not disclosed; Unitree G1']) {
     const sheet = generalSheetRows();
     sheet[0][INTEGRATOR_FIELDS.indexOf(f)] = value;
     assert.throws(() => selectIntegrators([INTEGRATOR_HEADERS, ...sheet]), /general robotics provider|is empty/, `${f}: "${value}"`);
@@ -139,4 +139,44 @@ test('a maker declared as the same provider keeps its page; without the declarat
   assert.throws(() => publicModel(undefined, { makers: declared() }), /is not in the Integrators atlas/);
   assert.throws(() => publicModel(undefined, { integrators: { ...integrators, providers: [...before.providers, { ...provider, url: 'https://other.example.com/' }] }, makers: declared() }), /another website/);
   assert.match(makersConfigProblems(declared({ integrator_provider_id: 'Keybotic' })).join(), /integrator_provider_id must be/);
+});
+
+test('general robotics: negative statements never create platform or service filters', () => {
+  const row = { ...general[0], humanoid_platforms: 'Not established for Unitree G1', service_coverage: 'Spain not covered' };
+  assert.deepEqual(tagsOf(row).platforms, ['none']);
+  assert.deepEqual(tagsOf(row).territories, ['not-established']);
+  assert.deepEqual(tagsOf({ ...row, service_coverage: 'Portugal; Spain not covered' }).territories, ['portugal']);
+  assert.deepEqual(tagsOf({ ...row, service_coverage: 'Spain' }).territories, ['spain']);
+});
+
+test('general robotics: only an allowed statement of coverage gives a territory', () => {
+  const read = (v) => tagsOf({ ...general[0], service_coverage: v }).territories;
+  for (const v of ['Spain not covered', 'Spain is not covered', 'Does not cover Spain', 'Excluding Spain', 'Outside Spain', 'Portugal, except Spain', 'No presence in Spain', 'Spain unconfirmed',
+    'Spain not currently covered', 'Headquarters in Spain; coverage not established', 'Office in Barcelona, Spain', 'One installation in Spain', 'Not established in reviewed sources', '']) assert.deepEqual(read(v), ['not-established'], v);
+  assert.deepEqual(read('Spain'), ['spain']);
+  assert.deepEqual(read('All of Spain (stated by the provider)'), ['spain']);
+  assert.deepEqual(read('Spain and Portugal'), ['spain', 'portugal']);
+  assert.deepEqual(read('Spain; France not covered'), ['spain']);
+  // The same rule in the linked statements and in the region filter built from them.
+  const atlasWith = (territory) => buildAtlas({ rows: [...rows, ...general.map((r, i) => ({ _row: 900 + i, ...r }))], review,
+    evidence: { ...evidence, capabilities: evidence.capabilities.map((c) => (c.provider_id === 'int_fixture_cells' ? { ...c, service_territory: territory } : c)) } }).atlas.providers.find((p) => p.id === 'int_fixture_cells').tags;
+  assert.deepEqual([atlasWith('Excluding Spain').capability_territories, atlasWith('Excluding Spain').regions], [[], []]);
+  assert.deepEqual([atlasWith('Spain').capability_territories, atlasWith('Spain').regions], [['spain'], ['r-europe']]);
+});
+
+test('a project shared by a general provider and a listed exception is one general project; with a humanoid provider it needs review', () => {
+  const shared = (id) => {
+    const target = evidence.projects.find((p) => p.participants.some((x) => x.provider_id === 'int_fixture_cells'));
+    const projects = evidence.projects.map((p) => (p === target ? { ...p, participants: [...p.participants, { ...p.participants[0], provider_id: id, role: 'platform partner' }] } : p));
+    const counts = { ...evidence.counts, providers_in_projects: new Set(projects.flatMap((p) => p.participants.map((x) => x.provider_id))).size };
+    return { id: target.id, ...buildAtlas({ rows: [...rows, ...general.map((r, i) => ({ _row: 900 + i, ...r }))], review, evidence: { ...evidence, counts, projects } }) };
+  };
+  const listed = before.providers.find((p) => p.status === 'exception' || p.status === 'unconfirmed').id;
+  const mixed = shared(listed);
+  assert.deepEqual(mixed.problems, []);
+  assert.equal(mixed.atlas.projects.filter((p) => p.id === mixed.id && p.scope === 'general').length, 1, 'counted once, apart');
+  const { general: apart, ...counts } = mixed.atlas.counts;
+  assert.deepEqual(counts, before.counts);
+  assert.equal(apart.projects, 3);
+  assert.match(shared(before.providers.find((p) => p.status === 'humanoid').id).problems.join(), /joins a general robotics provider and a humanoid provider/);
 });

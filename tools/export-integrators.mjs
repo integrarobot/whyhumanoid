@@ -26,7 +26,7 @@ import { pathToFileURL } from 'node:url';
 import {
   COVERAGE_FIELDS, FIELD_LABELS, INTEGRATOR_FIELDS, NO_PLATFORM, NO_TERRITORY, PLATFORMS, PRICE_KINDS, REGIONS, ROLE_CLASSES,
   SECTORS, SERVICE_CLASSES, STATUS_CLASSES, TERRITORIES, confirmedPlatformsOf, displayName, isUnknown, priceKindsOf,
-  regionsOf, serviceTagsOf, sourceUrls, statusClass, tagsOf, territoriesOfStatement,
+  regionsOf, serviceTagsOf, sourceUrls, statusClass, tagsOf, territoriesOfStatement, statedCoverageOf,
 } from '../server/src/integrators/catalogue.js';
 import { DELIVERY_KINDS, PROJECT_STAGES, TASKS, TASK_STATUSES, contextualKind, evidenceSnapshotProblems, evidenceVocab, hasOemContext, linkedProjectOf, taskStatusOf } from '../server/src/integrators/evidence.js';
 import { readEvidenceSnapshot } from './export-integrator-evidence.mjs';
@@ -162,7 +162,7 @@ export function buildAtlas({ evidence, review: reviewOverride, rows: rowsOverrid
     const own = caps.filter((c) => c.provider_id === id).map((c) => {
       const k = contextualKind(c.delivery_kind, r.roles);
       const lp = linkedProjectOf(c, evProjects);
-      return { ...c, delivery_kind: k.kind, delivery_kind_basis: k.basis, project_id: lp?.id ?? null, task_status: taskStatusOf(c, evProjects), territories: territoriesOfStatement(c.service_territory), platforms: confirmedPlatformsOf(c.platform), services: serviceTagsOf(c) };
+      return { ...c, delivery_kind: k.kind, delivery_kind_basis: k.basis, project_id: lp?.id ?? null, task_status: taskStatusOf(c, evProjects), territories: (statusClass(r) === 'general' ? statedCoverageOf : territoriesOfStatement)(c.service_territory), platforms: confirmedPlatformsOf(c.platform), services: serviceTagsOf(c) };
     });
     const tags = tagsOf(r);
     const taskOrder = (a, b) => Object.keys(TASKS).indexOf(a) - Object.keys(TASKS).indexOf(b);
@@ -198,7 +198,11 @@ export function buildAtlas({ evidence, review: reviewOverride, rows: rowsOverrid
   const humanoid = providers.filter((p) => p.status === 'humanoid');
   // Everything counted before general robotics providers existed, and the general part apart.
   const generalIds = new Set(providers.filter((p) => p.status === 'general').map((p) => p.id));
-  const generalProject = (ids) => ids.length > 0 && ids.every((id) => generalIds.has(id));
+  // A general provider has no established humanoid work, so a project it takes part in is not a humanoid project, whoever
+  // else is in it. With a humanoid provider in the same project the reading is ambiguous: a person reviews it first.
+  const generalProject = (ids) => ids.some((id) => generalIds.has(id));
+  const humanoidIds = new Set(humanoid.map((p) => p.id));
+  for (const p of projects) if (generalProject(p.providers.map((x) => x.id)) && p.providers.some((x) => humanoidIds.has(x.id))) problems.push(`project ${p.id} joins a general robotics provider and a humanoid provider: review its scope before publishing`);
   for (const p of projects) if (generalProject(p.providers.map((x) => x.id))) p.scope = 'general';
   const base = providers.filter((p) => !generalIds.has(p.id));
   const baseProjects = projects.filter((p) => p.scope !== 'general');

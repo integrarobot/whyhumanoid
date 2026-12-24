@@ -2,6 +2,7 @@
 // every field, refuses any structural surprise (old three-column snapshot, bad or repeated ids, unreviewed statuses)
 // and serves every row and field to anonymous visitors; search finds a provider by any of its recorded names.
 
+import { integratorInRegion } from '../src/search/geo.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -117,14 +118,18 @@ test('a general robotics provider: imported with the same 26 fields, served alik
     values.Integrators.push(row);
     return values;
   };
-  const refused = await runImport(createTestDb(), workbook({ humanoid_platforms: 'Unitree G1' }), T0).catch((e) => ({ ok: false, error: e.message }));
-  assert.equal(refused.ok, false);
-  assert.match(refused.error, /general robotics provider/);
+  for (const claim of ['Unitree G1', 'Not established for Unitree G1', 'Not disclosed; Unitree G1']) {
+    const refused = await runImport(createTestDb(), workbook({ humanoid_platforms: claim }), T0).catch((e) => ({ ok: false, error: e.message }));
+    assert.equal(refused.ok, false, claim);
+    assert.match(refused.error, /general robotics provider/, claim);
+  }
 
   const ctx = await setup();
   assert.equal((await runImport(ctx.db, workbook(), T0 + 60)).ok, true);
   const http = (await (await ctx.call('GET', '/v1/datasets/integrators')).json()).rows.find((r) => r.provider_id === 'int_fixture_cells');
   assert.equal(statusClass(http), 'general');
+  // The regional search reads the same coverage: an exclusion or an address is not service in the region.
+  for (const [coverage, served] of [['Spain', true], ['Spain not covered', false], ['Excluding Spain', false], ['Headquarters in Spain', false]]) assert.equal(integratorInRegion({ ...http, service_coverage: coverage }, 'europe'), served, coverage);
   for (const f of INTEGRATOR_FIELDS) assert.ok(f in http, f);
   const client = new Client({ name: 'test-agent', version: '1.0.0' });
   await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), {
