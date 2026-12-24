@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261224-0923-integrators-filtros-emplazamiento",
+  "tarea": "Revisar y publicar la corrección de los filtros de proyecto de Integrators, PR 1129.",
+  "origen": "Javier, con parche preparado por Codex",
+  "fecha": "2026-12-24T09:23:59+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "País, lugar y etapa de Integrators se exigen a la vez dentro del mismo proyecto. El lugar se busca solo en emplazamientos revisados.",
+    "Sin cambios en datos: 70 proveedores, 99 capacidades y 57 dossiers. Tampoco en el libro, D1 ni el Worker."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "PR 1129",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1129"
+    }
+  ],
+  "despliegue": [
+    "Head 085ab4be6050b83c677ab0551e0aef386daa4ecd con CI 51536053006 correcto.",
+    "Fusión c3dafd400a9e33cc1365ca097a72326a47c49856, CI de main 51540888431 y Pages 51540886476 correctos."
+  ],
+  "verificaciones": [
+    "Parche con 869537 bytes y SHA-256 coincidente. git apply --check correcto sobre 3073945f.",
+    "En producción: 285 comprobaciones del verificador y 2629 de una prueba independiente, todas correctas. El head anterior fallaba 38 de estas últimas.",
+    "Sin resultados para Alemania y Kecskemét, Hungría y Sindelfingen, España y Lens, ni para el sitio previsto de TXISTU. Los enlaces compartidos recuperan los filtros."
+  ],
+  "pendientes": [
+    "Joyson en Ningbo: el emplazamiento lo afirma AGIBOT y Joyson no lo ha confirmado. Se muestra con esa atribución.",
+    "China Post en Guangzhou: el centro del piloto hereda la etapa de despliegue del proyecto completo, porque el dossier no registra una etapa por sitio.",
+    "La ampliación del catálogo de Europa y EE. UU. sigue aparte."
+  ],
+  "siguiente_accion": "Codex decide si esos dos emplazamientos necesitan una revisión en el libro."
+}
