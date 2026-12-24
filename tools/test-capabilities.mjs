@@ -59,6 +59,10 @@ test('Software section: one step on to the deployment report, beside the assessm
     assert.equal(html.split(`<a href="/robot-deployment-report/#${id}">${label}</a>`).length, 2, label);
     assert.equal(report.split(`<section id="${id}"`).length, 2, `#${id} on the report page`);
   }
+  // One note, between the assessment of the inspection task and the next task.
+  assert.equal(html.split('id="capabilities-next"').length, 2);
+  const note = html.indexOf('id="capabilities-next"'), next = html.indexOf('<section id="task-', html.indexOf('id="task-industrial-inspection-rounds-v1"'));
+  assert.ok(html.indexOf('op=assess_task_feasibility&amp;task=task_industrial_inspection_rounds_v1') < note && note < next);
   // The example is named as fictional and as another task, so it is never read as evidence for the tasks above.
   assert.ok(html.includes('fictional packing company, Envases del Tajo, with illustrative figures and a palletising task'));
   assert.ok(report.includes('Envases del Tajo · Fictional company'));
