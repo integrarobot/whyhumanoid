@@ -9,8 +9,8 @@
   "cambios": [
     "Paquete de Codex importado sin cambios en un commit propio",
     "Workflow manual del Worker con control previo de entornos, commit, CI y hashes exactos",
-    "Adaptador real de Cloudflare y GitHub, cerrado por cuatro barreras, con reversión y recibos sin datos ni secretos",
-    "Escritor único sintético con transiciones explícitas, Atlas primero y recuperación tras un corte",
+    "Adaptador real de Cloudflare y GitHub, cerrado por cuatro barreras, con intención guardada antes de escribir, reversión y recibos sin datos ni secretos",
+    "Escritor único sintético con transiciones explícitas, primer lote por identidad y digest exactos y recuperación tras un corte",
     "Guía para Javier desde el móvil"
   ],
   "urls": [
@@ -24,16 +24,16 @@
   ],
   "verificaciones": [
     "Hash, tamaño, manifiesto y parche del paquete coinciden; reproducidas sus 14 verificaciones y 23 pruebas",
-    "50 pruebas superadas; las del Worker usan el Wrangler 4.168.0 real contra una imitación local de Cloudflare y GitHub",
+    "67 pruebas superadas, con negativos para cada corrección pedida por Codex; las del Worker usan el Wrangler 4.168.0 real contra una imitación local de Cloudflare y GitHub",
     "14 controles del workflow y actionlint superados",
     "Los dos paquetes del Worker se reconstruyen con los bytes y hashes revisados",
     "La comprobación pública, en solo lectura y sin cuenta, pasa en los dos Workers publicados"
   ],
   "pendientes": [
-    "Revisión independiente de Codex",
+    "Nueva revisión independiente de Codex, tras su dictamen CHANGE sobre 70f1c33e",
     "Sin verificar en real: API de Cloudflare, entornos y aprobación de GitHub, permisos de los tokens y Google Sheets",
     "Decisión de Javier: segunda cuenta de GitHub que lance las publicaciones que apruebe",
-    "Nadie ha confirmado todavía que TEST no contenga datos de clientes"
+    "Bloqueado hasta probarlo: D1 de TEST sin clientes, privilegios mínimos, exclusión compartida con importaciones, demás publicadores detenidos y escritores locales detenidos"
   ],
   "siguiente_accion": "Codex revisa el PR 1140. Después, Javier decide si autoriza el ensayo sin claves descrito en ops/cloud/activacion-movil.md"
 }

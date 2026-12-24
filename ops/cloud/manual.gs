@@ -22,8 +22,8 @@ function setUpFixture() {
   var book = fixtureBook(), props = PropertiesService.getScriptProperties()
   if (props.getProperty(QUEUE_KEY) || props.getProperty('fixtureId')) throw Error('already set up')
   if (book.getSheets()[0].getLastRow() !== 0) throw Error('the tab is not empty')
-  var queue = createQueue(EPOCH, [{ batch: 'atlas-fixture', digest: fixtureDigest() }])
-  queue.localRetired = true // true by construction: no other writer knows this new spreadsheet
+  // createQueue accepts only the approved synthetic job, so a changed fixture stops here.
+  var queue = createQueue('synthetic', EPOCH, [{ batch: 'synthetic-atlas-fixture', digest: fixtureDigest() }])
   queue.enabled = true
   props.setProperty('fixtureId', book.getId())
   saveQueue(props, queue)
@@ -34,11 +34,13 @@ function manualCopy() {
   var book = fixtureBook(), props = PropertiesService.getScriptProperties()
   if (book.getId() !== props.getProperty('fixtureId')) throw Error('fixture only')
   var digest = fixtureDigest(), marker = JSON.stringify({ digest: digest, ids: IDS })
+  // Only a missing value or an empty string is a blank cell. 0, false or anything else is somebody's data: stop.
+  var blank = function (v) { return v === undefined || v === '' }
   var row = function () { return (Sheets.Spreadsheets.Values.get(book.getId(), 'Synthetic!A1:C1', { valueRenderOption: 'FORMULA' }).values || [[]])[0] }
   var io = {
     epoch: EPOCH, count: IDS.length, validateAndHash: function () { return digest },
-    read: function () { var r = row(); return IDS.map(function (x, i) { return r[i] === x ? 'after' : (r[i] === undefined || r[i] === '') ? 'before' : 'conflict' }) },
-    receipt: function () { var m = row()[2] || ''; return m === marker ? digest : m === '' ? '' : 'conflict' },
+    read: function () { var r = row(); return IDS.map(function (x, i) { return r[i] === x ? 'after' : blank(r[i]) ? 'before' : 'conflict' }) },
+    receipt: function () { var m = row()[2]; return m === marker ? digest : blank(m) ? '' : 'conflict' },
     atomicBatch: function () {
       Sheets.Spreadsheets.batchUpdate({ requests: [{ updateCells: {
         start: { sheetId: book.getSheets()[0].getSheetId(), rowIndex: 0, columnIndex: 0 },

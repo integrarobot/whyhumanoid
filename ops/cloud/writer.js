@@ -8,12 +8,39 @@
 var QUEUE_KEY = 'queue.v1'
 var NEXT_PHASE = { ready: 'pending', pending: 'publication-hold', 'publication-hold': 'ready' }
 
-function createQueue(epoch, jobs) {
+// The first job of a queue, by exact identity and digest. The real one has no approved digest yet, so no real queue can
+// exist; approving it is a reviewed change of this line. A synthetic job can never pass for a real one, or the reverse.
+var FIRST_JOB = {
+  synthetic: { batch: 'synthetic-atlas-fixture', digest: '0a085db751009e61fbf87c73bd8d4593de0ef41dcbb908f3fe1041e53978efe0' },
+  real: { batch: 'atlas-hmgma', digest: null }
+}
+// Every process that can write the real workbook today. Null until that list is reviewed, and null blocks a real queue.
+var REAL_WRITERS = null
+
+function checkFirst(kind, job) {
+  var first = Object.prototype.hasOwnProperty.call(FIRST_JOB, kind) ? FIRST_JOB[kind] : null
+  if (!first) throw Error('unknown kind of queue')
+  if (first.digest === null) throw Error('blocked: no approved digest for ' + first.batch)
+  if (!job || job.batch !== first.batch || job.digest !== first.digest) throw Error('the first job must be the approved ' + first.batch)
+}
+
+/** Proof that every known writer stopped: disabled, then drained, nothing pending or offline, and a resume refused. */
+function provesStopped(writers, proof) {
+  if (!Array.isArray(writers) || !writers.length) throw Error('blocked: the list of current writers is not reviewed')
+  if (!Array.isArray(proof) || proof.map(function (p) { return p.writer }).sort().join() !== writers.slice().sort().join()) throw Error('a writer without proof, or an unknown one')
+  proof.forEach(function (p) {
+    var ok = Date.parse(p.disabledAt) <= Date.parse(p.drainedAt) && p.pendingRuns === 0 && p.offlineRetries === 0 && p.resumeAttempt === 'refused' && p.reviewer
+    if (!ok) throw Error('not proved stopped: ' + p.writer)
+  })
+  return true
+}
+
+function createQueue(kind, epoch, jobs) {
   if (!epoch || !jobs.length || jobs.some(function (j) { return !/^[a-z0-9-]+$/.test(j.batch) || !/^[a-f0-9]{64}$/.test(j.digest) })) throw Error('queue')
-  if (new Set(jobs.map(function (j) { return j.digest })).size !== jobs.length) throw Error('repeated job')
-  if (jobs[0].batch.indexOf('atlas') !== 0) throw Error('Atlas goes first')
-  // Both switches start off: the owner turns them on only after the previous writer is proved stopped.
-  return { enabled: false, localRetired: false, epoch: epoch, jobs: jobs, done: [], phase: 'ready' }
+  checkFirst(kind, jobs[0])
+  if (jobs.some(function (j) { return (j.batch.indexOf('synthetic-') === 0) !== (kind === 'synthetic') })) throw Error('synthetic and real jobs do not mix')
+  if (new Set(jobs.map(function (j) { return j.digest })).size !== jobs.length || new Set(jobs.map(function (j) { return j.batch })).size !== jobs.length) throw Error('repeated job')
+  return { kind: kind, enabled: false, epoch: epoch, stopped: null, jobs: jobs, done: [], phase: 'ready' }
 }
 
 function saveQueue(store, state) {
@@ -33,8 +60,13 @@ function withQueue(lock, store, epoch, work) {
   if (!lock.tryLock(1000)) throw Error('busy')
   try {
     var state = JSON.parse(store.getProperty(QUEUE_KEY))
-    if (!state || state.localRetired !== true || !epoch || state.epoch !== epoch) throw Error('writer fence')
+    if (!state || !epoch || state.epoch !== epoch) throw Error('writer fence')
     if (state.enabled !== true) throw Error('disabled')
+    // Checked on every run, so a queue edited by hand gets no further than a new one.
+    if (!state.done.length) checkFirst(state.kind, state.jobs[0])
+    else if (state.done[0] !== (FIRST_JOB[state.kind] || {}).digest) throw Error('the first job was not the approved one')
+    // The synthetic spreadsheet is new and private, so it has no earlier writer. A real queue must prove it.
+    if (state.kind !== 'synthetic') provesStopped(REAL_WRITERS, state.stopped)
     return work(state)
   } finally { lock.releaseLock() }
 }
@@ -74,4 +106,4 @@ function releaseHold(lock, store, epoch, evidence) {
     return state.jobs.length ? state.jobs[0].batch : 'queue finished'
   })
 }
-if (typeof module !== 'undefined') module.exports = { advance: advance, createQueue: createQueue, releaseHold: releaseHold, QUEUE_KEY: QUEUE_KEY }
+if (typeof module !== 'undefined') module.exports = { advance: advance, createQueue: createQueue, provesStopped: provesStopped, FIRST_JOB: FIRST_JOB, releaseHold: releaseHold, QUEUE_KEY: QUEUE_KEY }

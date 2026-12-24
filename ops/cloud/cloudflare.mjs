@@ -32,10 +32,18 @@ export function createGitHub({ base = 'https://api.github.com', token, repositor
       const run = (await get(`/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=${sha}`)).workflow_runs[0];
       return run?.head_sha === sha && run.status === 'completed' && run.conclusion === 'success';
     },
+    /** Asks for each unfinished state, so an old waiting run counts however many came after it. */
     async noImportRunning() {
-      const { workflow_runs: runs } = await get('/actions/workflows/import-workbook.yml/runs?per_page=50');
-      if (!Array.isArray(runs)) throw Error('GitHub import runs: unexpected answer');
-      return runs.every((run) => run.status === 'completed');
+      for (const status of ['requested', 'queued', 'pending', 'waiting', 'in_progress']) {
+        const { total_count: total } = await get(`/actions/workflows/import-workbook.yml/runs?status=${status}&per_page=1`);
+        if (!Number.isInteger(total)) throw Error('GitHub import runs: unexpected answer');
+        if (total > 0) return false;
+      }
+      return true;
+    },
+    async artifactStored(name) {
+      const { artifacts } = await get(`/actions/runs/${runId}/artifacts?name=${name}`);
+      return artifacts?.length === 1 && artifacts[0].name === name && artifacts[0].expired === false && artifacts[0].size_in_bytes > 0;
     },
     /** Throws unless the environment has the owner as reviewer, no self-review, no bypass, and accepts only main. */
     async protectedEnvironment(name, owner) {
@@ -100,7 +108,7 @@ export async function probeOrigin(origin) {
 export function createAdapter(options) {
   const { inventory, accountId, tokens, github, root, receiptFile, apiBase = 'https://api.cloudflare.com/client/v4', wranglerBase,
     configPath = join(root, 'server/deploy/prebuilt.toml'), bundleDir = join(root, 'server/dist'),
-    probe = (env) => probeOrigin(inventory[env].origin), attempts = 10, pause = 3000 } = options;
+    probe = (env) => probeOrigin(inventory[env].origin), attempts = 10, pause = 3000, log = console.log } = options;
   if (!/^[0-9a-f]{32}$/.test(accountId ?? '')) throw Error('account id missing or malformed');
 
   const read = async (worker, path, token = tokens.release) => {
@@ -134,7 +142,33 @@ export function createAdapter(options) {
     });
   });
 
+  const marked = async (env, mark) => {
+    const { items } = await read(inventory[env].worker, '/versions');
+    if (!Array.isArray(items)) throw Error('Cloudflare versions: unexpected answer');
+    return items.filter((v) => v.annotations?.['workers/message'] === mark).map((v) => v.id).sort();
+  };
+
   const api = {
+    versionsMarked: marked,
+    /** The marked versions once two readings in a row agree and hold at least one, or the last reading. */
+    async settledMarked(env, mark) {
+      let last = null;
+      for (let i = 0; i < attempts; i += 1) {
+        const seen = await marked(env, mark);
+        if (seen.length && last !== null && seen.join() === last.join()) return seen;
+        last = seen;
+        await wait(pause);
+      }
+      return last;
+    },
+    intentStored: (env) => github.artifactStored(`intent-${env}`),
+    /** Settings outside versioning: a rollback leaves them as they are. */
+    async settings(env) {
+      const { schedules } = await read(inventory[env].worker, '/schedules');
+      const script = await read(inventory[env].worker, '/script-settings');
+      if (!Array.isArray(schedules)) throw Error('Cloudflare schedules: unexpected answer');
+      return { schedules: schedules.map((s) => s.cron).sort(), tags: [...(script.tags ?? [])].sort(), rest: sha256(JSON.stringify([script.logpush ?? null, script.observability ?? null, script.tail_consumers ?? null])) };
+    },
     activeSingle: (env) => active(env),
     testStillActive: async (version) => {
       if (!tokens.testRead) throw Error('no read token for TEST');
@@ -182,11 +216,14 @@ export function createAdapter(options) {
     },
     approvedMainGreen: (sha) => github.mainGreen(sha),
     noImportRunning: () => github.noImportRunning(),
-    async uploadWithoutTraffic(env, sha) {
+    checkBundle(env) {
       const { file, bytes, sha256: expected } = inventory[env].bundle;
       const data = readFileSync(join(bundleDir, file));
       if (data.length !== bytes || sha256(data) !== expected) throw Error('the bundle is not the reviewed one');
-      const lines = await wrangler(env, ['versions', 'upload', '--keep-vars', '--strict', '--message', `main ${sha.slice(0, 12)}`]);
+    },
+    async uploadWithoutTraffic(env, { mark }) {
+      api.checkBundle(env);
+      const lines = await wrangler(env, ['versions', 'upload', '--keep-vars', '--strict', '--message', mark]);
       // Wrangler's record allows a null version, so exit 0 alone is not proof of an upload.
       const upload = lines.find((line) => line.type === 'version-upload');
       if (upload?.worker_name !== inventory[env].worker || !UUID.test(upload.version_id ?? '')) throw Error('wrangler reported no uploaded version');
@@ -206,8 +243,10 @@ export function createAdapter(options) {
     },
     /** Receipts hold ids, hashes, a status and a time. The field list is closed, so nothing else can slip in. */
     record(receipt) {
-      const { contract, env, sha, runId, bundle, previous, next, status, at } = receipt;
-      appendFileSync(receiptFile, `${JSON.stringify({ contract, env, sha, runId, bundle, previous, next, status, at })}\n`);
+      const { contract, env, sha, runId, bundle, previous, next, status, at, candidates, notReverted } = receipt;
+      const line = JSON.stringify({ contract, env, sha, runId, bundle, previous, next, status, at, candidates, notReverted });
+      appendFileSync(receiptFile, `${line}\n`);
+      log(line); // the run log keeps it even if this machine disappears
     },
   };
   return api;

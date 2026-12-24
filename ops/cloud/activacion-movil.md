@@ -4,7 +4,9 @@ No hagas nada de esto hasta que Codex haya revisado el PR y esté fusionado. Cad
 
 ## Antes: una decisión
 
-GitHub no dejará que apruebes una publicación que haya lanzado tu misma cuenta, y Claude actúa en GitHub como `integrarobot`, que es la tuya. Hace falta **una segunda cuenta de GitHub, de alguien de confianza, con permiso de escritura**, que pulse el botón de lanzar. Tú solo apruebas. Sin esa cuenta, la parte A se queda en los pasos 1 a 6.
+GitHub no dejará que apruebes una publicación que haya lanzado tu misma cuenta, y Claude actúa en GitHub como `integrarobot`, que es la tuya. Hace falta **una segunda cuenta de GitHub, de alguien de confianza, con permiso de escritura**, que pulse el botón de lanzar. Tú solo apruebas.
+
+Si solo tienes tu cuenta, no lances nada y **no desmarques ninguna protección** para salir del paso. Puedes dejar hechos los pasos 1 a 6 de la parte A y todo seguirá en simulación.
 
 ## Parte A. Ensayo del Worker, sin claves y sin publicar
 
@@ -35,8 +37,14 @@ No crees activadores. Si aparece cualquier error, no lo repitas: envía a Codex 
 
 ## Parte C. Publicar de verdad
 
-Todavía no se puede y no hay nada que pulsar. Necesita otro PR revisado, los datos pendientes de `README.md` y tu autorización expresa. Entonces recibirás los pasos exactos para crear las claves de Cloudflare.
+Todavía no se puede y no hay nada que pulsar. Faltan las pruebas de la tabla «Blocked until proved» de `README.md`, otro PR revisado y tu autorización expresa. Entonces recibirás los pasos exactos.
 
 ## Para detenerlo todo
 
-En **Settings → Environments**, borra la variable `APPROVED_WORKER_SHA` de los dos entornos. Desde ese momento no pasa ninguna publicación.
+Borrar `APPROVED_WORKER_SHA` **no basta**: solo frena las ejecuciones que aún no han pasado ese control. Haz esto, en orden:
+
+1. Abre **Actions**, entra en cada ejecución de **Worker release** que no haya terminado y pulsa **Cancel workflow**. Si te pide aprobar algo, pulsa **Reject**.
+2. Borra `APPROVED_WORKER_SHA` de los dos entornos, para que no empiece otra.
+3. Solo cuando exista la publicación real: anula también sus claves en Cloudflare. Es lo único que impide escribir a una ejecución que ya las tiene.
+
+Cancelar no deshace lo que ya se haya hecho. Si la ejecución llegó a «Release», avisa a Codex para que compruebe qué versión está activa antes de lanzar otra.

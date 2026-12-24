@@ -2,7 +2,7 @@
 // Wrangler does the uploads and activations, so its requests, output record and exit codes are the real ones; only the
 // server is ours. No credential exists here and nothing leaves the machine. This is not evidence of a live release.
 // Needs `npm ci --ignore-scripts` in ops/cloud/tool.
-import test from 'node:test';
+import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
@@ -10,16 +10,21 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { authorize, release, sameService } from './release.mjs';
+import { authorize, prepare, release, sameService } from './release.mjs';
 import { createAdapter, createGitHub, probeOrigin } from './cloudflare.mjs';
 import { LIVE_RELEASE_OPEN, main } from './live.mjs';
+
+// Each case has its own server and folder, so they run a few at a time.
+const cases = [];
+const test = (name, run) => cases.push([name, run]);
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const reviewed = JSON.parse(readFileSync(new URL('./inventory.json', import.meta.url), 'utf8'));
 const hash = (text) => createHash('sha256').update(text).digest('hex');
 const SHA = 'a'.repeat(40), RUN = '4242', ACCOUNT = '0'.repeat(32), TOKEN = 'CANARY-token', SECRET = 'CANARY-variable';
 const id = (n) => `${String(n).repeat(8)}-0000-4000-8000-000000000000`;
-const [OLD, NEW, FOREIGN] = [id(1), id(2), id(3)];
+const [OLD, NEW, FOREIGN, SECOND] = [id(1), id(2), id(3), id(4)];
+const PROOF = { reviewer: 'fixture', date: '2026-12-24', evidence: 'fixture' };
 
 /** One imitation of both services. `f` changes a single thing per test. */
 async function world(t, env = 'test', f = {}) {
@@ -32,11 +37,11 @@ async function world(t, env = 'test', f = {}) {
     writeFileSync(join(dir, 'dist', inventory[name].bundle.file), body);
     inventory[name].bundle = { file: inventory[name].bundle.file, bytes: body.length, sha256: hash(body) };
   }
-  inventory.test.noCustomerData = true;
+  for (const name of Object.keys(inventory.proofs)) inventory.proofs[name] = PROOF;
   mkdirSync(join(dir, 'deploy'));
   writeFileSync(join(dir, 'deploy/prebuilt.toml'), readFileSync(join(root, 'server/deploy/prebuilt.toml')));
 
-  const state = { test: OLD, production: OLD, uploads: 0, activations: [], bodies: [], requests: [], probes: 0, main: SHA };
+  const state = { test: OLD, production: OLD, uploads: 0, activations: [], bodies: [], requests: [], probes: 0, versions: [], settingsReads: 0, main: SHA };
   const envOf = (worker) => (worker === inventory.test.worker ? 'test' : 'production');
   const version = (worker, v) => {
     const name = envOf(worker), e = inventory[name];
@@ -59,8 +64,15 @@ async function world(t, env = 'test', f = {}) {
     if (path.endsWith('/versions') && req.method === 'POST') {
       state.uploads += 1; state.bodies.push(body.toString('latin1'));
       if (f.race) state[name] = FOREIGN;
-      return { ...version(worker, NEW), startup_time_ms: 1, metadata: { has_preview: false } };
+      if (f.upload === 'refused') return null;
+      const created = [NEW, SECOND][state.uploads - 1] ?? id(5);
+      const metadata = JSON.parse(body.toString().match(/name="metadata"\r\n\r\n(.*?)\r\n--/s)[1]);
+      state.versions.unshift({ id: created, metadata: {}, annotations: metadata.annotations });
+      if (f.upload === 'always-lost' || (f.upload === 'lost-once' && state.uploads === 1)) return null;
+      return { ...version(worker, created), startup_time_ms: 1, metadata: { has_preview: false } };
     }
+    if (path.endsWith('/versions')) return { items: state.versions };
+    if (path.endsWith('/schedules')) return { schedules: (f.schedules ?? inventory.schedules).map((cron) => ({ cron })) };
     if (path.includes('/versions/')) return version(worker, path.split('/').pop());
     if (path.endsWith('/deployments') && req.method === 'POST') {
       const wanted = JSON.parse(body).versions; state.activations.push(wanted[0].version_id);
@@ -73,13 +85,18 @@ async function world(t, env = 'test', f = {}) {
     }
     if (path.endsWith('/deployments')) return { deployments: [{ id: id(8), versions: f.split ? [{ version_id: OLD, percentage: 50 }, { version_id: NEW, percentage: 50 }] : [{ version_id: state[name], percentage: 100 }] }] };
     if (req.method === 'PATCH') state.settings = JSON.parse(body);
-    if (path.endsWith('/script-settings') || path.endsWith('/subdomain')) return {};
+    if (path.endsWith('/script-settings')) {
+      if (req.method === 'GET') state.settingsReads += 1;
+      return { tags: f.tagsChangeWhen?.(state) ? ['other'] : f.tags ?? [], logpush: false };
+    }
+    if (path.endsWith('/subdomain')) return {};
     return null;
   };
   const github = (path) => {
     if (path === '/commits/main') return { sha: state.main };
     if (path.startsWith('/actions/workflows/ci.yml')) return { workflow_runs: [{ head_sha: SHA, status: 'completed', conclusion: f.ci ?? 'success' }] };
-    if (path.startsWith('/actions/workflows/import-workbook.yml')) return { workflow_runs: [{ status: f.importing ?? 'completed' }] };
+    if (path.startsWith('/actions/workflows/import-workbook.yml')) return { total_count: new URLSearchParams(path.split('?')[1]).get('status') === f.importing ? 1 : 0 };
+    if (path.includes('/artifacts?')) { const name = path.split('name=')[1]; return { artifacts: f.notStored ? [] : [{ name, expired: false, size_in_bytes: 300 }] }; }
     if (path.endsWith('/deployment-branch-policies')) return { branch_policies: [{ name: f.branch ?? 'main', type: 'branch' }] };
     if (path.startsWith('/environments/')) return {
       can_admins_bypass: f.bypass ?? false, deployment_branch_policy: { protected_branches: false, custom_branch_policies: true },
@@ -109,9 +126,12 @@ async function world(t, env = 'test', f = {}) {
   const api = createAdapter({
     inventory, accountId: ACCOUNT, tokens: { release: TOKEN, testRead: TOKEN }, root, receiptFile, apiBase: base, wranglerBase: base,
     github: createGitHub({ base, token: TOKEN, repository: reviewed.repository, runId: RUN }), configPath: join(dir, 'deploy/prebuilt.toml'), bundleDir: join(dir, 'dist'),
-    attempts: 2, pause: 5,
+    attempts: 2, pause: 5, log: () => {},
     probe: async (name) => {
       state.probes += 1;
+      if (f.thirdAfterRollback && state.activations.length === 2) state[name] = FOREIGN;
+      if (f.thirdWhileHealthy && state[name] === NEW) { state[name] = FOREIGN; return { tools: ['get_rows'], counts: { deployments: 857 } }; }
+      if (f.neverRestored && state.activations.length === 2) throw Error('unhealthy');
       if (f.unhealthy && state[name] === NEW) throw Error('unhealthy');
       if (f.foreignDuringProbe && state[name] === NEW) { state[name] = FOREIGN; throw Error('unhealthy'); }
       return { tools: f.lostTool && state[name] === NEW ? [] : ['get_rows'], counts: { deployments: f.lostRows && state[name] === NEW ? 1 : 857 } };
@@ -119,7 +139,8 @@ async function world(t, env = 'test', f = {}) {
   });
   const receipts = () => (existsSync(receiptFile) ? readFileSync(receiptFile, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : []);
   const testReceipt = { env: 'test', sha: SHA, runId: RUN, status: 'verified', next: OLD };
-  return { api, state, receipts, inventory, run: (extra = {}) => release(api, env, { sha: SHA, runId: RUN, ...(env === 'production' ? { testReceipt } : {}), ...extra }), testReceipt };
+  return { api, state, receipts, inventory, testReceipt,
+    run: async (extra = {}) => release(api, env, { sha: SHA, runId: RUN, intent: await prepare(api, env, { sha: SHA, runId: RUN }), ...(env === 'production' ? { testReceipt } : {}), ...extra }) };
 }
 const statuses = (w) => w.receipts().map((r) => r.status);
 
@@ -127,10 +148,18 @@ test('the shipped release is closed: it reads nothing and starts nothing', async
   assert.equal(LIVE_RELEASE_OPEN, false);
   const lines = [];
   const untouchable = new Proxy({}, { get(_, key) { throw Error(`read ${String(key)}`); } });
-  assert.equal(await main('production', { variables: untouchable, log: (l) => lines.push(l) }), 3);
+  assert.equal(await main('production', 'release', { variables: untouchable, log: (l) => lines.push(l) }), 3);
   assert.match(lines.join(), /DISABLED/);
-  assert.equal(reviewed.test.noCustomerData, null, 'nobody has attested TEST yet');
-  assert.throws(() => authorize({ env: 'test' }, reviewed, {}), /no attestation/);
+  assert.ok(Object.values(reviewed.proofs).every((proof) => proof === null), 'nothing is proved yet');
+});
+
+test('each missing or vague proof blocks a release on its own', async (t) => {
+  for (const name of Object.keys(reviewed.proofs)) for (const value of [null, true, { ...PROOF, evidence: '' }, { ...PROOF, date: 'soon' }]) {
+    const w = await world(t);
+    w.inventory.proofs[name] = value;
+    await assert.rejects(w.run(), new RegExp(`blocked: no reviewed proof of ${name}`));
+    assert.equal(w.state.uploads, 0);
+  }
 });
 
 test('real Wrangler: upload without traffic, activation, receipts with no secret', async (t) => {
@@ -170,7 +199,9 @@ for (const [name, [f, reason]] of Object.entries({
   'traffic split between versions': [{ split: true }, /exactly one version/],
   'red CI': [{ ci: 'failure' }, /CI is not green/],
   'an import in progress': [{ importing: 'in_progress' }, /import is running/],
-  'an import waiting': [{ importing: 'queued' }, /import is running/],
+  'an import queued': [{ importing: 'queued' }, /import is running/],
+  'an import waiting for approval, however old': [{ importing: 'waiting' }, /import is running/],
+  'an import pending': [{ importing: 'pending' }, /import is running/],
   'no approval': [{ unapproved: true }, /has not approved/],
   'approval by someone else': [{ approver: 'other' }, /has not approved/],
   'approval of your own run': [{ initiator: 'integrarobot' }, /self-approved/],
@@ -197,10 +228,45 @@ test('refuses a moved main, a foreign account and changed bytes', async (t) => {
   assert.equal(w.state.uploads, 0);
 });
 
-test('known side effect: Wrangler rewrites the grouping tags of a Worker, and only those', async (t) => {
-  const w = await world(t, 'test', { tags: ['cf:service=x', 'cf:environment=test', 'mine'] });
-  assert.equal((await w.run()).status, 'verified');
-  assert.deepEqual(w.state.settings, { tags: ['mine'] });
+test('refuses a Worker whose tags Wrangler would rewrite, and schedules that differ', async (t) => {
+  for (const [f, reason] of [[{ tags: ['cf:service=x', 'mine'] }, /would rewrite the tags/], [{ schedules: ['0 0 * * *'] }, /schedules differ/]]) {
+    const w = await world(t, 'test', f);
+    await assert.rejects(w.run(), reason);
+    assert.equal(w.state.uploads, 0);
+  }
+});
+
+test('the intent must be stored, of this run, and still describe the active version', async (t) => {
+  const missing = await world(t, 'test', { notStored: true });
+  await assert.rejects(missing.run(), /not stored/);
+  const w = await world(t);
+  const intent = await prepare(w.api, 'test', { sha: SHA, runId: RUN });
+  assert.ok(!JSON.stringify(intent).includes('CANARY'));
+  for (const change of [{ runId: '1' }, { env: 'production' }, { sha: 'b'.repeat(40) }, { bundle: 'x' }, { previous: FOREIGN }]) await assert.rejects(w.run({ intent: { ...intent, ...change } }));
+  await assert.rejects(w.run({ intent: undefined }), /no intent/);
+  assert.equal(missing.state.uploads + w.state.uploads, 0);
+});
+
+// Real Wrangler: it repeats a failed upload by itself.
+for (const [mode, uploads, found] of [['lost-once', 2, [NEW, SECOND]], ['always-lost', 3, [NEW, SECOND, id(5)]], ['refused', 3, []]]) test(`upload ${mode}: marked versions are recorded and none is activated`, async (t) => {
+  const w = await world(t, 'test', { upload: mode });
+  await assert.rejects(w.run(), /upload not confirmed/);
+  assert.deepEqual([w.state.uploads, w.state.activations.length, w.state.test], [uploads, 0, OLD]);
+  const [receipt] = w.receipts();
+  assert.deepEqual([receipt.status, receipt.previous, receipt.candidates], ['upload-uncertain', OLD, found]);
+  if (found.length) await assert.rejects(w.run(), /already uploaded/);
+});
+
+test('settings that change on their own: stopped, recorded, never called rolled back', async (t) => {
+  const afterUpload = await world(t, 'test', { tagsChangeWhen: (s) => s.uploads > 0 });
+  await assert.rejects(afterUpload.run(), /settings changed/);
+  assert.deepEqual([statuses(afterUpload), afterUpload.state.test], [['settings-drift'], OLD]);
+  const afterActivation = await world(t, 'test', { tagsChangeWhen: (s) => s.activations.length > 0 });
+  await assert.rejects(afterActivation.run(), /after the activation/);
+  assert.deepEqual([statuses(afterActivation), afterActivation.state.activations], [['prepared', 'settings-drift'], [NEW]]);
+  const afterRollback = await world(t, 'test', { unhealthy: true, tagsChangeWhen: (s) => s.activations.length > 1 });
+  await assert.rejects(afterRollback.run(), /the settings were not/);
+  assert.deepEqual(statuses(afterRollback), ['prepared', 'settings-drift']);
 });
 
 // Uploaded, never activated.
@@ -214,7 +280,7 @@ for (const [name, f, pattern] of [['a changed variable', { varDrift: true }, /pr
 
 test('strict Wrangler refuses a Worker last changed outside Wrangler: no upload, no activation', async (t) => {
   const w = await world(t, 'test', { fromDash: true });
-  await assert.rejects(w.run(), /wrangler versions upload: exit 1/);
+  await assert.rejects(w.run(), /upload not confirmed/);
   assert.deepEqual([w.state.uploads, w.state.activations.length], [0, 0]);
 });
 
@@ -224,6 +290,27 @@ for (const f of [{ unhealthy: true }, { lostRows: true }, { lostTool: true }]) t
   assert.equal(w.state.test, OLD);
   assert.deepEqual(w.state.activations, [NEW, OLD]);
   assert.deepEqual(statuses(w), ['prepared', 'rolled-back']);
+  assert.deepEqual(w.receipts().at(-1).notReverted, ['tags', 'schedules', 'd1']);
+});
+
+test('a third version activated during the rollback probe: drift, and nothing else is deployed', async (t) => {
+  const w = await world(t, 'test', { unhealthy: true, thirdAfterRollback: true });
+  await assert.rejects(w.run(), /another version is active/);
+  assert.equal(w.state.test, FOREIGN);
+  assert.deepEqual(w.state.activations, [NEW, OLD]);
+  assert.deepEqual(statuses(w), ['prepared', 'drift']);
+});
+
+test('a third version activated during a healthy probe is not confirmed as ours', async (t) => {
+  const w = await world(t, 'test', { thirdWhileHealthy: true });
+  await assert.rejects(w.run(), /drift/);
+  assert.deepEqual([w.state.test, w.state.activations, statuses(w)], [FOREIGN, [NEW], ['prepared', 'drift']]);
+});
+
+test('rolled back but the service does not answer as before: not called restored', async (t) => {
+  const w = await world(t, 'test', { unhealthy: true, neverRestored: true });
+  await assert.rejects(w.run(), /does not answer as before/);
+  assert.deepEqual([w.state.test, statuses(w)], [OLD, ['prepared', 'rollback-unverified']]);
 });
 
 test('activation applied but its answer lost: the live state decides', async (t) => {
@@ -242,7 +329,7 @@ test('activation refused: recorded as uncertain and not retried', async (t) => {
 
 test('a rollback that fails is reported as such', async (t) => {
   const w = await world(t, 'test', { unhealthy: true, rollbackRefused: true });
-  await assert.rejects(w.run(), /manual reconciliation/);
+  await assert.rejects(w.run(), /did not take effect/);
   assert.deepEqual(statuses(w), ['prepared', 'rollback-unverified']);
 });
 
@@ -261,7 +348,8 @@ test('inventory: distinct environments, exact origins, and the same resources as
     for (const value of [`"${reviewed[name].worker}"`, reviewed[name].db, reviewed[name].bundle.file]) assert.ok(section.includes(value));
   }
   const shared = structuredClone(reviewed);
-  Object.assign(shared.test, { noCustomerData: true, db: reviewed.production.db });
+  for (const name of Object.keys(shared.proofs)) shared.proofs[name] = PROOF;
+  Object.assign(shared.test, { db: reviewed.production.db });
   assert.throws(() => authorize({ env: 'test' }, shared, {}), /share db/);
 });
 
@@ -290,3 +378,5 @@ test('probe: needs a closed private route and the same totals over HTTP and MCP'
   f.private = 200; await assert.rejects(probeOrigin(origin), /not refused/);
   f.private = 401; f.mcpTotal = 4; await assert.rejects(probeOrigin(origin), /differ/);
 });
+
+describe('Worker release', { concurrency: 4 }, () => { for (const [name, run] of cases) it(name, run); });

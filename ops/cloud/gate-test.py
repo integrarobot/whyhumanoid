@@ -22,9 +22,12 @@ for name in ['test', 'production']:
     job = jobs[name]
     assert job['environment'] == 'worker-' + name
     steps = job['steps']
-    # The token reaches one step, that step is switched off by default, and it is the last one that runs a tool.
-    secret = [s for s in steps if 'secrets.' in str(s)]
-    assert [s['name'] for s in secret] == ['Release (closed)'] and secret[0]['if'] == "vars.WORKER_RELEASE_ENABLED == 'true'"
+    # The token reaches two steps, both switched off by default, with the durable intent stored between them.
+    names = [s.get('name') for s in steps]
+    at = names.index('Intent (closed)')
+    assert names[at:at + 3] == ['Intent (closed)', 'Store the intent', 'Release (closed)']
+    assert [s['name'] for s in steps if 'secrets.' in str(s)] == ['Intent (closed)', 'Release (closed)']
+    assert all(s['if'] == "vars.WORKER_RELEASE_ENABLED == 'true'" for s in steps[at:at + 3])
     assert all('secrets.' not in str(v) for k, v in job.items() if k != 'steps')
     assert all('--ignore-scripts' in line for s in steps for line in s.get('run', '').splitlines() if 'npm ' in line)
     gate = next(s['run'] for s in steps if s.get('name') == 'Require approved head and green push CI')

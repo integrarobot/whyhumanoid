@@ -74,6 +74,23 @@ jobs:
           set -euo pipefail
           node --test ops/cloud/*.test.mjs
           bash ops/cloud/build.sh "$TARGET_ENV" | tee -a "$GITHUB_STEP_SUMMARY"
+      # What the run is about to do is stored outside this machine before the first write.
+      - name: Intent (closed)
+        if: vars.WORKER_RELEASE_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_RELEASE_TOKEN: ${{ secrets.CLOUDFLARE_RELEASE_TOKEN }}
+          INTENT_FILE: ${{ runner.temp }}/intent.json
+        run: node ops/cloud/live.mjs "$TARGET_ENV" intent
+      - name: Store the intent
+        if: vars.WORKER_RELEASE_ENABLED == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: intent-test
+          path: ${{ runner.temp }}/intent.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Release (closed)
         id: release
         if: vars.WORKER_RELEASE_ENABLED == 'true'
@@ -81,8 +98,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_RELEASE_TOKEN: ${{ secrets.CLOUDFLARE_RELEASE_TOKEN }}
+          INTENT_FILE: ${{ runner.temp }}/intent.json
           RECEIPT_FILE: ${{ runner.temp }}/receipts.ndjson
-        run: node ops/cloud/live.mjs "$TARGET_ENV"
+        run: node ops/cloud/live.mjs "$TARGET_ENV" release
       - name: Receipts (ids, hashes, status and time only)
         if: always()
         run: |
@@ -124,6 +142,23 @@ jobs:
           set -euo pipefail
           node --test ops/cloud/*.test.mjs
           bash ops/cloud/build.sh "$TARGET_ENV" | tee -a "$GITHUB_STEP_SUMMARY"
+      # What the run is about to do is stored outside this machine before the first write.
+      - name: Intent (closed)
+        if: vars.WORKER_RELEASE_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_RELEASE_TOKEN: ${{ secrets.CLOUDFLARE_RELEASE_TOKEN }}
+          INTENT_FILE: ${{ runner.temp }}/intent.json
+        run: node ops/cloud/live.mjs "$TARGET_ENV" intent
+      - name: Store the intent
+        if: vars.WORKER_RELEASE_ENABLED == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: intent-production
+          path: ${{ runner.temp }}/intent.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Release (closed)
         id: release
         if: vars.WORKER_RELEASE_ENABLED == 'true'
@@ -133,8 +168,9 @@ jobs:
           CLOUDFLARE_RELEASE_TOKEN: ${{ secrets.CLOUDFLARE_RELEASE_TOKEN }}
           CLOUDFLARE_TEST_READ_TOKEN: ${{ secrets.CLOUDFLARE_TEST_READ_TOKEN }}
           TEST_RECEIPT: ${{ needs.test.outputs.receipt }}
+          INTENT_FILE: ${{ runner.temp }}/intent.json
           RECEIPT_FILE: ${{ runner.temp }}/receipts.ndjson
-        run: node ops/cloud/live.mjs "$TARGET_ENV"
+        run: node ops/cloud/live.mjs "$TARGET_ENV" release
       - name: Receipts (ids, hashes, status and time only)
         if: always()
         run: |

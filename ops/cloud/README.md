@@ -6,7 +6,7 @@ Status: **prepared and closed**. Nothing here has deployed a Worker, held a cred
 |---|---|
 | `.github/workflows/worker-rehearsal.yml` | Manual workflow: preflight, TEST, production |
 | `.github/workflows/cloud-checks.yml` | Checks of this folder on pull requests, without environments or secrets |
-| `inventory.json` | Reviewed Worker names, origins, databases, runtime and bundle hashes. `null` = not attested, and a release refuses |
+| `inventory.json` | Reviewed Worker names, origins, databases, runtime and bundle hashes. `null` = not proved, and a release refuses |
 | `tool/` | Locked Wrangler 4.168.0 and esbuild 0.27.7 |
 | `build.sh` | Rebuilds a bundle, compares its hash and size, and compares it with what a Wrangler dry run would send |
 | `release.mjs` | The release sequence, without network code |
@@ -16,20 +16,24 @@ Status: **prepared and closed**. Nothing here has deployed a Worker, held a cred
 
 ## Worker
 
-Four independent locks keep a live release closed: `LIVE_RELEASE_OPEN = false` in `live.mjs`, the `null` attestations in `inventory.json`, the absent variable `WORKER_RELEASE_ENABLED`, and the absent environments and tokens.
+Four independent locks keep a live release closed: `LIVE_RELEASE_OPEN = false` in `live.mjs`, the four `null` proofs in `inventory.json`, the absent variable `WORKER_RELEASE_ENABLED`, and the absent environments and tokens.
 
 Sequence, per environment, TEST first:
 
 1. **Preflight.** Both environments must exist with Javier as the only reviewer, self-review prevented, no administrator bypass and only `main` allowed. It runs in a job that names no environment, because GitHub creates a missing one without protection.
 2. **Gate.** The commit is the approved one, the head of `main`, and its CI on `main` is green.
 3. **Bytes.** Locked toolchain without install scripts, tests, bundle rebuilt, hash, size and dry run compared.
-4. **Authorization (live only).** Read from GitHub and from the active version, never from an input: account, Worker, database, bindings, origin, import mode, Stripe mode, who started the run and who approved it. No workbook import may be running or queued.
-5. **Upload without traffic.** The new version must have the same runtime, bindings, variables (compared as hashes) and secret names as the active one.
-6. **Activate.** The previous version is recorded first. If the answer is lost, the live state decides and nothing is sent twice.
-7. **Check.** Health, report services, plan, anonymous 401 on a private route, and the same totals over HTTP and MCP as before the activation. If it fails, it returns to the recorded version, only while ours is the active one.
-8. **Production** also needs the TEST receipt of the same run and TEST still running that version.
+4. **Intent (live only).** Account, Worker, database, bindings, origin, modes, who started and who approved are read from GitHub and from the active version, never from an input. Schedules must equal the inventory. No workbook import may be unfinished: each unfinished state is asked for, so an old waiting run counts. The way back and a unique mark for our upload are then **stored as an artifact before the first write**, and the next step refuses to run unless GitHub confirms it is there.
+5. **Upload without traffic**, carrying the mark. Wrangler repeats a failed upload by itself, so a lost answer can leave none, one or several versions. The marked ones are listed and recorded. It goes on only if exactly one exists and it is the one Wrangler reported; otherwise `upload-uncertain`, with no traffic moved, and a person decides.
+6. **Compare**: runtime, bindings, variables (as hashes), secret names, schedules, tags and other settings.
+7. **Activate** once. The live state decides, not the answer, and nothing is sent twice.
+8. **Check**: health, report services, plan, anonymous 401 on a private route, and the same totals over HTTP and MCP as before. Then the active version is read again.
+9. **Roll back** only our own version, probe, and read the active version **again**. A third version means `drift`, and nothing else is deployed.
+10. **Production** also needs the TEST receipt of the same run and TEST still running that version.
 
-Receipts hold: contract, environment, commit, run, bundle hash, previous and new version, status and time. Statuses: `prepared`, `verified`, `rolled-back`, `uncertain`, `drift`, `unknown`, `rollback-unverified`. The last four stop everything for a person.
+Receipts go to the run log as they happen and to the summary. They hold ids, hashes, a status and a time. Only `verified` and `rolled-back` end a run normally; `prepared` is a step. Any other status (`upload-uncertain`, `profile-drift`, `settings-drift`, `not-activated`, `uncertain`, `unknown`, `drift`, `rollback-unverified`) stops for a person.
+
+**A Worker rollback restores code, bindings, variables and secrets of the version. It does not restore tags, schedules or D1 data.** Every receipt that follows a rollback says so in `notReverted`. Wrangler 4.168.0 removes the tags `cf:service` and `cf:environment` when the Worker has them, so a Worker with those tags is refused before the upload.
 
 ### Changes to the original package
 
@@ -40,29 +44,46 @@ Receipts hold: contract, environment, commit, run, bundle hash, previous and new
 - `npm install` ran install scripts in the job that would hold the token. Now there is a lockfile and `--ignore-scripts`.
 - "TEST is synthetic" was assumed. TEST holds a copy of the catalogue, so what must be attested is that it holds **no customer data**. Nobody has done it yet.
 
-### Before opening it (another reviewed pull request)
+### Blocked until proved
 
-1. Attest `noCustomerData` for TEST and write both `accountSha256` (SHA-256 of the account id).
-2. Refresh both `bundle` entries. They depend on `server/`, `tools/` and the public data they embed, so they go stale often; the workflow then stops.
-3. Read the runtime of both active versions and compare it with `inventory.json`.
-4. Create the tokens: account-owned, limited to one Worker each, with the lowest role that can deploy. Production also needs a metadata-only token for TEST. Whether a per-Worker role is enough to upload a version with a D1 binding has to be tried on TEST.
-5. Stop any other way of publishing the Worker while a release runs. Cloudflare offers no compare-and-swap here, so a short window remains.
-6. Decide on the grouping tags: Wrangler removes `cf:service` and `cf:environment` from a Worker that has them, outside versioning, and a rollback does not restore them. It does not affect the service.
-7. Change `LIVE_RELEASE_OPEN`.
+Each line is a `null` in `inventory.json`, or `writer.js`. A live run refuses while any remains. Each needs a reviewer, a date and evidence, by reviewed pull request.
 
-Known limits. A Worker rollback does not undo data. A new version may have a preview URL that uses the same database, as in the current procedure. The checks cannot see which version answered, only that the service is right. An import could start during the few minutes of a release; it is checked right before activating. `npm audit` reports a high advisory in `ws`, inside Wrangler's local development server, which is not used here; 4.168.0 is kept because it is the version proven by the current procedure.
+| Block | What proves it |
+|---|---|
+| `testDatabaseHasNoCustomers` | A read-only check of the TEST database, by its id: accounts, newsletter, orders, questionnaires, Planner cases and intake files hold only known test identities. Record table names and counts, never addresses. Different ids alone do not prove it |
+| `leastPrivilegeTokens` | Each token deploys its own Worker and is refused on the other, on D1 and on account settings, all tried on TEST first. Whether a per-Worker role can upload a version with a D1 binding is unknown |
+| `sharedExclusion` | One lock shared by releases and imports. Today there is none: the release sees unfinished imports, but an import can start right after the check. The proposal is the concurrency group `workbook-import-<environment>` for both, first checking what a job that waits for approval does to queued imports: GitHub keeps one pending run per group, so a wrong use could cancel an import. It changes `import-workbook.yml`, a real automation, so it is not done here |
+| `otherPublishersStopped` | Inventory of everyone who can publish (dashboard, local Wrangler, other tokens and sessions), with each one's access withdrawn or its last run finished, and an attempt refused. Cloudflare offers no compare-and-swap here |
+| Real queue of the writer | See below |
 
-**Approval by two identities.** With self-review prevented, whoever starts the run cannot approve it. Sessions of Claude act on GitHub as `integrarobot`, the same account as Javier, so they cannot start a run for Javier to approve. A second GitHub identity with write access is needed. Letting a bot start it to get around the rule would empty it of meaning.
+Then, in the same pull request: write both `accountSha256`, compare runtime and schedules with both active versions, refresh the two `bundle` entries (they go stale whenever `server/`, `tools/` or the public data they embed change) and set `LIVE_RELEASE_OPEN`.
+
+### Trial plan
+
+Each step needs the previous one, Codex's review and Javier's authorization. None is authorized now.
+
+1. Dry rehearsal with both protected environments and no token.
+2. Synthetic writer on a new empty spreadsheet.
+3. Read-only proofs: TEST database, active runtime, schedules, tags, shape of the real answers (versions list with its message, script settings).
+4. Shared lock with imports, as its own change.
+5. Real release **on TEST only**, with production still closed: once normally, once with a forced failed check to see the rollback, and once started from an outdated state to see the refusal.
+6. Production, only after reviewing the TEST receipts.
+
+Known limits. A new version may have a preview URL that uses the same database, as in the current procedure. The checks cannot see which version answered, only that the service is right and which version is active. `npm audit` reports a high advisory in `ws`, inside Wrangler's local development server, which is not used here; 4.168.0 is kept because it is the version proven by the current procedure.
+
+**Approval by two identities.** With self-review prevented, whoever starts the run cannot approve it. Sessions of Claude act on GitHub as `integrarobot`, the same account as Javier, so they cannot start a run for Javier to approve. A second GitHub identity with write access is needed. While Javier has only one, the environments keep their protection, no run is started and everything stays a simulation. The rule is not removed, and no bot starts runs to get around it.
 
 ## Single writer
 
 `ready → pending → publication-hold → ready`. No other transition exists.
 
-- The queue starts switched off and Atlas goes first.
+- The queue starts switched off. The first job must be exactly the approved one, by identity and digest, and it is checked again on every run: `synthetic-atlas-fixture` for the trial, `atlas-hmgma` for the real queue. The real digest is not approved, so a real queue cannot even be created. Synthetic and real jobs never mix.
+- A cell counts as blank only when it is missing or an empty string. `0`, `false` or anything else stops the run without overwriting.
 - `pending` is stored before the write. Cells and receipt travel in one atomic request, so they exist together or not at all.
 - After a timeout, the next run only reads. Cells and receipt present: verified. Anything else: held for a person, never sent again.
 - The next batch waits until someone records an independent readback and the public checks.
-- A lock turns away simultaneous runs, and the epoch turns away a writer of an earlier period **that uses this code**. It cannot stop the current writer, which does not read it: that one must be drained, disabled and proved unable to resume before any real use.
+- A lock turns away simultaneous runs, and the epoch turns away a writer of an earlier period **that uses this code**. It cannot stop the current writers, which do not read it.
+- A real queue therefore needs proof, writer by writer: when it was disabled, when its last run finished (after that), zero pending runs, zero offline retries, an attempt to resume that was refused, and who reviewed it. `REAL_WRITERS`, the list of who can write today, is `null` until it is reviewed: Codex's automation, sessions with the native connector, scripts on any computer, Apps Script triggers and people editing. A process on a computer that is switched off counts as pending until it is seen refused.
 
 The trial uses a **new, empty, private** spreadsheet, never a copy of the workbook. There is no adapter for the real workbook. It would need: validation with `tools/workbook-plan.mjs`, fresh headers and previous values under the lock, exact ranges in one request, the receipt in the same workbook, quotas checked and its own authorization. Planned order: Atlas HMGMA, then the four plans of the confirmed queue (checking the overlap with [integrarobot/whyhumanoid#1132](https://github.com/integrarobot/whyhumanoid/pull/1132)), then Studies and Integrators after their corrections.
 
