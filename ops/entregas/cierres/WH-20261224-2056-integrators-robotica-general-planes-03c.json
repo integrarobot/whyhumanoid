@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261224-2056-integrators-robotica-general-planes-03c",
+  "tarea": "Corregir los planes 03 y 04 de robótica general en Integrators según la revisión, sin escribir ni importar.",
+  "origen": "Javier, con revisión de Codex",
+  "fecha": "2026-12-24T20:56:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Plan 03c: 12 proveedores, 13 proyectos y 16 declaraciones. El cliente de Palma documenta solo la implementación conjunta; el diseño consta como afirmación del integrador.",
+    "Plan 04c: 4 proveedores, 8 proyectos y 8 declaraciones. Un caso pasa a pista de automatización y dos proveedores siguen retenidos.",
+    "Manifiesto privado de cambios, celda a celda. Las entregas anteriores se conservan.",
+    "Sin cambios en el libro, D1, el Worker, la web, el código ni los permisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: planes privados, sin escribir ni publicar."
+  ],
+  "verificaciones": [
+    "Contrato válido en los dos planes y ensayo encadenado sin conflictos, diferencias ni cambios inesperados, sobre un libro reconstruido con datos públicos.",
+    "23 pruebas de identidad, papeles, atribución, geografía y duplicados superadas.",
+    "Siguen 70 proveedores, 99 capacidades y 57 dossiers; lo nuevo cuenta aparte."
+  ],
+  "pendientes": [
+    "Revisión independiente de Codex, incluida la duda sobre el caso de Mecalux.",
+    "Copias de las webs oficiales de Neobotik e Innovantia.",
+    "Desplegar y verificar el Worker, y confirmar el escritor exclusivo del libro."
+  ],
+  "siguiente_accion": "Codex revisa los dos planes. Con el Worker verificado y el escritor confirmado, se rehacen con una lectura reciente del libro y se publican."
+}
