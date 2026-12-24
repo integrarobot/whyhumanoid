@@ -11,6 +11,7 @@ import { SUPPORT_EMAIL } from '../support.js';
 import { KINDS, LIMITS, validDate, validStatus, validateItem } from './model.js';
 import { CONTEXT_FIELDS, DIAGNOSTIC_SERVICE, commit, economicsCheck, entitlementOf, itemFromRow, validateContext } from './service.js';
 import { renderAgenteReport, agenteReportName } from './agente-report.js';
+import { bindingProblems, validateScene } from '../../../simulators/assets/task-replay/model.mjs';
 
 export const PDF_MAX_BYTES = 10 * 1024 * 1024;
 export const PDF_CHUNK = 512 * 1024;
@@ -41,6 +42,9 @@ export const RELEASE_SECTIONS = Object.freeze([
   { id: 'pilot', label: 'First pilot proposal', kind: 'group', record: 'pilot' },
   { id: 'actions', label: 'Actions', kind: 'list', required: true, record: 'action', dated: true },
   { id: 'milestones', label: 'Milestones', kind: 'list', record: 'milestone', dated: true },
+  // Conceptual task replay (24 Dec 2026): one scene (simulators/assets/task-replay/model.mjs) bound to one task priority and
+  // one alternative of this release. Frozen with the release when it is issued; the PDF links to its private view.
+  { id: 'task_replay', label: 'Conceptual task simulation (scene JSON, optional)', kind: 'replay' },
 ]);
 
 function cleanScalar(f, v) {
@@ -57,6 +61,7 @@ function cleanScalar(f, v) {
     return r.error ? { problem: 'not_a_web_address' } : { value: r.data.source_urls };
   }
   if (f.kind === 'economics') { const r = economicsCheck(v); return r.problem ? { problem: r.problem } : { value: v }; }
+  if (f.kind === 'replay') { const r = validateScene(v); return r.problems ? { problems: r.problems.map((p) => ({ field: `${f.id}.${p.field}`, problem: p.problem })) } : { value: r.scene }; }
   return { problem: 'unknown_kind' };
 }
 function cleanEntry(fields, raw, at, problems) {
@@ -112,9 +117,11 @@ export function validateRelease(raw, { final = false, audience } = {}) {
     } else {
       const r = cleanScalar(s, v);
       if (r.problem) problems.push({ field: s.id, problem: r.problem });
+      else if (r.problems) problems.push(...r.problems);
       else if (r.value !== undefined) content[s.id] = r.value;
     }
   }
+  if (final && content.task_replay) problems.push(...bindingProblems(content.task_replay, content));
   if (final) {
     if (audience === 'executive' && !content.business_summary) problems.push({ field: 'business_summary', problem: 'required_for_selected_audience' });
     if (audience === 'technical' && !content.technical_summary) problems.push({ field: 'technical_summary', problem: 'required_for_selected_audience' });

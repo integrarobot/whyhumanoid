@@ -412,7 +412,7 @@ export async function caseView(db, row, now, { events = 100, config = null } = {
     .filter((i) => ent.active || FREE_KINDS.includes(i.kind));
   await decorateItems(db, items, row.context_json);
   const history = (await db.prepare('SELECT revision, at, actor, kind, summary, item_id FROM planner_events WHERE case_id = ? ORDER BY at DESC, revision DESC LIMIT ?').bind(row.id, events).all()).results;
-  const releases = (await db.prepare("SELECT id, order_id, approved_revision, content_sha256, pdf_sha256, pdf_name, pdf_bytes, issued_at, delivered_at, source FROM planner_releases WHERE case_id = ? AND status = 'issued' ORDER BY issued_at DESC").bind(row.id).all()).results;
+  const releases = (await db.prepare("SELECT id, order_id, approved_revision, content_sha256, pdf_sha256, pdf_name, pdf_bytes, issued_at, delivered_at, source, json_type(content_json, '$.task_replay') = 'object' AS has_task_replay FROM planner_releases WHERE case_id = ? AND status = 'issued' ORDER BY issued_at DESC").bind(row.id).all()).results;
   const request = await db.prepare('SELECT id, status, revision, case_revision, approved_revision, approved_at, submitted_at, review_note, order_id FROM report_requests WHERE case_id = ? ORDER BY created_at DESC LIMIT 1').bind(row.id).first();
   const order = request?.order_id ? await db.prepare('SELECT id, status, paid_at, due_at, delivered_at FROM report_orders WHERE id = ?').bind(request.order_id).first() : null;
   return {
@@ -425,7 +425,7 @@ export async function caseView(db, row, now, { events = 100, config = null } = {
     ...(ent.active && config?.plannerProcurementEnabled ? { procurement: await (async () => { const p = await import('./procurement/service.js'); return p.procurementView(await p.readProcurement(db, row.id), items, day); })() } : {}),
     overview: overview(items, day),
     history,
-    releases: ent.active ? releases : releases.map((r) => ({ id: r.id, issued_at: r.issued_at })),
+    releases: (ent.active ? releases : releases.map((r) => ({ id: r.id, issued_at: r.issued_at, has_task_replay: r.has_task_replay }))).map((r) => ({ ...r, has_task_replay: Boolean(r.has_task_replay) })),
     diagnostic: request ? { request_id: request.id, status: request.status, revision: request.revision, case_revision: request.case_revision, approved_revision: request.approved_revision, approved_at: request.approved_at, submitted_at: request.submitted_at, review_note: request.review_note, order: order ? { id: order.id, status: order.status, paid_at: order.paid_at, due_at: order.due_at, delivered_at: order.delivered_at } : null } : null,
     review: await reviewFlags(db, row, items, releases, request),
   };
