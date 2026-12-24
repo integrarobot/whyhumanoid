@@ -134,6 +134,17 @@ test('the page is complete without JavaScript: every branch, node, relation, sou
   assert.doesNotMatch(html, /families are not Components products/);
 });
 
+test('the page leads on to the fictional machining example and the diversification report, after both branches', () => {
+  const s = fromWorkbook(book(), AT, { componentIds: ids });
+  const { html } = renderActuationPage(s, { products });
+  for (const [href, label] of [['/app/#industrial/example-machining', 'Explore a machining example'], ['/industrial-diversification/#example', 'Assess what your factory could supply']]) assert.equal(html.split(`<a href="${href}">${label}</a>`).length, 2, label);
+  const next = html.indexOf('id="asc-next"');
+  for (const b of s.branches) assert.ok(html.indexOf(`id="${b.branch_id}"`) < next && html.includes(`<a href="#${b.branch_id}">`), b.branch_id);
+  assert.ok(next < html.indexOf('id="asc-method"'));
+  assert.match(html.slice(next), /fictional machining plant.*illustrative figures; neither shows orders or that a part is viable/);
+  assert.ok(readFileSync(new URL('industrial-diversification/index.html', root), 'utf8').includes('<section id="example"'));
+});
+
 test('entry links land on the right branch and fail when a named branch is missing', () => {
   const s = fromWorkbook(book(), AT, { componentIds: ids });
   assert.equal(entryHref(s, 'motion'), PAGE_PATH);

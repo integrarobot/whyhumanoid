@@ -112,6 +112,8 @@ ${n.open_questions.length ? `<h5>Open questions</h5><ul class="asc-q">${n.open_q
 <p class="asc-tools" data-asc-tools hidden><button type="button" class="asc-reset" data-asc-reset>Reset selection</button> <span class="asc-dim" data-asc-status aria-live="polite"></span></p>
 ${branches.map(branchHtml).join('\n')}
 </div>
+<aside class="note" id="asc-next" aria-label="From the part to your factory"><p>Could your plant make parts like these? Open a fictional machining plant and compare two separate parts, a splined shaft and a bearing housing. Or see what an industrial diversification report covers, with another fictional workshop. Both use illustrative figures; neither shows orders or that a part is viable for you.</p>
+<p class="views"><a href="/app/#industrial/example-machining">Explore a machining example</a><a href="/industrial-diversification/#example">Assess what your factory could supply</a></p></aside>
 <section class="asc-method" id="asc-method" aria-labelledby="asc-method-h">
 <h2 id="asc-method-h">Scope and method</h2>
 <p>This pilot holds ${c.branches} branches and ${c.nodes} nodes (${esc(nTypes)}) with ${c.relations} links and ${c.metrics} context ${c.metrics === 1 ? 'figure' : 'figures'}. The pilot's generic family, process and equipment nodes are counted separately from the ${products.length} product records of the Components catalogue; the linked product and material examples, such as an electrical steel grade, keep their existing catalogue record.</p>

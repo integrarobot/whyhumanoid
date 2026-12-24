@@ -35,7 +35,10 @@ export function diversificationPageBody(lang, { pdfHref = PDF_PATHS[lang], sampl
 <p class="svc-small">${esc(map.limit)}</p>
 <div class="svc-actions">${button(sampleHref+'#page=21',map.pdf,true,' type="application/pdf" hreflang="es"')}${order}</div>
 </section>`;
-  return campaignBody({lang,t,intro,mapSection,alternate:PATHS[other],amount:PRICE.display[lang],order,pdf,orderNote,feature,rows,gallery});
+  // The Planner's machining example is another fictional plant, not Valdeoliva: the text says so.
+  const demo = `<div class="report-example" id="planner-demo"><p>${es?'¿Quieres comparar piezas por tu cuenta? El Planner industrial incluye otra planta ficticia de mecanizado, distinta de Valdeoliva, con dos fichas separadas: un eje estriado y un alojamiento de rodamientos. Se abre sin cuenta, en inglés, y puedes cambiar a español. Las cifras son ilustrativas y no representan pedidos ni demuestran que una pieza sea viable.':'Want to compare parts yourself? The Industrial Planner has another fictional machining plant, separate from Valdeoliva, with two part cards: a splined shaft and a bearing housing. It opens without an account. The figures are illustrative; they are not orders and do not show that a part is viable.'}</p>
+<div class="svc-actions">${button('/app/#industrial/example-machining',es?'Explorar un ejemplo de mecanizado':'Explore a machining example',true)}</div></div>`;
+  return campaignBody({lang,t,intro,mapSection,calculator:demo,alternate:PATHS[other],amount:PRICE.display[lang],order,pdf,orderNote,feature,rows,gallery});
 }
 
 // Draft pages stay out of search until every gate is open.

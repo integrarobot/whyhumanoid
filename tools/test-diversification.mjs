@@ -134,3 +134,20 @@ test('both campaign pages lead with the competitor map, source each example and 
   }
   assert.ok(read('reports/index.html').includes('Competitor map by component'));
 });
+
+test('the worked example links to the Planner demo as another fictional plant; sample and request stay', async () => {
+  const { createRequire } = await import('node:module');
+  const Examples = createRequire(import.meta.url)('../assets/industrial-planner/examples.js');
+  for (const lang of ['en', 'es']) {
+    // The demo linked from the page exists and keeps the shaft and the housing as two separate parts.
+    const plant = Examples[lang].machining();
+    assert.equal(plant.synthetic, true);
+    assert.deepEqual(plant.opportunities.slice(0, 2).map((o) => o.id), ['mec-eje', 'mec-alojamiento']);
+    const example = read(PATHS[lang].slice(1) + 'index.html').split('<section id="example"')[1].split('</section>')[0];
+    assert.equal(example.split('href="/app/#industrial/example-machining"').length, 2, lang);
+    assert.match(example, lang === 'es' ? /otra planta ficticia de mecanizado, distinta de Valdeoliva/ : /another fictional machining plant, separate from Valdeoliva/);
+    assert.match(example, lang === 'es' ? /no representan pedidos ni demuestran que una pieza sea viable/ : /not orders and do not show that a part is viable/);
+    assert.ok(example.includes(`href="${SAMPLE_PDF}?v=`) && example.includes(html(COPY[lang].casebookCta)), `${lang}: sample CTA`);
+    assert.ok(read(PATHS[lang].slice(1) + 'index.html').includes(`href="${ORDER_URLS[lang]}">${COPY[lang].orderCta}</a>`), `${lang}: request CTA`);
+  }
+});
