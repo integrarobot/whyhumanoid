@@ -11,7 +11,7 @@ export const PATTERNS = { mobile_transfer: ['humanoid', 'mobile_manipulator', 'a
 export const BASES = ['measured', 'site_drawing', 'supplier_document', 'assumption', 'synthetic'];
 export const GROUPS = ['area', 'layout', 'envelope', 'obstacles'];
 const EVIDENCE = { measured: 'site_evidence', site_drawing: 'site_evidence', supplier_document: 'supplier_statement', assumption: 'hypothesis', synthetic: 'hypothesis' };
-export const LIMITS = Object.freeze({ area: [2, 200], half_width: [0.1, 5], margin: [0, 5], reach: [0.2, 5], clearance: [0, 2], size: [0.05, 50], height: [0.05, 10], waypoints: 6, obstacles: 12, tests: 20, text: 200, paragraph: 2000 });
+export const LIMITS = Object.freeze({ area: [2, 200], half_width: [0.1, 5], margin: [0, 5], reach: [0.2, 5], clearance: [0, 2], base_radius: [0.05, 2], size: [0.05, 50], height: [0.05, 10], waypoints: 6, obstacles: 12, tests: 20, text: 200, paragraph: 2000 });
 
 // Verified visual models (simulators/assets/models/provenance.json): visual reference only, humanoids only.
 export const VISUAL_MODELS = Object.freeze({
@@ -41,7 +41,15 @@ export function validateScene(raw) {
   if (!obj(raw)) return { problems: [{ field: 'scene', problem: 'invalid' }] };
   only(raw, ['schema', 'task', 'option', 'robot_class', 'visual_model', 'pattern', 'area', 'points', 'envelope', 'obstacles', 'measurements', 'physical_tests', 'notes'], '', problems);
   if (raw.schema !== SCHEMA) problems.push({ field: 'schema', problem: 'unsupported_schema' });
-  for (const k of ['task', 'option']) if (!str(raw[k], LIMITS.text)) problems.push({ field: k, problem: 'required' });
+  // Identity (review R1, 24 Dec 2026): the release key of the task priority and of the alternative, their exact titles and
+  // the alternative's exact configuration. Text alone never binds a scene.
+  for (const [k, re, extra] of [['task', /^priorities\[\d{1,2}\]$/, []], ['option', /^alternatives\[\d{1,2}\]$/, ['configuration']]]) {
+    const v = raw[k];
+    if (!obj(v)) { problems.push({ field: k, problem: 'required' }); continue; }
+    only(v, ['key', 'title', ...extra], `${k}.`, problems);
+    if (typeof v.key !== 'string' || !re.test(v.key)) problems.push({ field: `${k}.key`, problem: 'invalid_release_key' });
+    for (const f of ['title', ...extra]) if (!str(v[f], LIMITS.text)) problems.push({ field: `${k}.${f}`, problem: 'required' });
+  }
   if (!ROBOT_CLASSES.includes(raw.robot_class)) problems.push({ field: 'robot_class', problem: 'not_an_option' });
   if (!Object.hasOwn(PATTERNS, raw.pattern)) problems.push({ field: 'pattern', problem: 'not_an_option' });
   else if (ROBOT_CLASSES.includes(raw.robot_class) && !PATTERNS[raw.pattern].includes(raw.robot_class)) problems.push({ field: 'pattern', problem: 'not_for_this_robot_class' });
@@ -67,11 +75,15 @@ export function validateScene(raw) {
       else pts.waypoints.forEach((w, i) => { if (!point(w)) problems.push({ field: `points.waypoints[${i}]`, problem: 'invalid' }); else if (!inside(w)) problems.push({ field: `points.waypoints[${i}]`, problem: 'outside_area' }); });
     }
     if (point(pts.start) && point(pts.end) && Math.hypot(pts.end.x - pts.start.x, pts.end.z - pts.start.z) < 0.2) problems.push({ field: 'points.end', problem: 'same_as_start' });
+    if (mobile && Array.isArray(pts.waypoints) && [pts.start, ...pts.waypoints, pts.end].every(point)) {
+      const seq = [pts.start, ...pts.waypoints, pts.end];
+      for (let i = 1; i < seq.length; i++) if (Math.hypot(seq[i].x - seq[i - 1].x, seq[i].z - seq[i - 1].z) < 0.05) problems.push({ field: `points.waypoints[${Math.min(i - 1, pts.waypoints.length - 1)}]`, problem: 'points_too_close' });
+    }
   }
   const env = obj(raw.envelope) ? raw.envelope : null;
   if (!env) problems.push({ field: 'envelope', problem: 'required' });
   else if (mobile) { only(env, ['half_width', 'ahead', 'behind'], 'envelope.', problems); if (!num(env.half_width, LIMITS.half_width)) problems.push({ field: 'envelope.half_width', problem: 'out_of_range' }); for (const k of ['ahead', 'behind']) if (!num(env[k], LIMITS.margin)) problems.push({ field: `envelope.${k}`, problem: 'out_of_range' }); }
-  else { only(env, ['reach', 'clearance'], 'envelope.', problems); if (!num(env.reach, LIMITS.reach)) problems.push({ field: 'envelope.reach', problem: 'out_of_range' }); if (!num(env.clearance, LIMITS.clearance)) problems.push({ field: 'envelope.clearance', problem: 'out_of_range' }); }
+  else { only(env, ['reach', 'clearance', 'base_radius'], 'envelope.', problems); if (!num(env.reach, LIMITS.reach)) problems.push({ field: 'envelope.reach', problem: 'out_of_range' }); if (!num(env.clearance, LIMITS.clearance)) problems.push({ field: 'envelope.clearance', problem: 'out_of_range' }); if (!num(env.base_radius, LIMITS.base_radius)) problems.push({ field: 'envelope.base_radius', problem: 'out_of_range' }); }
   const obs = raw.obstacles ?? [];
   if (!Array.isArray(obs) || obs.length > LIMITS.obstacles) problems.push({ field: 'obstacles', problem: 'list_of_up_to_12' });
   else obs.forEach((o, i) => {
@@ -102,10 +114,10 @@ export function validateScene(raw) {
   if (problems.length) return { problems };
   const r2 = (p) => ({ x: p.x, z: p.z });
   const scene = {
-    schema: SCHEMA, task: raw.task.trim(), option: raw.option.trim(), robot_class: raw.robot_class, visual_model: raw.visual_model ?? null, pattern: raw.pattern,
+    schema: SCHEMA, task: { key: raw.task.key, title: raw.task.title.trim() }, option: { key: raw.option.key, title: raw.option.title.trim(), configuration: raw.option.configuration.trim() }, robot_class: raw.robot_class, visual_model: raw.visual_model ?? null, pattern: raw.pattern,
     area: { length: area.length, width: area.width },
     points: mobile ? { start: r2(pts.start), end: r2(pts.end), waypoints: (pts.waypoints ?? []).map(r2) } : { start: r2(pts.start), end: r2(pts.end), base: r2(pts.base) },
-    envelope: mobile ? { half_width: env.half_width, ahead: env.ahead, behind: env.behind } : { reach: env.reach, clearance: env.clearance },
+    envelope: mobile ? { half_width: env.half_width, ahead: env.ahead, behind: env.behind } : { reach: env.reach, clearance: env.clearance, base_radius: env.base_radius },
     obstacles: obs.map((o) => ({ label: o.label.trim(), x: o.x, z: o.z, width: o.width, depth: o.depth, height: o.height })),
     measurements: Object.fromEntries(GROUPS.filter((g) => m[g]).map((g) => [g, { basis: m[g].basis, source: m[g].source.trim() }])),
     physical_tests: tests.map((t) => t.trim()),
@@ -139,28 +151,65 @@ export function path(scene) {
 }
 export function pathLength(points) { let l = 0; for (let i = 1; i < points.length; i++) l += Math.hypot(points[i].x - points[i - 1].x, points[i].z - points[i - 1].z); return l; }
 
-// The geometric check of the simplified layout. conflict: the stated envelope overlaps an obstacle, leaves the area or a
-// station lies outside the stated reach; playback is then blocked. no_conflict says nothing about physical feasibility.
+// Oriented rectangle (centre line a→b extended by `back` and `front`, half width hw) against an axis-aligned rectangle,
+// by separating axes. Touching counts as overlap.
+function orientedHits(a, b, back, front, hw, o) {
+  const l = Math.hypot(b.x - a.x, b.z - a.z), u = { x: (b.x - a.x) / l, z: (b.z - a.z) / l }, n = { x: -u.z, z: u.x };
+  const p0 = { x: a.x - u.x * back, z: a.z - u.z * back }, p1 = { x: b.x + u.x * front, z: b.z + u.z * front };
+  const corners = [[p0, hw], [p0, -hw], [p1, hw], [p1, -hw]].map(([p, s]) => ({ x: p.x + n.x * s, z: p.z + n.z * s }));
+  const box = [{ x: o.x - o.width / 2, z: o.z - o.depth / 2 }, { x: o.x + o.width / 2, z: o.z - o.depth / 2 }, { x: o.x + o.width / 2, z: o.z + o.depth / 2 }, { x: o.x - o.width / 2, z: o.z + o.depth / 2 }];
+  for (const ax of [{ x: 1, z: 0 }, { x: 0, z: 1 }, u, n]) {
+    const pr = (pts) => pts.map((p) => p.x * ax.x + p.z * ax.z);
+    const A = pr(corners), B = pr(box);
+    if (Math.max(...A) < Math.min(...B) || Math.max(...B) < Math.min(...A)) return false;
+  }
+  return true;
+}
+const pointRect = (p, o) => Math.hypot(Math.max(o.x - o.width / 2 - p.x, 0, p.x - o.x - o.width / 2), Math.max(o.z - o.depth / 2 - p.z, 0, p.z - o.z - o.depth / 2));
+export function sweptCorners(a, b, back, front, hw) {
+  const l = Math.hypot(b.x - a.x, b.z - a.z), u = { x: (b.x - a.x) / l, z: (b.z - a.z) / l }, n = { x: -u.z, z: u.x };
+  const p0 = { x: a.x - u.x * back, z: a.z - u.z * back }, p1 = { x: b.x + u.x * front, z: b.z + u.z * front };
+  return [[p0, hw], [p1, hw], [p1, -hw], [p0, -hw]].map(([p, s]) => ({ x: p.x + n.x * s, z: p.z + n.z * s }));
+}
+// Turning radius of the stated envelope about its reference point: the farthest corner.
+export const turnRadius = (env) => Math.hypot(env.half_width, Math.max(env.ahead, env.behind));
+
+// The geometric check of the simplified layout, conservative (review R1, 24 Dec 2026).
+// Mobile transfer: along each segment the whole stated envelope (half width, margin behind, margin ahead) translates, so
+// its swept area is an oriented rectangle from the segment start minus the margin behind to its end plus the margin ahead;
+// at every waypoint the envelope may turn on the spot, so a disc of the turning radius is swept. Fixed station: the base
+// occupies a disc of the stated radius; the tool path from start to end keeps the stated clearance; any other obstacle
+// within reach plus clearance leaves the arm path undetermined, because joint motion is not modelled. A conflict or an
+// undetermined result blocks playback. A clear result says nothing about physical feasibility or safety.
 export function checkScene(scene) {
-  const conflicts = [];
-  const pts = path(scene);
+  const conflicts = [], undetermined = [];
+  const pts = path(scene), A = scene.area;
+  const out = (p, r = 0) => p.x - r < 0 || p.z - r < 0 || p.x + r > A.length || p.z + r > A.width;
   if (scene.pattern === 'mobile_transfer') {
-    const { half_width: hw, ahead, behind } = scene.envelope;
-    const unit = (a, b) => { const l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { x: (b.x - a.x) / l, z: (b.z - a.z) / l }; };
-    const u0 = unit(pts[0], pts[1]), un = unit(pts.at(-2), pts.at(-1));
-    const swept = pts.map((p) => ({ ...p }));
-    swept[0] = { x: pts[0].x - u0.x * behind, z: pts[0].z - u0.z * behind };
-    swept[swept.length - 1] = { x: pts.at(-1).x + un.x * ahead, z: pts.at(-1).z + un.z * ahead };
-    for (const p of swept) if (p.x - hw < 0 || p.z - hw < 0 || p.x + hw > scene.area.length || p.z + hw > scene.area.width) { conflicts.push({ kind: 'outside_area' }); break; }
+    const { half_width: hw, ahead, behind } = scene.envelope, R = turnRadius(scene.envelope);
+    const segs = []; for (let i = 1; i < pts.length; i++) segs.push([pts[i - 1], pts[i]]);
+    const turns = pts.slice(1, -1);
+    if (segs.some(([a, b]) => sweptCorners(a, b, behind, ahead, hw).some((p) => out(p))) || turns.some((p) => out(p, R))) conflicts.push({ kind: 'outside_area' });
     scene.obstacles.forEach((o, i) => {
-      for (let s = 1; s < swept.length; s++) if (segRect(swept[s - 1], swept[s], o, o.width / 2, o.depth / 2) < hw) { conflicts.push({ kind: 'obstacle', index: i, label: o.label }); break; }
+      if (segs.some(([a, b]) => orientedHits(a, b, behind, ahead, hw, o))) conflicts.push({ kind: 'obstacle', index: i, label: o.label });
+      else if (turns.some((p) => pointRect(p, o) <= R)) conflicts.push({ kind: 'obstacle_turn', index: i, label: o.label });
     });
   } else {
-    const { base } = scene.points, { reach, clearance } = scene.envelope;
-    for (const k of ['start', 'end']) if (Math.hypot(scene.points[k].x - base.x, scene.points[k].z - base.z) > reach) conflicts.push({ kind: 'outside_reach', point: k });
-    scene.obstacles.forEach((o, i) => { if (segRect(pts[0], pts[1], o, o.width / 2, o.depth / 2) < Math.max(clearance, 1e-9)) conflicts.push({ kind: 'obstacle', index: i, label: o.label }); });
+    const { base } = scene.points, { reach, clearance, base_radius: br } = scene.envelope;
+    if (out(base, br)) conflicts.push({ kind: 'outside_area' });
+    for (const k of ['start', 'end']) {
+      const d = Math.hypot(scene.points[k].x - base.x, scene.points[k].z - base.z);
+      if (d > reach) conflicts.push({ kind: 'outside_reach', point: k });
+      else if (d <= br) conflicts.push({ kind: 'station_in_base', point: k });
+    }
+    scene.obstacles.forEach((o, i) => {
+      if (pointRect(base, o) <= br) conflicts.push({ kind: 'base_occupied', index: i, label: o.label });
+      else if (segRect(pts[0], pts[1], o, o.width / 2, o.depth / 2) <= clearance) conflicts.push({ kind: 'obstacle', index: i, label: o.label });
+      else if (pointRect(base, o) <= reach + clearance) undetermined.push({ kind: 'arm_path_unmodelled', index: i, label: o.label });
+    });
   }
-  return { status: conflicts.length ? 'conflict' : 'no_conflict_in_simplified_geometry', conflicts, playable: !conflicts.length };
+  const status = conflicts.length ? 'conflict' : undetermined.length ? 'indeterminate' : 'no_conflict_in_simplified_geometry';
+  return { status, conflicts, undetermined, playable: status === 'no_conflict_in_simplified_geometry' };
 }
 
 // Evidence and hypothesis, per measurement group.
@@ -178,20 +227,64 @@ export function physicalTests(scene, check = checkScene(scene)) {
   keys.push('test_risk_assessment');
   const list = keys.map((key) => ({ key }));
   for (const l of ledger(scene)) if (l.class !== 'site_evidence') list.push({ key: 'test_replace_group', group: l.group, basis: l.basis });
-  for (const c of check.conflicts) list.push({ key: c.kind === 'obstacle' ? 'test_resolve_obstacle' : c.kind === 'outside_reach' ? 'test_resolve_reach' : 'test_resolve_area', label: c.label, point: c.point });
+  const TEST = { obstacle: 'test_resolve_obstacle', obstacle_turn: 'test_resolve_turn', outside_reach: 'test_resolve_reach', station_in_base: 'test_resolve_base', base_occupied: 'test_resolve_base_occupied', outside_area: 'test_resolve_area', arm_path_unmodelled: 'test_resolve_arm_path' };
+  for (const c of [...check.conflicts, ...check.undetermined]) list.push({ key: TEST[c.kind], label: c.label, point: c.point });
   for (const t of scene.physical_tests) list.push({ text: t });
   return list;
 }
 
-// Binding to the release: the scene names exactly one task priority and one alternative of the same release, and the
-// robot class matches that alternative's approach.
+// Binding to the release (review R1): the keys name one task priority and one alternative of the same release; the titles
+// match exactly and are unique in the release (case and spacing ignored for uniqueness); the alternative states an exact
+// configuration equal to the scene's; its approach is the scene's robot class. Anything else is refused as ambiguous.
+const norm = (t) => String(t ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
 export function bindingProblems(scene, content) {
   const problems = [];
-  if (!(content.priorities ?? []).some((p) => p.task === scene.task)) problems.push({ field: 'task_replay.task', problem: 'not_a_task_of_this_release' });
-  const option = (content.alternatives ?? []).find((a) => a.title === scene.option);
-  if (!option) problems.push({ field: 'task_replay.option', problem: 'not_an_alternative_of_this_release' });
-  else if (APPROACH_CLASS[option.approach] !== scene.robot_class) problems.push({ field: 'task_replay.robot_class', problem: 'does_not_match_the_option_approach' });
+  const idx = (key) => Number(/\[(\d+)\]$/.exec(key)?.[1]);
+  const tasks = content.priorities ?? [], options = content.alternatives ?? [];
+  const task = tasks[idx(scene.task.key)];
+  if (!task) problems.push({ field: 'task_replay.task.key', problem: 'not_a_task_of_this_release' });
+  else if (task.task !== scene.task.title) problems.push({ field: 'task_replay.task.title', problem: 'does_not_match_the_task_at_this_key' });
+  if (tasks.filter((t) => norm(t.task) === norm(scene.task.title)).length > 1) problems.push({ field: 'task_replay.task', problem: 'ambiguous_task_title_in_release' });
+  const option = options[idx(scene.option.key)];
+  if (!option) problems.push({ field: 'task_replay.option.key', problem: 'not_an_alternative_of_this_release' });
+  else {
+    if (option.title !== scene.option.title) problems.push({ field: 'task_replay.option.title', problem: 'does_not_match_the_alternative_at_this_key' });
+    if (!option.configuration?.trim()) problems.push({ field: 'task_replay.option.configuration', problem: 'alternative_has_no_exact_configuration' });
+    else if (option.configuration.trim() !== scene.option.configuration) problems.push({ field: 'task_replay.option.configuration', problem: 'does_not_match_the_alternative_configuration' });
+    if (APPROACH_CLASS[option.approach] !== scene.robot_class) problems.push({ field: 'task_replay.robot_class', problem: 'does_not_match_the_option_approach' });
+  }
+  if (options.filter((o) => norm(o.title) === norm(scene.option.title)).length > 1) problems.push({ field: 'task_replay.option', problem: 'ambiguous_alternative_title_in_release' });
   return problems;
+}
+
+// A justified absence (review R1): every new release carries a scene or says why not and which measurements are pending.
+export function validateAbsence(raw) {
+  const problems = [];
+  if (!obj(raw)) return { problems: [{ field: 'task_replay_absence', problem: 'invalid' }] };
+  only(raw, ['reason', 'pending_measurements'], 'task_replay_absence.', problems);
+  if (!str(raw.reason, LIMITS.paragraph) || raw.reason.trim().length < 20) problems.push({ field: 'task_replay_absence.reason', problem: 'required_at_least_20_characters' });
+  const m = raw.pending_measurements;
+  if (!Array.isArray(m) || !m.length || m.length > LIMITS.tests || m.some((t) => !str(t, LIMITS.text))) problems.push({ field: 'task_replay_absence.pending_measurements', problem: 'list_of_1_to_20_texts' });
+  return problems.length ? { problems } : { absence: { reason: raw.reason.trim(), pending_measurements: m.map((t) => t.trim()) } };
+}
+// The deterministic absence of an automated release: the autonomous flow never receives authorised site measurements.
+export const AUTOMATED_ABSENCE = Object.freeze({
+  reason: 'No authorised site measurements were part of the approved scope, so a conceptual layout of the task cannot be drawn without inventing dimensions.',
+  pending_measurements: ['Floor area and the positions of the start and end stations', 'Route, turns, doorways and clearances, or the fixed base position', 'The stated envelope of the chosen robot configuration with its load', 'Fixed obstacles near the route or within reach'],
+});
+
+// The local variant of a frozen or example scene (review R1): every measurement group whose values differ from the original
+// becomes a local hypothesis, whatever basis it had. The original measurement is kept separately.
+const GROUP_VALUES = { area: (s) => s.area, layout: (s) => s.points, envelope: (s) => s.envelope, obstacles: (s) => s.obstacles };
+export const LOCAL_SOURCE = 'Local edit in this browser; the report keeps its frozen value';
+export function localVariant(original, working) {
+  if (!original) return { scene: working, changed: [] };
+  const changed = GROUPS.filter((g) => JSON.stringify(GROUP_VALUES[g](original)) !== JSON.stringify(GROUP_VALUES[g](working)));
+  const measurements = { ...working.measurements };
+  for (const g of changed) measurements[g] = { basis: 'assumption', source: LOCAL_SOURCE };
+  for (const g of GROUPS) if (!changed.includes(g) && original.measurements[g]) measurements[g] = original.measurements[g];
+  if (!working.obstacles.length) delete measurements.obstacles;
+  return { scene: { ...working, measurements }, changed };
 }
 
 export const replayUrl = (caseId, releaseId, language) => `https://whyhumanoid.com/app/#planner/${encodeURIComponent(caseId)}/replay/${encodeURIComponent(releaseId)}${language === 'es' ? '?lang=es' : ''}`;
@@ -199,7 +292,7 @@ export const replayUrl = (caseId, releaseId, language) => `https://whyhumanoid.c
 // Two synthetic examples: no site data, no customer, no product claim.
 export const EXAMPLES = Object.freeze({
   transfer: {
-    schema: SCHEMA, task: 'Move totes from station A to station B', option: 'Humanoid robot with a tote fixture', robot_class: 'humanoid', visual_model: 'eve_r3', pattern: 'mobile_transfer',
+    schema: SCHEMA, task: { key: 'priorities[0]', title: 'Move totes from station A to station B' }, option: { key: 'alternatives[0]', title: 'Humanoid robot with a tote fixture', configuration: 'Synthetic configuration; not a product specification' }, robot_class: 'humanoid', visual_model: 'eve_r3', pattern: 'mobile_transfer',
     area: { length: 9, width: 5 }, points: { start: { x: 1.2, z: 2 }, end: { x: 7.4, z: 2 }, waypoints: [{ x: 4.3, z: 1.2 }] },
     envelope: { half_width: 0.6, ahead: 0.8, behind: 0.4 },
     obstacles: [{ label: 'Pallet', x: 4.3, z: 3.6, width: 1.2, depth: 0.8, height: 1.2 }, { label: 'Column', x: 6.2, z: 0.4, width: 0.4, depth: 0.4, height: 3 }],
@@ -207,9 +300,9 @@ export const EXAMPLES = Object.freeze({
     physical_tests: [],
   },
   station: {
-    schema: SCHEMA, task: 'Move parts from an infeed to a fixture', option: 'Collaborative arm at a fixed station', robot_class: 'cobot', visual_model: null, pattern: 'fixed_station',
+    schema: SCHEMA, task: { key: 'priorities[0]', title: 'Move parts from an infeed to a fixture' }, option: { key: 'alternatives[0]', title: 'Collaborative arm at a fixed station', configuration: 'Synthetic configuration; not a product specification' }, robot_class: 'cobot', visual_model: null, pattern: 'fixed_station',
     area: { length: 4, width: 3 }, points: { base: { x: 2, z: 1.5 }, start: { x: 1.4, z: 0.9 }, end: { x: 2.7, z: 2 } },
-    envelope: { reach: 0.9, clearance: 0.1 },
+    envelope: { reach: 0.9, clearance: 0.1, base_radius: 0.2 },
     obstacles: [{ label: 'Fence post', x: 3.6, z: 0.3, width: 0.1, depth: 0.1, height: 1.4 }],
     measurements: { area: { basis: 'synthetic', source: 'Synthetic example; no site data' }, layout: { basis: 'synthetic', source: 'Synthetic example; no site data' }, envelope: { basis: 'synthetic', source: 'Synthetic example; not a robot specification' }, obstacles: { basis: 'synthetic', source: 'Synthetic example; no site data' } },
     physical_tests: [],
@@ -225,7 +318,10 @@ const EN = {
   measured: 'Measured on site', site_drawing: 'Site drawing', supplier_document: 'Supplier document', assumption: 'Assumption', synthetic: 'Synthetic',
   site_evidence: 'Evidence', supplier_statement: 'Supplier statement, not a test', hypothesis: 'Hypothesis',
   conflict: 'Conflict in the simplified layout. Playback is blocked.', no_conflict_in_simplified_geometry: 'No overlap in the simplified layout. Physical feasibility is unknown.',
-  c_obstacle: 'The envelope overlaps “{label}”.', c_outside_area: 'The envelope leaves the area.', c_outside_reach: 'The {point} point is outside the stated reach.',
+  c_obstacle: 'The envelope overlaps “{label}”.', c_obstacle_turn: 'The envelope turning at a waypoint reaches “{label}”.', c_station_in_base: 'The {point} point lies inside the base.', c_base_occupied: '“{label}” occupies the base.', c_arm_path_unmodelled: '“{label}” is within reach; the arm path is not modelled.',
+  indeterminate: 'Undetermined in the simplified layout. Playback is blocked.', base_radius: 'Base radius (m)', configuration: 'Configuration', report_version: 'Report version', local_variant: 'Your local variant', local_hypothesis: 'Local hypothesis',
+  absent_title: 'Conceptual task simulation: not included', absent_reason: 'Why not', absent_pending: 'Measurements pending',
+  test_resolve_turn: 'Measure the space the robot needs to turn at the waypoint near “{label}”.', test_resolve_base: 'Move the {point} point out of the base footprint.', test_resolve_base_occupied: 'Clear “{label}” from the base position.', test_resolve_arm_path: 'Verify the arm path near “{label}” with the real robot and tool.', c_outside_area: 'The envelope leaves the area.', c_outside_reach: 'The {point} point is outside the stated reach.',
   start: 'start', end: 'end', none: 'None', generic: 'Generic shape, not a product model', model_note: 'Visual reference only. Rigid pose, no controller. Dimensions come from the envelope fields, not the mesh.',
   play: 'Play', pause: 'Pause', restart: 'Restart', orbit: 'Orbit', tilt: 'Tilt', pace: 'Animation pace is fixed for display. It is not the robot’s speed or a cycle time.',
   s_start: 'At the start · handling shown, not simulated', s_move: 'Moving · keep the envelope clear', s_end: 'At the end · handling shown, not simulated', s_done: 'Complete', s_blocked: 'Blocked',
@@ -250,7 +346,10 @@ const ES = {
   measured: 'Medido en el emplazamiento', site_drawing: 'Plano del emplazamiento', supplier_document: 'Documento del proveedor', assumption: 'Supuesto', synthetic: 'Sintético',
   site_evidence: 'Evidencia', supplier_statement: 'Declaración del proveedor, no una prueba', hypothesis: 'Hipótesis',
   conflict: 'Conflicto en la disposición simplificada. La reproducción está bloqueada.', no_conflict_in_simplified_geometry: 'Sin solapamiento en la disposición simplificada. La viabilidad física es desconocida.',
-  c_obstacle: 'La envolvente se solapa con «{label}».', c_outside_area: 'La envolvente sale del área.', c_outside_reach: 'El punto de {point} está fuera del alcance indicado.',
+  c_obstacle: 'La envolvente se solapa con «{label}».', c_obstacle_turn: 'Al girar en un punto de paso, la envolvente alcanza «{label}».', c_station_in_base: 'El punto de {point} queda dentro de la base.', c_base_occupied: '«{label}» ocupa la base.', c_arm_path_unmodelled: '«{label}» está dentro del alcance; la trayectoria del brazo no está modelada.',
+  indeterminate: 'Indeterminado en la disposición simplificada. La reproducción está bloqueada.', base_radius: 'Radio de la base (m)', configuration: 'Configuración', report_version: 'Versión del informe', local_variant: 'Tu variante local', local_hypothesis: 'Hipótesis local',
+  absent_title: 'Simulación conceptual de la tarea: no incluida', absent_reason: 'Motivo', absent_pending: 'Mediciones pendientes',
+  test_resolve_turn: 'Medir el espacio que necesita el robot para girar en el punto de paso cercano a «{label}».', test_resolve_base: 'Sacar el punto de {point} de la huella de la base.', test_resolve_base_occupied: 'Despejar «{label}» de la posición de la base.', test_resolve_arm_path: 'Comprobar la trayectoria del brazo cerca de «{label}» con el robot y la herramienta reales.', c_outside_area: 'La envolvente sale del área.', c_outside_reach: 'El punto de {point} está fuera del alcance indicado.',
   start: 'inicio', end: 'fin', none: 'Ninguno', generic: 'Forma genérica, no un modelo de producto', model_note: 'Solo referencia visual. Postura rígida, sin controlador. Las dimensiones salen de la envolvente, no de la malla.',
   play: 'Reproducir', pause: 'Pausa', restart: 'Reiniciar', orbit: 'Girar', tilt: 'Inclinar', pace: 'El ritmo de la animación es fijo. No es la velocidad del robot ni un tiempo de ciclo.',
   s_start: 'En el inicio · manipulación mostrada, no simulada', s_move: 'En movimiento · mantener libre la envolvente', s_end: 'En el final · manipulación mostrada, no simulada', s_done: 'Completado', s_blocked: 'Bloqueado',

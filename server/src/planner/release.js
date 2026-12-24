@@ -11,7 +11,12 @@ import { SUPPORT_EMAIL } from '../support.js';
 import { KINDS, LIMITS, validDate, validStatus, validateItem } from './model.js';
 import { CONTEXT_FIELDS, DIAGNOSTIC_SERVICE, commit, economicsCheck, entitlementOf, itemFromRow, validateContext } from './service.js';
 import { renderAgenteReport, agenteReportName } from './agente-report.js';
-import { bindingProblems, validateScene } from '../../../simulators/assets/task-replay/model.mjs';
+import { bindingProblems, validateAbsence, validateScene } from '../../../simulators/assets/task-replay/model.mjs';
+
+// Review R1 (24 Dec 2026): every release created from this date carries a conceptual scene or a justified absence. Issued
+// releases and drafts created earlier keep the rules they were authored under.
+export const TASK_REPLAY_REQUIRED_FROM = 1798070400; // 2026-12-24T00:00:00Z, seconds
+export const requiresReplay = (r) => r.status !== 'issued' && Number(r.created_at) >= TASK_REPLAY_REQUIRED_FROM;
 
 export const PDF_MAX_BYTES = 10 * 1024 * 1024;
 export const PDF_CHUNK = 512 * 1024;
@@ -44,7 +49,8 @@ export const RELEASE_SECTIONS = Object.freeze([
   { id: 'milestones', label: 'Milestones', kind: 'list', record: 'milestone', dated: true },
   // Conceptual task replay (24 Dec 2026): one scene (simulators/assets/task-replay/model.mjs) bound to one task priority and
   // one alternative of this release. Frozen with the release when it is issued; the PDF links to its private view.
-  { id: 'task_replay', label: 'Conceptual task simulation (scene JSON, optional)', kind: 'replay' },
+  { id: 'task_replay', label: 'Conceptual task simulation (scene JSON)', kind: 'replay' },
+  { id: 'task_replay_absence', label: 'No simulation: reason and measurements pending', kind: 'replay_absence' },
 ]);
 
 function cleanScalar(f, v) {
@@ -61,7 +67,8 @@ function cleanScalar(f, v) {
     return r.error ? { problem: 'not_a_web_address' } : { value: r.data.source_urls };
   }
   if (f.kind === 'economics') { const r = economicsCheck(v); return r.problem ? { problem: r.problem } : { value: v }; }
-  if (f.kind === 'replay') { const r = validateScene(v); return r.problems ? { problems: r.problems.map((p) => ({ field: `${f.id}.${p.field}`, problem: p.problem })) } : { value: r.scene }; }
+  if (f.kind === 'replay_absence') { const r = validateAbsence(v); return r.problems ? { problems: r.problems } : { value: r.absence }; }
+  if (f.kind === 'replay') { const r = validateScene(v); return r.problems ? { problems: r.problems.map((p) => ({ field: `${f.id}.${p.field}`, problem: p.problem === 'required' ? 'required_in_scene' : p.problem })) } : { value: r.scene }; }
   return { problem: 'unknown_kind' };
 }
 function cleanEntry(fields, raw, at, problems) {
@@ -98,7 +105,7 @@ function cleanRecord(section, raw, at, problems) {
 }
 
 // Cleans a release draft to its sections. final = every check needed before delivery.
-export function validateRelease(raw, { final = false, audience } = {}) {
+export function validateRelease(raw, { final = false, audience, requireReplay = false } = {}) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'invalid_release', problems: [{ field: 'content', problem: 'invalid' }] };
   const problems = [];
   for (const k of Object.keys(raw)) if (!RELEASE_SECTIONS.some((s) => s.id === k)) problems.push({ field: k, problem: 'unknown_field' });
@@ -122,6 +129,8 @@ export function validateRelease(raw, { final = false, audience } = {}) {
     }
   }
   if (final && content.task_replay) problems.push(...bindingProblems(content.task_replay, content));
+  if (raw.task_replay != null && raw.task_replay_absence != null) problems.push({ field: 'task_replay_absence', problem: 'scene_and_absence_both_present' });
+  if (final && requireReplay && !content.task_replay && !content.task_replay_absence && raw.task_replay == null && raw.task_replay_absence == null) problems.push({ field: 'task_replay', problem: 'required_scene_or_justified_absence' });
   if (final) {
     if (audience === 'executive' && !content.business_summary) problems.push({ field: 'business_summary', problem: 'required_for_selected_audience' });
     if (audience === 'technical' && !content.technical_summary) problems.push({ field: 'technical_summary', problem: 'required_for_selected_audience' });
@@ -186,7 +195,7 @@ export async function operatorOrderPlanner(db, orderId, now, caseViewFn) {
   const row = caseId ? await db.prepare('SELECT * FROM planner_cases WHERE id = ?').bind(caseId).first() : null;
   let check = null;
   if (release) {
-    const v = validateRelease(parse(release.content_json), { final: true, audience: parse(release.scope_json).answers?.report_audience });
+    const v = validateRelease(parse(release.content_json), { final: true, audience: parse(release.scope_json).answers?.report_audience, requireReplay: requiresReplay(release) });
     const generated = release.pdf_name?.startsWith('agente-release-');
     const currentPdf = release.status === 'issued' || (generated
       ? release.pdf_name === await agenteReportName(release.scope_json, release.content_json)
@@ -287,7 +296,7 @@ export async function saveRelease(db, releaseId, body, now) {
   const json = JSON.stringify(v.content);
   if (json.length > 400_000) throw new HttpError(413, 'release_too_large');
   const audience = parse(r.scope_json).answers?.report_audience;
-  const check = validateRelease(v.content, { final: true, audience });
+  const check = validateRelease(v.content, { final: true, audience, requireReplay: requiresReplay(r) });
   if (json === r.content_json) {
     const pdf = r.pdf_name?.startsWith('agente-release-') ? r.pdf_name === await agenteReportName(r.scope_json, json) : !audience;
     return { saved: true, draft_revision: r.draft_revision, content_sha256: await sha256Hex(json), complete: !check.error, problems: check.problems ?? [], pdf_current: Boolean(r.pdf_sha256 && pdf) };
@@ -317,7 +326,7 @@ export async function generateReleasePdf(db, releaseId, body, now) {
   expectDraft(r, body);
   const content = parse(r.content_json);
   const scope = parse(r.scope_json);
-  const check = validateRelease(content, { final: true, audience: scope.answers?.report_audience });
+  const check = validateRelease(content, { final: true, audience: scope.answers?.report_audience, requireReplay: requiresReplay(r) });
   if (check.error) return { saved: false, problems: check.problems };
   const name = await agenteReportName(r.scope_json, r.content_json);
   const bytes = await renderAgenteReport({ scope, content, releaseId, caseId: r.case_id, date: new Date(r.created_at * 1000).toISOString().slice(0, 10) });
@@ -362,7 +371,7 @@ export async function deliverRelease(db, releaseId, body, operator, now, { confi
   const { order, request } = await orderContext(db, r.order_id);
   const content = parse(r.content_json);
   const audience = parse(r.scope_json).answers?.report_audience;
-  const check = validateRelease(content, { final: true, audience });
+  const check = validateRelease(content, { final: true, audience, requireReplay: requiresReplay(r) });
   if (check.error) return { delivered: false, problems: check.problems };
   const contentSha = await sha256Hex(r.content_json);
   if (!r.pdf_sha256) throw new HttpError(409, 'release_pdf_missing');

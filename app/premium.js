@@ -4836,7 +4836,8 @@
     if (f.kind === 'date') return `<label>${esc(f.label)}<input type="date" data-f="${name}" value="${esc(v ?? '')}"></label>`;
     if (f.kind === 'urls') return `<label>${esc(f.label)} (one per line)<textarea data-f="${name}" data-urls rows="2">${esc((v || []).join('\n'))}</textarea></label>`;
     if (f.kind === 'multi') return `<fieldset><legend>${esc(f.label)}</legend>${f.options.map(([k, t]) => `<label><input type="checkbox" data-f="${name}" data-multi value="${esc(k)}"${(v || []).includes(k) ? ' checked' : ''}> ${esc(t)}</label>`).join(' ')}</fieldset>`;
-    if (f.kind === 'replay') return `<label>${esc(f.label)}<textarea data-f="${name}" data-jsontext rows="8" spellcheck="false">${esc(v ? JSON.stringify(v, null, 2) : '')}</textarea></label><p class="lbl">Bind it to one task priority and one alternative of this release, with the same robot class as that alternative. Every measurement group needs its basis and source. Never enter cycle times, capacity or safety claims.</p><p><button type="button" class="btn ghost" data-replay-example>Insert the synthetic example</button> <button type="button" class="btn ghost" data-replay-preview>Preview</button></p><div data-replay-out></div>`;
+    if (f.kind === 'replay_absence') return `<p class="lbl">Every new diagnosis needs either the scene above or this justified absence, never both.</p><label>Why there is no simulation (at least 20 characters)<textarea data-f="${name}" data-absence="reason" rows="3" maxlength="2000">${esc(v?.reason ?? '')}</textarea></label><label>Measurements pending (one per line)<textarea data-f="${name}" data-absence="pending" rows="4">${esc((v?.pending_measurements || []).join('\n'))}</textarea></label>`;
+    if (f.kind === 'replay') return `<label>${esc(f.label)}<textarea data-f="${name}" data-jsontext rows="8" spellcheck="false">${esc(v ? JSON.stringify(v, null, 2) : '')}</textarea></label><p class="lbl">Bind it by key, exact title and exact configuration to one task priority (priorities[n]) and one alternative (alternatives[n]) of this release, with the same robot class as that alternative; duplicate titles are refused. Every measurement group needs its basis and source. Never enter cycle times, capacity or safety claims.</p><p><button type="button" class="btn ghost" data-replay-example>Insert the synthetic example</button> <button type="button" class="btn ghost" data-replay-preview>Preview</button></p><div data-replay-out></div>`;
     if (f.kind === 'economics') return `<label>${esc(f.label)}: an export of the scenario calculator (JSON) <input type="file" accept="application/json" data-econ-file="${name}"></label><input type="hidden" data-f="${name}" data-json value="${esc(v ? JSON.stringify(v) : '')}"><span class="lbl">${v ? 'A scenario is attached.' : 'No scenario attached.'}</span>`;
     return `<label>${esc(f.label)}${f.required ? ' *' : ''}<input type="text" maxlength="200" data-f="${name}" value="${esc(v ?? '')}"></label>`;
   }
@@ -4854,6 +4855,11 @@
       if (el.dataset.multi !== undefined) { if (el.checked) (out[k] ??= []).push(el.value); return; }
       const v = el.value;
       if (el.dataset.json !== undefined) { if (v) try { out[k] = JSON.parse(v); } catch { /* invalid file: server reports it */ } return; }
+      if (el.dataset.absence !== undefined) {
+        const lines = v.split('\n').map((x) => x.trim()).filter(Boolean);
+        if (el.dataset.absence === 'reason' ? v.trim() : lines.length) (out[k] ??= {})[el.dataset.absence === 'reason' ? 'reason' : 'pending_measurements'] = el.dataset.absence === 'reason' ? v.trim() : lines;
+        return;
+      }
       if (el.dataset.jsontext !== undefined) { if (v.trim()) try { out[k] = JSON.parse(v); } catch { out[k] = v; } return; }
       if (el.dataset.urls !== undefined) { const l = v.split('\n').map((x) => x.trim()).filter(Boolean); if (l.length) out[k] = l; return; }
       if (el.dataset.num !== undefined) { if (v.trim() !== '') out[k] = Number(v); return; }

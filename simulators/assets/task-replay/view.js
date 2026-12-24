@@ -4,21 +4,27 @@
 // Without WebGL the 2D plan and every text remain. The viewer tears itself down when its host leaves the document.
 import * as T from '../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/addons/GLTFLoader.js';
-import { BASES, VISUAL_MODELS, checkScene, label, ledger, path, pathLength, physicalTests, testText, validateScene } from './model.mjs';
+import { VISUAL_MODELS, checkScene, label, ledger, localVariant, path, pathLength, physicalTests, testText, turnRadius, validateScene } from './model.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const COLORS = { floor: 0x2b3f4f, envelope: 0x5f7c8c, conflict: 0xb34747, start: 0x519ff1, end: 0x35cdad, obstacle: 0xe97742, robot: 0xcfdce3, dark: 0x162330, item: 0x65c7ff };
 const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+const flagged = (check) => new Set([...check.conflicts, ...check.undetermined].filter((c) => c.index !== undefined).map((c) => c.index));
 
 // mode: 'frozen' (the scene of an issued release), 'example' (synthetic) or 'draft' (operator preview).
 export function mount(root, input, { language = 'en', mode = 'frozen', releaseId = '', onScene = null } = {}) {
   const original = structuredClone(input);
   let lang = language === 'es' ? 'es' : 'en';
   let working = structuredClone(input);
-  let view = null;
+  let view = null, current = null, pending = null;
+  // The original as validated: the frozen (or example) measurements that a local edit never overwrites (review R1).
+  const base = validateScene(original).scene ?? null;
   const t = (k, v) => label(lang, k, v);
+  // Review R1: a pending editor update never outlives the form it read; reset, replacement and leaving cancel it.
+  const cancel = () => { clearTimeout(pending); pending = null; };
 
   function draw() {
+    cancel();
     view?.destroy();
     const checked = validateScene(working);
     root.innerHTML = '';
@@ -31,12 +37,15 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
       if (JSON.stringify(working) !== JSON.stringify(original)) box.append(editor(box));
       return;
     }
-    view = render(box, checked.scene);
-    onScene?.(checked.scene);
+    const variant = localVariant(base, checked.scene);
+    current = variant.scene;
+    view = render(box, variant.scene, variant.changed);
+    onScene?.(variant.scene);
   }
 
-  function render(box, scene) {
+  function render(box, scene, changed) {
     const check = checkScene(scene);
+    const issues = [...check.conflicts, ...check.undetermined];
     const origin = mode === 'frozen' ? t('frozen', { release: releaseId }) : mode === 'example' ? t('example') : '';
     const edited = JSON.stringify(working) !== JSON.stringify(original);
     const model = scene.visual_model ? VISUAL_MODELS[scene.visual_model] : null;
@@ -44,14 +53,17 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
       <p class="notice tr-terms">${esc(t('terms'))}</p>
       <p class="lbl tr-origin">${esc(origin)}${edited ? ` <b>${esc(t('local'))}</b>` : ''}</p>
       <p class="tr-lang"><span class="lbl">${esc(t('language'))}:</span> <button type="button" class="btn ghost" data-lang="en" aria-pressed="${lang === 'en'}">English</button> <button type="button" class="btn ghost" data-lang="es" aria-pressed="${lang === 'es'}">Español</button></p>
-      <dl class="db-kv"><dt>${esc(t('task'))}</dt><dd>${esc(scene.task)}</dd><dt>${esc(t('option'))}</dt><dd>${esc(scene.option)}</dd><dt>${esc(t('robot_class'))}</dt><dd>${esc(t(scene.robot_class))}</dd><dt>${esc(t('pattern'))}</dt><dd>${esc(t(scene.pattern))}</dd><dt>${esc(t('visual_model'))}</dt><dd>${model ? `${esc(model.name)} · ${esc(model.authors)} · <a href="/simulators/assets/models/${esc(scene.visual_model)}/LICENSE.txt">${esc(model.licence)}</a>. ${esc(t('model_note'))}` : esc(t('generic'))}</dd></dl>
-      <p class="tr-check" role="status"><b>${esc(t(check.status))}</b></p>${check.conflicts.length ? `<ul class="tr-conflicts">${check.conflicts.map((c) => `<li>${esc(t('c_' + c.kind, { label: c.label, point: c.point }))}</li>`).join('')}</ul>` : ''}
+      <dl class="db-kv"><dt>${esc(t('task'))}</dt><dd>${esc(scene.task.title)}</dd><dt>${esc(t('option'))}</dt><dd>${esc(scene.option.title)}</dd><dt>${esc(t('configuration'))}</dt><dd>${esc(scene.option.configuration)}</dd><dt>${esc(t('robot_class'))}</dt><dd>${esc(t(scene.robot_class))}</dd><dt>${esc(t('pattern'))}</dt><dd>${esc(t(scene.pattern))}</dd><dt>${esc(t('visual_model'))}</dt><dd>${model ? `${esc(model.name)} · ${esc(model.authors)} · <a href="/simulators/assets/models/${esc(scene.visual_model)}/LICENSE.txt">${esc(model.licence)}</a>. ${esc(t('model_note'))}` : esc(t('generic'))}</dd></dl>
+      <p class="tr-check" role="status"><b>${esc(t(check.status))}</b></p>${issues.length ? `<ul class="tr-conflicts">${issues.map((c) => `<li>${esc(t('c_' + c.kind, { label: c.label, point: c.point }))}</li>`).join('')}</ul>` : ''}
       <div class="tr-stage" style="width:100%;min-height:120px"></div>
       <p class="tr-controls"><button type="button" class="btn" data-play${check.playable ? '' : ' disabled'}>${esc(t('play'))}</button> <button type="button" class="btn ghost" data-pause>${esc(t('pause'))}</button> <button type="button" class="btn ghost" data-restart>${esc(t('restart'))}</button>
       <label>${esc(t('orbit'))} <input type="range" min="-180" max="180" value="30" data-orbit></label> <label>${esc(t('tilt'))} <input type="range" min="15" max="85" value="50" data-tilt></label></p>
       <p class="tr-step" role="status" aria-live="polite"></p><p class="lbl">${esc(t('pace'))}</p>
       <figure class="tr-plan"><figcaption class="lbl">${esc(t('plan'))}</figcaption>${plan(scene, check)}</figure>
-      <h4>${esc(t('ledger'))}</h4><div class="db-scroll"><table class="db-table"><thead><tr><th scope="col">${esc(t('group'))}</th><th scope="col">${esc(t('basis'))}</th><th scope="col">${esc(t('source'))}</th><th scope="col">${esc(t('class'))}</th></tr></thead><tbody>${ledger(scene).map((l) => `<tr><td>${esc(t(l.group))}</td><td>${esc(t(l.basis))}</td><td>${esc(l.source)}</td><td><b>${esc(t(l.class))}</b></td></tr>`).join('')}</tbody></table></div>
+      <h4>${esc(t('ledger'))}</h4><div class="db-scroll"><table class="db-table tr-ledger"><thead><tr><th scope="col">${esc(t('group'))}</th><th scope="col">${esc(t('basis'))}</th><th scope="col">${esc(t('source'))}</th><th scope="col">${esc(t('class'))}</th>${changed.length ? `<th scope="col">${esc(t('report_version'))}</th>` : ''}</tr></thead><tbody>${ledger(scene).map((l) => {
+        const local = changed.includes(l.group), frozen = base?.measurements[l.group];
+        return `<tr data-group="${l.group}"><td>${esc(t(l.group))}</td><td>${esc(t(l.basis))}</td><td>${esc(local ? t('local_variant') : l.source)}</td><td><b data-class>${esc(local ? t('local_hypothesis') : t(l.class))}</b></td>${changed.length ? `<td data-frozen>${local && frozen ? `${esc(t(frozen.basis))} · ${esc(frozen.source)}` : ''}</td>` : ''}</tr>`;
+      }).join('')}</tbody></table></div>
       <h4>${esc(t('tests'))}</h4><ol class="tr-tests">${physicalTests(scene, check).map((x) => `<li>${esc(testText(lang, x))}</li>`).join('')}</ol>${scene.notes ? `<p><b>${esc(t('notes'))}:</b> ${esc(scene.notes)}</p>` : ''}`;
     box.append(editor(box));
     box.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; draw(); }));
@@ -60,11 +72,11 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
 
   function plan(scene, check) {
     const { length: L, width: W } = scene.area, s = 600 / Math.max(L, W), pts = path(scene);
-    const bad = new Set(check.conflicts.filter((c) => c.kind === 'obstacle').map((c) => c.index));
+    const bad = flagged(check);
     const poly = pts.map((p) => `${(p.x * s).toFixed(1)},${(p.z * s).toFixed(1)}`).join(' ');
     const env = scene.pattern === 'mobile_transfer'
-      ? `<polyline points="${poly}" fill="none" stroke="${hex(check.playable ? COLORS.envelope : COLORS.conflict)}" stroke-opacity=".55" stroke-width="${(scene.envelope.half_width * 2 * s).toFixed(1)}" stroke-linejoin="round"/>`
-      : `<circle cx="${scene.points.base.x * s}" cy="${scene.points.base.z * s}" r="${scene.envelope.reach * s}" fill="${hex(COLORS.envelope)}" fill-opacity=".25" stroke="${hex(COLORS.envelope)}"/><rect x="${scene.points.base.x * s - 6}" y="${scene.points.base.z * s - 6}" width="12" height="12" fill="${hex(COLORS.robot)}"/>`;
+      ? `<polyline points="${poly}" fill="none" stroke="${hex(check.playable ? COLORS.envelope : COLORS.conflict)}" stroke-opacity=".55" stroke-width="${(scene.envelope.half_width * 2 * s).toFixed(1)}" stroke-linejoin="round"/>${pts.slice(1, -1).map((p) => `<circle cx="${p.x * s}" cy="${p.z * s}" r="${turnRadius(scene.envelope) * s}" fill="none" stroke="#dfe7ec" stroke-opacity=".6" stroke-dasharray="3 5"/>`).join('')}`
+      : `<circle cx="${scene.points.base.x * s}" cy="${scene.points.base.z * s}" r="${scene.envelope.reach * s}" fill="${hex(COLORS.envelope)}" fill-opacity=".25" stroke="${hex(COLORS.envelope)}"/><circle cx="${scene.points.base.x * s}" cy="${scene.points.base.z * s}" r="${scene.envelope.base_radius * s}" fill="${hex(COLORS.robot)}"/>`;
     const obstacles = scene.obstacles.map((o, i) => `<rect x="${((o.x - o.width / 2) * s).toFixed(1)}" y="${((o.z - o.depth / 2) * s).toFixed(1)}" width="${(o.width * s).toFixed(1)}" height="${(o.depth * s).toFixed(1)}" fill="${hex(bad.has(i) ? COLORS.conflict : COLORS.obstacle)}"><title>${esc(o.label)}</title></rect>`).join('');
     const dot = (p, c, txt) => `<circle cx="${p.x * s}" cy="${p.z * s}" r="7" fill="${hex(c)}"/><text x="${p.x * s + 10}" y="${p.z * s - 8}" fill="#dfe7ec" font-size="14">${esc(txt)}</text>`;
     const summary = `${t('area')} ${L} × ${W} m. ${scene.obstacles.length} ${t('obstacles').toLowerCase()}. ${t(check.status)}`;
@@ -77,22 +89,21 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
     const s = working, mobile = s.pattern === 'mobile_transfer';
     const n = (p, v, k) => `<label>${esc(t(k))} <input type="number" step="0.05" inputmode="decimal" data-p="${p}" value="${esc(v ?? '')}"></label>`;
     const xz = (p, v, name) => `<fieldset><legend>${esc(name)}</legend><label>X (m) <input type="number" step="0.05" data-p="${p}.x" value="${esc(v?.x ?? '')}"></label> <label>Z (m) <input type="number" step="0.05" data-p="${p}.z" value="${esc(v?.z ?? '')}"></label></fieldset>`;
-    const groups = ['area', 'layout', 'envelope', ...(s.obstacles?.length ? ['obstacles'] : [])];
     d.innerHTML = `<summary>${esc(t('editor'))}</summary><p class="lbl">${esc(t('local'))}</p><form class="pl-form" novalidate>
       <fieldset><legend>${esc(t('area'))}</legend>${n('area.length', s.area?.length, 'length')} ${n('area.width', s.area?.width, 'width')}</fieldset>
       ${xz('points.start', s.points?.start, 'A')}${xz('points.end', s.points?.end, 'B')}${mobile ? (s.points?.waypoints ?? []).map((w, i) => xz(`points.waypoints.${i}`, w, `${t('layout')} ${i + 1}`) + `<button type="button" class="btn ghost" data-del="waypoints" data-i="${i}">${esc(t('remove'))}</button>`).join('') + `<button type="button" class="btn ghost" data-add="waypoints">${esc(t('add_waypoint'))}</button>` : xz('points.base', s.points?.base, t('base'))}
-      <fieldset><legend>${esc(t('envelope'))}</legend>${mobile ? n('envelope.half_width', s.envelope?.half_width, 'half_width') + n('envelope.ahead', s.envelope?.ahead, 'ahead') + n('envelope.behind', s.envelope?.behind, 'behind') : n('envelope.reach', s.envelope?.reach, 'reach') + n('envelope.clearance', s.envelope?.clearance, 'clearance')}</fieldset>
+      <fieldset><legend>${esc(t('envelope'))}</legend>${mobile ? n('envelope.half_width', s.envelope?.half_width, 'half_width') + n('envelope.ahead', s.envelope?.ahead, 'ahead') + n('envelope.behind', s.envelope?.behind, 'behind') : n('envelope.reach', s.envelope?.reach, 'reach') + n('envelope.clearance', s.envelope?.clearance, 'clearance') + n('envelope.base_radius', s.envelope?.base_radius, 'base_radius')}</fieldset>
       ${(s.obstacles ?? []).map((o, i) => `<fieldset><legend>${esc(t('obstacles'))} ${i + 1}</legend><label>${esc(t('label'))} <input type="text" maxlength="200" data-p="obstacles.${i}.label" data-text value="${esc(o.label)}"></label>${['x', 'z', 'width', 'depth', 'height'].map((k) => n(`obstacles.${i}.${k}`, o[k], k === 'x' || k === 'z' ? k : k)).join('')}<button type="button" class="btn ghost" data-del="obstacles" data-i="${i}">${esc(t('remove'))}</button></fieldset>`).join('')}
       <button type="button" class="btn ghost" data-add="obstacles">${esc(t('add_obstacle'))}</button>
-      ${groups.map((g) => `<fieldset><legend>${esc(t(g))}</legend><label>${esc(t('basis'))} <select data-p="measurements.${g}.basis" data-text>${BASES.map((b) => `<option value="${b}"${s.measurements?.[g]?.basis === b ? ' selected' : ''}>${esc(t(b))}</option>`).join('')}</select></label><label>${esc(t('source'))} <input type="text" maxlength="200" data-p="measurements.${g}.source" data-text value="${esc(s.measurements?.[g]?.source ?? '')}"></label></fieldset>`).join('')}
       </form><p><button type="button" class="btn ghost" data-reset>${esc(t('reset'))}</button> <button type="button" class="btn ghost" data-copy>${esc(t('copy'))}</button></p><p class="lbl" role="status" data-copy-out></p>`;
     d.open = root.dataset.editorOpen === 'true';
     d.addEventListener('toggle', () => { root.dataset.editorOpen = d.open ? 'true' : ''; });
     const form = d.querySelector('form');
-    let timer;
     form.addEventListener('input', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
+      cancel();
+      pending = setTimeout(() => {
+        pending = null;
+        if (!form.isConnected) return;
         const next = structuredClone(working);
         for (const el of form.querySelectorAll('[data-p]')) {
           const keys = el.dataset.p.split('.'), last = keys.pop();
@@ -107,23 +118,25 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
       }, 250);
     });
     d.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => {
+      cancel();
       working = structuredClone(working);
       const c = { x: (working.area?.length ?? 4) / 2, z: (working.area?.width ?? 3) / 2 };
-      if (b.dataset.add === 'obstacles') { (working.obstacles ??= []).push({ label: `${t('obstacles')} ${working.obstacles.length + 1}`, ...c, width: 0.5, depth: 0.5, height: 1 }); working.measurements.obstacles ??= { basis: 'assumption', source: '' }; }
+      if (b.dataset.add === 'obstacles') { (working.obstacles ??= []).push({ label: `${t('obstacles')} ${working.obstacles.length + 1}`, ...c, width: 0.5, depth: 0.5, height: 1 }); working.measurements.obstacles ??= { basis: 'assumption', source: 'Local edit in this browser' }; }
       else (working.points.waypoints ??= []).push(c);
       draw();
     }));
     d.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+      cancel();
       working = structuredClone(working);
       const list = b.dataset.del === 'obstacles' ? working.obstacles : working.points.waypoints;
       list.splice(Number(b.dataset.i), 1);
       if (b.dataset.del === 'obstacles' && !list.length) delete working.measurements.obstacles;
       draw();
     }));
-    d.querySelector('[data-reset]').addEventListener('click', () => { working = structuredClone(original); draw(); });
+    d.querySelector('[data-reset]').addEventListener('click', () => { cancel(); working = structuredClone(original); draw(); });
     d.querySelector('[data-copy]').addEventListener('click', async () => {
       const out = d.querySelector('[data-copy-out]');
-      try { await navigator.clipboard.writeText(JSON.stringify(working, null, 2)); out.textContent = t('copied'); } catch { out.textContent = JSON.stringify(working); }
+      try { await navigator.clipboard.writeText(JSON.stringify(current ?? working, null, 2)); out.textContent = t('copied'); } catch { out.textContent = JSON.stringify(current ?? working); }
     });
     return d;
   }
@@ -143,7 +156,7 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
     const mat = (c) => new T.MeshStandardMaterial({ color: c });
     const box3 = (parent, x, y, z, w, h, d, c) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), mat(c)); o.position.set(x, y, z); parent.add(o); return o; };
     const { length: L, width: W } = scene.area, pts = path(scene), mobile = scene.pattern === 'mobile_transfer';
-    const bad = new Set(check.conflicts.filter((c) => c.kind === 'obstacle').map((c) => c.index));
+    const bad = flagged(check);
     box3(scene3, L / 2, -0.05, W / 2, L, 0.1, W, COLORS.floor);
     for (const [i, o] of scene.obstacles.entries()) box3(scene3, o.x, o.height / 2, o.z, o.width, o.height, o.depth, bad.has(i) ? COLORS.conflict : COLORS.obstacle);
     for (const [p, c] of [[scene.points.start, COLORS.start], [scene.points.end, COLORS.end]]) box3(scene3, p.x, 0.01, p.z, 0.7, 0.02, 0.7, c);
@@ -208,7 +221,7 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
       setStep(!check.playable ? 's_blocked' : time < 2 ? 's_start' : time <= move + 2 ? 's_move' : time < end ? 's_end' : 's_done');
     }
     renderer.setAnimationLoop((now) => {
-      if (!root.isConnected || !host.isConnected) { destroy(); return; }
+      if (!root.isConnected || !host.isConnected) { cancel(); destroy(); return; }
       if (!playing && !dirty) return;
       if (playing) { time = Math.min(end, time + (now - (last ?? now)) / 1000); last = now; if (time >= end) playing = false; }
       if (dirty) {
@@ -224,5 +237,5 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
   }
 
   draw();
-  return { destroy: () => view?.destroy(), scene: () => structuredClone(working), language: () => lang, state: () => view?.state?.() };
+  return { destroy: () => { cancel(); view?.destroy(); }, scene: () => structuredClone(working), language: () => lang, state: () => view?.state?.() };
 }

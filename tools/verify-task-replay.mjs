@@ -59,12 +59,18 @@ const { createApp } = await import('../server/src/app.js');
 const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base] }, gateway: ctx.gateway, mailer: ctx.mailer });
 
 // Seed: a delivered diagnostic whose release carries a cobot station scene bound to its task and option (synthetic).
-const SCENE = { ...structuredClone(EXAMPLES.station), task: 'Move full crates to pallets', option: 'Palletising cobot cell' };
+// Review R1: bound by release key, exact title and exact configuration; the area is a (synthetic) measured value so that a
+// local edit can be seen turning it into a local hypothesis.
+const CONFIG = 'Six-axis cobot with vacuum gripper (synthetic configuration)';
+const SCENE = { ...structuredClone(EXAMPLES.station), task: { key: 'priorities[0]', title: 'Move full crates to pallets' }, option: { key: 'alternatives[0]', title: 'Palletising cobot cell', configuration: CONFIG } };
+SCENE.measurements.area = { basis: 'measured', source: 'Synthetic site survey (test fixture)' };
+const { task_replay_absence: _absence, ...BASE_CONTENT } = RELEASE_CONTENT;
+const CONTENT = { ...BASE_CONTENT, alternatives: [{ ...BASE_CONTENT.alternatives[0], configuration: CONFIG }, ...BASE_CONTENT.alternatives.slice(1)] };
 const A = await ownerWithCase(ctx, 'replay-owner@example.com', FIXTURES.agriculture);
 const op = (await operatorSignIn(ctx)).session;
 const { orderId } = await purchaseDiagnostic(ctx, A, op, { sendWebhook, T0 });
 const rel = (await (await ctx.call('POST', `/v1/ops/planner/orders/${orderId}/release`, { token: op, body: {} })).json()).release;
-const saved = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}`, { token: op, body: { draft_revision: rel.draft_revision, content: { ...RELEASE_CONTENT, task_replay: SCENE } } })).json();
+const saved = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}`, { token: op, body: { draft_revision: rel.draft_revision, content: { ...CONTENT, task_replay: SCENE } } })).json();
 const pdf = await (await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}/generate-pdf`, { token: op, body: { draft_revision: saved.draft_revision } })).json();
 const delivered = await ctx.call('POST', `/v1/ops/planner/releases/${rel.id}/deliver`, { token: op, body: { content_sha256: saved.content_sha256, pdf_sha256: pdf.pdf.sha256, delivery_note: 'PDF emailed (test).' } });
 if (delivered.status !== 200) throw new Error(`delivery failed ${delivered.status} ${await delivered.text()}`);
@@ -93,6 +99,7 @@ async function signedIn(email, viewport, { scale = 1, init } = {}) {
 const go = async (page, hash) => { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForFunction(() => !document.getElementById('db-panel').hasAttribute('aria-busy')); await page.waitForTimeout(300); };
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const time = (page) => page.evaluate(() => Number(document.querySelector('.tr')?.dataset.time ?? NaN));
+const openEditor = async (page) => { if (await page.locator('.tr-editor').getAttribute('open') === null) await page.locator('.tr-editor summary').click(); };
 const replayHash = `planner/${A.caseId}/replay/${rel.id}`;
 
 try {
@@ -108,7 +115,7 @@ try {
     const raw = await page.locator('#pl-replay').textContent();
     check(raw.includes(`release ${rel.id}`) && raw.includes('Your Planner edits do not change it'), `${w}px: frozen with release ${rel.id}`);
     check(text.includes('not a physical simulation') && text.includes('no cycle time'), `${w}px: conceptual terms shown`);
-    check(text.includes(SCENE.task) && text.includes(SCENE.option) && text.includes('Collaborative robot arm'), `${w}px: bound to the exact task and option`);
+    check(text.includes(SCENE.task.title) && text.includes(SCENE.option.title) && text.includes(CONFIG) && text.includes('Collaborative robot arm'), `${w}px: bound to the exact task, option and configuration`);
     check(/Hypothesis/.test(text) && text.includes('Physical tests still needed') && text.includes('Measure reach and payload'), `${w}px: evidence ledger and physical tests`);
     check(await page.locator('.tr svg[role="img"]').count() === 1, `${w}px: 2D plan present`);
     check(await overflow(page) <= 0, `${w}px: no page overflow (${await overflow(page)})`);
@@ -135,6 +142,22 @@ try {
     await page.click('[data-reset]');
     await page.waitForTimeout(300);
     check(!(await page.locator('.tr [data-play]').isDisabled()), `${w}px: reset restores the report version`);
+    // P0-3: editing a measured dimension makes it a local hypothesis; the report's measurement is shown apart, unchanged.
+    const areaRow = () => page.locator('.tr-ledger tr[data-group="area"]');
+    check((await areaRow().locator('[data-class]').textContent()) === 'Evidence' && await page.locator('.tr-ledger [data-frozen]').count() === 0, `${w}px: the frozen measured area is site evidence`);
+    await openEditor(page);
+    await page.fill('[data-p="area.length"]', '4.5');
+    await page.waitForTimeout(700);
+    check((await areaRow().locator('[data-class]').textContent()) === 'Local hypothesis' && (await areaRow().locator('[data-frozen]').textContent()).includes('Synthetic site survey'), `${w}px: an edited measured value becomes a local hypothesis, the frozen measurement kept apart`);
+    check((await page.locator('.tr-ledger tr[data-group="envelope"] [data-class]').textContent()) === 'Hypothesis', `${w}px: unchanged groups keep their own class`);
+    check(await page.locator('.tr-editor [data-p$=".basis"], .tr-editor [data-p$=".source"]').count() === 0, `${w}px: the local editor cannot set a basis or source`);
+    await page.click('[data-reset]'); await page.waitForTimeout(300);
+    // P1-5: a reset right after an edit, before the pending update fires, keeps the report version.
+    await openEditor(page);
+    await page.fill('[data-p="envelope.reach"]', '0.5');
+    await page.click('[data-reset]');
+    await page.waitForTimeout(700);
+    check(!(await page.locator('.tr [data-play]').isDisabled()) && await page.locator('.tr-conflicts').count() === 0 && !(await page.locator('.tr-origin').textContent()).includes('in this browser only'), `${w}px: a reset immediately after an edit is not undone by a pending update`);
     check(posts.length === 0, `${w}px: the editor sends nothing (${posts.length} requests)`);
     await page.click('.tr [data-lang="es"]');
     check((await page.locator('.tr h3').first().innerText()) === 'Simulación conceptual de la tarea' && (await page.locator('.tr').getAttribute('lang')) === 'es', `${w}px: Spanish`);
@@ -150,14 +173,24 @@ try {
     await page.waitForTimeout(300);
     check((await page.locator('.tr').innerText()).includes('Brazo colaborativo'), `${w}px: second robot class from the same viewer`);
     check(await overflow(page) <= 0, `${w}px: example without page overflow`);
-    // Teardown: leaving the view stops the loop and removes the canvas.
+    // P1-5: replacing the scene right after an edit drops the pending update.
+    await openEditor(page);
+    await page.fill('[data-p="envelope.reach"]', '0.3');
+    await page.click('[data-ex="transfer"]');
+    await page.waitForTimeout(700);
+    check((await page.locator('.tr').textContent()).includes('Ejemplo sintético') && !(await page.locator('.tr-origin').textContent()).includes('solo en este navegador') && await page.locator('.tr-conflicts').count() === 0, `${w}px: replacing the scene right after an edit is not overwritten by the pending update`);
+    await page.click('[data-ex="station"]'); await page.waitForTimeout(300);
+    // Teardown: leaving the view, even right after an edit, stops the loop, drops the pending update and removes the canvas.
+    await openEditor(page);
+    await page.fill('[data-p="envelope.reach"]', '0.3');
     await go(page, `planner/${A.caseId}/diagnostic`);
-    check(await page.locator('canvas').count() === 0, `${w}px: viewer torn down when leaving`);
+    await page.waitForTimeout(500);
+    check(await page.locator('canvas').count() === 0 && await page.locator('.tr').count() === 0, `${w}px: viewer torn down when leaving, pending update dropped`);
     // A case of the same owner without its delivered diagnostic.
     await go(page, `planner/${second}/replay/${rel.id}`);
     const fallback = await page.locator('#pl-replay').innerText();
     check(fallback.includes('opens with the delivered diagnostic') || fallback.includes('not in this case'), `${w}px: other case of the owner gets the fallback`);
-    check(!fallback.includes(SCENE.option), `${w}px: fallback shows nothing of the scene`);
+    check(!fallback.includes(SCENE.option.title), `${w}px: fallback shows nothing of the scene`);
     await page.context().close();
   }
   // No WebGL: the 2D plan and every text remain; playback controls are disabled.
@@ -174,12 +207,12 @@ try {
     const page = await signedIn('replay-other@example.com', { width: 1280, height: 900 });
     await go(page, replayHash);
     const text = await page.locator('#db-panel').innerText();
-    check(!text.includes(SCENE.option) && await page.locator('.tr').count() === 0, 'another account sees nothing of the scene');
+    check(!text.includes(SCENE.option.title) && await page.locator('.tr').count() === 0, 'another account sees nothing of the scene');
     await page.context().close();
     const anon = await signedIn(null, { width: 1280, height: 900 });
     await anon.goto(`${base}/#${replayHash}`);
     await anon.waitForTimeout(1500);
-    check(!(await anon.locator('body').innerText()).includes(SCENE.option) && await anon.locator('.tr').count() === 0, 'signed-out visitor sees nothing of the scene');
+    check(!(await anon.locator('body').innerText()).includes(SCENE.option.title) && await anon.locator('.tr').count() === 0, 'signed-out visitor sees nothing of the scene');
     await anon.context().close();
   }
   check(errors.length === 0, `no script errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

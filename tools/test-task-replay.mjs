@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { EXAMPLES, LABELS, PATTERNS, ROBOT_CLASSES, VISUAL_MODELS, bindingProblems, checkScene, label, ledger, physicalTests, replayUrl, validateScene } from '../simulators/assets/task-replay/model.mjs';
+import { AUTOMATED_ABSENCE, EXAMPLES, LABELS, LOCAL_SOURCE, PATTERNS, ROBOT_CLASSES, VISUAL_MODELS, bindingProblems, checkScene, label, ledger, localVariant, physicalTests, replayUrl, turnRadius, validateAbsence, validateScene } from '../simulators/assets/task-replay/model.mjs';
 
 const clone = (k) => structuredClone(EXAMPLES[k]);
 const fields = (r) => (r.problems ?? []).map((p) => `${p.field}:${p.problem}`);
@@ -40,7 +40,11 @@ test('values are refused, never clamped: ranges, area bounds, unknown fields, mi
     [(s) => { s.visual_model = 'made_up'; }, 'visual_model:not_a_verified_model'],
     [(s) => { s.obstacles = Array.from({ length: 13 }, () => ({ ...s.obstacles[0] })); }, 'obstacles:list_of_up_to_12'],
     [(s) => { s.schema = 'other/1'; }, 'schema:unsupported_schema'],
-    [(s) => { s.task = 'x'.repeat(201); }, 'task:required'],
+    [(s) => { s.task.title = 'x'.repeat(201); }, 'task.title:required'],
+    [(s) => { s.task = 'Move totes'; }, 'task:required'],
+    [(s) => { s.option.key = 'alternatives'; }, 'option.key:invalid_release_key'],
+    [(s) => { delete s.option.configuration; }, 'option.configuration:required'],
+    [(s) => { s.points.waypoints = [{ x: 1.22, z: 2 }]; }, 'points.waypoints[0]:points_too_close'],
   ];
   for (const [change, expected] of cases) { const s = clone('transfer'); change(s); assert.ok(fields(validateScene(s)).includes(expected), expected + ' got ' + fields(validateScene(s))); }
 });
@@ -49,15 +53,69 @@ test('the geometric check finds overlaps, area exits and stations outside the st
   const s = clone('transfer'); s.obstacles[0].z = 2.0;
   const c = checkScene(validateScene(s).scene);
   assert.equal(c.status, 'conflict'); assert.equal(c.playable, false); assert.deepEqual(c.conflicts.map((x) => x.label), ['Pallet']);
-  const ahead = clone('transfer'); ahead.obstacles = [{ label: 'Rack', x: 8.5, z: 2, width: 0.4, depth: 0.4, height: 2 }];
+  const ahead = clone('transfer'); ahead.obstacles = [{ label: 'Rack', x: 8.35, z: 2, width: 0.4, depth: 0.4, height: 2 }];
   assert.equal(checkScene(validateScene(ahead).scene).playable, false, 'the margin ahead of the end point is part of the envelope');
   ahead.envelope.ahead = 0.2; assert.equal(checkScene(validateScene(ahead).scene).playable, true);
   const edge = clone('transfer'); edge.points.start.z = 0.4;
   assert.ok(checkScene(validateScene(edge).scene).conflicts.some((x) => x.kind === 'outside_area'));
   const st = clone('station'); st.envelope.reach = 0.6;
+  assert.ok(fields(validateScene({ ...clone('station'), envelope: { reach: 0.9, clearance: 0.1 } })).includes('envelope.base_radius:out_of_range'));
   assert.deepEqual(checkScene(validateScene(st).scene).conflicts.map((x) => x.point), ['start', 'end']);
   const tool = clone('station'); tool.obstacles = [{ label: 'Sensor', x: 2.05, z: 1.45, width: 0.1, depth: 0.1, height: 1 }];
   assert.equal(checkScene(validateScene(tool).scene).playable, false);
+});
+
+test('review R1: the envelope turning at a waypoint is swept conservatively; the fixed base is occupied space; the unmodelled arm path blocks', () => {
+  // Outer side of the waypoint (4.3, 1.2): beyond the half width from both segments but within the turning radius.
+  const turn = clone('transfer'); turn.obstacles = [{ label: 'Bin', x: 4.3, z: 0.45, width: 0.2, depth: 0.2, height: 1 }];
+  const r = validateScene(turn).scene;
+  assert.ok(turnRadius(r.envelope) > 0.65 + 0.1);
+  const c = checkScene(r);
+  assert.equal(c.playable, false); assert.deepEqual(c.conflicts.map((x) => x.kind), ['obstacle_turn']);
+  const far = clone('transfer'); far.obstacles = [{ label: 'Bin', x: 4.3, z: 0.05, width: 0.1, depth: 0.1, height: 1 }];
+  assert.equal(checkScene(validateScene(far).scene).conflicts.some((x) => x.label === 'Bin'), false, 'outside the turning disc and the swept rectangles');
+  // The swept rectangle of a segment includes the margin behind its start.
+  const back = clone('transfer'); back.obstacles = [{ label: 'Cart', x: 0.75, z: 2.1, width: 0.1, depth: 0.1, height: 1 }];
+  assert.equal(checkScene(validateScene(back).scene).playable, false);
+  // Turning disc leaving the area.
+  const edge = clone('transfer'); edge.points.waypoints = [{ x: 4.3, z: 0.7 }];
+  assert.ok(checkScene(validateScene(edge).scene).conflicts.some((x) => x.kind === 'outside_area'));
+  // Fixed station: obstacle on the base, station inside the base, other obstacle within reach.
+  const base = clone('station'); base.obstacles = [{ label: 'Column', x: 2, z: 1.5, width: 0.1, depth: 0.1, height: 2 }];
+  assert.deepEqual(checkScene(validateScene(base).scene).conflicts.map((x) => x.kind), ['base_occupied']);
+  const inside = clone('station'); inside.points.start = { x: 2.1, z: 1.5 };
+  assert.ok(checkScene(validateScene(inside).scene).conflicts.some((x) => x.kind === 'station_in_base'));
+  const near = clone('station'); near.obstacles = [{ label: 'Cabinet', x: 2.6, z: 0.9, width: 0.2, depth: 0.2, height: 1 }];
+  const n = checkScene(validateScene(near).scene);
+  assert.equal(n.status, 'indeterminate'); assert.equal(n.playable, false); assert.deepEqual(n.undetermined.map((x) => x.kind), ['arm_path_unmodelled']);
+  assert.ok(physicalTests(validateScene(near).scene).some((x) => x.key === 'test_resolve_arm_path'));
+});
+
+test('review R1: a local edit turns the edited group into a local hypothesis and keeps the frozen measurement apart', () => {
+  const measured = clone('transfer');
+  for (const g of ['area', 'layout', 'envelope', 'obstacles']) measured.measurements[g] = { basis: 'measured', source: `Site survey ${g} (synthetic)` };
+  const original = validateScene(measured).scene;
+  const working = structuredClone(original); working.envelope.half_width = 0.5;
+  working.measurements.envelope = { basis: 'measured', source: 'claimed locally' };
+  const v = localVariant(original, working);
+  assert.deepEqual(v.changed, ['envelope']);
+  assert.deepEqual(v.scene.measurements.envelope, { basis: 'assumption', source: LOCAL_SOURCE });
+  assert.equal(ledger(v.scene).find((l) => l.group === 'envelope').class, 'hypothesis');
+  assert.equal(ledger(v.scene).find((l) => l.group === 'area').class, 'site_evidence');
+  assert.equal(original.measurements.envelope.basis, 'measured', 'the frozen measurement is untouched');
+  assert.ok(physicalTests(v.scene).some((x) => x.key === 'test_replace_group' && x.group === 'envelope'));
+  // Changing a basis alone never upgrades an unchanged group either.
+  const claim = structuredClone(original); claim.measurements.area = { basis: 'measured', source: 'other' };
+  assert.deepEqual(localVariant(original, claim).scene.measurements.area, original.measurements.area);
+  const removed = structuredClone(original); removed.obstacles = [];
+  assert.equal(localVariant(original, removed).scene.measurements.obstacles, undefined);
+});
+
+test('review R1: a justified absence needs a reason and the pending measurements', () => {
+  assert.deepEqual(validateAbsence(AUTOMATED_ABSENCE).absence, { reason: AUTOMATED_ABSENCE.reason, pending_measurements: [...AUTOMATED_ABSENCE.pending_measurements] });
+  assert.ok(validateAbsence({ reason: 'short', pending_measurements: ['x'] }).problems);
+  assert.ok(validateAbsence({ reason: AUTOMATED_ABSENCE.reason, pending_measurements: [] }).problems);
+  assert.ok(validateAbsence({ reason: AUTOMATED_ABSENCE.reason, pending_measurements: [' '] }).problems);
 });
 
 test('no output carries time, capacity, payload or safety values', () => {
@@ -79,13 +137,19 @@ test('physical tests cover the pattern, the hypotheses, the conflicts and the an
   assert.ok(station.includes('test_reach_payload') && !station.includes('test_route_survey') && !station.includes('test_configuration_motion'));
 });
 
-test('a scene binds to one task priority and one alternative with the same robot class', () => {
+test('a scene binds by release key, exact title and exact configuration; ambiguity is refused', () => {
   const scene = validateScene(clone('station')).scene;
-  const content = { priorities: [{ task: scene.task }], alternatives: [{ title: scene.option, approach: 'cobot' }] };
-  assert.deepEqual(bindingProblems(scene, content), []);
-  assert.deepEqual(bindingProblems({ ...scene, task: 'Another task' }, content).map((p) => p.problem), ['not_a_task_of_this_release']);
-  assert.deepEqual(bindingProblems(scene, { ...content, alternatives: [{ title: scene.option, approach: 'amr' }] }).map((p) => p.problem), ['does_not_match_the_option_approach']);
-  assert.deepEqual(bindingProblems(scene, { ...content, alternatives: [{ title: scene.option, approach: 'process_change' }] }).map((p) => p.problem), ['does_not_match_the_option_approach']);
+  const content = { priorities: [{ task: scene.task.title }], alternatives: [{ title: scene.option.title, approach: 'cobot', configuration: scene.option.configuration }] };
+  const p = (sc, c) => bindingProblems(sc, c).map((x) => x.problem);
+  assert.deepEqual(p(scene, content), []);
+  assert.deepEqual(p({ ...scene, task: { ...scene.task, title: 'Another task' } }, content), ['does_not_match_the_task_at_this_key']);
+  assert.deepEqual(p({ ...scene, task: { ...scene.task, key: 'priorities[1]' } }, content), ['not_a_task_of_this_release']);
+  assert.deepEqual(p(scene, { ...content, priorities: [...content.priorities, { task: scene.task.title.toUpperCase() }] }), ['ambiguous_task_title_in_release']);
+  assert.deepEqual(p(scene, { ...content, alternatives: [...content.alternatives, { title: ` ${scene.option.title} `, approach: 'cobot', configuration: 'x' }] }), ['ambiguous_alternative_title_in_release']);
+  assert.deepEqual(p(scene, { ...content, alternatives: [{ ...content.alternatives[0], configuration: undefined }] }), ['alternative_has_no_exact_configuration']);
+  assert.deepEqual(p(scene, { ...content, alternatives: [{ ...content.alternatives[0], configuration: 'Other' }] }), ['does_not_match_the_alternative_configuration']);
+  assert.deepEqual(p(scene, { ...content, alternatives: [{ ...content.alternatives[0], approach: 'amr' }] }), ['does_not_match_the_option_approach']);
+  assert.deepEqual(p(scene, { ...content, alternatives: [{ ...content.alternatives[0], approach: 'process_change' }] }), ['does_not_match_the_option_approach']);
 });
 
 test('English and Spanish labels have the same keys, Spanish style rules hold, and the private link is per release', () => {

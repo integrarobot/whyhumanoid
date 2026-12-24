@@ -1,3 +1,4 @@
+import {AUTOMATED_ABSENCE} from '../../simulators/assets/task-replay/model.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {setupLegacyDiagnostic as setup,signIn,sendWebhook,T0} from './helpers.js';
@@ -133,6 +134,7 @@ test('the same paid job receives actionable quote repair feedback and then deliv
  assert.equal((await ctx.db.prepare('SELECT status FROM report_orders WHERE id=?').bind(order).first()).status,'delivered');
  const j=await ctx.db.prepare("SELECT calls FROM report_automation_jobs WHERE kind='report' AND order_id=?").bind(order).first();assert.equal(j.calls,4);
  const issued=JSON.parse((await ctx.db.prepare('SELECT content_json FROM planner_releases WHERE order_id=?').bind(order).first()).content_json);assert.deepEqual(issued.actions,checkGenerated(content,evidence).actions);assert.equal(issued.summary,content.summary);
+ assert.equal(issued.task_replay,undefined,'An autonomous release never carries a scene');assert.deepEqual(issued.task_replay_absence,AUTOMATED_ABSENCE,'It states the justified absence with the pending measurements (review R1)');
  assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM report_orders').first()).n,1);
 });
 
