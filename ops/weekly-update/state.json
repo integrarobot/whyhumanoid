@@ -10602,11 +10602,11 @@
       ],
       "status": "awaiting_preparation",
       "operations": 7,
-      "cells": 168,
-      "private_cells": 168,
-      "public_plan_sha256": "8d1c0d452b430ed0336eaf223e1366966ba753c3b3a1a033d34865ee479cdcc5",
+      "cells": 170,
+      "private_cells": 170,
+      "public_plan_sha256": "40cf3cab568bbfa884bdb4c3fddd620c2bc2f60bf05889bdfb494202f83d455d",
       "private_payload": {
-        "sha256": "d9c8fa755aaad85e71c3f836c13199cd30a7566106a5e749320fe5a3330ca683",
+        "sha256": "8111ba8bcf27cdb4ca15ca7ab68a0e4497a38619c8adde9cf771215e3a5495e8",
         "channel": "Unshared Drive file; ID and SHA-256 delivered privately in the coordination conversation"
       },
       "scope": "One more record for an existing FedEx case, two new cases in China, three historical milestones and one potential supplier profile. No existing record changes. Runs after the Spain plan.",
@@ -10630,19 +10630,27 @@
         }
       },
       "phase1_checks": {
-        "preflight": "On the simulated result of the three earlier plans: 168 cells to write, 0 conflicts, 0 already written",
+        "preflight": "On the simulated result of the three earlier plans: 170 cells to write, 0 conflicts, 0 already written",
         "simulation": "On top of the three earlier plans: 439 to 441 cases, 889 to 892 records, 415 to 418 milestones, 24 to 25 suppliers; existing records unchanged; 0 history problems; 0 repeated source URLs or IDs",
         "existing_defect": "check-workbook and export-database need --history-from with the retained export: sheet row 77 of Deployment Updates cites a prior revision. The unmodified workbook gives the same message."
       },
       "release_notes": [
-        "Add a reviewed entry to tools/deployment-robot-classes.json for the new robot before release. The sources in this plan do not give its body type.",
+        "At release, add the entry in proposed_robot_class to tools/deployment-robot-classes.json after review. Adding it earlier fails the export check, because no published case uses it yet.",
         "Import deployments before deployment-updates, each with a dry run, after the D1 quota check. The supplier profile is published separately with tools/component-suppliers.mjs."
       ],
       "known_pending": [
-        "One store visit report is held: it names neither the robot model nor its maker, and the store has a different brand name from the one in this plan.",
-        "The city of one store is not stated in the sources, so it stays empty."
+        "One store visit report is held: it names neither the robot model nor its maker, and the store has a different brand name from the one in this plan."
       ],
-      "next": "Runs last of the five waiting batches. Codex confirms the exclusive writer turn, prepares capacity and gives a receipt; then the rows are rebased, reviewed, merged, written and read back."
+      "next": "Runs last of the five waiting batches. Codex confirms the exclusive writer turn, prepares capacity and gives a receipt; then the rows are rebased, reviewed, merged, written and read back.",
+      "proposed_robot_class": {
+        "manufacturer": "Wujie Dongli (无界动力)",
+        "model": "K15",
+        "class": "humanoid",
+        "family": "humanoid",
+        "other_robots_model_id": null,
+        "basis": "IT Home (31 October 2026) describes K15 as a second-generation semi-humanoid with two arms on wheels. Wheeled humanoids use the humanoid class here; this does not claim legs or walking.",
+        "review_state": "proposed"
+      }
     }
   ]
 }
