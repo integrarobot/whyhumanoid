@@ -5,8 +5,13 @@ import { readFileSync } from 'node:fs';
 import { EVIDENCE_STAGES, capabilityProblems, refId, refKind } from '../server/src/capabilities/contract.js';
 import { OPERATIONS } from '../server/src/capabilities/service.js';
 import { offerPath } from '../server/src/offers/service.js';
+import { paths as reportPaths } from './deployment-report/offer.mjs';
 
 export const FILE = 'data/capabilities/relations.json';
+// One note on the page, right after the assessment of this task.
+const REPORT_NOTE_TASK = 'task_industrial_inspection_rounds_v1';
+const REPORT_NOTE = `<div class="note" id="capabilities-next"><p>Assessing one of these tasks for your own site? See how a deployment report compares robots, integrators and costs. The example is a fictional packing company, Envases del Tajo, with illustrative figures and a palletising task.</p>
+<p class="views"><a href="${reportPaths.en}#example">See a deployment report example</a><a href="${reportPaths.en}#enquiry">Request a deployment report</a></p></div>`;
 const root = new URL('../', import.meta.url);
 export function readRelationFile() {
   const file = JSON.parse(readFileSync(new URL(FILE, root), 'utf8'));
@@ -51,7 +56,7 @@ export function renderCapabilities(file, api, profileIds) {
 ${file.tasks.map((t) => `<section id="${esc(t.id.replace(/_/g, '-'))}"><h3>${esc(t.label)}</h3><p>${esc(t.summary)}</p>
 <ul class="sw-pcs">${file.capabilities.filter((c) => c.task_id === t.id).map((c) => capabilityCard(file, c, api, profileIds)).join('\n')}</ul>
 <details class="sw-facts"><summary>Before you decide</summary><h4>Validate</h4><ul>${t.validation.map((v) => `<li><p>${esc(v)}</p></li>`).join('')}</ul><h4>Ask next</h4><ul>${t.next_checks.map((c) => `<li><p>${esc(c.text)}</p></li>`).join('')}</ul></details>
-<p class="sw-fine"><a href="${esc(queryUrl(api, { op: 'assess_task_feasibility', task: t.id }))}">Full assessment with requirements, offers and sources (JSON)</a></p></section>`).join('\n')}
+<p class="sw-fine"><a href="${esc(queryUrl(api, { op: 'assess_task_feasibility', task: t.id }))}">Full assessment with requirements, offers and sources (JSON)</a></p></section>${t.id === REPORT_NOTE_TASK ? `\n${REPORT_NOTE}` : ''}`).join('\n')}
 <p class="sw-fine">Reviewed ${esc(file.reviewed_at)}. These are source statements, not our tests, and none establishes that a task is feasible at your site. <a href="/agents/#capabilities">Use this from your agent</a>.</p>
 </section>`;
 }

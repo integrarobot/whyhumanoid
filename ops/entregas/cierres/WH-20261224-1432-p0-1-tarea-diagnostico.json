@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261224-1432-p0-1-tarea-diagnostico",
+  "tarea": "Why Humanoid? 2027, P0-1: de la tarea al diagnóstico. Publicación y verificación",
+  "origen": "Javier, con dictamen independiente de Codex: PASS sobre 831c35df",
+  "fecha": "2026-12-24T14:32:47+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "En /software/#capabilities, un bloque único tras la evaluación de inspección industrial enlaza el ejemplo ficticio y la solicitud del informe de despliegue",
+    "El texto aclara que Envases del Tajo es una empresa ficticia, con cifras ilustrativas y una tarea de paletizado",
+    "Prueba de los dos enlaces, sus destinos y la posición del bloque"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1135"
+    },
+    {
+      "etiqueta": "Tareas y capacidades",
+      "url": "https://whyhumanoid.com/software/#capabilities"
+    },
+    {
+      "etiqueta": "Ejemplo del informe",
+      "url": "https://whyhumanoid.com/robot-deployment-report/#example"
+    },
+    {
+      "etiqueta": "Solicitud del informe",
+      "url": "https://whyhumanoid.com/robot-deployment-report/#enquiry"
+    }
+  ],
+  "despliegue": [
+    "PR 1135, commit 831c35df, CI en verde; fusionado en main como 7fdfb330",
+    "GitHub Pages completado; contenido visible en producción el 24/12/2026 a las 14:32 (Europe/Madrid)"
+  ],
+  "verificaciones": [
+    "Producción, recorrido anónimo a 390 y 1280 px, con y sin JavaScript: #example y #enquiry funcionan; con JavaScript se muestra el formulario y sin él queda el enlace a contacto",
+    "Distancia desde la evaluación hasta el segundo botón: 227 px en móvil y 116 px en escritorio",
+    "Los cuatro enlaces de evaluación JSON y el enlace para agentes se conservan; la consulta de inspección para ES sigue en not_established, con 4 ofertas excluidas por territorio",
+    "HTML de producción antes y después: dos líneas añadidas en Software y ninguna diferencia en el informe de despliegue; precio, plazo y formulario iguales",
+    "Sin errores de página ni desbordamiento horizontal; no se envió ningún formulario"
+  ],
+  "pendientes": [
+    "Defecto separado y anterior: tools/verify-software.mjs falla igual en main (comparación Isaac/Genesis redirigida y filtro simulation más simulator). No está en CI y no se ha corregido"
+  ],
+  "siguiente_accion": "Codex confirma el aviso de este cierre y decide si encarga aparte la corrección de verify-software.mjs"
+}

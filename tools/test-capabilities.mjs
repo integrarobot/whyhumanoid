@@ -2,6 +2,7 @@
 // (node --no-warnings --test tools/test-capabilities.mjs; in CI).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { OPERATIONS, checkParams, plan } from '../server/src/capabilities/service.js';
 import { relationReport, readLive } from './capabilities.mjs';
 import { capabilitiesGuide, readRelationFile, renderCapabilities, renderCapabilitiesAgents } from './capabilities-view.mjs';
@@ -45,6 +46,26 @@ test('Software section: every capability with its stage, sources, dates and unkn
   const without = renderCapabilities(file, API, new Set(['unitree-robotskills']));
   assert.ok(!without.includes('/software/model-hardware-standard/'));
   assert.ok(renderCapabilities(file, API, new Set(['unitree-robotskills', 'model-hardware-standard'])).includes('/software/model-hardware-standard/'));
+});
+
+test('Software section: one step on to the deployment report, beside the assessments and the agent link; the targets exist', () => {
+  const file = readRelationFile();
+  const html = renderCapabilities(file, API, profiles);
+  assert.equal(html.split('Full assessment with requirements, offers and sources (JSON)</a>').length - 1, file.tasks.length);
+  assert.ok(html.includes('<a href="/agents/#capabilities">Use this from your agent</a>'));
+  assert.ok(html.includes('none establishes that a task is feasible at your site'));
+  const report = readFileSync(new URL('../robot-deployment-report/index.html', import.meta.url), 'utf8');
+  for (const [id, label] of [['example', 'See a deployment report example'], ['enquiry', 'Request a deployment report']]) {
+    assert.equal(html.split(`<a href="/robot-deployment-report/#${id}">${label}</a>`).length, 2, label);
+    assert.equal(report.split(`<section id="${id}"`).length, 2, `#${id} on the report page`);
+  }
+  // One note, between the assessment of the inspection task and the next task.
+  assert.equal(html.split('id="capabilities-next"').length, 2);
+  const note = html.indexOf('id="capabilities-next"'), next = html.indexOf('<section id="task-', html.indexOf('id="task-industrial-inspection-rounds-v1"'));
+  assert.ok(html.indexOf('op=assess_task_feasibility&amp;task=task_industrial_inspection_rounds_v1') < note && note < next);
+  // The example is named as fictional and as another task, so it is never read as evidence for the tasks above.
+  assert.ok(html.includes('fictional packing company, Envases del Tajo, with illustrative figures and a palletising task'));
+  assert.ok(report.includes('Envases del Tajo · Fictional company'));
 });
 
 test('text from the relation file is escaped', () => {
