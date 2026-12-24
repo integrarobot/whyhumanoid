@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261224-1358-integrators-robotica-general-espana",
+  "tarea": "Revisar el primer lote de Integrators para toda la robótica en España y preparar el modelo y el plan.",
+  "origen": "Javier, con investigación preparada por Codex",
+  "fecha": "2026-12-24T13:58:48+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Propuesta en rama, sin PR: un estado de catálogo nuevo para robótica general, contado aparte. Las tres tablas conservan sus 26, 15 y 16 columnas.",
+    "Sin cambios en el libro, D1, el Worker ni la web. La instantánea publicada de Integrators es idéntica."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: propuesta en rama, sin fusionar ni desplegar."
+  ],
+  "verificaciones": [
+    "Con proveedores ficticios: 65 proveedores humanoides, 70 registros, 99 capacidades y 57 dossiers no cambian.",
+    "Navegador: 285 comprobaciones del verificador sobre la web actual, 293 sobre la copia ficticia y 96 propias en cinco anchos, todas correctas.",
+    "Servidor: 900 pruebas correctas, con la misma ficha por HTTP y MCP."
+  ],
+  "pendientes": [
+    "Contrastar los tres casos con sus páginas: los cuatro sitios están bloqueados en este entorno y no se ha autorizado abrirlos.",
+    "Turno de escritura del libro y lectura reciente para fijar las filas.",
+    "Revisión de la propuesta por Codex."
+  ],
+  "siguiente_accion": "Codex revisa la rama, abre las páginas de los tres casos y confirma el turno. Después se abre el PR."
+}
