@@ -11,7 +11,7 @@
     "Workflow manual del Worker con control previo de entornos, commit, CI y hashes exactos",
     "Adaptador real de Cloudflare y GitHub, cerrado por cuatro barreras, con intención guardada antes de escribir, reversión y recibos sin datos ni secretos",
     "Escritor único sintético con transiciones explícitas, primer lote por identidad y digest exactos y recuperación tras un corte",
-    "Guía para Javier desde el móvil y especificación del ensayo real del escritor, cerrado y sin ejecutar"
+    "Guía para Javier desde el móvil y resultado del ensayo sintético del escritor: PASS en las dos fases el 24/12/2026, en una hoja privada con datos ficticios, comprobado por Codex; cerrado y sin repetición"
   ],
   "urls": [
     {
@@ -20,7 +20,7 @@
     }
   ],
   "despliegue": [
-    "Sin despliegue. No se ha tocado producción, D1, el libro maestro, permisos, credenciales ni automatizaciones"
+    "Sin despliegue. No se ha tocado producción, D1, el libro maestro, credenciales de producción ni automatizaciones. El permiso temporal de Google del ensayo se revocó"
   ],
   "verificaciones": [
     "Hash, tamaño, manifiesto y parche del paquete coinciden; reproducidas sus 14 verificaciones y 23 pruebas",
@@ -31,7 +31,7 @@
   ],
   "pendientes": [
     "Nueva revisión independiente de Codex, tras sus dictámenes CHANGE sobre 70f1c33e, e39fdb18 y 66f10556",
-    "Sin verificar en real: API de Cloudflare, entornos y aprobación de GitHub, permisos de los tokens y Google Sheets",
+    "Sin verificar en real: API de Cloudflare, entornos y aprobación de GitHub, permisos de los tokens y, en Google Sheets, concurrencia real, corte real de red, volumen y exclusión frente a escritores anteriores",
     "Decisión de Javier: segunda cuenta de GitHub que lance las publicaciones que apruebe",
     "Bloqueado hasta probarlo: D1 de TEST sin clientes, privilegios mínimos, exclusión compartida con importaciones, demás publicadores detenidos y escritores locales detenidos"
   ],

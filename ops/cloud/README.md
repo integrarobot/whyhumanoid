@@ -1,6 +1,6 @@
 # Publishing from the cloud: Worker release and single writer (24 Dec 2026)
 
-Status: **prepared and closed**. Nothing here has deployed a Worker, held a credential or touched a Google file. Started from the package Codex prepared on `4b6b57b2`. Javier's steps, in Spanish: [`activacion-movil.md`](activacion-movil.md). The current ways to deploy ([`../worker-deploy.md`](../worker-deploy.md)) and to write the workbook stay as they are.
+Status: **prepared and closed**. Nothing here has deployed a Worker or touched the workbook or production. The writer's synthetic trial ran once, on a private spreadsheet with fictional data: both phases passed on 24 December 2026, its temporary permission was revoked and it is not to be repeated ([result and limits](ensayo-escritor.md)). Started from the package Codex prepared on `4b6b57b2`. Javier's steps, in Spanish: [`activacion-movil.md`](activacion-movil.md). The current ways to deploy ([`../worker-deploy.md`](../worker-deploy.md)) and to write the workbook stay as they are.
 
 | File | What it is |
 |---|---|
@@ -64,7 +64,7 @@ Then, in the same pull request: write both `accountSha256`, compare runtime and 
 Each step needs the previous one, Codex's review and Javier's authorization. None is authorized now.
 
 1. Dry rehearsal with both protected environments and no token.
-2. Synthetic writer on a new empty spreadsheet ([`ensayo-escritor.md`](ensayo-escritor.md)). It does not depend on step 1.
+2. **Done, not to be repeated:** synthetic writer on a new private spreadsheet. Both phases passed on 24 December 2026 ([`ensayo-escritor.md`](ensayo-escritor.md)). Real concurrency, a real network cut, volume and exclusion against earlier writers remain unproved, and it authorises no use with the workbook.
 3. Read-only proofs: TEST database, active runtime, schedules, tags, shape of the real answers (versions list with its message, script settings).
 4. Shared lock with imports, as its own change.
 5. Real release **on TEST only**, with production still closed: once normally, once with a forced failed check to see the rollback, and once started from an outdated state to see the refusal.
@@ -87,6 +87,12 @@ Known limits. A new version may have a preview URL that uses the same database, 
 - A real queue therefore needs proof, writer by writer: when it was disabled, when its last run finished (after that), zero pending runs, zero offline retries, an attempt to resume that was refused, and who reviewed it. One proof per writer, matched by exact name, with none missing, repeated or extra. `REAL_WRITERS`, the list of who can write today, is `null` until it is reviewed: Codex's automation, sessions with the native connector, scripts on any computer, Apps Script triggers and people editing. A process on a computer that is switched off counts as pending until it is seen refused.
 
 The trial uses a **new, empty, private** spreadsheet, never a copy of the workbook. The script creates it and asks only for `drive.file`: files that application created or was given by the user. That is a limit per application, not to one id, so the project must be new, private and never given a file; only then is the workbook out of its reach. Setup runs under one lock and records the creation before asking for it. An error that is not Google's exact refusal is inconclusive, never a pass. Three cells do not show real concurrency, volume or that earlier writers stopped. A real writer would need a wider permission and a separate decision. There is no adapter for the real workbook. It would need: validation with `tools/workbook-plan.mjs`, fresh headers and previous values under the lock, exact ranges in one request, the receipt in the same workbook, quotas checked and its own authorization. Codex reports (24 Dec 2026) that Atlas and pull request 1132 can use the existing official importer without migrating the Integrators Worker. What is missing is an authorised way to write the workbook from the cloud with exclusion. Planned order: Atlas HMGMA, then the four plans of the confirmed queue (checking the overlap with [integrarobot/whyhumanoid#1132](https://github.com/integrarobot/whyhumanoid/pull/1132)), then Studies and Integrators after their corrections.
+
+### Requirement for a new master: static exports
+
+Proposal, not implemented. A generation check in D1 covers imports only. Static files are a second way to the site: 26 of the 31 `tools/export-*.mjs` take a workbook export with `--from` and do not check which workbook or generation it came from. Other tools that write public files from an export, such as `tools/manufacturing.mjs` and `tools/sync-humanoids.mjs`, need the same review.
+
+Before any new master is used, publishing must refuse an export unless its generation is the current one and an HMAC of its content, tab by tab, matches the writer's receipt. The key and the values stay out of Git, logs and artifacts. None of these paths changes for now.
 
 ## Tests
 
