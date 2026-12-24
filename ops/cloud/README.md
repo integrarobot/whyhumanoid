@@ -13,7 +13,7 @@ Status: **prepared and closed**. Nothing here has deployed a Worker, held a cred
 | `cloudflare.mjs` | Live adapter: Cloudflare and GitHub reads over REST, writes only through Wrangler |
 | `live.mjs`, `preflight.mjs` | Entry points |
 | `writer.js`, `manual.gs`, `appsscript.json` | Single writer and its synthetic trial for Apps Script, closed (`TRIAL_OPEN = false`) |
-| [`ensayo-escritor.md`](ensayo-escritor.md) | Minimum specification of the real trial, in Spanish. Not run |
+| [`ensayo-escritor.md`](ensayo-escritor.md) | Private synthetic trial on Google Sheets. Both phases passed on 24 December 2026. Temporary consent revoked, trial closed |
 
 ## Worker
 

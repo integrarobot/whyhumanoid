@@ -1,6 +1,12 @@
 # Ensayo real del escritor: especificación mínima
 
-Estado: **especificado, sin ejecutar y cerrado** (`TRIAL_OPEN = false` en `manual.gs`). Solo se hace si Javier lo aprueba expresamente. Usa una hoja nueva, privada, vacía y con datos ficticios. No toca el libro maestro, D1, el Worker ni ninguna automatización.
+Estado: **PASS en ambas fases, 24 de diciembre de 2026. Cerrado** (`TRIAL_OPEN = false` en `manual.gs`).
+
+- Se hizo en una hoja nueva y privada, con tres celdas ficticias.
+- Se comprobó que el `0` previo se conserva, que Google rechaza entera una petición con una parte inválida y que, tras descartar la respuesta, se recupera sin una segunda escritura. También el recibo y la retención.
+- El permiso temporal se revocó. El maestro y producción quedaron intactos.
+
+Este documento es histórico y no autoriza a repetir el ensayo.
 
 ## Decisión previa: un permiso de Google
 
@@ -11,9 +17,9 @@ Ningún script puede escribir en una hoja sin que su propietario lo autorice, as
 - El segundo límite es del código, no de Google: el script solo abre el identificador que guardó al crear la hoja.
 - Con esas condiciones no alcanza el libro maestro, aunque uses tu cuenta habitual. No pide tu correo, no crea activadores, no publica nada y no comparte la hoja.
 
-Que `drive.file` baste para crear la hoja y escribir en ella está documentado por Google, pero no lo hemos probado. Tampoco el texto exacto de su rechazo: si fuera distinto, el resultado sería INCONCLUSIVE, nunca PASS. Si Google pidiera otro permiso, el ensayo se cancela.
+La aplicación pudo crear y actualizar su hoja con `drive.file`. El rechazo previsto se observó en el ensayo. Cualquier respuesta ambigua sigue siendo inconclusa.
 
-## Qué tiene que hacer el propietario
+## Procedimiento histórico del propietario
 
 Solo él puede hacerlo: nadie más puede conceder ese permiso en su nombre. Hace falta un navegador de escritorio, en cualquier ordenador.
 
@@ -58,12 +64,6 @@ Resultado esperado: `PART 1 PASS` y `PART 2 PASS`, con el digest `0a085db751009e
 
 Superarlo no autoriza ningún uso real.
 
-## Al terminar
+## Cierre verificado
 
-1. Retira el permiso en `myaccount.google.com/connections`.
-2. Conserva la hoja hasta que Codex confirme el resultado; después puedes borrarla.
-3. `TRIAL_OPEN` vuelve a `false` en otro PR.
-
-## Texto de aprobación
-
-> Apruebo ejecutar una vez el ensayo del escritor descrito en `ops/cloud/ensayo-escritor.md`, en un proyecto de Apps Script nuevo y privado que crea su propia hoja, y conceder solo el permiso `drive.file`, que alcanza los archivos que cree esa aplicación o que yo le autorice.
+El permiso temporal se revocó. La copia abierta se retiró del árbol y los originales permanecen cerrados. No queda ninguna acción de consentimiento pendiente para este ensayo.
