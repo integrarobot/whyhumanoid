@@ -221,6 +221,11 @@ async function processJob(ctx,j) {
     if(p.content&&p.content.task_replay_absence==null){
       const prior=await db.prepare('SELECT status FROM planner_releases WHERE order_id=?').bind(order.id).first();
       if(prior?.status==='issued')return checkpoint(db,j,'done',p,now);
+      // Review R3: migrate only content that is exactly what was verified, and only once. Any discrepancy stops delivery
+      // with a specific error; the runner keeps the stored payload untouched, so the trace survives for review.
+      if(p.replay_reverification)throw new Error('replay_migration_repeated');
+      if(typeof p.verified_sha256!=='string'||!p.verified_sha256)throw new Error('replay_migration_unverified');
+      if(await sha256Hex(JSON.stringify(p.content))!==p.verified_sha256)throw new Error('replay_migration_fingerprint_mismatch');
       p.replay_reverification={previous_verified_sha256:p.verified_sha256??null,returned_at:now};
       p.content=withReplayAbsence(p.content);delete p.verified_sha256;
       return checkpoint(db,j,'verify',p,now);
@@ -267,7 +272,7 @@ export async function runReportAutomation(ctx) {
     const j={...row,lease_token:token};
     try{await processJob(ctx,j);advanced++;}
     catch(e){
-      const safe=['automation_budget_exhausted','payment_scope_mismatch','release_already_authored','provider_not_configured','research_insufficient_sources','model_incomplete','model_invalid_json','assessment_invalid'];
+      const safe=['replay_migration_repeated','replay_migration_unverified','replay_migration_fingerprint_mismatch','automation_budget_exhausted','payment_scope_mismatch','release_already_authored','provider_not_configured','research_insufficient_sources','model_incomplete','model_invalid_json','assessment_invalid'];
       const code=safe.includes(e.message)?e.message:['auth','rate_limited','bad_request','server','timeout','network'].includes(e.kind)?`provider_${e.kind}`:'automation_retry';
       (ctx.log??console).warn('report_automation_retry',{job_id:j.id,kind:j.kind,stage:row.stage,error:code});
       // A paid job is never silently discarded or relabelled human review. Persistent failure remains visible;

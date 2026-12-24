@@ -239,3 +239,28 @@ test('R2: legacy and new jobs in verify both deliver once with the absence',asyn
   assert.deepEqual(issued.task_replay_absence,AUTOMATED_ABSENCE);assert.equal((await r2Counts(ctx,order)).releases,1);
  }
 });
+
+// Review R3: the migration accepts only exactly-verified content, once. Each discrepancy stops delivery with its own error
+// and leaves the stored payload untouched; nothing is re-fingerprinted.
+const R3_CASES={
+  replay_migration_unverified:(p)=>{delete p.verified_sha256;},
+  replay_migration_fingerprint_mismatch:(p)=>{p.content.summary='Changed after verification.';},
+  replay_migration_repeated:(p)=>{p.replay_reverification={previous_verified_sha256:p.verified_sha256,returned_at:1};},
+};
+const R3_TITLES={replay_migration_unverified:'no previous fingerprint',replay_migration_fingerprint_mismatch:'content changed against its fingerprint',replay_migration_repeated:'a second migration after the absence was lost'};
+for(const [code,tamper] of Object.entries(R3_CASES))test(`R3: ${R3_TITLES[code]} stops delivery with ${code} and keeps the trace`,async()=>{
+  const ctx=await setup(),o=await start(ctx,`r3-${code}@example.com`);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);
+  let verdicts=0;const provider=createScriptedProvider((input,call)=>{if(call===1)return R2_RESEARCH;if(call===2)return mockAnswer(content);verdicts++;return mockAnswer({pass:true,problems:[]});});
+  assert.equal((await r2Until(ctx,order,provider,'deliver')).stage,'deliver');
+  await r2Legacy(ctx,order,'deliver');
+  const j0=await r2Job(ctx,order),p=JSON.parse(j0.payload_json);tamper(p);
+  await ctx.db.prepare('UPDATE report_automation_jobs SET payload_json=? WHERE id=?').bind(JSON.stringify(p),j0.id).run();
+  const stored=JSON.stringify(p),v=verdicts;
+  for(let i=0;i<2;i++){await process(ctx,provider,{fetchResearch:r2Fetch});ctx.setNow(ctx.now()+86400);}
+  const j=await r2Job(ctx,order);
+  assert.equal(j.stage,'deliver',code);assert.equal(j.last_error,code);
+  assert.equal(j.payload_json,stored,`${code}: payload and trace untouched, no recalculated fingerprint`);
+  assert.equal(j.calls,j0.calls);assert.equal(j.reserved_tokens,j0.reserved_tokens);assert.equal(verdicts,v,'no verification ran');
+  assert.equal((await r2Counts(ctx,order)).releases,0,'nothing delivered');
+  assert.notEqual((await ctx.db.prepare('SELECT status FROM report_orders WHERE id=?').bind(order).first()).status,'delivered');
+});

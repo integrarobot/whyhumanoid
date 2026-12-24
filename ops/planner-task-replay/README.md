@@ -48,7 +48,9 @@ The scene never carries or derives cycle times, throughput, capacity, payload, s
   - calls, reservations, attempts, deadline and evidence are kept;
   - the previous fingerprint is kept in `replay_reverification`.
 
-  Only the new independent verification sets `verified_sha256` again, and the job then delivers exactly once. A job in `verify` gets the absence before its fingerprint is taken. In the final check, an empty string, a blank string, an empty object or `null` never counts as an absence or a scene.
+  Only the new independent verification sets `verified_sha256` again, and the job then delivers exactly once.
+
+  Before migrating (review R3), the job must have a previous fingerprint, that fingerprint must match the content received, and no earlier migration may exist. Otherwise delivery stops with a specific error: `replay_migration_unverified`, `replay_migration_fingerprint_mismatch` or `replay_migration_repeated`. The stored payload, the calls and the reservations stay untouched for review, and nothing is re-fingerprinted. A job in `verify` gets the absence before its fingerprint is taken. In the final check, an empty string, a blank string, an empty object or `null` never counts as an absence or a scene.
 
 ## Where it lives
 
@@ -91,6 +93,8 @@ The scene never carries or derives cycle times, throughput, capacity, payload, s
   - a legacy job in `deliver` returns to `verify` without an error or a call, survives two failed verifications, keeps its budget and deadline, delivers once, and later runs duplicate nothing (this test fails on the previous code);
   - a legacy `deliver` job with its release already issued finishes without re-verification;
   - legacy and new jobs in `verify` deliver once with the absence.
+
+  Three R3 regressions follow, one per error code: a missing fingerprint, content changed against its fingerprint, and a second migration after the absence was lost. Each stops delivery with its specific error. Nothing is delivered or verified, and the payload is kept byte for byte. All three fail on the previous code.
 - `node tools/verify-task-replay.mjs [--shots <dir>]`, in a real browser:
   - 390 and 1280 px, the link from Diagnostic, the frozen label, terms, ledger and tests;
   - play, pause and restart, the editor conflict and reset, and no requests from the editor;
@@ -104,6 +108,7 @@ The scene never carries or derives cycle times, throughput, capacity, payload, s
 
 - **Autonomous diagnostic flow.** It states the justified absence and never generates a scene. A scene needs authorised site measurements.
 - **Operator view with a real passkey.** It is not covered. The browser check does not sign in as an operator, because that would need a real passkey ceremony, and authentication is unchanged. The operator flow is tested through the real routes with the synthetic operator session of `server/test/helpers.js` (`operatorSignIn`): saving, final check, PDF generation and delivery, with a scene, with an absence and with every refusal. The form fields and the "Preview" button have not been exercised in a browser.
+- **Worker deployment.** It needs Javier's authorised Mac; this branch does not deploy anything.
 - **Queue calculation.** The Envases del Tajo case is second phase and not included.
 - **Return after sign-in.** A signed-out visitor sees nothing. Returning to the deep link after sign-in follows the app's existing behaviour, which this change does not alter.
 
