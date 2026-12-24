@@ -24,13 +24,13 @@
   ],
   "verificaciones": [
     "Hash, tamaño, manifiesto y parche del paquete coinciden; reproducidas sus 14 verificaciones y 23 pruebas",
-    "71 pruebas superadas, con negativos para cada corrección pedida por Codex; las del Worker usan el Wrangler 4.168.0 real contra una imitación local de Cloudflare y GitHub",
+    "75 pruebas superadas, con negativos para cada corrección pedida por Codex; las del Worker usan el Wrangler 4.168.0 real contra una imitación local de Cloudflare y GitHub",
     "14 controles del workflow y actionlint superados",
     "Los dos paquetes del Worker se reconstruyen con los bytes y hashes revisados",
     "La comprobación pública, en solo lectura y sin cuenta, pasa en los dos Workers publicados"
   ],
   "pendientes": [
-    "Nueva revisión independiente de Codex, tras sus dictámenes CHANGE sobre 70f1c33e y e39fdb18",
+    "Nueva revisión independiente de Codex, tras sus dictámenes CHANGE sobre 70f1c33e, e39fdb18 y 66f10556",
     "Sin verificar en real: API de Cloudflare, entornos y aprobación de GitHub, permisos de los tokens y Google Sheets",
     "Decisión de Javier: segunda cuenta de GitHub que lance las publicaciones que apruebe",
     "Bloqueado hasta probarlo: D1 de TEST sin clientes, privilegios mínimos, exclusión compartida con importaciones, demás publicadores detenidos y escritores locales detenidos"

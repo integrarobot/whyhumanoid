@@ -25,7 +25,7 @@ Resultado esperado: dos líneas `DRY_ONLY` y «No release: nothing was uploaded 
 
 ## Parte B. Ensayo del escritor, con una hoja vacía
 
-Está cerrado y necesita tu aprobación expresa. Necesitas un navegador de escritorio, aunque no tu Mac, y conceder un único permiso de Google, limitado a la hoja que crea el propio script. Los pasos, lo que se comprueba y el texto de aprobación están en [`ensayo-escritor.md`](ensayo-escritor.md).
+Está cerrado y necesita tu aprobación expresa. Necesitas un navegador de escritorio, aunque no tu Mac, y conceder un único permiso de Google a un proyecto nuevo y privado, que alcanza los archivos que cree esa aplicación o que tú le autorices. Los pasos, lo que se comprueba y el texto de aprobación están en [`ensayo-escritor.md`](ensayo-escritor.md).
 
 ## Parte C. Publicar de verdad
 
