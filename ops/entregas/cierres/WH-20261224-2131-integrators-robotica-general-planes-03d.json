@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261224-2131-integrators-robotica-general-planes-03d",
+  "tarea": "Cerrar los planes 03 y 04 de robótica general en Integrators y añadir los dos casos retenidos en un plan 05, con su propuesta de revisión editorial, sin escribir ni importar.",
+  "origen": "Javier, con revisión de Codex",
+  "fecha": "2026-12-24T21:31:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Plan 03d: 11 proveedores, 12 proyectos y 15 declaraciones. Mecalux y el caso de Nordlogway quedan apartados como pista de automatización.",
+    "Plan 04d: 4 proveedores, 8 proyectos y 8 declaraciones, sin cambios de contenido.",
+    "Plan 05: Neobotik e Innovantia, 2 proyectos y 3 declaraciones, como casos históricos de 2019.",
+    "Propuesta de revisión editorial en borrador para los 17 proveedores: grupo, ocho criterios y emplazamientos.",
+    "Las entregas anteriores se conservan. Sin cambios en el libro, D1, el Worker, la web, el código ni los permisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: planes privados, sin escribir ni publicar."
+  ],
+  "verificaciones": [
+    "Los ocho originales recibidos coinciden con su manifiesto.",
+    "Contrato válido y ensayo encadenado de los tres planes sin conflictos, diferencias ni cambios inesperados, sobre un libro reconstruido con datos públicos.",
+    "Ensayo completo en una copia aislada: los 70 proveedores publicados quedan idénticos. Pruebas seleccionadas del repositorio, navegador, guardia pública y CSP superadas; no se ejecutó la CI completa."
+  ],
+  "pendientes": [
+    "Revisión independiente de Codex de los tres planes y de la propuesta editorial.",
+    "Decidir la fecha de corte de la revisión: pasaría al 24/12 para todos, sin releer los 70 anteriores.",
+    "Desplegar y verificar el Worker, confirmar el escritor exclusivo y leer el libro real."
+  ],
+  "siguiente_accion": "Codex revisa los tres planes. Con el Worker verificado y el escritor confirmado, se rehacen con una lectura reciente del libro y se publican."
+}
