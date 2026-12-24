@@ -10429,6 +10429,57 @@
       "known_pending": [
         "Vendor-reported operation does not establish independent confirmation or fleet size."
       ]
+    },
+    {
+      "plan_id": "WP-20261224-pepper-moxi-fedex-01",
+      "plan": "ops/weekly-update/plans/WP-20261224-pepper-moxi-fedex-01.json",
+      "editions": [
+        "source:2019-04-03:hsbc-pepper-ny-2019",
+        "source:2019-03-07:hsbc-pepper-bh-2019",
+        "source:2019-03-12:hsbc-pepper-sea-2019",
+        "source:undated:endeavor-nursing-hp-2024",
+        "source:2022-01-26:fedex-dorabot-guangzhou",
+        "source:2022-12-21:fedex-sorting-spac-singapore",
+        "source:undated:fedex-motoman-memphis",
+        "source:2025-07-14:fedex-quikbot-sg"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 22,
+      "cells": 594,
+      "private_cells": 594,
+      "public_plan_sha256": "c70b6ed5fd744b3626997243f67987c6c6df291aae531444633c7ae0d8f239fe",
+      "private_payload": {
+        "sha256": "a16420041bcc9cdc3ac2a222643b5943a7de3d0245cdba1d513f653cd4e0d54d",
+        "channel": "Unshared Drive file; ID and SHA-256 delivered privately in the coordination conversation"
+      },
+      "scope": "Eleven new cases, one evidence record and one historical milestone each: three HSBC Pepper, three Endeavor Health Moxi and five FedEx. No existing record changes.",
+      "source_basis": "2026-12-23T18:17:46.708Z",
+      "preparation_required": true,
+      "preparation_request": {
+        "sheet": "Deployments",
+        "columns": "A:AU",
+        "slots": 11,
+        "history": {
+          "sheet": "Deployment Updates",
+          "columns": "A:Q",
+          "slots": 11
+        },
+        "reason": "The last recorded native table ranges end at Deployments row 858 and Deployment Updates row 386. WP-20261223-atlas-hmgma-results-01 is earlier in the queue. If any earlier batch writes first, rebase the rows of this unwritten plan.",
+        "preserve": "All prior records, history, options and formatting. No change to other tabs."
+      },
+      "phase1_checks": {
+        "preflight": "594 cells to write, 0 conflicts, 0 already written",
+        "simulation": "410 to 421 cases, 857 to 868 records, 385 to 396 milestones; existing records unchanged; 0 history problems; 0 repeated source URLs or IDs",
+        "existing_defect": "check-workbook and export-database need --history-from with the retained export: sheet row 77 of Deployment Updates cites a prior revision. The unmodified workbook gives the same message."
+      },
+      "release_notes": [
+        "Add reviewed entries to tools/deployment-robot-classes.json before release: Pepper as humanoid (HSBC calls it a social humanoid robot; no catalogue model page) and the FedEx platforms as other robots. Moxi already resolves to its catalogue page.",
+        "Import deployments before deployment-updates, each with a dry run, after the D1 quota check."
+      ],
+      "known_pending": [
+        "Two Digit additions from the Agility investor presentation are held outside this plan: the source refused access in this review, the GXO figures are customer level and overlap existing records, and the Schaeffler case needs its three earlier records grouped first."
+      ],
+      "next": "Codex confirms the exclusive writer turn and the order with earlier batches, prepares capacity and gives a receipt; then rebase if needed, review, merge, native write and readback."
     }
   ]
 }
