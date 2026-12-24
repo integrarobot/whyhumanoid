@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261224-1219-altas-deployments-planes",
+  "tarea": "Revisar tres lotes de despliegues candidatos y preparar sus planes de escritura (fase 1)",
+  "origen": "Encargo de Javier del 24/12/2026",
+  "fecha": "2026-12-24T12:19:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Plan WP-20261224-pepper-moxi-fedex-01: 11 casos nuevos (tres de HSBC, tres de Endeavor Health y cinco de FedEx), 594 celdas privadas.",
+    "Plan WP-20261224-nordline-01: 15 casos nuevos con 16 evidencias, 798 celdas privadas. Va después del primero.",
+    "Los dos planes figuran en ops/weekly-update/state.json como awaiting_preparation."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador con los dos planes",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1132"
+    }
+  ],
+  "despliegue": [
+    "No aplica: no se ha escrito en el maestro ni en D1, y no hay casos nuevos publicados."
+  ],
+  "verificaciones": [
+    "Fuentes leídas directamente para los 26 casos aprobados.",
+    "Validación de planes y cargas privadas correcta; 0 conflictos con el maestro.",
+    "Simulación de los dos lotes seguidos: de 410 a 436 casos y de 857 a 884 evidencias, con las filas anteriores intactas y 0 problemas de historial."
+  ],
+  "pendientes": [
+    "Turno exclusivo, escritura, relectura y recibo de Codex.",
+    "WP-20261223-atlas-hmgma-results-01 va antes en la cola y sus filas están desfasadas; hay que rehacer la numeración.",
+    "Retenidos por fuente no verificable: dos ampliaciones de Digit, RAF y Rivelin, Co-op y Starship, y la ampliación de DHL. Ecorobotix ARA sigue sin clasificación."
+  ],
+  "siguiente_accion": "Codex confirma el turno y el orden de los lotes, prepara las filas y da su recibo; después Claude relee y prepara la publicación."
+}

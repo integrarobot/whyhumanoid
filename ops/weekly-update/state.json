@@ -10480,6 +10480,60 @@
         "Two Digit additions from the Agility investor presentation are held outside this plan: the source refused access in this review, the GXO figures are customer level and overlap existing records, and the Schaeffler case needs its three earlier records grouped first."
       ],
       "next": "Codex confirms the exclusive writer turn and the order with earlier batches, prepares capacity and gives a receipt; then rebase if needed, review, merge, native write and readback."
+    },
+    {
+      "plan_id": "WP-20261224-nordline-01",
+      "plan": "ops/weekly-update/plans/WP-20261224-nordline-01.json",
+      "editions": [
+        "source:2019-04-03:hsbc-pepper-ny-2019",
+        "source:2019-03-07:hsbc-pepper-bh-2019",
+        "source:2019-03-12:hsbc-pepper-sea-2019",
+        "source:undated:endeavor-nursing-hp-2024",
+        "source:2022-01-26:fedex-dorabot-guangzhou",
+        "source:2022-12-21:fedex-sorting-spac-singapore",
+        "source:undated:fedex-motoman-memphis",
+        "source:2025-07-14:fedex-quikbot-sg"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 31,
+      "cells": 798,
+      "private_cells": 798,
+      "public_plan_sha256": "5e69e9288ef794dc85761b36e8524feb4f8551bbd64f3005f8d6f8481abed676",
+      "private_payload": {
+        "sha256": "729093b48284c63361fc55c52c4928f7e5fcf8fdb2f7b1ffbeb768214cb87987",
+        "channel": "Unshared Drive file; ID and SHA-256 delivered privately in the coordination conversation"
+      },
+      "scope": "Fifteen new cases from the Nordline review, sixteen evidence records and fifteen historical milestones. No existing record changes. Runs after the Pepper, Moxi and FedEx plan.",
+      "source_basis": "2026-12-23T18:17:46.708Z",
+      "preparation_required": true,
+      "preparation_request": {
+        "sheet": "Deployments",
+        "columns": "A:AU",
+        "slots": 16,
+        "history": {
+          "sheet": "Deployment Updates",
+          "columns": "A:Q",
+          "slots": 15
+        },
+        "reason": "Provisional rows 870 to 885 and 398 to 412: they assume that WP-20261224-pepper-moxi-fedex-01 writes first. Rebase this unwritten plan if the order or any earlier batch changes that.",
+        "preserve": "All prior records, history, options and formatting. No change to other tabs."
+      },
+      "phase1_checks": {
+        "preflight": "798 cells to write, 0 conflicts, 0 already written",
+        "simulation": "On top of the first plan: 421 to 436 cases, 868 to 884 records, 396 to 411 milestones; existing records unchanged; 0 history problems; 0 repeated source URLs or IDs",
+        "existing_defect": "check-workbook and export-database need --history-from with the retained export: sheet row 77 of Deployment Updates cites a prior revision. The unmodified workbook gives the same message."
+      },
+      "release_notes": [
+        "Add reviewed entries to tools/deployment-robot-classes.json before release: every platform in this plan is another robot class, none is a humanoid.",
+        "Import deployments before deployment-updates, each with a dry run, after the D1 quota check."
+      ],
+      "known_pending": [
+        "Rivelin at RAF Wittering: the article text could not be read from this environment.",
+        "Co-op and Starship in Milton Keynes: the publisher blocked automated reading.",
+        "DHL regional assisted picking, an addition to an existing case: the source did not respond.",
+        "Ecorobotix ARA at Agromacaj: classification still unresolved, as in the Nordline review."
+      ],
+      "next": "Runs after WP-20261224-pepper-moxi-fedex-01 has a receipt. Codex confirms the exclusive writer turn, prepares capacity and gives a receipt; then rebase if needed, review, merge, native write and readback."
     }
   ]
 }
