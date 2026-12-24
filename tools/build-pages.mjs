@@ -384,11 +384,20 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   // integrator profile. A provider joins the company with the same name (its sheet name or canonical display name) or
   // website. A new page keeps the address its sheet name gave it before (the registry entry whose slug that name
   // gives), even when the website changed (Syntech: now synergytech.es), and shows the canonical display name.
-  const integrators = readIntegratorsAtlas();
+  const integrators = opts.integrators ?? readIntegratorsAtlas();
   const providerCompany = new Map();
+  // A maker of Other Robots declared as this same provider keeps its published company id and address.
+  const orMakers = opts.makers ?? readMakersConfig(root);
+  declaredMakerRoutes(orMakers);
+  const makerOfProvider = new Map(orMakers.makers.filter((e) => e.integrator_provider_id).map((e) => [e.integrator_provider_id, e]));
+  for (const [id, e] of makerOfProvider) {
+    const p = integrators.providers.find((x) => x.id === id);
+    if (!p) throw new Error(`${e.company_id}: integrator_provider_id ${id} is not in the Integrators atlas`);
+    if (!companyHost(e.url) || companyHost(p.url) !== companyHost(e.url)) throw new Error(`${e.company_id}: ${id} has another website; one organisation needs the same one`);
+  }
   for (const p of integrators.providers) {
     const legacy = Object.entries(registry.companies ?? {}).find(([id, v]) => id.startsWith('int_') && v.slugs.includes(slugify(p.name)))?.[0];
-    const c = join(p.display_name, p.url, () => ({ id: legacy ?? `int_${companyHost(p.url) ?? slugify(p.name)}`, name: p.display_name }), { slugName: p.name, aliases: [p.name] });
+    const c = join(p.display_name, p.url, () => ({ id: makerOfProvider.get(p.id)?.company_id ?? legacy ?? `int_${companyHost(p.url) ?? slugify(p.name)}`, name: p.display_name }), { slugName: makerOfProvider.get(p.id)?.slug ?? p.name, aliases: [p.name] });
     // A supplier can acquire a maker profile after its integrator page was published.
     // Preserve the registered integrator key on that same page.
     if (legacy && legacy !== c.id) c.legacyIntegratorId = legacy;
@@ -400,8 +409,6 @@ export function publicModel(registry = readRegistry(), opts = {}) {
   // tools/other-robots-makers.json, each with its documented manufacturer chain in the published snapshot. An entry
   // that matches an existing company (name, alias, website or slug) stops the build: that provider must point to the
   // existing page instead. Never a humanoid row or an integrator profile.
-  const orMakers = opts.makers ?? readMakersConfig(root);
-  declaredMakerRoutes(orMakers);
   if (orMakers.makers.length) {
     const snap = opts.orSnapshot ?? (existsSync(new URL('data/other-robots/atlas.json', root)) ? read('data/other-robots/atlas.json') : null);
     const chain = snap ? makerChainProblems(orMakers, snap) : ['data/other-robots/atlas.json is missing'];
@@ -410,15 +417,18 @@ export function publicModel(registry = readRegistry(), opts = {}) {
     for (const e of orMakers.makers) {
       const h = companyHost(e.url);
       const clash = [e.name, ...(e.aliases ?? [])].map((n) => byName.get(companyNameKey(n))).find(Boolean) ?? (h ? byHost.get(h) : null) ?? companies.find((c) => c.slug === e.slug || c.id === e.company_id);
-      if (clash) throw new Error(`${e.company_id} (${e.name}) matches the existing company page ${clash.path}; point ${e.provider_id}'s related_page there instead`);
+      const declared = clash && e.integrator_provider_id && clash.id === e.company_id && clash.slug === e.slug && clash.integrator?.id === e.integrator_provider_id;
+      if (clash && !declared) throw new Error(`${e.company_id} (${e.name}) matches the existing company page ${clash.path}; point ${e.provider_id}'s related_page there instead`);
       const prior = registry.companies?.[e.company_id]?.slugs ?? [];
       if (prior.length && prior[prior.length - 1] !== e.slug) throw new Error(`${e.company_id}: slug ${e.slug} differs from its published address ${companyRoute(prior[prior.length - 1])}`);
       const provider = snap.providers.find((p) => p.provider_id === e.provider_id);
+      const orMaker = { ...e, models: provider.platforms.map((id) => modelName.get(id)).filter(Boolean) };
+      if (declared) { clash.categories.add('other-robots'); clash.orMaker = orMaker; continue; }
       const c = {
         id: e.company_id, name: e.name, slug: e.slug, path: companyRoute(e.slug), names: [e.name, ...(e.aliases ?? [])], hosts: h ? [h] : [],
         robots: [], robotList: [], asMaker: [], asOrg: [], organization_ids: [], roles: {}, listings: [], integrator: null,
         categories: new Set(['other-robots']), directoryOnly: true,
-        orMaker: { ...e, models: provider.platforms.map((id) => modelName.get(id)).filter(Boolean) },
+        orMaker,
       };
       usedSlugs.add(c.slug);
       companies.push(c);
@@ -874,7 +884,7 @@ function companySummary(c) {
   if (m) parts.push(`${m.records} deployment record${m.records === 1 ? '' : 's'} name ${c.name} as the maker; status as recorded: ${statusText(m.status)}.`);
   for (const l of c.listings || []) parts.push(`${c.name} is listed${nz(l.ticker) ? ` as ${l.ticker}` : ''}${nz(l.exchange) ? ` on ${l.exchange}` : ''}${nz(l.country) ? ` (${l.country})` : ''}.`);
   if (c.integrator) {
-    const st = { humanoid: 'a humanoid-specific provider', exception: 'a requested specialist exception, not counted as a humanoid provider', unconfirmed: 'a record whose humanoid scope is unconfirmed' }[c.integrator.status];
+    const st = { humanoid: 'a humanoid-specific provider', exception: 'a requested specialist exception, not counted as a humanoid provider', unconfirmed: 'a record whose humanoid scope is unconfirmed', general: 'a general robotics provider with no humanoid scope established' }[c.integrator.status];
     parts.push(`${c.name} is in the Integrators category as ${st}: ${c.integrator.fields.roles.toLowerCase()}.`);
   }
   if (c.components?.length) parts.push(`${c.name} is recorded for ${c.components.map((r) => `${r.name} (${r.role.toLowerCase()})`).join(', ')} in the Components category.`);
@@ -1626,7 +1636,7 @@ function integratorsCategory(model) {
   const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
 ${renderIntegratorsCategory(atlas, { ...integratorLinks(model), index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badgeHtml: accessBadge(c) })}`;
-  return catPage(c, model, body, `${n.providers} humanoid integrators and service providers (${n.humanoid} humanoid-specific): roles, services, platforms, stated territory, named projects and the evidence and limitations behind each claim. Free.`, {
+  return catPage(c, model, body, `${n.providers} humanoid integrators and service providers (${n.humanoid} humanoid-specific)${n.general ? `, and ${n.general.providers} general robotics providers listed apart` : ''}: roles, services, platforms, stated territory, named projects and the evidence and limitations behind each claim. Free.`, {
     title: 'Integrators: who delivers humanoid integration, software, training and support · whyhumanoid',
     head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n<link rel="stylesheet" href="/assets/integrator-decision.css?v=${assetVersion('assets/integrator-decision.css')}">\n`,
     tail: `\n<script src="/assets/integrators.js?v=${assetVersion('assets/integrators.js')}" defer></script>\n<script type="module" src="/assets/integrator-decision.js?v=${assetVersion('assets/integrator-decision.js')}"></script>\n<script type="module" src="/assets/integrator-selection-ui.js?v=${assetVersion('assets/integrator-selection-ui.js')}"></script>`,

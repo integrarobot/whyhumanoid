@@ -9,6 +9,7 @@
   const count = document.getElementById('if-count');
   const empty = document.getElementById('if-empty');
   const total = cards.length;
+  const lists = [...new Set([...document.querySelectorAll('ul[data-list]')].map((u) => u.dataset.list))];
   const ALL_KEYS = { role: 'roles', service: 'services', task: 'tasks', delivery: 'delivery', platform: 'platforms', sector: 'sectors', territory: 'territories', evidence: 'group' };
   // Task and delivery filters exist only once linked evidence is published.
   const KEYS = Object.fromEntries(Object.entries(ALL_KEYS).filter(([k]) => form.elements[k]));
@@ -75,12 +76,11 @@
     let shown = 0;
     for (const el of cards) { const ok = matches(el, f); el.hidden = !ok; if (ok) shown += 1; showMatches(el, f); }
     for (const tr of rows) tr.hidden = !matches(tr, f);
-    for (const list of ['counted', 'others']) {
+    for (const list of lists) {
       const any = cards.some((el) => !el.hidden && el.closest(`ul[data-list="${list}"]`));
       for (const el of document.querySelectorAll(`[data-list="${list}"]`)) el.hidden = !any;
     }
-    const sep = document.querySelector('.cmp-others');
-    if (sep) sep.hidden = !rows.some((tr) => !tr.hidden && tr.closest('.cmp-others'));
+    for (const sep of document.querySelectorAll('.cmp-others')) sep.hidden = !rows.some((tr) => !tr.hidden && sep.contains(tr));
     const active = f.q || f.counted || Object.keys(KEYS).some((k) => f[k]) || projectOn(f);
     count.textContent = active ? `Showing ${shown} of ${total} providers${projectOn(f) ? ' with matching projects' : ''}` : `${total} providers`;
     empty.hidden = shown > 0;

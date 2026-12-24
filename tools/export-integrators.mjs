@@ -11,6 +11,9 @@
 // Counting rule: CATALOG STATUS decides who is a humanoid-specific provider (server/src/integrators/catalogue.js). The
 // requested specialist exception and the records whose humanoid scope is unconfirmed are listed, never counted as
 // humanoid providers. A project shared by several providers (Novares Seseña) is one project.
+// General robotics providers (24 Dec 2026) are listed with every field, project and capability, but `counts` and
+// `coverage` leave them out, so each earlier figure keeps its meaning; their own totals are in counts.general. A project
+// is general when all its participants are. Without any such provider the snapshot is exactly the earlier one.
 //
 // Linked evidence (1 Dec 2026): when data/integrators/evidence.json (tools/export-integrator-evidence.mjs) holds
 // capability statements and project dossiers, they are merged here. The reviewed projects above keep their ids and
@@ -23,7 +26,7 @@ import { pathToFileURL } from 'node:url';
 import {
   COVERAGE_FIELDS, FIELD_LABELS, INTEGRATOR_FIELDS, NO_PLATFORM, NO_TERRITORY, PLATFORMS, PRICE_KINDS, REGIONS, ROLE_CLASSES,
   SECTORS, SERVICE_CLASSES, STATUS_CLASSES, TERRITORIES, confirmedPlatformsOf, displayName, isUnknown, priceKindsOf,
-  regionsOf, serviceTagsOf, sourceUrls, statusClass, tagsOf, territoriesOfStatement,
+  regionsOf, serviceTagsOf, sourceUrls, statusClass, tagsOf, territoriesOfStatement, statedCoverageOf,
 } from '../server/src/integrators/catalogue.js';
 import { DELIVERY_KINDS, PROJECT_STAGES, TASKS, TASK_STATUSES, contextualKind, evidenceSnapshotProblems, evidenceVocab, hasOemContext, linkedProjectOf, taskStatusOf } from '../server/src/integrators/evidence.js';
 import { readEvidenceSnapshot } from './export-integrator-evidence.mjs';
@@ -37,11 +40,12 @@ const normName = (v) => String(v ?? '').toLowerCase().normalize('NFD').replace(/
 const union = (...lists) => [...new Set(lists.flat())];
 
 // evidence: the linked-evidence snapshot; defaults to the committed data/integrators/evidence.json (null when absent).
-// review: the reviewed reading; defaults to tools/integrators-review.json (tests pass their own).
-export function buildAtlas({ evidence, review: reviewOverride } = {}) {
+// review: the reviewed reading; defaults to tools/integrators-review.json. rows: the 26-column rows; defaults to the
+// committed preview (tests pass their own).
+export function buildAtlas({ evidence, review: reviewOverride, rows: rowsOverride } = {}) {
   const problems = [];
   const index = read('data/preview/index.json').tabs.find((t) => t.id === 'integrators');
-  const rows = read('data/preview/integrators.json').rows;
+  const rows = rowsOverride ?? read('data/preview/integrators.json').rows;
   const review = reviewOverride ?? read('tools/integrators-review.json');
   const catalogue = read('data/humanoids-catalogue.json').records;
   const software = read('data/preview/software.json').rows;
@@ -158,7 +162,7 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
     const own = caps.filter((c) => c.provider_id === id).map((c) => {
       const k = contextualKind(c.delivery_kind, r.roles);
       const lp = linkedProjectOf(c, evProjects);
-      return { ...c, delivery_kind: k.kind, delivery_kind_basis: k.basis, project_id: lp?.id ?? null, task_status: taskStatusOf(c, evProjects), territories: territoriesOfStatement(c.service_territory), platforms: confirmedPlatformsOf(c.platform), services: serviceTagsOf(c) };
+      return { ...c, delivery_kind: k.kind, delivery_kind_basis: k.basis, project_id: lp?.id ?? null, task_status: taskStatusOf(c, evProjects), territories: (statusClass(r) === 'general' ? statedCoverageOf : territoriesOfStatement)(c.service_territory), platforms: confirmedPlatformsOf(c.platform), services: serviceTagsOf(c) };
     });
     const tags = tagsOf(r);
     const taskOrder = (a, b) => Object.keys(TASKS).indexOf(a) - Object.keys(TASKS).indexOf(b);
@@ -173,6 +177,8 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
     tags.delivery = union(own.map((c) => c.delivery_kind).filter(Boolean), projectRoleKinds(id), hasOemContext(r.roles) ? ['oem'] : []).sort(kindOrder);
     tags.delivery_documented = union(own.filter((c) => c.task_status === 'documented').map((c) => c.delivery_kind).filter(Boolean), projectRoleKinds(id, done)).sort(kindOrder);
     tags.capability_territories = union(own.flatMap((c) => c.territories));
+    // The platform vocabulary is of humanoid makers: a general provider's Spot or Go2 is not a humanoid platform.
+    if (status === 'general') for (const c of own) c.platforms = [];
     tags.capability_platforms = union(own.flatMap((c) => c.platforms));
     tags.regions = regionsOf(union(tags.territories, tags.capability_territories));
     tags.price_kinds = priceKindsOf(r.pricing);
@@ -190,36 +196,49 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
   });
 
   const humanoid = providers.filter((p) => p.status === 'humanoid');
+  // Everything counted before general robotics providers existed, and the general part apart.
+  const generalIds = new Set(providers.filter((p) => p.status === 'general').map((p) => p.id));
+  // A general provider has no established humanoid work, so a project it takes part in is not a humanoid project, whoever
+  // else is in it. With a humanoid provider in the same project the reading is ambiguous: a person reviews it first.
+  const generalProject = (ids) => ids.some((id) => generalIds.has(id));
+  const humanoidIds = new Set(humanoid.map((p) => p.id));
+  for (const p of projects) if (generalProject(p.providers.map((x) => x.id)) && p.providers.some((x) => humanoidIds.has(x.id))) problems.push(`project ${p.id} joins a general robotics provider and a humanoid provider: review its scope before publishing`);
+  for (const p of projects) if (generalProject(p.providers.map((x) => x.id))) p.scope = 'general';
+  const base = providers.filter((p) => !generalIds.has(p.id));
+  const baseProjects = projects.filter((p) => p.scope !== 'general');
+  const baseEvidence = evProjects.filter((p) => !generalProject(p.participants.map((x) => x.provider_id)));
+  const baseCaps = caps.filter((c) => !generalIds.has(c.provider_id));
   const count = (list, key, vocab, extra = []) => [...vocab, ...extra].map((v) => ({ id: v.id, label: v.label, count: list.filter((p) => p.tags[key].includes(v.id)).length }));
   const atlas = {
     title: 'Integrators',
     note: 'Public snapshot of the Integrators tab of the whyhumanoid master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.',
     snapshot: index.snapshot ?? null,
     source: { tab: 'Integrators', table: 'IntegratorsCatalog', columns: INTEGRATOR_FIELDS.length, rows: rows.length },
-    statuses: Object.entries(STATUS_CLASSES).map(([id, s]) => ({ id, ...s, count: providers.filter((p) => p.status === id).length, ids: providers.filter((p) => p.status === id).map((p) => p.id) })),
-    groups: review.evidence_groups.map((g) => ({ ...g, count: providers.filter((p) => p.group === g.id).length })),
+    statuses: Object.entries(STATUS_CLASSES).map(([id, s]) => ({ id, ...s, count: providers.filter((p) => p.status === id).length, ids: providers.filter((p) => p.status === id).map((p) => p.id) })).filter((s) => s.id !== 'general' || s.count),
+    groups: review.evidence_groups.map((g) => ({ ...g, count: providers.filter((p) => p.group === g.id).length })).filter((g) => g.status !== 'general' || g.count),
     counts: {
-      providers: providers.length,
+      providers: base.length,
       humanoid: humanoid.length,
-      projects: projects.filter((p) => p.type !== 'partnership' && p.type !== 'linked').length,
-      linked_projects: evProjects.length,
-      capabilities: caps.length,
+      projects: baseProjects.filter((p) => p.type !== 'partnership' && p.type !== 'linked').length,
+      linked_projects: baseEvidence.length,
+      capabilities: baseCaps.length,
       tasks: count(humanoid, 'tasks', Object.entries(TASKS).map(([tid, t]) => ({ id: tid, label: t.label }))),
       delivery: count(humanoid, 'delivery', Object.entries(DELIVERY_KINDS).map(([kid, label]) => ({ id: kid, label }))),
       regions: count(humanoid, 'regions', REGIONS),
-      price_kinds: count(providers, 'price_kinds', PRICE_KINDS),
-      priced: providers.filter((p) => p.tags.price_kinds.length).length,
-      corroborated_projects: projects.filter((p) => p.type === 'customer_project').length,
-      named_projects: projects.length,
-      reviewed_projects: projects.filter((p) => p.type !== 'linked').length,
-      dossier_stages: Object.keys(PROJECT_STAGES).map((st) => ({ id: st, label: PROJECT_STAGES[st].label, count: evProjects.filter((p) => p.stage === st).length })),
+      price_kinds: count(base, 'price_kinds', PRICE_KINDS),
+      priced: base.filter((p) => p.tags.price_kinds.length).length,
+      corroborated_projects: baseProjects.filter((p) => p.type === 'customer_project').length,
+      named_projects: baseProjects.length,
+      reviewed_projects: baseProjects.filter((p) => p.type !== 'linked').length,
+      dossier_stages: Object.keys(PROJECT_STAGES).map((st) => ({ id: st, label: PROJECT_STAGES[st].label, count: baseEvidence.filter((p) => p.stage === st).length })),
       roles: count(humanoid, 'roles', ROLE_CLASSES),
       services: count(humanoid, 'services', SERVICE_CLASSES),
       platforms: count(humanoid, 'platforms', PLATFORMS, [NO_PLATFORM]),
       sectors: count(humanoid, 'sectors', SECTORS),
       territories: count(humanoid, 'territories', TERRITORIES, [NO_TERRITORY]),
+      ...(generalIds.size ? { general: { providers: generalIds.size, projects: projects.length - baseProjects.length, capabilities: caps.length - baseCaps.length } } : {}),
     },
-    coverage: COVERAGE_FIELDS.map((f) => ({ field: f, label: FIELD_LABELS[f], established: providers.filter((p) => !p.unknown.includes(f)).length, unknown: providers.filter((p) => p.unknown.includes(f)).length })),
+    coverage: COVERAGE_FIELDS.map((f) => ({ field: f, label: FIELD_LABELS[f], established: base.filter((p) => !p.unknown.includes(f)).length, unknown: base.filter((p) => p.unknown.includes(f)).length })),
     vocab: {
       roles: ROLE_CLASSES.map(({ id, label }) => ({ id, label })),
       services: SERVICE_CLASSES.map(({ id, label }) => ({ id, label })),
@@ -248,7 +267,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
     process.exit(1);
   }
   const text = `${JSON.stringify(atlas, null, 1)}\n`;
-  const summary = `${atlas.counts.providers} providers (${atlas.counts.humanoid} humanoid-specific, ${atlas.statuses.find((s) => s.id === 'exception').count} specialist exception, ${atlas.statuses.find((s) => s.id === 'unconfirmed').count} scope unconfirmed), ${atlas.source.columns} fields, ${atlas.projects.length} named projects and collaborations, ${atlas.counts.capabilities} linked capability statements, ${atlas.counts.linked_projects} linked project dossiers`;
+  const summary = `${atlas.counts.providers} providers (${atlas.counts.humanoid} humanoid-specific, ${atlas.statuses.find((s) => s.id === 'exception').count} specialist exception, ${atlas.statuses.find((s) => s.id === 'unconfirmed').count} scope unconfirmed)${atlas.counts.general ? ` and ${atlas.counts.general.providers} general robotics providers apart (${atlas.counts.general.projects} projects, ${atlas.counts.general.capabilities} capability statements)` : ''}, ${atlas.source.columns} fields, ${atlas.projects.length} named projects and collaborations, ${atlas.counts.capabilities} linked capability statements, ${atlas.counts.linked_projects} linked project dossiers`;
   if (process.argv.includes('--check')) {
     if (!existsSync(new URL(OUT, root)) || readFileSync(new URL(OUT, root), 'utf8') !== text) {
       console.error(`${OUT} is out of date. Run node tools/export-integrators.mjs`);

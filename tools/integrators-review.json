@@ -48,6 +48,12 @@
       "status": "unconfirmed",
       "label": "Humanoid scope unconfirmed",
       "explanation": "Historical record kept for continuity. Reviewed sources show service-robot work but do not establish humanoid work."
+    },
+    {
+      "id": "general_robotics",
+      "status": "general",
+      "label": "General robotics evidence",
+      "explanation": "Work or an offering with other robots, as the reviewed sources state it. No humanoid work is established. The stage of each project and who reports it are given with the project."
     }
   ],
   "providers": {

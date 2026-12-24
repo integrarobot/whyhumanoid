@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261224-1611-integrators-robotica-general-cambios-cod",
+  "tarea": "Aplicar la revisión de Codex a la robótica general en Integrators, abrir el PR en borrador y contrastar los casos con sus originales.",
+  "origen": "Javier, con revisión independiente de Codex",
+  "fecha": "2026-12-24T16:11:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Las celdas humanoides de un proveedor general solo admiten dos frases exactas, y un territorio solo cuenta si su cláusula no dice nada más.",
+    "Un proyecto compartido con una excepción del catálogo cuenta una vez y aparte. Con un proveedor humanoide, la exportación se detiene para revisarlo.",
+    "Sin cambios en el libro, D1, el Worker ni la web. Siguen 70 proveedores, 99 capacidades y 57 dossiers, con 26, 15 y 16 columnas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR 1137",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1137"
+    }
+  ],
+  "despliegue": [
+    "No aplica: PR en borrador, sin fusionar ni desplegar."
+  ],
+  "verificaciones": [
+    "Parche de Codex aplicado sin conflictos. Dejaba pasar nueve redacciones, como «Excluding Spain» o «Headquarters in Spain», ya corregidas.",
+    "Pruebas locales de Integrators: 110 correctas. Servidor: 18 correctas en Integrators, búsqueda por región y MCP.",
+    "Navegador a 375 y 1280 px: los textos negativos no activan ningún filtro y los positivos sí."
+  ],
+  "pendientes": [
+    "Resultado de la CI completa del PR, en curso al registrar este cierre.",
+    "Revisión de Codex.",
+    "Escritor exclusivo del libro sin confirmar. El plan de datos es privado y provisional."
+  ],
+  "siguiente_accion": "Codex revisa el PR 1137. Después se decide la fusión y el despliegue del Worker, antes de cualquier importación."
+}

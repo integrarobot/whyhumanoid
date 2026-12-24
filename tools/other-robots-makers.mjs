@@ -5,13 +5,17 @@
 // corporate parent or a research author. A maker that already has a company page needs no entry: its provider's
 // documented related_page points to that page.
 //
+// The maker can also be a provider of the Integrators catalogue (24 Dec 2026): its entry then names that provider in
+// integrator_provider_id, and the profile is shown on the maker's page, under the same company id and address. It is one
+// organisation with two records, declared here, never joined by a similar name.
+//
 // Shared by tools/build-pages.mjs (creates the pages) and tools/export-other-robots.mjs (accepts the declared routes
 // as related_page targets, so a snapshot can be validated before the page is published).
 import { readFileSync } from 'node:fs';
 
 export const MAKERS_FILE = 'tools/other-robots-makers.json';
 export const MAKERS_VERSION = 1;
-const ENTRY_KEYS = ['provider_id', 'company_id', 'slug', 'name', 'url', 'aliases', 'source_url', 'checked_at'];
+const ENTRY_KEYS = ['provider_id', 'company_id', 'slug', 'name', 'url', 'aliases', 'source_url', 'checked_at', 'integrator_provider_id'];
 const REQUIRED = ['provider_id', 'company_id', 'slug', 'name', 'url', 'source_url', 'checked_at'];
 const PROVIDER_ID = /^OR-P-[A-Z0-9-]+$/;
 const COMPANY_ID = /^orm_[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
@@ -47,6 +51,7 @@ export function makersConfigProblems(cfg) {
     if (e.url !== undefined && !httpsUrl(e.url)) out.push(`${at}: url must be an https address without credentials`);
     if (e.source_url !== undefined && !httpsUrl(e.source_url)) out.push(`${at}: source_url must be an https address without credentials`);
     if (e.checked_at !== undefined && !(DAY.test(e.checked_at) && !Number.isNaN(Date.parse(`${e.checked_at}T00:00:00Z`)))) out.push(`${at}: checked_at must be YYYY-MM-DD`);
+    if (e.integrator_provider_id !== undefined && !/^int_[a-z0-9]+(?:_[a-z0-9]+)*$/.test(e.integrator_provider_id)) out.push(`${at}: integrator_provider_id must be an Integrators provider id (int_...)`);
     if (e.aliases !== undefined && !(Array.isArray(e.aliases) && e.aliases.every(text))) out.push(`${at}: aliases must be a list of plain names`);
     for (const k of Object.keys(seen)) {
       if (e[k] === undefined) continue;

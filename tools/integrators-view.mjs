@@ -29,7 +29,7 @@ function cellHtml(p, field) {
   return p.unknown.includes(field) ? `<span class="na" title="Not established in the reviewed sources">${body}</span>` : body;
 }
 
-const STATUS_BADGE = { humanoid: '', exception: 'Specialist exception · not counted', unconfirmed: 'Humanoid scope unconfirmed · not counted' };
+const STATUS_BADGE = { humanoid: '', exception: 'Specialist exception · not counted', unconfirmed: 'Humanoid scope unconfirmed · not counted', general: 'General robotics · no humanoid scope established' };
 const badge = (p) => (STATUS_BADGE[p.status] ? `<span class="ip-badge ip-${esc(p.status)}">${esc(STATUS_BADGE[p.status])}</span>` : '');
 const tagList = (ids, vocab, cls = '') => (ids.length ? `<ul class="ip-tags ${cls}">${ids.map((id) => `<li>${esc(labelOf(vocab, id))}</li>`).join('')}</ul>` : '');
 
@@ -37,7 +37,8 @@ function sortProviders(atlas) {
   const byName = (a, b) => a.display_name.localeCompare(b.display_name);
   return {
     counted: atlas.providers.filter((p) => p.status === 'humanoid').sort(byName),
-    others: atlas.providers.filter((p) => p.status !== 'humanoid').sort((a, b) => (a.status === b.status ? byName(a, b) : a.status === 'exception' ? -1 : 1)),
+    general: atlas.providers.filter((p) => p.status === 'general').sort(byName),
+    others: atlas.providers.filter((p) => p.status !== 'humanoid' && p.status !== 'general').sort((a, b) => (a.status === b.status ? byName(a, b) : a.status === 'exception' ? -1 : 1)),
   };
 }
 
@@ -167,7 +168,7 @@ function pricingSentence(atlas) {
 function overview(atlas) {
   const n = atlas.counts;
   const st = Object.fromEntries(atlas.statuses.map((s) => [s.id, s]));
-  const groups = atlas.groups.map((g) => ({ label: g.label, count: g.count, muted: g.status !== 'humanoid' }));
+  const groups = atlas.groups.filter((g) => g.status !== 'general').map((g) => ({ label: g.label, count: g.count, muted: g.status !== 'humanoid' }));
   const sorted = (list) => [...list].filter((x) => x.count > 0).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   const unitreeAny = n.platforms.find((x) => x.id === 'unitree');
   const platforms = sorted(n.platforms.filter((x) => x.id !== 'unitree' && x.id !== 'none'));
@@ -176,7 +177,7 @@ function overview(atlas) {
   const terrNone = n.territories.find((x) => x.id === 'not-established');
   const coverage = atlas.coverage.map((c) => `<li><span class="ib-l">${esc(c.label)}</span><span class="ib-t ib-split" aria-hidden="true"><span style="width:${((c.established / n.providers) * 100).toFixed(1)}%"></span></span><span class="ib-n">${c.established}<span class="sr"> of ${n.providers} state it; ${c.unknown} say not established</span></span></li>`).join('');
   return `<section class="atlas-sec" id="overview" aria-labelledby="overview-h">
-<div class="sec-h"><h2 id="overview-h">Overview</h2><p>What the ${n.providers} records say, counted from their own cells. Roles, platforms and territory count the ${n.humanoid} humanoid-specific providers only; the evidence chart and the coverage chart count every record.</p></div>
+<div class="sec-h"><h2 id="overview-h">Overview</h2><p>What the ${n.providers} records say, counted from their own cells. Roles, platforms and territory count the ${n.humanoid} humanoid-specific providers only; the evidence chart and the coverage chart count every record.${n.general ? ` General robotics providers (${n.general.providers}) are listed in the directory and left out of every figure here.` : ''}</p></div>
 <div class="ov-grid">
 <div class="panel ov"><div class="panel-h"><p class="eyebrow">All ${n.providers} records</p><h3>What the evidence is</h3></div>${bars(groups, n.providers, { note: `Kinds of evidence, not a ranking. ${st.exception.count} requested specialist exception and ${st.unconfirmed.count} records with unconfirmed humanoid scope are shown in grey and are not humanoid providers.` })}</div>
 <div class="panel ov"><div class="panel-h"><p class="eyebrow">${n.humanoid} humanoid-specific providers</p><h3>Roles</h3></div>${bars(sorted(n.roles), n.humanoid, { note: 'From the Roles cell. A provider can hold several roles.' })}</div>
@@ -300,7 +301,7 @@ ${projectMatchBlock(p, atlas)}
 </li>`;
 }
 function directory(atlas, companyPath) {
-  const { counted, others } = sortProviders(atlas);
+  const { counted, others, general } = sortProviders(atlas);
   return `<section class="atlas-sec" id="directory" aria-labelledby="directory-h">
 <div class="sec-h"><h2 id="directory-h">Directory</h2><p>Every provider we track, with its evidence stage, roles, platforms, stated service coverage and named project as recorded. Each has a full profile with services, software, support, delivery, limitations and sources.</p></div>
 ${filterForm(atlas)}
@@ -315,7 +316,10 @@ ${filterForm(atlas)}
 <ul class="ips" data-list="counted">${counted.map((p) => card(p, atlas, companyPath)).join('')}</ul>
 <h3 class="ip-lh" data-list="others">Listed, not counted as humanoid providers <span class="dim">(${others.length})</span></h3>
 <p class="ip-note" data-list="others">CA3 is a specialist exception included at the editor’s request: provider-reported simulated tests only, no humanoid validation and no completed humanoid integration. Bumerania, Amerevo and RH Bots are earlier records kept for continuity; the reviewed sources do not establish humanoid work.</p>
-<ul class="ips" data-list="others">${others.map((p) => card(p, atlas, companyPath)).join('')}</ul>
+<ul class="ips" data-list="others">${others.map((p) => card(p, atlas, companyPath)).join('')}</ul>${general.length ? `
+<h3 class="ip-lh" data-list="general">General robotics providers <span class="dim">(${general.length})</span></h3>
+<p class="ip-note" data-list="general">Integrators, manufacturers, distributors and specialists that work with other robots. The reviewed sources establish no humanoid work, and nothing here suggests it. The Roles line says which kind of provider each one is.</p>
+<ul class="ips" data-list="general">${general.map((p) => card(p, atlas, companyPath)).join('')}</ul>` : ''}
 </div>
 <div class="empty" id="if-empty" hidden><p>No provider matches these filters.</p><button type="button" class="if-clear" data-clear>Clear filters</button></div>
 </section>`;
@@ -435,16 +439,17 @@ function compareSelected(atlas, companyPath) {
 // ---- capability comparison: services stated, one row per provider
 const SHORT = { assessment: 'Assess', design: 'Design', integration: 'Integrate', software: 'Software, AI', teleoperation: 'Teleop', pilots: 'Pilots, PoC', safety: 'Safety', training: 'Training', support: 'Support', operations: 'Operated' };
 function compare(atlas, companyPath) {
-  const { counted, others } = sortProviders(atlas);
+  const { counted, others, general } = sortProviders(atlas);
   const cols = atlas.vocab.services;
-  const row = (p) => `<tr ${dataAttrs(p, atlas)}><th scope="row">${companyPath(p.id) ? `<a href="${esc(companyPath(p.id))}">${esc(p.display_name)}</a>` : esc(p.display_name)}${p.status !== 'humanoid' ? ` <span class="dim">(${p.status === 'exception' ? 'exception' : 'unconfirmed'})</span>` : ''}</th>${cols.map((c) => (p.tags.services.includes(c.id) ? '<td class="y"><span aria-hidden="true">●</span><span class="sr">Stated</span></td>' : '<td class="n"><span aria-hidden="true">·</span><span class="sr">Not stated</span></td>')).join('')}</tr>`;
+  const row = (p) => `<tr ${dataAttrs(p, atlas)}><th scope="row">${companyPath(p.id) ? `<a href="${esc(companyPath(p.id))}">${esc(p.display_name)}</a>` : esc(p.display_name)}${p.status !== 'humanoid' ? ` <span class="dim">(${p.status === 'exception' ? 'exception' : p.status === 'general' ? 'general robotics' : 'unconfirmed'})</span>` : ''}</th>${cols.map((c) => (p.tags.services.includes(c.id) ? '<td class="y"><span aria-hidden="true">●</span><span class="sr">Stated</span></td>' : '<td class="n"><span aria-hidden="true">·</span><span class="sr">Not stated</span></td>')).join('')}</tr>`;
   return `<section class="atlas-sec" id="compare" aria-labelledby="compare-h">
 <div class="sec-h"><h2 id="compare-h">Services stated, all providers</h2><p>Which services each provider states, read from its Services, Support, Teleoperation and Delivery model cells. ● means the provider states it; a dot means the cells do not. Stated is not proven: the profile shows the exact words, the evidence stage and the limitations. Follows the directory filters.</p></div>
 <div class="cmp-wrap" role="region" aria-labelledby="compare-cap" tabindex="0">
 <table class="cmp-t"><caption id="compare-cap" class="sr">Services stated by each provider</caption>
 <thead><tr><th scope="col">Provider</th>${cols.map((c) => `<th scope="col" title="${esc(c.label)}"><span aria-hidden="true">${esc(SHORT[c.id] ?? c.label)}</span><span class="sr">${esc(c.label)}</span></th>`).join('')}</tr></thead>
 <tbody>${counted.map(row).join('')}</tbody>
-<tbody class="cmp-others"><tr class="cmp-sep"><th scope="rowgroup" colspan="${cols.length + 1}">Listed, not counted as humanoid providers</th></tr>${others.map(row).join('')}</tbody>
+<tbody class="cmp-others"><tr class="cmp-sep"><th scope="rowgroup" colspan="${cols.length + 1}">Listed, not counted as humanoid providers</th></tr>${others.map(row).join('')}</tbody>${general.length ? `
+<tbody class="cmp-others"><tr class="cmp-sep"><th scope="rowgroup" colspan="${cols.length + 1}">General robotics providers, no humanoid scope established</th></tr>${general.map(row).join('')}</tbody>` : ''}
 </table></div>
 </section>`;
 }
@@ -454,7 +459,7 @@ function projects(atlas, companyPath, casePath) {
   const name = (id) => atlas.providers.find((p) => p.id === id)?.display_name ?? id;
   const link = (id) => (companyPath(id) ? `<a href="${esc(companyPath(id))}">${esc(name(id))}</a>` : esc(name(id)));
   const items = atlas.projects.map((pr) => `<li class="pj" id="project-${esc(pr.id)}">
-<p class="eyebrow">${esc(pr.type_label)}</p>
+<p class="eyebrow">${esc(pr.type_label)}${pr.scope === 'general' ? ' · other robots, not a humanoid project' : ''}</p>
 <h3>${esc(pr.name)}</h3>
 ${pr.summary ? `<p>${esc(pr.summary)}</p>` : ''}
 <dl class="ip-kv"><dt>${pr.providers.length > 1 ? 'Providers and roles' : 'Provider and role'}</dt><dd>${pr.providers.map((x) => `${link(x.id)}: ${esc(x.role)}`).join('<br>')}</dd>
@@ -464,7 +469,7 @@ ${pr.dossier ? `<details class="pj-d"><summary>Project dossier: participants, si
 </li>`).join('');
   const n = atlas.counts;
   return `<section class="atlas-sec" id="projects" aria-labelledby="projects-h">
-<div class="sec-h"><h2 id="projects-h">Named projects and collaborations</h2><p>${projectCountSentence(atlas)} Pilot and proof-of-concept results are not production results.</p></div>
+<div class="sec-h"><h2 id="projects-h">Named projects and collaborations</h2><p>${projectCountSentence(atlas)}${n.general?.projects ? ` ${n.general.projects} more by general robotics providers ${n.general.projects === 1 ? 'is' : 'are'} listed below, labelled and not in that count.` : ''} Pilot and proof-of-concept results are not production results.</p></div>
 <ul class="pjs">${items}</ul>
 </section>`;
 }
@@ -475,7 +480,7 @@ function method(atlas) {
 <ul class="fine">
 <li><b>Source.</b> Our research on integrators: ${atlas.source.rows} providers, ${atlas.source.columns} fields each, reviewed ${esc([...new Set(atlas.providers.map((p) => p.fields.reviewed_at))].join(', '))}. Values appear as the sources state them; nothing is filled in or recalculated. Data as of ${esc(String(atlas.snapshot ?? '').slice(0, 10))}.</li>
 <li><b>Claims, not verified results.</b> Most records are provider or partner statements. Each profile shows its verification note and limitations next to the claims, with its sources.</li>
-<li><b>Who counts.</b> ${atlas.counts.humanoid} providers show explicit humanoid work or a humanoid offering. That is not ${atlas.counts.humanoid} validated production integrators: the evidence chart shows what kind of evidence each record has. CA3 (requested specialist exception, simulated tests only) and three historical records with unconfirmed humanoid scope are listed but never counted.</li>
+<li><b>Who counts.</b> ${atlas.counts.humanoid} providers show explicit humanoid work or a humanoid offering. That is not ${atlas.counts.humanoid} validated production integrators: the evidence chart shows what kind of evidence each record has. CA3 (requested specialist exception, simulated tests only) and three historical records with unconfirmed humanoid scope are listed but never counted.${atlas.counts.general ? ` ${atlas.counts.general.providers} general robotics providers are listed apart: other robots, no humanoid work established, and left out of the humanoid figures and of the totals on this page.` : ''}</li>
 <li><b>Evidence groups.</b> ${atlas.groups.map((g) => `${esc(g.label)}: ${esc(g.explanation)}`).join(' ')} Each provider’s group cites a phrase of its own Evidence stage cell.</li>
 <li><b>Tags.</b> Roles, services, platforms, sectors and service territory are read from the cells with fixed word lists. A term outside the lists is not tagged, and the full cell is always shown. Service territory comes only from the Service coverage cell, never from a headquarters or a project location.</li>
 <li><b>Offered is not delivered.</b> A service in the Services cell is an offer. A delivered project appears only under Named project and in the projects list, with its evidence stage.</li>
@@ -501,7 +506,8 @@ export function renderIntegratorsCategory(atlas, { companyPath, casePath, index,
 <p class="lede">Who can deliver humanoid integration, software, training and support, on which platforms, in which territory and with what evidence. Every provider with its sources and limitations.</p>
 <dl class="atlas-counts">
 <div><dt>Providers listed</dt><dd>${n.providers}</dd></div>
-<div><dt>Humanoid-specific</dt><dd>${n.humanoid}</dd></div>
+<div><dt>Humanoid-specific</dt><dd>${n.humanoid}</dd></div>${n.general ? `
+<div><dt>General robotics, listed apart</dt><dd>${n.general.providers}</dd></div>` : ''}
 <div><dt>Named projects and collaborations</dt><dd>${n.named_projects ?? atlas.projects.length}</dd></div>
 <div><dt>Publish a price</dt><dd>${n.priced ?? atlas.coverage.find((c) => c.field === 'pricing').established}<small> of ${n.providers}</small></dd></div>
 </dl>

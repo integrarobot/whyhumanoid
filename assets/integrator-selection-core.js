@@ -81,7 +81,8 @@ export async function selectIntegrators(knowledge,raw,{sourceChecks=[],providerI
     const relevant=caps.filter(c=>taskMatch(c,brief.task)), related=projects.filter(pr=>taskMatch(pr,brief.task));
     const sourceReview=checks.filter(c=>c.provider_id===p.id);
     const reasons=[];
-    if(p.status!=='humanoid')reasons.push('Humanoid scope is unconfirmed or an explicit catalogue exception.');
+    if(p.status==='general')reasons.push('General robotics provider: no humanoid scope is established in the reviewed sources.');
+    else if(p.status!=='humanoid')reasons.push('Humanoid scope is unconfirmed or an explicit catalogue exception.');
     if(!p.tags.roles.some(r=>['integration','engineering','software','operations'].includes(r))&&!caps.some(c=>['lead','oem','specialist'].includes(c.delivery_kind)))reasons.push('Only supply or another role is recorded; integration responsibility is not established.');
     if(!relevant.length&&!related.length)reasons.push('No evidence for this task is recorded. A broader task family or sector is insufficient.');
     const offered=relevant.filter(c=>['offered','documented'].includes(c.task_status));

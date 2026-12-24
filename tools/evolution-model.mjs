@@ -256,7 +256,9 @@ function components(hw, review) {
   };
 }
 
-function integrators(atlas, review) {
+function integrators(source, review) {
+  // Dated humanoid integration evidence: general robotics providers and their projects are counted elsewhere.
+  const atlas = { ...source, providers: source.providers.filter((p) => p.status !== 'general'), projects: source.projects.filter((p) => p.scope !== 'general') };
   const r = review.integrators;
   const snapshot = isoOf(atlas.snapshot);
   const byId = new Map(atlas.providers.map((p) => [p.id, p]));
