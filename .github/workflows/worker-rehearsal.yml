@@ -1,0 +1,79 @@
+name: Worker rehearsal (no traffic)
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        required: true
+        type: string
+        description: Reviewed main SHA
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: worker-release
+  cancel-in-progress: false
+env:
+  EXPECT: ${{ inputs.sha }}
+  WRANGLER_SEND_METRICS: 'false'
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main' && github.repository == 'integrarobot/whyhumanoid' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: worker-test
+    env:
+      TARGET_ENV: test
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require approved head and green push CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED: ${{ vars.APPROVED_WORKER_SHA }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECT" =~ ^[0-9a-f]{40}$ && "$EXPECT" == "$APPROVED" && "$EXPECT" == "$GITHUB_SHA" ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECT" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$EXPECT" ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=$EXPECT" |
+            jq -e --arg sha "$EXPECT" '.workflow_runs[0] | .head_sha==$sha and .conclusion=="success"' >/dev/null
+      - name: Rebuild and verify Wrangler request
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/tool" --no-audit --no-fund node@22.24.0 esbuild@0.27.7 wrangler@4.168.0
+          export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
+          (cd server && npm ci --no-audit --no-fund)
+          node --test ops/cloud/*.test.mjs
+          bash ops/cloud/build.sh "$TARGET_ENV" | tee -a "$GITHUB_STEP_SUMMARY"
+  production:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.repository == 'integrarobot/whyhumanoid' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: worker-production
+    env:
+      TARGET_ENV: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require approved head and green push CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED: ${{ vars.APPROVED_WORKER_SHA }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECT" =~ ^[0-9a-f]{40}$ && "$EXPECT" == "$APPROVED" && "$EXPECT" == "$GITHUB_SHA" ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECT" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$EXPECT" ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=$EXPECT" |
+            jq -e --arg sha "$EXPECT" '.workflow_runs[0] | .head_sha==$sha and .conclusion=="success"' >/dev/null
+      - name: Rebuild and verify Wrangler request
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/tool" --no-audit --no-fund node@22.24.0 esbuild@0.27.7 wrangler@4.168.0
+          export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
+          (cd server && npm ci --no-audit --no-fund)
+          node --test ops/cloud/*.test.mjs
+          bash ops/cloud/build.sh "$TARGET_ENV" | tee -a "$GITHUB_STEP_SUMMARY"
