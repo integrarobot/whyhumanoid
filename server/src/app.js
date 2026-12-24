@@ -757,11 +757,6 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       /^\/v1\/admin\/import$/,
       async (request, now) => {
         const claims = await requireImportAuth(request, now);
-        if (config.guardWorkbook && (!claims || claims.ref !== 'refs/heads/main' ||
-            claims.run_attempt !== '1' || claims.event_name !== 'workflow_dispatch' ||
-            typeof claims.run_id !== 'string' || !/^[1-9][0-9]*$/.test(claims.run_id) ||
-            typeof claims.sha !== 'string' || !/^[a-f0-9]{40}$/.test(claims.sha) ||
-            !config.workbookId)) throw new HttpError(403, 'import_not_admitted');
         if (!importNow) throw new HttpError(503, 'import_not_configured');
         const accessToken = request.headers.get('x-google-access-token') || undefined;
         // Optional body: the reviewed relations config (node tools/relations.mjs --config). Counts only come back.
@@ -787,11 +782,17 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         if ('dataset_ids' in body && !('datasets' in body)) throw new HttpError(400, 'dataset_ids_require_scope');
         if ('dataset_ids' in body && (!Array.isArray(body.dataset_ids) || !body.dataset_ids.length || body.dataset_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_dataset_ids');
         const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null, benchmarkIds: 'benchmark_ids' in body ? body.benchmark_ids : null, ...('humanoid_ids' in body ? { humanoidIds: body.humanoid_ids } : {}), ...('dataset_ids' in body ? { datasetIds: body.dataset_ids } : {}) } : null;
+        // Import admission (ops/publication/README.md), off unless IMPORT_ADMISSION is "on": an import that touches a
+        // dataset in import_guard_scopes needs the approved reservation of this exact run. Any other scope is untouched.
+        // The database triggers of migration 0019 hold the same rule even when this check is off.
         let ticket;
-        if (config.guardWorkbook) {
-          if (!accessToken || !['["deployments","entities","evidence-links"]', '["deployment-updates"]'].includes(JSON.stringify(scoped?.datasets))) {
-            throw new HttpError(403, 'import_not_admitted');
-          }
+        const guarded = config.guardWorkbook
+          ? (await db.prepare('SELECT dataset FROM import_guard_scopes').all()).results.map((r) => r.dataset) : [];
+        if (guarded.length && (!scoped || scoped.datasets.some((d) => guarded.includes(d)))) {
+          if (!scoped || !accessToken || !config.workbookId || !claims || claims.ref !== 'refs/heads/main' ||
+              claims.run_attempt !== '1' || claims.event_name !== 'workflow_dispatch' ||
+              typeof claims.run_id !== 'string' || !/^[1-9][0-9]*$/.test(claims.run_id) ||
+              typeof claims.sha !== 'string' || !/^[a-f0-9]{40}$/.test(claims.sha)) throw new HttpError(403, 'import_not_admitted');
           ticket = await db.prepare(`UPDATE import_admission SET state='pending'
             WHERE generation=(SELECT MAX(generation) FROM import_admission)
             AND state='ready' AND environment=? AND run=? AND sha=? AND body_hash=? AND source_hash=?

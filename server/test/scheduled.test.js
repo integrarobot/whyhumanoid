@@ -1,5 +1,5 @@
 // Scheduled triggers (2 Dec 2026): the dedicated Why Humanoid? Daily cron runs only the bounded newsletter retry; every
-// other trigger keeps its earlier behaviour (the reports outbox on every trigger, no scheduled imports).
+// other trigger keeps its earlier behaviour (the reports outbox on every trigger, the import only on IMPORT_CRON).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -25,11 +25,12 @@ test('the newsletter cron runs only the newsletter retry: never the outbox or an
   assert.deepEqual(await run(NEWSLETTER_RETRY_CRON, { IMPORT_CRON: '0 3 * * *' }), ['newsletter']);
 });
 
-test('every other trigger keeps its earlier behaviour: the outbox always, no scheduled imports, no newsletter retry', async () => {
+test('every other trigger keeps its earlier behaviour: the outbox always, the import only on IMPORT_CRON, no newsletter retry', async () => {
   assert.deepEqual(await run('0 * * * *'), ['outbox']);
   assert.deepEqual(await run(undefined), ['outbox']);
-  assert.deepEqual(await run('0 3 * * *', { IMPORT_CRON: '0 3 * * *' }), ['outbox']);
+  assert.deepEqual(await run('0 3 * * *', { IMPORT_CRON: '0 3 * * *' }), ['outbox', 'import']);
   assert.deepEqual(await run('0 4 * * *', { IMPORT_CRON: '0 3 * * *' }), ['outbox']);
+  assert.deepEqual(await run('0 3 * * *', { IMPORT_CRON: '0 3 * * *', IMPORT_ADMISSION: 'on' }), ['outbox'], 'with admission on, no scheduled import');
 });
 
 test('wrangler.toml lists separate newsletter and report crons in both environments', () => {

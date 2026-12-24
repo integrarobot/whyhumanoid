@@ -123,12 +123,11 @@ test('the admin import route runs the import with the Google token only for an a
   assert.equal(calls.length, 1);
 });
 
-import { readFileSync } from 'node:fs';
+import { installAdmission } from './admission-fixtures.js';
 import { sha256Hex } from '../src/crypto.js';
 async function admissionFixture() {
   const db = createTestDb();
-  for (const sql of readFileSync(new URL('../migrations/0019_import_admission.sql', import.meta.url),'utf8')
-    .split(/;\s*(?=CREATE TRIGGER|$)/)) if (sql.trim()) await db.prepare(sql).run();
+  await installAdmission(db);
   const body = JSON.stringify({datasets:['deployments','entities','evidence-links'], dry_run:false});
   const sha = 'a'.repeat(40);
   await db.prepare(`INSERT INTO import_admission
@@ -145,7 +144,7 @@ async function admissionFixture() {
         await db.batch([
           db.prepare("INSERT INTO import_runs(id,started_at,status) VALUES('fx',1,'running')"),
           db.prepare("UPDATE import_admission SET import_id='fx' WHERE generation=? AND state='pending'").bind(scope.generation),
-          db.prepare("UPDATE import_runs SET status='succeeded' WHERE id='fx'"),
+          db.prepare(`UPDATE import_runs SET status='succeeded', counts='{"scoped":["deployments"]}' WHERE id='fx'`),
         ]);
         if (lose) throw Error('simulated dropped result');
         return {ok:true,runId:'fx'};
@@ -180,7 +179,7 @@ test('an already running old batch rolls back including its first write',async()
   const {db}=await admissionFixture();
   await assert.rejects(db.batch([
     db.prepare("INSERT INTO import_runs(id,started_at,status) VALUES('old',1,'running')"),
-    db.prepare("UPDATE import_runs SET status='succeeded' WHERE id='old'"),
+    db.prepare(`UPDATE import_runs SET status='succeeded', counts='{"scoped":["deployments"]}' WHERE id='old'`),
   ]),/stale import/);
   assert.equal(await db.prepare("SELECT id FROM import_runs WHERE id='old'").first(),null);
 });
