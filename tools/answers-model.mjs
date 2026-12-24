@@ -209,7 +209,8 @@ function spainAnswer(input, review, problems) {
   const listings = humanoidSpanish.map(listing).sort((a, b) => a.robot.name.localeCompare(b.robot.name) || a.spain.localeCompare(b.spain) || a.seller.localeCompare(b.seller) || a.id.localeCompare(b.id));
   // Providers: every Integrators provider whose territory tags or SERVICE COVERAGE mention Spain needs a reviewed basis.
   const reviewed = review.spain_providers ?? {};
-  const mentions = input.integrators.providers.filter((p) => (p.tags?.territories ?? []).includes('spain') || /spain/i.test(p.fields?.service_coverage ?? ''));
+  // General robotics providers answer another question: this page is about humanoid robots.
+  const mentions = input.integrators.providers.filter((p) => p.status !== 'general').filter((p) => (p.tags?.territories ?? []).includes('spain') || /spain/i.test(p.fields?.service_coverage ?? ''));
   for (const p of mentions) if (!reviewed[p.id]) problems.push(`spain_providers: ${p.id} mentions Spain in its service coverage but has no reviewed basis`);
   for (const id of Object.keys(reviewed)) if (!mentions.some((p) => p.id === id)) problems.push(`spain_providers: ${id} no longer mentions Spain or is not in the Integrators snapshot`);
   const providers = mentions.filter((p) => reviewed[p.id]).map((p) => {

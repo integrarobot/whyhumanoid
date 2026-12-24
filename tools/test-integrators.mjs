@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import './test-integrator-project-filters.mjs';
+import './test-integrators-general.mjs';
 // Integrators acceptance (24 Nov 2026), on the committed snapshot and the built pages: every provider id survives with
 // its 26 fields, the counting rule holds (CA3 and the unconfirmed records listed, never counted), the shared Novares
 // project is one project, each provider has one free profile page with its sources and unknowns, the earlier
@@ -43,7 +44,8 @@ test('the counting rule: CA3 and Robotnik are specialist exceptions; unconfirmed
   const st = Object.fromEntries(atlas.statuses.map((s) => [s.id, s]));
   assert.deepEqual(st.exception.ids, ['int_ca3', 'int_robotnik']);
   assert.deepEqual([...st.unconfirmed.ids].sort(), ['int_amerevo', 'int_bumerania', 'int_rh_bots']);
-  assert.equal(atlas.counts.humanoid, atlas.providers.length - st.exception.ids.length - st.unconfirmed.ids.length);
+  assert.equal(atlas.counts.humanoid, atlas.providers.length - st.exception.ids.length - st.unconfirmed.ids.length - (st.general?.ids.length ?? 0));
+  assert.equal(atlas.counts.providers, atlas.providers.length - (st.general?.ids.length ?? 0), 'general robotics providers are counted apart');
   assert.equal(byId.get('int_ca3').group, 'simulation');
   assert.equal(byId.get('int_robotnik').group, 'mobile_manipulation_specialist');
   for (const id of st.unconfirmed.ids) assert.equal(byId.get(id).group, 'unconfirmed');

@@ -221,7 +221,7 @@ export function qualifyShortlist(c, { providers, capabilities, projects }) {
     const caps = capsOf(p.id, capabilities);
     const projs = projectsOf(p.id, projects);
     const gates = {
-      catalogue_status: p.status === 'humanoid' ? { result: 'pass' } : { result: 'fail', note: p.status === 'exception' ? 'Requested specialist exception: never an option.' : 'Humanoid scope unconfirmed: never an option.' },
+      catalogue_status: p.status === 'humanoid' ? { result: 'pass' } : { result: 'fail', note: p.status === 'exception' ? 'Requested specialist exception: never an option.' : p.status === 'general' ? 'General robotics provider: no humanoid scope established; search it apart when another robot class is recommended.' : 'Humanoid scope unconfirmed: never an option.' },
       role: roleGate(p, caps, projs, c, prereq),
       territory: territoryGate(p, caps, c, services),
       platform: platformGate(p, caps, projs, c, prereq),

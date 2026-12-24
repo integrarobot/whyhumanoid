@@ -12,6 +12,9 @@
 //   text with fixed vocabularies. A term outside the vocabulary is not tagged; the cell is always shown in full.
 // - Counting rule (Javier, 24 Nov 2026): CATALOG STATUS decides who counts as a humanoid-specific provider. The
 //   requested specialist exception (CA3) and the records whose humanoid scope is unconfirmed never do.
+// - General robotics (24 Dec 2026): a provider of other robots (arms, AMRs, warehouse systems) has its own status and is
+//   counted apart from every earlier figure. Its three humanoid cells must say that nothing is established: general
+//   robotics work is never evidence of humanoid work, and a provider with humanoid evidence has another status.
 
 export const INTEGRATOR_HEADERS = Object.freeze([
   'NAME', 'URL', 'DESCRIPTION', 'PROVIDER ID', 'CANONICAL NAME', 'ROLES', 'EVIDENCED LOCATION', 'SERVICE COVERAGE',
@@ -40,13 +43,17 @@ export const CATALOG_STATUS = Object.freeze({
   'Requested specialist exception; exclude from validated humanoid-provider counts': 'exception',
   'Existing adjacent record; humanoid eligibility unconfirmed': 'unconfirmed',
   'Existing record; current humanoid scope needs reconfirmation': 'unconfirmed',
+  'General robotics provider; no humanoid scope established': 'general',
 });
 
 export const STATUS_CLASSES = Object.freeze({
   humanoid: { label: 'Humanoid-specific provider', short: 'Humanoid-specific', note: 'Explicit humanoid work or offering in reviewed sources. Not a validation of production results.' },
   exception: { label: 'Requested specialist exception', short: 'Specialist exception', note: 'Included at the editor’s request as a specialist exception. Not counted as a humanoid provider.' },
   unconfirmed: { label: 'Humanoid scope unconfirmed', short: 'Scope unconfirmed', note: 'Not counted as a humanoid provider.' },
+  general: { label: 'General robotics provider', short: 'General robotics', note: 'Works with other robots; the reviewed sources establish no humanoid work. Listed and counted apart from humanoid providers.' },
 });
+// The cells that speak of humanoid work. For a general robotics provider each must be a "Not established…" statement.
+export const HUMANOID_CELLS = Object.freeze(['humanoid_platforms', 'humanoid_claim_status', 'humanoid_project']);
 
 const ID = /^int_[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -76,6 +83,7 @@ export function selectIntegrators(values) {
     for (const u of sourceUrls(d.source_urls)) if (!HTTP.test(u)) throw new Error(`${where}: a source is not an http(s) address`);
     if (!DATE.test(d.reviewed_at)) throw new Error(`${where}: reviewed date "${d.reviewed_at}" is not YYYY-MM-DD`);
     if (!CATALOG_STATUS[d.catalog_status]) throw new Error(`${where}: catalogue status "${d.catalog_status}" is not reviewed in server/src/integrators/catalogue.js`);
+    if (CATALOG_STATUS[d.catalog_status] === 'general') for (const f of HUMANOID_CELLS) if (!d[f] || !isUnknown(d[f])) throw new Error(`${where}: ${FIELD_LABELS[f]} must say "Not established…" for a general robotics provider; humanoid evidence needs another catalogue status`);
     rows.push({ sheetRow, row });
   });
   if (!rows.length) throw new Error('Integrators: no provider rows');

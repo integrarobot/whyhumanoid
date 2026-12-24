@@ -4,6 +4,8 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { T0, createTestDb, fixtureWorkbook, setup } from './helpers.js';
 import { runImport } from '../src/import/run.js';
 import { INTEGRATOR_FIELDS, INTEGRATOR_HEADERS, displayName, isUnknown, sourceUrls, statusClass, tagsOf } from '../src/integrators/catalogue.js';
@@ -103,4 +105,32 @@ test('tags come from the cells: territory from service coverage only, negated cl
   assert.ok(!isUnknown('Spain; Portugal'));
   assert.equal(statusClass({ catalog_status: 'Requested specialist exception; exclude from validated humanoid-provider counts' }), 'exception');
   assert.equal(INTEGRATOR_HEADERS.length, 26);
+});
+
+test('a general robotics provider: imported with the same 26 fields, served alike by HTTP and MCP, refused with a humanoid claim', async () => {
+  const col = (f) => INTEGRATOR_FIELDS.indexOf(f);
+  const workbook = (over = {}) => {
+    const values = fixtureWorkbook();
+    const row = [...values.Integrators[3]];
+    const cells = { name: 'Fixture Cells', url: 'https://fixture-cells.example.com/', provider_id: 'int_fixture_cells', canonical_name: 'Fixture Cells', roles: 'Independent system integrator', humanoid_platforms: 'Not established in reviewed sources', humanoid_claim_status: 'Not established in reviewed sources', humanoid_project: 'Not established in reviewed sources', catalog_status: 'General robotics provider; no humanoid scope established', ...over };
+    for (const [f, v] of Object.entries(cells)) row[col(f)] = v;
+    values.Integrators.push(row);
+    return values;
+  };
+  const refused = await runImport(createTestDb(), workbook({ humanoid_platforms: 'Unitree G1' }), T0).catch((e) => ({ ok: false, error: e.message }));
+  assert.equal(refused.ok, false);
+  assert.match(refused.error, /general robotics provider/);
+
+  const ctx = await setup();
+  assert.equal((await runImport(ctx.db, workbook(), T0 + 60)).ok, true);
+  const http = (await (await ctx.call('GET', '/v1/datasets/integrators')).json()).rows.find((r) => r.provider_id === 'int_fixture_cells');
+  assert.equal(statusClass(http), 'general');
+  for (const f of INTEGRATOR_FIELDS) assert.ok(f in http, f);
+  const client = new Client({ name: 'test-agent', version: '1.0.0' });
+  await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), {
+    fetch: async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: Object.fromEntries(new Headers(init.headers).entries()) }),
+  }));
+  const mcp = JSON.parse((await client.callTool({ name: 'get_rows', arguments: { table: 'integrators', limit: 50 } })).content[0].text).rows.find((r) => r.provider_id === 'int_fixture_cells');
+  await client.close();
+  for (const f of INTEGRATOR_FIELDS) assert.equal(mcp[f], http[f], f);
 });
