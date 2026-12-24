@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261224-1628-plan-k15-tipo-ciudad",
+  "tarea": "Completar el cuarto plan con el tipo de robot y la ciudad de K15 (fase 1)",
+  "origen": "Encargo de Javier del 24/12/2026",
+  "fecha": "2026-12-24T16:28:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Cuarto plan actualizado con la noticia de IT之家: K15 es un semihumanoide de dos brazos sobre ruedas y las dos tiendas están en Pekín, sin direcciones. No añade registros ni hitos.",
+    "La carga privada anterior del cuarto plan queda sustituida. Los otros tres planes no cambian.",
+    "Propuesta la clasificación del robot para aplicarla al publicar."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador con los cuatro planes",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1132"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin escritura en el maestro, importación D1 ni publicación."
+  ],
+  "verificaciones": [
+    "Los dos originales recuperados por Codex coinciden con su SHA-256 y se han leído.",
+    "Plan de 170 celdas, todas privadas: contrato válido y 0 conflictos sobre el resultado simulado de los tres anteriores.",
+    "Simulación de los cuatro planes: de 410 a 441 casos, de 857 a 892 registros y de 385 a 418 hitos, con las filas previas intactas y sin problemas de historial."
+  ],
+  "pendientes": [
+    "Turno exclusivo de escritura y recibo de Codex; Atlas HMGMA va primero.",
+    "La visita de CHINASHOP sigue excluida."
+  ],
+  "siguiente_accion": "Codex confirma el turno y el orden; entonces se fijan las filas y se repite la revisión antes de escribir."
+}
