@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './test-integrator-project-filters.mjs';
 // Integrators acceptance (24 Nov 2026), on the committed snapshot and the built pages: every provider id survives with
 // its 26 fields, the counting rule holds (CA3 and the unconfirmed records listed, never counted), the shared Novares
 // project is one project, each provider has one free profile page with its sources and unknowns, the earlier
