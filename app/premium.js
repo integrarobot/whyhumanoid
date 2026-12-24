@@ -4145,7 +4145,7 @@
     else if (tab === 'context') body = plContextHtml();
     else if (tab === 'tasks') body = `${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
     else if (tab === 'requirements') body = `${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
-    else if (tab === 'diagnostic') body = await plDiagnosticHtml();
+    else if (tab === 'diagnostic') body = (open ? '<details id="transfer-v1" class="panel"><summary>3D · Conceptual mobile transfer / Transporte móvil conceptual</summary><div></div></details>' : '') + await plDiagnosticHtml();
     else if (tab === 'plan') body = plPlanHtml();
     else if (tab === 'options') body = `<h3>Integrator selection</h3><p>Prepare a source-linked proposal for this case. Review and confirm before saving candidate options. <a href="/integrators/#integrator-selection">Start from the public directory</a>.</p><div id="pl-integrator-selection"></div>${plAgenteComparison()}<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
     else if (tab === 'suppliers') body = pcHtml();
@@ -4180,6 +4180,19 @@
     if (tab === 'overview' || (tab === 'options' && open)) wlPlanMount(c.name, plUrl(tab));
     if(tab === 'context' && PL.model.agent_intake_enabled && PL.view.planner.active) plMediaMount(id);
     if (tab === 'evidence' && open) pvMount(id);
+    if (tab === 'diagnostic' && open) {
+      const replay = document.getElementById('transfer-v1');
+      const assumptions = plItems('assumption');
+      replay.addEventListener('toggle', async () => {
+        if (!replay.open || replay.dataset.loaded) return;
+        replay.dataset.loaded = 'true';
+        const host = replay.querySelector('div');
+        try {
+          const module = await import('/simulators/assets/transfer-view.js?v=1');
+          if (host.isConnected && PL.id === id) module.mount(host, assumptions);
+        } catch { host.textContent = '3D unavailable. Check WebGL support.'; }
+      });
+    }
     if (tab === 'physics' && open && PL.model.physical_simulation_enabled) phMount(id);
     plAsstMount(id, tab, asstKeep);
     plRestore(typing);

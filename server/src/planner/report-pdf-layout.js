@@ -248,9 +248,13 @@ export async function makeReportLayout({ date, releaseId, language }) {
     }
     for (const [label, url, x] of [
       [AGENTE_LINK, AGENTE_URL, MARGIN],
-      ...(caseId ? [['Open the private Planner case', `https://whyhumanoid.com/app/#planner/${encodeURIComponent(caseId)}/diagnostic`, MARGIN + BODY / 2]] : []),
+      ...(caseId ? [['Private Planner / 3D transfer', `https://whyhumanoid.com/app/#planner/${encodeURIComponent(caseId)}/diagnostic`, MARGIN + BODY / 2]] : []),
     ]) {
       text(p, label, x, 94, { face: 'strong', size: 11, color: palette.amber });
+      if (caseId && x > MARGIN) {
+        text(p, 'Concept only. Current case settings or synthetic example.', MARGIN, 72, { size: 9 });
+        text(p, 'Check source, envelope and physical test list in Diagnostic. No validated cycle.', MARGIN, 59, { size: 9 });
+      }
       annotate(p, x, 91, fonts.strong.widthOfTextAtSize(label, 11), 16, url);
     }
   }
