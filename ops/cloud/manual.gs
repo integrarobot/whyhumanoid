@@ -1,27 +1,54 @@
-// Bound ONLY to a new, owner-only, synthetic spreadsheet. Advanced Sheets API v4.
-// No triggers. No production destination parameter. Script Properties configured out of band.
-function manualCopy() {
-  const props=PropertiesService.getScriptProperties()
-  const book=SpreadsheetApp.getActiveSpreadsheet()
-  const owner=Session.getActiveUser().getEmail()
-  if (!owner || owner!==Session.getEffectiveUser().getEmail() ||
-      owner!==book.getOwner().getEmail() || book.getEditors().some(u=>u.getEmail()!==owner) ||
-      book.getId()!==props.getProperty('fixtureId') || book.getName()!=='WH-SYNTHETIC-ONLY' ||
-      book.getSheets().length!==1 || book.getSheets()[0].getName()!=='Synthetic') throw Error('fixture only')
-  const ids=['atlas-fixture','robot-fixture']
-  const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify(['fixture-v1',ids]))
-    .map(x=>(x&255).toString(16).padStart(2,'0')).join('')
-  const marker=JSON.stringify({digest,ids})
-  const read=()=>Sheets.Spreadsheets.Values.get(book.getId(),'Synthetic!A1:C1',{valueRenderOption:'FORMULA'}).values?.[0] || []
-  const io={
-    epoch:'fixture-v1',count:2,validateAndHash:()=>digest,
-    read:()=>{const row=read();return ids.map((x,i)=>row[i]===x?'after':(row[i]??'')===''?'before':'conflict')},
-    receipt:()=>{const m=read()[2]??'';return m===marker?digest:m===''?'':'conflict'},
-    atomicBatch:()=>Sheets.Spreadsheets.batchUpdate({requests:[{updateCells:{
-      start:{sheetId:book.getSheets()[0].getSheetId(),rowIndex:0,columnIndex:0},
-      rows:[{values:[...ids,marker].map(stringValue=>({userEnteredValue:{stringValue}}))}],
-      fields:'userEnteredValue'
-    }}]},book.getId())
-  }
-  return advance(LockService.getScriptLock(),props,io,digest)
+// Bound ONLY to a new, empty, private spreadsheet of the owner named WH-SYNTHETIC-ONLY with one tab, Synthetic.
+// Advanced Sheets API v4. No trigger and no other destination. Run setUpFixture once, then manualCopy twice.
+var EPOCH = 'fixture-v1'
+var IDS = ['atlas-fixture', 'robot-fixture']
+
+function fixtureBook() {
+  var book = SpreadsheetApp.getActiveSpreadsheet()
+  var owner = Session.getActiveUser().getEmail()
+  if (!owner || owner !== Session.getEffectiveUser().getEmail() || owner !== book.getOwner().getEmail() ||
+      book.getEditors().some(function (u) { return u.getEmail() !== owner }) || book.getViewers().some(function (u) { return u.getEmail() !== owner }) ||
+      book.getName() !== 'WH-SYNTHETIC-ONLY' || book.getSheets().length !== 1 || book.getSheets()[0].getName() !== 'Synthetic') throw Error('fixture only')
+  return book
 }
+
+function fixtureDigest() {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, JSON.stringify([EPOCH, IDS]))
+    .map(function (x) { return (x & 255).toString(16).padStart(2, '0') }).join('')
+}
+
+/** Ties the script to this spreadsheet and creates the one-job queue. Refuses a used book or an existing queue. */
+function setUpFixture() {
+  var book = fixtureBook(), props = PropertiesService.getScriptProperties()
+  if (props.getProperty(QUEUE_KEY) || props.getProperty('fixtureId')) throw Error('already set up')
+  if (book.getSheets()[0].getLastRow() !== 0) throw Error('the tab is not empty')
+  var queue = createQueue(EPOCH, [{ batch: 'atlas-fixture', digest: fixtureDigest() }])
+  queue.localRetired = true // true by construction: no other writer knows this new spreadsheet
+  queue.enabled = true
+  props.setProperty('fixtureId', book.getId())
+  saveQueue(props, queue)
+  return report('ready')
+}
+
+function manualCopy() {
+  var book = fixtureBook(), props = PropertiesService.getScriptProperties()
+  if (book.getId() !== props.getProperty('fixtureId')) throw Error('fixture only')
+  var digest = fixtureDigest(), marker = JSON.stringify({ digest: digest, ids: IDS })
+  var row = function () { return (Sheets.Spreadsheets.Values.get(book.getId(), 'Synthetic!A1:C1', { valueRenderOption: 'FORMULA' }).values || [[]])[0] }
+  var io = {
+    epoch: EPOCH, count: IDS.length, validateAndHash: function () { return digest },
+    read: function () { var r = row(); return IDS.map(function (x, i) { return r[i] === x ? 'after' : (r[i] === undefined || r[i] === '') ? 'before' : 'conflict' }) },
+    receipt: function () { var m = row()[2] || ''; return m === marker ? digest : m === '' ? '' : 'conflict' },
+    atomicBatch: function () {
+      Sheets.Spreadsheets.batchUpdate({ requests: [{ updateCells: {
+        start: { sheetId: book.getSheets()[0].getSheetId(), rowIndex: 0, columnIndex: 0 },
+        rows: [{ values: IDS.concat(marker).map(function (v) { return { userEnteredValue: { stringValue: v } } }) }],
+        fields: 'userEnteredValue'
+      } }] }, book.getId())
+    }
+  }
+  return report(advance(LockService.getScriptLock(), props, io, digest))
+}
+
+// The editor shows only what is logged. Synthetic ids and a digest, nothing else.
+function report(result) { console.log(JSON.stringify(result)); return result }

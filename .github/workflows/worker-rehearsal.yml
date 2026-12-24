@@ -1,11 +1,15 @@
-name: Worker rehearsal (no traffic)
+# Manual release of the Worker, closed by default (ops/cloud/README.md). As shipped it rebuilds both bundles, checks them
+# byte for byte and stops: the release step is skipped unless the environment says WORKER_RELEASE_ENABLED = true, and
+# even then ops/cloud/live.mjs refuses until a reviewed pull request opens it. It never runs on its own.
+name: Worker release (rehearsal while closed)
+run-name: Worker ${{ inputs.sha }}
 on:
   workflow_dispatch:
     inputs:
       sha:
         required: true
         type: string
-        description: Reviewed main SHA
+        description: Reviewed commit of main, 40 characters
 permissions:
   contents: read
   actions: read
@@ -16,15 +20,34 @@ env:
   EXPECT: ${{ inputs.sha }}
   WRANGLER_SEND_METRICS: 'false'
 jobs:
-  test:
+  # No environment here: naming one that does not exist would make GitHub create it without protection.
+  preflight:
     if: github.ref == 'refs/heads/main' && github.repository == 'integrarobot/whyhumanoid' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - name: Both environments exist with the reviewed protection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ops/cloud/preflight.mjs
+  test:
+    needs: preflight
+    if: github.ref == 'refs/heads/main' && github.repository == 'integrarobot/whyhumanoid' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: worker-test
+    outputs:
+      receipt: ${{ steps.release.outputs.receipt }}
     env:
       TARGET_ENV: test
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - name: Require approved head and green push CI
@@ -38,24 +61,43 @@ jobs:
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$EXPECT" ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=$EXPECT" |
             jq -e --arg sha "$EXPECT" '.workflow_runs[0] | .head_sha==$sha and .conclusion=="success"' >/dev/null
-      - name: Rebuild and verify Wrangler request
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      # Locked versions and no install scripts, so no package runs code of its own before the release step.
+      - name: Install the pinned toolchain
+        run: |
+          npm ci --prefix ops/cloud/tool --ignore-scripts --no-audit --no-fund
+          npm ci --prefix server --ignore-scripts --no-audit --no-fund
+      - name: Tests, bundle rebuilt byte for byte, Wrangler dry run
         run: |
           set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/tool" --no-audit --no-fund node@22.24.0 esbuild@0.27.7 wrangler@4.168.0
-          export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
-          (cd server && npm ci --no-audit --no-fund)
           node --test ops/cloud/*.test.mjs
           bash ops/cloud/build.sh "$TARGET_ENV" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Release (closed)
+        id: release
+        if: vars.WORKER_RELEASE_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_RELEASE_TOKEN: ${{ secrets.CLOUDFLARE_RELEASE_TOKEN }}
+          RECEIPT_FILE: ${{ runner.temp }}/receipts.ndjson
+        run: node ops/cloud/live.mjs "$TARGET_ENV"
+      - name: Receipts (ids, hashes, status and time only)
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/receipts.ndjson" ]]; then cat "$RUNNER_TEMP/receipts.ndjson" >> "$GITHUB_STEP_SUMMARY"
+          else echo "No release: nothing was uploaded or activated for $TARGET_ENV." >> "$GITHUB_STEP_SUMMARY"; fi
   production:
     needs: test
     if: github.ref == 'refs/heads/main' && github.repository == 'integrarobot/whyhumanoid' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment: worker-production
     env:
       TARGET_ENV: production
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
       - name: Require approved head and green push CI
@@ -69,11 +111,32 @@ jobs:
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$EXPECT" ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=$EXPECT" |
             jq -e --arg sha "$EXPECT" '.workflow_runs[0] | .head_sha==$sha and .conclusion=="success"' >/dev/null
-      - name: Rebuild and verify Wrangler request
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      # Locked versions and no install scripts, so no package runs code of its own before the release step.
+      - name: Install the pinned toolchain
+        run: |
+          npm ci --prefix ops/cloud/tool --ignore-scripts --no-audit --no-fund
+          npm ci --prefix server --ignore-scripts --no-audit --no-fund
+      - name: Tests, bundle rebuilt byte for byte, Wrangler dry run
         run: |
           set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/tool" --no-audit --no-fund node@22.24.0 esbuild@0.27.7 wrangler@4.168.0
-          export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
-          (cd server && npm ci --no-audit --no-fund)
           node --test ops/cloud/*.test.mjs
           bash ops/cloud/build.sh "$TARGET_ENV" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Release (closed)
+        id: release
+        if: vars.WORKER_RELEASE_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_RELEASE_TOKEN: ${{ secrets.CLOUDFLARE_RELEASE_TOKEN }}
+          CLOUDFLARE_TEST_READ_TOKEN: ${{ secrets.CLOUDFLARE_TEST_READ_TOKEN }}
+          TEST_RECEIPT: ${{ needs.test.outputs.receipt }}
+          RECEIPT_FILE: ${{ runner.temp }}/receipts.ndjson
+        run: node ops/cloud/live.mjs "$TARGET_ENV"
+      - name: Receipts (ids, hashes, status and time only)
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/receipts.ndjson" ]]; then cat "$RUNNER_TEMP/receipts.ndjson" >> "$GITHUB_STEP_SUMMARY"
+          else echo "No release: nothing was uploaded or activated for $TARGET_ENV." >> "$GITHUB_STEP_SUMMARY"; fi
