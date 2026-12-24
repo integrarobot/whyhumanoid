@@ -10534,6 +10534,58 @@
         "Ecorobotix ARA at Agromacaj: classification still unresolved, as in the Nordline review."
       ],
       "next": "Runs after WP-20261224-pepper-moxi-fedex-01 has a receipt. Codex confirms the exclusive writer turn, prepares capacity and gives a receipt; then rebase if needed, review, merge, native write and readback."
+    },
+    {
+      "plan_id": "WP-20261224-espana-01",
+      "plan": "ops/weekly-update/plans/WP-20261224-espana-01.json",
+      "editions": [
+        "source:2019-04-03:hsbc-pepper-ny-2019",
+        "source:2019-03-07:hsbc-pepper-bh-2019",
+        "source:2019-03-12:hsbc-pepper-sea-2019",
+        "source:undated:endeavor-nursing-hp-2024",
+        "source:2022-01-26:fedex-dorabot-guangzhou",
+        "source:2022-12-21:fedex-sorting-spac-singapore",
+        "source:undated:fedex-motoman-memphis",
+        "source:2025-07-14:fedex-quikbot-sg"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 9,
+      "cells": 259,
+      "private_cells": 259,
+      "public_plan_sha256": "e8e51e22c95390e42c6cb5a49de345d6476ee3a8437b45d9b6064809da3158c6",
+      "private_payload": {
+        "sha256": "198bea6d813b38c29495f162257dfcfd4cef67e7e21c3660bf06e41f3303fa1b",
+        "channel": "Unshared Drive file; ID and SHA-256 delivered privately in the coordination conversation"
+      },
+      "scope": "Three new cases in Spain, five evidence records and four historical milestones. No existing record changes. Runs after the Pepper, Moxi and FedEx plan and the Nordline plan.",
+      "source_basis": "2026-12-23T18:17:46.708Z",
+      "preparation_required": true,
+      "preparation_request": {
+        "sheet": "Deployments",
+        "columns": "A:AU",
+        "slots": 5,
+        "history": {
+          "sheet": "Deployment Updates",
+          "columns": "A:Q",
+          "slots": 4
+        },
+        "reason": "Rows 886 to 890 and 413 to 416 are placeholders required by the plan format, not a reservation. They are rebased when Codex confirms the turn, after WP-20261223-atlas-hmgma-results-01, WP-20261224-pepper-moxi-fedex-01 and WP-20261224-nordline-01.",
+        "preserve": "All prior records, history, options and formatting. No change to other tabs."
+      },
+      "phase1_checks": {
+        "preflight": "259 cells to write, 0 conflicts, 0 already written",
+        "simulation": "On top of the two earlier plans: 436 to 439 cases, 884 to 889 records, 411 to 415 milestones; existing records unchanged; 0 history problems; 0 repeated source URLs or IDs",
+        "existing_defect": "check-workbook and export-database need --history-from with the retained export: sheet row 77 of Deployment Updates cites a prior revision. The unmodified workbook gives the same message."
+      },
+      "release_notes": [
+        "Add reviewed entries to tools/deployment-robot-classes.json before release: every platform in this plan is another robot class, none is a humanoid. UR20 already has one.",
+        "Import deployments before deployment-updates, each with a dry run, after the D1 quota check."
+      ],
+      "known_pending": [
+        "The site of one cell is not determined, so its city and country stay empty.",
+        "Installation dates in one case are not known. The first of its two records stays unresolved because its source announces the robot task in the future tense."
+      ],
+      "next": "Runs last of the four waiting batches. Codex confirms the exclusive writer turn, prepares capacity and gives a receipt; then the rows are rebased, reviewed, merged, written and read back."
     }
   ]
 }
