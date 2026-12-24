@@ -9,7 +9,7 @@ import { commercialAlerts } from './commercial-alerts-view.mjs';
 import { CASE_CAVEAT, ROLE_LABELS, STATUS_DETAIL, REVIEW_LABELS, robotText } from '../server/src/public/cases.js';
 import { CASE_RANK, currentStatus, sourceStart } from '../server/src/public/status.js';
 import { STATUS_KEYS, STATUS_LABELS, statusKey } from '../server/src/public/projection.js';
-import { outcomeSection } from './deployment-graphics/outcomes.mjs';
+import { outcomeSection, researchDirectory } from './deployment-graphics/outcomes.mjs';
 import { mini } from './deployment-graphics/view.mjs';
 import { fieldNotes } from './deployment-graphics/field-notes.mjs';
 import { pilots } from './deployment-graphics/pilot-notes.mjs';
@@ -220,6 +220,7 @@ export function renderDeploymentsCategory({ cases, chartCases = new Set(), cardT
   return `${head}
 ${renderDeploymentStory(cases, { snapshot })}
 ${fieldExample(cases)}
+${drawer('Research notes', 'What would change our assessment of each deployment?', researchDirectory(cases))}
 ${evolution ? `${evolution}\n` : ''}<nav class="views dc-jump" aria-label="On this page">${robotTypes ? '<a href="#robot-type">By robot type</a>' : ''}${commercial ? '<a href="#buyers">Buyers and orders</a>' : ''}${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#commercial-alerts">Commercial alerts</a><a href="#deal-model">Buyer and provider economics</a><a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Custom reports</a>${documentation ? '<a href="#document-a-deployment">Document a deployment</a>' : ''}</nav>
 ${robotTypes ? `${robotTypes}\n` : ''}${drawer('Buyers, orders and commercial alerts', 'Signed agreements, extensions and closures, and what buyers and providers pay', `${commercial ? `${commercial}\n` : ''}${commercialAlerts()}`)}
 ${drawer('Programmes and data collection', 'Multi-site programmes, and cases that feed robot learning', `${programmes}${dataPilot ? `\n${dataPilot}` : ''}`)}
