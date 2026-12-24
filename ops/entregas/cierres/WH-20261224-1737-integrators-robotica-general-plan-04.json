@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261224-1737-integrators-robotica-general-plan-04",
+  "tarea": "Leer los originales de 11 referencias más y preparar un plan adicional de robótica general en Integrators, sin escribir ni importar.",
+  "origen": "Javier, con originales reunidos por Codex",
+  "fecha": "2026-12-24T17:37:20+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Plan privado adicional con 5 proveedores nuevos, 10 proyectos y 10 declaraciones, en 25 operaciones. Se aplica después del plan 03, que no cambia.",
+    "Una referencia queda retenida: falta la web oficial del proveedor, obligatoria en la ficha.",
+    "Sin cambios en el libro, D1, el Worker, la web, el código ni los permisos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: plan privado, sin escribir ni publicar."
+  ],
+  "verificaciones": [
+    "Los cinco paquetes, los 16 originales y el PDF reconstruido coinciden con los tamaños y hashes esperados.",
+    "Contrato del plan válido y ensayo sobre el resultado simulado del plan 03, sin conflictos, diferencias ni cambios inesperados.",
+    "Siguen 70 proveedores, 99 capacidades y 57 dossiers; lo nuevo cuenta aparte.",
+    "Ningún proyecto coincide con los datos publicados ni con la parte pública de los demás planes."
+  ],
+  "pendientes": [
+    "Revisión editorial de Codex.",
+    "Localizar la web oficial de Neobotik y validar la identidad legal de los proveedores nuevos.",
+    "Desplegar y verificar el Worker, y confirmar el escritor exclusivo del libro."
+  ],
+  "siguiente_accion": "Codex revisa el plan 04. Con el Worker verificado y el escritor confirmado, los planes 03 y 04 se rehacen con una lectura reciente del libro."
+}
