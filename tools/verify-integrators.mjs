@@ -158,6 +158,28 @@ for (const w of [320, 375, 390, 430]) {
     await m.close();
   }
 }
+// Reload a shared URL and check both the provider and its matching dossier.
+const projectPage = await browser.newPage({ viewport: { width: 320, height: 700 } });
+for (const [pcountry, psite, pstage, id, expected] of [
+  ['hungary', 'Kecskemet', 'trial', 'proj_apptronik_mercedes_kitting', true],
+  ['germany', 'Kecskemét', 'trial', 'proj_apptronik_mercedes_kitting', false],
+  ['germany', 'Sindelfingen', 'trial', 'proj_apptronik_mercedes_kitting', true],
+  ['hungary', 'Sindelfingen', 'trial', 'proj_apptronik_mercedes_kitting', false],
+  ['germany', '', 'pilot', 'proj_apptronik_mercedes_kitting', false],
+  ['spain', 'Sesena', 'trial', 'novares-sesena', true],
+  ['spain', 'Lens', 'trial', 'novares-sesena', false],
+  ['spain', 'Navarra', '', 'txistu', false],
+  ['', 'Polo IRIS', '', 'txistu', false],
+]) {
+  const query = new URLSearchParams({ pcountry, psite, pstage });
+  await projectPage.goto(`${BASE}/integrators/?${query}`);
+  for (const [key, value] of query) check(await projectPage.inputValue('#if-' + key) === value, `restore ${key} for ${query}`);
+  const link = projectPage.locator(`[data-pjm] a[href="#project-${id}"]`).first();
+  check(await link.count() && await link.isVisible() === expected, `matching dossier ${id} for ${query}`);
+  check(await link.locator('xpath=ancestor::*[@data-sites][1]').isVisible() === expected, `provider for ${query}`);
+}
+await projectPage.close();
+
 await browser.close();
 
 // Every profile and every earlier address, anonymously.

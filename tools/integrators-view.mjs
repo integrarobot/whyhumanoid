@@ -55,7 +55,7 @@ export const countrySlug = (s) => String(s ?? '').normalize('NFD').replace(/[̀-
 export function dossierCountries(d) {
   if (!d || (d.unknown ?? []).includes('country')) return [];
   const raw = String(d.country ?? '').trim();
-  if (!raw || /^not\s/i.test(raw)) return [];
+  if (!raw || /^(?:not\s|unknown\b|undisclosed\b|n\/a$)/i.test(raw)) return [];
   const parts = COUNTRY_KEEP.has(raw.toLowerCase()) ? [raw] : raw.split(/\s*(?:,|;|\/|&|\band\b)\s*/i);
   const out = new Map();
   for (const label of parts.map((x) => x.trim()).filter(Boolean)) {
@@ -64,6 +64,62 @@ export function dossierCountries(d) {
   }
   return [...out.values()];
 }
+// Reviewed search projection only. Exact evidence guards invalidate stale associations.
+// Each row holds the original country and site, then explicit [country, location] pairs.
+// Unreviewed dossiers remain searchable by project country and stage.
+const reviewedSites = new Map([
+  ["novares-sesena",["Spain","Seseña plant, after first trials at the R&D centre in Lens, France",["Spain","Seseña plant"]]],
+  ["vodafone-duisburg",["Germany","Vodafone Germany's warehouse, Duisburg",["Germany","Vodafone Germany's warehouse, Duisburg"]]],
+  ["orano-hoxo",["France","Orano Melox Ecole des Métiers, Gard",["France","Orano Melox Ecole des Métiers, Gard"]]],
+  ["asahi-kasei",["Japan","Moriyama Works, Production Technology Development Center",["Japan","Moriyama Works, Production Technology Development Center"]]],
+  ["jal-ground-service",["Japan","Haneda Airport, Tokyo",["Japan","Haneda Airport, Tokyo"]]],
+  ["proj_agibot_asd_retail",["China","100 retail stores; Wenling, Shanghai and Wuxi named",["China","Wenling"],["China","Shanghai"],["China","Wuxi"]]],
+  ["proj_agibot_chimelong_zhuhai",["China","Chimelong Spaceship Park, Zhuhai",["China","Chimelong Spaceship Park, Zhuhai"]]],
+  ["proj_agibot_huatian_nanjing",["China","Chip-testing workshop, Nanjing plant",["China","Chip-testing workshop, Nanjing plant"]]],
+  ["proj_agibot_jcet_shanghai",["China","JCET Shanghai Automotive plant, Lin-gang",["China","JCET Shanghai Automotive plant, Lin-gang"]]],
+  ["proj_agibot_longcheer_nanchang",["China","Nanchang manufacturing centre, Jiangxi",["China","Nanchang manufacturing centre, Jiangxi"]]],
+  ["proj_agility_schaeffler_cheraw",["United States","Auto-parts plant, Cheraw, South Carolina",["United States","Auto-parts plant, Cheraw, South Carolina"]]],
+  ["proj_apptronik_mercedes_kitting",["Hungary and Germany","Production lines in Kecskemét, Hungary and Sindelfingen, Germany",["Hungary","Kecskemét"],["Germany","Sindelfingen"]]],
+  ["proj_asylon_robins_digit",["United States","Warner Robins Air Logistics Complex, Robins Air Force Base, Georgia",["United States","Warner Robins Air Logistics Complex, Robins Air Force Base, Georgia"]]],
+  ["proj_bmw_figure_03_sequencing",["United States","Plant Spartanburg, assembly and logistics hall, South Carolina",["United States","Plant Spartanburg, assembly and logistics hall, South Carolina"]]],
+  ["proj_bmw_figure_spartanburg",["United States","Spartanburg, South Carolina",["United States","Spartanburg, South Carolina"]]],
+  ["proj_bravo_cartif",["Spain","CARTIF technology centre, Castilla y León; exact laboratory not stated",["Spain","CARTIF technology centre, Castilla y León"]]],
+  ["proj_dart_wallia_devday_g1",["Belgium","Palais des Congrès de Mons",["Belgium","Palais des Congrès de Mons"]]],
+  ["proj_dobot_rtj",["Japan","Robot Technology Japan exhibition, Aichi Sky Expo, Aichi Prefecture",["Japan","Robot Technology Japan exhibition, Aichi Sky Expo, Aichi Prefecture"]]],
+  ["proj_figure_catalyst_reno",["United States","Distribution Logistics Center, Reno, Nevada",["United States","Distribution Logistics Center, Reno, Nevada"]]],
+  ["proj_gxo_agility_flowery_branch",["United States","SPANX facility, Flowery Branch, Georgia",["United States","SPANX facility, Flowery Branch, Georgia"]]],
+  ["proj_huawei_shanghai_training",["China","Shanghai innovation-centre programme",["China","Shanghai innovation-centre programme"]]],
+  ["proj_humatrix_web_summit_2026",["Portugal","MEO Arena opening and Web Summit exhibition stand, Lisbon",["Portugal","MEO Arena opening and Web Summit exhibition stand, Lisbon"]]],
+  ["proj_id_logistics_terra",["Germany","Griesheim and Löhne",["Germany","Griesheim"],["Germany","Löhne"]]],
+  ["proj_intbot_otonomus",["United States","Otonomus Hotel, near Russell Road and Decatur Boulevard, Las Vegas",["United States","Otonomus Hotel, near Russell Road and Decatur Boulevard, Las Vegas"]]],
+  ["proj_intbot_sjc_airport",["United States","Terminal B, near Gate 24, San José, California",["United States","Terminal B, near Gate 24, San José, California"]]],
+  ["proj_isoftstone_shanghai_uni",["China","Shanghai education exhibition",["China","Shanghai education exhibition"]]],
+  ["proj_leju_zhaofeng_hangzhou",["China","Intelligent workshop, Xiaoshan, Hangzhou",["China","Intelligent workshop, Xiaoshan, Hangzhou"]]],
+  ["proj_pia_joyson_safety",["China","Joyson factory in Ningbo, Zhejiang, according to AGIBOT in a press report; PIA does not name the site",["China","Joyson factory in Ningbo, Zhejiang"]]],
+  ["proj_pia_siemens_amberg",["Germany","Amberg relay manufacturing line",["Germany","Amberg relay manufacturing line"]]],
+  ["proj_robotera_china_post",["China","11 hubs in Guangzhou, Shenzhen, Dongguan, Jiangmen, Shantou, Shanwei, Jieyang and Heyuan; pilot at the Guangzhou Postal District Center",["China","Guangzhou Postal District Center"],["China","Shenzhen"],["China","Dongguan"],["China","Jiangmen"],["China","Shantou"],["China","Shanwei"],["China","Jieyang"],["China","Heyuan"]]],
+  ["proj_robotera_china_post_hangzhou",["China","Hangzhou Postal District Center",["China","Hangzhou Postal District Center"]]],
+  ["proj_tekio_aragon_play",["Spain","Palacio de Congresos, Zaragoza",["Spain","Palacio de Congresos, Zaragoza"]]],
+  ["proj_terra_rossmann_burgwedel",["Germany","Rossmann logistics, Burgwedel",["Germany","Rossmann logistics, Burgwedel"]]],
+  ["proj_tompkins_lt_apparel_greensboro",["United States","Distribution centre, Greensboro, North Carolina",["United States","Distribution centre, Greensboro, North Carolina"]]],
+  ["proj_ubtech_dongfeng_liuzhou",["China","Vehicle production facilities, Liuzhou",["China","Vehicle production facilities, Liuzhou"]]],
+  ["proj_ubtech_foxconn_zhengzhou",["China","New-energy vehicle R&D centre, Zhengzhou",["China","New-energy vehicle R&D centre, Zhengzhou"]]],
+  ["proj_ubtech_loxxess_bor",["Czech Republic","Bor facility",["Czech Republic","Bor facility"]]],
+  ["proj_vandri_hotel_bled_rose",["Slovenia","Hotel lobby, Bled",["Slovenia","Hotel lobby, Bled"]]],
+  ["proj_vandri_unido_vienna",["Austria","Vienna International Centre",["Austria","Vienna International Centre"]]],
+  ["proj_wehumanoid_pfizer_freiburg_g2_demo",["Germany","Pfizer AI Experience Day, Freiburg; exact building or line not disclosed",["Germany","Pfizer AI Experience Day, Freiburg"]]],
+  ["proj_x_square_wuhan",["China","Wuhan distribution centre",["China","Wuhan distribution centre"]]],
+]);
+
+export function projectSites({ id, dossier: d }) {
+  const row = reviewedSites.get(id);
+  if (!row || !d || d.unknown?.includes('site') || row[0] !== d.country || row[1] !== d.site) return [];
+  const countries = dossierCountries(d);
+  return row.slice(2)
+    .filter(([country, place]) => countries.some(c => c.label === country) && d.site.includes(place))
+    .map(([country, place]) => [countrySlug(country), place]);
+}
+
 export const providerDossiers = (p, atlas) => atlas.projects.filter((pr) => pr.dossier && (p.projects ?? []).includes(pr.id));
 // One token per dossier and country, `<country>~<stage>`; a dossier without a published country keeps `~<stage>`, so the
 // stage filter alone still finds it and the country filter never does.
@@ -82,7 +138,7 @@ const dataAttrs = (p, atlas) => {
   const text = [p.display_name, p.name, ...Object.values(p.fields), g?.label, ...p.tags.platforms.map((t) => labelOf(atlas.vocab.platforms, t)), ...p.tags.territories.map((t) => labelOf(atlas.vocab.territories, t)),
     ...[...e.tasks, ...e.tasksPlanned, ...e.tasksOffered].map((t) => labelOf(vocabOf(atlas, 'tasks'), t)), ...e.delivery.map((t) => labelOf(vocabOf(atlas, 'delivery'), t)), ...e.caps.flatMap((c) => [c.service, c.task, c.statement, c.platform, c.service_territory, c.interfaces])].join(' ');
   const territories = uniq(p.tags.territories.filter((t) => !(t === 'not-established' && e.capTerr.length)), e.capTerr, e.regions);
-  return `data-id="${esc(p.id)}" data-status="${esc(p.status)}" data-group="${esc(p.group)}" data-roles="${esc(p.tags.roles.join(' '))}" data-services="${esc(uniq(p.tags.services, e.caps.flatMap((c) => c.services ?? [])).join(' '))}" data-platforms="${esc(uniq(p.tags.platforms, e.capPlat).join(' '))}" data-sectors="${esc(p.tags.sectors.join(' '))}" data-territories="${esc(territories.join(' '))}" data-tasks="${esc(uniq(e.tasks, e.tasksPlanned, e.tasksOffered).join(' '))}" data-delivery="${esc(e.delivery.join(' '))}" data-pjs="${esc(projectTokens(p, atlas).join(' '))}" data-sites="${esc(JSON.stringify(providerDossiers(p,atlas).map(({dossier:d})=>[dossierCountries(d).map(c=>c.id).join(' '),d.stage,d.site||''])))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
+  return `data-id="${esc(p.id)}" data-status="${esc(p.status)}" data-group="${esc(p.group)}" data-roles="${esc(p.tags.roles.join(' '))}" data-services="${esc(uniq(p.tags.services, e.caps.flatMap((c) => c.services ?? [])).join(' '))}" data-platforms="${esc(uniq(p.tags.platforms, e.capPlat).join(' '))}" data-sectors="${esc(p.tags.sectors.join(' '))}" data-territories="${esc(territories.join(' '))}" data-tasks="${esc(uniq(e.tasks, e.tasksPlanned, e.tasksOffered).join(' '))}" data-delivery="${esc(e.delivery.join(' '))}" data-pjs="${esc(projectTokens(p, atlas).join(' '))}" data-sites="${esc(JSON.stringify(providerDossiers(p, atlas).map(pr => [dossierCountries(pr.dossier).map(c => c.id).join(' '), pr.dossier.stage, projectSites(pr)])))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
 };
 
 // ---- overview: compact bar lists, every number written out (the bars only repeat it)
@@ -197,9 +253,9 @@ function projectFilterFieldset(atlas) {
   return `<fieldset class="if-pj"><legend>Named project work</legend>
 <div class="if-pj-g">
 ${sel('pcountry', 'Project site country', countries)}
-<label class="if-f" for="if-psite"><span>City, state or site</span><input id="if-psite" name="psite" type="search" placeholder="e.g. Texas" aria-describedby="if-pj-help"></label>
+<label class="if-f" for="if-psite"><span>City, state or site</span><input id="if-psite" name="psite" type="search" placeholder="e.g. Nevada" aria-describedby="if-pj-help"></label>
 ${sel('pstage', 'Project stage', stages)}
-<p class="if-pj-n" id="if-pj-help">All three filters apply to the same project. Check service coverage separately. Some sources omit the site or city.</p>
+<p class="if-pj-n" id="if-pj-help">All three filters apply to the same project. Check service coverage separately. Site search uses reviewed locations only.</p>
 </div>
 </fieldset>`;
 }

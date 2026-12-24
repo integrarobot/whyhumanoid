@@ -32,7 +32,9 @@
     if (!locations.has(el)) locations.set(el, JSON.parse(el.dataset.sites || '[]'));
     return locations.get(el);
   };
-  const siteMatch = ([countries, stage, site], f) => tokenOk(countries, stage, f) && norm(site).includes(norm(f.psite));
+  const siteMatch = ([countries, stage, places], f) => tokenOk(countries, stage, f) &&
+    (!f.psite || (norm(f.psite) && places.some(([country, place]) =>
+      (!f.pcountry || country === f.pcountry) && norm(place).includes(norm(f.psite)))));
   const projectMatch = (el, f) => f.psite ? sites(el).some(s => siteMatch(s, f)) : (el.dataset.pjs || '').split(' ').filter(Boolean).some((t) => { const [c, s] = t.split('~'); return tokenOk(c, s, f); });
   // On a card, list the dossiers that match; the list stays hidden when no project filter is set.
   const showMatches = (card, f) => {

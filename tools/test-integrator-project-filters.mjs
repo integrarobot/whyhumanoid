@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  COMPARE_CRITERIA, countrySlug, dossierCountries, projectFilterOptions, projectTokens, providerDossiers,
+  COMPARE_CRITERIA, countrySlug, dossierCountries, projectSites, projectFilterOptions, projectTokens, providerDossiers,
   renderIntegratorsCategory, tokensMatch,
 } from './integrators-view.mjs';
 
@@ -126,4 +126,19 @@ test('the page script reads the filters from the address and keeps the list hidd
   const css = read('assets/integrators.css');
   assert.match(css, /\.ip-pjm\[hidden\],\.ip-pjm li\[hidden\]\{display:none\}/);
   assert.match(css, /\.if-pj-g\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(200px,1fr\)\)/, 'one column on narrow screens');
+});
+
+test('only reviewed locations within the declared country are indexed', () => {
+  const find = id => atlas.projects.find(p => p.id === id);
+  const mercedes = find('proj_apptronik_mercedes_kitting');
+  assert.deepEqual(projectSites(mercedes), [['hungary', 'Kecskemét'], ['germany', 'Sindelfingen']]);
+  assert.deepEqual(projectSites(find('novares-sesena')), [['spain', 'Seseña plant']]);
+  assert.deepEqual(projectSites(find('txistu')), []);
+  for (const change of [{ unknown: ['country'] }, { unknown: ['site'] }, { country: 'Unknown' },
+    { site: 'Kecskemét and Sindelfingen' }, { site: 'Sindelfingen (planned)' }]) {
+    assert.deepEqual(projectSites({ ...mercedes, dossier: { ...mercedes.dossier, ...change } }), []);
+  }
+  assert.deepEqual(projectSites({ ...mercedes, id: 'unreviewed' }), []);
+  assert.deepEqual(dossierCountries({ country: 'Unknown' }), []);
+  assert.deepEqual(dossierCountries({ country: 'N/A' }), []);
 });
