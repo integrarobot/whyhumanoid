@@ -93,6 +93,8 @@ try {
   await cdp('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 2, mobile: true });
   // Visitor: the filter form at 320 px.
   await go(`${BASE}#deployment-updates`);
+  // The first load can take longer than the fixed wait on a busy machine: wait for the form itself, up to 15 s.
+  for (let i = 0; i < 60 && !(await evaluate("Boolean(document.querySelector('#upd-f select'))")); i += 1) await wait(250);
   const form = await evaluate(`(() => {
     const out = { labels: [], overflow: document.documentElement.scrollWidth - innerWidth };
     for (const l of document.querySelectorAll('#upd-f label:not(.upd-check)')) {
