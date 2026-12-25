@@ -79,7 +79,7 @@ for (const width of [320, 390, 1280]) {
     check(errors.length === 0, `${tag}: no JavaScript errors ${errors.join('; ')}`);
     check((await p.locator('.fund-scope').innerText()).includes('not full market or full company fundraising totals'), `${tag}: scope note visible`);
     check(await p.locator('#fund-events tbody tr[data-event]').count() === published.events.length, `${tag}: ${published.events.length} rows`);
-    check(await p.locator('nav.jump a[href="#funding-history"]').isVisible() && await p.locator('nav.jump a[href="#funding"]').isVisible(), `${tag}: both funding links in the page navigation`);
+    check(await p.locator('nav.jump[aria-label="On this page"] a[href="#funding-history"]').isVisible() && await p.locator('nav.jump[aria-label="On this page"] a[href="#funding"]').isVisible(), `${tag}: both funding links in the page navigation`);
     check(await p.locator('section#funding h2').isVisible(), `${tag}: legacy funding reference kept`);
     if (!published.events.length) {
       check(await p.locator('.fund-empty').first().innerText() === EMPTY_MESSAGE && (await p.locator('#fund-events').innerText()).includes(EMPTY_MESSAGE), `${tag}: empty state in the chart and the table`);

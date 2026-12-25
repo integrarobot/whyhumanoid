@@ -55,7 +55,7 @@ function dateCell(e) {
   return `<a class="fund-date" href="#${esc(anchorOf(e.event_id))}">${esc(dateText(eventDate(e)))}</a><span class="dim">${esc(both)}${e.date_precision === 'day' ? '' : ` (${esc(e.date_precision)} precision)`}</span><span class="dim fund-basis">${esc(e.date_basis)}</span>${miles}`;
 }
 function eventRow(x, e) {
-  const attrs = { event: e.event_id, issuer: e.issuer_id, type: e.event_type, status: e.status, date: dateKey(eventDate(e)) };
+  const attrs = { currency: e.currency ?? "", round: e.stage_label ?? "", investor: JSON.stringify(e.investors.map(i => i.name)), event: e.event_id, issuer: e.issuer_id, type: e.event_type, status: e.status, date: dateKey(eventDate(e)) };
   return `<tr id="${esc(anchorOf(e.event_id))}" ${Object.entries(attrs).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}><td>${dateCell(e)}</td><td>${makerCell(x, e)}</td><td><span>${esc(TYPE_LABEL[e.event_type])}</span>${e.stage_label ? `<span class="dim">${esc(e.stage_label)}</span>` : ''}</td><td><span class="pill fund-st-${esc(e.status)}">${esc(STATUS_LABEL[e.status])}</span></td><td>${amountCell(e)}</td><td>${valuationCell(e.valuation)}</td><td>${investorsCell(e.investors)}</td><td>${sourcesCell(e.sources)}</td><td>${notesCell(e)}</td></tr>`;
 }
 
@@ -93,6 +93,7 @@ export function renderFundingTracker(x) {
   const events = sortEvents(x.events);
   const totals = quarterlyTotals(x);
   const n = events.length;
+  const choices = values => [...new Set(values.filter(Boolean))].sort().map(v => [v,v]);
   const makers = [...new Set(events.map((e) => e.issuer_id))].map((id) => [id, x.issuers[id].name]).sort((a, b) => a[1].localeCompare(b[1]));
   const types = EVENT_TYPES.filter((t) => events.some((e) => e.event_type === t)).map((t) => [t, TYPE_LABEL[t]]);
   const statuses = STATUSES.filter((s) => events.some((e) => e.status === s)).map((s) => [s, STATUS_LABEL[s]]);
@@ -110,6 +111,9 @@ ${chartHtml(x, totals)}
 ${totalsTable(x, totals)}
 <h3 id="funding-events">Events <span class="dim">(newest first)</span></h3>
 <form class="inv-filters fund-filters" aria-label="Filter funding events" hidden>
+<label>Round<select name="round">${options(choices(events.map(e => e.stage_label)), 'All stages')}</select></label>
+<label>Investor<select name="investor">${options(choices(events.flatMap(e => e.investors.map(i => i.name))), 'All named investors')}</select></label>
+<label>Currency<select name="currency">${options(choices(events.map(e => e.currency)), 'All currencies')}</select></label>
 <label>Maker<select name="issuer">${options(makers, 'All makers')}</select></label>
 <label>Type<select name="type">${options(types, 'All types')}</select></label>
 <label>Status<select name="status">${options(statuses, 'All statuses')}</select></label>

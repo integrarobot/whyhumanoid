@@ -426,3 +426,15 @@ test('the public method states tranche accounting: each verified cash tranche co
   assert.match(text, /each verified cash tranche counts once, and cumulative updates that restate a round are excluded/);
   assert.doesNotMatch(text, /once per round/);
 });
+
+test('D-Robotics / Digua: two references to one USD 400M Series C cannot both count', () => {
+  const x = fixture();
+  const first = x.events[0];
+  const rows = ['2026-09-17','2026-11-30'].map((day,i) => ({...first,
+    event_id:'fund-digua-'+day.replaceAll('-','')+'-1',issuer_id:'digua',
+    announced_on:day,closed_on:day,stage_label:'Series C',currency:'USD',amount:400000000,
+    rollup_key:'digua-series-c',sources:[{...first.sources[0],publisher:['D-Robotics','Digua'][i]}]}));
+  x.issuers.digua={...x.issuers[first.issuer_id],name:'D-Robotics (Digua)'};
+  x.events=rows;
+  assert.ok(fundingProblems(x).some(p => p.includes('rollup_key digua-series-c already has a counted event')));
+});

@@ -27,7 +27,9 @@
     rows.forEach(function (tr) {
       var ok = true;
       Array.prototype.forEach.call(form.elements, function (el) {
-        if (ok && el.tagName === 'SELECT' && el.value && tr.getAttribute('data-' + el.name) !== el.value) ok = false;
+        if (!ok || el.tagName !== 'SELECT' || !el.value) return;
+        var field = tr.getAttribute('data-' + el.name);
+        ok = el.name === 'investor' ? JSON.parse(field || '[]').includes(el.value) : field === el.value;
       });
       if (ok && only && only.events.indexOf(tr.getAttribute('data-event')) < 0) ok = false;
       tr.classList.toggle('inv-hidden', !ok);
