@@ -37,7 +37,7 @@ export function engineDb(files) {
   });
   const statement = (sql, params) => {
     const real = async () => { const s = (await ready).prepare(sql); return params ? s.bind(...params) : s; };
-    return { real, bind: (...p) => statement(sql, p.map((v) => (v === undefined ? null : v))), first: async () => (await real()).first(), all: async () => (await real()).all(), run: async () => (await real()).run() };
+    return { real, bind: (...p) => statement(sql, p), first: async () => (await real()).first(), all: async () => (await real()).all(), run: async () => (await real()).run() };
   };
   return { prepare: (sql) => statement(sql), batch: async (list) => (await ready).batch(await Promise.all(list.map((s) => s.real()))) };
 }

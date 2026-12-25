@@ -22,7 +22,7 @@ after(() => rmSync(dir, { recursive: true, force: true }));
 
 const doImport = (w, step, values, { lose = false, review = {} } = {}) => {
   const r = reviewImport(w, step, values, review), row = w.co.approveImport(step.generation, r, keys, w.now + 1);
-  return runImport(w.co, step.generation, row, { synthetic: true, d1: w.env[step.environment].d1,
+  return runImport(w.co, step.generation, row, { clock: () => w.now + 5, synthetic: true, d1: w.env[step.environment].d1,
     send: () => dispatch(w, { environment: step.environment, run: r.run, body: r.body, values, loseAnswer: lose }) });
 };
 const doSite = (w, step, files, values, site = w.site) => {
@@ -51,7 +51,7 @@ test('whole publication: TEST, production, then the site, each step once and onl
   assert.deepEqual(await doSite(w, again[4], files, values).done, { state: 'published' });
   assert.equal(w.site.serve(TARGET, 'data/manifest.json').toString(), '{"v":2}');
   assert.equal(w.co.head().digest, sha256(archive(files)));
-  assert.equal(await watch(w.co, w.site, TARGET), false);
+  assert.equal(await watch(w.co, w.site, TARGET, w.env.production.worker), false);
 });
 
 test('an old run, a re-run, a push and another request are refused; nothing is written', async () => {
@@ -60,7 +60,7 @@ test('an old run, a re-run, a push and another request are refused; nothing is w
   const r = reviewImport(w, dry, values);
   const row = w.co.approveImport(dry.generation, r, keys, w.now + 1);
   const answers = [];
-  await runImport(w.co, dry.generation, row, { synthetic: true, d1: w.env.test.d1, send: async () => {
+  await runImport(w.co, dry.generation, row, { clock: () => w.now + 5, synthetic: true, d1: w.env.test.d1, send: async () => {
     const ask = async (over) => answers.push((await dispatch(w, { environment: 'test', run: r.run, body: r.body, values, ...over })).status);
     await ask({ run: '7' }); await ask({ attempt: '2' }); await ask({ event: 'push' }); await ask({ sha: 'b'.repeat(40) });
     await ask({ body: { datasets: ['stocks'], dry_run: false } }); await ask({ body: { datasets: ['stocks', 'humanoids'], dry_run: true } }); await ask({ body: {} });
@@ -93,7 +93,7 @@ test('unsigned, forged, expired, other tabs, other workbook or a run already use
 test('the workbook edited after the approval stops the import and frees the turn', async () => {
   const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/manifest.json': '2' }));
   const r = reviewImport(w, dry, values), row = w.co.approveImport(dry.generation, r, keys, w.now + 1);
-  const state = await runImport(w.co, dry.generation, row, { synthetic: true, d1: w.env.test.d1, send: () => dispatch(w, { environment: 'test', run: r.run, body: r.body, values: book('typed a minute later') }) });
+  const state = await runImport(w.co, dry.generation, row, { clock: () => w.now + 5, synthetic: true, d1: w.env.test.d1, send: () => dispatch(w, { environment: 'test', run: r.run, body: r.body, values: book('typed a minute later') }) });
   assert.equal(state, 'closed');
   assert.match(w.co.step(dry.generation).receipt, /"ok":false/);
   assert.equal(await w.env.test.description(), 'old');
@@ -123,7 +123,7 @@ test('a reservation that never reached D1 is closed with its generation, and can
   const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/manifest.json': '2' })), { d1 } = w.env.test;
   const row = w.co.approveImport(dry.generation, reviewImport(w, dry, values), keys, w.now + 1);
   const cut = { prepare: (q) => { if (q.startsWith('INSERT')) throw Error('cut'); return d1.prepare(q); } };
-  await assert.rejects(runImport(w.co, dry.generation, row, { synthetic: true, d1: cut, send() {} }), /cut/);
+  await assert.rejects(runImport(w.co, dry.generation, row, { clock: () => w.now + 5, synthetic: true, d1: cut, send() {} }), /cut/);
   assert.equal(await recoverImport(w.co, dry.generation, { d1 }), 'pending');
   assert.equal(await recoverImport(w.co, dry.generation, { d1, fence: true }), 'closed');
   await assert.rejects(d1.prepare('INSERT INTO import_admission(generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash) VALUES(?,?,?,?,?,?,?,?,?)').bind(...Object.values(row)).run(), /reconciled/);
@@ -211,9 +211,9 @@ test('a direct promotion, bypassing the coordinator, is refused; a forced one fr
   const w = await world(), bytes = archive(page({ 'index.html': 'intruder' })), base = w.served();
   const s = await w.site.stage(bytes, sha256(bytes));
   await assert.rejects(w.site.promote(TARGET, s.id, s.id, base, 50, 'f'.repeat(64)), /no approval/);
-  assert.equal(await watch(w.co, w.site, TARGET), false);
+  assert.equal(await watch(w.co, w.site, TARGET, w.env.production.worker), false);
   w.db.prepare('UPDATE pointer SET version=?,generation=50').run(s.id);
-  const id = await watch(w.co, w.site, TARGET);
+  const id = await watch(w.co, w.site, TARGET, w.env.production.worker);
   assert.match(id, /^drift-/);
   assert.equal(w.co.turn(id).state, 'frozen');
   assert.throws(() => dataTurn(w, newBook(), page({ 'data/manifest.json': '2' })), /holds the turn/);
@@ -402,7 +402,7 @@ test('a cut before or after each write of a recovery leaves a state that looking
       const die = () => { throw Error('killed'); };
       const co = { ...w.co, ...(at === 'note' ? { note: die } : at === 'after note' ? { note: (...a) => { w.co.note(...a); die(); } } : at === 'settle' ? { settle: die } : {}) };
       const db = at === 'D1' ? { prepare: (q) => (q.includes("state='reconciled'") ? die() : d1.prepare(q)) } : d1;
-      return runImport(co, dry.generation, row, { synthetic: true, d1: db, send: () => dispatch(w, { environment: 'test', run: r.run, body: r.body, values }) });
+      return runImport(co, dry.generation, row, { clock: () => w.now + 5, synthetic: true, d1: db, send: () => dispatch(w, { environment: 'test', run: r.run, body: r.body, values }) });
     })(), /killed/, at);
     assert.equal(await recoverImport(w.co, dry.generation, { d1, fence: true }), 'open', at);
     assert.equal((await d1.prepare('SELECT state FROM import_admission').first()).state, 'reconciled', at);

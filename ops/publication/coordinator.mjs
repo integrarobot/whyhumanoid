@@ -24,7 +24,7 @@ CREATE TABLE step(
  action TEXT NOT NULL CHECK(action IN ('worker','dry','apply','site')), scope TEXT NOT NULL,
  run TEXT UNIQUE, approval TEXT UNIQUE,
  state TEXT NOT NULL DEFAULT 'planned' CHECK(state IN ('planned','approved','pending','done','refused')),
- request TEXT, observed TEXT, receipt TEXT, UNIQUE(turn,seq)
+ request TEXT, expires INTEGER, observed TEXT, receipt TEXT, UNIQUE(turn,seq)
 );
 -- Every reading, package and Worker once confirmed together: the only ones a rollback may return to.
 CREATE TABLE confirmed(digest TEXT NOT NULL, snapshot TEXT NOT NULL, worker TEXT NOT NULL, PRIMARY KEY(digest,snapshot,worker));
@@ -35,12 +35,18 @@ CREATE TABLE reading(snapshot TEXT PRIMARY KEY, tabs TEXT NOT NULL);
 CREATE TABLE head(target TEXT PRIMARY KEY, digest TEXT NOT NULL, snapshot TEXT NOT NULL, generation INTEGER NOT NULL);
 CREATE TRIGGER step_way BEFORE UPDATE ON step WHEN NEW.generation!=OLD.generation OR NEW.turn!=OLD.turn OR NEW.seq!=OLD.seq
  OR NEW.environment!=OLD.environment OR NEW.action!=OLD.action OR NEW.scope!=OLD.scope
- OR (OLD.approval IS NOT NULL AND (NEW.approval IS NOT OLD.approval OR NEW.run IS NOT OLD.run OR NEW.request IS NOT OLD.request))
+ OR (OLD.approval IS NOT NULL AND (NEW.approval IS NOT OLD.approval OR NEW.run IS NOT OLD.run OR NEW.request IS NOT OLD.request OR NEW.expires IS NOT OLD.expires))
  OR (OLD.observed IS NOT NULL AND NEW.observed IS NOT OLD.observed) OR NOT (
  (OLD.state='pending' AND NEW.state='pending' AND OLD.observed IS NULL AND NEW.observed IS NOT NULL) OR
  (OLD.state='planned' AND NEW.state IN ('approved','refused')) OR (OLD.state='approved' AND NEW.state IN ('pending','refused')) OR
  (OLD.state='pending' AND NEW.state IN ('done','refused') AND NEW.receipt IS NOT NULL AND NEW.observed IS NOT NULL))
  BEGIN SELECT RAISE(ABORT,'step refused'); END;
+-- INSERT OR REPLACE deletes without firing the delete triggers: refuse the insert itself.
+CREATE TRIGGER step_new BEFORE INSERT ON step WHEN NEW.state!='planned' OR NEW.approval IS NOT NULL OR NEW.run IS NOT NULL
+ OR EXISTS (SELECT 1 FROM step WHERE generation=NEW.generation OR (turn=NEW.turn AND seq=NEW.seq))
+ BEGIN SELECT RAISE(ABORT,'step refused'); END;
+CREATE TRIGGER turn_new BEFORE INSERT ON turn WHEN NEW.state!='open' OR EXISTS (SELECT 1 FROM turn WHERE id=NEW.id
+ OR state IN ('open','frozen') OR recovers=NEW.recovers) BEGIN SELECT RAISE(ABORT,'turn refused'); END;
 CREATE TRIGGER step_kept BEFORE DELETE ON step BEGIN SELECT RAISE(ABORT,'history is kept'); END;
 CREATE TRIGGER turn_kept BEFORE DELETE ON turn BEGIN SELECT RAISE(ABORT,'history is kept'); END;
 CREATE TRIGGER turn_way BEFORE UPDATE ON turn WHEN NEW.id!=OLD.id OR NEW.kind!=OLD.kind OR NEW.snapshot!=OLD.snapshot
@@ -61,9 +67,11 @@ export const tabsFor = (datasets) => [...new Set([...datasets.map(tabOf), ...ext
 export const sign = (key, payload) => createHmac('sha256', key).update(JSON.stringify(payload)).digest('hex');
 // What the independent reviewer signs for a D1 step: the exact run, code, request, workbook, tab values and base.
 export const importPayload = (step, turn, { run, sha, bodyHash, sourceHash, tags, issued, expires }) => ['wh-import-v1', step.environment,
-  step.generation, step.action, step.scope, run, sha, bodyHash, sourceHash, tags, turn.id, turn.snapshot, turn.prior, issued, expires];
+  step.generation, step.action, step.scope, run, sha, bodyHash, sourceHash, tags, turn.id, turn.snapshot, turn.prior, issued, expires, turn.worker];
 // And for a Worker step: the exact bundle, and the code and data it must report once deployed.
 export const workerPayload = (step, turn, { run, sha, bundle, issued, expires }) => ['wh-worker-v1', step.environment, step.generation, run, sha, bundle, turn.worker, turn.id, turn.snapshot, turn.prior, issued, expires];
+
+export const workerEndedPayload = (step, { release, evidence, issued, expires }) => ['wh-worker-ended-v1', step.environment, step.generation, step.run, step.approval, release, evidence, issued, expires];
 
 // tx runs a synchronous callback in one transaction; a host without SQL BEGIN passes its own.
 export function coordinator(db, { target = 'pages-production', tx: hostTx = null } = {}) {
@@ -71,6 +79,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
   const one = (sql, ...p) => db.prepare(sql).get(...p);
   const turnOf = (id) => one('SELECT * FROM turn WHERE id=?', id) ?? refuse('unknown publication');
   const stepOf = (g) => one('SELECT * FROM step WHERE generation=?', g) ?? refuse('unknown generation');
+  const inForce = (issued, expires, now) => Number.isSafeInteger(issued) && Number.isSafeInteger(expires) && issued <= now && now < expires && expires - issued <= 900;
   const setStep = (g, from, to, receipt = null) => need(db.prepare('UPDATE step SET state=?,receipt=? WHERE generation=? AND state=?').run(to, receipt, g, from).changes === 1, `step is not ${from}`);
   const head = () => one('SELECT * FROM head WHERE target=?', target);
 
@@ -112,6 +121,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
   }
   const heldRows = (environment) => db.prepare('SELECT * FROM held WHERE environment=? ORDER BY dataset').all(environment);
   const deployed = (environment) => one("SELECT rows FROM held WHERE environment=? AND dataset='@worker'", environment)?.rows;
+  const holdWorker = (environment, release, generation) => db.prepare("UPDATE held SET rows=?,generation=? WHERE environment=? AND dataset='@worker'").run(String(release), generation, environment);
   const steps = (id) => db.prepare('SELECT * FROM step WHERE turn=? ORDER BY seq').all(id).map((s) => ({ ...s }));
 
   // Checks the reviewer's signature over the frozen values and returns the row the importer needs. No signature, no row.
@@ -125,7 +135,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     const frozen = new Map(index);
     need(JSON.stringify(tabs.map((t) => t[0])) === JSON.stringify(tabsFor(body.datasets)), 'not the tabs this scope reads');
     need(snapshotIndex(tabs).every(([name, h]) => frozen.get(name) === h), 'tabs differ from the reserved snapshot');
-    need(Number.isSafeInteger(issued) && Number.isSafeInteger(expires) && issued <= now && now < expires && expires - issued <= 900, 'approval not in force');
+    need(inForce(issued, expires, now), 'approval not in force');
     need(Buffer.isBuffer(keys.review) && keys.review.length >= 32 && !keys.review.equals(keys.tabs), 'review key');
     const tags = tabTags(keys.tabs, step.environment, generation, tabs);
     const bodyHash = hash(JSON.stringify(body)), sourceHash = hash(workbook);
@@ -134,7 +144,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     need(!one('SELECT 1 FROM step WHERE turn=? AND scope=? AND request IS NOT NULL AND request!=?', step.turn, step.scope, request), 'request differs from an earlier step');
     const expected = sign(keys.review, importPayload(step, turn, { run, sha, bodyHash, sourceHash, tags, issued, expires }));
     need(hex(signature) && timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex')), 'signature');
-    tx(() => need(db.prepare("UPDATE step SET state='approved',run=?,approval=?,request=? WHERE generation=? AND state='planned'").run(run, hash(signature), request, generation).changes === 1, 'already approved'));
+    tx(() => need(db.prepare("UPDATE step SET state='approved',run=?,approval=?,request=?,expires=? WHERE generation=? AND state='planned'").run(run, hash(signature), request, expires, generation).changes === 1, 'already approved'));
     return { generation, environment: step.environment, scope: step.scope, action: step.action, run, sha, body_hash: bodyHash, source_hash: sourceHash, values_hash: JSON.stringify(tags) };
   }
 
@@ -143,11 +153,19 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     const step = stepOf(generation), turn = turnOf(step.turn);
     need(step.action === 'worker' && turn.state === 'open', 'not an open Worker step');
     need(typeof run === 'string' && /^[1-9][0-9]*$/.test(run) && /^[0-9a-f]{40}$/.test(sha ?? '') && hex(bundle), 'invalid Worker approval');
-    need(Number.isSafeInteger(issued) && Number.isSafeInteger(expires) && issued <= now && now < expires && expires - issued <= 900, 'approval not in force');
+    need(inForce(issued, expires, now), 'approval not in force');
     need(Buffer.isBuffer(keys.review) && keys.review.length >= 32, 'review key');
     const expected = sign(keys.review, workerPayload(step, turn, { run, sha, bundle, issued, expires }));
     need(hex(signature) && timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex')), 'signature');
-    tx(() => need(db.prepare("UPDATE step SET state='approved',run=?,approval=?,request=? WHERE generation=? AND state='planned'").run(run, hash(signature), bundle, generation).changes === 1, 'already approved'));
+    tx(() => need(db.prepare("UPDATE step SET state='approved',run=?,approval=?,request=?,expires=? WHERE generation=? AND state='planned'").run(run, hash(signature), bundle, expires, generation).changes === 1, 'already approved'));
+  }
+  // A destination without a fence: the reviewer signs that the run of this step has ended, so its deployment cannot
+  // arrive any more, and what the Worker reported afterwards.
+  function workerEnded(generation, { release, evidence, issued, expires, signature }, keys, now) {
+    const step = stepOf(generation);
+    const expected = sign(keys.review, workerEndedPayload(step, { release, evidence, issued, expires }));
+    need(step.action === 'worker' && step.state === 'pending' && typeof evidence === 'string' && evidence && inForce(issued, expires, now), 'invalid end of run');
+    need(hex(signature) && timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex')), 'signature');
   }
 
   // Opens the site row of pages-admission.mjs only for a signature over this turn: its frozen snapshot, base, scope and
@@ -157,25 +175,32 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     const { run } = ctx, { signature, issued, expires } = grant;
     need(step.action === 'site' && turn.state === 'open', 'not an open site step');
     need(sameSnapshot(tabs, turn), 'tabs are not the reserved snapshot');
-    need(ctx.target === target && ctx.environment === step.environment && ctx.generation === generation && ctx.prior === turn.prior && ctx.scope === step.scope, 'not this turn');
+    need(ctx.target === target && ctx.environment === step.environment && ctx.generation === generation && ctx.prior === turn.prior && ctx.scope === step.scope && ctx.worker === turn.worker, 'not this turn');
     need(typeof run === 'string' && /^[1-9][0-9]*$/.test(run) && /^[0-9a-f]{40}$/.test(ctx.sha ?? '') && hex(digest) && Number.isSafeInteger(size) && size > 0, 'invalid site approval');
-    need(Number.isSafeInteger(issued) && Number.isSafeInteger(expires) && issued <= now && now < expires && expires - issued <= 900, 'approval not in force');
+    need(inForce(issued, expires, now), 'approval not in force');
     need(Buffer.isBuffer(keys.review) && keys.review.length >= 32 && !keys.review.equals(keys.tabs), 'review key');
     const expected = sign(keys.review, sitePayload(ctx, tabTags(keys.tabs, step.environment, generation, tabs), digest, size, grant));
     need(hex(signature) && timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex')), 'signature');
     if (turn.kind === 'rollback') need(one('SELECT 1 FROM confirmed WHERE digest=? AND snapshot=? AND worker=?', digest, turn.snapshot, turn.worker), 'a rollback serves a confirmed package');
     tx(() => {
-      need(db.prepare("UPDATE step SET state='approved',run=?,approval=? WHERE generation=? AND state='planned'").run(run, hash(signature), generation).changes === 1, 'already approved');
+      need(db.prepare("UPDATE step SET state='approved',run=?,approval=?,request=?,expires=? WHERE generation=? AND state='planned'").run(run, hash(signature), ctx.sha, expires, generation).changes === 1, 'already approved');
       if (one('SELECT 1 FROM publication WHERE target=?', target)) {
         db.prepare("UPDATE publication SET generation=?,prior=?,approval=?,state='ready',artifact=NULL,receipt=NULL WHERE target=?").run(generation, turn.prior, hash(signature), target);
       } else db.prepare("INSERT INTO publication VALUES(?,?,?,?,'ready',NULL,NULL)").run(target, generation, turn.prior, hash(signature));
     });
   }
+  // What the reviewer signed for a site step: the only commit that generation may publish.
+  function signed(generation) {
+    const step = one("SELECT * FROM step WHERE generation=? AND action='site' AND approval IS NOT NULL", generation);
+    return step ? { sha: step.request, approval: step.approval, worker: turnOf(step.turn).worker, pending: step.state === 'pending' } : null;
+  }
   const sameSnapshot = (tabs, turn) => Array.isArray(tabs) && snapshotId(snapshotIndex(tabs)) === turn.snapshot;
   // Marks the step as started, before anything leaves. From here only an observation can close it.
-  function begin(generation) {
+  // An approval that expired while it waited never starts.
+  function begin(generation, now) {
     tx(() => {
       const step = stepOf(generation);
+      need(step.state !== 'approved' || (Number.isSafeInteger(now) && now < step.expires), 'approval not in force');
       need(turnOf(step.turn).state === 'open', 'publication is not open');
       need(!one("SELECT 1 FROM step WHERE turn=? AND seq<? AND state!='done'", step.turn, step.seq), 'an earlier step is not reconciled');
       setStep(generation, 'approved', 'pending');
@@ -189,6 +214,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     const known = observed?.receipt && (observed.outcome === 'applied' || (observed.outcome === 'not_applied' && observed.fenced === true));
     need(known, 'result unknown: observe again, never repeat');
     if (observed.outcome === 'applied' && step.action === 'apply') need(JSON.parse(step.scope).every((d) => hex(rows[d])), 'the imported rows were not read back');
+    if (observed.outcome === 'not_applied' && step.action === 'worker') need(typeof rows['@worker'] === 'string' && rows['@worker'] !== turnOf(step.turn).worker, 'what the Worker reports was not read');
     if (observed.outcome === 'applied' && step.action === 'worker') need(rows['@worker'] === turnOf(step.turn).worker, 'the deployed Worker does not report the reviewed release');
     if (observed.outcome === 'applied' && step.action === 'site') need(productionMatches(turnOf(step.turn), rows), 'production data is not the reserved snapshot');
     const value = JSON.stringify({ outcome: observed.outcome, receipt: String(observed.receipt), rows });
@@ -209,6 +235,8 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       const step = stepOf(generation), turn = turnOf(step.turn), seen = JSON.parse(step.observed ?? 'null') ?? refuse('nothing observed');
       setStep(generation, 'pending', seen.outcome === 'applied' ? 'done' : 'refused', seen.receipt);
       if (seen.outcome === 'not_applied') {
+        // The Worker may answer with something nobody approved here: from now on that is what this environment holds.
+        if (step.action === 'worker' && seen.rows['@worker'] !== deployed(step.environment)) { holdWorker(step.environment, seen.rows['@worker'], generation); stop(step.turn, step.environment === 'production'); return; }
         if (step.action === 'site') need(db.prepare("UPDATE publication SET state='void' WHERE target=? AND generation=? AND state IN ('ready','pending')").run(target, generation).changes === 1, 'site row');
         stop(step.turn);
       } else if (step.action === 'apply') {
@@ -216,7 +244,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
         for (const d of JSON.parse(step.scope)) db.prepare('UPDATE held SET tab=?,rows=?,generation=? WHERE environment=? AND dataset=?').run(tabs.get(tabOf(d)), seen.rows[d], generation, step.environment, d);
         if (seen.rows['@graph']) db.prepare("UPDATE held SET rows=?,generation=? WHERE environment=? AND dataset='@graph'").run(seen.rows['@graph'], generation, step.environment);
       } else if (step.action === 'worker') {
-        db.prepare("UPDATE held SET rows=?,generation=? WHERE environment=? AND dataset='@worker'").run(seen.rows['@worker'], generation, step.environment);
+        holdWorker(step.environment, seen.rows['@worker'], generation);
       } else if (step.action === 'site') {
         const site = one('SELECT * FROM publication WHERE target=?', target);
         need(site.state === 'published' && site.generation === generation, 'the site row is not confirmed');
@@ -229,10 +257,10 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     return turnOf(stepOf(generation).turn).state;
   }
   // Data or a Worker already in production, or a recovery left half way, freezes both routes; otherwise the turn is free.
-  function stop(id) {
+  function stop(id, changed = false) {
     const turn = turnOf(id);
     const written = one("SELECT 1 FROM step WHERE turn=? AND environment='production' AND action IN ('worker','apply') AND state='done'", id);
-    db.prepare('UPDATE turn SET state=? WHERE id=?').run(written || turn.recovers ? 'frozen' : 'closed', id);
+    db.prepare('UPDATE turn SET state=? WHERE id=?').run(changed || written || turn.recovers ? 'frozen' : 'closed', id);
   }
   // Gives the turn back before anything of the current step has started.
   function cancel(id) {
@@ -245,13 +273,14 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     return turnOf(id).state;
   }
   // What is served is not what was approved, and nobody is publishing: take the turn and stop both routes.
-  function reportDrift(observedDigest) {
+  function reportDrift(observedDigest, worker) {
     return tx(() => {
       const now = head();
-      if (observedDigest === now.digest || one("SELECT 1 FROM turn WHERE state IN ('open','frozen')")) return false;
-      const id = `drift-${now.generation}-${String(observedDigest).slice(0, 12)}-${one('SELECT COUNT(*) AS n FROM turn').n}`;
+      if ((observedDigest === now.digest && worker === deployed('production')) || one("SELECT 1 FROM turn WHERE state IN ('open','frozen')")) return false;
+      const id = `drift-${now.generation}-${String(observedDigest === now.digest ? worker : observedDigest).slice(0, 12)}-${one('SELECT COUNT(*) AS n FROM turn').n}`;
       db.prepare("INSERT INTO turn VALUES(?,'code',?,?,?,?,NULL,'open')").run(id, now.snapshot, hash(String(observedDigest)), deployed('production'), now.digest);
       db.prepare("UPDATE turn SET state='frozen' WHERE id=?").run(id);
+      holdWorker('production', worker, now.generation);
       return id;
     });
   }
@@ -268,6 +297,6 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       db.prepare('INSERT INTO held VALUES(?,?,?,?,?)').run(environment, d, d.startsWith('@') ? '' : tabs.get(tabOf(d)), h, generation);
     }
   });
-  return { reserve, steps, approveImport, approveWorker, approveSite, begin, note, settle, cancel, reportDrift, adopt, head, sameSnapshot, productionMatches,
+  return { reserve, steps, approveImport, approveWorker, workerEnded, approveSite, signed, begin, note, settle, cancel, reportDrift, adopt, head, sameSnapshot, productionMatches,
     guarded: (environment) => heldRows(environment).filter(isDataset).map((h) => h.dataset), turn: turnOf, step: stepOf };
 }

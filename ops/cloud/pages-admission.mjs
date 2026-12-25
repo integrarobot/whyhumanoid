@@ -43,8 +43,8 @@ export function tabTags(key,environment,generation,tabs) {
 }
 
 // The exact list the reviewer signs for the site.
-export const sitePayload=({target,environment,generation,sha,run,prior,scope},tags,digest,size,{issued,expires})=>
-  ['wh-pages-v1',target,environment,generation,sha,run,prior,scope,tags,digest,size,issued,expires];
+export const sitePayload=({target,environment,generation,sha,run,prior,scope,worker=null},tags,digest,size,{issued,expires})=>
+  ['wh-pages-v1',target,environment,generation,sha,run,prior,scope,tags,digest,size,issued,expires,...(worker===null?[]:[worker])];
 
 export function admit(db,ctx,grant,artifact,tabs,keys) {
   const {target,environment,generation,sha,run,attempt,now,prior,approval,scope}=ctx;

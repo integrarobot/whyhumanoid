@@ -21,9 +21,9 @@ export async function readBack(d1, datasets) {
 }
 
 // D1 step. d1 is the environment's database, reached only by the coordinator; send() starts the approved run.
-export async function runImport(co, generation, row, { d1, send, synthetic }) {
+export async function runImport(co, generation, row, { d1, send, synthetic, clock }) {
   allowed({ synthetic });
-  co.begin(generation);
+  co.begin(generation, clock());
   await d1.prepare(`INSERT INTO import_admission(generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash)
     VALUES(?,?,?,?,?,?,?,?,?)`).bind(row.generation, row.environment, row.scope, row.action, row.run, row.sha, row.body_hash, row.source_hash, row.values_hash).run();
   try { await send(); } catch { /* the answer proves nothing: observe */ }
@@ -63,32 +63,38 @@ export async function recoverImport(co, generation, { d1, fence = false }) {
   return co.settle(generation);
 }
 
+// The release a Worker reports. Each environment has its own bundle: the one of the other environment, or a bundle built
+// without an identity, is never the reviewed one.
+export async function workerRelease(worker, environment) {
+  const { release, build } = await worker.observe() ?? {};
+  return typeof release === 'string' && release && build === environment ? release : `unexpected ${build ?? 'build'} ${release ?? 'without identity'}`;
+}
 // What production holds now: the guarded rows of D1 and the release its Worker reports.
-const production = async (co, d1, worker) => ({ ...await readBack(d1, co.guarded('production')), '@worker': (await worker.observe()).release });
+const production = async (co, d1, worker) => ({ ...await readBack(d1, co.guarded('production')), '@worker': await workerRelease(worker, 'production') });
 
-// Worker step: the exact bundle that was reviewed. Closed only by what the deployed Worker says about itself. A deploy
-// has no expected previous version, so an attempt that did not show up is closed only when the destination can state
-// that it cannot arrive any more; otherwise the turn stays taken.
-export async function runWorker(co, generation, { bundle, worker }) {
+// Worker step: sends the exact bundle that was reviewed and closes only with what the deployed Worker reports. A deploy
+// has no expected previous version, so an attempt that did not show up is closed only when the destination fences it or
+// the reviewer signs that its run has ended; otherwise the turn stays taken.
+export async function runWorker(co, generation, { bundle, worker, clock }) {
   allowed(worker);
   if (co.step(generation).request !== sha256(bundle)) refuse('not the reviewed bundle');
-  co.begin(generation);
+  co.begin(generation, clock());
   try { await worker.deploy(bundle, generation); } catch { /* the answer proves nothing: observe */ }
   return recoverWorker(co, generation, { worker });
 }
-export async function recoverWorker(co, generation, { worker, fence = false }) {
-  const step = co.step(generation), turn = co.turn(step.turn);
+export async function recoverWorker(co, generation, { worker, fence = false, ended = null, keys, clock }) {
+  const step = co.step(generation), turn = co.turn(step.turn), look = () => workerRelease(worker, step.environment);
   if (step.action !== 'worker') refuse('not a Worker step');
   if (['done', 'refused'].includes(step.state)) return turn.state;
   if (step.state !== 'pending') refuse('step has not started');
   if (step.observed) return co.settle(generation);
-  const look = async () => (await worker.observe()).release === turn.worker;
-  let applied = await look();
-  if (!applied && fence && worker.fence && (await worker.fence(generation)).fenced === true) {
-    applied = await look(); // it may have arrived just before the fence
-    if (!applied) return co.settle(generation, { outcome: 'not_applied', fenced: true, receipt: 'fenced before the deployment' });
-  }
-  return applied ? co.settle(generation, { outcome: 'applied', receipt: turn.worker, rows: { '@worker': turn.worker } }) : 'pending';
+  let release = await look(), closed = false;
+  if (release !== turn.worker && fence && worker.fence) closed = (await worker.fence(generation)).fenced === true;
+  if (release !== turn.worker && ended) { co.workerEnded(generation, ended, keys, clock()); closed = true; }
+  if (closed) release = await look(); // it may have arrived just before
+  if (release === turn.worker) return co.settle(generation, { outcome: 'applied', receipt: release, rows: { '@worker': release } });
+  if (!closed || (ended && release !== ended.release)) return 'pending';
+  return co.settle(generation, { outcome: 'not_applied', fenced: true, receipt: ended ? `run ended: ${ended.evidence}` : 'fenced before the deployment', rows: { '@worker': release } });
 }
 
 // Site step: the exact archive that was reviewed. previous is the manifest of the version being served; d1 is
@@ -100,7 +106,7 @@ export async function runSite(co, db, generation, { files, previous, ctx, grant,
   if (!co.sameSnapshot(tabs, turn) || ctx.approval !== step.approval) refuse('not the reserved snapshot and approval');
   if (turn.kind !== 'rollback') allowedChange(turn.kind, previous, manifestOf(files));
   if (!co.productionMatches(turn, await production(co, d1, worker))) refuse('production data is not the reserved snapshot');
-  co.begin(generation);
+  co.begin(generation, clock());
   let reason;
   try { await publish(db, ctx, grant, bytes, tabs, keys, site, clock); } catch (e) { reason = e.message; }
   if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state !== 'published') return { state: 'pending', reason };
@@ -126,10 +132,10 @@ export async function recoverSite(co, db, generation, { ctx, site, d1, worker, f
   if (closed.fenced !== true || closed.active !== ctx.prior) return 'pending';
   return co.settle(generation, { outcome: 'not_applied', fenced: true, receipt: 'fenced before promotion' });
 }
-// Periodic check of what is served. A difference with nobody publishing stops both routes.
-export async function watch(co, site, target) {
+// Periodic check of what is served, site and Worker. A difference with nobody publishing stops both routes.
+export async function watch(co, site, target, worker) {
   const seen = await site.observe(target);
   let digest = sha256(seen.archive);
   try { unpack(seen.archive); } catch { digest = `unreadable ${digest}`; }
-  return co.reportDrift(digest);
+  return co.reportDrift(digest, await workerRelease(worker, 'production'));
 }

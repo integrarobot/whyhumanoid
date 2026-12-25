@@ -376,7 +376,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['GET', /^\/health$/, async () => json(200, { ok: true })],
     // Which code and data are compiled into this Worker (server/scripts/release-id.mjs); null in a bundle built without it.
     // eslint-disable-next-line no-undef
-    ['GET', /^\/v1\/release$/, async () => json(200, { release: typeof WH_RELEASE === 'string' ? WH_RELEASE : null }, { 'cache-control': 'no-store' })],
+    ['GET', /^\/v1\/release$/, async () => json(200, typeof WH_RELEASE === 'string' ? JSON.parse(WH_RELEASE) : { release: null, build: null }, { 'cache-control': 'no-store' })],
     ['GET', /^\/v1\/reports\/automation$/, async () => {
       const schema=await db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('report_automation_jobs','report_automation_evidence')").first();
       return json(200,{enabled:config.reportAutomation?.enabled===true,ready:config.reportAutomation?.enabled===true&&schema.n===2,schema_ready:schema.n===2,service:'humanoid-adoption-assessment',version:'autonomous-diagnostic-1'});

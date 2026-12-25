@@ -16,7 +16,7 @@ The command lists the published files and fails if a route, an MCP tool, a CLI c
 | Site | The site is published | Pages, downloads, and the API and MCP atlases the Worker reads from the site on each request |
 | **The Worker itself** | The Worker is deployed | `commercial-evidence` and `deployment-data-pilot` atlases, verification notes beside rows, company, dataset and report search, links in search results |
 
-The coordinator covers the first two. **The Worker is a third route with no turn.** After a complete D1 and site publication, search could still name a company as it was at the last deployment. Until this is solved, an Atlas publication must not be called complete for the third row. Two options: a Worker step in the turn, or moving those files to the site, where the other atlases already are. The second needs no new admission route and is the one recommended. Not implemented here.
+The coordinator covers the three. A turn names the identity of the code and data compiled into the Worker (`server/scripts/release-id.mjs`), deploys it when it changes and does not confirm the site while production reports another (`GET /v1/release`). `tools/permalinks.json` counts only for the part the Worker reads, so a new news address does not ask for a deployment. Moving those files to the site, where the other atlases are, would still save deployments.
 
 ## Web: 1,192 published files
 
@@ -62,7 +62,7 @@ These are files that name a case, link its page or read its data. Counts printed
 | D1 rows, search documents, relations and dossiers | Read back from production and compared with the last reconciled import and the reserved snapshot | Done in this branch, synthetic |
 | Site | Identity of the active package read from the pointer, never from the public edge, which adds text | Done in this branch, synthetic |
 | API and MCP over D1 and site | One real answer per row of the table above, compared with the same case id | To do in TEST |
-| Worker data | Version deployed and hash of its files | Missing: third route |
+| Worker data | The identity the deployed Worker reports, before promoting and before releasing the turn | Done in this branch, synthetic |
 | Cross references | Every `/deployments/<slug>/` link resolves inside the package; ids of D1 and site match | To do in the parallel simulation |
 
 During the turn D1 changes before the site, so for a while the API and the pages can disagree. The design makes that visible and recoverable; it does not remove it.
