@@ -11,12 +11,23 @@ const same = (a,b) => hex(a) && hex(b) && timingSafeEqual(Buffer.from(a,'hex'),B
 export const schema = `
 CREATE TABLE publication(
  target TEXT PRIMARY KEY, generation INTEGER NOT NULL, prior TEXT NOT NULL,
- approval TEXT NOT NULL UNIQUE, state TEXT NOT NULL CHECK(state IN ('ready','pending','published')),
+ approval TEXT NOT NULL UNIQUE, state TEXT NOT NULL CHECK(state IN ('ready','pending','published','void')),
  artifact TEXT, receipt TEXT
 );
 CREATE TRIGGER forward_only BEFORE UPDATE OF generation ON publication
- WHEN OLD.state!='published' OR NEW.state!='ready' OR NEW.generation<=OLD.generation
- OR NEW.prior!=OLD.artifact OR NEW.approval=OLD.approval
+ WHEN OLD.state NOT IN ('published','void') OR NEW.state!='ready' OR NEW.generation<=OLD.generation
+ OR NEW.prior!=(CASE OLD.state WHEN 'void' THEN OLD.prior ELSE OLD.artifact END) OR NEW.approval=OLD.approval
+ BEGIN SELECT RAISE(ABORT,'hold'); END;
+-- Within one generation: ready, pending, then published with its receipt, or void once the provider has fenced it.
+CREATE TRIGGER one_way BEFORE UPDATE ON publication
+ WHEN NEW.generation=OLD.generation AND (NEW.prior!=OLD.prior OR NEW.approval!=OLD.approval OR
+ (OLD.artifact IS NOT NULL AND NEW.artifact IS NOT OLD.artifact) OR NOT (
+  (OLD.state='ready' AND NEW.state IN ('pending','void')) OR (OLD.state='pending' AND NEW.state='void') OR
+  (OLD.state='pending' AND NEW.state='published' AND NEW.artifact IS NOT NULL AND NEW.receipt IS NOT NULL)))
+ BEGIN SELECT RAISE(ABORT,'hold'); END;
+CREATE TRIGGER one_target BEFORE UPDATE OF target ON publication WHEN NEW.target!=OLD.target BEGIN SELECT RAISE(ABORT,'hold'); END;
+CREATE TRIGGER kept BEFORE DELETE ON publication BEGIN SELECT RAISE(ABORT,'hold'); END;
+CREATE TRIGGER single BEFORE INSERT ON publication WHEN EXISTS (SELECT 1 FROM publication WHERE target=NEW.target)
  BEGIN SELECT RAISE(ABORT,'hold'); END;
 `;
 
@@ -73,13 +84,15 @@ export function reconcile(db,ctx,observation) {
 
 // Reference contract only. Do not adapt a non-atomic provider by setting a flag.
 // stage must be private. promote must atomically check target, prior and generation.
-export async function publish(db,ctx,grant,artifact,tabs,keys,provider) {
+export async function publish(db,ctx,grant,artifact,tabs,keys,provider,clock=()=>ctx.now) {
   requireTrue(provider.atomicPromotion===true && provider.privateStage===true);
   const frozen={...ctx};
   const {bytes,digest}=admit(db,frozen,grant,artifact,tabs,keys);
   const stage=await provider.stage(bytes,digest);
   requireTrue(stage.complete===true && Buffer.isBuffer(stage.archive) &&
     hash(stage.archive)===digest && typeof stage.id==='string' && stage.id.length>0);
+  // Staging a whole site takes time: an approval that expired meanwhile never promotes.
+  requireTrue(clock()<grant.expires);
   await provider.promote(frozen.target,stage.id,digest,frozen.prior,frozen.generation,frozen.approval);
   const observed=await provider.observe(frozen.target);
   requireTrue(observed.version===stage.id);

@@ -30,8 +30,8 @@ for(const [name,alter] of Object.entries({
   production:f=>f.ctx.environment='production', wrongBase:f=>f.ctx.prior=hash('foreign'),
   changed:f=>f.artifact[0]++, typed:f=>f.tabs[0][1][0][0]='0',
   missing:f=>f.tabs.pop(), extra:f=>f.tabs.push(['Three',[]]), order:f=>f.tabs.reverse(),
-  replaced:f=>f.db.exec("UPDATE publication SET approval='other'"),
-  staleSigned:f=>f.db.exec("UPDATE publication SET state='published',artifact=prior; UPDATE publication SET generation=5,state='ready',approval='next'")
+  replaced:f=>f.ctx.approval=hash('other'),
+  staleSigned:f=>f.db.exec("UPDATE publication SET state='pending',artifact='x'; UPDATE publication SET state='published',receipt='v'; UPDATE publication SET generation=5,state='ready',prior='x',approval='next',artifact=NULL,receipt=NULL")
 })){
   test(name,()=>{const f=fixture();alter(f);assert.throws(f.go);assert.equal(f.state(),'ready');});
 }
@@ -69,4 +69,21 @@ for (const mode of ['nonAtomic','partial','changedPrior','lost','ok']) test('pro
   assert.equal(f.state(),mode==='ok'?'published':mode==='nonAtomic'?'ready':'pending');
   if(mode==='lost'){await assert.rejects(run);reconcile(f.db,f.ctx,f.seen);}
   assert.equal(promotions,['ok','lost'].includes(mode)?1:0);
+});
+
+test('state only moves forward; history stays',()=>{
+  const f=fixture();f.go();
+  for(const sql of ["UPDATE publication SET state='ready'","UPDATE publication SET state='published'","DELETE FROM publication",
+    "UPDATE publication SET prior='x'","UPDATE publication SET artifact='x'","UPDATE publication SET target='other'",
+    "INSERT OR REPLACE INTO publication VALUES('pages-test',1,'p','a','ready',NULL,NULL)"])
+    assert.throws(()=>f.db.exec(sql),/hold/,sql);
+  assert.equal(f.state(),'pending');
+});
+test('an approval that expires while staging never promotes',async()=>{
+  const f=fixture();let promoted=0;
+  const adapter={privateStage:true,atomicPromotion:true,stage:async b=>({id:'v4',archive:b,complete:true}),
+    promote:async()=>{promoted++},observe:async()=>f.seen};
+  await assert.rejects(publish(f.db,f.ctx,f.grant,f.artifact,f.tabs,
+    {review:Buffer.alloc(32,1),tabs:Buffer.alloc(32,2)},adapter,()=>200),/refused/);
+  assert.equal(promoted,0);assert.equal(f.state(),'pending');
 });
