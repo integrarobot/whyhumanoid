@@ -16,7 +16,7 @@ const doImport = (w, step, values, co = w.co) => {
 const doSite = async (w, step, files, values) => {
   const r = reviewSite(w, step, files, values), bytes = archive(files);
   w.co.approveSite(step.generation, { ...r, run: r.ctx.run, signature: r.grant.signature, digest: sha256(bytes), size: bytes.length }, keys, w.now + 1);
-  return runSite(w.co, w.db, step.generation, { ...r, site: w.site, d1: w.env.production.d1 });
+  return runSite(w.co, w.db, step.generation, { ...r, site: w.site, d1: w.env.production.d1, worker: w.env.production.worker });
 };
 
 test('1. the site approval must be signed over the reserved snapshot, not over another valid one', async () => {

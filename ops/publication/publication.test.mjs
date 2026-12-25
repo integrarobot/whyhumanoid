@@ -28,7 +28,7 @@ const doImport = (w, step, values, { lose = false, review = {} } = {}) => {
 const doSite = (w, step, files, values, site = w.site) => {
   const r = reviewSite(w, step, files, values);
   w.co.approveSite(step.generation, r, keys, w.now + 1);
-  return { r, done: runSite(w.co, w.db, step.generation, { ...r, site, d1: w.env.production.d1 }) };
+  return { r, done: runSite(w.co, w.db, step.generation, { ...r, site, d1: w.env.production.d1, worker: w.env.production.worker }) };
 };
 const newBook = () => book('A reviewed description');
 const dataTurn = (w, values, files, id = 'p1') => w.co.reserve(proposal(w, id, 'data', files, values, { imports: [['stocks']] }));
@@ -135,8 +135,8 @@ test('production data written and the site refused: both routes freeze until a s
   const down = { ...w.site, promote: async () => { throw Error('timeout'); } };
   const { r, done } = doSite(w, plan[4], files, values, down);
   assert.equal((await done).state, 'pending');
-  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site }), 'pending', 'looking alone decides nothing');
-  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site, fence: true }), 'frozen');
+  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, d1: w.env.production.d1, worker: w.env.production.worker, site: w.site }), 'pending', 'looking alone decides nothing');
+  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, d1: w.env.production.d1, worker: w.env.production.worker, site: w.site, fence: true }), 'frozen');
   // The promotion that was on its way arrives now.
   await assert.rejects(w.site.promote(TARGET, r.ctx.prior, r.ctx.prior, r.ctx.prior, plan[4].generation, r.ctx.approval), /refused/);
   assert.throws(() => w.co.reserve(proposal(w, 'p2', 'editorial', page({ 'news/index.html': '2' }), w.live)), /holds the turn/);
@@ -164,8 +164,8 @@ test('a lost site answer after promotion: one promotion, recovered by observatio
   const lossy = { ...w.site, promote: async (...a) => { sent++; await w.site.promote(...a); throw Error('connection lost'); } };
   const { r, done } = doSite(w, step, files, w.live, lossy);
   assert.equal((await done).state, 'pending');
-  await assert.rejects(runSite(w.co, w.db, step.generation, { ...r, site: lossy, d1: w.env.production.d1 }), /not approved/);
-  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site, fence: true }), 'published', 'the fence cannot undo what is served');
+  await assert.rejects(runSite(w.co, w.db, step.generation, { ...r, site: lossy, d1: w.env.production.d1, worker: w.env.production.worker }), /not approved/);
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, d1: w.env.production.d1, worker: w.env.production.worker, site: w.site, fence: true }), 'published', 'the fence cannot undo what is served');
   assert.equal(sent, 1);
 });
 
@@ -198,13 +198,13 @@ test('tampered package, unsigned site, wrong base and a closed destination never
   const w = await world(), files = page({ 'news/index.html': '2' });
   const [step] = w.co.reserve(proposal(w, 'e1', 'editorial', files, w.live)), r = reviewSite(w, step, files, w.live);
   w.co.approveSite(step.generation, r, keys, w.now + 1);
-  const go = (over) => runSite(w.co, w.db, step.generation, { ...r, site: w.site, d1: w.env.production.d1, ...over });
+  const go = (over) => runSite(w.co, w.db, step.generation, { ...r, site: w.site, d1: w.env.production.d1, worker: w.env.production.worker, ...over });
   await assert.rejects(go({ files: page({ 'news/index.html': 'changed' }) }), /not the reserved package/);
   await assert.rejects(go({ site: { ...w.site, synthetic: undefined } }), /closed/);
   assert.equal(PUBLICATION_OPEN, false);
   assert.equal((await go({ grant: { ...r.grant, signature: '0'.repeat(64) } })).state, 'pending');
   assert.equal(w.site.serve(TARGET, 'news/index.html').toString(), '<!doctype html>news 1');
-  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site, fence: true }), 'closed');
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, d1: w.env.production.d1, worker: w.env.production.worker, site: w.site, fence: true }), 'closed');
 });
 
 test('a direct promotion, bypassing the coordinator, is refused; a forced one freezes both routes', async () => {
@@ -353,7 +353,7 @@ test('production data changed behind the turn: the site is not promoted, and aft
   const site = { ...v.site, promote: async (...a) => { await v.site.promote(...a); await touch(v); } };
   const { r, done } = doSite(v, late, files, v.live, site);
   assert.match((await done).reason, /not released/);
-  assert.equal(await recoverSite(v.co, v.db, late.generation, { ctx: r.ctx, site: v.site, d1: v.env.production.d1, fence: true }), 'pending');
+  assert.equal(await recoverSite(v.co, v.db, late.generation, { ctx: r.ctx, site: v.site, d1: v.env.production.d1, worker: v.env.production.worker, fence: true }), 'pending');
   assert.equal(v.co.turn('e1').state, 'open');
   assert.throws(() => v.co.settle(late.generation, { outcome: 'applied', receipt: 'x', rows: {} }), /production data/);
   assert.equal(v.co.step(late.generation).observed, null, 'a wrong observation is not stored');
@@ -412,9 +412,9 @@ test('the same cut on the site, after the promotion is confirmed', async () => {
   const w = await world(), files = page({ 'news/index.html': '2' }), [step] = w.co.reserve(proposal(w, 'e1', 'editorial', files, w.live));
   const r = reviewSite(w, step, files, w.live), d1 = w.env.production.d1;
   w.co.approveSite(step.generation, r, keys, w.now + 1);
-  await assert.rejects(runSite({ ...w.co, settle() { throw Error('killed'); } }, w.db, step.generation, { ...r, site: w.site, d1 }), /killed/);
-  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, d1, fence: true }), 'published');
-  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, d1, fence: true }), 'published');
+  await assert.rejects(runSite({ ...w.co, settle() { throw Error('killed'); } }, w.db, step.generation, { ...r, site: w.site, worker: w.env.production.worker, d1 }), /killed/);
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, worker: w.env.production.worker, d1, fence: true }), 'published');
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, worker: w.env.production.worker, d1, fence: true }), 'published');
 });
 test('the site signature is checked before anything is admitted', async () => {
   const w = await world(), files = page({ 'news/index.html': '2' }), [step] = w.co.reserve(proposal(w, 'e1', 'editorial', files, w.live));

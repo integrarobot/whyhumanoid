@@ -15,6 +15,9 @@ test('the bundle build passes real paths to esbuild from a folder named "Why Hum
     for (const p of ['scripts', 'public']) cpSync(new URL(`../${p}/`, import.meta.url), join(root, p), { recursive: true });
     for (const dir of ['tools', 'assets']) mkdirSync(join(root, '..', dir), { recursive: true });
     for (const file of ['tools/brand-view.mjs', 'tools/service-nav-view.mjs', 'assets/whyhumanoid-logo.svg', 'assets/service-nav.js', 'assets/service-nav.css']) cpSync(new URL('../../' + file, import.meta.url), join(root, '..', file));
+    mkdirSync(join(root, 'src'), { recursive: true });
+    writeFileSync(join(root, 'src', 'worker.js'), 'export default {};\n');
+    for (const file of ['package.json', 'package-lock.json']) writeFileSync(join(root, file), '{}');
     const fake = join(base, 'fake esbuild.mjs');
     writeFileSync(fake, `#!/usr/bin/env node
 import { existsSync, writeFileSync, appendFileSync } from 'node:fs';

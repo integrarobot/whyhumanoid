@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { fromDisk, releaseId } from './release-id.mjs';
 import { applyBrand } from '../../tools/brand-view.mjs';
 
 const here = new URL('./', import.meta.url);
@@ -31,6 +32,7 @@ const out = staging ? 'worker.staging.js' : 'worker.dashboard.js';
 execFileSync(esbuild, [
   path(staging ? 'staging-entry.js' : 'dashboard-entry.js'),
   '--bundle', '--format=esm', '--platform=browser', '--conditions=worker,browser', '--minify', '--loader:.ttf=binary',
+  `--define:WH_RELEASE=${JSON.stringify(releaseId(fromDisk(path('../../'))))}`,
   `--outfile=${path(`../dist/${out}`)}`, '--log-level=warning',
 ], { stdio: 'inherit' });
 console.log(`built dist/${out}`);

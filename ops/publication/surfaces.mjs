@@ -10,7 +10,7 @@ import { fromCommit } from './package.mjs';
 export const API = {
   '/v1/datasets': 'worker', '/v1/datasets/<id>': 'd1', '/v1/datasets/<id>/preview': 'd1', '/v1/deployments/<id>/scope': 'd1',
   '/v1/relations': 'd1', '/v1/relations/preview': 'd1', '/v1/search': 'd1 worker', '/v1/evidence/query': 'd1', '/v1/evidence/contract': 'worker',
-  '/v1/agent/task-plan': 'd1', '/v1/verification': 'worker', '/v1/access': 'worker', '/v1/atlases': 'worker',
+  '/v1/agent/task-plan': 'd1', '/v1/verification': 'worker', '/v1/release': 'worker', '/v1/access': 'worker', '/v1/atlases': 'worker',
   '/v1/atlases/commercial-evidence': 'worker', '/v1/atlases/deployment-data-pilot': 'worker',
   '/v1/atlases/deployment-programs': 'site', '/v1/atlases/deployment-robot-types': 'site', '/v1/atlases/other-robots': 'site',
   '/v1/atlases/commercial-offers': 'site', '/v1/atlases/manufacturing': 'site', '/v1/offers': 'site', '/v1/offers/compare': 'site',

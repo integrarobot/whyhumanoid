@@ -9,7 +9,7 @@ import { DATASETS_BY_ID } from '../../server/src/datasets.js';
 import { createTestDb, fixtureWorkbook, T0 } from '../../server/test/helpers.js';
 import { installAdmission } from '../../server/test/admission-fixtures.js';
 import { tabTags } from '../cloud/pages-admission.mjs';
-import { coordinator, importPayload, schema, sign, snapshotId, snapshotIndex, tabsFor } from './coordinator.mjs';
+import { coordinator, importPayload, schema, sign, workerPayload, snapshotId, snapshotIndex, tabsFor } from './coordinator.mjs';
 import { archive, manifestOf, packageId, sha256 } from './package.mjs';
 import { readBack } from './adapter.mjs';
 import { pointerSchema, pointerSite } from './sites.mjs';
@@ -31,6 +31,18 @@ export const book = (description) => {
 };
 export const tabsOf = (values) => Object.entries(values);
 
+// A deployed Worker: the last accepted bundle answers, and says which release it was built from.
+export const WORKER = sha256('release 1'), bundleOf = (release) => Buffer.from(JSON.stringify({ release }));
+export function workerModel() {
+  let release = WORKER; const closed = new Set();
+  return { synthetic: true, async deploy(bundle, generation) { if (closed.has(generation)) throw Error('attempt closed'); release = JSON.parse(bundle).release; },
+    async observe() { return { release }; }, async fence(generation) { closed.add(generation); return { fenced: true }; } };
+}
+export function reviewWorker(w, step, bundle, over = {}) {
+  const run = String(++w.runs), issued = w.now, expires = w.now + 600;
+  return { run, sha: SHA, bundle: sha256(bundle), issued, expires, signature: sign(keys.review, workerPayload(step, w.co.turn(step.turn), { run, sha: SHA, bundle: sha256(bundle), issued, expires })), ...over };
+}
+
 export async function world({ file = ':memory:', guarded = ['stocks'] } = {}) {
   const db = new DatabaseSync(file);
   db.exec(schema + pointerSchema);
@@ -46,14 +58,14 @@ export async function world({ file = ':memory:', guarded = ['stocks'] } = {}) {
     const seeded = await runImport(d1, live, T0, { relationsConfig: ALIASES });
     if (!seeded.ok) throw Error(seeded.error);
     await installAdmission(d1, guarded);
-    w.env[environment] = { d1, description: async () => {
+    w.env[environment] = { d1, worker: workerModel(), description: async () => {
       const rows = (await d1.prepare("SELECT data FROM premium_rows WHERE dataset='stocks' ORDER BY position").all()).results.map((r) => r.data);
       if (rows.length < 2) throw Error('no stocks rows');
       return rows.some((r) => r.includes('A reviewed description')) ? 'new' : rows.some((r) => r.includes('typed') || r.includes('old values')) ? 'other' : 'old';
     } };
   }
   co.adopt({ digest, index: snapshotIndex(tabsOf(live)), generation: 1,
-    rows: { test: await readBack(w.env.test.d1, guarded), production: await readBack(w.env.production.d1, guarded) } });
+    rows: { test: { ...await readBack(w.env.test.d1, guarded), '@worker': WORKER }, production: { ...await readBack(w.env.production.d1, guarded), '@worker': WORKER } } });
   return w;
 }
 
@@ -95,4 +107,4 @@ export function reviewSite(w, step, files, values) {
   const ctx = { target: TARGET, environment: 'production', generation: step.generation, sha: SHA, run, attempt: 1, now: w.now, prior: turn.prior, approval: sha256(signature), scope: step.scope };
   return { ctx, grant: { issued: w.now, expires: w.now + 600, signature }, files, previous: manifestOf(w.files), tabs, keys, clock: () => w.now + 5, digest: sha256(bytes), size: bytes.length };
 }
-export const proposal = (w, id, kind, files, values, more = {}) => ({ id, kind, snapshot: snapshotId(snapshotIndex(tabsOf(values))), index: snapshotIndex(tabsOf(values)), manifest: packageId(files), ...more });
+export const proposal = (w, id, kind, files, values, more = {}) => ({ id, kind, snapshot: snapshotId(snapshotIndex(tabsOf(values))), index: snapshotIndex(tabsOf(values)), manifest: packageId(files), worker: WORKER, ...more });

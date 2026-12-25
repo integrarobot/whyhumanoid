@@ -63,27 +63,55 @@ export async function recoverImport(co, generation, { d1, fence = false }) {
   return co.settle(generation);
 }
 
+// What production holds now: the guarded rows of D1 and the release its Worker reports.
+const production = async (co, d1, worker) => ({ ...await readBack(d1, co.guarded('production')), '@worker': (await worker.observe()).release });
+
+// Worker step: the exact bundle that was reviewed. Closed only by what the deployed Worker says about itself. A deploy
+// has no expected previous version, so an attempt that did not show up is closed only when the destination can state
+// that it cannot arrive any more; otherwise the turn stays taken.
+export async function runWorker(co, generation, { bundle, worker }) {
+  allowed(worker);
+  if (co.step(generation).request !== sha256(bundle)) refuse('not the reviewed bundle');
+  co.begin(generation);
+  try { await worker.deploy(bundle, generation); } catch { /* the answer proves nothing: observe */ }
+  return recoverWorker(co, generation, { worker });
+}
+export async function recoverWorker(co, generation, { worker, fence = false }) {
+  const step = co.step(generation), turn = co.turn(step.turn);
+  if (step.action !== 'worker') refuse('not a Worker step');
+  if (['done', 'refused'].includes(step.state)) return turn.state;
+  if (step.state !== 'pending') refuse('step has not started');
+  if (step.observed) return co.settle(generation);
+  const look = async () => (await worker.observe()).release === turn.worker;
+  let applied = await look();
+  if (!applied && fence && worker.fence && (await worker.fence(generation)).fenced === true) {
+    applied = await look(); // it may have arrived just before the fence
+    if (!applied) return co.settle(generation, { outcome: 'not_applied', fenced: true, receipt: 'fenced before the deployment' });
+  }
+  return applied ? co.settle(generation, { outcome: 'applied', receipt: turn.worker, rows: { '@worker': turn.worker } }) : 'pending';
+}
+
 // Site step: the exact archive that was reviewed. previous is the manifest of the version being served; d1 is
 // production, read before promoting and again before the turn is released.
-export async function runSite(co, db, generation, { files, previous, ctx, grant, tabs, keys, clock, site, d1 }) {
+export async function runSite(co, db, generation, { files, previous, ctx, grant, tabs, keys, clock, site, d1, worker }) {
   allowed(site);
   const step = co.step(generation), turn = co.turn(step.turn), bytes = archive(files);
   if (packageId(files) !== turn.manifest) refuse('not the reserved package');
   if (!co.sameSnapshot(tabs, turn) || ctx.approval !== step.approval) refuse('not the reserved snapshot and approval');
   if (turn.kind !== 'rollback') allowedChange(turn.kind, previous, manifestOf(files));
-  if (!co.productionMatches(turn, await readBack(d1, co.guarded('production')))) refuse('production data is not the reserved snapshot');
+  if (!co.productionMatches(turn, await production(co, d1, worker))) refuse('production data is not the reserved snapshot');
   co.begin(generation);
   let reason;
   try { await publish(db, ctx, grant, bytes, tabs, keys, site, clock); } catch (e) { reason = e.message; }
   if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state !== 'published') return { state: 'pending', reason };
-  return release(co, generation, d1, sha256(bytes));
+  return release(co, generation, d1, worker, sha256(bytes));
 }
-async function release(co, generation, d1, receipt) {
-  const rows = await readBack(d1, co.guarded('production'));
+async function release(co, generation, d1, worker, receipt) {
+  const rows = await production(co, d1, worker);
   if (!co.productionMatches(co.turn(co.step(generation).turn), rows)) return { state: 'pending', reason: 'production data changed: the turn is not released' };
   return { state: co.settle(generation, { outcome: 'applied', receipt, rows }) };
 }
-export async function recoverSite(co, db, generation, { ctx, site, d1, fence = false }) {
+export async function recoverSite(co, db, generation, { ctx, site, d1, worker, fence = false }) {
   const step = co.step(generation);
   if (['done', 'refused'].includes(step.state)) return co.turn(step.turn).state;
   const row = db.prepare('SELECT * FROM publication WHERE target=?').get(ctx.target);
@@ -92,7 +120,7 @@ export async function recoverSite(co, db, generation, { ctx, site, d1, fence = f
     const seen = await site.observe(ctx.target);
     if (seen.generation === generation && sha256(seen.archive) === row.artifact) reconcile(db, ctx, seen);
   }
-  if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state === 'published') return (await release(co, generation, d1, row.artifact)).state;
+  if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state === 'published') return (await release(co, generation, d1, worker, row.artifact)).state;
   if (!fence) return 'pending';
   const closed = await site.fence(ctx.target, generation);
   if (closed.fenced !== true || closed.active !== ctx.prior) return 'pending';
