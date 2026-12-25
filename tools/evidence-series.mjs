@@ -23,11 +23,12 @@ export function shipmentSeries(rows) {
   }).sort((a,b) => a.publisher.localeCompare(b.publisher) || a.from.localeCompare(b.from));
 }
 
+// Only documented uses name a part. Other relation kinds (mechanism only) are left out and never stop the build.
 export function graph(relations, products, robots) {
-  return relations.map(r => {
+  return relations.filter(r => r.evidence_status === 'documented_use').map(r => {
     const part = products.find(p => p.component_id === r.component_id);
     const robot = robots.find(m => String(m.id) === r.robot_model_id);
-    if (!part || !robot || !r.sources.some(s => source(s.url)) || r.evidence_status !== 'documented_use')
+    if (!part || !robot || !r.sources.some(s => source(s.url)))
       throw Error('Unresolved configuration ' + r.relation_id);
     return {...r, maker:robot.Lab, componentMaker:part.manufacturer};
   });
