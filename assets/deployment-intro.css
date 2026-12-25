@@ -195,3 +195,8 @@ a.ds-lab:hover span,a.ds-lab:hover{color:var(--amber-hi);text-decoration:underli
 .rn-groups summary{cursor:pointer;font-weight:600}
 .rn-groups ul{list-style:none;padding:0}
 .rn-groups li{margin-top:14px;line-height:1.45}
+
+#dc-matrix {margin-bottom:1rem;overflow-wrap:anywhere}
+#dc-matrix summary {cursor:pointer;padding:.65rem 0;color:var(--amber)}
+#dc-pairs details {border-top:1px solid var(--line);font-size:.94rem}
+#dc-pairs a {display:inline-block;padding:.65rem .8rem .65rem 0}

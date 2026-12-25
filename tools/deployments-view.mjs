@@ -1,3 +1,7 @@
+import atlas from '../data/integrators/atlas.json' with { type: 'json' };
+import { matrixCase, linkedSite } from './case-matrix.mjs';
+import scopeData from '../data/deployments/robot-scope.json' with { type: 'json' };
+import commercialData from '../data/deployments/commercial.json' with { type: 'json' };
 import { commercialAlerts } from './commercial-alerts-view.mjs';
 // Deployments, complete public listing (Javier, 24 Nov 2026): every deployment case with its public summary, basic
 // search and filters, adoption views from the same cases, and one permanent page per case (/deployments/<slug>/).
@@ -210,6 +214,10 @@ function fieldExample(cases) {
 // Page order (22 Dec 2026): compact intro, the three-chapter story, the evolution chart (when given), the page
 // navigation, then the tools. Long tools and essays sit in short native drawers; every section id is unchanged.
 export function renderDeploymentsCategory({ cases, chartCases = new Set(), cardTitles = new Map(), links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', documentation = '', robotTypes = '', commercial = '', offersPath = null, evolution = '' }) {
+  const types = new Map(scopeData.entries.map(e => [e.entry_id, e.scopes]));
+  const events = commercialData.relationships.flatMap(r => r.events);
+  const matrix = Object.fromEntries(cases.map(c => [c.slug, { ...matrixCase(c, types.get(c.id) || [], events, String(snapshot).slice(0,10)), site: linkedSite(c, atlas) }]));
+  const tasks = [...new Set(cases.flatMap(c => c.public_records.map(r => r.task_category).filter(Boolean)))].sort();
   const byStatus = statusCounts(cases.filter((c) => c.status.dated));
   const operation = deploymentOperationCases(cases, snapshot);
   const sectors = sectorCounts(cases);
@@ -237,10 +245,18 @@ ${drawer('What changed', 'Recent reports and updates to existing cases', whatCha
 <label class="dcf"><span>Status</span><select name="status"><option value="">Any status</option>${byStatus.filter(([, n]) => n).map(([k, n]) => opt(k, STATUS_LABELS[k], n)).join('')}${opt('dated', 'All dated cases', cases.filter(c => c.status.dated).length)}${opt('undated', 'Source date unknown', cases.filter((c) => !c.status.dated).length)}</select></label>
 <label class="dcf"><span>Sector</span><select name="sector"><option value="">Any sector</option>${sectors.map(([k, n]) => opt(k, sectorLabel(k), n)).join('')}</select></label>
 <label class="dcf"><span>Country</span><select name="country"><option value="">Any country</option>${[...countries].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => opt(k, k, n)).join('')}</select></label>
+<label class="dcf"><span>Task</span><select name="task"><option value="">Any recorded task</option>${tasks.map(t => `<option value="${esc(t)}">${esc(cap(human(t)))}</option>`).join('')}</select></label>
+<label class="dcf"><span>Robot type</span><select name="robotType"><option value="">All cases</option><option value="humanoid">Includes humanoid</option><option value="other">Includes other robot</option><option value="unknown">Not established</option></select></label>
 <label class="dcf"><span>Reported by</span><select name="review"><option value="">Anyone</option>${reviews.map(([k, n]) => opt(k, REVIEW[k], n)).join('')}</select></label>
 <button type="reset" class="dcf-clear">Clear</button>
 <p class="dcf-count" id="dc-count" role="status" aria-live="polite"></p>
 </form>
+<script type="application/json" id="dc-index">${JSON.stringify(matrix).replaceAll('<','\\u003c')}</script>
+<details class="dc" id="dc-matrix" hidden><summary>Compare makers, operators and deployment locations</summary>
+<p id="dc-flow" role="status"></p>
+<p>Each step counts cases with strictly later source periods. Trials include tests. Operation may be limited to one task. Extensions must name just this case. This sequence measures reporting history, not conversion rates or fleet size.</p>
+<p>Task, sector and deployment country match one record. Robot type and history describe the whole case. Open the case for site details and sources. A partner role alone does not establish integration.</p>
+<div id="dc-pairs"></div></details>
 <ol class="dcs" id="dcs">${cases.map((c) => caseCard(c, links, { directory: true, chart: chartCases.has(c.id), title: cardTitles.get(casePath(c)) })).join('')}</ol>
 <p class="empty" id="dcs-empty" hidden>No case matches every filter. Clear a filter to see more.</p>
 </section>
