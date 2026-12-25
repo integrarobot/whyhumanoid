@@ -33,9 +33,9 @@ export function matrixCase(c, scopes, events, cutoff) {
 }
 
 // Crosswalk only after reviewing both case identities. Shared URLs alone can span several sites.
-const projects = { dep_agility_digit_schaeffler_cheraw: 'proj_agility_schaeffler_cheraw' };
+const projects = { 'agility-digit-schaeffler-cheraw': 'proj_agility_schaeffler_cheraw' };
 export function linkedSite(c, atlas) {
-  const d = atlas.projects.find(p => p.id === projects[c.id])?.dossier;
+  const d = atlas.projects.find(p => p.id === projects[c.slug])?.dossier;
   if (!d?.site || d.unknown.includes('site') || d.stage !== 'deployment') return null;
   const source = d.sources.find(s => /^https?:/.test(s.url) &&
     c.public_records.some(r => r.source_url === s.url && r.country === d.country));

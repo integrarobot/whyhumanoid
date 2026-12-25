@@ -6,13 +6,13 @@ import atlas from '../data/integrators/atlas.json' with {type:'json'};
 import preview from '../data/preview/deployments.json' with {type:'json'};
 const cases = publicCases(preview.rows);
 test('Cheraw has one reviewed plant, one customer identity and five evidence records', () => {
-  const relevant = cases.filter(c => c.record_ids.some(id => /^rec_agility_schaeffler_00[1-5]$/.test(id)));
+  const relevant = cases.filter(c => c.slug === 'agility-digit-schaeffler-cheraw');
   assert.equal(relevant.length,1);
   const c = relevant[0];
   assert.equal(new Set(c.record_ids).size,5);
   assert.equal(new Set(c.public_records.map(r => r.organization_id)).size,1);
   assert.match(linkedSite(c,atlas).name,/Cheraw/);
-  assert.equal(linkedSite({...c,id:'another'},atlas),null);
+  assert.equal(linkedSite({...c,slug:'another'},atlas),null);
 });
 const row = (date,status) => ({publication_date:date,operational_status:status});
 const evaluate = (records,events=[]) => matrixCase({id:'c',public_records:records,status:{dated:true,key:'pilot'}},[],events,'2026-12-24');
