@@ -131,8 +131,8 @@ async function admissionFixture() {
   const body = JSON.stringify({datasets:['deployments','entities','evidence-links'], dry_run:false});
   const sha = 'a'.repeat(40);
   await db.prepare(`INSERT INTO import_admission
-    (generation,environment,run,sha,body_hash,source_hash,values_hash)
-    VALUES (2,'test','901',?,?,?,'fixture')`).bind(sha,await sha256Hex(body),await sha256Hex('book')).run();
+    (generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash)
+    VALUES (2,'test','["deployments","entities","evidence-links"]','apply','901',?,?,?,'fixture')`).bind(sha,await sha256Hex(body),await sha256Hex('book')).run();
   let calls = 0;
   const post = async (overrides={}, lose=false, data=body) => {
     const app = createApp({
@@ -144,7 +144,7 @@ async function admissionFixture() {
         await db.batch([
           db.prepare("INSERT INTO import_runs(id,started_at,status) VALUES('fx',1,'running')"),
           db.prepare("UPDATE import_admission SET import_id='fx' WHERE generation=? AND state='pending'").bind(scope.generation),
-          db.prepare(`UPDATE import_runs SET status='succeeded', counts='{"scoped":["deployments"]}' WHERE id='fx'`),
+          db.prepare(`UPDATE import_runs SET status='succeeded', counts='{"scoped":["deployments","entities","evidence-links"]}' WHERE id='fx'`),
         ]);
         if (lose) throw Error('simulated dropped result');
         return {ok:true,runId:'fx'};
@@ -173,13 +173,13 @@ test('lost result after commit survives replay and blocks a new grant',async()=>
   assert.equal((await post()).status,409);
   assert.equal(calls(),1);
   assert.deepEqual(await db.prepare('SELECT state,import_id FROM import_admission').first(),{state:'committed',import_id:'fx'});
-  await assert.rejects(db.prepare("INSERT INTO import_admission VALUES(3,'test','902','x','x','x','x','ready',NULL,NULL)").run(),/reconciled/);
+  await assert.rejects(db.prepare("INSERT INTO import_admission VALUES(3,'test','[]','apply','902','x','x','x','x','ready',NULL,NULL)").run(),/reconciled/);
 });
 test('an already running old batch rolls back including its first write',async()=>{
   const {db}=await admissionFixture();
   await assert.rejects(db.batch([
     db.prepare("INSERT INTO import_runs(id,started_at,status) VALUES('old',1,'running')"),
-    db.prepare(`UPDATE import_runs SET status='succeeded', counts='{"scoped":["deployments"]}' WHERE id='old'`),
+    db.prepare(`UPDATE import_runs SET status='succeeded', counts='{"scoped":["deployments","entities","evidence-links"]}' WHERE id='old'`),
   ]),/stale import/);
   assert.equal(await db.prepare("SELECT id FROM import_runs WHERE id='old'").first(),null);
 });

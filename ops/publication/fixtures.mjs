@@ -8,16 +8,19 @@ import { DATASETS_BY_ID } from '../../server/src/datasets.js';
 import { createTestDb, fixtureWorkbook, T0 } from '../../server/test/helpers.js';
 import { installAdmission } from '../../server/test/admission-fixtures.js';
 import { tabTags } from '../cloud/pages-admission.mjs';
-import { coordinator, importPayload, schema, sign, snapshotId, snapshotIndex } from './coordinator.mjs';
-import { archive, manifestOf, sha256 } from './package.mjs';
+import { coordinator, importPayload, schema, sign, snapshotId, snapshotIndex, tabsFor } from './coordinator.mjs';
+import { archive, manifestOf, packageId, sha256 } from './package.mjs';
+import { readBack } from './adapter.mjs';
 import { pointerSchema, pointerSite } from './sites.mjs';
 
 export const TARGET = 'pages-production';
 const SHA = 'a'.repeat(40);
 const TABS_KEY = 'synthetic-tabs-key-of-32-bytes-or-more';
 export const keys = { review: Buffer.alloc(32, 1), tabs: Buffer.from(TABS_KEY) };
-export const page = (over = {}) => Object.entries({ 'index.html': 'home', 'data/a.json': '{"v":1}', 'news/index.html': 'news 1',
-  'companies/x/index.html': 'x', 'assets/site.css': 'a{}', 'sitemap.xml': '<x/>', ...over }).filter(([, v]) => v !== null).map(([path, v]) => ({ path, bytes: Buffer.from(v) }));
+const html = (v) => `<!doctype html>${v}`;
+export const page = (over = {}) => Object.entries({ 'index.html': html('home'), 'data/manifest.json': '{"v":1}', 'news/index.html': html('news 1'),
+  'companies/x/index.html': html('x'), 'assets/site.css': 'a{}', 'sitemap.xml': '<x/>', ...over }).filter(([, v]) => v !== null)
+  .map(([path, v]) => ({ path, bytes: Buffer.from(path.endsWith('.html') && !v.startsWith('<!') ? html(v) : v) }));
 const stocks = DATASETS_BY_ID.get('stocks');
 export const book = (description) => {
   const values = fixtureWorkbook({ rowsPerTab: 3 });
@@ -26,7 +29,7 @@ export const book = (description) => {
 };
 export const tabsOf = (values) => Object.entries(values);
 
-export async function world({ file = ':memory:' } = {}) {
+export async function world({ file = ':memory:', guarded = ['stocks'] } = {}) {
   const db = new DatabaseSync(file);
   db.exec(schema + pointerSchema);
   const co = coordinator(db, { target: TARGET });
@@ -35,19 +38,20 @@ export async function world({ file = ':memory:' } = {}) {
   site.synthetic = true;
   const live = book(), first = page();
   const digest = site.baseline(TARGET, archive(first), 1);
-  co.adopt({ digest, snapshot: snapshotId(snapshotIndex(tabsOf(live))), generation: 1 });
   const w = { db, co, site, live, files: first, runs: 100, now: 1000, env: {}, served: () => sha256(archive(w.files)) };
   for (const environment of ['test', 'production']) {
     const d1 = createTestDb();
     const seeded = await runImport(d1, live, T0);
     if (!seeded.ok) throw Error(seeded.error);
-    await installAdmission(d1, ['stocks']);
+    await installAdmission(d1, guarded);
     w.env[environment] = { d1, description: async () => {
       const rows = (await d1.prepare("SELECT data FROM premium_rows WHERE dataset='stocks' ORDER BY position").all()).results.map((r) => r.data);
       if (rows.length < 2) throw Error('no stocks rows');
       return rows.some((r) => r.includes('A reviewed description')) ? 'new' : rows.some((r) => r.includes('typed') || r.includes('old values')) ? 'other' : 'old';
     } };
   }
+  co.adopt({ digest, index: snapshotIndex(tabsOf(live)), generation: 1,
+    rows: { test: await readBack(w.env.test.d1, guarded), production: await readBack(w.env.production.d1, guarded) } });
   return w;
 }
 
@@ -75,7 +79,7 @@ export function dispatch(w, { environment, run, body, values, attempt = '1', eve
 // What the independent reviewer does, with a key the compiler, the runs and the adapter never hold.
 export function reviewImport(w, step, values, over = {}) {
   const index = snapshotIndex(tabsOf(values)), datasets = JSON.parse(step.scope), run = String(++w.runs);
-  const tabs = datasets.map((d) => { const { tab } = DATASETS_BY_ID.get(d); return [tab, values[tab]]; });
+  const tabs = tabsFor(datasets).map((tab) => [tab, values[tab]]);
   const body = { datasets, dry_run: step.action === 'dry' };
   const bodyHash = sha256(JSON.stringify(body)), sourceHash = sha256('book');
   const signature = sign(keys.review, importPayload(step, w.co.turn(step.turn), { run, sha: SHA, bodyHash, sourceHash,
@@ -87,6 +91,6 @@ export function reviewSite(w, step, files, values) {
   const signature = sign(keys.review, ['wh-pages-v1', TARGET, 'production', step.generation, SHA, run, turn.prior, step.scope,
     tabTags(keys.tabs, 'production', step.generation, tabs), sha256(bytes), bytes.length, w.now, w.now + 600]);
   const ctx = { target: TARGET, environment: 'production', generation: step.generation, sha: SHA, run, attempt: 1, now: w.now, prior: turn.prior, approval: sha256(signature), scope: step.scope };
-  return { ctx, grant: { issued: w.now, expires: w.now + 600, signature }, files, previous: manifestOf(w.files), tabs, keys, clock: () => w.now + 5 };
+  return { ctx, grant: { issued: w.now, expires: w.now + 600, signature }, files, previous: manifestOf(w.files), tabs, keys, clock: () => w.now + 5, digest: sha256(bytes), size: bytes.length };
 }
-export const proposal = (w, id, kind, files, values, more = {}) => ({ id, kind, snapshot: snapshotId(snapshotIndex(tabsOf(values))), manifest: sha256(JSON.stringify(manifestOf(files))), ...more });
+export const proposal = (w, id, kind, files, values, more = {}) => ({ id, kind, snapshot: snapshotId(snapshotIndex(tabsOf(values))), index: snapshotIndex(tabsOf(values)), manifest: packageId(files), ...more });

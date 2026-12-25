@@ -12,8 +12,8 @@ const oldWorker = (db, counts, id = 'old') => db.batch([
   db.prepare("UPDATE import_runs SET status='succeeded', counts=? WHERE id=?").bind(counts, id),
 ]);
 const scoped = (...d) => JSON.stringify({ scoped: d, rows: 3 });
-const grant = (db, generation, run, state) => db.prepare(`INSERT INTO import_admission
-  (generation,environment,run,sha,body_hash,source_hash,values_hash${state ? ',state' : ''}) VALUES(?,'test',?,'a','b','c','d'${state ? `,'${state}'` : ''})`).bind(generation, run).run();
+const grant = (db, generation, run, state, scope = '["deployments"]', action = 'apply') => db.prepare(`INSERT INTO import_admission
+  (generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash${state ? ',state' : ''}) VALUES(?,'test',?,?,?,'a','b','c','d'${state ? `,'${state}'` : ''})`).bind(generation, scope, action, run).run();
 const step = (db, state) => db.prepare('UPDATE import_admission SET state=? WHERE generation=(SELECT MAX(generation) FROM import_admission)').bind(state).run();
 
 test('the migration alone changes nothing: every scope and the full import still commit', async () => {
@@ -55,7 +55,7 @@ test('a reservation only moves forward: no replay, no skipped receipt, no delete
   await assert.rejects(grant(db, 4, '2'), /reconciled/);
   await assert.rejects(grant(db, 5, '1'), /reconciled/, 'one run, one reservation');
   await assert.rejects(db.prepare(`INSERT OR REPLACE INTO import_admission
-    (generation,environment,run,sha,body_hash,source_hash,values_hash) VALUES(5,'test','1','a','b','c','d')`).run(), /reconciled/);
+    (generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash) VALUES(5,'test','[]','apply','1','a','b','c','d')`).run(), /reconciled/);
   await grant(db, 5, '2');
 });
 
@@ -106,5 +106,15 @@ test('an admitted import needs a full-length key; a missing one never falls back
   for (const key of [undefined, 'short']) {
     const r = await importFromWorkbook({ ...env, IMPORT_MAC_KEY: key }, T0, 'fixture', null, { datasets: ['stocks'], generation: 3, expectedValues: '[]' });
     assert.equal(r.error, 'missing_snapshot');
+  }
+});
+
+test('switched off, the route never asks for the new tables; switched on without them, it refuses instead of importing', async () => {
+  for (const [guardWorkbook, status, runs] of [[false, 200, 1], [undefined, 200, 1], [true, 500, 0]]) {
+    let calls = 0;
+    const app = createApp({ db: createTestDb(), config: { allowedOrigins: [], adminToken: 'admin-fixture', guardWorkbook }, gateway: {}, mailer: {}, clock: () => T0,
+      log: { error() {}, warn() {} }, importNow: async () => { calls++; return { ok: true, warnings: [] }; } });
+    const res = await app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: '{"datasets":["deployments"]}' }));
+    assert.deepEqual([res.status, calls], [status, runs]);
   }
 });

@@ -1351,7 +1351,7 @@ test('Worker checks every tab against the generation before the real scoped batc
   const env={WORKBOOK_ID:'fixture',IMPORT_ENVIRONMENT:'test',IMPORT_MAC_KEY:MAC,DB:db};
   const tags=await Promise.all(tabs.map(tab=>hmacSha256Hex(MAC,JSON.stringify(['test',2,tab,values[tab]]))));
   const scope={datasets:GRAPH_DATASETS,dryRun:false,generation:2,expectedValues:JSON.stringify(tags)};
-  await db.prepare("INSERT INTO import_admission VALUES(2,'test','901','x','x','x',?,'ready',NULL,NULL)").bind(scope.expectedValues).run();
+  await db.prepare("INSERT INTO import_admission VALUES(2,'test',?,'apply','901','x','x','x',?,'ready',NULL,NULL)").bind(JSON.stringify(GRAPH_DATASETS), scope.expectedValues).run();
   await db.prepare("UPDATE import_admission SET state='pending'").run();
   let changed=-1;
   t.mock.method(globalThis,'fetch',async()=>Response.json({valueRanges:tabs.map((tab,i)=>({values:i===changed?[]:values[tab]}))}));

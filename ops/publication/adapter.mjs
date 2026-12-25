@@ -1,7 +1,7 @@
 // Protected adapter: runs one approved step and closes it only with an observation. A lost answer leaves the step
 // pending and the turn taken; recover() looks at the destination and never sends anything again.
 import { publish, reconcile } from '../cloud/pages-admission.mjs';
-import { allowedChange, archive, manifestOf, sha256, unpack } from './package.mjs';
+import { allowedChange, archive, manifestOf, packageId, sha256, unpack } from './package.mjs';
 import { refuse } from './coordinator.mjs';
 
 // Activation is a separate, reviewed decision (README.md, "Minimum requirements"). While closed, only synthetic
@@ -9,58 +9,86 @@ import { refuse } from './coordinator.mjs';
 export const PUBLICATION_OPEN = false;
 const allowed = (destination) => { if (!PUBLICATION_OPEN && destination?.synthetic !== true) refuse('publication is closed'); };
 
+// The rows D1 serves for these datasets, read back and hashed.
+export async function readBack(d1, datasets) {
+  const rows = {};
+  for (const d of datasets) rows[d] = sha256(JSON.stringify((await d1.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset=? ORDER BY row_id').bind(d).all()).results));
+  return rows;
+}
+
 // D1 step. d1 is the environment's database, reached only by the coordinator; send() starts the approved run.
 export async function runImport(co, generation, row, { d1, send, synthetic }) {
   allowed({ synthetic });
   co.begin(generation);
-  await d1.prepare(`INSERT INTO import_admission(generation,environment,run,sha,body_hash,source_hash,values_hash)
-    VALUES(?,?,?,?,?,?,?)`).bind(row.generation, row.environment, row.run, row.sha, row.body_hash, row.source_hash, row.values_hash).run();
+  await d1.prepare(`INSERT INTO import_admission(generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash)
+    VALUES(?,?,?,?,?,?,?,?,?)`).bind(row.generation, row.environment, row.scope, row.action, row.run, row.sha, row.body_hash, row.source_hash, row.values_hash).run();
   try { await send(); } catch { /* the answer proves nothing: observe */ }
   return recoverImport(co, generation, { d1 });
 }
+// What the D1 row proves. It holds after 'reconciled' too: an import that committed always left its import id.
+function outcomeOf(row, action) {
+  if (!row || ['ready', 'pending'].includes(row.state)) return null;
+  const applied = action === 'apply' ? Boolean(row.import_id) : JSON.parse(row.receipt ?? '{}').ok === true;
+  return applied ? { outcome: 'applied', receipt: row.receipt ?? `observed ${row.import_id}` }
+    : { outcome: 'not_applied', fenced: true, receipt: row.receipt ?? 'held before any commit' };
+}
+// Safe to repeat after a cut at any point: observation stored first, then D1 reconciled, then the step closed.
 export async function recoverImport(co, generation, { d1, fence = false }) {
-  const read = () => d1.prepare('SELECT * FROM import_admission WHERE generation=?').bind(generation).first();
+  const step = co.step(generation), read = () => d1.prepare('SELECT * FROM import_admission WHERE generation=?').bind(generation).first();
+  if (step.action === 'site') refuse('not an import step');
+  if (['done', 'refused'].includes(step.state)) return co.turn(step.turn).state;
+  if (step.state !== 'pending') refuse('step has not started');
   let row = await read();
   if (fence && !row) {
     // The reservation never arrived. A closed one takes its generation, so a late one is refused.
-    await d1.prepare("INSERT INTO import_admission(generation,environment,run,sha,body_hash,source_hash,values_hash) VALUES(?,?,?,'-','-','-','-')")
-      .bind(generation, co.step(generation).environment, `closed-${generation}`).run();
+    await d1.prepare("INSERT INTO import_admission(generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash) VALUES(?,?,?,?,?,'-','-','-','-')")
+      .bind(generation, step.environment, step.scope, step.action, `closed-${generation}`).run();
     row = await read();
   }
-  if (fence && row && ['ready', 'pending'].includes(row.state)) {
+  if (fence && ['ready', 'pending'].includes(row.state)) {
     // The conditional update and the import's own transaction exclude each other: whichever commits first decides.
     await d1.prepare("UPDATE import_admission SET state='hold' WHERE generation=? AND state IN ('ready','pending')").bind(generation).run();
     row = await read();
   }
-  const action = co.step(generation).action;
-  const applied = action === 'dry' ? row?.state === 'done' : ['committed', 'done'].includes(row?.state) && row.import_id;
-  if (!applied && row?.state !== 'hold') return 'pending';
-  await d1.prepare("UPDATE import_admission SET state='reconciled' WHERE generation=?").bind(generation).run();
-  return co.settle(generation, applied ? { outcome: 'applied', receipt: row.receipt ?? `observed ${row.import_id}` }
-    : { outcome: 'not_applied', fenced: true, receipt: row.receipt ?? 'held before any commit' });
+  if (row && (row.environment !== step.environment || row.scope !== step.scope || row.action !== step.action)) refuse('the reservation belongs to another step');
+  const seen = outcomeOf(row, step.action);
+  if (!seen) return 'pending';
+  if (seen.outcome === 'applied' && step.action === 'apply') seen.rows = await readBack(d1, JSON.parse(step.scope));
+  co.note(generation, seen);
+  await d1.prepare("UPDATE import_admission SET state='reconciled' WHERE generation=? AND state!='reconciled'").bind(generation).run();
+  return co.settle(generation);
 }
 
-// Site step: the exact archive that was reviewed. previous is the manifest of the version being served.
-export async function runSite(co, db, generation, { files, previous, ctx, grant, tabs, keys, clock, site }) {
+// Site step: the exact archive that was reviewed. previous is the manifest of the version being served; d1 is
+// production, read before promoting and again before the turn is released.
+export async function runSite(co, db, generation, { files, previous, ctx, grant, tabs, keys, clock, site, d1 }) {
   allowed(site);
-  const step = co.step(generation), turn = co.turn(step.turn), bytes = archive(files), manifest = manifestOf(files);
-  if (sha256(JSON.stringify(manifest)) !== turn.manifest) refuse('not the reserved package');
-  if (turn.kind !== 'rollback') allowedChange(turn.kind, previous, manifest);
+  const step = co.step(generation), turn = co.turn(step.turn), bytes = archive(files);
+  if (packageId(files) !== turn.manifest) refuse('not the reserved package');
+  if (!co.sameSnapshot(tabs, turn) || ctx.approval !== step.approval) refuse('not the reserved snapshot and approval');
+  if (turn.kind !== 'rollback') allowedChange(turn.kind, previous, manifestOf(files));
+  if (!co.productionMatches(turn, await readBack(d1, co.guarded('production')))) refuse('production data is not the reserved snapshot');
   co.begin(generation);
-  try { await publish(db, ctx, grant, bytes, tabs, keys, site, clock); } catch (e) {
-    const row = db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target);
-    if (row.state !== 'published') return { state: 'pending', reason: e.message };
-  }
-  return { state: co.settle(generation, { outcome: 'applied', receipt: sha256(bytes) }) };
+  let reason;
+  try { await publish(db, ctx, grant, bytes, tabs, keys, site, clock); } catch (e) { reason = e.message; }
+  if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state !== 'published') return { state: 'pending', reason };
+  return release(co, generation, d1, sha256(bytes));
 }
-export async function recoverSite(co, db, generation, { ctx, site, fence = false }) {
+async function release(co, generation, d1, receipt) {
+  const rows = await readBack(d1, co.guarded('production'));
+  if (!co.productionMatches(co.turn(co.step(generation).turn), rows)) return { state: 'pending', reason: 'production data changed: the turn is not released' };
+  return { state: co.settle(generation, { outcome: 'applied', receipt, rows }) };
+}
+export async function recoverSite(co, db, generation, { ctx, site, d1, fence = false }) {
+  const step = co.step(generation);
+  if (['done', 'refused'].includes(step.state)) return co.turn(step.turn).state;
   const row = db.prepare('SELECT * FROM publication WHERE target=?').get(ctx.target);
   if (row.generation !== generation) refuse('another generation holds the site');
   if (row.state === 'pending') {
     const seen = await site.observe(ctx.target);
     if (seen.generation === generation && sha256(seen.archive) === row.artifact) reconcile(db, ctx, seen);
   }
-  if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state === 'published') return co.settle(generation, { outcome: 'applied', receipt: row.artifact });
+  if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state === 'published') return (await release(co, generation, d1, row.artifact)).state;
   if (!fence) return 'pending';
   const closed = await site.fence(ctx.target, generation);
   if (closed.fenced !== true || closed.active !== ctx.prior) return 'pending';

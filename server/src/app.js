@@ -795,9 +795,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
               typeof claims.sha !== 'string' || !/^[a-f0-9]{40}$/.test(claims.sha)) throw new HttpError(403, 'import_not_admitted');
           ticket = await db.prepare(`UPDATE import_admission SET state='pending'
             WHERE generation=(SELECT MAX(generation) FROM import_admission)
-            AND state='ready' AND environment=? AND run=? AND sha=? AND body_hash=? AND source_hash=?
+            AND state='ready' AND environment=? AND run=? AND sha=? AND body_hash=? AND source_hash=? AND scope=? AND action=?
             RETURNING generation, values_hash`).bind(config.importEnvironment, claims.run_id, claims.sha,
-              await sha256Hex(JSON.stringify(body)), await sha256Hex(config.workbookId)).first();
+              await sha256Hex(JSON.stringify(body)), await sha256Hex(config.workbookId),
+              JSON.stringify(scoped.datasets), scoped.dryRun ? 'dry' : 'apply').first();
           if (!ticket) throw new HttpError(409, 'import_not_admitted');
           scoped.expectedValues = ticket.values_hash;
           scoped.generation = ticket.generation;

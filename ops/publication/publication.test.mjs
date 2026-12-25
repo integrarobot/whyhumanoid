@@ -6,13 +6,14 @@ import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PUBLICATION_OPEN, recoverImport, recoverSite, runImport, runSite, watch } from './adapter.mjs';
+import { PUBLICATION_OPEN, recoverImport, recoverSite, runImport, runSite, readBack, watch } from './adapter.mjs';
 import { coordinator } from './coordinator.mjs';
 import { dispatch, keys, page, proposal, reviewImport, reviewSite, TARGET, tabsOf, book, world } from './fixtures.mjs';
 import { allowedChange, archive, checked, fromCommit, manifestOf, sha256, unpack } from './package.mjs';
 import { compareTab } from './proposals.mjs';
 import { authorityOf, routeProblems, workflows } from './routes.mjs';
 import { exclusionProblems, pagesModel } from './sites.mjs';
+import { notPublic, REVIEWED } from './policy.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'wh-publication-'));
 after(() => rmSync(dir, { recursive: true, force: true }));
@@ -24,14 +25,14 @@ const doImport = (w, step, values, { lose = false, review = {} } = {}) => {
 };
 const doSite = (w, step, files, values, site = w.site) => {
   const r = reviewSite(w, step, files, values);
-  w.co.approveSite(step.generation, { run: r.ctx.run, signature: r.grant.signature });
-  return { r, done: runSite(w.co, w.db, step.generation, { ...r, site }) };
+  w.co.approveSite(step.generation, r, keys, w.now + 1);
+  return { r, done: runSite(w.co, w.db, step.generation, { ...r, site, d1: w.env.production.d1 }) };
 };
 const newBook = () => book('A reviewed description');
 const dataTurn = (w, values, files, id = 'p1') => w.co.reserve(proposal(w, id, 'data', files, values, { imports: [['stocks']] }));
 
 test('whole publication: TEST, production, then the site, each step once and only in order', async () => {
-  const w = await world(), values = newBook(), files = page({ 'data/a.json': '{"v":2}', 'index.html': 'home 2' });
+  const w = await world(), values = newBook(), files = page({ 'data/manifest.json': '{"v":2}', 'index.html': 'home 2' });
   const plan = dataTurn(w, values, files);
   assert.deepEqual(plan.map((s) => [s.environment, s.action]), [['test', 'dry'], ['test', 'apply'], ['production', 'dry'], ['production', 'apply'], ['production', 'site']]);
   await assert.rejects(doImport(w, plan[1], values), /earlier step/, 'apply before its dry run');
@@ -44,15 +45,15 @@ test('whole publication: TEST, production, then the site, each step once and onl
   const again = dataTurn(w, values, files, 'p2');
   for (const s of again.slice(0, 4)) assert.equal(await doImport(w, s, values), 'open');
   assert.equal(await w.env.production.description(), 'new');
-  assert.equal(w.site.serve(TARGET, 'index.html').toString(), 'home', 'the site has not moved yet');
+  assert.equal(w.site.serve(TARGET, 'index.html').toString(), '<!doctype html>home', 'the site has not moved yet');
   assert.deepEqual(await doSite(w, again[4], files, values).done, { state: 'published' });
-  assert.equal(w.site.serve(TARGET, 'data/a.json').toString(), '{"v":2}');
+  assert.equal(w.site.serve(TARGET, 'data/manifest.json').toString(), '{"v":2}');
   assert.equal(w.co.head().digest, sha256(archive(files)));
   assert.equal(await watch(w.co, w.site, TARGET), false);
 });
 
 test('an old run, a re-run, a push and another request are refused; nothing is written', async () => {
-  const w = await world(), values = newBook(), files = page({ 'data/a.json': '2' });
+  const w = await world(), values = newBook(), files = page({ 'data/manifest.json': '2' });
   const [dry, apply] = dataTurn(w, values, files);
   const r = reviewImport(w, dry, values);
   const row = w.co.approveImport(dry.generation, r, keys, w.now + 1);
@@ -71,7 +72,7 @@ test('an old run, a re-run, a push and another request are refused; nothing is w
 });
 
 test('unsigned, forged, expired, other tabs, other workbook or a run already used: no reservation reaches D1', async () => {
-  const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/a.json': '2' }));
+  const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/manifest.json': '2' }));
   const good = reviewImport(w, dry, values);
   const ask = (over, now = w.now + 1) => () => w.co.approveImport(dry.generation, { ...good, ...over }, keys, now);
   assert.throws(ask({ signature: undefined }), /signature/);
@@ -88,7 +89,7 @@ test('unsigned, forged, expired, other tabs, other workbook or a run already use
 });
 
 test('the workbook edited after the approval stops the import and frees the turn', async () => {
-  const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/a.json': '2' }));
+  const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/manifest.json': '2' }));
   const r = reviewImport(w, dry, values), row = w.co.approveImport(dry.generation, r, keys, w.now + 1);
   const state = await runImport(w.co, dry.generation, row, { synthetic: true, d1: w.env.test.d1, send: () => dispatch(w, { environment: 'test', run: r.run, body: r.body, values: book('typed a minute later') }) });
   assert.equal(state, 'closed');
@@ -97,7 +98,7 @@ test('the workbook edited after the approval stops the import and frees the turn
 });
 
 test('a lost D1 answer after the commit is recovered by looking, never by repeating', async () => {
-  const w = await world(), values = newBook(), [dry, apply] = dataTurn(w, values, page({ 'data/a.json': '2' }));
+  const w = await world(), values = newBook(), [dry, apply] = dataTurn(w, values, page({ 'data/manifest.json': '2' }));
   await doImport(w, dry, values);
   assert.equal(await doImport(w, apply, values, { lose: true }), 'open');
   assert.equal(w.co.step(apply.generation).state, 'done');
@@ -106,7 +107,7 @@ test('a lost D1 answer after the commit is recovered by looking, never by repeat
 });
 
 test('a lost dry run stays pending, blocks everyone, and closes only through the fence', async () => {
-  const w = await world(), values = newBook(), [dry, apply] = dataTurn(w, values, page({ 'data/a.json': '2' }));
+  const w = await world(), values = newBook(), [dry, apply] = dataTurn(w, values, page({ 'data/manifest.json': '2' }));
   assert.equal(await doImport(w, dry, values, { lose: true }), 'pending');
   await assert.rejects(doImport(w, apply, values), /earlier step/);
   assert.throws(() => w.co.reserve(proposal(w, 'p2', 'editorial', page({ 'news/index.html': '2' }), w.live)), /holds the turn/);
@@ -117,23 +118,23 @@ test('a lost dry run stays pending, blocks everyone, and closes only through the
 });
 
 test('a reservation that never reached D1 is closed with its generation, and cannot arrive late', async () => {
-  const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/a.json': '2' })), { d1 } = w.env.test;
+  const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page({ 'data/manifest.json': '2' })), { d1 } = w.env.test;
   const row = w.co.approveImport(dry.generation, reviewImport(w, dry, values), keys, w.now + 1);
   const cut = { prepare: (q) => { if (q.startsWith('INSERT')) throw Error('cut'); return d1.prepare(q); } };
   await assert.rejects(runImport(w.co, dry.generation, row, { synthetic: true, d1: cut, send() {} }), /cut/);
   assert.equal(await recoverImport(w.co, dry.generation, { d1 }), 'pending');
   assert.equal(await recoverImport(w.co, dry.generation, { d1, fence: true }), 'closed');
-  await assert.rejects(d1.prepare('INSERT INTO import_admission(generation,environment,run,sha,body_hash,source_hash,values_hash) VALUES(?,?,?,?,?,?,?)').bind(...Object.values(row)).run(), /reconciled/);
+  await assert.rejects(d1.prepare('INSERT INTO import_admission(generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash) VALUES(?,?,?,?,?,?,?,?,?)').bind(...Object.values(row)).run(), /reconciled/);
 });
 
 test('production data written and the site refused: both routes freeze until a signed recovery ends', async () => {
-  const w = await world(), values = newBook(), files = page({ 'data/a.json': '2' }), plan = dataTurn(w, values, files);
+  const w = await world(), values = newBook(), files = page({ 'data/manifest.json': '2' }), plan = dataTurn(w, values, files);
   for (const s of plan.slice(0, 4)) await doImport(w, s, values);
   const down = { ...w.site, promote: async () => { throw Error('timeout'); } };
   const { r, done } = doSite(w, plan[4], files, values, down);
   assert.equal((await done).state, 'pending');
-  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, site: w.site }), 'pending', 'looking alone decides nothing');
-  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, site: w.site, fence: true }), 'frozen');
+  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site }), 'pending', 'looking alone decides nothing');
+  assert.equal(await recoverSite(w.co, w.db, plan[4].generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site, fence: true }), 'frozen');
   // The promotion that was on its way arrives now.
   await assert.rejects(w.site.promote(TARGET, r.ctx.prior, r.ctx.prior, r.ctx.prior, plan[4].generation, r.ctx.approval), /refused/);
   assert.throws(() => w.co.reserve(proposal(w, 'p2', 'editorial', page({ 'news/index.html': '2' }), w.live)), /holds the turn/);
@@ -147,7 +148,7 @@ test('production data written and the site refused: both routes freeze until a s
 });
 
 test('a recovery that stops half way stays frozen', async () => {
-  const w = await world(), values = newBook(), files = page({ 'data/a.json': '2' }), plan = dataTurn(w, values, files);
+  const w = await world(), values = newBook(), files = page({ 'data/manifest.json': '2' }), plan = dataTurn(w, values, files);
   for (const s of plan.slice(0, 4)) await doImport(w, s, values);
   assert.equal(w.co.cancel('p1'), 'frozen');
   w.co.reserve(proposal(w, 'r1', 'rollback', w.files, w.live, { imports: [['stocks']], recovers: 'p1' }));
@@ -161,19 +162,19 @@ test('a lost site answer after promotion: one promotion, recovered by observatio
   const lossy = { ...w.site, promote: async (...a) => { sent++; await w.site.promote(...a); throw Error('connection lost'); } };
   const { r, done } = doSite(w, step, files, w.live, lossy);
   assert.equal((await done).state, 'pending');
-  await assert.rejects(runSite(w.co, w.db, step.generation, { ...r, site: lossy }), /not approved/);
-  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, fence: true }), 'published', 'the fence cannot undo what is served');
+  await assert.rejects(runSite(w.co, w.db, step.generation, { ...r, site: lossy, d1: w.env.production.d1 }), /not approved/);
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site, fence: true }), 'published', 'the fence cannot undo what is served');
   assert.equal(sent, 1);
 });
 
 test('editorial and code publications need no import, and cannot carry data', async () => {
   const w = await world();
   const run = (id, kind, files) => { const [s] = w.co.reserve(proposal(w, id, kind, files, w.live)); return doSite(w, s, files, w.live).done; };
-  await assert.rejects(run('e1', 'editorial', page({ 'news/index.html': '2', 'data/a.json': '9' })), /cannot change 1 file\(s\) \(data\/a\.json\)/);
+  await assert.rejects(run('e1', 'editorial', page({ 'news/index.html': '2', 'data/manifest.json': '9' })), /cannot change 1 file\(s\) \(data\/manifest\.json\)/);
   w.co.cancel('e1');
   await assert.rejects(run('e2', 'editorial', page({ 'assets/site.css': 'b{}' })), /assets\/site\.css/);
   w.co.cancel('e2');
-  await assert.rejects(run('c1', 'code', page({ 'assets/site.css': 'b{}', 'data/a.json': null })), /data\/a\.json/);
+  await assert.rejects(run('c1', 'code', page({ 'assets/site.css': 'b{}', 'data/manifest.json': null })), /data\/manifest\.json/);
   w.co.cancel('c1');
   assert.throws(() => w.co.reserve(proposal(w, 'e3', 'editorial', page(), newBook())), /snapshot must not change/);
   assert.throws(() => w.co.reserve(proposal(w, 'e3', 'editorial', page(), w.live, { imports: [['stocks']] })), /only data/);
@@ -186,7 +187,7 @@ test('editorial and code publications need no import, and cannot carry data', as
 
 test('a scope nobody guards keeps publishing during a reservation', async () => {
   const w = await world(), values = newBook();
-  dataTurn(w, values, page({ 'data/a.json': '2' }));
+  dataTurn(w, values, page({ 'data/manifest.json': '2' }));
   const free = await dispatch(w, { environment: 'production', run: '5', attempt: '3', event: 'push', body: { datasets: ['humanoids'] }, values: w.live });
   assert.equal(free.status, 200, JSON.stringify(free));
 });
@@ -194,14 +195,14 @@ test('a scope nobody guards keeps publishing during a reservation', async () => 
 test('tampered package, unsigned site, wrong base and a closed destination never move the pointer', async () => {
   const w = await world(), files = page({ 'news/index.html': '2' });
   const [step] = w.co.reserve(proposal(w, 'e1', 'editorial', files, w.live)), r = reviewSite(w, step, files, w.live);
-  w.co.approveSite(step.generation, { run: r.ctx.run, signature: r.grant.signature });
-  const go = (over) => runSite(w.co, w.db, step.generation, { ...r, site: w.site, ...over });
+  w.co.approveSite(step.generation, r, keys, w.now + 1);
+  const go = (over) => runSite(w.co, w.db, step.generation, { ...r, site: w.site, d1: w.env.production.d1, ...over });
   await assert.rejects(go({ files: page({ 'news/index.html': 'changed' }) }), /not the reserved package/);
   await assert.rejects(go({ site: { ...w.site, synthetic: undefined } }), /closed/);
   assert.equal(PUBLICATION_OPEN, false);
   assert.equal((await go({ grant: { ...r.grant, signature: '0'.repeat(64) } })).state, 'pending');
-  assert.equal(w.site.serve(TARGET, 'news/index.html').toString(), 'news 1');
-  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, fence: true }), 'closed');
+  assert.equal(w.site.serve(TARGET, 'news/index.html').toString(), '<!doctype html>news 1');
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, d1: w.env.production.d1, site: w.site, fence: true }), 'closed');
 });
 
 test('a direct promotion, bypassing the coordinator, is refused; a forced one freezes both routes', async () => {
@@ -213,7 +214,7 @@ test('a direct promotion, bypassing the coordinator, is refused; a forced one fr
   const id = await watch(w.co, w.site, TARGET);
   assert.match(id, /^drift-/);
   assert.equal(w.co.turn(id).state, 'frozen');
-  assert.throws(() => dataTurn(w, newBook(), page({ 'data/a.json': '2' })), /holds the turn/);
+  assert.throws(() => dataTurn(w, newBook(), page({ 'data/manifest.json': '2' })), /holds the turn/);
 });
 
 test('the turn survives the process: a restart finds the same pending step', async () => {
@@ -265,8 +266,8 @@ test('package: same bytes for any input order, exact round trip, long paths', ()
 });
 test('package: private, hidden, duplicate, escaping and ambiguous files are refused', () => {
   const bad = { 'server/x.js': /roots/, 'knowledge/a.json': /roots/, 'data/.env': /hidden/, 'news/_draft.html': /hidden/, '../x': /unsafe/, 'news//x': /unsafe/, 'news/a b': /unsafe/,
-    'news.html': /roots/, 'news/x.html': null, 'News/index.html': /roots/, 'companies/X/index.html': /ambiguous/, 'companies/x.html': /ambiguous/, 'sitemap.xml/x': /file and folder/ };
-  for (const [path, why] of Object.entries(bad)) { const f = [...page(), { path, bytes: Buffer.from('x') }]; if (why) assert.throws(() => checked(f), why, path); else checked(f); }
+    'news.html': /roots/, 'news/x.html': null, 'News/index.html': /roots/, 'companies/X/index.html': /ambiguous/, 'companies/x.html': /ambiguous/, 'sitemap.xml/x.html': /file and folder/ };
+  for (const [path, why] of Object.entries(bad)) { const f = [...page(), { path, bytes: Buffer.from('<!doctype html>x') }]; if (why) assert.throws(() => checked(f), why, path); else checked(f); }
   assert.throws(() => checked([...page(), page()[0]]), /duplicate/);
   assert.throws(() => checked(page({ 'index.html': null })), /no index/);
 });
@@ -301,4 +302,144 @@ test('no workflow gains publishing authority without review', () => {
   const bad = { 'pages write': 'permissions:\n  pages: write', 'pages deployment': 'uses: actions/deploy-pages@v4', 'site push': 'run: git push origin HEAD:main', 'worker deployment': 'run: npx wrangler deploy --env production', 'direct database': 'run: npx wrangler d1 execute DB', import: 'curl https://x/v1/admin/import' };
   for (const [a, text] of Object.entries(bad)) assert.deepEqual(routeProblems([{ name: 'new.yml', text }]), [`new.yml: ${a}`]);
   assert.deepEqual(authorityOf('# npx wrangler deploy'), []);
+});
+
+// --- Reservations and scopes ---
+const two = { guarded: ['stocks', 'software'] };
+const twoBook = () => { const v = newBook(), k = Object.keys(v).find((t) => t === 'Software'); const rows = v[k].map((r) => [...r]); const last = rows.findLast((r) => r.length > 1 && r[0]); const at = last.findIndex((c, i) => i > 1 && String(c).length > 3 && !/^http/.test(c)); last[at] = 'A reviewed software text'; return { ...v, [k]: rows }; };
+
+test('rollback after two production scopes needs both, one by one or through a second failed recovery', async () => {
+  const w = await world(two), values = twoBook(), prod = w.env.production.d1, start = await readBack(prod, two.guarded);
+  const plan = w.co.reserve(proposal(w, 'p1', 'data', page(), values, { imports: [['stocks'], ['software']] }));
+  for (const s of plan.slice(0, -1)) assert.equal(await doImport(w, s, values), 'open');
+  const changed = await readBack(prod, two.guarded);
+  for (const d of two.guarded) assert.notEqual(changed[d], start[d], `${d} really changed`);
+  w.co.cancel('p1');
+  const back = (id, imports, recovers) => w.co.reserve(proposal(w, id, 'rollback', w.files, w.live, { imports, recovers }));
+  assert.throws(() => back('r1', [['stocks']], 'p1'), /software/);
+  assert.throws(() => back('r1', [['software']], 'p1'), /stocks/);
+  assert.throws(() => w.co.reserve(proposal(w, 'c1', 'code', w.files, w.live, { recovers: 'p1' })), /software, stocks/);
+  // The first recovery stops with one scope returned. The next one still owes the other.
+  const r1 = back('r1', [['stocks'], ['software']], 'p1').filter((s) => s.scope === '["stocks"]');
+  const order = w.co.steps('r1');
+  for (const s of order.slice(0, 6)) await doImport(w, s, w.live);
+  assert.equal(r1.length, 4);
+  assert.equal(w.co.cancel('r1'), 'frozen');
+  assert.throws(() => back('r2', [], 'r1'), /software/);
+  const last = back('r2', [['software']], 'r1');
+  for (const s of last.slice(0, -1)) await doImport(w, s, w.live);
+  assert.deepEqual(await readBack(prod, two.guarded), start, 'production rows are the ones before the failed publication');
+  assert.deepEqual(await doSite(w, last.at(-1), w.files, w.live).done, { state: 'published' });
+});
+
+test('a rollback goes only to a confirmed snapshot and package', async () => {
+  const w = await world();
+  assert.throws(() => w.co.reserve(proposal(w, 'r1', 'rollback', w.files, newBook(), { imports: [['stocks']] })), /confirmed snapshot/);
+  const other = page({ 'index.html': 'never published' });
+  const [step] = w.co.reserve(proposal(w, 'r1', 'rollback', other, w.live));
+  await assert.rejects(async () => doSite(w, step, other, w.live).done, /confirmed package/);
+});
+
+test('production data changed behind the turn: the site is not promoted, and after promotion the turn is not released', async () => {
+  const touch = (w) => w.env.production.d1.prepare("UPDATE premium_rows SET data=replace(data,'{','{\"x\":1,') WHERE dataset='stocks'").run();
+  const w = await world(), files = page({ 'news/index.html': '2' });
+  const [step] = w.co.reserve(proposal(w, 'e1', 'editorial', files, w.live));
+  await touch(w);
+  await assert.rejects(doSite(w, step, files, w.live).done, /production data/);
+  assert.equal(w.site.serve(TARGET, 'news/index.html').toString(), '<!doctype html>news 1');
+  const v = await world(), [late] = v.co.reserve(proposal(v, 'e1', 'editorial', files, v.live));
+  const site = { ...v.site, promote: async (...a) => { await v.site.promote(...a); await touch(v); } };
+  const { r, done } = doSite(v, late, files, v.live, site);
+  assert.match((await done).reason, /not released/);
+  assert.equal(await recoverSite(v.co, v.db, late.generation, { ctx: r.ctx, site: v.site, d1: v.env.production.d1, fence: true }), 'pending');
+  assert.equal(v.co.turn('e1').state, 'open');
+  assert.throws(() => v.co.settle(late.generation, { outcome: 'applied', receipt: 'x', rows: {} }), /production data/);
+});
+
+test('data that changed in the snapshot must be imported, and only guarded scopes can be', async () => {
+  const w = await world(two), values = twoBook();
+  assert.throws(() => w.co.reserve(proposal(w, 'p1', 'data', page(), values, { imports: [['stocks']] })), /software/);
+  assert.throws(() => w.co.reserve(proposal(w, 'p1', 'data', page(), values, { imports: [['stocks'], ['software'], ['humanoids']] })), /humanoids is not a guarded/);
+  assert.throws(() => w.co.reserve(proposal(w, 'p1', 'data', page(), values, { imports: [['stocks', 'software'], ['stocks']] })), /invalid imports/);
+  assert.throws(() => w.co.reserve(proposal(w, 'p1', 'data', page(), values, { imports: [['stocks'], ['software']], index: [] })), /index/);
+});
+
+test('an approval covers the whole scope and the same request in every step', async () => {
+  const w = await world(), values = newBook(), [dry, apply] = dataTurn(w, values, page());
+  const ask = (step, extra) => { const r = reviewImport(w, step, values); return () => w.co.approveImport(step.generation, { ...r, body: { ...r.body, ...extra } }, keys, w.now + 1); };
+  assert.throws(ask(dry, { component_ids: ['CMP-ACT-001'] }), /limited to some ids/);
+  assert.throws(ask(dry, { humanoid_ids: ['1'] }), /limited to some ids/);
+  await doImport(w, dry, values);
+  assert.throws(ask(apply, { relations_config: { other: true } }), /differs from an earlier step/);
+});
+
+test('D1 checks the scope and the kind of the reservation, whatever the Worker does', async () => {
+  const w = await world(two), { d1 } = w.env.test, commit = (scope, action, ran) => async () => {
+    const g = ((await d1.prepare('SELECT MAX(generation) AS g FROM import_admission').first()).g ?? 0) + 1, id = `run${g}`;
+    await d1.prepare("INSERT INTO import_admission(generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash) VALUES(?,'test',?,?,?,'a','b','c','d')").bind(g, scope, action, `${g}`).run();
+    await d1.prepare("UPDATE import_admission SET state='pending' WHERE generation=?").bind(g).run();
+    try {
+      await d1.batch([d1.prepare("INSERT INTO import_runs(id,started_at,status) VALUES(?,1,'running')").bind(id),
+        d1.prepare('UPDATE import_admission SET import_id=? WHERE generation=?').bind(id, g),
+        d1.prepare("UPDATE import_runs SET status='succeeded',counts=? WHERE id=?").bind(JSON.stringify({ scoped: ran }), id)]);
+    } catch (e) { await d1.batch([d1.prepare("UPDATE import_admission SET state='hold' WHERE generation=?").bind(g), d1.prepare("UPDATE import_admission SET state='reconciled' WHERE generation=?").bind(g)]); throw e; }
+  };
+  await assert.rejects(commit('["stocks"]', 'apply', ['software']), /stale import/);
+  await assert.rejects(commit('["stocks"]', 'apply', ['stocks', 'software']), /stale import/);
+  await assert.rejects(commit('["stocks"]', 'dry', ['stocks']), /stale import|refused/);
+  await commit('["stocks"]', 'apply', ['stocks'])();
+});
+
+// --- Cuts between every two writes of the reconciliation ---
+test('a cut before or after each write of a recovery leaves a state that looking again finishes', async () => {
+  for (const at of ['note', 'after note', 'D1', 'settle']) {
+    const w = await world(), values = newBook(), [dry] = dataTurn(w, values, page()), { d1 } = w.env.test;
+    await assert.rejects((async () => {
+      const r = reviewImport(w, dry, values), row = w.co.approveImport(dry.generation, r, keys, w.now + 1);
+      const die = () => { throw Error('killed'); };
+      const co = { ...w.co, ...(at === 'note' ? { note: die } : at === 'after note' ? { note: (...a) => { w.co.note(...a); die(); } } : at === 'settle' ? { settle: die } : {}) };
+      const db = at === 'D1' ? { prepare: (q) => (q.includes("state='reconciled'") ? die() : d1.prepare(q)) } : d1;
+      return runImport(co, dry.generation, row, { synthetic: true, d1: db, send: () => dispatch(w, { environment: 'test', run: r.run, body: r.body, values }) });
+    })(), /killed/, at);
+    assert.equal(await recoverImport(w.co, dry.generation, { d1, fence: true }), 'open', at);
+    assert.equal((await d1.prepare('SELECT state FROM import_admission').first()).state, 'reconciled', at);
+  }
+});
+test('the same cut on the site, after the promotion is confirmed', async () => {
+  const w = await world(), files = page({ 'news/index.html': '2' }), [step] = w.co.reserve(proposal(w, 'e1', 'editorial', files, w.live));
+  const r = reviewSite(w, step, files, w.live), d1 = w.env.production.d1;
+  w.co.approveSite(step.generation, r, keys, w.now + 1);
+  await assert.rejects(runSite({ ...w.co, settle() { throw Error('killed'); } }, w.db, step.generation, { ...r, site: w.site, d1 }), /killed/);
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, d1, fence: true }), 'published');
+  assert.equal(await recoverSite(w.co, w.db, step.generation, { ctx: r.ctx, site: w.site, d1, fence: true }), 'published');
+});
+test('the site signature is checked before anything is admitted', async () => {
+  const w = await world(), files = page({ 'news/index.html': '2' }), [step] = w.co.reserve(proposal(w, 'e1', 'editorial', files, w.live));
+  const r = reviewSite(w, step, files, w.live), ask = (over, now = w.now + 1) => () => w.co.approveSite(step.generation, { ...r, ...over }, keys, now);
+  assert.throws(ask({ grant: { ...r.grant, signature: '0'.repeat(64) } }), /signature/);
+  assert.throws(ask({ digest: 'a'.repeat(64) }), /signature/);
+  assert.throws(ask({ ctx: { ...r.ctx, sha: 'b'.repeat(40) } }), /signature/);
+  assert.throws(ask({ ctx: { ...r.ctx, prior: 'b'.repeat(64) } }), /not this turn/);
+  assert.throws(ask({ tabs: r.tabs.slice(1) }), /snapshot/);
+  assert.throws(ask({ tabs: [...r.tabs].reverse() }), /snapshot/);
+  assert.throws(ask({}, w.now + 600), /in force/);
+  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM publication').get().n, 0);
+});
+
+// --- Public policy ---
+test('policy: format, content and a reviewed origin, each one enough to refuse', () => {
+  const zip = (name) => Buffer.concat([Buffer.from('504b0304', 'hex'), Buffer.alloc(26), Buffer.from(name)]);
+  const listed = Object.entries(REVIEWED.origins).flatMap(([, f]) => f), pinned = Object.keys(REVIEWED.sha256);
+  const pdf = listed.find((f) => f.endsWith('.pdf')), csv = listed.find((f) => f.endsWith('.csv')), archiveFile = pinned.find((f) => f.endsWith('.zip'));
+  const cases = [
+    ['data/private.xlsx', zip('xl/workbook.xml'), /origin/], ['data/customers.json', Buffer.from('{}'), /origin/], ['assets/private.pdf', Buffer.from('%PDF-1.7'), /origin/],
+    ['deployments/export.csv', Buffer.from('a,b'), /origin/], ['simulators/assets/new.bin', Buffer.from('x'), /origin/], ['assets/notes.docx', zip('word/document.xml'), /origin/],
+    ['assets/photo.png', zip('xl/workbook.xml'), /office/], ['assets/photo.png', Buffer.from('d0cf11e0a1b11ae1', 'hex'), /office/], ['assets/photo.webp', Buffer.from('not an image'), /not webp/],
+    [pdf, Buffer.from('plain'), /not pdf/], [csv, zip('xl/worksheets'), /not text/], [archiveFile, zip('other.txt'), /reviewed bytes/],
+    ['data/manifest.json', Buffer.from('not json'), /not json/], ['news/a/index.html', Buffer.from('PK'), /not html/],
+    ['news/a/index.html', Buffer.from('<!doctype html>https://docs.google.com/' + 'spreadsheets/d/x'), /private marker/], ['assets/a.js', Buffer.from('const k="sk_' + 'live_x"'), /private marker/],
+  ];
+  for (const [path, bytes, why] of cases) assert.match(notPublic(path, bytes) ?? 'accepted', why, path);
+  for (const [path, bytes] of [['news/a/index.html', '<!doctype html>'], ['data/investment/etf-overlap/2026-12-31.json', '{}'], ['robots/x/index.md', '# x']]) assert.equal(notPublic(path, Buffer.from(bytes)), null, path);
+  assert.equal(new Set(listed).size, listed.length, 'one origin per file');
 });

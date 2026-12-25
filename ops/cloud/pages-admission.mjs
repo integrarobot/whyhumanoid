@@ -42,6 +42,10 @@ export function tabTags(key,environment,generation,tabs) {
   });
 }
 
+// The exact list the reviewer signs for the site.
+export const sitePayload=({target,environment,generation,sha,run,prior,scope},tags,digest,size,{issued,expires})=>
+  ['wh-pages-v1',target,environment,generation,sha,run,prior,scope,tags,digest,size,issued,expires];
+
 export function admit(db,ctx,grant,artifact,tabs,keys) {
   const {target,environment,generation,sha,run,attempt,now,prior,approval,scope}=ctx;
   requireTrue(['test','production'].includes(environment) && target==='pages-'+environment &&
@@ -57,8 +61,7 @@ export function admit(db,ctx,grant,artifact,tabs,keys) {
   const {issued,expires,signature}=grant;
   requireTrue(Number.isSafeInteger(issued) && Number.isSafeInteger(expires) &&
     issued<=now && now<expires && expires-issued<=900);
-  const payload=['wh-pages-v1',target,environment,generation,sha,run,prior,scope,
-    tags,digest,bytes.length,issued,expires];
+  const payload=sitePayload(ctx,tags,digest,bytes.length,grant);
   requireTrue(same(mac(keys.review,payload),signature) && same(hash(signature),approval));
   // Atomic compare-and-set. No automatic lease expiry or re-upload on uncertainty.
   const result=db.prepare(`UPDATE publication SET state='pending',artifact=?

@@ -6,6 +6,7 @@ CREATE TABLE import_guard_scopes (dataset TEXT PRIMARY KEY);
 CREATE TABLE import_admission (
  generation INTEGER PRIMARY KEY CHECK(generation>0),
  environment TEXT NOT NULL CHECK(environment IN ('test','production')),
+ scope TEXT NOT NULL CHECK(json_type(scope)='array'), action TEXT NOT NULL CHECK(action IN ('dry','apply')),
  run TEXT NOT NULL UNIQUE, sha TEXT NOT NULL,
  body_hash TEXT NOT NULL, source_hash TEXT NOT NULL, values_hash TEXT NOT NULL,
  state TEXT NOT NULL DEFAULT 'ready' CHECK(state IN ('ready','pending','done','hold','committed','reconciled')),
@@ -20,12 +21,13 @@ BEGIN SELECT RAISE(ABORT,'previous generation not reconciled'); END;
 CREATE TRIGGER import_steps BEFORE UPDATE OF state ON import_admission
 WHEN NEW.state!=OLD.state AND NOT (
  (OLD.state='ready' AND NEW.state IN ('pending','hold')) OR
- (OLD.state='pending' AND NEW.state IN ('committed','done','hold')) OR
+ (OLD.state='pending' AND NEW.state='hold') OR (OLD.state='pending' AND NEW.state='done' AND OLD.action='dry') OR
+ (OLD.state='pending' AND NEW.state='committed' AND OLD.action='apply' AND OLD.import_id IS NOT NULL) OR
  (OLD.state='committed' AND NEW.state IN ('done','reconciled')) OR
  (OLD.state IN ('done','hold') AND NEW.state='reconciled'))
 BEGIN SELECT RAISE(ABORT,'admission step refused'); END;
-CREATE TRIGGER import_fixed BEFORE UPDATE OF generation,environment,run,sha,body_hash,source_hash,values_hash,import_id ON import_admission
-WHEN NEW.generation!=OLD.generation OR NEW.environment!=OLD.environment OR NEW.run!=OLD.run OR NEW.sha!=OLD.sha
+CREATE TRIGGER import_fixed BEFORE UPDATE OF generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash,import_id ON import_admission
+WHEN NEW.generation!=OLD.generation OR NEW.environment!=OLD.environment OR NEW.scope!=OLD.scope OR NEW.action!=OLD.action OR NEW.run!=OLD.run OR NEW.sha!=OLD.sha
  OR NEW.body_hash!=OLD.body_hash OR NEW.source_hash!=OLD.source_hash OR NEW.values_hash!=OLD.values_hash
  OR (OLD.import_id IS NOT NULL AND NEW.import_id IS NOT OLD.import_id)
 BEGIN SELECT RAISE(ABORT,'admission is immutable'); END;
@@ -39,7 +41,8 @@ WHEN NEW.status='succeeded' AND EXISTS (
 BEGIN
  SELECT CASE WHEN NOT EXISTS (
   SELECT 1 FROM import_admission WHERE generation=(SELECT MAX(generation) FROM import_admission)
-  AND state='pending' AND import_id=NEW.id
+  AND state='pending' AND import_id=NEW.id AND action='apply'
+  AND json(scope)=json_extract(NEW.counts,'$.scoped')
  ) THEN RAISE(ABORT,'stale import') END;
  UPDATE import_admission SET state='committed' WHERE import_id=NEW.id;
 END;

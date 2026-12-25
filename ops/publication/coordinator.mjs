@@ -1,7 +1,9 @@
 // Single private coordinator of a publication: one turn at a time, from review until D1 and the site are reconciled.
 // It needs a durable transactional database that outlives any job (prepare().run/get/all and a synchronous
 // transaction). SQLite here is the local model; a CI disk is not such a database.
-import { schema as siteSchema, tabTags } from '../cloud/pages-admission.mjs';
+import { schema as siteSchema, sitePayload, tabTags } from '../cloud/pages-admission.mjs';
+import { DATASETS_BY_ID } from '../../server/src/datasets.js';
+import { extraReadTabs } from '../../server/src/import/scoped.js';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 const hash = (b) => createHash('sha256').update(b).digest('hex');
@@ -22,14 +24,21 @@ CREATE TABLE step(
  action TEXT NOT NULL CHECK(action IN ('dry','apply','site')), scope TEXT NOT NULL,
  run TEXT UNIQUE, approval TEXT UNIQUE,
  state TEXT NOT NULL DEFAULT 'planned' CHECK(state IN ('planned','approved','pending','done','refused')),
- receipt TEXT, UNIQUE(turn,seq)
+ request TEXT, observed TEXT, receipt TEXT, UNIQUE(turn,seq)
 );
+-- Every reading and package once confirmed: the only ones a rollback may return to.
+CREATE TABLE confirmed(digest TEXT NOT NULL, snapshot TEXT NOT NULL, PRIMARY KEY(digest,snapshot));
+-- What each D1 holds now, per guarded dataset: the hash of the tab it came from and of the rows read back from D1.
+CREATE TABLE held(environment TEXT NOT NULL, dataset TEXT NOT NULL, tab TEXT NOT NULL, rows TEXT NOT NULL, generation INTEGER NOT NULL, PRIMARY KEY(environment,dataset));
+CREATE TABLE reading(snapshot TEXT PRIMARY KEY, tabs TEXT NOT NULL);
 CREATE TABLE head(target TEXT PRIMARY KEY, digest TEXT NOT NULL, snapshot TEXT NOT NULL, generation INTEGER NOT NULL);
 CREATE TRIGGER step_way BEFORE UPDATE ON step WHEN NEW.generation!=OLD.generation OR NEW.turn!=OLD.turn OR NEW.seq!=OLD.seq
  OR NEW.environment!=OLD.environment OR NEW.action!=OLD.action OR NEW.scope!=OLD.scope
- OR (OLD.approval IS NOT NULL AND (NEW.approval IS NOT OLD.approval OR NEW.run IS NOT OLD.run)) OR NOT (
+ OR (OLD.approval IS NOT NULL AND (NEW.approval IS NOT OLD.approval OR NEW.run IS NOT OLD.run OR NEW.request IS NOT OLD.request))
+ OR (OLD.observed IS NOT NULL AND NEW.observed IS NOT OLD.observed) OR NOT (
+ (OLD.state='pending' AND NEW.state='pending' AND OLD.observed IS NULL AND NEW.observed IS NOT NULL) OR
  (OLD.state='planned' AND NEW.state IN ('approved','refused')) OR (OLD.state='approved' AND NEW.state IN ('pending','refused')) OR
- (OLD.state='pending' AND NEW.state IN ('done','refused') AND NEW.receipt IS NOT NULL))
+ (OLD.state='pending' AND NEW.state IN ('done','refused') AND NEW.receipt IS NOT NULL AND NEW.observed IS NOT NULL))
  BEGIN SELECT RAISE(ABORT,'step refused'); END;
 CREATE TRIGGER step_kept BEFORE DELETE ON step BEGIN SELECT RAISE(ABORT,'history is kept'); END;
 CREATE TRIGGER turn_kept BEFORE DELETE ON turn BEGIN SELECT RAISE(ABORT,'history is kept'); END;
@@ -42,6 +51,10 @@ CREATE TRIGGER turn_way BEFORE UPDATE ON turn WHEN NEW.id!=OLD.id OR NEW.kind!=O
 // The frozen workbook reading: every tab with the hash of its exact typed values, in order.
 export const snapshotIndex = (tabs) => tabs.map(([name, rows]) => [name, hash(JSON.stringify(rows))]);
 export const snapshotId = (index) => hash(JSON.stringify(index));
+
+const tabOf = (dataset) => DATASETS_BY_ID.get(dataset)?.tab ?? refuse(`unknown dataset ${dataset}`);
+// The tabs the Worker reads for a request, in its order (server/src/worker.js, importFromWorkbook).
+export const tabsFor = (datasets) => [...new Set([...datasets.map(tabOf), ...extraReadTabs(datasets)])];
 
 export const sign = (key, payload) => createHmac('sha256', key).update(JSON.stringify(payload)).digest('hex');
 // What the independent reviewer signs for a D1 step: the exact run, code, request, workbook, tab values and base.
@@ -59,9 +72,12 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
 
   // Reserves the only turn. imports: the dataset lists to import, in order; every other kind changes the site alone.
   // A frozen publication releases its turn only to the one that names it in recovers.
-  function reserve({ id, kind, snapshot, manifest, imports = [], recovers = null }) {
+  function reserve({ id, kind, snapshot, manifest, index, imports = [], recovers = null }) {
     need(typeof id === 'string' && id && hex(snapshot) && hex(manifest), 'incomplete proposal');
+    need(Array.isArray(index) && snapshotId(index) === snapshot && new Map(index).size === index.length, 'index is not the snapshot');
     need(kind === 'data' || kind === 'rollback' || !imports.length, 'only data and rollback import');
+    const scopes = imports.flat();
+    need(imports.every((d) => Array.isArray(d) && d.length) && new Set(scopes).size === scopes.length, 'invalid imports');
     return tx(() => {
       const now = head() ?? refuse('no confirmed baseline');
       need(kind === 'data' || kind === 'rollback' || snapshot === now.snapshot, 'the approved snapshot must not change');
@@ -70,6 +86,13 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
         need(active.state === 'frozen' && recovers === active.id, 'another publication holds the turn');
         db.prepare("UPDATE turn SET state='recovered' WHERE id=?").run(active.id);
       } else need(!recovers, 'nothing to recover');
+      if (kind === 'rollback') need(one('SELECT 1 FROM confirmed WHERE snapshot=?', snapshot), 'a rollback returns to a confirmed snapshot');
+      // Production must end with exactly this snapshot in every guarded dataset, whatever earlier attempts left there.
+      const held = heldRows('production'), tabs = new Map(index);
+      for (const d of scopes) need(held.some((h) => h.dataset === d), `${d} is not a guarded dataset`);
+      const missing = held.filter((h) => tabs.get(tabOf(h.dataset)) !== h.tab && !scopes.includes(h.dataset)).map((h) => h.dataset);
+      need(!missing.length, `production data would differ from the snapshot in: ${missing.join(', ')}`);
+      db.prepare('INSERT OR IGNORE INTO reading VALUES(?,?)').run(snapshot, JSON.stringify(index));
       db.prepare("INSERT INTO turn VALUES(?,?,?,?,?,?,'open')").run(id, kind, snapshot, manifest, now.digest, recovers);
       let g = Math.max(one('SELECT MAX(generation) AS g FROM step').g ?? 0, now.generation), seq = 0;
       const add = (environment, action, scope) => db.prepare('INSERT INTO step(generation,turn,seq,environment,action,scope) VALUES(?,?,?,?,?,?)').run(++g, id, ++seq, environment, action, scope);
@@ -78,6 +101,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       return steps(id);
     });
   }
+  const heldRows = (environment) => db.prepare('SELECT * FROM held WHERE environment=? ORDER BY dataset').all(environment);
   const steps = (id) => db.prepare('SELECT * FROM step WHERE turn=? ORDER BY seq').all(id).map((s) => ({ ...s }));
 
   // Checks the reviewer's signature over the frozen values and returns the row the importer needs. No signature, no row.
@@ -85,24 +109,39 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     const step = stepOf(generation), turn = turnOf(step.turn);
     need(step.action !== 'site' && turn.state === 'open', 'not an open import step');
     need(typeof run === 'string' && /^[1-9][0-9]*$/.test(run) && /^[0-9a-f]{40}$/.test(sha ?? ''), 'invalid run');
+    need(Object.keys(body ?? {}).every((k) => ['datasets', 'dry_run', 'relations_config'].includes(k)), 'a request limited to some ids cannot stand for its scope');
     need(JSON.stringify(body?.datasets) === step.scope && (body.dry_run === true) === (step.action === 'dry'), 'request does not match the step');
     need(snapshotId(index) === turn.snapshot, 'not the reserved snapshot');
     const frozen = new Map(index);
-    need(tabs.length > 0 && snapshotIndex(tabs).every(([name, h]) => frozen.get(name) === h), 'tabs differ from the reserved snapshot');
+    need(JSON.stringify(tabs.map((t) => t[0])) === JSON.stringify(tabsFor(body.datasets)), 'not the tabs this scope reads');
+    need(snapshotIndex(tabs).every(([name, h]) => frozen.get(name) === h), 'tabs differ from the reserved snapshot');
     need(Number.isSafeInteger(issued) && Number.isSafeInteger(expires) && issued <= now && now < expires && expires - issued <= 900, 'approval not in force');
     need(Buffer.isBuffer(keys.review) && keys.review.length >= 32 && !keys.review.equals(keys.tabs), 'review key');
     const tags = tabTags(keys.tabs, step.environment, generation, tabs);
     const bodyHash = hash(JSON.stringify(body)), sourceHash = hash(workbook);
+    // The same request in every environment, and the import exactly as it was tried in its dry run.
+    const request = hash(JSON.stringify([body.datasets, body.relations_config ?? null]));
+    need(!one('SELECT 1 FROM step WHERE turn=? AND scope=? AND request IS NOT NULL AND request!=?', step.turn, step.scope, request), 'request differs from an earlier step');
     const expected = sign(keys.review, importPayload(step, turn, { run, sha, bodyHash, sourceHash, tags, issued, expires }));
     need(hex(signature) && timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex')), 'signature');
-    tx(() => need(db.prepare("UPDATE step SET state='approved',run=?,approval=? WHERE generation=? AND state='planned'").run(run, hash(signature), generation).changes === 1, 'already approved'));
-    return { generation, environment: step.environment, run, sha, body_hash: bodyHash, source_hash: sourceHash, values_hash: JSON.stringify(tags) };
+    tx(() => need(db.prepare("UPDATE step SET state='approved',run=?,approval=?,request=? WHERE generation=? AND state='planned'").run(run, hash(signature), request, generation).changes === 1, 'already approved'));
+    return { generation, environment: step.environment, scope: step.scope, action: step.action, run, sha, body_hash: bodyHash, source_hash: sourceHash, values_hash: JSON.stringify(tags) };
   }
 
-  // The site row of pages-admission.mjs, for the signature the reviewer made over this generation.
-  function approveSite(generation, { run, signature }) {
+  // Opens the site row of pages-admission.mjs only for a signature over this turn: its frozen snapshot, base, scope and
+  // archive. A valid signature over any other snapshot is refused here, before anything is admitted.
+  function approveSite(generation, { ctx, grant, tabs, digest, size }, keys, now) {
     const step = stepOf(generation), turn = turnOf(step.turn);
-    need(step.action === 'site' && turn.state === 'open' && hex(signature), 'not an open site step');
+    const { run } = ctx, { signature, issued, expires } = grant;
+    need(step.action === 'site' && turn.state === 'open', 'not an open site step');
+    need(sameSnapshot(tabs, turn), 'tabs are not the reserved snapshot');
+    need(ctx.target === target && ctx.environment === step.environment && ctx.generation === generation && ctx.prior === turn.prior && ctx.scope === step.scope, 'not this turn');
+    need(typeof run === 'string' && /^[1-9][0-9]*$/.test(run) && /^[0-9a-f]{40}$/.test(ctx.sha ?? '') && hex(digest) && Number.isSafeInteger(size) && size > 0, 'invalid site approval');
+    need(Number.isSafeInteger(issued) && Number.isSafeInteger(expires) && issued <= now && now < expires && expires - issued <= 900, 'approval not in force');
+    need(Buffer.isBuffer(keys.review) && keys.review.length >= 32 && !keys.review.equals(keys.tabs), 'review key');
+    const expected = sign(keys.review, sitePayload(ctx, tabTags(keys.tabs, step.environment, generation, tabs), digest, size, grant));
+    need(hex(signature) && timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex')), 'signature');
+    if (turn.kind === 'rollback') need(one('SELECT 1 FROM confirmed WHERE digest=? AND snapshot=?', digest, turn.snapshot), 'a rollback serves a confirmed package');
     tx(() => {
       need(db.prepare("UPDATE step SET state='approved',run=?,approval=? WHERE generation=? AND state='planned'").run(run, hash(signature), generation).changes === 1, 'already approved');
       if (one('SELECT 1 FROM publication WHERE target=?', target)) {
@@ -110,6 +149,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       } else db.prepare("INSERT INTO publication VALUES(?,?,?,?,'ready',NULL,NULL)").run(target, generation, turn.prior, hash(signature));
     });
   }
+  const sameSnapshot = (tabs, turn) => Array.isArray(tabs) && snapshotId(snapshotIndex(tabs)) === turn.snapshot;
   // Marks the step as started, before anything leaves. From here only an observation can close it.
   function begin(generation) {
     tx(() => {
@@ -119,28 +159,48 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       setStep(generation, 'approved', 'pending');
     });
   }
-  // observed.outcome: 'applied' with its receipt, or 'not_applied' and fenced (it can no longer happen). Anything else
-  // leaves the step pending and the turn taken. Never call this from a timeout.
+  // Stores what was seen, once, before anything acts on it. observed.outcome: 'applied' with its receipt, or
+  // 'not_applied' and fenced (it can no longer happen). An import adds the rows read back per dataset, and the site the
+  // rows of every guarded production dataset. Anything else is unknown: the step stays pending and the turn taken.
+  function note(generation, observed) {
+    const step = stepOf(generation), rows = observed?.rows ?? {};
+    const known = observed?.receipt && (observed.outcome === 'applied' || (observed.outcome === 'not_applied' && observed.fenced === true));
+    need(known, 'result unknown: observe again, never repeat');
+    if (observed.outcome === 'applied' && step.action === 'apply') need(JSON.parse(step.scope).every((d) => hex(rows[d])), 'the imported rows were not read back');
+    if (observed.outcome === 'applied' && step.action === 'site') need(productionMatches(turnOf(step.turn), rows), 'production data is not the reserved snapshot');
+    const value = JSON.stringify({ outcome: observed.outcome, receipt: String(observed.receipt), rows });
+    if (step.observed) { need(JSON.parse(step.observed).outcome === observed.outcome, 'a different result was already observed'); return; }
+    need(db.prepare("UPDATE step SET observed=? WHERE generation=? AND state='pending'").run(value, generation).changes === 1, 'step is not pending');
+  }
+  // rows: { dataset: hash } just read from production D1. They must be the ones left by the last reconciled import, and
+  // that import must have loaded this turn's snapshot.
+  function productionMatches(turn, rows) {
+    const tabs = new Map(JSON.parse(one('SELECT tabs FROM reading WHERE snapshot=?', turn.snapshot).tabs));
+    return heldRows('production').every((h) => rows[h.dataset] === h.rows && tabs.get(tabOf(h.dataset)) === h.tab);
+  }
+  // Closes the step with the stored observation. Calling it again gives the same answer.
   function settle(generation, observed) {
-    const step = stepOf(generation);
-    if (observed?.outcome === 'applied' && observed.receipt) {
-      tx(() => {
-        setStep(generation, 'pending', 'done', String(observed.receipt));
-        if (step.action !== 'site') return;
-        const site = one('SELECT * FROM publication WHERE target=?', target);
-        need(site.state === 'published' && site.generation === generation, 'the site row is not confirmed');
-        const turn = turnOf(step.turn);
-        db.prepare('UPDATE head SET digest=?,snapshot=?,generation=? WHERE target=?').run(site.artifact, turn.snapshot, generation, target);
-        db.prepare("UPDATE turn SET state='published' WHERE id=?").run(turn.id);
-      });
-    } else if (observed?.outcome === 'not_applied' && observed.fenced === true && observed.receipt) {
-      tx(() => {
-        setStep(generation, 'pending', 'refused', String(observed.receipt));
+    if (['done', 'refused'].includes(stepOf(generation).state)) return turnOf(stepOf(generation).turn).state;
+    if (observed) note(generation, observed);
+    tx(() => {
+      const step = stepOf(generation), turn = turnOf(step.turn), seen = JSON.parse(step.observed ?? 'null') ?? refuse('nothing observed');
+      setStep(generation, 'pending', seen.outcome === 'applied' ? 'done' : 'refused', seen.receipt);
+      if (seen.outcome === 'not_applied') {
         if (step.action === 'site') need(db.prepare("UPDATE publication SET state='void' WHERE target=? AND generation=? AND state IN ('ready','pending')").run(target, generation).changes === 1, 'site row');
         stop(step.turn);
-      });
-    } else refuse('result unknown: observe again, never repeat');
-    return turnOf(step.turn).state;
+      } else if (step.action === 'apply') {
+        const tabs = new Map(JSON.parse(one('SELECT tabs FROM reading WHERE snapshot=?', turn.snapshot).tabs));
+        for (const d of JSON.parse(step.scope)) db.prepare('UPDATE held SET tab=?,rows=?,generation=? WHERE environment=? AND dataset=?').run(tabs.get(tabOf(d)), seen.rows[d], generation, step.environment, d);
+      } else if (step.action === 'site') {
+        const site = one('SELECT * FROM publication WHERE target=?', target);
+        need(site.state === 'published' && site.generation === generation, 'the site row is not confirmed');
+        need(productionMatches(turn, seen.rows), 'production data is not the reserved snapshot');
+        db.prepare('UPDATE head SET digest=?,snapshot=?,generation=? WHERE target=?').run(site.artifact, turn.snapshot, generation, target);
+        db.prepare('INSERT OR IGNORE INTO confirmed VALUES(?,?)').run(site.artifact, turn.snapshot);
+        db.prepare("UPDATE turn SET state='published' WHERE id=?").run(turn.id);
+      }
+    });
+    return turnOf(stepOf(generation).turn).state;
   }
   // Data already written in production, or a recovery left half way, freezes both routes; otherwise the turn is free.
   function stop(id) {
@@ -169,6 +229,18 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       return id;
     });
   }
-  const adopt = ({ digest, snapshot, generation }) => { need(hex(digest) && hex(snapshot) && !head(), 'baseline already set'); db.prepare('INSERT INTO head VALUES(?,?,?,?)').run(target, digest, snapshot, generation); };
-  return { reserve, steps, approveImport, approveSite, begin, settle, cancel, reportDrift, adopt, head, turn: turnOf, step: stepOf };
+  // First confirmed state. rows: { environment: { dataset: hash } }, read from each D1 for every guarded dataset.
+  const adopt = ({ digest, index, generation, rows }) => tx(() => {
+    need(hex(digest) && Array.isArray(index) && !head(), 'baseline already set');
+    const snapshot = snapshotId(index), tabs = new Map(index);
+    db.prepare('INSERT INTO head VALUES(?,?,?,?)').run(target, digest, snapshot, generation);
+    db.prepare('INSERT INTO confirmed VALUES(?,?)').run(digest, snapshot);
+    db.prepare('INSERT INTO reading VALUES(?,?)').run(snapshot, JSON.stringify(index));
+    for (const environment of ['test', 'production']) for (const [d, h] of Object.entries(rows[environment])) {
+      need(hex(h) && tabs.has(tabOf(d)), `no baseline for ${d}`);
+      db.prepare('INSERT INTO held VALUES(?,?,?,?,?)').run(environment, d, tabs.get(tabOf(d)), h, generation);
+    }
+  });
+  return { reserve, steps, approveImport, approveSite, begin, note, settle, cancel, reportDrift, adopt, head, sameSnapshot, productionMatches,
+    guarded: (environment) => heldRows(environment).map((h) => h.dataset), turn: turnOf, step: stepOf };
 }
