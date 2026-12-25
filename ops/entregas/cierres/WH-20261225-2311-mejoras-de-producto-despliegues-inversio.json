@@ -1,0 +1,60 @@
+{
+  "id": "WH-20261225-2311-mejoras-de-producto-despliegues-inversio",
+  "tarea": "Publicar los cuatro parches de producto preparados por Codex: matriz de despliegues, radar de fuentes, filtros de inversión y usos de componentes",
+  "origen": "Javier, con PASS de Codex sobre los cuatro SHA",
+  "fecha": "2026-12-25T23:11:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Deployments: filtros por tarea y tipo de robot, y comparación de fabricantes, clientes, países y etapas de los casos filtrados",
+    "Investment: filtros por ronda, inversor y moneda",
+    "Reports y Subscribe: diez usos documentados de componentes, con su configuración, límites y fuente",
+    "Herramienta interna de solo lectura para revisar las fuentes de Daily, sin cambios en la web",
+    "Sin cambios en los datos: 410 casos, 34 eventos de inversión y diez relaciones"
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/#cases"
+    },
+    {
+      "etiqueta": "Investment",
+      "url": "https://whyhumanoid.com/investment/#funding-history"
+    },
+    {
+      "etiqueta": "Reports",
+      "url": "https://whyhumanoid.com/reports/"
+    },
+    {
+      "etiqueta": "PR 1142",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1142"
+    },
+    {
+      "etiqueta": "PR 1143",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1143"
+    },
+    {
+      "etiqueta": "PR 1144",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1144"
+    },
+    {
+      "etiqueta": "PR 1145",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1145"
+    }
+  ],
+  "despliegue": [
+    "PR 1145 en ccba89bfe4b902d4b15e438b22e1d66df10c193f, 1143 en 4f34dfbb9fa7ad8bdeadb4105df2d2b0c05c0898, 1144 en 3966250158f5ad010ffbd2aca8a782265a15545f y 1142 en ad56e9b530e461554ee9e45787eab019a873a051",
+    "GitHub Pages publicó ad56e9b5 correctamente. Sin importación, D1, maestro ni Worker"
+  ],
+  "verificaciones": [
+    "CI correcta en los cuatro SHA aprobados. En 1142 hizo falta un reintento: el simulador Asimov, que ese PR no toca, no cargó en 180 segundos",
+    "Web real a 375 y 1280 px, sin desbordes ni errores de scripts o CSP",
+    "Los filtros anteriores de sector y país conservan sus resultados y las 144 opciones nuevas de inversión dan el resultado exacto"
+  ],
+  "pendientes": [
+    "Solo la planta de Schaeffler en Cheraw enlaza con su proyecto de integración; las demás necesitan verificar su identidad",
+    "Los lotes de despliegues e integradores siguen pendientes de la escritura en el maestro"
+  ],
+  "siguiente_accion": "Codex escribe los lotes de datos y da recibo; después se importan y se publican"
+}

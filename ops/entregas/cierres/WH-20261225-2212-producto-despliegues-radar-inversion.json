@@ -1,0 +1,26 @@
+{
+  "id": "WH-20261225-2212-producto-despliegues-radar-inversion",
+  "tarea": "Ampliar la lectura de casos, el análisis de fuentes, la inversión y las relaciones de componentes.",
+  "origen": "Javier, revisión del producto y de la cobertura de despliegues.",
+  "fecha": "2026-12-25T22:12:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Cuatro parches locales independientes sobre 4b6b57b2. Sin cambios en los datos públicos.",
+    "Matriz de despliegues y secuencias fechadas, radar editorial de solo lectura, filtros de financiación y componentes con evidencia en la oferta de investigación."
+  ],
+  "urls": [],
+  "despliegue": [
+    "Sin publicación. El conector de GitHub declara push=false."
+  ],
+  "verificaciones": [
+    "Build y comprobación de páginas correctos. Pruebas sintéticas y Chromium a 375 y 1280 px. Inversión 134 controles.",
+    "Se conserva el catálogo de 410 casos y 857 evidencias. No se repitió el ensayo de Google."
+  ],
+  "pendientes": [
+    "Revisión independiente y comprobación de exclusión antes de publicar. Vincular más sitios solo con identidad verificada.",
+    "Recoger observaciones de envíos y revisiones editoriales antes de publicar series o puntuaciones."
+  ],
+  "siguiente_accion": "El escritor autorizado podrá abrir PR independientes tras comprobar la base y la cola. No fusionar dentro de otro turno."
+}
