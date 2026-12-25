@@ -6,14 +6,15 @@ import { readFileSync } from 'node:fs';
 import { after } from 'node:test';
 
 const LIMIT = 128;
-let shared, count = 0;
+let shared;
+const opened = [];
 const engine = () => (shared ??= (async () => {
   const { Miniflare } = createRequire(`${process.env.WH_D1_ENGINE}/package.json`)('miniflare');
   const mf = new Miniflare({ modules: true, script: 'export default {}', d1Databases: Object.fromEntries(Array.from({ length: LIMIT }, (_, i) => [`DB${i}`, `db${i}`])) });
   return mf;
 })());
 // Registered while the file loads: inside a test it would stop the engine at the end of that test.
-if (process.env.WH_D1_ENGINE) after(async () => { if (shared) await (await shared).dispose(); });
+if (process.env.WH_D1_ENGINE) after(async () => { await Promise.allSettled(opened); if (shared) await (await shared).dispose(); });
 
 // Whole statements of a migration file: comments out, and a trigger body kept in one piece.
 export function statementsOf(sql) {
@@ -28,13 +29,14 @@ export function statementsOf(sql) {
 }
 
 export function engineDb(files) {
-  if (count >= LIMIT) throw Error('more test databases than the engine was started with');
-  const name = `DB${count++}`;
+  if (opened.length >= LIMIT) throw Error('more test databases than the engine was started with');
+  const name = `DB${opened.length}`;
   const ready = engine().then(async (mf) => {
     const db = await mf.getD1Database(name);
     for (const f of files) await db.batch(statementsOf(readFileSync(f, 'utf8')).map((s) => db.prepare(s)));
     return db;
   });
+  opened.push(ready);
   const statement = (sql, params) => {
     const real = async () => { const s = (await ready).prepare(sql); return params ? s.bind(...params) : s; };
     return { real, bind: (...p) => statement(sql, p), first: async () => (await real()).first(), all: async () => (await real()).all(), run: async () => (await real()).run() };
