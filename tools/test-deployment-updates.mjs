@@ -5,6 +5,7 @@
 // Run: node --no-warnings --test tools/test-deployment-updates.mjs   (CI runs it from tools/)
 
 import test from 'node:test';
+import './test-case-matrix.mjs'; // runs in CI with this file
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';

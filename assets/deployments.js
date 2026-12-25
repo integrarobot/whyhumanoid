@@ -122,7 +122,7 @@
     }
     const n = fn => matches.filter(([,d]) => fn(d)).length;
     document.getElementById('dc-flow').textContent = matches.length + ' matching cases · ' +
-      buyers.size + ' distinct named customer IDs (operators or investors, not units) · ' + own.size +
+      buyers.size + ' distinct named customers (operators or investors) · ' + own.size +
       ' manufacturer-operated cases. Of ' + n(d => d.step > 0) + ' cases with a dated trial, ' +
       n(d => d.step >= 2) + ' later reported operation and ' + n(d => d.step === 3) +
       ' then reported an extension. Latest report below prior operation: ' + n(d => d.lower) +
