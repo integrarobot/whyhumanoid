@@ -2,6 +2,7 @@
 // publication switch. Synthetic fixtures only (tools/fixtures/editorial/); they never enter editorial/ or the site.
 //   node --no-warnings --test tools/test-editorial.mjs
 import { test } from 'node:test';
+import './test-source-radar.mjs'; // runs in CI with this file
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { DEFAULT_YEARS, HEADLINE_REVIEW_LENGTH, contentHash, coverage, editionProblems, findLinks, headlineProblems, headlineTextProblems, inventoryProblems, isLive, itemId, itemTextSha, madridToday, markdownProblems, readStore, readyEditions, readyNewsGroups, reviewedHeadline, storeProblems, urlsIn, yearsOf } from './editorial-model.mjs';
