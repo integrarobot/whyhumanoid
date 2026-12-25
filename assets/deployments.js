@@ -81,6 +81,53 @@
   var count = document.getElementById('dc-count');
   var empty = document.getElementById('dcs-empty');
   var KEYS = ['q', 'status', 'sector', 'country', 'review'];
+  const panel = document.getElementById('dc-matrix');
+  const index = JSON.parse(document.getElementById('dc-index')?.textContent || '{}');
+  if (panel) {
+    KEYS.push('task','robotType');
+    panel.hidden = false;
+    panel.addEventListener('toggle', () => { if (panel.open) apply(); });
+  }
+  function compare(matches) {
+    const buyers = new Set(), own = new Set();
+    const pairs = document.getElementById('dc-pairs');
+    pairs.replaceChildren();
+    function add(parent, tag, label, url) {
+      const node = document.createElement(tag);
+      node.textContent = label;
+      if (url) node.href = url;
+      parent.append(node);
+      return node;
+    }
+    for (const [el, data, rows] of matches) {
+      const lines = new Set();
+      for (const [maker,id,name,role,countries] of rows) {
+        if (id && name && !/not disclosed|undisclosed|unnamed|not named|unidentified|anonymous|unknown|cohort/i.test(name) && ['customer_operator','customer_investor'].includes(role)) buyers.add(id);
+        if (role === 'manufacturer_operator') own.add(el.id);
+        lines.add([maker || 'Unknown maker', name || 'Unknown organisation',
+          role?.replaceAll('_',' ') || 'Unknown role', countries.join(', ')].join(' · '));
+      }
+      if (!panel.open) continue;
+      const item = add(pairs,'details','');
+      add(item,'summary', [...lines].join(' / '));
+      add(item,'p','Highest dated report: ' + data.peak + '. Latest: ' + data.latest + '.');
+      if (data.site) {
+        add(item,'a',data.site.name,data.site.url);
+        add(item,'p',data.site.roles.join(' / '));
+      }
+      for (const [kind,date,url,n] of data.links) {
+        add(item,'a',date + ' · ' + kind + (n > 1 ? ' (shared report)' : '') + ' ↗ ',url);
+      }
+      add(item,'a','Open case and site evidence',el.querySelector('.dc-h a').href);
+    }
+    const n = fn => matches.filter(([,d]) => fn(d)).length;
+    document.getElementById('dc-flow').textContent = matches.length + ' matching cases · ' +
+      buyers.size + ' distinct named customer IDs (operators or investors, not units) · ' + own.size +
+      ' manufacturer-operated cases. Of ' + n(d => d.step > 0) + ' cases with a dated trial, ' +
+      n(d => d.step >= 2) + ' later reported operation and ' + n(d => d.step === 3) +
+      ' then reported an extension. Latest report below prior operation: ' + n(d => d.lower) +
+      '. No dated status: ' + n(d => d.latest === 'Unknown') + '.';
+  }
   var params = function () { return new URLSearchParams(location.search); };
   var save = function () {
     var p = params();
@@ -92,18 +139,27 @@
     var q = (form.elements.q.value || '').toLowerCase().trim();
     var st = form.elements.status.value, se = form.elements.sector.value, co = form.elements.country.value, rv = form.elements.review.value;
     var shown = 0;
+    const matches = [];
     items.forEach(function (el) {
       var ok = (!q || el.getAttribute('data-text').indexOf(q) >= 0)
         && (!st || (st === 'dated' ? el.getAttribute('data-status') !== 'undated' : el.getAttribute('data-status') === st))
         && (!se || el.getAttribute('data-sector').split('|').indexOf(se) >= 0)
         && (!co || el.getAttribute('data-country').split('|').indexOf(co) >= 0)
         && (!rv || (el.getAttribute('data-review') || 'none') === rv);
+      if (ok && panel) {
+        const d = index[el.id];
+        const rows = d.rows.filter(r => (!co || r[4].includes(co)) &&
+          (!form.elements.task.value || r[5] === form.elements.task.value) && (!se || r[6] === se));
+        ok = rows.length > 0 && (!form.elements.robotType.value || d.types.includes(form.elements.robotType.value));
+        if (ok) matches.push([el,d,rows]);
+      }
       el.hidden = !ok;
       if (ok) shown += 1;
     });
     var any = KEYS.some(function (k) { return form.elements[k].value; });
     count.textContent = any ? shown + ' of ' + items.length + ' cases match.' : 'All ' + items.length + ' cases.';
     empty.hidden = shown > 0;
+    if (panel) compare(matches);
   };
   var p = params();
   KEYS.forEach(function (k) { if (p.get(k)) form.elements[k].value = p.get(k); });
