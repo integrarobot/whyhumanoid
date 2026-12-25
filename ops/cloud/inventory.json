@@ -1,0 +1,45 @@
+{
+  "note": "Reviewed trust root of the Worker release. Null means nobody has proved it yet, and a live release refuses to run. Change it only by reviewed pull request.",
+  "repository": "integrarobot/whyhumanoid",
+  "owner": "integrarobot",
+  "proofs": {
+    "testDatabaseHasNoCustomers": null,
+    "leastPrivilegeTokens": null,
+    "sharedExclusion": null,
+    "otherPublishersStopped": null
+  },
+  "runtime": {
+    "compatibility_date": "2026-11-13",
+    "compatibility_flags": [],
+    "usage_model": "standard"
+  },
+  "schedules": ["* * * * *", "*/15 * * * *"],
+  "test": {
+    "worker": "whyhumanoid-premium-test",
+    "origin": "https://whyhumanoid-premium-test.javier-198.workers.dev",
+    "db": "4cadeb6e-56ca-48e9-9adf-e666c4d2befd",
+    "bindings": ["d1:DB"],
+    "importEnvironment": "test",
+    "stripeMode": "test",
+    "accountSha256": null,
+    "bundle": {
+      "file": "worker.staging.js",
+      "bytes": 7271086,
+      "sha256": "0efab1e8d6de4e63c377dff0f1cf584d82a5ca3a323aa0ac92c3aaf97563deb7"
+    }
+  },
+  "production": {
+    "worker": "whyhumanoid-premium",
+    "origin": "https://whyhumanoid-premium.javier-198.workers.dev",
+    "db": "ba8ed181-22c6-40d4-b77d-f4bcbf238274",
+    "bindings": ["d1:DB"],
+    "importEnvironment": "production",
+    "stripeMode": "live",
+    "accountSha256": null,
+    "bundle": {
+      "file": "worker.dashboard.js",
+      "bytes": 7872913,
+      "sha256": "d6aaab00b981922577e3f83b17bc69801491ef08e7da6df1b9a7f9e413b9d426"
+    }
+  }
+}

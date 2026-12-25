@@ -1,0 +1,7 @@
+{
+  "name": "whyhumanoid-worker-release-tool",
+  "private": true,
+  "description": "Pinned toolchain of the Worker release (ops/cloud/README.md). Install with npm ci --ignore-scripts.",
+  "engines": { "node": "22.24.0" },
+  "dependencies": { "esbuild": "0.27.7", "wrangler": "4.168.0" }
+}
