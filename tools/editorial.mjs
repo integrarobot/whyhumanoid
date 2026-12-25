@@ -6,6 +6,7 @@
 //   node tools/editorial.mjs check                  validate the committed store and the News headlines (CI)
 //   node tools/editorial.mjs headlines [--missing]  headline lengths and flags; --missing prints a stub to fill in
 //                                                   for every published item still without a reviewed headline
+//   node tools/editorial.mjs radar [--reviews private.json]   read-only Daily source review
 //   node tools/editorial.mjs report [--json]        coverage by year; never claims completeness on its own
 //   node tools/editorial.mjs template               print an empty package to fill in
 //
@@ -192,7 +193,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [cmd] = process.argv.slice(2);
   const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
   const store = readStore(root);
-  if (cmd === 'check') {
+  if (cmd === 'radar') {
+    const { dailyRadar } = await import('./source-radar.mjs');
+    console.log(JSON.stringify(dailyRadar(root,arg('--reviews')),null,2));
+  } else if (cmd === 'check') {
     const problems = [...storeProblems(store), ...headlineProblems(store)];
     const state = stateOf(store, null);
     if (store.state && JSON.stringify({ ...store.state, last_package_sha256: null }) !== JSON.stringify(state)) problems.push('state.json does not match the store (edit the store only through ingest)');
