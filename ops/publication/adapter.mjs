@@ -132,7 +132,7 @@ export async function recoverSite(co, db, generation, { ctx, site, d1, worker, f
   }
   if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state === 'published') {
     const { state } = await release(co, generation, d1, worker, row.artifact);
-    return state === 'pending' && freeze ? co.freezeSite(generation, await workerRelease(worker, 'production')) : state;
+    return state === 'pending' && freeze ? co.freezeSite(generation, await production(co, d1, worker)) : state;
   }
   if (!fence) return 'pending';
   const closed = await site.fence(ctx.target, generation);

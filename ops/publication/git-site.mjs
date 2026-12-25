@@ -38,7 +38,7 @@ export function gitSite({ repo, remote, branch, signed, deployed, configs }) {
         const [ids, promoted, fenced, approval] = line.split('\t'), [sha, prior, reviewed] = ids.split(' '), generation = Number(promoted || fenced), s = signed(generation);
         if (!s || s.approval !== approval || !prior) return [];
         if (promoted ? reviewed !== s.sha || tree(sha) !== tree(s.sha) : reviewed || tree(sha) !== tree(prior)) return [];
-        return [{ kind: promoted ? 'promoted' : 'fenced', generation, prior }];
+        return [{ kind: promoted ? 'promoted' : 'fenced', generation, prior, sha }];
       });
   }
   const commit = (from, parents, subject, mark, approval) => git('commit-tree', `${from}^{tree}`, ...parents.flatMap((p) => ['-p', p]), '-m', subject, '-m', `${mark}\nPublication-Approval: ${approval}`);
@@ -76,14 +76,17 @@ export function gitSite({ repo, remote, branch, signed, deployed, configs }) {
       const version = sha256(bytes);
       return { destination: target, version, active: version, archive: bytes, complete: served === now, generation: last?.generation ?? 0, previous };
     },
-    // A promotion already in the branch cannot be closed while its site is the one there. If Pages never managed to build
-    // it and the earlier site was put back on top and deployed, it can.
+    // A promotion already in the branch cannot be closed while its site is the one there. If the earlier site was put back
+    // on top it can, once Pages has deployed a commit that comes after the promotion: before that, its build may still end.
     async fence(target, generation) {
       const now = head(), found = marks(now), s = signed(generation);
       if (!s) refuse('nothing was signed for this generation');
       const active = sha256(bytesOf(now));
-      if (found.some((m) => m.kind === 'promoted' && m.generation === generation)
-        && (active === sha256(bytesOf(fetched(s.sha))) || active !== sha256(bytesOf(fetched(deployed()))))) return { fenced: false };
+      const out = found.find((m) => m.kind === 'promoted' && m.generation === generation);
+      if (out) {
+        const served = fetched(deployed());
+        if (served === out.sha || !ancestor(out.sha, served) || active !== sha256(bytesOf(served)) || active === sha256(bytesOf(fetched(s.sha)))) return { fenced: false };
+      }
       if (!found.some((m) => m.generation > generation || (m.kind === 'fenced' && m.generation === generation))) push(commit(now, [now], `Publication ${generation} closed without changes`, `Publication-Fence: ${generation}`, s.approval), now);
       return { fenced: true, active };
     },

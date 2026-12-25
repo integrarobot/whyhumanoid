@@ -161,6 +161,7 @@ test('a site that Pages never builds: closed once the earlier one is back on top
   h.lag(h.first); await run();
   assert.equal(await look(true), 'pending');
   h.push(h.commit(BASE, h.main()));
+  assert.equal(await look(true), 'pending', 'the build of the promotion may still end');
   h.lag(null);
   assert.equal(await look(true), 'closed');
   assert.equal(w.co.head().digest, digestOf(BASE));

@@ -3,7 +3,7 @@
 // transaction). SQLite here is the local model; a CI disk is not such a database.
 import { schema as siteSchema, sitePayload, tabTags } from '../cloud/pages-admission.mjs';
 import { DATASETS_BY_ID } from '../../server/src/datasets.js';
-import { extraReadTabs } from '../../server/src/import/scoped.js';
+import { extraReadTabs, GRAPH_DATASETS } from '../../server/src/import/scoped.js';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 const hash = (b) => createHash('sha256').update(b).digest('hex');
@@ -265,17 +265,19 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     const written = one("SELECT 1 FROM step WHERE turn=? AND environment='production' AND action IN ('worker','apply') AND state='done'", id);
     db.prepare('UPDATE turn SET state=? WHERE id=?').run(written || turn.recovers || deployed('production').startsWith(UNAPPROVED) ? 'frozen' : 'closed', id);
   }
-  // The site was promoted and somebody replaced the production Worker before the confirmation. The site being served is
-  // recorded, nothing is confirmed, and the turn freezes so that a recovery can deploy the right Worker.
-  function freezeSite(generation, worker) {
+  // The site was promoted and the production Worker or data changed before the confirmation. The site being served is
+  // recorded, nothing is confirmed, and the turn freezes. What differs is marked, so that a recovery must put it right.
+  function freezeSite(generation, rows) {
     tx(() => {
       const step = stepOf(generation), turn = turnOf(step.turn), site = one('SELECT * FROM publication WHERE target=?', target);
       need(step.action === 'site' && step.state === 'pending' && !step.observed && site.state === 'published' && site.generation === generation, 'the site was not promoted by this step');
-      need(worker !== turn.worker, 'the Worker is the reviewed one: confirm the site');
-      db.prepare('UPDATE step SET observed=? WHERE generation=?').run(JSON.stringify({ outcome: 'applied', receipt: site.artifact, rows: { '@worker': worker } }), generation);
+      need(!productionMatches(turn, rows), 'production is the reviewed one: confirm the site');
+      db.prepare('UPDATE step SET observed=? WHERE generation=?').run(JSON.stringify({ outcome: 'applied', receipt: site.artifact, rows }), generation);
       setStep(generation, 'pending', 'done', site.artifact);
       db.prepare('UPDATE head SET digest=?,snapshot=?,generation=? WHERE target=?').run(site.artifact, turn.snapshot, generation, target);
-      sawWorker('production', worker);
+      const changed = heldRows('production').filter((h) => rows[h.dataset] !== h.rows).map((h) => h.dataset);
+      if (changed.includes('@worker')) sawWorker('production', rows['@worker']);
+      for (const h of heldRows('production').filter(isDataset)) if (changed.includes(h.dataset) || (changed.includes('@graph') && GRAPH_DATASETS.includes(h.dataset))) db.prepare("UPDATE held SET tab='changed' WHERE environment='production' AND dataset=?").run(h.dataset);
       db.prepare("UPDATE turn SET state='frozen' WHERE id=?").run(turn.id);
     });
     return 'frozen';

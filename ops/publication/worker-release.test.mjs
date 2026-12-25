@@ -169,6 +169,16 @@ test('a Worker replaced between the promotion and the confirmation can be frozen
   assert.equal((await runSite(w.co, w.db, back[1].generation, { ...now, site: w.site, d1, worker })).state, 'published');
 });
 
+test('production data changed between the promotion and the confirmation can be frozen and imported again', async () => {
+  const w = await world(), files = page({ 'index.html': '2' }), { d1, worker } = w.env.production, [s] = reserve(w, 'c1', 'code', files, w.live);
+  const promote = w.site.promote; w.site.promote = async (...a) => { await promote(...a); await d1.prepare("UPDATE premium_rows SET data=replace(data,'fx','fy') WHERE dataset='stocks'").run(); };
+  const { r, done } = site(w, s, files, w.live), look = (freeze) => recoverSite(w.co, w.db, s.generation, { ctx: r.ctx, site: w.site, d1, worker, freeze });
+  assert.equal((await done).state, 'pending');
+  assert.equal(await look(true), 'frozen');
+  assert.throws(() => reserve(w, 'r1', 'rollback', w.files, w.live, { recovers: 'c1' }), /stocks/);
+  assert.equal(reserve(w, 'r1', 'rollback', w.files, w.live, { imports: [['stocks']], recovers: 'c1' }).length, 5);
+});
+
 test('an unapproved Worker is not accepted by naming its release', async () => {
   const w = await world(), { worker } = w.env.production, X = sha256('somebody else');
   await worker.deploy(bundleOf(X), 99);
