@@ -121,6 +121,9 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
   }
   const heldRows = (environment) => db.prepare('SELECT * FROM held WHERE environment=? ORDER BY dataset').all(environment);
   const deployed = (environment) => one("SELECT rows FROM held WHERE environment=? AND dataset='@worker'", environment)?.rows;
+  // A Worker nobody approved here never counts as deployed, even if a later proposal names the same release.
+  const UNAPPROVED = 'unapproved ';
+  const sawWorker = (environment, release) => { if (deployed(environment) !== release) holdWorker(environment, UNAPPROVED + release, one('SELECT MAX(generation) AS g FROM held').g); };
   const holdWorker = (environment, release, generation) => db.prepare("UPDATE held SET rows=?,generation=? WHERE environment=? AND dataset='@worker'").run(String(release), generation, environment);
   const steps = (id) => db.prepare('SELECT * FROM step WHERE turn=? ORDER BY seq').all(id).map((s) => ({ ...s }));
 
@@ -236,7 +239,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       setStep(generation, 'pending', seen.outcome === 'applied' ? 'done' : 'refused', seen.receipt);
       if (seen.outcome === 'not_applied') {
         // The Worker may answer with something nobody approved here: from now on that is what this environment holds.
-        if (step.action === 'worker' && seen.rows['@worker'] !== deployed(step.environment)) { holdWorker(step.environment, seen.rows['@worker'], generation); stop(step.turn, step.environment === 'production'); return; }
+        if (step.action === 'worker' && seen.rows['@worker'] !== deployed(step.environment)) { sawWorker(step.environment, seen.rows['@worker']); stop(step.turn); return; }
         if (step.action === 'site') need(db.prepare("UPDATE publication SET state='void' WHERE target=? AND generation=? AND state IN ('ready','pending')").run(target, generation).changes === 1, 'site row');
         stop(step.turn);
       } else if (step.action === 'apply') {
@@ -257,10 +260,25 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     return turnOf(stepOf(generation).turn).state;
   }
   // Data or a Worker already in production, or a recovery left half way, freezes both routes; otherwise the turn is free.
-  function stop(id, changed = false) {
+  function stop(id) {
     const turn = turnOf(id);
     const written = one("SELECT 1 FROM step WHERE turn=? AND environment='production' AND action IN ('worker','apply') AND state='done'", id);
-    db.prepare('UPDATE turn SET state=? WHERE id=?').run(changed || written || turn.recovers ? 'frozen' : 'closed', id);
+    db.prepare('UPDATE turn SET state=? WHERE id=?').run(written || turn.recovers || deployed('production').startsWith(UNAPPROVED) ? 'frozen' : 'closed', id);
+  }
+  // The site was promoted and somebody replaced the production Worker before the confirmation. The site being served is
+  // recorded, nothing is confirmed, and the turn freezes so that a recovery can deploy the right Worker.
+  function freezeSite(generation, worker) {
+    tx(() => {
+      const step = stepOf(generation), turn = turnOf(step.turn), site = one('SELECT * FROM publication WHERE target=?', target);
+      need(step.action === 'site' && step.state === 'pending' && !step.observed && site.state === 'published' && site.generation === generation, 'the site was not promoted by this step');
+      need(worker !== turn.worker, 'the Worker is the reviewed one: confirm the site');
+      db.prepare('UPDATE step SET observed=? WHERE generation=?').run(JSON.stringify({ outcome: 'applied', receipt: site.artifact, rows: { '@worker': worker } }), generation);
+      setStep(generation, 'pending', 'done', site.artifact);
+      db.prepare('UPDATE head SET digest=?,snapshot=?,generation=? WHERE target=?').run(site.artifact, turn.snapshot, generation, target);
+      sawWorker('production', worker);
+      db.prepare("UPDATE turn SET state='frozen' WHERE id=?").run(turn.id);
+    });
+    return 'frozen';
   }
   // Gives the turn back before anything of the current step has started.
   function cancel(id) {
@@ -276,11 +294,13 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
   function reportDrift(observedDigest, worker) {
     return tx(() => {
       const now = head();
+      // Under a frozen turn there is nothing more to stop, but its recovery must know which Worker is there.
+      if (one("SELECT 1 FROM turn WHERE state='frozen'")) sawWorker('production', worker);
       if ((observedDigest === now.digest && worker === deployed('production')) || one("SELECT 1 FROM turn WHERE state IN ('open','frozen')")) return false;
       const id = `drift-${now.generation}-${String(observedDigest === now.digest ? worker : observedDigest).slice(0, 12)}-${one('SELECT COUNT(*) AS n FROM turn').n}`;
       db.prepare("INSERT INTO turn VALUES(?,'code',?,?,?,?,NULL,'open')").run(id, now.snapshot, hash(String(observedDigest)), deployed('production'), now.digest);
       db.prepare("UPDATE turn SET state='frozen' WHERE id=?").run(id);
-      holdWorker('production', worker, now.generation);
+      sawWorker('production', worker);
       return id;
     });
   }
@@ -297,6 +317,6 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       db.prepare('INSERT INTO held VALUES(?,?,?,?,?)').run(environment, d, d.startsWith('@') ? '' : tabs.get(tabOf(d)), h, generation);
     }
   });
-  return { reserve, steps, approveImport, approveWorker, workerEnded, approveSite, signed, begin, note, settle, cancel, reportDrift, adopt, head, sameSnapshot, productionMatches,
+  return { reserve, steps, approveImport, approveWorker, workerEnded, approveSite, signed, begin, note, settle, cancel, sawWorker, freezeSite, reportDrift, adopt, head, sameSnapshot, productionMatches,
     guarded: (environment) => heldRows(environment).filter(isDataset).map((h) => h.dataset), turn: turnOf, step: stepOf };
 }

@@ -21,8 +21,11 @@ export async function readBack(d1, datasets) {
 }
 
 // D1 step. d1 is the environment's database, reached only by the coordinator; send() starts the approved run.
-export async function runImport(co, generation, row, { d1, send, synthetic, clock }) {
+export async function runImport(co, generation, row, { d1, send, worker, synthetic, clock }) {
   allowed({ synthetic });
+  // The Worker is the program that imports: another one than the reviewed never runs this step.
+  const step = co.step(generation), release = await workerRelease(worker, step.environment);
+  if (release !== co.turn(step.turn).worker) { co.sawWorker(step.environment, release); refuse('the deployed Worker is not the reviewed one'); }
   co.begin(generation, clock());
   await d1.prepare(`INSERT INTO import_admission(generation,environment,scope,action,run,sha,body_hash,source_hash,values_hash)
     VALUES(?,?,?,?,?,?,?,?,?)`).bind(row.generation, row.environment, row.scope, row.action, row.run, row.sha, row.body_hash, row.source_hash, row.values_hash).run();
@@ -63,7 +66,8 @@ export async function recoverImport(co, generation, { d1, fence = false }) {
   return co.settle(generation);
 }
 
-// The release a Worker reports. Each environment has its own bundle: the one of the other environment, or a bundle built
+// The release a Worker reports. observe() throws only when there was no answer at all, which proves nothing; an answer
+// without identity, an error page included, is { release: null }. Each environment has its own bundle: the one of the other environment, or a bundle built
 // without an identity, is never the reviewed one.
 export async function workerRelease(worker, environment) {
   const { release, build } = await worker.observe() ?? {};
@@ -117,7 +121,7 @@ async function release(co, generation, d1, worker, receipt) {
   if (!co.productionMatches(co.turn(co.step(generation).turn), rows)) return { state: 'pending', reason: 'production data changed: the turn is not released' };
   return { state: co.settle(generation, { outcome: 'applied', receipt, rows }) };
 }
-export async function recoverSite(co, db, generation, { ctx, site, d1, worker, fence = false }) {
+export async function recoverSite(co, db, generation, { ctx, site, d1, worker, fence = false, freeze = false }) {
   const step = co.step(generation);
   if (['done', 'refused'].includes(step.state)) return co.turn(step.turn).state;
   const row = db.prepare('SELECT * FROM publication WHERE target=?').get(ctx.target);
@@ -126,7 +130,10 @@ export async function recoverSite(co, db, generation, { ctx, site, d1, worker, f
     const seen = await site.observe(ctx.target);
     if (seen.generation === generation && sha256(seen.archive) === row.artifact) reconcile(db, ctx, seen);
   }
-  if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state === 'published') return (await release(co, generation, d1, worker, row.artifact)).state;
+  if (db.prepare('SELECT state FROM publication WHERE target=?').get(ctx.target).state === 'published') {
+    const { state } = await release(co, generation, d1, worker, row.artifact);
+    return state === 'pending' && freeze ? co.freezeSite(generation, await workerRelease(worker, 'production')) : state;
+  }
   if (!fence) return 'pending';
   const closed = await site.fence(ctx.target, generation);
   if (closed.fenced !== true || closed.active !== ctx.prior) return 'pending';

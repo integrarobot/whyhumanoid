@@ -13,13 +13,14 @@ const UNSEEN = '0'.repeat(64);
 
 // repo: a local clone. remote: the repository that serves the site. signed(generation): what the reviewer signed for it,
 // { sha, approval, worker, pending }, or null. deployed(): the commit GitHub Pages last deployed successfully.
-// config: the hash of the reviewed _config.yml, which decides what Pages leaves out and is not part of the package.
-export function gitSite({ repo, remote, branch, signed, deployed, config }) {
+// configs: the hashes of the reviewed _config.yml files (the current one and, to change it, the new one). That file
+// decides what Pages leaves out and is not part of the package.
+export function gitSite({ repo, remote, branch, signed, deployed, configs }) {
   const ref = `refs/heads/${branch}`;
   const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1e9 }).trim();
   const fetched = (sha) => { git('fetch', '-q', '--no-write-fetch-head', remote, sha); return sha; };
   function bytesOf(sha) {
-    if (sha256(fromGit(repo, sha)('_config.yml')) !== config) refuse('_config.yml is not the reviewed one');
+    if (!configs.includes(sha256(fromGit(repo, sha)('_config.yml')))) refuse('_config.yml is not a reviewed one');
     return archive(fromCommit(repo, sha));
   }
   function head() {
@@ -29,10 +30,10 @@ export function gitSite({ repo, remote, branch, signed, deployed, config }) {
   }
   const ancestor = (a, b) => { try { git('merge-base', '--is-ancestor', a, b); return true; } catch { return false; } };
   const tree = (sha) => git('rev-parse', `${sha}^{tree}`);
-  // Publications and fences in the branch, newest first, also under commits of other people. A mark counts only with the
+  // Publications and fences in the branch, also under commits and merges of other people. A mark counts only with the
   // approval of its generation, over the signed commit or over unchanged files: a text in a message is not enough.
   function marks(from) {
-    return git('log', '--first-parent', '--extended-regexp', '--grep=^Publication-(Generation|Fence): [0-9]+$', '--format=%H %P%x09%(trailers:key=Publication-Generation,valueonly,separator=%x2C)%x09%(trailers:key=Publication-Fence,valueonly,separator=%x2C)%x09%(trailers:key=Publication-Approval,valueonly,separator=%x2C)', from)
+    return git('log', '--extended-regexp', '--grep=^Publication-(Generation|Fence): [0-9]+$', '--format=%H %P%x09%(trailers:key=Publication-Generation,valueonly,separator=%x2C)%x09%(trailers:key=Publication-Fence,valueonly,separator=%x2C)%x09%(trailers:key=Publication-Approval,valueonly,separator=%x2C)', from)
       .split('\n').filter(Boolean).flatMap((line) => {
         const [ids, promoted, fenced, approval] = line.split('\t'), [sha, prior, reviewed] = ids.split(' '), generation = Number(promoted || fenced), s = signed(generation);
         if (!s || s.approval !== approval || !prior) return [];
@@ -68,18 +69,23 @@ export function gitSite({ repo, remote, branch, signed, deployed, config }) {
     // What visitors get is the last successful deployment, which arrives minutes after the branch moves. Commits of other
     // people on top do not hide the publication, as long as the site is the same.
     async observe(target) {
-      const now = head(), served = fetched(deployed()), last = marks(served).find((m) => m.kind === 'promoted');
+      const now = head(), served = fetched(deployed()), last = marks(served).filter((m) => m.kind === 'promoted').sort((a, b) => b.generation - a.generation)[0];
       let bytes, previous = UNSEEN;
-      try { bytes = bytesOf(served); if (last) previous = sha256(bytesOf(last.prior)); } catch (e) { bytes = Buffer.from(e.message); }
+      try { bytes = bytesOf(served); } catch (e) { bytes = Buffer.from(e.message); }
+      try { if (last) previous = sha256(bytesOf(last.prior)); } catch { /* unknown: it confirms nothing */ }
       const version = sha256(bytes);
       return { destination: target, version, active: version, archive: bytes, complete: served === now, generation: last?.generation ?? 0, previous };
     },
+    // A promotion already in the branch cannot be closed while its site is the one there. If Pages never managed to build
+    // it and the earlier site was put back on top and deployed, it can.
     async fence(target, generation) {
       const now = head(), found = marks(now), s = signed(generation);
       if (!s) refuse('nothing was signed for this generation');
-      if (found.some((m) => m.kind === 'promoted' && m.generation === generation)) return { fenced: false };
-      if (!found.some((m) => m.generation >= generation)) push(commit(now, [now], `Publication ${generation} closed without changes`, `Publication-Fence: ${generation}`, s.approval), now);
-      return { fenced: true, active: sha256(bytesOf(now)) };
+      const active = sha256(bytesOf(now));
+      if (found.some((m) => m.kind === 'promoted' && m.generation === generation)
+        && (active === sha256(bytesOf(fetched(s.sha))) || active !== sha256(bytesOf(fetched(deployed()))))) return { fenced: false };
+      if (!found.some((m) => m.generation > generation || (m.kind === 'fenced' && m.generation === generation))) push(commit(now, [now], `Publication ${generation} closed without changes`, `Publication-Fence: ${generation}`, s.approval), now);
+      return { fenced: true, active };
     },
   };
 }

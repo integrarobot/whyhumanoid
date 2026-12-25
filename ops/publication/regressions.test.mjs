@@ -11,7 +11,7 @@ const A = () => book('A reviewed description');
 const reserve = (w, id, kind, files, values, more) => w.co.reserve(proposal(w, id, kind, files, values, { index: snapshotIndex(tabsOf(values)), ...more }));
 const doImport = (w, step, values, co = w.co) => {
   const r = reviewImport(w, step, values), row = w.co.approveImport(step.generation, r, keys, w.now + 1), { d1 } = w.env[step.environment];
-  return runImport(co, step.generation, row, { clock: () => w.now + 5, synthetic: true, d1, send: () => dispatch(w, { environment: step.environment, run: r.run, body: r.body, values }) });
+  return runImport(co, step.generation, row, { worker: w.env[step.environment].worker, clock: () => w.now + 5, synthetic: true, d1, send: () => dispatch(w, { environment: step.environment, run: r.run, body: r.body, values }) });
 };
 const doSite = async (w, step, files, values) => {
   const r = reviewSite(w, step, files, values), bytes = archive(files);

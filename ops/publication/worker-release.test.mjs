@@ -15,7 +15,7 @@ const reserve = (w, id, kind, files, v, more) => w.co.reserve(proposal(w, id, ki
 const bundle = bundleOf(NEW), testBundle = bundleOf(NEW, 'test');
 const deploy = (w, step, b = bundleOf(w.co.turn(step.turn).worker, step.environment), worker = w.env[step.environment].worker) => { w.co.approveWorker(step.generation, reviewWorker(w, step, b), keys, w.now + 1); return runWorker(w.co, step.generation, { bundle: b, worker, clock: () => w.now + 5 }); };
 const load = (w, step, v) => { const r = reviewImport(w, step, v), row = w.co.approveImport(step.generation, r, keys, w.now + 1), { d1 } = w.env[step.environment];
-  return runImport(w.co, step.generation, row, { clock: () => w.now + 5, synthetic: true, d1, send: () => dispatch(w, { environment: step.environment, run: r.run, body: r.body, values: v }) }); };
+  return runImport(w.co, step.generation, row, { worker: w.env[step.environment].worker, clock: () => w.now + 5, synthetic: true, d1, send: () => dispatch(w, { environment: step.environment, run: r.run, body: r.body, values: v }) }); };
 const site = (w, step, files, v) => { const r = reviewSite(w, step, files, v), { d1, worker } = w.env.production; w.co.approveSite(step.generation, r, keys, w.now + 1);
   return { r, done: runSite(w.co, w.db, step.generation, { ...r, site: w.site, d1, worker }) }; };
 
@@ -128,6 +128,52 @@ test('a Worker replaced with nobody publishing is seen, and the way back replace
   const id = await watch(w.co, w.site, TARGET, worker);
   assert.match(id, /^drift-/);
   assert.deepEqual(reserve(w, 'r1', 'rollback', w.files, w.live, { recovers: id }).map((x) => x.action), ['worker', 'site']);
+});
+
+test('a Worker replaced under a frozen turn: no import runs with it, and the recovery deploys the right one', async () => {
+  for (const seen of [true, false]) {
+    const w = await world(), v = values(), { worker } = w.env.production, plan = reserve(w, 'p1', 'data', page(), v, { imports: [['stocks']] });
+    for (const s of plan.slice(0, 4)) await load(w, s, v);
+    w.co.cancel('p1');
+    await worker.deploy(bundleOf(sha256('somebody else')), 99);
+    if (seen) assert.equal(await watch(w.co, w.site, TARGET, worker), false);
+    let id = 'p1';
+    if (!seen) { // nobody looked: the import itself refuses, and the next recovery knows
+      const blind = reserve(w, 'r0', 'rollback', w.files, w.live, { imports: [['stocks']], recovers: id });
+      await load(w, blind[0], w.live); await load(w, blind[1], w.live);
+      await assert.rejects(load(w, blind[2], w.live), /not the reviewed one/);
+      assert.equal(await w.env.production.description(), 'new', 'nothing was imported');
+      assert.equal(w.co.cancel('r0'), 'frozen'); id = 'r0';
+    }
+    const back = reserve(w, 'r1', 'rollback', w.files, w.live, { imports: [['stocks']], recovers: id });
+    assert.ok(back.some((s) => s.environment === 'production' && s.action === 'worker'));
+    for (const s of back.slice(0, -1)) await (s.action === 'worker' ? deploy(w, s) : load(w, s, w.live));
+    assert.equal((await site(w, back.at(-1), w.files, w.live).done).state, 'published');
+  }
+});
+
+test('a Worker replaced between the promotion and the confirmation can be frozen and recovered', async () => {
+  const w = await world(), files = page({ 'index.html': '2' }), { d1, worker } = w.env.production, [s] = reserve(w, 'c1', 'code', files, w.live);
+  const promote = w.site.promote; w.site.promote = async (...a) => { await promote(...a); await worker.deploy(bundleOf(sha256('somebody else')), 99); };
+  const { r, done } = site(w, s, files, w.live), look = (over) => recoverSite(w.co, w.db, s.generation, { ctx: r.ctx, site: w.site, d1, worker, ...over });
+  assert.equal((await done).state, 'pending');
+  assert.equal(await look({ fence: true }), 'pending');
+  assert.equal(await look({ freeze: true }), 'frozen');
+  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM confirmed').get().n, 1, 'nothing new is confirmed');
+  w.site.promote = promote;
+  const back = reserve(w, 'r1', 'rollback', w.files, w.live, { recovers: 'c1' });
+  assert.deepEqual(back.map((x) => x.action), ['worker', 'site']);
+  await deploy(w, back[0]);
+  const now = reviewSite({ ...w, files }, back[1], w.files, w.live);
+  w.co.approveSite(back[1].generation, now, keys, w.now + 1);
+  assert.equal((await runSite(w.co, w.db, back[1].generation, { ...now, site: w.site, d1, worker })).state, 'published');
+});
+
+test('an unapproved Worker is not accepted by naming its release', async () => {
+  const w = await world(), { worker } = w.env.production, X = sha256('somebody else');
+  await worker.deploy(bundleOf(X), 99);
+  const id = await watch(w.co, w.site, TARGET, worker);
+  assert.deepEqual(reserve(w, 'c1', 'code', page({ 'index.html': '2' }), w.live, { worker: X, recovers: id }).map((x) => `${x.environment} ${x.action}`), ['test worker', 'production worker', 'production site']);
 });
 
 test('the history of steps and turns cannot be replaced', async () => {

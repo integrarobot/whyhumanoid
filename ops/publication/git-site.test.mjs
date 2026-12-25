@@ -39,12 +39,13 @@ function hosted(base) {
   const push = (sha) => git('push', '-q', remote, `${sha}:refs/heads/main`);
   const first = commit(base, commit(base)); push(first);
   const main = () => git('ls-remote', remote, 'refs/heads/main').split('\t')[0], worker = releaseId(fromGit(repo, first));
+  const configs = [sha256(CONFIG)];
   let pages = null; // null: Pages has deployed the branch
   const book = new Map(), approval = (g) => 'e'.repeat(60) + String(g).padStart(4, '0');
-  const site = (signed = (g) => book.get(g) ?? null) => Object.assign(gitSite({ repo, remote, branch: 'main', signed, deployed: () => pages ?? main(), config: sha256(CONFIG) }), { synthetic: true });
+  const site = (signed = (g) => book.get(g) ?? null) => Object.assign(gitSite({ repo, remote, branch: 'main', signed, deployed: () => pages ?? main(), configs }), { synthetic: true });
   // What the reviewer signs for a generation, without a coordinator.
   const sign = (g, sha, over = {}) => { book.set(g, { sha, approval: approval(g), worker, pending: true, ...over }); return approval(g); };
-  return { dir, remote, repo, git, commit, push, first, main, worker, site, sign, approval, lag: (sha) => { pages = sha; } };
+  return { configs, remote, repo, git, commit, push, first, main, worker, site, sign, approval, lag: (sha) => { pages = sha; } };
 }
 const [BASE, NEXT, OTHER] = [files(), files({ 'index.html': 'n' }), files({ 'index.html': 'o' })];
 const promote = (site, f, prior, g, a) => site.promote(TARGET, digestOf(f), digestOf(f), digestOf(prior), g, a);
@@ -153,6 +154,34 @@ test('a whole publication: pending until Pages has deployed it, then confirmed; 
   // Without a branch rule Git accepts this push. It is noticed afterwards, and both routes stop.
   h.push(h.commit(NEXT, h.main(), { '_config.yml': 'exclude: []\n' }));
   assert.match(await see(), /^drift-/);
+});
+
+test('a site that Pages never builds: closed once the earlier one is back on top and deployed', async () => {
+  const { h, w, run, look } = await turn();
+  h.lag(h.first); await run();
+  assert.equal(await look(true), 'pending');
+  h.push(h.commit(BASE, h.main()));
+  h.lag(null);
+  assert.equal(await look(true), 'closed');
+  assert.equal(w.co.head().digest, digestOf(BASE));
+});
+
+test('a pull merge that leaves the publication on its second parent does not hide it', async () => {
+  const { h, run, look } = await turn();
+  h.lag(h.first); await run();
+  const theirs = h.commit(BASE, h.first, { 'server/other.js': '2' }), merged = h.commit(NEXT, h.main(), { 'server/other.js': '2' });
+  h.push(h.git('commit-tree', `${merged}^{tree}`, '-p', theirs, '-p', h.main(), '-m', 'Merge branch main'));
+  h.lag(null);
+  assert.equal(await look(), 'published');
+});
+
+test('a reviewed change of configuration is published and is not a difference', async () => {
+  const config = 'exclude: [server, ops]\n', h = hosted(BASE), site = h.site(), a = h.sign(2, h.commit(NEXT, h.first, { '_config.yml': config }));
+  await assert.rejects(promote(site, NEXT, BASE, 2, a), /_config/);
+  h.configs.push(sha256(config));
+  await promote(site, NEXT, BASE, 2, a);
+  h.configs.shift(); // the old one is no longer accepted
+  assert.equal((await site.observe(TARGET)).active, digestOf(NEXT));
 });
 
 test('another commit on top before the confirmation does not hide the publication', async () => {

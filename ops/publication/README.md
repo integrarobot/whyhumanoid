@@ -59,6 +59,10 @@ They are the first commit of this branch, byte for byte. Defects found and cover
 
 An independent reviewer broke `4c4d0053` with working sequences. Corrected here, each with a test: a merge on top left the turn open for ever; an unapproved Worker freed the turn; the pushed commit was not bound to the signature; the declared Worker was not signed; the identity left out the entry files and some import forms; an approval did not expire while waiting; a rejected deployment had no end; a closed generation could be signed again; `_config.yml` was not checked; imitated messages counted; nobody watched the Worker; history could be replaced with `INSERT OR REPLACE`; and two tests did not check what they said.
 
+The same reviewer broke the corrected version again in two high and three medium cases, also covered now: a site that Pages never builds, a Worker replaced while a turn is taken, a pull merge that hides the publication, a reviewed change of `_config.yml`, and an unapproved Worker accepted by naming it.
+
+Known costs of one version for everything: a change of Worker code merged without a deployment holds the editorial publications until a code turn deploys it, and an approval that expires before it starts obliges to cancel the turn.
+
 ## Site: the branch is the pointer
 
 A Pages **deployment request** has no expected previous version and no fence, and its model fails four of the five probes. But this site is not deployed by request: Pages serves whatever `main` names, and Git can compare and move a branch in one operation. `git-site.mjs` uses that, with no new service, credential or cost:
