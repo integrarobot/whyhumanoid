@@ -53,6 +53,7 @@ export const snapshotIndex = (tabs) => tabs.map(([name, rows]) => [name, hash(JS
 export const snapshotId = (index) => hash(JSON.stringify(index));
 
 const tabOf = (dataset) => DATASETS_BY_ID.get(dataset)?.tab ?? refuse(`unknown dataset ${dataset}`);
+const isDataset = (h) => h.dataset !== '@graph';
 // The tabs the Worker reads for a request, in its order (server/src/worker.js, importFromWorkbook).
 export const tabsFor = (datasets) => [...new Set([...datasets.map(tabOf), ...extraReadTabs(datasets)])];
 
@@ -88,7 +89,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       } else need(!recovers, 'nothing to recover');
       if (kind === 'rollback') need(one('SELECT 1 FROM confirmed WHERE snapshot=?', snapshot), 'a rollback returns to a confirmed snapshot');
       // Production must end with exactly this snapshot in every guarded dataset, whatever earlier attempts left there.
-      const held = heldRows('production'), tabs = new Map(index);
+      const held = heldRows('production').filter(isDataset), tabs = new Map(index);
       for (const d of scopes) need(held.some((h) => h.dataset === d), `${d} is not a guarded dataset`);
       const missing = held.filter((h) => tabs.get(tabOf(h.dataset)) !== h.tab && !scopes.includes(h.dataset)).map((h) => h.dataset);
       need(!missing.length, `production data would differ from the snapshot in: ${missing.join(', ')}`);
@@ -176,7 +177,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
   // that import must have loaded this turn's snapshot.
   function productionMatches(turn, rows) {
     const tabs = new Map(JSON.parse(one('SELECT tabs FROM reading WHERE snapshot=?', turn.snapshot).tabs));
-    return heldRows('production').every((h) => rows[h.dataset] === h.rows && tabs.get(tabOf(h.dataset)) === h.tab);
+    return heldRows('production').every((h) => rows[h.dataset] === h.rows && (!isDataset(h) || tabs.get(tabOf(h.dataset)) === h.tab));
   }
   // Closes the step with the stored observation. Calling it again gives the same answer.
   function settle(generation, observed) {
@@ -191,6 +192,7 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
       } else if (step.action === 'apply') {
         const tabs = new Map(JSON.parse(one('SELECT tabs FROM reading WHERE snapshot=?', turn.snapshot).tabs));
         for (const d of JSON.parse(step.scope)) db.prepare('UPDATE held SET tab=?,rows=?,generation=? WHERE environment=? AND dataset=?').run(tabs.get(tabOf(d)), seen.rows[d], generation, step.environment, d);
+        if (seen.rows['@graph']) db.prepare("UPDATE held SET rows=?,generation=? WHERE environment=? AND dataset='@graph'").run(seen.rows['@graph'], generation, step.environment);
       } else if (step.action === 'site') {
         const site = one('SELECT * FROM publication WHERE target=?', target);
         need(site.state === 'published' && site.generation === generation, 'the site row is not confirmed');
@@ -237,10 +239,10 @@ export function coordinator(db, { target = 'pages-production', tx: hostTx = null
     db.prepare('INSERT INTO confirmed VALUES(?,?)').run(digest, snapshot);
     db.prepare('INSERT INTO reading VALUES(?,?)').run(snapshot, JSON.stringify(index));
     for (const environment of ['test', 'production']) for (const [d, h] of Object.entries(rows[environment])) {
-      need(hex(h) && tabs.has(tabOf(d)), `no baseline for ${d}`);
-      db.prepare('INSERT INTO held VALUES(?,?,?,?,?)').run(environment, d, tabs.get(tabOf(d)), h, generation);
+      need(hex(h) && (d === '@graph' || tabs.has(tabOf(d))), `no baseline for ${d}`);
+      db.prepare('INSERT INTO held VALUES(?,?,?,?,?)').run(environment, d, d === '@graph' ? '' : tabs.get(tabOf(d)), h, generation);
     }
   });
   return { reserve, steps, approveImport, approveSite, begin, note, settle, cancel, reportDrift, adopt, head, sameSnapshot, productionMatches,
-    guarded: (environment) => heldRows(environment).map((h) => h.dataset), turn: turnOf, step: stepOf };
+    guarded: (environment) => heldRows(environment).filter(isDataset).map((h) => h.dataset), turn: turnOf, step: stepOf };
 }

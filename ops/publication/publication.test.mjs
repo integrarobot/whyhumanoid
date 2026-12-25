@@ -13,6 +13,8 @@ import { allowedChange, archive, checked, fromCommit, manifestOf, sha256, unpack
 import { compareTab } from './proposals.mjs';
 import { authorityOf, routeProblems, workflows } from './routes.mjs';
 import { exclusionProblems, pagesModel } from './sites.mjs';
+import { month, trialFits } from './estimate.mjs';
+import { codeSurfaces, routesIn, unclassified } from './surfaces.mjs';
 import { notPublic, REVIEWED } from './policy.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'wh-publication-'));
@@ -354,6 +356,7 @@ test('production data changed behind the turn: the site is not promoted, and aft
   assert.equal(await recoverSite(v.co, v.db, late.generation, { ctx: r.ctx, site: v.site, d1: v.env.production.d1, fence: true }), 'pending');
   assert.equal(v.co.turn('e1').state, 'open');
   assert.throws(() => v.co.settle(late.generation, { outcome: 'applied', receipt: 'x', rows: {} }), /production data/);
+  assert.equal(v.co.step(late.generation).observed, null, 'a wrong observation is not stored');
 });
 
 test('data that changed in the snapshot must be imported, and only guarded scopes can be', async () => {
@@ -442,4 +445,40 @@ test('policy: format, content and a reviewed origin, each one enough to refuse',
   for (const [path, bytes, why] of cases) assert.match(notPublic(path, bytes) ?? 'accepted', why, path);
   for (const [path, bytes] of [['news/a/index.html', '<!doctype html>'], ['data/investment/etf-overlap/2026-12-31.json', '{}'], ['robots/x/index.md', '# x']]) assert.equal(notPublic(path, Buffer.from(bytes)), null, path);
   assert.equal(new Set(listed).size, listed.length, 'one origin per file');
+});
+
+test('Atlas: Deployments, its relations, dossiers and search go out and come back through the same turn', async () => {
+  const atlas = ['deployments', 'entities', 'evidence-links'], w = await world({ guarded: atlas }), prod = w.env.production.d1, start = await readBack(prod, atlas);
+  assert.ok(start['@graph']);
+  const values = structuredClone(w.live), tab = values.Deployments, col = tab.findIndex((r) => r.includes('deployment_id')), at = tab[col].indexOf('organization_name');
+  tab[col + 1][at] = 'Reviewed Organisation';
+  tab[col + 1][tab[col].indexOf('manufacturer')] = 'Agility Robotics';
+  tab[col + 1][tab[col].indexOf('robot_model')] = 'Digit';
+  const plan = w.co.reserve(proposal(w, 'p1', 'data', page(), values, { imports: [atlas] }));
+  for (const s of plan.slice(0, -1)) assert.equal(await doImport(w, s, values), 'open');
+  const changed = await readBack(prod, atlas);
+  assert.notEqual(changed.deployments, start.deployments);
+  assert.notEqual(changed['@graph'], start['@graph']);
+  // A relation graph changed behind the turn stops the site even with every row intact.
+  await prod.prepare("UPDATE relation_graphs SET data=data||' ' WHERE scope='full'").run();
+  await assert.rejects(doSite(w, plan.at(-1), page(), values).done, /production data/);
+  w.co.cancel('p1');
+  const back = w.co.reserve(proposal(w, 'r1', 'rollback', w.files, w.live, { imports: [atlas], recovers: 'p1' }));
+  for (const s of back.slice(0, -1)) await doImport(w, s, w.live);
+  assert.equal((await readBack(prod, atlas)).deployments, start.deployments);
+  assert.deepEqual(await doSite(w, back.at(-1), w.files, w.live).done, { state: 'published' });
+});
+
+// --- Atlas surfaces and the trial estimate ---
+test('every route, MCP tool, CLI command and file inside the Worker is classified, and a new one is noticed', () => {
+  const code = codeSurfaces('.', 'HEAD');
+  assert.deepEqual(unclassified(code), []);
+  assert.ok(code.routes.length > 80 && code.tools.length > 30 && code.commands.length > 10 && code.bundled.length > 8, 'the reader finds them');
+  const more = { routes: routesIn("['GET', /^\\/v1\\/atlases\\/new-atlas$/, async"), tools: ['new_tool'], commands: ['new'], bundled: ['data/new.json'] };
+  assert.deepEqual(unclassified(more), ['route /v1/atlases/new-atlas', 'tool new_tool', 'command new', 'bundled data/new.json']);
+});
+test('estimate: the trial fits the free allowance, and cost grows only past what is included', () => {
+  assert.equal(trialFits(), true);
+  assert.equal(month({ views: 0, publications: 0, changed: 0, keptGB: 0 }).total, 5);
+  assert.equal(month({ views: 11e6, publications: 0, changed: 0, keptGB: 0, cpuMs: 0, doMs: 0 }).cost.requests, 0.3);
 });

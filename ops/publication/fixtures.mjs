@@ -1,5 +1,6 @@
 // Synthetic world for the tests: two D1 databases running the real migrations, API route and importer, a model of the
 // site destination and a reviewer key. No network, workbook, credentials or real rows.
+
 import { DatabaseSync } from 'node:sqlite';
 import { createApp } from '../../server/src/app.js';
 import { importFromWorkbook } from '../../server/src/worker.js';
@@ -17,6 +18,7 @@ export const TARGET = 'pages-production';
 const SHA = 'a'.repeat(40);
 const TABS_KEY = 'synthetic-tabs-key-of-32-bytes-or-more';
 export const keys = { review: Buffer.alloc(32, 1), tabs: Buffer.from(TABS_KEY) };
+const ALIASES = { aliases: { makers: {}, robots: {} }, catalogue: [{ id: 1, Lab: 'Agility Robotics', Robot: 'Digit', slug: 'agility-digit' }] };
 const html = (v) => `<!doctype html>${v}`;
 export const page = (over = {}) => Object.entries({ 'index.html': html('home'), 'data/manifest.json': '{"v":1}', 'news/index.html': html('news 1'),
   'companies/x/index.html': html('x'), 'assets/site.css': 'a{}', 'sitemap.xml': '<x/>', ...over }).filter(([, v]) => v !== null)
@@ -41,7 +43,7 @@ export async function world({ file = ':memory:', guarded = ['stocks'] } = {}) {
   const w = { db, co, site, live, files: first, runs: 100, now: 1000, env: {}, served: () => sha256(archive(w.files)) };
   for (const environment of ['test', 'production']) {
     const d1 = createTestDb();
-    const seeded = await runImport(d1, live, T0);
+    const seeded = await runImport(d1, live, T0, { relationsConfig: ALIASES });
     if (!seeded.ok) throw Error(seeded.error);
     await installAdmission(d1, guarded);
     w.env[environment] = { d1, description: async () => {

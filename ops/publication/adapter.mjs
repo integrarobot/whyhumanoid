@@ -1,6 +1,7 @@
 // Protected adapter: runs one approved step and closes it only with an observation. A lost answer leaves the step
 // pending and the turn taken; recover() looks at the destination and never sends anything again.
 import { publish, reconcile } from '../cloud/pages-admission.mjs';
+import { GRAPH_DATASETS } from '../../server/src/import/scoped.js';
 import { allowedChange, archive, manifestOf, packageId, sha256, unpack } from './package.mjs';
 import { refuse } from './coordinator.mjs';
 
@@ -9,10 +10,13 @@ import { refuse } from './coordinator.mjs';
 export const PUBLICATION_OPEN = false;
 const allowed = (destination) => { if (!PUBLICATION_OPEN && destination?.synthetic !== true) refuse('publication is closed'); };
 
-// The rows D1 serves for these datasets, read back and hashed.
+const documents = async (d1, dataset) => JSON.stringify((await d1.prepare('SELECT * FROM search_docs WHERE dataset=? ORDER BY scope, row_id').bind(dataset).all()).results);
+// What D1 serves for these datasets, read back and hashed: rows and search documents and, once for the Deployments
+// tabs, the relation graphs and company dossiers every one of those imports rebuilds ('@graph').
 export async function readBack(d1, datasets) {
   const rows = {};
-  for (const d of datasets) rows[d] = sha256(JSON.stringify((await d1.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset=? ORDER BY row_id').bind(d).all()).results));
+  for (const d of datasets) rows[d] = sha256(JSON.stringify((await d1.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset=? ORDER BY row_id').bind(d).all()).results) + await documents(d1, d));
+  if (datasets.some((d) => GRAPH_DATASETS.includes(d))) rows['@graph'] = sha256(JSON.stringify((await d1.prepare('SELECT scope, data FROM relation_graphs ORDER BY scope').all()).results) + await documents(d1, 'companies'));
   return rows;
 }
 
