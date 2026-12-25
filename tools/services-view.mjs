@@ -1,3 +1,7 @@
+import { graph } from './evidence-series.mjs';
+import relations from '../data/components/robot-relations.json' with { type: 'json' };
+import products from '../data/preview/hardware.json' with { type: 'json' };
+import robots from '../data/humanoids-catalogue.json' with { type: 'json' };
 import { campaignLinks, paths as deploymentPaths } from './deployment-report/offer.mjs';
 import { REPORT_PRICE, REPORT_SERVICES } from '../server/src/orders/services.js';
 import { USAGE_LIMITS } from '../server/src/usage.js';
@@ -45,6 +49,10 @@ export function diversificationReportDetails() {
   ];
   return `<p>Find out where your company could supply the robotics industry. We match your processes, materials, equipment and quality systems to the requirements of specific robot components, subsystems and manufacturing services.</p>
 ${reportContents(diversificationCoverage, rows)}
+<details><summary>Which components have documented uses?</summary>
+<p>Each link describes one configuration. A research modification does not establish factory fitment. Naming a part maker does not establish a supply contract.</p>
+<ul>${graph(relations.relations, products.rows, robots.records).map(r => `<li><a href="${esc(r.robot_path)}">${esc(r.robot_name)}</a> · ${esc(r.robot_version || 'Version unspecified')} · ${esc(r.joint_or_subsystem || 'Subsystem unspecified')} · <a href="${esc(r.component_path)}">${esc(r.component_name)}</a> (${esc(r.componentMaker || 'Maker unknown')}). Configuration: ${esc(r.configuration_kind.replaceAll('_',' '))}. ${esc(r.limitations)} <a href="${esc(r.sources.find(s => /^https?:/.test(s.url)).url)}">Evidence</a></li>`).join('')}</ul>
+<p><a href="/components/suppliers/">Explore component suppliers and their stated capabilities</a></p></details>
 <p class="report-example"><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
 ${diversificationCampaignLinks()}`;
 }

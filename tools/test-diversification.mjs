@@ -2,6 +2,7 @@
 // the gates, the generated pages and the order terms of the service.
 //   node --no-warnings --test tools/test-diversification.mjs
 import { test } from 'node:test';
+import './test-evidence-series.mjs'; // runs in CI with this file
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { casebookProblems, copyProblems, loadCasos, loadLogos } from './diversification/model.mjs';
