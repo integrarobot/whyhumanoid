@@ -1,0 +1,25 @@
+{
+  "id": "WH-20261226-0728-status-catalogo-publico",
+  "tarea": "Medir el contenido público y sus cambios diarios en /status/.",
+  "origen": "Javier, seguimiento del catálogo de Why Humanoid?",
+  "fecha": "2026-12-26T07:28:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Panel inglés con búsqueda, histórico y enlaces. 76 indicadores en 41 fuentes públicas.",
+    "Captura diaria de solo lectura con artefacto y resumen de Actions."
+  ],
+  "urls": [],
+  "despliegue": [
+    "Sin publicar. El conector GitHub indica push=false y Pages publica desde main."
+  ],
+  "verificaciones": [
+    "Primera captura cotejada con 41 archivos publicados. 7 pruebas de medición y 7 de CSP. actionlint y Chromium a 320, 375 y 1280 px.",
+    "Las altas esperan otra captura comparable. MCP sin comprobar."
+  ],
+  "pendientes": [
+    "PR independiente, CI, revisión y verificación en producción. Incorporar el artefacto al ciclo de publicación diario autorizado."
+  ],
+  "siguiente_accion": "Claude puede aplicar status.patch en una rama limpia y coordinar su turno antes de integrar el cambio."
+}
