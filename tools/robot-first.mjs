@@ -84,7 +84,7 @@ ${price?`<details class="rf-terms"><summary><span class="rf-price">${esc(price)}
 <dl>${[['Reported in operation',e.operation],['Pilots',e.trial],['Integrators',p.integrators.length]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 ${notes}</article>`;
   }).join('');
-  return `<section class="rf-store" id="robot-index"><div class="rf-toolbar"><h2>${list.length} models</h2><a href="/humanoids/#compare">Compare</a><label hidden id="rf-filter">Show <select><option value="all">Most cases</option><option value="operating">Reported in operation</option><option value="customer">Customer confirmed</option><option value="model">Model-level cases</option></select></label></div>
+  return `<section class="rf-store" id="robot-index"><div class="rf-toolbar"><h2>${list.length} models</h2><a href="/humanoids/#compare">Compare</a><a href="/companies/">Companies</a><label hidden id="rf-filter">Show <select><option value="all">Most cases</option><option value="operating">Reported in operation</option><option value="customer">Customer confirmed</option><option value="model">Model-level cases</option></select></label></div>
 <p class="rf-caption">Counts include pilots and announced plans. Green = reported in operation: the highest stage on record, not necessarily current. Supplier-only claims are separate. <a href="/method/#model-cards">Method</a></p>
 <div class="rf-grid">${cards}</div><button hidden class="rf-more" type="button">Show more models</button><span class="rf-tally" role="status"></span></section>`;
 }
