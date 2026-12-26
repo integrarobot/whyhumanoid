@@ -61,3 +61,10 @@ test('the detailed diagnostic has a navigable contents page, including for chapt
     assert.equal(destination.get(1).decodeText(), 'XYZ');
   }
 });
+
+test('private replay uses only the authenticated case route', async () => {
+  const {scope,content}=sample();
+  const pdf=await PDFDocument.load(await renderAgenteReport({scope,content,caseId:'case_synthetic',releaseId:'rel_test',date:'2026-12-24'}));
+  const links=pdf.getPage(0).node.Annots().asArray().map(ref=>pdf.context.lookup(ref,PDFDict).lookup(PDFName.of('A'))?.lookup(PDFName.of('URI'))?.decodeText());
+  assert.equal(links.filter(url=>url==='https://whyhumanoid.com/app/#planner/case_synthetic/diagnostic').length,1);
+});

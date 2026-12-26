@@ -274,6 +274,14 @@ export async function makeReportLayout({ date, releaseId, language }) {
       else if (item.rows) drawTable(item);
       else if (item.text) drawCallout(item);
       else if (item.bars) drawBars(item.bars);
+      else if (item.privateLink) {
+        const url = safeUrl(item.privateLink.url);
+        if (!url) continue;
+        ensure(40);
+        flow(wrap(item.privateLink.label, 'strong', 11, BODY), { face: 'strong', size: 11, color: palette.amber, link: url });
+        flow(wrap(url, 'body', 9.5, BODY), { size: 9.5, color: palette.green, link: url });
+        y -= 10;
+      }
       else if (item.links?.length) {
         const urls = item.links.map(safeUrl).filter(Boolean);
         if (!urls.length) continue;

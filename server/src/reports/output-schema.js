@@ -19,7 +19,8 @@ function entry(section){
 }
 export function releaseOutputSchema({evidence}={}){
   const properties={};
-  for(const section of RELEASE_SECTIONS){
+  // The scene and its absence are never written by a model: the autonomous flow adds the absence itself (review R1).
+  for(const section of RELEASE_SECTIONS.filter(s=>!['replay','replay_absence'].includes(s.kind))){
     const base=section.kind==='list'?{type:'array',items:entry(section)}:section.kind==='group'?entry(section):scalar({...section,required:true});
     properties[section.id]=section.required?base:nullable(base);
   }
