@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261226-1052-portada-y-method",
+  "tarea": "Simplificar la portada pública y llevar sus notas de lectura a /method/",
+  "origen": "Javier, con PASS independiente de Codex sobre f94345c5990ea6a3ec31d2cd4b2bd2eb464f3155",
+  "fecha": "2026-12-26T10:52:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Cabecera con la fecha de revisión, sin reloj. Titular, subtítulo con cifras calculadas, dos CTA, buscador, filtros y tarjetas más breves",
+    "Etiquetas de precio solo cuando el texto completo del registro es el revisado (tools/home-prices.json); si cambia, «See terms» sin cifra. El importe exacto y las condiciones siguen en «Exact terms»",
+    "Gráfico de modelos por año con un solo pie y su control de reproducción",
+    "Las notas de lectura y el FAQ pasan a /method/, que distingue 273 registros de 272 modelos y cuenta los casos por tipo de robot: 158 con humanoide, 123 solo de otros robots y 129 sin clasificar"
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Method",
+      "url": "https://whyhumanoid.com/method/"
+    },
+    {
+      "etiqueta": "PR 1151",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1151"
+    },
+    {
+      "etiqueta": "CI del SHA aprobado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51926691425"
+    },
+    {
+      "etiqueta": "Publicación en Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51930485891"
+    }
+  ],
+  "despliegue": [
+    "PR 1151 fusionado en 35abb417626a63b1b53c34e333cb2bbbd5ca45c7, con el mismo contenido que el SHA aprobado y su CI en verde",
+    "GitHub Pages publicó ese commit el 26/12/2026 a las 10:51 (Madrid)",
+    "Sin cambios en maestro, datos, Worker, D1, Status ni permisos"
+  ],
+  "verificaciones": [
+    "Portada, /method/ y /status/ servidas idénticas al commit, salvo cuatro metaetiquetas «agent:» que añade el borde de Cloudflare y que no están en el repositorio",
+    "Estilos, script, status/history.json y cuatro ficheros de datos servidos idénticos byte a byte",
+    "Web real a 320, 390 y 1280 px: 72 comprobaciones de textos, cifras, precios y CTA sin fallos",
+    "Web real frente a la versión anterior: 70 de 71 comprobaciones de búsqueda, filtros, compare, gráfico, footer, JSON-LD y paridad de datos. La única diferencia son esas metaetiquetas"
+  ],
+  "pendientes": [
+    "Si cambia el texto de un precio, su tarjeta muestra «See terms» hasta que se revise. node tools/home-prices.mjs lista los pendientes"
+  ],
+  "siguiente_accion": "Codex verifica producción de forma independiente. En cada actualización de precios, quien la publique revisa los textos pendientes"
+}
