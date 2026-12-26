@@ -1,0 +1,108 @@
+"""Run at the repository root. Network reads use a constant allowlist. No D1 access."""
+import concurrent.futures as cf
+import datetime as dt
+import os,re,subprocess
+from pathlib import Path
+import json
+from catalogue import measure,require,SOURCES,digest
+UTC=dt.timezone.utc
+def date(v):return dt.datetime.fromisoformat(v.replace('Z','+00:00'))
+def fetch(url):
+    return subprocess.check_output(['curl','--fail','--silent','--retry','2','--max-time','45',url])
+def pages():
+    rows=json.loads(fetch('https://api.github.com/repos/integrarobot/whyhumanoid/pages/builds?per_page=100'))
+    good=sorted((r for r in rows if r['status']=='built'),key=lambda x:x['updated_at'],reverse=True)
+    require(good and all(re.fullmatch('[0-9a-f]{40}',r['commit']) for r in good),'no public deployment')
+    return good
+def at(sha,p):
+    require(re.fullmatch('[0-9a-f]{40}',sha) and p in SOURCES,'invalid reference')
+    return subprocess.check_output(['git','show',sha+':'+p])
+def diff(before,after,changes):
+    a,b=before.keys(),after.keys()
+    return [len(b-a),sum(before[k]!=after[k] for k in a&b) if changes else None,len(a-b)]
+def previous(history,cut,builds):
+    # Require a real prior-day observation. Confirm the same version served at T-24h.
+    boundary=date(cut)-dt.timedelta(days=1)
+    prior=[r for r in history if date(r['utc']).date()==boundary.date() and date(history[0]['utc'])<=boundary]
+    if not prior:return None
+    old=prior[-1]
+    match=next((b for b in builds if date(b['updated_at'])<=boundary),None)
+    if not match or match['commit']!=old['sha']:return None
+    return old
+def append(history,snap):
+    # Latest measurement per UTC day. Do not drift the comparison point through retries.
+    if history and history[-1]['utc']>=snap['utc']:return history
+    if history and history[-1]['sha']==snap['sha'] and history[-1]['utc'][:10]==snap['utc'][:10] and history[-1]['api']==snap['api']:return history
+    return [r for r in history if r['utc'][:10]!=snap['utc'][:10]]+[snap]
+def publish(dest,data):
+    tmp=dest.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data,separators=(',',':'))+'\n')
+    os.replace(tmp,dest)
+def capture(dest,read=at,clock=lambda:dt.datetime.now(UTC)):
+    history=json.loads(dest.read_text())['days'] if dest.exists() else []
+    builds=pages()
+    sha=builds[0]['commit']
+    def validated(p):
+        live=fetch('https://whyhumanoid.com/'+p)
+        require(live==read(sha,p),'web differs from deployed revision: '+p)
+        return p,live
+    with cf.ThreadPoolExecutor(4) as pool: raw=dict(pool.map(validated,SOURCES))
+    meta,sets,counts,conflicts=measure(raw.__getitem__)
+    api={}
+    for field,key in [('deployments','records'),('humanoids','hum')]:
+        try:
+            n=json.loads(fetch('https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/'+field+'/preview'))['total_rows']
+            require(type(n)==int and n>=0,'unexpected API response')
+            api[key]=n
+        except (ValueError,KeyError,TypeError,subprocess.SubprocessError):api[key]=None
+    cut=clock().isoformat(timespec='seconds').replace('+00:00','Z')
+    require(pages()[0]['commit']==sha and date(builds[0]['updated_at'])<=date(cut),'deployment changed')
+    snap=dict(utc=cut,sha=sha,counts=counts,release=conflicts,api=api,delta={},model=digest(meta))
+    prior=previous(history,cut,builds)
+    if prior and prior['model']==snap['model']:
+        before=sets if prior['sha']==sha else measure(lambda p:read(prior['sha'],p))[1]
+        require(all(len(v)==prior['counts'][k] for k,v in before.items()),'baseline mismatch')
+        snap['delta']={k:diff(before[k],v,meta[k][-1]) for k,v in sets.items()}
+    days=append(history,snap)
+    if days!=history:publish(dest,dict(version=1,metrics=meta,days=days))
+    print(len(counts),'metrics,',len(days),'days,',len(snap['delta']),'comparable')
+
+def validate(doc,meta):
+    require(set(doc)=={'metrics','version','days'} and doc['version']==1 and doc['metrics']==meta,'different metric contract')
+    last=''
+    def count(n):return type(n)==int and 0<=n<10**10
+    for r in doc['days']:
+        require(set(r)==set('utc sha counts release api delta model'.split()),'unexpected fields')
+        require(re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ',r['utc']) and date(r['utc']) and last<r['utc'][:10],'invalid cut')
+        last=r['utc'][:10]
+        require(re.fullmatch('[a-f0-9]{40}',r['sha']) and r['model']==digest(meta),'invalid model')
+        require(r['counts'].keys()==meta.keys() and all(map(count,r['counts'].values())),'invalid totals')
+        require(r['release'].keys()<=meta.keys() and all(map(count,r['release'].values())),'invalid manifest')
+        require(set(r['api'])=={'records','hum'} and all(n is None or count(n) for n in r['api'].values()),'invalid preview')
+        require(r['delta'].keys()<=meta.keys() and all(type(v)==list and len(v)==3 and count(v[0]) and count(v[2]) and (v[1] is None or count(v[1])) for v in r['delta'].values()),'invalid changes')
+    require(last,'empty history')
+    return doc
+
+def run():
+    dest=Path('status/history.json')
+    base=json.loads(dest.read_text())
+    validate(base,base['metrics'])
+    cache=Path('.status-cache/history.json')
+    if cache.exists():
+        saved=validate(json.loads(cache.read_text()),base['metrics'])
+        if saved['days'][-1]['utc']>base['days'][-1]['utc']:
+            require({r['utc'][:10] for r in base['days']}<={r['utc'][:10] for r in saved['days']},'reconcile divergent days')
+            base=saved
+    cache.parent.mkdir(exist_ok=True)
+    publish(cache,base)
+    capture(cache)
+    new=validate(json.loads(cache.read_text()),base['metrics'])
+    publish(dest,new)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+            r=new['days'][-1]
+            print('## Public cut',r['utc'],'\n\nMetric | Total | New | Edited | Removed\n---|---:|---:|---:|---:',file=f)
+            for k,m in new['metrics'].items():
+                print(m[0],r['counts'][k],*['—' if n is None else n for n in r['delta'].get(k,[None]*3)],sep=' | ',file=f)
+
+if __name__=='__main__':run()

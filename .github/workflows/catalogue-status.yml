@@ -1,0 +1,42 @@
+name: Catalogue status
+on:
+  schedule:
+    - cron: '47 23 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['pages build and deployment']
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: catalogue-status-main
+  cancel-in-progress: false
+jobs:
+  measure:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools/status
+      - uses: actions/cache/restore@v4
+        with:
+          path: .status-cache/history.json
+          key: wh-public-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: wh-public-v1-
+      - run: python3 tools/status/capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-status
+          path: status/history.json
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/cache/save@v4
+        with:
+          path: .status-cache/history.json
+          key: wh-public-v1-${{ github.run_id }}-${{ github.run_attempt }}

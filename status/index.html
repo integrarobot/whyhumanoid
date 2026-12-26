@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue status · Why Humanoid?</title>
+<meta name="description" content="Public catalogue coverage and daily changes across robots, deployments, companies, components and research.">
+<link rel="canonical" href="https://whyhumanoid.com/status/">
+<link rel="icon" href="/assets/whyhumanoid-logo.svg">
+<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="status.css">
+<script src="status.js" defer></script>
+</head>
+<body>
+<header><a href="/"><img src="/assets/whyhumanoid-logo.svg" width="32" height="32" alt="">Why Humanoid?</a><a href="/method/">Method ↗</a></header>
+<main>
+<div class="eyebrow">Catalogue / Status</div>
+<h1>Last 24 hours</h1>
+<p id="stamp" role="status">Checking the latest public measurement…</p>
+<p id="error" role="alert"></p>
+<noscript>Open the <a href="history.json">public measurements</a> or enable JavaScript for comparisons.</noscript>
+<div id="content" hidden>
+<div id="cards"></div>
+<p id="note"></p>
+<div class="layout">
+<section aria-label="Catalogue measurements">
+<div class="tools"><input type="search" id="search" placeholder="Find a metric" aria-label="Find a metric">
+<select id="filter" aria-label="Filter metrics"><option value="all">All records</option><option value="changed">Changed only</option></select></div>
+<div id="grid"></div>
+</section>
+<aside>
+<section class="panel">
+<div class="eyebrow">Daily history</div>
+<label for="series">Track a metric</label>
+<select id="series"></select>
+<div id="chart"></div>
+<label for="day">View a UTC cut</label><select id="day"></select>
+<p>Gaps are unmeasured. Each bar starts at zero and uses the largest visible count as its scale.</p>
+</section>
+<section class="panel"><h2>Source checks</h2><div id="checks"></div><a href="history.json">Public history · JSON ↗</a><p><a href="https://github.com/integrarobot/whyhumanoid/actions/workflows/catalogue-status.yml">Daily measurement runs ↗</a></p></section>
+<section class="panel"><h2>Reading the counts</h2>
+<p>Open a row for its definition and source. Counts overlap. A robot, its maker and its deployments are different measures.</p>
+<p>New and removed compare identities at two cuts. Edited counts retained IDs with changed public fields. Changes within the window that cancel out are invisible. Group membership can change without a new case.</p>
+<p>— means unavailable. A zero requires a successful comparison. Page counts use addresses, not text revisions.</p></section>
+</aside></div></div>
+</main></body></html>
