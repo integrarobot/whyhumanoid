@@ -432,7 +432,7 @@ export function renderIndex(html, data) {
   if (checkedDate) html = html.replace(/(<span class="age" id="age"[^>]*>)[\s\S]*?(<\/span>)/, (_, open, close) => `${open}Updated <time datetime="${checkedDate}">${throughText(checkedDate)}</time>${close}`);
   const purpose = /(<p class="rf-purpose">)[^<]*(<\/p>)/;
   if (!purpose.test(html)) throw new Error('index.html has no hero subtitle');
-  html = html.replace(purpose, (_, open, close) => `${open}${countText(data.humanoidSummary.records)} models and ${countText(publication().counts.deployments)} deployment cases, sourced and separated by status.${close}`);
+  html = html.replace(purpose, (_, open, close) => `${open}${countText(data.humanoidSummary.records)} humanoid models and ${countText(publication().counts.deployments)} deployment cases across robot types, sourced and separated by status.${close}`);
   data.publication = publication().manifest;
   data.introductions = publication().introductions;
   data.categoryNavigation = CATEGORIES.map((c) => ({ id: c.id, label: c.label, path: c.path, count: publication().counts[c.id] }));

@@ -2265,6 +2265,16 @@ function comparatorMethod() {
 <p><b>Market cap and P/E</b> come from TradingView's own widgets in your browser: the quote widget where TradingView offers it, its financials panel otherwise. They are TradingView's values, with its periods and currencies; Why Humanoid? does not store them. A company with losses has no P/E.</p></section>`;
 }
 
+// Which robots the deployment cases cover, counted from the published robot-type snapshot. Only the cases of the
+// Deployments category: the snapshot also lists Other Robots atlas cases, which that total leaves out.
+function caseCoverage(model) {
+  const scopes = model.cases.map((c) => robotScopeEntry(c.id)?.scopes);
+  if (scopes.some((s) => !s)) return '<p>The cases cover humanoid and other robots. A robot type is never guessed.</p>';
+  const n = (test) => scopes.filter(test).length;
+  const humanoid = n((s) => s.includes('humanoid')), both = n((s) => s.includes('humanoid') && s.includes('other'));
+  return `<p id="case-coverage"><b>Robot types covered.</b> The ${model.cases.length} cases are not all humanoid deployments. ${humanoid} include a humanoid robot${both ? `, ${both} of them alongside another type of robot` : ''}; ${n((s) => s.length === 1 && s[0] === 'other')} concern only other robots, such as robot arms, mobile manipulators or legged robots; ${n((s) => !s.length)} have no established robot type. A type comes from a documented relation or from a reviewed reading of the robot as recorded. Cases without either stay unclassified and are never guessed. <a href="${robotScopePath('all')}">See the cases by robot type</a>.</p>`;
+}
+
 // How to read the catalogue and the home page's cards (26 Dec 2026): the detail and questions the home page used to
 // carry in full. The home page keeps one line and links here.
 function catalogueMethod(model) {
@@ -2285,7 +2295,7 @@ ${kv([
     ['Model-level cases', 'At least one source names this model. Evidence that names only the product line is shown as family level and is not added to the model count. Digit is the exception: its card counts each case once across generations, and its page separates the records specific to Digit 5.'],
     ['Integrators', 'Providers in the directory that name the platform. This is not a certification or an endorsement.'],
     ['Order', 'Most cases first; ties by cases in operation, then customer confirmation, then catalogue ID.'],
-    ['Prices', 'A price appears only where a public one is recorded. The label is rounded to three figures at most and stays in the currency of the source. «From» marks the lowest recorded configuration; RaaS means robots as a service, with no amount published. «Exact terms» opens the recorded text with the exact amount, date, conditions and seller. Targets, estimates, placeholders and discontinued offers show no price.'],
+    ['Prices', 'A price appears only where a public one is recorded. The label is rounded to three figures at most and stays in the currency of the source. «From» marks the lowest recorded configuration. A mandatory one-off charge or a condition such as a reservation or an end-of-life notice is part of the label; RaaS means robots as a service, with no amount published. «Exact terms» opens the recorded text with the exact amount, date, conditions and seller. «See terms» replaces the figure when the recorded text has changed and its label has not been reviewed again. Targets, estimates, placeholders and products no longer offered show no price.'],
   ])}</section>
 <section id="reading"><h2>Reading a robot record</h2>
 ${kv([
@@ -2308,7 +2318,8 @@ function methodPage(model) {
 ${renderVerificationStandard()}
 <p><a href="/reports/verification/">Read the first verification coverage report and its 25-model evidence review →</a></p>
 ${catalogueMethod(model)}
-<section id="deployments"><h2>Deployment records and cases</h2><p>A deployment record is one claim from one source about an organisation, a robot and a task. One deployment, a <b>case</b>, can have several records: an announcement, a pilot, a later report. Each record keeps who made the claim and when, its status as recorded, a verification label and its source. Most cases concern humanoid robots; some concern adjacent platforms (for example legged or wheeled robots) where the source names them, and none is reclassified by guesswork.</p>
+<section id="deployments"><h2>Deployment records and cases</h2><p>A deployment record is one claim from one source about an organisation, a robot and a task. One deployment, a <b>case</b>, can have several records: an announcement, a pilot, a later report. Each record keeps who made the claim and when, its status as recorded, a verification label and its source.</p>
+${caseCoverage(model)}
 <p><b>Current status of a case.</b> The status recorded by its most recent dated source. A source date is a period: a day is itself, a month or a year covers the whole period, and an impossible date is not a date. When the latest sources cannot be ordered (a year and a day inside it) or share the same day and disagree, the most advanced of their statuses is shown and the case says so: a tie-break, not new evidence. The order is in operation, then pilot or trial, then a vendor's unconfirmed claim of operation, then announced. A later source that records less, such as a planned expansion or a paused pilot, is what the case shows now. A case whose sources are all undated is grouped apart, with the most advanced status its records state.</p>
 <p><b>The evolution chart</b> uses the same latest-dated-source rule at each date. It shows the history of the evidence, rather than when work started. Its final column matches the current summary of dated cases; cases without a dated source stay separate. A later source can change the reported status in either direction.</p>
 ${kv([['In operation', 'The source says the robot is working in operation.'], ['Pilot or trial', 'The source describes a pilot, trial or test.'], ['Announced', 'Planned or agreed, not evidence of work.'], ['Unconfirmed', 'Claimed by a vendor, or unresolved.']])}

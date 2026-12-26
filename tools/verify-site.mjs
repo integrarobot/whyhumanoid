@@ -285,7 +285,7 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   expect(metrics.slice(0, 2).map((cell) => cell.dataset.metric).join() === 'humanoids,deployments', 'home statistics start out of order');
   expect(text('[data-metric="deployments"] b') === String(cases.length), 'deployment statistics count reports instead of cases');
   expect(metrics.map((cell) => [...cell.querySelectorAll('b, span')].map((e) => e.textContent).join('').replace(/\s+/g, '')).join('|') === [...document.querySelectorAll('.foot-stats li')].map((cell) => { const core = cell.cloneNode(true); core.querySelectorAll('small').forEach(e => e.remove()); return core.textContent.trim().replace(/\s+/g, ''); }).join('|'), 'statistics and footer differ');
-  expect(text('.hero h1') === 'Humanoid robot deployments' && text('.hero h1 + .rf-purpose') === `${identifiedCount} models and ${cases.length} deployment cases, sourced and separated by status.`, 'missing or misplaced homepage title or subtitle');
+  expect(text('.hero h1') === 'Humanoid robot deployments' && text('.hero h1 + .rf-purpose') === `${identifiedCount} humanoid models and ${cases.length} deployment cases across robot types, sourced and separated by status.`, 'missing or misplaced homepage title or subtitle');
   expect(!document.querySelector('.hero .kicker, #quick, #clock'), 'old hero copy, quick links or clock still present');
   expect(document.querySelector('#count')?.hidden && !text('#count'), 'unfiltered Humanoids shows a redundant count');
   expect([...document.querySelectorAll('.foot .site-foot a')].slice(0, 3).map((a) => a.textContent).join() === 'About,Answers,Contact', 'footer links do not start with About, Answers and Contact');

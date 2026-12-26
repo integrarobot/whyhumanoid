@@ -1,0 +1,588 @@
+{
+ "note": "Reviewed price texts of the home page's robot cards, by catalogue id. `text` is the whole Price / availability text as reviewed: any change to it withdraws the label until someone reviews it again. `at` quotes the amounts the label uses.",
+ "reviewed_at": "2026-12-26",
+ "prices": {
+  "1": {
+   "at": [
+    "USD 20,000 purchase",
+    "USD 499/month"
+   ],
+   "text": "USD 20,000 purchase (3-year warranty, priority delivery) or USD 499/month subscription (standard delivery); USD 200 refundable deposit. Maker states US deliveries start in 2026; checked 2026-12-15. Purchase/country terms at checkout"
+  },
+  "4": {
+   "at": [
+    "USD 19,499"
+   ],
+   "text": "USD 19,499 before tax and shipping at Robotics Center (US distributor), shown in stock, ships in 4-6 weeks (page checked 2026-12-15)"
+  },
+  "9": {
+   "at": [
+    "USD 20,800"
+   ],
+   "text": "USD 20,800 before shipping and tax; backorder, ships in 4-6 weeks (Robotics Center, distributor)"
+  },
+  "14": {
+   "at": [
+    "Used demonstration unit EUR 16,250"
+   ],
+   "note": "used",
+   "text": "Used demonstration unit EUR 16,250 excl. VAT, delivery 4-6 weeks, while stock lasts (Generation Robots, distributor)"
+  },
+  "19": {
+   "at": [
+    "from USD 5,000 per month"
+   ],
+   "from": true,
+   "text": "Gen 2 orderable from USD 5,000 per month (company release, 2026-06-22); configuration, term and tax basis not stated. Maker page takes fleet reservations; quote on contact."
+  },
+  "25": {
+   "at": [
+    "USD 6,280 without"
+   ],
+   "from": true,
+   "text": "Sold as kit or assembled. OpenArm 2.0: from USD 6,500 (WowRobo, certified; 20-40 days; worldwide); USD 6,280 without or 7,080 with camera (Cereboto); RT Corporation (Japan) by quotation. Listed by the project, 2026-12; tax basis not stated."
+  },
+  "35": {
+   "at": [
+    "114,629.28 EUR"
+   ],
+   "text": "Distributor Robots Europa: 114,629.28 EUR, subject to availability, VAT basis not stated on the page (checked 2026-12-15). The maker page has a Buy Now link without a price."
+  },
+  "42": {
+   "at": [
+    "EUR 47,999 at launch"
+   ],
+   "note": "at launch",
+   "text": "EUR 47,999 at launch (maker, 2025-04-16; tax basis not stated), with a test-before-invest programme. Current price and availability to be confirmed."
+  },
+  "45": {
+   "at": [
+    "From USD 42,000"
+   ],
+   "from": true,
+   "text": "From USD 42,000 (Nylo, Kai & Nemi); Robot-as-a-Service rental also offered"
+  },
+  "51": {
+   "at": [
+    "From CNY 158,000 at launch"
+   ],
+   "from": true,
+   "note": "at launch",
+   "text": "From CNY 158,000 at launch (press, 2025-07-31). Now quoted by the maker sales team, which offers the EDU version (maker FAQ, checked 2026-12-15)"
+  },
+  "53": {
+   "at": [
+    "EUR 10,900"
+   ],
+   "from": true,
+   "text": "Research platform: RD-V3 i5 EUR 10,900; RD-V3 AI@Edge EUR 18,900, each with 2-year warranty and free shipping; third year EUR 1,900. Tax basis not stated (maker, checked 2026-12-15)."
+  },
+  "67": {
+   "at": [
+    "USD 70,000 (Decrypt, 2025-04)"
+   ],
+   "note": "(2025)",
+   "text": "On sale at USD 70,000 (Decrypt, 2025-04); configuration and tax basis not stated. The current maker page shows no price: request a quote."
+  },
+  "72": {
+   "at": [
+    "full-body 59,950 USD"
+   ],
+   "note": "reservation",
+   "text": "Reservation, not delivery: Series 1 full-body 59,950 USD or tabletop 11,950 USD, plus AI plan from 19.99 USD/month; 199 USD deposit. Deliveries expected from the second half of 2027, US only (maker, checked 2026-12-15)."
+  },
+  "91": {
+   "at": [
+    "EUR 35,823.14"
+   ],
+   "text": "Contact UBTECH. Robots Europa (retailer) lists EUR 35,823.14, subject to availability, tax basis not stated (2026-12-15)"
+  },
+  "98": {
+   "at": [
+    "USD 249/month"
+   ],
+   "from": true,
+   "text": "Isaac 1: USD 7,999 or USD 449/month, refundable USD 250 deposit; first shipments planned for fall 2026, California first. Isaac 0: USD 3,999 plus USD 49/month, or USD 249/month; shipping in California. Tax basis not stated (maker, 2026-12-15)."
+  },
+  "106": {
+   "at": [
+    "Standard 89,900 USD"
+   ],
+   "from": true,
+   "text": "Original Futurist: 39,990 USD, marked sold out. All-New Futurist: Standard 89,900 USD, Ultra 129,900 USD, before tax and shipping (ThePricer, 2026-10). Distributor Robots Europa: 85,880.01 EUR, pre-order, VAT basis not stated."
+  },
+  "116": {
+   "at": [
+    "8,949 USD without"
+   ],
+   "from": true,
+   "text": "In stock from 9,899 USD with grippers, 8,949 USD without; shipping and taxes extra; ships from San Francisco. Options: Jelly Mobile base 7,999 USD, Camera Kit 1,499 USD, Jetson Orin NX 16GB 1,999 USD (maker, checked 2026-12-15)."
+  },
+  "119": {
+   "at": [
+    "USD 1,688 full price"
+   ],
+   "text": "USD 1,688 full price; orders made now expected to ship late December 2026 to early January 2027 (maker); earlier plan was fall 2026"
+  },
+  "122": {
+   "at": [
+    "DEUX USD 29,900"
+   ],
+   "from": true,
+   "note": "pre-order",
+   "text": "Pre-order: DEUX USD 29,900; Mobile DEUX USD 39,900; Glove X USD 3,900 per unit. NVIDIA Thor compute sold separately (maker)"
+  },
+  "123": {
+   "at": [
+    "USD 39,990"
+   ],
+   "note": "reservation",
+   "text": "USD 39,990; reservation; 2026 shipping announced"
+  },
+  "125": {
+   "at": [
+    "EUR 25 per planned hour"
+   ],
+   "from": true,
+   "upfront": "EUR 25,000 one-time introduction for the first robot",
+   "text": "Standard EUR 25 per planned hour plus EUR 25,000 one-time introduction for the first robot; Premium EUR 28.75/h; net prices (maker). Previously advertised EUR 25-45/h"
+  },
+  "126": {
+   "at": [
+    "USD 32,990 Standard"
+   ],
+   "text": "USD 32,990 Standard; USD 47,040 Performance (Orin, ZED X, 6-DoF hands); USD 16,995 bare chassis (maker configurator, read 2026-12-15). USD 29,990 promotional price recorded earlier; website claims shipping"
+  },
+  "129": {
+   "at": [
+    "USD 3,555"
+   ],
+   "text": "USD 3,555; USD 200 deposit, fully refundable until shipping; 50 units; shipping planned December 2026"
+  },
+  "137": {
+   "at": [
+    "USD 9,950"
+   ],
+   "note": "reservation",
+   "text": "Manufacturer-stated total price USD 9,950 for the complete dual-arm robot. Reservation = USD 950 deposit, fully refundable any time before shipping; USD 9,000 balance due only when the build is ready to ship (read 2026-12-15; on 2026-11-19 the page said USD 1,450 and USD 8,500). Estimated delivery Spring 2027, US addresses only; if it moves, buyer may cancel for a full refund. Taxes, shipping and warranty not stated"
+  },
+  "138": {
+   "at": [
+    "USD 13.5K for G1 base"
+   ],
+   "text": "USD 13.5K for G1 base (tax and shipping excluded, manufacturer page accessed 2026-11-19); G1 EDU: contact sales. Warranty 8 months (G1) / 18 months (EDU)"
+  },
+  "139": {
+   "at": [
+    "USD 29,900 for H2"
+   ],
+   "text": "USD 29,900 for H2 (tax and shipping excluded, manufacturer page accessed 2026-11-19); H2 EDU: contact sales. Warranty 8 months (H2) / 12 months (EDU)"
+  },
+  "140": {
+   "at": [
+    "USD 25,400 for H2-X"
+   ],
+   "text": "USD 25,400 for H2-X (tax and shipping excluded, manufacturer page accessed 2026-11-19); H2-X EDU: contact sales. Warranty 8 / 12 months"
+  },
+  "141": {
+   "at": [
+    "From USD 4,900"
+   ],
+   "from": true,
+   "text": "From USD 4,900 (R1 AIR); USD 5,900 (R1); R1 EDU: contact sales (tax and shipping excluded, manufacturer page accessed 2026-11-19). Warranty 6 / 8 / 12 months"
+  },
+  "142": {
+   "at": [
+    "EUR 124,182.12"
+   ],
+   "text": "UBTECH gives no price and says mass production and delivery. Robots Europa (retailer) lists EUR 124,182.12, 2-4 weeks delivery, tax basis not stated (2026-12-15)"
+  },
+  "148": {
+   "at": [
+    "from USD 38,850"
+   ],
+   "from": true,
+   "text": "Sold online by the maker. Distributor Robotics Center lists Edu from USD 38,850 and Pro from USD 44,850 without hands; Edu with grippers USD 52,350 (read 2026-12-15; ships in 4-6 weeks). Warranty 1 year"
+  },
+  "149": {
+   "at": [
+    "from EUR 7,500"
+   ],
+   "from": true,
+   "text": "Sold online by the maker. Distributor Generation Robots lists it from EUR 7,500 excl. VAT (EUR 9,000 incl.), delivery in 3-4 weeks (read 2026-12-15). Warranty 3 months (Geek) / 1 year (Education, Professional)"
+  },
+  "150": {
+   "at": [
+    "CNY 188,000"
+   ],
+   "text": "CNY 188,000 with Buy Now on the maker purchase page (checked 2026-12-15); edition, tax and delivery terms not stated"
+  },
+  "151": {
+   "at": [
+    "Basic from CNY 180,000"
+   ],
+   "from": true,
+   "text": "Basic from CNY 180,000; other three editions by quote (Shenzhen Daily, 2025-12-05). Confirm the current quote"
+  },
+  "158": {
+   "at": [
+    "CNY 79,000 Standard"
+   ],
+   "from": true,
+   "text": "CNY 79,000 Standard, 139,000 Pro, 179,000 Flagship (QbitAI, 2026-10-02); tax basis not stated. Galbot news (2026-09-03) says pre-orders open"
+  },
+  "162": {
+   "at": [
+    "USD 80,000 research platform"
+   ],
+   "from": true,
+   "note": "(2024)",
+   "text": "USD 80,000 research platform / USD 120,000 commercial platform, VAT excluded (maker pre-order price, May 2024); confirm current price"
+  },
+  "167": {
+   "at": [
+    "CNY 328,800 standard version"
+   ],
+   "note": "at launch",
+   "text": "CNY 328,800 standard version at JD.com launch, 2025-06-16 (STAR Market Daily); current price not checked. Maker page links to JD.com"
+  },
+  "173": {
+   "at": [
+    "About JPY 18 million"
+   ],
+   "about": true,
+   "text": "About JPY 18 million (ITmedia, 2026-05-14)"
+  },
+  "190": {
+   "at": [
+    "RMB 580,000 (standard)"
+   ],
+   "from": true,
+   "note": "pre-order",
+   "text": "RMB 580,000 (standard) / RMB 680,000 (PRO with 27-DoF hand), each with 1 year of basic service; pre-orders open (IT Home, 2026-05-19)"
+  },
+  "192": {
+   "at": [
+    "USD 20,000 DIY kit"
+   ],
+   "note": "DIY kit",
+   "text": "USD 20,000 DIY kit, unassembled, shipping now (maker). Earlier page showed a USD 499 deposit to reserve"
+  },
+  "199": {
+   "at": [
+    "From USD 9,999"
+   ],
+   "from": true,
+   "text": "From USD 9,999 (standard price); USD 200 deposit to reserve, credited toward the final price; taxes, shipping and delivery confirmed separately (maker)"
+  },
+  "208": {
+   "at": [
+    "$89,999 sale price"
+   ],
+   "note": "reservation",
+   "text": "$89,999 sale price (listed $131,999), reservation"
+  },
+  "215": {
+   "at": [
+    "USD 30,000 base model (company release, 2025)"
+   ],
+   "note": "(2025)",
+   "text": "USD 30,000 base model (company release, 2025); delivery lead time 90 days; warranty 8 months (Basic) / 12 months (Development versions)"
+  },
+  "222": {
+   "at": [
+    "CNY 285,800 at launch"
+   ],
+   "note": "at launch",
+   "text": "CNY 285,800 at launch in China, stock expected after 2026-05-23; sale, lease and instalments (CarNewsChina, 2026-04-13). Also listed by Robots Europa; confirm price, country eligibility, stock and lead time"
+  },
+  "223": {
+   "at": [
+    "From USD 18,000"
+   ],
+   "from": true,
+   "text": "From USD 18,000 in the US, orders open with immediate delivery claimed (Humanoids Daily, 2026-10-01). Also listed by Robots Europa in the EU at a higher price (see Buyer checks). Confirm configuration, country, stock and lead time"
+  },
+  "224": {
+   "at": [
+    "CNY 49,900 list"
+   ],
+   "text": "CNY 49,900 list; CNY 29,900 limited launch presale (Haidian district report, 2026-04-14). Also listed by Robots Europa; confirm price, country eligibility, stock and lead time"
+  },
+  "225": {
+   "at": [
+    "Edu 29,990 USD"
+   ],
+   "from": true,
+   "text": "FF Master Classic (maker): Edu 29,990 USD (list 37,990), Ultra 44,990 USD (list 64,990). Distributor Robots Europa: Edu 36,291.23 EUR, usually ships in 3-5 business days; Ultra 62,083.89 EUR; VAT basis not stated (checked 2026-12-15)."
+  },
+  "226": {
+   "at": [
+    "Mini 8,990 USD"
+   ],
+   "from": true,
+   "text": "Maker: Mini 8,990 USD, Pro 10,990 USD, Ultra 14,990 USD (promotional, list 9,990 / 12,990 / 17,990). Distributor Robots Europa: Mini 9,543.29 EUR, subject to availability, VAT basis not stated (checked 2026-12-15)."
+  },
+  "227": {
+   "at": [
+    "EUR 95,404.19"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 95,404.19, ships in 7-14 business days, tax basis not stated (2026-12-15); confirm country eligibility and stock"
+  },
+  "228": {
+   "at": [
+    "EUR 71,945.29"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 71,945.29 (before: 76,312.85), 8-12 weeks delivery, tax basis not stated (2026-12-15); confirm country eligibility"
+  },
+  "229": {
+   "at": [
+    "EUR 22,715"
+   ],
+   "text": "EUR 22,715 excl. VAT and shipping, usual delivery 6-8 weeks (RBTX, distributor). Also listed by Robots Europa; confirm configuration, stock and country"
+  },
+  "230": {
+   "at": [
+    "EDU Pro 8,592.78 EUR"
+   ],
+   "from": true,
+   "text": "Consumer launch price 9,998 CNY in China (2025-10). Distributor Robots Europa: EDU Air 9,548.06 EUR, EDU Pro 8,592.78 EUR, EDU Max 14,324.48 EUR, subject to availability, VAT basis not stated (checked 2026-12-15)."
+  },
+  "231": {
+   "at": [
+    "EUR 19,100.90"
+   ],
+   "text": "EUR 19,100.90, tax basis not stated (Robots Europa, distributor). Confirm country eligibility, stock and lead time"
+  },
+  "232": {
+   "at": [
+    "51,107.68 EUR"
+   ],
+   "text": "Distributor Robots Europa: 51,107.68 EUR, subject to availability, VAT basis not stated (checked 2026-12-15)"
+  },
+  "233": {
+   "at": [
+    "117,287.32 EUR"
+   ],
+   "text": "Distributor Robots Europa: 117,287.32 EUR, subject to availability, VAT basis not stated (checked 2026-12-15)"
+  },
+  "234": {
+   "at": [
+    "EUR 5,726.93"
+   ],
+   "text": "EUR 5,726.93, tax basis not stated; allow 2-4 weeks for delivery; 12-month warranty (Robots Europa, distributor). Confirm country eligibility and stock"
+  },
+  "235": {
+   "at": [
+    "EUR 6,639.22"
+   ],
+   "text": "EUR 6,639.22, tax basis not stated; usually ships in 7-14 business days; 12-month warranty (Robots Europa, distributor). Confirm country eligibility and stock"
+  },
+  "236": {
+   "at": [
+    "EUR 78,333.27"
+   ],
+   "text": "EUR 78,333.27, reduced from EUR 95,528.33, at Robots Europa (distributor, checked 2026-12-15); 4-6 weeks for delivery. Tax basis not stated; country eligibility, stock and lead time require confirmation"
+  },
+  "237": {
+   "at": [
+    "EUR 95,528.37"
+   ],
+   "text": "EUR 95,528.37 at Robots Europa (distributor, checked 2026-12-15), subject to availability. Tax basis not stated; country eligibility, stock and lead time require confirmation"
+  },
+  "238": {
+   "at": [
+    "EUR 60,182.88"
+   ],
+   "text": "EUR 60,182.88 at Robots Europa (distributor, checked 2026-12-15), subject to availability. Tax basis not stated; country eligibility, stock and lead time require confirmation"
+  },
+  "239": {
+   "at": [
+    "EUR 185,943.18"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 185,943.18, subject to availability, tax basis not stated (2026-12-15). Maker page offers contact only; confirm country eligibility and lead time"
+  },
+  "240": {
+   "at": [
+    "EUR 32,002.01"
+   ],
+   "text": "Robots Europa (retailer) lists the female version at EUR 32,002.01 (before: 33,434.93), 2-4 weeks delivery, tax basis not stated (2026-12-15); confirm country eligibility and stock"
+  },
+  "241": {
+   "at": [
+    "EUR 152,797.64"
+   ],
+   "text": "Robots Europa (retailer) lists the female version at EUR 152,797.64, subject to availability, tax basis not stated (2026-12-15); confirm country eligibility and lead time"
+  },
+  "242": {
+   "at": [
+    "EUR 95,528.37"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 95,528.37, subject to availability, tax basis not stated (2026-12-15); confirm country eligibility and lead time"
+  },
+  "243": {
+   "at": [
+    "EUR 49,669.98"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 49,669.98, subject to availability, tax basis not stated (2026-12-15). Also listed by Terra Robotics; confirm country eligibility and lead time"
+  },
+  "244": {
+   "at": [
+    "EUR 62,093.45"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 62,093.45, subject to availability, tax basis not stated (2026-12-15). Also listed by Funduino and Terra Robotics; confirm version, country eligibility and lead time"
+  },
+  "245": {
+   "at": [
+    "EUR 114,629.28"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 114,629.28, subject to availability, tax basis not stated (2026-12-15). Also listed by Terra Robotics; confirm country eligibility and lead time"
+  },
+  "246": {
+   "at": [
+    "EUR 116,979.28"
+   ],
+   "text": "Robots Europa (retailer) lists EUR 116,979.28, subject to availability, tax basis not stated (2026-12-15); confirm country eligibility and lead time"
+  },
+  "247": {
+   "at": [
+    "From EUR 55,000"
+   ],
+   "from": true,
+   "text": "From EUR 55,000 excl. VAT, EUR 66,000 incl. VAT (Génération Robots, distributor, 2026-12-15). Also listed by Robots Europa; confirm configuration, country eligibility, stock and lead time"
+  },
+  "248": {
+   "at": [
+    "37,733.71 EUR"
+   ],
+   "text": "Distributor Robots Europa: 37,733.71 EUR, allow 2-4 weeks for delivery, 12-month warranty, VAT basis not stated (checked 2026-12-15). Maker page offers contact only."
+  },
+  "249": {
+   "at": [
+    "GBP 1,579.00"
+   ],
+   "from": true,
+   "text": "RoboSavvy (distributor) lists GBP 1,894.80, shown beside GBP 1,579.00 (2026-12-15); confirm tax basis, stock and delivery. Also listed by Funduino"
+  },
+  "250": {
+   "at": [
+    "from 8,350 EUR"
+   ],
+   "from": true,
+   "text": "Generation Robots: from 8,350 EUR excl. VAT (10,020 incl.), delivery within 3 weeks, 2-year warranty. RobotLAB (US): from 16,990 USD, purchase or lease (checked 2026-12-15)."
+  },
+  "251": {
+   "at": [
+    "40,434.02 GBP"
+   ],
+   "from": true,
+   "text": "RoboSavvy (UK) lists FFW-BG2 at 48,520.82 / 40,434.02 GBP (two prices shown, tax basis to confirm). Generation Robots: AI Worker range from 54,000 EUR excl. VAT (64,800 incl.). The maker says BG2 is sold in Korea only (checked 2026-12-15)."
+  },
+  "252": {
+   "at": [
+    "USD 15,000"
+   ],
+   "text": "G1+ USD 15,000 excluding tax and shipping; G1+ EDU by quote (maker, checked 2026-12-15). Listed by Génération Robots, MYBOTSHOP, RoboSavvy; confirm country eligibility, stock and lead time"
+  },
+  "253": {
+   "at": [
+    "from 499 USD"
+   ],
+   "from": true,
+   "note": "end-of-life kit",
+   "text": "RobotLAB: from 499 USD, but it notes that Robotis marked the kit end-of-life, so stock must be confirmed (checked 2026-12-15)"
+  },
+  "261": {
+   "at": [
+    "USD 38,890 per robot",
+    "USD 999 a month"
+   ],
+   "note": "pre-order",
+   "text": "Pre-order: USD 38,890 per robot or USD 999 a month; deposit USD 388.90, or USD 99 reservation for subscription; US deliveries from 2027 (maker). Founding Cohort (Oct 2026): up to ten institutions, two robots each; selection and deliveries unconfirmed"
+  }
+ },
+ "raas": {
+  "23": {
+   "text": "Offered as robot-as-a-service (maker); contact sales; implementation in as little as 12 weeks"
+  },
+  "73": {
+   "text": "No price published. GXO signed a Robots-as-a-Service agreement to pilot it (2024-09-20)"
+  },
+  "77": {
+   "text": "Robot-as-a-Service after site assessment; commercial contact. Maker claims as few as 8 to 12 weeks from first visit to autonomous on-site operation"
+  },
+  "166": {
+   "text": "Robots as a Service with hourly pricing; the maker supplies the hardware and no figure is published (checked 2026-12-15)"
+  }
+ },
+ "no_price": {
+  "6": {
+   "reason": "Order value, not a unit price",
+   "text": "Early access planned H1 2027; general availability planned late 2027. Agility scheduled the first public in-person demonstration for 6 January 2027 at CES in Las Vegas. On 16 December it reiterated more than $300 million in multiyear Digit 5 orders subject to milestones. The figure describes conditional commitments, not deliveries or recognised revenue."
+  },
+  "27": {
+   "reason": "Expected price",
+   "text": "No confirmed price found. In January 2025 the founder was reported as expecting a final price of about CNY 150,000 (expectation, not a list price)"
+  },
+  "30": {
+   "reason": "Target",
+   "text": "No public price, order or pre-order route; supplied through company agreements (There's A Robot For That, 2026-11-28). CEO's USD 300-500/month home lease is a target, not an offer"
+  },
+  "31": {
+   "reason": "Reported lease of a version no longer offered",
+   "text": "Leased, not sold: about USD 100,000 per robot per year (eWeek, 2025-12). The maker site now offers Phantom MKII only; MK1 availability not confirmed."
+  },
+  "46": {
+   "reason": "Discontinued product",
+   "text": "Discontinued: K-Scale cancelled pre-orders, refunded deposits and laid off most staff on 2025-11-04 (humanoidrobots.systems). Launch price was USD 8,999 for the first 100 units"
+  },
+  "47": {
+   "reason": "Estimated price",
+   "text": "Announced, not a confirmed offer: estimated retail price 20,000-30,000 USD with production planned for the second half of 2024 (New Equipment Digest, 2024-02). No current sale of this generation found."
+  },
+  "63": {
+   "reason": "Target",
+   "text": "Target price below USD 42,000 (press, 2025-11); no confirmed list price, order route or delivery date found"
+  },
+  "65": {
+   "reason": "Parts only",
+   "text": "Self-assembly; no single complete-robot price. pib#5.Makerbox EUR 3,145 incl. VAT, 3-4 weeks: all non-printable parts; buyer prints the rest (maker shop)"
+  },
+  "70": {
+   "reason": "No current offer",
+   "text": "Historical price: HUBO 2 at USD 400,000 (Engadget, 2012-06). No current offer found; the maker presents HUBO as heritage."
+  },
+  "84": {
+   "reason": "Announced ceiling",
+   "text": "Announced at CES 2026 at \"less than $10,000\", on sale in 2026, probably near the end of the year (company to Engadget, 2026-01). No open order or delivery confirmed as of 2026-12-15."
+  },
+  "86": {
+   "reason": "Historical estimates",
+   "text": "No verified current retail price, order offer or external delivery terms in this review. Historical Musk estimates: $20,000-$30,000 long-term cost-to-buy ambition (Oct 2024); manufacturing cost below $20,000 conditional on million-unit annual scale and rough 2H 2026 external-delivery estimate (Jan 2025), not confirmed achievements. Tesla Q4 2025 update planned Gen 3 and eventual 1m/year line capacity; Q1 2026 added a 10m/year Texas design ambition. Q2 2026 described line installation and initial builds for Optimus Academy. Q3 2026 reports production-quality bots from Fremont, California Early Ramp and Texas Construction; no unit count or achieved annual production rate disclosed there."
+  },
+  "102": {
+   "reason": "Estimated cost",
+   "text": "Not a product for sale: CyberOne never reached mass production (ChinaTalk). Press in 2022 put the cost of a unit at 600,000-700,000 CNY."
+  },
+  "103": {
+   "reason": "Estimate",
+   "text": "Sprout Creator Edition for developers costs about USD 50,000, according to Fauna co-founder Rob Cochran. This estimate covers the developer platform only. Fauna confirmed continued sales after joining Amazon in March 2026. Contact Fauna for a current quote and delivery dates."
+  },
+  "114": {
+   "reason": "Company-wide rate, model not named",
+   "text": "Robots as a service from USD 10 per hour with no setup fee (maker, checked 2026-12-15; the page does not name Eden I). The company says it does not sell robots."
+  },
+  "131": {
+   "reason": "Estimate",
+   "text": "Reservation only, US delivery addresses; estimated price USD 20,000, not binding; deliveries expected from 2028 or later (maker)"
+  },
+  "133": {
+   "reason": "Parts only",
+   "text": "Open hardware/DIY: essential build parts subtotal USD 8,056; buy-built version waitlist"
+  },
+  "161": {
+   "reason": "Placeholder",
+   "text": "Store shows USD 999,999.00, which looks like a placeholder, not a real price: treat as not disclosed"
+  }
+ }
+}

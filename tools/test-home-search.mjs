@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { buildApp } from './build-app.mjs';
-import { NO_PRICE, PRICES, compactAmount, priceLabel } from './home-prices.mjs';
+import { REVIEWED, compactAmount, parseAmount, pendingPrices, priceLabel } from './home-prices.mjs';
 
 const root = new URL('../', import.meta.url);
 const ID = 'sw_f04QrQCpcHix66su';
@@ -249,21 +249,65 @@ test('one match needs no directory or filters and keeps the full source URL behi
 const site = (f) => readFileSync(new URL(f, root), 'utf8');
 const records = () => JSON.parse(site('data/humanoids-catalogue.json')).records;
 
-test('card prices are derived from the literal record text, in its own currency', () => {
-  assert.equal(priceLabel(142, 'Robots Europa (retailer) lists EUR 124,182.12, tax basis not stated'), '€124k');
-  assert.equal(priceLabel(138, 'USD 13.5K for G1 base (tax excluded)'), '$13.5k');
-  assert.equal(priceLabel(1, 'USD 20,000 purchase or USD 499/month subscription'), '$20k or $499/month');
-  assert.equal(priceLabel(173, 'About JPY 18 million (ITmedia)'), 'About ¥18M');
-  assert.equal(priceLabel(23, 'Offered as robot-as-a-service (maker)'), 'RaaS');
+test('card prices are derived from the reviewed record text, in its own currency', () => {
+  const label = (id) => priceLabel(id, REVIEWED.prices[id].text);
+  assert.equal(label(142), '€124k');
+  assert.equal(label(138), '$13.5k');
+  assert.equal(label(1), '$20k or $499/month');
+  assert.equal(label(173), 'About ¥18M');
+  assert.equal(priceLabel(23, REVIEWED.raas[23].text), 'RaaS');
+  // A mandatory one-off charge and an end-of-life notice are part of the label.
+  assert.equal(label(125), 'From €25/hour + €25k upfront');
+  assert.equal(label(253), 'From $499 end-of-life kit');
   // No public price: nothing is shown.
   for (const s of ['', null, 'Not disclosed', 'Contact sales', 'Delivery in 2027']) assert.equal(priceLabel(9999, s), null);
-  assert.equal(priceLabel(161, 'Store shows USD 999,999.00, which looks like a placeholder'), null);
-  // A changed or unreviewed amount is never repeated as a figure.
-  assert.equal(priceLabel(142, 'Robots Europa (retailer) lists EUR 99,000'), 'See terms');
-  assert.equal(priceLabel(161, 'USD 50,000'), 'See terms');
-  assert.equal(priceLabel(9999, 'EUR 5,000'), 'See terms');
+  assert.equal(priceLabel(161, REVIEWED.no_price[161].text), null);
   assert.deepEqual([499, 1688, 13500, 35823.14, 124182.12, 18e6].map(compactAmount), ['499', '1.69k', '13.5k', '35.8k', '124k', '18M']);
-  for (const id of Object.keys(PRICES)) assert.ok(!NO_PRICE[id], `${id} is both priced and unpriced`);
+  // Every reviewed quote is literally in its reviewed text, and an id is reviewed in one list only.
+  for (const [id, p] of Object.entries(REVIEWED.prices)) for (const x of [...p.at, ...(p.upfront ? [p.upfront] : [])]) {
+    assert.ok(p.text.includes(x) && parseAmount(x), `${id}: ${x}`);
+  }
+  const ids = ['prices', 'raas', 'no_price'].flatMap((k) => Object.keys(REVIEWED[k]));
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('a price text that differs from the reviewed one never shows a figure', () => {
+  // The two texts of the independent review: the reviewed amount as a prefix, and withdrawn.
+  assert.equal(priceLabel(4, 'USD 19,499,000'), 'See terms');
+  assert.equal(priceLabel(4, 'USD 19,499 withdrawn. USD 21,000 instead'), 'See terms');
+  for (const [id, p] of Object.entries(REVIEWED.prices)) {
+    for (const s of [`${p.text} Withdrawn.`, `No longer offered: ${p.text}`, p.text.slice(0, -1), `${p.at[0]},000`, p.at[0], `${p.at[0]} withdrawn`]) {
+      if (s !== p.text) assert.equal(priceLabel(Number(id), s), 'See terms', `${id}: ${s}`);
+    }
+    // The same text under another id was never reviewed for that robot.
+    assert.equal(priceLabel(9999, p.text), 'See terms', id);
+  }
+  // A changed condition around the same amount.
+  assert.equal(priceLabel(125, REVIEWED.prices[125].text.replace('EUR 25,000', 'EUR 40,000')), 'See terms');
+  assert.equal(priceLabel(253, 'RobotLAB: from 499 USD'), 'See terms');
+  // Service offers and texts without a public price follow the same rule.
+  assert.equal(priceLabel(23, 'No longer offered as robot-as-a-service'), 'See terms');
+  assert.equal(priceLabel(9999, 'RaaS planned'), 'See terms');
+  assert.equal(priceLabel(161, 'USD 50,000'), 'See terms');
+  for (const s of ['EUR 5,000', '€5,000', '5.000 €', 'CHF 9,000', 'about 9,000 dollars']) assert.equal(priceLabel(9999, s), 'See terms', s);
+  // A price that is gone leaves no label at all.
+  assert.equal(priceLabel(4, 'Not disclosed'), null);
+  assert.deepEqual(pendingPrices([{ id: 4, 'Price / availability': 'USD 19,499,000' }, { id: 142, 'Price / availability': REVIEWED.prices[142].text }]), [4]);
+});
+
+test('the hero and Method state the robot types the cases cover, from the published snapshot', () => {
+  const home = new JSDOM(site('index.html')).window.document, method = new JSDOM(site('method/index.html')).window.document;
+  const cases = new Set(JSON.parse(site('data/preview/deployments.json')).rows.map((r) => r.deployment_id));
+  const scopes = JSON.parse(site('data/deployments/robot-scope.json')).entries.filter((e) => cases.has(e.entry_id)).map((e) => e.scopes);
+  const n = (f) => scopes.filter(f).length;
+  assert.equal(scopes.length, cases.size);
+  assert.match(home.querySelector('.rf-purpose').textContent, new RegExp(`^\\d+ humanoid models and ${cases.size} deployment cases across robot types, sourced and separated by status\\.$`));
+  const text = method.querySelector('#case-coverage').textContent;
+  for (const s of [`The ${cases.size} cases`, `${n((x) => x.includes('humanoid'))} include a humanoid robot`, `${n((x) => x.join() === 'other')} concern only other robots`, `${n((x) => !x.length)} have no established robot type`]) assert.ok(text.includes(s), s);
+  assert.doesNotMatch(method.body.textContent, /most cases concern humanoid/i);
+  const strip = home.querySelector('.method-strip').textContent;
+  assert.match(strip, /How we check records\.[\s\S]*Unknown values are labelled or left blank\. We never estimate missing values\./);
+  assert.doesNotMatch(strip, /verify|stay blank/i);
 });
 
 test('every home card keeps the exact recorded price text beside its label, and no card shows an empty price', () => {
