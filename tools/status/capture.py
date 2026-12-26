@@ -38,8 +38,22 @@ def earlier(sha,read,meta):
     try:old,sets=measure(lambda p:read(sha,p))[:2]
     except (ValueError,KeyError,TypeError,ET.ParseError,subprocess.SubprocessError):return None
     return sets if old==meta else None
+def compare(row,old,read,meta,sets):
+    # Changes of one cut against the revision served 24 hours before it. {} when that is unknown or not comparable.
+    before=sets if old==row['sha'] else earlier(old,read,meta) if old else None
+    return {} if before is None else {k:diff(before[k],v,meta[k][-1]) for k,v in sets.items()}
+def complete(history,builds,read):
+    # Fill a comparison that is missing from an existing cut. Its instant, revision and totals stay as measured.
+    out=[]
+    for r in history:
+        if not r['delta'] and served(r['utc'],builds):
+            meta,sets,counts,_=measure(lambda p:read(r['sha'],p))
+            if digest(meta)==r['model'] and counts==r['counts']:r=dict(r,delta=compare(r,served(r['utc'],builds),read,meta,sets))
+        out.append(r)
+    return out
 def append(history,snap):
     # Latest measurement per UTC day. A retry without a comparison never replaces the same content already measured.
+    if history and history[-1]['utc']==snap['utc'] and not history[-1]['delta'] and dict(snap,delta={})==history[-1]:return history[:-1]+[snap]
     if history and history[-1]['utc']>=snap['utc']:return history
     if history and history[-1]['sha']==snap['sha'] and history[-1]['utc'][:10]==snap['utc'][:10] and not snap['delta']:return history
     return [r for r in history if r['utc'][:10]!=snap['utc'][:10]]+[snap]
@@ -47,6 +61,15 @@ def publish(dest,data):
     tmp=dest.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,separators=(',',':'))+'\n')
     os.replace(tmp,dest)
+def previews():
+    api={}
+    for field,key in [('deployments','records'),('humanoids','hum')]:
+        try:
+            n=json.loads(fetch('https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/'+field+'/preview'))['total_rows']
+            require(type(n)==int and n>=0,'unexpected API response')
+            api[key]=n
+        except (ValueError,KeyError,TypeError,subprocess.SubprocessError):api[key]=None
+    return api
 def capture(dest,read=at,clock=lambda:dt.datetime.now(UTC)):
     history=json.loads(dest.read_text())['days'] if dest.exists() else []
     builds=pages()
@@ -59,23 +82,12 @@ def capture(dest,read=at,clock=lambda:dt.datetime.now(UTC)):
         raise ValueError('web differs from deployed revision: '+p)
     with cf.ThreadPoolExecutor(4) as pool: raw=dict(pool.map(validated,SOURCES))
     meta,sets,counts,conflicts=measure(raw.__getitem__)
-    api={}
-    for field,key in [('deployments','records'),('humanoids','hum')]:
-        try:
-            n=json.loads(fetch('https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/'+field+'/preview'))['total_rows']
-            require(type(n)==int and n>=0,'unexpected API response')
-            api[key]=n
-        except (ValueError,KeyError,TypeError,subprocess.SubprocessError):api[key]=None
+    api=previews()
     cut=clock().isoformat(timespec='seconds').replace('+00:00','Z')
     require(pages()[0]['commit']==sha and date(builds[0]['updated_at'])<=date(cut),'deployment changed')
     snap=dict(utc=cut,sha=sha,counts=counts,release=conflicts,api=api,delta={},model=digest(meta))
-    old=served(cut,builds)
-    before=sets if old==sha else earlier(old,read,meta) if old else None
-    if before is not None:
-        for r in history:
-            if r['sha']==old and r['model']==snap['model']:require(all(len(v)==r['counts'][k] for k,v in before.items()),'baseline mismatch')
-        snap['delta']={k:diff(before[k],v,meta[k][-1]) for k,v in sets.items()}
-    days=append(history,snap)
+    snap['delta']=compare(snap,served(cut,builds),read,meta,sets)
+    days=append(complete(history,builds,read) if history else history,snap)
     if days!=history:publish(dest,dict(version=1,metrics=meta,days=days))
     print(len(counts),'metrics,',len(days),'days,',len(snap['delta']),'comparable')
 

@@ -24,11 +24,12 @@ earlier days are never backfilled. Keep historical Git objects. Review a metric 
 Read-only Actions produces a summary and public-status artifact, never pushes. Cache is a
 continuity aid, not permanent storage. If evicted, restore the latest successful validated
 artifact before the next run or retain gaps. Never merge an older history over a newer cut.
-For the authorized release operator on a clean branch, select the last successful main run and
-its `measure` job, then:
-    gh api repos/integrarobot/whyhumanoid/actions/jobs/JOB_ID/logs | python3 tools/status/ingest.py
+For the authorized release operator on a clean branch from current main, with the last successful run:
+    python3 tools/status/ingest.py RUN_ID
     git diff --stat
-It adds one cut, measures its totals again from the same revision and refuses anything else.
+It trusts nothing in the log: it checks the run, its job and the time of the cut with GitHub, measures totals
+and changes again from the revisions Pages was serving, and reads the public API again. Any difference stops it.
+An existing cut without changes can be completed for the same instant, never duplicated or emptied.
 Include only the reviewed history in the normal publication PR. If runs fail keep the previous
 published file and inspect Actions. A 36-hour warning is independent of Actions availability.
 Pages from main will not update automatically from an artifact. For unattended delivery,
