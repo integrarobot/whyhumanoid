@@ -25,10 +25,11 @@
 
   // data: { products: [{ id, words, family, group }], companies: [{ id: words, roles: [key], countries: [name],
   //         products: [{ i, made }], robots: [{ words, made }] }] }
-  // state: { q, roles: [key], country, family }. Returns null, or { products: [index], robots: [index] } matched.
+  // state: { q, roles: [key], scope, country, family }; scope is what an integrator's record establishes about humanoids. Returns null, or { products: [index], robots: [index] } matched.
   function match(company, data, state) {
     var roles = state.roles || [];
     if (!roles.every(function (r) { return company.roles.indexOf(r) >= 0; })) return null;
+    if (state.scope && company.scope !== state.scope) return null;
     if (state.country && company.countries.indexOf(state.country) < 0) return null;
     var component = roles.indexOf('component_maker') >= 0;
     var robot = roles.indexOf('robot_maker') >= 0;
@@ -51,6 +52,7 @@
       companies: raw.companies.map(function (c) {
         return {
           id: words(c.n), roles: raw.roles.filter(function (r, i) { return (c.r || 0) & (1 << i); }),
+          scope: c.s === undefined ? null : raw.scopes[c.s],
           countries: (c.c || []).map(function (i) { return raw.countries[i]; }),
           products: (c.p || []).map(function (p) { return { i: p[0], role: raw.product_roles[p[1]][0], made: raw.product_roles[p[1]][1] === 1 }; }),
           robots: (c.m || []).map(function (n) { return { name: n, made: true, words: words(n) }; }).concat((c.a || []).map(function (n) { return { name: n, made: false, words: words(n) }; })),

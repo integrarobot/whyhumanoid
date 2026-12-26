@@ -13,19 +13,20 @@
   var limit = PAGE;
   var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="role"]'));
   var has = function (select, value) { return Array.prototype.some.call(select.options, function (o) { return o.value === value; }); };
-  var state = function () { return { q: form.elements.q.value.trim(), roles: boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }), country: form.elements.country.value, family: form.elements.family.value }; };
+  var state = function () { return { q: form.elements.q.value.trim(), roles: boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }), scope: form.elements.scope.value, country: form.elements.country.value, family: form.elements.family.value }; };
 
   function read() {
     var p = new URLSearchParams(location.search);
     var roles = p.getAll('role').join(',').split(',');
     form.elements.q.value = (p.get('q') || '').slice(0, 120);
     boxes.forEach(function (b) { b.checked = roles.indexOf(b.value) >= 0; });
-    ['country', 'family'].forEach(function (k) { var v = p.get(k) || ''; form.elements[k].value = has(form.elements[k], v) ? v : ''; });
+    ['scope', 'country', 'family'].forEach(function (k) { var v = p.get(k) || ''; form.elements[k].value = has(form.elements[k], v) ? v : ''; });
   }
   function write(s) {
     var p = new URLSearchParams();
     if (s.q) p.set('q', s.q);
     if (s.roles.length) p.set('role', s.roles.join(','));
+    if (s.scope) p.set('scope', s.scope);
     if (s.country) p.set('country', s.country);
     if (s.family) p.set('family', s.family);
     var q = p.toString().replace(/%2C/g, ',');
@@ -55,7 +56,7 @@
   }
   function apply() {
     var s = state(), n = 0;
-    var active = Boolean(s.q || s.roles.length || s.country || s.family);
+    var active = Boolean(s.q || s.roles.length || s.scope || s.country || s.family);
     rows.forEach(function (row, i) {
       var hit = window.WHCompanies.match(data.companies[i], data, s);
       if (hit) n += 1;
@@ -74,7 +75,7 @@
   form.addEventListener('input', change);
   form.addEventListener('reset', function () {
     // The browser restores the initial values after this event.
-    setTimeout(function () { form.elements.q.value = ''; boxes.forEach(function (b) { b.checked = false; }); form.elements.country.value = ''; form.elements.family.value = ''; change(); }, 0);
+    setTimeout(function () { form.elements.q.value = ''; boxes.forEach(function (b) { b.checked = false; }); form.elements.scope.value = ''; form.elements.country.value = ''; form.elements.family.value = ''; change(); }, 0);
   });
   more.addEventListener('click', function () {
     var from = limit; limit += PAGE; apply();

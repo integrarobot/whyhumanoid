@@ -27,7 +27,7 @@ if (!base) {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${server.address().port}`;
 }
-const PAGES = ['/companies/', '/companies/schaeffler/', '/companies/nabtesco/', '/companies/realsense/', '/companies/gelsight-inc/', '/companies/1x/', '/components/', '/integrators/', '/'];
+const PAGES = ['/companies/', '/companies/schaeffler/', '/companies/nabtesco/', '/companies/realsense/', '/companies/gelsight-inc/', '/companies/1x/', '/companies/pokebot/', '/companies/syntouch/', '/companies/bumerania/', '/companies/lkmtech/', '/components/', '/integrators/', '/'];
 const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {});
 let checks = 0;
 const ok = (v, m) => { assert.ok(v, m); checks += 1; };
@@ -86,6 +86,11 @@ try {
     eq(await names(), ['Intel', 'RealSense'], 'the general search keeps the designer');
     await page.goto(`${base}/companies/?role=component_maker&family=class:reducer&country=Japan`, { waitUntil: 'load' });
     ok((await names()).some((n) => /^Nabtesco/.test(n)), 'family and country combine');
+    await page.goto(`${base}/companies/?role=integrator&scope=unconfirmed`, { waitUntil: 'load' });
+    eq(await names(), ['Amerevo', 'Bumerania', 'RH Bots'], 'integrators of unconfirmed humanoid scope');
+    await page.locator('#co-filter select[name=scope]').selectOption('');
+    ok((await names()).includes('Bumerania') && !page.url().includes('scope='), 'every integrator without a scope');
+    if (shots) await page.screenshot({ path: join(shots, `integrators-${width}.png`) });
     await search.focus();
     await page.keyboard.press('Tab');
     ok(await role('Robot maker').evaluate((x) => x === document.activeElement), 'keyboard order');

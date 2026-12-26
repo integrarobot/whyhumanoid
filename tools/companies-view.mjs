@@ -1,7 +1,7 @@
 // Companies directory (/companies/) and the role and component sections of a company page (26 Dec 2026). Static and
 // complete without JavaScript; assets/companies.js only filters the rows. Roles come from tools/company-roles.mjs.
 import { PUBLIC_TEXT_RULES } from '../server/src/public/text.js';
-import { COUNTRY_BASIS, FILTER_ROLES, PRODUCT_KINDS, hasRole, kindHeading } from './company-roles.mjs';
+import { COUNTRY_BASIS, FILTER_ROLES, INTEGRATOR_SCOPES, MAKER_STATES, PRODUCT_KINDS, hasRole, kindHeading } from './company-roles.mjs';
 import { relationsOfComponent } from './components-view.mjs';
 import { SCOPES, renderCompanyProfiles } from './component-manufacturing.mjs';
 
@@ -68,10 +68,10 @@ export function renderCompanyComponents(entry, cm, W) {
   const { c, parts } = entry;
   const software = (c.components ?? []).filter((r) => r.software);
   if (!parts.length && !software.length) return '';
-  const kinds = by(parts, (p) => p.kind);
-  const groups = Object.keys(PRODUCT_KINDS).filter((k) => kinds.has(k)).map((k) => {
+  const kinds = by(parts, (p) => p.state ?? p.kind);
+  const groups = [...Object.keys(MAKER_STATES), ...Object.keys(PRODUCT_KINDS)].filter((k) => kinds.has(k)).map((k) => {
     const families = [...by(kinds.get(k), (p) => p.product.family ?? 'Family not recorded')].sort((a, b) => a[0].localeCompare(b[0]));
-    return `<h3>${esc(kindHeading(k))} (${kinds.get(k).length})</h3>${families.map(([family, xs]) => {
+    return `<h3>${esc(MAKER_STATES[k] ?? kindHeading(k))} (${kinds.get(k).length})</h3>${families.map(([family, xs]) => {
       const compare = xs.length > 1 && xs.length <= 3 ? `<p class="links"><a href="/components/?cmp=${xs.map((p) => esc(p.id)).join(',')}#compare">Compare these ${xs.length}</a></p>` : '';
       return `<details class="co-fam"${parts.length <= 3 ? ' open' : ''}><summary>${esc(family)} <span class="dim">${plural(xs.length, 'product')}</span></summary>${compare}<ul>${[...xs].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })).map((p) => productHtml(W, cm, p)).join('')}</ul></details>`;
     }).join('')}`;
@@ -87,26 +87,27 @@ export const companyComponentsHead = (assetVersion, entry, cm) => `<link rel="st
 // ---------- directory ----------
 const MAX_NAMES = 4;
 const more = (n, href) => (n > 0 ? ` <a href="${esc(href)}">and ${n} more</a>` : '');
-function offerCell({ c, parts, others }) {
+function offerCell({ c, parts, others, planned }) {
   const out = [];
-  const robots = [...c.robotList.map((rb) => [rb.name, rb.path]), ...others.map((x) => [[x.name, x.version].filter(Boolean).join(' '), x.path])];
+  const robots = [...c.robotList.filter((rb) => !planned.includes(rb)).map((rb) => [rb.name, rb.path]), ...others.map((x) => [[x.name, x.version].filter(Boolean).join(' '), x.path])];
   if (robots.length) out.push(`<b>Robots:</b> ${robots.slice(0, MAX_NAMES).map(([n, p]) => `<a href="${esc(p)}">${esc(n)}</a>`).join(', ')}${more(robots.length - MAX_NAMES, c.robotList.length ? `${c.path}#robots` : `${c.path}#other-robots-from-this-maker`)}`);
-  for (const [kind, xs] of by(parts, (p) => p.kind)) {
+  if (planned.length) out.push(`<b>Planned, model not confirmed:</b> ${planned.map((rb) => `<a href="${esc(rb.path)}">${esc(rb.name)}</a>`).join(', ')}`);
+  for (const [kind, xs] of by(parts, (p) => (p.state === 'discontinued' ? 'discontinued' : p.kind))) {
     const families = [...new Set(xs.map((p) => p.product.family).filter(Boolean))];
-    out.push(`<b>${kind === 'maker' ? 'Components' : esc(PRODUCT_KINDS[kind])}:</b> ${xs.length <= 2 ? xs.map((p) => `<a href="/components/${esc(p.id.toLowerCase())}/">${esc(p.name)}</a>`).join(', ') : `<a href="${c.path}#components">${xs.length} products</a> <span class="dim">${esc(families.slice(0, 3).join(', '))}${families.length > 3 ? ` and ${plural(families.length - 3, 'other family', 'other families')}` : ''}</span>`}`);
+    out.push(`<b>${kind === 'maker' ? 'Components' : kind === 'discontinued' ? 'Discontinued components' : esc(PRODUCT_KINDS[kind])}:</b> ${xs.length <= 2 ? xs.map((p) => `<a href="/components/${esc(p.id.toLowerCase())}/">${esc(p.name)}</a>`).join(', ') : `<a href="${c.path}#components">${xs.length} products</a> <span class="dim">${esc(families.slice(0, 3).join(', '))}${families.length > 3 ? ` and ${plural(families.length - 3, 'other family', 'other families')}` : ''}</span>`}`);
   }
   if (c.integrator) out.push(`<b>Services:</b> <a href="${c.path}#integrator">${esc(clip(c.integrator.fields.services, 110))}</a>`);
   return out.join('<br>') || '<span class="na">No product record</span>';
 }
-function rolesCell({ roles }) {
+function rolesCell({ roles, scope, former }) {
   if (!roles.length) return '<span class="na">Not established</span>';
   const main = FILTER_ROLES.filter((r) => hasRole(roles, r.key));
   const rest = roles.filter((r) => !main.some((m) => m.key === r.key));
-  return `${main.map((r) => `<span class="co-role">${esc(r.label)}</span>`).join(' ')}${main.length && rest.length ? '<br>' : ''}${rest.length ? `<span class="dim">${esc(rest.map((r) => r.label).join('; '))}</span>` : ''}`;
+  return `${main.map((r) => `<span class="co-role">${esc(r.key === 'component_maker' && former ? 'Former component maker' : r.label)}</span>${r.key === 'integrator' ? ` <span class="dim">${esc(INTEGRATOR_SCOPES.find((s) => s.key === scope).label)}</span>` : ''}`).join(' ')}${main.length && rest.length ? '<br>' : ''}${rest.length ? `<span class="dim">${esc(rest.map((r) => r.label).join('; '))}</span>` : ''}`;
 }
 const countryCell = (countries) => (countries.length ? countries.map((x) => `${esc(x.name)}${x.basis === 'company' ? '' : ` <span class="dim">(${esc(COUNTRY_BASIS[x.basis])})</span>`}`).join('<br>') : '<span class="na">Not recorded</span>');
 
-export function renderCompanyDirectory(dir, data, { cm, W, newsCells, productionCell }) {
+export function renderCompanyDirectory(dir, data, { otherIntegrators = [], cm, W, newsCells, productionCell }) {
   const n = dir.entries.length;
   const rows = dir.entries.map((e) => {
     const { c } = e;
@@ -127,11 +128,12 @@ export function renderCompanyDirectory(dir, data, { cm, W, newsCells, production
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   return `<h1>Companies</h1>
 <p class="lede">${n} companies, one profile each. Find who makes robots, who makes their components and who integrates them, with the record behind every role.</p>
-<ul class="co-counts">${FILTER_ROLES.map((r) => `<li><a href="/companies/?role=${r.key}"><b>${dir.count[r.key]}</b> ${esc(r.label.toLowerCase())}s</a></li>`).join('')}<li><b>${dir.several}</b> with more than one of these roles</li></ul>
+<ul class="co-counts">${FILTER_ROLES.map((r) => `<li><a href="/companies/?role=${r.key}"><b>${dir.count[r.key]}</b> ${esc(r.label.toLowerCase())}s</a>${r.key === 'component_maker' && dir.former ? ` <span class="dim">(${dir.former} historical)</span>` : ''}</li>`).join('')}<li><b>${dir.several}</b> with more than one of these roles</li></ul>
 <p class="links"><a href="/components/">Components catalogue</a> <a href="/integrators/">Integrators directory</a> <a href="#manufacturing-coverage">Robot manufacturing evidence</a> <a href="#reading">How roles are assigned</a></p>
 <form class="co-filter" id="co-filter" hidden aria-label="Filter companies">
 <label class="co-q">Search <input type="search" name="q" maxlength="120" autocomplete="off" placeholder="Company, product, code or robot"></label>
 <fieldset><legend>Roles</legend>${FILTER_ROLES.map((r) => `<label><input type="checkbox" name="role" value="${r.key}"> ${esc(r.label)}</label>`).join('')}</fieldset>
+<label>Integrator scope <select name="scope"><option value="">Any robot</option>${INTEGRATOR_SCOPES.map((s) => `<option value="${s.key}">${esc(s.label)} (${dir.scopes[s.key]})</option>`).join('')}</select></label>
 <label>Country <select name="country"><option value="">Any country</option>${countries.map((x) => `<option>${esc(x)}</option>`).join('')}</select></label>
 <label>Component family <select name="family"><option value="">Any family</option>${familyOptions}</select></label>
 <button type="reset">Clear</button>
@@ -142,8 +144,8 @@ export function renderCompanyDirectory(dir, data, { cm, W, newsCells, production
 <button type="button" class="co-more" id="co-more" hidden>Show more</button>
 <section id="reading"><h2>How roles are assigned</h2><dl class="kv">
 <dt>Robot maker</dt><dd>A maker in the Humanoids catalogue, a documented maker in Other Robots, or the single maker named in a deployment record. A label that joins several companies gives none of them the role.</dd>
-<dt>Component maker</dt><dd>The product record names the company as its manufacturer. Designers, researchers, developers and commercial partners keep their own role.</dd>
-<dt>Integrator</dt><dd>The provider states an integration role in the Integrators directory. OEM-led delivery is labelled, and records without a confirmed humanoid scope are not counted.</dd>
+<dt>Component maker</dt><dd>The product record names the company as its manufacturer. Designers, researchers, developers and commercial partners keep their own role. A maker that no longer exists is labelled as former, and a product without a classified manufacturer source says so.</dd>
+<dt>Integrator</dt><dd>The provider states an integration role in the Integrators directory. Integrators of any robot are counted, and each one shows whether humanoid work or an offering is documented, its scope is other robotics, or its humanoid scope is not confirmed. OEM-led delivery is labelled.${otherIntegrators.length ? ` ${otherIntegrators.length} more ${otherIntegrators.length === 1 ? 'integrator is' : 'integrators are'} recorded in Other Robots without a company profile: ${otherIntegrators.map((p) => `<a href="${esc(p.path)}">${esc(p.name)}</a>`).join(', ')}.` : ''}</dd>
 <dt>Country</dt><dd>The company country as recorded. Where only a product record or a provider’s stated location gives one, the table says so. It is not a factory location or a service territory.</dd>
 <dt>Several roles</dt><dd>Selecting more than one role shows companies that hold all of them.</dd></dl>
 <p class="key">The table is alphabetical, not a ranking. An empty cell means the information has not been established here.</p></section>

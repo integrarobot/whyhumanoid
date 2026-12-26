@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { publicModel, companyDirectory, SITE } from './build-pages.mjs';
 import { componentsCore } from './export-components.mjs';
-import { FILTER_ROLES, PRODUCT_ROLES, productRole, isCompositeMaker, hasRole, directoryData, makerCountry, providerCountry } from './company-roles.mjs';
+import { FILTER_ROLES, PRODUCT_ROLES, productRole, isCompositeMaker, hasRole, INTEGRATOR_SCOPES, makerState, directoryData, makerCountry, providerCountry } from './company-roles.mjs';
 import { readerLimits } from './companies-view.mjs';
 import '../assets/companies-core.js';
 
@@ -57,10 +57,17 @@ test('a component maker is recorded as making at least one catalogued product', 
   for (const e of dir.entries) assert.equal(hasRole(e.roles, 'component_maker'), e.parts.some((p) => p.made), e.c.name);
 });
 
-test('integrators are the confirmed directory records with an integration role', () => {
-  const expected = JSON.parse(read('data/integrators/atlas.json')).providers.filter((p) => p.status !== 'unconfirmed' && (p.tags?.roles ?? []).includes('integration'));
+test('integrators of any robot count, each with what is established about humanoids', () => {
+  const expected = JSON.parse(read('data/integrators/atlas.json')).providers.filter((p) => (p.tags?.roles ?? []).includes('integration'));
   const got = dir.entries.filter((e) => hasRole(e.roles, 'integrator'));
   assert.equal(got.length, new Set(expected.map((p) => model.providerCompany.get(p.id)?.path)).size);
+  for (const p of ['bumerania', 'amerevo', 'rh-bots']) { assert.ok(roles(`/companies/${p}/`).includes('integrator'), p); assert.equal(entry(`/companies/${p}/`).scope, 'unconfirmed'); assert.match(read(`companies/${p}/index.html`), /Humanoid scope not confirmed/); }
+  assert.equal(entry('/companies/robotnik/').scope, 'other');
+  assert.equal(INTEGRATOR_SCOPES.reduce((n, s) => n + dir.scopes[s.key], 0), got.length);
+  for (const s of INTEGRATOR_SCOPES) { const hit = find({ scope: s.key }); assert.equal(hit.length, dir.scopes[s.key]); for (const p of hit) assert.equal(entry(p).c.integrator.status === 'humanoid', s.key === 'humanoid', p); }
+  // Integrators that only Other Robots records have no profile here: the directory links them and creates none.
+  const others = JSON.parse(read('data/other-robots/atlas.json')).providers.filter((p) => p.roles.includes('integrator'));
+  for (const p of others) assert.ok(p.existing_integrator_url ? hasRole(entry(p.existing_integrator_url).roles, 'integrator') : doc.querySelector(`#reading a[href$="#${p.provider_id}"]`), p.name);
   for (const e of got) assert.ok(expected.some((p) => model.providerCompany.get(p.id)?.path === e.c.path), e.c.name);
 });
 
@@ -165,4 +172,36 @@ test('a limitation left on the product page is announced, never dropped in silen
   assert.deepEqual(readerLimits('One. Two.'), { text: 'One. Two.', complete: true });
   const page = new JSDOM(read('companies/maxon/index.html')).window.document;
   assert.ok([...page.querySelectorAll('#components dd a')].some((a) => a.textContent === 'All limitations'));
+});
+
+test('an unconfirmed model is never described as a robot the company makes', () => {
+  const planned = dir.entries.filter((e) => e.planned.length);
+  assert.ok(planned.some((e) => e.c.path === '/companies/pokebot/'));
+  for (const e of planned) {
+    const page = read(`${e.c.path.slice(1)}index.html`);
+    for (const rb of e.planned) assert.ok(!page.includes(`${e.c.name} makes ${rb.name}`), e.c.name);
+    if (e.planned.length === e.c.robotList.length) { assert.ok(!hasRole(e.roles, 'robot_maker')); assert.doesNotMatch(page, / makes |humanoid robot maker|humanoid robots, facts/); }
+  }
+  assert.ok(!find({ roles: ['robot_maker'] }).includes('/companies/pokebot/'));
+});
+
+test('former makers, discontinued products and unclassified sources are told apart', () => {
+  const page = read('companies/syntouch/index.html');
+  assert.equal(entry('/companies/syntouch/').former, true);
+  assert.equal(dir.former, dir.entries.filter((e) => e.former).length);
+  assert.doesNotMatch(page, /Products it makes|· component maker|SynTouch: component maker/);
+  assert.match(page, /Former component maker/); assert.match(page, /Discontinued products \(1\)/);
+  const made = dir.entries.flatMap((e) => e.parts.filter((p) => p.made).map((p) => [e, p]));
+  for (const [e, p] of made) {
+    const primary = /(^|;\s*)manufacturer_/.test(p.product.evidence_scope ?? '');
+    if (p.state === 'documented') assert.ok(primary && !/discontinued/i.test(p.product.status ?? '') && !p.past, `${e.c.name} ${p.id}`);
+    if (!primary) {
+      assert.notEqual(p.state, 'documented');
+      const row = data.companies[dir.entries.indexOf(e)].products.find((x) => data.products[x.i].id === p.id);
+      assert.match(row.role, /manufacturer source not classified/);
+    }
+  }
+  assert.equal(makerState({ made: false }), null);
+  for (const id of ['CMP-GRP-005', 'CMP-GRP-006', 'CMP-TAC-010']) assert.ok(made.some(([, p]) => p.id === id && p.state === 'discontinued'), id);
+  assert.deepEqual(makers({ q: 'CMP-TAC-010' }), ['/companies/syntouch/']);
 });

@@ -12,7 +12,8 @@ export const FILTER_ROLES = Object.freeze([
 
 // The reviewed product roles, exactly as tools/components-makers.json states them. `made` is true only when the role
 // says the company manufactures that product; a designer, a developer or a commercial partner never is its maker.
-const P = (kind, made = false) => Object.freeze({ kind, made });
+// `past` marks a maker its own record states no longer exists: it made the product, it does not make it now.
+const P = (kind, made = false, past = false) => Object.freeze({ kind, made, past });
 export const PRODUCT_ROLES = Object.freeze({
   Manufacturer: P('maker', true),
   'Manufacturer (product family)': P('maker', true),
@@ -21,7 +22,7 @@ export const PRODUCT_ROLES = Object.freeze({
   'Manufacturer; Ingenia Motion brand': P('maker', true),
   'Manufacturer (platform announced at CES 2026)': P('maker', true),
   'Manufacturer of the announced formed strain-wave gearbox family': P('maker', true),
-  'Manufacturer (dissolved in December 2024, as recorded)': P('maker', true),
+  'Manufacturer (dissolved in December 2024, as recorded)': P('maker', true, true),
   'Manufacturing and sales': P('maker', true),
   'Designer and product provider': P('designer'),
   Design: P('designer'),
@@ -42,9 +43,18 @@ export const PRODUCT_KINDS = Object.freeze({
   seller: 'Commercialisation partner', supplier: 'Component supplier', catalogue: 'Current product catalogue', origin: 'Original part', owner: 'Current product owner',
 });
 const KIND_HEADING = Object.freeze({
-  maker: 'Products it makes', designer: 'Products it designed', developer: 'Products it developed', research: 'Research prototypes',
+  designer: 'Products it designed', developer: 'Products it developed', research: 'Research prototypes',
   seller: 'Products it is announced to commercialise', supplier: 'Parts it supplies', catalogue: 'Products now in its catalogue', origin: 'Original parts', owner: 'Products it now owns',
 });
+// What a maker's product record supports: a present product with a manufacturer source classified on it, a product
+// attributed to the maker without one, or a product that is no longer made (maker gone, or listed as discontinued).
+export const MAKER_STATES = Object.freeze({ documented: 'Products it makes', attributed: 'Products attributed to it, manufacturer source not classified', discontinued: 'Discontinued products' });
+export const hasMakerSource = (product) => /(^|;\s*)manufacturer_/.test(String(product?.evidence_scope ?? ''));
+export function makerState(part) {
+  if (!part.made) return null;
+  if (part.past || /\bdiscontinued\b/i.test(part.product?.status ?? '')) return 'discontinued';
+  return hasMakerSource(part.product) ? 'documented' : 'attributed';
+}
 export const kindHeading = (k) => KIND_HEADING[k];
 export function productRole(role) {
   const r = PRODUCT_ROLES[role];
@@ -90,17 +100,15 @@ export function companyRoles(c, ctx = {}) {
     const xs = kinds.get(k);
     if (!xs) continue;
     const own = [...new Set(xs.map((x) => x.role))].filter((r) => r !== 'Manufacturer');
-    add(`component_${k}`, label, `${plural(xs.length, 'product record')}${own.length ? `; as recorded: ${own.join('; ')}` : ''}`, '#components');
+    const unsourced = k === 'maker' && ctx.product ? xs.filter((x) => !hasMakerSource(ctx.product(x.id))).length : 0;
+    const past = k === 'maker' && xs.every((x) => productRole(x.role).past);
+    add(`component_${k}`, past ? 'Former component maker' : label, `${plural(xs.length, 'product record')}${own.length ? `; as recorded: ${own.join('; ')}` : ''}${unsourced ? `; manufacturer source not classified for ${unsourced === xs.length ? (unsourced === 1 ? 'it' : 'any of them') : unsourced}` : ''}`, '#components');
   }
 
   const p = c.integrator;
   if (p) {
-    const unconfirmed = p.status === 'unconfirmed';
     const stated = `Stated by the provider: ${str(p.fields.roles)}`;
-    if (p.tags.roles.includes('integration')) {
-      if (unconfirmed) add('integrator_unconfirmed', 'Integrator, humanoid scope not confirmed', stated, '#integrator');
-      else add('integrator', 'Integrator', stated, '#integrator');
-    }
+    if (p.tags.roles.includes('integration')) add('integrator', 'Integrator', `${integratorScope(p).label}. ${stated}`, '#integrator');
     const delivery = { lead: ['delivery_lead', 'Lead integrator'], oem: ['delivery_oem', 'OEM-led delivery'], specialist: ['delivery_specialist', 'Specialist'] };
     for (const [tag, [key, label]] of Object.entries(delivery)) if (p.tags.delivery.includes(tag)) add(key, label, 'Delivery role in the Integrators atlas', '#integrator');
     if (p.tags.roles.includes('distribution')) add('distributor', 'Distributor', stated, '#integrator');
@@ -125,6 +133,17 @@ export function companyRoles(c, ctx = {}) {
     merged.set(r.key, m);
   }
   return [...merged.values()];
+}
+// Integrators of any robot count. What the source establishes about humanoids is a separate fact, never assumed.
+export const INTEGRATOR_SCOPES = Object.freeze([
+  { key: 'humanoid', label: 'Humanoid work or offering documented', statuses: ['humanoid'] },
+  { key: 'other', label: 'Other robotics', statuses: ['exception', 'general'] },
+  { key: 'unconfirmed', label: 'Humanoid scope not confirmed', statuses: ['unconfirmed'] },
+]);
+export function integratorScope(provider) {
+  const s = INTEGRATOR_SCOPES.find((x) => x.statuses.includes(provider.status));
+  if (!s) throw new Error(`Integrator status "${provider.status}" has no scope: review it in tools/company-roles.mjs before publishing`);
+  return s;
 }
 export const hasRole = (roles, key) => roles.some((r) => r.key === key);
 
@@ -172,18 +191,21 @@ export function directoryModel(model, ctx) {
   const products = new Map(model.cm.products.map((p) => [p.component_id, p]));
   const entries = model.companies.map((c) => {
     for (const r of c.components ?? []) r.soleMaker = (model.cm.makers[r.id] ?? []).length === 1;
-    const roles = companyRoles(c, ctx);
-    const parts = (c.components ?? []).filter((r) => !r.software).map((r) => ({ ...r, ...productRole(r.role), product: products.get(r.id) }));
+    const roles = companyRoles(c, { ...ctx, product: (id) => products.get(id) });
+    const planned = (c.robotList ?? []).filter((rb) => ctx.plannedRobot?.(rb));
+    const scope = hasRole(roles, 'integrator') ? integratorScope(c.integrator).key : null;
+    const parts = (c.components ?? []).filter((r) => !r.software).map((r) => ({ ...r, ...productRole(r.role), product: products.get(r.id) })).map((p) => ({ ...p, state: makerState(p) }));
     const others = ctx.otherModels?.(c.path) ?? [];
     const recorded = (sum) => (sum?.counterparts ?? []).map((x) => str(x.robot_recorded)).filter(Boolean);
     const composite = isCompositeMaker(c.name);
-    const made = [...new Set([...(c.robotList ?? []).map((rb) => rb.name), ...others.map((x) => [x.name, x.version].filter(Boolean).join(' ')), ...(composite ? [] : recorded(c.as_maker))])];
-    const associated = [...new Set([...recorded(c.as_organisation), ...(composite ? recorded(c.as_maker) : [])])].filter((n) => !made.includes(n));
-    return { c, roles, parts, others, made, associated, countries: companyCountries(c, products) };
+    const made = [...new Set([...(c.robotList ?? []).filter((rb) => !planned.includes(rb)).map((rb) => rb.name), ...others.map((x) => [x.name, x.version].filter(Boolean).join(' ')), ...(composite ? [] : recorded(c.as_maker))])];
+    const associated = [...new Set([...planned.map((rb) => rb.name), ...recorded(c.as_organisation), ...(composite ? recorded(c.as_maker) : [])])].filter((n) => !made.includes(n));
+    return { c, roles, planned, scope, former: roles.some((r) => r.key === 'component_maker' && r.label !== 'Component maker'), parts, others, made, associated, countries: companyCountries(c, products) };
   });
   const count = Object.fromEntries(FILTER_ROLES.map((r) => [r.key, entries.filter((e) => hasRole(e.roles, r.key)).length]));
   const several = entries.filter((e) => FILTER_ROLES.filter((r) => hasRole(e.roles, r.key)).length > 1).length;
-  return { entries, count, several, products, byPath: new Map(entries.map((e) => [e.c.path, e])) };
+  const scopes = Object.fromEntries(INTEGRATOR_SCOPES.map((s) => [s.key, entries.filter((e) => e.scope === s.key).length]));
+  return { entries, count, several, scopes, former: entries.filter((e) => e.former).length, products, byPath: new Map(entries.map((e) => [e.c.path, e])) };
 }
 
 // The compact data block the page filters with (assets/companies-core.js expand). Public values only.
@@ -196,15 +218,16 @@ export function directoryData(dir, W) {
     const mask = FILTER_ROLES.reduce((m, r, i) => m | (hasRole(e.roles, r.key) ? 1 << i : 0), 0);
     const out = { n: names.join(' ') };
     if (mask) out.r = mask;
+    if (e.scope) out.s = INTEGRATOR_SCOPES.findIndex((s) => s.key === e.scope);
     if (e.countries.length) out.c = e.countries.map((x) => countries.of(x.name, x.name));
     if (e.parts.length) out.p = e.parts.map((p) => {
       const cls = W.familyOf(p.product);
       const f = families.of(p.product.family, [p.product.family, cls, W.familyLabel(cls)]);
-      return [products.of(p.id, [p.id, p.name, f]), roles.of(p.role, [p.role, p.made ? 1 : 0])];
+      return [products.of(p.id, [p.id, p.name, f]), (({ text }) => roles.of(text, [text, p.made ? 1 : 0]))({ text: `${p.role}${p.state && !hasMakerSource(p.product) ? '; manufacturer source not classified' : ''}${p.state === 'discontinued' && !p.past ? '; discontinued' : ''}` })];
     });
     if (e.made.length) out.m = e.made;
     if (e.associated.length) out.a = e.associated;
     return out;
   });
-  return { roles: FILTER_ROLES.map((r) => r.key), countries: countries.list, families: families.list, product_roles: roles.list, products: products.list, companies };
+  return { roles: FILTER_ROLES.map((r) => r.key), scopes: INTEGRATOR_SCOPES.map((s) => s.key), countries: countries.list, families: families.list, product_roles: roles.list, products: products.list, companies };
 }

@@ -22,7 +22,7 @@
 .co-table th:nth-child(1){width:15%}.co-table th:nth-child(2){width:16%}.co-table th:nth-child(3){width:24%}.co-table th:nth-child(4){width:10%}
 .co-table th:nth-child(5),.co-table th:nth-child(6){width:9%}
 .co-table td b{font-weight:500;color:var(--bone-2)}
-.co-role{display:inline-block;border:1px solid var(--line-2);border-radius:3px;padding:1px 7px;margin:0 2px 4px 0;font-size:13px;white-space:nowrap}
+.co-role{display:inline-block;border:1px solid var(--line-2);border-radius:3px;padding:1px 7px;margin:0 2px 4px 0;font-size:13px;overflow-wrap:normal}
 .co-hit{margin:6px 0 0;font-size:13px;color:var(--bone-2)}
 .co-more{margin:0 0 24px}
 /* Company page */
@@ -66,3 +66,4 @@
   #component-production .cmf-kv{grid-template-columns:minmax(0,1fr);gap:2px}
   #component-production .cmf-kv dd{margin-bottom:8px}
 }
+@media(min-width:901px){.co-filter>label:not(.co-q){max-width:300px}}
