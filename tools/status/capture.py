@@ -1,7 +1,8 @@
 """Run at the repository root. Network reads use a constant allowlist. No D1 access."""
 import concurrent.futures as cf
 import datetime as dt
-import os,re,subprocess
+import os,re,subprocess,time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import json
 from catalogue import measure,require,SOURCES,digest
@@ -9,8 +10,16 @@ UTC=dt.timezone.utc
 def date(v):return dt.datetime.fromisoformat(v.replace('Z','+00:00'))
 def fetch(url):
     return subprocess.check_output(['curl','--fail','--silent','--retry','2','--max-time','45',url])
+BUILDS='https://api.github.com/repos/integrarobot/whyhumanoid/pages/builds?per_page=100'
+def builds_json():
+    # Public data. Shared runners can exhaust the anonymous quota: then use the job's own read-only token, on stdin.
+    try:return fetch(BUILDS)
+    except subprocess.CalledProcessError:
+        token=os.getenv('GITHUB_TOKEN')
+        if not token:raise
+        return subprocess.run(['curl','--fail','--silent','--max-time','45','-H','@-',BUILDS],input=('Authorization: Bearer '+token).encode(),stdout=subprocess.PIPE,check=True).stdout
 def pages():
-    rows=json.loads(fetch('https://api.github.com/repos/integrarobot/whyhumanoid/pages/builds?per_page=100'))
+    rows=json.loads(builds_json())
     good=sorted((r for r in rows if r['status']=='built'),key=lambda x:x['updated_at'],reverse=True)
     require(good and all(re.fullmatch('[0-9a-f]{40}',r['commit']) for r in good),'no public deployment')
     return good
@@ -20,19 +29,19 @@ def at(sha,p):
 def diff(before,after,changes):
     a,b=before.keys(),after.keys()
     return [len(b-a),sum(before[k]!=after[k] for k in a&b) if changes else None,len(a-b)]
-def previous(history,cut,builds):
-    # Require a real prior-day observation. Confirm the same version served at T-24h.
+def served(cut,builds):
+    # The revision GitHub Pages was serving exactly 24 hours before the cut, from its own build record (newest first).
     boundary=date(cut)-dt.timedelta(days=1)
-    prior=[r for r in history if date(r['utc']).date()==boundary.date() and date(history[0]['utc'])<=boundary]
-    if not prior:return None
-    old=prior[-1]
-    match=next((b for b in builds if date(b['updated_at'])<=boundary),None)
-    if not match or match['commit']!=old['sha']:return None
-    return old
+    return next((b['commit'] for b in builds if date(b['updated_at'])<=boundary),None)
+def earlier(sha,read,meta):
+    # Same metric contract or no comparison: an older revision may lack a source or define a metric differently.
+    try:old,sets=measure(lambda p:read(sha,p))[:2]
+    except (ValueError,KeyError,TypeError,ET.ParseError,subprocess.SubprocessError):return None
+    return sets if old==meta else None
 def append(history,snap):
-    # Latest measurement per UTC day. Do not drift the comparison point through retries.
+    # Latest measurement per UTC day. A retry without a comparison never replaces the same content already measured.
     if history and history[-1]['utc']>=snap['utc']:return history
-    if history and history[-1]['sha']==snap['sha'] and history[-1]['utc'][:10]==snap['utc'][:10] and history[-1]['api']==snap['api']:return history
+    if history and history[-1]['sha']==snap['sha'] and history[-1]['utc'][:10]==snap['utc'][:10] and not snap['delta']:return history
     return [r for r in history if r['utc'][:10]!=snap['utc'][:10]]+[snap]
 def publish(dest,data):
     tmp=dest.with_suffix('.tmp')
@@ -43,9 +52,11 @@ def capture(dest,read=at,clock=lambda:dt.datetime.now(UTC)):
     builds=pages()
     sha=builds[0]['commit']
     def validated(p):
-        live=fetch('https://whyhumanoid.com/'+p)
-        require(live==read(sha,p),'web differs from deployed revision: '+p)
-        return p,live
+        for wait in (20,20,None): # a new deployment can take a moment to reach every edge
+            live=fetch('https://whyhumanoid.com/'+p)
+            if live==read(sha,p):return p,live
+            if wait:time.sleep(wait)
+        raise ValueError('web differs from deployed revision: '+p)
     with cf.ThreadPoolExecutor(4) as pool: raw=dict(pool.map(validated,SOURCES))
     meta,sets,counts,conflicts=measure(raw.__getitem__)
     api={}
@@ -58,10 +69,11 @@ def capture(dest,read=at,clock=lambda:dt.datetime.now(UTC)):
     cut=clock().isoformat(timespec='seconds').replace('+00:00','Z')
     require(pages()[0]['commit']==sha and date(builds[0]['updated_at'])<=date(cut),'deployment changed')
     snap=dict(utc=cut,sha=sha,counts=counts,release=conflicts,api=api,delta={},model=digest(meta))
-    prior=previous(history,cut,builds)
-    if prior and prior['model']==snap['model']:
-        before=sets if prior['sha']==sha else measure(lambda p:read(prior['sha'],p))[1]
-        require(all(len(v)==prior['counts'][k] for k,v in before.items()),'baseline mismatch')
+    old=served(cut,builds)
+    before=sets if old==sha else earlier(old,read,meta) if old else None
+    if before is not None:
+        for r in history:
+            if r['sha']==old and r['model']==snap['model']:require(all(len(v)==r['counts'][k] for k,v in before.items()),'baseline mismatch')
         snap['delta']={k:diff(before[k],v,meta[k][-1]) for k,v in sets.items()}
     days=append(history,snap)
     if days!=history:publish(dest,dict(version=1,metrics=meta,days=days))
@@ -98,6 +110,7 @@ def run():
     capture(cache)
     new=validate(json.loads(cache.read_text()),base['metrics'])
     publish(dest,new)
+    print('STATUS_ROW',json.dumps(new['days'][-1],separators=(',',':'))) # read by ingest.py from the job log
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
             r=new['days'][-1]

@@ -30,6 +30,8 @@ jobs:
           key: wh-public-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: wh-public-v1-
       - run: python3 tools/status/capture.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         with:
           name: public-status

@@ -50,7 +50,7 @@ function show({metrics,days}){
     const max=Math.max(1,...recent.map(r=>r.counts[key]||0));
     recent.forEach((r,i)=>{
       if(i && Date.parse(r.utc.slice(0,10))-Date.parse(recent[i-1].utc.slice(0,10))>86400000)add(chart,'small','Missing day(s)');
-      const bar=add(chart,'div');bar.className='bar';
+      const bar=add(chart,'div');bar.className='day-bar';
       add(bar,'span',r.utc.slice(5,10));const track=add(bar,'div');
       if(r.counts[key]!=null)add(track,'i').style.width=r.counts[key]*100/max+'%';
       add(bar,'b',fmt(r.counts[key]));

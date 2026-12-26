@@ -33,9 +33,9 @@ summary{color:var(--bone)}
 td details p{font-size:13px}
 h3{margin:0 0 7px}
 #chart{margin:16px 0}
-.bar{display:grid;grid-template-columns:48px 1fr 50px;align-items:center;gap:8px;font:12px var(--f-mono);margin:8px 0}
-.bar b{text-align:right}
-.bar i{display:block;height:8px;background:var(--amber);border-radius:2px}
+.day-bar{display:grid;grid-template-columns:48px 1fr 50px;align-items:center;gap:8px;font:12px var(--f-mono);margin:8px 0}
+.day-bar b{text-align:right}
+.day-bar i{display:block;height:8px;background:var(--amber);border-radius:2px}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:800px){.layout{display:flex;flex-direction:column}.layout>*,aside{width:100%}#cards{grid-template-columns:repeat(2,1fr);gap:8px}.group,#cards a{padding:12px}td{font-size:14px}th{font-size:10px}td:first-child,th:first-child{width:38%}header{margin-bottom:24px}#cards{margin-top:16px}}
 @media(max-width:390px){.group{padding:8px}td{font-size:13px}th{font-size:9px}.tools{gap:6px}}
