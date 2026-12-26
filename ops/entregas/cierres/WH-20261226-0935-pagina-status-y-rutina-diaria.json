@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261226-0935-pagina-status-y-rutina-diaria",
+  "tarea": "Publicar /status/ con el contenido publicado y sus cambios en 24 horas, y ponerla al día cada noche desde la nube",
+  "origen": "Javier, con PASS de Codex sobre 9a734130034429208118a3ad912ab02b52b6fa12",
+  "fecha": "2026-12-26T09:35:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Página /status/ con 76 indicadores de 41 fuentes ya públicas, con altas, cambios y bajas por separado",
+    "Cada corte se compara con la revisión que GitHub Pages servía 24 horas antes. Antes de publicarlo se comprueban su ejecución, hora, revisión y cifras",
+    "Las pruebas de medición se ejecutan en la CI de cada PR",
+    "Rutina diaria a las 00:53 UTC: un PR que solo cambia status/history.json, fusionado con la CI en verde y sin otra publicación en curso"
+  ],
+  "urls": [
+    {
+      "etiqueta": "Status",
+      "url": "https://whyhumanoid.com/status/"
+    },
+    {
+      "etiqueta": "PR 1147",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1147"
+    },
+    {
+      "etiqueta": "PR 1148",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1148"
+    },
+    {
+      "etiqueta": "PR 1149",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1149"
+    }
+  ],
+  "despliegue": [
+    "PR 1147 en 472035695570ac4a939ec52e04bcc0ed2cbd2f5e, 1148 en 52835486b65186ee777172e04dc174541bfbf8ee y 1149 en 5f5f1276f039916ddc2fda3d7054e16d396e9755",
+    "Publicado por GitHub Pages. Sin maestro, D1, Worker ni permisos nuevos"
+  ],
+  "verificaciones": [
+    "Web real a 320, 375 y 1280 px. El histórico servido es idéntico byte a byte al fusionado",
+    "Primer corte real a las 07:29 UTC del 26/12/2026 y primera ejecución completa de la rutina con el corte de las 08:02 UTC: sin altas, cambios ni bajas en 24 horas",
+    "La primera versión de la rutina, en sesiones nuevas, no tenía acceso al repositorio. Se detuvo sin cambiar nada y está desactivada"
+  ],
+  "pendientes": [
+    "Comprobar esta noche el disparo programado de las 23:47 UTC y el de la rutina. La prueba se lanzó a mano",
+    "GitHub no disparó la medición tras las publicaciones de hoy. Corregirlo cambia el flujo y necesita revisión",
+    "La rutina depende de que siga activa la sesión de Claude que la ejecuta"
+  ],
+  "siguiente_accion": "Claude comprueba la ejecución de esta noche. Para pausarla, Javier la desactiva en sus tareas programadas; se detiene sola si cambian la medición, su flujo o la página"
+}
