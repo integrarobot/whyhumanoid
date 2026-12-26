@@ -57,7 +57,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
   check(await page.locator('.component-reviews, #evo-car [data-chart="components"]').count() === 0, `${width}: component content is absent from home`);
   check(await page.locator('#db-panel > *').count() === 0, `${width}: no component table is loaded under the category index`);
   check(await page.locator('#evo-car .evo-slide').count() === 6, `${width}: other evolution charts retained`);
-  check(await page.locator('#method .qa > div').count() === 8 && await page.locator('footer .site-foot a').count() >= 9, `${width}: method and footer retained`);
+  check(await page.locator('#method a[href="/method/"]').count() === 1 && await page.locator('footer .site-foot a').count() >= 9, `${width}: method and footer retained`);
   for (const [key, count] of Object.entries(model.publication.counts)) {
     const value = Number((await page.locator(`footer [data-public-metric="${key}"] b`).textContent()).replaceAll(',',''));
     check(value === count, `${width}: footer ${key} agrees with the canonical source`);

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { buildApp } from './build-app.mjs';
+import { NO_PRICE, PRICES, compactAmount, priceLabel } from './home-prices.mjs';
 
 const root = new URL('../', import.meta.url);
 const ID = 'sw_f04QrQCpcHix66su';
@@ -242,4 +243,58 @@ test('one match needs no directory or filters and keeps the full source URL behi
     assert.equal(d.querySelector('.gs-filters'), null);
     assert.equal(d.querySelector('#db-index').closest('details').open, false);
   } finally { w.close(); }
+});
+
+// Home copy and card prices (26 Dec 2026).
+const site = (f) => readFileSync(new URL(f, root), 'utf8');
+const records = () => JSON.parse(site('data/humanoids-catalogue.json')).records;
+
+test('card prices are derived from the literal record text, in its own currency', () => {
+  assert.equal(priceLabel(142, 'Robots Europa (retailer) lists EUR 124,182.12, tax basis not stated'), '€124k');
+  assert.equal(priceLabel(138, 'USD 13.5K for G1 base (tax excluded)'), '$13.5k');
+  assert.equal(priceLabel(1, 'USD 20,000 purchase or USD 499/month subscription'), '$20k or $499/month');
+  assert.equal(priceLabel(173, 'About JPY 18 million (ITmedia)'), 'About ¥18M');
+  assert.equal(priceLabel(23, 'Offered as robot-as-a-service (maker)'), 'RaaS');
+  // No public price: nothing is shown.
+  for (const s of ['', null, 'Not disclosed', 'Contact sales', 'Delivery in 2027']) assert.equal(priceLabel(9999, s), null);
+  assert.equal(priceLabel(161, 'Store shows USD 999,999.00, which looks like a placeholder'), null);
+  // A changed or unreviewed amount is never repeated as a figure.
+  assert.equal(priceLabel(142, 'Robots Europa (retailer) lists EUR 99,000'), 'See terms');
+  assert.equal(priceLabel(161, 'USD 50,000'), 'See terms');
+  assert.equal(priceLabel(9999, 'EUR 5,000'), 'See terms');
+  assert.deepEqual([499, 1688, 13500, 35823.14, 124182.12, 18e6].map(compactAmount), ['499', '1.69k', '13.5k', '35.8k', '124k', '18M']);
+  for (const id of Object.keys(PRICES)) assert.ok(!NO_PRICE[id], `${id} is both priced and unpriced`);
+});
+
+test('every home card keeps the exact recorded price text beside its label, and no card shows an empty price', () => {
+  const d = new JSDOM(site('index.html')).window.document;
+  const byId = new Map(records().map((r) => [String(r.id), r]));
+  const cards = [...d.querySelectorAll('#robot-index .rf-card')];
+  let priced = 0;
+  for (const card of cards) {
+    const id = /-(\d+)\/(?:#|$)/.exec(card.querySelector('.rf-open').getAttribute('href'))[1];
+    const digit = card.querySelector('.rf-name').textContent === 'Digit';
+    const text = byId.get(id)['Price / availability'];
+    const label = digit ? 'RaaS' : priceLabel(Number(id), text);
+    assert.equal(card.querySelector('.rf-price')?.textContent ?? null, label, id);
+    if (label && !digit) { priced++; assert.equal(card.querySelector('.rf-terms p').textContent, text, id); }
+    assert.ok(!label || card.querySelector('.rf-terms a[href$="#sources-checks"]'), id);
+    assert.doesNotMatch(card.textContent, /price (undisclosed|unverified)|no confirmed price/i, id);
+  }
+  assert.ok(priced > 50, `${priced} priced cards`);
+  d.defaultView.close();
+});
+
+test('the growth chart closes with one line whose figures come from the chart data, and keeps its controls', () => {
+  const d = new JSDOM(site('index.html')).window.document;
+  const c = JSON.parse(site('data/evolution/charts.json')).charts.find((x) => x.id === 'humanoids');
+  const slide = d.querySelector('#evo-s-0'), years = c.columns.filter((x) => x.value).map((x) => x.key);
+  const dated = c.columns.reduce((n, x) => n + x.value, 0);
+  assert.equal(d.getElementById('evo-car-h').textContent, 'Growth over time');
+  assert.equal(slide.querySelector('h3').textContent, 'Models introduced per year');
+  assert.equal(slide.querySelector('.evo-foot').textContent, `${dated} dated models (${years[0]}–${years.at(-1)}) · ${c.undated.models} without date · View all humanoids →`);
+  assert.equal(slide.querySelectorAll('.evo-sum, .evo-go, .evo-cov, .evo-unknown-n').length, 1);
+  assert.equal(dated + c.undated.models, c.final.total);
+  for (const s of ['.evo-prev', '.evo-pp', '.evo-next', '.evo-track']) assert.ok(d.querySelector(`#evo-car ${s}`), s);
+  d.defaultView.close();
 });

@@ -19,7 +19,7 @@ import { resolve } from 'node:path';
 import { readLegacySnapshot } from './export-humanoids.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { pageRelations } from './relations.mjs';
-import { storefront, serviceLinks } from './robot-first.mjs';
+import { storefront, serviceLinks, heroLinks } from './robot-first.mjs';
 import { pageLinks, publicModel } from './build-pages.mjs';
 import { simulatorsAtlas, remainingSoftware } from './simulators-view.mjs';
 import { readSoftwareAtlas, softwareAtlasExists } from './software-view.mjs';
@@ -345,7 +345,7 @@ ${renderExploreByTask()}
 
 // Compact two paths inside the hero, so both are visible in the first screen on phones too; the full block follows.
 export function renderPathsMini() {
-  return `<!-- paths-mini:start -->${serviceLinks}<!-- paths-mini:end -->`;
+  return `<!-- paths-mini:start -->${heroLinks}<!-- paths-mini:end -->`;
 }
 // The home footer's help line (Codex, 25 Nov 2026): the one public support address, as on every other page.
 // The shared site footer links (tools/footer-view.mjs, 25 Nov 2026): the same links as every other page, and no email
@@ -428,12 +428,16 @@ export function renderIndex(html, data) {
     html = html.replace(new RegExp(`(<span class="v" id="${id}">)[\\s\\S]*?(</span>)`), (_, open, close) => open + data.humanoidSummary[key] + (['r-hw', 'r-f', 'r-s'].includes(id) ? `<small> of ${data.humanoidSummary.records}</small>` : '') + close);
   }
   const checkedDate = data.humanoidSummary.checked_up_to;
-  if (checkedDate) html = html.replace(/(<span class="age" id="age">)[^<]*(<\/span>)/, (_, open, close) => open + 'Humanoid records checked up to ' + throughText(checkedDate) + close);
+  // The date of the latest source review of a humanoid record, never the build date.
+  if (checkedDate) html = html.replace(/(<span class="age" id="age"[^>]*>)[\s\S]*?(<\/span>)/, (_, open, close) => `${open}Updated <time datetime="${checkedDate}">${throughText(checkedDate)}</time>${close}`);
+  const purpose = /(<p class="rf-purpose">)[^<]*(<\/p>)/;
+  if (!purpose.test(html)) throw new Error('index.html has no hero subtitle');
+  html = html.replace(purpose, (_, open, close) => `${open}${countText(data.humanoidSummary.records)} models and ${countText(publication().counts.deployments)} deployment cases, sourced and separated by status.${close}`);
   data.publication = publication().manifest;
   data.introductions = publication().introductions;
   data.categoryNavigation = CATEGORIES.map((c) => ({ id: c.id, label: c.label, path: c.path, count: publication().counts[c.id] }));
   html = html.replace(/(<nav class="db-index" id="db-index"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) => open + '<div class="grp"><span class="lbl">Categories</span>' + data.categoryNavigation.map((c) => `<a href="${c.path}">${escHtml(c.label)}<span class="n">${c.count}</span></a>`).join('') + '</div>' + close);
-  // Home header (22 Dec 2026): logo, clock and checked date, then the services row. No category link and no
+  // Home header (22 Dec 2026): logo and review date, then the services row. No category link and no
   // Categories toggle here; every category stays in the footer directory and the categories block. Inner pages keep
   // their own navigation (tools/build-pages.mjs). Removing both is idempotent, and the inline menu script in
   // index.html returns early when they are absent, so its reviewed CSP hash does not change.

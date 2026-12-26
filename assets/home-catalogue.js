@@ -61,7 +61,6 @@
   MODELS.forEach(m => m.c.forEach(c => countries.set(c, (countries.get(c) || 0) + 1)));
   const noCountry = MODELS.filter(m => !m.c.length).length;
   const hw = MODELS.filter(m => m.h && m.w);
-  const lastCheck = MODELS.map(m => m.chk.date).filter(Boolean).sort().pop() || DATA.snapshot;
   // Software or AI models recorded in the Humanoids tab are labelled and not counted as robots (25 Nov 2026).
   $('#r-n').textContent = DATA.humanoidSummary.records;
   $('#r-c').textContent = DATA.humanoidSummary.countries;
@@ -69,10 +68,7 @@
   $('#r-f').innerHTML = `${DATA.humanoidSummary.funding}<small> of ${N}</small>`;
   $('#r-s').innerHTML = `${DATA.humanoidSummary.specs}<small> of ${N}</small>`;
   // The Height × mass chart left the hero on 23 Nov 2026 (adoption view); height and mass stay on every robot card.
-  const rowsTotal = N + DATA.excluded.length;
   if (DATA.access) {
-    $('#q-rows').textContent = `Why ${N} records?`;
-    $('#a-rows').textContent = `The catalogue counts ${N} identified robot models. Entries whose scope is uncertain are listed separately on the Humanoids page. Source records, software and duplicate identities are not additional robot models.`;
     const note = $('#preview-note');
     note.textContent = `The complete catalogue is free: all ${N} records. This page presents ten selected robots. Full deployment records are free. `;
     if (DATA.access.url) {
@@ -82,22 +78,8 @@
       link.textContent = 'Open the catalogue';
       note.append(link);
     }
-  } else {
-    $('#q-rows').textContent = `Why ${N} records and not ${rowsTotal} rows?`;
-    $('#a-rows').textContent = `${DATA.excluded.length} rows are excluded because the sheet itself says so: ` + DATA.excluded.map(e => `${e.lab} (row ${e.row}, ${e.reason.split(':')[0].toLowerCase()})`).join(' and ') + '.';
   }
   $('#cty-foot').textContent = `A record with two countries counts in both. ${noCountry} records give no country.`;
-
-  // Reloj y frescura
-  const MES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const fmtDate = s => { const [y, mo, d] = s.split('-').map(Number); return `${d} ${MES[mo - 1]} ${y}`; };
-  function tick() {
-    const d = new Date();
-    $('#clock').textContent = d.toISOString().slice(11, 19);
-    const days = Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.parse(lastCheck + 'T00:00:00Z')) / 864e5);
-    $('#age').textContent = `Humanoid records checked up to ${fmtDate(lastCheck)}` + (days >= 0 ? ` · ${days} d ago` : '');
-  }
-  tick(); setInterval(tick, 1000);
 
   // Filtros
   const mobCounts = {}; FEATURED.forEach(m => mobCounts[m.mob] = (mobCounts[m.mob] || 0) + 1);

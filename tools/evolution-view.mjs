@@ -113,7 +113,7 @@ const unitOne = (c) => c.type === 'scatter' ? 'original estimate' : c.id === 'be
 const unitMany = (c) => (c.type === 'scatter' ? 'original estimates' : c.id === 'benchmarks' && c.type === 'lanes' ? 'dated benchmarks' : c.type === 'panels' ? 'results' : c.unit);
 
 // The chart itself: plot, axis, legend and the replay readout (date cursor and count). Shared by both views.
-function chartHtml(c, { compactView = false, idp = '' } = {}) {
+function chartHtml(c, { compactView = false, idp = '', undatedReadout = true } = {}) {
   const b = body(c, compactView);
   const t0 = dayNumber(c.domain.start);
   const t1 = dayNumber(c.domain.end);
@@ -124,7 +124,7 @@ function chartHtml(c, { compactView = false, idp = '' } = {}) {
   return `<div class="evo-chart evo-type-${c.type}" data-chart="${esc(c.id)}" data-t0="${t0}" data-t1="${t1}" data-prec="${esc(c.precision)}"${b.map ? ` data-map="${b.map}"` : ''} data-readout="${b.readout}" data-one="${esc(unitOne(c))}" data-many="${esc(unitMany(c))}">
 <div class="evo-fig" role="img" aria-label="${esc(description)}"><div class="evo-main">${plot}${b.after ?? ''}</div>${b.side ?? ''}</div>
 ${b.legend}
-<div class="evo-read"><span class="evo-date" aria-hidden="true">${c.type === 'scatter' ? 'Published by ' : 'Through '}<b>${esc(fmtDay(c.domain.end))}</b></span><span class="evo-n" aria-hidden="true"><b>${final}</b> ${esc(final === 1 ? unitOne(c) : unitMany(c))}</span>${c.type === 'columns' && c.undated ? `<span class="evo-unknown-n"><b>${c.undated.models}</b> date unknown · <b>${c.final.total}</b> catalogue total</span>` : ''}${compactView ? '' : `<span class="evo-st">${esc(c.status === 'complete' ? 'Complete coverage' : 'Partial coverage')}</span>`}</div>
+<div class="evo-read"><span class="evo-date" aria-hidden="true">${c.type === 'scatter' ? 'Published by ' : 'Through '}<b>${esc(fmtDay(c.domain.end))}</b></span><span class="evo-n" aria-hidden="true"><b>${final}</b> ${esc(final === 1 ? unitOne(c) : unitMany(c))}</span>${undatedReadout && c.type === 'columns' && c.undated ? `<span class="evo-unknown-n"><b>${c.undated.models}</b> date unknown · <b>${c.final.total}</b> catalogue total</span>` : ''}${compactView ? '' : `<span class="evo-st">${esc(c.status === 'complete' ? 'Complete coverage' : 'Partial coverage')}</span>`}</div>
 <div class="evo-track" aria-hidden="true"><i class="evo-prog" style="width:100%"></i></div>
 </div>`;
 }
@@ -151,21 +151,31 @@ ${c.coverage.note ? `<p>${esc(c.coverage.note)}</p>` : ''}
 </section>`;
 }
 
+// Home, Humanoids slide (26 Dec 2026): a short title and one line with the dated range and the undated remainder.
+function humanoidsSlide(c, i) {
+  const dated = c.columns.reduce((a, x) => a + x.value, 0);
+  const years = c.columns.filter((x) => x.value).map((x) => x.key);
+  const title = 'Models introduced per year';
+  return `<h3>${title}</h3>
+${chartHtml({ ...c, title }, { compactView: true, idp: `h${i}`, undatedReadout: false })}
+<p class="evo-sum evo-foot">${dated} dated models (${esc(years[0])}–${esc(years.at(-1))}) · ${c.undated?.models ?? 0} without date · <a href="${esc(c.path)}">View all humanoids →</a></p>`;
+}
+
 // Home carousel: the same seven charts in the same order, one every 10 seconds, each linking to its section.
 export function renderEvolutionCarousel(doc) {
   const n = doc.charts.length;
   const tabs = doc.charts.map((c, i) => `<a role="tab" id="evo-t-${i}" href="${esc(c.path)}#evolution" data-i="${i}" aria-controls="evo-s-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(c.label)}</a>`).join('');
   const slides = doc.charts.map((c, i) => `<div class="evo-slide${i === 0 ? ' on' : ''}" role="tabpanel" id="evo-s-${i}" aria-labelledby="evo-t-${i}" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${esc(c.label)}">
-<p class="evo-st2"><span class="lbl hi">${esc(c.label)}</span><span class="lbl">${esc(c.coverage.summary ? 'Chart subset' : c.status === 'complete' ? 'Complete coverage' : `Partial: ${c.coverage.included} of ${c.coverage.total} ${c.coverage.unit}`)}</span></p>
+${c.id === 'humanoids' ? humanoidsSlide(c, i) : `<p class="evo-st2"><span class="lbl hi">${esc(c.label)}</span><span class="lbl">${esc(c.coverage.summary ? 'Chart subset' : c.status === 'complete' ? 'Complete coverage' : `Partial: ${c.coverage.included} of ${c.coverage.total} ${c.coverage.unit}`)}</span></p>
 <h3>${esc(c.title)}</h3>
 ${c.coverage.summary ? `<p class="evo-cov">${esc(c.coverage.summary)}</p>` : ''}
 ${chartHtml(c, { compactView: true, idp: `h${i}` })}
 <p class="evo-sum">${esc(c.summary)}</p>
-<p class="evo-go"><a href="${esc(c.path)}#evolution">Open ${esc(c.label)}: data, dates and exclusions →</a></p>
+<p class="evo-go"><a href="${esc(c.path)}#evolution">Open ${esc(c.label)}: data, dates and exclusions →</a></p>`}
 </div>`).join('\n');
   return `<!-- evolution:start -->
       <figure class="evo evo-car" id="evo-car" aria-roledescription="carousel" aria-labelledby="evo-car-h" data-seconds="${doc.rotation_seconds}">
-        <figcaption class="fc-head"><span class="lbl hi" id="evo-car-h">How the record has grown, section by section</span><span class="lbl">Replay of dated sources · not live</span></figcaption>
+        <figcaption class="fc-head"><h2 class="h2" id="evo-car-h">Growth over time</h2><span class="lbl">Replay of dated sources · not live</span></figcaption>
         <div class="evo-tabs" role="tablist" aria-label="Evolution charts">${tabs}</div>
         <div class="evo-slides">${slides}</div>
         <div class="evo-nav"><button type="button" class="evo-prev" aria-label="Previous chart"><span aria-hidden="true">‹</span></button><button type="button" class="evo-pp" aria-label="Pause rotation" hidden>Pause</button><button type="button" class="evo-next" aria-label="Next chart"><span aria-hidden="true">›</span></button><span class="evo-pos" aria-hidden="true">1 / ${n}</span><span class="evo-timer" aria-hidden="true"><i></i></span></div>

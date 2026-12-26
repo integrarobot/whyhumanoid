@@ -112,7 +112,14 @@ expect(
   Boolean(buyLink) && buyLink.getAttribute('href') === pageData.access.url && pageData.access.url === pageData.access.app_url && /^https:\/\//.test(pageData.access.url),
   'notice does not link to the full database in the premium app',
 );
-expect(/uncertain|duplicate identities/i.test(text('#a-rows')), 'FAQ does not explain separately classified entries');
+{
+  // The reading guide lives on Method (26 Dec 2026); the home page keeps one line and the link.
+  const method = new JSDOM(readFileSync(new URL('method/index.html', root), 'utf8')).window.document;
+  const robots = method.querySelector('#robots')?.textContent ?? '';
+  expect(robots.includes(`${manifest.record_count} source records`) && robots.includes(`${manifest.record_count - classified.length} identified robot models`) && /duplicate identities/.test(robots), 'Method does not explain source records and identified models');
+  for (const id of ['model-cards', 'reading', 'deployments']) expect(Boolean(method.getElementById(id)), `Method lacks #${id}`);
+  expect(document.querySelector('#method a')?.getAttribute('href') === '/method/' && !document.querySelector('#method dl, #robot-index #rf-method, .db-legend') && Boolean(document.getElementById('rf-method')), 'home methodology is not the short line with its link');
+}
 
 // One search on the home page (17 Dec 2026): a real form to the global search, with its button; it never filters the
 // ten selected robots, which keep their own filters.
@@ -123,7 +130,7 @@ if (search) {
   const submit = (value) => { input.value = value; const e = new dom.window.Event('submit', { bubbles: true, cancelable: true }); search.dispatchEvent(e); return !e.defaultPrevented; };
   expect(search.getAttribute('action') === '/app/' && search.getAttribute('method') === 'get' && input?.name === 'q', 'the search form does not open /app/?q=');
   expect(search.querySelector('button[type="submit"]')?.textContent.trim() === 'Search', 'no visible Search button');
-  expect(document.querySelector('label[for="q"]')?.textContent.trim() === 'Search every category', 'the search box has no label');
+  expect(document.querySelector('label[for="q"]')?.textContent.trim() === 'Search' && input?.placeholder === 'Model, maker, or task', 'the search box has no label or the old placeholder');
   expect(document.querySelectorAll('.hero input[type="search"]').length === 1 && !document.querySelector('#q-all, #cta-search'), 'a second search is still in the hero');
   input.value = 'zzzz-no-such-robot';
   input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
@@ -246,9 +253,10 @@ for (const a of eco.filter((x) => x.getAttribute('href').startsWith('#db-'))) {
   expect(cards.length===manifest.record_count-classified.length,'storefront coverage');
   expect(cards.every((c,i)=>!i||Number(c.dataset.count)<=Number(cards[i-1].dataset.count)),'case order');
   expect(new Set(cards.map(c=>c.querySelector('.rf-open').href)).size===cards.length,'unique canonical model links');
-  for(const path of ['/robot-deployment-report/','/industrial-diversification/','/planner/']){
-    for(const slot of ['.hero','#paths'])expect(Boolean(document.querySelector(`${slot} .rf-services a[href="${path}"]`)),slot+' lacks '+path);
-  }
+  const linksIn=slot=>[...document.querySelectorAll(slot+' .rf-services a')].map(a=>a.getAttribute('href')).join();
+  expect(linksIn('.hero')==='/robot-deployment-report/,/industrial-diversification/','hero offers the two reports only');
+  expect(linksIn('#paths')==='/robot-deployment-report/,/industrial-diversification/,/planner/','#paths lacks a service');
+  expect(Boolean(document.querySelector('.service-nav a[href="/planner/"]')),'navigation lacks Planner');
   const terms=text('#paths');
   expect(terms.includes(BEFORE_PAYMENT)&&/Robot integration diagnostic/.test(terms)&&/Industrial diversification report/.test(terms),'retain both services and terms');
   expect(!document.querySelector('a[href="/subscribe/"]')&&!/billed annually/.test(terms),'no subscription sale');
@@ -277,8 +285,8 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   expect(metrics.slice(0, 2).map((cell) => cell.dataset.metric).join() === 'humanoids,deployments', 'home statistics start out of order');
   expect(text('[data-metric="deployments"] b') === String(cases.length), 'deployment statistics count reports instead of cases');
   expect(metrics.map((cell) => [...cell.querySelectorAll('b, span')].map((e) => e.textContent).join('').replace(/\s+/g, '')).join('|') === [...document.querySelectorAll('.foot-stats li')].map((cell) => { const core = cell.cloneNode(true); core.querySelectorAll('small').forEach(e => e.remove()); return core.textContent.trim().replace(/\s+/g, ''); }).join('|'), 'statistics and footer differ');
-  expect(text('.hero h1') === 'Humanoids at work.' && text('.hero h1 + .rf-purpose') === 'The definitive source of intelligence on humanoid robot deployments worldwide.', 'missing or misplaced homepage tagline');
-  expect(text('.hero .kicker') === 'whyhumanoid · Field evidence' && !document.querySelector('#quick'), 'old hero copy or quick links still present');
+  expect(text('.hero h1') === 'Humanoid robot deployments' && text('.hero h1 + .rf-purpose') === `${identifiedCount} models and ${cases.length} deployment cases, sourced and separated by status.`, 'missing or misplaced homepage title or subtitle');
+  expect(!document.querySelector('.hero .kicker, #quick, #clock'), 'old hero copy, quick links or clock still present');
   expect(document.querySelector('#count')?.hidden && !text('#count'), 'unfiltered Humanoids shows a redundant count');
   expect([...document.querySelectorAll('.foot .site-foot a')].slice(0, 3).map((a) => a.textContent).join() === 'About,Answers,Contact', 'footer links do not start with About, Answers and Contact');
 }

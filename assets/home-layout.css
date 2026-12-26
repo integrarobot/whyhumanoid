@@ -33,3 +33,36 @@
   #humanoids .sec-head .h2{font-size:48px}
   .platform-bars li{grid-template-columns:minmax(100px,1fr) minmax(40px,1fr) 28px}
 }
+
+/* Home header, cards and closing line (26 Dec 2026). Scoped to the home page: robot-first.css and evolution.css are shared. */
+.hud .hud-r,.hud .hud-r .age{display:block}
+.hud .hud-r{margin-left:auto;text-align:right}
+/* The button beside the box already reads Search; the label stays for assistive technology. */
+.rf-hero .search>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rf-hero .search{position:relative}
+.rf-hero .search-row{margin-top:0}
+.rf-hero .rf-services{padding-top:16px}
+#robot-index .rf-card{display:flex;flex-direction:column}
+#robot-index .rf-card .rf-open{min-height:0;grid-template-rows:auto}
+#robot-index .rf-terms{margin:4px 0 0;font-size:14px;color:var(--bone-2)}
+#robot-index .rf-terms summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;min-height:28px;list-style:none;color:var(--bone-2)}
+#robot-index .rf-terms summary::-webkit-details-marker{display:none}
+#robot-index .rf-terms .rf-price{font-size:17px;color:var(--bone)}
+#robot-index .rf-terms .rf-hint{font-size:13px;text-decoration:underline;text-decoration-color:var(--bone-3);text-underline-offset:4px}
+#robot-index .rf-terms p{margin:6px 0;line-height:1.5}
+#robot-index .rf-stat{margin-top:auto}
+#robot-index .rf-card>small,#robot-index .rf-card>a:not(.rf-open):not(.rf-stat){display:block;font-size:13px}
+#evo-car .fc-head{align-items:baseline;flex-wrap:wrap;gap:4px 18px}
+/* The readout under the chart already gives the closing date of the last, partial year. */
+#evo-s-0 .evo-cl sup{display:none}
+.method-strip a{white-space:nowrap}
+.method-strip{border-top:1px solid var(--line);padding:26px 0 34px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.method-strip .anchor-alias{flex-basis:100%}
+.method-strip h2{margin:0;font:600 16px/1.5 var(--f-sans)}
+.method-strip p{margin:0;flex:1 1 420px;color:var(--bone-2);font-size:15px;line-height:1.55}
+.method-strip a{color:var(--amber);text-underline-offset:4px}
+@media(max-width:540px){
+  .method-strip p{flex-basis:100%}
+  #robot-index .rf-card .rf-open{min-height:166px}
+}
+@media(max-width:420px){.hud .hud-r{line-height:1.35}.hud .hud-r time{display:block}}

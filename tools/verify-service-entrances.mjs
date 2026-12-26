@@ -60,20 +60,22 @@ try {
       });
       check(Object.values(placement).every(Boolean), `${width} ${path}: subscriber controls below the divider and right-aligned`);
       if (path === '/') {
-        // Home only (22 Dec 2026): logo, clock and checked date, services; no category link, toggle or empty nav.
+        // Home only (22 Dec 2026): logo, review date, services; no category link, toggle or empty nav.
         const head = await page.locator('header.hud').evaluate(h => ({
           toggle: !!h.querySelector('#cat-toggle, .cat-toggle, [aria-controls="cat-menu"]'),
           menu: !!document.getElementById('cat-menu') || !!h.querySelector('nav.cats, .hud-nav.cats'),
           links: [...h.querySelectorAll('a')].map(a => a.getAttribute('href')),
           emptyNav: [...h.querySelectorAll('nav')].some(n => !n.querySelector('a')),
           logo: !!h.querySelector('.brand img.wh-logo') && h.querySelector('.brand').getBoundingClientRect().width > 0,
-          clock: (() => { const r = h.querySelector('.hud-r'); return !!r && getComputedStyle(r).display !== 'none' && /\d{2}:\d{2}:\d{2}/.test(document.getElementById('clock').textContent) && /checked up to/.test(document.getElementById('age').textContent); })(),
+          reviewed: (() => { const r = h.querySelector('.hud-r'); return !!r && getComputedStyle(r).display !== 'none' && /^\s*Updated \d{1,2} \w+ \d{4}\s*$/.test(r.textContent) && /^\d{4}-\d{2}-\d{2}$/.test(r.querySelector('time')?.dateTime ?? ''); })(),
+          clock: !!document.getElementById('clock'),
         }));
         check(!head.toggle && !head.menu, `${width} /: no Categories toggle or category menu in the header`);
         check(!head.links.includes('/humanoids/') && !head.emptyNav, `${width} /: no Humanoids link and no empty nav in the header`);
         check(JSON.stringify(head.links.filter(h => h !== '#top')) === JSON.stringify(['/planner/', '/reports/', '/app/']), `${width} /: header links are the logo and the services only`);
         check(head.logo, `${width} /: logo visible`);
-        if (width >= 1440) check(head.clock, `${width} /: clock and checked date visible`);
+        check(!head.clock, `${width} /: no running clock`);
+        if (width >= 1440) check(head.reviewed, `${width} /: review date visible`);
         check(await page.locator('.rf-store a[href="/humanoids/#compare"]').isVisible(), `${width} /: Compare models stays`);
         check(await page.locator('footer .rf-directory a[href="/humanoids/"]').count() === 1, `${width} /: Humanoids still reachable from the footer directory`);
         const grid = async () => page.locator('.rf-store').evaluate(s => ({

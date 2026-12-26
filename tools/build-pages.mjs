@@ -2265,6 +2265,40 @@ function comparatorMethod() {
 <p><b>Market cap and P/E</b> come from TradingView's own widgets in your browser: the quote widget where TradingView offers it, its financials panel otherwise. They are TradingView's values, with its periods and currencies; Why Humanoid? does not store them. A company with losses has no P/E.</p></section>`;
 }
 
+// How to read the catalogue and the home page's cards (26 Dec 2026): the detail and questions the home page used to
+// carry in full. The home page keeps one line and links here.
+function catalogueMethod(model) {
+  const index = robotIndex(model);
+  const identified = index.robots.filter((r) => r.identified).length;
+  const apart = read('tools/catalogue-classification.json').records;
+  const apartText = apart.map((c) => { const rb = model.robotById.get(c.id); return `${esc(rb.lab)}, ${esc(rb.name)} (${esc(c.label.toLowerCase())})`; }).join('; ');
+  const reviews = model.robots.map((rb) => /^\d{4}-\d{2}-\d{2}(?= \|)/.exec(rb.record['Sources / checked'] ?? '')?.[0]).filter(Boolean).sort();
+  return `<section id="robots"><h2>Robot models and source records</h2><p>The catalogue holds ${model.robots.length} source records and counts <b>${identified} identified robot models</b>. ${apart.length === 1 ? 'One record is' : `${apart.length} records are`} listed apart and not counted as ${apart.length === 1 ? 'a model' : 'models'}: ${apartText}. Software and duplicate identities are not additional models. Each record keeps its specifications, company and market fields, links and the date its sources were last reviewed; those dates run from ${esc(reviews[0])} to ${esc(reviews.at(-1))}. All of it is free.</p>
+<p>The ${model.cases.length} deployment cases are counted separately from the models. A case can involve several robots, a robot whose version is not named or an adjacent platform outside the humanoid catalogue, so the counts on the model cards do not add up to ${model.cases.length}.</p></section>
+<section id="model-cards"><h2>Counts and prices on the model cards</h2>
+${kv([
+    ['Cases', 'Each deployment case counts once per model, at every stage: operation, pilots, announced plans and supplier claims. A case can span several sites or units. Zero means that the catalogue has no matching evidence, not that the robot is unused.'],
+    ['Reported in operation', 'The highest stage on record: at least one record linked to the model has the status in operation. It is historical, so a case still counts here if its latest source is a pilot or is unconfirmed. For the current position, see <a href="#deployments">current status of a case</a>. Operation recorded as a supplier claim is not included.'],
+    ['Supplier-claimed', 'Operation is recorded as the supplier’s claim, sometimes repeated by the press, and no record of the case has the status in operation. The case stays in the total and is not counted as in operation.'],
+    ['Pilots', 'Cases whose highest stage is a pilot, trial or test.'],
+    ['Customer confirmed', 'The customer operating the robot confirmed at least one record of the case. A customer can confirm a trial without confirming production.'],
+    ['Model-level cases', 'At least one source names this model. Evidence that names only the product line is shown as family level and is not added to the model count. Digit is the exception: its card counts each case once across generations, and its page separates the records specific to Digit 5.'],
+    ['Integrators', 'Providers in the directory that name the platform. This is not a certification or an endorsement.'],
+    ['Order', 'Most cases first; ties by cases in operation, then customer confirmation, then catalogue ID.'],
+    ['Prices', 'A price appears only where a public one is recorded. The label is rounded to three figures at most and stays in the currency of the source. «From» marks the lowest recorded configuration; RaaS means robots as a service, with no amount published. «Exact terms» opens the recorded text with the exact amount, date, conditions and seller. Targets, estimates, placeholders and discontinued offers show no price.'],
+  ])}</section>
+<section id="reading"><h2>Reading a robot record</h2>
+${kv([
+    ['Not disclosed, not verified', 'Not disclosed means that the manufacturer does not publish the value. Not verified means that a figure exists but has not been cross-checked. Neither means zero or false, and no value is estimated.'],
+    ['Funding and specification checks', 'Funding has been checked against a source or is pending. Specifications have been reviewed, carried over without revalidation, or are not published by the manufacturer. The ten selected robots on the home page show these as F and S.'],
+    ['Why there are no funding totals', 'Rounds mix closed, announced and under-negotiation amounts, in different currencies and on different dates. The catalogue does not add them up.'],
+    ['Comparing figures', 'Figures are not directly comparable. Some are top speeds rather than working pace, instantaneous rather than sustained loads, or belong to different versions of a robot. Where a record has a «Before comparing» note, read it first.'],
+    ['Platform not recorded', 'Many records have no platform yet. The catalogue does not assume whether a robot walks, rolls or is a fixed torso.'],
+    ['Units', 'Height in centimetres, mass and payload in kilograms, runtime in hours and speed in km/h, shown as recorded.'],
+    ['Dates', 'Publication, event and review dates have different meanings. Each category shows its own data date; an export is not a new check.'],
+  ])}</section>`;
+}
+
 function methodPage(model) {
   const body = `${crumbs([['/', 'whyhumanoid'], [null, 'Method']])}
 <article class="entity">
@@ -2273,7 +2307,7 @@ function methodPage(model) {
 <p class="lede">Understand what a robotics claim means, which conditions it covers and what evidence supports it. Verification is recorded per attribute. A source-linked catalogue entry is not an independently verified robot.</p>
 ${renderVerificationStandard()}
 <p><a href="/reports/verification/">Read the first verification coverage report and its 25-model evidence review →</a></p>
-<section><h2>Robots</h2><p>The catalogue holds ${model.robots.length} humanoid robots with their specifications, company and market fields, links and the date their sources were last checked. All of it is free. A value the sources do not give is shown as not published or not disclosed, never estimated.</p></section>
+${catalogueMethod(model)}
 <section id="deployments"><h2>Deployment records and cases</h2><p>A deployment record is one claim from one source about an organisation, a robot and a task. One deployment, a <b>case</b>, can have several records: an announcement, a pilot, a later report. Each record keeps who made the claim and when, its status as recorded, a verification label and its source. Most cases concern humanoid robots; some concern adjacent platforms (for example legged or wheeled robots) where the source names them, and none is reclassified by guesswork.</p>
 <p><b>Current status of a case.</b> The status recorded by its most recent dated source. A source date is a period: a day is itself, a month or a year covers the whole period, and an impossible date is not a date. When the latest sources cannot be ordered (a year and a day inside it) or share the same day and disagree, the most advanced of their statuses is shown and the case says so: a tie-break, not new evidence. The order is in operation, then pilot or trial, then a vendor's unconfirmed claim of operation, then announced. A later source that records less, such as a planned expansion or a paused pilot, is what the case shows now. A case whose sources are all undated is grouped apart, with the most advanced status its records state.</p>
 <p><b>The evolution chart</b> uses the same latest-dated-source rule at each date. It shows the history of the evidence, rather than when work started. Its final column matches the current summary of dated cases; cases without a dated source stay separate. A later source can change the reported status in either direction.</p>

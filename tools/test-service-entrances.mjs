@@ -30,10 +30,10 @@ test('service entrances stay distinct from the ordered catalogue, including the 
       assert.ok(![...header.querySelectorAll('a')].some(a => CATEGORIES.some(c => a.getAttribute('href') === c.path)), file);
       assert.deepEqual([...header.querySelectorAll('nav')].map(n => n.className), ['service-nav'], file);
       for (const el of header.querySelectorAll('nav')) assert.ok(el.querySelector('a'), `${file}: no empty nav`);
-      // Kept: logo, clock and checked date, services.
+      // Kept: logo, review date, services. The live clock left on 26 Dec 2026.
       assert.ok(bar.previousElementSibling.querySelector('.brand img.wh-logo'), file);
-      assert.ok(bar.previousElementSibling.contains(d.getElementById('clock')), file);
-      assert.match(d.getElementById('age').textContent, /^Humanoid records checked up to \d{1,2} [A-Z][a-z]{2} \d{4}$/, file);
+      assert.equal(d.getElementById('clock'), null, file);
+      assert.match(d.getElementById('age').textContent, /^Updated \d{1,2} [A-Z][a-z]{2} \d{4}$/, file);
     } else {
       // Inner pages keep their navigation as it is.
       assert.ok(bar.previousElementSibling.contains(d.getElementById('cat-menu')), file);
@@ -114,7 +114,7 @@ test('the home header generator removes only the category toggle and menu, idemp
     <nav class="hud-nav cats" id="cat-menu" aria-label="Categories">
       <a href="/humanoids/">Humanoids</a>
     </nav>
-    <div class="hud-r"><span><b id="clock" class="tn">--:--:--</b> UTC</span><span class="age" id="age">Humanoid records checked up to 16 Dec 2026</span></div>
+    <div class="hud-r"><span class="age" id="age">Updated <time datetime="2026-12-16">16 Dec 2026</time></span></div>
   </div></div>
   <div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area"><a href="/planner/">Planner</a></nav></div>
 </header><footer><nav class="rf-directory" aria-label="All categories"><a href="/humanoids/">Humanoids</a></nav></footer>`;
@@ -122,7 +122,7 @@ test('the home header generator removes only the category toggle and menu, idemp
   assert.equal(removeHomeCategoryMenu(once), once);
   assert.doesNotMatch(once, /cat-toggle|cat-menu|hud-nav/);
   assert.match(once, /<a class="brand" href="#top">Why Humanoid\?<\/a>\n    <div class="hud-r">/);
-  for (const kept of ['id="clock"', 'id="age"', 'class="service-nav"']) assert.ok(once.includes(kept), kept);
+  for (const kept of ['id="age"', 'class="service-nav"']) assert.ok(once.includes(kept), kept);
   // Category links outside the home header (body, footer directory) are untouched.
   assert.equal(once.split('<a href="/humanoids/">Humanoids</a>').length - 1, 2);
   assert.throws(() => removeHomeCategoryMenu('<header class="top"></header>'), /no home header/);
@@ -175,7 +175,7 @@ test('the built home storefront opens on nine cards with the real list', () => {
   const dom = new JSDOM(read('index.html'), { runScripts: 'outside-only' }), d = dom.window.document;
   const cards = [...d.querySelectorAll('.rf-store .rf-card')];
   assert.ok(cards.length > 9, `${cards.length} cards`);
-  assert.ok(d.querySelector('.rf-store a[href="/humanoids/#compare"]'), 'Compare models stays');
+  assert.ok(d.querySelector('.rf-store a[href="/humanoids/#compare"]'), 'Compare stays');
   dom.window.eval(read('assets/robot-first.js'));
   const first = cards.filter(c => !c.hidden);
   assert.equal(first.length, 9);
@@ -187,7 +187,7 @@ test('the built home storefront opens on nine cards with the real list', () => {
   assert.ok(digit?.querySelector('.rf-stat[href$="#rf-family"]'));
   assert.match(digit.querySelector('.rf-photo img').alt, /Digit 5 by Agility Robotics/);
   assert.match(digit.textContent, /Digit 5 pictured/);
-  assert.match(digit.textContent, /family deployment cases/);
+  assert.match(digit.textContent, /All generations counted/);
   assert.equal(d.querySelector('.rf-more').hidden, false);
   dom.window.close();
 });
