@@ -2,6 +2,7 @@ import {renderFieldCases} from './field-cases.mjs';
 import {readFileSync} from 'node:fs';
 import {previewGraph} from './relations.mjs';
 import {robotDisplayName} from './robot-presentation.mjs';
+import {priceLabel} from './home-prices.mjs';
 const read = f=>JSON.parse(readFileSync(new URL('../'+f,import.meta.url)));
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const unique = a=>[...new Set(a)];
@@ -48,30 +49,6 @@ export function robotIndex(model){
   const result={version:1,snapshot:model.depSnapshot,method:'One deployment ID per model. The strongest reported stage in model-linked records is historical. Operation excludes supplier-only operational claims. Pilot includes tests. Family-only evidence stays separate. Integrators name the platform. No certification or endorsement is implied.',robots};
   catalogue.set(model,result);return result;
 }
-const priceText=r=>{
-  const s=r['Price / availability']||'';
-  if(/robot.as.a.service/i.test(s))return 'RaaS · by enquiry';
-  if(/no verified current retail price/i.test(s))return 'Price unverified';
-  // Never strip a payment interval, seller qualification, target or deposit from an amount.
-  const reviewed={
-    1:['USD 20,000 purchase','USD 20,000 or USD 499/month'],
-    35:['114,629.28 EUR','Listing · 114,629.28 EUR'],
-    91:['EUR 35,823.14','Listing · EUR 35,823.14'],
-    138:['USD 13.5K for G1 base','Base · USD 13.5K'],
-    139:['USD 29,900 for H2','Base · USD 29,900'],
-    142:['EUR 124,182.12','Listing · EUR 124,182.12'],
-    151:['Basic from CNY 180,000','Basic from CNY 180,000'],
-    215:['USD 30,000 base model','Base · USD 30,000 (2025)'],
-    245:['EUR 114,629.28','Listing · EUR 114,629.28']
-  }[r.id];
-  if(reviewed&&s.includes(reviewed[0])&&(r.id!==1||s.includes('USD 499/month')))return reviewed[1];
-  if(/placeholder|no public price|lease is a target|does not name/i.test(s))return 'No confirmed price';
-  const listing=s.match(/Robots Europa \(retailer\) lists ((?:EUR|GBP) [\d,.]+)/);
-  if(listing)return 'Listing · '+listing[1];
-  if(/(?:USD|EUR|CNY|GBP|JPY|US\$|€|\$)\s?[0-9]/.test(s))return 'See price & terms ↗';
-  if(/contact|enquiry|quote/i.test(s))return 'By enquiry';
-  return 'Price undisclosed';
-};
 function photo(rb,priority=false){
   const i=rb.present?.image;
   return i?`<img src="${esc(rb.id===35&&i.fallback?i.fallback:i.src)}" loading="${priority?'eager':'lazy'}" decoding="async" width="${i.width}" height="${i.height}" alt="${esc(i.alt)}" title="${esc(i.credit)}">`:'<span class="rf-missing">Photo unavailable</span>';
@@ -90,24 +67,31 @@ export function storefront(model){
     const rb=model.robotById.get(p.id),n=p.cases.length,e=p.evidence;
     const count=p.family_cases.length;
     const target=p.family?'#rf-family':'#field-cases';
-    const price=p.family?'RaaS · price undisclosed':priceText(rb.record);
-    const description=p.family?'GXO contracted Digit as a service. The image shows Digit 5.':rb.record['Price / availability'];
+    // The short label never stands alone: the recorded text keeps the exact amount, currency, date, conditions and seller.
+    const price=p.family?'RaaS':priceLabel(p.id,rb.record['Price / availability']);
+    const terms=p.family?'GXO contracted Digit as a service. No price published.':rb.record['Price / availability'];
+    const notes=[
+      p.family?`<small><a href="${p.path}#rf-spec">Digit 5 pictured</a> · All generations counted</small>`:'',
+      e.vendors?`<small>${e.vendors} supplier-claimed, not counted as in operation</small>`:'',
+      !p.family&&count?`<a href="${p.path}#rf-family">${count} more at family level</a>`:''
+    ].filter(Boolean).join('');
     return `<article class="rf-card" data-model="${p.family?p.modelCount:n}" data-count="${n}" data-operating="${e.operation}" data-customer="${e.customer}">
 <a class="rf-open" href="${p.path}${p.family?target:''}"><span class="rf-photo">${photo(rb,i<3)}</span>
-<span class="rf-maker">${p.family?'Agility Robotics':esc(p.lab)}</span><strong class="rf-name">${esc(p.name)}</strong>
-<span class="rf-price" title="${esc(description)}">${esc(price)}</span></a>
-<a class="rf-stat" href="${p.path}${target}"><b>${n}</b> ${p.family?'family ':''}deployment ${n===1?'case':'cases'} <span aria-hidden="true">↗</span></a>
+<span class="rf-maker">${p.family?'Agility Robotics':esc(p.lab)}</span><strong class="rf-name">${esc(p.name)}</strong></a>
+${price?`<details class="rf-terms"><summary><span class="rf-price">${esc(price)}</span> <span class="rf-hint">Exact terms</span></summary><p>${esc(terms)}</p><a href="${p.path}#sources-checks">Sources</a></details>`:''}
+<a class="rf-stat" href="${p.path}${target}"><b>${n}</b> ${n===1?'case':'cases'}</a>
 <div class="rf-meter" aria-hidden="true">${Array.from({length:Math.max(1,list[0].cases.length)},(_,k)=>`<i class="${k<e.operation?'in-use':k<n?'logged':''}"></i>`).join('')}</div>
-<dl>${[['Reported in operation',e.operation],['Pilots & tests',e.trial],['Integrators naming it',p.integrators.length]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-${p.family?`<small><a href="${p.path}#rf-spec">Digit 5 pictured</a> · All generations counted</small>`:count?`<a href="${p.path}#rf-family">${count} more at family level</a>`:e.vendors?`<small>${e.vendors} with supplier claims of operation</small>`:''}</article>`;
+<dl>${[['Reported in operation',e.operation],['Pilots',e.trial],['Integrators',p.integrators.length]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+${notes}</article>`;
   }).join('');
-  return `<section class="rf-store" id="robot-index"><div class="rf-toolbar"><h2>${list.length} humanoids</h2><a href="/humanoids/#compare">Compare models ↗</a><label hidden id="rf-filter">Show <select><option value="all">Most deployment cases first</option><option value="operating">Reported in operation</option><option value="customer">With customer confirmation</option><option value="model">With model evidence</option></select></label></div>
-<p class="rf-caption">Cases include plans and trials. Green marks reported operation. Digit is shown as a family. Other counts refer to individual models. <a href="#rf-method">How to read this</a></p>
-<div class="rf-grid">${cards}</div><button hidden class="rf-more" type="button">Show more models</button><span class="rf-tally" role="status"></span>
-<details id="rf-method"><summary>How to read these numbers</summary><p>${esc(robotIndex(model).method)} The Digit card counts each case once across generations. Its profile separates family evidence from records specific to Digit 5. Counts describe catalogue coverage. Zero means no matching evidence here. A case may span several sites or units. A supplier claim alone does not establish operation. Ties use operation, then customer reports, then catalogue ID. Prices are indications only. Check the version, seller, date and conditions on the profile.</p></details></section>`;
+  return `<section class="rf-store" id="robot-index"><div class="rf-toolbar"><h2>${list.length} models</h2><a href="/humanoids/#compare">Compare</a><label hidden id="rf-filter">Show <select><option value="all">Most cases</option><option value="operating">Reported in operation</option><option value="customer">Customer confirmed</option><option value="model">Model-level cases</option></select></label></div>
+<p class="rf-caption">Counts include pilots and announced plans. Green = reported in operation: the highest stage on record, not necessarily current. Supplier-only claims are separate. <a href="/method/#model-cards">Method</a></p>
+<div class="rf-grid">${cards}</div><button hidden class="rf-more" type="button">Show more models</button><span class="rf-tally" role="status"></span></section>`;
 }
 
 export const serviceLinks = `<div class="rf-services"><a href="/robot-deployment-report/">Request a deployment report ↗</a><a href="/industrial-diversification/">Request a diversification report ↗</a><a href="/planner/">Planner</a></div>`;
+// The home hero names the two reports only: Planner is already in the navigation above it.
+export const heroLinks = `<div class="rf-services"><a href="/robot-deployment-report/">Deployment report</a><a href="/industrial-diversification/">Diversification report</a></div>`;
 const fact=(k,v)=>`<div><dt>${esc(k)}</dt><dd>${esc(v||'Not documented')}</dd></div>`;
 const groups=[
   ['Body & movement',['Platform / mobility','Walk (km/h)','Run (km/h)']],

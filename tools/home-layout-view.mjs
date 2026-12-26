@@ -95,10 +95,6 @@ function renderDatabase(data) {
           <p class="db-intro">All public catalogue records are free, including full deployment details.</p>
           <p class="lbl db-note" id="db-note">Missing information stays marked as unknown. Deployment records describe sourced claims; a listing is not independent confirmation.</p>
           <div class="db-links"><a href="/agents/">Use the catalogue with your agents →</a><a href="/method/">Understand the evidence →</a></div>
-          <div class="db-legend" id="db-legend">
-            <p><b>Dates.</b> Source publication, fact and review dates have different meanings. Each category shows its own data date; an export is not a new check.</p>
-            <p><b>Deployment status.</b> In operation, pilot or trial, announced and unconfirmed are kept separate. A demonstration, a contract or a manufacturer claim does not establish operation.</p>
-          </div>
         </div>
       </div>
       <div class="db-panel" id="db-panel" role="tabpanel" aria-live="polite"></div>
@@ -114,9 +110,5 @@ export function applyHomeLayout(html, data, version) {
     if (!section.test(html)) throw new Error(`Home layout missing ${id}`);
     html = html.replace(section, () => content);
   }
-  // Keep the method section and refresh its historical hard-coded figures and dates.
-  const dates = data.models.map((m) => m.chk.date).filter(Boolean).sort();
-  html = html.replace(/(<dt>Where does it come from\?<\/dt><dd>)[\s\S]*?(<\/dd>)/, (_, open, close) => `${open}From Integrarobot’s humanoid catalogue. Each record links its available sources and review date. Recorded reviews range from ${esc(dates[0])} to ${esc(dates.at(-1))}.${close}`);
-  html = html.replace(/(<dt id="q-rows">)[\s\S]*?(<\/dt><dd id="a-rows">)[\s\S]*?(<\/dd>)/, (_, a, b, c) => `${a}Why ${data.humanoidSummary.records} records?${b}The catalogue counts ${data.humanoidSummary.records} identified robot models. Entries whose scope is uncertain are listed separately on the Humanoids page. Source records, software and duplicate identities are not additional robot models.${c}`);
   return html;
 }
