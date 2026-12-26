@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261226-1245-companies-directorio-unificado",
+  "tarea": "Primer corte del directorio unificado Companies: fabricantes de robots, fabricantes de componentes e integradores",
+  "origen": "Javier, con PASS independiente de Codex sobre 272ebe652e0fc166daf435efe069b1e2e9f134e7",
+  "fecha": "2026-12-26T12:45:49+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "/companies/ reúne los tres roles sobre las 974 fichas y direcciones existentes, con filtros combinables de rol, alcance del integrador, país y familia, y una búsqueda",
+    "Con Component maker, un código de producto solo muestra a quien consta como fabricante de ese producto en la familia elegida",
+    "Fabricantes históricos, productos discontinuados y roles sin fuente de fabricante clasificada van rotulados aparte; un modelo sin confirmar se presenta como previsto",
+    "Cuentan los integradores de cualquier robot con su alcance humanoide a la vista: 52 documentado, 1 otra robótica y 3 sin confirmar",
+    "Enlaces desde la portada, Components e Integrators"
+  ],
+  "urls": [
+    {
+      "etiqueta": "Companies",
+      "url": "https://whyhumanoid.com/companies/"
+    },
+    {
+      "etiqueta": "PR 1153",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1153"
+    },
+    {
+      "etiqueta": "CI del SHA aprobado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51939260597"
+    },
+    {
+      "etiqueta": "Publicación en Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/51942654516"
+    }
+  ],
+  "despliegue": [
+    "PR 1153 fusionado en 770dce4506e5cb44482b2b77b2fd8d2d268ba33b, con el mismo árbol que el SHA aprobado y su CI en verde",
+    "GitHub Pages publicó ese commit el 26/12/2026 a las 12:44 (Madrid)",
+    "Sin cambios en maestro, datos, Worker, D1, Status ni permisos"
+  ],
+  "verificaciones": [
+    "999 de 999 páginas y recursos servidos idénticos al commit, incluidas todas las fichas de empresa, salvo las metaetiquetas «agent:» que añade el borde de Cloudflare",
+    "Web real a 320, 390 y 1280 px, con y sin JavaScript: 225 comprobaciones sin fallos, incluidos los enlaces desde portada, Components e Integrators",
+    "Fichas reales de Schaeffler, Fagor, RealSense, SynTouch, PokeBot y Bumerania a 390 y 1280 px, sin desbordamiento ni errores de script",
+    "Cruces de rol, alcance, familia y código en producción con el resultado esperado"
+  ],
+  "pendientes": [
+    "Seis integradores que solo constan en Other Robots siguen sin ficha: MTS Tech, Columbia/Okura, DesignHawk Innovations, Wick AG, Formic y Vicosystems",
+    "Posibles identidades duplicadas sin fusionar: Kodiak y Kodiak AI, Leju y Leju Robotics, X Square y X Square Robot, Robotera y Star Era"
+  ],
+  "siguiente_accion": "Codex verifica producción de forma independiente. Javier decide si se crean las seis fichas y si se revisan los posibles duplicados"
+}
