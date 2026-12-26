@@ -151,6 +151,8 @@ jobs:
         run: node --no-warnings --test tools/test-nvidia-robotics.mjs tools/test-tesla-robotics.mjs
       - name: Company search and populated key facts across the public profiles
         run: node --no-warnings --test tools/test-company-search.mjs tools/test-home-search.mjs tools/test-company-key-facts.mjs
+      - name: Companies (roles from records, product matches that prove manufacture, permanent addresses, links both ways)
+        run: node --no-warnings --test tools/test-companies.mjs
       - name: Deployment Scope source links (HTTP label, escaping) in the rendered app
         run: node --no-warnings --test tools/test-deployment-scope-source.mjs
       - name: API tests
@@ -166,6 +168,8 @@ jobs:
         run: node tools/verify-actuation.mjs
       - name: RoboBuilder profile and entry links (four widths, with and without JavaScript)
         run: node tools/verify-robobuilder.mjs
+      - name: Companies directory and profiles in a real browser (320, 390 and 1280 px, filters, published CSP, no JavaScript)
+        run: node tools/verify-companies.mjs
       - name: Tactile sensing supply chain in a real browser (four widths, every card from both branches, shared node, deep links, keyboard, reset, no JavaScript, entry links)
         run: node tools/verify-tactile.mjs
       - name: Battery supply chain in a real browser (four widths, every card from both scopes, deep links, keyboard, reset, no JavaScript, entry links)

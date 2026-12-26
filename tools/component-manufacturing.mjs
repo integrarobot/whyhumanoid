@@ -117,6 +117,9 @@ function cardHtml(p, pathOf) {
 </article>`;
 }
 
+// The same cards on the page of the company that makes the products (tools/companies-view.mjs).
+export const renderCompanyProfiles = (profiles, { pathOf }) => profiles.map((p) => cardHtml(p, pathOf)).join('\n');
+
 const options = (values, all) => `<option value="">${esc(all)}</option>${values.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}`;
 
 // The compact section near the top of /components/. Readable without JavaScript: grouped by maker in closed <details>;
