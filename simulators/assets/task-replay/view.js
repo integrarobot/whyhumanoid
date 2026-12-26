@@ -4,6 +4,7 @@
 // Without WebGL the 2D plan and every text remain. The viewer tears itself down when its host leaves the document.
 import * as T from '../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/addons/GLTFLoader.js';
+import { cargoUI, installCargo } from './cargo.js';
 import { VISUAL_MODELS, checkScene, label, ledger, localVariant, path, pathLength, physicalTests, testText, turnRadius, validateScene } from './model.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -55,6 +56,7 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
       <p class="tr-lang"><span class="lbl">${esc(t('language'))}:</span> <button type="button" class="btn ghost" data-lang="en" aria-pressed="${lang === 'en'}">English</button> <button type="button" class="btn ghost" data-lang="es" aria-pressed="${lang === 'es'}">Español</button></p>
       <dl class="db-kv"><dt>${esc(t('task'))}</dt><dd>${esc(scene.task.title)}</dd><dt>${esc(t('option'))}</dt><dd>${esc(scene.option.title)}</dd><dt>${esc(t('configuration'))}</dt><dd>${esc(scene.option.configuration)}</dd><dt>${esc(t('robot_class'))}</dt><dd>${esc(t(scene.robot_class))}</dd><dt>${esc(t('pattern'))}</dt><dd>${esc(t(scene.pattern))}</dd><dt>${esc(t('visual_model'))}</dt><dd>${model ? `${esc(model.name)} · ${esc(model.authors)} · <a href="/simulators/assets/models/${esc(scene.visual_model)}/LICENSE.txt">${esc(model.licence)}</a>. ${esc(t('model_note'))}` : esc(t('generic'))}</dd></dl>
       <p class="tr-check" role="status"><b>${esc(t(check.status))}</b></p>${issues.length ? `<ul class="tr-conflicts">${issues.map((c) => `<li>${esc(t('c_' + c.kind, { label: c.label, point: c.point }))}</li>`).join('')}</ul>` : ''}
+      ${mode === 'example' ? cargoUI(lang === 'es') : ''}
       <div class="tr-stage" style="width:100%;min-height:120px"></div>
       <p class="tr-controls"><button type="button" class="btn" data-play${check.playable ? '' : ' disabled'}>${esc(t('play'))}</button> <button type="button" class="btn ghost" data-pause>${esc(t('pause'))}</button> <button type="button" class="btn ghost" data-restart>${esc(t('restart'))}</button>
       <label>${esc(t('orbit'))} <input type="range" min="-180" max="180" value="30" data-orbit></label> <label>${esc(t('tilt'))} <input type="range" min="15" max="85" value="50" data-tilt></label></p>
@@ -144,7 +146,7 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
   function stage(box, scene, check) {
     const host = box.querySelector('.tr-stage'), stepEl = box.querySelector('.tr-step');
     const setStep = (k) => { const txt = t(k); if (stepEl.textContent !== txt) stepEl.textContent = txt; };
-    const fallback = () => { host.innerHTML = `<p class="notice">${esc(t('no_webgl'))}</p>`; box.querySelectorAll('[data-play],[data-pause],[data-restart],[data-orbit],[data-tilt]').forEach((el) => { el.disabled = true; }); };
+    const fallback = () => { box.querySelector('[data-cargo]')?.remove(); host.innerHTML = `<p class="notice">${esc(t('no_webgl'))}</p>`; box.querySelectorAll('[data-play],[data-pause],[data-restart],[data-orbit],[data-tilt]').forEach((el) => { el.disabled = true; }); };
     let renderer;
     try { renderer = new T.WebGLRenderer({ antialias: true }); } catch { fallback(); setStep(check.playable ? 's_start' : 's_blocked'); return { destroy() {} }; }
     host.append(renderer.domElement);
@@ -200,6 +202,7 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
     box.querySelector('[data-pause]').addEventListener('click', () => { playing = false; });
     box.querySelector('[data-restart]').addEventListener('click', () => { time = 0; last = null; playing = check.playable; dirty = true; });
     orbit.addEventListener('input', () => { dirty = true; }); tilt.addEventListener('input', () => { dirty = true; });
+    const cargo = mode === 'example' ? installCargo(box, item, lang === 'es', dispose, () => { dirty = true; }) : null;
     const resize = new ResizeObserver(() => { dirty = true; }); resize.observe(host);
     renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); destroy(); fallback(); });
     function pose() {
@@ -217,6 +220,7 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
       }
       const carried = time >= 2 && time <= move + 2;
       item.position.set(p.x, carried ? (mobile ? (cls === 'amr' ? 0.48 : 0.9) : 0.35) : 0.15, p.z);
+      cargo?.pose(camera, p, carried, cls === 'humanoid', Number(orbit.value), Number(tilt.value));
       box.dataset.time = time.toFixed(2);
       setStep(!check.playable ? 's_blocked' : time < 2 ? 's_start' : time <= move + 2 ? 's_move' : time < end ? 's_end' : 's_done');
     }
@@ -232,7 +236,7 @@ export function mount(root, input, { language = 'en', mode = 'frozen', releaseId
       }
       pose(); renderer.render(scene3, camera);
     });
-    function destroy() { if (closed) return; closed = true; resize.disconnect(); renderer.setAnimationLoop(null); dispose(scene3); renderer.dispose(); renderer.domElement.remove(); }
+    function destroy() { if (closed) return; closed = true; cargo?.destroy(); resize.disconnect(); renderer.setAnimationLoop(null); dispose(scene3); renderer.dispose(); renderer.domElement.remove(); }
     return { destroy, state: () => ({ time, playing, end }) };
   }
 

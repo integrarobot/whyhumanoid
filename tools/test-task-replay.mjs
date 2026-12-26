@@ -170,3 +170,27 @@ test('visual models are exactly the verified local models, with their licences',
     assert.ok(readFileSync(new URL(`../simulators/assets/models/${id}/LICENSE.txt`, import.meta.url)).length > 0, id);
   }
 });
+
+test('example loads (26 Dec 2026): pinned NVIDIA SimReady GLB with licence and audit, example mode only, no USD originals in the repository', async () => {
+  const { createHash } = await import('node:crypto');
+  const { readdirSync, statSync } = await import('node:fs');
+  const sha = (p) => createHash('sha256').update(readFileSync(new URL(p, import.meta.url))).digest('hex');
+  const audit = JSON.parse(readFileSync(new URL('./simready/audit.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(audit).sort(), ['box', 'crate']);
+  for (const item of Object.values(audit)) {
+    assert.equal(sha(`../simulators/assets/task-replay/cargo/${item.glb}`), item.sha256GLB);
+    assert.equal(item.license, 'CC-BY-4.0'); assert.deepEqual(item.unresolved, []);
+    assert.match(item.source, /^https:\/\/huggingface\.co\/datasets\/nvidia\/simready-assets\/tree\/c87614185fef57102b9c9dc1d44b5fa7a2a5d844\//);
+  }
+  assert.equal(sha('../simulators/assets/task-replay/cargo/LICENSE.txt'), audit.box.licenseHash);
+  assert.deepEqual(readdirSync(new URL('../simulators/assets/task-replay/cargo/', import.meta.url)).sort(), ['LICENSE.txt', 'box.glb', 'crate.glb']);
+  const usd = []; const walk = (d) => { for (const n of readdirSync(d)) { if (['node_modules', '.git'].includes(n)) continue; const p = `${d}/${n}`; if (statSync(p).isDirectory()) walk(p); else if (/\.usd[ac]?$/i.test(n)) usd.push(p); } };
+  walk(new URL('..', import.meta.url).pathname.replace(/\/$/, ''));
+  assert.deepEqual(usd, [], 'USD originals stay outside the repository');
+  const view = readFileSync(new URL('../simulators/assets/task-replay/view.js', import.meta.url), 'utf8');
+  assert.equal((view.match(/mode === 'example' \? (cargoUI|installCargo)\(/g) ?? []).length, 2, 'cargo only in example mode');
+  const cargo = readFileSync(new URL('../simulators/assets/task-replay/cargo.js', import.meta.url), 'utf8');
+  assert.match(cargo, /no se usan ni se validan/); assert.match(cargo, /are not used or validated/);
+  assert.doesNotMatch(cargo + readFileSync(new URL('./simready/README.md', import.meta.url), 'utf8'), /—|crucial/i);
+  assert.doesNotMatch(cargo, /fetch\(|XMLHttpRequest|sendBeacon|localStorage/);
+});

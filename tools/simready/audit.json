@@ -1,0 +1,94 @@
+{
+  "box": {
+    "package": "simready.hf.nvidia.simready-assets.box_cube_a06.2026.10.09_203510499247",
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/box_cube_a06",
+    "usd": "box_cube_a06/simready_usd/sm_box_cube_a06_01.usd",
+    "sha256USD": "41e007bc2edee6ac3959d354331eed725c7f0eafcc0e74c5f2b41d8a52f48a2e",
+    "license": "CC-BY-4.0",
+    "licenseHash": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "files": 41,
+    "bytes": 15439067,
+    "bom": 35,
+    "layers": 15,
+    "assets": 7,
+    "unresolved": [],
+    "rigidBody": true,
+    "usdAuthoredOnly": {
+      "/RootNode/Geometry/sm_box_cube_a06_obj_00/sm_box_cube_a06_mesh_00": {
+        "physics:approximation": "sdf",
+        "physics:centerOfMass": "(0.012643794, -0.009304044, -0.0035636898)",
+        "physics:diagonalInertia": "(0.1333034, 0.15462199, 0.16790605)",
+        "physics:mass": "1.5242820978164673",
+        "physics:principalAxes": "(1, 0, 0, 0)"
+      },
+      "/RootNode/PhysicsMaterials/physics_mat_opaque__cardboard__unique_box_cube_a": {
+        "physics:density": "689.0",
+        "physics:dynamicFriction": "0.699999988079071",
+        "physics:restitution": "0.4000000059604645",
+        "physics:staticFriction": "0.699999988079071"
+      },
+      "/RootNode/PhysicsMaterials/physics_mat_opaque__cardboard__unique_border_a": {
+        "physics:density": "689.0",
+        "physics:dynamicFriction": "0.699999988079071",
+        "physics:restitution": "0.4000000059604645",
+        "physics:staticFriction": "0.699999988079071"
+      },
+      "/RootNode/PhysicsMaterials/physics_mat_opaque__nylon__unique_tape_decal_a": {
+        "physics:density": "900.0",
+        "physics:dynamicFriction": "0.44999998807907104",
+        "physics:restitution": "0.11999999731779099",
+        "physics:staticFriction": "0.5"
+      }
+    },
+    "xyzGLBmetres": [
+      0.4131849706172943,
+      0.41766566038131714,
+      0.4135724604129791
+    ],
+    "triangles": 7240,
+    "vertices": 4482,
+    "glb": "box.glb",
+    "glbBytes": 134836,
+    "sha256GLB": "d5baa82afecb84443a44b8188a7e803a26937cf53b587e12087e5c3522a4d0d8"
+  },
+  "crate": {
+    "package": "simready.hf.nvidia.simready-assets.storage_crate_plasticBlack_a01.2026.12.10_233142204575",
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/storage_crate_plasticBlack_a01",
+    "usd": "storage_crate_plasticBlack_a01/simready_usd/sm_storage_crate_plasticBlack_a01_01.usda",
+    "sha256USD": "c0e3e6129d08a9dd0033fc3c91d408e90f0db8250f9bf1a5e4bccec51a0cd58c",
+    "license": "CC-BY-4.0",
+    "licenseHash": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "files": 41,
+    "bytes": 74923936,
+    "bom": 30,
+    "layers": 12,
+    "assets": 4,
+    "unresolved": [],
+    "rigidBody": true,
+    "usdAuthoredOnly": {
+      "/RootNode/Geometry/base_01_obj_00/base_01_mesh_00": {
+        "physics:approximation": "convexDecomposition",
+        "physics:centerOfMass": "(-0.0000716016, -0.00012754565, 0.10281008)",
+        "physics:diagonalInertia": "(0.1488679, 0.07486417, 0.18855454)",
+        "physics:mass": "2.8053407669067383",
+        "physics:principalAxes": "(1, 0, 0, 0)"
+      },
+      "/RootNode/PhysicsMaterials/physics_mat_m_opaque__plastic__storage_crate_plastic_black_a01": {
+        "physics:density": "950.0",
+        "physics:dynamicFriction": "0.4000000059604645",
+        "physics:restitution": "0.4000000059604645",
+        "physics:staticFriction": "0.4000000059604645"
+      }
+    },
+    "xyzGLBmetres": [
+      0.4017561376094818,
+      0.22689691372215748,
+      0.6014500856399536
+    ],
+    "triangles": 43934,
+    "vertices": 22970,
+    "glb": "crate.glb",
+    "glbBytes": 724152,
+    "sha256GLB": "dde7fcae93b8d07670dea89e0d6dd82342370f02f0de613968d347b406604602"
+  }
+}

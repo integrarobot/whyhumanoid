@@ -112,6 +112,7 @@ try {
     await page.waitForSelector('.tr canvas, .tr .notice');
     await page.waitForTimeout(400);
     const text = await page.locator('#pl-replay').innerText();
+    check(await page.locator('[data-cargo]').count()===0, `${w}px: no catalog on issued scenes`);
     const raw = await page.locator('#pl-replay').textContent();
     check(raw.includes(`release ${rel.id}`) && raw.includes('Your Planner edits do not change it'), `${w}px: frozen with release ${rel.id}`);
     check(text.includes('not a physical simulation') && text.includes('no cycle time'), `${w}px: conceptual terms shown`);
@@ -163,20 +164,68 @@ try {
     check((await page.locator('.tr h3').first().innerText()) === 'Simulación conceptual de la tarea' && (await page.locator('.tr').getAttribute('lang')) === 'es', `${w}px: Spanish`);
     if (w === 390 && shots) await page.screenshot({ path: `${shots}/replay-frozen-390-es.png`, fullPage: true });
     // Example: humanoid mobile transfer with the verified visual model, and the cobot station.
-    await go(page, `planner/${A.caseId}/replay/example?lang=es`);
+    const requestsBefore = glbRequests.filter(p => p.includes('/cargo/')).length;
+    await go(page, `planner/${A.caseId}/diagnostic`);
+    await page.locator('#pl-replay-links a[href$="/example"]').click();
+    await page.locator('.tr [data-lang="es"]').click();
     await page.waitForSelector('.tr canvas');
+    check(glbRequests.filter(p => p.includes('/cargo/')).length === requestsBefore, `${w}px: cargo not loaded until selected`);
+    async function loadCargo(name) {
+      await page.selectOption('[data-package]', name);
+      await page.waitForSelector(`[data-loaded="${name}"]`, {timeout:8000});
+      await page.waitForTimeout(400);
+      check(await overflow(page)<=0 && await page.locator('[data-close]').isChecked(), `${w}px: ${name} visible, close-up enabled`);
+    }
+    async function capture(name) {
+      if (!shots) return;
+      await page.evaluate(()=>window.scrollTo(0,0)); await page.waitForTimeout(400);
+      const clip=await page.evaluate(()=>{
+        const r=document.querySelector('[data-cargo]').getBoundingClientRect();
+        return {x:r.left+scrollX,y:r.top+scrollY,width:r.width,height:document.querySelector('.tr-step').getBoundingClientRect().bottom-r.top+12};
+      });
+      await page.screenshot({path:`${shots}/${name}-${w}.png`,clip,fullPage:true});
+    }
+    await loadCargo('crate');
+    check((await page.innerText('[data-message]')).includes('402 × 601 × 227'), `${w}px: original tote scale`);
+    check((await page.innerText('[data-message]')).includes('Faltan medidas reales') && (await page.innerText('[data-message]')).includes('Prueba el agarre y la retención'), `${w}px: missing site data and the next physical test are stated`);
+    check((await page.innerText('[data-physics]')).includes('no se usan ni se validan') && (await page.innerText('[data-physics]')).includes('Sin simulación en Isaac'), `${w}px: visual GLB kept apart from the physical USD`);
+    check(await page.locator('[data-cargo] a[href$="/cargo/LICENSE.txt"]').count() === 1 && (await page.getAttribute('[data-cargo] [data-source]', 'href')).endsWith('/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/storage_crate_plasticBlack_a01'), `${w}px: attribution, licence and pinned source`);
+    await page.click('[data-play]');
+    await page.waitForFunction(()=>Number(document.querySelector('.tr').dataset.time)>2.4);
+    await page.click('[data-pause]');
+    await capture('transfer');
+    await page.click('[data-cargo] summary');
+    const mm=page.locator('[data-mm]');
+    await mm.nth(0).fill('470');
+    check((await page.innerText('[data-message]')).includes('Introduce las tres'), `${w}px: incomplete dimensions fall back`);
+    await mm.nth(1).fill('600');await mm.nth(2).fill('300');
+    check((await page.innerText('[data-message]')).includes('470 × 600 × 300'), `${w}px: visual resize`);
+    await page.click('[data-natural]');
+    await page.selectOption('[data-package]','');
+    check(await page.locator('[data-detail]').isHidden(), `${w}px: proxy restored`);
     await page.waitForTimeout(1500);
     check((await page.locator('.tr').textContent()).includes('Ejemplo sintético'), `${w}px: synthetic example labelled`);
     check(glbRequests.includes('simulators/assets/models/eve_r3/eve_r3.glb') && (await page.locator('.tr a[href$="eve_r3/LICENSE.txt"]').count()) === 1, `${w}px: verified EVE R3 model with its licence`);
     if (w === 1280 && shots) { await page.click('.tr [data-play]'); await page.waitForTimeout(4000); await page.locator('.tr-stage').screenshot({ path: `${shots}/replay-example-transfer-1280.png` }); }
     await page.click('[data-ex="station"]');
+    if(await page.getAttribute('.tr','lang')!=='es') await page.click('.tr [data-lang=es]');
     await page.waitForTimeout(300);
     check((await page.locator('.tr').innerText()).includes('Brazo colaborativo'), `${w}px: second robot class from the same viewer`);
     check(await overflow(page) <= 0, `${w}px: example without page overflow`);
+    await loadCargo('box');
+    check((await page.innerText('[data-message]')).includes('413 × 414 × 418'), `${w}px: carton dimensions`);
+    await capture('station');
+    await page.selectOption('[data-package]','');
+    await page.route('**/cargo/crate.glb',r=>r.abort());
+    await page.selectOption('[data-package]','crate');
+    await page.waitForFunction(()=>document.querySelector('[data-message]').textContent.includes('conserva el bloque'));
+    await page.unroute('**/cargo/crate.glb');
+    check(await page.locator('[data-close]').isDisabled(), `${w}px: GLB error uses proxy`);
     // P1-5: replacing the scene right after an edit drops the pending update.
     await openEditor(page);
     await page.fill('[data-p="envelope.reach"]', '0.3');
     await page.click('[data-ex="transfer"]');
+    if(await page.getAttribute('.tr','lang')!=='es') await page.click('.tr [data-lang=es]');
     await page.waitForTimeout(700);
     check((await page.locator('.tr').textContent()).includes('Ejemplo sintético') && !(await page.locator('.tr-origin').textContent()).includes('solo en este navegador') && await page.locator('.tr-conflicts').count() === 0, `${w}px: replacing the scene right after an edit is not overwritten by the pending update`);
     await page.click('[data-ex="station"]'); await page.waitForTimeout(300);

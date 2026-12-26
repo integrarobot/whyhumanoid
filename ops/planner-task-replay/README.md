@@ -68,6 +68,21 @@ The scene never carries or derives cycle times, throughput, capacity, payload, s
   - The operator release form gets a JSON field with "Insert the synthetic example" and "Preview", plus the reason and the pending measurements for an absence.
 - **PDF.** A chapter in the report language: terms, task, option, class, model, area, check result, ledger, physical tests and the private link. The link is `https://whyhumanoid.com/app/#planner/<case>/replay/<release>`, with `?lang=es` for Spanish reports. It carries no geometry. Without a scene the PDF does not change.
 
+## Example loads: NVIDIA SimReady (26 December 2026)
+
+Javier asked for realistic objects. Codex prepared the prototype and verified it (Drive bundle, SHA-256 `04bb3519…8850`). It is integrated over `7282182b`.
+
+- **Where they appear.** Only in the synthetic examples (`#planner/<case>/replay/example`): a cardboard box (`box_cube_a06`, about 413 × 414 × 418 mm) and a plastic crate (`storage_crate_plasticBlack_a01`, about 402 × 601 × 227 mm). They never appear on the frozen scene of a report. They change no report, no case record and no D1 table.
+- **The files.** Two GLB files (135 KB and 724 KB) in `simulators/assets/task-replay/cargo/`, with the CC BY 4.0 licence text. Each is downloaded only when its load is selected.
+- **Credit.** The interface credits NVIDIA SimReady, links the pinned revision and the licence, and says that the materials are simplified.
+- **Provenance.** `tools/simready/` holds the audit, `USD.sha256`, the file listings, the download, conversion and validation scripts, and the regeneration procedure. The roughly 90 MB of USD originals stay outside the repository.
+- **Dimensions, zoom and playback.**
+  - The user can enter the three outer dimensions in mm, from 50 to 1500. This is a local visual scale that may distort details and is cleared on every change of example, language or layout.
+  - With incomplete or out-of-range values the original size is shown. When the download fails, the block is kept.
+  - Close-up, play, pause and restart work as in the rest of the viewer.
+- **Missing data and the next physical test.** Without measurements, the viewer says that site measurements are missing. It always says that the layout check does not include the load, and that grip and retention must be tested with the real load before moving it. The next test, per the bundle: measure the loaded package, its mass, centre of gravity, deformation and clearances; then test grip, retention and release with the real part in a guarded cell under technical supervision.
+- **Visual GLB versus physical USD.** The GLB represents geometry only. The physical properties in the USD originals (mass, collision approximation, friction) are recorded in `audit.json` as the source authored them. They are not used and not validated. No Isaac run, grasp, collision, performance or safety result is implied.
+
 ## Tests
 
 - `node --no-warnings --test tools/test-task-replay.mjs` (in CI, 12 tests). Besides the contract, ledger, labels and verified models, it covers the negative cases of review R1:
@@ -109,6 +124,7 @@ The scene never carries or derives cycle times, throughput, capacity, payload, s
 - **Autonomous diagnostic flow.** It states the justified absence and never generates a scene. A scene needs authorised site measurements.
 - **Operator view with a real passkey.** It is not covered. The browser check does not sign in as an operator, because that would need a real passkey ceremony, and authentication is unchanged. The operator flow is tested through the real routes with the synthetic operator session of `server/test/helpers.js` (`operatorSignIn`): saving, final check, PDF generation and delivery, with a scene, with an absence and with every refusal. The form fields and the "Preview" button have not been exercised in a browser.
 - **Worker deployment.** It needs Javier's authorised Mac; this branch does not deploy anything.
+- **SimReady loads.** Not on frozen scenes or in the PDF, and no Isaac or USD physics, until a separate decision.
 - **Queue calculation.** The Envases del Tajo case is second phase and not included.
 - **Return after sign-in.** A signed-out visitor sees nothing. Returning to the deep link after sign-in follows the app's existing behaviour, which this change does not alter.
 
