@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261228-0624-maestro-recuperacion-navidad",
+  "tarea": "Revisión del maestro y recuperación del radar tras Navidad",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid",
+  "fecha": "2026-12-28T06:24:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Leídas75pestañas y71cabeceras nativas;0diferencias editoriales contra el último propietario publicado,860oscilaciones financieras excluidas.",
+    "Verificadas12proyecciones públicas,273registros CE, AtlasDatasets y47campos de una evidencia china mediante maestro/REST/MCP.",
+    "Recuperadas28propuestas completas de Grok y conservadas como pendientes de originales; un duplicado manual de UBTECH retenido frente a la entrada emparejada. TheLoop ya consta en Software y se cierra solo esa parte del assessment.",
+    "AIM20páginas/383identidades exactas; dos nuevas piezas no robóticas excluidas.21fuentes registradas; cuatro diferencias técnicas y contraste mensual pendientes.",
+    "Cero escrituras nativas, importaciones, Worker, fusiones o cambios de producción.",
+    "Recibido además anticipo estructurado del28con8propuestas, sin atribuirlo a la entrega habitual de10:45–11:15. No se declaran verificadas ni publicadas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Agentes",
+      "url": "https://whyhumanoid.com/agents/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: revisión de solo lectura y propuesta documental. No publicación nueva de producto ni cambios en producción."
+  ],
+  "verificaciones": [
+    "Fuente23dic18:17:46.708UTC,75pestañas/71cabeceras exactas.",
+    "857evidencias publicadas,227entradasSoftware,444componentes y273humanoides conservados en el corte, sin repetir importaciones.",
+    "Cálculo propio:1736/2190=79.2694%, redondeado79.27%, es evaluación de simulación, no tasa física.",
+    "28aportes recuperados sin atribuirles verificación independiente, envío o publicación."
+  ],
+  "pendientes": [
+    "Gaslini mantieneHOLD; no alterar la cola ni iniciar ejecución cloud/local.",
+    "Las nuevas propuestas requieren contraste original por identidad, modelo, fase y denominador antes de un plan.",
+    "Cuatro fuentes técnicas tienen huella distinta y comparación semántica pendiente; TheRobotReport sigue sin baseline mensual.",
+    "Fusión de este cierre documental sujeta a aprobación expresa de Javier conforme a AGENTS23dic; no se ejecuta."
+  ],
+  "siguiente_accion": "Reutilizar estos recibos en el pase habitual15:00Madrid. Respetar turnos y nuevos permisos de producción; preparar cambios concretos y revisar antes de solicitar aplicación. No contactos ni comandos físicos."
+}
