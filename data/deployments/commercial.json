@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 410,
+  "cases": 411,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -38563,6 +38563,32 @@
    "status_detail": "Pilot",
    "status_as_of": "2026-10-16",
    "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_gb_gaslini_genoa",
+   "outcome": null,
+   "path": "/deployments/gb-gaslini-genoa/",
+   "organisations": [
+    {
+     "id": "org_gaslini",
+     "name": "IRCCS Istituto Giannina Gaslini",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Generative Bionics"
+   ],
+   "robots": [],
+   "countries": [
+    "Italy"
+   ],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2026-12-16",
+   "reported_by": "vendor_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []
