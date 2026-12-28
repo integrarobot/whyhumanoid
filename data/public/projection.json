@@ -1,8 +1,8 @@
 {
  "version": 1,
- "snapshot": "2026-12-28T19:27:23.896Z",
+ "snapshot": "2026-12-28T20:38:01.291Z",
  "totals": {
-  "records": 859,
+  "records": 862,
   "deployments": 411,
   "organisations": 292
  },
@@ -10,7 +10,7 @@
   "min_cell": 3,
   "by_status": {
    "op": 111,
-   "pilot": 349,
+   "pilot": 352,
    "ann": 128,
    "unc": 271
   },
@@ -21,7 +21,7 @@
    },
    {
     "key": "automotive_manufacturing",
-    "records": 110
+    "records": 113
    },
    {
     "key": "manufacturing",
@@ -223,7 +223,7 @@
    },
    {
     "key": "United States",
-    "records": 219
+    "records": 222
    },
    {
     "key": "Germany",
@@ -329,7 +329,7 @@
    },
    {
     "key": "2026",
-    "records": 536
+    "records": 539
    },
    {
     "key": "other",
@@ -4872,11 +4872,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 4,
+    "pilot": 7,
     "ann": 2,
     "unc": 0
    },
-   "records": 6,
+   "records": 9,
    "organisation": {
     "company": "org_hyundai_motor_group",
     "name": "Hyundai Motor Group"
@@ -14806,7 +14806,7 @@
    "name": "Boston Dynamics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 72
+    "maker": 75
    },
    "countries": [],
    "robots": [
@@ -14815,10 +14815,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 72,
+    "records": 75,
     "status": {
      "op": 11,
-     "pilot": 14,
+     "pilot": 17,
      "ann": 12,
      "unc": 35
     },
@@ -14881,6 +14881,24 @@
       "records": 19
      },
      {
+      "name": "Hyundai Motor Group",
+      "company": "org_hyundai_motor_group",
+      "robot_recorded": "Boston Dynamics Atlas",
+      "robot": 16,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 7,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 9
+     },
+     {
       "name": "Commercial Stretch customers (aggregate cohort)",
       "company": "org_stretch_commercial_customer_cohort",
       "robot_recorded": "Boston Dynamics Stretch",
@@ -14897,24 +14915,6 @@
        2026
       ],
       "records": 7
-     },
-     {
-      "name": "Hyundai Motor Group",
-      "company": "org_hyundai_motor_group",
-      "robot_recorded": "Boston Dynamics Atlas",
-      "robot": 16,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 4,
-       "ann": 2,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 6
      },
      {
       "name": "GlobalFoundries",
@@ -31313,7 +31313,7 @@
    "name": "Hyundai Motor Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_investor": 7
+    "customer_investor": 10
    },
    "countries": [
     "South Korea"
@@ -31325,10 +31325,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 7,
+    "records": 10,
     "status": {
      "op": 0,
-     "pilot": 4,
+     "pilot": 7,
      "ann": 2,
      "unc": 1
     },
@@ -31352,7 +31352,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 4,
+       "pilot": 7,
        "ann": 2,
        "unc": 0
       },
@@ -31360,7 +31360,7 @@
        2026,
        2026
       ],
-      "records": 6
+      "records": 9
      },
      {
       "name": "Boston Dynamics",
@@ -50180,10 +50180,10 @@
    }
   },
   "16": {
-   "records": 9,
+   "records": 12,
    "status": {
     "op": 0,
-    "pilot": 4,
+    "pilot": 7,
     "ann": 5,
     "unc": 0
    },
@@ -50207,7 +50207,7 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 4,
+      "pilot": 7,
       "ann": 2,
       "unc": 0
      },
@@ -50215,7 +50215,7 @@
       2026,
       2026
      ],
-     "records": 6
+     "records": 9
     },
     {
      "name": "GlobalFoundries",
