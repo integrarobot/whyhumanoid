@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261228-0700-audi-changchun",
+  "tarea": "Cómo evaluar la fiabilidad de una inspección robotizada",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-28T07:00:51+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Estudio del piloto de inspección de fugas de Audi FAW con Walker S1 destacado en ambas portadas. Incluye dos PDF, dos infografías y una tabla descargable. Se conservan los tres informes anteriores.",
+    "Artículo en español e hilo de seis tuits en inglés entregados como borradores privados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/audi-changchun/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/audi-changchun/"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/assets/audi-changchun/walker-s1.csv"
+    }
+  ],
+  "despliegue": [
+    "Revisión 1157 con pruebas y auditoría superadas en d10e1df3. Integración e06acf8f incluida sin cambios en c9c0d492. Publicación comprobada en Pages 52235481350."
+  ],
+  "verificaciones": [
+    "87 pruebas locales, 14 páginas PDF, 49 direcciones públicas y 16 descargas en navegador. Ambas imágenes se descargan desde cada idioma, también sin JavaScript. Los archivos coinciden con los originales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier decide si publica los borradores en X."
+}
