@@ -79,6 +79,31 @@ export function caseTeaser(lang,version){
  '<div class="svc-actions"><a class="svc-button" href="'+casePaths[lang]+'">'+l('Leer el caso de Moxi','Read the Moxi case')+' ↗</a><a href="'+pdf+'?v='+version(pdf.slice(1))+'" download>'+l('Descargar PDF · 7 páginas','Download PDF · 7 pages')+'</a></div></div>'+
  '<div class="nv-spark"><span>'+l('Entregas acumuladas','Cumulative deliveries')+'</span>'+plot(es,'deliveries')+'<small>'+l('Mínimos publicados por Children’s Hospital Association, CHLA y Diligent.','Lower bounds published by Children’s Hospital Association, CHLA and Diligent.')+'</small></div></aside>';
 }
+// Web supplement. Keep the dated CHLA study, its seven chapters and its data downloads intact.
+function hospitalComparison(es){
+ const link=(url,label)=>'<a href="'+url+'">'+label+'</a>';
+ const neenah=link('https://thedacare.org/news-and-events/thedacare-deploys-robots-to-enhance-patient-experience-and-support-care-teams/','ThedaCare');
+ const la=link(sources[2][2],'Children’s Hospital Los Angeles');
+ const chicago=link('https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/','Northwestern Medicine');
+ const rows=es?[
+  ['Duración del reparto',neenah+' (Neenah, 5 de abril de 2024) comunicó más de 1.200 entregas en las primeras seis semanas y una flota de dos robots. Los 20 minutos de media incluyen la recogida, el trayecto y la entrega. El personal puede solicitar el envío desde una tableta.'],
+  ['Tiempo del personal',la+' (7 de junio de 2023) comunicó más de 2.500 entregas en algo más de cuatro meses. La responsable de farmacia estimó que el personal recuperaba entre 20 y 30 minutos por entrega de medicamentos.'],
+  ['Pasos evitados',chicago+' (Chicago, 14 de febrero de 2023) describió cómo el personal cargaba los compartimentos de Moxi. Desde diciembre de 2022, Moxi había hecho más de 800 recados en Northwestern Memorial Hospital, que disponía de cuatro robots. El hospital estimó que farmacia y laboratorio se habían ahorrado más de 400.000 pasos.']
+ ]:[
+  ['Delivery time',neenah+' (Neenah, 5 April 2024) reported more than 1,200 deliveries in the first six weeks and a fleet of two robots. The 20-minute average included pickup, travel and drop-off. Staff could request a delivery on a tablet.'],
+  ['Staff time',la+' (7 June 2023) reported more than 2,500 deliveries in just over four months. The chief pharmacy officer estimated that staff recovered 20 to 30 minutes per medication delivery.'],
+  ['Steps avoided',chicago+' (Chicago, 14 February 2023) described staff loading Moxi’s compartments. Moxi had run more than 800 errands since December 2022 at Northwestern Memorial Hospital, which reported a fleet of four. The hospital estimated that pharmacy and laboratory staff had avoided more than 400,000 steps.']
+ ];
+ return '<aside class="nv-chapter" id="hospital-integration" aria-labelledby="hospital-comparison">'+
+  '<p class="nv-tag">'+(es?'Ampliación web · 28 de diciembre de 2026':'Web supplement · 28 December 2026')+'</p>'+
+  '<h2 id="hospital-comparison">'+(es?'Si Moxi tarda 20 minutos, ¿cuánto tiempo gana el equipo?':'If Moxi takes 20 minutes, how much time does the team gain?')+'</h2>'+
+  intro(es?'Depende de quién habría hecho el viaje y qué otras tareas habría resuelto por el camino. Tres hospitales que utilizaron Moxi midieron cosas distintas.':'It depends on who would have made the trip and what else they would have done along the way. Three hospitals that used Moxi measured different things.')+
+  list(rows)+
+  p(es?'Multiplicar las entregas de Neenah por 20 minutos daría una estimación del tiempo de reparto del robot. Para medir el ahorro del personal hay que comparar los minutos de trabajo por pedido con el procedimiento anterior. En ambos casos hay que incluir la preparación, la recepción y las incidencias.':'Multiplying the Neenah delivery count by 20 minutes would estimate the robot’s delivery time. To measure staff time saved, compare staff minutes per order with the previous routine. Count preparation, receipt and time spent resolving problems in both cases.')+
+  note(es?'Qué pedir al proveedor o al integrador antes de un piloto':'What to ask a supplier or integrator before a pilot',
+   es?'Acuerda con el equipo del hospital una prueba en la misma ruta de farmacia durante dos turnos comparables, uno con robot y otro sin él. Registra cada solicitud, quién abre la puerta si falla el acceso, los minutos de cada persona y las entregas a tiempo. Incluye los viajes que el personal tenga que terminar.':'Agree with the hospital team on two comparable shifts on the same pharmacy route, one with the robot and one without. Log every request, who opens the door if access fails, each person’s time and whether the delivery arrives on time. Include trips that staff have to finish.')+
+  cap(es?'Los tres hospitales describen uso real en esas fechas. Estos datos no permiten saber qué integrador independiente intervino, si lo hubo, ni cuántas entregas siguen haciendo hoy.':'All three hospitals reported actual use at the time. These figures leave open which independent integrator, if any, took part and how many deliveries the robots make today.')+'</aside>';
+}
 export function moxiArticle(lang,version){
  const es=lang==='es',other=es?'en':'es',l=(a,b)=>es?a:b;
  const title=studyTitle[lang],description=l('Qué tiempo recupera el personal cuando Moxi transporta medicamentos en el Hospital Infantil de Los Ángeles y cómo medir la ayuda que necesita el robot.','What staff gain when Moxi transports medication at Children’s Hospital Los Angeles and how to measure the work staff still do on each shift.');
@@ -124,7 +149,7 @@ export function moxiArticle(lang,version){
  cap(l('Las fuentes pueden recoger los mismos testimonios. El balance de 2026 procede del hospital y se publicó en una comunicación del fabricante.','Sources can repeat testimony. The hospital supplied the 2026 figures in a vendor announcement.')+' <a href="https://whyhumanoid.com'+record+'">'+l('Ficha del despliegue','Deployment record')+'</a>'),
  note(l('La pregunta para el siguiente turno','The next shift'),l('¿Cuántos minutos recuperó cada profesional después de contar esperas, ayuda y desplazamientos que siguió haciendo?','How many minutes did each staff member recover after accounting for waits, assistance and trips they still made?')));
   const pdf=pdfPath(lang);
-  const controls='<nav class="nv-actions" aria-label="'+l('Recursos del caso','Case resources')+'"><a lang="'+other+'" hreflang="'+other+'" href="'+casePaths[other]+'">'+l('Read in English','Leer en español')+'</a><a href="'+pdf+'?v='+version(pdf.slice(1))+'" download>'+l('Descargar PDF · 7 páginas','Download PDF · 7 pages')+'</a><a href="/'+csvFile+'" download>'+l('Datos CSV','CSV data')+'</a><a href="#mx-7">'+l('Fuentes','Sources')+'</a></nav>';
-  const body='<article class="nv" lang="'+lang+'">'+controls+sec.join('\n')+'<div class="nv-back"><a href="'+paths[lang]+'">'+l('Informes de despliegue','Deployment reports')+' →</a></div></article>';
+  const controls='<nav class="nv-actions" aria-label="'+l('Recursos del caso','Case resources')+'"><a lang="'+other+'" hreflang="'+other+'" href="'+casePaths[other]+'">'+l('Read in English','Leer en español')+'</a><a href="'+pdf+'?v='+version(pdf.slice(1))+'" download>'+l('Descargar PDF · 7 páginas','Download PDF · 7 pages')+'</a><a href="/'+csvFile+'" download>'+l('Datos CSV','CSV data')+'</a><a href="#mx-7">'+l('Fuentes','Sources')+'</a><a href="#hospital-integration">'+l('Comparar tres hospitales','Compare three hospitals')+'</a></nav>';
+  const body='<article class="nv" lang="'+lang+'">'+controls+sec.join('\n')+hospitalComparison(es)+'<div class="nv-back"><a href="'+paths[lang]+'">'+l('Informes de despliegue','Deployment reports')+' →</a></div></article>';
   return {title:title+' · whyhumanoid',description,body};
 }
