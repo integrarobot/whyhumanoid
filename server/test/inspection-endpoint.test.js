@@ -440,6 +440,41 @@ test('a never-settling or rejecting async diagnostic cannot block the operationa
   }
 });
 
+for (const action of ['draft', 'json', 'js', 'original']) test(action + ' consumption followed by OAuth refresh before readback is a reconciliable fault', async () => {
+  const f = await fixture({ oauth: true });
+  const body = action === 'draft' ? await draftBody(f, 90) : { ...f.body, action,
+    digest: action === 'original' ? (await f.media()).hash : await digest('local-' + action) };
+  const pending = await permit(f, body);
+  const db = { prepare(sql) {
+    const statement = f.ctx.db.prepare(sql);
+    if (!sql.startsWith('INSERT INTO lab_receipts')) return statement;
+    return { bind(...values) {
+      const bound = statement.bind(...values);
+      return { async run() {
+        const result = await bound.run();
+        if (result.meta.changes === 1) await f.refresh();
+        return result;
+      } };
+    } };
+  } };
+  f.binding = { withSession() { return db; } };
+  const response = await f.call('use', pending);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: 'Trace temporarily unavailable', retryable: false });
+  assert.deepEqual(f.diagnostics, [{ event: 'planner_inspection_failure', operation: 'use', phase: 'operation',
+    kind: action === 'original' ? 'original_transfer' : 'consumption_readback' }]);
+  assert.equal(await rowCount(f, 'lab_receipts'), 1);
+  assert.equal(await rowCount(f, 'lab_dispatch'), 0);
+  assert.equal((await f.call('receipt', pending)).status, 200);
+  const operation = (await history(f)).operations[0];
+  assert.ok(operation.consumed);
+  assert.equal(operation.started, null);
+  assert.equal(operation.receipt, 'unconfirmed');
+  const retry = await f.call('use', pending);
+  assert.equal(retry.status, action === 'draft' ? 200 : 403);
+  if (action === 'draft') assert.equal((await retry.json()).replayed, true);
+});
+
 test('cleanup invalidates live case views before a removed trace number can be reused', async () => {
   const f = await fixture(), first = await permit(f, await draftBody(f, 80));
   assert.equal((await f.call('use', first)).status, 200);

@@ -5,7 +5,7 @@ export class InspectionDenied extends Error {
 export class InspectionFault extends Error {
   constructor(kind) {
     super('Inspection unavailable');
-    this.kind = ['primary_session', 'media_unavailable', 'media_integrity', 'original_transfer'].includes(kind) ? kind : 'internal';
+    this.kind = ['primary_session', 'media_unavailable', 'media_integrity', 'original_transfer', 'consumption_readback'].includes(kind) ? kind : 'internal';
   }
 }
 export function requireOk(value) {

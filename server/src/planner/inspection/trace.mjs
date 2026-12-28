@@ -168,7 +168,7 @@ export async function operate(db, auth, op, body) {
     if (action !== 'draft' && op === 'use') requireOk(changed === 1);
     return { revision: row.case_rev, trace: row.trace_seq, output: row.output ? JSON.parse(row.output) : null, digest: body.digest, committed: row.committed, replayed: !changed };
   } catch (error) {
-    if (op === 'use' && action === 'original' && changed === 1) throw new InspectionFault('original_transfer');
+    if (op === 'use' && changed === 1) throw new InspectionFault(action === 'original' ? 'original_transfer' : 'consumption_readback');
     throw error;
   }
 }
