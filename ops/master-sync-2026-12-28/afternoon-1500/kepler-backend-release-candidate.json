@@ -1,0 +1,59 @@
+{
+  "candidate_id": "RESTORE-20261228-KEPLER-K2",
+  "created_at": "2026-12-28T14:09:37.776221+00:00",
+  "status": "prepared_not_run",
+  "basis_main": "0eb4fd13f630e765e3f81bebb54cebfc0c8391e8",
+  "native_source_modified": "2026-12-23T18:17:46.708Z",
+  "native_row": 218,
+  "existing_id": "hum_eH-c0gwb0LVP9kYw",
+  "master_cells_written": 0,
+  "changes": [
+    {
+      "table": "humanoids",
+      "key": "Kepler|Forerunner K2|https://www.gotokepler.com/productDetailK2",
+      "field": "Software",
+      "expected": "Nebula system: simulation, modular motion/vision/voice functions, visual programming, multi-robot collaboration, online debugging, OTA; hierarchical end-to-end embodied AI\nBumblebee family demonstration (17 December 2026). Kepler reports integrating GPT-6.3 Astra alongside Kepler-IRSI-5.0, OmniVTLA and OmniTac. It reports 8 seconds for an assembly step previously taking 16, without someone holding the part in place. A person still supplies rings in the video. The workstation also changed. Kepler did not identify the exact robot version or isolate the model's contribution.",
+      "actual": "Nebula system: simulation, modular motion/vision/voice functions, visual programming, multi-robot collaboration, online debugging, OTA; hierarchical end-to-end embodied AI"
+    },
+    {
+      "table": "humanoids",
+      "key": "Kepler|Forerunner K2|https://www.gotokepler.com/productDetailK2",
+      "field": "Sources / checked",
+      "expected": "2026-11-19 | New row: Forerunner K2 specifications from official product page and company release\nhttps://www.gotokepler.com/productDetailK2\nhttps://www.prnewswire.com/news-releases/kepler-k2-bumblebee-debuts-at-icra-2025-captivating-attendees-302471503.html\n2026-12-03 | Introduction-date review | 2024-10 | Kepler Robotics / PRNewswire | Forerunner K2 debut at GITEX GLOBAL 2024 | https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html | Scope: Earlier issuer release 21 October 2024 explicitly records K2 launch at GITEX starting 14 October. ICRA 2025 is a later demonstration, not the first K2 introduction. Generic K2 family record, not a separately named 2025 revision.\n2026-12-17 | Kepler Robotics | Bumblebee assembly demonstration only. The figures are vendor claims. No customer site, trial count or roll-out across K2 versions disclosed.\nhttps://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj\nhttps://embodied-ai.eetrend.com/content/2026-12/2e41bdb7-760b-4f87-9d1c-af98084f924d-100606751.html",
+      "actual": "2026-11-19 | New row: Forerunner K2 specifications from official product page and company release\nhttps://www.gotokepler.com/productDetailK2\nhttps://www.prnewswire.com/news-releases/kepler-k2-bumblebee-debuts-at-icra-2025-captivating-attendees-302471503.html\n2026-12-03 | Introduction-date review | 2024-10 | Kepler Robotics / PRNewswire | Forerunner K2 debut at GITEX GLOBAL 2024 | https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html | Scope: Earlier issuer release 21 October 2024 explicitly records K2 launch at GITEX starting 14 October. ICRA 2025 is a later demonstration, not the first K2 introduction. Generic K2 family record, not a separately named 2025 revision."
+    }
+  ],
+  "scope": {
+    "workflow": "import-workbook.yml",
+    "ref": "main",
+    "target": "production",
+    "scope": "humanoids-ids",
+    "humanoid_ids": "hum_eH-c0gwb0LVP9kYw"
+  },
+  "required_gates": [
+    "Explicit approval by Javier for this precise production import",
+    "Exclusive D1 queue ownership, no cloud/local competing writer",
+    "Fresh account quota below4Mreads/90Kwrites, fresh main and native revision",
+    "Source review from existing17Dec retained evidence",
+    "One bounded DRY after ownership and approval gates; assert exactly the two expected nonvolatile fields on this ID, no added/deleted rows or unrelated changes",
+    "Apply once; postcheck native, exact public profile, REST, MCP, search and retained identity"
+  ],
+  "not_run": [
+    "DRY",
+    "TEST",
+    "apply",
+    "Worker refresh"
+  ],
+  "limits": "No change to the Humanoids workbook cells is needed; import the existing native values. Do not copy demonstration performance to another hardware version. No other Humanoids or market valuations selected.",
+  "evidence": [
+    "../../weekly-sync-2026-12-28/api-native-comparison.json",
+    "native-sentinels.private.json",
+    "bounded-public-verification.json"
+  ],
+  "sources": [
+    "https://www.linkedin.com/posts/kepler-exploration-robotics_embodiedai-humanoidrobots-physicalai-activity-7539259030532370432-kwRj",
+    "https://embodied-ai.eetrend.com/content/2026-12/2e41bdb7-760b-4f87-9d1c-af98084f924d-100606751.html"
+  ],
+  "expected_value_semantics": "Existing production cleaner applied to native fields; internal row references stay stripped.",
+  "web_url": "https://whyhumanoid.com/humanoids/kepler-forerunner-k2-215/"
+}

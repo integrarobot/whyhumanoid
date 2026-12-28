@@ -1,0 +1,97 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261228-dexmal-dm1-flash",
+  "created_at": "2026-12-28T14:09:37.776221Z",
+  "created_by": "Codex daily catalogue review",
+  "basis": {
+    "workbook_modified_time": "2026-12-23T18:17:46.708Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-28:dexmal-dm1-flash",
+      "url": "https://github.com/dexmal/opendm",
+      "title": "DM1-Flash release in OpenDM",
+      "published": "2026-12-28",
+      "section": "Release announcement / catalogue reconciliation",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "dexmal-dm1-flash",
+      "edition_id": "source:2026-12-28:dexmal-dm1-flash",
+      "order": 1,
+      "title": "DM1-Flash model release",
+      "link": "https://huggingface.co/Dexmal/DM1-Flash",
+      "new_information": "Versioned Dexmal robot policy and released weights absent from the source Software list. Physical manipulation evaluation is distinct from simulated humanoid fine-tuning and from a customer deployment.",
+      "entity": {
+        "exists": false,
+        "where": "No DM1-Flash entry in any active master sheet, public Software projection or canonical resource index at this cut. DM0.5 is a different prior version."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "dexmal-dm1-flash",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 217,
+      "header_row": 1,
+      "group_expected": "Robotics research and industrial software",
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "DM1-Flash (Dexmal)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://huggingface.co/Dexmal/DM1-Flash"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "DM1-Flash (Dexmal)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/Dexmal/DM1-Flash"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Dexmal 5B-parameter robot foundation model released on 28 December 2026, with Thinking and Non-Thinking modes and Apache-2.0 weights. The model card reports 336 successes in 534 physical trials across 178 tasks in Thinking mode (62.92%); this is a developer evaluation, not customer deployment or uptime. Separate humanoid fine-tuning results use simulated Unitree G1 tasks. Runtime, robot calibration and protective controls require configuration-specific review. Sources: https://huggingface.co/Dexmal/DM1-Flash ; https://github.com/dexmal/opendm . Reviewed 2026-12-28."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/dexmal/opendm",
+          "publisher": "Dexmal",
+          "published": "2026-12-28",
+          "reviewed": "2026-12-28"
+        },
+        {
+          "url": "https://huggingface.co/Dexmal/DM1-Flash",
+          "publisher": "Dexmal",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

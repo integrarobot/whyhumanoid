@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261228-1515-maestro-candidatos-dm1-kepler",
+  "tarea": "Preparar DM1-Flash y recuperar dos campos de Kepler en agentes",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid, pase15:00",
+  "fecha": "2026-12-28T15:15:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Preparado un plan de tres celdas vacías de Software para DM1-Flash, sin escribirlo.",
+    "Preparado un candidato de importación limitado al ID existente de Forerunner K2; dos campos públicos difieren del maestro y de la ficha.",
+    "Seis evaluaciones de catálogo actualizadas conservando IDs y estados editoriales; AIM y radares conciliados con el corte temprano."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Kepler K2",
+      "url": "https://whyhumanoid.com/humanoids/kepler-forerunner-k2-215/"
+    },
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    }
+  ],
+  "despliegue": [
+    "No hay nueva publicación, escritura nativa, importación D1, Worker o fusión."
+  ],
+  "verificaciones": [
+    "Metadatos nativos completos iguales a la exportación temprana:75pestañas/71cabeceras.",
+    "Rangos nativos acotados exactos y Software!A217:C217 vacío; contrato y preflight del plan correctos, tres pendientes y cero conflictos.",
+    "Kepler: filas REST y MCP iguales, conservan ID y omiten dos campos presentes en la ficha y Markdown públicos.",
+    "162 diferencias numéricas de benchmarks dentro de tolerancia y tres cotizaciones volátiles no provocan importación."
+  ],
+  "pendientes": [
+    "Gaslini conservaHOLD y no hay permiso para adelantar lotes.",
+    "Autorización expresa de Javier antes de escribir datos, importar o fusionar este cambio, conforme a AGENTS23dic.",
+    "Ruta de PR documental anterior devuelve422mustbeacollaborator; sin nueva identidad o permisos.",
+    "Cuatro diferencias técnicas y contraste mensual de TheRobotReport pendientes."
+  ],
+  "siguiente_accion": "Revisar el plan de tres celdas y el candidato por ID; aplicar únicamente tras autorización específica, turno exclusivo y gates frescos. Verificar web/REST/MCP después. No contactos."
+}

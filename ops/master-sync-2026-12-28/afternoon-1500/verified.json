@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-28T14:14:54.414631+00:00",
+  "status": "candidates_prepared_not_applied",
+  "source_modified": "2026-12-23T18:17:46.708Z",
+  "native_tabs_reused": 75,
+  "headers_reused": 71,
+  "fresh_native_metadata_exact": true,
+  "fresh_bounded_sentinels_exact": true,
+  "retained_public_projections": 12,
+  "retained_full_api_read_tables": 17,
+  "retained_nonvolatile_api_differences": 2,
+  "Kepler": {
+    "id": "hum_eH-c0gwb0LVP9kYw",
+    "public_profile_and_markdown_current": true,
+    "REST_MCP_rows_exact": true,
+    "missing_backend_fields": [
+      "Software",
+      "Sources / checked"
+    ],
+    "candidate_scope": "humanoids-ids",
+    "native_writes_needed": 0,
+    "unrelated_rows_selected": 0
+  },
+  "DM1_Flash": {
+    "absent_master_web_REST_MCP": true,
+    "plan": "WP-20261228-dexmal-dm1-flash",
+    "candidate_native_cells": 3,
+    "range": "Software!A217:C217",
+    "check_and_preflight": "passed",
+    "already_written": 0,
+    "conflicts": 0
+  },
+  "new_Grok_items_reviewed": 6,
+  "existing_assessment_ids_preserved": true,
+  "editorial_status_untouched": true,
+  "AIM": {
+    "live_portals_checked": 6,
+    "tracker_total": 383,
+    "early_complete_capture_reused": true,
+    "new_item_publication_claimed": false
+  },
+  "radar": {
+    "early_complete_pass_reused": true,
+    "technical_watch_due": 0,
+    "unresolved_technical_page_differences": 4,
+    "monthly_external_retry": "403_failed",
+    "next_model_review": "Spot; configuration-specific control/recovery evidence pending"
+  },
+  "queue_owner": "gaslini-20261222",
+  "queue_hold_unchanged": true,
+  "production_mutations": 0,
+  "D1_DRY_TEST_APPLY": 0,
+  "scope_control": "Current AGENTS requires explicit approval for each concrete production change, including native data and merge. Candidates only; no bypass of queue or failed PR route.",
+  "next_review": "2026-12-29",
+  "earlier_closure_PR_blocker": "422 must be a collaborator; not retried with another identity."
+}
