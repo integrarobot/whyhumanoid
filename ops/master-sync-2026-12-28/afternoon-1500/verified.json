@@ -7,7 +7,7 @@
   "fresh_native_metadata_exact": true,
   "fresh_bounded_sentinels_exact": true,
   "retained_public_projections": 12,
-  "retained_full_api_read_tables": 17,
+  "retained_full_api_read_tables": 19,
   "retained_nonvolatile_api_differences": 2,
   "Kepler": {
     "id": "hum_eH-c0gwb0LVP9kYw",
