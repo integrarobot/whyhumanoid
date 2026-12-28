@@ -209,6 +209,7 @@ test('OAuth scope reduction remains authoritative after refresh', async () => {
 
 test('a different OAuth authorization cannot inherit history, and ambiguous grants remain denied', async () => {
   const f = await fixture({ oauth: true }), pending = await permit(f, await draftBody(f));
+  assert.equal((await f.call('use', pending)).status, 200);
   const other = await f.connect();
   assert.equal((await f.call('recent', f.body)).status, 403, 'two live connections are still ambiguous');
   assert.equal((await f.ctx.call('POST', `/v1/planner/cases/${f.owner.caseId}/grants/${f.originalGrant}/revoke`, { token: f.owner.session, body: {} })).status, 200);
@@ -218,6 +219,8 @@ test('a different OAuth authorization cannot inherit history, and ambiguous gran
   await f.open();
   assert.equal((await history(f)).operations.length, 0);
   assert.equal((await f.call('use', { ...pending, view: f.body.view })).status, 403);
+  assert.equal((await f.call('recover', { ...f.body, action: 'draft', digest: pending.digest })).status, 403,
+    'a new connection cannot recover another connection\'s retained draft even in the same browser session');
 });
 
 for (const [name, change] of [
@@ -268,7 +271,7 @@ test('malformed transport or identity fields are denied without logging request 
     { headers: { origin: 'https://other.example.com' } }, { headers: { authorization: 'Bearer secret-synthetic' } },
     { headers: { 'content-type': 'text/plain' } }, { query: '?private=secret-synthetic' },
     { raw: '{' }, { raw: '[]' }, { raw: 'null' }, { raw: new Uint8Array([0xff]) },
-    { raw: JSON.stringify({ ...f.body, padding: 'x'.repeat(2100) }) },
+    { raw: JSON.stringify(f.body) + ' '.repeat(2100) },
   ];
   for (const option of options) assert.equal((await f.call('recent', f.body, option)).status, 403);
   for (const extra of [{ accountId: 'other' }, { grantId: f.originalGrant }, { connection_id: 'oauth:forged' }, { internal: true }, { cursor: 42 }, { view: {} }]) {
@@ -277,6 +280,16 @@ test('malformed transport or identity fields are denied without logging request 
   assert.equal((await f.call('consent', { ...f.body, action: 'original', digest: {} })).status, 403);
   assert.deepEqual(f.diagnostics, []);
   assert.equal(await rowCount(f, 'lab_consent'), 0);
+});
+
+test('malformed or missing original view is denied before media ticket lookup, without fault diagnostics', async () => {
+  const f = await fixture(), media = await f.media();
+  const original = await permit(f, { ...f.body, action: 'original', digest: media.hash });
+  for (const op of ['use', 'receipt', 'withdraw']) for (const view of [{}, [], null, 42, undefined]) {
+    assert.equal((await f.call(op, { ...original, view })).status, 403);
+  }
+  assert.equal(await rowCount(f, 'lab_receipts'), 0);
+  assert.deepEqual(f.diagnostics, []);
 });
 
 test('cursor tampering or another session/view cannot page retained history', async () => {
@@ -376,6 +389,28 @@ for (const [name, mutate] of [
   assert.ok(['media_unavailable', 'media_integrity'].includes(f.diagnostics[0].kind));
 });
 
+for (const [name, mutate] of [
+  ['case revision change', f => f.ctx.db.prepare('UPDATE planner_cases SET revision=revision+1 WHERE id=?').bind(f.owner.caseId).run()],
+  ['consent expiry', f => f.ctx.db.prepare('UPDATE lab_consent SET expires=unixepoch()-1 WHERE case_id=?').bind(f.owner.caseId).run()],
+  ['withdrawal marker', f => f.ctx.db.prepare('UPDATE lab_consent SET withdrawn=unixepoch() WHERE case_id=?').bind(f.owner.caseId).run()],
+  ['native OAuth refresh', f => f.refresh()],
+]) test(name + ' during original read returns a nonretryable fault after consumption and never dispatches', async () => {
+  const f = await fixture({ oauth: name === 'native OAuth refresh' }), media = await f.media();
+  const original = await permit(f, { ...f.body, action: 'original', digest: media.hash });
+  f.endpoint = traceEndpoint({ enabled: true, origin: ORIGIN, authenticate, isInternalEmail, invited, config: f.ctx.config,
+    readMedia: async (...args) => { const result = await readMedia(...args); await mutate(f); return result; },
+    diagnose: event => f.diagnostics.push(event) });
+  const response = await f.call('use', original);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: 'Trace temporarily unavailable', retryable: false });
+  const operation = (await history(f)).operations[0];
+  assert.ok(operation.consumed);
+  assert.equal(operation.started, null);
+  assert.equal(operation.receipt, 'unconfirmed');
+  assert.equal(await rowCount(f, 'lab_dispatch'), 0);
+  assert.deepEqual(f.diagnostics, [{ event: 'planner_inspection_failure', operation: 'use', phase: 'operation', kind: 'original_transfer' }]);
+});
+
 test('storage/primary faults return 503 with only bounded diagnostics; logger failure cannot mask them', async () => {
   const f = await fixture();
   await f.ctx.db.prepare('DROP TABLE lab_dispatch').run();
@@ -389,7 +424,45 @@ test('storage/primary faults return 503 with only bounded diagnostics; logger fa
     diagnose() { throw Error('private diagnostic failure'); } });
   assert.equal((await f.call('recent', f.body)).status, 503);
   f.binding = {};
-  assert.equal((await f.call('view')).status, 503);
+  const view = await f.call('view');
+  assert.equal(view.status, 503);
+  assert.equal((await view.json()).retryable, false, 'opening a view replaces the nonce and is not an idempotent retry');
+});
+
+test('a never-settling or rejecting async diagnostic cannot block the operational response', { timeout: 1000 }, async () => {
+  const f = await fixture();
+  await f.ctx.db.prepare('DROP TABLE lab_dispatch').run();
+  for (const diagnose of [() => new Promise(() => {}), () => Promise.reject(Error('synthetic private log failure'))]) {
+    f.endpoint = traceEndpoint({ enabled: true, origin: ORIGIN, authenticate, isInternalEmail, invited, readMedia, config: f.ctx.config, diagnose });
+    const response = await f.call('recent', f.body);
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).retryable, true);
+  }
+});
+
+test('cleanup invalidates live case views before a removed trace number can be reused', async () => {
+  const f = await fixture(), first = await permit(f, await draftBody(f, 80));
+  assert.equal((await f.call('use', first)).status, 200);
+  await f.open();
+  assert.equal(f.view.trace, 1);
+  const stale = { ...f.body }, pending = await permit(f, await draftBody(f, 81));
+  const now = Math.floor(Date.now() / 1000);
+  await f.ctx.db.prepare('UPDATE lab_consent SET expires=? WHERE ticket=?').bind(now - 86400 + 60, await digest(first.ticket)).run();
+  await clean(f.ctx.db, f.owner.caseId, { now });
+  const second = await signIn(f.ctx, 'inspection@example.com');
+  const opened = await f.call('view', {}, { session: second.session });
+  assert.equal(opened.status, 200);
+  const view = (await opened.json()).view;
+  const next = { ...await draftBody(f, 82), view };
+  const consent = await f.call('consent', next, { session: second.session });
+  assert.equal(consent.status, 200);
+  const used = await f.call('use', { ...next, ...await consent.json() }, { session: second.session });
+  assert.equal(used.status, 200);
+  assert.equal((await used.json()).trace, 1, 'retained trace numbers can still restart after cleanup');
+  assert.equal((await f.call('consent', { ...await draftBody(f, 83), ...stale })).status, 403);
+  assert.equal((await f.call('use', pending)).status, 403);
+  await f.open();
+  assert.equal((await (await f.call('use', await permit(f, await draftBody(f, 84)))).json()).trace, 2);
 });
 
 test('the 120-row cap counts retained rows until explicit trusted cleanup; cleanup is case-scoped and repeatable', async () => {

@@ -26,6 +26,7 @@ export async function resolve(db, session, id, rights) {
 }
 export async function handle(db, session, op, body, rights) {
   requireOk(rights.config?.plannerIntakeEnabled === true);
+  if (op !== 'view') requireOk(typeof body.view === 'string');
   const auth = await resolve(db, session, body.id, rights);
   if (op === 'view') return openView(db, auth, body.id);
   if (op === 'recent') return recent(db, auth, body);
@@ -48,17 +49,24 @@ export async function handle(db, session, op, body, rights) {
   }
   const receipt = await operate(db, auth, op, body);
   if (op !== 'use' || body.action !== 'original') return receipt;
-  let bytes;
+  // Consent is already consumed. Every later failure requires reconciliation,
+  // even a legitimate refresh or a denial at the final live-access check.
   try {
-    ({ bytes } = await rights.readMedia(db, rights.config, session, body.id, auth.mediaId, Math.floor(Date.now() / 1000)));
+    let bytes;
+    try {
+      ({ bytes } = await rights.readMedia(db, rights.config, session, body.id, auth.mediaId, Math.floor(Date.now() / 1000)));
+    } catch (error) {
+      if (error instanceof HttpError && ['upload_incomplete', 'invalid_media', 'media_not_found'].includes(error.code)) throw new InspectionFault('media_unavailable');
+      throw error;
+    }
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), value => value.toString(16).padStart(2, '0')).join('');
+    if (hash !== body.digest) throw new InspectionFault('media_integrity');
+    const response = new Response(bytes, { headers: { 'Cache-Control': 'private, no-store', 'Content-Type': 'image/png',
+      'Content-Disposition': 'attachment; filename="original.png"', 'X-Content-Type-Options': 'nosniff' } });
+    await beginTransfer(db, auth, body);
+    return response;
   } catch (error) {
-    if (error instanceof HttpError && ['upload_incomplete', 'invalid_media', 'media_not_found'].includes(error.code)) throw new InspectionFault('media_unavailable');
-    throw error;
+    if (error instanceof InspectionFault) throw error;
+    throw new InspectionFault('original_transfer');
   }
-  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), value => value.toString(16).padStart(2, '0')).join('');
-  if (hash !== body.digest) throw new InspectionFault('media_integrity');
-  const response = new Response(bytes, { headers: { 'Cache-Control': 'private, no-store', 'Content-Type': 'image/png',
-    'Content-Disposition': 'attachment; filename="original.png"', 'X-Content-Type-Options': 'nosniff' } });
-  await beginTransfer(db, auth, body);
-  return response;
 }

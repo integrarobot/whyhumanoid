@@ -6,7 +6,7 @@ import { InspectionDenied, InspectionFault, requireOk } from './errors.mjs';
 const reply = (value, status = 200) => Response.json(value, { status, headers: {
   'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff',
 } });
-const readonly = new Set(['view', 'recent', 'receipt', 'recover']);
+const readonly = new Set(['recent', 'receipt', 'recover']);
 async function bodyOf(request) {
   requireOk(request.body);
   const reader = request.body.getReader(), decoder = new TextDecoder('utf-8', { fatal: true });
@@ -52,8 +52,8 @@ export function traceEndpoint({ enabled = false, origin, authenticate,
     } catch (error) {
       if (error instanceof InspectionDenied || (error instanceof HttpError && error.status >= 400 && error.status < 500)) return reply({ error: 'Trace unavailable' }, 403);
       // Never pass the error, request, identity, body, tokens or digests to logging.
-      try { await diagnose(Object.freeze({ event: 'planner_inspection_failure', operation, phase,
-        kind: error instanceof InspectionFault ? error.kind : 'internal' })); } catch { /* Logging cannot mask the fault response. */ }
+      try { Promise.resolve(diagnose(Object.freeze({ event: 'planner_inspection_failure', operation, phase,
+        kind: error instanceof InspectionFault ? error.kind : 'internal' }))).catch(() => {}); } catch { /* Logging cannot mask the fault response. */ }
       // A failed use may have consumed consent. Check history/receipt before any fresh consent.
       return reply({ error: 'Trace temporarily unavailable', retryable: readonly.has(operation) }, 503);
     }

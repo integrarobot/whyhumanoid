@@ -1,5 +1,5 @@
 // An unmounted review proposal. Identity comes from trusted session authentication.
-import { requireOk } from './errors.mjs';
+import { requireOk, InspectionFault } from './errors.mjs';
 
 const hex = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
 export async function digest(value) {
@@ -161,9 +161,14 @@ export async function operate(db, auth, op, body) {
       .bind(output ? body.output.report : null, output, ...args, key).run();
     changed = row.meta.changes;
   }
-  const row = await db.prepare(`SELECT t.trace_seq,t.output,t.committed,a.case_rev ${guard} ${match}
- JOIN lab_receipts t ON t.ticket=a.ticket WHERE ${active} AND a.expires>unixepoch()-86400+60`).bind(...args, key).first();
-  requireOk(row);
-  if (action !== 'draft' && op === 'use') requireOk(changed === 1);
-  return { revision: row.case_rev, trace: row.trace_seq, output: row.output ? JSON.parse(row.output) : null, digest: body.digest, committed: row.committed, replayed: !changed };
+  try {
+    const row = await db.prepare(`SELECT t.trace_seq,t.output,t.committed,a.case_rev ${guard} ${match}
+   JOIN lab_receipts t ON t.ticket=a.ticket WHERE ${active} AND a.expires>unixepoch()-86400+60`).bind(...args, key).first();
+    requireOk(row);
+    if (action !== 'draft' && op === 'use') requireOk(changed === 1);
+    return { revision: row.case_rev, trace: row.trace_seq, output: row.output ? JSON.parse(row.output) : null, digest: body.digest, committed: row.committed, replayed: !changed };
+  } catch (error) {
+    if (op === 'use' && action === 'original' && changed === 1) throw new InspectionFault('original_transfer');
+    throw error;
+  }
 }
