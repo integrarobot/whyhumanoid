@@ -241,7 +241,7 @@ test('profiles: the 28 exact securities carry #etf-holdings with the four weight
     const html = read(`companies/${slug}/index.html`);
     const sec = between(html, '<section id="etf-holdings"');
     assert.ok(sec, `${slug}: section`);
-    assert.match(sec, /<h2 id="etf-holdings-h">ETF holdings \(16 Dec 2026\)<\/h2>/);
+    assert.match(sec, /<h2 id="etf-holdings-h">ETF holdings \(23 Dec 2026\)<\/h2>/);
     assert.ok(sec.includes(`, ${key}; ISIN ${x4.profile_weights[key].isin})`) || sec.includes(`(${key}; ISIN ${x4.profile_weights[key].isin})`), `${slug}: names its exact security`);
     assert.ok(html.includes('<a href="#etf-holdings">ETF holdings</a>'), `${slug}: jump link`);
     assert.ok(sec.includes('href="/investment/#etf-comparator"'));
@@ -259,7 +259,7 @@ test('profiles: the 28 exact securities carry #etf-holdings with the four weight
   assert.deepEqual(pages.sort(), Object.values(SLUGS).sort());
   assert.equal(renderEtfHoldings4(x4, 'ETR:SHA0'), '', 'a security outside profile_weights gets no section');
   assert.equal(renderEtfHoldings(x, 'ETR:SHA0'), '');
-  assert.match(NO_POSITION(x4), /^no position in this exact security in that fund's 16 December 2026 portfolio$/);
+  assert.match(NO_POSITION(x4), /^no position in this exact security in that fund's 23 December 2026 portfolio$/);
   assert.match(NO_POSITION(x), /^no position in this exact security in that fund's 2 December 2026 portfolio$/);
 });
 
@@ -343,11 +343,12 @@ test('coverage of the archive: every equity row classified, Unclassified 0 bp in
   assert.match(det, /<summary>Classification sources <span class="dim">\(113 labels\)<\/span><\/summary>/);
 });
 
-test('the published four-fund snapshot: the 16 Dec 2026 weekly cut listed, current, rendered on /investment/, with the 1, 2 and 9 Dec 2026 cuts and the 2 Dec 2026 two-fund file unchanged', () => {
+test('the published four-fund snapshot: the 23 Dec 2026 weekly cut listed, current, rendered on /investment/, with the 1, 2, 9 and 16 Dec 2026 cuts and the 2 Dec 2026 two-fund file unchanged', () => {
   assert.equal(sha(read('data/investment/etf-overlap.json')), '2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab');
   const active = readActiveEtf2();
-  assert.equal(active.file, 'data/investment/etf-overlap/2026-12-16.json');
-  assert.equal(JSON.parse(read('data/investment/etf-overlap/index.json')).snapshots.at(-1).sha256, sha(read('data/investment/etf-overlap/2026-12-16.json')));
+  assert.equal(active.file, 'data/investment/etf-overlap/2026-12-23.json');
+  assert.equal(JSON.parse(read('data/investment/etf-overlap/index.json')).snapshots.at(-1).sha256, sha(read('data/investment/etf-overlap/2026-12-23.json')));
+  assert.equal(JSON.parse(read('data/investment/etf-overlap/index.json')).snapshots[3].sha256, sha(read('data/investment/etf-overlap/2026-12-16.json')), 'the 16 Dec 2026 cut stays listed, unchanged');
   assert.equal(JSON.parse(read('data/investment/etf-overlap/index.json')).snapshots[2].sha256, sha(read('data/investment/etf-overlap/2026-12-09.json')), 'the 9 Dec 2026 cut stays listed, unchanged');
   assert.equal(JSON.parse(read('data/investment/etf-overlap/index.json')).snapshots[1].sha256, sha(read('data/investment/etf-overlap/2026-12-02.json')), 'the 2 Dec 2026 cut stays listed, unchanged');
   assert.equal(JSON.parse(read('data/investment/etf-overlap/index.json')).snapshots[0].sha256, sha(read('data/investment/etf-overlap/2026-12-01.json')), 'the 1 Dec 2026 cut stays listed, unchanged');
@@ -367,7 +368,7 @@ test('the published four-fund snapshot: the 16 Dec 2026 weekly cut listed, curre
   assert.match(comparator4(html), /<template data-none>/, 'a pair without a verified shared date says so');
   for (const f of REGISTRY_ORDER) assert.ok(comparator4(html).includes(`<option value="${f.toLowerCase()}">${f}, ${FUND_REGISTRY[f].name.replace(/&/g, '&amp;')}</option>`), `${f} offered`);
   // Each pair from its newest verified date; at one date a weekly cut, then a group, then the two-fund archive.
-  for (const [key, overlap, date] of [['koid-botz', '21.04%', '16 December 2026'], ['koid-rbot', '7.22%', '16 December 2026'], ['humn-wdrn', '35.67%', '30 September 2026'], ['humn-ibot', '14.70%', '30 September 2026'], ['wdrn-ibot', '19.85%', '30 September 2026'], ['rbot-ibot', '31.89%', '30 September 2026'], ['bott-arkq', '11.49%', '3 December 2026']]) {
+  for (const [key, overlap, date] of [['koid-botz', '21.06%', '23 December 2026'], ['koid-rbot', '7.30%', '23 December 2026'], ['humn-wdrn', '35.67%', '30 September 2026'], ['humn-ibot', '14.70%', '30 September 2026'], ['wdrn-ibot', '19.85%', '30 September 2026'], ['rbot-ibot', '31.89%', '30 September 2026'], ['bott-arkq', '11.49%', '3 December 2026']]) {
     const t = templateOf(comparator4(html), key);
     assert.match(t, new RegExp(`<span data-announce>Weighted overlap: <b data-overlap-u="\\d+">${overlap.replace('.', '\\.')}</b>`), `${key} ${overlap}`);
     assert.ok(t.includes(`holdings of ${date}</h4>`), `${key} on ${date}`);
@@ -375,9 +376,9 @@ test('the published four-fund snapshot: the 16 Dec 2026 weekly cut listed, curre
   assert.equal(templateOf(comparator4(html), 'humn-robo'), '', 'HUMN and ROBO: no official shared date');
   assert.ok(existsSync(new URL(ARCHIVE, root)));
   assert.match(read('sitemap.xml'), /<loc>https:\/\/whyhumanoid\.com\/investment\/etf-overlap\/2026-12-02\/<\/loc>/);
-  assert.deepEqual(JSON.parse(read('tools/permalinks.json')).investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/', '/investment/etf-overlap/four-funds/2026-12-02/', '/investment/etf-overlap/four-funds/2026-12-09/', '/investment/etf-overlap/four-funds/2026-12-16/']);
+  assert.deepEqual(JSON.parse(read('tools/permalinks.json')).investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/', '/investment/etf-overlap/four-funds/2026-12-02/', '/investment/etf-overlap/four-funds/2026-12-09/', '/investment/etf-overlap/four-funds/2026-12-16/', '/investment/etf-overlap/four-funds/2026-12-23/']);
   assert.match(read('_config.yml'), /^\s+- tools$/m, 'fixtures under tools/ are never served');
-  // The six pairs as the reviewer's cross-checks give them, reproduced exactly (Σ min, no renormalisation): first the frozen 1 Dec 2026 cut, then the 2 Dec 2026 cut, then the 9 Dec 2026 cut, then the active 16 Dec 2026 cut.
+  // The six pairs as the reviewer's cross-checks give them, reproduced exactly (Σ min, no renormalisation): first the frozen 1 Dec 2026 cut, then the 2 Dec 2026 cut, then the 9 Dec 2026 cut, then the 16 Dec 2026 cut, then the active 23 Dec 2026 cut.
   const first = readHistory()[0].x;
   assert.equal(first.as_of, '2026-12-01');
   assert.deepEqual(first.pairs.map((q) => [q.funds.join('–'), q.shared_count, formatU(q.overlap_u, 5)]), [
@@ -399,12 +400,25 @@ test('the published four-fund snapshot: the 16 Dec 2026 weekly cut listed, curre
   ]);
   assert.deepEqual(FUNDS4.map((f) => [third.funds[f].stats.rows, third.funds[f].stats.equity_rows]), [[60, 50], [85, 80], [80, 79], [189, 158]]);
   assert.deepEqual([third.funds.ROBO.category_u.humanoids, third.funds.ROBO.category_u.adjacent_automation], [1058000, 5174000]);
-  assert.equal(x4.as_of, '2026-12-16');
-  assert.deepEqual(x4.pairs.map((q) => [q.funds.join('–'), q.shared_count, formatU(q.overlap_u, 5)]), [
+  const fourth = readHistory()[3].x;
+  assert.equal(fourth.as_of, '2026-12-16');
+  assert.deepEqual(fourth.pairs.map((q) => [q.funds.join('–'), q.shared_count, formatU(q.overlap_u, 5)]), [
     ['KOID–BOTZ', 17, '21.04000%'], ['KOID–ROBO', 16, '19.75000%'], ['KOID–RBOT', 11, '7.22478%'], ['BOTZ–ROBO', 28, '28.66000%'], ['BOTZ–RBOT', 25, '17.62036%'], ['ROBO–RBOT', 39, '26.05303%'],
   ]);
-  assert.deepEqual(FUNDS4.map((f) => [x4.funds[f].stats.rows, x4.funds[f].stats.equity_rows]), [[59, 50], [85, 80], [80, 79], [216, 158]]);
+  assert.deepEqual(FUNDS4.map((f) => [fourth.funds[f].stats.rows, fourth.funds[f].stats.equity_rows]), [[59, 50], [85, 80], [80, 79], [216, 158]]);
+  assert.deepEqual([fourth.funds.ROBO.category_u.humanoids, fourth.funds.RBOT.category_u.other], [1100000, 2559979]);
+  assert.equal(x4.as_of, '2026-12-23');
+  assert.deepEqual(x4.pairs.map((q) => [q.funds.join('–'), q.shared_count, formatU(q.overlap_u, 5)]), [
+    ['KOID–BOTZ', 17, '21.06000%'], ['KOID–ROBO', 16, '22.15000%'], ['KOID–RBOT', 11, '7.30490%'], ['BOTZ–ROBO', 28, '29.06000%'], ['BOTZ–RBOT', 25, '18.18973%'], ['ROBO–RBOT', 39, '25.11336%'],
+  ]);
+  assert.deepEqual(FUNDS4.map((f) => [x4.funds[f].stats.rows, x4.funds[f].stats.equity_rows]), [[60, 50], [85, 80], [78, 77], [189, 158]]);
   assert.deepEqual(Object.fromEntries(FUNDS4.map((f) => [f, x4.funds[f].category_u])), {
+    KOID: { humanoids: 1344000, components: 5414000, compute: 2041000, adjacent_automation: 584000, other: 578000, unclassified: 0, cash_other: 37000 },
+    BOTZ: { humanoids: 1267000, components: 2636000, compute: 738000, adjacent_automation: 5228000, other: 82000, unclassified: 0, cash_other: 49000 },
+    ROBO: { humanoids: 1216000, components: 2480000, compute: 1181000, adjacent_automation: 4898000, other: 221000, unclassified: 0, cash_other: 4000 },
+    RBOT: { humanoids: 240925, components: 864873, compute: 1927351, adjacent_automation: 4403530, other: 2545276, unclassified: 0, cash_other: 18045 },
+  });
+  assert.deepEqual(Object.fromEntries(FUNDS4.map((f) => [f, fourth.funds[f].category_u])), {
     KOID: { humanoids: 1440000, components: 5415000, compute: 1979000, adjacent_automation: 578000, other: 547000, unclassified: 0, cash_other: 44000 },
     BOTZ: { humanoids: 1303000, components: 2643000, compute: 696000, adjacent_automation: 5230000, other: 80000, unclassified: 0, cash_other: 49000 },
     ROBO: { humanoids: 1100000, components: 2265000, compute: 1186000, adjacent_automation: 5080000, other: 342000, unclassified: 0, cash_other: 23000 },
@@ -414,24 +428,24 @@ test('the published four-fund snapshot: the 16 Dec 2026 weekly cut listed, curre
 
 test('the published four-fund snapshot: one primary citation per equity security, with its category and the funds that hold it', () => {
   const srcs = x4.classification_sources;
-  // 367 equity rows of 270 securities, every one classified: one source each, keyed by ISIN or by share-class FIGI.
-  assert.equal(srcs.length, 270);
-  assert.equal(new Set(srcs.map((c) => c.isin ?? `FIGI ${c.figi}`)).size, 270);
+  // 365 equity rows of 268 securities, every one classified: one source each, keyed by ISIN or by share-class FIGI.
+  assert.equal(srcs.length, 268);
+  assert.equal(new Set(srcs.map((c) => c.isin ?? `FIGI ${c.figi}`)).size, 268);
   for (const c of srcs) {
     assert.deepEqual(Object.keys(c), ['isin', 'figi', 'label', 'category', 'url', 'locator', 'funds'], 'membership entries carry no weight');
     assert.ok(['humanoids', 'components', 'compute', 'adjacent_automation', 'other'].includes(c.category));
     assert.ok(c.url.startsWith('https://') && (c.locator === null || c.locator.length > 0));
     assert.ok(c.funds.length > 0 && c.funds.every((f, i) => FUNDS4.includes(f) && (i === 0 || FUNDS4.indexOf(f) > FUNDS4.indexOf(c.funds[i - 1]))), `${c.label}: funds in the fixed order`);
   }
-  // Membership summed over securities equals each fund's equity rows: KOID 50, BOTZ 80, ROBO 79, RBOT 158.
-  assert.deepEqual(FUNDS4.map((f) => srcs.filter((c) => c.funds.includes(f)).length), [50, 80, 79, 158]);
-  assert.deepEqual(FUNDS4.map((f) => x4.funds[f].stats.equity_rows), [50, 80, 79, 158]);
-  assert.deepEqual(FUNDS4.map((f) => x4.funds[f].stats.classified_rows), [50, 80, 79, 158]);
+  // Membership summed over securities equals each fund's equity rows: KOID 50, BOTZ 80, ROBO 77, RBOT 158.
+  assert.deepEqual(FUNDS4.map((f) => srcs.filter((c) => c.funds.includes(f)).length), [50, 80, 77, 158]);
+  assert.deepEqual(FUNDS4.map((f) => x4.funds[f].stats.equity_rows), [50, 80, 77, 158]);
+  assert.deepEqual(FUNDS4.map((f) => x4.funds[f].stats.classified_rows), [50, 80, 77, 158]);
   assert.ok(FUNDS4.every((f) => x4.funds[f].category_u.unclassified === 0 && x4.funds[f].stats.unresolved_equity_u === 0));
-  // No ISIN found for 59 securities (40 BOTZ, 19 ROBO): classified through the FIGI, each held by one fund only.
+  // No ISIN found for 57 securities (40 BOTZ, 17 ROBO): classified through the FIGI, each held by one fund only.
   const figiOnly = srcs.filter((c) => c.isin === null);
-  assert.equal(figiOnly.length, 59);
-  assert.deepEqual([figiOnly.filter((c) => c.funds.join() === 'BOTZ').length, figiOnly.filter((c) => c.funds.join() === 'ROBO').length], [40, 19]);
+  assert.equal(figiOnly.length, 57);
+  assert.deepEqual([figiOnly.filter((c) => c.funds.join() === 'BOTZ').length, figiOnly.filter((c) => c.funds.join() === 'ROBO').length], [40, 17]);
   // A security in two funds is in that pair's shared list, and the reverse.
   for (const q of x4.pairs) assert.equal(srcs.filter((c) => q.funds.every((f) => c.funds.includes(f))).length, q.shared_count, q.funds.join('–'));
   // The reviewed SoftBank Group citation (held by ROBO only).
@@ -440,7 +454,7 @@ test('the published four-fund snapshot: one primary citation per equity security
   // The page lists every source with its citation and funds, as static HTML.
   const det = comparator4(read('investment/index.html'));
   const items = [...det.matchAll(/<li data-key="([^"]+)" data-funds="([^"]+)">(.*?)<\/li>/g)];
-  assert.equal(items.length, 270);
+  assert.equal(items.length, 268);
   for (const [i, m] of items.entries()) {
     const c = srcs.find((s) => (s.isin ?? `FIGI ${s.figi}`) === m[1]);
     assert.ok(c, m[1]);
@@ -473,7 +487,7 @@ test('schema 1 path (in memory): with no four-fund snapshot listed, the comparat
   }
   // An archive address once published keeps answering.
   // The registry is append-only: addresses published by the four-fund build stay registered (and keep answering).
-  assert.deepEqual(registry.investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/', '/investment/etf-overlap/four-funds/2026-12-02/', '/investment/etf-overlap/four-funds/2026-12-09/', '/investment/etf-overlap/four-funds/2026-12-16/']);
+  assert.deepEqual(registry.investment, ['/investment/etf-overlap/2026-12-02/', '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/', '/investment/etf-overlap/four-funds/2026-12-02/', '/investment/etf-overlap/four-funds/2026-12-09/', '/investment/etf-overlap/four-funds/2026-12-16/', '/investment/etf-overlap/four-funds/2026-12-23/']);
   assert.ok(files.get('investment/etf-overlap/2026-12-02/index.html').includes(renderEtfOverlap(x, { pathOf, archive: true })));
 });
 
@@ -652,7 +666,7 @@ test('four funds: the build with a listed snapshot (fixture, in memory) switches
   assert.match(arch, /Weighted overlap: <b data-overlap-bp="2140">21\.40%<\/b>/);
   assert.doesNotMatch(arch, /#etf-holdings"/, 'archive links go to the profile, whose section shows the current snapshot');
   assert.doesNotMatch(outsideTemplates(sec), /21\.40%|data-overlap-bp/);
-  assert.deepEqual(registry.investment, [ETF_ARCHIVE_PATH, '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/', '/investment/etf-overlap/four-funds/2026-12-02/', '/investment/etf-overlap/four-funds/2026-12-09/', '/investment/etf-overlap/four-funds/2026-12-16/']);
+  assert.deepEqual(registry.investment, [ETF_ARCHIVE_PATH, '/investment/etf-overlap/', '/investment/etf-overlap/four-funds/2026-12-01/', '/investment/etf-overlap/groups/2026-12-02/koid-botz-robo-robt/', '/investment/etf-overlap/groups/2026-12-03/bott-arkq/', '/investment/etf-overlap/groups/2026-09-30/koid-botz-rbot-bott-robt-humn-wdrn-ibot/', '/investment/etf-overlap/four-funds/2026-12-02/', '/investment/etf-overlap/four-funds/2026-12-09/', '/investment/etf-overlap/four-funds/2026-12-16/', '/investment/etf-overlap/four-funds/2026-12-23/']);
   assert.ok(files.get('sitemap.xml').includes(`<loc>https://whyhumanoid.com${ETF_ARCHIVE_PATH}</loc>`));
   // Profiles follow the four-fund snapshot: its three securities, all four weights or the dated dash.
   const withSection = [...files.keys()].filter((f) => /^companies\/[^/]+\/index\.html$/.test(f) && files.get(f).includes('id="etf-holdings"')).sort();
