@@ -7,7 +7,14 @@ import { casePaths as xuhuiPaths, caseTeaser as xuhuiTeaser, xuhuiArticle, pdfPa
 
 import * as moxi from './moxi.mjs';
 
+import * as audi from './audi.mjs';
+
 const entries = [
+  {
+    key:'audi', date:'2026-12-28', paths:audi.casePaths, title:audi.studyTitle, crumb:{es:'Audi FAW · Changchun',en:'Audi FAW · Changchun'},
+    jump:{es:'Caso Audi FAW',en:'Audi FAW case'}, teaser:audi.caseTeaser, article:audi.audiArticle,
+    pdf:audi.pdfPath, file:audi.csvFile, csv:audi.trialCsv
+  },
   {
     key:'moxi', date:'2026-12-23', paths:moxi.casePaths, title:moxi.studyTitle, crumb:{es:'Moxi · CHLA',en:'Moxi · CHLA'},
     jump:{es:'Caso Moxi',en:'Moxi case'}, teaser:moxi.caseTeaser, article:moxi.moxiArticle,
