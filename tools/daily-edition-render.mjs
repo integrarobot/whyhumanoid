@@ -18,6 +18,10 @@ export const FOOTER_MARK = '<!-- wh-daily-footer -->';
 export const TEXT_FOOTER_MARK = '\n-- \n';
 export const PRODUCT_UPDATE_LABEL = 'What’s new in whyhumanoid';
 
+// Javier, 28 Dec 2026: email copy uses Whyhumanoid only. Keep earlier frozen
+// editions byte-identical; the original logo image and its alternative text stay intact.
+const emailBrand = (e) => e.date >= '2026-12-28' ? 'Whyhumanoid' : 'Why Humanoid?';
+
 // assets/pages.css tokens; bone-2, bone-3, line and line-2 are bone mixed over ink-1 at 72, 58, 10 and 22 per cent.
 export const COLORS = { ink0: '#0B0C0E', ink1: '#111316', bone: '#EAE6DD', bone2: '#ADABA5', bone3: '#8F8D89', line: '#27282A', line2: '#414142', amber: '#F0A23B', amberHi: '#FFBA5E', neon: '#B9FA69' };
 const C = COLORS;
@@ -78,13 +82,14 @@ ${lines.map((g) => `<tr><td width="18" valign="top" style="width:18px;padding:8p
 </td></tr></table>`;
 
 export function renderHtml(e) {
+  const brand = emailBrand(e);
   const topics = populatedTopics(e);
   const body = [
     // Masthead: logo, wordmark, the date in neon, over a 2 px amber rule.
     row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:2px solid ${C.amber};">
 <tr>
 <td width="38" valign="middle" style="width:38px;padding:0 0 14px 0;"><img src="${ICON_URL}" width="28" height="28" alt="Why Humanoid?" style="display:block;width:28px;height:28px;border:0;outline:none;text-decoration:none;"></td>
-<td valign="middle" style="padding:0 0 14px 0;${SANS}font-size:17px;line-height:22px;font-weight:600;color:${C.bone};">Why Humanoid?</td>
+<td valign="middle" style="padding:0 0 14px 0;${SANS}font-size:17px;line-height:22px;font-weight:600;color:${C.bone};">${brand}</td>
 <td align="right" valign="middle" style="padding:0 0 14px 0;${MONO}font-size:11px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;color:${C.neon};white-space:nowrap;">${esc(shortDate(e.date))}</td>
 </tr></table>`, '24px 24px 0 24px'),
     // The edition heading: kicker, subject in serif, date, count and reading time, intro.
@@ -120,10 +125,10 @@ ${para(e.product_update.summary)}
 <tr><td style="padding:22px 24px 28px 24px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:18px 0 0 0;border-top:2px solid ${C.amber};">
 <p style="margin:0 0 10px 0;${SANS}font-size:13px;line-height:20px;color:${C.bone2};">Each story summarizes its linked sources. Company statements, targets and plans are reported as such, not as verified results.</p>
-<p style="margin:0 0 14px 0;${SANS}font-size:13px;line-height:20px;color:${C.bone2};">You receive Why Humanoid? Daily because you subscribed and confirmed your address. <a href="${UNSUBSCRIBE_PLACEHOLDER}" style="color:${C.amberHi};text-decoration:underline;">Unsubscribe</a></p>
+<p style="margin:0 0 14px 0;${SANS}font-size:13px;line-height:20px;color:${C.bone2};">You receive ${brand} Daily because you subscribed and confirmed your address. <a href="${UNSUBSCRIBE_PLACEHOLDER}" style="color:${C.amberHi};text-decoration:underline;">Unsubscribe</a></p>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td width="26" valign="middle" style="width:26px;"><img src="${ICON_URL}" width="18" height="18" alt="" style="display:block;width:18px;height:18px;border:0;"></td>
-<td valign="middle" style="${MONO}font-size:11px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;color:${C.bone3};"><a href="${SITE_URL}" style="color:${C.bone3};text-decoration:none;">Why Humanoid?</a> &middot; ${esc(KICKER)}</td>
+<td valign="middle" style="${MONO}font-size:11px;line-height:16px;letter-spacing:1.5px;text-transform:uppercase;color:${C.bone3};"><a href="${SITE_URL}" style="color:${C.bone3};text-decoration:none;">${brand}</a> &middot; ${esc(KICKER)}</td>
 </tr></table>
 </td></tr></table>
 </td></tr>`;
@@ -165,9 +170,10 @@ const leadMediaText = (m) => [wrap(`${m.type === 'video' ? 'Video' : 'Image'}: $
 const storyText = (s, media) => [s.title, '', ...(media ? [...leadMediaText(media), ''] : []), wrap(s.summary), '', ...s.sources.map((u) => `Source: ${u}`)].join('\n');
 
 export function renderText(e) {
+  const brand = emailBrand(e);
   const topics = populatedTopics(e);
   const parts = [
-    `WHY HUMANOID? DAILY · ${KICKER.toUpperCase()}`,
+    `${e.date >= '2026-12-28' ? 'Whyhumanoid Daily' : 'WHY HUMANOID? DAILY'} · ${KICKER.toUpperCase()}`,
     `${longDate(e.date)} · ${countLine(e)} · ${readLine(e)}`,
     '',
     wrap(e.subject),
@@ -183,10 +189,10 @@ export function renderText(e) {
   ].join('\n');
   const footer = `${TEXT_FOOTER_MARK.slice(1)}Each story summarizes its linked sources. Company statements, targets and plans are reported as such, not as verified results.
 
-You receive Why Humanoid? Daily because you subscribed and confirmed your address.
+You receive ${brand} Daily because you subscribed and confirmed your address.
 Unsubscribe: ${UNSUBSCRIBE_PLACEHOLDER}
 
-Why Humanoid? by Integrarobot: ${SITE_URL}
+${e.date >= '2026-12-28' ? 'Whyhumanoid' : 'Why Humanoid? by Integrarobot'}: ${SITE_URL}
 `;
   return `${parts}\n\n${footer}`;
 }

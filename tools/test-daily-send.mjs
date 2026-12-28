@@ -926,3 +926,17 @@ test('editions from before lead media keep the exact bytes and digest of the ren
   assert.ok(old.every((r) => !('lead_media' in r.edition)));
   assert.equal(createHash('sha256').update(old.map((r) => `${r.edition.date} ${renderEdition(r.edition).digest}`).join('\n')).digest('hex'), '9efa717fbca308840cbccac6d2fc625e07c3c4d5975c579c194f707987c70192');
 });
+
+test('email branding changes on Dec 28 while earlier frozen copy keeps its original identity', () => {
+  const historical = renderEdition(edition('2026-12-23'), { now: new Date('2026-12-23T09:00:00Z') });
+  const current = renderEdition(edition('2026-12-28'), { now: new Date('2026-12-28T09:00:00Z') });
+  assert.match(historical.text, /^WHY HUMANOID\? DAILY/);
+  assert.match(historical.text, /Why Humanoid\? by Integrarobot: https:\/\/whyhumanoid\.com\//);
+  assert.match(current.text, /^Whyhumanoid Daily/);
+  assert.doesNotMatch(current.html + current.text, /Integrarobot/i);
+  assert.doesNotMatch(current.html.replace(/alt="Why Humanoid\?"/g, '') + current.text, /Why Humanoid\?/);
+  assert.match(current.text, /Whyhumanoid: https:\/\/whyhumanoid\.com\//);
+  assert.equal(current.html.split(UNSUBSCRIBE_PLACEHOLDER).length, 2);
+  assert.equal(current.text.split(UNSUBSCRIBE_PLACEHOLDER).length, 2);
+  assert.equal(current.html.split(ICON_URL).length, 3);
+});
