@@ -6,6 +6,188 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-28-why-humanoid-daily/01": {
+      "content_sha256": "e1358a4f19541f3349130ce38c1e71acf9c8cb6b56ac9816b41451779b97e446",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_roboparty",
+          "company_path": "/companies/roboparty/",
+          "relation": "subject",
+          "note": "RoboParty co-authors the INTACT-Zero demonstrations. AgileX Piper is not Agile Robots One; Luna V3 is not matched to LimX Luna by a shared token."
+        }
+      ]
+    },
+    "roundup-2026-12-28-why-humanoid-daily/02": {
+      "content_sha256": "271f60d6cc8280cebfc900f08ae43acf403104a99acfc47320479b5c133d648a",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Palatial",
+        "Origami Robotics"
+      ],
+      "note": "Dexterity 1K is the collection name, not the company Dexterity. No canonical profile for the two authors established."
+    },
+    "roundup-2026-12-28-why-humanoid-daily/03": {
+      "content_sha256": "7d9ba93918abe8a03ae8031ce250f825b1695479513450499034312ade307ced",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Morgan Stanley Research"
+      ],
+      "note": "Robot Almanac is a research video series, not the company Series. No canonical research-publisher company match established."
+    },
+    "roundup-2026-12-28-why-humanoid-daily/04": {
+      "content_sha256": "6741cf6b848821581f274cc6b63907fceb2003e156e11b24d4ef73d9a6b9f4a3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Light Origins"
+      ],
+      "note": "No canonical company profile established; deployment-code access is not a customer or partner relation."
+    },
+    "roundup-2026-12-28-why-humanoid-daily/05": {
+      "content_sha256": "8aa2cd7669bc373883bf3f5e90a80b6b6662f448d7e27c96d52f351c4ed65436",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_toyota",
+          "company_path": "/companies/toyota/",
+          "relation": "subject",
+          "note": "The release is from Toyota Research Institute, part of Toyota. Research toolkit only, not a Toyota factory deployment; YAM model not assigned to a humanoid record."
+        }
+      ]
+    },
+    "roundup-2026-12-28-why-humanoid-daily/06": {
+      "content_sha256": "9a1045f960d4c82b2d555606f84650c3559d81bbd20ffeca3adeff2286d05ccd",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Dexmal"
+      ],
+      "note": "No canonical Dexmal company profile in the current company model; SO-101 and NexArm are research configurations, not customers."
+    },
+    "roundup-2026-12-28-why-humanoid-daily/07": {
+      "content_sha256": "9379504ef3988936a5fb79427cbe89047f8b9cead67d2b8481646e9e7d32a514",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ultra_robotics",
+          "company_path": "/companies/ultra-robotics/",
+          "relation": "subject",
+          "note": "Ultra Robotics official game at tycoon.ultra.tech; announcement source is its official ultraroboticsco account. Educational game, not a warehouse deployment."
+        }
+      ]
+    },
+    "roundup-2026-12-28-why-humanoid-daily/08": {
+      "content_sha256": "6b263825d0271bc1e9a46418e6c241a46afadd00d0479c296809850a0b1d45cb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_x_square",
+          "company_path": "/companies/x-square/",
+          "relation": "subject",
+          "note": "Canonical robot-maker profile already links x2robot.com and prior WALL-OSS news. Do not duplicate the same event on the separate integrator-identity candidate x-square-robot; no customer relation inferred."
+        }
+      ]
+    },
+    "roundup-2026-12-28-why-humanoid-daily/09": {
+      "content_sha256": "52d81c03fe0c70bf9ed6908afb98bcc55c4a281efe13650fdbd9365f2bdfc592",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Grip Robotics"
+      ],
+      "note": "No canonical company identity established for the Swiss waste-sorting startup. No inferred relation from the generic word grip."
+    },
+    "roundup-2026-12-28-why-humanoid-daily/10": {
+      "content_sha256": "c6dba3b899c87da219293c6c4977befe98edb4a958a2e050fae8cd20ebcf578c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Foundry Robotics",
+        "Erebor Bank"
+      ],
+      "note": "Neither organisation has an established canonical company profile here. Series A is a financing label, not the company Series."
+    },
+    "roundup-2026-12-28-why-humanoid-daily/11": {
+      "content_sha256": "2cf0f5bf32e273c0a07e4907395dbb7a521620a8697f0d4324053d0eb4342312",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_renesas-electronics",
+          "company_path": "/companies/renesas-electronics/",
+          "relation": "subject",
+          "note": "Renesas is a named party to the joint semiconductor MOU. Japanese startup Atom is not Dobot Atom; no robot model or active factory pilot assigned."
+        }
+      ]
+    },
+    "roundup-2026-12-28-why-humanoid-daily/12": {
+      "content_sha256": "9f6b8c81297b63e4cf0cc24c1b678fc6cc86ea458ece6b821a23aa5f814158cc",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_humanoid",
+          "company_path": "/companies/humanoid/",
+          "relation": "subject",
+          "note": "Humanoid sets the future test objective; specific robot generation unassigned."
+        },
+        {
+          "company": "org_schaeffler",
+          "company_path": "/companies/schaeffler/",
+          "relation": "participant",
+          "note": "Schaeffler is the named prospective operator/partner, not an already measured 16-hour installation."
+        }
+      ],
+      "note": "Target is a common noun, not Target Corporation."
+    },
+    "roundup-2026-12-28-why-humanoid-daily/13": {
+      "content_sha256": "64cbfb06766cf41f1c65bb48fc8e62c30356b62c49422b6368becc7ef4b5b43d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ubtech",
+          "company_path": "/companies/ubtech/",
+          "relation": "subject",
+          "robot": 243,
+          "note": "Opening report explicitly names Walker C1 and other UBTECH platforms. Walker C1 is the exact catalogue model243. The drink preparation is performed by separate arms, not Walker C1."
+        }
+      ]
+    },
+    "roundup-2026-12-28-why-humanoid-daily/14": {
+      "content_sha256": "458edd634649c241b91063e1e7a1e1b8b77d19f588d3fa3799a1d3e3830cd3d7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-28",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_tesla",
+          "company_path": "/companies/tesla/",
+          "relation": "subject",
+          "note": "Tesla is the acquirer named by the German regulator. Selected EMAG assets cleared; no inference that the purchase closed or that a named Optimus variant was installed."
+        }
+      ]
+    },
     "roundup-2026-12-23-why-humanoid-daily/01": {
       "content_sha256": "1ea70cdeab57628208dcd39c02133e1c10b5c0a8fd05719e877d14a06ea4b43e",
       "reviewer": "Codex",
