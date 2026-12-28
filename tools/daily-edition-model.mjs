@@ -89,12 +89,14 @@ function offsetAt(ms) {
 export function sendInstant(date, hour = SEND_HOUR) {
   if (!isValidDate(date)) throw new Error(`invalid date: ${date}`);
   const [y, m, d] = date.split('-').map(Number);
-  const wall = Date.UTC(y, m - 1, d, hour, 0, 0);
+  // Owner-approved single recovery slot. No runtime override or change to the safety margin.
+  const minute = date === '2026-12-28' && hour === SEND_HOUR ? 35 : 0;
+  const wall = Date.UTC(y, m - 1, d, hour, minute, 0);
   let t = wall - offsetAt(wall);
   const second = wall - offsetAt(t);
   if (second !== t) t = second;
   const p = madridParts(new Date(t));
-  if (madridDate(new Date(t)) !== date || p.hour !== hour || p.minute !== 0 || p.second !== 0) throw new Error(`no single ${hour}:00 ${TIME_ZONE} instant on ${date}`);
+  if (madridDate(new Date(t)) !== date || p.hour !== hour || p.minute !== minute || p.second !== 0) throw new Error(`no single ${hour}:${String(minute).padStart(2, "0")} ${TIME_ZONE} instant on ${date}`);
   return new Date(t);
 }
 
@@ -106,7 +108,7 @@ export function scheduleProblems(date, now) {
   const today = madridDate(now);
   if (date !== today) out.push(`date: ${date} is not today in ${TIME_ZONE} (${today}); a stale or future edition is never sent`);
   const at = sendInstant(date);
-  if (now.getTime() > at.getTime() - SCHEDULE_LEAD_MINUTES * 60_000) out.push(`time: too late to schedule ${date} for 14:00 ${TIME_ZONE} (${at.toISOString()}); the cut-off is ${SCHEDULE_LEAD_MINUTES} minutes before`);
+  if (now.getTime() > at.getTime() - SCHEDULE_LEAD_MINUTES * 60_000) out.push(`time: too late to schedule ${date} for ${date === '2026-12-28' ? '14:35' : '14:00'} ${TIME_ZONE} (${at.toISOString()}); the cut-off is ${SCHEDULE_LEAD_MINUTES} minutes before`);
   return out;
 }
 

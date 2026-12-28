@@ -940,3 +940,12 @@ test('email branding changes on Dec 28 while earlier frozen copy keeps its origi
   assert.equal(current.text.split(UNSUBSCRIBE_PLACEHOLDER).length, 2);
   assert.equal(current.html.split(ICON_URL).length, 3);
 });
+
+test('Dec 28 recovery keeps the ten-minute guard and only applies to that edition', () => {
+  const d = '2026-12-28';
+  assert.equal(sendInstant(d).toISOString(), '2026-12-28T13:35:00.000Z');
+  assert.deepEqual(scheduleProblems(d, new Date('2026-12-28T13:25:00Z')), []);
+  assert.match(scheduleProblems(d, new Date('2026-12-28T13:25:01Z')).join(), /too late.*14:35/);
+  assert.equal(sendInstant('2026-12-29').toISOString(), '2026-12-29T13:00:00.000Z');
+  assert.equal(sendInstant('2026-12-23').toISOString(), '2026-12-23T13:00:00.000Z');
+});
