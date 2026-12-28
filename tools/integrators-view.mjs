@@ -534,6 +534,57 @@ const PROFILE_BLOCKS = [
   ['Record', ['catalog_status', 'selection_basis', 'source_dates', 'reviewed_at', 'provider_id']],
 ];
 
+
+// Public editorial material only. No client submissions, verification or rating fields.
+const referenceKinds = { participant: 'Participant accounts', collaboration: 'Partner-confirmed collaboration' };
+const dateOK = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
+export function checkReferences(records, providers) {
+  const contexts = new Set(), links = new Set();
+  const require = (ok) => { if (!ok) throw new Error('Invalid public integrator reference'); };
+  const exact = (x, keys) => require(Object.keys(x).sort().join() === keys.split(' ').sort().join());
+  const present = (s) => typeof s === 'string' && s.trim().length > 0;
+  for (const r of records) {
+    exact(r, 'provider context kind title checked status limit sources');
+    require(providers.some((p) => p.id === r.provider) && Object.hasOwn(referenceKinds, r.kind));
+    require(r.status === 'source checked' && dateOK(r.checked) && present(r.title) && present(r.limit));
+    const key = r.provider + '/' + r.context;
+    require(/^[a-z0-9-]+$/.test(r.context) && !contexts.has(key));
+    contexts.add(key);
+    require(Array.isArray(r.sources) && r.sources.length);
+    for (const s of r.sources) {
+      exact(s, 'url author relationship published summary');
+      require([s.author, s.relationship, s.summary].every(present));
+      require(s.published === null || (dateOK(s.published) && s.published <= r.checked));
+      const url = new URL(s.url);
+      require(url.protocol === 'https:' && !url.username && !url.password && !url.port && !url.search && !url.hash);
+      const post = url.pathname.match(/^\/posts\/[^/]+-activity-(\d+)-[\w-]+\/?$/);
+      const linkedin = url.hostname === 'es.linkedin.com' && post;
+      require(linkedin || (url.hostname === 'www.ecija.com' && /^\/actualidad-insights\/[a-z0-9-]+\/$/.test(url.pathname)));
+      const id = linkedin ? post[1] : url.href;
+      require(!links.has(id));
+      links.add(id);
+    }
+  }
+  return records;
+}
+const references = checkReferences(JSON.parse(readFileSync(new URL('./integrator-references.json', import.meta.url))), readIntegratorsAtlas().providers);
+function publicExperience(provider, dossiers) {
+  const refs = references.filter((r) => r.provider === provider);
+  const date = (d) => `<time datetime="${esc(d)}">${esc(d)}</time>`;
+  return `<section aria-labelledby="public-references">
+<h3 id="public-references">Public references</h3>
+${provider === 'int_bravo' && ['proj_bravo_cartif', 'proj_bravo_aker_openarm'].every((id) => dossiers.some((d) => d.id === id)) ? '<p><strong>Provider accounts</strong> · Bravo describes the <a href="#dossiers">CARTIF and AKER trials</a>. The linked accounts do not include an independent assessment of Bravo’s work by either organisation.</p>' : ''}
+${refs.length ? refs.map((r) => `<article aria-labelledby="ref-${esc(r.context)}">
+<h4 id="ref-${esc(r.context)}">${esc(r.title)}</h4>
+<p class="dim">${esc(referenceKinds[r.kind])} · Sources checked ${date(r.checked)}</p>
+<dl class="kv">${r.sources.map((s) => `<dt>${esc(s.author)}<br><span class="dim">${esc(s.relationship)}</span></dt>
+<dd>${esc(s.summary)}<br>${ext(s.url, s.author + (s.published ? (r.kind === 'collaboration' ? ' · agreement announcement' : ' · original post') : ' · follow-up report'))} ${s.published ? date(s.published) : '· Publication date uncertain'}</dd>`).join('\n')}</dl>
+<p class="note">${esc(r.limit)}</p></article>`).join('\n') : '<p>No participant or partner accounts have been added to this section yet.</p>'}
+</section>
+<section aria-labelledby="client-reviews"><h3 id="client-reviews">Verified client reviews</h3>
+<p class="key">No verified client reviews are published here yet. Public references and provider reports do not count as client reviews.</p></section>`;
+}
+
 export function renderIntegratorProfile(p, atlas, { companyPath, casePath, robotPath, makerPath, assessmentHtml = '' }) {
   const label = (f) => atlas.vocab.fields.find((x) => x.id === f)?.label ?? f;
   const g = atlas.groups.find((x) => x.id === p.group);
@@ -569,7 +620,7 @@ ${byService.map((sv) => `<h4>${esc(sv)}</h4><ul class="caps">${e.caps.filter((c)
 <p class="note">${p.status === 'humanoid' ? `${esc(st.note)} ` : ''}${esc(g?.explanation ?? '')}${p.status !== 'humanoid' ? ` ${esc(st.note)}` : ''} Evidence stage as recorded: “${esc(p.fields.evidence_stage)}”.</p>
 <p>${esc(p.fields.description)}</p>
 ${blocks}
-${[capHtml, projHtml, dossierBlock, assessmentHtml, sw].filter(Boolean).join('\n')}
+${[capHtml, projHtml, dossierBlock, publicExperience(p.id, dossiers), assessmentHtml, sw].filter(Boolean).join('\n')}
 <h3>Sources for this profile</h3>
 <ul class="sources">${p.sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>
 <p class="key">Website: ${ext(p.url)}. Contact the provider through its public website. Values as recorded in the <a href="/integrators/">Integrators</a> category, reviewed ${esc(p.fields.reviewed_at)}; claims as stated by the sources, not independently verified. <a href="/integrators/#${esc(providerAnchor(p.id))}">Compare with other providers</a>.</p>
