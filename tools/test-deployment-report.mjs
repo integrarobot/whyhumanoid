@@ -187,7 +187,17 @@ test('CHLA preserves cumulative lower bounds and keeps unknown operating measure
   for(const lang of ['en','es']){
     const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
     assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
-    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.equal(page.split('<section class="nv-chapter"').length,8);
+    assert.equal(page.split('href="#hospital-integration"').length,2);
+    const supplement=page.split('<aside class="nv-chapter" id="hospital-integration"');
+    assert.equal(supplement.length,2);
+    const comparison=supplement[1].split('</aside>')[0];
+    for(const host of ['thedacare.org','www.chla.org','news.nm.org'])
+      assert.ok(comparison.includes('href="https://'+host+'/'));
+    for(const text of (lang==='en'?['400,000 steps','previous routine','December 2022']:['400.000 pasos','procedimiento anterior','diciembre de 2022']))
+      assert.ok(comparison.includes(text));
+    assert.ok(comparison.includes(lang==='en'?'20-minute average':'20 minutos de media'));
+    assert.ok(comparison.includes(lang==='en'?'20 to 30 minutes':'20 y 30 minutos'));
     assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
     assert.ok(page.includes('href="/'+entry.file+'"'));
     assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
