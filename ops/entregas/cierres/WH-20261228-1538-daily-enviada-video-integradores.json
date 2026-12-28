@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261228-1538-daily-enviada-video-integradores",
+  "tarea": "Enviar y publicar la Daily del 28 de diciembre con vídeo y novedades de integradores",
+  "origen": "Javier: mandala; publicación automática de cada edición enviada autorizada",
+  "fecha": "2026-12-28T15:38:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Enviada una sola vez a las 14:20:20 de Madrid y publicada la copia exacta de catorce noticias, cinco temas, vídeo de INTACT-Zero y bloque de integradores.",
+    "Archivadas las catorce noticias del 23, conservando las 1.017 direcciones y evaluaciones de empresas anteriores; catorce evaluaciones nuevas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Edición enviada",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-28/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1165"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52316343622"
+    }
+  ],
+  "despliegue": [
+    "PR 1165, head 472418bccf7bcbe024eed863157f0068fc008670, CI 52304728014 correcto al segundo intento; fusión de33d01680d6d3dcfce6d7fa7c26d703f7ff4dcf.",
+    "Pages52316343622 correcto; producción comprobada a las 15:37 de Madrid."
+  ],
+  "verificaciones": [
+    "Recibo real sent concordante con copia congelada; no acredita recepción individual. Excepción manual única solicitada expresamente, sin cambiar el corte automático ni destino.",
+    "66 pruebas focalizadas y guardas correctas. Cuatro modos móviles/escritorio, textos y fuentes íntegros, ocho campos multimedia y cuatro campos del producto exactos; 31 rutas HTTP 200, archivo y URLs conservados.",
+    "Primer CI agotó 180 segundos en la prueba física; verificador original independiente 27/27 y repetición del mismo head correctos, sin cambiar código, pruebas o guardas.",
+    "Identidad Whyhumanoid activada mediante PR 1163 ya fusionado/desplegado. Sin cambios de contactos, claves, plan, horarios ordinarios, catálogo, Worker o D1."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Codex mantiene los controles diarios existentes y recupera incidencias sin duplicar envío o publicación."
+}
