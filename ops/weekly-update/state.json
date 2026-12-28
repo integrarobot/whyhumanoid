@@ -9822,7 +9822,7 @@
       "editions": [
         "source:2026-12-16:atlas-hmgma-results"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 4,
       "cells": 158,
       "private_cells": 158,
@@ -9863,7 +9863,7 @@
         "verified": "2026-12-23T08:26:30.354Z",
         "scope": "Public pilot chart, model page and matching editorial JSON only."
       },
-      "next": "Verify the merged Pages release, the three measurements and the results milestone on the case page, REST and MCP. Do not write or import again.",
+      "next": "No further write or import. Retain the single pilot observation and the undisclosed hardware version.",
       "rebased_from": "3413a856dad014d40ae491832cf5f88e339784b28f6cc66b034f2f528f3a34c2",
       "preparation": {
         "verified": true,
@@ -9940,6 +9940,18 @@
         "pr": 1170,
         "ci": 52376333787,
         "commit": "b35ad5ae3e5424cdd524a0fb6df0e885ded3cef4"
+      },
+      "publication": {
+        "pr": 1171,
+        "commit": "082f63e24fc7ff6e5a677d10d31ac105a6f6655d",
+        "pages": 52385454105,
+        "ci": 52381799677,
+        "deployments": 52381169936,
+        "history": 52381515617,
+        "checked_at": "2026-12-28T21:08:37.210274+00:00",
+        "rest_and_mcp_verified": true,
+        "records": 9,
+        "milestones": 7
       }
     },
     {
