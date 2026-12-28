@@ -5,21 +5,34 @@
 const EPS = 1e-9;
 export const same = (p, q) => Number.isFinite(p) && Number.isFinite(q) && Math.abs(p - q) < EPS;
 
+// The lab's trial (simulators/assets/rapier/physics.js): samples at t = i·dt for i = 0..720, dt = 1/240 s (0 to 3 s
+// inclusive, 721 samples); peak = max(0, every lift); held = the last 121 samples (0.5 s) all lift ≥ 160 mm with both
+// contacts > 0.01 N. A record is accepted only in exactly that shape, and only if its own peak, end and held agree
+// with its frames; the engine's held flag stays the verdict, it is never promoted.
+export const TRIAL = { dt: 1 / 240, samples: 721, durationS: 3, windowSamples: 121, liftMm: 160, contactN: 0.01 };
+
 /** Validates a record and summarises it from its own frames. Returns {ok:false, message} for a calculation problem. */
 export function summarize(record, liveParams = null) {
   if (!record) return { ok: false, stale: true, message: 'No calculated trial: the settings are being edited. Release the control to calculate.' };
+  const calc = (what) => ({ ok: false, message: `The trial record ${what}, so it cannot be used. That is a calculation problem, not a failed grip.` });
   const f = record.frames;
   const p = record.params;
-  if (!Array.isArray(f) || f.length < 2 || !p || typeof record.held !== 'boolean' || !Number.isFinite(record.end) || !Number.isFinite(record.dt) || record.dt <= 0) return { ok: false, message: 'The trial record is incomplete, so it cannot be used. That is a calculation problem, not a failed grip.' };
-  for (const k of ['mass', 'friction', 'force', 'offset']) if (!Number.isFinite(p[k])) return { ok: false, message: `The trial record has no ${k}. That is a calculation problem, not a failed grip.` };
+  if (!p || typeof record.held !== 'boolean' || !Number.isFinite(record.end) || !Number.isFinite(record.peak)) return calc('is incomplete');
+  if (!same(record.dt, TRIAL.dt)) return calc('has an unexpected time step');
+  if (!Array.isArray(f) || f.length !== TRIAL.samples) return calc(`does not cover the full ${TRIAL.durationS} s trial`);
+  for (const k of ['mass', 'friction', 'force', 'offset']) if (!Number.isFinite(p[k])) return calc(`has no ${k}`);
+  const finite = (fr) => fr && [fr.t, fr.lift, fr.left?.y, fr.right?.y].every(Number.isFinite) && Array.isArray(fr.contacts) && fr.contacts.length === 2 && fr.contacts.every(Number.isFinite);
+  for (let i = 0; i < f.length; i++) {
+    if (!finite(f[i])) return calc('has missing or non-finite values');
+    if (Math.abs(f[i].t - i * TRIAL.dt) > 1e-9) return calc('has missing or out-of-order samples');
+  }
   const first = f[0], last = f.at(-1);
-  const finite = (fr) => [fr.lift, fr.left?.y, fr.right?.y, ...(fr.contacts ?? [])].every(Number.isFinite) && fr.contacts?.length === 2;
-  if (!f.every(finite)) return { ok: false, message: 'The trial record has missing or non-finite values. That is a calculation problem, not a failed grip.' };
-  if (!same(last.lift, record.end)) return { ok: false, message: 'The trial record disagrees with itself. That is a calculation problem, not a failed grip.' };
+  const win = f.slice(-TRIAL.windowSamples);
+  const heldFromFrames = win.every((fr) => fr.lift >= TRIAL.liftMm && fr.contacts.every((x) => x > TRIAL.contactN));
+  const peakFromFrames = Math.max(0, ...f.map((fr) => fr.lift));
+  if (!same(last.lift, record.end) || !same(peakFromFrames, record.peak) || heldFromFrames !== record.held) return calc('disagrees with itself');
   // Inputs attached to the result: a record that no longer matches the controls on screen is stale.
   if (liveParams && !['mass', 'friction', 'force', 'offset'].every((k) => same(Number(liveParams[k]), p[k]))) return { ok: false, stale: true, message: 'The controls no longer match the last calculated trial. Release the control to calculate it.' };
-  const windowStart = last.t - 0.5 - EPS;
-  const win = f.filter((fr) => fr.t >= windowStart);
   return {
     ok: true,
     engine: record.engine,

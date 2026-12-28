@@ -87,6 +87,50 @@ export const CHALLENGES = [
       'Record slips, drops and accepted transfers out of all attempts.',
     ],
   },
+  {
+    id: 'dispatch',
+    lab: 'palletizing-flow',
+    labId: 'palletizing',
+    labName: 'Palletizing flow lab',
+    title: 'Which change gets more pallets to dispatch?',
+    minutes: 'About 3 to 5 minutes',
+    mode: 'Illustrative process model with invented timings',
+    summary: 'Find the bottleneck in a two-minute palletizing flow before buying a faster robot.',
+    // Task definition (inputs, not results): the lab's own three presets, and the task's fixed stacking time.
+    conditions: [['baseline', 'Baseline', 6, 42], ['stack', 'Stack faster', 3, 42], ['move', 'Move pallets faster', 6, 18]],
+    fixed: { secondsPerBox: 6 },
+    target: { pallets: 4, blockedS: 0 },
+    horizonS: 120,
+    task: 'Compare two changes with the baseline, then find an AMR cycle that delivers at least four pallets with no blocked time.',
+    rule: 'Only pallets that arrive at dispatch within 120 seconds count, not full pallets waiting or still in transit.',
+    prediction: {
+      question: "You can halve stacking time or shorten the mobile robot's round trip. Which gets more pallets to dispatch in 120 seconds?",
+      options: [['stack', 'Halve stacking time'], ['move', "Shorten the AMR's round trip"], ['same', 'Both give the same']],
+    },
+    comparisonPrompt: 'Run each option against the same baseline: four boxes per pallet, one loading position and one AMR.',
+    taskPrompt: 'Keep stacking at 6 seconds per box. Find an AMR cycle that delivers at least four pallets with no blocked time.',
+    hint: 'Leave stacking at 6 seconds per box and shorten the AMR cycle until no full pallet waits at the loading position.',
+    manual: [
+      'In the Task tab choose Baseline, then Stack faster, and read the Results tab after each.',
+      'Return to Baseline, then choose Move pallets faster and read the results again.',
+      'With stacking at 6 seconds per box, move the AMR cycle until at least four pallets reach dispatch and blocked time is 0 s.',
+      'Compare full pallets with pallets at dispatch: only arrivals count.',
+    ],
+    interpretation: {
+      question: 'Why did faster stacking leave dispatch unchanged?',
+      correct: 'waits-for-amr',
+    },
+    definitions: [
+      { summary: 'What are an AMR and blocked time?', text: 'An AMR (autonomous mobile robot) is a wheeled vehicle that drives itself. Here it collects a full pallet from the loading position, carries it to dispatch and comes back; its cycle is that round trip. Blocked time is the seconds in which a full pallet waits at the only loading position for the AMR, so the robot cannot start the next pallet.' },
+    ],
+    limits: 'An illustrative two-minute model with invented timings: one loading position, one AMR and four boxes per pallet. It has no robot dynamics and says nothing about a real shift, a specific site such as LOXXESS, or a specific robot.',
+    nextTest: [
+      'Time actual pallet fill on your line, from first box to full pallet.',
+      'Time AMR collection, travel, drop-off and return, and how long full pallets wait.',
+      'Record when each pallet arrives at dispatch, not when it is picked up.',
+      'Repeat across shifts before changing robots or vehicles.',
+    ],
+  },
 ];
 
 export const byLab = (lab) => CHALLENGES.find((c) => c.lab === lab) ?? null;

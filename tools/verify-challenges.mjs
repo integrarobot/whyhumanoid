@@ -435,6 +435,106 @@ async function gripper() {
   }
 }
 
+// ---------------------------------------------------------------- Challenge 3: dispatch (palletizing flow)
+async function dispatch() {
+  const PATH = '/simulators/labs/palletizing-flow/';
+  const labReady = (page) => page.waitForFunction(() => document.querySelector('[data-palletizing-lab]')?.simulatorController?.getRecord?.(), null, { timeout: 30000 });
+  const amr = (page, v) => page.evaluate((value) => { const p = document.querySelector('[data-chl-amr]'); p.value = String(value); p.dispatchEvent(new Event('input')); }, v);
+  const note = (page, kind) => page.waitForFunction((k) => document.getElementById('challenge').challengeState().note?.kind === k, kind, { timeout: 10000 });
+  {
+    const { page, ctx, problems } = await open(PATH);
+    await ready(page); await labReady(page);
+    check(await panel(page) === 'task', 'dispatch: without #challenge the Task tab opens first', await panel(page));
+    check(await page.evaluate(() => document.activeElement === document.body && scrollY === 0), 'dispatch: no focus or scroll change without the fragment');
+    const rec = await page.evaluate(() => document.querySelector('[data-palletizing-lab]').simulatorController.getRecord().scenario.delivered);
+    check(rec === 2 && problems.length === 0, 'dispatch: the lab still opens on its Baseline without the fragment', [rec, problems]);
+    await ctx.close();
+  }
+  for (const [w, h] of [[1280, 800], [1440, 900], [390, 844]]) {
+    const { page, ctx, problems } = await open(`${PATH}#challenge`, { width: w, height: h });
+    await ready(page); await labReady(page); await page.waitForTimeout(300);
+    check(await panel(page) === 'challenge' && await page.evaluate(() => document.activeElement?.id) === 'challenge-title', `dispatch@${w}: #challenge opens the tab and focuses the question`);
+    await layout(page, `dispatch@${w}`);
+    await page.screenshot({ path: join(shots, `dispatch-predict-${w}.png`) });
+    if (w !== 1280) { check(problems.length === 0, `dispatch@${w}: no page errors`, problems); await ctx.close(); continue; }
+    check(await page.evaluate(() => [...document.querySelectorAll('[data-chl-stage="predict"] details summary')].map((x) => x.textContent).join('|')) === 'What are an AMR and blocked time?' && /autonomous mobile robot/.test(await page.textContent('[data-chl-stage="predict"] details')), 'dispatch: AMR and blocked time are defined before the prediction');
+    await page.click('[data-preset="move"]', { force: true }).catch(() => {});
+    await predict(page, 'stack');
+    let st = await flow(page);
+    check(!st.runs.move && st.flow.stage === 'test', 'dispatch: lab use before the prediction is not counted');
+    for (const id of ['baseline', 'stack', 'move']) { await page.click(`[data-chl-run="${id}"]`); await page.waitForFunction((k) => document.getElementById('challenge').challengeState().runs[k], id); }
+    st = await flow(page);
+    const t = (k) => [st.runs[k].full, st.runs[k].delivered, st.runs[k].blockedS];
+    check(JSON.stringify([t('baseline'), t('stack'), t('move')]) === '[[3,2,36],[4,2,72],[5,4,0]]', 'dispatch: the three options give 3/2/36, 4/2/72 and 5/4/0', [t('baseline'), t('stack'), t('move')]);
+    check(!st.solution && await page.isDisabled('[data-chl-to-explain]'), 'dispatch: running the Move preset is a comparison, not the task');
+    // Stepping to a blocked interval.
+    await page.click('[data-chl-blocked-at="stack"]');
+    await page.waitForFunction(() => /^24 \/ 120 s · Full pallet waiting/.test(document.getElementById('scene-stage').textContent));
+    check(true, 'dispatch: "first blocked second" steps the lab to 24 s with a full pallet waiting');
+    // Playback speed never changes the record.
+    const before = await page.evaluate(() => { const c = document.querySelector('[data-palletizing-lab]').simulatorController; const r = c.getRecord().scenario; return [r.full, r.delivered, r.waiting]; });
+    await page.evaluate(() => { const c = document.querySelector('[data-palletizing-lab]').simulatorController; c.setSpeed(2); c.play(); });
+    await page.waitForTimeout(1500);
+    const during = await page.evaluate(() => { const c = document.querySelector('[data-palletizing-lab]').simulatorController; const r = c.getRecord(); c.pause(); return [r.scenario.full, r.scenario.delivered, r.scenario.waiting, r.atSeconds]; });
+    check(JSON.stringify(before) === JSON.stringify(during.slice(0, 3)) && during[3] > 24, 'dispatch: playback at 2× moves the view, not the 120 s record', [before, during]);
+    await page.evaluate(() => document.querySelector('[data-palletizing-lab]').simulatorController.setSpeed(1));
+    // The task.
+    await page.evaluate(() => { const s = document.getElementById('stack'); s.value = '4'; s.dispatchEvent(new Event('input')); });
+    await note(page, 'changed');
+    check(await page.isVisible('[data-chl-stack-note]') && !(await flow(page)).solution, 'dispatch: a changed stacking time does not answer the task');
+    await page.click('[data-chl-back]'); await page.waitForFunction(() => document.getElementById('stack').value === '6');
+    await amr(page, 30); await note(page, 'attempt');
+    const fo = await page.textContent('[data-chl-task-feedback]');
+    check(/4 pallets were filled but only 3 reached dispatch/.test(fo) && /Full pallets are not deliveries/.test(fo) && await page.isVisible('[data-chl-hint]'), 'dispatch: 30 s fills 4 pallets but delivers 3: rejected, with the hint', fo.slice(0, 160));
+    await amr(page, 25); await page.waitForFunction(() => /waited 3 s/.test(document.querySelector('[data-chl-task-feedback]').textContent));
+    check((await flow(page)).attempts === 2 && !(await flow(page)).solution, 'dispatch: 25 s delivers 4 but blocks 3 s: rejected');
+    await amr(page, 20); await note(page, 'solved');
+    check((await flow(page)).solution.amrCycleS === 20, 'dispatch: a 20 s AMR cycle meets the target');
+    await amr(page, 12); await page.waitForFunction(() => document.getElementById('challenge').challengeState().solution?.amrCycleS === 12);
+    check((await flow(page)).solution.delivered >= 4, 'dispatch: an alternate cycle (12 s) also passes');
+    await amr(page, 40); await note(page, 'attempt');
+    check((await flow(page)).solution.amrCycleS === 12 && /earlier valid solution is kept/.test(await page.textContent('[data-chl-task-feedback]')), 'dispatch: a later failing setting keeps the earlier valid solution');
+    await amr(page, 12); await note(page, 'solved');
+    await page.click('[data-chl-to-explain]');
+    const rev = await page.textContent('[data-chl-reveal]');
+    check(/did not match/.test(rev) && /blocked time rose from 36 s to 72 s/.test(rev), 'dispatch: wrong prediction revealed with the blocked-time rise', rev.slice(0, 200));
+    check(/not noise/.test(await answer(page, 'more-full')) && !(await flow(page)).flow.completed, 'dispatch: "more full pallets" is not accepted');
+    const ok = await answer(page, 'waits-for-amr');
+    check(/Correct/.test(ok) && /\+36 s/.test(ok) && (await flow(page)).flow.completed, 'dispatch: "waits for the AMR" completes, citing +36 s', ok.slice(0, 200));
+    await page.click('[data-chl-to-takeaway]');
+    await page.screenshot({ path: join(shots, 'dispatch-takeaway-1280.png') });
+    const brief = await download(page, '[data-chl-brief]');
+    for (const needle of ['Lab: https://whyhumanoid.com/simulators/labs/palletizing-flow/#challenge', 'Illustrative process model with invented timings', 'Target (editable assumption, not a recommendation): at least 4 pallets', 'Only pallets that arrive at dispatch within 120 seconds count', 'Baseline: 3 full pallets, 2 pallets at dispatch out of 3 filled, 36 s blocked out of 120 s (first blocked at 48 s)', 'Stack faster: 4 full pallets, 2 pallets at dispatch out of 4 filled, 72 s blocked', 'Move pallets faster: 5 full pallets, 4 pallets at dispatch out of 5 filled, 0 s blocked', 'Your AMR cycle: stacking 6 s per box, AMR cycle 12 s', 'Next physical test', 'field sheet']) check(brief.text.includes(needle), `dispatch: brief has "${needle}"`);
+    check(!/undefined|NaN|\{[a-z]+\}|LOXXESS performance|ROI of/.test(brief.text), 'dispatch: brief has no placeholders or performance claims');
+    writeFileSync(join(shots, brief.name), brief.text);
+    const sc = parseCsv((await download(page, '[data-chl-download="csv"]')).text);
+    check(sc.length === 5 && sc.slice(1).map((r) => r.slice(5, 8).join('/')).join(' ') === '3/2/36 4/2/72 5/4/0 5/4/0' && sc[4][0] === 'your_amr_cycle' && sc[4][2] === '12', 'dispatch: scenarios CSV equals the screen', sc.map((r) => r.join()).join(' | '));
+    const field = await download(page, '[data-chl-download="field"]');
+    check(/^pallet_no,first_box_time,pallet_full_time,amr_pickup_time,dispatch_arrival_time,full_pallet_wait_s/.test(field.text) && parseCsv(field.text).length === 13, 'dispatch: the field sheet has one blank row per pallet');
+    writeFileSync(join(shots, field.name), field.text);
+    const amrBefore = await page.evaluate(() => document.getElementById('move').value);
+    await page.click('[data-chl-again]');
+    st = await flow(page);
+    check(st.flow.stage === 'predict' && !st.solution && !st.runs.baseline && await page.evaluate(() => document.getElementById('move').value) === amrBefore, 'dispatch: Try again resets the exercise only, not the lab');
+    check(problems.length === 0, 'dispatch@1280: no page errors', problems);
+    await ctx.close();
+  }
+  {
+    const { page, ctx, problems } = await open(`${PATH}#challenge`, { reducedMotion: 'reduce' });
+    await ready(page); await labReady(page); await predict(page, 'move');
+    for (const id of ['baseline', 'stack', 'move']) { await page.click(`[data-chl-run="${id}"]`); await page.waitForFunction((k) => document.getElementById('challenge').challengeState().runs[k], id); }
+    check(await page.textContent('#replay') === 'Step 10 seconds' && problems.length === 0, 'dispatch: reduced motion keeps the flow and the lab steps instead of animating', problems);
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open(`${PATH}#challenge`, { js: false });
+    const text = await page.textContent('#challenge');
+    check(text.includes('Which gets more pallets to dispatch in 120 seconds?') && text.includes('Do it by hand') && text.includes('Evidence limits') && /Stack faster\s*3 s\s*42 s\s*4\s*2\s*72 s/.test(text), 'dispatch: without JavaScript the question, steps, limits and reference table are readable');
+    await page.screenshot({ path: join(shots, 'dispatch-nojs-1280.png') });
+    await ctx.close();
+  }
+}
+
 // ---------------------------------------------------------------- Landing
 async function landing() {
   for (const w of [1280, 390]) {
@@ -456,6 +556,7 @@ try {
   await landing();
   if (only.includes('delivery') && CHALLENGES.some((c) => c.id === 'delivery')) await delivery();
   if (only.includes('gripper') && CHALLENGES.some((c) => c.id === 'gripper')) await gripper();
+  if (only.includes('dispatch') && CHALLENGES.some((c) => c.id === 'dispatch')) await dispatch();
 } finally {
   await browser.close();
   server?.close();

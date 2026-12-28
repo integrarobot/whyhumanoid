@@ -68,13 +68,13 @@ export function mountChallenge({ challenge, adapter }) {
 <h2 class="chl-title" id="challenge-title" tabindex="-1">${esc(challenge.title)}</h2>
 <ol class="chl-stages" aria-label="Challenge steps">${STAGES.map(([id, label], i) => `<li><button type="button" data-chl-goto="${id}"${i ? ' disabled' : ''}><span class="chl-n">${i + 1}</span> ${label}<span class="chl-mark" data-chl-mark="${id}"></span></button></li>`).join('')}</ol>
 <div class="chl-stage" data-chl-stage="predict"><h3 tabindex="-1">Predict</h3>
-<p>${esc(fill(challenge.task, values))}</p>
-<p class="chl-rule"><strong>Acceptance rule:</strong> ${esc(challenge.rule)}</p>
-${(challenge.definitions ?? []).map((d) => `<details class="chl-def"><summary>${esc(d.summary)}</summary><p>${esc(fill(d.text, values))}</p></details>`).join('')}
 <fieldset class="chl-choices"><legend>${esc(fill(challenge.prediction.question, values))}</legend>
 ${[...challenge.prediction.options, UNSURE].map(([id, label]) => `<label><input type="radio" name="chl-${challenge.id}-prediction" value="${id}"> ${esc(label)}</label>`).join('')}</fieldset>
 <button type="button" class="chl-primary" data-chl-predict disabled>Lock in my prediction</button>
-<p class="chl-note">Any answer is fine, including a wrong one. The comparison is shown after you choose.</p></div>
+<p class="chl-note">Any answer is fine, including a wrong one. The comparison is shown after you choose.</p>
+<p>${esc(fill(challenge.task, values))}</p>
+<p class="chl-rule"><strong>Acceptance rule:</strong> ${esc(challenge.rule)}</p>
+${(challenge.definitions ?? []).map((d) => `<details class="chl-def"><summary>${esc(d.summary)}</summary><p>${esc(fill(d.text, values))}</p></details>`).join('')}</div>
 <div class="chl-stage" data-chl-stage="test" hidden><h3 tabindex="-1">Test</h3><p class="chl-you" data-chl-you></p><div data-chl-test></div>
 <p class="chl-remaining" data-chl-remaining></p><button type="button" class="chl-primary" data-chl-to-explain disabled>Continue to Explain</button></div>
 <div class="chl-stage" data-chl-stage="explain" hidden><h3 tabindex="-1">Explain</h3><div data-chl-reveal></div>
@@ -133,7 +133,7 @@ ${[...challenge.prediction.options, UNSURE].map(([id, label]) => `<label><input 
     $('[data-chl-remaining]').textContent = missing.length ? `Still to do: ${missing.join(' and ')}.` : 'Comparison and task done.';
     $('[data-chl-to-explain]').disabled = Boolean(missing.length);
   }
-  for (const r of $$('[data-chl-stage="predict"] input[type=radio]')) r.addEventListener('change', () => { $('[data-chl-predict]').disabled = false; });
+  for (const r of $$('[data-chl-stage="predict"] input[type=radio]')) r.addEventListener('change', () => { const b = $('[data-chl-predict]'); b.disabled = false; b.scrollIntoView({ block: 'nearest' }); });
   $('[data-chl-predict]').addEventListener('click', () => {
     const picked = $('[data-chl-stage="predict"] input:checked');
     if (!picked) return;

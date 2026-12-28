@@ -240,3 +240,97 @@ test('gripper: stale, missing and malformed records are refused, distinguishing 
     const s = summarize(broken); assert.equal(s.ok, false); assert.match(s.message, /calculation problem/);
   }
 });
+
+// ---- Dispatch rules: read the 120 s record; only arrivals count; a user choice is needed for the task. ----
+import { summarize as dispatchSummary, classify as dispatchClassify } from '../simulators/assets/challenges/dispatch-rules.js';
+import { dispatchReference } from './challenges-view.mjs';
+
+const palletSim = (() => {
+  const src = read('simulators/assets/palletizing-flow.js');
+  const start = src.indexOf('const horizon = 120;'), end = src.indexOf('\n}\n', src.indexOf('function simulate('));
+  return new Function(`${src.slice(start, end + 2)}\nreturn simulate;`)();
+})();
+const palletRecord = (a, b) => ({ schema: 'whyhumanoid-palletizing-flow-v1', settings: { secondsPerBox: a, amrCycleSeconds: b, horizonSeconds: 120, boxesPerPallet: 4 }, scenario: palletSim(a, b) });
+
+test('dispatch: the three options give the brief table (full / at dispatch / blocked)', () => {
+  const ref = Object.fromEntries(dispatchReference().map((r) => [r.id, [r.full, r.delivered, r.blockedS]]));
+  assert.deepEqual(ref, { baseline: [3, 2, 36], stack: [4, 2, 72], move: [5, 4, 0] });
+  const c = challengeByLab('palletizing-flow');
+  assert.deepEqual(c.conditions.map(([, , a, b]) => [a, b]), [[6, 42], [3, 42], [6, 18]]);
+  const page = read('simulators/labs/palletizing-flow/index.html');
+  assert.match(page, /data-challenge="dispatch"/); assert.match(page, /autonomous mobile robot/);
+});
+
+test('dispatch: any AMR cycle from 10 to 24 s solves at 6 s per box; 25 s (blocked) and full pallets alone do not', () => {
+  const c = challengeByLab('palletizing-flow');
+  const kind = (a, b, opts = {}) => dispatchClassify(dispatchSummary(palletRecord(a, b)), c, { trigger: 'choice', comparisonDone: true, ...opts });
+  for (let b = 10; b <= 24; b++) assert.equal(kind(6, b).kind, 'solved', String(b));
+  assert.equal(kind(6, 25).reason, 'blocked');
+  for (const b of [26, 30, 35]) { const k = kind(6, b); assert.equal(k.kind, 'attempt'); assert.equal(k.reason, 'full-only'); assert.match(k.message, /Full pallets are not deliveries/); }
+  assert.equal(kind(6, 42).kind, 'attempt');
+  assert.equal(kind(3, 18).kind, 'changed');
+  assert.equal(kind(6, 18, { comparisonDone: false }).kind, 'early');
+  // A preset is a comparison condition, never the visitor's solution.
+  assert.deepEqual(dispatchClassify(dispatchSummary(palletRecord(6, 18)), c, { trigger: 'preset', comparisonDone: true }), { kind: 'condition', id: 'move', label: 'Move pallets faster' });
+});
+
+test('dispatch: stale settings and inconsistent records are refused as calculation problems', () => {
+  const r = palletRecord(6, 20);
+  assert.equal(dispatchSummary(r, { secondsPerBox: 6, amrCycleSeconds: 21 }).stale, true);
+  assert.equal(dispatchSummary(r, { secondsPerBox: 6, amrCycleSeconds: 20 }).ok, true);
+  const broken = [
+    { ...r, schema: 'other' },
+    { ...r, scenario: { ...r.scenario, delivered: r.scenario.delivered + 1 } },
+    { ...r, scenario: { ...r.scenario, waiting: 7 } },
+    { ...r, scenario: { ...r.scenario, frames: r.scenario.frames.slice(0, 60) } },
+    { ...r, settings: { ...r.settings, secondsPerBox: 5 } },
+  ];
+  for (const b of broken) { const s = dispatchSummary(b); assert.equal(s.ok, false); assert.match(s.message, /calculation problem/); }
+});
+
+// ---- Codex review of 0181bc2c: partial or self-inconsistent records never pass. ----
+test('gripper: only the full 0..3 s trial at 240 Hz with a consistent verdict is accepted; failed holds are never promoted', async () => {
+  await rapierInit();
+  const c = challengeByLab('rapier');
+  const r = rapierSim({ mass: 0.5, friction: 0.3, force: 10, offset: 0 });
+  assert.equal(r.frames.length, 721); assert.equal(summarize(r).ok, true);
+  assert.equal(classify(summarize(r), c, { slipperyDone: true }).kind, 'solved');
+  const prefix = r.frames.slice(0, 100);
+  const shift = (f, d) => ({ ...f, t: f.t + d });
+  const cases = {
+    'first and last frames only': { ...r, frames: [r.frames[0], r.frames.at(-1)] },
+    '100-frame prefix with end updated': { ...r, frames: prefix, end: prefix.at(-1).lift },
+    'prefix with peak and end updated': { ...r, frames: prefix, end: prefix.at(-1).lift, peak: Math.max(0, ...prefix.map((f) => f.lift)) },
+    'one sample missing': { ...r, frames: r.frames.filter((_, i) => i !== 300) },
+    'one duplicated sample': { ...r, frames: [...r.frames.slice(0, 300), r.frames[299], ...r.frames.slice(301)] },
+    'times shifted': { ...r, frames: r.frames.map((f) => shift(f, 0.01)) },
+    'out of order': { ...r, frames: [r.frames[1], r.frames[0], ...r.frames.slice(2)] },
+    'other time step': { ...r, dt: 1 / 120 },
+    'non-finite contact': { ...r, frames: r.frames.map((f, i) => (i === 700 ? { ...f, contacts: [f.contacts[0], NaN] } : f)) },
+    'one contact only': { ...r, frames: r.frames.map((f, i) => (i === 700 ? { ...f, contacts: [f.contacts[0]] } : f)) },
+    'peak disagrees': { ...r, peak: r.peak + 1 },
+  };
+  for (const [name, rec] of Object.entries(cases)) { const s = summarize(rec); assert.equal(s.ok, false, name); assert.match(s.message, /calculation problem/, name); }
+  // A failed hold relabelled as held, or a hold with a contact lost in the scoring window, is rejected.
+  const slip = rapierSim({ mass: 0.5, friction: 0.08, force: 10, offset: 0 });
+  assert.equal(summarize({ ...slip, held: true }).ok, false);
+  const dropped = { ...r, frames: r.frames.map((f, i) => (i === 650 ? { ...f, contacts: [f.contacts[0], 0] } : f)) };
+  assert.equal(summarize(dropped).ok, false);
+  assert.equal(summarize({ ...dropped, held: false }).ok, true);
+  assert.equal(classify(summarize({ ...dropped, held: false }), c, { slipperyDone: true }).kind, 'attempt');
+});
+
+test('dispatch: an incomplete horizon or inconsistent final counts are refused', () => {
+  const r = palletRecord(6, 20);
+  const short = palletSim(6, 20).frames.slice(0, 61);
+  const cases = {
+    '60 s horizon': { ...r, settings: { ...r.settings, horizonSeconds: 60 }, scenario: { frames: short, ...short.at(-1) } },
+    'frames cut at 60 s': { ...r, scenario: { ...r.scenario, frames: short } },
+    'final full count raised': { ...r, scenario: { ...r.scenario, full: r.scenario.full + 1 } },
+    'delivered above full': { ...r, scenario: { ...r.scenario, frames: r.scenario.frames.map((f, i) => (i === 120 ? { ...f, delivered: f.full + 1 } : f)), delivered: r.scenario.full + 1 } },
+    'count going backwards': { ...r, scenario: { ...r.scenario, frames: r.scenario.frames.map((f, i) => (i === 90 ? { ...f, delivered: 0 } : f)) } },
+    'three boxes per pallet': { ...r, settings: { ...r.settings, boxesPerPallet: 3 } },
+    'fractional AMR cycle': { ...r, settings: { ...r.settings, amrCycleSeconds: 20.5 } },
+  };
+  for (const [name, rec] of Object.entries(cases)) { const s = dispatchSummary(rec); assert.equal(s.ok, false, name); assert.match(s.message, /calculation problem/, name); }
+});

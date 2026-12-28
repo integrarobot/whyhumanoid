@@ -31,7 +31,9 @@
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
 <link rel="stylesheet" href="/simulators/assets/palletizing-flow.css?v=7abb77a4cd">
-<script type="module" src="/simulators/assets/palletizing-flow.js?v=498757ccca"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=bd219e2be2">
+<script type="module" src="/simulators/assets/palletizing-flow.js?v=498757ccca"></script>
+<link rel="stylesheet" href="/simulators/assets/challenges/challenge.css?v=df613dc2b5">
+<script type="module" src="/simulators/assets/challenges/dispatch.js?v=0bb9cd135a"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=bd219e2be2">
 <script type="module" src="/simulators/assets/simulator-workbench.js?v=b34a3a7841"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Humanoid palletizing simulator: stacking vs. transport"}]}</script>
 </head>
@@ -98,10 +100,23 @@
 </ul>
 <p>For a real pilot, measure time to fill a pallet, the wait for pickup, arrivals at dispatch and when someone has to step in. <a href="https://whyhumanoid.com/planner/">Plan a robot deployment</a>.</p>
 </section>
+<section class="chl-section" id="challenge" data-challenge="dispatch" aria-labelledby="challenge-static-title"><div class="chl-static" data-chl-static>
+<p class="chl-eyebrow">Robotics challenge · About 3 to 5 minutes · Illustrative process model with invented timings</p>
+<h2 id="challenge-static-title">Which change gets more pallets to dispatch?</h2>
+<p><strong>Question:</strong> You can halve stacking time or shorten the mobile robot&#39;s round trip. Which gets more pallets to dispatch in 120 seconds?</p>
+<p>Compare two changes with the baseline, then find an AMR cycle that delivers at least four pallets with no blocked time.</p>
+<p><strong>Acceptance rule:</strong> Only pallets that arrive at dispatch within 120 seconds count, not full pallets waiting or still in transit.</p>
+<p><strong>What are an AMR and blocked time?</strong> An AMR (autonomous mobile robot) is a wheeled vehicle that drives itself. Here it collects a full pallet from the loading position, carries it to dispatch and comes back; its cycle is that round trip. Blocked time is the seconds in which a full pallet waits at the only loading position for the AMR, so the robot cannot start the next pallet.</p>
+<h3>Do it by hand</h3><ol><li>In the Task tab choose Baseline, then Stack faster, and read the Results tab after each.</li><li>Return to Baseline, then choose Move pallets faster and read the results again.</li><li>With stacking at 6 seconds per box, move the AMR cycle until at least four pallets reach dispatch and blocked time is 0 s.</li><li>Compare full pallets with pallets at dispatch: only arrivals count.</li></ol>
+<p class="chl-noscript">The guided version, with checks and downloads, runs in the Challenge tab of the lab when JavaScript is on. Without it, follow the steps above.</p>
+<h3>Evidence limits</h3><p>An illustrative two-minute model with invented timings: one loading position, one AMR and four boxes per pallet. It has no robot dynamics and says nothing about a real shift, a specific site such as LOXXESS, or a specific robot.</p>
+<h3>Next physical test</h3><ul><li>Time actual pallet fill on your line, from first box to full pallet.</li><li>Time AMR collection, travel, drop-off and return, and how long full pallets wait.</li><li>Record when each pallet arrives at dispatch, not when it is picked up.</li><li>Repeat across shifts before changing robots or vehicles.</li></ul></div>
+<div class="chl-evidence" data-chl-evidence><table class="chl-table"><caption>Reference: the lab's three options calculated with its own model when this page was built, read at 120 s. Illustrative model, invented timings.</caption><thead><tr><th scope="col">Option</th><th scope="col">Stacking per box</th><th scope="col">AMR cycle</th><th scope="col">Full pallets</th><th scope="col">At dispatch</th><th scope="col">Blocked</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>6 s</td><td>42 s</td><td>3</td><td>2</td><td>36 s</td></tr><tr><th scope="row">Stack faster</th><td>3 s</td><td>42 s</td><td>4</td><td>2</td><td>72 s</td></tr><tr><th scope="row">Move pallets faster</th><td>6 s</td><td>18 s</td><td>5</td><td>4</td><td>0 s</td></tr></tbody></table></div></section>
 </section>
 <section class="sim-guide" id="guide-palletizing" data-sim-guide="palletizing" aria-labelledby="guide-palletizing-title">
 <h2 id="guide-palletizing-title">How to use: What slows down palletizing?</h2>
 <p class="sim-guide-purpose">See which step limits a simple flow, the humanoid stacking boxes or the mobile robot moving pallets, against a fixed baseline. <span class="sim-guide-outcome">You end with: Your scenario next to the fixed Baseline: full pallets, pallets at dispatch and waiting time in a two-minute shift.</span></p>
+<p class="sim-guide-challenge"><a href="#challenge" data-chl-link>Try the challenge</a>: Which change gets more pallets to dispatch? (about 3 to 5 minutes)</p>
 <div class="sim-guide-grid">
 <div><h3>Steps</h3><ol><li>Read the Baseline row in Results: 6 s per box and a 42 s AMR cycle.</li><li>In the Task tab press Stack faster, or move the Stacking time per box slider; Your scenario updates against the Baseline.</li><li>Press Move pallets faster, or move the AMR cycle slider, and compare again. Compare outcomes recalculates the current settings.</li><li>Press Run to play the shift and see where a full pallet waits.</li><li>Press Export to keep the baseline and your scenario.</li></ol>
 <p><strong>A first change to compare:</strong> Change only the AMR cycle and see whether pallets at dispatch change against the Baseline.</p></div>

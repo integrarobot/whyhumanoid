@@ -6,6 +6,7 @@ import { CHALLENGES, byLab, challengeUrl, fill } from '../simulators/assets/chal
 import * as core from '../simulators/assets/humanoid-skills-core.js';
 import { init as rapierInit, simulate as rapierSimulate } from '../simulators/assets/rapier/physics.js';
 import { summarize, liftText } from '../simulators/assets/challenges/gripper-rules.js';
+import { summarize as dispatchSummary } from '../simulators/assets/challenges/dispatch-rules.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -126,6 +127,29 @@ function gripperEvidence() {
   return `<div class="chl-evidence" data-chl-evidence><table class="chl-table"><caption>Reference: the two conditions calculated with the lab's own Rapier ${escape(r.version)} code when this page was built (mass ${c.fixed.mass} kg, ${c.fixed.force} N per finger, offset ${c.fixed.offset} mm). The challenge counts only trials calculated in your browser.</caption><thead><tr><th scope="col">Condition</th><th scope="col">Friction</th><th scope="col">Finger rise</th><th scope="col">Cube lift at end</th><th scope="col">Both contacts &gt; 0.01 N, last 0.5 s</th><th scope="col">Result</th></tr></thead><tbody>${r.rows.map((s) => `<tr><th scope="row">${escape(s.label)}</th><td>${s.params.friction.toFixed(2)}</td><td>${rise(s).toFixed(1)} mm</td><td>${escape(liftText(s.cubeLiftMm))}</td><td>${s.windowMinContactN > 0.01 ? 'Yes' : 'No'}</td><td>${s.held ? 'Held' : 'Not held'}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+// The palletizing model lives inside the lab script. Its simulate() function is read from that file at build time and
+// run unchanged with the lab's own presets; the summary is the same one the browser applies to getRecord().
+let dispatchCache;
+export function dispatchReference() {
+  if (dispatchCache) return dispatchCache;
+  const src = readFileSync(new URL('../simulators/assets/palletizing-flow.js', import.meta.url), 'utf8');
+  const start = src.indexOf('const horizon = 120;'), fn = src.indexOf('function simulate(');
+  const end = src.indexOf('\n}\n', fn);
+  if (start < 0 || fn < start || end < 0 || src.indexOf('function simulate(', fn + 1) >= 0) throw new Error('Palletizing reference: simulate() not found once in the lab script.');
+  const simulate = new Function(`${src.slice(start, end + 2)}\nreturn simulate;`)();
+  const c = byLab('palletizing-flow');
+  dispatchCache = c.conditions.map(([id, label, a, b]) => {
+    const r = simulate(a, b);
+    const s = dispatchSummary({ schema: 'whyhumanoid-palletizing-flow-v1', settings: { secondsPerBox: a, amrCycleSeconds: b, horizonSeconds: 120, boxesPerPallet: 4 }, scenario: r });
+    if (!s.ok) throw new Error(`Palletizing reference ${id}: ${s.message}`);
+    return { id, label, ...s };
+  });
+  return dispatchCache;
+}
+function dispatchEvidence() {
+  return `<div class="chl-evidence" data-chl-evidence><table class="chl-table"><caption>Reference: the lab's three options calculated with its own model when this page was built, read at 120 s. Illustrative model, invented timings.</caption><thead><tr><th scope="col">Option</th><th scope="col">Stacking per box</th><th scope="col">AMR cycle</th><th scope="col">Full pallets</th><th scope="col">At dispatch</th><th scope="col">Blocked</th></tr></thead><tbody>${dispatchReference().map((s) => `<tr><th scope="row">${escape(s.label)}</th><td>${s.secondsPerBox} s</td><td>${s.amrCycleS} s</td><td>${s.full}</td><td>${s.delivered}</td><td>${s.blockedS} s</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 export function renderChallengeSection(lab) {
   const c = byLab(lab);
   if (!c) return '';
@@ -141,7 +165,7 @@ ${(c.definitions ?? []).map((def) => `<p><strong>${escape(def.summary)}</strong>
 <p class="chl-noscript">The guided version, with checks and downloads, runs in the Challenge tab of the lab when JavaScript is on. Without it, follow the steps above.</p>
 <h3>Evidence limits</h3><p>${escape(c.limits)}</p>
 <h3>Next physical test</h3><ul>${c.nextTest.map((s) => `<li>${escape(s)}</li>`).join('')}</ul></div>
-${c.id === 'delivery' ? deliveryEvidence() : c.id === 'gripper' ? gripperEvidence() : ''}</section>`;
+${c.id === 'delivery' ? deliveryEvidence() : c.id === 'gripper' ? gripperEvidence() : c.id === 'dispatch' ? dispatchEvidence() : ''}</section>`;
 }
 
 export const challengeHead = (lab) => {
