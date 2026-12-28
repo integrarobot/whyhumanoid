@@ -1,0 +1,308 @@
+// Robotics challenges (WH-CHALLENGES-20261228) in a real browser under the published Simulators CSP: deep links and
+// navigation, the Predict → Test → Explain → Take away flow with wrong and corrected answers, alternate solutions,
+// stale, invalid and missing evidence, reset, keyboard, reduced motion, no WebGL, no JavaScript, downloads parsed and
+// compared with the page, three widths, and the labs used without the fragment.
+//   node tools/verify-challenges.mjs [--base <url>] [--shots <dir>] [--only delivery,gripper,dispatch] [--full]
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
+import { CHALLENGES } from '../simulators/assets/challenges/content.js';
+
+const { chromium } = createRequire(new URL('./package.json', import.meta.url))('playwright');
+const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
+const root = fileURLToPath(new URL('../', import.meta.url));
+const shots = arg('--shots') ?? join(tmpdir(), 'whyhumanoid-challenges-check');
+mkdirSync(shots, { recursive: true });
+const only = arg('--only')?.split(',') ?? CHALLENGES.map((c) => c.id);
+const full = process.argv.includes('--full');
+const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+let passed = 0;
+const failures = [];
+const check = (ok, label, detail) => { if (ok) { passed += 1; console.log(`PASS ${label}`); } else { failures.push(label); console.log(`FAIL ${label}${detail === undefined ? '' : ` ${JSON.stringify(detail)}`}`); } };
+
+let server;
+let base = arg('--base')?.replace(/\/$/, '');
+if (!base) {
+  const policy = JSON.parse(readFileSync(join(root, 'ops/security/csp-policy.json'), 'utf8'));
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.wasm': 'application/wasm', '.xml': 'text/xml' };
+  server = createServer((req, res) => {
+    const { pathname } = new URL(req.url, 'http://local.invalid');
+    let path = resolve(root, `.${decodeURIComponent(pathname)}`);
+    if (path.startsWith(root) && existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html');
+    if (!path.startsWith(root) || !existsSync(path)) { res.writeHead(404); res.end(); return; }
+    const csp = pathname.startsWith('/simulators/') ? policy.simulators.policy : policy.general;
+    res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream', 'content-security-policy': csp });
+    res.end(readFileSync(path));
+  });
+  await new Promise((done) => { server.listen(0, '127.0.0.1', done); });
+  base = `http://127.0.0.1:${server.address().port}`;
+}
+
+const browser = await chromium.launch({ args: GL });
+async function open(path, { width = 1280, height = 800, reducedMotion = 'no-preference', js = true, launch = null, route = null } = {}) {
+  const ctx = await (launch ?? browser).newContext({ viewport: { width, height }, reducedMotion, javaScriptEnabled: js, acceptDownloads: true });
+  const page = await ctx.newPage();
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => { if (/Content.Security.Policy/i.test(m.text())) problems.push(m.text()); });
+  page.on('response', (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !/favicon/.test(r.url())) problems.push(`${r.status()} ${r.url()}`); });
+  await page.route(/cloudflareinsights/, (r) => r.abort());
+  if (route) await route(page);
+  await page.goto(base + path, { waitUntil: 'load' });
+  return { page, ctx, problems };
+}
+const ready = (page) => page.waitForFunction(() => document.getElementById('challenge')?.dataset.chlReady === 'true' && document.querySelector('[data-sim-workbench]'), null, { timeout: 60000 });
+const panel = (page) => page.evaluate(() => document.querySelector('[data-sim-workbench]')?.dataset.panel);
+const flow = (page) => page.evaluate(() => document.getElementById('challenge').challengeState());
+async function download(page, selector) {
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click(selector)]);
+  const chunks = []; for await (const c of await d.createReadStream()) chunks.push(c);
+  return { name: d.suggestedFilename(), text: Buffer.concat(chunks).toString('utf8') };
+}
+const parseCsv = (text) => text.trim().split('\n').map((l) => l.split(','));
+async function predict(page, value) { await page.check(`[data-chl-stage="predict"] input[value="${value}"]`); await page.click('[data-chl-predict]'); }
+async function answer(page, value) { await page.check(`input[name$="-answer"][value="${value}"]`); await page.click('[data-chl-check-answer]'); return page.textContent('[data-chl-answer-feedback]'); }
+async function layout(page, label) {
+  const box = await page.evaluate(() => {
+    const r = (s) => document.querySelector(s)?.getBoundingClientRect();
+    const scene = r('.swb-scene'), transport = r('.swb-transport'), shell = r('[data-sim-workbench]');
+    const centre = scene && document.elementFromPoint(scene.left + scene.width / 2, scene.top + scene.height / 2);
+    return { vw: innerWidth, vh: innerHeight, scene: scene && { top: scene.top, bottom: scene.bottom, height: scene.height, width: scene.width }, transportBottom: transport?.bottom, shellRight: shell?.right, overflowX: document.documentElement.scrollWidth > innerWidth + 1, sceneFree: Boolean(centre?.closest('.swb-scene')), fixed: [...document.querySelectorAll('.chl *')].some((n) => getComputedStyle(n).position === 'fixed') };
+  });
+  check(!box.overflowX, `${label}: no horizontal overflow`, box);
+  check(box.sceneFree && !box.fixed, `${label}: the challenge never covers the scene`, box);
+  if (box.vw >= 1000) check(box.scene.top >= 0 && box.transportBottom <= box.vh, `${label}: scene and transport usable without scrolling`, box);
+  return box;
+}
+
+// ---------------------------------------------------------------- Challenge 1: delivery (G1)
+async function delivery() {
+  const PATH = '/simulators/labs/humanoid-skills/';
+  const waitSlots = (page) => page.waitForFunction(() => document.querySelector('[data-skills-lab]')?.simulatorController?.getSlot?.('a')?.outcome, null, { timeout: 90000 });
+
+  // Without the fragment: the first experience is unchanged.
+  {
+    const { page, ctx, problems } = await open(PATH);
+    await ready(page); await waitSlots(page);
+    check(await panel(page) === 'compare', 'delivery: without #challenge the Compare tab opens first', await panel(page));
+    const tabs = await page.$$eval('[data-sim-workbench] [role=tab]', (t) => t.map((x) => x.textContent));
+    check(tabs.at(-1) === 'Challenge' && tabs[0] === 'Compare', 'delivery: one Challenge tab, after the existing tabs', tabs);
+    check(await page.evaluate(() => document.activeElement === document.body), 'delivery: no focus moved without the fragment');
+    check(await page.evaluate(() => scrollY) === 0, 'delivery: the page does not scroll without the fragment');
+    const slot = await page.evaluate(() => { const s = document.querySelector('[data-skills-lab]').simulatorController.getSlot('a'); return { id: s.id, frozen: Object.isFrozen(s) && Object.isFrozen(s.outcome) && Object.isFrozen(s.inputs) }; });
+    check(slot.id === 'preset:-5' && slot.frozen, 'delivery: getSlot returns a frozen copy of slot A', slot);
+    check(await page.evaluate(() => { const s = document.querySelector('[data-skills-lab]').simulatorController.getSlot('b'); try { s.outcome.pickup.passed = false; } catch {} return document.querySelector('[data-skills-lab]').simulatorController.getSlot('b').outcome.pickup.passed; }), 'delivery: writing to the copy cannot change the lab');
+    // The guide link opens the tab; Back returns to the previous anchor; Forward reopens the challenge.
+    await page.click('#guide-skills a[href="#challenge"]');
+    await page.waitForFunction(() => document.querySelector('[data-sim-workbench]').dataset.panel === 'challenge');
+    check(await page.evaluate(() => document.activeElement?.id) === 'challenge-title', 'delivery: "Try the challenge" opens the tab and focuses the question');
+    await page.evaluate(() => { location.hash = '#guide-skills'; });
+    check(await page.evaluate(() => (() => { const t = document.getElementById('guide-skills').getBoundingClientRect().top; return t >= -2 && t < 280; })()), 'delivery: links to other anchors still scroll to them');
+    await page.goBack(); await page.waitForTimeout(300);
+    check(await page.evaluate(() => location.hash) === '#challenge' && await panel(page) === 'challenge', 'delivery: Back returns to the challenge');
+    check(problems.length === 0, 'delivery: no page errors without the fragment', problems);
+    await ctx.close();
+  }
+
+  // Deep link, wrong prediction, retries, alternate solutions, downloads, threshold, reset.
+  for (const [w, h] of [[1280, 800], [1440, 900], [390, 844]]) {
+    const { page, ctx, problems } = await open(`${PATH}#challenge`, { width: w, height: h });
+    await ready(page); await waitSlots(page); await page.waitForTimeout(400);
+    check(await panel(page) === 'challenge', `delivery@${w}: #challenge opens the Challenge tab`);
+    check(await page.evaluate(() => document.activeElement?.id) === 'challenge-title', `delivery@${w}: the question heading has focus`);
+    await layout(page, `delivery@${w}`);
+    await page.screenshot({ path: join(shots, `delivery-predict-${w}.png`) });
+    if (w !== 1280) { check(problems.length === 0, `delivery@${w}: no page errors`, problems); await ctx.close(); continue; }
+    // Nothing is revealed before a prediction.
+    check(!(await page.isVisible('[data-chl-stage="test"]')) && !(await page.isVisible('.chl-evidence')), 'delivery: the comparison stays hidden until a prediction');
+    check(await page.isDisabled('[data-chl-predict]'), 'delivery: a prediction needs a choice');
+    check(await page.isDisabled('[data-chl-goto="test"]'), 'delivery: later steps are locked before predicting');
+    await predict(page, '80-93');
+    const s0 = await flow(page);
+    check(s0.flow.stage === 'test' && !s0.flow.completed, 'delivery: a guess alone never completes the challenge', s0.flow);
+    check(await page.isDisabled('[data-chl-to-explain]'), 'delivery: Explain stays locked until comparison and task');
+    const countText = async () => page.textContent('.chl-count');
+    check(/Pickups: 93 of 100 attempts/.test(await countText()), 'delivery: pickup view counts 93 of 100', await countText());
+    check(await page.$$eval('.chl-marks .chl-mark-cell', (c) => c.length) === 100, 'delivery: 100 marks');
+    check(!(await page.isVisible('[data-chl-breakdown]')), 'delivery: breakdown waits for the delivery view');
+    await page.click('[data-chl-mode="delivery"]');
+    check(/Accepted deliveries: 34 of 100 attempts/.test(await countText()), 'delivery: delivery view counts 34 of 100 on the same marks', await countText());
+    check(await page.$$eval('.chl-mark-cell[data-pass="true"]', (c) => c.length) === 34, 'delivery: 34 filled marks in the delivery view');
+    const bd = await page.textContent('[data-chl-breakdown]');
+    check(/7 missed pickups \+ 59 pickups without an accepted delivery \+ 34 accepted deliveries = 100/.test(bd), 'delivery: mutually exclusive outcomes 7 + 59 + 34', bd.slice(0, 200));
+    check(/\[−10, −5\) cm 25 of 26; \[−5, 0\) cm 9 of 22; \[0, 5\) cm 0 of 31; \[5, 10\] cm 0 of 21/.test(bd) && /also varied/.test(bd), 'delivery: X breakdown with the other varied inputs named');
+    check(await page.isVisible('.chl-evidence'), 'delivery: recorded tables appear with the breakdown');
+    check(await page.isDisabled('[data-chl-check]'), 'delivery: the pair check waits for two choices');
+    // A failed pair is a valid experiment; it earns a hint and allows retries.
+    await page.selectOption('[data-chl-pick="a"]', 'preset:-10'); await page.selectOption('[data-chl-pick="b"]', 'preset:-5');
+    check(await page.evaluate(() => document.querySelector('[data-hsl-pick="b"]').value) === 'preset:-5', 'delivery: the challenge picker drives the lab A/B picker');
+    check(!(await page.isVisible('[data-chl-hint]')), 'delivery: no hint before an attempt');
+    await page.click('[data-chl-check]');
+    check(/Not this pair/.test(await page.textContent('[data-chl-pair-feedback]')) && await page.isVisible('[data-chl-hint]'), 'delivery: two deliveries fail and show the hint');
+    check(/−5 cm and X 0 cm/.test(await page.textContent('[data-chl-hint]')) && /0° in one run and 90°/.test(await page.textContent('[data-chl-hint]')), 'delivery: hint names −5/0 cm and 0°/90°');
+    check(!(await flow(page)).pair, 'delivery: a failed pair is not recorded as a solution');
+    await page.selectOption('[data-chl-pick="a"]', 'preset:5'); await page.selectOption('[data-chl-pick="b"]', 'preset:10');
+    await page.click('[data-chl-check]');
+    check(/Neither delivery/.test(await page.textContent('[data-chl-pair-feedback]')), 'delivery: two rejected deliveries fail');
+    // Alternate solution, reversed order: B delivers, A does not.
+    await page.selectOption('[data-chl-pick="a"]', 'preset:10'); await page.selectOption('[data-chl-pick="b"]', 'preset:-10');
+    await page.click('[data-chl-check]');
+    const s1 = await flow(page);
+    check(/Pair found/.test(await page.textContent('[data-chl-pair-feedback]')) && s1.pair?.b.delivered && !s1.pair.a.delivered, 'delivery: an alternate pair in reversed order passes', s1.pair && [s1.pair.a.id, s1.pair.b.id]);
+    check(s1.pair.a.finalTiltDeg === 90 && s1.pair.b.finalTiltDeg === 0, 'delivery: release and final tilt read from the records', [s1.pair.a.finalTiltDeg, s1.pair.b.finalTiltDeg]);
+    const slotText = await page.textContent('[data-chl-current]');
+    check(/release at \d/.test(slotText) && /final tilt 90\.0°/.test(slotText), 'delivery: the visitor can read release and final tilt', slotText.slice(0, 160));
+    // Changing to an invalid pair keeps the earlier valid one.
+    await page.selectOption('[data-chl-pick="b"]', 'preset:10');
+    await page.click('[data-chl-check]');
+    check(/earlier valid pair is kept/.test(await page.textContent('[data-chl-pair-feedback]')) && (await flow(page)).pair?.b.id === 'preset:-10', 'delivery: a later failed check keeps the earlier valid pair');
+    await page.click('[data-chl-to-explain]');
+    check(/did not match/.test(await page.textContent('[data-chl-reveal]')) && /34 accepted deliveries out of 100 attempts/.test(await page.textContent('[data-chl-reveal]')), 'delivery: a wrong prediction is fine and the measured result is shown');
+    const wrong = await answer(page, 'of-pickups');
+    check(/Not quite/.test(wrong) && !(await flow(page)).flow.completed && !(await page.isVisible('[data-chl-to-takeaway]')), 'delivery: a wrong interpretation does not complete');
+    const right = await answer(page, 'deliveries');
+    check(/Correct/.test(right) && /93 pickups answers/.test(right) && /34 out of 93/.test(right), 'delivery: the right answer explains why 93 and 34 of 93 differ', right.slice(0, 200));
+    const s2 = await flow(page);
+    check(s2.flow.completed, 'delivery: comparison + task + interpretation completes');
+    await page.click('[data-chl-to-takeaway]');
+    await page.screenshot({ path: join(shots, 'delivery-takeaway-1280.png') });
+    const gap = () => page.textContent('[data-chl-gap]');
+    check(/Gap: 56/.test(await gap()), 'delivery: at 90 the gap is 56', await gap());
+    await page.fill('[data-chl-threshold]', '34');
+    check(/is met/.test(await gap()), 'delivery: at 34 the illustrative threshold is met');
+    await page.fill('[data-chl-threshold]', '0');
+    check(/whole number from 1 to 100/.test(await gap()), 'delivery: out-of-range thresholds are refused');
+    await page.fill('[data-chl-threshold]', '90');
+    const brief = await download(page, '[data-chl-brief]');
+    const shownCount = (await page.textContent('[data-chl-summary]')).match(/(\d+) accepted deliveries out of (\d+) attempts/);
+    check(brief.name === 'whyhumanoid-challenge-delivery-brief.txt' && brief.text.includes(`Accepted deliveries: ${shownCount[1]} of ${shownCount[2]} attempts`), 'delivery: the brief matches the on-screen count');
+    for (const needle of ['Lab: https://whyhumanoid.com/simulators/labs/humanoid-skills/#challenge', 'batch seed 20261218', 'scoring humanoid-skills-core/1.0.0', 'Data mode: Recorded MuJoCo', 'Pickups: 93 of 100 attempts', 'Accepted deliveries among pickups: 34 of 93', 'Minimum accepted deliveries: 90 out of 100. Gap: 56.', 'Editable assumptions', 'Limitations', 'Next physical test', 'retries', 'per scheduled hour', 'A: recorded · X 10 cm', 'final tilt 90.00°']) check(brief.text.includes(needle), `delivery: brief has "${needle}"`);
+    check(!/ops\/|undefined|NaN|\{[a-z]+\}/.test(brief.text), 'delivery: brief has no paths, placeholders or missing values');
+    writeFileSync(join(shots, brief.name), brief.text);
+    const csvFile = await download(page, '[data-chl-download="csv"]');
+    const rows = parseCsv(csvFile.text);
+    const data = await page.evaluate(() => JSON.parse(document.querySelector('[data-chl-data]').textContent));
+    check(rows[0].join() === 'trial_id,x_cm,y_cm,mass_kg,friction,pickup,delivery,final_tilt_deg' && rows.length === 101, 'delivery: CSV has a header and 100 rows');
+    check(rows.slice(1).filter((r) => r[6] === 'accepted').length === 34 && rows.slice(1).filter((r) => r[5] === 'pass').length === 93, 'delivery: CSV counts match the page');
+    check(rows.slice(1).every((r, i) => r[0] === data.rows[i].id && Number(r[1]) === data.rows[i].x && Number(r[7]) === data.rows[i].tilt), 'delivery: CSV rows equal the validated records');
+    const tableRows = await page.$$eval('.chl-rows tbody tr', (t) => t.map((r) => [...r.children].map((c) => c.textContent)));
+    check(tableRows.every((r, i) => r[0] === rows[i + 1][0] && (r[5] === 'Pass') === (rows[i + 1][5] === 'pass')), 'delivery: CSV rows equal the on-page table');
+    writeFileSync(join(shots, csvFile.name), csvFile.text);
+    // Try again resets only the exercise.
+    const before = await page.evaluate(() => ['a', 'b'].map((k) => document.querySelector('[data-skills-lab]').simulatorController.getSlot(k).id));
+    await page.click('[data-chl-again]');
+    const s3 = await flow(page);
+    const after = await page.evaluate(() => ['a', 'b'].map((k) => document.querySelector('[data-skills-lab]').simulatorController.getSlot(k).id));
+    check(s3.flow.stage === 'predict' && !s3.pair && s3.flow.prediction === null && !s3.flow.correct, 'delivery: Try again resets the exercise', s3.flow);
+    check(before.join() === after.join(), 'delivery: Try again leaves the loaded runs alone', [before, after]);
+    check(await page.evaluate(() => document.activeElement?.closest('[data-chl-stage="predict"]') != null), 'delivery: focus returns to the first step');
+    // Keyboard only: choose "I'm not sure" and lock it in.
+    await page.focus('[data-chl-stage="predict"] input[value="under-50"]');
+    await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
+    check(await page.evaluate(() => document.activeElement.value) === 'unsure', 'delivery: arrow keys move through the choices');
+    await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+    check((await flow(page)).flow.prediction?.id === 'unsure', "delivery: \"I'm not sure\" is accepted from the keyboard");
+    await page.keyboard.press('Shift+Tab');
+    await page.click('[data-chl-explore]', { trial: true }).catch(() => {});
+    // Explore freely keeps progress.
+    await page.click('[data-chl-goto="predict"]');
+    check(await page.isEnabled('[data-chl-goto="test"]'), 'delivery: reached steps stay reachable');
+    check(problems.length === 0, 'delivery@1280: no page errors', problems);
+    await ctx.close();
+  }
+
+  // Stale and cancelled evidence: a fresh run in progress blocks the check; a cancelled run is a calculation problem.
+  if (full) {
+    const { page, ctx, problems } = await open(`${PATH}#challenge`);
+    await ready(page); await waitSlots(page);
+    await predict(page, '50-79');
+    await page.selectOption('[data-chl-pick="a"]', 'preset:-5'); await page.selectOption('[data-chl-pick="b"]', 'preset:0');
+    await page.evaluate(() => document.querySelector('[data-sim-workbench]').simulatorWorkbench.showPanel('fresh'));
+    await page.click('[data-hsl-run]');
+    await page.evaluate(() => document.querySelector('[data-sim-workbench]').simulatorWorkbench.showPanel('challenge'));
+    await page.waitForFunction(() => document.querySelector('[data-chl-pick="b"]').disabled, null, { timeout: 30000 });
+    check(/computing a fresh run/.test(await page.textContent('[data-chl-busy="b"]')), 'delivery: a running fresh run disables B with an explanation');
+    await page.click('[data-chl-check]');
+    check(/Not ready/.test(await page.textContent('[data-chl-pair-feedback]')) && !(await flow(page)).pair && (await flow(page)).attempts === 0, 'delivery: a computing run never counts as an attempt');
+    await page.evaluate(() => document.querySelector('[data-sim-workbench]').simulatorWorkbench.showPanel('fresh'));
+    await page.click('[data-hsl-cancel]');
+    await page.waitForFunction(() => document.querySelector('[data-skills-lab]').simulatorController.getSlot('b')?.outcome?.status === 'cancelled', null, { timeout: 60000 });
+    await page.evaluate(() => document.querySelector('[data-sim-workbench]').simulatorWorkbench.showPanel('challenge'));
+    await page.click('[data-chl-check]');
+    check(/calculation problem/.test(await page.textContent('[data-chl-pair-feedback]')) && !(await flow(page)).pair && (await flow(page)).attempts === 0, 'delivery: a cancelled run is refused as a calculation problem, not a failed delivery');
+    check(problems.length === 0, 'delivery: no page errors with a cancelled fresh run', problems);
+    await ctx.close();
+  }
+
+  // Missing data: the challenge says what failed and routes back to the lab.
+  {
+    const { page, ctx } = await open(`${PATH}#challenge`, { route: (p) => p.route(/\/labs\/humanoid-skills\/(#.*)?$/, async (r) => { const res = await r.fetch(); const body = (await res.text()).replace(/<script type="application\/json" data-chl-data>[\s\S]*?<\/script>/, ''); r.fulfill({ response: res, body }); }) });
+    await ready(page);
+    await predict(page, 'under-50');
+    check(/cannot be checked/.test(await page.textContent('[data-chl-error]')) && await page.isVisible('[data-chl-error-explore]'), 'delivery: missing data is reported with a route back to the lab');
+    check(!(await flow(page)).flow.completed, 'delivery: missing data never completes');
+    await ctx.close();
+  }
+
+  // No WebGL: the challenge works on numbers alone.
+  {
+    const noGl = await chromium.launch({ args: ['--disable-webgl', '--disable-3d-apis'] });
+    const { page, ctx } = await open(`${PATH}#challenge`, { launch: noGl });
+    await ready(page); await waitSlots(page);
+    await predict(page, 'under-50'); await page.click('[data-chl-mode="delivery"]');
+    await page.selectOption('[data-chl-pick="a"]', 'preset:-5'); await page.selectOption('[data-chl-pick="b"]', 'preset:0');
+    await page.click('[data-chl-check]');
+    check((await flow(page)).pair != null, 'delivery: without WebGL the pair is still checked from the records');
+    await ctx.close(); await noGl.close();
+  }
+
+  // Reduced motion: same flow, no animation dependency.
+  {
+    const { page, ctx, problems } = await open(`${PATH}#challenge`, { reducedMotion: 'reduce' });
+    await ready(page); await waitSlots(page);
+    await predict(page, 'under-50');
+    check((await flow(page)).flow.stage === 'test' && problems.length === 0, 'delivery: reduced motion keeps the flow', problems);
+    await ctx.close();
+  }
+
+  // No JavaScript: question, manual steps, evidence limits and the recorded tables.
+  {
+    const { page, ctx } = await open(`${PATH}#challenge`, { js: false });
+    const text = await page.textContent('#challenge');
+    check(text.includes('How many deliveries would the packing station accept?') && text.includes('Do it by hand') && text.includes('Evidence limits') && text.includes('Next physical test'), 'delivery: without JavaScript the question, steps and limits are readable');
+    check(/Accepted delivery\s*34 of 100/.test(text), 'delivery: without JavaScript the recorded outcome table is readable');
+    check(await page.evaluate(() => document.getElementById('challenge').getBoundingClientRect().top < innerHeight), 'delivery: without JavaScript the fragment scrolls to the challenge');
+    await page.screenshot({ path: join(shots, 'delivery-nojs-1280.png') });
+    await ctx.close();
+  }
+}
+
+// ---------------------------------------------------------------- Landing
+async function landing() {
+  for (const w of [1280, 390]) {
+    const { page, ctx, problems } = await open('/simulators/', { width: w, height: 900, route: (p) => p.route(/\.(glb|wasm|onnx|mjb|stl|obj)(\?|$)/, (r) => r.abort()) });
+    const requested = [];
+    page.on('request', (r) => requested.push(r.url()));
+    await page.click('nav.simulator-jumps a[href="#challenges"]');
+    check(await page.evaluate(() => (() => { const t = document.getElementById('challenges').getBoundingClientRect().top; return t >= -2 && t < 280; })()), `landing@${w}: the Challenges link reaches the list`);
+    const links = await page.$$eval('#challenges li a', (a) => a.map((x) => x.getAttribute('href')));
+    check(links.length === CHALLENGES.length && links.every((h) => h.endsWith('/#challenge')), `landing@${w}: each challenge links to its lab with #challenge`, links);
+    check(!requested.some((u) => /challenges\/|batches|preset-x-offsets/.test(u)), `landing@${w}: no challenge code, model or recording is fetched`, requested.filter((u) => /challenges/.test(u)));
+    await page.screenshot({ path: join(shots, `landing-challenges-${w}.png`) });
+    check(problems.filter((p) => !/\.(glb|wasm|onnx|mjb|stl|obj)/.test(p)).length === 0, `landing@${w}: no page errors`, problems);
+    await ctx.close();
+  }
+}
+
+try {
+  await landing();
+  if (only.includes('delivery') && CHALLENGES.some((c) => c.id === 'delivery')) await delivery();
+} finally {
+  await browser.close();
+  server?.close();
+}
+console.log(`${passed}/${passed + failures.length} challenge checks passed; evidence in ${shots}`);
+if (failures.length) { console.log(failures.map((f) => `- ${f}`).join('\n')); process.exitCode = 1; }

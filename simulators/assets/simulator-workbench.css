@@ -68,6 +68,8 @@
 .simulators-lab .simulator-hero .eyebrow { margin:0 0 4px; }
 .simulators-lab .simulator-jumps { padding:6px 0 10px; gap:6px 20px; }
 .simulators-lab .simulator-jumps a { font-size:12px; }
+/* The Challenges link (WH-CHALLENGES-20261228) keeps the section links on one row from 1280 px. */
+@media (min-width:1000px) and (max-width:1364px) { .simulators-lab .simulator-jumps { column-gap:13px; } }
 .simulators-lab .featured-lab { margin:12px 0 24px; scroll-margin-top:110px; }
 .simulators-lab .featured-lab-heading { margin:0 0 8px; align-items:center; }
 .simulators-lab .featured-lab-heading h2 { font-size:20px!important; margin:0!important; }
@@ -104,3 +106,12 @@
 [data-sim-workbench] .swb-panel .task-overlay-choices input { min-height:0; margin:0; }
 
 [data-sim-workbench] .swb-panel [hidden], [data-sim-workbench] .swb-panel [data-swb-choices] { display:none!important; }
+/* Robotics challenges list on /simulators/ (WH-CHALLENGES-20261228); kept here because this sheet already loads on the
+   landing and the labs, so the list adds no request. */
+.sim-challenges { margin:28px 0 40px; max-width:120ch; }
+.sim-challenges h2 { margin:6px 0 10px; }
+.sim-challenge-list { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:12px; }
+.sim-challenge-list li { border:1px solid var(--line-2); padding:12px 14px; display:grid; gap:4px; }
+.sim-challenge-list a { font-weight:600; }
+.sim-challenge-meta { font:500 var(--fs-label)/1.4 var(--f-mono); color:var(--amber-hi); }
+.sim-challenge-summary { color:var(--bone-2); font-size:var(--fs-small); line-height:1.5; }
