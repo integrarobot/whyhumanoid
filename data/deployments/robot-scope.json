@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-23T18:17:46.708Z",
+   "snapshot": "2026-12-28T19:27:23.896Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 438,
+  "all": 439,
   "humanoid": 158,
   "other": 154,
   "both": 3,
-  "not_established": 129,
-  "deployment_cases": 410,
+  "not_established": 130,
+  "deployment_cases": 411,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -26479,6 +26479,62 @@
    },
    "first_date": "2026-10-16",
    "last_date": "2026-10-16"
+  },
+  {
+   "entry_id": "dep_gb_gaslini_genoa",
+   "kind": "deployment_case",
+   "title": "IRCCS Istituto Giannina Gaslini · Generative Bionics",
+   "path": "/deployments/gb-gaslini-genoa/",
+   "deployment_case": {
+    "deployment_id": "dep_gb_gaslini_genoa",
+    "path": "/deployments/gb-gaslini-genoa/",
+    "records": 2,
+    "sources": 1,
+    "reported_by": "Reported by the vendor"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "IRCCS Istituto Giannina Gaslini"
+   ],
+   "robots": [
+    {
+     "name": "Generative Bionics",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "internal_transport",
+     "label": "Internal transport",
+     "match": "recorded"
+    },
+    {
+     "key": "transport",
+     "label": "Transport",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "healthcare"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "status": {
+    "key": "ann",
+    "label": "Announced",
+    "as_of": "2026-12-16",
+    "as_recorded": "Announced (planned or agreed)"
+   },
+   "first_date": "2026-12-16",
+   "last_date": "2026-12-16"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

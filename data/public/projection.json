@@ -1,17 +1,17 @@
 {
  "version": 1,
- "snapshot": "2026-12-23T18:17:46.708Z",
+ "snapshot": "2026-12-28T19:27:23.896Z",
  "totals": {
-  "records": 857,
-  "deployments": 410,
-  "organisations": 291
+  "records": 859,
+  "deployments": 411,
+  "organisations": 292
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 111,
    "pilot": 349,
-   "ann": 126,
+   "ann": 128,
    "unc": 271
   },
   "by_sector": [
@@ -33,7 +33,7 @@
    },
    {
     "key": "healthcare",
-    "records": 34
+    "records": 36
    },
    {
     "key": "automotive_components",
@@ -250,6 +250,10 @@
     "records": 14
    },
    {
+    "key": "Italy",
+    "records": 8
+   },
+   {
     "key": "Singapore",
     "records": 7
    },
@@ -259,10 +263,6 @@
    },
    {
     "key": "Canada",
-    "records": 6
-   },
-   {
-    "key": "Italy",
     "records": 6
    },
    {
@@ -329,7 +329,7 @@
    },
    {
     "key": "2026",
-    "records": 534
+    "records": 536
    },
    {
     "key": "other",
@@ -12814,6 +12814,39 @@
    "status": {
     "op": 0,
     "pilot": 0,
+    "ann": 2,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_gaslini",
+    "name": "IRCCS Istituto Giannina Gaslini"
+   },
+   "maker": {
+    "company": "mfr_generative_bionics",
+    "name": "Generative Bionics"
+   },
+   "robot_recorded": "Generative Bionics",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Italy"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
     "ann": 1,
     "unc": 0
    },
@@ -16720,7 +16753,7 @@
    "name": "Generative Bionics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 1
+    "maker": 3
    },
    "countries": [],
    "robots": [
@@ -16729,14 +16762,15 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 1,
+    "records": 3,
     "status": {
      "op": 0,
      "pilot": 0,
-     "ann": 1,
+     "ann": 3,
      "unc": 0
     },
     "sectors": [
+     "healthcare",
      "shipbuilding"
     ],
     "site_countries": [
@@ -16747,6 +16781,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "IRCCS Istituto Giannina Gaslini",
+      "company": "org_gaslini",
+      "robot_recorded": "Generative Bionics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
      {
       "name": "Fincantieri",
       "company": "org_fincantieri",
@@ -16769,14 +16821,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "Fincantieri",
+    "organization_name": "IRCCS Istituto Giannina Gaslini",
     "robot_recorded": "Generative Bionics",
     "country": "Italy",
     "status": "ann",
-    "verification_status": "customer_confirmed",
-    "source_publisher": "Fincantieri",
-    "source_url": "https://www.fincantieri.com/en/newsroom/press-releases/2026/fincantieri-and-generative-bionics-launch-an-industrial-partnership-to-develop-a-humanoid-welding-robot-for-shipyards",
-    "publication_date": "2026-02-11",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Generative Bionics",
+    "source_url": "https://news.gbionics.ai/?article=humanoid-robots-in-hospitals-generative-bionics-partners-with-gaslini-and-san-martino&lang=en",
+    "publication_date": "2026-12-16",
     "match_level": null
    }
   },
@@ -49663,6 +49715,74 @@
     "source_publisher": "People's Daily",
     "source_url": "https://edu.people.com.cn/BIG5/n1/2026/1016/c1006-40815852.html",
     "publication_date": "2026-10-16",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_gaslini",
+   "slug": "gaslini",
+   "name": "IRCCS Istituto Giannina Gaslini",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Italy"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_gaslini"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 2,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Italy"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Generative Bionics",
+      "company": "mfr_generative_bionics",
+      "robot_recorded": "Generative Bionics",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 2,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "IRCCS Istituto Giannina Gaslini",
+    "robot_recorded": "Generative Bionics",
+    "country": "Italy",
+    "status": "ann",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Generative Bionics",
+    "source_url": "https://news.gbionics.ai/?article=humanoid-robots-in-hospitals-generative-bionics-partners-with-gaslini-and-san-martino&lang=en",
+    "publication_date": "2026-12-16",
     "match_level": null
    }
   }

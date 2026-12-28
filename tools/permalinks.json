@@ -8939,6 +8939,15 @@
       "organization_ids": [
         "org_huzhou"
       ]
+    },
+    "org_gaslini": {
+      "slugs": [
+        "gaslini"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_gaslini"
+      ]
     }
   },
   "other_robots": {
@@ -12045,6 +12054,9 @@
     ],
     "dep_cn_dog_nanjing_ai": [
       "cn-dog-nanjing-ai"
+    ],
+    "dep_gb_gaslini_genoa": [
+      "gb-gaslini-genoa"
     ]
   },
   "software": [
