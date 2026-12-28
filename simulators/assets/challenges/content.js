@@ -46,6 +46,47 @@ export const CHALLENGES = [
       'Report accepted units per scheduled hour, with the denominator of attempts.',
     ],
   },
+  {
+    id: 'gripper',
+    lab: 'rapier',
+    labId: 'rapier',
+    labName: 'Rapier grip test',
+    title: 'Can the gripper move without the box?',
+    minutes: 'About 3 to 5 minutes',
+    mode: 'Live physics in your browser (Rapier 3D)',
+    summary: 'See that finger travel is not part travel, then restore a hold on a low-friction surface.',
+    // Task definition (inputs, not results): the two conditions differ only in friction.
+    fixed: { mass: 0.5, force: 10, offset: 0 },
+    conditions: [['firm', 'Firm grip', 0.65], ['slippery', 'Slippery', 0.08]],
+    frictionMax: 0.35,
+    task: 'Run Firm grip and Slippery with the same load, force and offset, compare finger rise with cube lift, then restore the hold while friction stays at or below 0.35.',
+    rule: 'A hold counts only if the cube rises at least 160 mm and both fingers keep contact force above 0.01 N for the final 0.5 s.',
+    prediction: {
+      question: 'If both fingers rise 180 mm, how far does the cube rise on a slippery surface?',
+      options: [['about-180', 'About 180 mm'], ['about-90', 'About 90 mm'], ['about-0', 'About 0 mm']],
+    },
+    comparisonPrompt: 'Run both conditions. Only friction changes, from 0.65 to 0.08; mass 0.5 kg, force 10 N per finger and offset 0 mm stay fixed.',
+    taskPrompt: 'Restore the hold while keeping friction at or below 0.35 and the same load, force and offset.',
+    hint: 'Raise friction a little at a time from the slippery value and release the slider to calculate each trial. Keep mass, force and offset where they are.',
+    manual: [
+      'In the Task tab choose Firm grip, then Slippery, and read the result after each calculation.',
+      'Compare how far the fingers rise with how far the cube rises.',
+      'From Slippery, move only Friction (at most 0.35) until the result reports a hold.',
+      'Check that the hold comes with cube lift and contact on both fingers, not finger travel alone.',
+    ],
+    interpretation: {
+      question: 'What tells you the part actually travelled?',
+      correct: 'lift-contact',
+    },
+    definitions: [{ summary: 'What is finger rise, and what is cube lift?', text: 'Finger rise is how far each finger moved up from its starting height. Cube lift is how far the cube itself ended above its starting height. A hold needs the cube, not the fingers, to travel.' }],
+    limits: 'One rigid cube, two parallel fingers and a constant squeeze force in a Rapier 3D simulation, calculated in your browser. Friction is a single model coefficient, not a measured surface, and there is no deformation, wear or damage model. It is not a gripper rating and not a supplier result.',
+    nextTest: [
+      'Test the real gripper on representative surfaces, including oily, dusty, wet or coated parts.',
+      'Use the real range of part masses and the grasp positions your process allows.',
+      'Agree damage limits for parts and finishes before the test.',
+      'Record slips, drops and accepted transfers out of all attempts.',
+    ],
+  },
 ];
 
 export const byLab = (lab) => CHALLENGES.find((c) => c.lab === lab) ?? null;

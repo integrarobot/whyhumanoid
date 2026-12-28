@@ -74,3 +74,8 @@
 .chl-def p { margin:4px 0 0; color:var(--bone-2); }
 .chl-blocked, [data-chl-gap][data-result="invalid"] { color:#ffb4a8; font-weight:600; }
 .chl-blocked::before, [data-chl-gap][data-result="invalid"]::before { content:"⚠ "; }
+.chl-friction { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; margin:6px 0; }
+.chl-friction input[type="range"] { flex:1 1 120px; min-width:120px; accent-color:var(--amber,#f0a23b); }
+.chl-friction output { min-width:3ch; font-variant-numeric:tabular-nums; }
+.chl-compact th, .chl-compact td { padding:3px 5px; }
+.chl-evidence, [data-chl-table] { overflow-x:auto; max-width:100%; }

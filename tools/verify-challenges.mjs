@@ -309,6 +309,132 @@ async function delivery() {
   }
 }
 
+// ---------------------------------------------------------------- Challenge 2: gripper (Rapier)
+async function gripper() {
+  const PATH = '/simulators/labs/rapier/';
+  const labReady = (page) => page.waitForFunction(() => document.querySelector('[data-browser-lab="rapier"]')?.simulatorController?.getRecord?.(), null, { timeout: 60000 });
+  const setFriction = (page, v, { release = true } = {}) => page.evaluate(([value, rel]) => { const p = document.querySelector('[data-chl-friction]'); p.value = String(value); p.dispatchEvent(new Event('input')); if (rel) p.dispatchEvent(new Event('change')); }, [v, release]);
+  {
+    const { page, ctx, problems } = await open(PATH);
+    await ready(page); await labReady(page);
+    check(await panel(page) === 'task', 'gripper: without #challenge the Task tab opens first', await panel(page));
+    const tabs = await page.$$eval('[data-sim-workbench] [role=tab]', (t) => t.map((x) => x.textContent));
+    check(tabs.at(-1) === 'Challenge' && tabs[0] === 'Task', 'gripper: one Challenge tab after the existing tabs', tabs);
+    check(await page.evaluate(() => document.activeElement === document.body && scrollY === 0), 'gripper: no focus or scroll change without the fragment');
+    check(problems.length === 0, 'gripper: no page errors without the fragment', problems);
+    await ctx.close();
+  }
+  for (const [w, h] of [[1280, 800], [1440, 900], [390, 844]]) {
+    const { page, ctx, problems } = await open(`${PATH}#challenge`, { width: w, height: h });
+    await ready(page); await labReady(page); await page.waitForTimeout(300);
+    check(await panel(page) === 'challenge' && await page.evaluate(() => document.activeElement?.id) === 'challenge-title', `gripper@${w}: #challenge opens the tab and focuses the question`);
+    await layout(page, `gripper@${w}`);
+    await page.screenshot({ path: join(shots, `gripper-predict-${w}.png`) });
+    if (w !== 1280) { check(problems.length === 0, `gripper@${w}: no page errors`, problems); await ctx.close(); continue; }
+    check(await page.evaluate(() => { const e = document.querySelector('[data-chl-evidence]'); return !e || e.closest('[hidden]') || !e.offsetParent; }), 'gripper: the reference table is not visible before the prediction');
+    // Lab use before the prediction is not counted.
+    await page.click('[data-preset="1"]', { force: true }).catch(() => {});
+    await predict(page, 'about-180');
+    let st = await flow(page);
+    check(!st.trials.slippery && st.flow.stage === 'test' && !st.flow.completed, 'gripper: trials before the prediction are not counted; a guess never completes');
+    check(await page.isDisabled('[data-chl-to-explain]'), 'gripper: Explain locked until comparison and task');
+    await page.click('[data-chl-run="firm"]');
+    await page.waitForFunction(() => document.getElementById('challenge').challengeState().trials.firm);
+    await page.click('[data-chl-run="slippery"]');
+    await page.waitForFunction(() => document.getElementById('challenge').challengeState().trials.slippery);
+    st = await flow(page);
+    const f = st.trials.firm, sl = st.trials.slippery;
+    check(f.held && f.cubeLiftMm > 160 && !sl.held && Math.abs(sl.cubeLiftMm) < 1, 'gripper: firm holds and slippery does not, from the engine records', [f.cubeLiftMm, sl.cubeLiftMm]);
+    check([f.fingerRiseLeftMm, f.fingerRiseRightMm, sl.fingerRiseLeftMm, sl.fingerRiseRightMm].every((v) => Math.abs(v - 180) < 1), 'gripper: both fingers rise about 180 mm in both trials', [f.fingerRiseLeftMm, sl.fingerRiseLeftMm]);
+    check(f.params.mass === 0.5 && f.params.force === 10 && f.params.offset === 0 && f.params.friction === 0.65 && sl.params.friction === 0.08, 'gripper: only friction differs between the two conditions', [f.params, sl.params]);
+    const tbl = await page.textContent('[data-chl-table]');
+    check(/≈0 mm, slight settling/.test(tbl) && /Not held/.test(tbl) && /179\.5 mm/.test(tbl), 'gripper: slippery lift shown as ≈0 mm, slight settling', tbl.slice(0, 300));
+    check(await page.isDisabled('[data-chl-to-explain]'), 'gripper: the comparison alone does not unlock Explain');
+    check(await page.isVisible('[data-chl-reference] summary') && await page.evaluate(() => { const t = document.querySelector('[data-chl-evidence]'); return t.scrollWidth <= t.closest('.chl').clientWidth + 1 || getComputedStyle(t).overflowX === 'auto'; }), 'gripper: the reference appears after the comparison and never overflows the panel');
+    // A failed attempt (valid experiment) gives the hint.
+    await setFriction(page, 0.2); await page.waitForFunction(() => document.getElementById('challenge').challengeState().note?.kind === 'attempt');
+    check(await page.isVisible('[data-chl-hint]') && (await flow(page)).attempts === 1 && !(await flow(page)).solution, 'gripper: friction 0.20 is not held, counts as an attempt and shows the hint');
+    // Changing the load leaves the task unsolved and offers the reset.
+    await page.evaluate(() => { const m = document.querySelector('[data-browser-lab="rapier"] input[name="mass"]'); m.value = '1'; m.dispatchEvent(new Event('input')); m.dispatchEvent(new Event('change')); });
+    await page.waitForFunction(() => document.getElementById('challenge').challengeState().note?.kind === 'changed');
+    check(/changed mass/.test(await page.textContent('[data-chl-task-feedback]')) && await page.evaluate(() => document.querySelector('[data-chl-back]').classList.contains('chl-primary')) && !(await flow(page)).solution, 'gripper: a changed load leaves the task unsolved and highlights the reset');
+    await page.click('[data-chl-back]');
+    await page.waitForFunction(() => document.querySelector('[data-browser-lab="rapier"] input[name="mass"]').value === '0.5' && document.getElementById('challenge').challengeState().note?.kind === 'condition');
+    // Friction above the limit does not count even if held.
+    await setFriction(page, 0.5); await page.waitForFunction(() => document.getElementById('challenge').challengeState().note?.kind === 'over');
+    check(!(await flow(page)).solution, 'gripper: a hold above friction 0.35 does not solve the task');
+    // A stale edit is never used.
+    await setFriction(page, 0.3, { release: false });
+    await page.waitForFunction(() => document.getElementById('challenge').challengeState().note?.kind === 'stale');
+    check(!(await flow(page)).solution && /Waiting/.test(await page.textContent('[data-chl-task-feedback]')), 'gripper: an edited, uncalculated setting is stale and not used');
+    await page.evaluate(() => document.querySelector('[data-chl-friction]').dispatchEvent(new Event('change')));
+    await page.waitForFunction(() => document.getElementById('challenge').challengeState().solution);
+    st = await flow(page);
+    check(st.solution.params.friction === 0.3 && st.solution.held && st.solution.cubeLiftMm > 160, 'gripper: friction 0.30 restores the hold', st.solution.cubeLiftMm);
+    // Any valid solution: 0.26 also passes and replaces it.
+    await setFriction(page, 0.26); await page.waitForFunction(() => document.getElementById('challenge').challengeState().solution?.params.friction === 0.26);
+    check((await flow(page)).solution.held, 'gripper: an alternate friction (0.26) also passes');
+    await page.click('[data-chl-to-explain]');
+    check(/did not match/.test(await page.textContent('[data-chl-reveal]')) && /≈0 mm, slight settling/.test(await page.textContent('[data-chl-reveal]')), 'gripper: wrong prediction revealed with the measured lift');
+    check(/Not quite/.test(await answer(page, 'finger')) && !(await flow(page)).flow.completed, 'gripper: "finger rise" is not accepted');
+    const ok = await answer(page, 'lift-contact');
+    check(/Correct/.test(ok) && (await flow(page)).flow.completed, 'gripper: cube lift plus sustained contact completes the challenge', ok.slice(0, 160));
+    await page.click('[data-chl-to-takeaway]');
+    await page.screenshot({ path: join(shots, 'gripper-takeaway-1280.png') });
+    const brief = await download(page, '[data-chl-brief]');
+    st = await flow(page);
+    const r3 = (v) => v.toFixed(3).replace(/^-/, '−');
+    for (const needle of ['Lab: https://whyhumanoid.com/simulators/labs/rapier/#challenge', 'Rapier 3D 0.21.0', 'Slippery: mass 0.5 kg, friction 0.08, force 10 N per finger, offset 0 mm', 'Your solution: mass 0.5 kg, friction 0.26', `cube lift at end ${r3(st.trials.slippery.cubeLiftMm)} mm (signed)`, `cube lift at end ${r3(st.trials.firm.cubeLiftMm)} mm`, 'Next physical test', 'Limitations']) check(brief.text.includes(needle), `gripper: brief has "${needle}"`);
+    check(st.trials.slippery.cubeLiftMm < 0 && brief.text.includes('−0.0'), 'gripper: the brief keeps the signed slippery lift');
+    check(!/undefined|NaN|\{[a-z]+\}/.test(brief.text), 'gripper: brief has no placeholders or missing values');
+    writeFileSync(join(shots, brief.name), brief.text);
+    const csvFile = await download(page, '[data-chl-download="csv"]');
+    const rows = parseCsv(csvFile.text);
+    check(rows.length === 4 && rows[0][0] === 'trial' && rows.map((r) => r[0]).slice(1).join() === 'firm_grip,slippery,your_solution', 'gripper: CSV has both conditions and the solution');
+    check(Number(rows[2][7]) === st.trials.slippery.cubeLiftMm && Number(rows[3][2]) === 0.26 && rows[3][10] === 'held' && rows[2][10] === 'not_held', 'gripper: CSV values equal the on-screen records', rows[2]);
+    writeFileSync(join(shots, csvFile.name), csvFile.text);
+    const before = await page.evaluate(() => document.querySelector('[data-browser-lab="rapier"] input[name="friction"]').value);
+    await page.click('[data-chl-again]');
+    st = await flow(page);
+    check(st.flow.stage === 'predict' && !st.solution && !st.trials.firm && await page.evaluate(() => document.querySelector('[data-browser-lab="rapier"] input[name="friction"]').value) === before, 'gripper: Try again resets the exercise only, not the lab settings');
+    check(problems.length === 0, 'gripper@1280: no page errors', problems);
+    await ctx.close();
+  }
+  {
+    const noGl = await chromium.launch({ args: ['--disable-webgl', '--disable-3d-apis'] });
+    const { page, ctx } = await open(`${PATH}#challenge`, { launch: noGl });
+    await ready(page); await labReady(page);
+    await predict(page, 'unsure');
+    await page.click('[data-chl-run="slippery"]');
+    await page.waitForFunction(() => document.getElementById('challenge').challengeState().trials.slippery);
+    check(true, 'gripper: without WebGL the 2D fallback still calculates and records a trial');
+    await ctx.close(); await noGl.close();
+  }
+  {
+    const { page, ctx } = await open(`${PATH}#challenge`, { route: (p) => p.route(/vendor\/rapier\//, (r) => r.abort()) });
+    await ready(page); await predict(page, 'about-0');
+    await page.click('[data-chl-run="slippery"]');
+    await page.waitForFunction(() => !document.querySelector('[data-chl-error]').hidden, null, { timeout: 30000 }).catch(() => {});
+    const err = await page.textContent('[data-chl-error]');
+    check(/Rapier could not start/.test(err) && await page.isVisible('[data-chl-error-explore]'), 'gripper: an engine that cannot start is reported with a route back', err.slice(0, 160));
+    await ctx.close();
+  }
+  {
+    const { page, ctx, problems } = await open(`${PATH}#challenge`, { reducedMotion: 'reduce' });
+    await ready(page); await labReady(page); await predict(page, 'about-0');
+    await page.click('[data-chl-run="firm"]'); await page.waitForFunction(() => document.getElementById('challenge').challengeState().trials.firm);
+    check(problems.length === 0, 'gripper: reduced motion keeps the flow', problems);
+    await ctx.close();
+  }
+  {
+    const { page, ctx } = await open(`${PATH}#challenge`, { js: false });
+    const text = await page.textContent('#challenge');
+    check(text.includes('how far does the cube rise on a slippery surface?') && text.includes('Do it by hand') && text.includes('Evidence limits') && /≈0 mm, slight settling/.test(text) && /Not held/.test(text), 'gripper: without JavaScript the question, steps, limits and reference table are readable');
+    await page.screenshot({ path: join(shots, 'gripper-nojs-1280.png') });
+    await ctx.close();
+  }
+}
+
 // ---------------------------------------------------------------- Landing
 async function landing() {
   for (const w of [1280, 390]) {
@@ -329,6 +455,7 @@ async function landing() {
 try {
   await landing();
   if (only.includes('delivery') && CHALLENGES.some((c) => c.id === 'delivery')) await delivery();
+  if (only.includes('gripper') && CHALLENGES.some((c) => c.id === 'gripper')) await gripper();
 } finally {
   await browser.close();
   server?.close();

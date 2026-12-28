@@ -4,6 +4,8 @@
 import { readFileSync } from 'node:fs';
 import { CHALLENGES, byLab, challengeUrl, fill } from '../simulators/assets/challenges/content.js';
 import * as core from '../simulators/assets/humanoid-skills-core.js';
+import { init as rapierInit, simulate as rapierSimulate } from '../simulators/assets/rapier/physics.js';
+import { summarize, liftText } from '../simulators/assets/challenges/gripper-rules.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -103,6 +105,27 @@ function deliveryEvidence() {
 <script type="application/json" data-chl-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script></div>`;
 }
 
+// The gripper lab needs JavaScript. Its no-JavaScript section shows the two comparison conditions calculated at
+// build time with the lab's own Rapier code and the same summary the browser uses; the challenge itself only counts
+// trials calculated in the visitor's browser.
+const RAPIER_VERSION = await rapierInit();
+let gripperCache;
+export function gripperReference() {
+  if (gripperCache) return gripperCache;
+  const c = byLab('rapier');
+  gripperCache = { version: RAPIER_VERSION, rows: c.conditions.map(([id, label, friction]) => {
+    const s = summarize(rapierSimulate({ ...c.fixed, friction }));
+    if (!s.ok) throw new Error(`Gripper reference ${id}: ${s.message}`);
+    return { id, label, ...s };
+  }) };
+  return gripperCache;
+}
+function gripperEvidence() {
+  const r = gripperReference(), c = byLab('rapier');
+  const rise = (s) => (s.fingerRiseLeftMm + s.fingerRiseRightMm) / 2;
+  return `<div class="chl-evidence" data-chl-evidence><table class="chl-table"><caption>Reference: the two conditions calculated with the lab's own Rapier ${escape(r.version)} code when this page was built (mass ${c.fixed.mass} kg, ${c.fixed.force} N per finger, offset ${c.fixed.offset} mm). The challenge counts only trials calculated in your browser.</caption><thead><tr><th scope="col">Condition</th><th scope="col">Friction</th><th scope="col">Finger rise</th><th scope="col">Cube lift at end</th><th scope="col">Both contacts &gt; 0.01 N, last 0.5 s</th><th scope="col">Result</th></tr></thead><tbody>${r.rows.map((s) => `<tr><th scope="row">${escape(s.label)}</th><td>${s.params.friction.toFixed(2)}</td><td>${rise(s).toFixed(1)} mm</td><td>${escape(liftText(s.cubeLiftMm))}</td><td>${s.windowMinContactN > 0.01 ? 'Yes' : 'No'}</td><td>${s.held ? 'Held' : 'Not held'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 export function renderChallengeSection(lab) {
   const c = byLab(lab);
   if (!c) return '';
@@ -118,7 +141,7 @@ ${(c.definitions ?? []).map((def) => `<p><strong>${escape(def.summary)}</strong>
 <p class="chl-noscript">The guided version, with checks and downloads, runs in the Challenge tab of the lab when JavaScript is on. Without it, follow the steps above.</p>
 <h3>Evidence limits</h3><p>${escape(c.limits)}</p>
 <h3>Next physical test</h3><ul>${c.nextTest.map((s) => `<li>${escape(s)}</li>`).join('')}</ul></div>
-${c.id === 'delivery' ? deliveryEvidence() : ''}</section>`;
+${c.id === 'delivery' ? deliveryEvidence() : c.id === 'gripper' ? gripperEvidence() : ''}</section>`;
 }
 
 export const challengeHead = (lab) => {

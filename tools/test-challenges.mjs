@@ -196,3 +196,47 @@ test('Take away threshold: only whole numbers from 1 to 100; anything else block
   for (const ok of ['1', '34', '90', '100', ' 56 ']) assert.equal(thresholdCheck(ok, 100).ok, true, ok);
   for (const bad of ['', '0', '101', '12.5', '-3', '1e2', 'abc', null]) { const t = thresholdCheck(bad, 100); assert.equal(t.ok, false, String(bad)); assert.match(t.message, /whole number from 1 to 100/); }
 });
+
+// ---- Gripper rules: read the engine record; never award stale, edited, changed-load or over-limit trials. ----
+import { summarize, classify, liftText } from '../simulators/assets/challenges/gripper-rules.js';
+import { init as rapierInit, simulate as rapierSim } from '../simulators/assets/rapier/physics.js';
+import { byLab as challengeByLab } from '../simulators/assets/challenges/content.js';
+
+test('gripper: the two conditions from the lab code give the brief values; only friction differs', async () => {
+  await rapierInit();
+  const c = challengeByLab('rapier');
+  const [firm, slip] = c.conditions.map(([, , friction]) => summarize(rapierSim({ ...c.fixed, friction })));
+  assert.ok(firm.ok && slip.ok);
+  assert.equal(firm.cubeLiftMm.toFixed(2), '179.53'); assert.equal(firm.held, true);
+  assert.equal(slip.cubeLiftMm.toFixed(2), '-0.07'); assert.equal(slip.held, false);
+  for (const s of [firm, slip]) for (const v of [s.fingerRiseLeftMm, s.fingerRiseRightMm]) assert.ok(Math.abs(v - 180) < 1, v);
+  assert.equal(liftText(slip.cubeLiftMm), '≈0 mm, slight settling');
+  assert.equal(liftText(firm.cubeLiftMm), '179.5 mm');
+  assert.ok(firm.windowMinContactN > 0.01 && slip.windowMinContactN <= 0.01);
+  assert.deepEqual(classify(slip, c, { slipperyDone: false }), { kind: 'condition', id: 'slippery', label: 'Slippery' });
+});
+
+test('gripper: any friction that holds within the limit solves; 0.25 misses; over-limit, changed load and early trials do not count', async () => {
+  await rapierInit();
+  const c = challengeByLab('rapier');
+  const run = (p) => summarize(rapierSim({ ...c.fixed, ...p }));
+  for (const f of [0.26, 0.3, 0.35]) assert.equal(classify(run({ friction: f }), c, { slipperyDone: true }).kind, 'solved', String(f));
+  assert.equal(classify(run({ friction: 0.25 }), c, { slipperyDone: true }).kind, 'attempt');
+  assert.equal(classify(run({ friction: 0.5 }), c, { slipperyDone: true }).kind, 'over');
+  assert.equal(classify(run({ friction: 0.3 }), c, { slipperyDone: false }).kind, 'early');
+  const heavy = classify(run({ friction: 0.3, mass: 1 }), c, { slipperyDone: true });
+  assert.equal(heavy.kind, 'changed'); assert.deepEqual(heavy.changed, ['mass']);
+  assert.deepEqual(classify(run({ friction: 0.3, force: 20 }), c, { slipperyDone: true }).changed, ['force']);
+});
+
+test('gripper: stale, missing and malformed records are refused, distinguishing a calculation problem from a failed grip', async () => {
+  await rapierInit();
+  const rec = rapierSim({ mass: 0.5, friction: 0.3, force: 10, offset: 0 });
+  assert.equal(summarize(null).stale, true);
+  const stale = summarize(rec, { mass: 0.5, friction: 0.31, force: 10, offset: 0 });
+  assert.equal(stale.ok, false); assert.equal(stale.stale, true);
+  assert.equal(summarize(rec, { mass: 0.5, friction: 0.3, force: 10, offset: 0 }).ok, true);
+  for (const broken of [{ ...rec, frames: [] }, { ...rec, held: 'yes' }, { ...rec, end: rec.end + 5 }, { ...rec, params: { ...rec.params, mass: NaN } }, { ...rec, frames: rec.frames.map((f, i) => (i === 10 ? { ...f, lift: NaN } : f)) }]) {
+    const s = summarize(broken); assert.equal(s.ok, false); assert.match(s.message, /calculation problem/);
+  }
+});
