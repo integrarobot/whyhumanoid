@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261224-1252-lote-espana-retenido",
+  "tarea": "Revisar el tercer lote de despliegues candidatos, España (fase 1)",
+  "origen": "Encargo de Javier del 24/12/2026",
+  "fecha": "2026-12-24T12:52:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Revisados los candidatos de Consum, Nagual y Oliva Torras. Los tres quedan retenidos porque sus fuentes no son accesibles desde este entorno.",
+    "Preparada una propuesta privada con correcciones de clasificación, sin plan de escritura ni números de fila."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador de los dos planes anteriores, sin cambios en ellos",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1132"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin escritura en el maestro, importación D1 ni publicación."
+  ],
+  "verificaciones": [
+    "El archivo recibido coincide en tamaño y SHA-256.",
+    "Sin duplicados en el maestro exportado, y 0 resultados para los tres clientes en el catálogo público.",
+    "Simulación sobre los dos planes anteriores: 3 casos, 5 evidencias y 4 hitos más, con 0 problemas y las filas previas intactas."
+  ],
+  "pendientes": [
+    "Leer las cinco fuentes primarias de los tres casos.",
+    "Comprobar la fecha de la segunda instalación de Nagual y la ubicación de la célula de Oliva Torras."
+  ],
+  "siguiente_accion": "Codex aporta copias de las cinco fuentes; Claude las contrasta y, si se confirman, prepara un plan separado cuando los lotes anteriores tengan recibo."
+}

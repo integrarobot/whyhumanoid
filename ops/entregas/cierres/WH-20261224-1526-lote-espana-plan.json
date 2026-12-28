@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261224-1526-lote-espana-plan",
+  "tarea": "Segunda revisión del lote España con las fuentes recuperadas y plan de escritura (fase 1)",
+  "origen": "Encargo de Javier del 24/12/2026",
+  "fecha": "2026-12-24T15:26:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Plan WP-20261224-espana-01: 3 casos nuevos, 5 evidencias y 4 hitos, 259 celdas privadas. Retoma los tres casos retenidos en WH-20261224-1252-lote-espana-retenido.",
+    "El plan figura en ops/weekly-update/state.json como awaiting_preparation, después de los otros lotes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador con los tres planes",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1132"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin escritura en el maestro, importación D1 ni publicación."
+  ],
+  "verificaciones": [
+    "El paquete de fuentes y sus cinco páginas coinciden con los SHA-256 indicados; las cinco se han leído.",
+    "Validación del plan y de la carga privada correcta; 0 conflictos con el maestro, sin cambios desde el 23/12.",
+    "Simulación sobre los dos planes anteriores: de 436 a 439 casos y de 884 a 889 evidencias, con las filas previas intactas y 0 problemas."
+  ],
+  "pendientes": [
+    "Turno exclusivo, escritura, relectura y recibo de Codex, después de Atlas HMGMA y de los dos planes anteriores.",
+    "Las filas del plan son provisionales y se rehacen al confirmar el turno."
+  ],
+  "siguiente_accion": "Codex sigue el orden de la cola y avisa cuando le toque a este lote; entonces Claude rehace las filas y vuelve a validar."
+}

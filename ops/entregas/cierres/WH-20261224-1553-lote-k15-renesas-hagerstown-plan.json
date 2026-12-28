@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261224-1553-lote-k15-renesas-hagerstown-plan",
+  "tarea": "Preparar el cuarto plan: Hagerstown, K15 y Renesas (fase 1)",
+  "origen": "Encargo de Javier del 24/12/2026",
+  "fecha": "2026-12-24T15:53:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude",
+  "cambios": [
+    "Cuarto plan de escritura, aparte de los tres anteriores: una evidencia más para FedEx Hagerstown, dos casos nuevos de K15 en tiendas de JD, tres hitos y una ficha de Renesas como proveedor potencial.",
+    "Retenida la visita de CHINASHOP: no nombra K15 ni a su fabricante, y la tienda lleva otra marca.",
+    "Corregidas en state.json las listas de ediciones de los planes de Nordline y España, que repetían las del primer plan. Los planes no cambian."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador con los cuatro planes",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1132"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin escritura en el maestro, importación D1 ni publicación."
+  ],
+  "verificaciones": [
+    "Las siete páginas recuperadas por Codex coinciden con su SHA-256 y se han leído.",
+    "Plan de 168 celdas, todas privadas: contrato válido y 0 conflictos sobre el resultado simulado de los tres anteriores.",
+    "Simulación de los cuatro planes: de 410 a 441 casos, de 857 a 892 registros, de 385 a 418 hitos y de 24 a 25 proveedores, con las filas previas intactas y sin problemas de historial."
+  ],
+  "pendientes": [
+    "Turno exclusivo de escritura y recibo de Codex; Atlas HMGMA va primero.",
+    "Fuente que relacione la tienda visitada por CHINASHOP con la del K15, y fuentes de la ciudad de Xichenli y del tipo de robot."
+  ],
+  "siguiente_accion": "Codex confirma el turno y el orden; entonces se fijan las filas y se repite la revisión antes de escribir."
+}
