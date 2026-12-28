@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-28T19:27:23.896Z",
+   "snapshot": "2026-12-28T20:38:01.291Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -3313,8 +3313,8 @@
    "deployment_case": {
     "deployment_id": "dep_bd_atlas_hmgma_rmac_2026",
     "path": "/deployments/bd-atlas-hmgma-rmac-2026/",
-    "records": 6,
-    "sources": 6,
+    "records": 9,
+    "sources": 7,
     "reported_by": "Reported by the vendor"
    },
    "other_robots_cases": [],

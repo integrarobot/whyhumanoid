@@ -9822,7 +9822,7 @@
       "editions": [
         "source:2026-12-16:atlas-hmgma-results"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 4,
       "cells": 158,
       "private_cells": 158,
@@ -9853,7 +9853,8 @@
         "previous_case_records": 6,
         "simulated_case_records": 9,
         "new_cases": 0,
-        "new_history_rows": 1
+        "new_history_rows": 1,
+        "note": "Pre-write check against the live master. See write_receipt for the subsequent native write."
       },
       "editorial_publication": {
         "pr": 1099,
@@ -9862,7 +9863,7 @@
         "verified": "2026-12-23T08:26:30.354Z",
         "scope": "Public pilot chart, model page and matching editorial JSON only."
       },
-      "next": "Read back the exclusive turn and the blank rows, write the reviewed plan once and verify both tabs. Import deployments before deployment-updates and verify the site, API and MCP.",
+      "next": "Verify the merged Pages release, the three measurements and the results milestone on the case page, REST and MCP. Do not write or import again.",
       "rebased_from": "3413a856dad014d40ae491832cf5f88e339784b28f6cc66b034f2f528f3a34c2",
       "preparation": {
         "verified": true,
@@ -9876,6 +9877,69 @@
         "case_records": 6,
         "case_milestones": 6,
         "table_options_unchanged": true
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261223-atlas-hmgma-results-01",
+        "main": "b35ad5ae3e5424cdd524a0fb6df0e885ded3cef4",
+        "plan_sha256": "7c93405f085c29a3ef6ece1a0a77a4f56c69270b9301a5ef62281c11155991bd",
+        "payload_sha256": "bde7c77e46d9b29abe855f88ca7ccfaaedffa13f855131cdbf1d916090450947",
+        "cells_written": 158,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": [
+          859,
+          385
+        ],
+        "ranges": [
+          "Deployments!A861:AU863",
+          "Deployment Updates!A387:Q387"
+        ],
+        "case_counts": [
+          9,
+          7
+        ],
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-28T20:38:01.291Z",
+        "formats_verified": 158,
+        "automatic_source_links": 3,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261223-atlas-hmgma-results-01",
+        "public_plan_sha256": "7c93405f085c29a3ef6ece1a0a77a4f56c69270b9301a5ef62281c11155991bd",
+        "private_payload_sha256": "bde7c77e46d9b29abe855f88ca7ccfaaedffa13f855131cdbf1d916090450947",
+        "cells_checked": 158,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52380959102,
+          "run": 52381169936,
+          "snapshot": "2026-12-28T20:40:41.000Z",
+          "added": 3,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52381319501,
+          "run": 52381515617,
+          "snapshot": "2026-12-28T20:42:48.000Z",
+          "added": 1,
+          "changed": 0,
+          "removed": 0
+        }
+      ],
+      "plan_review": {
+        "pr": 1170,
+        "ci": 52376333787,
+        "commit": "b35ad5ae3e5424cdd524a0fb6df0e885ded3cef4"
       }
     },
     {
