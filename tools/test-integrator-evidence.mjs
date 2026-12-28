@@ -18,7 +18,7 @@ import {
 import { INTEGRATOR_HEADERS, regionsOf, serviceTagsOf, tagsOf, territoriesOfStatement } from '../server/src/integrators/catalogue.js';
 import { evidenceFromExport, publishedProviderIds } from './export-integrator-evidence.mjs';
 import { buildAtlas } from './export-integrators.mjs';
-import { renderIntegratorProfile, renderIntegratorsCategory, COMPARE_CRITERIA } from './integrators-view.mjs';
+import { checkReferences, renderIntegratorProfile, renderIntegratorsCategory, COMPARE_CRITERIA } from './integrators-view.mjs';
 import { OTHER_CLASS_NOTE, loadFixture, qualifyShortlist, tabFromObjects, worksheetDraft } from './integrator-shortlist.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -537,4 +537,40 @@ test('report procedure: the three-integrator section, the worksheet template and
   assert.match(ws, /separately sourced/);
   for (const re of [/Scope and role/, /Task/, /Site service coverage and source/, /Platform compatibility/, /Relevant documented cases/, /Support/, /Dependencies/, /Commercial unknowns/, /Sources and date/, /Next step/, /Confidence/, /Conflicts of interest and sponsorship/]) assert.match(ws, re);
   assert.doesNotMatch(ws, /@[a-z0-9-]+\.[a-z]{2,}/i, 'no contact details in the template');
+});
+
+test('Public accounts are source-checked references, never client ratings', () => {
+  const records = JSON.parse(read('tools/integrator-references.json'));
+  const providers = JSON.parse(read('data/integrators/atlas.json')).providers;
+  checkReferences(records, providers);
+  const bravo = records.filter((x) => x.provider === 'int_bravo');
+  assert.deepEqual(bravo.map((x) => [x.kind, x.sources.length]), [['participant', 3], ['collaboration', 2]]);
+  const html = read('companies/bravo/index.html');
+  const section = html.slice(html.indexOf('<section aria-labelledby="public-references">'), html.indexOf('<h3>Sources for this profile'));
+  assert.equal((section.match(/<article /g) ?? []).length, 2);
+  assert.match(section, /Provider accounts/);
+  assert.match(section, /No verified client reviews are published/);
+  assert.match(section, /Publication date uncertain/);
+  assert.doesNotMatch(section, /★|aggregateRating|ratingValue|<form|<input|<script|verified purchase|five stars/i);
+  for (const r of bravo) for (const s of r.sources) {
+    assert.equal(html.split(s.url).length, 2);
+    assert.ok(section.includes(s.author.replaceAll('&', '&amp;')));
+    if (s.published) assert.ok(section.includes('datetime="' + s.published + '"'));
+  }
+  const other = read('companies/intec/index.html');
+  assert.ok(other.includes('id="client-reviews"') && !other.includes(bravo[0].sources[0].url));
+  for (const edit of [
+    (r) => { r.kind = 'verified'; }, (r) => { r.status = 'hold'; },
+    (r) => { r.provider = 'unknown'; }, (r) => { r.rating = 5; },
+    (r) => { r.checked = '2026-02-30'; }, (r, s) => { s.published = '2027-01-01'; },
+    (r, s) => { s.author = ''; }, (r, s) => { s.relationship = ''; },
+    (r, s) => { s.url = 'javascript:void(0)'; }, (r, s) => { s.url += '?tracking=true'; },
+    (r, s) => { r.sources.push({ ...s, url: s.url.replace(/-[^-]+$/, '-copy') }); },
+    (r, s) => { s.email = 'test@example.invalid'; },
+  ]) {
+    const r = structuredClone(bravo[0]);
+    edit(r, r.sources[0]);
+    assert.throws(() => checkReferences([r], providers));
+  }
+  assert.throws(() => checkReferences([bravo[0], bravo[0]], providers));
 });

@@ -1,0 +1,59 @@
+[
+  {
+    "provider": "int_bravo",
+    "context": "bilbao-physical-ai-2026",
+    "kind": "participant",
+    "title": "Physical AI Hackathon · Bilbao",
+    "checked": "2026-12-28",
+    "status": "source checked",
+    "limit": "These accounts describe one event. They establish neither a purchasing relationship nor the quality of an industrial installation.",
+    "sources": [
+      {
+        "url": "https://es.linkedin.com/posts/maria-sugasaga_ia-physicalai-ocr-activity-7530526665731608576-d11i",
+        "author": "María Sugasaga",
+        "relationship": "Participant",
+        "published": "2026-11-23",
+        "summary": "She credits Bravo and other collaborators with giving her team access to equipment to test its project."
+      },
+      {
+        "url": "https://es.linkedin.com/posts/tecnalia-research-innovation_bilbao-activity-7530944242723016706-w03F",
+        "author": "TECNALIA Research & Innovation",
+        "relationship": "Participating organisation",
+        "published": "2026-11-24",
+        "summary": "The team thanks Bravo and Hugging Face for organising the event. It describes using teleoperation to teach a two-arm robot to handle an envelope."
+      },
+      {
+        "url": "https://es.linkedin.com/posts/asier-insausti-carmona_robotics-physicalai-hackathon-activity-7533424877278531584-u10N",
+        "author": "Asier Insausti Carmona",
+        "relationship": "Participant",
+        "published": "2026-12-01",
+        "summary": "He credits Bravo with support and access to a robot arm for a photo booth that tracked people to frame a picture."
+      }
+    ]
+  },
+  {
+    "provider": "int_bravo",
+    "context": "ecija-the-garage",
+    "kind": "collaboration",
+    "title": "The Garage · Madrid",
+    "checked": "2026-12-28",
+    "status": "source checked",
+    "limit": "Both reports come from ECIJA. They confirm a collaboration and exploratory work. Neither evaluates service quality or establishes production use or payment.",
+    "sources": [
+      {
+        "url": "https://www.ecija.com/actualidad-insights/ecija-lanza-the-garage-su-nuevo-hub-de-innovacion-e-inteligencia-artificial-en-madrid/",
+        "author": "ECIJA",
+        "relationship": "Collaboration partner",
+        "published": "2026-09-29",
+        "summary": "The law firm reports an agreement with Bravo as part of its work on physical AI."
+      },
+      {
+        "url": "https://www.ecija.com/actualidad-insights/the-lawyer-pone-el-foco-en-the-garage-como-nueva-etapa-de-la-transformacion-de-ecija/",
+        "author": "ECIJA",
+        "relationship": "Collaboration partner",
+        "published": null,
+        "summary": "In its account of coverage by The Lawyer, ECIJA describes connecting a humanoid to legal AI systems through an API. The article displays 29 October 2026, while its publication metadata gives 4 November 2026."
+      }
+    ]
+  }
+]
