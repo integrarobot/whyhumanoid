@@ -2,6 +2,10 @@
 
 This proposal is unmounted and disabled by default. It changes no existing OpenCV source, app route, deployment configuration, access scope or hosted database. Keep PR #1162 in draft. TEST and production activation require separate authorization.
 
+## Prepared policy and hosted validation proposals
+
+The [retention and cleanup policy](retention-policy.md) and [hosted validation plan](hosted-validation-plan.md) are proposals prepared after the `c4dfcaf` runtime review. Policy choices RP-01 through RP-09 are not approved or implemented by these documents. Every hosted test is NOT RUN and its resource-specific approvals remain PENDING. They identify implementation gaps, acceptance criteria, bounded resources, erasure/recovery limits and stop conditions. Preparing or approving a policy does not authorize mounting the endpoint, changing schema, scheduling cleanup, merging or activating TEST/production. The runtime baseline, its 90 local tests and its prior CI/review remain separately pinned.
+
 ## View, consent and recovery
 
 `view` atomically captures the case revision and retained trace head with a new session-bound nonce. It returns `{view, revision, trace}`. Consent checks that the case is still that revision; draft consent also checks that the trace head is still the one viewed. Reopen the view after a case change or a new saved draft before authorizing another draft. Previously issued sibling draft consents become obsolete. An unrelated local export or original consent is not invalidated merely by a new trace.

@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261228-1927-planner-r6-politica-validacion",
+  "tarea": "Preparar la política de retención y limpieza y el plan de validación alojada del PR1162, sin fusión ni activación",
+  "origen": "Javier, instrucción expresa en el chat del Planner",
+  "fecha": "2026-12-28T19:27:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Política propuesta con nueve decisiones pendientes sobre ventanas, limpieza, ciclo de vida, cuotas, renovación, logs y copias recuperables.",
+    "Plan preparado con siete condiciones previas y quince casos de aceptación alojada, presupuesto, parada, rollback y evidencia; todos NOT_RUN.",
+    "Documentos enlazados desde README del mismo borrador; código, SQL, configuración y OpenCV conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR DRAFT1162",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1162"
+    },
+    {
+      "etiqueta": "Politica propuesta",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/codex/planner-agentic-r6-2026-12-28/ops/planner/review-r6/retention-policy.md"
+    },
+    {
+      "etiqueta": "Plan alojado no ejecutado",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/codex/planner-agentic-r6-2026-12-28/ops/planner/review-r6/hosted-validation-plan.md"
+    }
+  ],
+  "despliegue": [
+    "No aplica: preparación documental en PR DRAFT, sin fusión, TEST, producción, acceso D1 alojado, migraciones, cron o recursos nuevos."
+  ],
+  "verificaciones": [
+    "Nueve decisiones RP, siete condiciones previas y quince casos HV presentes; enlaces relativos sin roturas y diff sin errores de espacios.",
+    "Ocho archivos de runtime, pruebas y SQL idénticos al baseline c4dfcaf y su evidencia previa de 90 pruebas y CI; ninguna prueba alojada ejecutada.",
+    "Registro validado con el CLI del repositorio; CI del nuevo commit documental se sigue por separado."
+  ],
+  "pendientes": [
+    "Decisión expresa de Javier sobre la política propuesta; no está aprobada ni implementada.",
+    "Implementación y revisión de gaps, recursos sintéticos identificados y permiso específico antes de validar alojado.",
+    "Registro en main pendiente: se conserva en PR DRAFT por prohibición expresa de fusionar."
+  ],
+  "siguiente_accion": "Javier revisa las decisiones propuestas. Mantener el PR en borrador; no ejecutar el plan alojado ni activar entornos sin otro alcance autorizado."
+}
