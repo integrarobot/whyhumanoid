@@ -155,6 +155,23 @@ async function delivery() {
     check(s1.pair.a.finalTiltDeg === 90 && s1.pair.b.finalTiltDeg === 0, 'delivery: release and final tilt read from the records', [s1.pair.a.finalTiltDeg, s1.pair.b.finalTiltDeg]);
     const slotText = await page.textContent('[data-chl-current]');
     check(/release at \d/.test(slotText) && /final tilt 90\.0°/.test(slotText), 'delivery: the visitor can read release and final tilt', slotText.slice(0, 160));
+    // A run loaded from a file stays usable in the lab but never counts here, even with matching inputs.
+    {
+      const presetFile = JSON.parse(readFileSync(join(root, 'simulators/assets/humanoid-skills/preset-x-offsets.json'), 'utf8')).runs.find((r) => r.run.inputs.offsetXcm === 0);
+      const file = join(shots, 'preset-x0-as-file.json'); writeFileSync(file, JSON.stringify(presetFile));
+      await page.evaluate(() => document.querySelector('[data-sim-workbench]').simulatorWorkbench.showPanel('files'));
+      await page.setInputFiles('[data-hsl-load]', file);
+      await page.waitForFunction(() => document.querySelector('[data-skills-lab]').simulatorController.getSlot('b')?.kind === 'file', null, { timeout: 30000 });
+      await page.evaluate(() => document.querySelector('[data-sim-workbench]').simulatorWorkbench.showPanel('challenge'));
+      await page.selectOption('[data-chl-pick="a"]', 'preset:-5');
+      const fileId = await page.evaluate(() => document.querySelector('[data-hsl-pick="b"]').value);
+      await page.selectOption('[data-chl-pick="b"]', fileId);
+      await page.click('[data-chl-check]');
+      const fb = await page.textContent('[data-chl-pair-feedback]');
+      check(/Cannot check this pair/.test(fb) && /loaded from a file/.test(fb) && /stays available in the lab/.test(fb), 'delivery: a file-loaded run is refused with a reason and stays in the lab', fb.slice(0, 200));
+      check((await flow(page)).pair?.b.id === 'preset:-10' && (await flow(page)).attempts === 2, 'delivery: a refused source keeps the earlier valid pair and adds no attempt', [(await flow(page)).pair?.b.id, (await flow(page)).attempts]);
+      await page.selectOption('[data-chl-pick="a"]', 'preset:10'); await page.selectOption('[data-chl-pick="b"]', 'preset:-10');
+    }
     // Changing to an invalid pair keeps the earlier valid one.
     await page.selectOption('[data-chl-pick="b"]', 'preset:10');
     await page.click('[data-chl-check]');
@@ -163,8 +180,12 @@ async function delivery() {
     check(/did not match/.test(await page.textContent('[data-chl-reveal]')) && /34 accepted deliveries out of 100 attempts/.test(await page.textContent('[data-chl-reveal]')), 'delivery: a wrong prediction is fine and the measured result is shown');
     const wrong = await answer(page, 'of-pickups');
     check(/Not quite/.test(wrong) && !(await flow(page)).flow.completed && !(await page.isVisible('[data-chl-to-takeaway]')), 'delivery: a wrong interpretation does not complete');
+    const pickWrong = await answer(page, 'pickups');
+    check(/more than 30 cm and held with hand contact for more than 2 s/.test(pickWrong) && !/floor/.test(pickWrong), 'delivery: pickup feedback states the real pickup rule', pickWrong.slice(0, 160));
     const right = await answer(page, 'deliveries');
-    check(/Correct/.test(right) && /93 pickups answers/.test(right) && /34 out of 93/.test(right), 'delivery: the right answer explains why 93 and 34 of 93 differ', right.slice(0, 200));
+    check(/Correct/.test(right) && /93 pickups answers "how often was the box lifted and held\?"/.test(right) && /34 out of 93/.test(right), 'delivery: the right answer explains why 93 and 34 of 93 differ', right.slice(0, 200));
+    const reveal = await page.textContent('[data-chl-reveal]');
+    check(/3 rose more than 30 cm but were not held there with hand contact for more than 2 s, and 4 never rose more than 30 cm/.test(reveal), 'delivery: the reveal separates the 7 missed pickups from the 59 pickup-only attempts', reveal.slice(-260));
     const s2 = await flow(page);
     check(s2.flow.completed, 'delivery: comparison + task + interpretation completes');
     await page.click('[data-chl-to-takeaway]');
@@ -173,19 +194,27 @@ async function delivery() {
     check(/Gap: 56/.test(await gap()), 'delivery: at 90 the gap is 56', await gap());
     await page.fill('[data-chl-threshold]', '34');
     check(/is met/.test(await gap()), 'delivery: at 34 the illustrative threshold is met');
-    await page.fill('[data-chl-threshold]', '0');
-    check(/whole number from 1 to 100/.test(await gap()), 'delivery: out-of-range thresholds are refused');
+    // A valid value, then invalid edits, then a correction: the brief is blocked while invalid, never using the old value.
+    for (const bad of ['0', '', '12.5', '101']) {
+      await page.fill('[data-chl-threshold]', bad);
+      const blocked = await page.evaluate(() => ({ disabled: document.querySelector('[data-chl-brief]').disabled, note: document.querySelector('[data-chl-blocked]').hidden ? '' : document.querySelector('[data-chl-blocked]').textContent, invalid: document.querySelector('[data-chl-threshold]').getAttribute('aria-invalid'), described: document.querySelector('[data-chl-brief]').getAttribute('aria-describedby') }));
+      check(/whole number from 1 to 100/.test(await gap()) && blocked.disabled && /unavailable/.test(blocked.note) && blocked.invalid === 'true' && blocked.described, `delivery: threshold "${bad}" blocks the brief with inline feedback`, blocked);
+      check(await page.isEnabled('[data-chl-download="csv"]'), `delivery: the CSV stays available with threshold "${bad}"`);
+    }
     await page.fill('[data-chl-threshold]', '90');
+    check(await page.isEnabled('[data-chl-brief]') && await page.isHidden('[data-chl-blocked]') && (await page.getAttribute('[data-chl-threshold]', 'aria-invalid')) === null, 'delivery: a corrected threshold restores the brief');
     const brief = await download(page, '[data-chl-brief]');
     const shownCount = (await page.textContent('[data-chl-summary]')).match(/(\d+) accepted deliveries out of (\d+) attempts/);
     check(brief.name === 'whyhumanoid-challenge-delivery-brief.txt' && brief.text.includes(`Accepted deliveries: ${shownCount[1]} of ${shownCount[2]} attempts`), 'delivery: the brief matches the on-screen count');
-    for (const needle of ['Lab: https://whyhumanoid.com/simulators/labs/humanoid-skills/#challenge', 'batch seed 20261218', 'scoring humanoid-skills-core/1.0.0', 'Data mode: Recorded MuJoCo', 'Pickups: 93 of 100 attempts', 'Accepted deliveries among pickups: 34 of 93', 'Minimum accepted deliveries: 90 out of 100. Gap: 56.', 'Editable assumptions', 'Limitations', 'Next physical test', 'retries', 'per scheduled hour', 'A: recorded · X 10 cm', 'final tilt 90.00°']) check(brief.text.includes(needle), `delivery: brief has "${needle}"`);
-    check(!/ops\/|undefined|NaN|\{[a-z]+\}/.test(brief.text), 'delivery: brief has no paths, placeholders or missing values');
+    for (const needle of ['Lab: https://whyhumanoid.com/simulators/labs/humanoid-skills/#challenge', 'batch seed 20261218', 'scoring humanoid-skills-core/1.0.0', 'Data mode: Recorded MuJoCo', 'Pickups: 93 of 100 attempts', 'Accepted deliveries among pickups: 34 of 93', 'Minimum accepted deliveries: 90 out of 100. Gap: 56.', 'Editable assumptions', 'Pickup: The box rises more than 30 cm above its starting height with hand contact for more than 2 continuous seconds', 'Missed pickups: 3 rose more than 30 cm but were not held there', '4 never rose more than 30 cm', '59 of 59 ended tilted more than 10° after release; 15 also ended outside the zone', 'Limitations', 'Next physical test', 'retries', 'per scheduled hour', 'A: recorded · X 10 cm', 'final tilt 90.00°']) check(brief.text.includes(needle), `delivery: brief has "${needle}"`);
+    check(!/ops\/|undefined|NaN|\{[a-z]+\}|leave the floor|left the floor/.test(brief.text), 'delivery: brief has no paths, placeholders, missing values or "left the floor" wording');
     writeFileSync(join(shots, brief.name), brief.text);
     const csvFile = await download(page, '[data-chl-download="csv"]');
     const rows = parseCsv(csvFile.text);
     const data = await page.evaluate(() => JSON.parse(document.querySelector('[data-chl-data]').textContent));
-    check(rows[0].join() === 'trial_id,x_cm,y_cm,mass_kg,friction,pickup,delivery,final_tilt_deg' && rows.length === 101, 'delivery: CSV has a header and 100 rows');
+    check(rows[0].join() === 'trial_id,x_cm,y_cm,mass_kg,friction,pickup,delivery,final_tilt_deg,peak_rise_m,longest_hold_s' && rows.length === 101, 'delivery: CSV has a header and 100 rows');
+    const t021 = rows.find((r) => r[0] === 'T021');
+    check(t021[5] === 'fail' && t021[8] === '0.4974' && t021[9] === '0.387', 'delivery: CSV keeps peak rise and hold (T021 missed after rising 0.4974 m)', t021);
     check(rows.slice(1).filter((r) => r[6] === 'accepted').length === 34 && rows.slice(1).filter((r) => r[5] === 'pass').length === 93, 'delivery: CSV counts match the page');
     check(rows.slice(1).every((r, i) => r[0] === data.rows[i].id && Number(r[1]) === data.rows[i].x && Number(r[7]) === data.rows[i].tilt), 'delivery: CSV rows equal the validated records');
     const tableRows = await page.$$eval('.chl-rows tbody tr', (t) => t.map((r) => [...r.children].map((c) => c.textContent)));

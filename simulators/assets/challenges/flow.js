@@ -29,7 +29,7 @@ export function briefText(challenge, b) {
     `Engine or model: ${b.engine}`,
     '',
     'Acceptance rule',
-    `- ${b.rule}`,
+    ...[b.rule].flat().map((l) => `- ${l}`),
     '',
     'Compared inputs',
     ...b.compared.map((l) => `- ${l}`),
@@ -59,7 +59,7 @@ export function mountChallenge({ challenge, adapter }) {
   if (!section) return null;
   const values = adapter.values?.() ?? {};
   const evidence = section.querySelector('[data-chl-evidence]');
-  const state = { stage: 'predict', reached: new Set(['predict']), prediction: null, answer: null, correct: false };
+  const state = { stage: 'predict', reached: new Set(['predict']), prediction: null, answer: null, correct: false, exportBlocked: null };
   const mem = memory.get(challenge.id) ?? memory.set(challenge.id, { completed: false, completions: 0 }).get(challenge.id);
   const app = document.createElement('div');
   app.className = 'chl'; app.dataset.chlApp = challenge.id;
@@ -70,6 +70,7 @@ export function mountChallenge({ challenge, adapter }) {
 <div class="chl-stage" data-chl-stage="predict"><h3 tabindex="-1">Predict</h3>
 <p>${esc(fill(challenge.task, values))}</p>
 <p class="chl-rule"><strong>Acceptance rule:</strong> ${esc(challenge.rule)}</p>
+${(challenge.definitions ?? []).map((d) => `<details class="chl-def"><summary>${esc(d.summary)}</summary><p>${esc(fill(d.text, values))}</p></details>`).join('')}
 <fieldset class="chl-choices"><legend>${esc(fill(challenge.prediction.question, values))}</legend>
 ${[...challenge.prediction.options, UNSURE].map(([id, label]) => `<label><input type="radio" name="chl-${challenge.id}-prediction" value="${id}"> ${esc(label)}</label>`).join('')}</fieldset>
 <button type="button" class="chl-primary" data-chl-predict disabled>Lock in my prediction</button>
@@ -81,6 +82,7 @@ ${[...challenge.prediction.options, UNSURE].map(([id, label]) => `<label><input 
 <button type="button" class="chl-primary" data-chl-check-answer disabled>Check my answer</button><div class="chl-feedback" data-chl-answer-feedback></div>
 <button type="button" class="chl-primary" data-chl-to-takeaway hidden>Continue to Take away</button></div>
 <div class="chl-stage" data-chl-stage="takeaway" hidden><h3 tabindex="-1">Take away</h3><p class="chl-done" data-chl-done></p><ul class="chl-summary" data-chl-summary></ul><div data-chl-takeaway></div>
+<p class="chl-blocked" id="chl-${challenge.id}-blocked" data-chl-blocked hidden></p>
 <div class="chl-actions"><button type="button" data-chl-brief>Download test brief</button><span data-chl-downloads></span><button type="button" data-chl-again>Try again</button><button type="button" data-chl-explore>Explore freely</button></div>
 <p class="chl-next">${next ? `Next challenge: <a href="${challengeUrl(next)}">${esc(next.title)}</a> · ` : ''}<a href="/simulators/#challenges">All robotics challenges</a></p></div>
 <div class="chl-error" data-chl-error hidden></div>
@@ -104,6 +106,13 @@ ${[...challenge.prediction.options, UNSURE].map(([id, label]) => `<label><input 
     clearError() { const box = $('[data-chl-error]'); box.hidden = true; box.replaceChildren(); },
     evidence,
     showPanel: (id) => workbench()?.simulatorWorkbench?.showPanel(id),
+    /** Blocks the brief while an input it quotes is invalid; null restores it. The other downloads are independent. */
+    blockExport(reason) {
+      state.exportBlocked = reason || null;
+      const b = $('[data-chl-brief]'), note = $('[data-chl-blocked]');
+      b.disabled = Boolean(reason); note.hidden = !reason; note.textContent = reason ? `Test brief unavailable: ${reason}` : '';
+      if (reason) b.setAttribute('aria-describedby', note.id); else b.removeAttribute('aria-describedby');
+    },
   };
 
   function workbench() { return section.closest('[data-sim-workbench]'); }
@@ -179,7 +188,9 @@ ${[...challenge.prediction.options, UNSURE].map(([id, label]) => `<label><input 
     holder.replaceChildren(...(adapter.downloads?.() ?? []).map((d) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d.label; b.dataset.chlDownload = d.id; b.addEventListener('click', () => download(d.filename, d.content(), d.type)); return b; }));
   }
   $('[data-chl-brief]').addEventListener('click', () => {
-    const b = adapter.brief();
+    if (state.exportBlocked) { ctx.say(`Test brief unavailable: ${state.exportBlocked}`); return; }
+    let b;
+    try { b = adapter.brief(); } catch (error) { ctx.blockExport(error.message); ctx.say(`Test brief unavailable: ${error.message}`); return; }
     b.generatedAt = new Date().toISOString();
     b.prediction = state.prediction ? `${state.prediction.label}. ${b.predictionResult ?? ''}`.trim() : null;
     download(`whyhumanoid-challenge-${challenge.id}-brief.txt`, briefText(challenge, b));
@@ -197,7 +208,7 @@ ${[...challenge.prediction.options, UNSURE].map(([id, label]) => `<label><input 
     $('[data-chl-predict]').disabled = true;
     $('[data-chl-to-takeaway]').hidden = true;
     const fb = $('[data-chl-answer-feedback]'); fb.replaceChildren(); delete fb.dataset.result;
-    ctx.clearError();
+    ctx.clearError(); ctx.blockExport(null);
     adapter.reset();
     go('predict');
     ctx.say('Exercise reset. The lab, its loaded runs and its settings are unchanged.');

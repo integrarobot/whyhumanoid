@@ -116,7 +116,7 @@ async function init(root) {
   reducedBox.addEventListener('change', () => { if (reducedBox.checked) pausePlayback(); });
   root.simulatorController = { get ready() { return Boolean(slots.a || slots.b); }, get running() { return playing; }, play, pause: pausePlayback, step: () => { pausePlayback(); seek(t + FRAME_S); }, reset: () => { pausePlayback(); seek(0); }, setSpeed: (v) => { speed = Number(v) || 1; }, getRecord: () => slots.a?.record ?? null,
     // Read-only view of either comparison slot, for guided exercises: a frozen copy, never the live slot.
-    getSlot: (key) => { const s = slots[key]; if (!s || !['a', 'b'].includes(key)) return null; return deepFreeze(structuredClone({ key, id: pickers[key].value, kind: s.kind, label: s.label, inputs: s.inputs ?? null, target: s.target ?? null, outcome: s.outcome ?? null })); } };
+    getSlot: (key) => { const s = slots[key]; if (!s || !['a', 'b'].includes(key)) return null; return deepFreeze(structuredClone({ key, id: pickers[key].value, kind: s.kind, label: s.label, inputs: s.inputs ?? null, target: s.target ?? null, push: s.record?.run?.push ?? null, outcome: s.outcome ?? null })); } };
   if (!viewer.failed) { stage.simulatorCamera = viewer.camera; canvas.simulatorCamera = viewer.camera; }
 
   // --- results ----------------------------------------------------------------

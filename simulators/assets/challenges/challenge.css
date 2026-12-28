@@ -69,3 +69,8 @@
 .chl-evidence { margin-top:8px; }
 .sim-guide-challenge { font-weight:500; }
 @media (prefers-reduced-motion: reduce) { .chl * { transition:none!important; animation:none!important; } }
+.chl-def { margin:4px 0; font-size:12px; }
+.chl-def summary { cursor:pointer; color:var(--amber,#f0a23b); }
+.chl-def p { margin:4px 0 0; color:var(--bone-2); }
+.chl-blocked, [data-chl-gap][data-result="invalid"] { color:#ffb4a8; font-weight:600; }
+.chl-blocked::before, [data-chl-gap][data-result="invalid"]::before { content:"⚠ "; }

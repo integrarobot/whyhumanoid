@@ -1,8 +1,9 @@
 // Challenge 1, "What counts as a delivery?" (Unitree G1, recorded MuJoCo simulations). Reads the build-time validated
 // projection of the seeded acceptance batch and the lab's two comparison slots through their read-only interface.
 // It never runs physics and never changes scoring.
-import { byLab, challengeUrl } from './content.js?v=1.0.0';
+import { byLab, challengeUrl, fill } from './content.js?v=1.0.0';
 import { mountChallenge, esc, num, csv } from './flow.js?v=1.0.0';
+import { pairVerdict, thresholdCheck, COUNTED_SOURCES } from './delivery-rules.js?v=1.0.0';
 
 const challenge = byLab('humanoid-skills');
 const lab = document.querySelector('[data-skills-lab]');
@@ -30,8 +31,6 @@ const m = data?.measured;
 
 const state = { mode: 'pickup', seen: new Set(), pair: null, attempts: 0, lastCheck: null, chosen: { a: false, b: false }, threshold: 90 };
 const controller = () => lab?.simulatorController;
-const sameTarget = (t) => t && data && Object.keys(data.scoring.target).every((k) => Math.abs(Number(t[k]) - data.scoring.target[k]) < 1e-9);
-const close = (a, b) => Math.abs(a - b) < 1e-9;
 const raw = (v) => String(v).replace(/^-/, '−'); // full recorded precision, typographic minus
 const x = (s) => `X ${num(s.inputs.offsetXcm, s.inputs.offsetXcm % 1 ? 1 : 0)} cm`;
 
@@ -43,27 +42,14 @@ function snapshot(s) {
     releaseS: o.transport?.releaseAtS ?? null, releaseTiltDeg: o.transport?.tiltAtReleaseDeg ?? null, finalTiltDeg: o.final?.tiltDeg ?? null, failed, windowStartS: window, durationS: o.durationS ?? null };
 }
 
-/** The pair rule, from numeric records only. 'fail' is a valid experiment that does not meet the goal. */
+/** The pair rule lives in delivery-rules.js (pure, unit-tested); this only reads the lab's frozen slot copies. */
 function checkPair() {
   const ctl = controller();
   if (!ctl?.getSlot) return { state: 'busy', message: 'The recorded runs are still loading.' };
-  const a = ctl.getSlot('a'), b = ctl.getSlot('b');
-  if (!a || !b) return { state: 'missing', message: 'Choose a run for A and for B.' };
-  for (const s of [a, b]) {
-    const K = s.key.toUpperCase();
-    if (!s.outcome) return { state: 'busy', message: `Run ${K} is still computing. Wait for it to finish, or cancel it in the Fresh run tab.` };
-    if (s.outcome.status !== 'complete' || s.outcome.scored !== true) return { state: 'invalid', message: `Run ${K} did not finish (${s.outcome.status}), so it has no score. That is a calculation problem, not a failed delivery. Choose another run.` };
-    if (!sameTarget(s.target)) return { state: 'invalid', message: `Run ${K} was scored against an edited target zone. This challenge uses the default 50 × 50 cm zone; reset it in the Target tab and run again, or choose a recorded run.` };
-  }
-  const sa = snapshot(a), sb = snapshot(b);
-  if (!close(a.inputs.massKg, b.inputs.massKg) || !close(a.inputs.friction, b.inputs.friction)) return { state: 'fail', message: 'These runs differ in box mass or friction, not only in starting position. Compare two runs that differ only in where the box starts.', a: sa, b: sb };
-  if (close(a.inputs.offsetXcm, b.inputs.offsetXcm) && close(a.inputs.offsetYcm, b.inputs.offsetYcm)) return { state: 'fail', message: 'A and B start from the same position. Choose two different starting positions.', a: sa, b: sb };
-  const missed = [sa, sb].filter((s) => !s.pickup);
-  if (missed.length) return { state: 'fail', message: `Run ${missed.map((s) => s.key.toUpperCase()).join(' and ')} did not pick up the box. The task needs two pickups.`, a: sa, b: sb };
-  if (sa.delivered === sb.delivered) return { state: 'fail', message: sa.delivered ? 'Both deliveries were accepted. Find a pair where only one is.' : 'Neither delivery was accepted. Find a pair where one is.', a: sa, b: sb };
-  return { state: 'pass', message: `Both runs picked up the box, but only run ${(sa.delivered ? sa : sb).key.toUpperCase()} delivered it.`, a: sa, b: sb };
+  return pairVerdict(ctl.getSlot('a'), ctl.getSlot('b'), data.scoring.target, snapshot);
 }
 
+const pickupRule = () => fill(challenge.definitions[0].text, adapter.values());
 const marksSvg = (mode) => {
   const ordered = [...data.rows].sort((p, q) => p.x - q.x || p.id.localeCompare(q.id));
   const W = 26, H = 15;
@@ -84,13 +70,21 @@ function renderMarks(el) {
   for (const b of el.querySelectorAll('[data-chl-mode]')) b.setAttribute('aria-pressed', String(b.dataset.chlMode === state.mode));
   const breakdown = el.querySelector('[data-chl-breakdown]');
   breakdown.hidden = !state.seen.has('delivery');
+  const bd = data.breakdown;
   breakdown.querySelector('[data-chl-breakdown-text]').innerHTML = `<p>Each attempt has exactly one outcome: ${m.missed} missed pickups + ${m.pickupOnly} pickups without an accepted delivery + ${m.delivered} accepted deliveries = ${m.attempts}.</p>
+<p>A missed pickup is not a box that stayed on the floor: ${missedSentence()} The ${m.pickupOnly} pickups without an accepted delivery passed the pickup rule, then ${bd.pickupOnlyNotUpright === m.pickupOnly ? 'all' : bd.pickupOnlyNotUpright} ended tilted more than ${data.scoring.target.tiltToleranceDeg}° after release${bd.pickupOnlyOutsideZone ? ` (${bd.pickupOnlyOutsideZone} of them also outside the zone)` : ''}.</p>
 <p>Deliveries by starting X offset: ${data.bins.map((b) => `${b.label} ${b.delivered} of ${b.attempts}`).join('; ')}. Box mass, Y offset and friction also varied, so this pattern is an association in this sample, not a universal cutoff.</p>`;
+}
+
+function missedSentence() {
+  const bd = data.breakdown, v = adapter.values();
+  const parts = [bd.missedHeldTooShort && `${bd.missedHeldTooShort} rose more than ${v.liftCm} cm but were not held there with hand contact for more than ${v.holdS} s`, bd.missedNeverOverLift && `${bd.missedNeverOverLift} never rose more than ${v.liftCm} cm`, bd.missedOther && `${bd.missedOther} failed on a fall or motor effort`].filter(Boolean);
+  return `of the ${m.missed} missed pickups, ${parts.join(', and ')}.`;
 }
 
 function slotLine(s) {
   if (!s) return '';
-  const fresh = s.kind === 'fresh' ? ' <span class="chl-tag">fresh simulation</span>' : ' <span class="chl-tag">recorded</span>';
+  const fresh = ` <span class="chl-tag">${s.kind === 'fresh' ? 'fresh simulation' : s.kind === 'recorded' ? 'recorded' : 'not counted in this challenge'}</span>`;
   return `<div class="chl-slot"><p><strong>${s.key.toUpperCase()}</strong> · ${esc(x(s))}, Y ${num(s.inputs.offsetYcm, 1)} cm, ${num(s.inputs.massKg, 2)} kg, friction ${num(s.inputs.friction, 2)}${fresh}</p>
 <p>Pickup ${s.pickup ? 'passed' : 'failed'} · release ${s.releaseS == null ? 'none' : `at ${num(s.releaseS, 2)} s, tilt ${num(s.releaseTiltDeg, 1)}°`} · final tilt ${num(s.finalTiltDeg, 1)}° · delivery ${s.delivered ? 'accepted' : `not accepted${s.failed.length ? ` (${esc(s.failed.join(', '))})` : ''}`}</p></div>`;
 }
@@ -115,14 +109,14 @@ function syncProxies(el) {
 
 const adapter = {
   exploreTab: 'compare',
-  values: () => (m ? { attempts: m.attempts, pickups: m.pickups } : { attempts: '…', pickups: '…' }),
+  values: () => (m ? { attempts: m.attempts, pickups: m.pickups, liftCm: Math.round(data.scoring.pickup.liftM * 100), holdS: data.scoring.pickup.holdS } : { attempts: '…', pickups: '…', liftCm: '…', holdS: '…' }),
   progress: () => ({ comparison: state.seen.has('pickup') && state.seen.has('delivery'), task: state.pair != null }),
   renderTest(el, ctx) {
     if (!data) { ctx.fail(`${dataError}. The tables below the lab still list the recorded results.`); return; }
     el.innerHTML = `<h4>1 · Pickup or delivery?</h4>
 <div class="chl-toggle" role="group" aria-label="Show on the same marks"><button type="button" data-chl-mode="pickup" aria-pressed="true">Pickup</button><button type="button" data-chl-mode="delivery" aria-pressed="false">Accepted delivery</button></div>
-<div data-chl-marks></div><div class="chl-breakdown" data-chl-breakdown hidden><div data-chl-breakdown-text></div></div>
-<h4>2 · Find a pair</h4><p>${esc(challenge.taskPrompt)} Use the five recorded starting positions (or a fresh run of your own) and read the release and final tilt of each.</p>
+<p class="chl-note"><strong>Pickup:</strong> ${esc(pickupRule())}</p><div data-chl-marks></div><div class="chl-breakdown" data-chl-breakdown hidden><div data-chl-breakdown-text></div></div>
+<h4>2 · Find a pair</h4><p>${esc(challenge.taskPrompt)} Use the five recorded starting positions (or a fresh run of your own with the same Y offset, mass and friction and no push) and read the release and final tilt of each.</p>
 <div class="chl-pair"><label>Run A <select data-chl-pick="a"></select></label><label>Run B <select data-chl-pick="b"></select></label></div>
 <p class="chl-busy" data-chl-busy="a"></p><p class="chl-busy" data-chl-busy="b"></p>
 <div data-chl-current></div>
@@ -149,9 +143,9 @@ const adapter = {
       const r = checkPair(); state.lastCheck = r;
       const fb = el.querySelector('[data-chl-pair-feedback]');
       fb.dataset.result = r.state;
-      if (r.state === 'fail') state.attempts += 1;
+      if (r.state === 'fail') state.attempts += 1; // only a matched, valid experiment counts as an attempt
       if (r.state === 'pass') state.pair = { a: r.a, b: r.b };
-      fb.innerHTML = `<p><strong>${{ pass: 'Pair found.', fail: 'Not this pair.', invalid: 'Cannot check this pair.', busy: 'Not ready.', missing: 'Choose two runs.' }[r.state]}</strong> ${esc(r.message)}</p>${state.pair && r.state !== 'pass' ? '<p>Your earlier valid pair is kept.</p>' : ''}`;
+      fb.innerHTML = `<p><strong>${{ pass: 'Pair found.', fail: 'Not this pair.', unmatched: 'Not a matched pair.', invalid: 'Cannot check this pair.', busy: 'Not ready.', missing: 'Choose two runs.' }[r.state]}</strong> ${esc(r.message)}</p>${state.pair && r.state !== 'pass' ? '<p>Your earlier valid pair is kept.</p>' : ''}`;
       el.querySelector('[data-chl-hint]').hidden = !(state.attempts > 0 && !state.pair);
       ctx.say(r.message); ctx.update();
     });
@@ -164,13 +158,13 @@ const adapter = {
     const ok = { 'under-50': m.delivered < 50, '50-79': m.delivered >= 50 && m.delivered <= 79, '80-93': m.delivered >= 80 && m.delivered <= 93 }[prediction?.id];
     const verdict = prediction?.id === 'unsure' ? 'You were not sure, which is a fair starting point.' : ok ? 'Your prediction matched.' : 'Your prediction did not match, and that is fine: it is the point of the exercise.';
     return `<p>You predicted <strong>${esc(prediction?.label ?? 'nothing')}</strong>. Measured: <strong>${m.delivered} accepted deliveries out of ${m.attempts} attempts</strong>, from ${m.pickups} pickups. ${verdict}</p>
-<p>${m.pickupOnly} boxes were lifted but not accepted: most were released already tilted and ended on their side or outside the zone. A pickup measures that the box left the floor; a delivery measures what the station can accept.</p>`;
+<p>A pickup means the box rose more than ${adapter.values().liftCm} cm and stayed there with hand contact for more than ${adapter.values().holdS} s, with no fall and motor effort within its caps. A delivery is what the station can accept. ${m.pickupOnly} boxes passed pickup and were then rejected: ${data.breakdown.pickupOnlyNotUpright === m.pickupOnly ? 'every one' : data.breakdown.pickupOnlyNotUpright} ended tilted more than ${data.scoring.target.tiltToleranceDeg}° after release. The ${m.missed} missed pickups are a different failure: ${missedSentence()}</p>`;
   },
   interpretation() {
     const best = [...data.bins].sort((p, q) => q.delivered / q.attempts - p.delivered / p.attempts)[0];
     return [
-      ['pickups', `${m.pickups} pickups out of ${m.attempts} attempts`, `A pickup only shows that the box left the floor. ${m.pickupOnly} of these pickups ended in a delivery the station would reject, so this count overstates the job.`],
-      ['deliveries', `${m.delivered} accepted deliveries out of ${m.attempts} attempts`, `This counts what the station accepts over every attempt, including the ${m.missed} missed pickups. ${m.pickups} pickups answers "how often did the box leave the floor?" and ${m.delivered} out of ${m.pickups} answers "how often did a pickup end well?"; neither is the job.`],
+      ['pickups', `${m.pickups} pickups out of ${m.attempts} attempts`, `A pickup shows the box was lifted more than ${adapter.values().liftCm} cm and held with hand contact for more than ${adapter.values().holdS} s. It says nothing about how the box ends: ${m.pickupOnly} of these pickups ended in a delivery the station would reject, so this count overstates the job.`],
+      ['deliveries', `${m.delivered} accepted deliveries out of ${m.attempts} attempts`, `This counts what the station accepts over every attempt, including the ${m.missed} missed pickups. ${m.pickups} pickups answers "how often was the box lifted and held?" and ${m.delivered} out of ${m.pickups} answers "how often did a pickup end well?"; neither is the job.`],
       ['of-pickups', `${m.delivered} accepted deliveries out of ${m.pickups} pickups`, `This answers a different question: how often a successful pickup ends in an accepted delivery. It drops the ${m.missed} attempts where the robot missed the box, which still cost time on the line.`],
       ['best-bin', `${best.delivered} accepted deliveries out of ${best.attempts} attempts with X in ${best.label}`, 'That is one favourable slice of the sample. A supplier test needs the full, representative distribution of starts, not the best range.'],
     ];
@@ -183,14 +177,18 @@ const adapter = {
       `On site, measure: ${esc(challenge.nextTest.join(' ').toLowerCase().replace(/\.$/, ''))}.`,
     ];
   },
-  renderTakeaway(el) {
-    el.innerHTML = `<label class="chl-threshold">Illustrative minimum accepted deliveries out of ${m.attempts} (an editable assumption) <input type="number" min="1" max="${m.attempts}" step="1" value="${state.threshold}" data-chl-threshold></label><p data-chl-gap></p>`;
+  renderTakeaway(el, ctx) {
+    el.innerHTML = `<label class="chl-threshold">Illustrative minimum accepted deliveries out of ${m.attempts} (an editable assumption) <input type="number" min="1" max="${m.attempts}" step="1" value="${state.threshold ?? 90}" data-chl-threshold aria-describedby="chl-delivery-gap"></label><p id="chl-delivery-gap" data-chl-gap aria-live="polite"></p>`;
     const input = el.querySelector('[data-chl-threshold]'), out = el.querySelector('[data-chl-gap]');
     const show = () => {
-      const v = Number(input.value);
-      if (!Number.isInteger(v) || v < 1 || v > m.attempts) { out.textContent = `Enter a whole number from 1 to ${m.attempts}.`; return; }
-      state.threshold = v;
-      out.textContent = m.delivered >= v ? `Your illustrative threshold of ${v} is met: ${m.delivered} accepted deliveries out of ${m.attempts}.` : `Gap: ${v - m.delivered} accepted deliveries short of your illustrative threshold of ${v} out of ${m.attempts}.`;
+      const t = thresholdCheck(input.value, m.attempts);
+      if (!t.ok) {
+        // An invalid entry never falls back to an earlier value: the brief, which quotes it, is blocked until fixed.
+        state.threshold = null; input.setAttribute('aria-invalid', 'true'); out.dataset.result = 'invalid';
+        out.textContent = t.message; ctx.blockExport(t.message); return;
+      }
+      state.threshold = t.value; input.removeAttribute('aria-invalid'); delete out.dataset.result; ctx.blockExport(null);
+      out.textContent = m.delivered >= t.value ? `Your illustrative threshold of ${t.value} is met: ${m.delivered} accepted deliveries out of ${m.attempts}.` : `Gap: ${t.value - m.delivered} accepted deliveries short of your illustrative threshold of ${t.value} out of ${m.attempts}.`;
       out.textContent += ' A business target never changes the recorded outcomes.';
     };
     input.addEventListener('input', show); show();
@@ -200,11 +198,12 @@ const adapter = {
     const r = data.ranges;
     const pairLine = (q) => `${q.key.toUpperCase()}: ${q.kind === 'fresh' ? 'fresh simulation in this browser' : 'recorded'} · X ${raw(q.inputs.offsetXcm)} cm, Y ${raw(q.inputs.offsetYcm)} cm, mass ${q.inputs.massKg} kg, friction ${q.inputs.friction}`;
     const pairResult = (q) => `${q.key.toUpperCase()}: pickup ${q.pickup ? 'passed' : 'failed'}; release ${q.releaseS == null ? 'none' : `at ${num(q.releaseS, 3)} s with tilt ${num(q.releaseTiltDeg, 2)}°`}; final tilt ${num(q.finalTiltDeg, 2)}°; delivery ${q.delivered ? 'accepted' : `not accepted${q.failed.length ? ` (failed: ${q.failed.join(', ')})` : ''}`}`;
-    const threshold = Number.isInteger(state.threshold) ? state.threshold : 90;
+    const threshold = state.threshold;
+    if (!Number.isInteger(threshold)) throw new Error('The illustrative minimum is not a whole number from 1 to the number of attempts.');
     return {
       mode: `Recorded MuJoCo simulations: a seeded batch of ${m.attempts} attempts and the five-position recording.${[p?.a, p?.b].some((q) => q?.kind === 'fresh') ? ' One pair run was a fresh simulation computed in this browser.' : ' No new physics was run for this brief.'}`,
       engine: `MuJoCo ${s.engine.version} (WebAssembly); scoring ${s.coreVersion}; batch seed ${data.seed}; code SHA-256 ${s.codeSha256}; Unitree G1 model with the published box policy`,
-      rule: challenge.rule,
+      rule: [`Delivery: ${challenge.rule}`, `Pickup: ${pickupRule()}`],
       compared: [
         `Batch: ${m.attempts} seeded starts, X ${raw(r.offsetXcm.min)} to ${raw(r.offsetXcm.max)} cm, Y ${raw(r.offsetYcm.min)} to ${raw(r.offsetYcm.max)} cm, mass ${r.massKg.min} to ${r.massKg.max} kg, friction ${r.friction.min} to ${r.friction.max}`,
         `Target: ${Math.round(s.target.halfWidthXm * 200)} × ${Math.round(s.target.halfWidthYm * 200)} cm zone centred at (${raw(s.target.centerXm)} m, ${raw(s.target.centerYm)} m), tilt at most ${s.target.tiltToleranceDeg}°, final window ${s.target.dwellS} s`,
@@ -214,6 +213,8 @@ const adapter = {
         `Pickups: ${m.pickups} of ${m.attempts} attempts`,
         `Accepted deliveries: ${m.delivered} of ${m.attempts} attempts`,
         `Outcomes (each attempt has one): ${m.missed} missed pickups, ${m.pickupOnly} pickups without an accepted delivery, ${m.delivered} accepted deliveries`,
+        `Missed pickups: ${missedSentence().replace(/^of the \d+ missed pickups, /, '')} No attempt ended with the robot falling (${data.counts.fell} of ${m.attempts}).`,
+        `Pickups without an accepted delivery: ${data.breakdown.pickupOnlyNotUpright} of ${m.pickupOnly} ended tilted more than ${data.scoring.target.tiltToleranceDeg}° after release; ${data.breakdown.pickupOnlyOutsideZone} also ended outside the zone`,
         `Accepted deliveries among pickups: ${m.delivered} of ${m.pickups} (a different question from deliveries per attempt)`,
         `Accepted deliveries by starting X offset: ${data.bins.map((b) => `${b.label} ${b.delivered} of ${b.attempts}`).join('; ')}. Mass, Y and friction also varied: an association in this sample, not a universal cutoff`,
         ...(p ? [pairResult(p.a), pairResult(p.b)] : []),
@@ -226,7 +227,7 @@ const adapter = {
     };
   },
   downloads: () => [{ id: 'csv', label: 'Download the 100 attempts (CSV)', filename: `whyhumanoid-challenge-delivery-seed${data.seed}.csv`, type: 'text/csv;charset=utf-8',
-    content: () => csv(['trial_id', 'x_cm', 'y_cm', 'mass_kg', 'friction', 'pickup', 'delivery', 'final_tilt_deg'], data.rows.map((r) => [r.id, r.x, r.y, r.mass, r.friction, r.pickup ? 'pass' : 'fail', r.delivered ? 'accepted' : 'not_accepted', r.tilt])) }],
+    content: () => csv(['trial_id', 'x_cm', 'y_cm', 'mass_kg', 'friction', 'pickup', 'delivery', 'final_tilt_deg', 'peak_rise_m', 'longest_hold_s'], data.rows.map((r) => [r.id, r.x, r.y, r.mass, r.friction, r.pickup ? 'pass' : 'fail', r.delivered ? 'accepted' : 'not_accepted', r.tilt, r.peak, r.hold])) }],
   reset() { state.mode = 'pickup'; state.seen = new Set(['pickup']); state.pair = null; state.attempts = 0; state.lastCheck = null; state.chosen = { a: false, b: false }; state.threshold = 90;
     const el = document.querySelector('[data-chl-test]'); if (el) { const fb = el.querySelector('[data-chl-pair-feedback]'); fb.replaceChildren(); delete fb.dataset.result; el.querySelector('[data-chl-hint]').hidden = true; renderMarks(el); syncProxies(el); } },
 };

@@ -7,6 +7,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { CHALLENGES, STAGES, UNSURE, fill, byLab, nextChallenge, challengeUrl, canonicalUrl } from '../simulators/assets/challenges/content.js';
 import { deliveryProjection, renderChallengeSection, renderChallengeIndex, DELIVERY_BATCH } from './challenges-view.mjs';
+import { pairVerdict, thresholdCheck, sameTarget } from '../simulators/assets/challenges/delivery-rules.js';
+import * as core from '../simulators/assets/humanoid-skills-core.js';
 import { workbenchProfiles } from '../simulators/assets/simulator-workbench-profiles.js';
 
 const root = new URL('../', import.meta.url);
@@ -48,7 +50,14 @@ test('delivery batch: validated projection with exclusive outcomes and the recor
   assert.equal(d.seed, 20261218);
   assert.equal(d.rows.length, 100);
   assert.equal(new Set(d.rows.map((r) => r.id)).size, 100);
-  assert.deepEqual(d.counts, { attempts: 100, pickups: 93, delivered: 34, missed: 7, pickupOnly: 59 });
+  assert.deepEqual(d.counts, { attempts: 100, pickups: 93, delivered: 34, missed: 7, pickupOnly: 59, fell: 0 });
+  // Missed pickups are not boxes left on the floor (Codex review of 673d88a5): T021 rose 0.4974 m but held 0.387 s.
+  assert.deepEqual(d.breakdown, { missedNeverOverLift: 4, missedHeldTooShort: 3, missedOther: 0, pickupOnlyNotUpright: 59, pickupOnlyOutsideZone: 15 });
+  const t021 = d.rows.find((r) => r.id === 'T021');
+  assert.equal(t021.pickup, false); assert.equal(t021.peak, 0.4974); assert.equal(t021.hold, 0.387);
+  assert.equal(d.rows.filter((r) => !r.pickup && r.peak > 0.3).length, 3);
+  assert.ok(d.rows.filter((r) => r.pickup).every((r) => r.peak > d.scoring.pickup.liftM && r.hold > d.scoring.pickup.holdS));
+  assert.deepEqual(d.scoring.pickup, { liftM: 0.3, holdS: 2 });
   const missed = d.rows.filter((r) => !r.pickup).length, only = d.rows.filter((r) => r.pickup && !r.delivered).length, ok = d.rows.filter((r) => r.delivered).length;
   assert.equal(missed + only + ok, 100, 'each attempt has exactly one outcome');
   assert.ok(d.rows.every((r) => !r.delivered || r.pickup));
@@ -58,7 +67,7 @@ test('delivery batch: validated projection with exclusive outcomes and the recor
   // Minimal: no runner, timings, reasons, file paths or other metadata from the ops file.
   const text = JSON.stringify(d);
   for (const k of ['runner', 'wallMs', 'timing', 'reasons', 'finalBox', 'ops/', 'source', 'modelSha256', 'policySha256']) assert.ok(!text.includes(k), k);
-  assert.deepEqual(Object.keys(d.rows[0]).sort(), ['delivered', 'friction', 'id', 'mass', 'pickup', 'tilt', 'x', 'y']);
+  assert.deepEqual(Object.keys(d.rows[0]).sort(), ['delivered', 'failed', 'fell', 'friction', 'hold', 'id', 'mass', 'peak', 'pickup', 'tilt', 'x', 'y']);
 });
 
 test('delivery batch: tampering, version drift and a wrong seed are refused, never bypassed', () => {
@@ -133,4 +142,57 @@ test('labs without a challenge are untouched by it', () => {
     const html = read(`simulators/labs/${lab}/index.html`);
     assert.ok(!html.includes('id="challenge"') && !html.includes('/challenges/') && !html.includes('Try the challenge'), lab);
   }
+});
+
+// ---- Pair rule (Codex review of 673d88a5): isolate X; count only the five recordings and unpushed fresh runs. ----
+const preset = JSON.parse(read('simulators/assets/humanoid-skills/preset-x-offsets.json'));
+const target = core.normalizeTarget({});
+const slotOf = (key, x, over = {}) => {
+  const r = preset.runs.find((p) => p.run.inputs.offsetXcm === x).run;
+  return structuredClone({ key, id: `preset:${x}`, kind: 'recorded', label: `Recorded X ${x}`, inputs: r.inputs, target: r.target, push: r.push ?? null, outcome: r.outcome, ...over });
+};
+const withInputs = (s, patch) => ({ ...s, inputs: { ...s.inputs, ...patch } });
+
+test('pair rule: the recorded −5/0 pair passes in either order; same-outcome pairs fail as valid experiments', () => {
+  assert.equal(pairVerdict(slotOf('a', -5), slotOf('b', 0), target).state, 'pass');
+  assert.equal(pairVerdict(slotOf('a', 10), slotOf('b', -10), target).state, 'pass');
+  assert.equal(pairVerdict(slotOf('a', -10), slotOf('b', -5), target).state, 'fail');
+  assert.equal(pairVerdict(slotOf('a', 0), slotOf('b', 10), target).state, 'fail');
+  assert.ok(sameTarget(slotOf('a', 0).target, target));
+});
+
+test('pair rule: runs that differ in Y, mass or friction, or share X, are unmatched and never pass', () => {
+  for (const [patch, word] of [[{ offsetYcm: 3 }, 'Y offset'], [{ massKg: 0.7 }, 'box mass'], [{ friction: 0.4 }, 'friction']]) {
+    const v = pairVerdict(slotOf('a', -5), { ...withInputs(slotOf('b', 0), patch), kind: 'fresh', id: 'fresh:1' }, target);
+    assert.equal(v.state, 'unmatched', word); assert.match(v.message, new RegExp(word));
+  }
+  assert.equal(pairVerdict(slotOf('a', -5), { ...slotOf('b', -5), kind: 'fresh', id: 'fresh:1' }, target).state, 'unmatched');
+});
+
+test('pair rule: pushed, imported, recomputed, unlisted, failed and edited-target runs are refused with a reason', () => {
+  const pushed = { startS: 3, durationS: 0.2, forceN: 40, directionDeg: 0 };
+  const cases = [
+    [{ kind: 'fresh', id: 'fresh:1', push: pushed }, /push applied/],
+    [{ kind: 'push', id: 'push:push:1' }, /push test/],
+    [{ kind: 'push', id: 'push:control:1', push: null }, /push test/],
+    [{ kind: 'file', id: 'file:1' }, /loaded from a file/],
+    [{ kind: 'recomputed', id: 'batch:3:1' }, /batch attempt recomputed/],
+    [{ kind: 'recorded', id: 'file:1' }, /cannot verify|loaded from a file|five recorded/],
+    [{ kind: 'mystery', id: 'x' }, /cannot verify/],
+    [{ target: { ...target, halfWidthXm: 0.5 } }, /edited target/],
+    [{ outcome: { ...slotOf('b', 0).outcome, status: 'cancelled', scored: false } }, /calculation problem/],
+  ];
+  for (const [over, re] of cases) {
+    const v = pairVerdict(slotOf('a', -5), { ...slotOf('b', 0), ...over }, target);
+    assert.equal(v.state, 'invalid', JSON.stringify(over).slice(0, 60)); assert.match(v.message, re);
+  }
+  assert.equal(pairVerdict(slotOf('a', -5), { ...slotOf('b', 0), kind: 'live', outcome: null }, target).state, 'busy');
+  assert.equal(pairVerdict(slotOf('a', -5), null, target).state, 'missing');
+  // A matched, unpushed fresh run with the default target counts.
+  assert.equal(pairVerdict(slotOf('a', -5), { ...slotOf('b', 0), kind: 'fresh', id: 'fresh:2' }, target).state, 'pass');
+});
+
+test('Take away threshold: only whole numbers from 1 to 100; anything else blocks the brief', () => {
+  for (const ok of ['1', '34', '90', '100', ' 56 ']) assert.equal(thresholdCheck(ok, 100).ok, true, ok);
+  for (const bad of ['', '0', '101', '12.5', '-3', '1e2', 'abc', null]) { const t = thresholdCheck(bad, 100); assert.equal(t.ok, false, String(bad)); assert.match(t.message, /whole number from 1 to 100/); }
 });

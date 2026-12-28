@@ -29,6 +29,7 @@ export function deliveryProjection({ text = null, provenance = null } = {}) {
   const expected = { modelSha256: p.modelSha256, policySha256: p.policySha256, engineSha256: p.engineSha256, codeSha256: p.codeSha256, engineVersion: core.ENGINE_VERSION };
   const data = core.readExport(text ?? read(DELIVERY_BATCH), { expect: core.BATCH_SCHEMA, provenance: expected });
   const fail = (m) => { throw new Error(`Delivery challenge batch: ${m}`); };
+  const T = core.THRESHOLDS;
   if (data.seed !== DELIVERY_SEED) fail(`seed ${data.seed}, expected ${DELIVERY_SEED}`);
   if (data.requested !== 100 || data.rows.length !== 100) fail('100 rows expected');
   const indexes = new Set(data.rows.map((r) => r.index));
@@ -37,29 +38,46 @@ export function deliveryProjection({ text = null, provenance = null } = {}) {
     if (r.status !== 'complete' || r.scored !== true) fail(`row ${r.index} is not a complete scored run`);
     if (r.delivered && !r.pickup) fail(`row ${r.index} delivers without a pickup`);
     if (r.deliveryEvaluated !== r.pickup) fail(`row ${r.index}: delivery evaluated without a pickup, or the reverse`);
-    if (!Number.isFinite(r.finalTiltDeg)) fail(`row ${r.index} has no final tilt`);
+    if (![r.finalTiltDeg, r.peakRiseM, r.holdS].every(Number.isFinite)) fail(`row ${r.index} has no final tilt, peak rise or hold time`);
+    if (typeof r.fell !== 'boolean' || !Array.isArray(r.reasons)) fail(`row ${r.index} has no fall flag or reasons`);
+    // The pickup verdict must follow from the recorded peak and hold against the core thresholds (fall and effort
+    // are the other two conditions, read from the reasons). Nothing here re-scores a run.
+    const failedPickup = new Set(r.reasons.filter((x) => x.stage === 'pickup').map((x) => x.criterion));
+    if (r.pickup !== (failedPickup.size === 0)) fail(`row ${r.index}: pickup disagrees with its reasons`);
+    if (r.pickup && !(r.peakRiseM > T.pickupLiftM && r.holdS > T.pickupHoldS)) fail(`row ${r.index}: pickup without the lift and hold`);
+    if (failedPickup.has('liftOver30cm') !== !(r.peakRiseM > T.pickupLiftM)) fail(`row ${r.index}: peak rise disagrees with the lift criterion`);
+    if (failedPickup.has('holdOver30cmFor2s') !== !(r.holdS > T.pickupHoldS)) fail(`row ${r.index}: hold time disagrees with the hold criterion`);
   }
   const counts = core.batchCounts(data.rows, data.requested);
   if (counts.pickupPassed !== data.counts.pickupPassed || counts.delivered !== data.counts.delivered) fail('counts disagree with rows');
   const rows = [...data.rows].sort((a, b) => a.index - b.index).map((r) => ({
     id: `T${String(r.index + 1).padStart(3, '0')}`, x: r.inputs.offsetXcm, y: r.inputs.offsetYcm, mass: r.inputs.massKg, friction: r.inputs.friction,
-    pickup: r.pickup, delivered: r.delivered, tilt: r.finalTiltDeg,
+    pickup: r.pickup, delivered: r.delivered, tilt: r.finalTiltDeg, peak: r.peakRiseM, hold: r.holdS, fell: r.fell,
+    failed: r.reasons.filter((x) => x.stage === 'delivery').map((x) => x.criterion).sort(),
   }));
   const attempts = rows.length, pickups = rows.filter((r) => r.pickup).length, delivered = rows.filter((r) => r.delivered).length;
   const bins = DELIVERY_BINS.map((b) => { const inside = rows.filter((r) => inBin(r.x, b)); return { label: binLabel(b), from: b[0], to: b[1], closed: b[2], attempts: inside.length, delivered: inside.filter((r) => r.delivered).length }; });
   if (bins.reduce((s, b) => s + b.attempts, 0) !== attempts) fail('X bins do not cover every attempt');
   const projection = {
     schema: 'whyhumanoid.challenge.delivery-batch', version: 1, seed: data.seed,
-    scoring: { coreVersion: p.coreVersion, engine: data.provenance.engine, codeSha256: data.provenance.codeSha256, target: core.normalizeTarget({}) },
+    scoring: { coreVersion: p.coreVersion, engine: data.provenance.engine, codeSha256: data.provenance.codeSha256, target: core.normalizeTarget({}),
+      pickup: { liftM: T.pickupLiftM, holdS: T.pickupHoldS } },
     ranges: data.ranges,
-    counts: { attempts, pickups, delivered, missed: attempts - pickups, pickupOnly: pickups - delivered },
+    counts: { attempts, pickups, delivered, missed: attempts - pickups, pickupOnly: pickups - delivered, fell: rows.filter((r) => r.fell).length },
+    breakdown: {
+      missedNeverOverLift: rows.filter((r) => !r.pickup && !(r.peak > T.pickupLiftM)).length,
+      missedHeldTooShort: rows.filter((r) => !r.pickup && r.peak > T.pickupLiftM && !(r.hold > T.pickupHoldS)).length,
+      missedOther: rows.filter((r) => !r.pickup && r.peak > T.pickupLiftM && r.hold > T.pickupHoldS).length,
+      pickupOnlyNotUpright: rows.filter((r) => r.pickup && !r.delivered && r.failed.includes('upright')).length,
+      pickupOnlyOutsideZone: rows.filter((r) => r.pickup && !r.delivered && r.failed.includes('inZone')).length,
+    },
     bins, rows,
   };
   if (!custom) projectionCache = projection;
   return projection;
 }
 
-export const deliveryValues = () => { const c = deliveryProjection().counts; return { attempts: c.attempts, pickups: c.pickups }; };
+export const deliveryValues = () => { const d = deliveryProjection(); return { attempts: d.counts.attempts, pickups: d.counts.pickups, liftCm: Math.round(d.scoring.pickup.liftM * 100), holdS: d.scoring.pickup.holdS }; };
 const valuesFor = (c) => (c.id === 'delivery' ? deliveryValues() : {});
 
 // ---- /simulators/#challenges ----
@@ -74,11 +92,14 @@ function deliveryEvidence() {
   const d = deliveryProjection(), c = d.counts;
   const tilt = (v) => `${minus(v, 1)}°`;
   const outcome = [['Missed pickup', c.missed], ['Picked up, delivery not accepted', c.pickupOnly], ['Accepted delivery', c.delivered]];
-  const data = { schema: d.schema, version: d.version, seed: d.seed, scoring: d.scoring, ranges: d.ranges, counts: d.counts, bins: d.bins, rows: d.rows };
+  const bd = d.breakdown, v = deliveryValues();
+  const missedRows = [[`Rose more than ${v.liftCm} cm, not held with hand contact for more than ${v.holdS} s`, bd.missedHeldTooShort], [`Never rose more than ${v.liftCm} cm`, bd.missedNeverOverLift], ['Fall or motor effort over its cap', bd.missedOther]];
+  const data = { schema: d.schema, version: d.version, seed: d.seed, scoring: d.scoring, ranges: d.ranges, counts: d.counts, breakdown: d.breakdown, bins: d.bins, rows: d.rows };
   return `<div class="chl-evidence" data-chl-evidence>
 <table class="chl-table"><caption>Outcomes of ${c.attempts} recorded attempts (seed ${d.seed}). Each attempt has exactly one outcome.</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Attempts</th></tr></thead><tbody>${outcome.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v} of ${c.attempts}</td></tr>`).join('')}</tbody></table>
+<table class="chl-table"><caption>Why the ${c.missed} missed pickups missed. A missed pickup is not a box that stayed on the floor.</caption><thead><tr><th scope="col">Missed pickup</th><th scope="col">Attempts</th></tr></thead><tbody>${missedRows.map(([k, n]) => `<tr><th scope="row">${k}</th><td>${n} of ${c.missed}</td></tr>`).join('')}</tbody></table>
 <table class="chl-table"><caption>Accepted deliveries by starting X offset. Mass, Y offset and friction also varied.</caption><thead><tr><th scope="col">X offset</th><th scope="col">Accepted deliveries</th></tr></thead><tbody>${d.bins.map((b) => `<tr><th scope="row">${b.label}</th><td>${b.delivered} of ${b.attempts}</td></tr>`).join('')}</tbody></table>
-<details class="chl-rows"><summary>All ${c.attempts} attempts</summary><table class="chl-table"><thead><tr><th scope="col">Trial</th><th scope="col">X (cm)</th><th scope="col">Y (cm)</th><th scope="col">Mass (kg)</th><th scope="col">Friction</th><th scope="col">Pickup</th><th scope="col">Delivery</th><th scope="col">Final tilt</th></tr></thead><tbody>${d.rows.map((r) => `<tr><th scope="row">${r.id}</th><td>${minus(r.x, 2)}</td><td>${minus(r.y, 2)}</td><td>${r.mass.toFixed(2)}</td><td>${r.friction.toFixed(3)}</td><td>${r.pickup ? 'Pass' : 'Fail'}</td><td>${r.delivered ? 'Accepted' : 'Not accepted'}</td><td>${tilt(r.tilt)}</td></tr>`).join('')}</tbody></table></details>
+<details class="chl-rows"><summary>All ${c.attempts} attempts</summary><table class="chl-table"><thead><tr><th scope="col">Trial</th><th scope="col">X (cm)</th><th scope="col">Y (cm)</th><th scope="col">Mass (kg)</th><th scope="col">Friction</th><th scope="col">Pickup</th><th scope="col">Delivery</th><th scope="col">Final tilt</th><th scope="col">Peak rise (m)</th><th scope="col">Longest hold (s)</th></tr></thead><tbody>${d.rows.map((r) => `<tr><th scope="row">${r.id}</th><td>${minus(r.x, 2)}</td><td>${minus(r.y, 2)}</td><td>${r.mass.toFixed(2)}</td><td>${r.friction.toFixed(3)}</td><td>${r.pickup ? 'Pass' : 'Fail'}</td><td>${r.delivered ? 'Accepted' : 'Not accepted'}</td><td>${tilt(r.tilt)}</td><td>${r.peak.toFixed(4)}</td><td>${r.hold.toFixed(3)}</td></tr>`).join('')}</tbody></table></details>
 <script type="application/json" data-chl-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script></div>`;
 }
 
@@ -92,6 +113,7 @@ export function renderChallengeSection(lab) {
 <p><strong>Question:</strong> ${escape(fill(c.prediction.question, v))}</p>
 <p>${escape(fill(c.task, v))}</p>
 <p><strong>Acceptance rule:</strong> ${escape(c.rule)}</p>
+${(c.definitions ?? []).map((def) => `<p><strong>${escape(def.summary)}</strong> ${escape(fill(def.text, v))}</p>`).join('')}
 <h3>Do it by hand</h3><ol>${c.manual.map((s) => `<li>${escape(s)}</li>`).join('')}</ol>
 <p class="chl-noscript">The guided version, with checks and downloads, runs in the Challenge tab of the lab when JavaScript is on. Without it, follow the steps above.</p>
 <h3>Evidence limits</h3><p>${escape(c.limits)}</p>
