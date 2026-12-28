@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planner · Review lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3ef;color:#193831;font:16px/1.45 system-ui}header{background:#0c392e;color:white;padding:20px 6%;letter-spacing:.08em;font-size:13px}main{max-width:780px;margin:3vh auto;padding:0 16px}article{background:white;border:1px solid #d6e2dc;border-radius:16px;padding:20px}h1{font-size:clamp(24px,4vw,34px);margin:8px 0}small{font-weight:bold;color:#266952}label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf1ee}select,button{font:inherit;padding:8px;border:1px solid #a8bfb4;background:white;border-radius:8px}button{margin:14px 3px 0 0;padding:10px 15px}button:first-of-type{background:#125843;color:white}output{display:block;background:#dff5e6;padding:14px;border-radius:8px;margin:12px 0;font-weight:600}input{width:20px;height:20px}
+</style>
+<header>WHY HUMANOID?　 /　 PLANNER　 ·　 LOCAL LAB</header>
+<main><small>SYNTHETIC PROJECT　 /　 NO PUBLIC RATINGS</small><h1>Review the integration</h1>
+Case packing · Food · Accepted · Operations lead
+<output id="receipt">Private draft</output>
+<article><div id="dimensions"></div>
+<label>Would hire again?<select id="hire"><option>unsure</option><option>yes</option><option>no</option></select></label>
+<label>Verify identity privately<input id="identity" type="checkbox"></label>
+<label>Process project feedback<input id="process" type="checkbox"></label>
+<label>Consider a future cohort<input id="cohort" type="checkbox"></label>
+<button id="save">Submit correction</button><button id="remove">Withdraw</button><button id="retry">Retry last operation</button>
+</article><p>Publication withheld. No quotation permission requested. N/A is excluded from quantitative evidence.</p></main>
+<script>
+for(const name of ['Understanding & design','Installation, documentation & training','Schedule','Budget & changes','Performance vs acceptance','Support & recovery']){
+ const l=document.createElement('label'),sel=document.createElement('select')
+ l.textContent=name
+ for(const v of ['N/A',1,2,3,4,5])sel.add(new Option(v,v))
+ l.append(sel);dimensions.append(l)
+}
+async function send(action){
+ const payload=action?{action,target:'CASE_BINDING',purpose:'client',revision:2,op:crypto.randomUUID(),data:action==='withdraw'?{}:{scores:Array.from(dimensions.querySelectorAll('select'),s=>+s.value||null),hire:hire.value,identity:identity.checked,process:document.querySelector('#process').checked,quote:false,cohort:cohort.checked}}:null
+ if(action){sessionStorage.setItem('op',payload.op);window.last=JSON.stringify(payload)}
+ try{
+ const response=await fetch('/planner/review',{method:'POST',headers:{'Content-Type':'application/json'},body:window.last||JSON.stringify({action:'receipt',target:'CASE_BINDING',purpose:'client',revision:0,op:sessionStorage.getItem('op'),data:{}})})
+ if(!response.ok)throw Error()
+ const r=await response.json()
+ receipt.textContent='Current · '+r.current.state+' / v'+r.current.version+'　 Original · '+r.original.state+' / v'+r.original.version
+ if(r.current.state==='withdrawn'||!window.last){
+ document.querySelector('article').hidden=true
+ if(r.current.state!=='withdrawn')document.querySelector('article').after(document.querySelector('#remove'))
+ }
+ if(r.current.state==='withdrawn') {document.querySelector('#remove').hidden=true;sessionStorage.removeItem('op');window.last=null}
+ }catch{receipt.textContent='Unconfirmed · retry or reload'}
+}
+save.onclick=()=>send('submit');document.querySelector('#remove').onclick=()=>send('withdraw');retry.onclick=()=>send()
+</script></html>
