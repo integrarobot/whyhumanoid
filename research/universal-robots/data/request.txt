@@ -1,0 +1,38 @@
+Request for quotation · draft for review
+
+Task and site
+[Open · Country, line and part family. Name the people responsible by role.]
+
+Current process
+[Open · What delays an accepted part? State output, paid hours, rejects and work sent outside.]
+
+Comparable alternatives
+[Open · Describe the manual, fixed automation or outsourced alternative being priced.]
+
+Part mix and demand
+[Open · Good units per scheduled shift, realistic orders, lot sizes, number of shifts and peak mix.]
+
+Trial materials
+[Open · Drawing revision, weights, surfaces, tolerances, a second part and known bad samples.]
+
+Interface and space
+[Open · Machine, controls, door, workholding, infeed, outfeed, route, floor, utilities and space restrictions.]
+
+Performance test
+[Open · Set a run length, accepted quantity, intervention limits, changeover time and traceability.]
+
+Safety and quality owners
+[Open · Identify the responsible integrator, local requirements, validation, authorised recovery and sign-off.]
+
+Handover and service
+[Open · Specify training by shift, backup, software rights, language, response, repair and spares.]
+
+Commercial basis
+[Open · Currency, tax, incoterm, delivery point, downtime window, milestones and remedies.]
+
+Requested reply
+- Price the complete installed cell. Itemise the arm, controller, tool, fixture, sensing, guarding, machine work, software, labour, freight, training, validation and initial spares. State exclusions and what the buyer must supply.
+- Return the exact models, revisions and a signed compatibility list. Identify each subcontractor, the party responsible for the complete application and a similar installation in this market.
+- Describe the trial, remedy for failure, factory and site acceptance, test data supplied and who authorises production. Price an extra part change and manual fallback.
+- Separate recurring costs from the initial price. State warranty start, service coverage, consumables, renewal rates, end-of-life support, access rights, data handling and exit terms.
+- Show delivery milestones, price validity, tax treatment, currency, payment triggers, cancellation charges, time to restore service and support after handover. Flag all assumptions.

@@ -1,0 +1,85 @@
+/* Factory study. Navigation, typography, focus, forms and tables use the shared research styles. */
+.ur .ir-hero h1{font-size:clamp(54px,7vw,100px)}
+.ur .ur-photo img{height:auto;max-height:514px;object-fit:contain;object-position:50% 50%}
+.ur .ir-hero .ur-photo img{max-height:none}
+.ur .ur-photo figcaption{color:var(--muted);overflow-wrap:anywhere}
+.ur .ur-panel{background:var(--ink-1);padding:var(--pad);border:var(--edge);margin-top:22px}
+.ur .ur-panel fieldset+fieldset{margin-top:25px;border-top:var(--edge)}
+.ur .ur-panel legend{display:block;width:100%;padding:14px 0;font:400 clamp(24px,2.4vw,36px)/1.16 var(--serif)}
+.ur .ur-panel .ir-fields span{font-weight:400}
+.ur .ur-panel [role=status]:not(:empty){margin-top:16px;overflow-wrap:anywhere}
+.ur .ur-panel [data-error]{color:var(--amber-hi)}
+.ur [data-request] .ir-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ur .ur-ask{margin-top:10px;font-size:15px}
+.ur .ir-detail .ir-refs,.ur .ir-t .ir-refs{margin-top:6px;gap:4px 12px}
+.ur .ir-detail summary :is(b,span,small),.ur a,.ur .ir-tools label,.ur .ir-fields label,.ur legend{overflow-wrap:anywhere}
+.ur .ur-index,.ur .ur-hits{list-style:none;padding:0}
+.ur .ur-index>li,.ur .ur-hits>article{display:grid;grid-template-columns:minmax(119px,21%) minmax(0,1fr);gap:18px;border-top:var(--edge);padding:18px 0}
+.ur .ur-index>li>span{font:500 12px/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase;color:var(--amber);padding-top:6px}
+.ur .ur-index div>a,.ur .ur-hits h3{display:block;font:400 clamp(24px,2.3vw,34px)/1.17 var(--serif);margin-bottom:6px}
+.ur .ur-hits p:not(.ir-k){font-size:15px}
+.ur .ur-hits p+p{margin-top:5px}
+.ur .ur-visual{margin:0;padding:24px 0;border-top:var(--edge)}
+.ur .ur-visual+.ur-visual{margin-top:16px}
+.ur .ur-visual .ir-split{align-items:center}
+.ur .ur-visual h3,.ur .ur-visual .ir-refs{margin-bottom:16px}
+.ur .ir-t td,.ur .ir-t th{white-space:normal;overflow-wrap:normal;word-break:normal}
+.ur .ir-t caption{max-width:90vw;white-space:normal}
+.ur .ir-t .ur-links{white-space:nowrap;display:inline-block}
+.ur .ir-t.ur-specs td:last-child{min-width:240px}
+.ur .ir-go{max-width:100%;white-space:normal}
+.ur .ir-detail summary small[data-status]{font-size:11.5px}
+.ur :is([data-show],[data-cards]){min-width:0}
+.ur .ir-actions{flex-wrap:wrap}
+.ur .ir-tools label{min-width:0}
+.ur .ur-panel .ir-actions{margin-top:12px}
+.ur [data-ur-cost] .ir-result{padding:16px 0}
+@media(max-width:940px){
+ .ur .ir-hero h1{font-size:clamp(49px,7.3vw,77px)}
+ .ur .ir-hero{gap:20px}
+}
+@media(max-width:740px){
+ .ur .ir-hero{grid-template-columns:1fr}
+ .ur .ir-hero h1{font-size:clamp(48px,13.4vw,74px)}
+ .ur .ur-index>li,.ur .ur-hits>article{display:block;padding:18px 0}
+ .ur .ur-index>li>span{display:block;margin-bottom:8px}
+ .ur [data-request] .ir-fields,.ur .ur-panel .ir-fields{grid-template-columns:1fr}
+ .ur .ir-tools label{flex:1 1 200px}
+ .ur .ur-panel{padding:14px}
+ .ur .ur-photo img{max-height:390px}
+ .ur .ur-panel .ir-actions .ir-btn{white-space:normal}
+ .ur .ir-result .ir-numbers{display:grid;grid-template-columns:1fr}
+}
+@media print{
+ .ur .ir-hero h1{font-size:44pt}
+ .ur .ur-panel .ir-actions,.ur .ir-tools,.ur .ir-pages{display:none}
+ .ur .ur-panel textarea{height:auto;field-sizing:content}
+ .ur .ir-detail{break-inside:auto}
+ .ur .ir-scroll .ir-t{width:100%;min-width:0;table-layout:auto;font-size:8pt}
+ .ur .ir-t :is(td,th){min-width:0!important;overflow-wrap:anywhere;padding:4px}
+ .ur .ir-t .ur-links{white-space:normal}
+ .ur .ir-t .ir-refs{font-size:8pt}
+}
+
+.ur .ir-nav details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ur .ir-nav details summary span{float:none}
+.ur .ir-nav details a{white-space:normal}
+.ur .ir-guide{isolation:isolate;width:100%}
+.ur .ir-guide-bar{width:100%;grid-template-columns:auto minmax(0,1fr) 44px}
+.ur .ur-col{display:none}
+@media screen and (max-width:680px){
+ .ur .ir-t[data-readable],.ur .ir-t[data-readable] :is(tbody,tr,caption,th[scope=row],td){display:block;width:100%;min-width:0!important;white-space:normal;overflow-wrap:anywhere}
+ .ur .ir-t[data-readable] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ur .ir-t[data-readable] caption{line-height:1.55;padding-block:10px}
+ .ur .ir-t[data-readable] tr{padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+ .ur .ir-t[data-readable] th[scope=row]{border:0;font:400 23px/1.17 var(--serif);padding:16px 0 7px}
+ .ur .ir-t[data-readable] td{border:0;padding:5px 0;color:var(--bone);font-size:15px}
+ .ur .ir-t[data-readable] .ur-col{display:block;color:var(--muted);font:500 11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+ .ur .ir-t[data-readable] td .ur-links{white-space:normal}
+ .ur .ir-guide-bar summary{gap:7px}
+ .ur .ir-guide-bar details:first-child{max-width:36vw}
+ .ur .ir-guide-chapters{gap:0 12px}
+ .ur .ir-guide-list a{white-space:normal}
+}
+.ur :is([data-estimate],.ir-panel,.ir-detail summary,[data-count]){scroll-margin-top:58px}
+.ur .ir-tools input::placeholder,.ur .ir-fields textarea::placeholder{color:var(--muted);opacity:.86}
