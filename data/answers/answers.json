@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-da50f80c3499",
+ "snapshot_id": "answers-e5ac99ae2f73",
  "inputs": [
   {
    "id": "humanoids",
@@ -7450,7 +7450,7 @@
         "key": "op"
        }
       ],
-      "caveat": "The latest sources disagree (2026-11-23: pilot or trial; 2026-11-23: in operation; 2026-11-23: in operation); the most advanced is shown. This is a reading rule, not new evidence."
+      "caveat": "China Post describes both the pilot and routine operation in the same report. Only some of the robots entered routine use."
      },
      "catalogue_references": [],
      "scope": null,

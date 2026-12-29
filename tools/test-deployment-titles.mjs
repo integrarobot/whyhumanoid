@@ -128,3 +128,12 @@ test('synthetic: clashes are separated by public values only', () => {
   assert.equal(u.get('fx-case-iota'), 'Example Robotics Strider at Example Org: pilot, France, reported 2026');
   assert.equal(u.get('fx-case-alpha'), 'Example Robotics Strider at Example Org: pilot, Germany');
 });
+
+test('BauBot names the partner and Jianggao distinguishes the phases reported by a single source', () => {
+  const title = pages.get('baubot-cartesius-utrecht').title;
+  assert.match(title, /technology partner fischer BauBot Services/);
+  assert.doesNotMatch(title, / at fischer/i);
+  const page = readFileSync(new URL('deployments/chinapost-jianggao/index.html', root), 'utf8');
+  assert.match(page, /pilot and routine operation in the same report/);
+  assert.doesNotMatch(page, /latest sources disagree/);
+});
