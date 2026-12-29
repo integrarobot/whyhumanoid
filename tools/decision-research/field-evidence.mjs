@@ -280,8 +280,8 @@ export function hospitalReader(){
 <p><strong>Limits.</strong> ${h(hospitalText.readerLimit(c))}</p><p><strong>Next check.</strong> ${h(c.nextEvidence)}</p>
 <ul>${sources.join('')}</ul><a href="#text-registers">Back to the registers ↑</a></article>`;
  }).join('');
- const block=(title,body)=>`<details class="ir-detail"><summary>${title}</summary>${body}</details>`;
+ const block=(title,body)=>`<details class="ir-detail" open><summary>${title}</summary>${body}</details>`;
  return `<noscript><section class="ir-section" id="text-registers"><h2>Hospital records in plain text</h2>
-<p>Open a register and use your browser’s find command to locate a hospital. Dates describe the period in the source. Several observations can describe a single machine. See the downloads for the complete data and individual measures.</p>
+<p>Use your browser’s find command to locate a hospital. You can collapse each register. Dates describe the period in the source. Several observations can describe a single machine. See the downloads for the complete data and individual measures.</p>
 ${block(facilities.length+' centres',sites)}${block(stories.length+' histories',history)}${block(db.claims.length+' observations and sources',observations)}</section></noscript>`;
 }

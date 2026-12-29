@@ -1,4 +1,4 @@
-import {h,cite,openSource,link,go,model,claim,filter,ref,csv} from './optimus.mjs';
+import {h,cite,openSource,link,go,model,claim,filter,ref,csv,url} from './optimus.mjs';
 import {intro,jumpbar,section,rows,dl,fine,note} from '../decision-research/kit.mjs';
 
 // A row is a task or interaction in a particular source, never a deployment.
@@ -10,8 +10,8 @@ export const tasks=[
  'The hand picks up an egg. The presentation identifies Gen 2 and reports touch sensing on the fingers.',
  'A single delicate object gives no force limit, breakage rate or evidence of food-safe handling. Repeat with objects that differ in size and position.'],
  ['shirt','Folding a shirt','Fixed table and a box','Assistance acknowledged','fold',
- 'Musk explained that the robot could not yet fold the shirt on its own. The setup constrained the starting position and the number of items.',
- 'The post does not specify which joints a person controlled. Ask for the full loop, from a mixed pile to a verified fold, with interventions logged.'],
+ 'Musk explained that the robot could not yet fold the shirt on its own.',
+ 'The starting position and number of items matter. The post does not specify which joints a person controlled. Ask for the full loop, from a mixed pile to a verified fold, with interventions logged.'],
  ['cells','Sorting battery cells','Workstation and factory test','Tesla describes autonomous operation','cells',
  'Tesla shows cylindrical cells being moved into a tray. A person also moves cells. Selected sequences play at different speeds, including 1× and 20×.',
  'No line identifier, shift length or accepted-cell count is supplied. Include misoriented cells, replenishment and recovery in a timed test.'],
@@ -43,13 +43,17 @@ export const tasks=[
  'A brief clip shows a run across a laboratory. Tesla Optimus calls it a personal record.',
  'There is no calibrated distance, surface specification or repeated trial. Keep the clip out of speed and endurance comparisons.']
 ];
-export const taskCsv=()=>csv([['Task key','Action','Setting or version','Control evidence','First source date','What is reported','Limit and next check','References','Unit'],...tasks.map(([key,title,place,control,ids,what,limit])=>[key,title,place,control,ref(ids.split(' ')[0]).date,what,limit,ids.split(' ').map(id=>ref(id).url).join(' | '),'Task observation'])]);
+// A newer hand alone cannot identify a complete hardware revision.
+const revision=key=>key==='egg'?'Gen 2':'Not established';
+const controlSource={sort:'Tesla',shirt:'Elon Musk',cells:'Tesla Optimus',event:'TechCrunch reporting',navigate:'Tesla',catch:'Milan Kovac'};
+const attribution=key=>controlSource[key]||'Not established';
+export const taskCsv=()=>csv([['Task key','Action','Setting or version','Control evidence','First source date','What is reported','Limit and next check','References','Unit','Hardware revision','Control mode attributed to'],...tasks.map(([key,title,place,control,ids,what,limit])=>[key,title,place,control,ref(ids.split(' ')[0]).date,what,limit,ids.split(' ').map(id=>ref(id).url).join(' | '),'Task observation',revision(key),attribution(key)])]);
 export function taskPage(){
  const entries=tasks.map(([key,title,place,control,ids,what,limit])=>{
    const id=ids.split(' ')[0];
    return `<article id="task-${key}" data-group="${h(control)}">
 <div><p class="ir-k">${h(ref(id).date)} · ${h(place)}</p><h3>${h(title)}</h3><span class="ot-type">${h(control)}</span></div>
-<div><p>${h(what)} ${cite(ids)}</p><p><strong>What to check</strong> ${h(limit)}</p>
+<div><p>${h(what)} ${cite(ids)}</p><p class="ir-fine">Hardware revision · ${h(revision(key))} <br>Control attribution · ${h(attribution(key))}</p><p><strong>What to check</strong> ${h(limit)}</p>
 <p class="ot-links">${openSource(id,id==='fold'?'Read the qualification':'Open original')} <a href="#task-${key}">Link to this task</a></p></div></article>`;
  }).join('');
  return intro('Optimus  /  Work and control','Who did the work?',
@@ -65,7 +69,7 @@ export function taskPage(){
  section('task-register','Inspect one action at a time',
  `These ${tasks.length} entries describe actions in public material. Several come from a single recording. The same robot may appear more than once. The date identifies the source.`,
  filter('task-list','Find a task','Cells, docking, folding, hand…',tasks.map(t=>t[3]))+
- `<div class="ot-register" id="task-list">${entries}</div><div class="ir-actions"><a class="ir-go" href="${urlForTasks()}" download>Download the task register ↓</a>${go('media','Photos and original footage')}</div>`)+
+ `<div class="ot-register" id="task-list">${entries}</div><div class="ir-actions"><a class="ir-go" href="${url('tasks')}observations.csv" download>Download the task register ↓</a>${go('media','Photos and original footage')}</div>`)+
  section('human-input','Where can a person be in the loop?','Log the work of the operator as carefully as the work of the robot.',
  dl([
  ['Before the run','A technician may place the tray, set the light, select the programme or label a target. Record that preparation even when the subsequent movement is autonomous.'],
@@ -78,4 +82,3 @@ export function taskPage(){
  `<div class="ir-actions">${go('buying','Prepare a trial')}${go('buying','Calculate cost per accepted unit','worksheet')}</div>`+
  fine(`The ${link('','catalogue records','deployment-records')} and ${model('model history','history')} use different units and retain their original scope.`));
 }
-const urlForTasks=()=>'/companies/tesla/tasks/observations.csv';

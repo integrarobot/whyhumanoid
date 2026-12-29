@@ -60,7 +60,7 @@ export function method(){
  ['What is the denominator?','Accepted parts per scheduled shift and per paid hour.','Eligible patients, completed cases and follow-up coverage.','Successful deliveries per staffed hour and per route.'],
  ['What could overturn the decision?','Rejections, extra attendance or an unsupported machine.','Poor outcomes, cost or insufficient eligible volume.','Hidden teleoperation, safety interventions or poor availability.']
  ],'Examples of evaluation questions. No performance is assumed.')+
- fine('Keep task, organisation, site, version, intervention, result and reporting source distinct. '+jump('cnc','Follow the CNC example.')+' · <a href="/companies/intuitive-surgical/method/">The shared method in Inside Intuitive</a>'))+
+ fine('Keep task, organisation, site, version, intervention, result and reporting source distinct. '+jump('cnc','Follow the CNC example.')+' · <a href="/companies/intuitive-surgical/method/">The shared method at Intuitive Surgical</a>'))+
  section('sample','How to read the counts','The public material favours successful applications. The sample was chosen for specific operational questions and gives no estimate of success or incidence.',
  dl([
   ['Projects',`${cases.length} tasks at ${stats.operators} organisations across ${stats.countries} identified countries plus a North American record without a country. Ten CNC records include a planned pairing. Other records cover assembly, inspection, finishing, machine service, logistics and a software trial.`],

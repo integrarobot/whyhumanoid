@@ -85,7 +85,7 @@ ${ribbon(key)}
 ${fine('Independent research by whyhumanoid · Checked '+date+' · '+jump('method','Scope and limits')+' · '+jump('library','Source library'))}</article>`;
    writeChapter(ctx,files,{slug:'universal-robots',chapters,key,article,head,tail,
      lead:'Which job should a machine shop automate? Compare the UR5, UR5e and other arms, the tooling around them and the cost of each accepted part.',
-     stats:[[stats.operators,'Organisations','cases'],[cases.length,'Tasks','cases'],[stats.direct,'Operator sources','method']],
+     stats:[[stats.operators,'Organisations','cases'],[cases.length,'Project tasks','cases'],[stats.direct,'Projects named by operators','method','#sample']],
      cover:key?'':`<div class="ir ur cs-cover">${picture('photo3',true)}</div>`
    });
  }

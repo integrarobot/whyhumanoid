@@ -36,16 +36,17 @@ function overview(history){
 }
 function index(views,history){
  const out=[];
+ const heading=s=>s.replace(/<[^>]*>/g,'').replace(/&(amp|quot|#39|gt|lt);/g,(_,name)=>({amp:'&',quot:'"', '#39':"'",gt:'>',lt:'<'})[name]);
  const add=(category,title,context,href)=>out.push([category,title,context,href]);
  for(const [key,name,title,desc] of chapters){
    add('Chapter',title,desc,url(key));
    for(const hit of views[key].matchAll(/<section class="ir-section" id="([^"]+)"><h2>(.*?)<\/h2>/gs)){
-     if(hit[1]!=='find')add(name,hit[2],desc,url(key)+'#'+hit[1]);
+     if(key||hit[1]!=='find')add(name,heading(hit[2]),desc,url(key)+'#'+hit[1]);
    }
  }
  for(const [key,title,place,control,,what] of tasks)add('Task',title,place+' · '+control+' · '+what,url('tasks')+'#task-'+key);
  for(const e of history.events)add('Model history',e.title,e.date+' · '+e.generation+' · '+e.summary,optimusPath+'#history-'+e.id);
- for(const s of sources)add(s.type,s.title,[s.publisher,s.date||'Undated',s.locator,s.scope].join(' · '),url('sources')+'#ref-'+s.id);
+ for(const s of sources)add(s.type,s.title,[s.publisher,s.date||'Undated',s.locator,s.scope,s.access,s.accessed].join(' · '),url('sources')+'#ref-'+s.id);
  return out;
 }
 export function teslaPages(ctx){

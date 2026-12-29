@@ -35,6 +35,7 @@
      cost:accepted?total/accepted:null,room:accepted?baseline*accepted-labour-other:null,delta:accepted?baseline-total/accepted:null};
  }
  function attach(doc){
+   if(!doc)return;
    const form=doc.querySelector('[data-trial]');
    if(!form)return;
    const panel=form.querySelector('output'),inputs=Array.from(form.querySelectorAll('input'));
@@ -59,13 +60,21 @@
        const line=doc.createElement('span'),number=doc.createElement('b');
        number.textContent=show(value);line.append(key+' ',number);panel.append(line);
      }
+     if(obj.staff===0||obj.rate===0)panel.append('This result includes no labour cost. Check training, monitoring, recovery, remote support and supervision before using it.');
      if(r.cost===null)panel.append('No accepted jobs. Unit cost and parity cannot be calculated.');
      else if(r.room<0)panel.append('Staff and other costs already exceed the current cost of the same accepted work.');
    }
-   form.addEventListener('submit',e=>{e.preventDefault();paint();});
-   for(const el of inputs)el.addEventListener('input',paint);
+   form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(settled);panel.setAttribute('aria-live','polite');paint();});
+   // Keep the visual calculation immediate. Announce only a settled edit.
+   let settled;
+   for(const el of inputs)el.addEventListener('input',()=>{
+     clearTimeout(settled);
+     panel.setAttribute('aria-live','off');
+     paint();
+     settled=setTimeout(()=>{panel.setAttribute('aria-live','polite');paint();},500);
+   });
    form.addEventListener('reset',event=>{
-     event.preventDefault();
+     event.preventDefault();clearTimeout(settled);panel.setAttribute('aria-live','polite');
      for(const el of inputs)el.value=el.defaultValue;
      paint();
    });

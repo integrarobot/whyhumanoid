@@ -20,7 +20,7 @@ export function technology(){
  ['2023 · development','A sequence of engineering tests',claim('The May update covers walking, torque control, mapping and manipulation learned from people. The September sorting clip predates the December Gen 2 presentation. The chronology alone cannot identify the hardware in both clips.','assembly sort gen2')],
  ['December 2023','Optimus Gen 2',claim('The manufacturer names the generation and labels the changes in the presentation. Keep these figures with this model.','gen2'),model('Open Optimus Gen 2','history-optimus-2023-12-13-gen-2')],
  ['November 2024','A later hand and forearm',claim('Milan Kovac describes 22 degrees of freedom in the hand plus three in the wrist and forearm. A person teleoperated the catch in real time. That count describes possible motion, not the number of motors.','hand catch'),go('tasks','Review the catch','task-catch')],
- ['January 2026','Gen 2.5 and planned Gen 3',claim('Tesla referred to version 2.5 and planned a Q1 reveal of Gen 3, its first design intended for mass production. The October update calls the new Fremont machines production quality without naming a revision. The December press review still questioned the reveal schedule.','q425 q326 ec')]
+ ['January 2026','Gen 2.5 and planned Gen 3',claim('Tesla referred to version 2.5 and planned a Q1 reveal of Gen 3, its first design intended for mass production. The sources reviewed through 29 December 2026 do not establish that Tesla unveiled Gen 3 or identify the revision built in Fremont.','q425 q326 agmvideo textagm ec')]
  ]))+
  section('gen-2','What changed in Gen 2?',`These are the manufacturer’s labels in the ${openSource('gen2','December 2023 original')}. No test protocol accompanies the comparisons.`,
  table(['Area','What Tesla showed or claimed','Limit on comparison'],[
@@ -48,13 +48,13 @@ export function technology(){
  section('patents','Six engineering questions from patent filings',
  'These are published applications assigned to Tesla. A filing describes a possible design. It does not identify a production robot, a granted claim or a supplier.',
  rows(patents.map(([id,q,reading,check])=>[
-   ref(id).date,q,claim(reading+' '+check,id),fine(openSource(id,ref(id).locator.split('.')[0]))
+   ref(id).date,q,claim(reading,id)+' '+h(check),fine(openSource(id,ref(id).locator.split('.')[0]))
  ]))+`<div class="ir-actions">${go('manufacturing','Follow the supply chain','suppliers')}${go('tasks','Compare controls')}</div>`);
 }
 
 export function factories(){
  return intro('Optimus  /  Manufacturing','What came off the line?',
- `Tesla reported that the first robots from its new Fremont line met its production quality standard. Its third-quarter update left the unit count blank. The same table marked Texas as under construction. ${cite('q326')}`)+
+ `Tesla described the first robots from high-volume production in Fremont as production quality. Its third-quarter update left the unit count blank. The same table marked Texas as under construction. ${cite('q326')}`)+
  jumpbar([['lines','Two factories'],['capacity','Capacity'],['hand','Durability'],['suppliers','Supply chain'],['uncertain','Claims to check']])+
  section('lines','Two factories on different schedules',
  'A pilot can run while a larger line is being installed at the same site. The first and second line designs mentioned by Tesla are factory projects, separate from the generation names of the robots.',
@@ -64,9 +64,10 @@ export function factories(){
  ['Apr 2026','Tesla put a design goal of one million robots a year on the first large production line.','The second line design aimed at ten million a year over the long term.','q126'],
  ['Jul 2026','Tesla reported decommissioning the S and X lines and installing Optimus equipment. Early builds were intended for training and development.','Building construction was under way, according to Tesla.','q226'],
  ['Oct 2026','The company reported early production on its high-volume lines, with hardware and process changes continuing.','The capacity table still described construction and gave no volume.','q326 q3call report'],
- ['Dec 2026','Musk described bringing up the line and discussed scale around Q4 2027 as an expectation.','A 28 December flight report describes exterior work. It cannot establish line acceptance, output or internal use.','agmvideo transcript textagm texasvideo']
+ ['Dec 2026','Musk described bringing up the Fremont line and reiterated its eventual design goal of one million units a year.','A 28 December flight report describes exterior work. It cannot establish line acceptance, output or internal use.','agmvideo transcript textagm texasvideo']
  ].map(([date,ca,tx,ids])=>`<article><div><h3>${date}</h3>${cite(ids)}</div><p><strong>Fremont, California</strong>${h(ca)}</p><p><strong>Giga Texas</strong>${h(tx)}</p></article>`).join('')}</div>`+
  fine(`Compare these dated observations with the ${link('','catalogue manufacturing records','manufacturing')}. A later statement about one site does not update the other.`))+
+ fine('At the December meeting, Musk also forecast a useful robot at scale around Q4 2027. He did not assign that forecast to one site or specify an output rate for that quarter. '+cite('agmvideo transcript textagm'))+
  section('capacity','What does one million measure?',
  'Four questions require four different records.',
  table(['Question','Evidence available','Missing evidence'],[
@@ -81,19 +82,19 @@ export function factories(){
  rows([
  ['Electromechanics','Precision and wear',claim('On the Q3 call Tesla engineers identified the hand and some bespoke gears as outstanding work. The team was building robots while hand development continued.','q3call q3arc fool')],
  ['Hands in service','A practical test','Keep the object, contamination, grip and wrist angle fixed. Record failures, drift, damaged parts, actuator temperature, replacement time and recalibration. Repeat across the actual product mix.'],
- ['Engineering roles','What recruitment can establish',claim('Tesla advertised hand validation and actuator testing in Palo Alto and production planning in Fremont. A vacancy establishes the named function. It supplies neither a test result nor a staff count.','handval acttest planner')]
+ ['Engineering roles','What recruitment can establish',claim('Vacancy records checked on 29 December 2026 advertised hand validation and actuator testing in Palo Alto and production planning in Fremont. A vacancy establishes the named function. It supplies neither a test result nor a staff count.','handval acttest planner')]
  ] )+fine(`Compare ${link('technology','six mechanical applications','patents')} with ${link('tasks','the teleoperated hand','task-catch')}. None supplies a mean time between failures.`))+
  section('suppliers','Who makes which part?',
  'Trace the difference between designing equipment, producing a component and supplying it for a specific revision.',
  dl([
  ['Tesla engineering',claim('In the December meeting Musk discussed precision gear production, Tesla-designed machinery and the role of the automation engineering team in Germany. The answer does not identify a vendor for each gear.','agmvideo transcript textagm')],
- ['Outside sourcing',claim('Tesla advertises supplier industrialisation and supplier quality work in low- and high-voltage electronics. An engineering role establishes an area of work. It does not award a contract.','supplyrole powerrole')],
+ ['Outside sourcing',claim('Listings checked on 29 December 2026 advertised supplier industrialisation and supplier quality work in low- and high-voltage electronics. An engineering role establishes an area of work. It does not award a contract.','supplyrole powerrole')],
  ['Evidence for a named supplier','Request a customer-specific disclosure that identifies the part, robot revision, site and stage. Separate developing a sample from qualifying it, receiving a production order and shipping accepted parts.']
  ]))+
  section('uncertain','Three claims that stay outside the parts list',
  'Each can be checked against its original context.',
  cards([
- tile('China · October 2025','A disputed order',claim('Economic Information Daily linked a rumour about a large linear actuator order to Optimus. Zhejiang Sanhua rejected the large robot order rumour in filing 2025-093. The filing does not name the customer. A broader supply relationship remains unverified here.','sanhua denial')),
+ tile('China · October 2025','A disputed order',claim('Zhejiang Sanhua denied a rumour of a large robot order in disclosure 2025-093, signed 15 October. The notice names no customer. On 16 October, Economic Information Daily linked the earlier rumour to Optimus linear actuators and reported that Sanhua had responded the previous evening. Neither establishes a broader supply relationship.','sanhua denial')),
  tile('Annual meeting · December 2026','Who estimated the drive count?',claim('An attendee estimated roughly 14 million harmonic drives for a million robots. Musk discussed the manufacturing challenge. His answer does not validate a parts count per robot or identify a supplier.','agmvideo transcript textagm')),
  tile('Texas · August 2026','A project with the right owner',claim('The state accessibility register lists Tesla as owner of North Campus Manufacturing. The record does not tie the project to Optimus. Its budget and completion date stay outside this factory timeline.','texas'))
  ] )+`<div class="ir-actions">${go('investment','Examine the accounts')}${go('buying','Ask for a service plan','handover')}</div>`);

@@ -31,8 +31,8 @@ export const screenings=[
  ['run','Laboratory · location unspecified','A short run with no calibrated course.','tasks','task-run',0,''],
  ['q4call','Results call · online','Listen to the question on active factory use and the distinction between basic tasks and material production work.','tasks','factory-use',2211,'q4arc q4tx'],
  ['q3call','Results call · online','Early ramp and external delivery timing. Return to 19:24 for training and 46:54 for hand engineering.','manufacturing','hand',291,'q3arc fool'],
- ['baronhost','Conference · United States','The discussion turns to renting or selling. Use the archive time as a locator, since edits can differ.','buying','access',0,'baron'],
- ['agmvideo','Shareholder meeting · Texas','The keynote frames revenue as a guess. At about 55:23 a shareholder raises a component estimate. Listen for who supplies the number.','investment','claims',2013,'transcript textagm'],
+ ['baronhost','Conference · United States','At 30:23–30:48 in the archive, Musk tentatively favours renting. The host recording can have a different lead-in.','buying','access',0,'baron'],
+ ['agmvideo','Shareholder meeting · Texas','Musk gave a rough percentage for long-term revenue and a separate view of Tesla’s value. At about 55:23 a shareholder raises a component estimate. Listen for who supplies the number.','investment','claims',2013,'transcript textagm'],
  ['texasvideo','Outside observer · Giga Texas','The creator describes ongoing construction. An aerial view cannot identify completed robots inside the building.','manufacturing','lines',0,'']
 ];
 const timestamp=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].slice(n>=3600?0:1).map(x=>String(x).padStart(2,'0')).join(':');
@@ -58,7 +58,7 @@ export function media(){
  ])+`<div class="ir-actions">${go('sources','Check source locations')}${go('tasks','Compare the tasks')}</div>`);
 }
 export function sourcesCsv(){
- return csv([['Reference','Group','Publisher','Source','Date or event','Locator','What it supports','URL','Review date'],...sources.map((s,i)=>[i+1,s.type,s.publisher,s.title,s.date||'Undated',s.locator,s.scope,s.url,'2026-12-29'])]);
+ return csv([['Reference','Group','Publisher','Source','Date or event','Locator','What it supports','URL','Register cut-off','Evidence checked','Access method'],...sources.map((s,i)=>[i+1,s.type,s.publisher,s.title,s.date||'Undated',s.locator,s.scope,s.url,'2026-12-29',s.accessed,s.access])]);
 }
 export function register(){
  return intro('Optimus  /  Sources and method','Check the evidence',
@@ -71,11 +71,11 @@ export function register(){
  ['Outside records','City statements, project registrations, journalism and observers have different scopes. An outlet summarising a Tesla call does not turn it into two independent accounts. An interested supplier can clarify its own disclosure.'],
  ['Counting','An action in a video, a linked deployment case, a unit produced, a unit delivered and a robot still operating are five different observations. Never add these registers together.']
  ] )+fine(`${link('','Company sources','company-sources')} · ${link('','Earlier robotics map','ts-sources')} · ${model('Model timeline and references','history')} · <a href="/companies/intuitive-surgical/method/#workbench">Common evidence method</a>`))+
- section('find','Find the original','The item date is the filing, event, upload, document or photograph date, as applicable. A blank publication date is shown as undated. The review cut is '+date+'.',
+ section('find','Find the original','The item date is the filing, event, upload, document or photograph date, as applicable. Undated entries carry the date and type of evidence checked. A check may cover an archived record, an index or a transcript. It does not establish that a vacancy remains open or a video is still available. Register cut-off · '+date+'.',
  filter('ot-register','Search references','Issuer, term, document, date or source number…',sources.map(s=>s.type))+
  `<p class="ot-links"><a href="${url('sources')}references.csv" download>Download the register ↓</a></p>
 <ol id="ot-register" class="ot-refs">${sources.map((s,i)=>`<li data-group="${h(s.type)}" id="ref-${s.id}"><span class="ot-no">[${i+1}]</span><div>
-${kicker(s.type+' · '+(s.date||'Undated'))}<h3>${openSource(s.id,s.title)}</h3><p>${h(s.publisher)} · ${h(s.locator)}</p><p>${h(s.scope)}</p></div></li>`).join('')}</ol>`)+
+${kicker(s.type+' · '+(s.date||'Undated'))}<h3>${openSource(s.id,s.title)}</h3><p>${h(s.publisher)} · ${h(s.locator)}</p><p>${h(s.scope)}</p><p class="ir-fine">${h(s.access)} · checked ${h(s.accessed)}</p></div></li>`).join('')}</ol>`)+
  section('limits','Where the record ends','No independent full-shift dataset, named outside acceptance report, validated price list or programme-specific margin was established by this review.',
  note('Access and timing','Earlier work on the company and model was checked on 7 December 2026. This review retains those records, including the text of earlier posts where current access to X is restricted. Vacancies and social media can disappear or require sign-in. Selected passages and metadata were reviewed, without a new full playback of every film.')+
  fine('A newer company disclosure, a site-level acceptance report or a measured intervention log would change the relevant assessment. Recheck the date, robot revision and scope first.'));

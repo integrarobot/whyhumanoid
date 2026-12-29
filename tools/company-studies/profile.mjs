@@ -118,7 +118,7 @@ function movedDocument({page,assetVersion},label,path,article) {
  const ids = new Set(['ir-top',...Array.from(article.matchAll(/\sid="([^"]+)"/g),m=>m[1])]);
  const links = [...ids].map(id=>{
    const site=/^lookup=facilities&amp;q=#([a-z0-9._-]+)$/.exec(id);
-   if(!site&&!/^[a-zA-Z0-9._:-]+$/.test(id))return '';
+   if(!site&&!/^[a-zA-Z0-9._:-]+$/.test(id))throw Error('Unsupported saved section ID on '+path+' '+id);
    const fragment=site?'lookup=facilities&amp;q=%23'+site[1]:id;
    return `<a class="cs-fragment" id="${id}" href="${path}#${fragment}">Continue to the saved section ↗</a>`;
  }).join('');

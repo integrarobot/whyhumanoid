@@ -15,10 +15,10 @@ export function buying(){
  section('access','What can you order?',
  'Ask for a dated offer naming the legal seller, the country, the revision, the included software, the acceptance test and the responsible service team.',
  dl([
- ['Tesla shop',claim('The Factory Edition labelled 2.5 is a 1:10 action figure. Its price, availability and points of articulation belong to a collectible.','figure')],
+ ['Tesla shop',claim('The Puerto Rico store lists the Factory Edition 2.5 as a 1:10 action figure. Its price, availability and points of articulation belong to a collectible.','figure')],
  ['Reservations',claim('Drive Tesla reported that Musk rejected a claim about orders opening in December. A reported denial of one date gives no confirmed launch date.','dateclaim')],
- ['Access model',claim('At the November Baron conference Musk said rental was likely. The conversation gives neither a rate nor a contract. Ask about minimum terms, hours, permitted tasks and who bears downtime.','baronhost baron reservations')],
- ['Outside customers',claim('The October call put possible outside deliveries around the end of 2027. The December keynote discussed roughly a year for personal availability and Q4 2027 for scale. These are expectations about different events.','q3call fool agmvideo transcript textagm')]
+ ['Access model',claim('Asked about renting or selling at the November Baron conference, Musk tentatively favoured rental. The archive places the exchange at 30:23–30:48. The conversation gives neither a rate nor a contract. Ask about minimum terms, hours, permitted tasks and who bears downtime.','baronhost baron reservations')],
+ ['Outside customers',claim('The October call put possible outside deliveries around the end of 2027. In December Musk suggested roughly a year for personal availability. He separately expected a useful robot at scale around Q4 2027, without assigning that estimate to one factory. These forecasts describe different events.','q3call fool agmvideo transcript textagm')]
  ] )+note('If a job needs a solution now','Ask for a comparable quote on the existing process and the simplest feasible alternative. Include a fixture or feeder, a fixed arm, a mobile base or a change to the work sequence. A mobile humanoid needs to justify the extra tasks or access it can provide.'))+
  section('cost','Which dollar figure belongs in a budget?',
  'None of these statements supplies a delivered and commissioned price for a particular site.',
@@ -93,12 +93,22 @@ export const facts=[
  fact('sec-q3','2026-01-01','2026-09-30',1195,'Revenues',70241,'tsla:AutomotiveSegmentMember'),
  fact('sec-q3','2026-01-01','2026-09-30',1207,'Revenues',8428,'tsla:EnergyGenerationAndStorageSegmentMember')
 ];
-export const factCsv=()=>csv([['Issuer','Filing','Period start','Period end','Concept','Scope','Segment member','USD millions','Inline XBRL ID','SEC source'],
- ...facts.map(f=>['Tesla, Inc.',ref(f.doc).title,f.from,f.to,f.concept,f.member?'Segment':'Consolidated',f.member,f.value,f.id,f.url])]);
+// The issuer tags its total differently from its segment disclosures. Note 1
+// provides a second check, with the two leasing lines kept explicit.
+export const revenueNote=[
+ [522,77191,'tsla:SalesAndServicesMember'],
+ [526,1098,'tsla:AutomotiveLeasingMember'],
+ [530,380,'tsla:EnergyGenerationAndStorageLeasingMember'],
+ [534,78669,'']
+].map(([id,value,product])=>({...fact('sec-q3','2026-01-01','2026-09-30',id,concepts[0],value),product}));
+const contexts=[1,1,1,1,35,35,35,35,1,1,1,1,1,1,1,1,33,33,357,361,106,19,110,1];
+export const cells=[...facts,...revenueNote].map((f,i)=>({...f,context:'c-'+contexts[i],unit:'usd',scale:6,decimals:-6}));
+export const factCsv=()=>csv([['Issuer','Filing','Period start','Period end','Concept','Scope','Segment member','USD millions','Inline XBRL ID','SEC source','contextRef','unitRef','Scale','Decimals','Product or service member','Location'],
+ ...cells.map((f,i)=>['Tesla, Inc.',ref(f.doc).title,f.from,f.to,f.concept,f.member?'Segment':f.product?'Product or service':'Consolidated',f.member,f.value,f.id,f.url,f.context,f.unit,f.scale,f.decimals,f.product||'',f.member?'Note 14':i>=facts.length?'Note 1':'Consolidated statements'])]);
 const num=n=>n.toLocaleString('en-US');
 const amount=(index,label='')=>{
- const f=facts[index];
- return `<a class="ot-amount" href="${h(f.url)}" rel="noopener noreferrer" title="${h(ref(f.doc).title+' · '+f.id)}">${label}${num(f.value)}<span class="ot-a11y"> · SEC filing ${h(f.id)}</span></a>`;
+ const f=cells[index];
+ return `<a class="ot-amount" href="${h(f.url)}" rel="noopener noreferrer" title="${h(ref(f.doc).title+' · '+f.id)}" aria-label="${h(label+num(f.value)+' million US dollars · '+ref(f.doc).title+' · '+f.id)}">${label}${num(f.value)}</a>`;
 };
 export const operatingResidual=r=>r[3]-r[4];
 export const ratio=r=>(r[2]/r[1]*100).toFixed(1)+'%';
@@ -108,6 +118,7 @@ export const accountsCsv=()=>csv([['Entity',...headers,'Currency and scale','Sou
 ])]);
 export function investment(){
  const [,before,half,now]=accounts, q3=now.map((x,i)=>typeof x==='number'?x-half[i]:x);
+ if(revenueNote.slice(0,3).reduce((sum,f)=>sum+f.value,0)!==revenueNote[3].value||revenueNote[3].value!==now[1]||revenueNote.some(f=>f.concept!==facts[12].concept))throw Error('Tesla leasing reconciliation failed');
  if(q3[1]!==facts[16].value || q3[2]!==facts[17].value || now[1]!==facts[18].value+facts[19].value)throw Error('Tesla filing reconciliation failed');
  const diff=i=>num(now[i]-before[i]);
  return intro('TSLA  /  Investment','What can an investor measure?',
@@ -119,26 +130,28 @@ export function investment(){
    r[0]+' '+cite(r[5]),amount(i*4),amount(i*4+1),ratio(r),amount(i*4+2),amount(i*4+3),num(operatingResidual(r))
  ]),'Tesla consolidated · US$ millions except percentages')+
  fine(`Capital spend is cash paid for property and equipment excluding finance leases and net of sales, shown as a positive outflow. The R&D ratio and final column are whyhumanoid calculations. Follow a linked amount to its SEC filing. If the filing opens at the top, use the period and concept in the source file.`)+
- `<p class="ot-links"><a href="${url('investment')}accounts.csv" download>Download the figures ↓</a> <a href="${url('investment')}source-cells.csv" download>Check the ${facts.length} reported amounts ↓</a></p>`+
+ `<p class="ot-links"><a href="${url('investment')}accounts.csv" download>Download the figures ↓</a> <a href="${url('investment')}source-cells.csv" download>Check the ${cells.length} filing entries ↓</a></p>`+
  dl([
  ['Nine months',`Operating cash flow rose by $${diff(3)} million, while capital spending rose by $${diff(4)} million. The difference between the two cash-flow lines fell from $${num(operatingResidual(before))} million to $${num(operatingResidual(now))} million. It measures the whole company. ${cite('sec-q3')}`],
  ['Quarter check',`Deducting the first half from the first nine months gives Q3 revenue of ${amount(16,'$')} million, R&D of ${amount(17,'$')} million, operating cash of $${num(q3[3])} million and capital spending of $${num(q3[4])} million. The quarterly income statement confirms the first two figures. The cash amounts are differences between cumulative periods. ${cite('sec-q2 sec-q3')}`],
  ['Attribution',`Nine-month R&D rose by $${diff(2)} million. Tesla discusses Optimus alongside silicon, batteries, new vehicles, other technology and compensation. The filing supplies no programme allocation for this bridge. ${cite('sec-q3')}`],
- ['Segment check',claim(`Nine-month automotive revenue of ${amount(18,'$')} million and energy revenue of ${amount(19,'$')} million reconcile to $${num(now[1])} million. No separate Optimus revenue line appears in note 14. A missing line cannot establish a zero balance.`,'sec-q3')]
- ])+`<div class="ir-actions">${go('','See the TSLA chart','quote')}${go('','Read investment theses','theses')}</div>`)+
+ ['Revenue including leases',claim(`For January to September 2026, note 1 reports ${amount(20,'$')} million in sales and services, ${amount(21,'$')} million in automotive leasing and ${amount(22,'$')} million in energy leasing. Together they equal the ${amount(23,'$')} million shown as total revenue in the note and in the consolidated income statement.`,'sec-q3')],
+ ['Segment check',claim(`Nine-month automotive revenue of ${amount(18,'$')} million and energy revenue of ${amount(19,'$')} million reconcile to $${num(now[1])} million. Note 14 has no separate Optimus revenue line. This does not establish a zero balance.`,'sec-q3')]
+ ])+fine('The filing uses Revenue<wbr>From<wbr>Contract<wbr>With<wbr>Customer<wbr>Excluding<wbr>Assessed<wbr>Tax for the consolidated total (f-138) and the repeated total in note 1 (f-534). It uses Revenues for the two segments (f-1195 and f-1207). Both sums reconcile by amount and period. The export preserves the different tags, contexts and scopes, including both appearances of the same total.')+
+ `<div class="ir-actions">${go('','See the TSLA chart','quote')}${go('','Read investment theses','theses')}</div>`)+
  section('award','The million in the compensation agreement',
  'A target for one year of factory output and a cumulative delivery test can carry the same number.',
  rows([
- ['Unit','What qualifies as a bot?',claim('The 2025 agreement covers mobile physical products using AI made by or for Tesla, including Optimus and qualifying successors. It excludes vehicles. The term is broader than any particular Optimus generation.','award')],
- ['Clock','When does counting begin?',claim('The operational goal counts one million qualifying deliveries cumulatively from the 3 September 2025 grant. The 2026 proxy repeats the milestone. Separate market-value and vesting conditions also matter.','award proxy26')],
- ['Transfer','What is delivery?',claim('For bots, the definition refers to the first transfer of control to a third party or a similar recognition measure consistent with financial reporting. The agreement also has a specific rule for Tesla vehicles entering Robotaxi service. A machine built for internal training alone does not demonstrate a qualifying bot delivery.','award')],
- ['Accounts','Was it achieved?',claim('At 30 September 2026 Tesla identified the 20 million vehicle milestone as probable for expense recognition. The separate one million bot target remains a goal in the materials reviewed. Neither the award nor the accounting estimate constitutes a shipment report.','sec-q3 proxy26')]
+ ['Unit','What qualifies as a bot?',claim('Section III.B of the 2025 agreement covers physical products “with mobility using artificial intelligence” made by or for Tesla, including Optimus and qualifying successors. It excludes vehicles. The term is broader than any particular Optimus generation.','award')],
+ ['Clock','When does counting begin?',claim('For bots, section III.B counts one million qualifying deliveries “from the Date of Grant”, 3 September 2025 in Part I. The vehicle count starts with the first vehicle delivery. The 2026 proxy repeats the milestone. Separate market-value and vesting conditions also matter.','award proxy26')],
+ ['Transfer','What is delivery?',claim('For bots, section III.B (i) and (iii) cover the first transfer of control “to a third party” or a similar recognition measure consistent with Tesla’s financial reporting. The agreement also has a specific rule for Tesla vehicles entering Robotaxi service. A machine built for internal training alone does not demonstrate a qualifying bot delivery.','award')],
+ ['Accounts','What do the accounts say?',claim('In note 9 of its September 2026 10-Q, Tesla identified the 20 million vehicle milestone as probable for expense recognition. The separate one million bot target remains a goal in the materials reviewed. Neither the award nor the accounting estimate constitutes a shipment report.','sec-q3 proxy26')]
  ]))+
  section('claims','Revisit an expectation when a new one appears',
  'Keep each forecast with the speaker, date and test that would resolve it.',
  cards([
  tile('January 2025','First outside deliveries',claim('On the FY 2024 call, Musk tentatively pointed to the second half of 2026. By October 2026 he was discussing the end of 2027. Evidence of a customer accepting a unit would carry more weight than either estimate.','q424call q424tx q3call fool')),
- tile('December 2026','The long-run revenue mix',claim('At the annual meeting Musk offered roughly 80% of future Tesla revenue as a personal guess for Optimus. He supplied no target year or path from production to revenue for this percentage. It stays outside the financial table.','agmvideo transcript textagm')),
+ tile('December 2026','The long-run revenue mix',claim('At about 33:33 in the annual meeting, both transcripts give Musk’s estimate as “probably 80% of Tesla’s revenue” in the long term. He separately expected Optimus to account for most of Tesla’s value. The percentage is a personal guess with no target year. It stays outside the financial table.','agmvideo transcript textagm')),
  tile('December 2026','A vote is a different record',claim('The December 8-K records the shareholder meeting and the votes. It does not validate production, hands, deliveries or the CEO’s long-run estimates.','events'))
  ]))+
  section('model','What would support a valuation?',

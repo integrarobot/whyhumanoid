@@ -1,7 +1,7 @@
 /* Enhance the static registers in place. No network, persistence or telemetry. */
 (() => {
  'use strict';
- const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3400-\u9fff]+/g,' ').trim();
+ const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/g,' ').trim();
  const matches=q=>{
    const words=normal(q).split(/\s+/).filter(Boolean);
    return text=>words.every(w=>text.includes(w));

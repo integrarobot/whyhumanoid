@@ -21,8 +21,9 @@ export function checkSources(list){
  const ids = new Set(), urls = new Set();
  for(const s of list){
    if(!/^[a-z][a-z0-9-]*$/.test(s.id)||ids.has(s.id)||urls.has(s.url))throw Error('Duplicate or invalid Optimus reference '+s.id);
-   if(new URL(s.url).protocol!=='https:'||['publisher','title','type','scope','locator'].some(k=>!s[k]?.trim()))throw Error('Invalid Optimus reference '+s.id);
+   if(new URL(s.url).protocol!=='https:'||['publisher','title','type','scope','locator','access','accessed'].some(k=>!s[k]?.trim()))throw Error('Invalid Optimus reference '+s.id);
    if(s.date!==null && (new Date(s.date).toISOString().slice(0,10)!==s.date||s.date>'2026-12-29'))throw Error('Invalid source date '+s.id);
+   if(new Date(s.accessed).toISOString().slice(0,10)!==s.accessed||s.accessed>'2026-12-29'||(s.date&&s.date>s.accessed))throw Error('Invalid evidence date '+s.id);
    ids.add(s.id);urls.add(s.url);
  }
 }
@@ -50,7 +51,8 @@ export const model=(text,hash='')=>`<a href="${optimusPath}${hash?'#'+h(hash):''
 export const claim=(body,ids)=>body+' '+cite(ids);
 export const csv = rows=>rows.map(row=>row.map(v=>{
  const s=String(v??'');
- if(/^\s*[=+@-]/.test(s))throw Error('Formula-like CSV cell');
+ if(typeof v==='number'&&!Number.isFinite(v))throw Error('Non-finite CSV cell');
+ if(typeof v!=='number'&&/^\s*[=+@-]/.test(s))throw Error('Formula-like CSV cell');
  return '"'+s.replaceAll('"','""')+'"';
 }).join(',')).join('\n')+'\n';
 export const filter=(id,label,prompt,options=[])=>`<div class="ir-tools ot-tools" data-filter="${id}" hidden><label>${h(label)}<input type="search" maxlength="160" placeholder="${h(prompt)}" autocomplete="off"></label>${options.length?`<label>Filter by<select><option value="">All groups</option>${[...new Set(options)].map(x=>`<option>${h(x)}</option>`).join('')}</select></label>`:''}<button type="button" class="ir-btn">Clear</button><span role="status"></span></div>`;

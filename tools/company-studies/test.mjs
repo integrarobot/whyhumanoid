@@ -14,7 +14,7 @@ import {teslaPaths} from './tesla.mjs';
 import {ref,checkSources,csv,sources,url} from './optimus.mjs';
 import {tasks,taskCsv} from './tasks.mjs';
 import {photos,screenings,sourcesCsv} from './media.mjs';
-import {accounts,operatingResidual,accountsCsv,facts,factCsv,blankTrial} from './economics.mjs';
+import {accounts,operatingResidual,accountsCsv,facts,cells,revenueNote,factCsv,blankTrial} from './economics.mjs';
 import hospitalText from '../../assets/decision-research/field.js';
 import trial from '../../assets/company-studies/trial.js';
 
@@ -33,6 +33,7 @@ const sitemap=Array.from(read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g),r=>
 test('one company identity across the directory, study navigation, search and sitemap',()=>{
  const directory=read('/companies/'),index=read('/research/');
  const search=readJSON('/data/companies/search.json').documents;
+ for(const doc of search)assert.doesNotMatch(doc.link,/^\/research\/(?:intuitive-surgical|universal-robots)\//);
  assert.deepEqual(sections.map(paths=>paths[0]),profilePaths);
  assert.equal(new Set(all).size,all.length);
  for(const paths of sections){
@@ -82,11 +83,35 @@ test('the legacy document is unindexed and its plain link targets its exact chap
  }
 });
 
-test('without script, every named hospital, history and observation can be read from its original link',()=>{
+test('base release fragments remain available on every legacy and company route',()=>{
+ // Static manifest of the IDs in the last live version before the move.
+ // Keep it independent of the current chapters so removing an ID fails CI.
+ const baseline=readJSON('/tools/company-studies/legacy-anchors.json');
+ assert.equal(baseline.commit,'ae53399051a755e8a44beb20ce62498271af9003');
+ const prior=[...decisionPaths,...universalPaths].map(redirect);
+ assert.deepEqual(Object.keys(baseline.paths).sort(),prior.slice().sort());
+ assert.equal(Object.values(baseline.paths).flat().length,573);
+ for(const path of [...all,...prior,optimusPath]){
+   const html=read(path);
+   assert.equal([...html.matchAll(/\sid="([^"]+)"/g)].length,ids(html).size,path);
+ }
+ for(const old of prior){
+   const current=old.replace('/research/','/companies/'),stub=read(old),saved=ids(stub);
+   for(const id of [...baseline.shell,...baseline.paths[old]]){
+     assert.ok(saved.has(id)&&anchors.get(current).has(id),old+'#'+id);
+   }
+   for(const id of baseline.paths[old]){
+     assert.ok(stub.includes('href="'+current+'#'+escape(id)+'"'),old+'#'+id);
+   }
+ }
+});
+
+test('without script, every named hospital, history and observation has a text link',()=>{
  const path=decisionPaths[0]+'hospitals/',targets=ids(read(redirect(path)));
  const {window}=new JSDOM(read(path)),doc=window.document;
  try{
    assert.equal(doc.querySelectorAll('[id]').length,new Set([...doc.querySelectorAll('[id]')].map(e=>e.id)).size);
+   assert.equal(doc.querySelectorAll('#text-registers details[open]').length,3);
    for(const r of hospitalStudy.db.claims){
      const id='record-'+r.id,entry=doc.getElementById(id);
      assert.ok(targets.has(id)&&entry,id);
@@ -130,6 +155,7 @@ test('Tesla keeps its corporate map, model record and timeline separate',()=>{
  for(const src of map.sources)assert.ok(company.includes(escape(src.url)),src.id);
  for(const src of history.sources)assert.ok(model.includes(escape(src.url)),src.id);
  const lookup=JSON.parse(read(url()+'research-index.js').split('window.OptimusIndex=')[1].trim().slice(0,-1));
+ assert.ok(lookup.some(r=>r[3]===url('sources')+'#find'&&r[1]==='Find the original'));
  for(const item of history.events)assert.ok(lookup.some(r=>r[3]===optimusPath+'#history-'+item.id),item.id);
  for(const [,,,target] of lookup){
    const [key,id]=target.split('#');
@@ -154,7 +180,16 @@ test('every Optimus reference is used, every action is qualified and every CSV i
  assert.equal(read(url('tasks')+'observations.csv'),taskCsv());
  assert.equal(read(url('sources')+'references.csv'),sourcesCsv());
  assert.equal(read(url('buying')+'trial.csv'),blankTrial());
+ assert.equal(ref('baronhost').type,'Outside event');
+ assert.equal(ref('hand').accessed,'2026-12-07');
+ assert.equal(ref('sec-q3').accessed,'2026-12-29');
+ assert.equal(sources.filter(s=>s.type==='Recruitment'&&s.access==='Indexed vacancy details').length,8);
+ for(const source of sources)assert.ok(library.includes(source.accessed)&&library.includes(escape(source.access)),source.id);
+ assert.throws(()=>checkSources([{...ref('handval'),accessed:null}]));
+ assert.throws(()=>checkSources([{...ref('handval'),accessed:'2026-12-31'}]));
  assert.throws(()=>ref('nonexistent'));
+ assert.equal(csv([[-6]]),'"-6"\n');
+ assert.match(taskCsv(),/Hardware revision.*Control mode attributed to/);
  assert.throws(()=>checkSources(sources.concat(sources[0])));
  for(const value of ['=SUM(A1)', '+42', ' @X','-1'])assert.throws(()=>csv([[value]]));
 });
@@ -190,6 +225,23 @@ test('reported quarter and segment amounts reconcile with the consolidated serie
    assert.ok(body.includes('href="'+f.url+'"')&&f.url.startsWith('https://www.sec.gov/Archives/'));
  }
  assert.equal(facts.filter(f=>f.member).length,2);
+ assert.equal(cells.length,24);
+ const figures=[...body.matchAll(/<a class="ot-amount" [^>]+aria-label="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+ assert.equal(figures.length,24);
+ for(const [,label,number] of figures)assert.ok(label.startsWith(number+' million US dollars'),label);
+ assert.equal(new Set(cells.map(f=>f.url)).size,cells.length);
+ for(const f of cells){
+   assert.match(f.context,/^c-\d+$/);
+   assert.equal(f.unit,'usd');assert.equal(f.scale,6);assert.equal(f.decimals,-6);
+   assert.ok(body.includes('href="'+f.url+'"'),f.id);
+ }
+ assert.deepEqual(revenueNote.map(f=>f.value),[77191,1098,380,78669]);
+ assert.deepEqual(cells.slice(18).map(f=>f.context),['c-357','c-361','c-106','c-19','c-110','c-1']);
+ assert.equal(revenueNote.slice(0,3).reduce((sum,f)=>sum+f.value,0),facts[12].value);
+ assert.equal(revenueNote[3].value,facts[12].value);
+ assert.ok(revenueNote.every(f=>f.concept===facts[12].concept));
+ assert.equal(facts[12].concept,'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax');
+ assert.ok(facts.slice(18).every(f=>f.concept==='us-gaap:Revenues'&&f.from===facts[12].from&&f.to===facts[12].to));
  assert.equal(facts[18].value+facts[19].value,accounts[3][1]);
  assert.deepEqual(accounts[3].slice(1,5).map((v,i)=>v-accounts[2][i+1]),[facts[16].value,facts[17].value,6263,4732]);
  assert.deepEqual(accounts.map(operatingResidual),[6220,4800,352,1883]);
@@ -197,6 +249,7 @@ test('reported quarter and segment amounts reconcile with the consolidated serie
 
 test('trial calculator handles intervention, zero acceptances, impossible counts and invalid input',()=>{
  const s={hours:8,attempts:120,accepted:100,assisted:10,staff:3,rate:20,equipment:30,other:10,baseline:1.2};
+ assert.doesNotThrow(()=>trial.attach(undefined));
  const result=trial.run(s);
  assert.equal(result.cost,1);assert.equal(result.output,12.5);assert.equal(result.unassisted,90);assert.equal(result.room,50);
  const zero=trial.run({...s,accepted:0,assisted:0});
