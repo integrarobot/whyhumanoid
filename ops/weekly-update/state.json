@@ -10607,6 +10607,55 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261229-nordline-deployments-01",
+      "plan": "ops/weekly-update/plans/WP-20261229-nordline-deployments-01.json",
+      "editions": [
+        "source:undated:nordline-deployments-1",
+        "source:2024-02-13:nordline-deployments-2",
+        "source:2025-03-03:nordline-deployments-3",
+        "source:2023-06-20:nordline-deployments-4",
+        "source:2026-10-06:nordline-deployments-5",
+        "source:2021-03-22:nordline-deployments-6",
+        "source:2020-06-01:nordline-deployments-7",
+        "source:2025-07-09:nordline-deployments-8",
+        "source:2026-05-27:nordline-deployments-9",
+        "source:2021-12-13:nordline-deployments-10",
+        "source:2026-04-07:nordline-deployments-11",
+        "source:2026-06-22:nordline-deployments-12",
+        "source:2019-07-08:nordline-deployments-13",
+        "source:2025-10-06:nordline-deployments-14",
+        "source:2026-11-25:nordline-deployments-15",
+        "source:2026-11-17:nordline-deployments-16",
+        "source:undated:nordline-deployments-17",
+        "source:undated:nordline-deployments-18",
+        "source:undated:nordline-deployments-19",
+        "source:2022-02-15:nordline-deployments-20"
+      ],
+      "status": "awaiting_write",
+      "operations": 21,
+      "cells": 957,
+      "private_cells": 957,
+      "public_plan_sha256": "d03f39d8e72217b2610e6f6b87dedd0146d381e9992e535eccab61026bb86833",
+      "private_payload": {
+        "sha256": "f70f8055dac1c0b832f2289bf2d5e122331c957dda167cac0afa960b9562b55a",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-29T06:41:19.805Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 957,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 429,
+        "records": 888,
+        "history": 389,
+        "previousPreserved": true,
+        "masterWritten": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
     }
   ]
 }
