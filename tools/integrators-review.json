@@ -358,6 +358,14 @@
     "int_leitat": {
       "group": "external_project",
       "basis": "Named work described by a third party, continuing use unconfirmed"
+    },
+    "int_luxai": {
+      "group": "provider_project",
+      "basis": "Named work reported by the provider, scope limited to listed projects"
+    },
+    "int_smart_robot_solutions": {
+      "group": "corroborated_project",
+      "basis": "Operator confirms participation in a field test"
     }
   },
   "project_types": {
