@@ -389,6 +389,21 @@ for (const width of [320, 390, 1280, 1440]) {
   await context.close();
 }
 
+// 11. Direct links and browser history: each path keeps a stable address, back and forward restore it, and a started
+// inspection survives moving between paths in the same page.
+{
+  const { page, context } = await open({ hash: '#delivery' });
+  await page.waitForSelector('[data-g1-case]');
+  await page.getByRole('button', { name: 'Start inspection' }).click();
+  await page.click('a[href="#dispatch"]');
+  check(await page.evaluate(() => location.hash) === '#dispatch', 'a path link changes the address');
+  await page.goBack();
+  check(await page.evaluate(() => location.hash) === '#delivery' && /evidence requests left/.test(await text(page, '[data-g1-status]')), 'back returns to the previous path and keeps the inspection', await text(page, '[data-g1-status]'));
+  await page.goForward();
+  check(await page.evaluate(() => location.hash) === '#dispatch', 'forward restores the next path');
+  await context.close();
+}
+
 await browser.close(); server.close();
 check(errors.length === 0, 'no page errors', errors);
 const failed = checks.filter((c) => !c.passed);

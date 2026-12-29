@@ -66,7 +66,8 @@ function panel(slot, x0, w, h) {
   // Lift arrow from the floor to the cube's lowest face.
   ctx.strokeStyle = '#b8b2a6'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(-0.13), oy); ctx.lineTo(X(-0.13), Y(Math.max(0, frame.lift / 1000))); ctx.stroke();
   ctx.fillStyle = '#eae6dd'; ctx.font = '600 13px system-ui'; ctx.fillText(slot.label, x0 + 8, 17);
-  ctx.font = '11px system-ui'; ctx.fillStyle = '#b8b2a6'; ctx.fillText(`lift ${mm(frame.lift)}`, X(-0.125) + 2, Math.min(oy - 4, Y(frame.lift / 1000) + 12));
+  ctx.font = '11px system-ui'; ctx.fillStyle = '#b8b2a6'; let ly = Math.min(oy - 4, Y(frame.lift / 1000) + 12); if (Math.abs(ly - 4 - Y(need)) < 9) ly = Y(need) + 15; // keep the label off the target line
+  ctx.fillText(`lift ${mm(frame.lift)}`, X(-0.125) + 2, ly);
   if (state.t >= slot.measurements.windowStartS - 1e-9) { ctx.fillStyle = slot.verdict.pass ? '#8cc7a1' : '#de8574'; ctx.font = '600 12px system-ui'; ctx.textAlign = 'right'; ctx.fillText(slot.verdict.pass ? '✓ held' : '✗ not held', x0 + w - 8, 17); ctx.textAlign = 'left'; }
   if (x0 > 0) { ctx.strokeStyle = '#333'; ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, h); ctx.stroke(); }
   ctx.restore();
