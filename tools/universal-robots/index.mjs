@@ -1,4 +1,6 @@
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {isDeepStrictEqual} from 'node:util';
 import {schema} from '../decision-research/model.mjs';
 import costEngine from '../../assets/universal-robots/cost-engine.js';
 import {base as shared} from '../decision-research/kit.mjs';
@@ -15,6 +17,23 @@ export const universalPaths=chapters.map(([key])=>url(key));
 export const universalLink=(slug='',title='Inside Universal Robots · From the first UR5 to a working cell',anchor='')=>`<p class="co-news-jump"><a href="${h(url(slug)+anchor)}">${h(title)} ↗</a></p>`;
 const refs=keys=>keys.map(k=>label(k).url).join(' | ');
 const columns=['year','q','period','end','filed','segment','revenue','pretax','parentRevenue','parentPretax','cost','engineering','selling','admin','other','parentNetIncome','parentOperatingCash','parentCapex','parentCash'];
+// Keep the reviewed teaching example byte-stable. Node 22 and 24 can differ
+// in the last bit of (1 + rate) ** year. Recalculate and check every field.
+const illustration=JSON.parse(readFileSync(new URL('./illustration.json',import.meta.url),'utf8'));
+export function checkedIllustration(sample=illustration){
+ const results=costEngine.run(costEngine.example);
+ if(!isDeepStrictEqual(sample.inputs,costEngine.example) ||
+    !isDeepStrictEqual(Object.keys(sample.results).sort(),Object.keys(results).sort()))
+  throw Error('Review the cost illustration inputs and output fields');
+ const discounted=new Set(['presentCost','presentOther','net','equalAnnual']);
+ for(const [key,value] of Object.entries(results)){
+  const published=sample.results[key];
+  const tolerance=discounted.has(key)?1e-9:0; // absolute currency units
+  if(!Number.isFinite(value)||!Number.isFinite(published)||Math.abs(value-published)>tolerance)
+   throw Error('Review the cost illustration result: '+key);
+ }
+ return sample;
+}
 export function downloads(){
  const study=buildStudy(),files=new Map();
  function put(name,value){files.set(root.slice(1)+'data/'+name,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
@@ -22,7 +41,7 @@ export function downloads(){
  put('schema.json',schema);
  put('segment.json',finance);
  put('sources.json',sources);
- put('illustration.json',{label:'Fictional example. No supplier price.',currency:'EUR',inputs:costEngine.example,results:costEngine.run(costEngine.example)});
+ put('illustration.json',checkedIllustration());
  put('request.txt',['Request for quotation · draft for review','',...offerFields.map(([name,t])=>name+'\n[Open · '+t+']\n'),'Requested reply',...termsList.map(t=>'- '+t)].join('\n')+'\n');
  put('tasks.csv',csv([['Task ID','Organisation','Site','Market','Activity','Task','Model','Status at source','Provenance','Field','Account and limits','Sources','Next test proposed by whyhumanoid','Checked'],...cases.flatMap(r=>r.facts.map(([v,ids],i)=>[r.id,r.org,r.site,r.country,r.task,r.title,r.model,r.stage,r.evidence,fieldNames[i],v,refs(ids),r.test,date]))]));
  put('models.csv',csv([['Name','Controller or earlier specification','Rated kg','Extended kg with conditions','Nominal reach mm','Repeatability plus-minus mm','Note','Sources','Checked'],...arms.map(v=>[v.model,v.controller,v.kg,v.extendedKg,v.reachMm,v.repeatMm,v.note,refs(v.refs),date])]));

@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import calc from '../../assets/universal-robots/cost-engine.js';
 import {validate} from '../decision-research/model.mjs';
 import {buildStudy,csv} from './study.mjs';
-import {universalPages,universalPaths} from './index.mjs';
+import {universalPages,universalPaths,checkedIllustration} from './index.mjs';
 import {arms} from './hardware.mjs';
 import {chapters,cases,byId,media,finance,contracts,label,directory,sources,stats,totalSources,url,base,root} from './kit.mjs';
 const a=calc.example;
@@ -109,4 +109,20 @@ test('a shortfall, missing data or impossible shift cannot yield savings',()=>{
  assert.equal(calc.run({...a,discount:0}).net,b.alternative-b.total);
  assert.ok(Math.abs(calc.run({...a,otherAnnual:b.equalAnnual}).net)<1e-7);
  assert.match(csv([['=123',-4,'  +cell']]),/'=123.*"-4".*'  \+cell/);
+});
+
+test('the published illustration agrees with the calculator across runtimes',()=>{
+ const sample=JSON.parse(files.get(root.slice(1)+'data/illustration.json'));
+ assert.deepEqual(sample.inputs,calc.example);
+ assert.equal(sample.currency,'EUR');
+ assert.equal(sample.label,'Fictional example. No supplier price.');
+ const verify=(diff)=>checkedIllustration({...sample,results:{...sample.results,...diff}});
+ assert.doesNotThrow(()=>verify({net:sample.results.net+1e-10}));
+ for(const diff of [{net:sample.results.net+1e-8},{presentCost:null},{capacity:sample.results.capacity+1e-10},{hours:NaN},{newField:0}]){
+  assert.throws(()=>verify(diff),/Review the cost illustration/);
+ }
+ const missing=structuredClone(sample);
+ delete missing.results.net;
+ assert.throws(()=>checkedIllustration(missing),/output fields/);
+ assert.throws(()=>checkedIllustration({...sample,inputs:{...sample.inputs,demand:1}}),/inputs/);
 });
