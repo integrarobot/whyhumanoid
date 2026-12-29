@@ -81,3 +81,8 @@
  .ir .ir-site>summary strong{font-size:17px}
  .ir .ir-site-box{padding:12px}
 }
+
+.ir .ir-story-anchor{display:block;scroll-margin-block-start:140px}
+.ir .ir-story-anchor:not(:target)+noscript{display:none}
+.ir #text-registers .ir-obs,.ir .ir-story-anchor+noscript .ir-obs{border-top:1px solid var(--line);overflow-wrap:anywhere}
+.ir #text-registers a{overflow-wrap:anywhere}

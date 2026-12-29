@@ -8,6 +8,7 @@ import { componentsCore } from './export-components.mjs';
 import { FILTER_ROLES, PRODUCT_ROLES, productRole, isCompositeMaker, hasRole, INTEGRATOR_SCOPES, makerState, directoryData, makerCountry, providerCountry } from './company-roles.mjs';
 import { readerLimits } from './companies-view.mjs';
 import '../assets/companies-core.js';
+import './company-studies/test.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');

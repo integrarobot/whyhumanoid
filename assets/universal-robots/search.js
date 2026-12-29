@@ -3,9 +3,9 @@
  'use strict';
  const {one,all,esc:e,url,renderList,exportCSV}=window.ResearchUI;
  const data=window.urData;
- const paths=all('.ir-nav > div > a').slice(0,-1).map(a=>a.href);
+ const paths=new Map(all('#ir-top [data-route-key]').map(a=>[a.dataset.routeKey,a.href]));
  function link(dst,text){
-   const [key,anchor]=dst.split('#'),href=paths[data.keys.indexOf(key)];
+   const [key,anchor]=dst.split('#'),href=paths.get(key);
    return `<a href="${e(href+'#'+anchor)}">${e(text)}</a>`;
  }
  if(data.lookup){

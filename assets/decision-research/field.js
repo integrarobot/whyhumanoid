@@ -1,4 +1,12 @@
 (function(D){'use strict';
+// Preserve the original research file while keeping the on-screen wording
+// identical in the interactive and plain-text hospital readers.
+function readerLimit(c){
+ return c.id==='devon-wonford'
+   ? c.limitations.replace('Do not infer that every earlier unit is da Vinci.','The source does not identify every earlier unit as a da Vinci system.')
+   : c.limitations;
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={readerLimit};return;}
 const {one,all,esc:e,fmt:f,norm,url,save,exportCSV,table,numbers,renderList}=window.ResearchUI;
 const {db,st,directories,trials}=D;
 const catalogue=Object.fromEntries(db.sources.map(s=>[s.id,s]));
@@ -47,7 +55,7 @@ const siteView=g=>{
  ${siteBreakdown(g,cs)}
  <div class="ir-refs"><a href="${profileHref(g.id)}">Link to this hospital ↗</a>${[...new Set(cs.flatMap(x=>D.stories.filter(s=>s.links.includes(x.id))))].map(s=>`<a href="#history-${s.id}">${e(s.question)} ↗</a>`).join('')}</div>
  ${cs.map(c=>`<div class="ir-site-record"><div><p class="ir-k">${e(c.observedPeriod)}</p><b>${e(cap(c.stage))}</b><p class="ir-fine">${e(model(c))} · ${e(cap(c.status))}</p></div>
- <div><b>${e(c.scope.task)}</b><p>${e(c.assertion)}</p><p class="ir-fine">${e(c.limitations)}</p><div class="ir-refs"><a href="#record-${c.id}">Evidence and next check ↗</a>${c.sourceIds.map(id=>url(catalogue[id].url,catalogue[id].publisher)).join('')}</div></div></div>`).join('')}</details>`;
+ <div><b>${e(c.scope.task)}</b><p>${e(c.assertion)}</p><p class="ir-fine">${e(readerLimit(c))}</p><div class="ir-refs"><a href="#record-${c.id}">Evidence and next check ↗</a>${c.sourceIds.map(id=>url(catalogue[id].url,catalogue[id].publisher)).join('')}</div></div></div>`).join('')}</details>`;
 };
 const zSite=one('[data-search="facilities"]');
 const siteSignals=all('select',zSite)[1];
@@ -78,7 +86,7 @@ function compare(){
  el.hidden=!rows.length;
  el.innerHTML=!rows.length?'':`<div class="ir-result"><p class="ir-k">${rows.length} of 3 selected</p><h3>Compare the evidence</h3>${rows.length===1?'<p>Add another entry. Your selection stays while you filter.</p>':''}${table(['Record',...rows.map(c=>e(c.scope.entity))],[
    ['Scope',c=>[c.scope.country,cap(c.scope.level),c.observedPeriod].join(' · ')],
-   ['Platform',model],['Reported figures',boxMetrics],['Milestone',c=>cap(c.stage)],['Use',c=>c.scope.task],['Observation',c=>c.assertion],['Limits',c=>c.limitations],['Next evidence',c=>c.nextEvidence]
+   ['Platform',model],['Reported figures',boxMetrics],['Milestone',c=>cap(c.stage)],['Use',c=>c.scope.task],['Observation',c=>c.assertion],['Limits',readerLimit],['Next evidence',c=>c.nextEvidence]
  ].map(([label,fn])=>[label,...rows.map(c=>fn===boxMetrics?fn(c):e(fn(c)))]).concat([['Sources',...rows.map(c=>c.sourceIds.map(id=>url(catalogue[id].url,catalogue[id].publisher)).join('<br>'))],['Selection',...rows.map(c=>`<button class="ir-btn" type="button" data-remove="${c.id}">Remove</button>`)]]),'Side by side · different durations, markets and bundles are preserved','evidence-compare')}
  <div class="ir-actions"><button type="button" class="ir-btn" id="compare-csv">Export comparison</button><button type="button" class="ir-btn" id="compare-clear">Clear selection</button></div></div>`;
  if(!rows.length)return;
@@ -90,7 +98,7 @@ const CaseList=renderList('field',{items:db.claims,fields:[c=>c.scope.country,c=
  view:rows=>rows.map(c=>`<article class="ir-hit ir-obs" id="record-${c.id}">
  <div class="ir-dateline"><p class="ir-k">${e([c.scope.country,c.observedPeriod,cap(c.stage)].join('  ·  '))}</p><button type="button" class="ir-btn" data-choose="${c.id}" aria-label="Compare ${e(c.scope.entity+' · '+c.scope.task)}">Compare +</button></div>
  <h3>${e(c.scope.entity)}</h3><p class="ir-byline">${e([model(c),c.scope.task].join('  /  '))}</p>
- <p>${e(c.assertion)}</p>${c.episode?`<p class="ir-fine">${e(c.episode.unit)} · ${c.episode.step?'Step '+c.episode.step:'Account'} · ${e(c.episode.label)} · <a href="#lookup=field&q=${e(c.episode.id)}">See the episode ↗</a></p>`:''}<p><strong>Limit.</strong> ${e(c.limitations)}</p>
+ <p>${e(c.assertion)}</p>${c.episode?`<p class="ir-fine">${e(c.episode.unit)} · ${c.episode.step?'Step '+c.episode.step:'Account'} · ${e(c.episode.label)} · <a href="#lookup=field&q=${e(c.episode.id)}">See the episode ↗</a></p>`:''}<p><strong>Limit.</strong> ${e(readerLimit(c))}</p>
  <details class="ir-reference"><summary>Evidence, measures and next check</summary><p>${e(cap(c.scope.level)+' · '+cap(c.kind)+' · '+cap(c.status)+' · As of '+c.asOf)}</p>
  ${c.metrics.length?boxMetrics(c):''}
  <p><strong>Decision.</strong> ${e(c.decision)}</p><p><strong>Check next.</strong> ${e(c.nextEvidence)}</p>${src(c)}${related(c)}
@@ -128,7 +136,7 @@ function story(id,scroll=false){
  storyBox.innerHTML=`<article class="ir-story" data-history="${s.id}"><p class="ir-k">${pos+1} / ${options.length} · ${e(s.topic)} · ${e(s.market)}</p><h3>${e(s.title)}</h3><h4>${e(s.question)}</h4><p>${e(s.lesson)}</p>
   <div class="ir-cross"><a href="#history-${s.id}">Link to this history</a><button type="button" class="ir-btn" id="export-story">Export ${c.length} observations</button><span>${n} source ${n===1?'record':'records'}</span></div>
   <ol>${c.map(x=>`<li><div><p class="ir-k">${e(x.observedPeriod)}</p><p class="ir-fine">${e(cap(x.stage))} · ${e(cap(x.scope.level))}</p></div><div><b>${e(x.scope.entity)} / ${e(model(x))}</b>
-  <p>${e(x.assertion)}</p><p class="ir-fine">${e(x.limitations)}</p><div class="ir-refs"><a href="#record-${x.id}">Inspect observation ↗</a>${x.sourceIds.map(k=>url(catalogue[k].url,catalogue[k].publisher)).join('')}</div></div></li>`).join('')}</ol>
+  <p>${e(x.assertion)}</p><p class="ir-fine">${e(readerLimit(x))}</p><div class="ir-refs"><a href="#record-${x.id}">Inspect observation ↗</a>${x.sourceIds.map(k=>url(catalogue[k].url,catalogue[k].publisher)).join('')}</div></div></li>`).join('')}</ol>
   <p class="ir-fine"><b>Next evidence to seek</b> ${e(c.at(-1).nextEvidence)}</p></article>`;
  one('#export-story').onclick=()=>extract(c);
  if(scroll)one('#histories').scrollIntoView({block:'start'});
@@ -207,4 +215,4 @@ fukuInputs.forEach(i=>i.addEventListener('input',fukuyama));
 for(const [id,values] of Object.entries({base:[254,650000,350000,0],roll:[150,650000,350000,0],omit:[254,650000,350000,125000],none:[254,0,350000,0]}))fuku(id).addEventListener('click',()=>{fukuInputs.forEach((v,i)=>{v.value=values[i]});fukuyama()});
 fukuyama();
 
-})(window.irData.hospitalStudy);
+})(typeof window==='undefined'?null:window.irData.hospitalStudy);

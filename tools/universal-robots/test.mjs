@@ -10,7 +10,9 @@ import {universalPages,universalPaths,checkedIllustration} from './index.mjs';
 import {arms} from './hardware.mjs';
 import {chapters,cases,byId,media,finance,contracts,label,directory,sources,stats,totalSources,url,base,root} from './kit.mjs';
 const a=calc.example;
-const files=universalPages({page:({body,tail,head})=>head+body+tail,crumbs:()=>'',assetVersion:()=>1});
+const files=universalPages({
+ companyOverview:path=>readFileSync(new URL('../..'+path+'index.html',import.meta.url),'utf8'),
+ page:({body,tail,head})=>head+body+tail,crumbs:()=>'',assetVersion:()=>1});
 test('all chapter links, referenced fragments and downloads resolve locally',()=>{
  assert.equal(chapters.length,14);
  for(const path of universalPaths){
@@ -20,7 +22,7 @@ test('all chapter links, referenced fragments and downloads resolve locally',()=
   assert.equal(ids.length,new Set(ids).size);
   for(const [,link]of html.matchAll(/href="([^"]+)"/g)){
    const u=new URL(link.replaceAll('&amp;','&'),'https://whyhumanoid.com'+path);
-   if(u.hostname!=='whyhumanoid.com'||!u.pathname.startsWith(root))continue;
+   if(u.hostname!=='whyhumanoid.com'||(!u.pathname.startsWith(root)&&!u.pathname.startsWith(url())))continue;
    const dest=files.get(u.pathname.slice(1)+(u.pathname.endsWith('/')?'index.html':''));
    assert.ok(dest,link);
    if(u.hash&&!u.hash.startsWith('#lookup='))assert.ok(dest.includes('id="'+u.hash.slice(1)+'"'),link);

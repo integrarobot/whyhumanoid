@@ -1,9 +1,11 @@
+import {childPath} from '../company-studies/profile.mjs';
 import {readFileSync} from 'node:fs';
 import {h,studyNavigation} from '../decision-research/kit.mjs';
 export {h,fmt,num,kicker,dl,intro,section,jumpbar,note,fine,detail,table,tile,cards,callouts,rows,bullets,search,graph} from '../decision-research/kit.mjs';
 const read=k=>JSON.parse(readFileSync(new URL(k+'.json',import.meta.url),'utf8'));
 export const cases=read('cases'),sources=read('sources'),directory=read('directory'),contracts=read('contracts'),media=read('media'),finance=read('segment');
 export const totalSources=new Set([...Object.values(sources),...directory].map(v=>v.url)).size;
+// Frozen export namespace. URLs in shared CSV files remain valid.
 export const root='/research/universal-robots/',base='/assets/universal-robots/',date='2026-12-29';
 export const chapters=[
  ['','Overview','Inside Universal Robots','Follow one part through a machine shop. Evaluate the UR5 and its successors, the cost of the cell and the evidence behind the investment.'],
@@ -23,9 +25,9 @@ export const chapters=[
 ];
 export const url=(id='')=>{
  if(!chapters.some(([k])=>k===id))throw Error('Unknown chapter '+id);
- return root+(id?id+'/':'');
+ return childPath('universal-robots',id);
 };
-export const {ribbon,navbar}=studyNavigation('Universal Robots',chapters,url);
+export const {ribbon}=studyNavigation(chapters,url);
 export const go=(id,label,style='',anchor='')=>`<a class="ir-go ${style}" href="${url(id)}${anchor}">${h(label)} <span aria-hidden="true">↗</span></a>`;
 export const jump=(id,label,anchor='')=>`<a href="${url(id)}${anchor}">${h(label)}</a>`;
 export const byId=id=>{

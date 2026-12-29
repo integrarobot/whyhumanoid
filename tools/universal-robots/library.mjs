@@ -60,7 +60,7 @@ export function method(){
  ['What is the denominator?','Accepted parts per scheduled shift and per paid hour.','Eligible patients, completed cases and follow-up coverage.','Successful deliveries per staffed hour and per route.'],
  ['What could overturn the decision?','Rejections, extra attendance or an unsupported machine.','Poor outcomes, cost or insufficient eligible volume.','Hidden teleoperation, safety interventions or poor availability.']
  ],'Examples of evaluation questions. No performance is assumed.')+
- fine('Keep task, organisation, site, version, intervention, result and reporting source distinct. '+jump('cnc','Follow the CNC example.')+' · <a href="/research/intuitive-surgical/method/">The shared method in Inside Intuitive</a>'))+
+ fine('Keep task, organisation, site, version, intervention, result and reporting source distinct. '+jump('cnc','Follow the CNC example.')+' · <a href="/companies/intuitive-surgical/method/">The shared method at Intuitive Surgical</a>'))+
  section('sample','How to read the counts','The public material favours successful applications. The sample was chosen for specific operational questions and gives no estimate of success or incidence.',
  dl([
   ['Projects',`${cases.length} tasks at ${stats.operators} organisations across ${stats.countries} identified countries plus a North American record without a country. Ten CNC records include a planned pairing. Other records cover assembly, inspection, finishing, machine service, logistics and a software trial.`],
@@ -82,7 +82,7 @@ export function method(){
   ['02 / Check','Attach a source to each observation','Keep the original wording accessible by link. Identify who selected the speaker. Record dates, coverage and the source’s commercial role. Group repeated accounts before assessing independence.'],
   ['03 / Decide','Name the next piece of evidence','For an order, seek delivery and acceptance. For a claimed rate, obtain a comparable shift log. For a labour claim, reconcile paid hours. For a listed parent, reconcile the reporting perimeter.'],
   ['04 / Revisit','Separate change from duplication','Revisit after a software change, product change, reported incident, new filing or follow-up. Retain the earlier event. Transfer the question to the next sector and measure its own result.']
- ])+fine(`The exported study uses the same validator and source roles as <a href="/research/intuitive-surgical/method/#workbench">the research workbench</a>. Its metrics array covers selected numeric examples. Remaining figures are preserved in the attributed text fields.`))+
+ ])+fine(`The exported study uses the same validator and source roles as <a href="/companies/intuitive-surgical/method/#workbench">the research workbench</a>. Its metrics array covers selected numeric examples. Remaining figures are preserved in the attributed text fields.`))+
  section('files','Download the evidence','The files contain the selection, our field notes and source links. Original publications and footage remain with their publishers.',
  dl([
  ['Work and evidence',download('tasks.csv','All tasks by field')+' · '+download('study.json','Study JSON')+' · '+download('schema.json','Schema 1.2')+' · '+download('shift-log.csv','Blank shift log')],

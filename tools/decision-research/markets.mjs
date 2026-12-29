@@ -93,7 +93,7 @@ const jp=()=>{const {ise,programmes}=japan;
    ['Shibukawa Medical Center','Colorectal and gastric services started eighteen months apart. Confirm the facility name against the roster’s longer wording.',jump('hospitals','Two pathways','#history-shibukawa')],
    ['Kurosawa','An Xi arrived in March 2022 and the new service started in June after over 150 laparoscopic procedures.',caseRef('kurosawa-intro','Comparator experience')],
    ['Hidaka','The operator describes prostate and kidney activity. The cited departmental text gives no robotic utilisation rate.',caseRef('hidaka-service','Service scope')]
-  ],'Selected cross-checks against operator material. Do not assume that a teaching affiliation means trainees can independently use the console.')+
+  ],'Selected cross-checks against operator material. A teaching affiliation alone cannot establish that trainees have permission to use the console independently.')+
   `<div class="ir-actions">${source('jaulist','All regional training lists')}${download('japan-training','Download the 119 document references')}</div>`)+
  section('isesaki','Which cases filled the extra room?','Isesaki Municipal Hospital started with a da Vinci Si in September 2014. New surgical indications and wider insurance coverage accompanied the move to Xi and X in June 2021. Its public table lets us test whether growth came from the original indication.',
   `<div class="ir-split">${graph('Annual robotic volume at Isesaki',presented.map(([y,n])=>[y,n]),'Reported operations · 2014 to 2025')}<div>${dl([
@@ -133,7 +133,7 @@ export function marketView(){
   detail('Reconciliation','Inspect registrations by cohort and model',
    table(['2024 → 2025','Identifiers','Start','End','Net','S','Si','Xi','X','SP','5'],byScope(bridgeRows),'Change in declared quantities. Platform columns show net differences.')+
    table(['2023 → 2024','Identifiers','Start','End','Net','S','Si','Xi','X','SP','5'],byScope(priorRows),'A prior transition with one disappearing identifier. The same hospital label reappears with a different identifier.')+
-   fine('For 2023–25 the comparison uses exact matching of provider identifiers as published. We keep the original identifiers private and assign local reference keys. For 2021–22, the displayed group uses the same Korean name and region where possible. Do not infer identity or continuity from a name alone. An earlier Severance label is separate.'))+
+   fine('For 2023–25 the comparison uses exact matching of provider identifiers as published. We keep the original identifiers private and assign local reference keys. For 2021–22, the displayed group uses the same Korean name and region where possible. A matching name alone cannot establish identity or continuity. An earlier Severance label is separate.'))+
   detail('Source audit','How do we get 217 rather than 218?',
    table(['Year','All source rows','Category rows','Category units','Linked rows','Linked units','Permit-only units'],totals.map(r=>[r[0],fmt(r[1]),r[3],r[2],r[4],r[6],r[8]]),'The search begins with the surgical robot category D21900. Rows can report more than one device.')+
    rows([

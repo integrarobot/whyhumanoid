@@ -1,14 +1,16 @@
+import {disclose} from '../company-studies/profile.mjs';
 import {h,kicker,dl,intro,section,jumpbar,note,fine,table,tile,cards,callouts,rows,search,chapters,date,cases,directory,media,stats,interested,go,jump,project,byId,place,refs,label,ref,lines,fieldNames,download,picture,results,split,totalSources} from './kit.mjs';
 export function overview(){
- return `<header class="ir-hero"><div>${kicker('Industrial automation  /  Field study 02')}
- <h1>Inside<br><em>Universal</em><br>Robots</h1>
+ return `<header class="ir-hero cs-case-intro"><div>${kicker('Industrial automation  /  Field study 02')}
+ <h2>Should the lathe run at night?</h2>
  <p class="ir-lead">A machine shop can sell more parts than it makes. The lathe stands idle at night. Should the owner buy a robot, hire for the third shift or change how the machine is fed?</p>
  <div class="ir-actions">${go('cnc','Follow the part','primary')}${go('cases','Explore the projects')}</div></div>
- ${picture('photo3',true)}</header>`+
+ </header>`+
  callouts([[stats.operators,'Organisations','Across '+stats.countries+' named countries and one regional record.'],[cases.length,'Tasks reviewed',stats.running+' in production at the time described.'],[stats.direct,'Operator sources','Includes one plan, one research task and Linatex repeating UR’s text.'],[directory.length,'Case pages','English manufacturer directory. A separate discovery index.']])+
  section('find','Search the study','Find a job, company, component, destination or source. Try “gripper”, “CNC”, “UR5e” or “Teradyne”.',
  search('find','Search by keyword','Part, company, market or model',['Collection'])+results('find')+
  `<noscript><p>Search needs JavaScript. All projects and chapter links are readable below or in the ${jump('cases','project register')}.</p></noscript>`)+
+ disclose('From part to production','Buyer questions, two projects and a guide to all 13 chapters')+
  section('decide','Where would you start?','The workpiece, the cost of the cell and the accounts of the manufacturer answer different questions.',
  cards([
   tile('Factory manager','Which operation is worth changing?','Look at the order book, the work between two cuts and the number of times a person returns to the machine. Then decide which alternatives deserve a trial.',go('cnc','Compare machine shops')),
@@ -22,6 +24,7 @@ export function overview(){
   ['Michigan · UR5e','JC Gibbons tried a loaned arm before investing. The public adviser lists $80,000 including integration. '+project('gibbons','Read what the bill covers.'),'gibbons','jgnist']
  ])),note('The question for a second quote','Give the supplier another part number, chosen by the machinist. Find out who can change the cell, how much the change costs and when the next batch can ship. '+jump('buying','Use the same test for each offer.'))))+
  section('read','Read by chapter','Start with a decision, then follow it to the account, drawing, award or filing behind it.',`<ol class="ur-index">${chapters.slice(1).map(([id,name,title,desc],i)=>`<li><span>${String(i+2).padStart(2,'0')} / ${h(name)}</span><div>${jump(id,title)}<p>${h(desc)}</p></div></li>`).join('')}</ol>`)+
+ '</details>'+
  note('What the numbers cover',`${totalSources} distinct source URLs across the selected records and the manufacturer directory. The project sample is purposive. It cannot establish the size, utilisation or results of the installed fleet. ${jump('method','How we counted.')}`);
 }
 
@@ -62,7 +65,7 @@ export function cnc(){
  tile('Keep the current process','The machine already runs when needed','Try a better fixture, a bar feeder, a larger tray, a change in shifts or subcontracting. A short repeat job may pay for a dedicated loader before a flexible arm.'),
  tile('Fund a witnessed trial','Attendance limits output','Choose an ordinary lot and a difficult one. Time the entire shift. Ask a trained employee to show a permitted recovery and a change of part number. Charge their time to the project.'),
  tile('Hold the order','Demand or recovery is unclear','A run with no operator present has little value if the first fault stops the shift. Resolve safe access, spare parts and responsibility for rejected loads before signing.')
- ])+fine(jump('costs','Compare capacity, cash and cost per accepted unit.')+' '+jump('operations','Who is authorised to restart the cell?')))+
+ ])+'<div class="ir-cross">'+jump('costs','Compare capacity, cash and cost per accepted unit.')+jump('operations','Who is authorised to restart the cell?')+'</div>')+
  section('neighbours','EVCO serves machines too','The DeForest project helps explain how to automate a handoff. Its published examples concern polymer printers, gearboxes and packaging.',
  rows(['evco-print','evco-assembly','evco-pack'].map(id=>{const r=byId(id);return [r.task,r.title,h(r.facts[1][0]),`<p class="ur-ask">${project(id,r.model+' · See evidence and limits')}</p>`]}))+refs('evco','evadd','ft'));
 }

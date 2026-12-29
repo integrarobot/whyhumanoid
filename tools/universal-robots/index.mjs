@@ -1,10 +1,11 @@
+import {writeChapter} from '../company-studies/profile.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
 import {schema} from '../decision-research/model.mjs';
 import costEngine from '../../assets/universal-robots/cost-engine.js';
 import {base as shared} from '../decision-research/kit.mjs';
-import {h,root,url,chapters,date,base,navbar,ribbon,fine,jump,sources,contracts,cases,finance,media,fieldNames,byId,place,label,totalSources} from './kit.mjs';
+import {h,root,url,chapters,date,base,ribbon,fine,jump,sources,contracts,cases,finance,media,fieldNames,byId,place,label,totalSources,picture,stats} from './kit.mjs';
 import {buildStudy,csv} from './study.mjs';
 import {overview,cnc,projects,voices,images} from './shop.mjs';
 import {arms,models,tooling} from './hardware.mjs';
@@ -14,7 +15,7 @@ import {orders,investment} from './capital.mjs';
 import {buildIndex,records,siteCases,library,method} from './library.mjs';
 const render={'':overview,cnc,cases:projects,models,cell:tooling,buying,operations,costs,contracts:orders,voices,media:images,investment,library,method};
 export const universalPaths=chapters.map(([key])=>url(key));
-export const universalLink=(slug='',title='Inside Universal Robots · From the first UR5 to a working cell',anchor='')=>`<p class="co-news-jump"><a href="${h(url(slug)+anchor)}">${h(title)} ↗</a></p>`;
+export const universalLink=(slug='',title='Universal Robots · From the first UR5 to a working cell',anchor='')=>`<p class="co-news-jump"><a href="${h(url(slug)+anchor)}">${h(title)} ↗</a></p>`;
 const refs=keys=>keys.map(k=>label(k).url).join(' | ');
 const columns=['year','q','period','end','filed','segment','revenue','pretax','parentRevenue','parentPretax','cost','engineering','selling','admin','other','parentNetIncome','parentOperatingCash','parentCapex','parentCash'];
 // Keep the reviewed teaching example byte-stable. Node 22 and 24 can differ
@@ -60,15 +61,15 @@ export function downloads(){
  return files;
 }
 const digest=s=>createHash('sha256').update(s).digest('hex').slice(0,10);
-export function universalPages({page,crumbs,assetVersion}){
+export function universalPages(ctx){
+ const {assetVersion}=ctx;
  const files=downloads();
  const views=chapters.map(([k])=>render[k]());
  const keys=chapters.map(([key])=>key);
  const scripts={'':[{lookup:buildIndex(views),keys},'search'],models:[{arms},'local'],buying:[null,'local'],costs:[null,'cost-engine','local'],library:[{refs:records,pages:siteCases,keys},'search']};
  const file=u=>u+'?v='+assetVersion(u.slice(1));
  const script=u=>`<script defer src="${u}"></script>\n`;
- for(const [i,[key,name,title,description]] of chapters.entries()){
-   const path=url(key);
+ for(const [i,[key]] of chapters.entries()){
    const head=[shared+'study.css',base+'plant.css'].map(f=>`<link rel="stylesheet" href="${file(f)}">\n`).join('');
    let tail=script(file(shared+'interaction.js'))+script(file(base+'reading.js'));
    const [data,...programs]=scripts[key]||[];
@@ -78,12 +79,15 @@ export function universalPages({page,crumbs,assetVersion}){
     files.set(name.slice(1),src);tail+=script(name+'?v='+digest(src));
    }
    for(const p of programs)tail+=script(file(base+p+'.js'));
-   const trail=[['/','whyhumanoid'],['/research/','Research'],...(key?[[root,'Universal Robots'],[null,name]]:[[null,'Universal Robots']])];
-   const body=crumbs(trail)+`<article class="ir ur" data-chapter="${key||'overview'}">${navbar(key)}
+   const article=`<article class="ir ur" data-chapter="${key||'overview'}">
 ${views[i]}
 ${ribbon(key)}
 ${fine('Independent research by whyhumanoid · Checked '+date+' · '+jump('method','Scope and limits')+' · '+jump('library','Source library'))}</article>`;
-   files.set(path.slice(1)+'index.html',page({title:`${key?name+' | Universal Robots':title} · whyhumanoid`,description,path,body,section:'reports',wide:true,head,tail,type:'article'}));
+   writeChapter(ctx,files,{slug:'universal-robots',chapters,key,article,head,tail,
+     lead:'Which job should a machine shop automate? Compare the UR5, UR5e and other arms, the tooling around them and the cost of each accepted part.',
+     stats:[[stats.operators,'Organisations','cases'],[cases.length,'Project tasks','cases'],[stats.direct,'Projects named by operators','method','#sample']],
+     cover:key?'':`<div class="ir ur cs-cover">${picture('photo3',true)}</div>`
+   });
  }
  return files;
 }
