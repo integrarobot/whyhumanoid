@@ -116,7 +116,7 @@ export const visibleAttempt = (a) => ({ index: a.index, action: a.action, measur
 
 export function observe(task, history, { attemptsLeft }) {
   return {
-    kind: 'observation', taskId: task.id, template: ID, title: task.title, purpose: task.purpose,
+    kind: 'observation', template: ID, title: task.title, purpose: task.purpose,
     visible: { ...task.params }, actionSpace: task.actionSpace, acceptance: task.acceptance,
     budget: { attempts: task.budget.attempts, attemptsLeft }, history,
   };
