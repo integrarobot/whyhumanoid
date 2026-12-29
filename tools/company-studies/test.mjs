@@ -190,7 +190,11 @@ test('every Optimus reference is used, every action is qualified and every CSV i
  assert.equal(ref('agm24tx').type,'Transcript aid');
  assert.ok(text.includes('That version cannot be established from the update alone.'));
  assert.ok(anchors.get(url()).has('tesla-optimus-internal-battery'));
- for(const page of [18,19])assert.ok(read(url('media')).includes('href="'+ref('q226').url+'#page='+page+'"'));
+ const fremont=read(url('media')).split('id="fremont"')[1].split('</section>')[0];
+ for(const page of [18,19])assert.ok(fremont.includes('href="'+ref('q226').url+'#page='+page+'"'));
+ assert.ok(fremont.includes('href="'+url('sources')+'#ref-q226"'));
+ assert.ok(fremont.includes('href="'+url('manufacturing')+'#lines"'));
+ assert.match(ref('q226').scope,/intended for training/);
  assert.equal(ref('hand').accessed,'2026-12-07');
  assert.equal(ref('sec-q3').accessed,'2026-12-29');
  assert.equal(sources.filter(s=>s.type==='Recruitment'&&s.access==='Indexed vacancy details').length,8);
