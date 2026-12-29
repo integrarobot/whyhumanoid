@@ -32,7 +32,22 @@ is given for that first send. Neither the tests nor this PR send anything.
 ## The ready edition, version 1
 
 A strict JSON object: no unknown field. Every field is required except `intro`, `glance`, `intake_id`,
-`product_update` and `lead_media` (the last two have their own sections below).
+`editorial_note`, `product_update` and `lead_media`.
+
+An optional `editorial_note` is one first-party editorial announcement, separate from the six
+sector-news topics and their story/catalogue counts. It contains exactly `title`, `summary`, `url`
+and `link_label`. Text follows the same escaping/injection rules; the summary is at most1,000
+characters and its public HTTPS CTA may point outside whyhumanoid (for example to Product Hunt).
+Credentials and signed-access query parameters are refused. The note appears once after the intro,
+before the glance and news, with a matching linked block in the sent News projection. The final
+`product_update` remains last before the footer. Content and URL are included in the frozen digest
+and provider readback. Editions without a note retain identical email and public-render bytes.
+
+The private editorial entry point matches the exact note to an approved request. Dated announcements
+may require a separate live-event receipt before ready, draft or schedule; a scheduled event is not
+active. Status and truthful recording of sent historical editions remain available. No key, audience,
+calendar, contact endpoint or send time changes for editorial notes;14:00 Europe/Madrid remains the
+weekday send time. An optional-field capability alone does not establish approval, activation or a send.
 
 ```json
 {

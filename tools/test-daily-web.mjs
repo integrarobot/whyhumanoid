@@ -94,6 +94,21 @@ test('a sent product update survives public projection without becoming another 
   const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
 });
 
+test('a sent editorial note retains its exact public copy and link without becoming a news or catalogue item', () => {
+  const note = { title: 'Launching on Product Hunt', summary: 'A reviewed first-party editorial announcement.', url: 'https://www.producthunt.com/products/whyhumanoid?launch=whyhumanoid', link_label: 'Explore whyhumanoid on Product Hunt' };
+  const p = packet('2026-12-29', e => { e.editorial_note = note; });
+  const record = publish(p); assert.deepEqual(record.edition.editorial_note, note);
+  const html = renderDailyWeb(record);
+  assert.equal(dailyNewsGroup(record).items.length, 2);
+  assert.equal((html.match(/data-daily-story=/g) ?? []).length, 2);
+  assert.equal(html.split(note.summary).length - 1, 1);
+  assert.ok(html.includes('href="' + note.url + '"'));
+  assert.ok(html.indexOf('id="editorial-note"') < html.indexOf('class="dp-lead"'));
+  assert.ok(html.indexOf('id="product-update"') > html.indexOf('class="dp-lead"'));
+  const changed = structuredClone(p); changed.e.editorial_note.summary += ' Changed'; assert.throws(() => publish(changed));
+  const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
+});
+
 test('sent lead media is projected exactly, shown once in the lead as a linked still, and is not another story', () => {
   const media = { type: 'video', image_url: 'https://pbs.twimg.com/amplify_video_thumb/1234567890/img/SyntheticPoster_1.jpg', url: 'https://x.com/synthetic/status/1234567890', alt: 'Synthetic "bench" view.', credit: 'Synthetic Lab', credit_url: 'https://x.com/synthetic', width: 2000, height: 720 };
   const p = packet('2026-12-22', (e) => { e.lead_media = { ...media }; });
