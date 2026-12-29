@@ -1,0 +1,787 @@
+{
+  "date": "2026-12-29",
+  "records": [
+    {
+      "id": "wuhan",
+      "category": "Humanoid",
+      "market": "China",
+      "robot": "Two R&D humanoids",
+      "company": "PICC · Wuhan Huagong incubator",
+      "type": "Reported policy",
+      "risks": [
+        "Damage"
+      ],
+      "pricing": "Reported payment",
+      "cost": "≈ CNY 5,000 / year",
+      "limit": "Up to CNY 500,000 per robot",
+      "excess": null,
+      "scope": "In November 2025 the buyer reported paying just under CNY 5,000 per unit for one year of physical damage protection on two research robots.",
+      "gap": "The model was not identified. This is not a G1 rate or a quotation for rentals.",
+      "source": "https://news.hubeidaily.net/pc/c_4826533.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "automower",
+      "category": "Lawn care",
+      "market": "Germany",
+      "robot": "Husqvarna Automower",
+      "company": "HanseMerkur · Automower Protect",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft"
+      ],
+      "pricing": "Published rate",
+      "cost": "From €19.90 / year",
+      "limit": null,
+      "excess": "10% for theft or total loss with private-use exceptions",
+      "scope": "Theft, vandalism, storm, hail, fire and lightning including power surges. The starting price is for a privately used Aspire R4. See selected models under Prices.",
+      "gap": "Registered machines in Germany, normally purchased within two years. No general breakdown promise. Smaller losses generally have no deductible.",
+      "source": "https://www.hansemerkur.de/angebot/husqvarna/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "ping-an",
+      "category": "Humanoid",
+      "market": "China",
+      "robot": "Unitree G1",
+      "company": "Ping An P&C · Hubei",
+      "type": "Reported policy",
+      "risks": [
+        "Liability",
+        "Product",
+        "Cyber"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "CNY 2.2m reported total",
+      "excess": null,
+      "scope": "A Wuhan firm obtained product liability, quality assurance, legal expense and information leakage protections for a G1 in May 2026.",
+      "gap": "This is one buyer’s arrangement. A fall by the robot without an external impact is not established as a payable equipment claim.",
+      "source": "https://news.hubeidaily.net/mobile/c_5533455.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "pepper90",
+      "category": "Social",
+      "market": "Japan",
+      "robot": "SoftBank Pepper",
+      "company": "SoftBank · Monthly Pack 90",
+      "type": "Insurance package",
+      "risks": [
+        "Damage",
+        "Breakdown"
+      ],
+      "pricing": "Package fee",
+      "cost": "¥10,780 / month",
+      "limit": "90% of normal failure repairs and 50% for negligent accidents",
+      "excess": "Owner absorbs the remaining share",
+      "scope": "Eligible consumer and early developer units after the initial three-year term. Prices include tax. For a qualifying ¥300,000 accident repair, the owner’s share would be ¥150,000.",
+      "gap": "Requires the monthly basic plan and timely enrolment. Service interruptions do not extend the subscription. Check current enrolment eligibility.",
+      "source": "https://www.softbank.jp/robot/consumer/after37_price/insurance/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "pepper100",
+      "category": "Social",
+      "market": "Japan",
+      "robot": "SoftBank Pepper",
+      "company": "SoftBank · Monthly Pack 100",
+      "type": "Insurance package",
+      "risks": [
+        "Damage",
+        "Breakdown"
+      ],
+      "pricing": "Package fee",
+      "cost": "¥19,580 / month",
+      "limit": "100% of eligible repair charges",
+      "excess": "No percentage share on eligible repairs",
+      "scope": "The higher tier pays eligible repair costs for ordinary failure and accidental damage caused by negligence. ¥8,800 more per month than Pack 90, including tax.",
+      "gap": "Same three-year and basic-plan conditions. No third-party liability established. Previously submitted repairs are outside the pack.",
+      "source": "https://www.softbank.jp/robot/consumer/after37_price/insurance/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "qingtianzu",
+      "category": "Mixed fleet",
+      "market": "China",
+      "robot": "Rental robots",
+      "company": "PICC · Qingtianzu 擎天租",
+      "type": "Reported policy",
+      "risks": [
+        "Damage",
+        "Liability"
+      ],
+      "pricing": "Reported estimate",
+      "cost": "Several thousand CNY / year",
+      "limit": "CNY 100k, 300k or 500k liability options",
+      "excess": null,
+      "scope": "The platform reports buying annual cover for more than 1,000 robots. PICC described a paid claim for camera and component damage when a robot collided and tipped over.",
+      "gap": "Per robot, varying with value and use. The April 2026 report describes transit and use risks across this class of policies. A spontaneous fall remains untested.",
+      "source": "https://www.jjckb.cn/20260425/329e8e5520314963bda11fc6598dcdec/c.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "coverdrone",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Recreational drones",
+      "company": "Coverdrone",
+      "type": "Insurance",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Published rate",
+      "cost": "From £17.42 / year",
+      "limit": "£1m public liability",
+      "excess": null,
+      "scope": "The provider also illustrates £1.62 a month. Its calculation is dated 4 February 2025 for recreational use with no claims history.",
+      "gap": "Liability only at this example price. Drone damage, theft and loss require separate equipment cover. Recheck pricing before use.",
+      "source": "https://www.coverdrone.com/coverdrone-policies/recreational/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "skywatch",
+      "category": "Drone",
+      "market": "United States",
+      "robot": "Commercial drones",
+      "company": "SkyWatch.AI",
+      "type": "Insurance",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Published rate",
+      "cost": "From $62 / month",
+      "limit": "$1m liability example",
+      "excess": null,
+      "scope": "The provider also illustrates a separate annual policy starting at $750. The insured limit, pilot profile and activities influence the actual price.",
+      "gap": "The provider’s guide is an illustration, not a live quote. Optional hull cover can add physical loss, damage and theft.",
+      "source": "https://www.skywatch.ai/blog/how-to-lower-your-drone-insurance-cost",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "allianz-pool",
+      "category": "Pool cleaning",
+      "market": "France",
+      "robot": "Pool cleaning robots",
+      "company": "Allianz France · Pool option",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Home insurance pool extension lists damage to maintenance robots and theft of outdoor maintenance accessories. Breakage examples include robots in the equipment room.",
+      "gap": "Check storage and location conditions. The robot’s presence near a pool does not establish automatic household coverage.",
+      "source": "https://www.allianz.fr/assurance-particulier/habitation-biens/assurance-equipements/piscine.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "tmhcc",
+      "category": "Humanoid",
+      "market": "United Kingdom",
+      "robot": "Domestic humanoids",
+      "company": "Tokio Marine HCC · Adrian Flux",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Liability",
+        "Assistance"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The October 2026 launch describes theft, damage to the robot and sudden damage to the home, personal liability and emergency recovery or deactivation.",
+      "gap": "Household context. Commercial hire and public performances require separate evidence.",
+      "source": "https://www.tmhcc.com/en/news-and-articles/company-news/tokio-marine-hcc-international-and-adrian-flux-partner-to-launch-domestic-humanoid-robot-coverage",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "hiobot",
+      "category": "Hospitality",
+      "market": "Spain",
+      "robot": "HIOBOT assistant",
+      "company": "FIATC · Rent and Tech",
+      "type": "Lease bundle",
+      "risks": [
+        "Damage"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The Spanish offer identifies FIATC as the group damage insurer. Rent and Tech handles claims as part of the arrangement.",
+      "gap": "The offer for eligible BBVA customers runs to 31 December 2026 in mainland Spain and the Balearics. The monthly rental is not a premium. Collision with a diner is unverified.",
+      "source": "https://rentandtech.com/producto/hiobot-robot-asistente/",
+      "checked": "2026-12-29",
+      "validUntil": "2026-12-31"
+    },
+    {
+      "id": "zurich",
+      "category": "Mixed fleet",
+      "market": "Hong Kong",
+      "robot": "Retail and construction robots",
+      "company": "Zurich · YAS",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Assistance"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The partners announced embedded insurance in June 2026 for repair costs after insured incidents and reimbursement of deductibles on related policies.",
+      "gap": "Coverage depends on the application. Do not infer standalone third-party cover or automatic eligibility outside Hong Kong.",
+      "source": "https://yas.io/en/company/press/yas-zurich-axonex-robot-embedded-insurance",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "koop",
+      "category": "Mixed fleet",
+      "market": "United States",
+      "robot": "Robotics firms and mobile fleets",
+      "company": "Koop · Singularity Package (broker)",
+      "type": "Insurance",
+      "risks": [
+        "Liability",
+        "Cyber",
+        "Professional"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Examples include $2m general and $1m cyber liability",
+      "excess": "From $2,500 per claim",
+      "scope": "General liability, technology errors and omissions, cyber and excess insurance. The broker describes additional insured certificates for customers.",
+      "gap": "Equipment and on-road liability can require separate underwriting. Aviation and marine risks require specialist review. No named model is guaranteed acceptance.",
+      "source": "https://www.koop.ai/singularity-package",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "verobotics",
+      "category": "Façade cleaning",
+      "market": "Project specific",
+      "robot": "Verobotics",
+      "company": "Koop · Broker case study",
+      "type": "Reported policy",
+      "risks": [
+        "Liability",
+        "Professional"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The broker reports arranging general liability and errors and omissions insurance to meet building owners’ contract requirements for exterior cleaning robots.",
+      "gap": "The case study does not identify a policy territory, premium or cover for damage to the cleaning robot itself.",
+      "source": "https://www.koop.ai/customer-stories/verobotics",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "sompo",
+      "category": "Mobile robot",
+      "market": "Japan",
+      "robot": "Autonomous delivery and patrol robots",
+      "company": "Sompo Japan · Trial programme",
+      "type": "Insurance",
+      "risks": [
+        "Liability",
+        "Damage",
+        "Cyber",
+        "Professional"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The insurer’s 2020 design for autonomous mobile robot trials allows tailored combinations for equipment, operating accidents, cyber events and task failures.",
+      "gap": "Pilot programme. Each protection is subject to selection. Ongoing availability and commercial-scale deployment terms need confirmation.",
+      "source": "https://www.sompo-japan.co.jp/~/media/SJNK/files/news/2020/20201005_1.pdf",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "groupama",
+      "category": "Agriculture",
+      "market": "France",
+      "robot": "Robotic milking systems",
+      "company": "Groupama · Farm multirisk",
+      "type": "Insurance",
+      "risks": [
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The farm package names milking robots among advanced farm equipment that can be protected.",
+      "gap": "Check the actual list of insured machinery, breakdown extension, milk losses and substitute equipment. No particular Lely installation is confirmed.",
+      "source": "https://www.groupama.fr/assurance-agricole/exploitation/vos-batiments-et-vos-materiels-de-production/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "ruv-milk",
+      "category": "Agriculture",
+      "market": "Germany",
+      "robot": "Robotic milking systems",
+      "company": "R+V · AgrarPolice",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The July 2026 property wording includes milking robots in the farm’s technical equipment definition on page 53.",
+      "gap": "Being listed as equipment does not establish cover for all causes of loss. Check the selected perils and the schedule.",
+      "source": "https://www.ruv.de/dam/jcr%3A673b1764-43a7-4488-9157-0f344c8649fb/versicherungsbedingungen-ruv-agrarpolice-sachversicherung.pdf#page=53",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "industrial",
+      "category": "Industrial",
+      "market": "United Kingdom",
+      "robot": "Robotic production equipment",
+      "company": "Insure24 · Machinery breakdown broker",
+      "type": "Insurance",
+      "risks": [
+        "Breakdown"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Broker markets breakdown insurance for machinery and robotic production equipment used in manufacturing.",
+      "gap": "A named industrial arm, collision after reprogramming and production downtime all require written confirmation. No specific carrier is inferred from logos.",
+      "source": "https://www.insure24.co.uk/robotics-manufacturing-insurance/machinery-breakdown/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "hea",
+      "category": "Home cleaning",
+      "market": "United Kingdom",
+      "robot": "Robot vacuums",
+      "company": "Home Emergency Assist",
+      "type": "Insurance",
+      "risks": [
+        "Breakdown",
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "£0 or £50 options, extra charges may apply",
+      "scope": "The floorcare range lists robot vacuums and describes accidental damage and breakdown protection.",
+      "gap": "A category marketing price is not a rate for a specific vacuum. Check the appliance value, age, waiting period and extra excess conditions.",
+      "source": "https://www.homeemergencyassist.com/appliance/floorcare/robot-vacuum-cleaner",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "irobot",
+      "category": "Home cleaning",
+      "market": "United States",
+      "robot": "iRobot Roomba and mops",
+      "company": "iRobot · Protect+",
+      "type": "Service plan",
+      "risks": [
+        "Damage",
+        "Breakdown"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "No deductible advertised",
+      "scope": "The manufacturer’s extended plan includes accidental drops and spills. Eligible failures may lead to replacement.",
+      "gap": "Separate manufacturer plan. Check serial-number eligibility. No evidence of liability cover or automatic enrolment with every Roomba.",
+      "source": "https://www.irobot.com/en_US/protect-plus.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "urcare",
+      "category": "Industrial",
+      "market": "Multiple markets",
+      "robot": "Universal Robots cobots",
+      "company": "Universal Robots · UR Care",
+      "type": "Service plan",
+      "risks": [
+        "Repairs"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Service plan offers repairs and spare parts for collaborative robots.",
+      "gap": "A repair commitment is different from liability or loss insurance. Confirm plan tier, market and accidental damage terms.",
+      "source": "https://www.universal-robots.com/services/service-plan/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "toneart",
+      "category": "Humanoid",
+      "market": "Germany",
+      "robot": "Unitree G1 events",
+      "company": "R+V · RoboticRental",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "€5m per incident, €15m annual maximum",
+      "excess": null,
+      "scope": "The operator names R+V for injury and property damage at fairs and non-autonomous demonstrations within Europe. Pure financial loss is shown separately at €100,000 per incident.",
+      "gap": "Territory is conditional. Verify the event certificate. Autonomous operation and the cost of repairing the unit are unresolved.",
+      "source": "https://www.roboticrental.de/insurance-coverage",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "eyegentic",
+      "category": "Humanoid",
+      "market": "United States",
+      "robot": "Unitree G1 events",
+      "company": "Eyegentic · Kansas City",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "$2m general liability",
+      "excess": null,
+      "scope": "The operator supplies the robot and adds the customer as an additional insured without a separate charge.",
+      "gap": "No customer surcharge does not mean the operator pays zero. Damage to the G1 itself is unconfirmed.",
+      "source": "https://eyegentic.ai/faq",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "drimbot",
+      "category": "Humanoid",
+      "market": "France",
+      "robot": "Unitree G1 hire",
+      "company": "Drimbot",
+      "type": "Operator statement",
+      "risks": [
+        "Liability",
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Article 11 states that the operator holds professional civil liability and equipment damage policies.",
+      "gap": "An equipment policy does not prove a fall during normal use is covered. Check transport and operation clauses.",
+      "source": "https://drimbot.com/cgv",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "humanoidvegas",
+      "category": "Humanoid",
+      "market": "United States",
+      "robot": "AGIBOT X2 events",
+      "company": "Humanoid Vegas",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Operator describes general liability plus venue-specific event insurance for its Las Vegas bookings.",
+      "gap": "Applies to its own bookings. A planned marketplace certificate is not evidence that third-party bookings are covered.",
+      "source": "https://humanoidvegas.com/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "botlease",
+      "category": "Humanoid",
+      "market": "Netherlands",
+      "robot": "Unitree G1 events",
+      "company": "BotLease",
+      "type": "Operator statement",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The operator arranges insurance for each event as part of the staffed booking.",
+      "gap": "The description does not distinguish an annual policy from event-specific cover or identify the risks insured.",
+      "source": "https://botlease.nl/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "xkom",
+      "category": "Humanoid",
+      "market": "Poland",
+      "robot": "Unitree G1 events",
+      "company": "x-kom robotics",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Event packages include third-party liability during the engagement.",
+      "gap": "Verify liability limits, the operator’s own damage and the journey to the venue.",
+      "source": "https://robotics.x-kom.pl/wynajem-robotow",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "hiyu",
+      "category": "Humanoid",
+      "market": "Spain",
+      "robot": "Unitree G1 events",
+      "company": "Hiyurobotics",
+      "type": "Operator statement",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The rental guide states that liability insurance during operation is included in all rentals.",
+      "gap": "Confirm certificate, permitted activity and own damage for each venue.",
+      "source": "https://hiyurobotics.com/blog/guia-alquiler-robots-espana-2026.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "abra",
+      "category": "Humanoid",
+      "market": "Italy",
+      "robot": "Unitree G1 events",
+      "company": "Abra Robotics",
+      "type": "Quote terms",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The company says that its event quote sets out insurance, transport and travel alongside the robot and technician.",
+      "gap": "The quotation is required to establish coverage. A client charge may differ from the operator’s own premium.",
+      "source": "https://abrarobotics.com/noleggio-eventi.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "dc",
+      "category": "Humanoid",
+      "market": "United States",
+      "robot": "Unitree G1 events",
+      "company": "DC Robotics",
+      "type": "Quote terms",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The operator can arrange a certificate for a venue on request in the San Francisco area.",
+      "gap": "A certificate does not imply a new policy for each booking or cover for robot damage.",
+      "source": "https://www.dcrobotics.ai/events",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "rentech",
+      "category": "Humanoid",
+      "market": "Spain",
+      "robot": "Humanoid event hire",
+      "company": "RenTech",
+      "type": "Quote terms",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "General hire conditions say that any insurance amount appears in the quotation.",
+      "gap": "Terms also mention deposits and transport. Check all three separately for the selected robot.",
+      "source": "https://rentech.es/condiciones-de-alquiler/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "lease",
+      "category": "Humanoid",
+      "market": "United States",
+      "robot": "Unitree G1 leasing",
+      "company": "Robotics Center",
+      "type": "Service plan",
+      "risks": [
+        "Repairs"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "With maintenance included, normal wear and specified failures are handled without an additional charge.",
+      "gap": "Accident and misuse damage are billed separately. The lessee’s insurance position is unknown.",
+      "source": "https://www.roboticscenter.ai/leasing",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "ketty",
+      "category": "Hospitality",
+      "market": "Spain",
+      "robot": "PUDU KettyBot",
+      "company": "RentingTec",
+      "type": "Lease bundle",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The PUDU KettyBot listing advertises all-risk insurance in the rental package. The advertised instalment combines multiple services.",
+      "gap": "Policy wording, insurer, excess, operating damage and third-party liability remain unverified. Confirm whether subletting is permitted.",
+      "source": "https://www.rentingtec.com/producto/robot-camarero-pudu/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "ikit",
+      "category": "Floor cleaning",
+      "market": "Spain",
+      "robot": "iKitbot S55",
+      "company": "RentingTec",
+      "type": "Lease bundle",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The iKitbot S55 listing advertises all-risk insurance in the rental package. The advertised instalment combines multiple services.",
+      "gap": "Policy wording, insurer, excess, operating damage and third-party liability remain unverified. Confirm whether subletting is permitted.",
+      "source": "https://www.rentingtec.com/producto/robot-de-limpieza-autonomo-ikitbot-s55/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "g1edu",
+      "category": "Humanoid",
+      "market": "Spain",
+      "robot": "Unitree G1 EDU",
+      "company": "RentingTec",
+      "type": "Lease bundle",
+      "risks": [
+        "Unspecified"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The Unitree G1 EDU listing advertises all-risk insurance in the rental package. The advertised instalment combines multiple services.",
+      "gap": "Policy wording, insurer, excess, operating damage and third-party liability remain unverified. Confirm whether subletting is permitted.",
+      "source": "https://www.rentingtec.com/producto/robot-humanoide-unitree-g1-edu/",
+      "checked": "2026-12-29"
+    }
+  ],
+  "rates": [
+    [
+      "AM Aspire R4",
+      19.9,
+      33.9,
+      0
+    ],
+    [
+      "AM 305",
+      23.9,
+      40.9,
+      0
+    ],
+    [
+      "AM 430X NERA",
+      54.95,
+      118.9,
+      0
+    ],
+    [
+      "AM 450X NERA",
+      75.9,
+      151.9,
+      10
+    ],
+    [
+      "AM 560 EPOS",
+      106.9,
+      212.9,
+      10
+    ],
+    [
+      "CEORA 546 EPOS",
+      399.95,
+      599.95,
+      10
+    ]
+  ],
+  "models": [
+    [
+      "Unitree humanoids",
+      "5,500+ sold and delivered",
+      "All humanoids, 2025",
+      "G1 product liability is documented in China. Event cover and education leases have different conditions. Unitree does not break this figure down by model.",
+      "ping-an",
+      "https://shop.unitree.com/zh-au/blogs/news/clarification-regarding-unitrees-2025-sales-data"
+    ],
+    [
+      "Husqvarna robotic mowers",
+      "4m+ installed",
+      "Worldwide fleet",
+      "Automower Protect in Germany names individual models and prices private use separately from commercial work.",
+      "automower",
+      "https://www.husqvarna.com/uk/learn-and-discover/press-room/2026/husqvarna-unveils-a-trio-of-robotic-mowers-with-ai-empowered-vision-tech-for-suburban-gardens/"
+    ],
+    [
+      "iRobot portfolio",
+      "50m+ sold",
+      "All iRobot products worldwide",
+      "Roomba owners can check eligibility for a separate protection plan. The sales figure includes other robots.",
+      "irobot",
+      "https://about.irobot.com/"
+    ],
+    [
+      "PUDU BellaBot",
+      "3,000 deployed",
+      "Skylark Group, Japan · 2023 report",
+      "No policy identified for this installation. The Spanish KettyBot bundle covers a different model.",
+      "ketty",
+      "https://www.pudurobotics.com/de/news/835"
+    ],
+    [
+      "Universal Robots",
+      "100,000+ sold",
+      "Cumulative cobot sales",
+      "UR Care offers repairs and parts. We have no model-specific evidence of insurance for an accident on a production line.",
+      "urcare",
+      "https://www.universal-robots.com/"
+    ],
+    [
+      "Lely Astronaut",
+      "50,000th robot unveiled",
+      "Milking robot series milestone",
+      "Groupama names the equipment category. A specific Astronaut installation would need a schedule confirming the insured machine.",
+      "groupama",
+      "https://www.lely.com/ie/about-lely/news/lely-celebrates-50000th-astronaut/"
+    ],
+    [
+      "FANUC industrial robots",
+      "1 millionth robot shipped",
+      "Industrial robot portfolio",
+      "UK breakdown cover is advertised for robotic production equipment. No particular FANUC model has been confirmed under that offer.",
+      "industrial",
+      "https://www.fanuc.eu/eu-en/news/fanuc-ships-its-one-millionth-robot"
+    ]
+  ]
+}
