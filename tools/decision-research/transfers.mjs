@@ -1,0 +1,12 @@
+import {section,refs,go,callouts,table,note,fine,fmt,source,data} from './kit.mjs';
+export function transfers(){
+ const d=data('transfers'),r=d.annual,t=d.totals,v=x=>x==null?'n/a':fmt(x/1e8,3);
+ return section('transfers','The financial relationship runs both ways','Hospitals may pay for a system while people and institutions also receive support from the company. CMS Open Payments records the latter in the United States. The records cover disclosed transfers of value, including non-cash support.',
+ callouts([[fmt(t[1]+t[3]),'Teaching hospital records','2019–2025 · general and research'],['$'+v(t[2])+'m','General transfers to hospitals','Teaching hospital subset, including loans'],['$'+v(t[4])+'m','Research transfers to hospitals','Teaching hospital subset']])+
+ table(['Year','General · all recipients','Research · all recipients','General · hospitals','Research · hospitals','Of general, long-term loans','Hospital codes','Source'],r.map(([year,g,research,ng,nr,ccn,th,gth,tr,rth,loans,cl,nl,link])=>[year,v(g),v(research),v(gth),v(rth),v(cl),ccn,source(link,'CMS CSV')]),'USD million · grantor and recipient scope must match','numeric')+
+ fine(`General transfers are from Intuitive Surgical, Inc. (100000005384). Research transfers are from Intuitive Surgical Operations, Inc. (100000010533). The two hospital columns cover only teaching hospitals and are included in the first two columns. Ownership interests are excluded. ${source(d.source,'All-entity summary from CMS')} · ${source('cmsrep','Definitions and limitations')}.`)+
+ note('A loan is a transfer of value',`From 2021 through 2025, ${fmt(t[5])} long-term supply or device loan records account for $${v(t[6])}m across ${t[7]} CMS certification numbers. The category covers a total of 91 days or more. It first appeared in 2021. An earlier blank cannot be treated as zero. Multiple rows can refer to the same relationship.`)+
+ fine('Financial relationships can support training, research, evaluation and access. A disclosure alone establishes neither inappropriate influence nor use in surgery. Check the decision-makers’ declarations, the terms of access, how long access lasts and who pays when support ends. A programme-year transfer amount is not a sales figure, a cash expense or a hospital purchase price.')+
+ refs(['cmsdesc','Open Payments'],['cmsterms','Nature of payment'],['cmsdict','Data dictionary'],['cmschange','Changes to covered recipients'])+
+ go('hospitals','Search 7,522 teaching hospital records','','#payments')+go('buying','Review the procurement questions','','#rfp'));
+}

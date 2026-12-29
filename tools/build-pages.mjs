@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {decisionLink, decisionPaths, decisionPages} from './decision-research/index.mjs';
 import {modelEvidence} from './benchmark-model-evidence.mjs';
 import {modelEvidencePaths,renderModelIndex,renderModelPassport,renderEvidenceExpansion} from './benchmark-evidence-view.mjs';
 import { renderBenchmarkExplorer } from './benchmark-explorer-view.mjs';
@@ -1003,7 +1004,7 @@ function companyPage(c, model) {
 <h1>${esc(c.name)}</h1>
 ${c.categories?.length ? `<p class="meta">In ${c.categories.map((id) => { const k = CATEGORIES_BY_ID.get(id); return `<a href="${k.path}">${esc(k.label)}</a>`; }).join(' · ')}</p>` : ''}
 <p class="lede">${esc(summary)}</p>
-${c.components?.length ? `<p class="co-news-jump"><a href="#components">Components: ${c.components.length}</a></p>` : ''}${companyNewsJump(news)}${makerModelsJump(makerModelCount)}${c.robotList.length || c.orMaker || c.manufacturingIdentity ? '<p><a href="#manufacturing">Manufacturing capacity ↓</a></p>' : ''}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
+${c.path==='/companies/intuitive-surgical/'?decisionLink()+'\n':''}${c.components?.length ? `<p class="co-news-jump"><a href="#components">Components: ${c.components.length}</a></p>` : ''}${companyNewsJump(news)}${makerModelsJump(makerModelCount)}${c.robotList.length || c.orMaker || c.manufacturingIdentity ? '<p><a href="#manufacturing">Manufacturing capacity ↓</a></p>' : ''}</div>${top ? renderCompanyChart(top, DESK_INDEX.byKey.get(top.gf_symbol)) : ''}<div class="co-facts">
 ${keyFacts([
     ...(c.robotList.length ? [[humanoidMaker ? 'Robots in the catalogue' : 'Planned robot, not confirmed', c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join('<br>')]] : []),
     ...(used.length ? [['Catalogue robots in its records', used.map((x) => { const rb = model.robotById.get(x.robot); return `<a href="${rb.path}">${esc(rb.name)} by ${esc(rb.lab)}</a> <span class="dim">${esc(statusText(x.status))}${x.level === 'family' ? ' · the records name its model line, not this version' : ''}</span>`; }).join('<br>')]] : []),
@@ -1850,6 +1851,7 @@ function investmentCategory(model) {
   const body = `${categoryHead({...c, gap:'Funding history covers selected events. Individual maker profiles also record valuations, rounds and investors where available.'}, model)}
 <nav class="jump" aria-label="Investment guide"><a href="#landscape">Investment landscape</a><a href="#technology">Technology &amp; bottlenecks</a><a href="#exposure">Humanoid exposure</a><a href="#hypotheses">Sector hypotheses</a><a href="#emerging">Emerging opportunities</a><a href="#investor-glossary">Investor glossary</a><a href="#desk">Listed companies</a><a href="#comparator">Compare</a><a href="#theses">Theses</a><a href="#etf-comparator">ETFs</a><a href="#funding-history">Funding</a></nav>
 ${renderThesisOffer()}
+${decisionLink('investment','ISRG · Read the operating and investment analysis')}
 ${renderInvestmentDesk(DESK, { casesFor, rows: model.stocks, companyOf: (r) => company.get(r), fundingEvents: FUNDING.events.length, etf: true })}
 ${ETF4 ? renderEtfOverlap4(ETF4.x, { pathOf: etfPathOf(model, ETF4.x), archive: etfArchive(), history: etfHistory(ETF4.x.as_of), selector: renderEtfLandingSelector(ETF_PAIRS, { pathOfSource: etfPathOfSource(model) }) }) : renderEtfOverlap(ETF, { pathOf: etfPathOf(model) })}
 ${renderFundingTracker(FUNDING)}
@@ -2017,7 +2019,7 @@ function otherRobotPage(r, model) {
 <p class="kicker">${label}</p>
 <h1>${esc(r.name)}</h1>
 <p class="lede">${nz(r.description) ? text(r.description) : '<span class="na">No description recorded.</span>'}</p>
-${archiveNav}<section><h2>Key facts</h2>${kv([['List', esc(label)], ['Website', nz(r.url) ? ext(r.url) : '<span class="na">Not recorded</span>']])}</section>
+${r.path==='/other-robots/intuitive/'?decisionLink('systems','Intuitive · Compare da Vinci and Ion')+'\n':''}${archiveNav}<section><h2>Key facts</h2>${kv([['List', esc(label)], ['Website', nz(r.url) ? ext(r.url) : '<span class="na">Not recorded</span>']])}</section>
 ${content}<p class="meta">As recorded in the Other Robots list, data as of ${esc(String(model.previewSnapshot).slice(0, 10))}. Free.</p>
 </article>`;
   return page({ title: `${r.label}: ${label.toLowerCase()} · whyhumanoid`, description: clip(summary), path: r.path, body, type: 'article', section: 'other-robots', head: (ownProfile ? orDesignHead() : content ? orHead() : '') + (general ? archiveHead() : ''), tail: ownProfile ? orTail() : '' });
@@ -2047,6 +2049,7 @@ function reportsCategory(model) {
   const n = REPORTS_ATLAS.counts;
   const body = `${crumbs([['/', 'whyhumanoid'], [null, c.label]])}
 <article class="entity atlas-page">
+${decisionLink('','Inside Intuitive · The hospital and investment decisions')}
 ${renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) })}`;
   return catPage(c, model, body, `Research Conclusions Atlas: what ${n.reports} research reports on humanoid robots agree on, where they diverge and which assumptions drive their numbers. ${n.findings} findings, ${n.findings_checked} checked against the originals. Free.`, {
     title: 'Research · Reports, evidence and comparisons · whyhumanoid',
@@ -2392,7 +2395,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...decisionPaths, ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), COMMERCIAL_PATH, ...safetyPaths(safetySnapshot()), REG_PATH, ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2607,6 +2610,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('reports/deployment-records/index.html', reportPage(model));
   files.set('reports/verification/index.html', page({ title: 'Verification coverage baseline: November 2026 · whyhumanoid', description: 'The first 25-model source review under Why Humanoid? Verification Standard v1.0, with per-attribute evidence coverage, source links and open questions.', path: '/reports/verification/', type: 'article', head: verificationHead(), body: `${crumbs([['/', 'whyhumanoid'], ['/research/', 'Research'], [null, 'Verification coverage']])}<article class="entity"><h1>Verification coverage <em>November 2026</em></h1><p class="lede">An initial primary-source review of 25 selected humanoid models. This baseline makes the evidence gaps visible; it does not certify their performance.</p><p><a href="/method/#verification-standard">Read Verification Standard v1.0</a></p>${renderVerificationReport(read('data/verification/report-quarterly.json'), read('data/verification/audit-cohort.json'), VERIFICATION_ARCHIVES)}</article>` }));
   files.set('method/index.html', methodPage(model));
+  for (const [file, contents] of decisionPages({page, crumbs, assetVersion})) files.set(file, contents);
   files.set('sitemap.xml', sitemap(model));
   files.set('404.html', notFound());
   files.set('data/robot-deployments.json', JSON.stringify(robotIndex(model))+'\n');
