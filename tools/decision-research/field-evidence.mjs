@@ -211,7 +211,7 @@ export const hospitalEvidence=()=>jumpbar([['facilities','Find a hospital'],['tr
  `<div class="ir-cross">${to('komagome-prostate','Check the prostate series')}${to('komagome-renal','Check both models')}${to('toda-mix','All Toda categories')}${to('koga-activity','A shorter baseline')}</div>`,'Volume  /  Tokyo')+
  joinedWork(to,docs)+
  section('histories','Follow one decision across several records',`${stories.length} linked histories and comparisons from ${references.size} observations. Start with a question. Follow the records in reading order and check the dates at each step. Some link multiple hospitals or reporting levels.`,
- `${stories.map(x=>`<span id="history-${x.id}" class="ir-story-anchor"></span>`).join('')}<div class="ir-tools ir-story-select"><label>Question area<select id="story-topic"><option value="">All topics</option>${Array.from(new Set(stories.map(s=>s.topic))).sort().map(x=>`<option>${h(x)}</option>`).join('')}</select></label><label>Programme or comparison<select id="story-pick">${stories.map(x=>`<option value="${x.id}">${h(x.title+' / '+x.market)}</option>`).join('')}</select></label>
+ `${stories.map(x=>`<span id="history-${x.id}" class="ir-story-anchor"></span><noscript><div class="ir-obs"><h3>${h(x.title)} · ${h(x.market)}</h3><p>${h(x.question)} ${h(x.lesson)}</p><p>${observationLinks(x.links)}</p><a href="#text-registers">Back to the registers ↑</a></div></noscript>`).join('')}<div class="ir-tools ir-story-select"><label>Question area<select id="story-topic"><option value="">All topics</option>${Array.from(new Set(stories.map(s=>s.topic))).sort().map(x=>`<option>${h(x)}</option>`).join('')}</select></label><label>Programme or comparison<select id="story-pick">${stories.map(x=>`<option value="${x.id}">${h(x.title+' / '+x.market)}</option>`).join('')}</select></label>
  <div class="ir-toolbar"><button type="button" class="ir-btn" id="story-back" aria-label="Previous history">←</button><button type="button" class="ir-btn" id="story-next" aria-label="Next history">→</button></div></div>
  <div id="story-body" aria-live="polite"></div><div class="ir-cross">${link('programme-histories.csv','Download history index')}${link('hospital-records.csv','Download observations')}</div>`,'03  /  Programme histories')+
  section('contrasts','One award, several possible outcomes','These cases identify specific questions for due diligence. Each link opens an observation with the supporting record, scope and remaining uncertainty.',
@@ -254,5 +254,33 @@ export const hospitalEvidence=()=>jumpbar([['facilities','Find a hospital'],['tr
  detail('Safety','Events as reported for each group',fine('Values count participants affected and at risk in the corresponding registry section. A missing entry is unavailable. Follow-up may differ for deaths and other outcomes. Categories can overlap. Use each source to check collection thresholds and attribution.')+table(['Study','Group','Deaths','Serious events','Other events','Observation period'],events.map(([id,,,p,g,d,nd,s,ns,o,no,ref])=>[source(ref,id),h(g),...[[d,nd],[s,ns],[o,no]].map(([v,n])=>v==null||n==null?'Not listed':h(v+' / '+n)),h(p||'See study')]),'Participants affected / participants at risk'))+
  fine('Read the protocol and complete statistical results together. Values, denominators, precision measures and reporting status are transcribed from the results section. Terms differ between trials. Identical counts are not interchangeable. No pooled estimate, treatment recommendation or product ranking is produced.')+
  `<div class="ir-cross">${link('study-measures.csv','Download outcome tables')}${link('study-events.csv','Download safety groups')}${source('https://clinicaltrials.gov/prs-info/results-definitions','Registry definitions')}</div>`,'09  /  Posted outcomes')+
- `<noscript><p>Enable JavaScript for filters. Use the linked CSV and JSON files for the full registers.</p></noscript>`;
+ `<noscript><p><a href="#text-registers">Read all centres, histories and observations without JavaScript</a>. Enable JavaScript for filters. Use the linked CSV and JSON files for the full registers.</p></noscript>`;
 export const contractEvidence=()=>contractsPage(tool,link);
+
+// Render a text alternative only after the existing search snapshot has been
+// built. Exact links to an observation, a history or a site survive without JS.
+const observationLinks=ids=>ids.map(id=>{
+   const c=byId[id];
+   return `<a href="#record-${h(id)}">${h(c.observedPeriod)} · ${h(c.scope.task)} (${h(id)})</a>`;
+ }).join(' · ');
+export function hospitalReader(){
+ const sites=facilities.map(g=>`<article class="ir-obs" id="${h(decodeURIComponent(profilePath(g).split('#')[1]))}">
+<h3>${h(g.facility)} · ${h(g.country)}</h3><p>${observationLinks(g.claims)}</p></article>`).join('');
+ const history=stories.map(s=>`<p><a href="#history-${h(s.id)}">${h(s.title)} · ${h(s.market)} · ${h(s.topic)}</a></p>`).join('');
+ const observations=db.claims.map(c=>{
+   const {entity,facility,task,product,version,country}=c.scope;
+   const sources=c.sourceIds.map(id=>{
+     const src=register[id];
+     return `<li><a href="${h(src.url)}" rel="noopener noreferrer">${h(src.publisher)} ↗</a> · ${h([src.role,src.published,src.locator].filter(Boolean).join(' · '))}</li>`;
+   });
+   return `<article class="ir-obs" id="record-${h(c.id)}">
+<p class="ir-k">${h([c.observedPeriod,country,product,version,c.stage,c.status].filter(Boolean).join(' · '))}</p>
+<h3>${h(facility||entity)} · ${h(task)}</h3><p>${h(c.assertion)}</p>
+<p><strong>Limits.</strong> ${h(c.limitations)}</p><p><strong>Next check.</strong> ${h(c.nextEvidence)}</p>
+<ul>${sources.join('')}</ul><a href="#text-registers">Back to the registers ↑</a></article>`;
+ }).join('');
+ const block=(title,body)=>`<details class="ir-detail"><summary>${title}</summary>${body}</details>`;
+ return `<noscript><section class="ir-section" id="text-registers"><h2>Hospital records in plain text</h2>
+<p>Open a register and use your browser’s find command to locate a hospital. Dates describe the period in the source. Several observations can describe a single machine. See the downloads for the complete data and individual measures.</p>
+${block(facilities.length+' centres',sites)}${block(stories.length+' histories',history)}${block(db.claims.length+' observations and sources',observations)}</section></noscript>`;
+}

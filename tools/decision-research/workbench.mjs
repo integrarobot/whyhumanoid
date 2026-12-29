@@ -13,7 +13,7 @@ export function studyTool(){
  <button class="ir-btn" id="study-new" type="button">New study</button>
  <button class="ir-btn" id="study-sample" type="button">Factory cases</button>
  <button class="ir-btn" id="study-open" type="button">Open JSON file</button>
- <input type="file" id="study-file" accept=".json,application/json" hidden>
+ <input type="file" id="study-file" aria-label="Open an evidence study in JSON format" accept=".json,application/json" hidden>
  <button class="ir-btn" id="study-export" type="button">Download study</button>
  <button class="ir-btn" id="study-csv" type="button">Export claims CSV</button>
  </div>

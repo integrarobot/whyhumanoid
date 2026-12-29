@@ -101,8 +101,8 @@
    if(!nav||!content)return;
    const topics=all('section[id].ir-section,section#find',content);
    if(!topics.length)return;
-   const chapter=one('div a[aria-current]',nav).textContent.trim().replace(/^\d+\s+/,'');
-   const links=one('div',nav).cloneNode(true),guide=doc.createElement('nav');
+   const chapter=one('[data-route-list] a[aria-current]',nav).textContent.trim().replace(/^\d+\s+/,'');
+   const links=one('[data-route-list]',nav).cloneNode(true),guide=doc.createElement('nav');
    guide.className='ir-guide ir-no-print';guide.setAttribute('aria-label','Reading guide');guide.hidden=true;
    const shortLabels=new Map(all('.ir-jumps a',content).map(el=>[el.hash.slice(1),el.firstChild.textContent.trim()]));
    const sections=topics.map(node=>({name:one('h2',node)?.textContent||node.getAttribute('aria-label')||node.id,node,short:shortLabels.get(node.id)}));
@@ -110,7 +110,10 @@
     <details><summary><span class="ir-guide-pos"></span><b>Sections</b></summary><div class="ir-guide-list">${sections.map(({name,node},i)=>`<a href="#${esc(node.id)}"><span>${String(i+1).padStart(2,'0')}</span>${esc(name)}</a>`).join('')}</div></details>
     <a class="ir-guide-top" href="#ir-top" aria-label="Back to chapter navigation">↑</a></div>`;
    const panels=all('details',guide),title=one('summary b',panels[1]),position=one('.ir-guide-pos',guide),anchors=all('.ir-guide-list a',guide);
-   links.className='ir-guide-list ir-guide-chapters';panels[0].append(links);nav.after(guide);
+   links.removeAttribute('data-route-list');links.className='ir-guide-list ir-guide-chapters';panels[0].append(links);
+   // The overview's short menu sits above the stock chart. Constrain sticky
+   // positioning to the article readers are scrolling, on all routes.
+   content.prepend(guide);
    const close=(except)=>panels.forEach(el=>{if(el!==except)el.open=false;});
    panels.forEach(el=>el.addEventListener('toggle',()=>{if(el.open)close(el);}));
    doc.addEventListener('click',ev=>{if(!guide.contains(ev.target)||ev.target.closest('a'))close();});
@@ -124,10 +127,11 @@
    const draw=()=>{
      queued=false;
      const top=head?.getBoundingClientRect().bottom??100;
-     guide.hidden=nav.getBoundingClientRect().bottom>top||content.getBoundingClientRect().bottom<=top+90;
+     guide.hidden=nav.getBoundingClientRect().bottom>top||content.getBoundingClientRect().top>top||content.getBoundingClientRect().bottom<=top+90;
      if(guide.hidden){close();return;}
      let index=-1;
      for(let i=0;i<sections.length;i++){
+       if(!sections[i].node.getClientRects().length)continue;
        if(sections[i].node.getBoundingClientRect().top<=top+120)index=i;
        else break;
      }

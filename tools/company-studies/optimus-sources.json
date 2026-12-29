@@ -1,0 +1,762 @@
+[
+  {
+    "id": "sec-k",
+    "type": "Company filing",
+    "publisher": "Tesla",
+    "title": "2025 Form 10-K",
+    "date": "2026-01-29",
+    "locator": "Items 1, 1A, 7 and 8. Bots risk factor and cash flows.",
+    "scope": "Business scope, commercial risk and consolidated annual accounts.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+  },
+  {
+    "id": "sec-q2",
+    "type": "Company filing",
+    "publisher": "Tesla",
+    "title": "Q2 2026 Form 10-Q",
+    "date": "2026-07-23",
+    "locator": "Part I, items 1 and 2. First six months.",
+    "scope": "Half-year financial baseline for comparison with the September filing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026049270/tsla-20260630.htm"
+  },
+  {
+    "id": "sec-q3",
+    "type": "Company filing",
+    "publisher": "Tesla",
+    "title": "Q3 2026 Form 10-Q",
+    "date": "2026-10-22",
+    "locator": "Part I, item 1. Cash flows, pp. 22–23 and note 14. Item 2. R&D.",
+    "scope": "Reported segments, company spending and the status of the performance award.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+  },
+  {
+    "id": "award",
+    "type": "Company filing",
+    "publisher": "Tesla",
+    "title": "2025 CEO performance award agreement",
+    "date": "2025-09-03",
+    "locator": "Grant date and section III. Definitions of Bot, Delivery and product goals.",
+    "scope": "A contractual test for an award. The milestone has its own scope and clock.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925108507/tm2530590d1_ex10-2.htm"
+  },
+  {
+    "id": "proxy26",
+    "type": "Company filing",
+    "publisher": "Tesla",
+    "title": "2026 definitive proxy statement",
+    "date": "2026-10-19",
+    "locator": "2025 CEO Performance Award, operational milestone 3.",
+    "scope": "The board’s account of the product milestones and compensation structure.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm"
+  },
+  {
+    "id": "events",
+    "type": "Company filing",
+    "publisher": "Tesla",
+    "title": "December shareholder vote, Form 8-K",
+    "date": "2026-12-04",
+    "locator": "Item 5.07. Meeting on 3 December.",
+    "scope": "Confirms the event and the votes. The keynote and questions are in the webcast.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/tsla-20261203.htm"
+  },
+  {
+    "id": "q425",
+    "type": "Investor update",
+    "publisher": "Tesla",
+    "title": "Q4 and FY 2025 update",
+    "date": "2026-01-28",
+    "locator": "Page 8, Robotics.",
+    "scope": "Gen 2.5 reference, proposed Gen 3 reveal and design for manufacturing.",
+    "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf"
+  },
+  {
+    "id": "q126",
+    "type": "Investor update",
+    "publisher": "Tesla",
+    "title": "Q1 2026 update",
+    "date": "2026-04-22",
+    "locator": "Page 6, Robotics and installed capacity table.",
+    "scope": "Design targets for two separate factory lines with different time horizons.",
+    "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf"
+  },
+  {
+    "id": "q226",
+    "type": "Investor update",
+    "publisher": "Tesla",
+    "title": "Q2 2026 update",
+    "date": "2026-07-22",
+    "locator": "Page 6, Robotics.",
+    "scope": "Model S and X line retirement, first builds intended for training and development.",
+    "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf"
+  },
+  {
+    "id": "q326",
+    "type": "Investor update",
+    "publisher": "Tesla",
+    "title": "Q3 2026 update",
+    "date": "2026-10-21",
+    "locator": "Pages 6–7, manufacturing and capacity qualifications. Page 9, Outlook.",
+    "scope": "Fremont production claim and Texas construction status. Neither row supplies an output count.",
+    "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf"
+  },
+  {
+    "id": "ai21",
+    "type": "Company event",
+    "publisher": "Tesla",
+    "title": "AI Day 2021",
+    "date": "2021-08-19",
+    "locator": "Tesla Bot segment from 2:05:14.",
+    "scope": "Original concept and goals before the working prototypes.",
+    "url": "https://www.youtube.com/watch?v=j0z4FweCy4M"
+  },
+  {
+    "id": "ai22",
+    "type": "Company event",
+    "publisher": "Tesla",
+    "title": "AI Day 2022",
+    "date": "2022-09-30",
+    "locator": "Approx. 23:56, 32:21, 39:41–46:27.",
+    "scope": "Price expectation, battery packaging, actuator selection and the 2022 hand.",
+    "url": "https://www.youtube.com/watch?v=ODSJsviD_SU"
+  },
+  {
+    "id": "wefilm",
+    "type": "Company event",
+    "publisher": "Tesla",
+    "title": "We, Robot",
+    "date": "2024-10-10",
+    "locator": "Optimus presentation after Robovan.",
+    "scope": "Public interaction and a long-run price expectation. See the separate reporting on control.",
+    "url": "https://www.youtube.com/watch?v=6v6dbxPlsXs"
+  },
+  {
+    "id": "q424call",
+    "type": "Company event",
+    "publisher": "Tesla",
+    "title": "Q4 2024 results and Q&A",
+    "date": "2025-01-29",
+    "locator": "Optimus production plans and question about outside customers.",
+    "scope": "A dated forecast for factory use and potential external delivery.",
+    "url": "https://www.youtube.com/watch?v=Gub5qCTutZo"
+  },
+  {
+    "id": "q4call",
+    "type": "Company event",
+    "publisher": "Tesla",
+    "title": "Q4 2025 results and Q&A",
+    "date": "2026-01-28",
+    "locator": "Approx. 15:01 and 36:51–38:05.",
+    "scope": "Management discusses prototype retirement and limited use of the machines in factories.",
+    "url": "https://www.youtube.com/watch?v=oK0UZEE9GPo"
+  },
+  {
+    "id": "q3call",
+    "type": "Company event",
+    "publisher": "Tesla",
+    "title": "Q3 2026 results and Q&A",
+    "date": "2026-10-21",
+    "locator": "Approx. 04:51–07:45, 18:44–20:25, 46:22–48:30 and 56:12–56:50.",
+    "scope": "Production ramp, outside deliveries, training, hand constraints and hardware changes.",
+    "url": "https://www.youtube.com/watch?v=tFezqXBF-gw"
+  },
+  {
+    "id": "baronhost",
+    "type": "Company event",
+    "publisher": "Baron Capital",
+    "title": "Ron Baron in conversation with Elon Musk",
+    "date": "2026-11-06",
+    "locator": "Question on renting or selling robots. See the archive locator.",
+    "scope": "The conference host provides the recording. The preference expressed is tentative.",
+    "url": "https://www.baroncapitalgroup.com/conference-2026/fireside-chat-ron-baron-elon-musk"
+  },
+  {
+    "id": "agmvideo",
+    "type": "Company event",
+    "publisher": "Tesla",
+    "title": "2026 annual shareholder meeting",
+    "date": "2026-12-03",
+    "locator": "Approx. 33:33–37:12 and 55:23–58:03.",
+    "scope": "Expectations for timing and revenue, hand life and a manufacturing question. Distinguish the question from the answer.",
+    "url": "https://www.youtube.com/watch?v=HuN0vGI3xok"
+  },
+  {
+    "id": "piano",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "A leg actuator lifts a piano",
+    "date": "2022-10-28",
+    "locator": "Component demonstration.",
+    "scope": "A bench load cannot establish a payload for a walking robot.",
+    "url": "https://www.youtube.com/watch?v=dliVT8cKOsc"
+  },
+  {
+    "id": "actfilm",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Inside the actuator team",
+    "date": "2023-01-21",
+    "locator": "Design and manufacturing team overview.",
+    "scope": "Shows what the design team works on. No production bill of materials.",
+    "url": "https://www.youtube.com/watch?v=1xChD-gv_pc"
+  },
+  {
+    "id": "assembly",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Tesla Bot development update",
+    "date": "2023-05-16",
+    "locator": "Walking and task learning.",
+    "scope": "Development footage preceding the Gen 2 reveal.",
+    "url": "https://www.youtube.com/watch?v=XiQkeWOFwmk"
+  },
+  {
+    "id": "sort",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Sort & Stretch",
+    "date": "2023-09-24",
+    "locator": "Video description and sorting sequence.",
+    "scope": "Tesla describes video-to-control training and autonomous sorting for the shown task.",
+    "url": "https://www.youtube.com/watch?v=D2vj0WcvH5c"
+  },
+  {
+    "id": "gen2",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Optimus Gen 2 reveal",
+    "date": "2023-12-13",
+    "locator": "On-screen labels on joints, feet, hands, gait and mass.",
+    "scope": "A specific generation. Relative improvements are not rated limits.",
+    "url": "https://www.youtube.com/watch?v=cpraXaw7dyc"
+  },
+  {
+    "id": "fold",
+    "type": "First-party demonstration",
+    "publisher": "Elon Musk",
+    "title": "On the shirt-folding clip",
+    "date": "2024-01-15",
+    "locator": "Author’s qualification attached to the demonstration.",
+    "scope": "Musk says the demonstration was assisted. The post does not specify the interface.",
+    "url": "https://x.com/elonmusk/status/1746970616060580326"
+  },
+  {
+    "id": "cells",
+    "type": "First-party demonstration",
+    "publisher": "Tesla Optimus",
+    "title": "Battery cells at a workstation",
+    "date": "2024-05-05",
+    "locator": "87-second post. Sorting, factory test and walking. Look for 1× and 20× labels.",
+    "scope": "Selected task sequences with a person moving cells. No uninterrupted shift.",
+    "url": "https://x.com/Tesla_Optimus/status/1787027808436330505"
+  },
+  {
+    "id": "nav",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Navigation and charging",
+    "date": "2024-10-18",
+    "locator": "Navigation, shared map, tray transport and docking sequence.",
+    "scope": "The shown load and route are specific to this demonstration.",
+    "url": "https://www.youtube.com/watch?v=DrNcXgoFv20"
+  },
+  {
+    "id": "hand",
+    "type": "First-party demonstration",
+    "publisher": "Milan Kovac",
+    "title": "Hand and forearm control",
+    "date": "2024-11-28",
+    "locator": "Original post accompanying the catch.",
+    "scope": "Kovac explicitly identifies teleoperation and gives separate hand and wrist counts.",
+    "url": "https://x.com/_milankovac_/status/1862167219649818816"
+  },
+  {
+    "id": "catch",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Catching a ball with the new hand",
+    "date": "2024-11-29",
+    "locator": "Tesla upload of the preceding demonstration.",
+    "scope": "The two publications describe a single teleoperated event.",
+    "url": "https://www.youtube.com/watch?v=pqIbLwIm_Qk"
+  },
+  {
+    "id": "stumble",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Learning to stumble",
+    "date": "2024-12-10",
+    "locator": "Outdoor walking and balance recovery.",
+    "scope": "Examples of recovery. No complete fall log.",
+    "url": "https://www.youtube.com/watch?v=C6JAuSgn3M8"
+  },
+  {
+    "id": "walk",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Work it",
+    "date": "2025-04-09",
+    "locator": "Manufacturer walking clip.",
+    "scope": "Appearance of gait. No efficiency test.",
+    "url": "https://www.youtube.com/watch?v=8NdBCAv6jUw"
+  },
+  {
+    "id": "diner",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Poptimus at Tesla Diner",
+    "date": "2025-09-07",
+    "locator": "Tesla Diner serving sequence.",
+    "scope": "Identifies an upload and a setting. Control and rate of service are unverified.",
+    "url": "https://www.youtube.com/watch?v=7RxAS8Fujeo"
+  },
+  {
+    "id": "pilot",
+    "type": "First-party demonstration",
+    "publisher": "Tesla",
+    "title": "Fremont pilot line and cost goal",
+    "date": "2025-11-06",
+    "locator": "Post text on the pilot, factory and office tests and cost of goods.",
+    "scope": "Separates the pilot from the planned larger line and describes a future cost target.",
+    "url": "https://x.com/Tesla/status/1986558797947580555"
+  },
+  {
+    "id": "run",
+    "type": "First-party demonstration",
+    "publisher": "Tesla Optimus",
+    "title": "Lab running clip",
+    "date": "2025-12-02",
+    "locator": "Short Tesla Optimus post.",
+    "scope": "A run in a laboratory. No calibrated speed or operating duration.",
+    "url": "https://x.com/Tesla_Optimus/status/1995973133770350924"
+  },
+  {
+    "id": "si",
+    "type": "Company material",
+    "publisher": "Tesla",
+    "title": "SI & Robotics",
+    "date": null,
+    "locator": "Tesla Optimus and inference sections.",
+    "scope": "The programme’s scope. Vehicle specifications stay with the vehicle programme.",
+    "url": "https://www.tesla.com/SI"
+  },
+  {
+    "id": "plan",
+    "type": "Company material",
+    "publisher": "Tesla",
+    "title": "Master Plan Part IV",
+    "date": "2025-09-01",
+    "locator": "Corporate strategy.",
+    "scope": "The strategic case for using manufacturing and AI together.",
+    "url": "https://www.tesla.com/master-plan-part-4"
+  },
+  {
+    "id": "figure",
+    "type": "Company material",
+    "publisher": "Tesla",
+    "title": "Tesla Action Figure 2.5, Factory Edition",
+    "date": null,
+    "locator": "Product description and scale.",
+    "scope": "The shop lists a 1:10 collectible, separate from the full-size robot.",
+    "url": "https://shop.tesla.com/en_pr/product/tesla-action-figure-2_5-_-factory-edition"
+  },
+  {
+    "id": "controls",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Whole body controls",
+    "date": null,
+    "locator": "Palo Alto, California. Req. 275999.",
+    "scope": "The stated engineering discipline. Roles can close or move.",
+    "url": "https://www.tesla.com/careers/search/job/si-engineer-whole-body-controls-optimus--275999"
+  },
+  {
+    "id": "handval",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Optimus hand validation",
+    "date": null,
+    "locator": "Palo Alto, California. Req. 251107.",
+    "scope": "Validation is an engineering responsibility. No durability result.",
+    "url": "https://www.tesla.com/careers/search/job/system-validation-engineer-optimus-hand-251107"
+  },
+  {
+    "id": "acttest",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Actuator test engineering",
+    "date": null,
+    "locator": "Palo Alto, California. Req. 266172.",
+    "scope": "Testing scope. No published acceptance threshold.",
+    "url": "https://www.tesla.com/careers/search/job/actuator-test-engineer-optimus-266172"
+  },
+  {
+    "id": "planner",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Optimus production planning",
+    "date": null,
+    "locator": "Fremont, California. Req. 284117.",
+    "scope": "Planning activity at the named site. No staffing figure or production rate.",
+    "url": "https://www.tesla.com/careers/search/job/production-planner-optimus-284117"
+  },
+  {
+    "id": "modelflow",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Model optimization and deployment",
+    "date": null,
+    "locator": "Palo Alto, California. Req. 247659.",
+    "scope": "Engineering scope. No proof of a release to a customer.",
+    "url": "https://www.tesla.com/careers/search/job/si-infrastructure-engineer-model-optimization-deployment-optimus-247659"
+  },
+  {
+    "id": "rlrole",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Reinforcement learning policy",
+    "date": null,
+    "locator": "Palo Alto, California. Req. 222416.",
+    "scope": "A research discipline. Historical vacancy, availability may change.",
+    "url": "https://www.tesla.com/hr_HR/careers/search/job/reinforcement-learning-engineer-policy-optimus-222416"
+  },
+  {
+    "id": "supplyrole",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Supplier industrialization",
+    "date": null,
+    "locator": "Palo Alto, California. Req. 276466.",
+    "scope": "Supplier engineering role, with no named vendor.",
+    "url": "https://www.tesla.com/careers/search/job/supplier-industrialization-engineer-optimus-276466"
+  },
+  {
+    "id": "powerrole",
+    "type": "Recruitment",
+    "publisher": "Tesla",
+    "title": "Supplier quality for power electronics",
+    "date": null,
+    "locator": "Fremont, California. Req. 263453.",
+    "scope": "LV and HV power electronics scope. Historical vacancy, availability may change.",
+    "url": "https://www.tesla.com/en_IE/careers/search/job/supplier-quality-engineer-optimus-lv-hv-power-electronics-263453"
+  },
+  {
+    "id": "knee",
+    "type": "Patent publication",
+    "publisher": "Tesla · patent application",
+    "title": "Robot knee joint",
+    "date": "2024-04-04",
+    "locator": "WO2024073135A1. Abstract and drawings.",
+    "scope": "Linked pivots and their effect on leg movement.",
+    "url": "https://patents.google.com/patent/WO2024073135A1/en"
+  },
+  {
+    "id": "fingers",
+    "type": "Patent publication",
+    "publisher": "Tesla · patent application",
+    "title": "Cable-driven fingers",
+    "date": "2024-04-04",
+    "locator": "WO2024073138A1. Abstract and drawings.",
+    "scope": "How a cable can act on more than one finger segment.",
+    "url": "https://patents.google.com/patent/WO2024073138A1/en"
+  },
+  {
+    "id": "motor",
+    "type": "Patent publication",
+    "publisher": "Tesla · patent application",
+    "title": "Actuator types and joint allocation",
+    "date": "2026-04-23",
+    "locator": "US20260109027A1. Abstract and drawings.",
+    "scope": "The proposed arrangement groups actuators by joint requirements.",
+    "url": "https://patents.google.com/patent/US20260109027A1/en"
+  },
+  {
+    "id": "patent",
+    "type": "Patent publication",
+    "publisher": "Tesla · patent application",
+    "title": "Mechanically actuated hand",
+    "date": "2026-04-16",
+    "locator": "WO2026080687A1. Abstract and drawings.",
+    "scope": "Cable arrangements on either side of the wrist.",
+    "url": "https://patents.google.com/patent/WO2026080687A1/en"
+  },
+  {
+    "id": "joint",
+    "type": "Patent publication",
+    "publisher": "Tesla · patent application",
+    "title": "Hand wrist joint",
+    "date": "2026-04-16",
+    "locator": "WO2026080690A1. Abstract and drawings.",
+    "scope": "Curved surfaces held together by a flexible member.",
+    "url": "https://patents.google.com/patent/WO2026080690A1/en"
+  },
+  {
+    "id": "appendage",
+    "type": "Patent publication",
+    "publisher": "Tesla · patent application",
+    "title": "Robotic appendage",
+    "date": "2026-04-16",
+    "locator": "WO2026080701A1. Abstract and drawings.",
+    "scope": "A forearm actuator transmits force through the palm to a finger segment.",
+    "url": "https://patents.google.com/patent/WO2026080701A1/en"
+  },
+  {
+    "id": "fremont",
+    "type": "Outside record",
+    "publisher": "City of Fremont",
+    "title": "Fremont factory selected for Optimus",
+    "date": "2026-01-28",
+    "locator": "City statement on line conversion.",
+    "scope": "Corroborates the location announcement. The city repeats Tesla’s plan.",
+    "url": "https://www.fremont.gov/Home/Components/News/News/1643/1067"
+  },
+  {
+    "id": "texas",
+    "type": "Outside record",
+    "publisher": "Texas Department of Licensing and Regulation",
+    "title": "North Campus Manufacturing",
+    "date": "2026-08-25",
+    "locator": "TABS2026028761. Project name, registration, owner and scope.",
+    "scope": "A Tesla construction record in Travis County. Its title does not identify Optimus.",
+    "url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026028761"
+  },
+  {
+    "id": "texasvideo",
+    "type": "Outside record",
+    "publisher": "Joe Tegtmeyer",
+    "title": "Giga Texas construction update",
+    "date": "2026-12-28",
+    "locator": "Creator’s description. Overview from 00:06, flight from 03:03.",
+    "scope": "The observer reports exterior work. The footage cannot count completed robots.",
+    "url": "https://www.youtube.com/watch?v=5ExFRujQgZw"
+  },
+  {
+    "id": "denial",
+    "type": "Outside record",
+    "publisher": "Zhejiang Sanhua Intelligent Controls",
+    "title": "Clarification on market rumours",
+    "date": "2025-10-15",
+    "locator": "Shenzhen exchange disclosure 2025-093, sections I and II. Chinese original.",
+    "scope": "Sanhua rejects a report of a large robot order without identifying a customer.",
+    "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-10-16/6e9848c7-bd8f-4de9-82e6-57adcf297f94.pdf"
+  },
+  {
+    "id": "we",
+    "type": "Reporting",
+    "publisher": "TechCrunch",
+    "title": "How the We, Robot interactions were controlled",
+    "date": "2024-10-14",
+    "locator": "Reporting on speech, gestures and walking.",
+    "scope": "Remote assistance reported for interactions. The report does not determine control for every action.",
+    "url": "https://techcrunch.com/2024/10/14/tesla-optimus-bots-were-controlled-by-humans-during-the-we-robot-event/"
+  },
+  {
+    "id": "sanhua",
+    "type": "Reporting",
+    "publisher": "Economic Information Daily",
+    "title": "The claim behind Sanhua’s clarification",
+    "date": "2025-10-16",
+    "locator": "Report on the alleged linear actuator order. Chinese original.",
+    "scope": "Identifies the market rumour as relating to Optimus. Read alongside the filing.",
+    "url": "https://www.jjckb.cn/20251016/92d44818197b43d5a406f76a23a50ce4/c.html"
+  },
+  {
+    "id": "report",
+    "type": "Reporting",
+    "publisher": "Manufacturing Dive",
+    "title": "Production begins in California",
+    "date": "2026-10-27",
+    "locator": "Manufacturing coverage of the Q3 report and call.",
+    "scope": "Secondary account of the company’s release, with no separate factory count.",
+    "url": "https://www.manufacturingdive.com/news/tesla-begins-optimus-humanoid-production-california-shipments-2027/872864/"
+  },
+  {
+    "id": "dateclaim",
+    "type": "Reporting",
+    "publisher": "Drive Tesla",
+    "title": "December reservation report challenged",
+    "date": "2026-10-31",
+    "locator": "Report citing Musk’s 30 October reply.",
+    "scope": "A reported denial of the December timing. No order form is established.",
+    "url": "https://driveteslacanada.ca/news/musk-denies-reports-that-optimus-orders-will-go-live-in-december/"
+  },
+  {
+    "id": "reservations",
+    "type": "Reporting",
+    "publisher": "Drive Tesla",
+    "title": "Rental possibility discussed",
+    "date": "2026-11-07",
+    "locator": "Coverage of the Baron Capital interview.",
+    "scope": "A comparison with direct sales. No customer agreement or rate card.",
+    "url": "https://driveteslacanada.ca/news/elon-musk-tesla-optimus-rental-plans/"
+  },
+  {
+    "id": "ec",
+    "type": "Reporting",
+    "publisher": "Electrek",
+    "title": "A year-end check on earlier targets",
+    "date": "2026-12-28",
+    "locator": "Optimus and AI chips section.",
+    "scope": "Editorial review of the public reveal timetable. No way to identify a robot from the line.",
+    "url": "https://electrek.co/2026/12/28/elon-musk-2026-scorecard-tesla-predictions/"
+  },
+  {
+    "id": "ai22tx",
+    "type": "Transcript aid",
+    "publisher": "Elon Musk Archive",
+    "title": "AI Day 2022 technical discussion",
+    "date": "2022-09-30",
+    "locator": "23:56, 32:21, 42:44–46:27.",
+    "scope": "Time locator for the recording, subject to transcription error and different pre-rolls.",
+    "url": "https://www.elonmuskarchive.org/video/tesla-ai-day-2022"
+  },
+  {
+    "id": "q4arc",
+    "type": "Transcript aid",
+    "publisher": "Elon Musk Archive",
+    "title": "2025 year-end results",
+    "date": "2026-01-28",
+    "locator": "15:01 and 36:51–38:05.",
+    "scope": "Time locator for the recording, subject to transcription error and different pre-rolls.",
+    "url": "https://www.elonmuskarchive.org/video/tesla-earnings-q4-2025"
+  },
+  {
+    "id": "q3arc",
+    "type": "Transcript aid",
+    "publisher": "Elon Musk Archive",
+    "title": "Third-quarter call",
+    "date": "2026-10-21",
+    "locator": "04:51, 07:09, 19:24, 46:54, 56:33.",
+    "scope": "Time locator for the recording, subject to transcription error and different pre-rolls.",
+    "url": "https://elonmuskarchive.org/video/tesla-earnings-q3-2026"
+  },
+  {
+    "id": "baron",
+    "type": "Transcript aid",
+    "publisher": "Elon Musk Archive",
+    "title": "Baron investment conference",
+    "date": "2026-11-06",
+    "locator": "30:23–30:48 in the archive copy.",
+    "scope": "Time locator for the recording, subject to transcription error and different pre-rolls.",
+    "url": "https://elonmuskarchive.org/video/baron-investment-conference-2026-11-06"
+  },
+  {
+    "id": "transcript",
+    "type": "Transcript aid",
+    "publisher": "Elon Musk Archive",
+    "title": "Annual shareholder meeting",
+    "date": "2026-12-03",
+    "locator": "33:33–37:12 and 55:23–58:03.",
+    "scope": "Time locator for the recording, subject to transcription error and different pre-rolls.",
+    "url": "https://elonmuskarchive.org/video/tesla-shareholder-meeting-2026"
+  },
+  {
+    "id": "wetx",
+    "type": "Transcript aid",
+    "publisher": "Stock Analysis",
+    "title": "We, Robot event",
+    "date": "2024-10-10",
+    "locator": "After Robovan, expectations at scale.",
+    "scope": "Reading aid to locate and compare a statement. It does not independently confirm the claim.",
+    "url": "https://stockanalysis.com/stocks/tsla/transcripts/243679-we-robot-2024/"
+  },
+  {
+    "id": "q424tx",
+    "type": "Transcript aid",
+    "publisher": "The Motley Fool",
+    "title": "FY 2024 call",
+    "date": "2025-01-29",
+    "locator": "Question on deliveries outside Tesla and cost at scale.",
+    "scope": "Reading aid to locate and compare a statement. It does not independently confirm the claim.",
+    "url": "https://www.fool.com/earnings/call-transcripts/2025/01/29/tesla-tsla-q4-2024-earnings-call-transcript/"
+  },
+  {
+    "id": "q4tx",
+    "type": "Transcript aid",
+    "publisher": "The Motley Fool",
+    "title": "FY 2025 call",
+    "date": "2026-01-28",
+    "locator": "Question about work at Tesla factories.",
+    "scope": "Reading aid to locate and compare a statement. It does not independently confirm the claim.",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/tesla-tsla-q4-2025-earnings-call-transcript/"
+  },
+  {
+    "id": "fool",
+    "type": "Transcript aid",
+    "publisher": "The Motley Fool",
+    "title": "Q3 2026 call",
+    "date": "2026-10-21",
+    "locator": "Opening remarks and questions on training and hands.",
+    "scope": "Reading aid to locate and compare a statement. It does not independently confirm the claim.",
+    "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/tesla-tsla-q3-2026-earnings-call-transcript/"
+  },
+  {
+    "id": "textagm",
+    "type": "Transcript aid",
+    "publisher": "Stock Analysis",
+    "title": "December meeting",
+    "date": "2026-12-03",
+    "locator": "Optimus keynote and the question about gears.",
+    "scope": "Reading aid to locate and compare a statement. It does not independently confirm the claim.",
+    "url": "https://stockanalysis.com/stocks/tsla/transcripts/775937-agm-2026/"
+  },
+  {
+    "id": "pic1",
+    "type": "Licensed photograph",
+    "publisher": "Benjamin Ceci",
+    "title": "Optimus at an exhibition",
+    "date": "2023-09-06",
+    "locator": "public domain. Wikimedia Commons file page.",
+    "scope": "Display with exposed joints. The file does not establish a model revision.",
+    "url": "https://commons.wikimedia.org/wiki/File:Optimus_Tesla.jpg"
+  },
+  {
+    "id": "pic9",
+    "type": "Licensed photograph",
+    "publisher": "Mr.ちゅらさん",
+    "title": "Tesla Bot at Shinsaibashi",
+    "date": "2025-07-24",
+    "locator": "CC BY 4.0. Wikimedia Commons file page.",
+    "scope": "Display at Shinsaibashi, Japan.",
+    "url": "https://commons.wikimedia.org/wiki/File:Teslabot_at_Shinsaibashi.jpg"
+  },
+  {
+    "id": "pic4",
+    "type": "Licensed photograph",
+    "publisher": "Sikander Iqbal",
+    "title": "Optimus in a Tesla showroom",
+    "date": "2025-11-18",
+    "locator": "CC BY-SA 4.0. Wikimedia Commons file page.",
+    "scope": "Showroom display. Ontario, Canada, per the catalogue categories.",
+    "url": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_02.jpg"
+  },
+  {
+    "id": "osha",
+    "type": "Public guidance",
+    "publisher": "US OSHA",
+    "title": "Industrial robots and robot system safety",
+    "date": null,
+    "locator": "Technical Manual, section IV, chapter 4. Scope and risk assessments.",
+    "scope": "US technical guidance for industrial applications. It does not certify this robot.",
+    "url": "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4"
+  },
+  {
+    "id": "hse",
+    "type": "Public guidance",
+    "publisher": "Health and Safety Executive",
+    "title": "Work equipment in Great Britain",
+    "date": null,
+    "locator": "PUWER overview, training and inspection after installation.",
+    "scope": "A reference for the employer. Local applicability must be checked.",
+    "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm"
+  },
+  {
+    "id": "eu",
+    "type": "Public guidance",
+    "publisher": "European Commission",
+    "title": "EU machinery framework",
+    "date": null,
+    "locator": "Machinery Regulation and transition on 20 January 2027.",
+    "scope": "Guidance on market placement and substantial modifications. Check the actual configuration.",
+    "url": "https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en"
+  }
+]

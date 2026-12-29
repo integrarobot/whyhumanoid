@@ -1,3 +1,4 @@
+import {disclose} from '../company-studies/profile.mjs';
 import {h,root,base,date,chapters,url,source,refs,go,jump,kicker,dl,paragraph,intro,section,note,fine,cards,tile,rows,callouts,attribution,photoInfo,graph,financial,fmt,num} from './kit.mjs';
 function gallery(){
  const photos=['02','11','08','15'];
@@ -23,7 +24,7 @@ export function home(){
  ['method','What carries over to another robot?','Reuse the checks for an industrial arm or humanoid. Change the task, acceptance criteria, risk and evidence.']
  ];
  return `<div class="ir-hero"><div>${kicker('Robot research  /  01     ·     Surgical systems')}
- <h1>Inside <em>Intuitive</em></h1>
+ <h2>From the tender to the operating room</h2>
  <p class="ir-lead">What it takes to bring a da Vinci into an operating room, keep it in use and earn a return on the investment.</p>
  <div class="ir-actions">${go('buying','Follow a hospital decision','primary')}${go('investment','Analyse ISRG')}</div>
  <p class="ir-by">Independent research <span>·</span> ${date}</p></div>${gallery()}</div>
@@ -35,6 +36,7 @@ export function home(){
  <div class="ir-examples"><span>Try</span>${['Valdecilla','Forth Valley','Lease','RIVAL','10-K 2025','470246'].map(x=>`<button type="button" data-term="${x}">${x}</button>`).join('')}</div>
  <div class="ir-find-state"><div class="ir-count" id="find-count" role="status"></div><a id="find-link" hidden>Link to this search ↗</a></div><div id="find-hits"></div><div class="ir-pages" id="find-pages" hidden></div>
  <noscript>Use the chapters above to browse. Interactive search requires JavaScript.</noscript></section>
+ ${disclose('Hospital and investor decisions','Six starting points, a worked example and the evidence behind them')}
  ${section('questions','Start with the decision','',`<div class="ir-paths">${list.map(([id,n,t],i)=>`<a href="${url(id)}"><span>${num(i+1)}</span><div><h3>${n}</h3><p>${t}</p></div><i aria-hidden="true">↗</i></a>`).join('')}</div>`,'Research paths')}
  ${section('finding','Why use matters more than delivery',`In one quarter, Intuitive placed 546 da Vinci systems. Its installed base grew by 384. The gap matters to a buyer replacing an older unit and to an investor modelling growth.`,
  `<div class="ir-split">${graph('da Vinci systems in use at period end',financial.annual.filter(y=>y.dv!=null).map(y=>[y.year,y.dv]),'2005 to 2025 · units')}<div>${dl([
@@ -55,6 +57,7 @@ export function home(){
  tile('Reporting','Outside the company','Compare reports with the original contract, clinical evidence or filing behind the headline.',go('press','Review the coverage')),
  tile('Index','592 website addresses','Search ten regional editions and Intuitive Ventures by product, market and subject. Eight addresses did not yield text.',go('library','Search the library'))
  ]))}
+ </details>
  ${note('Scope of this edition',`This is a dated research collection. It does not enumerate every hospital or supersede local device instructions, clinical judgement, a hospital quotation or individual financial advice. ${jump('method','See the coverage and limits of each collection','#inventory')}.`)}
- <div class="ir-cross">${jump('library','Primary documents')}${jump('media','Hospital films','#videos')}<a href="/companies/intuitive-surgical/">Company profile</a><a href="/other-robots/intuitive/">Robot catalogue</a><a href="/investment/">Investment</a><a href="/deployments/">Deployments</a></div>`;
+ <div class="ir-cross">${jump('library','Primary documents')}${jump('media','Hospital films','#videos')}<a href="#deployment-records">Catalogue records</a><a href="/other-robots/intuitive/">Robot catalogue</a><a href="/investment/">Investment</a><a href="/deployments/">Deployments</a></div>`;
 }
