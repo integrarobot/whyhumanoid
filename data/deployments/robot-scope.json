@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-28T20:38:01.291Z",
+   "snapshot": "2026-12-29T06:05:56.936Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 439,
+  "all": 440,
   "humanoid": 158,
   "other": 154,
   "both": 3,
-  "not_established": 130,
-  "deployment_cases": 411,
+  "not_established": 131,
+  "deployment_cases": 412,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -5455,9 +5455,9 @@
    "deployment_case": {
     "deployment_id": "dep_robotera_chinapost_hangzhou",
     "path": "/deployments/robotera-chinapost-hangzhou/",
-    "records": 5,
-    "sources": 3,
-    "reported_by": "Reported by the vendor"
+    "records": 8,
+    "sources": 4,
+    "reported_by": "Reported by the customer or operator"
    },
    "other_robots_cases": [],
    "organisations": [
@@ -5519,11 +5519,11 @@
    "status": {
     "key": "pilot",
     "label": "Pilot or trial",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-14",
     "as_recorded": "Testing or demonstration"
    },
    "first_date": "2026-11",
-   "last_date": "2026-11-26"
+   "last_date": "2026-12-14"
   },
   {
    "entry_id": "dep_robotera_sf_chengdu",
@@ -26535,6 +26535,57 @@
    },
    "first_date": "2026-12-16",
    "last_date": "2026-12-16"
+  },
+  {
+   "entry_id": "dep_chinapost_jianggao",
+   "kind": "deployment_case",
+   "title": "China Post Group Guangdong Branch · Robot not recorded",
+   "path": "/deployments/chinapost-jianggao/",
+   "deployment_case": {
+    "deployment_id": "dep_chinapost_jianggao",
+    "path": "/deployments/chinapost-jianggao/",
+    "records": 3,
+    "sources": 1,
+    "reported_by": "Reported by the customer or operator"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "China Post Group Guangdong Branch"
+   ],
+   "robots": [
+    {
+     "name": "Robot not recorded",
+     "scope": null,
+     "families": [],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [],
+   "class_established": false,
+   "class_basis": [],
+   "families": [],
+   "tasks": [
+    {
+     "key": "material_handling",
+     "label": "Material handling",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "logistics"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "op",
+    "label": "In operation",
+    "as_of": "2026-11-23",
+    "as_recorded": "In operation"
+   },
+   "first_date": "2026-11-23",
+   "last_date": "2026-11-23"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

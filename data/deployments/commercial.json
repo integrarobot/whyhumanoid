@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 411,
+  "cases": 412,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -8617,20 +8617,30 @@
      "path": "/deployments/robotera-chinapost-hangzhou/",
      "status": "pilot",
      "status_detail": "Testing or demonstration",
-     "status_as_of": "2026-11-26"
+     "status_as_of": "2026-12-14"
     }
    ],
-   "strongest_customer_evidence": null,
-   "latest_report": {
+   "strongest_customer_evidence": {
     "kind": "catalogue_record",
-    "id": "rec_robotera_chinapost_hz_002",
+    "id": "rec_robotera_chinapost_hz_006",
     "case_id": "dep_robotera_chinapost_hangzhou",
     "status": "testing",
     "label": "Testing or demonstration",
-    "speaker": "supplier",
-    "published": "2026-11-26",
-    "publisher": "ROBOTERA (PR Newswire)",
-    "url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html"
+    "speaker": "customer",
+    "published": "2026-12-14",
+    "publisher": "China Post News (中国邮政报)",
+    "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html"
+   },
+   "latest_report": {
+    "kind": "catalogue_record",
+    "id": "rec_robotera_chinapost_hz_006",
+    "case_id": "dep_robotera_chinapost_hangzhou",
+    "status": "testing",
+    "label": "Testing or demonstration",
+    "speaker": "customer",
+    "published": "2026-12-14",
+    "publisher": "China Post News (中国邮政报)",
+    "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html"
    },
    "events": [
     {
@@ -24763,8 +24773,8 @@
    ],
    "status": "pilot",
    "status_detail": "Testing or demonstration",
-   "status_as_of": "2026-11-26",
-   "reported_by": "vendor_reported",
+   "status_as_of": "2026-12-14",
+   "reported_by": "customer_confirmed",
    "relationship_id": "cr_robotera_chinapost_hangzhou",
    "commitment": "not_established",
    "changes": []
@@ -38589,6 +38599,30 @@
    "status_detail": "Announced (planned or agreed)",
    "status_as_of": "2026-12-16",
    "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_chinapost_jianggao",
+   "outcome": null,
+   "path": "/deployments/chinapost-jianggao/",
+   "organisations": [
+    {
+     "id": "org_china_post_guangdong",
+     "name": "China Post Group Guangdong Branch",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-11-23",
+   "reported_by": "customer_confirmed",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

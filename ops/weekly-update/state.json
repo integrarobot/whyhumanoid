@@ -10527,7 +10527,7 @@
         "source:2026-12-14:robotera-china-post-1",
         "source:2026-11-23:robotera-china-post-2"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 8,
       "cells": 316,
       "private_cells": 316,
@@ -10549,7 +10549,64 @@
         "previousPreserved": true,
         "masterWritten": false
       },
-      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261229-robotera-china-post-01",
+        "main": "281a7a2b8e9a5681c85aa094ec848d79b50bcd97",
+        "plan_sha256": "6c2ecf691f187092317f323a6ff715cddd0f870e92ec7ba765921bd2006930c6",
+        "payload_sha256": "f40c62b267cb73b6d75c4f398a7076a527e24ec2833dd4247cea70aece971359",
+        "cells_written": 316,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 862,
+          "Deployment Updates": 386,
+          "Clean Entities": 33,
+          "Evidence Relations": 15
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-29T06:05:56.936Z",
+        "formats_verified": 316,
+        "automatic_source_links": 6,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261229-robotera-china-post-01",
+        "public_plan_sha256": "6c2ecf691f187092317f323a6ff715cddd0f870e92ec7ba765921bd2006930c6",
+        "private_payload_sha256": "f40c62b267cb73b6d75c4f398a7076a527e24ec2833dd4247cea70aece971359",
+        "cells_checked": 316,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1174,
+        "ci": 52456927414,
+        "commit": "281a7a2b8e9a5681c85aa094ec848d79b50bcd97"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52461625246,
+          "run": 52461760623,
+          "snapshot": "2026-12-29T06:08:24.000Z",
+          "added": 6,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52461924171,
+          "run": 52462042349,
+          "snapshot": "2026-12-29T06:10:09.000Z",
+          "added": 2,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }

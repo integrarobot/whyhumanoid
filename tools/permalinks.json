@@ -12057,6 +12057,9 @@
     ],
     "dep_gb_gaslini_genoa": [
       "gb-gaslini-genoa"
+    ],
+    "dep_chinapost_jianggao": [
+      "chinapost-jianggao"
     ]
   },
   "software": [
