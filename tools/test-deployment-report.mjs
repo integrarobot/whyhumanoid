@@ -232,3 +232,28 @@ test('Audi FAW keeps the vision time bound separate from inspection results and 
     for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
   }
 });
+
+test('GXO keeps site volume separate from group hours and active-task accuracy',()=>{
+  const entry=series.find(s=>s.key==='digit');
+  const csv=read(entry.file);
+  assert.equal(csv,entry.csv());
+  assert.equal(csv.split('"totes_moved","gt","100000","totes","Flowery Branch"').length-1,2);
+  assert.ok(csv.includes('"operational_accuracy","approx","98","%","GXO while on task"'));
+  assert.ok(csv.includes('"operating_hours","gt","65000","hours","commercial operations and customer programs"'));
+  assert.ok(csv.includes('"expansion_sites","planned","2"'));
+  for(const key of ['distinct_acceptances','scheduled_station_time','output','recovery','assistance','cost'])
+    assert.ok(csv.includes('"'+key+'","unknown",""'));
+  for(const lang of ['en','es']){
+    const path=entry.paths[lang],page=read(path.slice(1)+'index.html');
+    assert.ok(page.includes('<h1>'+entry.title[lang]+'</h1>'));
+    assert.equal(page.split('class="nv-chapter"').length,8);
+    assert.ok(page.includes('href="'+entry.paths[lang==='es'?'en':'es']+'"'));
+    assert.ok(page.includes('href="/'+entry.file+'"'));
+    assert.ok(page.includes('href="'+entry.pdf(lang)+'?v='));
+    assert.ok(read('sitemap.xml').includes('<loc>https://whyhumanoid.com'+path+'</loc>'));
+    const dated=series.filter(s=>s.date<=entry.date);
+    const featured=seriesBlock(lang,()=>1,dated);
+    assert.equal(featured.jump[0],'#digit');
+    for(const s of dated)assert.ok(featured.body.includes('href="'+s.paths[lang]+'"'));
+  }
+});
