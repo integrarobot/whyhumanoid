@@ -1966,13 +1966,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "16 dated projects, partnerships and test results from 14 of 70 providers, by the strength of the evidence. A shared project counts once.",
-   "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
+   "subtitle": "21 dated projects, partnerships and test results from 18 of 74 providers, by the strength of the evidence. A shared project counts once.",
+   "meaning": "Dates refer to published sources. Each selected site appears once. One report can cover several sites. A demonstration or trial does not establish routine use.",
    "unit": "events",
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-12-15"
+    "end": "2026-12-29"
    },
    "rows": [
     {
@@ -1990,6 +1990,10 @@
     {
      "key": "simulation",
      "label": "Simulation only"
+    },
+    {
+     "key": "external",
+     "label": "Reported by a third party"
     }
    ],
    "points": [
@@ -2098,6 +2102,32 @@
      "t": "2026-04-30"
     },
     {
+     "id": "geo-robic-hnp-toledo",
+     "label": "Hospital Nacional de Parapléjicos · trial",
+     "row": "corroborated",
+     "date": "2026-05-25",
+     "precision": "day",
+     "x": "2026-05-25",
+     "reveal": "2026-05-25",
+     "note": "Inrobics",
+     "href": "/integrators/#project-proj_robic_hnp_toledo",
+     "hollow": false,
+     "t": "2026-05-25"
+    },
+    {
+     "id": "geo-robic-nino-jesus",
+     "label": "Hospital Infantil Universitario Niño Jesús · trial",
+     "row": "corroborated",
+     "date": "2026-05-25",
+     "precision": "day",
+     "x": "2026-05-25",
+     "reveal": "2026-05-25",
+     "note": "Inrobics",
+     "href": "/integrators/#project-proj_robic_nino_jesus",
+     "hollow": false,
+     "t": "2026-05-25"
+    },
+    {
      "id": "ctag-haaro-launch",
      "label": "CTAG HAARO humanoid testing and validation laboratory announcement",
      "row": "provider",
@@ -2137,6 +2167,19 @@
      "t": "2026-08-31"
     },
     {
+     "id": "geo-robic-gaudem",
+     "label": "Comunidad de Madrid · pilot",
+     "row": "corroborated",
+     "date": "2026-08-17",
+     "precision": "day",
+     "x": "2026-08-17",
+     "reveal": "2026-08-17",
+     "note": "Inrobics",
+     "href": "/integrators/#project-proj_robic_gaudem",
+     "hollow": false,
+     "t": "2026-08-17"
+    },
+    {
      "id": "gmo-techshare",
      "label": "GMO AI & Robotics and TechShare cooperation (one event, two providers)",
      "row": "announcement",
@@ -2150,6 +2193,19 @@
      "t": "2026-09-14"
     },
     {
+     "id": "geo-indpuls-g1",
+     "label": "Roca Gallery, Barcelona · demonstration",
+     "row": "provider",
+     "date": "2026-10-19",
+     "precision": "day",
+     "x": "2026-10-19",
+     "reveal": "2026-10-19",
+     "note": "INVELON",
+     "href": "/integrators/#project-proj_indpuls_g1",
+     "hollow": false,
+     "t": "2026-10-19"
+    },
+    {
      "id": "ca3-arm",
      "label": "CA3 arm results in simulation",
      "row": "simulation",
@@ -2161,6 +2217,19 @@
      "href": "/integrators/#projects",
      "hollow": true,
      "t": "2026-10-28"
+    },
+    {
+     "id": "geo-agrobiotech-lleida",
+     "label": "Agrobiotech Innovation Forum, Lleida · demonstration",
+     "row": "external",
+     "date": "2026-10-29",
+     "precision": "day",
+     "x": "2026-10-29",
+     "reveal": "2026-10-29",
+     "note": "Group Saltó and Leitat",
+     "href": "/integrators/#project-proj_agrobiotech_lleida",
+     "hollow": false,
+     "t": "2026-10-29"
     },
     {
      "id": "ca3-home",
@@ -2203,18 +2272,19 @@
     }
    ],
    "final": {
-    "events": 16,
+    "events": 21,
     "by_row": {
-     "corroborated": 5,
+     "corroborated": 8,
      "announcement": 5,
-     "provider": 4,
-     "simulation": 2
+     "provider": 5,
+     "simulation": 2,
+     "external": 1
     }
    },
-   "summary": "16 dated events from 2024 to 2026-11-18: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 4 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
+   "summary": "21 dated events from 2024 to 2026-11-18: 8 corroborated by a customer, partner or university; 5 partnership or programme announced; 5 reported by the provider only; 2 simulation only; 1 reported by a third party. An announcement is not delivered work.",
    "coverage": {
-    "included": 14,
-    "total": 70,
+    "included": 18,
+    "total": 74,
     "unit": "providers",
     "excluded": [
      {
@@ -2445,10 +2515,10 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "14 of 70 providers have dated evidence; 56 have none on their reviewed pages.",
+   "status_note": "18 of 74 providers have dated evidence; 56 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-15",
+     "label": "Integrators atlas, snapshot 2026-12-29",
      "url": "/data/integrators/atlas.json"
     }
    ],
@@ -2509,6 +2579,18 @@
       "Corroborated by a customer, partner or university"
      ],
      [
+      "2026-05-25",
+      "Hospital Nacional de Parapléjicos · trial",
+      "Inrobics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-05-25",
+      "Hospital Infantil Universitario Niño Jesús · trial",
+      "Inrobics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
       "2026-05-28",
       "CTAG HAARO humanoid testing and validation laboratory announcement",
       "CTAG",
@@ -2527,16 +2609,34 @@
       "Reported by the provider only"
      ],
      [
+      "2026-08-17",
+      "Comunidad de Madrid · pilot",
+      "Inrobics",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
       "2026-09-14",
       "GMO AI & Robotics and TechShare cooperation (one event, two providers)",
       "GMO AI & Robotics Corporation and TechShare",
       "Partnership or programme announced"
      ],
      [
+      "2026-10-19",
+      "Roca Gallery, Barcelona · demonstration",
+      "INVELON",
+      "Reported by the provider only"
+     ],
+     [
       "2026-10-28",
       "CA3 arm results in simulation",
       "CA3",
       "Simulation only"
+     ],
+     [
+      "2026-10-29",
+      "Agrobiotech Innovation Forum, Lleida · demonstration",
+      "Group Saltó and Leitat",
+      "Reported by a third party"
      ],
      [
       "2026-11-05",

@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-15T15:35:59.881Z",
+ "exported_at": "2026-12-29T11:07:25.598Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -14,10 +14,10 @@
   }
  },
  "counts": {
-  "capabilities": 99,
-  "projects": 57,
-  "providers_with_capabilities": 68,
-  "providers_in_projects": 36
+  "capabilities": 103,
+  "projects": 62,
+  "providers_with_capabilities": 72,
+  "providers_in_projects": 40
  },
  "vocab": {
   "evidence_stages": [
@@ -935,6 +935,27 @@
    "limitations": "Asahi scope is lifting/carrying an approximately 0.8-kg carrier between tables, not full hazardous-process automation. Airport release describes planned phased verification; no current production outcome inferred. TechShare remains a distinct partner, not a duplicate brand."
   },
   {
+   "id": "cap_group_salto_scope",
+   "provider_id": "int_group_salto",
+   "service": "Engineering partner in a joint prototype demonstration",
+   "task": "Demonstrate a prototype for pruning at a trade fair",
+   "tasks": [],
+   "platform": "Humanoid, model not disclosed",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Joint demonstrator at a trade fair",
+   "delivery_kind": null,
+   "interfaces": "Humanoid with INFACO F3020 electric pruning shears",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "Leitat identifies Group Saltó as the owner of the humanoid and credits its engineers for collaborating on the demonstration.",
+   "source": {
+    "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+    "locator": "Leitat, first three paragraphs on the cutting demonstration, robot owner and Experimental Robotics unit"
+   },
+   "checked_at": "2026-12-29",
+   "limitations": "Open question for Group Saltó: Which parts of the cut required operator commands and what remains before field testing?"
+  },
+  {
    "id": "cap_hrs_services",
    "provider_id": "int_hrs",
    "service": "Service scope",
@@ -1106,6 +1127,27 @@
    "limitations": "Novares reports 99.5% part handling and 60 min/200 cycles; not a long-run uptime or commercial rollout measure. Bleu technical note has different denominators/duration. The partner records describe one deployment, and planned scaling is not completed."
   },
   {
+   "id": "cap_inrobics_scope",
+   "provider_id": "int_inrobics",
+   "service": "Social robotics platform developer for rehabilitation and education",
+   "task": "Support guided movement and interaction exercises",
+   "tasks": [],
+   "platform": "Robic, social humanoid used with Inrobics Rehab",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Provider-developed platform for supervised sessions",
+   "delivery_kind": null,
+   "interfaces": "Therapist-programmed activities with a physical robot in the clinic and an avatar at home",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "partner_documented",
+   "statement": "The regional government describes pupils imitating movements demonstrated by Robic at Gaudem.",
+   "source": {
+    "url": "https://www.comunidad.madrid/file/455806/download",
+    "locator": "Comunidad de Madrid, 3 February 2025, pp. 1–2, Inrobics and imitation exercises with Robic"
+   },
+   "checked_at": "2026-12-28",
+   "limitations": "Open question for Inrobics: Which sites kept the physical robot in service and how much staff time did a session require?"
+  },
+  {
    "id": "cap_intbot_intbot_otonomus",
    "provider_id": "int_intbot",
    "service": "Social-intelligence software and concierge deployment",
@@ -1174,6 +1216,29 @@
    "limitations": "General installed-base and Intecbot clinic references are not humanoid deployment counts. Availability, autonomy, project price and humanoid-specific SLAs require confirmation."
   },
   {
+   "id": "cap_invelon_scope",
+   "provider_id": "int_invelon",
+   "service": "Humanoid teleoperation demonstrator and robotics supplier",
+   "task": "Demonstrate G1 teleoperation and, separately, Cruzr S2 navigation",
+   "tasks": [
+    "data_collection"
+   ],
+   "platform": "Unitree G1 for teleoperation. Separate wheeled UBTECH Cruzr S2 for navigation",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Provider-led demonstration at an industry event",
+   "delivery_kind": null,
+   "interfaces": "VR headset and tracked controls",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "INVELON reports two demonstrations at an INDPULS event, one using VR control on G1 and another showing Cruzr S2 navigation.",
+   "source": {
+    "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+    "locator": "INVELON, sections on VR teleoperation and Cruzr S2 navigation"
+   },
+   "checked_at": "2026-12-28",
+   "limitations": "Open question for INVELON: Has a customer moved from the VR demonstration to a task in a production shift?"
+  },
+  {
    "id": "cap_isoftstone_isoftstone_shanghai_uni",
    "provider_id": "int_isoftstone",
    "service": "Humanoid platform, application and model integration",
@@ -1216,6 +1281,27 @@
    },
    "checked_at": "2026-12-15",
    "limitations": "Demonstration and planned eldercare pilots do not establish clinical capability or current care deployment. Group software projects are not automatically humanoid cases."
+  },
+  {
+   "id": "cap_leitat_scope",
+   "provider_id": "int_leitat",
+   "service": "Engineering partner in a joint prototype demonstration",
+   "task": "Co-develop a pruning prototype shown at a trade fair",
+   "tasks": [],
+   "platform": "Humanoid, model not disclosed",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Joint demonstrator at a trade fair",
+   "delivery_kind": null,
+   "interfaces": "Humanoid with INFACO F3020 electric pruning shears",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "Leitat reports that its Experimental Robotics unit executed the cutting demonstration with INFACO F3020 electric shears.",
+   "source": {
+    "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+    "locator": "Leitat, first three paragraphs on the cutting demonstration, robot owner and Experimental Robotics unit"
+   },
+   "checked_at": "2026-12-29",
+   "limitations": "Open question for Leitat: What was the test protocol and has the tool been tried on real trees outdoors?"
   },
   {
    "id": "cap_leju_leju_faw_hongqi",
@@ -2777,6 +2863,45 @@
    "unknown": []
   },
   {
+   "id": "proj_agrobiotech_lleida",
+   "name": "Group Saltó and partners · Agrobiotech Innovation Forum, Lleida",
+   "customer": "No end customer disclosed",
+   "site": "Agrobiotech Innovation Forum, Lleida",
+   "country": "Spain",
+   "platforms": "Humanoid, model not disclosed",
+   "task": "Present a pruning tool on a humanoid",
+   "tasks": [],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_group_salto",
+     "role": "Owned the humanoid and collaborated with Leitat and Osvald on the prototype",
+     "kind": null
+    },
+    {
+     "provider_id": "int_leitat",
+     "role": "Co-developed the prototype. Its Experimental Robotics unit performed the cutting demonstration.",
+     "kind": null
+    }
+   ],
+   "dates": "Reported 2026-10-29",
+   "results": "Group Saltó, Leitat and Osvald collaborated on a pruning demonstrator presented at the fair in Lleida.",
+   "conditions": "Demonstration at the Osvald stand. The partners describe an early prototype. Human intervention was not quantified.",
+   "sources": [
+    {
+     "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+     "locator": "ON ECONOMIA, 29 October 2026, Fira de Lleida and the three partners"
+    },
+    {
+     "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+     "locator": "Leitat, first three paragraphs on INFACO F3020 shears, Group Saltó and the Experimental Robotics unit"
+    }
+   ],
+   "checked_at": "2026-12-29",
+   "limitations": "No orchard customer, model number, field acceptance or sustained pruning rate was reported.",
+   "unknown": []
+  },
+  {
    "id": "proj_apptronik_mercedes_kitting",
    "name": "Mercedes-Benz Apollo 2 kitting proof of concept",
    "customer": "Mercedes-Benz",
@@ -3564,6 +3689,36 @@
    "unknown": []
   },
   {
+   "id": "proj_indpuls_g1",
+   "name": "INDPULS · Roca Gallery, Barcelona",
+   "customer": "No end customer disclosed",
+   "site": "Roca Gallery, Barcelona",
+   "country": "Spain",
+   "platforms": "Unitree G1",
+   "task": "Control a humanoid through a VR interface",
+   "tasks": [],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_invelon",
+     "role": "Demonstrated remote control of the G1 at the association event",
+     "kind": null
+    }
+   ],
+   "dates": "Event 2026-10-06",
+   "results": "INVELON demonstrated a G1 controlled through a headset and motion-tracked controllers. A separate Cruzr S2 navigation demonstration took place at the same event.",
+   "conditions": "INDPULS organised the event. Visitors used a PICO 4 Ultra Enterprise headset and tracked controllers to move the robot’s arms.",
+   "sources": [
+    {
+     "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+     "locator": "INVELON, 19 October 2026, head-mounted display, front camera and motion control at the 6 October event"
+    }
+   ],
+   "checked_at": "2026-12-28",
+   "limitations": "The wheeled Cruzr S2 navigation demonstration was separate. No factory acceptance or autonomous manipulation demonstrated.",
+   "unknown": []
+  },
+  {
    "id": "proj_innov8_novares_sesena",
    "name": "Novares Seseña humanoid proof of concept",
    "customer": "Novares",
@@ -3974,6 +4129,100 @@
    ],
    "checked_at": "2026-12-15",
    "limitations": "PIA-reported pilot; sustained production stability and customer acceptance data not published",
+   "unknown": []
+  },
+  {
+   "id": "proj_robic_gaudem",
+   "name": "Comunidad de Madrid · Colegio Gaudem, Madrid",
+   "customer": "Comunidad de Madrid",
+   "site": "Colegio Gaudem, Madrid",
+   "country": "Spain",
+   "platforms": "Robic, social humanoid on the Inrobics platform",
+   "task": "Guide imitation exercises in individual and group sessions",
+   "tasks": [],
+   "stage": "pilot",
+   "participants": [
+    {
+     "provider_id": "int_inrobics",
+     "role": "Developed the social robotics platform. Local maintenance responsibility is unconfirmed.",
+     "kind": null
+    }
+   ],
+   "dates": "Reported 2026-08-17",
+   "results": "The regional government reports an eight-month pilot at Gaudem with 30 participating pupils.",
+   "conditions": "The regional government describes imitation exercises with the physical robot. The number of completed sessions is unknown.",
+   "sources": [
+    {
+     "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+     "locator": "Comunidad de Madrid, 17 August 2026, eight-month pilot. Regional press office, 3 February 2025, pp. 1–2, Inrobics and Robic at Gaudem."
+    },
+    {
+     "url": "https://www.comunidad.madrid/file/455806/download",
+     "locator": "Comunidad de Madrid, 17 August 2026, eight-month pilot. Regional press office, 3 February 2025, pp. 1–2, Inrobics and Robic at Gaudem."
+    }
+   ],
+   "checked_at": "2026-12-28",
+   "limitations": "Nine other schools were announced. The report does not establish a completed rollout or independently measured effects.",
+   "unknown": []
+  },
+  {
+   "id": "proj_robic_hnp_toledo",
+   "name": "Hospital Nacional de Parapléjicos · Paediatric rehabilitation research, Toledo",
+   "customer": "Hospital Nacional de Parapléjicos",
+   "site": "Paediatric rehabilitation, Toledo",
+   "country": "Spain",
+   "platforms": "Robic, social humanoid on the Inrobics platform",
+   "task": "Supervised rehabilitation exercises",
+   "tasks": [],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_inrobics",
+     "role": "Leads the public-private research project evaluating the rehabilitation platform",
+     "kind": null
+    }
+   ],
+   "dates": "Reported 2026-05-25",
+   "results": "The research agency describes an evaluation at Toledo with 26 participants in each of two groups, one experimental and one control.",
+   "conditions": "Clinical research evaluation with Fundación del Hospital Nacional de Parapléjicos de Toledo. Therapists programme and supervise activities. The physical robot is used in the clinic. Home exercises use an avatar.",
+   "sources": [
+    {
+     "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+     "locator": "Agencia Estatal de Investigación, 25 May 2026, clinical and home settings and hospital study groups"
+    }
+   ],
+   "checked_at": "2026-12-28",
+   "limitations": "The organisation is a study participant. Purchasing, routine use and clinical benefit remain unconfirmed. Study enrolment does not measure robot use or sessions completed.",
+   "unknown": []
+  },
+  {
+   "id": "proj_robic_nino_jesus",
+   "name": "Hospital Infantil Universitario Niño Jesús · Paediatric rehabilitation research, Madrid",
+   "customer": "Hospital Infantil Universitario Niño Jesús",
+   "site": "Paediatric rehabilitation, Madrid",
+   "country": "Spain",
+   "platforms": "Robic, social humanoid on the Inrobics platform",
+   "task": "Supervised rehabilitation exercises",
+   "tasks": [],
+   "stage": "trial",
+   "participants": [
+    {
+     "provider_id": "int_inrobics",
+     "role": "Leads the public-private research project evaluating the rehabilitation platform",
+     "kind": null
+    }
+   ],
+   "dates": "Reported 2026-05-25",
+   "results": "The same research programme includes a distinct group of 30 participants at Niño Jesús in Madrid.",
+   "conditions": "Clinical research evaluation with Fundación del Hospital Infantil Universitario Niño Jesús. Therapists programme and supervise activities. The physical robot is used in the clinic. Home exercises use an avatar.",
+   "sources": [
+    {
+     "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+     "locator": "Agencia Estatal de Investigación, 25 May 2026, clinical and home settings and hospital study groups"
+    }
+   ],
+   "checked_at": "2026-12-28",
+   "limitations": "The organisation is a study participant. Purchasing, routine use and clinical benefit remain unconfirmed. Study enrolment does not measure robot use or sessions completed.",
    "unknown": []
   },
   {

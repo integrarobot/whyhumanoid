@@ -106,7 +106,7 @@ check(await page.inputValue('#if-territory') === '', 'back restores the previous
 await page.goto(`${BASE}/integrators/`, { waitUntil: 'load' });
 await page.focus('#if-q');
 const order = [];
-const expectedFocus = ['if-q', 'if-role', 'if-service', ...(atlas.counts.capabilities ? ['if-task', 'if-delivery'] : []), 'if-platform', 'if-sector', 'if-territory', 'if-evidence', ...(atlas.projects.some(p=>p.dossier)?['if-pcountry','if-psite','if-pstage']:[]), 'if-counted', 'if-clear'];
+const expectedFocus = ['if-q', 'if-role', 'if-service', ...(atlas.counts.capabilities ? ['if-task', 'if-delivery'] : []), 'if-platform', 'if-sector', 'if-territory', 'if-evidence', 'if-intel', ...(atlas.projects.some(p=>p.dossier)?['if-pcountry','if-psite','if-pstage']:[]), 'if-counted', 'if-clear'];
 for (let i = 0; i < expectedFocus.length; i += 1) { order.push(await page.evaluate(() => document.activeElement?.id || document.activeElement?.name)); await page.keyboard.press('Tab'); }
 check(expectedFocus.every((id,i)=>order[i]===id), `keyboard reaches every control (${order.join(', ')})`);
 
@@ -118,7 +118,7 @@ const ids4 = await page.$$eval('.ip-cmp-in', (els) => els.slice(0, 4).map((e) =>
 for (const id of ids4.slice(0, 3)) await page.check(`.ip-cmp-in[value="${id}"]`);
 const heads = () => page.$$eval('#cmp-out .cmp-sel thead th', (t) => t.length);
 check(await heads() === 4, 'three providers compared side by side');
-check(await page.$$eval('#cmp-out .cmp-sel tbody tr', (t) => t.length) === 12, 'twelve criteria rows');
+check(await page.$$eval('#cmp-out .cmp-sel tbody tr', (t) => t.length) === 14, 'fourteen criteria rows including people and public experience');
 check(/No score and no ranking/.test(await page.textContent('#cmp-out')), 'the comparison says it has no score');
 await page.click(`.ip-cmp-in[value="${ids4[3]}"]`);
 check(!(await page.isChecked(`.ip-cmp-in[value="${ids4[3]}"]`)), 'a fourth provider is refused');

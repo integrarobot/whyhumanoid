@@ -3,23 +3,23 @@
  "version": "1.0.0",
  "framework_version": "1.0.0",
  "note": "The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue's existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by whyhumanoid. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.",
- "cutoff": "2026-12-15",
- "reviewed_at": "2026-12-15",
+ "cutoff": "2026-12-29",
+ "reviewed_at": "2026-12-29",
  "source_review_dates": "Source-check dates are those on each cited record. Reviewing the catalogue on the review date does not imply a fresh check of every original page.",
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
-   "providers": 70,
-   "snapshot": "2026-12-15T12:54:49.314Z"
+   "providers": 74,
+   "snapshot": "2026-12-29T11:07:25.598Z"
   },
   "linked_evidence": {
    "tabs": [
     "Integrator Capabilities",
     "Integrator Projects"
    ],
-   "exported_at": "2026-12-15T15:35:59.881Z",
-   "capabilities": 99,
-   "projects": 57
+   "exported_at": "2026-12-29T11:07:25.598Z",
+   "capabilities": 103,
+   "projects": 62
   }
  },
  "criteria": [
@@ -343,54 +343,54 @@
   "Whether any requirement is met"
  ],
  "counts": {
-  "providers": 70,
-  "records": 560,
+  "providers": 74,
+  "records": 592,
   "by_criterion": {
    "paid_repetition": {
     "limited": 35,
-    "stated_only": 28,
+    "stated_only": 32,
     "unknown": 7
    },
    "fleet_performance": {
     "limited": 31,
     "stated_only": 5,
-    "unknown": 34
+    "unknown": 38
    },
    "operations_integration": {
     "limited": 19,
-    "stated_only": 51,
-    "unknown": 0
+    "stated_only": 52,
+    "unknown": 3
    },
    "repeatable_delivery": {
     "limited": 15,
     "stated_only": 21,
-    "unknown": 34
+    "unknown": 38
    },
    "economics_contract": {
     "limited": 4,
     "stated_only": 50,
-    "unknown": 16
+    "unknown": 20
    },
    "data_learning": {
     "limited": 10,
     "stated_only": 32,
-    "unknown": 28
+    "unknown": 32
    },
    "team_domain": {
-    "limited": 42,
+    "limited": 46,
     "stated_only": 26,
     "unknown": 2
    },
    "continuity_exit": {
     "limited": 7,
     "stated_only": 61,
-    "unknown": 2
+    "unknown": 6
    }
   },
   "by_coverage": {
-   "limited": 163,
-   "stated_only": 274,
-   "unknown": 123
+   "limited": 167,
+   "stated_only": 279,
+   "unknown": 146
   }
  },
  "providers": [
@@ -22564,6 +22564,311 @@
    ]
   },
   {
+   "id": "int_group_salto",
+   "name": "Group Saltó",
+   "status": "humanoid",
+   "group": "external_project",
+   "group_label": "Named project, third-party account",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-29",
+   "source_sha256": "d1c551e4798d9c38457b5f697a4c9cf0044d7582b991fbc99c1f1c992e3c5d24",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Group Saltó · Engineering partner in a joint prototype demonstration Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Engineering partner in a joint prototype demonstration",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which parts of the cut required operator commands and what remains before field testing?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_group_salto",
+       "field": "roles",
+       "excerpt": "Engineering partner in a joint prototype demonstration",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "third_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-29",
+       "record_dates": "ON ECONOMIA report published 2026-10-29. Leitat post and background pages undated.",
+       "sources": [
+        {
+         "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+         "locator": null
+        },
+        {
+         "url": "https://groupsalto.com/salto-robotics-iot/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/group-salto",
+         "locator": null
+        },
+        {
+         "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Group Saltó · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Group Saltó · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Group Saltó · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Group Saltó · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Group Saltó · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Group Saltó · Group Saltó, Leitat and Osvald collaborated on a pruning demonstrator presented at the fair in Lleida. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "Group Saltó, Leitat and Osvald collaborated on a pruning demonstrator presented at the fair in Lleida.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_agrobiotech_lleida",
+       "field": "results",
+       "excerpt": "Group Saltó, Leitat and Osvald collaborated on a pruning demonstrator presented at the fair in Lleida.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "third_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-29",
+       "record_dates": "Reported 2026-10-29",
+       "project_stage": "demonstration",
+       "sources": [
+        {
+         "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+         "locator": "ON ECONOMIA, 29 October 2026, Fira de Lleida and the three partners"
+        },
+        {
+         "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+         "locator": "Leitat, first three paragraphs on INFACO F3020 shears, Group Saltó and the Experimental Robotics unit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Group Saltó · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
    "id": "int_topstar",
    "name": "Guangdong Topstar Technology Co., Ltd.",
    "status": "humanoid",
@@ -27347,6 +27652,350 @@
    ]
   },
   {
+   "id": "int_inrobics",
+   "name": "Inrobics",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "group_label": "Named project, corroborated",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-28",
+   "source_sha256": "998f19f8ffc7c4a348b0767ba6c87c36225e7c2cebdb61a9a8d4416ad7e3d86a",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Inrobics · Social robotics platform developer for rehabilitation and education Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Social robotics platform developer for rehabilitation and education",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which sites kept the physical robot in service and how much staff time did a session require?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_inrobics",
+       "field": "roles",
+       "excerpt": "Social robotics platform developer for rehabilitation and education",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-28",
+       "record_dates": "Agencia Estatal de Investigación, 25 May 2026. Comunidad de Madrid, 3 February 2025 and 17 August 2026. Inrobics product page undated.",
+       "sources": [
+        {
+         "url": "https://inrobics.com/inrobics-rehab/",
+         "locator": null
+        },
+        {
+         "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+         "locator": null
+        },
+        {
+         "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+         "locator": null
+        },
+        {
+         "url": "https://www.comunidad.madrid/file/455806/download",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Inrobics · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "stated_only",
+     "summary": "Inrobics · Professional supervision Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [
+      {
+       "sub": "remaining_labour",
+       "label": "Teleoperation and the customer's remaining labour",
+       "basis": "stated",
+       "note": "Professional supervision",
+       "remaining": "Site acceptance, error recovery, staffing and restoration times need a customer test.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_inrobics",
+       "field": "teleoperation_and_data",
+       "excerpt": "Professional supervision",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-28",
+       "record_dates": "Agencia Estatal de Investigación, 25 May 2026. Comunidad de Madrid, 3 February 2025 and 17 August 2026. Inrobics product page undated.",
+       "sources": [
+        {
+         "url": "https://inrobics.com/inrobics-rehab/",
+         "locator": null
+        },
+        {
+         "url": "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+         "locator": null
+        },
+        {
+         "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+         "locator": null
+        },
+        {
+         "url": "https://www.comunidad.madrid/file/455806/download",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Inrobics · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Inrobics · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Inrobics · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Inrobics · The regional government reports an eight-month pilot at Gaudem with 30 participating pupils. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "The regional government reports an eight-month pilot at Gaudem with 30 participating pupils.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_robic_gaudem",
+       "field": "results",
+       "excerpt": "The regional government reports an eight-month pilot at Gaudem with 30 participating pupils.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "other_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-28",
+       "record_dates": "Reported 2026-08-17",
+       "project_stage": "pilot",
+       "sources": [
+        {
+         "url": "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+         "locator": "Comunidad de Madrid, 17 August 2026, eight-month pilot. Regional press office, 3 February 2025, pp. 1–2, Inrobics and Robic at Gaudem."
+        },
+        {
+         "url": "https://www.comunidad.madrid/file/455806/download",
+         "locator": "Comunidad de Madrid, 17 August 2026, eight-month pilot. Regional press office, 3 February 2025, pp. 1–2, Inrobics and Robic at Gaudem."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Inrobics · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
    "id": "int_intbot",
    "name": "IntBot",
    "status": "humanoid",
@@ -29335,6 +29984,299 @@
    ]
   },
   {
+   "id": "int_invelon",
+   "name": "INVELON",
+   "status": "humanoid",
+   "group": "provider_project",
+   "group_label": "Named project, provider-reported",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-28",
+   "source_sha256": "e200247829880ab2f47e80b4026c45f841ac11ac5dff1e855004b7ca185fdc9f",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "INVELON · Humanoid teleoperation demonstrator and robotics supplier Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Humanoid teleoperation demonstrator and robotics supplier",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Has a customer moved from the VR demonstration to a task in a production shift?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_invelon",
+       "field": "roles",
+       "excerpt": "Humanoid teleoperation demonstrator and robotics supplier",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-28",
+       "record_dates": "INVELON report published 2026-10-19 on the INDPULS event held 2026-10-06. Product page undated.",
+       "sources": [
+        {
+         "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+         "locator": null
+        },
+        {
+         "url": "https://invelon.com/tecnologias/robotics",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "INVELON · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "INVELON · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "INVELON · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "INVELON · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "INVELON · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "INVELON · INVELON demonstrated a G1 controlled through a headset and motion-tracked controllers. A separate Cruzr S2 navigation demonstration took place at the same event. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "INVELON demonstrated a G1 controlled through a headset and motion-tracked controllers. A separate Cruzr S2 navigation demonstration took place at the same event.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_indpuls_g1",
+       "field": "results",
+       "excerpt": "INVELON demonstrated a G1 controlled through a headset and motion-tracked controllers. A separate Cruzr S2 navigation demonstration took place at the same event.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-28",
+       "record_dates": "Event 2026-10-06",
+       "project_stage": "demonstration",
+       "sources": [
+        {
+         "url": "https://invelon.com/blog/impulsamos-la-robotica-humanoide-con-indpuls",
+         "locator": "INVELON, 19 October 2026, head-mounted display, front camera and motion control at the 6 October event"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "INVELON · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
+    }
+   ]
+  },
+  {
    "id": "int_isoftstone",
    "name": "iSoftStone",
    "status": "humanoid",
@@ -30135,6 +31077,307 @@
        ]
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "int_leitat",
+   "name": "Leitat",
+   "status": "humanoid",
+   "group": "external_project",
+   "group_label": "Named project, third-party account",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-29",
+   "source_sha256": "d38aa57069bc2743b557b9749e112be4cac9e96efd71591e1a6e2d8c95a62df2",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "Leitat · Engineering partner in a joint prototype demonstration Paid repeat work, renewal terms and reference permissions remain open.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "Engineering partner in a joint prototype demonstration",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "What was the test protocol and has the tool been tried on real trees outdoors?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_leitat",
+       "field": "roles",
+       "excerpt": "Engineering partner in a joint prototype demonstration",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "third_party",
+       "claim": "description",
+       "record_checked_at": "2026-12-29",
+       "record_dates": "ON ECONOMIA report published 2026-10-29. Leitat post and background pages undated.",
+       "sources": [
+        {
+         "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/leitat",
+         "locator": null
+        },
+        {
+         "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Leitat · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?",
+     "evidence": []
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Leitat · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?",
+     "evidence": []
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Leitat · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?",
+     "evidence": []
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Leitat · A complete price for the same workload, support, travel and failure costs is missing.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?",
+     "evidence": []
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Leitat · Data retention, training rights and export of logs need a written agreement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?",
+     "evidence": []
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "limited",
+     "summary": "Leitat · Group Saltó, Leitat and Osvald collaborated on a pruning demonstrator presented at the fair in Lleida. Named responsibility for handover and long-term support needs confirmation.",
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "label": "Physical deployment experience",
+       "basis": "reported",
+       "note": "Group Saltó, Leitat and Osvald collaborated on a pruning demonstrator presented at the fair in Lleida.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_agrobiotech_lleida",
+       "field": "results",
+       "excerpt": "Group Saltó, Leitat and Osvald collaborated on a pruning demonstrator presented at the fair in Lleida.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "third_party",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-29",
+       "record_dates": "Reported 2026-10-29",
+       "project_stage": "demonstration",
+       "sources": [
+        {
+         "url": "https://www.elnacional.cat/oneconomia/es/empresas/grupo-salto-presenta-primer-robot-humanoide-realiza-poda-arboles_1717747_102.html",
+         "locator": "ON ECONOMIA, 29 October 2026, Fira de Lleida and the three partners"
+        },
+        {
+         "url": "https://es.linkedin.com/posts/leitat_leitat-rob%C3%B3tica-agrobiotech-activity-7521896233691574272-p4a2",
+         "locator": "Leitat, first three paragraphs on INFACO F3020 shears, Group Saltó and the Experimental Robotics unit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Leitat · Spares, supported versions and the handover process are not established for a specific site.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?",
+     "evidence": []
     }
    ]
   },
