@@ -2011,6 +2011,10 @@ function orEntryHtml(r, model) {
   return `${same ? renderModelProfile(m, same, { asSection: true }) : ''}${renderLegacyRelated(m, r.path)}`;
 }
 function otherRobotPage(r, model) {
+  const so101 = r.path === '/other-robots/so-arm101/';
+  const lesson = so101 ? readFileSync(new URL('tools/so101-build.html', root), 'utf8').trim() : '';
+  const lessonHead = so101 ? `<link rel="stylesheet" href="/assets/so101.css?v=${assetVersion('assets/so101.css')}">\n` : '';
+  const lessonTail = so101 ? `\n<script src="/assets/so101.js?v=${assetVersion('assets/so101.js')}" defer></script>` : '';
   const label = r.list === 'edubot' ? 'Educational robot' : 'Other robot';
   const content = orEntryHtml(r, model);
   const ownProfile = content.includes('id="model-profile"');
@@ -2020,12 +2024,12 @@ function otherRobotPage(r, model) {
   const body = `${crumbs([['/', 'whyhumanoid'], ['/other-robots/', 'Other Robots'], [null, r.name]])}
 <article class="entity">
 <p class="kicker">${label}</p>
-<h1>${esc(r.name)}</h1>
+<h1>${esc(r.name)}</h1>${so101 ? '\n<p><a href="#build">Build the SO-101 base →</a> &nbsp; Interactive lesson · Stage 01</p>' : ''}
 <p class="lede">${nz(r.description) ? text(r.description) : '<span class="na">No description recorded.</span>'}</p>
 ${r.path==='/other-robots/intuitive/'?decisionLink('systems','Intuitive · Compare da Vinci and Ion')+'\n':''}${archiveNav}<section><h2>Key facts</h2>${kv([['List', esc(label)], ['Website', nz(r.url) ? ext(r.url) : '<span class="na">Not recorded</span>']])}</section>
 ${content}<p class="meta">As recorded in the Other Robots list, data as of ${esc(String(model.previewSnapshot).slice(0, 10))}. Free.</p>
-</article>`;
-  return page({ title: `${r.label}: ${label.toLowerCase()} · whyhumanoid`, description: clip(summary), path: r.path, body, type: 'article', section: 'other-robots', head: (ownProfile ? orDesignHead() : content ? orHead() : '') + (general ? archiveHead() : ''), tail: ownProfile ? orTail() : '' });
+</article>${so101 ? '\n' + lesson : ''}`;
+  return page({ title: `${r.label}: ${label.toLowerCase()} · whyhumanoid`, description: clip(summary), path: r.path, body, type: 'article', section: 'other-robots', head: (ownProfile ? orDesignHead() : content ? orHead() : '') + (general ? archiveHead() : '') + lessonHead, tail: (ownProfile ? orTail() : '') + lessonTail });
 }
 
 // ---------- Reports (Javier, 23 Nov 2026): Why Humanoid? analyses and a reviewed catalogue of external reports ----------
