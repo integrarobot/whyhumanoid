@@ -112,7 +112,7 @@
         return true;
       });
       [visible.length, work.size, people, contexts.size].forEach((n,i) => {stats[i].textContent=String(n);});
-      const name = row => row.querySelector('.ii-name').firstChild.textContent;
+      const name = row => row.querySelector('.ii-provider').textContent;
       if (order.value==='name') visible.sort((a,b)=>name(a).localeCompare(name(b),'en'));
       if (order.value==='projects') visible.sort((a,b)=>Number(b.dataset.matches)-Number(a.dataset.matches));
       if (order.value==='published') visible.sort((a,b)=>b.dataset.published.localeCompare(a.dataset.published));

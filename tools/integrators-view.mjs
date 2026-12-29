@@ -313,7 +313,7 @@ ${filterForm(atlas)}
 <ul id="cmp-chosen" class="cmp-chosen" aria-label="Providers selected for comparison"></ul>
 <p class="cmp-actions"><a href="#compare-selected" id="cmp-go" class="cmp-go">Compare selected</a><button type="button" id="cmp-clear" class="if-clear">Clear comparison</button></p>
 </div>
-${intelligenceBoard(atlas,companyPath,providerDossiers,references)}
+${intelligenceBoard(atlas,companyPath,providerDossiers,references,STATUS_BADGE)}
 <div id="if-lists">
 <h3 class="ip-lh" data-list="counted">Humanoid-specific providers <span class="dim">(${counted.length})</span></h3>
 <ul class="ips" data-list="counted">${counted.map((p) => card(p, atlas, companyPath)).join('')}</ul>

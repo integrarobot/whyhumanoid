@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { intelligenceProfile, validateIntelligence, signals, searchTerms } from './integrator-intelligence.mjs';
 const input = JSON.parse(readFileSync(new URL('./integrator-intelligence.json', import.meta.url)));
-const ids = new Set(Object.keys(input.providers));
+const atlas = JSON.parse(readFileSync(new URL('../data/integrators/atlas.json', import.meta.url)));
+const ids = new Set(atlas.providers.map(x=>x.id));
 const all = Object.values(input.providers);
 test('People have distinct public profiles and customer experiences have source context',()=>{
   validateIntelligence(input, ids);
@@ -21,6 +22,7 @@ test('Unknown evidence and hosted accounts do not generate ratings',()=>{
 });
 test('Reject private contact fields, invented ratings, unsafe URLs and duplicate accounts',()=>{
   for (const change of [
+    d=>d.int_bravo.people.find(p=>p.category==='team').linkedin='https://www.linkedin.com/in/example',
     d=>d.int_bravo.people[0].email='private',
     d=>d.int_bravo.people[0].name='person@example.org',
     d=>d.int_bravo.people[0].linkedin='https://invalid.example/in/a',

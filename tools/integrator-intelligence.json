@@ -15,7 +15,6 @@
           "role": "Company team listing",
           "category": "team",
           "source": "https://es.linkedin.com/company/bravorobots",
-          "linkedin": "https://es.linkedin.com/in/brunovilarasau",
           "period": "Role and dates not stated"
         },
         {
@@ -23,7 +22,6 @@
           "role": "Company team listing",
           "category": "team",
           "source": "https://es.linkedin.com/company/bravorobots",
-          "linkedin": "https://es.linkedin.com/in/guillermo-revilla",
           "period": "Role and dates not stated"
         },
         {
@@ -31,7 +29,6 @@
           "role": "Internship project on a Spanish voice assistant for Unitree G1",
           "category": "team",
           "source": "https://es.linkedin.com/company/bravorobots",
-          "linkedin": "https://es.linkedin.com/in/celia-barriocanal",
           "period": "Project described on LinkedIn. Current employment unconfirmed."
         }
       ],
@@ -182,8 +179,8 @@
           "kind": "operator",
           "author": "Novares",
           "task": "Seseña, Spain · Automotive handling",
-          "summary": "Novares reports 99.5% for part handling and 95% for box handling. It describes 200 cycles in 60 minutes and credits Innov8 with integration and training.",
-          "limit": "Proof of concept. Ask for the sample behind each percentage, intervention logs and sustained shift results.",
+          "summary": "Novares credits Innov8 with integration and training for parts and box handling at Seseña.",
+          "limit": "Proof of concept. Ask for the sample size, intervention logs and sustained shift results.",
           "source": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
           "date": "2026-11-17",
           "robot": "Humanoid"
@@ -279,8 +276,8 @@
           "kind": "operator",
           "author": "GXO Logistics",
           "task": "Flowery Branch, Georgia · Tote handling",
-          "summary": "GXO reports that Digit moved over 100,000 totes in its warehouse. Its CEO describes operational benefits from working with Agility.",
-          "limit": "The release is a joint announcement. The volume is cumulative. It gives no comparable failure rate, and the 2027 expansion was a plan.",
+          "summary": "GXO describes the use of Digit to move totes in its warehouse. Its CEO discusses the operational benefits of working with Agility.",
+          "limit": "The joint announcement gives no comparable failure rate. The proposed expansion was still a plan.",
           "source": "https://investors.gxo.com/news-releases/news-release-details/gxo-and-agility-robotics-expand-partnership-accelerate",
           "date": "2026-10-26",
           "robot": "Humanoid"
@@ -363,8 +360,8 @@
           "kind": "operator",
           "author": "BMW Group",
           "task": "Spartanburg, South Carolina · Sheet metal handling",
-          "summary": "BMW reports more than 90,000 component moves in about 1,250 hours and identifies early involvement of production IT, safety and logistics teams as essential.",
-          "limit": "These are totals for Figure 02 in a specific pilot. Obtain downtime and exception logs before estimating capacity.",
+          "summary": "BMW identifies early involvement of production IT, safety and logistics teams as essential to the component handling trial.",
+          "limit": "The report describes a specific Figure 02 pilot. Obtain downtime and exception logs before estimating capacity.",
           "source": "https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
           "date": "2026-02-27",
           "robot": "Humanoid"
@@ -484,8 +481,8 @@
           "kind": "operator",
           "author": "GXO Logistics",
           "task": "Clayton, Indiana · Site security",
-          "summary": "GXO’s security director describes live video and infrared monitoring for night patrols. The operator reports over 12,000 combined patrol and alarm-response missions.",
-          "limit": "The system combines ground and aerial robots. The total cannot be assigned to DroneDog alone.",
+          "summary": "GXO’s security director describes live video and infrared monitoring for night patrols.",
+          "limit": "The service combines ground and aerial robots. The account does not isolate the performance of DroneDog.",
           "source": "https://gxo.com/news_article/gxo-deploys-high-tech-dronedog-security-system/",
           "date": "2022-06-08",
           "robot": "Ground and aerial security"
@@ -506,7 +503,7 @@
           "kind": "testimonial",
           "author": "Kia Georgia · Ryan Smith",
           "task": "Georgia, US · Fence inspections",
-          "summary": "Asylon describes weekly aerial inspections of 14.2 miles of fencing. The customer’s security engineer reports lower inspection costs compared with vehicle patrols.",
+          "summary": "Asylon describes aerial fence inspections. The customer’s security engineer reports lower inspection costs compared with vehicle patrols.",
           "limit": "The provider published the case. Cost assumptions and independent confirmation of savings are missing.",
           "source": "https://asylonrobotics.com/resources/case-studies/kia-automated-drone-security-system-case-study/",
           "date": null,
@@ -635,7 +632,6 @@
           "role": "Company team listing",
           "category": "team",
           "source": "https://es.linkedin.com/company/e3r-automation",
-          "linkedin": "https://es.linkedin.com/in/johan-guillen-0a9b79172/en",
           "period": "Role and dates not stated"
         },
         {
@@ -643,7 +639,6 @@
           "role": "Company team listing",
           "category": "team",
           "source": "https://es.linkedin.com/company/e3r-automation",
-          "linkedin": "https://es.linkedin.com/in/manel-diaz",
           "period": "Role and dates not stated"
         }
       ],
@@ -684,7 +679,6 @@
           "role": "Listed on the company team page",
           "category": "team",
           "source": "https://bleu-robotics.com/index",
-          "linkedin": "https://fr.linkedin.com/in/c%C3%B4me-perrot",
           "period": "Assignment to a specific site unconfirmed"
         },
         {
@@ -692,7 +686,6 @@
           "role": "Listed on the company team page",
           "category": "team",
           "source": "https://bleu-robotics.com/index",
-          "linkedin": "https://fr.linkedin.com/in/hippolyte-henry-902682195",
           "period": "Assignment to a specific site unconfirmed"
         },
         {
@@ -700,7 +693,6 @@
           "role": "Listed on the company team page",
           "category": "team",
           "source": "https://bleu-robotics.com/index",
-          "linkedin": "https://fr.linkedin.com/in/waldezgomes",
           "period": "Assignment to a specific site unconfirmed"
         },
         {
@@ -708,7 +700,6 @@
           "role": "Listed on the company team page",
           "category": "team",
           "source": "https://bleu-robotics.com/index",
-          "linkedin": "https://fr.linkedin.com/in/ahamedmohamed",
           "period": "Assignment to a specific site unconfirmed"
         },
         {
@@ -716,7 +707,6 @@
           "role": "Listed on the company team page",
           "category": "team",
           "source": "https://bleu-robotics.com/index",
-          "linkedin": "https://fr.linkedin.com/in/rklokov",
           "period": "Assignment to a specific site unconfirmed"
         },
         {
@@ -724,7 +714,6 @@
           "role": "Listed on the company team page",
           "category": "team",
           "source": "https://bleu-robotics.com/index",
-          "linkedin": "https://fr.linkedin.com/in/mendesfilho",
           "period": "Assignment to a specific site unconfirmed"
         },
         {
@@ -732,7 +721,6 @@
           "role": "Listed on the company team page",
           "category": "team",
           "source": "https://bleu-robotics.com/index",
-          "linkedin": "https://de.linkedin.com/in/alexandros-paraschos-b6052835",
           "period": "Assignment to a specific site unconfirmed"
         },
         {
@@ -763,7 +751,7 @@
           "kind": "operator",
           "author": "Novares",
           "task": "Seseña, Spain · Task learning",
-          "summary": "Novares reports 11 minutes of demonstration for the first task and attributes the learning software to Bleu.",
+          "summary": "Novares attributes the learning software used for the handling trial to Bleu and describes how demonstrations were used to teach the task.",
           "limit": "Same trial as Innov8. Demonstration time excludes full integration and validation.",
           "source": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
           "date": "2026-11-17",

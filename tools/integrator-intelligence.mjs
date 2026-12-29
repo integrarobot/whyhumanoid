@@ -30,7 +30,10 @@ export function validateIntelligence(input, ids) {
       if (p.period) check(typeof p.period==='string' && !/[@<>]/.test(p.period), 'role date');
       check(Object.hasOwn(roles,p.category) && !names.has(p.name), p.name);
       link(p.source);
-      if (p.linkedin) link(p.linkedin,true);
+      if (p.linkedin) {
+        check(p.category !== 'team', 'individual contributor profile');
+        link(p.linkedin,true);
+      }
       names.add(p.name);
     }
     for (const b of r.briefs) { fields(b,['label','summary','source']); link(b.source); }
@@ -76,7 +79,7 @@ ${accounts.length ? accounts.map(a=>`<div><h4>${e(a.author)} · ${e(a.task)}</h4
 <p class="key">These public accounts are separate from verified client reviews. <a href="/contact/">Suggest a public source or correction</a>. Include the company, project, date and public link. Omit private records and personal contact details.</p></section>`;
 }
 
-export function intelligenceBoard(atlas, companyPath, dossiers, references) {
+export function intelligenceBoard(atlas, companyPath, dossiers, references, statusLabels) {
   const rows = atlas.providers.map(p=>{
     const d = intel(p.id);
     const work = dossiers(p,atlas);
@@ -94,10 +97,10 @@ export function intelligenceBoard(atlas, companyPath, dossiers, references) {
     const match = work.map(x=>`<span data-work="${e(x.id)}">${e(x.dossier.customer)} · ${e(x.dossier.stage)}</span>`).join('');
     return {name:p.display_name,group:first?0:people.length?1:2,html:`<li data-provider="${e(p.id)}" data-people="${people.length}" data-contexts="${e(contexts.join(' '))}" data-reviewed="${e(updated)}" data-published="${e(first?.date)}">
 <details><summary>
-<span class="ii-name">${e(p.display_name)}<small>${e(p.fields.evidenced_location)}</small></span>
-<span class="ii-work">${match || '<span>No linked project</span>'}</span>
-<span>${heading}<small>${selected ? e(roles[selected.category]) : 'Check delivery team'}</small></span>
-<span>${names.length ? e(names.join(', ')) : refCount ? refCount+' other reference contexts' : 'No account yet'}<small>${first?e(kinds[first.kind])+(first.date?' · '+e(first.date):'')+(accounts.length>1?' +'+(accounts.length-1)+' more':''):refCount?'Participant or partner':'Evidence gap'}</small></span>
+<span class="ii-name"><span class="ii-sr">Provider. </span><span class="ii-provider">${e(p.display_name)}</span><small class="ii-scope">${e(statusLabels[p.status] || "Humanoid-specific")}</small><small>${e(p.fields.evidenced_location)}</small></span>
+<span class="ii-work"><span class="ii-sr">Linked project and stage. </span>${match || '<span>No linked project</span>'}</span>
+<span><span class="ii-sr">People. </span>${heading}<small>${selected ? e(roles[selected.category]) : 'Check delivery team'}</small></span>
+<span><span class="ii-sr">Public experience. </span>${names.length ? e(names.join(', ')) : refCount ? refCount+' other reference contexts' : 'No account yet'}<small>${first?e(kinds[first.kind])+(first.date?' · '+e(first.date):'')+(accounts.length>1?' +'+(accounts.length-1)+' more':''):refCount?'Participant or partner':'Evidence gap'}</small></span>
 </summary><div class="ii-detail">
 <div><b>Team</b><p>${teamSummary(p.id)}</p>${path?`<a href="${e(path)}#team-evidence">Profile and sources →</a>`:''}</div>
 <div><b>Local support</b><p>${e(p.fields.service_coverage)}</p><p>${e(p.fields.support)}</p><b>Before selection</b><p>${e(p.fields.limitations)}</p></div>
@@ -107,8 +110,8 @@ export function intelligenceBoard(atlas, companyPath, dossiers, references) {
   rows.sort((a,b)=>a.group-b.group || a.name.localeCompare(b.name,'en'));
   return `<section id="intelligence" hidden aria-labelledby="ii-heading">
 <div class="ii-title"><h2 id="ii-heading">Project intelligence</h2><a href="#if">Change filters ↑</a></div>
-<p class="ii-note">Select a row to inspect the team, service coverage and source material. The figures follow the directory filters. Shared projects count once.</p>
-<dl class="ii-stats">${['Providers','Linked projects','People listed','Public contexts','Verified reviews'].map((k,i)=>`<div><dt>${k}</dt><dd data-stat="${i}">0</dd></div>`).join('')}</dl>
+<p class="ii-note">Select a row to inspect the team, service coverage and source material. The provider total includes all matching listings. Select “Humanoid-specific providers only” to exclude general, unconfirmed and specialist exceptions. Shared projects count once.</p>
+<dl class="ii-stats">${['Listed providers','Linked projects','People listed','Public contexts','Verified reviews'].map((k,i)=>`<div><dt>${k}</dt><dd data-stat="${i}">${i===4?'<span class="ii-off">Not collected</span>':0}</dd></div>`).join('')}</dl>
 <div class="ii-controls"><label>Order <select id="ii-sort"><option value="source">Public accounts first</option><option value="projects">Most matching projects</option><option value="published">Newest dated account</option><option value="date">Latest source check</option><option value="name">Name A–Z</option></select></label><span id="ii-range" role="status"></span><button type="button" id="ii-prev">Previous</button><button type="button" id="ii-next">Next</button></div>
 <div class="ii-labels" aria-hidden="true"><span>Provider / base</span><span>Project stage</span><span>People</span><span>Public experience</span></div>
 <ul id="ii-results">${rows.map(x=>x.html).join('')}</ul>
