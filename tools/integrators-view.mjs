@@ -6,6 +6,7 @@
 // offered is not a project delivered; a headquarters is not a service territory; CA3 and the records whose humanoid
 // scope is unconfirmed are listed and labelled, never counted as humanoid providers; a shared project is one project.
 
+import { renderResearch } from './integrator-research.mjs';
 import { intelligenceBoard, intelligenceProfile, searchTerms, signals, teamSummary, accountsSummary, validateIntelligence } from './integrator-intelligence.mjs';
 import { readFileSync } from 'node:fs';
 import { renderIntegratorDecision } from './integrator-decision-view.mjs';
@@ -221,7 +222,7 @@ ${sel('platform', 'Platform or robot', opt('platforms', atlas.vocab.platforms))}
 ${sel('sector', 'Sector', opt('sectors', atlas.vocab.sectors))}
 ${sel('territory', 'Service territory stated', territoryOpts)}
 ${sel('evidence', 'Evidence', groupOpts)}
-<label class="if-f" for="if-intel"><span>People and experience</span><select id="if-intel" name="insight"><option value="">All providers</option><option value="people">Named people</option><option value="founder">Founders</option><option value="leadership">Management</option><option value="team">Team and contributors</option><option value="operator">Operator publications</option><option value="testimonial">Provider-selected testimonials</option><option value="user">User interviews</option></select></label>
+<label class="if-f" for="if-intel"><span>People and experience</span><select id="if-intel" name="insight"><option value="">All providers</option><option value="people">Named people</option><option value="founder">Founders</option><option value="leadership">Management</option><option value="team">Team and contributors</option><option value="operator">Operator publications</option><option value="testimonial">Provider-selected testimonials</option><option value="user">User interviews</option><option value="external">Third-party store reviews</option></select></label>
 ${projectFilterFieldset(atlas)}
 <label class="if-c"><input type="checkbox" id="if-counted" name="counted" value="1"> Humanoid-specific providers only</label>
 <button type="button" class="if-clear" id="if-clear">Clear filters</button>
@@ -520,7 +521,7 @@ export function renderIntegratorsCategory(atlas, { companyPath, casePath, index,
 </dl>
 <p class="ip-companies"><a href="/companies/?role=integrator">Browse integrators in Companies</a>, beside robot and component makers.</p>
 <p class="ip-caveat"><b>${n.humanoid} providers show explicit humanoid work or a humanoid offering, not ${n.humanoid} validated production integrators.</b> In the reviewed evidence grouping of providers, ${atlas.groups.find((g) => g.id === 'corroborated_project').count} are grouped as “${esc(atlas.groups.find((g) => g.id === 'corroborated_project').label)}”; the rest rely on provider-reported projects, partnerships, technical work or offerings. ${projectCountSentence(atlas)} CA3 (${esc(st.exception.label.toLowerCase())}) and ${st.unconfirmed.count} records with unconfirmed humanoid scope are listed and labelled, not counted.</p>
-<nav class="views" aria-label="Sections"><a href="#intelligence" hidden id="ii-nav">Project intelligence</a><a href="#directory">Directory</a><a href="#compare-selected">Compare up to three</a><a href="#decision-framework">Choose an integrator</a><a href="#integrator-selection">Prepare a shortlist</a><a href="#compare">Services stated</a><a href="#projects">Named projects</a><a href="#overview">Overview</a><a href="#method">How to read this</a></nav>
+<nav class="views" aria-label="Sections"><a href="#intelligence" hidden id="ii-nav">Project intelligence</a><a href="#directory">Directory</a><a href="#project-research">Research under review</a><a href="#compare-selected">Compare up to three</a><a href="#decision-framework">Choose an integrator</a><a href="#integrator-selection">Prepare a shortlist</a><a href="#compare">Services stated</a><a href="#projects">Named projects</a><a href="#overview">Overview</a><a href="#method">How to read this</a></nav>
 </header>
 ${directory(atlas, companyPath)}
 ${compareSelected(atlas, companyPath)}
@@ -528,6 +529,7 @@ ${renderIntegratorDecision()}
 ${renderIntegratorSelection()}
 ${compare(atlas, companyPath)}
 ${projects(atlas, companyPath, casePath)}
+${renderResearch(atlas)}
 ${overview(atlas)}
 ${method(atlas)}
 </div>`;

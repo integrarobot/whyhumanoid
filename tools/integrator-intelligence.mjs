@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const e = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const external = (url, label) => `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)} ↗</a>`;
-const kinds = {operator:'Operator publication', testimonial:'Provider-selected testimonial', user:'User interview hosted by the provider'};
+const kinds = {external:'Third-party store review · unverified', operator:'Operator publication', testimonial:'Provider-selected testimonial', user:'User interview hosted by the provider'};
 const roles = {founder:'Founders', leadership:'Management', team:'Team and contributors'};
 const data = JSON.parse(readFileSync(new URL('./integrator-intelligence.json', import.meta.url)));
 const empty = {people:[],briefs:[],accounts:[]};

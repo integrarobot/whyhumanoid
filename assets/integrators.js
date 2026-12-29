@@ -101,7 +101,7 @@
         people += Number(row.dataset.people);
         for (const token of row.dataset.contexts.split(' ').filter(Boolean)) {
           const [kind, id] = token.split(':');
-          if (!['operator','testimonial','user'].includes(f.insight) || kind === f.insight) contexts.add(id);
+          if (!['operator','testimonial','user','external'].includes(f.insight) || kind === f.insight) contexts.add(id);
         }
         let count = 0;
         row.querySelectorAll('[data-work]').forEach((span,i) => {
@@ -286,4 +286,51 @@
     boxes.find((b) => !b.closest('.ip').hidden)?.focus();
   });
   document.getElementById('cmp-go').addEventListener('click', () => { setTimeout(() => out.focus(), 0); });
+})();
+
+// Separate editorial research. No directory counts, comparison state or URL changes.
+;(() => {
+  const root = document.querySelector('#project-research');
+  if (!root) return;
+  const get = id => root.querySelector('#ir-' + id);
+  const view = get('view'), country = get('country'), stage = get('stage'), query = get('q');
+  const normal = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const items = Array.from(root.querySelectorAll('.ir-item'), el => ({el, text:normal(el.textContent)}));
+  const size = 6;
+  let page = 0;
+  function show(n) {
+    const projects = view.value === 'projects';
+    stage.closest('label').hidden = !projects;
+    const words = normal(query.value).split(/\s+/);
+    const matches = items.filter(({el, text}) =>
+      !!el.dataset.stage === projects && (!country.value || country.value === el.dataset.country) &&
+      (!projects || !stage.value || stage.value === el.dataset.stage) && words.every(w=>text.includes(w)));
+    page = Math.max(0, Math.min(n, Math.ceil(matches.length/size)-1));
+    const first = page*size, last = Math.min(matches.length, first+size);
+    const visible = new Set(matches.slice(first,last));
+    for (const item of items) {
+      item.el.hidden = !visible.has(item);
+      if (item.el.hidden) item.el.open = false;
+    }
+    get('range').textContent = matches.length ? (first+1)+'–'+last+' of '+matches.length+' '+view.value.replace('providers','organisations') : 'No matches. Try another location or reset.';
+    get('prev').disabled = page === 0;
+    get('next').disabled = last === matches.length;
+  }
+  function reset(term) {
+    view.value = 'projects';
+    query.value = term;
+    stage.value = country.value = '';
+    show(0);
+  }
+  for (const control of [view,query,country,stage]) control.addEventListener('input',()=>show(0));
+  get('clear').onclick = () => reset('');
+  get('prev').onclick = () => show(page-1);
+  get('next').onclick = () => show(page+1);
+  for (const button of root.querySelectorAll('[data-related]')) {
+    button.hidden = false;
+    button.onclick = () => { reset(button.dataset.related); query.focus(); };
+  }
+  if (!items.some(i=>i.el.dataset.stage)) view.value = 'providers';
+  show(0);
+  for (const el of root.querySelectorAll('.ir-filters,.ir-pager')) el.hidden = false;
 })();
