@@ -14,7 +14,7 @@ test('research remains separate and promoted records disappear by stable ID',()=
 });
 test('research validates links, attribution, uniqueness and stages',()=>{
   const [p] = pendingResearch(empty).projects;
-  for (const change of [{stage:'verified'}, {sources:[]},{team:[]},{sources:['javascript:alert(1)']},{link:'/private/'}]) {
+  for (const change of [{stage:'verified'},{result:undefined}, {sources:[]},{team:[]},{sources:['javascript:alert(1)']},{link:'/private/'}]) {
     assert.throws(()=>pendingResearch(empty,{projects:[{...p,...change}],providers:[]}));
   }
   assert.throws(()=>pendingResearch(empty,{projects:[p,p],providers:[]}));

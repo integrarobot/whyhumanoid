@@ -83,7 +83,9 @@ export function intelligenceBoard(atlas, companyPath, dossiers, references, stat
   const rows = atlas.providers.map(p=>{
     const d = intel(p.id);
     const work = dossiers(p,atlas);
-    const accounts = d.accounts;
+    // A store review is searchable and available in the detail, never a project context or a sort signal.
+    const accounts = d.accounts.filter(x=>x.kind!=='external');
+    const retail = accounts.length !== d.accounts.length;
     const people = d.people;
     const path = companyPath(p.id);
     const contexts = [...new Set(accounts.map(x=>x.kind+':'+x.context))];
@@ -100,7 +102,7 @@ export function intelligenceBoard(atlas, companyPath, dossiers, references, stat
 <span class="ii-name"><span class="ii-sr">Provider. </span><span class="ii-provider">${e(p.display_name)}</span><small class="ii-scope">${e(statusLabels[p.status] || "Humanoid-specific")}</small><small>${e(p.fields.evidenced_location)}</small></span>
 <span class="ii-work"><span class="ii-sr">Linked project and stage. </span>${match || '<span>No linked project</span>'}</span>
 <span><span class="ii-sr">People. </span>${heading}<small>${selected ? e(roles[selected.category]) : 'Check delivery team'}</small></span>
-<span><span class="ii-sr">Public experience. </span>${names.length ? e(names.join(', ')) : refCount ? refCount+' other reference contexts' : 'No account yet'}<small>${first?e(kinds[first.kind])+(first.date?' · '+e(first.date):'')+(accounts.length>1?' +'+(accounts.length-1)+' more':''):refCount?'Participant or partner':'Evidence gap'}</small></span>
+<span><span class="ii-sr">Public experience. </span>${names.length ? e(names.join(', ')) : refCount ? refCount+' other reference contexts' : retail ? 'Store review only' : 'No account yet'}<small>${first?e(kinds[first.kind])+(first.date?' · '+e(first.date):'')+(accounts.length>1?' +'+(accounts.length-1)+' more':''):refCount?'Participant or partner':retail?'Unverified · excluded from counts':'Evidence gap'}</small></span>
 </summary><div class="ii-detail">
 <div><b>Team</b><p>${teamSummary(p.id)}</p>${path?`<a href="${e(path)}#team-evidence">Profile and sources →</a>`:''}</div>
 <div><b>Local support</b><p>${e(p.fields.service_coverage)}</p><p>${e(p.fields.support)}</p><b>Before selection</b><p>${e(p.fields.limitations)}</p></div>
@@ -115,7 +117,7 @@ export function intelligenceBoard(atlas, companyPath, dossiers, references, stat
 <div class="ii-controls"><label>Order <select id="ii-sort"><option value="source">Public accounts first</option><option value="projects">Most matching projects</option><option value="published">Newest dated account</option><option value="date">Latest source check</option><option value="name">Name A–Z</option></select></label><span id="ii-range" role="status"></span><button type="button" id="ii-prev">Previous</button><button type="button" id="ii-next">Next</button></div>
 <div class="ii-labels" aria-hidden="true"><span>Provider / base</span><span>Project stage</span><span>People</span><span>Public experience</span></div>
 <ul id="ii-results">${rows.map(x=>x.html).join('')}</ul>
-<p class="ii-note">Project filters narrow the linked work. People and accounts cover the whole provider. The source filter limits the context count to the selected source type. A public context groups accounts of the same event, including provider-selected testimonials. The context count also includes a separately labelled, unverified store review. It gives no evidence about installation work. Dates in the last column refer to publication. A missing review leaves quality unknown.</p>
+<p class="ii-note">Project filters narrow the linked work. People and accounts cover the whole provider. The source filter limits the context count to the selected source type. A public context groups accounts of the same event, including provider-selected testimonials. Store reviews appear separately and never contribute to project contexts or account ordering. Dates in the last column refer to publication. A missing review leaves quality unknown.</p>
 <a href="#compare-selected">View comparison ↓</a> · <a href="#if-lists">Full directory ↓</a>
 </section>`;
 }

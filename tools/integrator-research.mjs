@@ -9,6 +9,8 @@ export function pendingResearch(atlas, data = research) {
   const ids = new Set();
   function pending(x) {
     if (!/^(int|proj)_[a-z0-9_]+$/.test(x.id) || ids.has(x.id) || !x.sources.length || !x.name || !x.country) throw Error('Invalid research entry '+x.id);
+    const fields = x.id.startsWith('proj_') ? ['result','site','time','limit','conditions','stage'] : ['role','place','area','sector','desc','limits','level'];
+    if (![...fields,'task','platform'].every(k=>typeof x[k] === 'string' && x[k].trim())) throw Error('Incomplete research entry '+x.id);
     ids.add(x.id);
     for (const url of x.sources) {
       const u = new URL(url);
