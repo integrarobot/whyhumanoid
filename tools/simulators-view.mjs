@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { renderStaticResults } from './humanoid-skills-view.mjs';
+import { renderPaths as renderAgentPaths, renderStatic as renderAgentStatic } from './robot-agent-lab-view.mjs';
 import { robotLabs } from './robot-labs-view.mjs';
 import { simulatorAccess, renderSimulatorAccess, renderSimulatorLibrary } from './simulator-access-view.mjs';
 import { simulatorBuilderEntry } from './simulator-builder-view.mjs';
@@ -180,6 +181,12 @@ export function simulatorLabPage(name) {
     if (main.split(marker).length !== 2) throw new Error('Lab humanoid-skills: static results marker not found once.');
     main = main.replace(marker, renderStaticResults());
   }
+  if (name === 'robot-agent-lab') {
+    for (const [marker, html] of [['<!-- ral:paths -->', renderAgentPaths()], ['<!-- ral:static -->', renderAgentStatic()]]) {
+      if (main.split(marker).length !== 2) throw new Error(`Lab robot-agent-lab: ${marker} not found once.`);
+      main = main.replace(marker, html);
+    }
+  }
   return { title, description, head, body: `<div class="simulator-workbench simulator-${name}">${main}\n${renderLabGuide(ed, id)}</div>` };
 }
 const labQuickMarkers = {
@@ -188,6 +195,7 @@ const labQuickMarkers = {
   rapier: '<section class="bl-lab"',
   'asimov-1': '<section class="locomotion-lab"', 'humanoid-skills': '<section class="hsl" data-skills-lab', uaibot: '<div class="workbench">', bambot: '<div class="workbench">', reachy: '<div class="workbench">',
   native: '<section class="lab"', 'manipulation-runs': '<section class="lab"', 'rwm-lite': '<section class="panel forecast-panel"', 'palletizing-flow': '<section data-palletizing-lab',
+  'robot-agent-lab': '<section class="ral-lab"',
 };
 
 const legacySimulatorNames = new Map([

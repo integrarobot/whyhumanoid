@@ -5637,7 +5637,44 @@
           "manipulation-runs",
           "ramp",
           "rerun-viewer",
-          "lerobot-viewer"
+          "lerobot-viewer",
+          "robot-agent-lab"
+        ]
+      },
+      {
+        "id": "robot-agent-lab",
+        "adapterId": "agent",
+        "title": "Robot Agent Lab",
+        "semanticKind": "physical-dynamics",
+        "projectIds": [
+          "sim_rapier"
+        ],
+        "robot": {
+          "name": "Parallel gripper",
+          "classes": [
+            "arm"
+          ]
+        },
+        "goals": [
+          "manipulation",
+          "education-contact"
+        ],
+        "question": "Does a decision, here the grip force, change a measured result, and what test would show it?",
+        "change": "Closing force per jaw, a scored session with hidden friction, recorded and rule-based decision sequences.",
+        "output": "Graded attempts with the first failing instant, decision logs per actor, exports and a supplier test brief.",
+        "limits": "Simulated rigid-body contact with one friction coefficient. Not a gripper rating, supplier result or safety, throughput or reliability claim.",
+        "routes": [
+          {
+            "mode": "browser-local",
+            "path": "/simulators/labs/robot-agent-lab/",
+            "label": "Open Robot Agent Lab"
+          }
+        ],
+        "mobile": "works",
+        "next": [
+          "rapier",
+          "humanoid-skills",
+          "palletizing"
         ]
       },
       {

@@ -1,0 +1,69 @@
+/* Robot Agent Lab (WH-RAL-20261229). Uses the site tokens from assets/pages.css and the shared workbench shell. */
+.ral-head h1{font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.1;margin:.25rem 0 .45rem}
+.ral-head .lede{max-width:72ch}
+.ral-paths{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 16px;font-size:15px}
+.ral-paths a{min-height:32px;display:inline-flex;align-items:center}
+.ral-noscript{border:1px solid var(--line,#333);padding:10px 12px}
+.ral-lab{--accent:#ffa72b;color:#f5f2eb}
+.ral-lab:not([data-workbench-ready]) .ral-view{min-height:300px}
+.ral-lab .ral-view{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(210px,250px);height:100%;min-height:240px}
+.ral-mode{position:absolute;left:8px;bottom:6px;z-index:1;margin:0;padding:3px 7px;border-radius:4px;background:#0b0c0ee8;border:1px solid #49484a;font:600 11px/1.3 var(--f-mono,ui-monospace,monospace);color:#ffb446;pointer-events:none;max-width:calc(100% - 270px)}
+.ral-mode[data-source=fresh]{color:#b9fa69}
+.ral-view canvas{grid-column:1;width:100%!important;height:100%!important;min-height:0;display:block;touch-action:pan-y!important}
+.ral-readout{grid-column:2;overflow:auto;padding:6px 9px;border-left:1px solid #2b2f35;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums}
+.ral-readout section{margin:0 0 7px}
+.ral-readout h3{margin:0 0 2px;font:600 12.5px/1.3 var(--f-sans,sans-serif)}
+.ral-readout dl{margin:0;display:grid}
+.ral-readout dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;border-top:1px solid #23272c;padding:1px 0}
+.ral-readout dt{color:#b8b2a6}
+.ral-readout dd{margin:0;text-align:right}
+.ral-readout .ral-verdict{display:block;text-align:left;padding:2px 0 0}
+.ral-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ral-pass{color:#8cc7a1;font-weight:600}
+.ral-fail{color:#de8574;font-weight:600}
+.ral-row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:8px 0}
+.ral-row label{display:grid;gap:3px;font-size:13px}
+.ral-row label span{font-size:11px;color:#b8b2a6}
+.ral-lab input[type=number],.ral-lab select,.ral-section input,.ral-section select,.ral-section textarea{min-height:36px;min-width:6.5em;font:inherit;font-size:14px;background:#15191e;color:#f5f2eb;border:1px solid #4a4d52;border-radius:4px;padding:4px 8px}
+.ral-lab [aria-invalid=true],.ral-section [aria-invalid=true]{border-color:#de8574;outline:1px solid #de8574}
+.ral-lab button,.ral-section button{min-height:36px}
+.ral-label{margin:0 0 4px!important;font:600 12px/1.3 var(--f-mono,ui-monospace,monospace)!important;color:#ffb446}
+.ral-note{font-size:12px;color:#d9d4c8}
+.ral-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.ral-table caption{text-align:left;font-size:12px;color:#b8b2a6;padding:0 0 6px}
+.ral-table th,.ral-table td{border-top:1px solid #2f3338;padding:5px 8px;text-align:left;vertical-align:top}
+.ral-table thead th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#b8b2a6}
+.ral-scroll{overflow-x:auto;max-width:100%}
+.ral-section{margin:34px 0;max-width:1100px}
+.ral-section h2{font-size:clamp(1.4rem,2.2vw,1.9rem);margin:0 0 8px}
+.ral-section h3{margin:22px 0 6px}
+.ral-section p{max-width:78ch;line-height:1.5}
+.ral-meta{font-size:13px;color:#b8b2a6}
+.ral-card{border:1px solid #33373c;border-radius:6px;padding:10px 12px;margin:8px 0}
+.ral-steps{margin:0;display:grid;gap:6px}
+.ral-steps>div{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px}
+.ral-steps dt{color:#b8b2a6}
+.ral-steps dd{margin:0}
+.ral-section pre{overflow-x:auto;background:#121518;padding:10px;border-radius:4px;font-size:13px}
+.ral-progress{width:min(420px,100%)}
+:is(.ral-lab,.ral-section) :focus-visible{outline:2px solid #ffba5e;outline-offset:2px}
+@media(max-width:860px){
+ .ral-mode{max-width:calc(100% - 16px);bottom:auto;top:6px;left:auto;right:8px}
+ .ral-steps>div{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:700px){
+ .ral-lab [data-sim-workbench]{grid-template-rows:auto auto auto auto auto}
+ .ral-lab .swb-body{display:contents}
+ .ral-lab .swb-scene{grid-row:2}
+ .ral-lab .swb-transport{grid-row:3;padding:6px;gap:5px;flex-wrap:wrap}
+ .ral-lab .swb-status{grid-row:4;min-height:32px;padding:5px 8px;white-space:normal}
+ .ral-lab .swb-sidebar{grid-row:5}
+ .ral-lab .swb-heading>div:first-child{display:none}
+ .ral-lab .swb-timeline{flex:1;min-width:105px}
+ .ral-lab .swb-scene{height:auto!important}
+ .ral-lab .swb-view{position:relative!important;height:auto!important}
+ .ral-lab .ral-view.swb-view{grid-template-columns:1fr;grid-template-rows:230px auto;height:auto!important}
+ .ral-view canvas{grid-row:1}
+ .ral-readout{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #2b2f35;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.ral-lab *{scroll-behavior:auto!important;transition:none!important}}

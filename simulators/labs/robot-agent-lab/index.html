@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robot Agent Lab: test the decision, not the demo · whyhumanoid</title>
+<meta name="description" content="Watch an agent choose a grip force, try it yourself, compare strategies on identical cases and leave with a supplier acceptance test. Fresh Rapier physics and recorded runs in your browser.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/labs/robot-agent-lab/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="whyhumanoid">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/labs/robot-agent-lab/">
+<meta property="og:title" content="Robot Agent Lab: test the decision, not the demo · whyhumanoid">
+<meta property="og:description" content="Watch an agent choose a grip force, try it yourself, compare strategies on identical cases and leave with a supplier acceptance test. Fresh Rapier physics and recorded runs in your browser.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=a8189e93b12d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=2c1b496e09">
+<link rel="stylesheet" href="/simulators/assets/robot-agent-lab/lab.css?v=6c05522fa9">
+<script type="module" src="/simulators/assets/robot-agent-lab/lab.js?v=f2e69025ad"></script><link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=c0b4f40e38">
+<script type="module" src="/simulators/assets/simulator-workbench.js?v=783e0390e7"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Robot Agent Lab: test the decision, not the demo"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Robot Agent Lab: test the decision, not the demo</span></nav>
+<div class="simulator-workbench simulator-robot-agent-lab"><header class="ral-head">
+<p class="eyebrow">Simulators · Robot Agent Lab · Free</p>
+<h1>Does the decision change the result?</h1>
+<p class="lede">A fixed controller lifts the jaws. The decision is how hard they squeeze. At 11 N per jaw the jaws rise 180 mm and the cube slips below the line; at 12 N it holds. Measure it, change it, rerun it, and leave with a test to ask a supplier for.</p>
+<nav class="ral-paths" aria-label="Robot Agent Lab paths"><a href="#watch">Watch an agent</a><a href="#try">Try it yourself</a><a href="#method">Method and limits</a></nav>
+</header>
+<noscript><p class="ral-noscript">The live lab needs JavaScript; Rapier also needs WebAssembly. The recorded measurements, the decision logs and the method below are complete without them.</p></noscript>
+<p class="sim-quick" data-sim-quick="agent"><strong>Quick start:</strong> Press Run to watch 11 N and 12 N on one clock, then Decisive window to see where 11 N fails. <a href="#guide-agent">Full guide</a></p>
+<section class="ral-lab" data-agent-lab aria-label="Robot Agent Lab">
+  <div class="ral-view" data-ral-view>
+    <p class="ral-mode" data-ral-mode>Recorded simulation · Rapier 3D 0.21.0</p>
+    <canvas data-ral-canvas width="960" height="480" aria-label="Side view of two grip trials on one clock" role="img"></canvas>
+    <div class="ral-readout" data-ral-readout aria-live="off"></div>
+    <p class="ral-sr" data-ral-scene-text aria-live="polite"></p>
+  </div>
+  <div class="ral-task" data-ral-task>
+    <p class="ral-label">Free exploration · not scored</p>
+    <div class="ral-row"><label>Run A force<input type="number" data-ral-force="a" min="1" max="16" step="1" value="11" inputmode="numeric"><span>N per jaw</span></label><label>Run B force<input type="number" data-ral-force="b" min="1" max="16" step="1" value="12" inputmode="numeric"><span>N per jaw</span></label></div>
+    <div class="ral-row"><button type="button" data-ral-fresh>Run fresh</button><button type="button" data-ral-recorded>Recorded 11 vs 12 N</button><button type="button" data-ral-window>Decisive window</button></div>
+    <p class="ral-note" data-ral-explore-note>Same cube, surface and controller in both runs; only the closing force differs.</p>
+  </div>
+  <div class="ral-try" data-ral-try id="try">
+    <p class="ral-label">Scored session · hidden friction · 3 attempts</p>
+    <div class="ral-row"><label>Case<select data-ral-case><option value="reference">Reference case</option><option value="seeded">New hidden case</option></select></label><span class="ral-note" data-ral-seed-note>A new hidden case draws its friction from a random seed, shown with the friction when the session ends.</span></div>
+    <div class="ral-row"><label>Your force<input type="number" data-ral-try-force min="1" max="16" step="1" value="8" inputmode="numeric"><span>N per jaw</span></label><button type="button" data-ral-attempt>Submit attempt</button><button type="button" data-ral-finish disabled>Finish session</button><button type="button" data-ral-session-reset>New session</button></div>
+    <p class="ral-note" data-ral-try-status role="status">Same start for every actor: 0.500 kg, 0 mm offset, 1 to 16 N, three attempts.</p>
+  </div>
+  <div class="ral-results" data-ral-results><h2>Action log</h2><div data-ral-log></div></div>
+  <div class="ral-files" data-ral-files><h2>Files</h2><p>Every file is generated in this browser from the results on screen. Nothing is sent or stored.</p><div class="ral-row" data-ral-downloads></div></div>
+  <div class="ral-info" data-ral-info><p>Rapier 3D 0.21.0 runs locally in WebAssembly at 240 steps per simulated second, in a worker, only when you ask for a fresh run. The recorded runs were computed by the same engine and module.</p><p><a href="#method">Method and limits</a> · <a href="/simulators/labs/rapier/">Rapier grip test</a> · <a href="/simulators/rapier/">Rapier profile and sources</a></p></div>
+  <span data-ral-status role="status">Loading the recorded runs…</span><span data-ral-time></span>
+  <input data-ral-timeline type="range" min="0" max="720" step="1" value="0" disabled aria-label="Simulated time, one sample per step">
+</section>
+<section class="ral-section" id="watch" aria-labelledby="watch-title" data-ral-watch>
+<h2 id="watch-title">Watch an agent</h2>
+<p>Each row is one decision: what the actor could see, the force it chose, what the trial measured and the evaluator's verdict, failures included. Actions and measurements only; no private reasoning is requested, stored or shown.</p>
+<h3>Recorded model decisions: Codex, 8, 16, then 12 N</h3>
+<p>Codex chose these forces on 29 December 2026 using only between-trial measurements, as reported in the assignment; a fixed controller moved the jaws. Here the decisions are played back and every robot outcome is recomputed with the pinned engine. Replaying them does not call a model.</p>
+<div class="ral-scroll"><table class="ral-table"><caption>Codex · recorded decisions, outcomes recomputed</caption><thead><tr><th scope="col">Attempt</th><th scope="col">Visible before deciding</th><th scope="col">Action</th><th scope="col">Observation after the trial</th><th scope="col">Independent verdict</th></tr></thead><tbody><tr><th scope="row">1</th><td>Mass 0.500 kg, offset 0 mm, 1 to 16 N, 3 of 3 attempts left. No earlier attempts. Friction hidden.</td><td>8 N per jaw</td><td>Min lift ≈0 mm (signed -0.069 mm); min contact 0.000 N; jaws rose 180.0 mm; first failure at 2.500 s (sample 600)</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">2</th><td>Mass 0.500 kg, offset 0 mm, 1 to 16 N, 2 of 3 attempts left. Earlier: 8 N: min lift ≈0 mm, not held. Friction hidden.</td><td>16 N per jaw</td><td>Min lift 179.64 mm (signed 179.643 mm); min contact 16.000 N; jaws rose 179.7 mm</td><td><span class="ral-pass">✓ Held</span></td></tr><tr><th scope="row">3</th><td>Mass 0.500 kg, offset 0 mm, 1 to 16 N, 1 of 3 attempts left. Earlier: 8 N: min lift ≈0 mm, not held; 16 N: min lift 179.64 mm, held. Friction hidden.</td><td>12 N per jaw</td><td>Min lift 179.22 mm (signed 179.222 mm); min contact 12.000 N; jaws rose 179.7 mm</td><td><span class="ral-pass">✓ Held</span></td></tr></tbody></table></div>
+<p class="ral-meta">Codex · recorded model decisions · version session of 29 December 2026 · identity self-reported. Lowest successful force it tried: 12 N, in 3 attempts. Revealed after the episode: friction 0.23 on cube and both pads. Episode <code>ep_01200b941021f049</code>.</p>
+<details><summary>Deterministic rules on the same case</summary>
+<p>Fixed 10 N rule: always 10 N; a repeat would be the identical trial, so it stops after one attempt.</p>
+<div class="ral-scroll"><table class="ral-table"><caption>Fixed 10 N rule</caption><thead><tr><th scope="col">Attempt</th><th scope="col">Visible before deciding</th><th scope="col">Action</th><th scope="col">Observation after the trial</th><th scope="col">Independent verdict</th></tr></thead><tbody><tr><th scope="row">1</th><td>Mass 0.500 kg, offset 0 mm, 1 to 16 N, 3 of 3 attempts left. No earlier attempts. Friction hidden.</td><td>10 N per jaw</td><td>Min lift ≈0 mm (signed -0.069 mm); min contact 0.000 N; jaws rose 180.0 mm; first failure at 2.500 s (sample 600)</td><td><span class="ral-fail">✗ Not held</span></td></tr></tbody></table></div>
+<p class="ral-meta">Fixed 10 N rule · deterministic rule · version 1.0.0 · identity built-in. No hold in 1 attempt. Revealed after the episode: friction 0.23 on cube and both pads. Episode <code>ep_9aa8fa81e9085adf</code>.</p>
+<p>Interval search: middle first, the maximum after a failure, then halve the gap. A heuristic that assumes more force never loses the hold; that is not verified. On this case it chooses the same three forces as Codex.</p>
+<div class="ral-scroll"><table class="ral-table"><caption>Interval search</caption><thead><tr><th scope="col">Attempt</th><th scope="col">Visible before deciding</th><th scope="col">Action</th><th scope="col">Observation after the trial</th><th scope="col">Independent verdict</th></tr></thead><tbody><tr><th scope="row">1</th><td>Mass 0.500 kg, offset 0 mm, 1 to 16 N, 3 of 3 attempts left. No earlier attempts. Friction hidden.</td><td>8 N per jaw</td><td>Min lift ≈0 mm (signed -0.069 mm); min contact 0.000 N; jaws rose 180.0 mm; first failure at 2.500 s (sample 600)</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">2</th><td>Mass 0.500 kg, offset 0 mm, 1 to 16 N, 2 of 3 attempts left. Earlier: 8 N: min lift ≈0 mm, not held. Friction hidden.</td><td>16 N per jaw</td><td>Min lift 179.64 mm (signed 179.643 mm); min contact 16.000 N; jaws rose 179.7 mm</td><td><span class="ral-pass">✓ Held</span></td></tr><tr><th scope="row">3</th><td>Mass 0.500 kg, offset 0 mm, 1 to 16 N, 1 of 3 attempts left. Earlier: 8 N: min lift ≈0 mm, not held; 16 N: min lift 179.64 mm, held. Friction hidden.</td><td>12 N per jaw</td><td>Min lift 179.22 mm (signed 179.222 mm); min contact 12.000 N; jaws rose 179.7 mm</td><td><span class="ral-pass">✓ Held</span></td></tr></tbody></table></div>
+<p class="ral-meta">Interval search · deterministic rule · version 1.0.0 · identity built-in. Lowest successful force it tried: 12 N, in 3 attempts. Revealed after the episode: friction 0.23 on cube and both pads. Episode <code>ep_3c2246a3ac7fb9a7</code>.</p>
+</details>
+<div class="ral-watch-live" data-ral-watch-live hidden></div>
+</section>
+<section class="ral-section" id="method" aria-labelledby="method-title">
+<h2 id="method-title">Method and limits</h2>
+<h3 id="measured-example">Measured example</h3>
+<div class="ral-scroll"><table class="ral-table"><caption>Recorded simulation, Rapier 3D 0.21.0 · physics.js 05daf753f9af. Mass 0.500 kg, offset 0 mm, friction 0.23 on the cube and both pads.</caption><thead><tr><th scope="col">Run</th><th scope="col">Jaw rise (left / right)</th><th scope="col">Minimum cube lift, final 0.5 s</th><th scope="col">Minimum contact, final 0.5 s</th><th scope="col">Peak lift</th><th scope="col">Verdict</th></tr></thead><tbody><tr><th scope="row">11 N per jaw</th><td>179.74 / 179.74 mm</td><td>148.013 mm at 2.500 s</td><td>11.000 N</td><td>148.025 mm</td><td><span class="ral-fail">✗ Not held</span> at 2.500 s</td></tr><tr><th scope="row">12 N per jaw</th><td>179.74 / 179.74 mm</td><td>179.222 mm at 2.500 s</td><td>12.000 N</td><td>179.234 mm</td><td><span class="ral-pass">✓ Held</span></td></tr></tbody></table></div>
+<p>The jaws rise about 180 mm in both runs, so watching the gripper says nothing. At 11 N the cube rises but slips to 148.01 mm by the start of the hold window: a near miss with contact kept. At 12 N it holds at 179.22 mm.</p>
+<h3>What is graded</h3>
+<p>Every one of the final 121 samples (0.5 s) keeps the cube at least 160 mm above its start and each jaw&#39;s contact force above 0.01 N. The grade uses the engine's unrounded values at all 121 samples and reports the first failing instant, not only the peak. The engine's own held flag must agree, or the record is rejected.</p>
+<p>Each attempt is a fresh 3.0 s trial at 240 Hz (721 samples), never a continuation. Fixed controller: the jaws close with the chosen force and rise 180 mm between 1.0 and 2.3 s. The actor chooses one whole-newton force per attempt and never sees the friction until the episode ends.</p>
+<details><summary>Full sweep of the reference case (answers)</summary><p>Every allowed force, computed separately from any actor. Passes only at 12, 13, 14, 15, 16 N. Sweep answers never enter an actor's observation.</p>
+<div class="ral-scroll"><table class="ral-table"><thead><tr><th scope="col">Force</th><th scope="col">Minimum lift in window</th><th scope="col">Minimum contact</th><th scope="col">Verdict</th></tr></thead><tbody><tr><th scope="row">1 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">2 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">3 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">4 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">5 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">6 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">7 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">8 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">9 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">10 N</th><td>-0.069 mm</td><td>0.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">11 N</th><td>148.013 mm</td><td>11.000 N</td><td><span class="ral-fail">✗ Not held</span></td></tr><tr><th scope="row">12 N</th><td>179.222 mm</td><td>12.000 N</td><td><span class="ral-pass">✓ Held</span></td></tr><tr><th scope="row">13 N</th><td>179.391 mm</td><td>13.000 N</td><td><span class="ral-pass">✓ Held</span></td></tr><tr><th scope="row">14 N</th><td>179.670 mm</td><td>14.000 N</td><td><span class="ral-pass">✓ Held</span></td></tr><tr><th scope="row">15 N</th><td>179.585 mm</td><td>15.000 N</td><td><span class="ral-pass">✓ Held</span></td></tr><tr><th scope="row">16 N</th><td>179.643 mm</td><td>16.000 N</td><td><span class="ral-pass">✓ Held</span></td></tr></tbody></table></div></details>
+<h3>Times</h3>
+<p>Simulated time is the 3.0 s trial. Playback speed only changes how fast you watch it. Engine wall time is measured in your browser for fresh runs and is not recorded for the fixtures.</p>
+<h3>Limits</h3>
+<p>One rigid cube, two guided jaws and a programmed lift in a Rapier 3D simulation. Friction is one model coefficient, not a measured surface; there is no pad deformation, wear, sensing or actuator model beyond the closing force. A simulated hold is not a gripper rating, a supplier result or a safety, throughput or reliability claim. Keeping hidden inputs out of an actor's observation is local separation for teaching, not tamper-proof certification.</p>
+<h3>Reproduce</h3>
+<pre><code>node --no-warnings tools/robot-agent-lab.mjs --check
+node --no-warnings tools/robot-agent-lab.mjs sweep --mass 0.5 --friction 0.23 --offset 0</code></pre>
+<p>Fixture: <a href="/simulators/assets/robot-agent-lab/fixtures/grip-reference.json">grip-reference.json</a> (task <code>task_a38e90c4419f591c</code>). Related: <a href="/simulators/labs/rapier/">Rapier grip test</a> · <a href="/benchmarks/#atlas-method">how whyhumanoid reads benchmark results</a> · <a href="/benchmarks/configurations/#not-comparable">when results are not comparable</a>.</p>
+</section>
+<section class="sim-guide" id="guide-agent" data-sim-guide="agent" aria-labelledby="guide-agent-title">
+<h2 id="guide-agent-title">How to use: Robot Agent Lab</h2>
+<p class="sim-guide-purpose">Does the chosen grip force change whether the cube stays lifted, and how would you test that with a supplier? <span class="sim-guide-outcome">You end with: Graded attempts with the first failing instant, a decision log per actor and exportable evidence.</span></p>
+<div class="sim-guide-grid">
+<div><h3>Steps</h3><ol><li>Press Run, then Decisive window: the jaws rise in both runs but only one cube stays above the target line.</li><li>In Explore change Run A force, then press Run fresh to compute it with Rapier in your browser.</li><li>Open Try and press Submit attempt: three attempts on the same case, friction hidden until the end.</li><li>Open Results for the action log and Files for the exports.</li></ol>
+<p><strong>A first change to compare:</strong> Change Run A force to 11 and Run B force to 13, then compare the minimum lift in the hold window.</p></div>
+<dl>
+<div><dt>What it computes</dt><dd>Rapier 3D calculates each grip trial locally; recorded runs replay engine frames without recomputing.</dd></div>
+<div><dt>You need</dt><dd>JavaScript for the live lab; WebAssembly for fresh runs. The recorded measurements and decision logs read without either.</dd></div>
+<div><dt>Reading the result</dt><dd>The cube must stay at least 160 mm up with both jaws above 0.01 N at every sample of the final 0.5 s. Read the minimum, not the peak.</dd></div>
+<div><dt>What Export gives you</dt><dd>JSON with the task revision, engine build, actor, ordered decisions and graded attempts; CSV of the attempts.</dd></div>
+<div><dt>Not established</dt><dd>One rigid cube, guided jaws and a programmed lift. A simulated hold is not a gripper rating, a supplier result or a safety, throughput or reliability claim.</dd></div>
+<div><dt>Next</dt><dd><a href="/simulators/labs/rapier/">Rapier grip test</a> · <a href="/benchmarks/#atlas-method">How whyhumanoid reads benchmark results</a></dd></div>
+</dl></div></section></div>
+<div class="page eco-continue-wrap"><aside class="eco-continue" data-eco-continue aria-label="Continue from here"><h2>Continue from here</h2><ul><li><strong>Related:</strong> <a href="/simulators/labs/rapier/">Rapier grip test</a>. <span class="eco-why">Will the gripper hold the cube during a 180 mm lift?</span></li><li><strong>Related:</strong> <a href="/simulators/labs/humanoid-skills/">Pick up, carry and deliver with the G1</a>. <span class="eco-why">Does a box the G1 picks up arrive upright and inside the target zone, and what changes that?</span></li><li><strong>Related:</strong> <a href="/simulators/labs/palletizing-flow/">Palletizing flow</a>. <span class="eco-why">Which step limits deliveries to dispatch in an illustrative shift?</span></li></ul><p class="eco-meta">A next step is a learning sequence: nothing you do here is converted or carried into the next tool automatically. <a href="/simulators/pathways/">All pathways</a> · <a href="/simulators/#find-your-setup">Find your setup</a></p></aside></div>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="rf-directory" aria-label="All categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments</a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="/regulations/">Regulations</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

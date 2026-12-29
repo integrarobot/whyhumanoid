@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Robot Agent Lab: test the decision, not the demo · whyhumanoid</title>
+<meta name="description" content="Watch an agent choose a grip force, try it yourself, compare strategies on identical cases and leave with a supplier acceptance test. Fresh Rapier physics and recorded runs in your browser.">
+<link rel="stylesheet" href="/simulators/assets/robot-agent-lab/lab.css">
+<script type="module" src="/simulators/assets/robot-agent-lab/lab.js"></script>
+</head><body><main>
+<header class="ral-head">
+<p class="eyebrow">Simulators · Robot Agent Lab · Free</p>
+<h1>Does the decision change the result?</h1>
+<p class="lede">A fixed controller lifts the jaws. The decision is how hard they squeeze. At 11 N per jaw the jaws rise 180 mm and the cube slips below the line; at 12 N it holds. Measure it, change it, rerun it, and leave with a test to ask a supplier for.</p>
+<!-- ral:paths -->
+</header>
+<noscript><p class="ral-noscript">The live lab needs JavaScript; Rapier also needs WebAssembly. The recorded measurements, the decision logs and the method below are complete without them.</p></noscript>
+<section class="ral-lab" data-agent-lab aria-label="Robot Agent Lab">
+  <div class="ral-view" data-ral-view>
+    <p class="ral-mode" data-ral-mode>Recorded simulation · Rapier 3D 0.21.0</p>
+    <canvas data-ral-canvas width="960" height="480" aria-label="Side view of two grip trials on one clock" role="img"></canvas>
+    <div class="ral-readout" data-ral-readout aria-live="off"></div>
+    <p class="ral-sr" data-ral-scene-text aria-live="polite"></p>
+  </div>
+  <div class="ral-task" data-ral-task>
+    <p class="ral-label">Free exploration · not scored</p>
+    <div class="ral-row"><label>Run A force<input type="number" data-ral-force="a" min="1" max="16" step="1" value="11" inputmode="numeric"><span>N per jaw</span></label><label>Run B force<input type="number" data-ral-force="b" min="1" max="16" step="1" value="12" inputmode="numeric"><span>N per jaw</span></label></div>
+    <div class="ral-row"><button type="button" data-ral-fresh>Run fresh</button><button type="button" data-ral-recorded>Recorded 11 vs 12 N</button><button type="button" data-ral-window>Decisive window</button></div>
+    <p class="ral-note" data-ral-explore-note>Same cube, surface and controller in both runs; only the closing force differs.</p>
+  </div>
+  <div class="ral-try" data-ral-try id="try">
+    <p class="ral-label">Scored session · hidden friction · 3 attempts</p>
+    <div class="ral-row"><label>Case<select data-ral-case><option value="reference">Reference case</option><option value="seeded">New hidden case</option></select></label><span class="ral-note" data-ral-seed-note>A new hidden case draws its friction from a random seed, shown with the friction when the session ends.</span></div>
+    <div class="ral-row"><label>Your force<input type="number" data-ral-try-force min="1" max="16" step="1" value="8" inputmode="numeric"><span>N per jaw</span></label><button type="button" data-ral-attempt>Submit attempt</button><button type="button" data-ral-finish disabled>Finish session</button><button type="button" data-ral-session-reset>New session</button></div>
+    <p class="ral-note" data-ral-try-status role="status">Same start for every actor: 0.500 kg, 0 mm offset, 1 to 16 N, three attempts.</p>
+  </div>
+  <div class="ral-results" data-ral-results><h2>Action log</h2><div data-ral-log></div></div>
+  <div class="ral-files" data-ral-files><h2>Files</h2><p>Every file is generated in this browser from the results on screen. Nothing is sent or stored.</p><div class="ral-row" data-ral-downloads></div></div>
+  <div class="ral-info" data-ral-info><p>Rapier 3D 0.21.0 runs locally in WebAssembly at 240 steps per simulated second, in a worker, only when you ask for a fresh run. The recorded runs were computed by the same engine and module.</p><p><a href="#method">Method and limits</a> · <a href="/simulators/labs/rapier/">Rapier grip test</a> · <a href="/simulators/rapier/">Rapier profile and sources</a></p></div>
+  <span data-ral-status role="status">Loading the recorded runs…</span><span data-ral-time></span>
+  <input data-ral-timeline type="range" min="0" max="720" step="1" value="0" disabled aria-label="Simulated time, one sample per step">
+</section>
+<!-- ral:static -->
+</main></body></html>
