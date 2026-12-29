@@ -1,6 +1,399 @@
 {
   "projects": [
     {
+      "id": "proj_yatharth_mitra_noida",
+      "name": "Yatharth Hospitals",
+      "site": "Noida area, Uttar Pradesh",
+      "country": "India",
+      "platform": "Mitra, a social humanoid",
+      "task": "Connect isolated patients with relatives by video",
+      "stage": "deployment",
+      "time": "September 2020",
+      "result": "The hospital reports that patients in isolation used Mitra to speak to relatives.",
+      "conditions": "A tablet carried the call. The hospital describes particular use by patients unable to manage their own phones.",
+      "limit": "Call volumes, staff assistance and continued use after isolation restrictions are unknown.",
+      "sources": [
+        "https://www.yatharthhospitals.com/news/yatharth-deploys-mitra-the-robot-to-help-covid-patients-speak-to-loved-ones",
+        "https://www.hindustantimes.com/noida/at-this-noida-hospital-covid-19-patients-have-a-humanoid-friend-for-company/story-3B01H8QmW7yRveCsN6L1FN_amp.html"
+      ],
+      "team": [
+        {
+          "name": "Invento Robotics",
+          "role": "Developed Mitra. The hospital describes how staff used it."
+        }
+      ]
+    },
+    {
+      "id": "proj_atb_calgary_pepper",
+      "name": "ATB Financial",
+      "site": "Calgary branch, Alberta",
+      "country": "Canada",
+      "platform": "SoftBank Robotics Pepper, social humanoid",
+      "task": "Greet branch visitors and present banking information",
+      "stage": "pilot",
+      "time": "Launched 25 April 2017",
+      "result": "ATB and Avanade introduced Pepper to test whether visitors would engage with a robot about banking.",
+      "conditions": "The application combined gestures and a tablet. The pilot focused on customer interaction.",
+      "limit": "Launch publicity gives no measure of transaction completion or adoption across branches.",
+      "sources": [
+        "https://cdn.featuredcustomers.com/CustomerCaseStudy.document/avanade_atb-financial_None.pdf#page=3",
+        "https://mobilesyrup.com/2017/04/25/alberta-bank-atb-financial-first-canada-pepper-robot-assistant/"
+      ],
+      "team": [
+        {
+          "name": "Avanade",
+          "role": "Designed the branch application with SoftBank Robotics America. Avanade credits its Infusion team."
+        }
+      ]
+    },
+    {
+      "id": "proj_dawn_nihonbashi_orihime",
+      "name": "Avatar Robot Café DAWN ver.β",
+      "site": "Nihonbashi, Tokyo",
+      "country": "Japan",
+      "platform": "OriHime and OriHime-D teleoperated avatars",
+      "task": "Enable remote staff to host visitors and serve drinks",
+      "stage": "deployment",
+      "time": "June 2021 opening programme and subsequent visitor guide",
+      "result": "The café describes remote pilots talking with guests through OriHime and delivering drinks via OriHime-D.",
+      "conditions": "A human pilot handles the interaction. The café offers different formats for conversation and table service.",
+      "limit": "The experience does not establish autonomous service rates or performance at an external restaurant.",
+      "sources": [
+        "https://orylab.com/information/2021/03/25/danw-cafe-2021/",
+        "https://dawn2021.orylab.com/"
+      ],
+      "team": [
+        {
+          "name": "Ory Laboratory",
+          "role": "Runs the café and provides the avatar system."
+        }
+      ]
+    },
+    {
+      "id": "proj_aimoga_joystar_kl",
+      "name": "OMODA C5 JOYSTAR",
+      "site": "4S dealership, Kuala Lumpur",
+      "country": "Malaysia",
+      "platform": "AiMOGA humanoid associated with Mornine",
+      "task": "Introduce vehicles to showroom visitors",
+      "stage": "deployment",
+      "time": "Brand report dated 18 April 2025",
+      "result": "OMODA & JAECOO reports that the humanoid took a sales consultant role at JOYSTAR. This is a site detail for the existing Chery network record.",
+      "conditions": "The brand also describes a launch demonstration. It does not show that each demonstration task ran routinely at this dealer.",
+      "limit": "Hours in service, interventions and completed bookings remain unconfirmed by the dealer.",
+      "sources": [
+        "https://www.omodajaecoo.com.my/news-events/the-journey-from-omoda-virtual-avatar-to-humanoid-robot-decoding-the-birth-of-the-omodajaecoo-aimoga-robot"
+      ],
+      "team": [
+        {
+          "name": "AiMOGA Robotics",
+          "role": "Co-developed the robot with Chery. Local commissioning responsibility is unclear."
+        }
+      ],
+      "link": "/deployments/aimoga-mornine-chery-dealers/"
+    },
+    {
+      "id": "proj_qss_sara_leap_riyadh",
+      "name": "Digital Saudi at LEAP 2023",
+      "site": "LEAP conference, Riyadh",
+      "country": "Saudi Arabia",
+      "platform": "Sara, social humanoid",
+      "task": "Respond to visitors in Saudi dialect",
+      "stage": "demonstration",
+      "time": "6 to 9 February 2023",
+      "result": "Saudipedia documents an appearance by Sara and describes the robot answering questions in local dialect.",
+      "conditions": "The setting was a technology conference. Digital Saudi collaborated on the robot.",
+      "limit": "No sustained customer operation, accuracy benchmark or breakdown of human assistance is documented.",
+      "sources": [
+        "https://saudipedia.com/en/robot-%22sara%22",
+        "https://aiforgood.itu.int/speaker/elie-metri/"
+      ],
+      "team": [
+        {
+          "name": "QSS AI & Robotics",
+          "role": "Developed Sara in collaboration with Digital Saudi."
+        }
+      ]
+    },
+    {
+      "id": "proj_westrac_tomago_autostore",
+      "name": "WesTrac",
+      "site": "Tomago parts distribution warehouse, New South Wales",
+      "country": "Australia",
+      "platform": "AutoStore grid robots and Dematic warehouse controls",
+      "task": "Retrieve spare parts for staffed picking stations",
+      "stage": "deployment",
+      "time": "Operator report dated 13 July 2023",
+      "result": "WesTrac confirms using AutoStore at Tomago. Dematic describes 24 grid robots, 15,350 segmented bins and six goods-to-person stations.",
+      "conditions": "The warehouse sends orders to Dematic controls. Robots fetch bins and people pick individual parts.",
+      "limit": "The configuration describes this installation. It does not establish current fleet size or sustained picks per hour.",
+      "sources": [
+        "https://www.westrac.com.au/media-releases/westrac-looks-to-future-ahead-of-ai-appreciation-day",
+        "https://www.dematic.com/en-us/insights/case-studies/westrac-tomago-australia/"
+      ],
+      "team": [
+        {
+          "name": "Dematic",
+          "role": "Integrated the storage system and linked warehouse orders to robot and conveyor movements."
+        }
+      ]
+    },
+    {
+      "id": "proj_supermarket_barra_blue_robios",
+      "name": "Supermarket Barra Blue",
+      "site": "Barra da Tijuca, Rio de Janeiro",
+      "country": "Brazil",
+      "platform": "Robios GO mobile service robot",
+      "task": "Help shoppers find products and navigate aisles",
+      "stage": "deployment",
+      "time": "Reported in February 2024",
+      "result": "Local retail coverage describes a Robios GO assisting shoppers with product information and directions.",
+      "conditions": "The reports concern a specific supermarket. They also describe optional marketing features.",
+      "limit": "No operator data on shopping time or sales. Use of customer tracking at this store is unconfirmed.",
+      "sources": [
+        "https://www.supervarejo.com.br/varejo/rede-supermarket-inclui-robo-no-atendimento",
+        "https://mercadoeconsumo.com.br/22/02/2024/noticias/robo-trabalha-como-assistente-de-compras-no-supermarket-barra-blue-do-rio-de-janeiro/amp/"
+      ],
+      "team": [
+        {
+          "name": "Human Robotics",
+          "role": "Built Robios GO. Responsibility for store systems integration is unclear."
+        }
+      ]
+    },
+    {
+      "id": "proj_alexandra_plaza_pdu",
+      "name": "Gauteng Department of Health",
+      "site": "Alexandra Plaza, Johannesburg",
+      "country": "South Africa",
+      "platform": "Pharmacy Dispensing Unit with a robotic arm",
+      "task": "Dispense medication with remote pharmacist support",
+      "stage": "deployment",
+      "time": "Launch on 15 March 2018",
+      "result": "Government reporting describes patients entering a PIN to collect medication retrieved by a robotic arm.",
+      "conditions": "The unit offers a video link to a pharmacist. The pharmacist advises patients on their medicines.",
+      "limit": "The launch gives no later uptime, dispensing accuracy or evidence of current operation.",
+      "sources": [
+        "https://www.gov.za/news/media-advisories/government-activities/gauteng-health-launches-atm-pharmacy-15-mar-14-mar-2018",
+        "https://www.sanews.gov.za/south-africa/withdraw-your-medication-atm-pharmacy"
+      ],
+      "team": [
+        {
+          "name": "Right ePharmacy",
+          "role": "Launch partner alongside Right to Care and the health department. Technical work packages are unspecified."
+        }
+      ]
+    },
+    {
+      "id": "proj_changi_general_hospi",
+      "name": "Changi General Hospital",
+      "site": "Main Building and The Integrated Building, Singapore",
+      "country": "Singapore",
+      "platform": "Panasonic HOSPI autonomous delivery robots",
+      "task": "Move medicines, specimens and records between hospital buildings",
+      "stage": "trial",
+      "time": "Trials began in February 2015, reported 23 July 2015",
+      "result": "Panasonic describes four HOSPI robots in a phased implementation with hospital porters.",
+      "conditions": "Robots could take lifts between floors. Access to the payload required an ID card.",
+      "limit": "Round-the-clock capability does not establish measured availability, delivery volumes or continued use.",
+      "sources": [
+        "https://www.mynewsdesk.com/sg/panasonicapac/pressreleases/panasonic-medical-robots-hospi-aid-hospital-operations-at-changi-general-hospital-1195455",
+        "https://www.asianscientist.com/2015/07/tech/cgh-panasonic-hospi/"
+      ],
+      "team": [
+        {
+          "name": "Panasonic System Solutions Asia Pacific",
+          "role": "Worked with hospital staff on the HOSPI rollout."
+        }
+      ]
+    },
+    {
+      "id": "proj_naver_1784_rookie",
+      "name": "NAVER 1784",
+      "site": "NAVER headquarters, Seongnam",
+      "country": "South Korea",
+      "platform": "Rookie mobile robots, cloud control and ROBOPORT",
+      "task": "Deliver meals, coffee and parcels across office floors",
+      "stage": "deployment",
+      "time": "Undated operating description consulted 29 December 2026",
+      "result": "NAVER reports using Rookie for deliveries across floors at its headquarters.",
+      "conditions": "A dedicated robot lift connects floors. The building serves as a test environment for cloud-connected robots.",
+      "limit": "External customer acceptance and performance in buildings with shared lifts remain unknown.",
+      "sources": [
+        "https://navercorp.com/en/tech/robotics",
+        "https://navercorp.com/en/service/1784",
+        "https://1784.navercorp.com/en/"
+      ],
+      "team": [
+        {
+          "name": "NAVER",
+          "role": "Developed the robots and runs the site. No external integrator is identified."
+        }
+      ]
+    },
+    {
+      "id": "proj_walmart_lo_aguirre_geekplus",
+      "name": "Walmart Chile",
+      "site": "Lo Aguirre distribution centre, Pudahuel",
+      "country": "Chile",
+      "platform": "Geekplus warehouse robots",
+      "task": "Move stored goods to fixed operator stations",
+      "stage": "announced",
+      "time": "Expansion described on 4 May 2026",
+      "result": "Walmart Chile published plans for robots to retrieve goods and move them towards staffed stations.",
+      "conditions": "The account describes installation in stages. Published fleet projections vary across announcements.",
+      "limit": "The proposed robot counts and capacity are excluded pending commissioning evidence.",
+      "sources": [
+        "https://www.walmartchile.cl/los-centros-de-distribucion-que-procesan-el-futuro-del-consumo/",
+        "https://www.walmartchile.cl/por-quinto-ano-consecutivo-lideramos-la-innovacion-en-el-retail-chileno/"
+      ],
+      "team": [
+        {
+          "name": "Geekplus",
+          "role": "Named as the robotics technology provider for the expansion."
+        }
+      ]
+    },
+    {
+      "id": "proj_bfl_jafza_sorting",
+      "name": "Brands For Less Group",
+      "site": "Jebel Ali Free Zone, Dubai",
+      "country": "United Arab Emirates",
+      "platform": "Robotic sorting system",
+      "task": "Sort merchandise for store fulfilment",
+      "stage": "announced",
+      "time": "19 April 2023",
+      "result": "An expansion agreement specified 156 robots for a second project. The retailer described a plan to convert its central fulfilment centre to robotic sorting.",
+      "conditions": "The 2020 partnership announcement had described a separate scope of 160 robots.",
+      "limit": "The two figures cannot be added to estimate the installed fleet. Acceptance and realised throughput remain unknown.",
+      "sources": [
+        "https://www.logisticsgulfnews.com/technology/robotics/iq-robotics-expands-multi-million-dollar-partnership-with-bfl-group/",
+        "https://www.iqholding.com/iq-fulfillments-sister-company-iq-robotics-partners-with-brands-for-less-group-further-propagates-digitalisation-of-logistics-sector/"
+      ],
+      "team": [
+        {
+          "name": "IQ Robotics",
+          "role": "Named integration partner for the proposed sorting facility."
+        }
+      ]
+    },
+    {
+      "id": "proj_silver_fern_finegand_leap",
+      "name": "Silver Fern Farms",
+      "site": "Finegand plant, South Otago",
+      "country": "New Zealand",
+      "platform": "LEAP automated lamb processing system",
+      "task": "Use imaging to guide robotic cutting on a processing line",
+      "stage": "deployment",
+      "time": "Contract in September 2022 and operator review for 2024",
+      "result": "Silver Fern Farms reports launching its automated lamb processing system at Finegand. Scott had announced the line contract in 2022.",
+      "conditions": "Scott specified a design capacity of 600 carcasses per hour in its contract announcement. The line uses imaging to guide cutting.",
+      "limit": "The design rate is not a measured shift average. Yield by product type and downtime remain open.",
+      "sources": [
+        "https://scottautomation.com/assets/Investor-centre/Announcements/2022/Scott-secures-multi-million-dollar-deal-with-Silver-Fern-Farms.pdf#page=1",
+        "https://www.silverfernfarms.coop/content/dam/sff-coop-site/about-us/annual-reports/SFF%2025658%20Annual%20Report%20Ltd%202024_web.pdf#page=15",
+        "https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/"
+      ],
+      "team": [
+        {
+          "name": "Scott Technology",
+          "role": "Contracted to deliver automated processing equipment integrated into the plant."
+        }
+      ]
+    },
+    {
+      "id": "proj_dhl_braunschweig_123tv",
+      "name": "DHL Supply Chain for 1-2-3.tv",
+      "site": "Braunschweig",
+      "country": "Germany",
+      "platform": "AutoStore grid robots",
+      "task": "Retrieve bins for staff picking 1-2-3.tv orders",
+      "stage": "deployment",
+      "time": "Reported 22 February 2022",
+      "result": "DHL and Element Logic describe 26 robots at the site. Element Logic reports ten workstations.",
+      "conditions": "Robots bring bins to staffed stations. DHL gave annual capacity of up to 18 million items.",
+      "limit": "Actual annual volume, current staffing and availability were not established.",
+      "sources": [
+        "https://group.dhl.com/content/dam/deutschepostdhl/de/media-relations/press-releases/2022/pm-supply-chain-123tv-20220222.pdf",
+        "https://www.elementlogic.net/de/cases/dhl-supply-chain-investiert-in-ein-autostore-system-von-element-logic/"
+      ],
+      "team": [
+        {
+          "name": "Element Logic",
+          "role": "Integrated the AutoStore installation for DHL."
+        }
+      ]
+    },
+    {
+      "id": "proj_mueller_ulm_r5_pro",
+      "name": "Müller Holding",
+      "site": "Ulm",
+      "country": "Germany",
+      "platform": "AutoStore R5 Pro",
+      "task": "Store and retrieve bins for drugstore distribution",
+      "stage": "deployment",
+      "time": "Handover reported for 20 November 2025",
+      "result": "Müller described a project for 120 R5 Pro robots and long-term support. Element Logic subsequently reported handover.",
+      "conditions": "The operator describes the planned scope. The integrator supplies the commissioning timeline.",
+      "limit": "Port breakdowns differ. Provision for future robotic picking does not establish automated item picking.",
+      "sources": [
+        "https://de.linkedin.com/posts/mueller-holding_logistik-autostore-elementlogic-activity-7356589502296973312-S-IO",
+        "https://www.elementlogic.net/de/cases/drogeriemarkt-mueller/"
+      ],
+      "team": [
+        {
+          "name": "Element Logic",
+          "role": "Planned and implemented the storage system."
+        }
+      ]
+    },
+    {
+      "id": "proj_kenco_jeffersonville_autostore",
+      "name": "Kenco",
+      "site": "Jeffersonville distribution centre, Indiana",
+      "country": "United States",
+      "platform": "AutoStore grid robots",
+      "task": "Retrieve bins for e-commerce picking and replenishment",
+      "stage": "deployment",
+      "time": "Operator confirmation on 7 August 2024",
+      "result": "Kenco reported going live with 130 robots, 49,000 bins, ten picking ports and four replenishment ports. Alphalete was the first customer.",
+      "conditions": "One shared installation serves fulfilment clients. Kenco projected 15 million units per year.",
+      "limit": "The projection is separate from measured output. Current utilisation and downtime are unknown.",
+      "sources": [
+        "https://kencogroup.com/news/kenco-to-install-autostore-at-jeffersonville-indiana-distribution-center/",
+        "https://kencogroup.com/news/kenco-autostore-live-at-jeffersonville-distribution-center/"
+      ],
+      "team": [
+        {
+          "name": "KPI Solutions",
+          "role": "Worked with Kenco on system design and integration."
+        }
+      ]
+    },
+    {
+      "id": "proj_pccomponentes_alhama_skypod",
+      "name": "PcComponentes",
+      "site": "Alhama de Murcia logistics centre",
+      "country": "Spain",
+      "platform": "Exotec Skypod warehouse robots",
+      "task": "Bring storage bins to staff preparing online orders",
+      "stage": "deployment",
+      "time": "Operator article updated on 4 June 2024 and undated Exotec case study",
+      "result": "PcComponentes and Exotec identify Exotec by Dexter for the Skypod system. Robots bring bins from high storage to stationary staff.",
+      "conditions": "PcComponentes identifies LM Group separately for downstream transport and sorting.",
+      "limit": "Ask how each throughput figure was measured, including staffing, order mix and the length of the observation period.",
+      "sources": [
+        "https://www.pccomponentes.com/blog/pccomponentes-apuesta-por-la-innovacion-logistica-aplicando-soluciones-pioneras-en-su-nuevo-centro-en-alhama-de-murcia",
+        "https://www.exotec.com/case-studies/pc-componentes-case-study/"
+      ],
+      "team": [
+        {
+          "name": "Exotec by Dexter",
+          "role": "Implemented Skypod for order preparation."
+        }
+      ]
+    },
+    {
       "id": "proj_agrobiotech_lleida",
       "name": "Agrobiotech Innovation Forum (trade fair)",
       "site": "Agrobiotech Innovation Forum, Lleida",
@@ -2534,6 +2927,300 @@
     }
   ],
   "providers": [
+    {
+      "id": "int_invento_robotics",
+      "name": "Invento Robotics",
+      "role": "Social robot developer",
+      "place": "Bengaluru",
+      "area": "Hospital reference in the Noida area",
+      "platform": "Mitra, a social humanoid",
+      "task": "Connect isolated patients with relatives by video",
+      "sector": "Healthcare",
+      "desc": "Yatharth identifies Invento as the developer of the robot it used during COVID-19. A chest-mounted tablet let patients take calls even when they could not use their phones.",
+      "limits": "Confirm who supports the device and controls video access before considering a hospital trial.",
+      "level": "Hospital account and local reporting. The installation contractor is unclear.",
+      "sources": [
+        "https://www.yatharthhospitals.com/news/yatharth-deploys-mitra-the-robot-to-help-covid-patients-speak-to-loved-ones",
+        "https://www.hindustantimes.com/noida/at-this-noida-hospital-covid-19-patients-have-a-humanoid-friend-for-company/story-3B01H8QmW7yRveCsN6L1FN_amp.html"
+      ],
+      "country": "India"
+    },
+    {
+      "id": "int_avanade",
+      "name": "Avanade",
+      "role": "Application integration for a bank branch",
+      "place": "Calgary, Alberta",
+      "area": "Pilot site in Calgary",
+      "platform": "SoftBank Robotics Pepper, social humanoid",
+      "task": "Greet branch visitors and present banking information",
+      "sector": "Retail banking",
+      "desc": "Avanade describes an Android application built with SoftBank Robotics America. Its case study credits Infusion, acquired by Avanade in February 2017, for the work.",
+      "limits": "Check current Pepper support and whether the software can run without collecting customer identifiers.",
+      "level": "Named branch pilot documented by the application partner.",
+      "sources": [
+        "https://cdn.featuredcustomers.com/CustomerCaseStudy.document/avanade_atb-financial_None.pdf#page=3",
+        "https://mobilesyrup.com/2017/04/25/alberta-bank-atb-financial-first-canada-pepper-robot-assistant/"
+      ],
+      "country": "Canada"
+    },
+    {
+      "id": "int_ory_laboratory",
+      "name": "Ory Laboratory",
+      "role": "Avatar robot developer and café operator",
+      "place": "Nihonbashi, Tokyo",
+      "area": "Tokyo café reference",
+      "platform": "OriHime and OriHime-D teleoperated avatars",
+      "task": "Enable remote staff to host visitors and serve drinks",
+      "sector": "Hospitality and accessible employment",
+      "desc": "Co-founders Kentaro Yoshifuji and Yoshifumi Shiiba are listed by Ory Laboratory. The café shows how remote staff work through tabletop and mobile robots.",
+      "limits": "A buyer would need to establish staffing per shift, local assistance and connectivity requirements.",
+      "level": "The developer runs the venue. It is an in-house reference.",
+      "sources": [
+        "https://orylab.com/information/2021/03/25/danw-cafe-2021/",
+        "https://orylab.com/about/",
+        "https://dawn2021.orylab.com/"
+      ],
+      "country": "Japan"
+    },
+    {
+      "id": "int_aimoga_robotics",
+      "name": "AiMOGA Robotics",
+      "role": "Humanoid co-developer for automotive retail",
+      "place": "Kuala Lumpur dealership",
+      "area": "Malaysian showroom reference",
+      "platform": "AiMOGA humanoid associated with Mornine",
+      "task": "Introduce vehicles to showroom visitors",
+      "sector": "Automotive retail",
+      "desc": "OMODA & JAECOO credits Chery and the AiMOGA team with developing the sales assistant. The brand names a Kuala Lumpur dealership.",
+      "limits": "Check local service responsibility and request operating logs from the dealer.",
+      "level": "Brand claim linked to the existing dealer network record. Independent acceptance remains open.",
+      "sources": [
+        "https://www.omodajaecoo.com.my/news-events/the-journey-from-omoda-virtual-avatar-to-humanoid-robot-decoding-the-birth-of-the-omodajaecoo-aimoga-robot"
+      ],
+      "country": "Malaysia"
+    },
+    {
+      "id": "int_qss_ai_robotics",
+      "name": "QSS AI & Robotics",
+      "role": "Humanoid development and event interaction",
+      "place": "Riyadh",
+      "area": "LEAP conference in Riyadh",
+      "platform": "Sara, social humanoid",
+      "task": "Respond to visitors in Saudi dialect",
+      "sector": "Events",
+      "desc": "Saudipedia credits QSS and Digital Saudi with Sara. The ITU speaker profile names Elie Metri as QSS founder and CEO and describes his introduction of the robot.",
+      "limits": "A service buyer would need evidence on speech recognition in noisy venues and support during live events.",
+      "level": "Public demonstration with named collaborators.",
+      "sources": [
+        "https://saudipedia.com/en/robot-%22sara%22",
+        "https://aiforgood.itu.int/speaker/elie-metri/"
+      ],
+      "country": "Saudi Arabia"
+    },
+    {
+      "id": "int_dematic",
+      "name": "Dematic",
+      "role": "Warehouse controls and storage integration",
+      "place": "Tomago, New South Wales",
+      "area": "Australian parts distribution reference",
+      "platform": "AutoStore grid robots and Dematic warehouse controls",
+      "task": "Retrieve spare parts for staffed picking stations",
+      "sector": "Equipment distribution",
+      "desc": "Dematic describes how it connected the WesTrac warehouse management system to automated storage, conveyors and a sorter.",
+      "limits": "Ask about recovery after control system outages and how support covers parts dispatch shifts.",
+      "level": "The operator confirms use. The integrator explains the interface and layout.",
+      "sources": [
+        "https://www.westrac.com.au/media-releases/westrac-looks-to-future-ahead-of-ai-appreciation-day",
+        "https://www.dematic.com/en-us/insights/case-studies/westrac-tomago-australia/"
+      ],
+      "country": "Australia"
+    },
+    {
+      "id": "int_human_robotics",
+      "name": "Human Robotics",
+      "role": "Retail service robot manufacturer",
+      "place": "Curitiba, Paraná",
+      "area": "Store reference in Rio de Janeiro",
+      "platform": "Robios GO mobile service robot",
+      "task": "Help shoppers find products and navigate aisles",
+      "sector": "Grocery retail",
+      "desc": "Brazilian trade publications identify Human Robotics as the Curitiba manufacturer behind the shopping assistant at Supermarket Barra Blue.",
+      "limits": "Confirm responsibility for store mapping, price data updates and on-site support.",
+      "level": "Trade reporting identifies a store. The retailer has yet to document outcomes in the sources reviewed.",
+      "sources": [
+        "https://www.supervarejo.com.br/varejo/rede-supermarket-inclui-robo-no-atendimento",
+        "https://mercadoeconsumo.com.br/22/02/2024/noticias/robo-trabalha-como-assistente-de-compras-no-supermarket-barra-blue-do-rio-de-janeiro/amp/",
+        "https://www.humanrobotics.ai/"
+      ],
+      "country": "Brazil"
+    },
+    {
+      "id": "int_right_epharmacy",
+      "name": "Right ePharmacy",
+      "role": "Implementation partner for automated medicine collection",
+      "place": "Alexandra, Johannesburg",
+      "area": "Gauteng public health reference",
+      "platform": "Pharmacy Dispensing Unit with a robotic arm",
+      "task": "Dispense medication with remote pharmacist support",
+      "sector": "Community pharmacy",
+      "desc": "Gauteng Health identifies Right ePharmacy and Right to Care as launch partners at Alexandra Plaza. The system combines robotic retrieval and access to a pharmacist.",
+      "limits": "Confirm who maintains the unit and handles prescription errors and patient data.",
+      "level": "Government reporting identifies both partners. The equipment contract is unspecified.",
+      "sources": [
+        "https://www.gov.za/news/media-advisories/government-activities/gauteng-health-launches-atm-pharmacy-15-mar-14-mar-2018",
+        "https://www.sanews.gov.za/south-africa/withdraw-your-medication-atm-pharmacy"
+      ],
+      "country": "South Africa"
+    },
+    {
+      "id": "int_panasonic_system_solutions_apac",
+      "name": "Panasonic System Solutions Asia Pacific",
+      "role": "Hospital transport systems partner",
+      "place": "Changi General Hospital, Singapore",
+      "area": "Singapore hospital trial",
+      "platform": "Panasonic HOSPI autonomous delivery robots",
+      "task": "Move medicines, specimens and records between hospital buildings",
+      "sector": "Hospital logistics",
+      "desc": "Panasonic describes work with Changi General Hospital to connect delivery robots to porter workflows and lifts, with card access to robot contents.",
+      "limits": "Check lift compatibility, emergency procedures and custody logs for a new facility.",
+      "level": "A phased trial is documented under the regional business name used in 2015.",
+      "sources": [
+        "https://www.mynewsdesk.com/sg/panasonicapac/pressreleases/panasonic-medical-robots-hospi-aid-hospital-operations-at-changi-general-hospital-1195455",
+        "https://www.asianscientist.com/2015/07/tech/cgh-panasonic-hospi/"
+      ],
+      "country": "Singapore"
+    },
+    {
+      "id": "int_naver_robotics",
+      "name": "NAVER",
+      "role": "In-house robot and building systems developer",
+      "place": "Seongnam, Gyeonggi Province",
+      "area": "NAVER headquarters",
+      "platform": "Rookie mobile robots, cloud control and ROBOPORT",
+      "task": "Deliver meals, coffee and parcels across office floors",
+      "sector": "Office services",
+      "desc": "NAVER describes designing the 1784 building to support robot movement, including a dedicated lift and cloud-based coordination.",
+      "limits": "A retrofit would require its own study of lift access, network loss and human traffic.",
+      "level": "Developer-operated test site. Availability for outside customers is unclear.",
+      "sources": [
+        "https://navercorp.com/en/tech/robotics",
+        "https://navercorp.com/en/service/1784",
+        "https://1784.navercorp.com/en/"
+      ],
+      "country": "South Korea"
+    },
+    {
+      "id": "int_geekplus",
+      "name": "Geekplus",
+      "role": "Warehouse robotics technology provider",
+      "place": "Lo Aguirre, Pudahuel",
+      "area": "Project reference in Chile",
+      "platform": "Geekplus warehouse robots",
+      "task": "Move stored goods to fixed operator stations",
+      "sector": "Retail distribution",
+      "desc": "Walmart Chile describes Geekplus technology for a planned expansion at Lo Aguirre. The account connects robot movements to conveyors and staffed stations.",
+      "limits": "Confirm the local commissioning contractor and the number of units accepted at each phase.",
+      "level": "Operator publication identifies the platform for a planned installation.",
+      "sources": [
+        "https://www.walmartchile.cl/los-centros-de-distribucion-que-procesan-el-futuro-del-consumo/",
+        "https://www.walmartchile.cl/por-quinto-ano-consecutivo-lideramos-la-innovacion-en-el-retail-chileno/"
+      ],
+      "country": "Chile"
+    },
+    {
+      "id": "int_iq_robotics",
+      "name": "IQ Robotics",
+      "role": "Warehouse automation integration",
+      "place": "Dubai",
+      "area": "Dubai fulfilment projects",
+      "platform": "Robotic sorting system",
+      "task": "Sort merchandise for store fulfilment",
+      "sector": "Retail distribution",
+      "desc": "The Dubai company describes warehouse integration and a partnership with Brands For Less. IQ Holding identified Fadi Amoudi as CEO in the 2020 partnership announcement.",
+      "limits": "Verify the expansion separately from earlier work and request the acceptance test for the sorting line.",
+      "level": "The customer and supplier describe an expansion agreement.",
+      "sources": [
+        "https://iqrobotics.com/",
+        "https://www.logisticsgulfnews.com/technology/robotics/iq-robotics-expands-multi-million-dollar-partnership-with-bfl-group/",
+        "https://www.iqholding.com/iq-fulfillments-sister-company-iq-robotics-partners-with-brands-for-less-group-further-propagates-digitalisation-of-logistics-sector/"
+      ],
+      "country": "United Arab Emirates"
+    },
+    {
+      "id": "int_scott_technology",
+      "name": "Scott Technology",
+      "role": "Processing line design and integration",
+      "place": "Finegand, South Otago",
+      "area": "New Zealand meat processing reference",
+      "platform": "LEAP automated lamb processing system",
+      "task": "Use imaging to guide robotic cutting on a processing line",
+      "sector": "Food processing",
+      "desc": "Scott described X-ray and vision systems for the Finegand line. Silver Fern Farms reports commissioning the new system and describes earlier joint development with Scott.",
+      "limits": "For a new line, ask how product variation, changeovers and cleaning affect throughput.",
+      "level": "Contract announcement and operator annual review.",
+      "sources": [
+        "https://scottautomation.com/assets/Investor-centre/Announcements/2022/Scott-secures-multi-million-dollar-deal-with-Silver-Fern-Farms.pdf#page=1",
+        "https://www.silverfernfarms.coop/content/dam/sff-coop-site/about-us/annual-reports/SFF%2025658%20Annual%20Report%20Ltd%202024_web.pdf#page=15"
+      ],
+      "country": "New Zealand"
+    },
+    {
+      "id": "int_element_logic",
+      "name": "Element Logic",
+      "role": "Automated warehouse integration and service",
+      "place": "Bad Friedrichshall, Germany",
+      "area": "German projects in Braunschweig and Ulm",
+      "platform": "AutoStore grid systems",
+      "task": "Integrate storage robots with order picking and replenishment",
+      "sector": "Retail distribution",
+      "desc": "The German legal notice lists Rémy El Abd as managing director. Element Logic offers ongoing support and describes two distinct German installations.",
+      "limits": "Confirm the contracting entity, response time by shift and responsibility for recovering blocked bins.",
+      "level": "Project accounts from operators and the integrator distinguish plans from handover.",
+      "sources": [
+        "https://www.elementlogic.net/de/impressum/",
+        "https://www.elementlogic.net/de/loesungen-und-services/customer-success/support/",
+        "https://group.dhl.com/content/dam/deutschepostdhl/de/media-relations/press-releases/2022/pm-supply-chain-123tv-20220222.pdf",
+        "https://www.elementlogic.net/de/cases/drogeriemarkt-mueller/"
+      ],
+      "country": "Germany"
+    },
+    {
+      "id": "int_kpi_solutions",
+      "name": "KPI Solutions",
+      "role": "Warehouse system design and integration",
+      "place": "Jeffersonville, Indiana",
+      "area": "Indiana distribution centre reference",
+      "platform": "AutoStore grid robots",
+      "task": "Retrieve bins for e-commerce picking and replenishment",
+      "sector": "Contract logistics",
+      "desc": "Kenco names KPI Solutions as its integration partner and describes joint design work at a facility serving multiple customers.",
+      "limits": "Check local recovery support and actual picks per staffed hour across the customer mix.",
+      "level": "Operator announcements identify the partner and confirm start of operations.",
+      "sources": [
+        "https://kencogroup.com/news/kenco-to-install-autostore-at-jeffersonville-indiana-distribution-center/",
+        "https://kencogroup.com/news/kenco-autostore-live-at-jeffersonville-distribution-center/"
+      ],
+      "country": "United States"
+    },
+    {
+      "id": "int_exotec_by_dexter",
+      "name": "Exotec by Dexter",
+      "role": "Skypod design, installation and support",
+      "place": "Alhama de Murcia project",
+      "area": "Spain and Portugal according to Exotec",
+      "platform": "Exotec Skypod warehouse robots",
+      "task": "Bring storage bins to staff preparing online orders",
+      "sector": "E-commerce logistics",
+      "desc": "Exotec identifies its Iberian integrator and names César Briones as managing director in its Spanish expansion announcement. PcComponentes identifies the partner for order preparation.",
+      "limits": "Ask which company supports each conveyor interface and how operators recover orders during a stoppage.",
+      "level": "The operator and robot manufacturer identify the integration partner.",
+      "sources": [
+        "https://www.exotec.com/en-gb/actualites/exotec-accelere-son-expansion-en-espagne/",
+        "https://www.exotec.com/case-studies/pc-componentes-case-study/",
+        "https://www.pccomponentes.com/blog/pccomponentes-apuesta-por-la-innovacion-logistica-aplicando-soluciones-pioneras-en-su-nuevo-centro-en-alhama-de-murcia"
+      ],
+      "country": "Spain"
+    },
     {
       "id": "int_alisys_robotics",
       "name": "Alisys Robotics",
