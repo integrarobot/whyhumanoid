@@ -42,7 +42,7 @@ const statusBadge = (c) => `<span class="st ${esc(c.status.key)}">${esc(c.status
 // overlap, and the most advanced of their statuses is shown. Not new evidence of operation.
 export const tieNote = (c) => (!c.status.dated ? 'Every source of this case is undated: its status is the most advanced one recorded, not a current status by date.'
   : c.status.tie && c.slug === 'chinapost-jianggao' && c.sources?.length === 1 && c.status.as_of === '2026-11-23'
-    ? 'China Post describes both the pilot and routine operation in the same report. Only some of the robots entered routine use.'
+    ? 'China Post describes both the pilot and routine operation in the same report. Of the two reported stages, the most advanced is shown. Only some of the robots entered routine use.'
   : c.status.tie ? `The latest sources disagree (${c.status.latest.map((x) => `${x.date}: ${STATUS_LABELS[x.key].toLowerCase()}`).join('; ')})${c.status.order === 'ambiguous' ? ' and their dates overlap, so their order is not known' : ''}; the most advanced is shown. This is a reading rule, not new evidence.`
     : c.status.order === 'ambiguous' ? 'The latest sources\' dates overlap (a year or month and a day inside it), so their order is not known; they agree on this status.' : null);
 const countryText = (c) => [...c.countries, ...(c.country_multiple ? ['several countries, not named'] : [])].join(', ') || 'not disclosed or not confirmed';
