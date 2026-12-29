@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261229-1945-procedencia-robros-nepstar",
+  "tarea": "Corregir y publicar las nueve etiquetas de procedencia incompletas en whyhumanoid",
+  "origen": "Javier",
+  "fecha": "2026-12-29T19:45:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex / GPT-6 con revisión de Claude",
+  "cambios": [
+    "El directorio, cinco casos, siete empresas y dos robots muestran la procedencia en las 45 apariciones de las nueve evidencias.",
+    "Eliminada la excepción por URL. Se conserva el estado previsto de los ensayos de ROBROS y la atribución de la información de Nepstar a la Oficina de Comercio de Haidian."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Delivery Lab",
+      "url": "https://whyhumanoid.com/deployments/robros-delivery-lab-sandbox-2026/"
+    },
+    {
+      "etiqueta": "HD Hyundai Samho",
+      "url": "https://whyhumanoid.com/deployments/robros-hd-hyundai-samho-sandbox-2026/"
+    },
+    {
+      "etiqueta": "Nepes",
+      "url": "https://whyhumanoid.com/deployments/robros-nepes-sandbox-2026/"
+    },
+    {
+      "etiqueta": "Sungwoo Hitech",
+      "url": "https://whyhumanoid.com/deployments/robros-sungwoo-hitech-sandbox-2026/"
+    },
+    {
+      "etiqueta": "Nepstar",
+      "url": "https://whyhumanoid.com/deployments/galbot-nepstar-danling-2026/"
+    },
+    {
+      "etiqueta": "Revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1205"
+    }
+  ],
+  "despliegue": [
+    "PR 1205 integrado en 4e8d2468eef3b76aa57a881e244c137b30819109. CI 52582362251 y Pages 52588350790 correctos."
+  ],
+  "verificaciones": [
+    "69 pruebas locales correctas. Comprobadas 15 páginas publicadas y 3 de control. Cero etiquetas pendientes en el directorio.",
+    "Probadas las vistas móvil y escritorio. Los registros de API y MCP mantienen sus fuentes y estados. Sin cambios en el maestro ni en los permisos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "La prueba de regresión comprobará la atribución al generar las próximas fichas."
+}
