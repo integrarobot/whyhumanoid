@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 429,
+  "cases": 433,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -39100,6 +39100,114 @@
    "status_detail": "In operation",
    "status_as_of": "2022-02-15",
    "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_mimic_audi_ingolstadt_doors",
+   "outcome": null,
+   "path": "/deployments/mimic-audi-ingolstadt-doors/",
+   "organisations": [
+    {
+     "id": "org_audi",
+     "name": "Audi AG",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Mimic Robotics"
+   ],
+   "robots": [
+    "Robot arm (model not disclosed)"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-12-10",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_state_grid_ordos_inspection",
+   "outcome": null,
+   "path": "/deployments/state-grid-ordos-inspection/",
+   "organisations": [
+    {
+     "id": "org_state_grid_mengdong",
+     "name": "State Grid Eastern Inner Mongolia Electric Power",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Humanoid (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-12-17",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_state_grid_beijing_cigezhuang",
+   "outcome": null,
+   "path": "/deployments/state-grid-beijing-cigezhuang/",
+   "organisations": [
+    {
+     "id": "org_state_grid_beijing",
+     "name": "State Grid Beijing Electric Power",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "X-Humanoid"
+   ],
+   "robots": [
+    "TianGong (variant not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-07-14",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_state_grid_hangzhou_vr_training",
+   "outcome": null,
+   "path": "/deployments/state-grid-hangzhou-vr-training/",
+   "organisations": [
+    {
+     "id": "org_hangzhou_grid",
+     "name": "State Grid Hangzhou Power Supply",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Humanoid (model not disclosed)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-02-09",
+   "reported_by": "media_reported",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []

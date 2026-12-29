@@ -840,6 +840,33 @@
    "other_robots_model_id": null,
    "basis": "The cited case identifies ZenRobotics sorting robot (model not disclosed) for material handling. Classification is limited to this recorded platform.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Mimic Robotics",
+   "model": "Robot arm (model not disclosed)",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The source describes a robot arm. No humanoid body or specific model is established.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "",
+   "model": "Humanoid (model not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The reports identify a humanoid but give no maker or specific model.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "X-Humanoid",
+   "model": "TianGong (variant not disclosed)",
+   "class": "humanoid",
+   "family": "humanoid",
+   "other_robots_model_id": null,
+   "basis": "The municipal notice names the TianGong humanoid family without specifying a variant.",
+   "review_state": "reviewed"
   }
  ]
 }

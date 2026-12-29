@@ -137,3 +137,13 @@ test('BauBot names the partner and Jianggao distinguishes the phases reported by
   assert.match(page, /pilot and routine operation in the same report/);
   assert.doesNotMatch(page, /latest sources disagree/);
 });
+
+test('the Cigezhuang municipal notice keeps the same attribution on the case and company pages', () => {
+  for (const path of ['deployments/state-grid-beijing-cigezhuang', 'companies/state-grid-beijing', 'companies/x-humanoid']) {
+    const html = read(path + '/index.html');
+    assert.match(html, /Reported by<\/dt><dd>Regulator reported<\/dd>/);
+    assert.match(html, /t20260714_4761361\.html/);
+  }
+  assert.match(pages.get('state-grid-beijing-cigezhuang').html, /no individual test result/);
+  assert.match(pages.get('state-grid-hangzhou-vr-training').html, /Teleoperated switching practice/);
+});

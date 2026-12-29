@@ -9170,6 +9170,31 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "mfr_mimic_robotics": {
+      "slugs": [
+        "mimic-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_state_grid_beijing": {
+      "slugs": [
+        "state-grid-beijing"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_state_grid_beijing"
+      ]
+    },
+    "org_state_grid_mengdong": {
+      "slugs": [
+        "state-grid-mengdong"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_state_grid_mengdong"
+      ]
     }
   },
   "other_robots": {
@@ -12333,6 +12358,18 @@
     ],
     "dep_zenrobotics_remeo_vantaa": [
       "zenrobotics-remeo-vantaa"
+    ],
+    "dep_mimic_audi_ingolstadt_doors": [
+      "mimic-audi-ingolstadt-doors"
+    ],
+    "dep_state_grid_ordos_inspection": [
+      "state-grid-ordos-inspection"
+    ],
+    "dep_state_grid_beijing_cigezhuang": [
+      "state-grid-beijing-cigezhuang"
+    ],
+    "dep_state_grid_hangzhou_vr_training": [
+      "state-grid-hangzhou-vr-training"
     ]
   },
   "software": [

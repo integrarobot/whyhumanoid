@@ -1099,6 +1099,7 @@
   <url><loc>https://whyhumanoid.com/companies/microvision/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/midea/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/milton-keynes-university-hospital/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/mimic-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mind/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mindon/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/minerva-humanoids/</loc></url>
@@ -1383,6 +1384,8 @@
   <url><loc>https://whyhumanoid.com/companies/starship-technologies/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/baoding/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/beijing-cable/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/state-grid-beijing/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/state-grid-mengdong/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hangzhou-grid/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/tieling/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/xiongan-grid/</loc></url>
@@ -3042,6 +3045,10 @@
   <url><loc>https://whyhumanoid.com/deployments/baubot-cartesius-utrecht/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/cmr-milton-keynes-versius/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/zenrobotics-remeo-vantaa/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/mimic-audi-ingolstadt-doors/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/state-grid-ordos-inspection/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/state-grid-beijing-cigezhuang/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/state-grid-hangzhou-vr-training/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/all-robots/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/humanoids/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/other-robots/</loc></url>

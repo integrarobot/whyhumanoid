@@ -5,7 +5,7 @@
   {
    "id": "deployments",
    "title": "Deployments cases",
-   "snapshot": "2026-12-29T07:19:31.563Z",
+   "snapshot": "2026-12-29T09:10:29.918Z",
    "path": "/data/preview/deployments.json",
    "scope": "Cases of the Deployments tab, grouped by deployment id, public fields only. The Deployments aggregates (adoption, status and operation counts, evolution chart, programmes) cover these cases only, never the Other Robots atlas cases."
   },
@@ -33,12 +33,12 @@
   }
  ],
  "counts": {
-  "all": 457,
-  "humanoid": 158,
-  "other": 172,
+  "all": 461,
+  "humanoid": 161,
+  "other": 173,
   "both": 3,
   "not_established": 130,
-  "deployment_cases": 429,
+  "deployment_cases": 433,
   "other_robots_cases": 28,
   "linked_other_robots_cases": 2
  },
@@ -27722,6 +27722,271 @@
    },
    "first_date": "2022-02-15",
    "last_date": "2022-02-15"
+  },
+  {
+   "entry_id": "dep_mimic_audi_ingolstadt_doors",
+   "kind": "deployment_case",
+   "title": "Audi AG · Mimic Robotics Robot arm (model not disclosed)",
+   "path": "/deployments/mimic-audi-ingolstadt-doors/",
+   "deployment_case": {
+    "deployment_id": "dep_mimic_audi_ingolstadt_doors",
+    "path": "/deployments/mimic-audi-ingolstadt-doors/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "Audi AG"
+   ],
+   "robots": [
+    {
+     "name": "Mimic Robotics Robot arm (model not disclosed)",
+     "scope": "other",
+     "families": [
+      "arms-workcells"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "other"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "other",
+     "basis": "reviewed_class",
+     "ref": "Mimic Robotics|Robot arm (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "arms-workcells"
+   ],
+   "tasks": [
+    {
+     "key": "assembly",
+     "label": "Assembly",
+     "match": "recorded"
+    },
+    {
+     "key": "manipulate",
+     "label": "Manipulate",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "automotive_manufacturing"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-10",
+    "as_recorded": "Pilot"
+   },
+   "first_date": "2026-12-10",
+   "last_date": "2026-12-10"
+  },
+  {
+   "entry_id": "dep_state_grid_ordos_inspection",
+   "kind": "deployment_case",
+   "title": "State Grid Eastern Inner Mongolia Electric Power · Humanoid (model not disclosed)",
+   "path": "/deployments/state-grid-ordos-inspection/",
+   "deployment_case": {
+    "deployment_id": "dep_state_grid_ordos_inspection",
+    "path": "/deployments/state-grid-ordos-inspection/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Eastern Inner Mongolia Electric Power"
+   ],
+   "robots": [
+    {
+     "name": "Humanoid (model not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Humanoid (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "inspect",
+     "label": "Inspect",
+     "match": "crosswalk"
+    }
+   ],
+   "sectors": [
+    "electricity_transmission"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-12-17",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-12-17",
+   "last_date": "2026-12-17"
+  },
+  {
+   "entry_id": "dep_state_grid_beijing_cigezhuang",
+   "kind": "deployment_case",
+   "title": "State Grid Beijing Electric Power · X-Humanoid TianGong (variant not disclosed)",
+   "path": "/deployments/state-grid-beijing-cigezhuang/",
+   "deployment_case": {
+    "deployment_id": "dep_state_grid_beijing_cigezhuang",
+    "path": "/deployments/state-grid-beijing-cigezhuang/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Regulator reported"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Beijing Electric Power"
+   ],
+   "robots": [
+    {
+     "name": "X-Humanoid TianGong (variant not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "X-Humanoid|TianGong (variant not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "electricity_transmission"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-07-14",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-07-14",
+   "last_date": "2026-07-14"
+  },
+  {
+   "entry_id": "dep_state_grid_hangzhou_vr_training",
+   "kind": "deployment_case",
+   "title": "State Grid Hangzhou Power Supply · Humanoid (model not disclosed)",
+   "path": "/deployments/state-grid-hangzhou-vr-training/",
+   "deployment_case": {
+    "deployment_id": "dep_state_grid_hangzhou_vr_training",
+    "path": "/deployments/state-grid-hangzhou-vr-training/",
+    "records": 1,
+    "sources": 1,
+    "reported_by": "Reported by the media"
+   },
+   "other_robots_cases": [],
+   "organisations": [
+    "State Grid Hangzhou Power Supply"
+   ],
+   "robots": [
+    {
+     "name": "Humanoid (model not disclosed)",
+     "scope": "humanoid",
+     "families": [
+      "humanoid"
+     ],
+     "page": null,
+     "other_robots_model_id": null
+    }
+   ],
+   "scopes": [
+    "humanoid"
+   ],
+   "class_established": true,
+   "class_basis": [
+    {
+     "scope": "humanoid",
+     "basis": "reviewed_class",
+     "ref": "|Humanoid (model not disclosed)",
+     "review_state": "reviewed",
+     "evidence": "reading"
+    }
+   ],
+   "families": [
+    "humanoid"
+   ],
+   "tasks": [
+    {
+     "key": "not_specified",
+     "label": "Task not specified in the sources",
+     "match": "recorded"
+    }
+   ],
+   "sectors": [
+    "electricity_transmission"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": {
+    "key": "pilot",
+    "label": "Pilot or trial",
+    "as_of": "2026-02-09",
+    "as_recorded": "Testing or demonstration"
+   },
+   "first_date": "2026-02-09",
+   "last_date": "2026-02-09"
   },
   {
    "entry_id": "OR-C-FERMATOR-FALSET-MIR1200",

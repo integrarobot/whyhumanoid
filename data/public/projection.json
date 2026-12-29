@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-29T07:19:31.563Z",
+ "snapshot": "2026-12-29T09:10:29.918Z",
  "totals": {
-  "records": 888,
-  "deployments": 429,
-  "organisations": 305
+  "records": 892,
+  "deployments": 433,
+  "organisations": 307
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 118,
-   "pilot": 364,
+   "pilot": 368,
    "ann": 131,
    "unc": 275
   },
@@ -21,7 +21,7 @@
    },
    {
     "key": "automotive_manufacturing",
-    "records": 113
+    "records": 114
    },
    {
     "key": "manufacturing",
@@ -104,6 +104,10 @@
     "records": 10
    },
    {
+    "key": "electricity_transmission",
+    "records": 8
+   },
+   {
     "key": "footwear_manufacturing",
     "records": 8
    },
@@ -133,10 +137,6 @@
    },
    {
     "key": "automotive",
-    "records": 5
-   },
-   {
-    "key": "electricity_transmission",
     "records": 5
    },
    {
@@ -219,7 +219,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 270
+    "records": 273
    },
    {
     "key": "United States",
@@ -227,7 +227,7 @@
    },
    {
     "key": "Germany",
-    "records": 75
+    "records": 76
    },
    {
     "key": "Multiple countries (not named)",
@@ -345,7 +345,7 @@
    },
    {
     "key": "2026",
-    "records": 551
+    "records": 555
    },
    {
     "key": "other",
@@ -3547,6 +3547,39 @@
     "name": "Agile Robots"
    },
    "robot_recorded": "Agile Robots Mobile humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_audi",
+    "name": "Audi AG"
+   },
+   "maker": {
+    "company": "mfr_mimic_robotics",
+    "name": "Mimic Robotics"
+   },
+   "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
    "robot": null,
    "level": null,
    "sector": "automotive_manufacturing",
@@ -7459,6 +7492,72 @@
    },
    "records": 1,
    "organisation": {
+    "company": "org_state_grid_beijing",
+    "name": "State Grid Beijing Electric Power"
+   },
+   "maker": {
+    "company": "mfr_x_humanoid",
+    "name": "X-Humanoid"
+   },
+   "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_state_grid_mengdong",
+    "name": "State Grid Eastern Inner Mongolia Electric Power"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
     "company": "org_hangzhou_grid",
     "name": "State Grid Hangzhou Power Supply"
    },
@@ -7478,6 +7577,39 @@
    "years": [
     2023,
     2023
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_hangzhou_grid",
+    "name": "State Grid Hangzhou Power Supply"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "electricity_transmission",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -22777,7 +22909,7 @@
    "name": "X-Humanoid",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 12,
+    "maker": 13,
     "manufacturer_operator": 1
    },
    "countries": [
@@ -22795,10 +22927,10 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 12,
+    "records": 13,
     "status": {
      "op": 0,
-     "pilot": 8,
+     "pilot": 9,
      "ann": 2,
      "unc": 2
     },
@@ -22939,6 +23071,24 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "State Grid Beijing Electric Power",
+      "company": "org_state_grid_beijing",
+      "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      },
@@ -30526,6 +30676,70 @@
    }
   },
   {
+   "id": "mfr_mimic_robotics",
+   "slug": "mimic-robotics",
+   "name": "Mimic Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "Germany"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Audi AG",
+      "company": "org_audi",
+      "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Audi AG",
+    "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
+    "country": "Germany",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Golem.de",
+    "source_url": "https://www.golem.de/news/mimic-robotics-black-forest-labs-schielt-auf-roboter-2612-216211.html",
+    "publication_date": "2026-12-10",
+    "match_level": null
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -33343,7 +33557,7 @@
    "name": "Audi AG",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "Germany"
@@ -33355,10 +33569,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
@@ -33377,6 +33591,24 @@
       "name": "Agile Robots",
       "company": "mfr_agile",
       "robot_recorded": "Agile Robots Mobile humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "Mimic Robotics",
+      "company": "mfr_mimic_robotics",
+      "robot_recorded": "Mimic Robotics Robot arm (model not disclosed)",
       "robot": null,
       "level": null,
       "status": {
@@ -50800,7 +51032,7 @@
    "name": "State Grid Hangzhou Power Supply",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "China"
@@ -50812,14 +51044,15 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
     "sectors": [
+     "electricity_transmission",
      "energy"
     ],
     "site_countries": [
@@ -50827,7 +51060,7 @@
     ],
     "years": [
      2023,
-     2023
+     2026
     ],
     "counterparts": [
      {
@@ -50847,18 +51080,36 @@
        2023
       ],
       "records": 1
+     },
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "evidence": {
     "organization_name": "State Grid Hangzhou Power Supply",
-    "robot_recorded": "DEEP Robotics X20",
+    "robot_recorded": "Humanoid (model not disclosed)",
     "country": "China",
     "status": "pilot",
     "verification_status": "media_reported",
-    "source_publisher": "Jimu News",
-    "source_url": "https://www.ctdsb.net/c1673_202310/1936623.html",
-    "publication_date": "2023-10-29",
+    "source_publisher": "Guangming Daily via People.cn",
+    "source_url": "https://society.people.com.cn/n1/2026/0209/c1008-40662105.html",
+    "publication_date": "2026-02-09",
     "match_level": null
    }
   },
@@ -52348,6 +52599,142 @@
     "source_publisher": "Remeo Oy",
     "source_url": "https://remeo.fi/wp-content/uploads/2022/05/Tiedote-Elinkeinoministeri-Mika-Lintila-avasi-Remeon-kasittelylaitoksen-15.2.2022.pdf",
     "publication_date": "2022-02-15",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_state_grid_mengdong",
+   "slug": "state-grid-mengdong",
+   "name": "State Grid Eastern Inner Mongolia Electric Power",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_state_grid_mengdong"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "electricity_transmission"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Eastern Inner Mongolia Electric Power",
+    "robot_recorded": "Humanoid (model not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Zhengbeifang via Ifeng",
+    "source_url": "https://news.ifeng.com/c/8yvhyYcgws4",
+    "publication_date": "2026-12-17",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_state_grid_beijing",
+   "slug": "state-grid-beijing",
+   "name": "State Grid Beijing Electric Power",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_state_grid_beijing"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "electricity_transmission"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "X-Humanoid",
+      "company": "mfr_x_humanoid",
+      "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "State Grid Beijing Electric Power",
+    "robot_recorded": "X-Humanoid TianGong (variant not disclosed)",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "regulator_reported",
+    "source_publisher": "Beijing Municipal Bureau of Economy and Information Technology",
+    "source_url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html",
+    "publication_date": "2026-07-14",
     "match_level": null
    }
   }

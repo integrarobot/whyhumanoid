@@ -78,7 +78,7 @@ import { humanoidField } from './model-field.mjs';
 import { digitField } from './digit-field.mjs';
 import { historyJsonPath, renderRobotHistory, robotHistoryJson, robotHistoryMarkdown } from './robot-history-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
-import { caseDescription, caseTitles, casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
+import { caseDescription, caseTitles, casePath, casesHtml, renderCasePage, renderDeploymentsCategory, reporterLabel } from './deployments-view.mjs';
 import { renderDeploymentDataPilot } from './deployment-data-pilot-view.mjs';
 import { DOCUMENT_DEPLOYMENT_PATHS, documentDeploymentFiles, renderDocumentDeploymentEntry } from './document-a-deployment-view.mjs';
 import { caseHistoryLine, publicHistory, renderWhatChanged } from './deployment-updates-view.mjs';
@@ -91,7 +91,7 @@ import { readExplorer, renderModelExplorer, robotModelExplorerHtml } from './rob
 import { LAYERS_PATH, PATHWAYS_PATH, RECIPES_PATH, pathwayPath, renderContinue, renderLayers, renderPathway, renderPathwaysIndex, renderRecipes } from './simulators-ecosystem-view.mjs';
 import { editorial, pageIntro } from './simulators-editorial.mjs';
 import { movedSoftware, remainingSoftware, simulatorLabPage, simulatorLanding, simulatorPath, simulatorProfile, simulatorsAtlas, versionedSimulatorReviews } from './simulators-view.mjs';
-import { publicCases, REVIEW_LABELS } from '../server/src/public/cases.js';
+import { publicCases } from '../server/src/public/cases.js';
 import { API_ORIGIN, BROWSER_API } from './build-app.mjs';
 import { LIVE_SALES_OPEN, PLAN } from '../server/src/pricing.js';
 import { CATEGORIES, CATEGORIES_BY_ID, SERVICES, SUBSCRIPTION } from '../server/src/access/matrix.js';
@@ -608,7 +608,7 @@ function evidenceHtml(e, { robotPage = false } = {}) {
   if (!e) return '';
   const line = e.match_level === 'family';
   const lineNote = line ? `<p class="key">This record names the model line only. Its source does not identify the version, so it is not evidence about ${robotPage ? 'this catalogue version' : 'a specific catalogue version'}.</p>\n` : '';
-  const facts = [nz(e.verification_status) ? esc(REVIEW_LABELS[e.verification_status] ?? human(e.verification_status)) : '', `${ext(e.source_url, `${e.source_publisher || 'Source'} ↗`)}${nz(e.publication_date) ? `, published ${esc(e.publication_date)}` : ''}`].filter(Boolean);
+  const facts = [nz(e.verification_status) ? esc(reporterLabel(e) ?? human(e.verification_status)) : '', `${ext(e.source_url, `${e.source_publisher || 'Source'} ↗`)}${nz(e.publication_date) ? `, published ${esc(e.publication_date)}` : ''}`].filter(Boolean);
   return `<section><h2>Selected evidence</h2><article class="dep"><header><p><b>${esc(e.organization_name || 'Organisation not recorded')}</b> <span class="dim">· robot as recorded: ${esc(e.robot_recorded || 'not recorded')}${line ? ' (model line, version not identified)' : ''}${nz(e.country) ? ` · ${esc(e.country)}` : ''}</span></p></header><ul><li><span class="st ${e.status}">${STATUS_LABEL[e.status]}</span><p class="facts">${facts.join(' · ')}</p></li></ul></article>
 ${lineNote}<p class="key">One record chosen by a fixed rule (<a href="/method/">method</a>): the most advanced status as recorded, then a primary source, then customer confirmation, then the latest publication. It is one claim as recorded, not verification.</p></section>`;
 }

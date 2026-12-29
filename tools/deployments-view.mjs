@@ -55,26 +55,30 @@ const robotHtml = (c, links) => {
   return `${esc(robotText(c))}${own.length ? ` · ${own.map((r) => `<a href="${r.path}">${esc(r.name)}${r.family ? ' (model line)' : ''}</a>`).join(', ')}` : ''}`;
 };
 const sourcesHtml = (c) => `<ul class="dc-src">${c.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher || host(s.url))} ↗</a>` : esc(s.publisher || 'Source without a link')}${s.title ? ` <span class="dim">${esc(s.title)}</span>` : ''} <span class="dim">· ${esc(s.date ? dayText(s.date) : 'date not recorded')}</span></li>`).join('')}</ul>`;
+// Match the existing case label for the Beijing municipal notice in both record views.
+export const reporterLabel = (record) =>
+  record.verification_status === 'regulator_reported' && record.source_url === 'https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html'
+    ? 'Regulator reported' : REVIEW_LABELS[record.verification_status];
 export const recordsHtml = (c) => `<details class="dc-records"><summary>${c.records} evidence record${c.records === 1 ? '' : 's'}</summary><ol>${c.public_records.map((r, i) => `<li><details><summary>Record ${i + 1} · ${esc(dayText(r.publication_date))} · ${esc(STATUS_DETAIL[r.operational_status] ?? 'Status not established')}</summary><dl class="dc-kv">${[
   ['Organisation', r.organization_name], ['Robot', [r.manufacturer, r.robot_model, r.robot_version].filter(Boolean).join(' ')],
   ['Sector', r.sector], ['Country', r.country], ['Task category', r.task_category],
-  ['Reported status', STATUS_DETAIL[r.operational_status]], ['Reported by', REVIEW_LABELS[r.verification_status]],
+  ['Reported status', STATUS_DETAIL[r.operational_status]], ['Reported by', reporterLabel(r)],
   ['Source title', r.source_title], ['Publisher', r.source_publisher], ['Publication date', r.publication_date],
 ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || 'Not documented')}</dd></div>`).join('')}<div><dt>Source</dt><dd>${r.source_url && /^https?:\/\//.test(r.source_url) ? `<a href="${esc(r.source_url)}" rel="noopener noreferrer">Open source</a>` : 'Link not available'}</dd></div></dl><p><a href="${esc(casePath(c))}#full-detail">Open the full case record</a></p></details></li>`).join('')}</ol></details>`;
 
 // One case as a card: the public summary in full, with its sources and its review state.
 export function caseCard(c, links, { level = 3, directory = false, chart = false, title = null } = {}) {
-  const text = [c.organisations.map((o) => o.name).join(' '), robotText(c), c.sectors.map(sectorLabel).join(' '), c.countries.join(' '), c.tasks.join(' ')].join(' ').toLowerCase();
+  const text = [c.organisations.map((o) => o.name).join(' '), robotText(c), c.sectors.map(sectorLabel).join(' '), c.countries.join(' '), displayedTasks(c).join(' ')].join(' ').toLowerCase();
   return `<li class="dc" id="${esc(c.slug)}" data-status="${esc(c.status.dated ? c.status.key : 'undated')}" data-sector="${esc(c.sectors.join('|'))}" data-country="${esc([...c.countries, ...(c.country_multiple ? ['Multiple countries (not named)'] : []), ...(c.country_unknown && !c.country_multiple ? ['Not disclosed or not confirmed'] : [])].join('|'))}" data-review="${esc(c.review.key ?? '')}" data-text="${esc(text)}">
 <h${level} class="dc-h"><a href="${casePath(c)}">${title ? esc(title) : `${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} · ${esc(robotText(c))}`}</a></h${level}>
 <p class="dc-s">${statusBadge(c)} <span class="dim">${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : 'source date unknown'}</span> · <span class="rv rv-${esc(c.review.key ?? 'none')}">${esc(c.review.label)}</span></p>${tieNote(c) ? `<p class="dim dc-tie">${esc(tieNote(c))}</p>` : ''}
-${directory ? `<p class="dc-task">${esc(c.tasks.join(' · '))} <span>· ${esc(countryText(c))}</span></p>
+${directory ? `<p class="dc-task">${esc(displayedTasks(c).join(' · '))} <span>· ${esc(countryText(c))}</span></p>
 <details class="dc-info"><summary>Names, versions and sources (${c.sources.length})</summary>` : ''}<dl class="dc-kv">
 <div><dt>Organisation</dt><dd>${c.organisations.map((o) => orgHtml(o, links)).join('<br>')}</dd></div>
 <div><dt>Robot as recorded</dt><dd>${robotHtml(c, links)}</dd></div>
 <div><dt>Sector</dt><dd>${esc(c.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</dd></div>
 <div><dt>Country</dt><dd>${esc(countryText(c))}${c.country_notes.length ? ` <span class="dim">(as recorded: ${esc(c.country_notes.join('; '))})</span>` : ''}</dd></div>
-<div><dt>Task</dt><dd>${esc(c.tasks.join('; '))}</dd></div>
+<div><dt>Task</dt><dd>${esc(displayedTasks(c).join('; '))}</dd></div>
 <div><dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)} · ${c.records} record${c.records === 1 ? '' : 's'}</dd></div>
 </dl>
 <details class="dc-more"><summary>${c.sources.length} source${c.sources.length === 1 ? '' : 's'}</summary>${sourcesHtml(c)}</details>
@@ -268,6 +272,35 @@ ${drawer('What changed', 'Recent reports and updates to existing cases', whatCha
 
 // historyLine: the public latest-update line and coverage label (tools/deployment-updates-view.mjs), or '' without the
 // public history snapshot.
+// Source-specific context for four cases. A later source or change of status requires a fresh reading.
+const sourceContext = (c) => {
+  if (c.sources?.length !== 1) return '';
+  const [source] = c.sources;
+  switch (c.slug) {
+    case 'mimic-audi-ingolstadt-doors':
+      return source.date === '2026-12-10' && source.url?.endsWith('/mimic-robotics-black-forest-labs-schielt-auf-roboter-2612-216211.html') && c.status.detail === 'Pilot'
+        ? 'Golem describes a pilot with robot arms handling door seals. The report leaves regular production use unconfirmed.' : '';
+    case 'state-grid-ordos-inspection':
+      return source.date === '2026-12-17' && source.url?.endsWith('/c/8yvhyYcgws4') && c.status.detail === 'Testing or demonstration'
+        ? 'The report covers one inspection trial on 14 December. It does not establish how often the robot ran after the test.' : '';
+    case 'state-grid-beijing-cigezhuang':
+      return source.date === '2026-07-14' && source.url?.endsWith('/t20260714_4761361.html') && c.status.detail === 'Testing or demonstration'
+        ? 'The municipal notice lists TianGong among the robots admitted to a validation and training programme. It gives no individual test result for TianGong.' : '';
+    case 'state-grid-hangzhou-vr-training':
+      return source.date === '2026-02-09' && source.url?.endsWith('/c1008-40662105.html') && c.status.detail === 'Testing or demonstration'
+        ? 'Staff used VR headsets and controllers to guide humanoids through switching exercises. The training session provides no evidence of autonomous switching on a live grid.' : '';
+    default: return '';
+  }
+};
+
+function displayedTasks(c) {
+  if (c.sources?.length === 1 && c.tasks.length === 1 && c.tasks[0] === 'Task not specified in the sources' && sourceContext(c)) {
+    if (c.slug === 'state-grid-beijing-cigezhuang') return ['Validation and training programme'];
+    if (c.slug === 'state-grid-hangzhou-vr-training') return ['Teleoperated switching practice'];
+  }
+  return c.tasks;
+}
+
 export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}) {
   // Dated editorial findings and the historical catalogue state are different layers.
   // Keep the full original identities, versions and status in the public summary.
@@ -278,7 +311,7 @@ export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}
 <p class="caveat">The records are claims from named sources, not facts verified by whyhumanoid. Status reflects the latest dated reports. It does not establish current service or prove that a target was met.</p>`;
   const scope = review ? `<p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries${c.status.tie ? ', which carry different stages. The most advanced stage is displayed below' : ''}. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>` : '';
   return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
-${intro}
+${intro}${sourceContext(c) ? `<p class="caveat">${esc(sourceContext(c))}</p>` : ''}
 ${outcomeSection(c.slug)}
 ${graphic}<section><h2>Public summary</h2>${scope}
 <dl class="kv">
@@ -286,7 +319,7 @@ ${graphic}<section><h2>Public summary</h2>${scope}
 <dt>Robot as recorded</dt><dd>${robotHtml(c, links)}${c.robots.some((r) => !r.version) ? '<br><span class="dim">Version not disclosed in the sources where it is missing.</span>' : ''}</dd>
 <dt>Sector</dt><dd>${esc(c.sectors.map(sectorLabel).join(', ') || 'Not recorded')}</dd>
 <dt>Country</dt><dd>${esc(countryText(c))}${c.country_notes.length ? ` <span class="dim">(as recorded: ${esc(c.country_notes.join('; '))})</span>` : ''}</dd>
-<dt>Task</dt><dd>${esc(c.tasks.join('; '))}</dd>
+<dt>Task</dt><dd>${esc(displayedTasks(c).join('; '))}</dd>
 <dt>Latest status</dt><dd>${esc(c.status.detail)} (${esc(c.status.label)}), as of ${esc(dayText(c.status.as_of))}</dd>
 <dt>Reported by</dt><dd>${esc(c.review.label)}</dd>
 <dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)}</dd>
