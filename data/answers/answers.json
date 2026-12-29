@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-99eba17ce2ad",
+ "snapshot_id": "answers-b139be090b6e",
  "inputs": [
   {
    "id": "humanoids",
@@ -2108,17 +2108,17 @@
     }
    ],
    "counts": {
-    "cases_total": 412,
-    "records_total": 868,
-    "customer_records_all": 223,
-    "customer_cases_all": 151,
+    "cases_total": 429,
+    "records_total": 888,
+    "customer_records_all": 230,
+    "customer_cases_all": 157,
     "humanoid_cases": 53,
     "humanoid_cases_exact": 32,
     "humanoid_cases_family": 21,
     "humanoid_customer_records": 80,
     "humanoid_records_publisher_is_org": 49,
-    "unresolved_cases": 98,
-    "unresolved_records": 139,
+    "unresolved_cases": 104,
+    "unresolved_records": 146,
     "humanoid_status": {
      "op": 5,
      "pilot": 31,
@@ -7450,7 +7450,7 @@
         "key": "op"
        }
       ],
-      "caveat": "The latest sources disagree (2026-11-23: pilot or trial; 2026-11-23: in operation; 2026-11-23: in operation); the most advanced is shown. This is a reading rule, not new evidence."
+      "caveat": "China Post describes both the pilot and routine operation in the same report. Of the two reported stages, the most advanced is shown. Only some of the robots entered routine use."
      },
      "catalogue_references": [],
      "scope": null,
@@ -9504,6 +9504,64 @@
      "latest_customer_date": "2026-05-27"
     },
     {
+     "id": "dep_taurob_aker_bp_fenris",
+     "path": "/deployments/taurob-aker-bp-fenris/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Aker BP",
+       "role": "customer_operator",
+       "path": "/companies/aker-bp/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-05-27",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-05-27",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Taurob",
+       "model": "Taurob inspection robot (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Taurob Taurob inspection robot (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_taurob_aker_bp_fenris_001",
+       "publisher": "Aker BP",
+       "title": "Robot inspections at Fenris: building tomorrow's operations step by step",
+       "url": "https://akerbp.com/en/robot-inspections-at-fenris-building-tomorrows-operations-step-by-step/",
+       "date": "2026-05-27",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Aker BP",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-05-27"
+    },
+    {
      "id": "dep_figure_catalyst_reno",
      "path": "/deployments/figure-catalyst-reno/",
      "records": 1,
@@ -10170,8 +10228,8 @@
     {
      "id": "dep_dhl_cobot_network",
      "path": "/deployments/dhl-cobot-network/",
-     "records": 1,
-     "records_customer": 1,
+     "records": 2,
+     "records_customer": 2,
      "organisations": [
       {
        "name": "DHL Supply Chain",
@@ -10204,10 +10262,18 @@
        "version": "Not disclosed",
        "text": "Multiple Collaborative robots",
        "catalogue_reference": null
+      },
+      {
+       "manufacturer": "Locus Robotics",
+       "model": "Locus assisted-picking robot (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Locus Robotics Locus assisted-picking robot (model not disclosed)",
+       "catalogue_reference": null
       }
      ],
      "unresolved_reasons": [
-      "several_makers"
+      "several_makers",
+      "maker_not_in_catalogue"
      ],
      "customer_sources": [
       {
@@ -10218,6 +10284,17 @@
        "date": "2026-03-16",
        "status_recorded": "operational",
        "publisher_is_organisation": true,
+       "organisation": "DHL Supply Chain",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_locus_dhl_regional_picking_001",
+       "publisher": "DHL Group",
+       "title": "DHL to deploy 1,000 additional robots across UK operations",
+       "url": "https://group.dhl.com/en/media-relations/press-releases/2025/dhl-to-deploy-1000-additional-robots-across-uk-operations.html",
+       "date": "2025-07-09",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
        "organisation": "DHL Supply Chain",
        "robot_level": null
       }
@@ -11260,6 +11337,64 @@
      "latest_customer_date": "2025-03-11"
     },
     {
+     "id": "dep_dexory_gxo_oosterhout",
+     "path": "/deployments/dexory-gxo-oosterhout/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "GXO Logistics",
+       "role": "customer_operator",
+       "path": "/companies/gxo/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2025-03-03",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-03-03",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Dexory",
+       "model": "Dexory inventory robot (generation not disclosed)",
+       "version": "Not disclosed",
+       "text": "Dexory Dexory inventory robot (generation not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_dexory_gxo_oosterhout_001",
+       "publisher": "GXO Logistics",
+       "title": "GXO optimizes automated inventory management with AI-powered robotics",
+       "url": "https://gxo.com/nl/news_article/gxo-optimizes-automated-inventory-management-with-ai-powered-robotics/",
+       "date": "2025-03-03",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "GXO Logistics",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2025-03-03"
+    },
+    {
      "id": "dep_stretch_arvato_louisville_001",
      "path": "/deployments/stretch-arvato-louisville-001/",
      "records": 2,
@@ -12078,6 +12213,69 @@
      "latest_customer_date": "2022-08-25"
     },
     {
+     "id": "dep_zenrobotics_remeo_vantaa",
+     "path": "/deployments/zenrobotics-remeo-vantaa/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Remeo",
+       "role": "customer_operator",
+       "path": "/companies/remeo/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2022-02-15",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2022-02-15",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "ZenRobotics",
+       "model": "ZenRobotics sorting robot (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "ZenRobotics ZenRobotics sorting robot (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_zenrobotics_remeo_vantaa_002",
+       "publisher": "Remeo Oy",
+       "title": "Remeo recycling facility inaugurated in Vantaa",
+       "url": "https://remeo.fi/wp-content/uploads/2022/05/Tiedote-Elinkeinoministeri-Mika-Lintila-avasi-Remeon-kasittelylaitoksen-15.2.2022.pdf",
+       "date": "2022-02-15",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Remeo",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2022-02-15"
+    },
+    {
      "id": "dep_nuro_7eleven_mountain_view",
      "path": "/deployments/nuro-7eleven-mountain-view/",
      "records": 1,
@@ -12489,6 +12687,64 @@
      "latest_customer_date": "2021-04-12"
     },
     {
+     "id": "dep_verity_ikea_spreitenbach",
+     "path": "/deployments/verity-ikea-spreitenbach/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "IKEA Switzerland",
+       "role": "customer_operator",
+       "path": "/companies/ikea-switzerland/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2021-03-22",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2021-03-22",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Verity",
+       "model": "Verity inventory drone (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Verity Verity inventory drone (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_verity_ikea_spreitenbach_001",
+       "publisher": "IKEA Switzerland",
+       "title": "IKEA introduces autonomous inventory checking with drones",
+       "url": "https://www.ikea.com/ch/de/newsroom/corporate-news/ikea-fuehrt-die-autonome-inventarpruefung-durch-drohnen-ein-pubb0e2f160/",
+       "date": "2021-03-22",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "IKEA Switzerland",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2021-03-22"
+    },
+    {
      "id": "dep_target_auto_rebin_network",
      "path": "/deployments/target-auto-rebin-network/",
      "records": 1,
@@ -12545,6 +12801,64 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2021-03-02"
+    },
+    {
+     "id": "dep_starship_coop_milton_keynes",
+     "path": "/deployments/starship-coop-milton-keynes/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Co-op (UK)",
+       "role": "customer_operator",
+       "path": "/companies/coop-uk/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2020-06-01",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2020-06-01",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Starship Technologies",
+       "model": "Starship delivery robot (generation not disclosed)",
+       "version": "Not disclosed",
+       "text": "Starship Technologies Starship delivery robot (generation not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_starship_coop_milton_keynes_001",
+       "publisher": "Co-op",
+       "title": "Co-op expands robot roll-out",
+       "url": "https://www.co-operative.coop/media/news-releases/co-op-expands-robot-roll-out",
+       "date": "2020-06-01",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Co-op (UK)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2020-06-01"
     },
     {
      "id": "dep_alphabot_walmart_salem",
@@ -12661,6 +12975,59 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2018-12-18"
+    },
+    {
+     "id": "dep_cmr_milton_keynes_versius",
+     "path": "/deployments/cmr-milton-keynes-versius/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Milton Keynes University Hospital NHS Foundation Trust",
+       "role": "customer_operator",
+       "path": "/companies/milton-keynes-university-hospital/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": null,
+      "dated": false,
+      "order": "undated",
+      "tie": false,
+      "latest": [],
+      "caveat": "Every source of this case is undated: its status is the most advanced one recorded, not a current status by date."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "CMR Surgical",
+       "model": "Versius",
+       "version": "Not disclosed",
+       "text": "CMR Surgical Versius",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_cmr_milton_keynes_versius_001",
+       "publisher": "Milton Keynes University Hospital NHS Foundation Trust",
+       "title": "Annual Report and Accounts 2024/25",
+       "url": "https://www.mkuh.nhs.uk/wp-content/uploads/2025/09/0.0-MKUH-Audited-Annual-Report-Accounts-2024-25-Final.pdf#page=12",
+       "date": null,
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Milton Keynes University Hospital NHS Foundation Trust",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": null
     },
     {
      "id": "dep_henn_na_haneda",
@@ -12959,9 +13326,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 98 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 104 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 868 public Deployments records in 412 cases (one case per deployment id). 223 records in 151 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 888 public Deployments records in 429 cases (one case per deployment id). 230 records in 157 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",

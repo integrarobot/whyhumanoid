@@ -678,6 +678,168 @@
    "other_robots_model_id": null,
    "basis": "The deployment source identifies a quadruped (BabyAlpha). No humanoid association is inferred.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "RobCo",
+   "model": "RobCo modular production system (model not disclosed)",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies RobCo modular production system (model not disclosed) for production automation. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Rivelin Robotics",
+   "model": "NetShape robotic finishing cell",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies NetShape robotic finishing cell for metal finishing. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Dexory",
+   "model": "Dexory inventory robot (generation not disclosed)",
+   "class": "other",
+   "family": "transport-logistics",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Dexory inventory robot (generation not disclosed) for inventory scanning. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Brightpick",
+   "model": "Brightpick robotic fulfilment solution (pilot configuration not fully specified)",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Brightpick robotic fulfilment solution (pilot configuration not fully specified) for material handling. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Exotec",
+   "model": "Skypod",
+   "class": "other",
+   "family": "transport-logistics",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Skypod for material handling. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Verity",
+   "model": "Verity inventory drone (model not disclosed)",
+   "class": "other",
+   "family": "drones-delivery",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Verity inventory drone (model not disclosed) for inventory scanning. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Starship Technologies",
+   "model": "Starship delivery robot (generation not disclosed)",
+   "class": "other",
+   "family": "drones-delivery",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Starship delivery robot (generation not disclosed) for last mile delivery. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Locus Robotics",
+   "model": "Locus assisted-picking robot (model not disclosed)",
+   "class": "other",
+   "family": "transport-logistics",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Locus assisted-picking robot (model not disclosed) for material handling. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Taurob",
+   "model": "Taurob inspection robot (model not disclosed)",
+   "class": "other",
+   "family": "legged-inspection",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Taurob inspection robot (model not disclosed) for industrial inspection. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Saga Robotics",
+   "model": "Thorvald",
+   "class": "other",
+   "family": "service-robots",
+   "other_robots_model_id": "OR-M-SAGA-THORVALD",
+   "basis": "The cited case identifies Thorvald for crop treatment. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Fieldwork Robotics",
+   "model": "Fieldwork raspberry-harvesting robot (model not disclosed)",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Fieldwork raspberry-harvesting robot (model not disclosed) for fruit harvesting. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Naïo Technologies",
+   "model": "Ted",
+   "class": "other",
+   "family": "service-robots",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Ted for vineyard weeding. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Circus Group",
+   "model": "CA-1",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies CA-1 for meal preparation. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "goodBytz",
+   "model": "goodBytz robotic kitchen (revision not disclosed)",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies goodBytz robotic kitchen (revision not disclosed) for meal preparation. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "fischer / BauBot",
+   "model": "fischer BauBot (version not disclosed)",
+   "class": "other",
+   "family": "construction-machinery",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies fischer BauBot (version not disclosed) for overhead drilling. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "CMR Surgical",
+   "model": "Versius",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Versius for surgical assistance. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "ZenRobotics",
+   "model": "Heavy Picker",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies Heavy Picker for material handling. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "ZenRobotics",
+   "model": "ZenRobotics sorting robot (model not disclosed)",
+   "class": "other",
+   "family": "arms-workcells",
+   "other_robots_model_id": null,
+   "basis": "The cited case identifies ZenRobotics sorting robot (model not disclosed) for material handling. Classification is limited to this recorded platform.",
+   "review_state": "reviewed"
   }
  ]
 }

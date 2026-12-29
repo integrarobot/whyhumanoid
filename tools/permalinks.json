@@ -8948,6 +8948,228 @@
       "organization_ids": [
         "org_gaslini"
       ]
+    },
+    "mfr_brightpick": {
+      "slugs": [
+        "brightpick"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_circus_group": {
+      "slugs": [
+        "circus-group"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_clock_house_farm": {
+      "slugs": [
+        "clock-house-farm"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_clock_house_farm"
+      ]
+    },
+    "mfr_cmr_surgical": {
+      "slugs": [
+        "cmr-surgical"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_coop_uk": {
+      "slugs": [
+        "coop-uk"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_coop_uk"
+      ]
+    },
+    "org_decathlon": {
+      "slugs": [
+        "decathlon"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_decathlon"
+      ]
+    },
+    "mfr_dexory": {
+      "slugs": [
+        "dexory"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_exotec": {
+      "slugs": [
+        "exotec"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_fieldwork_robotics": {
+      "slugs": [
+        "fieldwork-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_fischer_baubot": {
+      "slugs": [
+        "fischer-baubot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_fischer_baubot_services": {
+      "slugs": [
+        "fischer-baubot-services"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fischer_baubot_services"
+      ]
+    },
+    "mfr_goodbytz": {
+      "slugs": [
+        "goodbytz"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_ikea_switzerland": {
+      "slugs": [
+        "ikea-switzerland"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ikea_switzerland"
+      ]
+    },
+    "org_linamar_valvetrain": {
+      "slugs": [
+        "linamar-valvetrain"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_linamar_valvetrain"
+      ]
+    },
+    "org_milton_keynes_university_hospital": {
+      "slugs": [
+        "milton-keynes-university-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_milton_keynes_university_hospital"
+      ]
+    },
+    "mfr_naio_technologies": {
+      "slugs": [
+        "naio-technologies"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_place_uk": {
+      "slugs": [
+        "place-uk"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_place_uk"
+      ]
+    },
+    "org_remeo": {
+      "slugs": [
+        "remeo"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_remeo"
+      ]
+    },
+    "mfr_rivelin_robotics": {
+      "slugs": [
+        "rivelin-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_robco": {
+      "slugs": [
+        "robco"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_robyns_leipzig": {
+      "slugs": [
+        "robyns-leipzig"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_robyns_leipzig"
+      ]
+    },
+    "org_rohlik_group": {
+      "slugs": [
+        "rohlik-group"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_rohlik_group"
+      ]
+    },
+    "org_raf_71_ir_squadron": {
+      "slugs": [
+        "raf-71-ir-squadron"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_raf_71_ir_squadron"
+      ]
+    },
+    "mfr_saga_robotics": {
+      "slugs": [
+        "saga-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_taurob": {
+      "slugs": [
+        "taurob"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_univitis": {
+      "slugs": [
+        "univitis"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_univitis"
+      ]
+    },
+    "mfr_verity": {
+      "slugs": [
+        "verity"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_zenrobotics": {
+      "slugs": [
+        "zenrobotics"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -12060,6 +12282,57 @@
     ],
     "dep_chinapost_jianggao": [
       "chinapost-jianggao"
+    ],
+    "dep_robco_linamar_valvetrain": [
+      "robco-linamar-valvetrain"
+    ],
+    "dep_rivelin_raf_wittering": [
+      "rivelin-raf-wittering"
+    ],
+    "dep_dexory_gxo_oosterhout": [
+      "dexory-gxo-oosterhout"
+    ],
+    "dep_brightpick_rohlik_prague": [
+      "brightpick-rohlik-prague"
+    ],
+    "dep_exotec_decathlon_northampton": [
+      "exotec-decathlon-northampton"
+    ],
+    "dep_verity_ikea_spreitenbach": [
+      "verity-ikea-spreitenbach"
+    ],
+    "dep_starship_coop_milton_keynes": [
+      "starship-coop-milton-keynes"
+    ],
+    "dep_taurob_aker_bp_fenris": [
+      "taurob-aker-bp-fenris"
+    ],
+    "dep_saga_clockhouse_kent_2021": [
+      "saga-clockhouse-kent-2021"
+    ],
+    "dep_fieldwork_place_uk_norfolk": [
+      "fieldwork-place-uk-norfolk"
+    ],
+    "dep_naio_univitis_chateau_vergnes": [
+      "naio-univitis-chateau-vergnes"
+    ],
+    "dep_circus_meta_munich": [
+      "circus-meta-munich"
+    ],
+    "dep_circus_meta_london": [
+      "circus-meta-london"
+    ],
+    "dep_goodbytz_robyns_leipzig": [
+      "goodbytz-robyns-leipzig"
+    ],
+    "dep_baubot_cartesius_utrecht": [
+      "baubot-cartesius-utrecht"
+    ],
+    "dep_cmr_milton_keynes_versius": [
+      "cmr-milton-keynes-versius"
+    ],
+    "dep_zenrobotics_remeo_vantaa": [
+      "zenrobotics-remeo-vantaa"
     ]
   },
   "software": [

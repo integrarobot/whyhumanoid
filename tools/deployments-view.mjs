@@ -41,6 +41,8 @@ const statusBadge = (c) => `<span class="st ${esc(c.status.key)}">${esc(c.status
 // The tie-break, said next to the status (Codex review, 25 Nov 2026): the latest sources disagree, or their dates
 // overlap, and the most advanced of their statuses is shown. Not new evidence of operation.
 export const tieNote = (c) => (!c.status.dated ? 'Every source of this case is undated: its status is the most advanced one recorded, not a current status by date.'
+  : c.status.tie && c.slug === 'chinapost-jianggao' && c.sources?.length === 1 && c.status.as_of === '2026-11-23'
+    ? 'China Post describes both the pilot and routine operation in the same report. Of the two reported stages, the most advanced is shown. Only some of the robots entered routine use.'
   : c.status.tie ? `The latest sources disagree (${c.status.latest.map((x) => `${x.date}: ${STATUS_LABELS[x.key].toLowerCase()}`).join('; ')})${c.status.order === 'ambiguous' ? ' and their dates overlap, so their order is not known' : ''}; the most advanced is shown. This is a reading rule, not new evidence.`
     : c.status.order === 'ambiguous' ? 'The latest sources\' dates overlap (a year or month and a day inside it), so their order is not known; they agree on this status.' : null);
 const countryText = (c) => [...c.countries, ...(c.country_multiple ? ['several countries, not named'] : [])].join(', ') || 'not disclosed or not confirmed';
@@ -271,7 +273,7 @@ export function renderCasePage(c, links, { historyLine = '', graphic = '' } = {}
   // Keep the full original identities, versions and status in the public summary.
   const review = graphic && (fieldNotes[c.slug] || pilots[c.slug]);
   const intro = review ? `<h1 class="deployment-case-title">${esc(review.org)} <em>· ${esc(review.model)}</em></h1>
-<p class="lede">${esc(review.finding)}</p>` : `<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
+<p class="lede">${esc(review.finding)}</p>` : `<h1 class="deployment-case-title">${partnerOnly(c) ? 'Technology partner · ' : ''}${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
 <p class="caveat">The records are claims from named sources, not facts verified by whyhumanoid. Status reflects the latest dated reports. It does not establish current service or prove that a target was met.</p>`;
   const scope = review ? `<p class="caveat">The catalogue records claims from named sources. They are not facts verified by whyhumanoid. The status reflects the latest dated entries${c.status.tie ? ', which carry different stages. The most advanced stage is displayed below' : ''}. These entries cannot establish current service. The dated field review above gives our interpretation of the linked publications.</p>` : '';
@@ -316,8 +318,10 @@ export const caseRobotShort = (c) => {
 const yearsText = (c) => { const ys = [...new Set([c.first_date, c.last_date].filter(Boolean).map((d) => String(d).slice(0, 4)))]; return ys.length ? `reported ${ys.join(' to ')}` : 'source dates not recorded'; };
 const countryTitle = (c) => (c.countries.length ? listText(c.countries) : c.country_multiple ? 'several countries' : 'country not disclosed');
 const TITLE_KEYS = [countryTitle, yearsText, (c) => c.tasks.map((t) => t.charAt(0).toLowerCase() + t.slice(1)).join(' and ')];
+// The operator is not named in the public record of the Cartesius project.
+const partnerOnly = (c) => c.slug === 'baubot-cartesius-utrecht' && c.organisations.length === 1 && c.organisations[0].role === 'technology_partner';
 export function caseTitles(cases) {
-  const base = (c) => `${caseRobotShort(c) ? `${caseRobotShort(c)} at ${caseOrgText(c)}` : `Robot deployment at ${caseOrgText(c)}`}: ${TITLE_STATUS[c.status.detail] ?? c.status.detail.toLowerCase()}`;
+  const base = (c) => `${caseRobotShort(c) ? `${caseRobotShort(c)}${partnerOnly(c) ? ' · technology partner ' : ' at '}${caseOrgText(c)}` : `Robot deployment at ${caseOrgText(c)}`}: ${TITLE_STATUS[c.status.detail] ?? c.status.detail.toLowerCase()}`;
   const titles = new Map(cases.map((c) => [c, base(c)]));
   const clashes = () => { const g = new Map(); for (const [c, t] of titles) g.set(t, [...(g.get(t) ?? []), c]); return [...g.values()].filter((x) => x.length > 1); };
   // Each step only adds a value that differs inside the clashing group, so no title carries a value that tells nothing.
