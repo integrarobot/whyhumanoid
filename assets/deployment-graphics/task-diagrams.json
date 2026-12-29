@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-29T07:19:31.563Z",
+  "catalogue_snapshot": "2026-12-29T09:10:29.918Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [
@@ -2968,6 +2968,126 @@
           "title": "Pilot assembly at Beijing Humanoid Robot Innovation Center",
           "url": "https://finance.sina.com.cn/tech/discovery/2026-12-21/doc-inkevxvh1284030.shtml",
           "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/state-grid-ordos-inspection/#task-diagram",
+      "title": "What did the Ordos inspection trial cover?",
+      "steps": [
+        {
+          "label": "Assign the route",
+          "explanation": "On 14 December, a team sent a humanoid a mission through the inspection platform at the 1,000 kV Ordos substation.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Collect readings",
+          "explanation": "The report describes a visual check, meter readings, infrared measurements and checks on switch positions. The robot sent data back as it moved.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The account reports no manual intervention on site during this trial. It leaves remote oversight and repeat performance open.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Check accuracy",
+          "explanation": "Compare readings with reference measurements across repeated routes. Record missed faults and remote interventions.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many faults did the robot miss, and how often did a person have to intervene?",
+      "safety": "Who can stop the robot if it strays from its route or loses its connection?",
+      "refs": [
+        {
+          "publisher": "Zhengbeifang via Ifeng",
+          "title": "Humanoid inspection test at an ultra-high-voltage substation (Chinese)",
+          "url": "https://news.ifeng.com/c/8yvhyYcgws4",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/state-grid-beijing-cigezhuang/#task-diagram",
+      "title": "What does TianGong’s admission to the programme establish?",
+      "steps": [
+        {
+          "label": "Identify the programme",
+          "explanation": "The Beijing municipal bureau describes a power robotics validation and training facility at Cigezhuang in Daxing.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Identify the robot",
+          "explanation": "Its July notice names TianGong among eight models from seven brands. The list includes several types of robot.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The notice gives no individual result for TianGong. The equipment available at the facility cannot establish which tests this robot completed.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Request a test record",
+          "explanation": "Match the robot version, trial protocol and acceptance criteria to a dated result before evaluating performance.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "Which task did this version of TianGong attempt, and what was its result?",
+      "safety": "How does the facility separate training commands from live equipment controls?",
+      "refs": [
+        {
+          "publisher": "Beijing Municipal Bureau of Economy and Information Technology",
+          "title": "Beijing opens its power robotics validation facility (Chinese)",
+          "url": "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html",
+          "date": "2026-07-14"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/state-grid-hangzhou-vr-training/#task-diagram",
+      "title": "Who controlled the humanoids during switching practice?",
+      "steps": [
+        {
+          "label": "Identify the setting",
+          "explanation": "A Guangming Daily reporter saw three humanoids at the Hangzhou power company’s training base.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Trace the controls",
+          "explanation": "Staff wore VR headsets and moved hand controllers. The robots followed their movements during switching exercises.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "This account documents teleoperation in training. It gives no evidence that these robots operated switches on a live network.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Measure human input",
+          "explanation": "Record operator time, corrections and pauses for each exercise. Distinguish commanded movements from any automated steps.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How much operator time does one complete switching exercise require?",
+      "safety": "What prevents unintended movement if the headset view freezes or the control link drops?",
+      "refs": [
+        {
+          "publisher": "Guangming Daily via People.cn",
+          "title": "Robots support holiday power supply in Hangzhou (Chinese)",
+          "url": "https://society.people.com.cn/n1/2026/0209/c1008-40662105.html",
+          "date": "2026-02-09"
         }
       ]
     }

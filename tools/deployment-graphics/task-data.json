@@ -2623,5 +2623,110 @@
     ],
     "question": "How many assemblies passed inspection without a manual correction?",
     "safety": "How is the battery isolated before a technician clears a fault?"
+  },
+  "state-grid-ordos-inspection": {
+    "title": "What did the Ordos inspection trial cover?",
+    "steps": [
+      [
+        "Assign the route",
+        "On 14 December, a team sent a humanoid a mission through the inspection platform at the 1,000 kV Ordos substation.",
+        1
+      ],
+      [
+        "Collect readings",
+        "The report describes a visual check, meter readings, infrared measurements and checks on switch positions. The robot sent data back as it moved.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The account reports no manual intervention on site during this trial. It leaves remote oversight and repeat performance open.",
+        1
+      ],
+      [
+        "Check accuracy",
+        "Compare readings with reference measurements across repeated routes. Record missed faults and remote interventions.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Zhengbeifang via Ifeng",
+        "Humanoid inspection test at an ultra-high-voltage substation (Chinese)",
+        "https://news.ifeng.com/c/8yvhyYcgws4",
+        "2026-12-17"
+      ]
+    ],
+    "question": "How many faults did the robot miss, and how often did a person have to intervene?",
+    "safety": "Who can stop the robot if it strays from its route or loses its connection?"
+  },
+  "state-grid-beijing-cigezhuang": {
+    "title": "What does TianGong’s admission to the programme establish?",
+    "steps": [
+      [
+        "Identify the programme",
+        "The Beijing municipal bureau describes a power robotics validation and training facility at Cigezhuang in Daxing.",
+        1
+      ],
+      [
+        "Identify the robot",
+        "Its July notice names TianGong among eight models from seven brands. The list includes several types of robot.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The notice gives no individual result for TianGong. The equipment available at the facility cannot establish which tests this robot completed.",
+        1
+      ],
+      [
+        "Request a test record",
+        "Match the robot version, trial protocol and acceptance criteria to a dated result before evaluating performance.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Beijing Municipal Bureau of Economy and Information Technology",
+        "Beijing opens its power robotics validation facility (Chinese)",
+        "https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html",
+        "2026-07-14"
+      ]
+    ],
+    "question": "Which task did this version of TianGong attempt, and what was its result?",
+    "safety": "How does the facility separate training commands from live equipment controls?"
+  },
+  "state-grid-hangzhou-vr-training": {
+    "title": "Who controlled the humanoids during switching practice?",
+    "steps": [
+      [
+        "Identify the setting",
+        "A Guangming Daily reporter saw three humanoids at the Hangzhou power company’s training base.",
+        1
+      ],
+      [
+        "Trace the controls",
+        "Staff wore VR headsets and moved hand controllers. The robots followed their movements during switching exercises.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "This account documents teleoperation in training. It gives no evidence that these robots operated switches on a live network.",
+        1
+      ],
+      [
+        "Measure human input",
+        "Record operator time, corrections and pauses for each exercise. Distinguish commanded movements from any automated steps.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "Guangming Daily via People.cn",
+        "Robots support holiday power supply in Hangzhou (Chinese)",
+        "https://society.people.com.cn/n1/2026/0209/c1008-40662105.html",
+        "2026-02-09"
+      ]
+    ],
+    "question": "How much operator time does one complete switching exercise require?",
+    "safety": "What prevents unintended movement if the headset view freezes or the control link drops?"
   }
 }

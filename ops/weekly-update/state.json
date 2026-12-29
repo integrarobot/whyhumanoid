@@ -10757,7 +10757,7 @@
         "source:2026-07-14:balance-followup-3",
         "source:2026-02-09:balance-followup-4"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 8,
       "cells": 256,
       "private_cells": 256,
@@ -10779,7 +10779,65 @@
         "previousPreserved": true,
         "masterWritten": false
       },
-      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261229-balance-followup-01",
+        "main": "24e6b0ce63d852fa47c4cb2f1c12d06c36a42640",
+        "plan_sha256": "4f127c9f448d2973c3434fed0c71c917b5927ed27efdcc4d1527e780916f2409",
+        "payload_sha256": "784c7618f36fb3da493537398808d2710cdf74bb55624d80c909d2b820fc918a",
+        "cells_written": 256,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 888,
+          "Clean Entities": 33,
+          "Evidence Relations": 15,
+          "Deployment Updates": 389
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-29T09:10:29.918Z",
+        "formats_verified": 256,
+        "automatic_publisher_links": 1,
+        "automatic_source_links": 4,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261229-balance-followup-01",
+        "public_plan_sha256": "4f127c9f448d2973c3434fed0c71c917b5927ed27efdcc4d1527e780916f2409",
+        "private_payload_sha256": "784c7618f36fb3da493537398808d2710cdf74bb55624d80c909d2b820fc918a",
+        "cells_checked": 256,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1187,
+        "ci": 52484525928,
+        "commit": "24e6b0ce63d852fa47c4cb2f1c12d06c36a42640"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52488428879,
+          "run": 52490357088,
+          "snapshot": "2026-12-29T09:23:19.000Z",
+          "added": 4,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52490521279,
+          "run": 52490685756,
+          "snapshot": "2026-12-29T09:25:35.000Z",
+          "added": 4,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }

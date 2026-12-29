@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-29T07:19:31.563Z",
+ "exported_at": "2026-12-29T09:10:29.918Z",
  "counts": {
-  "updates": 388,
-  "cases": 257,
+  "updates": 392,
+  "cases": 261,
   "product_updates": 19,
   "published": 19,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_AtXs6Q0620xliayS",
-  "at": "2026-12-29T07:23:53.000Z",
+  "import_run": "imp_L5WuW8tXVlizHrcc",
+  "at": "2026-12-29T09:25:35.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -3763,6 +3763,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_798a9d79dced",
+   "deployment_id": "dep_mimic_audi_ingolstadt_doors",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_mimic_audi_ingolstadt_doors_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-10"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_a27f64872888",
    "deployment_id": "dep_mir1200_vibo_001",
    "change_types": [
@@ -5269,6 +5284,51 @@
    ],
    "source_publication_dates": [
     "2023-01-30"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_98f379ca8852",
+   "deployment_id": "dep_state_grid_beijing_cigezhuang",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_state_grid_beijing_cigezhuang_001"
+   ],
+   "source_publication_dates": [
+    "2026-07-14"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_5ebaf9ff6b5c",
+   "deployment_id": "dep_state_grid_hangzhou_vr_training",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_state_grid_hangzhou_vr_training_001"
+   ],
+   "source_publication_dates": [
+    "2026-02-09"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_41fe0861fcb6",
+   "deployment_id": "dep_state_grid_ordos_inspection",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_state_grid_ordos_inspection_001"
+   ],
+   "source_publication_dates": [
+    "2026-12-17"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
