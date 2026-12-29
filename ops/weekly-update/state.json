@@ -10861,9 +10861,9 @@
       "operations": 13,
       "cells": 244,
       "private_cells": 140,
-      "public_plan_sha256": "22f86f497d3b6aedd981062c4b41acef927614ac5931093f493af870585cea7a",
+      "public_plan_sha256": "990c3bc11082b5ecd0cb8a7ea70b94fdbca67595a536f40a23e32ec00d2043d3",
       "private_payload": {
-        "sha256": "a1a6510229e9a14fb7152fab076ac1b71091c2b66a3d0641c838b2b7750e6e05",
+        "sha256": "76b1dcc6862d2ef1f4e9c51e1716a83bc03c777ca4cc49605c935373718bedbf",
         "channel": "Private native writer payload outside Git"
       },
       "source_basis": "2026-12-29T09:10:29.918Z",
