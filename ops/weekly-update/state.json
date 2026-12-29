@@ -10961,9 +10961,9 @@
       "operations": 11,
       "cells": 194,
       "private_cells": 142,
-      "public_plan_sha256": "d7f5dd34376d387e1a6c75823edae46a82a2afad376e51ec96262e5ee9dcc2df",
+      "public_plan_sha256": "e401fd3d619ada272f4245c30ec6d6101f8bbb3ec846fe37d4888a8b39ce3f74",
       "private_payload": {
-        "sha256": "13fb1d9719e9eb1bc368705e6e6341b1ed716752b8935893b990251a9e9678a6",
+        "sha256": "bb2898d404cb5f6f05063d2df562684d96a67e62374070f1a729701374a8eab4",
         "channel": "Private native writer payload outside Git"
       },
       "source_basis": "2026-12-29T11:07:25.598Z",
@@ -10976,10 +10976,6 @@
         "providers": 76,
         "capabilities": 105,
         "projects": 69,
-        "pending": [
-          74,
-          95
-        ],
         "changes": {
           "integrators": {
             "added": 2,
@@ -10990,7 +10986,11 @@
         },
         "previousPreserved": true,
         "deploymentsUnchanged": 892,
-        "checkedCells": 194
+        "checkedCells": 194,
+        "off_catalogue_remaining": {
+          "providers": 74,
+          "projects": 95
+        }
       },
       "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal integrators import and publication."
     }
