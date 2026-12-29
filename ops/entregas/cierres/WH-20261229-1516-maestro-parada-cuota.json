@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261229-1516-maestro-parada-cuota",
+  "tarea": "Conciliación diaria y parada por cuota de lecturas D1",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid",
+  "fecha": "2026-12-29T15:16:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Leído el maestro completo de75pestañas;35evidencias,6integradores,6capacidades,12proyectos y8hitos añadidos por sus propietarios, sin cambios en IDs anteriores.",
+    "Doce proyecciones y14archivos estáticos reales exactos. Reutilizados recibos fechados de API/MCP de todos los35IDs nuevos, sin consultas actuales.",
+    "Ocho evaluaciones del radar actualizadas conservando IDs y estado editorial. Seguimiento posenvío del100% de las ocho noticias realmente enviadas hoy.",
+    "AIM388identidades en20páginas;33fuentes de agentes y tecnología registradas con límites."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    }
+  ],
+  "despliegue": [
+    "No se ha publicado ni importado contenido en este pase. Se concilian las publicaciones de los propietarios existentes."
+  ],
+  "verificaciones": [
+    "Fuente29dic12:17:12.375UTC y cabeceras nativas actuales;844celdas financieras excluidas.",
+    "35IDs nuevos cubiertos por recibos reales previos; no se atribuye a este pase una lectura nueva deAPI/MCP.",
+    "CuentaD1 a14:01UTC:4.851.447lecturas y7.080escrituras. Umbral4millones superado; ninguna consulta de datosD1 después.",
+    "Cero escrituras nativas,DRY,TEST,importaciones,Worker o fusiones de producción por esta rutina."
+  ],
+  "pendientes": [
+    "Esperar reinicioUTC y comprobar cuota mínima antes de otra lectura de backend. No ampliar plan,permisos o credenciales.",
+    "DM1 yKepler conservan sus candidatos y autorización pendiente; no usar la autorización específica de seguros para ellos.",
+    "Cuatro diferencias técnicas y revisión mensual deTheRobotReport siguen abiertas.",
+    "Vía anterior de creación delPR devolvió422mustbeacollaborator; se mantiene registro revisable sin afirmar PR,CI o fusión."
+  ],
+  "siguiente_accion": "Reutilizar estos recibos en el próximo pase habitual; recuperar únicamente comprobaciones de backend justificadas con cuota y turno. Resolver fuentes/configuraciones pendientes y conservar el orden posenvío sin vetar la Daily."
+}

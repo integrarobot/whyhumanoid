@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-12-29T14:16:40.771734+00:00",
+  "status": "read_only_reconciliation_complete_backend_checks_paused_for_quota",
+  "source_modified": "2026-12-29T12:17:12.375Z",
+  "source_tabs": 75,
+  "visible_headers": 71,
+  "fresh_native_changed_fallback_headers": 9,
+  "prior_ids_preserved": true,
+  "native_additions": {
+    "deployment_evidence": 35,
+    "integrators": 6,
+    "integrator_capabilities": 6,
+    "integrator_projects": 12,
+    "deployment_updates": 8
+  },
+  "volatile_financial_cells_excluded": 844,
+  "static_projection_tables_exact": 12,
+  "static_live_assets_exact": 14,
+  "all_35_new_deployment_IDs_reconciled_to_dated_owner_publication_receipts": true,
+  "agent_evidence_basis": "Reuse authenticated dated owner receipts for Gaslini,Atlas HMGMA,China Post,Nordline,Audi/State Grid and Integrators; no new API/MCP reads after detecting the threshold. Matching static assets is not a full rich-field backend check.",
+  "quota": {
+    "checked_at": "2026-12-29T14:01:03.281Z",
+    "account_rows_read": 4851447,
+    "account_rows_written": 7080,
+    "stop_threshold_reads": 4000000,
+    "stop_threshold_writes": 90000,
+    "D1_API_MCP_calls_after_detection": 0
+  },
+  "own_native_writes": 0,
+  "own_D1_DRY_TEST_APPLY": 0,
+  "own_worker_deployments": 0,
+  "own_production_merges": 0,
+  "postsend": {
+    "date": "2026-12-29",
+    "sent_stories": 8,
+    "followup_stories": 8,
+    "coverage_percent": 100,
+    "all_catalogue_facts_published": false,
+    "pre_send_gate_installed": false
+  },
+  "Grok": {
+    "last_seq": 328,
+    "complete_prose_items_reviewed": 8,
+    "paired_attachments_still_pending": true,
+    "existing_assessment_ids_preserved": true,
+    "editorial_status_untouched": true
+  },
+  "AIM": {
+    "live_portals": 6,
+    "pages": 20,
+    "unique_records": 388,
+    "new_tracker_records": 5,
+    "removed": 0,
+    "new_source_reviews": 6,
+    "full_original_audit_not_claimed": true
+  },
+  "radar": {
+    "sources": 33,
+    "technical_same_fingerprints": 16,
+    "technical_semantic_differences_pending": 4,
+    "automatic_technical_fetch_failed": 1,
+    "original_GXO_recovered_by_reader": true,
+    "monthly_external_source_failed": true,
+    "model_entries": 485,
+    "components": 444,
+    "identity_reviews": 259,
+    "next_model_reviewed": "Stretch,current specification not inherited to historical fleets"
+  },
+  "pending": {
+    "queue_owner": "field-humanoids-20261223",
+    "queue_edited": false,
+    "DM1": "Three-cell candidate not written; prior approval request retained",
+    "Kepler": "Last observed two backend gaps on28Dec; no new agent check due quota",
+    "approval_rule": "Specific approval still required for catalogue production changes; insurance exception belongs to its separate daily owner",
+    "next_step": "At next eligible existing pass after UTC rollover, first check account counters,source,main,queue and explicit approvals. Do not retry quota-limited D1 or add a new night routine."
+  }
+}
