@@ -686,6 +686,105 @@
       "gap": "Policy wording, insurer, excess, operating damage and third-party liability remain unverified. Confirm whether subletting is permitted.",
       "source": "https://www.rentingtec.com/producto/robot-humanoide-unitree-g1-edu/",
       "checked": "2026-12-29"
+    },
+    {
+      "id": "korea-outdoor-liability",
+      "category": "Mobile robot",
+      "market": "South Korea",
+      "robot": "Safety-certified outdoor mobile robots",
+      "company": "Korea Association of Robot Industry · Group scheme",
+      "type": "Insurance package",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Reported launch rate",
+      "cost": "KRW 320,000 / robot / year (2024)",
+      "limit": null,
+      "excess": null,
+      "scope": "In January 2024, ChosunBiz reported this annual rate for the basic liability tier offered to operators of safety-certified outdoor robots through the industry association.",
+      "gap": "Historical launch price. The report does not document an individual payment, current rates or cover for damage to the robot itself.",
+      "source": "https://cbiz.chosun.com/svc/bulletin/bulletin_art.html?contid=2024013102382",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "sompo-purchase",
+      "category": "Mixed fleet",
+      "market": "Japan",
+      "robot": "Robots sold with optional protection",
+      "company": "Sompo Japan · Product-linked cover",
+      "type": "Insurance package",
+      "risks": [
+        "Damage",
+        "Theft",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Third-party medical expenses only: JPY 3 million per person, JPY 10 million per accident",
+      "excess": null,
+      "scope": "A July 2021 design made the seller the policyholder and insured buyers from delivery. Sellers could select physical damage, liability or both. Electrical and mechanical damage were optional.",
+      "gap": "The medical sublimit is separate from liability damages. The equipment terms exclude medical robots, wear, defects and losses outside Japan. Confirm availability and selected options.",
+      "source": "https://workroid.com/wp/wp-content/uploads/2021/07/%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E5%B0%82%E7%94%A8%E4%BF%9D%E9%99%BA.pdf",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "donau-garden-mower",
+      "category": "Lawn care",
+      "market": "Austria",
+      "robot": "Robotic lawn mowers",
+      "company": "DONAU · Garten 08P",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Theft"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Up to €5,000 for the listed garden equipment",
+      "excess": null,
+      "scope": "The Austrian household garden clause includes robotic mowers and accessories such as charging stations on the insured property. The stated ceiling also applies to simple theft.",
+      "gap": "The limit is stated for an equipment group. Check the schedule and underlying household terms before assuming a per-unit entitlement.",
+      "source": "https://www.donauversicherung.at/fileadmin/03_service/rechtliches-compliance/klauseln-bedingungen/sach-unfall/08P_01.pdf",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "donau-garden-pool",
+      "category": "Pool cleaning",
+      "market": "Austria",
+      "robot": "Robotic pool cleaners",
+      "company": "DONAU · Garten 08P",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Theft"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Up to €5,000 for the listed pool equipment",
+      "excess": null,
+      "scope": "The garden clause lists pool robots, pool vacuums and related equipment. It extends the limit to simple theft.",
+      "gap": "The pool itself is excluded from the outdoor property extension. Check the policy for the insured location, perils and any deductible.",
+      "source": "https://www.donauversicherung.at/fileadmin/03_service/rechtliches-compliance/klauseln-bedingungen/sach-unfall/08P_01.pdf",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "hdi-garden-mower",
+      "category": "Lawn care",
+      "market": "Austria",
+      "robot": "Robotic lawn mowers",
+      "company": "HDI Austria · Garten-Paket",
+      "type": "Insurance",
+      "risks": [
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "Up to €2,500 per loss event",
+      "excess": null,
+      "scope": "The September 2025 household garden factsheet lists robotic and conventional mowers outdoors at the insured address for fire and storm damage.",
+      "gap": "Any deductible agreed in the policy applies. The factsheet does not establish a payout for theft or mechanical failure.",
+      "source": "https://www.hdi.at/downloads/produktblaetter/factsheet_haushalt_garten.pdf",
+      "checked": "2026-12-29"
     }
   ],
   "rates": [
