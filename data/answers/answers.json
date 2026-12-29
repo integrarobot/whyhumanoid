@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-3701b4db23b7",
+ "snapshot_id": "answers-483e99d7f006",
  "inputs": [
   {
    "id": "humanoids",
@@ -32,7 +32,7 @@
   {
    "id": "integrators",
    "label": "Integrators",
-   "date": "2026-12-15",
+   "date": "2026-12-29",
    "meaning": "snapshot date"
   },
   {
@@ -550,7 +550,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-15",
+     "date": "2026-12-29",
      "meaning": "snapshot date"
     }
    ],
@@ -13368,7 +13368,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-15",
+     "date": "2026-12-29",
      "meaning": "snapshot date"
     },
     {
@@ -14989,6 +14989,14 @@
       "distribution"
      ],
      "platforms_text": "Unitree G1+, R1, H1/H1-2; Robotis AI Worker, as shop listings"
+    },
+    {
+     "id": "int_invelon",
+     "name": "INVELON",
+     "status": "humanoid",
+     "path": "/companies/invelon/",
+     "roles": [],
+     "platforms_text": "Unitree G1 for teleoperation. Separate wheeled UBTECH Cruzr S2 for navigation"
     }
    ],
    "counts": {
@@ -15004,7 +15012,7 @@
     "quote_routes": 1,
     "software_relations": 4,
     "software_profiles": 3,
-    "integrators_humanoid": 23,
+    "integrators_humanoid": 24,
     "verification_current": 2,
     "verification_history": 0,
     "hardware_facts": 4,

@@ -184,7 +184,7 @@
   },
   "integrators": {
     "field": "source_dates",
-    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
+    "meaning": "Dates refer to published sources. Each selected site appears once. One report can cover several sites. A demonstration or trial does not establish routine use.",
     "rows": [
       {
         "key": "corroborated",
@@ -201,6 +201,10 @@
       {
         "key": "simulation",
         "label": "Simulation only"
+      },
+      {
+        "key": "external",
+        "label": "Reported by a third party"
       }
     ],
     "events": [
@@ -391,6 +395,67 @@
         "label": "HUMATRIX reports its UBTECH Web Summit demonstration (not production operation)",
         "excerpt": "published 2026-11-18",
         "evidence_excerpt": "Provider-reported public demonstration"
+      },
+      {
+        "id": "geo-robic-hnp-toledo",
+        "project": "proj_robic_hnp_toledo",
+        "date": "2026-05-25",
+        "providers": [
+          "int_inrobics"
+        ],
+        "row": "corroborated",
+        "label": "Hospital Nacional de Parapléjicos · trial",
+        "excerpt": "Agencia Estatal de Investigación, 25 May 2026",
+        "evidence_excerpt": "Application described by an operator, project partner or public authority"
+      },
+      {
+        "id": "geo-robic-nino-jesus",
+        "project": "proj_robic_nino_jesus",
+        "date": "2026-05-25",
+        "providers": [
+          "int_inrobics"
+        ],
+        "row": "corroborated",
+        "label": "Hospital Infantil Universitario Niño Jesús · trial",
+        "excerpt": "Agencia Estatal de Investigación, 25 May 2026",
+        "evidence_excerpt": "Application described by an operator, project partner or public authority"
+      },
+      {
+        "id": "geo-robic-gaudem",
+        "project": "proj_robic_gaudem",
+        "date": "2026-08-17",
+        "providers": [
+          "int_inrobics"
+        ],
+        "row": "corroborated",
+        "label": "Comunidad de Madrid · pilot",
+        "excerpt": "17 August 2026",
+        "evidence_excerpt": "Application described by an operator, project partner or public authority"
+      },
+      {
+        "id": "geo-agrobiotech-lleida",
+        "project": "proj_agrobiotech_lleida",
+        "date": "2026-10-29",
+        "providers": [
+          "int_group_salto",
+          "int_leitat"
+        ],
+        "row": "external",
+        "label": "Agrobiotech Innovation Forum, Lleida · demonstration",
+        "excerpt": "2026-10-29",
+        "evidence_excerpt": "Named work described by a third party, continuing use unconfirmed"
+      },
+      {
+        "id": "geo-indpuls-g1",
+        "project": "proj_indpuls_g1",
+        "date": "2026-10-19",
+        "providers": [
+          "int_invelon"
+        ],
+        "row": "provider",
+        "label": "Roca Gallery, Barcelona · demonstration",
+        "excerpt": "2026-10-19",
+        "evidence_excerpt": "Named work reported by the provider, scope limited to listed projects"
       }
     ],
     "not_counted": [

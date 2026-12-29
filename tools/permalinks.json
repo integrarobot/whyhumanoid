@@ -9195,6 +9195,34 @@
       "organization_ids": [
         "org_state_grid_mengdong"
       ]
+    },
+    "int_groupsalto.com": {
+      "slugs": [
+        "group-salto"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_inrobics.com": {
+      "slugs": [
+        "inrobics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_invelon.com": {
+      "slugs": [
+        "invelon"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_leitat.org": {
+      "slugs": [
+        "leitat"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

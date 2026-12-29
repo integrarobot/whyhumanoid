@@ -1,5 +1,5 @@
 {
-  "note": "Reviewed evidence grouping, updated 2026-12-15. Every grouping cites the literal provider evidence-stage cell. New linked project dossiers preserve stage and source-party limits; a named project is not automatically independently corroborated or a production rollout.",
+  "note": "Reviewed evidence grouping, updated 2026-12-29. Every grouping cites the literal provider evidence-stage cell. New linked project dossiers preserve stage and source-party limits; a named project is not automatically independently corroborated or a production rollout.",
   "evidence_groups": [
     {
       "id": "corroborated_project",
@@ -12,6 +12,12 @@
       "status": "humanoid",
       "label": "Named project, provider-reported",
       "explanation": "A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources."
+    },
+    {
+      "id": "external_project",
+      "status": "humanoid",
+      "label": "Named project, third-party account",
+      "explanation": "A third party describes a named application. The operator has not verified continuing use or results in these sources."
     },
     {
       "id": "partnership",
@@ -336,6 +342,22 @@
     "int_e3r_automation": {
       "group": "offering",
       "basis": "Provider-described offering and experimentation; delivered humanoid project not established"
+    },
+    "int_inrobics": {
+      "group": "corroborated_project",
+      "basis": "Application described by an operator, project partner or public authority"
+    },
+    "int_invelon": {
+      "group": "provider_project",
+      "basis": "Named work reported by the provider, scope limited to listed projects"
+    },
+    "int_group_salto": {
+      "group": "external_project",
+      "basis": "Named work described by a third party, continuing use unconfirmed"
+    },
+    "int_leitat": {
+      "group": "external_project",
+      "basis": "Named work described by a third party, continuing use unconfirmed"
     }
   },
   "project_types": {
