@@ -48,7 +48,8 @@
 .ral-progress{width:min(420px,100%)}
 :is(.ral-lab,.ral-section) :focus-visible{outline:2px solid #ffba5e;outline-offset:2px}
 @media(max-width:860px){
- .ral-mode{max-width:calc(100% - 16px);bottom:auto;top:6px;left:auto;right:8px}
+ .ral-mode{position:static;display:block;max-width:none;margin:0 0 4px;pointer-events:auto}
+ .ral-lab .swb-mouse-hint{display:none}
  .ral-steps>div{grid-template-columns:1fr;gap:2px}
 }
 @media(max-width:700px){
@@ -82,3 +83,20 @@
 .ral-row progress{min-width:160px;height:14px}
 .ral-dense{font-size:12px}
 .ral-row input[type=file]{max-width:100%}
+/* Tasks B and C */
+.ral-figure{margin:12px 0;max-width:680px}
+.ral-topview,.ral-strip{width:100%;height:auto;display:block;background:#101317;border:1px solid #2b2f35;border-radius:4px}
+.ral-zone-a{fill:#8cc7a11a;stroke:#8cc7a1;stroke-width:2;stroke-dasharray:7 4}
+.ral-zone-b{fill:#de85741a;stroke:#de8574;stroke-width:2;stroke-dasharray:2 3}
+.ral-path{fill:none;stroke:#b8b2a6;stroke-width:2}
+.ral-start{fill:#f5f2eb}
+.ral-footprint{fill:#ffa72b55;stroke:#ffa72b;stroke-width:2}
+.ral-svg-label{fill:#f5f2eb;font:12px var(--f-sans,sans-serif)}
+.ral-strip{max-width:640px;margin:4px 0 10px}
+.ral-strip-bg{fill:#1c2026}
+.ral-blocked{fill:#de8574}
+.ral-ev-full{stroke:#f5f2eb;stroke-width:1.5}
+.ral-log{margin:8px 0;padding-left:1.4em;font-size:14px}
+.ral-log li{margin:3px 0}
+.ral-templates{border-top:1px solid #2b2f35;margin-top:18px;padding-top:6px}
+.ral-attempt p{margin:6px 0 2px}

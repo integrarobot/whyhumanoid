@@ -13,9 +13,12 @@ const N = (n) => `${n.toFixed(3)} N`;
 export const gripFixture = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-reference.json'));
 export const suiteFixture = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-suite-v1.json'));
 export const claudeEpisode = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-claude-bridge.json'));
+export const g1Cases = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/g1-delivery.json'));
+export const g1Decisions = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/g1-decisions.json'));
+export const dispatchFixture = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/dispatch-reference.json'));
 
 // Sections in page order. Only sections that exist are linked.
-const PATHS = [['watch', 'Watch an agent'], ['try', 'Try it yourself'], ['compare', 'Compare agents'], ['create', 'Create a task'], ['evaluate', 'Evaluate a deployment'], ['bridge', 'Offline bridge'], ['method', 'Method and limits']];
+const PATHS = [['watch', 'Watch an agent'], ['try', 'Try it yourself'], ['compare', 'Compare agents'], ['delivery', 'G1 delivery check'], ['dispatch', 'Pallet dispatch'], ['create', 'Create a task'], ['evaluate', 'Evaluate a deployment'], ['bridge', 'Offline bridge'], ['method', 'Method and limits']];
 export const renderPaths = () => `<nav class="ral-paths" aria-label="Robot Agent Lab paths">${PATHS.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>`;
 
 const verdict = (v) => `<span class="${v.pass ? 'ral-pass' : 'ral-fail'}">${v.pass ? '✓ Held' : '✗ Not held'}</span>`;
@@ -103,6 +106,95 @@ function compareSection(sx) {
 </section>`;
 }
 
+// ---- Task B: G1 delivery inspection ----
+const m3 = (v) => (v === null || v === undefined ? 'not reached' : `${Number(v).toFixed(3)} m`);
+const sec = (v) => (v === null || v === undefined ? 'not reached' : `${Number(v).toFixed(3)} s`);
+const deg = (v) => `${Number(v).toFixed(1)}°`;
+const REQUEST_LABEL = { release: 'Release', 'final-pose': 'Final pose', footprint: 'Footprint measurement', stability: 'Stability measurement' };
+export function evidenceText(request, e) {
+  if (request === 'pickup') return `Peak rise ${m3(e.peakRiseM)} at ${sec(e.peakRiseAtS)}; longest hold above 0.3 m ${sec(e.longestHoldAbove30cmS)}; hand contact ${e.handContactSeen ? 'seen' : 'not seen'}; fall ${e.fallAtS === null ? 'none' : `at ${sec(e.fallAtS)}`}; torque caps ${e.torqueCapExceeded.length ? 'exceeded' : 'respected'}.`;
+  if (request === 'release') return `Hands released at ${sec(e.releaseAtS)} (hold reached at ${sec(e.holdReachedAtS)}); box tilt at release ${e.tiltAtReleaseDeg === null ? 'not reached' : deg(e.tiltAtReleaseDeg)}; carried ${m3(e.transportM)}.`;
+  if (request === 'final-pose') return `Box centre at the last step (${e.boxPositionM.map((v) => v.toFixed(3)).join(', ')}) m; tilt ${deg(e.tiltDeg)}; hand contact ${e.handContact ? 'yes' : 'no'}.`;
+  if (request === 'footprint') return `${e.sampled}: smallest margin ${e.smallestMarginM.toFixed(4)} m at ${e.smallestMarginAtS.toFixed(2)} s (negative means a corner is outside the zone); margin at the end ${e.marginAtEndM.toFixed(4)} m.`;
+  return `${e.sampled}: max tilt ${deg(e.maxTiltDeg)}, max linear speed ${e.maxLinearSpeedMps.toFixed(4)} m/s, max angular speed ${e.maxAngularSpeedRadps.toFixed(4)} rad/s, highest lowest corner ${e.maxLowestCornerM.toFixed(4)} m; floor contact in ${e.floorContactSamples} samples, hand contact in ${e.handContactSamples}.`;
+}
+const CLASS_MARK = { 'correct acceptance': '✓', 'correct rejection': '✓', 'false acceptance': '✗', 'false rejection': '✗', unresolved: '?' };
+export function renderInspection(ep, { caption } = {}) {
+  const rows = ep.attempts.map((a, k) => `<tr><th scope="row">${k + 1}</th><td>${esc(REQUEST_LABEL[a.action.request])}</td><td>${esc(evidenceText(a.action.request, a.measurements.evidence))}</td></tr>`).join('');
+  const o = ep.outcome, truth = ep.revealed;
+  return `<div class="ral-scroll"><table class="ral-table"><caption>${esc(caption ?? ep.actor.name)}</caption><thead><tr><th scope="col">Step</th><th scope="col">Decision</th><th scope="col">Evidence revealed</th></tr></thead><tbody><tr><th scope="row">0</th><td>Start</td><td>${esc(evidenceText('pickup', ep.task.params.pickup))}</td></tr>${rows}<tr><th scope="row">Report</th><td><strong>${esc(o.decision)}</strong></td><td>Graded after the report by the full-step evaluator: ${truth.delivered ? 'delivered' : `not delivered (${truth.reasons.map((r) => `${r.stage} ${r.criterion} at ${r.time} s`).join('; ')})`}. <span class="${o.classification.startsWith('correct') ? 'ral-pass' : 'ral-fail'}">${CLASS_MARK[o.classification]} ${esc(o.classification)}</span></td></tr></tbody></table></div>
+<p class="ral-meta">${actorLine(ep.actor)}. ${o.requestsUsed} of ${ep.budget.attempts} evidence requests used. Episode <code>${esc(ep.id)}</code>.</p>`;
+}
+function topView(cases) {
+  const o = cases.cases.original.evidence.view, sh = cases.cases.shifted.evidence.view;
+  const pts = [...o.path.map(([, x, y]) => [x, y]), ...o.footprintEnd, [o.zone.minX, o.zone.minY], [o.zone.maxX, o.zone.maxY], [sh.zone.minX, sh.zone.minY], [sh.zone.maxX, sh.zone.maxY]];
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const pad = 0.12, x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  const W = 640, H = Math.round(W * (y1 - y0) / (x1 - x0));
+  const X = (x) => ((x - x0) / (x1 - x0) * W).toFixed(1), Y = (y) => ((y1 - y) / (y1 - y0) * H).toFixed(1);
+  const rect = (z, cls, label, dy) => `<rect class="${cls}" x="${X(z.minX)}" y="${Y(z.maxY)}" width="${(+X(z.maxX) - +X(z.minX)).toFixed(1)}" height="${(+Y(z.minY) - +Y(z.maxY)).toFixed(1)}"/><text x="${X(z.minX)}" y="${(+Y(z.maxY) + dy).toFixed(1)}" class="ral-svg-label">${label}</text>`;
+  const hull = [0, 2, 6, 4].map((i) => o.footprintEnd[i]);
+  return `<figure class="ral-figure"><svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="g1-top-title g1-top-desc" class="ral-topview"><title id="g1-top-title">Top view of the paired G1 runs</title><desc id="g1-top-desc">The box path from pickup to release is the same in both runs. Its final footprint sits inside the default zone (dashed) and partly outside the zone moved to x = -0.85 m (dotted).</desc>
+${rect(o.zone, 'ral-zone-a', 'Default zone', -6)}${rect(sh.zone, 'ral-zone-b', 'Zone at x = -0.85 m', 16)}
+<polyline class="ral-path" points="${o.path.map(([, x, y]) => `${X(x)},${Y(y)}`).join(' ')}"/><circle class="ral-start" cx="${X(o.start[0])}" cy="${Y(o.start[1])}" r="5"/><text class="ral-svg-label" x="${(+X(o.start[0]) + 8).toFixed(1)}" y="${(+Y(o.start[1]) - 8).toFixed(1)}">Start</text>
+<polygon class="ral-footprint" points="${hull.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')}"/><text class="ral-svg-label" x="${X(Math.min(...hull.map((p) => p[0])))}" y="${(+Y(Math.min(...hull.map((p) => p[1]))) + 16).toFixed(1)}">Final footprint (both runs)</text></svg>
+<figcaption>World X to the right, Y up, metres; ${o.path.length} path samples at 10 Hz. The two runs have identical traces (${esc(cases.cases.original.evidence.traceDigest)}); only the zone used to grade them differs.</figcaption></figure>`;
+}
+function deliverySection(cases, dec) {
+  const { original: o, shifted: sh } = cases.cases;
+  const inZ = (c) => c.outcome.delivery.criteria.inZone;
+  const crit = (c) => Object.entries(c.outcome.delivery.criteria).map(([k, v]) => `${esc(v.label ?? k)} ${v.passed ? '✓' : '✗'}`).join(', ');
+  const b = dec.batch, cls = ['correct acceptance', 'false acceptance', 'correct rejection', 'false rejection', 'unresolved'];
+  const batchBlock = b ? `<h3>The 100-run acceptance batch</h3>
+<p>Before quoting it, the stored batch (seed ${b.source.of.seed}, Humanoid Skills code ${esc(cases.provenance.codeSha256.slice(0, 8))}) was validated against its seeded inputs, provenance and digest: ${b.source.of.counts.scored} scored runs, ${b.source.of.counts.pickupPassed} pickups and ${b.source.of.counts.delivered} deliveries. All ${b.recomputed.rows} runs were then repeated from scratch to collect the inspection evidence; ${b.recomputed.mismatches.length ? `${b.recomputed.mismatches.length} differed from the stored rows` : 'every fresh outcome matched its stored row'}. Both rules then inspected every run.</p>
+<div class="ral-scroll"><table class="ral-table"><caption>Inspection outcomes over ${b.rows.filter((r) => r.taskId).length} recorded runs, graded by the full-step evaluator</caption><thead><tr><th scope="col">Rule</th>${cls.map((c) => `<th scope="col">${esc(c[0].toUpperCase() + c.slice(1))}</th>`).join('')}</tr></thead><tbody>${[['pickupOnly', 'Pickup-only rule'], ['evidenceAware', 'Evidence-aware rule']].map(([k, label]) => `<tr><th scope="row">${label}</th>${cls.map((c) => `<td>${b.counts[k][c]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p>The pickup-only rule accepts every run that picked the box up, so each pickup that was not delivered becomes a false acceptance. These are errors of a two-line rule on recorded runs; no language model made any of these decisions. The evidence-aware rule reads 50 Hz samples while the grader checks every 1 ms step, so near a threshold the two can disagree; the table shows how often that happened here.</p>` : '<p>The 100-run batch inspection is not available in this build.</p>';
+  return `<section class="ral-section" id="delivery" aria-labelledby="delivery-title">
+<h2 id="delivery-title">G1 delivery check: inspect, do not steer</h2>
+<p>A second task on a different engine. The unchanged Humanoid Skills G1 policy carries a box in a fresh MuJoCo run; nobody steers it. The inspector sees the pickup measurements, may reveal the release, the final pose and then two window measurements (footprint and stability), and must report accept, reject or unresolved. The verdict comes from the full-step evaluator only after the report. Observations carry measurements, never pass flags.</p>
+<h3>Same run, two zones</h3>
+<p>Inputs: box offset ${o.inputs.offsetXcm} cm in X and ${o.inputs.offsetYcm} cm in Y, ${o.inputs.massKg} kg, friction ${o.inputs.friction}. Default zone centred at (${o.target.centerXm}, ${o.target.centerYm}) m against the same zone moved to x = ${sh.target.centerXm} m; half widths ${o.target.halfWidthXm} m, tilt tolerance ${o.target.tiltToleranceDeg}°, final ${o.target.dwellS} s. Both runs pick the box up and end upright. Only the original passes: with the moved zone the footprint margin is ${inZ(sh).value.toFixed(4)} m from ${inZ(sh).windowStartS} s. The zone changes the test, not the policy.</p>
+${topView(cases)}
+<div class="ral-scroll"><table class="ral-table"><caption>Fresh MuJoCo runs, every 1 ms step graded</caption><thead><tr><th scope="col">Zone</th><th scope="col">Pickup</th><th scope="col">Final tilt</th><th scope="col">Footprint margin</th><th scope="col">Delivery criteria</th><th scope="col">Delivered</th></tr></thead><tbody>${[['Default', o], ['x = -0.85 m', sh]].map(([l, c]) => `<tr><th scope="row">${l}</th><td>${c.outcome.pickup.passed ? '✓ passed' : '✗ failed'}</td><td>${deg(c.outcome.final.tiltDeg)}</td><td>${inZ(c).value !== undefined ? `${inZ(c).value.toFixed(4)} m from ${inZ(c).time} s` : esc(inZ(c).evidence)}</td><td>${crit(c)}</td><td>${c.outcome.delivery.passed ? '<span class="ral-pass">✓ Delivered</span>' : '<span class="ral-fail">✗ Not delivered</span>'}</td></tr>`).join('')}</tbody></table></div>
+<h3>Two inspectors on the pair</h3>
+<p>Both are deterministic rules written for this lab, not language models. The pickup-only rule accepts whenever the pickup thresholds are met and asks for nothing else. The evidence-aware rule reveals evidence in order and rejects at the first item that breaks a delivery threshold.</p>
+${renderInspection(dec.paired.shifted.episodes.pickupOnly, { caption: 'Pickup-only rule · zone at x = -0.85 m' })}
+${renderInspection(dec.paired.shifted.episodes.evidenceAware, { caption: 'Evidence-aware rule · zone at x = -0.85 m' })}
+<details><summary>The same rules on the default zone</summary>
+${renderInspection(dec.paired.original.episodes.pickupOnly, { caption: 'Pickup-only rule · default zone' })}
+${renderInspection(dec.paired.original.episodes.evidenceAware, { caption: 'Evidence-aware rule · default zone' })}</details>
+${batchBlock}
+<div class="ral-live" data-ral-delivery-live hidden></div>
+<p class="ral-meta">Engine: ${esc(cases.provenance.engineBuild)}, ${cases.provenance.timestepS * 1000} ms steps, ${cases.provenance.durationS} s per run. Runs: <a href="/simulators/assets/robot-agent-lab/fixtures/g1-delivery.json">g1-delivery.json</a>; decisions: <a href="/simulators/assets/robot-agent-lab/fixtures/g1-decisions.json">g1-decisions.json</a>. Recompute with <code>node --no-warnings tools/robot-agent-lab-g1.mjs paired --check</code> (about a minute) and <code>node --no-warnings tools/robot-agent-lab-tasks.mjs --check</code>. The policy and the grader are those of the <a href="/simulators/labs/humanoid-skills/">Humanoid Skills lab</a>.</p>
+</section>`;
+}
+
+// ---- Task C: palletizing dispatch ----
+const counts = (m) => `${m.completed} completed, ${m.inTransit} in transit, ${m.waitingAtPosition} waiting at the position, ${m.delivered} delivered`;
+export function renderDispatchEpisode(ep, { caption } = {}) {
+  return `<div class="ral-scroll"><table class="ral-table"><caption>${esc(caption ?? ep.actor.name)}</caption><thead><tr><th scope="col">Attempt</th><th scope="col">AMR cycle</th><th scope="col">Pallets at 120 s</th><th scope="col">Blocked</th><th scope="col">Verdict</th></tr></thead><tbody>${ep.attempts.map((a, k) => `<tr><th scope="row">${k + 1}</th><td>${a.action.amrCycleS} s</td><td>${esc(counts(a.measurements))}</td><td>${a.measurements.blockedS} s${a.measurements.firstBlockedAtS === null ? '' : ` from ${a.measurements.firstBlockedAtS} s`}</td><td><span class="${a.verdict.pass ? 'ral-pass' : 'ral-fail'}">${a.verdict.pass ? '✓ Met' : '✗ Not met'}</span></td></tr>`).join('')}</tbody></table></div>
+<p class="ral-meta">${actorLine(ep.actor)}. ${ep.outcome.success ? `Met the target on attempt ${ep.outcome.firstSuccessAttempt}.` : `Did not meet the target in ${ep.outcome.attemptsUsed} attempt${ep.outcome.attemptsUsed === 1 ? '' : 's'}.`} Episode <code>${esc(ep.id)}</code>.</p>`;
+}
+function dispatchSection(dx) {
+  const t = dx.task, pass = dx.sweep.filter((r) => r.pass).map((r) => r.amrCycleS);
+  const first = dx.sweep.find((r) => r.amrCycleS === pass.at(-1) + 1);
+  const edge = dx.sweep.filter((r) => r.eventAt120).map((r) => r.amrCycleS);
+  return `<section class="ral-section" id="dispatch" aria-labelledby="dispatch-title">
+<h2 id="dispatch-title">Pallet dispatch: choose the AMR cycle</h2>
+<p>A third task on the <a href="/simulators/labs/palletizing-flow/">Palletizing flow</a> model, an illustrative process with invented timings: one loading position, one AMR, ${t.params.boxesPerPallet} boxes per pallet, ${t.params.horizonS} s in one-second steps. A full pallet leaves when the AMR is back; it reaches dispatch after 70% of the AMR round trip, rounded up. No robot dynamics.</p>
+<div class="ral-scroll"><table class="ral-table"><caption>Three settings from the Palletizing flow lab</caption><thead><tr><th scope="col">Setting</th><th scope="col">Stacking</th><th scope="col">AMR cycle</th><th scope="col">Completed</th><th scope="col">In transit</th><th scope="col">Waiting</th><th scope="col">Delivered</th><th scope="col">Blocked</th></tr></thead><tbody>${dx.presets.map((p) => `<tr><th scope="row">${esc(p.label)}</th><td>${p.secondsPerBox} s per box</td><td>${p.amrCycleS} s</td><td>${p.measurements.completed}</td><td>${p.measurements.inTransit}</td><td>${p.measurements.waitingAtPosition}</td><td>${p.measurements.delivered}</td><td>${p.measurements.blockedS} s</td></tr>`).join('')}</tbody></table></div>
+<p>Faster stacking completes more pallets but none more reach dispatch: a completed pallet is not a delivery. Completed equals delivered plus in transit plus waiting, at every setting.</p>
+<h3>The scored task</h3>
+<p>${esc(t.acceptance.rule)} Stacking stays at ${t.params.secondsPerBox} s per box; the actor chooses a whole AMR cycle from ${t.actionSpace.fields[0].min} to ${t.actionSpace.fields[0].max} s, ${t.budget.attempts} attempts, each a fresh run. Every result is checked against an independent event count that schedules each pallet's completion, pickup and arrival without stepping seconds, and counts events at exactly 120 s.</p>
+${renderDispatchEpisode(dx.episodes.fixed, { caption: 'Fixed baseline' })}
+${renderDispatchEpisode(dx.episodes.queue, { caption: 'Queue-observation rule' })}
+<details><summary>Every AMR cycle (answers)</summary><p>The target is met from ${pass[0]} to ${pass.at(-1)} s. At ${first.amrCycleS} s a full pallet already waits ${first.blockedS} s. Cycles with an event exactly at 120 s: ${edge.join(', ')} s.</p>
+<div class="ral-scroll"><table class="ral-table ral-dense"><thead><tr><th scope="col">AMR cycle</th><th scope="col">Completed</th><th scope="col">In transit</th><th scope="col">Waiting</th><th scope="col">Delivered</th><th scope="col">Blocked</th><th scope="col">Verdict</th></tr></thead><tbody>${dx.sweep.map((r) => `<tr><th scope="row">${r.amrCycleS} s</th><td>${r.completed}</td><td>${r.inTransit}</td><td>${r.waitingAtPosition}</td><td>${r.delivered}</td><td>${r.blockedS} s</td><td>${r.pass ? '✓ Met' : '✗'}</td></tr>`).join('')}</tbody></table></div></details>
+<div class="ral-live" data-ral-dispatch-live hidden></div>
+<p class="ral-meta">Model: ${esc(dx.engine.build)}. Results: <a href="/simulators/assets/robot-agent-lab/fixtures/dispatch-reference.json">dispatch-reference.json</a>, recomputed by <code>node --no-warnings tools/robot-agent-lab-tasks.mjs --check</code>. Timings are invented; this says nothing about a real line's throughput.</p>
+</section>`;
+}
+
 function createSection() {
   return `<section class="ral-section" id="create" aria-labelledby="create-title">
 <h2 id="create-title">Create a task</h2>
@@ -138,5 +230,5 @@ node --no-warnings tools/robot-agent-bridge.mjs compare a.json --vs b.json</code
 
 export function renderStatic() {
   const fx = gripFixture();
-  return [watchSection(fx, claudeEpisode()), compareSection(suiteFixture()), createSection(), evaluateSection(fx), bridgeSection(), methodSection(fx)].join('\n');
+  return [watchSection(fx, claudeEpisode()), compareSection(suiteFixture()), deliverySection(g1Cases(), g1Decisions()), dispatchSection(dispatchFixture()), createSection(), evaluateSection(fx), bridgeSection(), methodSection(fx)].join('\n');
 }

@@ -5659,10 +5659,10 @@
           "manipulation",
           "education-contact"
         ],
-        "question": "Does a decision, here the grip force, change a measured result, and what test would show it?",
-        "change": "Closing force per jaw, a scored session with hidden friction, recorded and rule-based decision sequences.",
-        "output": "Graded attempts with the first failing instant, decision logs per actor, exports and a supplier test brief.",
-        "limits": "Simulated rigid-body contact with one friction coefficient. Not a gripper rating, supplier result or safety, throughput or reliability claim.",
+        "question": "Does a decision, such as a grip force, a delivery report or an AMR cycle, change a measured result, and what test would show it?",
+        "change": "Closing force per jaw with hidden friction, evidence requests and a report on recorded G1 runs, and the AMR cycle of an illustrative pallet flow.",
+        "output": "Graded attempts with the first failing instant, decision logs per actor, false acceptances and rejections kept apart, exports and a supplier test brief.",
+        "limits": "Simulated contact, recorded G1 runs and a process model with invented timings. Not a gripper rating, supplier result or safety, throughput or reliability claim.",
         "routes": [
           {
             "mode": "browser-local",

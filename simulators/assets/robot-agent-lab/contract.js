@@ -129,6 +129,8 @@ export function createEpisode({ adapter, task, actor, engine, clock = now, creat
       if (index !== undefined && index !== expected) fail(index < expected ? 'duplicate_action' : 'out_of_order', `Action index ${index} received; the next attempt is ${expected}.`);
       if (expected >= t.budget.attempts) fail('budget_exhausted', `The budget of ${t.budget.attempts} attempts is used.`);
       const action = checkAction(t.actionSpace, rawAction);
+      // Some templates constrain a decision by what came before (an evidence item once, in order).
+      adapter.checkDecision?.(t, action, state.attempts);
       const observation = episode.observe();
       state.decisions.push({ index: expected, atMs: Math.round(clock() - started), observationDigest: digest(canonical(observation)), action });
       const token = ++state.token;
@@ -194,7 +196,8 @@ export async function runStrategy({ adapter, task, strategy, engine, signal, onA
     const result = await ep.act(action, { index: observation.history.length });
     onAttempt?.(result.attempt);
   }
-  return ep.finish(strategy.report?.(memory) ?? {});
+  // The strategy sees its final observation (with every revealed item) before it reports.
+  return ep.finish(strategy.report?.(memory, ep.observe()) ?? {});
 }
 
 /**

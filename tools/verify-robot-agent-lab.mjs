@@ -193,7 +193,7 @@ for (const width of [320, 390, 1280, 1440]) {
   await waitText(page, '[data-ral-status]', /Recorded/);
   check(!requests.some((r) => r.endsWith('grip-suite-v1.json')) && await page.evaluate(() => window.__workers) === 0, 'nothing heavy on load: no suite file, no worker');
   const nav = await page.$$eval('.ral-paths a', (as) => as.map((a) => a.getAttribute('href')));
-  check(nav.join() === '#watch,#try,#compare,#create,#evaluate,#bridge,#method' && (await page.$$eval(nav.join(','), (els) => els.length)) === 7, 'path links reach every section', nav);
+  check(nav.join() === '#watch,#try,#compare,#delivery,#dispatch,#create,#evaluate,#bridge,#method' && (await page.$$eval(nav.join(','), (els) => els.length)) === 9, 'path links reach every section', nav);
   // Watch: Claude's live episode is a step-through option, failures included.
   await page.selectOption('[data-watch-ep]', 'claude');
   check(/12 N per jaw/.test(await text(page, '[data-watch-card]')) && /✗/.test(await text(page, '[data-watch-card]')), "Claude's first decision and its failure are shown");
@@ -246,7 +246,7 @@ for (const width of [320, 390, 1280, 1440]) {
   [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save task JSON' }).click()]);
   const saved = readFileSync(await dl.path(), 'utf8');
   const r2 = JSON.parse(saved).id;
-  await page.getByRole('button', { name: 'Reference case' }).click();
+  await page.getByRole('button', { name: 'Reference case', exact: true }).click();
   await page.setInputFiles('[data-editor-load]', await dl.path());
   await waitText(page, '[data-editor-status]', /^Loaded/, 10000);
   check(new RegExp(`Loaded revision ${r2}`).test(await status()) && (await page.locator('[data-editor] [name=liftMm]').inputValue()) === '150', 'a saved task reloads to the same revision', await status());
@@ -285,9 +285,107 @@ for (const width of [320, 390, 1280, 1440]) {
   await page.selectOption('[data-brief-source]', 'session');
   await page.waitForFunction(() => /attempts 1, holds 1/.test(document.querySelector('[data-brief-text]').value));
   check(true, 'your finished session can be attached to the brief');
+  await page.selectOption('[data-brief-source]', 'g1');
+  await page.waitForFunction(() => /inspectors 2, correct 1/.test(document.querySelector('[data-brief-text]').value));
+  check(/false acceptance/.test(await brief()) && /graded separately from this outcome/.test(await brief()) && /delivery zone defined on the floor/.test(await brief()), 'G1 brief keeps the report apart from the robot outcome and asks pilot questions');
+  await page.selectOption('[data-brief-source]', 'dispatch');
+  await page.waitForFunction(() => /strategies 2, attempts 3, succeeded 1/.test(document.querySelector('[data-brief-text]').value));
+  check(/invented timings/i.test(await brief()) && /36 s blocked/.test(await brief()), 'dispatch brief keeps counts apart and states the invented timings');
   await page.locator('#compare').screenshot({ path: join(out, 'compare-1280.png') });
   await page.locator('#create').screenshot({ path: join(out, 'create-1280.png') });
   await page.locator('#evaluate').screenshot({ path: join(out, 'evaluate-1280.png') });
+  await context.close();
+}
+
+// 9. Tasks B and C: G1 inspection and pallet dispatch, static and in the browser; the G1 template's fresh MuJoCo run.
+{
+  const { page, context, requests } = await open({ hash: '#delivery' });
+  await page.waitForSelector('[data-g1-case]');
+  const stat = await text(page, '#delivery');
+  check(/-0\.0674 m/.test(stat) && /Only the original passes/.test(stat) && /no language model made any of these decisions/.test(stat), 'delivery section: paired runs, margin and the batch wording', stat.match(/-0\.0674 m[^.]*\./)?.[0]);
+  check(await page.locator('#delivery svg.ral-topview').count() === 1, 'zone and footprint drawn');
+  check(!requests.some((p) => /mujoco|humanoid-skills\/worker/.test(p)) && await page.evaluate(() => window.__workers) === 0, 'no MuJoCo download or worker on load', requests.filter((p) => /mujoco|worker/.test(p)));
+  await page.selectOption('[data-g1-case]', 'g1-paired-shifted');
+  await page.getByRole('button', { name: 'Start inspection' }).click();
+  const before = await page.evaluate(() => document.querySelector('[data-g1-log]').textContent);
+  check(/peak rise/i.test(before) && !/delivered|inZone|passed/i.test(before), 'only pickup measurements before any request, no pass flags', before.slice(0, 160));
+  check(await page.getByRole('button', { name: 'Measure the footprint' }).count() === 0, 'footprint cannot be requested before the final pose');
+  await page.getByRole('button', { name: 'Reveal the release' }).click();
+  await page.getByRole('button', { name: 'Reveal the final pose' }).click();
+  await page.getByRole('button', { name: 'Measure the footprint' }).click();
+  const mid = await page.evaluate(() => document.querySelector('[data-g1-log]').textContent);
+  check(/smallest margin -0\.0674 m/.test(mid) && !/not delivered/.test(mid), 'footprint evidence arrives; verdict still hidden', mid.match(/smallest margin[^)]*\)/)?.[0]);
+  await page.getByRole('button', { name: 'Report: accept' }).click();
+  const after = await waitText(page, '[data-g1-status]', /^Episode/);
+  check(/false acceptance/.test(after) && /not delivered \(delivery inZone at 9\.4 s\)/.test(await text(page, '[data-g1-log]')), 'report then verdict: a false acceptance is recorded as such', after);
+  let [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download episode JSON' }).click()]);
+  const ep = JSON.parse(readFileSync(await dl.path(), 'utf8'));
+  check(ep.kind === 'episode' && ep.adapter.id === 'g1-delivery' && ep.attempts.length === 3 && ep.report.decision === 'accept', 'G1 episode downloads with every request');
+  await page.getByRole('button', { name: 'Clear inspection' }).click();
+  check(/Not started/.test(await text(page, '[data-g1-status]')) && (await page.locator('[data-g1-log] li').count()) === 0, 'reset clears the inspection');
+  // Dispatch.
+  await page.goto(base + LAB + '#dispatch');
+  await page.waitForSelector('[data-dx-cycle]');
+  const dstat = await text(page, '#dispatch');
+  check(/Faster stacking completes more pallets but none more reach dispatch/.test(dstat) && /met from 10 to 24 s/.test(dstat), 'dispatch section: presets and the answer range');
+  await page.locator('[data-dx-cycle]').fill('42'); await page.getByRole('button', { name: 'Run attempt' }).click();
+  await page.locator('[data-dx-cycle]').fill('25'); await page.getByRole('button', { name: 'Run attempt' }).click();
+  const two = await text(page, '[data-dx-out]');
+  check(/Attempt 1: 42 s\. 3 completed, 1 in transit, 0 waiting at the position, 2 delivered; blocked 36 s from 48 s/.test(two) && /Attempt 2: 25 s\. .*blocked 3 s/.test(two), 'completed, in transit, waiting, delivered and blocked shown separately', two.slice(0, 200));
+  check(await page.locator('[data-dx-out] svg.ral-strip').count() === 2, 'one time strip per attempt');
+  await page.locator('[data-dx-cycle]').fill('99'); await page.getByRole('button', { name: 'Run attempt' }).click();
+  check(/between 10 and 80 s/.test(await text(page, '[data-dx-status]')) && await page.locator('[data-dx-cycle]').getAttribute('aria-invalid') === 'true', 'out-of-range cycle rejected without spending an attempt');
+  await page.locator('[data-dx-cycle]').fill('24'); await page.getByRole('button', { name: 'Run attempt' }).click();
+  check(/Session ended: met on attempt 3/.test(await text(page, '[data-dx-status]')), 'third attempt meets the target and ends the session');
+  await page.locator('#dispatch').screenshot({ path: join(out, 'dispatch-1280.png') });
+  await page.locator('#delivery').screenshot({ path: join(out, 'delivery-1280.png') });
+  // Templates.
+  await page.goto(base + LAB + '#create');
+  await page.waitForSelector('[data-tpl]');
+  const st0 = await text(page, '[data-tpl-status]');
+  check(/Task revision task_/.test(st0), 'dispatch template valid by default', st0);
+  await page.getByRole('button', { name: 'Run fixed baseline and queue observation' }).click();
+  await waitText(page, '[data-tpl-results]', /Queue-observation rule/);
+  check(/Fixed baseline: 42 s → 2 delivered, 36 s blocked ✗/.test(await text(page, '[data-tpl-results]')) && /24 s → 4 delivered, 0 s blocked ✓/.test(await text(page, '[data-tpl-results]')), 'dispatch template runs both rules', await text(page, '[data-tpl-results]'));
+  await page.locator('[data-tpl-form] input[name=secondsPerBox]').fill('5');
+  check(/stale/.test(await text(page, '[data-tpl-status]')) && await page.locator('[data-tpl-results].ral-stale').count() === 1 && await page.getByRole('button', { name: 'Download both episodes' }).isDisabled(), 'a changed rule makes a new revision and marks results stale');
+  await page.locator('[data-tpl-form] input[name=secondsPerBox]').fill('40');
+  check(/Not a valid task: Seconds per box must be a whole number from 2 to 12/.test(await text(page, '[data-tpl-status]')), 'out-of-range template value rejected');
+  await page.selectOption('[data-tpl]', 'g1');
+  const g0 = await text(page, '[data-tpl-status]');
+  check(/Test revision g1spec_/.test(g0) && /A recorded run exists/.test(g0), 'G1 template: the default zone matches a recorded run', g0);
+  await page.getByRole('button', { name: 'Run fresh MuJoCo and both inspectors' }).click();
+  await waitText(page, '[data-tpl-results]', /Evidence-aware rule/);
+  check(/correct acceptance/.test(await text(page, '[data-tpl-results]')) && await page.evaluate(() => window.__workers) === 0, 'recorded G1 case scored without starting MuJoCo');
+  await page.locator('[data-tpl-form] input[name=centerXm]').fill('-0.9');
+  check(/No recorded run/.test(await text(page, '[data-tpl-status]')) && /stale/.test(await text(page, '[data-tpl-status]')), 'a new zone needs a fresh run; old results are stale');
+  const t0 = Date.now();
+  await page.getByRole('button', { name: 'Run fresh MuJoCo and both inspectors' }).click();
+  await waitText(page, '[data-tpl-status]', /Fresh run:|Stopped|unavailable|Unscored/, 240000);
+  const fresh = await text(page, '[data-tpl-status]');
+  check(/Fresh run:/.test(fresh) && await page.evaluate(() => window.__workers) === 1 && requests.some((p) => /humanoid-skills\/worker\.js/.test(p)), 'fresh G1 run in the browser through the Humanoid Skills worker', { fresh, wallS: Math.round((Date.now() - t0) / 1000) });
+  check(/Full-step evaluator: (delivered|not delivered)/.test(await text(page, '[data-tpl-results]')), 'fresh G1 run graded by the full-step evaluator', (await text(page, '[data-tpl-results]')).slice(0, 220));
+  // Cancel a fresh run.
+  await page.locator('[data-tpl-form] input[name=centerXm]').fill('-0.95');
+  await page.getByRole('button', { name: 'Run fresh MuJoCo and both inspectors' }).click();
+  await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: 'Cancel run' }).click();
+  await page.waitForTimeout(500);
+  check(/Cancelled/.test(await text(page, '[data-tpl-status]')), 'a fresh G1 run can be cancelled; nothing partial is kept');
+  await page.locator('#create').screenshot({ path: join(out, 'create-templates-1280.png') });
+  await context.close();
+}
+// 10. Tasks B and C without JavaScript, and with the G1 fixture missing.
+{
+  const { page, context } = await open({ js: false, hash: '#delivery' });
+  const t = await page.locator('#delivery').textContent();
+  check(/-0\.0674 m/.test(t) && /Pickup-only rule/.test(t) && await page.locator('#dispatch table').count() >= 3, 'tasks B and C readable without JavaScript');
+  await context.close();
+}
+{
+  const { page, context } = await open({ hash: '#delivery', route: (p) => p.route(/g1-delivery\.json/, (r) => r.fulfill({ status: 404, body: '' })) });
+  await page.waitForSelector('[data-ral-delivery-live]:not([hidden])');
+  check(/could not load \(HTTP 404\)/.test(await text(page, '[data-ral-delivery-live]')) && /-0\.0674 m/.test(await text(page, '#delivery')), 'missing G1 runs: honest reason, static tables remain');
   await context.close();
 }
 

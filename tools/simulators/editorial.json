@@ -525,6 +525,10 @@
         [
           "Make a humanoid work in a cell",
           "/simulators/labs/humanoid-workcell/"
+        ],
+        [
+          "Inspect a G1 delivery in Robot Agent Lab",
+          "/simulators/labs/robot-agent-lab/#delivery"
         ]
       ],
       "limits": "One published research policy in simulation. It does not establish industrial reliability, safety or how the real G1 would handle a box."
@@ -1222,6 +1226,10 @@
         [
           "Study a process flow pathway",
           "/simulators/pathways/process-flow/"
+        ],
+        [
+          "Score AMR cycle choices in Robot Agent Lab",
+          "/simulators/labs/robot-agent-lab/#dispatch"
         ]
       ],
       "limits": "Invented timings and a 2D model. It does not measure robot performance or validate safety or return on investment."
@@ -1341,6 +1349,10 @@
         [
           "More experiments",
           "/simulators/#robotics-tools"
+        ],
+        [
+          "Test grip decisions in Robot Agent Lab",
+          "/simulators/labs/robot-agent-lab/#watch"
         ]
       ],
       "limits": "A rigid cube, guided jaws and a programmed lift. The model omits pad deformation, sensing and actuator limits beyond the closing force."
@@ -1456,9 +1468,9 @@
       "routes": [
         "/simulators/labs/robot-agent-lab/"
       ],
-      "computes": "Rapier 3D calculates each grip trial locally; recorded runs replay engine frames without recomputing.",
-      "purpose": "Does the chosen grip force change whether the cube stays lifted, and how would you test that with a supplier?",
-      "outcome": "Graded attempts with the first failing instant, a decision log per actor and exportable evidence.",
+      "computes": "Rapier 3D calculates each grip trial locally; recorded runs replay engine frames without recomputing. The G1 delivery check reads recorded MuJoCo runs, and the pallet dispatch runs the Palletizing flow model.",
+      "purpose": "Does a decision change a measured result: the grip force, a report on a G1 delivery, or an AMR cycle? And how would you test that with a supplier?",
+      "outcome": "Graded attempts with the first failing instant, a decision log per actor, separate false acceptances and rejections, and exportable evidence.",
       "prerequisites": "JavaScript for the live lab; WebAssembly for fresh runs. The recorded measurements and decision logs read without either.",
       "quick": {
         "text": "Press Run to watch 11 N and 12 N on one clock, then Decisive window to see where 11 N fails.",

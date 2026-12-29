@@ -9,6 +9,8 @@ const mm = (n) => `${n < 0 && n > -0.5 ? '≈0' : n.toFixed(2)} mm`;
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const SUITE = new URL('./fixtures/grip-suite-v1.json', import.meta.url);
 const CLAUDE = new URL('./fixtures/grip-claude-bridge.json', import.meta.url);
+const G1_DECISIONS = new URL('./fixtures/g1-decisions.json', import.meta.url);
+const DISPATCH_REF = new URL('./fixtures/dispatch-reference.json', import.meta.url);
 
 export function download(name, type, text) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -193,18 +195,23 @@ function mountEvaluate(host, { fixture, editorTask, sessionEpisode }) {
 <option value="session" disabled>Your finished session (none yet)</option>
 <option value="suite">The 30-case suite, both strategies</option>
 <option value="editor">Your edited task, no evidence</option>
-<option value="none">Reference task, no evidence</option></select></label>
+<option value="none">Reference task, no evidence</option>
+<option value="g1">G1 delivery check: both inspectors on the moved zone</option>
+<option value="dispatch">Pallet dispatch: both strategies on the reference</option></select></label>
 <button type="button" data-brief-copy>Copy for Planner</button><button type="button" data-brief-txt>Download brief</button><button type="button" data-brief-json>Download structured results</button></div>
 <p class="ral-note" data-brief-status role="status">The text stays in this browser until you copy or download it.</p>
 <label class="ral-block">Brief, plain text<textarea data-brief-text readonly rows="16" spellcheck="false"></textarea></label>`;
   host.hidden = false;
   const $ = (s) => host.querySelector(s), sel = $('[data-brief-source]'), text = $('[data-brief-text]'), status = $('[data-brief-status]');
-  let current = null, suite = null, claude = null;
+  let current = null, suite = null, claude = null, g1d = null, disp = null;
+  const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
   const build = async () => {
     const v = sel.value;
     try {
       if (v === 'suite' && !suite) suite = await fetch(SUITE).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
       if (v === 'claude' && !claude) claude = await fetch(CLAUDE).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
+      if (v === 'g1' && !g1d) g1d = await getJson(G1_DECISIONS);
+      if (v === 'dispatch' && !disp) disp = await getJson(DISPATCH_REF);
       const reference = makeTask(grip.adapter, grip.REFERENCE);
       const pick = {
         codex: () => [fixture?.episodes?.codex.task ?? reference, { kind: 'session', episode: fixture?.episodes?.codex }],
@@ -213,6 +220,8 @@ function mountEvaluate(host, { fixture, editorTask, sessionEpisode }) {
         suite: () => [reference, { kind: 'suite', suite }],
         editor: () => [editorTask() ?? reference, { kind: 'none' }],
         none: () => [reference, { kind: 'none' }],
+        g1: () => { const e = g1d.paired.shifted.episodes; return [e.pickupOnly.task, { kind: 'episodes', episodes: [e.pickupOnly, e.evidenceAware] }]; },
+        dispatch: () => [disp.task, { kind: 'episodes', episodes: [disp.episodes.fixed, disp.episodes.queue] }],
       }[v];
       const [t, ev] = pick();
       if (ev.kind === 'session' && !ev.episode) throw new Error('that episode is not available');

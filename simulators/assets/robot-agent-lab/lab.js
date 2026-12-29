@@ -6,6 +6,7 @@ import { expand, indexAt } from './replay.js';
 import { describeGrip, workerEngine } from './engines.js';
 import { mountPaths } from './paths.js';
 import { mountStudio } from './studio.js';
+import { mountTasks } from './tasks.js';
 
 const root = document.querySelector('[data-agent-lab]');
 const q = (s) => document.querySelector(s);
@@ -297,6 +298,7 @@ async function start() {
   newSession();
   mountPaths({ fixture: state.fixture, task: state.task, engine, engineProblem: () => state.engineProblem });
   mountStudio({ fixture: state.fixture, engine, engineProblem: () => state.engineProblem, root });
+  mountTasks();
   setTimeout(followHash, 0);
 }
 start();

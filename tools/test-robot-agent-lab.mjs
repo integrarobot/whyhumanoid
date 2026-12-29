@@ -244,7 +244,7 @@ test('generated page: static measured example, no inline scripts and the lab reg
   assert.match(html, /Recorded simulation/);
   const inline = (h) => (h.match(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/g) ?? []).length;
   assert.equal(inline(html), inline(read('simulators/labs/rapier/index.html')), 'no inline script beyond the shared shell');
-  for (const banned of ['—', 'crucial', 'guarantee', 'certif', ' roi ', 'proven']) assert.ok(!html.toLowerCase().includes(banned), banned);
+  for (const banned of [/—/, /crucial/i, /guarantee/i, /certif/i, /\broi\b/i, /\bproven\b/i]) assert.ok(!banned.test(html), String(banned));
   const sitemap = read('sitemap.xml');
   assert.ok(sitemap.includes('/simulators/labs/robot-agent-lab/'));
 });
