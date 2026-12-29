@@ -61,15 +61,19 @@ export const photoInfo={
 export const credit=id=>`https://commons.wikimedia.org/wiki/File:2023-09_-_Robot_chirurgien_Da_Vinci_Xi_-_Centre_hospitalier_de_Vesoul_-_${id}.jpg`;
 export const attribution=id=>`${source(credit(id),'A.BourgeoisP')} · ${source('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}`;
 export const picture=(id,cls='')=>`<figure class="ir-photo ${cls}"><img src="${base}vesoul-${id}.jpg" alt="${h(photoInfo[id][0])}" loading="lazy"><figcaption>${photoInfo[id][1]} · Xi, Vesoul, France · ${attribution(id)}</figcaption></figure>`;
-export const ribbon=(id)=>{
- const i=chapters.findIndex(([k])=>k===id);
- const s=chapters[i]; const next=chapters[(i+1)%chapters.length],prev=chapters[(i+chapters.length-1)%chapters.length];
- return `<nav class="ir-end" aria-label="Previous and next chapters"><a href="${url(prev[0])}"><span>← Previous</span>${prev[1]}</a><a href="${url(next[0])}"><span>Next →</span>${next[1]}</a></nav>`;
-};
-export function navbar(id){
- const links=chapters.map(([k,n],i)=>`<a href="${url(k)}"${id===k?' aria-current="page"':''}><span>${num(i+1)} </span>${n}</a>`).join('')+`<a class="ir-nav-find" href="${url()}#find" aria-label="Search the Intuitive collection">Search</a>`;
- return `<nav id="ir-top" class="ir-nav" aria-label="Intuitive research"><div>${links}</div><details><summary>Intuitive <span>${chapters.find(x=>x[0]===id)[1]} · Chapters</span></summary><div>${links}</div></details></nav>`;
+export function studyNavigation(name, chapters, url){
+  const ribbon=(id)=>{
+   const i=chapters.findIndex(([k])=>k===id);
+   const s=chapters[i]; const next=chapters[(i+1)%chapters.length],prev=chapters[(i+chapters.length-1)%chapters.length];
+   return `<nav class="ir-end" aria-label="Previous and next chapters"><a href="${url(prev[0])}"><span>← Previous</span>${prev[1]}</a><a href="${url(next[0])}"><span>Next →</span>${next[1]}</a></nav>`;
+  };
+  function navbar(id){
+   const links=chapters.map(([k,n],i)=>`<a href="${url(k)}"${id===k?' aria-current="page"':''}><span>${num(i+1)} </span>${n}</a>`).join('')+`<a class="ir-nav-find" href="${url()}#find" aria-label="Search the ${h(name)} collection">Search</a>`;
+   return `<nav id="ir-top" class="ir-nav" aria-label="${h(name)} research"><div>${links}</div><details><summary>${h(name)} <span>${chapters.find(x=>x[0]===id)[1]} · Chapters</span></summary><div>${links}</div></details></nav>`;
+  }
+  return {ribbon,navbar};
 }
+export const {ribbon,navbar}=studyNavigation('Intuitive',chapters,url);
 export const search=(key,label,placeholder,filters=[],buttons='')=>`<div class="ir-tools" data-search="${key}"><label>${h(label)}<input type="search" autocomplete="off" placeholder="${h(placeholder)}"></label>${filters.map(f=>`<label>${h(f)}<select><option>All</option></select></label>`).join('')}<button type="button" class="ir-btn" data-reset>Clear</button>${buttons}</div><div class="ir-count" data-count="${key}" role="status"></div>`;
 export function graph(label,points,unit='',fmtv=x=>fmt(x),tall=false){
  const width=690,height=tall?290:226,offset=60,pad=14,gw=width-offset-pad,gh=height-60;
