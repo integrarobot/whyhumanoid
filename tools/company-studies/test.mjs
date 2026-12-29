@@ -15,6 +15,7 @@ import {ref,checkSources,csv,sources,url} from './optimus.mjs';
 import {tasks,taskCsv} from './tasks.mjs';
 import {photos,screenings,sourcesCsv} from './media.mjs';
 import {accounts,operatingResidual,accountsCsv,facts,factCsv,blankTrial} from './economics.mjs';
+import hospitalText from '../../assets/decision-research/field.js';
 import trial from '../../assets/company-studies/trial.js';
 
 const root=new URL('../../',import.meta.url),host='https://whyhumanoid.com';
@@ -89,7 +90,10 @@ test('without script, every named hospital, history and observation can be read 
    for(const r of hospitalStudy.db.claims){
      const id='record-'+r.id,entry=doc.getElementById(id);
      assert.ok(targets.has(id)&&entry,id);
-     assert.ok(entry.textContent.includes(r.assertion)&&entry.textContent.includes(r.limitations),id);
+     const limit=hospitalText.readerLimit(r);
+     if(r.id==='devon-wonford')assert.equal(limit,'The source does not identify every earlier unit as a da Vinci system. Later expansion is a plan at this date.');
+     else assert.equal(limit,r.limitations);
+     assert.ok(entry.textContent.includes(r.assertion)&&entry.textContent.includes(limit),id);
      assert.equal(entry.querySelectorAll('li a').length,r.sourceIds.length);
    }
    for(const h of hospitalStudy.stories){

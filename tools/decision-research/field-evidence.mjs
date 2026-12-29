@@ -1,3 +1,4 @@
+import hospitalText from '../../assets/decision-research/field.js';
 import {traceReview} from './case-links.mjs';
 import {joinedWork} from './joined.mjs';
 import {siteProfiles,profilesHeader,profilesRow,useFilter,profilePath} from './facilities.mjs';
@@ -276,7 +277,7 @@ export function hospitalReader(){
    return `<article class="ir-obs" id="record-${h(c.id)}">
 <p class="ir-k">${h([c.observedPeriod,country,product,version,c.stage,c.status].filter(Boolean).join(' · '))}</p>
 <h3>${h(facility||entity)} · ${h(task)}</h3><p>${h(c.assertion)}</p>
-<p><strong>Limits.</strong> ${h(c.limitations)}</p><p><strong>Next check.</strong> ${h(c.nextEvidence)}</p>
+<p><strong>Limits.</strong> ${h(hospitalText.readerLimit(c))}</p><p><strong>Next check.</strong> ${h(c.nextEvidence)}</p>
 <ul>${sources.join('')}</ul><a href="#text-registers">Back to the registers ↑</a></article>`;
  }).join('');
  const block=(title,body)=>`<details class="ir-detail"><summary>${title}</summary>${body}</details>`;

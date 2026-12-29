@@ -13,7 +13,7 @@ export function ownership(){
  note('What the numbers cannot tell us',`${current.S} sale rows appear in ${current.salesForms} original reports with sales in the 2026 extract. One transaction can span several price lines. Several transactions can share a form. The 10b5-1 indicator applies at the form level and expresses the filer’s stated plan basis. It cannot establish motive or legal compliance. No trade value, net exposure or change in conviction follows from these counts.`)+
  rows([
  ['144','A proposed sale','The proposal can overlap a later reported transaction. Keep proposed sales out of executed totals. Check the actual transaction form and footnotes.'],
- ['13G','A holding at a date','Identify the holder, ownership basis, filing date and relevant measurement date. A later amendment can supersede an earlier percentage. Do not sum successive snapshots.'],
+ ['13G','A holding at a date','Identify the holder, ownership basis, filing date and relevant measurement date. A later amendment can supersede an earlier percentage. Successive snapshots describe holdings at different dates. Adding them would overstate the position.'],
  ['Proxy','The capital allocation question','Reconcile equity awards and repurchases with net changes in diluted shares, cash outflow, vesting, cancellations and ownership retained. A compensation expense is separate from the open-market price of buying shares back.']
  ])+refs(['secowner','SEC code guide'],['secform4','Form 4, instructions 8–10'],['secr144','Form 144'],['secr13','SEC beneficial ownership rules'],['def26','Intuitive proxy'],['q326','Quarterly statement'])+
  go('library','Search the original filings','','#sec'));
