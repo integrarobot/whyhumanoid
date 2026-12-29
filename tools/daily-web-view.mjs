@@ -27,7 +27,7 @@ ${latest ? `<p><a href="${dailyPath(e.date)}">Permanent link to this edition</a>
 <header class="dp-mast"><img src="${BRAND_LOGO_URL}" width="28" height="28" alt=""><span class="dp-word">Why Humanoid?</span><span class="dp-ed">${longDate(e.date)}</span></header>
 <h3 class="dp-subject">${esc(e.subject)}</h3><p class="dp-meta">${dailyStories(e).length} developments</p>
 ${e.intro ? `<p>${esc(e.intro)}</p>` : ''}
-${e.glance?.length ? `<section class="dp-glance"><h4>Today at a glance</h4><ul>${e.glance.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></section>` : ''}
+${e.editorial_note ? `<section class="dp-sec" id="editorial-note" aria-label="From whyhumanoid"><p class="dp-num">From whyhumanoid</p><h4>${esc(e.editorial_note.title)}</h4><p>${esc(e.editorial_note.summary)}</p><p><a href="${esc(e.editorial_note.url)}" rel="noopener noreferrer">${esc(e.editorial_note.link_label)} →</a></p></section>\n` : ''}${e.glance?.length ? `<section class="dp-glance"><h4>Today at a glance</h4><ul>${e.glance.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></section>` : ''}
 <section class="dp-lead"><p class="dp-num">Lead story</p>${story(e.lead, 0, e.lead_media)}</section>
 ${sections}${e.product_update ? `<section class="dp-sec" id="product-update"><p class="dp-num">Product update</p><h4>What’s new in whyhumanoid</h4><h5>${esc(e.product_update.title)}</h5><p>${esc(e.product_update.summary)}</p><p><a href="${esc(e.product_update.url)}">${esc(e.product_update.link_label)} →</a></p></section>` : ''}<footer class="dp-foot"><p>Each story summarizes its linked sources. Company statements, targets and plans are reported as such, not as verified results.</p></footer>
 </article></div></section>`;
