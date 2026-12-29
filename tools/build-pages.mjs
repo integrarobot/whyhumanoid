@@ -420,12 +420,21 @@ export function publicModel(registry = readRegistry(), opts = {}) {
     for (const e of orMakers.makers) {
       const h = companyHost(e.url);
       const clash = [e.name, ...(e.aliases ?? [])].map((n) => byName.get(companyNameKey(n))).find(Boolean) ?? (h ? byHost.get(h) : null) ?? companies.find((c) => c.slug === e.slug || c.id === e.company_id);
-      const declared = clash && e.integrator_provider_id && clash.id === e.company_id && clash.slug === e.slug && clash.integrator?.id === e.integrator_provider_id;
+      // Reviewed manufacturer identity. The Thorvald case and the maker cite the same Saga Robotics domain.
+      const saga = e.provider_id === 'OR-P-SAGA' && e.company_id === 'orm_saga_robotics'
+        && e.name === 'Saga Robotics' && e.slug === 'saga-robotics' && clash?.id === 'mfr_saga_robotics'
+        && clash.name === e.name && clash.slug === e.slug && clash.as_maker && h === 'sagarobotics.com'
+        && companyHost(clash.evidence?.source_url) === h;
+      const declared = saga || clash && e.integrator_provider_id && clash.id === e.company_id && clash.slug === e.slug && clash.integrator?.id === e.integrator_provider_id;
       if (clash && !declared) throw new Error(`${e.company_id} (${e.name}) matches the existing company page ${clash.path}; point ${e.provider_id}'s related_page there instead`);
       const prior = registry.companies?.[e.company_id]?.slugs ?? [];
       if (prior.length && prior[prior.length - 1] !== e.slug) throw new Error(`${e.company_id}: slug ${e.slug} differs from its published address ${companyRoute(prior[prior.length - 1])}`);
       const provider = snap.providers.find((p) => p.provider_id === e.provider_id);
       const orMaker = { ...e, models: provider.platforms.map((id) => modelName.get(id)).filter(Boolean) };
+      if (saga) {
+        if (companyById.has(e.company_id)) throw Error('Conflicting maker page for ' + e.company_id);
+        companyById.set(e.company_id, clash);
+      }
       if (declared) { clash.categories.add('other-robots'); clash.orMaker = orMaker; continue; }
       const c = {
         id: e.company_id, name: e.name, slug: e.slug, path: companyRoute(e.slug), names: [e.name, ...(e.aliases ?? [])], hosts: h ? [h] : [],
@@ -1678,7 +1687,7 @@ function integratorsCategory(model) {
 ${renderIntegratorsCategory(atlas, { ...integratorLinks(model), index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badgeHtml: accessBadge(c) })}`;
   return catPage(c, model, body, `${n.providers} humanoid integrators and service providers (${n.humanoid} humanoid-specific)${n.general ? `, and ${n.general.providers} general robotics providers listed apart` : ''}: roles, services, platforms, stated territory, named projects and the evidence and limitations behind each claim. Free.`, {
     title: 'Integrators: who delivers humanoid integration, software, training and support · whyhumanoid',
-    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n<link rel="stylesheet" href="/assets/integrator-decision.css?v=${assetVersion('assets/integrator-decision.css')}">\n`,
+    head: `<link rel="stylesheet" href="/assets/integrator-intelligence.css?v=${assetVersion('assets/integrator-intelligence.css')}">\n<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n<link rel="stylesheet" href="/assets/integrator-decision.css?v=${assetVersion('assets/integrator-decision.css')}">\n`,
     tail: `\n<script src="/assets/integrators.js?v=${assetVersion('assets/integrators.js')}" defer></script>\n<script type="module" src="/assets/integrator-decision.js?v=${assetVersion('assets/integrator-decision.js')}"></script>\n<script type="module" src="/assets/integrator-selection-ui.js?v=${assetVersion('assets/integrator-selection-ui.js')}"></script>`,
     wide: true,
   });
@@ -2405,6 +2414,11 @@ export function pageLinks(model = publicModel()) {
   const companies = {};
   for (const c of model.companies) {
     companies[c.id] = c.path;
+    if (c.orMaker && c.orMaker.company_id !== c.id) {
+      const alias = c.orMaker.company_id;
+      if (model.companies.some((other) => other.id === alias)) throw Error('Conflicting maker page for ' + alias);
+      companies[alias] = c.path;
+    }
     for (const o of c.organization_ids || []) companies[o] ??= c.path;
   }
   for (const c of model.companies) {
@@ -2673,6 +2687,7 @@ export function buildPages(registry = readRegistry()) {
   }
   for (const [id, v] of Object.entries(next.companies)) {
     let c = model.companies.find((x) => x.id === id);
+    c ??= model.companies.find((x) => x.orMaker?.company_id === id);
     // A renamed company keeps its robots or organisation ids: its old addresses follow it.
     c ??= model.companies.find((x) => (x.robots || []).some((r) => v.robots.includes(r)) || (x.organization_ids || []).some((o) => v.organization_ids.includes(o)));
     // A listed company that a fuller export now joins to another company (same web address, e.g. Hexagon AB with

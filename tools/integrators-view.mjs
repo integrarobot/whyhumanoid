@@ -6,6 +6,8 @@
 // offered is not a project delivered; a headquarters is not a service territory; CA3 and the records whose humanoid
 // scope is unconfirmed are listed and labelled, never counted as humanoid providers; a shared project is one project.
 
+import { renderResearch } from './integrator-research.mjs';
+import { intelligenceBoard, intelligenceProfile, searchTerms, signals, teamSummary, accountsSummary, validateIntelligence } from './integrator-intelligence.mjs';
 import { readFileSync } from 'node:fs';
 import { renderIntegratorDecision } from './integrator-decision-view.mjs';
 import { renderIntegratorSelection } from './integrator-selection-view.mjs';
@@ -136,10 +138,10 @@ export const tokensMatch = (tokens, country, stage) => tokens.some((t) => { cons
 const dataAttrs = (p, atlas) => {
   const g = atlas.groups.find((x) => x.id === p.group);
   const e = ev(p);
-  const text = [p.display_name, p.name, ...Object.values(p.fields), g?.label, ...p.tags.platforms.map((t) => labelOf(atlas.vocab.platforms, t)), ...p.tags.territories.map((t) => labelOf(atlas.vocab.territories, t)),
+  const text = [searchTerms(p.id), p.display_name, p.name, ...Object.values(p.fields), g?.label, ...p.tags.platforms.map((t) => labelOf(atlas.vocab.platforms, t)), ...p.tags.territories.map((t) => labelOf(atlas.vocab.territories, t)),
     ...[...e.tasks, ...e.tasksPlanned, ...e.tasksOffered].map((t) => labelOf(vocabOf(atlas, 'tasks'), t)), ...e.delivery.map((t) => labelOf(vocabOf(atlas, 'delivery'), t)), ...e.caps.flatMap((c) => [c.service, c.task, c.statement, c.platform, c.service_territory, c.interfaces])].join(' ');
   const territories = uniq(p.tags.territories.filter((t) => !(t === 'not-established' && e.capTerr.length)), e.capTerr, e.regions);
-  return `data-id="${esc(p.id)}" data-status="${esc(p.status)}" data-group="${esc(p.group)}" data-roles="${esc(p.tags.roles.join(' '))}" data-services="${esc(uniq(p.tags.services, e.caps.flatMap((c) => c.services ?? [])).join(' '))}" data-platforms="${esc(uniq(p.tags.platforms, e.capPlat).join(' '))}" data-sectors="${esc(p.tags.sectors.join(' '))}" data-territories="${esc(territories.join(' '))}" data-tasks="${esc(uniq(e.tasks, e.tasksPlanned, e.tasksOffered).join(' '))}" data-delivery="${esc(e.delivery.join(' '))}" data-pjs="${esc(projectTokens(p, atlas).join(' '))}" data-sites="${esc(JSON.stringify(providerDossiers(p, atlas).map(pr => [dossierCountries(pr.dossier).map(c => c.id).join(' '), pr.dossier.stage, projectSites(pr)])))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
+  return `data-id="${esc(p.id)}" data-status="${esc(p.status)}" data-group="${esc(p.group)}" data-intel="${esc(signals(p.id))}" data-roles="${esc(p.tags.roles.join(' '))}" data-services="${esc(uniq(p.tags.services, e.caps.flatMap((c) => c.services ?? [])).join(' '))}" data-platforms="${esc(uniq(p.tags.platforms, e.capPlat).join(' '))}" data-sectors="${esc(p.tags.sectors.join(' '))}" data-territories="${esc(territories.join(' '))}" data-tasks="${esc(uniq(e.tasks, e.tasksPlanned, e.tasksOffered).join(' '))}" data-delivery="${esc(e.delivery.join(' '))}" data-pjs="${esc(projectTokens(p, atlas).join(' '))}" data-sites="${esc(JSON.stringify(providerDossiers(p, atlas).map(pr => [dossierCountries(pr.dossier).map(c => c.id).join(' '), pr.dossier.stage, projectSites(pr)])))}" data-q="${esc(lower(text).replace(/\s+/g, ' '))}"`;
 };
 
 // ---- overview: compact bar lists, every number written out (the bars only repeat it)
@@ -211,7 +213,7 @@ function filterForm(atlas) {
   const taskOpts = opt('tasks', vocabOf(atlas, 'tasks'));
   const deliveryOpts = opt('delivery', vocabOf(atlas, 'delivery'));
   return `<form class="if" id="if" role="search" aria-label="Filter providers" hidden>
-<label class="if-f if-q" for="if-q"><span>Search</span><input id="if-q" name="q" type="search" autocomplete="off" placeholder="Name, task, platform, service, place"></label>
+<label class="if-f if-q" for="if-q"><span>Search</span><input id="if-q" name="q" type="search" autocomplete="off" placeholder="Company, person, customer, task, platform, service, place"></label>
 ${sel('role', 'Role', opt('roles', atlas.vocab.roles))}
 ${sel('service', 'Service', opt('services', atlas.vocab.services))}
 ${taskOpts ? sel('task', 'Task (documented, announced or offered)', taskOpts) : ''}
@@ -220,6 +222,7 @@ ${sel('platform', 'Platform or robot', opt('platforms', atlas.vocab.platforms))}
 ${sel('sector', 'Sector', opt('sectors', atlas.vocab.sectors))}
 ${sel('territory', 'Service territory stated', territoryOpts)}
 ${sel('evidence', 'Evidence', groupOpts)}
+<label class="if-f" for="if-intel"><span>People and experience</span><select id="if-intel" name="insight"><option value="">All providers</option><option value="people">Named people</option><option value="founder">Founders</option><option value="leadership">Management</option><option value="team">Team and contributors</option><option value="operator">Operator publications</option><option value="testimonial">Provider-selected testimonials</option><option value="user">User interviews</option><option value="external">Third-party store reviews</option></select></label>
 ${projectFilterFieldset(atlas)}
 <label class="if-c"><input type="checkbox" id="if-counted" name="counted" value="1"> Humanoid-specific providers only</label>
 <button type="button" class="if-clear" id="if-clear">Clear filters</button>
@@ -311,6 +314,7 @@ ${filterForm(atlas)}
 <ul id="cmp-chosen" class="cmp-chosen" aria-label="Providers selected for comparison"></ul>
 <p class="cmp-actions"><a href="#compare-selected" id="cmp-go" class="cmp-go">Compare selected</a><button type="button" id="cmp-clear" class="if-clear">Clear comparison</button></p>
 </div>
+${intelligenceBoard(atlas,companyPath,providerDossiers,references,STATUS_BADGE)}
 <div id="if-lists">
 <h3 class="ip-lh" data-list="counted">Humanoid-specific providers <span class="dim">(${counted.length})</span></h3>
 <ul class="ips" data-list="counted">${counted.map((p) => card(p, atlas, companyPath)).join('')}</ul>
@@ -378,6 +382,8 @@ function dossierHtml(d, atlas, plink) {
 // elements, so the comparison shows exactly what the profiles show; assets/integrators.js only assembles them.
 export const COMPARE_CRITERIA = Object.freeze([
   { id: 'evidence', label: 'Evidence', hint: 'Kind of evidence and stage as recorded' },
+  { id: 'people', label: 'People', hint: 'Roles at the source date. Confirm the delivery team.' },
+  { id: 'accounts', label: 'Public experience', hint: 'Operator accounts, interviews and selected testimonials. Separate from verified reviews.' },
   { id: 'delivery', label: 'Delivery role', hint: 'Lead integration, OEM-led delivery or specialist, from linked sources' },
   { id: 'services', label: 'Services', hint: 'Stated in the catalogue; statements from linked sources' },
   { id: 'tasks', label: 'Tasks documented', hint: 'From capability statements and project dossiers' },
@@ -409,6 +415,8 @@ function compareCells(p, atlas, companyPath) {
   const capRefs = (list) => list.map((c) => `${esc(c.service)} <span class="dim">(${esc(stageLabel(atlas, c.evidence_stage))}; ${ext(c.source.url, host(c.source.url))})</span>`).join('<br>');
   const projs = atlas.projects.filter((pr) => p.projects.includes(pr.id));
   const cells = {
+    people: teamSummary(p.id),
+    accounts: accountsSummary(p.id),
     evidence: `<b>${esc(g?.label ?? '')}</b>${p.status !== 'humanoid' ? ` <span class="dim">(${esc(STATUS_BADGE[p.status])})</span>` : ''}<br>${esc(p.fields.evidence_stage)}`,
     delivery: e.delivery.length
       ? `Stated: ${esc(e.delivery.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}<br>${e.deliveryDocumented.length ? `In done project work: ${esc(e.deliveryDocumented.map((d) => labelOf(vocabOf(atlas, 'delivery'), d)).join(', '))}` : NA('Not documented in done project work')}${/\boem[- ]led\b/i.test(p.fields.roles) ? `<br><span class="dim">Roles cell: “${esc(p.fields.roles)}”. Integration by an OEM is read as OEM-led delivery, not an independent system integrator.</span>` : ''}${capsBy((c) => c.delivery_kind).length ? `<br>${capsBy((c) => c.delivery_kind).map((c) => `${esc(c.service === 'Service scope' ? c.delivery : c.service)} <span class="dim">(${esc(kindLabel(atlas, c.delivery_kind))}; ${esc(stageLabel(atlas, c.evidence_stage))}; ${ext(c.source.url, host(c.source.url))})</span>`).join('<br>')}` : ''}`
@@ -513,7 +521,7 @@ export function renderIntegratorsCategory(atlas, { companyPath, casePath, index,
 </dl>
 <p class="ip-companies"><a href="/companies/?role=integrator">Browse integrators in Companies</a>, beside robot and component makers.</p>
 <p class="ip-caveat"><b>${n.humanoid} providers show explicit humanoid work or a humanoid offering, not ${n.humanoid} validated production integrators.</b> In the reviewed evidence grouping of providers, ${atlas.groups.find((g) => g.id === 'corroborated_project').count} are grouped as “${esc(atlas.groups.find((g) => g.id === 'corroborated_project').label)}”; the rest rely on provider-reported projects, partnerships, technical work or offerings. ${projectCountSentence(atlas)} CA3 (${esc(st.exception.label.toLowerCase())}) and ${st.unconfirmed.count} records with unconfirmed humanoid scope are listed and labelled, not counted.</p>
-<nav class="views" aria-label="Sections"><a href="#directory">Directory</a><a href="#compare-selected">Compare up to three</a><a href="#decision-framework">Choose an integrator</a><a href="#integrator-selection">Prepare a shortlist</a><a href="#compare">Services stated</a><a href="#projects">Named projects</a><a href="#overview">Overview</a><a href="#method">How to read this</a></nav>
+<nav class="views" aria-label="Sections"><a href="#intelligence" hidden id="ii-nav">Project intelligence</a><a href="#directory">Directory</a><a href="#project-research">Research under review</a><a href="#compare-selected">Compare up to three</a><a href="#decision-framework">Choose an integrator</a><a href="#integrator-selection">Prepare a shortlist</a><a href="#compare">Services stated</a><a href="#projects">Named projects</a><a href="#overview">Overview</a><a href="#method">How to read this</a></nav>
 </header>
 ${directory(atlas, companyPath)}
 ${compareSelected(atlas, companyPath)}
@@ -521,6 +529,7 @@ ${renderIntegratorDecision()}
 ${renderIntegratorSelection()}
 ${compare(atlas, companyPath)}
 ${projects(atlas, companyPath, casePath)}
+${renderResearch(atlas)}
 ${overview(atlas)}
 ${method(atlas)}
 </div>`;
@@ -567,6 +576,7 @@ export function checkReferences(records, providers) {
   }
   return records;
 }
+validateIntelligence(JSON.parse(readFileSync(new URL('./integrator-intelligence.json', import.meta.url))), new Set(readIntegratorsAtlas().providers.map(p=>p.id)));
 const references = checkReferences(JSON.parse(readFileSync(new URL('./integrator-references.json', import.meta.url))), readIntegratorsAtlas().providers);
 function publicExperience(provider, dossiers) {
   const refs = references.filter((r) => r.provider === provider);
@@ -619,6 +629,7 @@ ${byService.map((sv) => `<h4>${esc(sv)}</h4><ul class="caps">${e.caps.filter((c)
 <p class="ip-ev"><span class="ip-g ip-g-${esc(p.status)}">${esc(st.label)}</span> <span class="ip-g ip-g-${esc(p.status)}">${esc(g?.label ?? '')}</span></p>
 <p class="note">${p.status === 'humanoid' ? `${esc(st.note)} ` : ''}${esc(g?.explanation ?? '')}${p.status !== 'humanoid' ? ` ${esc(st.note)}` : ''} Evidence stage as recorded: “${esc(p.fields.evidence_stage)}”.</p>
 <p>${esc(p.fields.description)}</p>
+${intelligenceProfile(p.id)}
 ${blocks}
 ${[capHtml, projHtml, dossierBlock, publicExperience(p.id, dossiers), assessmentHtml, sw].filter(Boolean).join('\n')}
 <h3>Sources for this profile</h3>

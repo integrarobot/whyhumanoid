@@ -9,7 +9,14 @@ import * as moxi from './moxi.mjs';
 
 import * as audi from './audi.mjs';
 
+import * as digit from './digit.mjs';
+
 const entries = [
+  {
+    key:'digit', date:'2026-12-29', paths:digit.casePaths, title:digit.studyTitle, crumb:{es:'GXO · Flowery Branch',en:'GXO · Flowery Branch'},
+    jump:{es:'Caso GXO',en:'GXO case'}, teaser:digit.caseTeaser, article:digit.digitArticle,
+    pdf:digit.pdfPath, file:digit.csvFile, csv:digit.trialCsv
+  },
   {
     key:'audi', date:'2026-12-28', paths:audi.casePaths, title:audi.studyTitle, crumb:{es:'Audi FAW · Changchun',en:'Audi FAW · Changchun'},
     jump:{es:'Caso Audi FAW',en:'Audi FAW case'}, teaser:audi.caseTeaser, article:audi.audiArticle,

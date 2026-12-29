@@ -94,7 +94,7 @@ function renderDatabase(data) {
           <p class="db-intro" id="db-intro">Compare robot models, explore the software and data behind them, or investigate the companies and evidence around a deployment. Each category links to its full directory, with sources and the limits of what is known.</p>
           <p class="db-intro">All public catalogue records are free, including full deployment details.</p>
           <p class="lbl db-note" id="db-note">Missing information stays marked as unknown. Deployment records describe sourced claims; a listing is not independent confirmation.</p>
-          <div class="db-links"><a href="/agents/">Use the catalogue with your agents →</a><a href="/method/">Understand the evidence →</a></div>
+          <div class="db-links"><a href="/insurance/">Explore robot insurance →</a><a href="/agents/">Use the catalogue with your agents →</a><a href="/method/">Understand the evidence →</a></div>
         </div>
       </div>
       <div class="db-panel" id="db-panel" role="tabpanel" aria-live="polite"></div>

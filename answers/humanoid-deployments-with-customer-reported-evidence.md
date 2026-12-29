@@ -1,8 +1,8 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-1067a7608f72` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-b139be090b6e` · Editorial review 2026-12-07 by Claude
 
-53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 96 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
+53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 104 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
 ## Cases with a customer-reported record and a catalogue humanoid
 
@@ -64,6 +64,7 @@
 
 - [EDION](<https://whyhumanoid.com/deployments/edion-namba-humanoid-retail-pilot/>): Humanoid trial units (exact models not disclosed) (version as recorded: Not disclosed)
 - [GXO Logistics](<https://whyhumanoid.com/deployments/locus-gxo-roermond-gbbrands-2026/>): Locus Robotics Locus mobile robots (model not disclosed) (version as recorded: Not disclosed)
+- [China Post Hangzhou Postal District Center](<https://whyhumanoid.com/deployments/robotera-chinapost-hangzhou/>): Robotera (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-frederick/>): Automated fulfillment system (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-groveland/>): Automated fulfillment system (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-pleasant-prairie/>): Automated fulfillment system (version as recorded: Not disclosed)
@@ -76,6 +77,7 @@
 - [DoorDash](<https://whyhumanoid.com/deployments/doordash-dot-tempe/>): DoorDash Dot (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/kroger-store-vision-network/>): Computer vision robots (version as recorded: Not disclosed)
 - [Bleckmann](<https://whyhumanoid.com/deployments/bleckmann-europe-humanoid-training-plan/>): Robot not recorded (version as recorded: Not disclosed)
+- [China Post Group Guangdong Branch](<https://whyhumanoid.com/deployments/chinapost-jianggao/>): Robot not recorded (version as recorded: Not disclosed)
 - [PEACEBIRD](<https://whyhumanoid.com/deployments/aitu-peacebird-ningbo/>): Aitu Technology AiNi (艾妮) (version as recorded: Not disclosed)
 - [GlobalFoundries](<https://whyhumanoid.com/deployments/bd-spot-gf-burlington/>): Boston Dynamics Spot (version as recorded: Not disclosed); Boston Dynamics Spot (version as recorded: Spot with Spot CAM+IR payload (software version not disclosed))
 - [GlobalFoundries](<https://whyhumanoid.com/deployments/bd-spot-gf-dresden/>): Boston Dynamics Spot (version as recorded: Not disclosed)
@@ -102,6 +104,7 @@
 - [FedEx](<https://whyhumanoid.com/deployments/dexterity-fedex-hagerstown/>): Dexterity Mech (version as recorded: Not disclosed)
 - [BMW Group (Plant Spartanburg)](<https://whyhumanoid.com/deployments/figure-bmw-spartanburg-2025/>): Figure AI Figure 02 (version as recorded: Not disclosed)
 - [J.P. Morgan Payments](<https://whyhumanoid.com/deployments/jpmorgan-ripcord-lockbox/>): Ripcord Lockbox mail automation robot (version as recorded: Not disclosed)
+- [Aker BP](<https://whyhumanoid.com/deployments/taurob-aker-bp-fenris/>): Taurob Taurob inspection robot (model not disclosed) (version as recorded: Not disclosed)
 - [Catalyst Brands](<https://whyhumanoid.com/deployments/figure-catalyst-reno/>): Figure AI Humanoid (model not disclosed) (version as recorded: Not disclosed)
 - [Vodafone Procure & Connect](<https://whyhumanoid.com/deployments/accenture-vodafone-duisburg/>): Robot not recorded (version as recorded: Not disclosed)
 - [Banner Health](<https://whyhumanoid.com/deployments/banner-thunderbird-aeos/>): Aesculap Aeos Robotic Digital Microscope (version as recorded: Not disclosed)
@@ -112,7 +115,7 @@
 - [Zalando](<https://whyhumanoid.com/deployments/nomagic-zalando-moenchengladbach/>): Nomagic Robotic picking system (Richard) (version as recorded: Not disclosed)
 - [Zalando](<https://whyhumanoid.com/deployments/nomagic-zalando-verona/>): Nomagic Robotic picking system (Richard) (version as recorded: Not disclosed)
 - [GXO Logistics](<https://whyhumanoid.com/deployments/kion-gxo-epinoy/>): KION Group Autonomous industrial truck (version as recorded: Not disclosed)
-- [DHL Supply Chain](<https://whyhumanoid.com/deployments/dhl-cobot-network/>): Multiple Collaborative robots (version as recorded: Not disclosed)
+- [DHL Supply Chain](<https://whyhumanoid.com/deployments/dhl-cobot-network/>): Multiple Collaborative robots (version as recorded: Not disclosed); Locus Robotics Locus assisted-picking robot (model not disclosed) (version as recorded: Not disclosed)
 - [On](<https://whyhumanoid.com/deployments/on-lightspray-busan/>): On LightSpray production robots (version as recorded: Not disclosed)
 - [On](<https://whyhumanoid.com/deployments/on-lightspray-zurich/>): On LightSpray production robots (version as recorded: Not disclosed)
 - [Fincantieri](<https://whyhumanoid.com/deployments/gb-fincantieri-sestri-2026/>): Generative Bionics (version as recorded: Not disclosed)
@@ -130,6 +133,7 @@
 - [DoorDash](<https://whyhumanoid.com/deployments/coco-doordash-los-angeles/>): Coco Robotics Sidewalk delivery robots (version as recorded: Not disclosed)
 - [General Motors](<https://whyhumanoid.com/deployments/gm-weld-paint-inspection/>): Robotic quality inspection (version as recorded: Not disclosed)
 - [Network Rail](<https://whyhumanoid.com/deployments/networkrail-eric-essex-culvert/>): Unitree Eric (Unitree quadruped; model not disclosed) (version as recorded: Not disclosed)
+- [GXO Logistics](<https://whyhumanoid.com/deployments/dexory-gxo-oosterhout/>): Dexory Dexory inventory robot (generation not disclosed) (version as recorded: Not disclosed)
 - [Arvato](<https://whyhumanoid.com/deployments/stretch-arvato-louisville-001/>): Boston Dynamics Stretch (version as recorded: Not disclosed)
 - [Chipotle Mexican Grill](<https://whyhumanoid.com/deployments/chipotle-autocado-huntington/>): Vebu Autocado (version as recorded: Not disclosed)
 - [Chipotle Mexican Grill](<https://whyhumanoid.com/deployments/chipotle-hyphen-corona-del-mar/>): Hyphen Augmented Makeline (version as recorded: Not disclosed)
@@ -143,6 +147,7 @@
 - [Everon (formerly ADT Commercial)](<https://whyhumanoid.com/deployments/1x-eve-everon-security/>): 1X EVE (version as recorded: Not disclosed)
 - [Chipotle Mexican Grill](<https://whyhumanoid.com/deployments/chipotle-chippy-fountain-valley/>): Miso Robotics Chippy (version as recorded: Not disclosed)
 - [GEODIS](<https://whyhumanoid.com/deployments/geodis-locus-network/>): Locus Robotics LocusBots (version as recorded: Not disclosed)
+- [Remeo](<https://whyhumanoid.com/deployments/zenrobotics-remeo-vantaa/>): ZenRobotics ZenRobotics sorting robot (model not disclosed) (version as recorded: Not disclosed)
 - [7-Eleven, Inc.](<https://whyhumanoid.com/deployments/nuro-7eleven-mountain-view/>): Nuro Converted Prius (version as recorded: Not disclosed)
 - [Schnuck Markets](<https://whyhumanoid.com/deployments/schnucks-tally-network/>): Simbe Robotics Tally (version as recorded: Not disclosed)
 - [Sodexo](<https://whyhumanoid.com/deployments/sodexo-kiwibot-gonzaga/>): Kiwibot Campus delivery robots (version as recorded: Not disclosed)
@@ -150,9 +155,12 @@
 - [Sodexo](<https://whyhumanoid.com/deployments/sodexo-kiwibot-new/>): Kiwibot Campus delivery robots (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-monroe/>): Ocado Grid-based fulfillment robots (version as recorded: Not disclosed)
 - [Domino's Pizza](<https://whyhumanoid.com/deployments/nuro-dominos-houston/>): Nuro R2 (version as recorded: Not disclosed)
+- [IKEA Switzerland](<https://whyhumanoid.com/deployments/verity-ikea-spreitenbach/>): Verity Verity inventory drone (model not disclosed) (version as recorded: Not disclosed)
 - [Target Corporation](<https://whyhumanoid.com/deployments/target-auto-rebin-network/>): Auto Re-bin (version as recorded: Not disclosed)
+- [Co-op (UK)](<https://whyhumanoid.com/deployments/starship-coop-milton-keynes/>): Starship Technologies Starship delivery robot (generation not disclosed) (version as recorded: Not disclosed)
 - [Walmart Inc.](<https://whyhumanoid.com/deployments/alphabot-walmart-salem/>): Alert Innovation Alphabot (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/nuro-kroger-scottsdale/>): Nuro R1 (version as recorded: Not disclosed)
+- [Milton Keynes University Hospital NHS Foundation Trust](<https://whyhumanoid.com/deployments/cmr-milton-keynes-versius/>): CMR Surgical Versius (version as recorded: Not disclosed)
 - [Henn na Hotel](<https://whyhumanoid.com/deployments/henn-na-haneda/>): Reception robots (version as recorded: Not disclosed)
 - [Henn na Hotel](<https://whyhumanoid.com/deployments/henn-na-nishikasai/>): Dinosaur reception robots (version as recorded: Not disclosed)
 - [Schaeffler Group](<https://whyhumanoid.com/deployments/humanoid-schaeffler-erlangen-poc-2025/>): Humanoid HMND 01 pre-alpha (version as recorded: Pre-alpha)
@@ -161,7 +169,7 @@
 
 ## How this answer is derived
 
-- Universe: all 862 public Deployments records in 411 cases (one case per deployment id). 217 records in 149 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 888 public Deployments records in 429 cases (one case per deployment id). 230 records in 157 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.
@@ -170,7 +178,7 @@
 ## Dates
 
 - Humanoids catalogue: 2026-12-23 (catalogue export (snapshot) date)
-- Deployments public records: 2026-12-28 (public preview export date)
+- Deployments public records: 2026-12-29 (public preview export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 
 Records are claims as their sources state them, not facts verified by Why Humanoid?. The canonical URL loads the current page, not an archived copy. [All answers](<https://whyhumanoid.com/answers/>)

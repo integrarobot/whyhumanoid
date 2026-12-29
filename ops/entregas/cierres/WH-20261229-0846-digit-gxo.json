@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261229-0846-digit-gxo",
+  "tarea": "Cómo medir el trabajo de un humanoide por turno",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-29T08:46:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Estudio del trabajo de Digit en GXO para SPANX destacado en ambas portadas. Incluye dos PDF, dos infografías y una tabla descargable. Se conservan los cuatro informes anteriores.",
+    "Hilos privados de ocho tuits en español y siete en inglés con sus respectivas infografías."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/digit-gxo/"
+    },
+    {
+      "etiqueta": "English",
+      "url": "https://whyhumanoid.com/robot-deployment-report/digit-gxo/"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/assets/digit-gxo/digit.csv"
+    }
+  ],
+  "despliegue": [
+    "Revisión 1182 con pruebas y auditoría superadas en 342113a3. Integración 29915b7c. Publicación comprobada en Pages 52474975143."
+  ],
+  "verificaciones": [
+    "88 pruebas locales, 14 páginas PDF, 60 direcciones públicas y 16 descargas en navegador. Ambas imágenes se descargan desde cada idioma, también sin JavaScript. Los archivos coinciden con los originales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier decide si publica los borradores en X."
+}

@@ -10,7 +10,7 @@
   const empty = document.getElementById('if-empty');
   const total = cards.length;
   const lists = [...new Set([...document.querySelectorAll('ul[data-list]')].map((u) => u.dataset.list))];
-  const ALL_KEYS = { role: 'roles', service: 'services', task: 'tasks', delivery: 'delivery', platform: 'platforms', sector: 'sectors', territory: 'territories', evidence: 'group' };
+  const ALL_KEYS = { insight: 'intel', role: 'roles', service: 'services', task: 'tasks', delivery: 'delivery', platform: 'platforms', sector: 'sectors', territory: 'territories', evidence: 'group' };
   // Task and delivery filters exist only once linked evidence is published.
   const KEYS = Object.fromEntries(Object.entries(ALL_KEYS).filter(([k]) => form.elements[k]));
   // Project filters (23 Dec 2026): country and stage of a project dossier, read together. Each provider carries one
@@ -71,6 +71,78 @@
     const s = p.toString();
     return `${location.pathname}${s ? `?${s}` : ''}${location.hash}`;
   };
+  // Share the directory's site match and selection, including URL and browser history.
+  function createBoard(panel) {
+    const list = panel.querySelector('#ii-results');
+    const entries = Array.from(list.children);
+    const byId = new Map(cards.map(c => [c.dataset.id, c]));
+    const stats = panel.querySelectorAll('[data-stat]');
+    const order = panel.querySelector('#ii-sort');
+    const prev = panel.querySelector('#ii-prev'), next = panel.querySelector('#ii-next');
+    const range = panel.querySelector('#ii-range');
+    const size = 6;
+    let page = 0, visible = [];
+    function render() {
+      const start = page * size;
+      const slice = visible.slice(start, start + size);
+      for (const row of entries) row.hidden = true;
+      for (const row of slice) { row.hidden = false; list.append(row); }
+      prev.disabled = page === 0;
+      next.disabled = start + size >= visible.length;
+      range.textContent = visible.length ? (start+1)+'–'+(start+slice.length)+' of '+visible.length : 'No matches';
+    }
+    function filter(f) {
+      page = 0;
+      let people = 0;
+      const work = new Set(), contexts = new Set();
+      visible = entries.filter(row => {
+        const card = byId.get(row.dataset.provider);
+        if (!card || card.hidden) return false;
+        people += Number(row.dataset.people);
+        for (const token of row.dataset.contexts.split(' ').filter(Boolean)) {
+          const [kind, id] = token.split(':');
+          if (!['operator','testimonial','user','external'].includes(f.insight) || kind === f.insight) contexts.add(id);
+        }
+        let count = 0;
+        row.querySelectorAll('[data-work]').forEach((span,i) => {
+          span.hidden = projectOn(f) && !siteMatch(sites(card)[i], f);
+          if (!span.hidden) { work.add(span.dataset.work); count++; }
+        });
+        row.dataset.matches = count;
+        return true;
+      });
+      [visible.length, work.size, people, contexts.size].forEach((n,i) => {stats[i].textContent=String(n);});
+      const name = row => row.querySelector('.ii-provider').textContent;
+      if (order.value==='name') visible.sort((a,b)=>name(a).localeCompare(name(b),'en'));
+      if (order.value==='projects') visible.sort((a,b)=>Number(b.dataset.matches)-Number(a.dataset.matches));
+      if (order.value==='published') visible.sort((a,b)=>b.dataset.published.localeCompare(a.dataset.published));
+      if (order.value==='date') visible.sort((a,b)=>b.dataset.reviewed.localeCompare(a.dataset.reviewed));
+      panel.hidden = false;
+      const nav = document.getElementById('ii-nav');
+      if (nav) nav.hidden = false;
+      render();
+    }
+    prev.addEventListener('click',()=>{ if (page>0) {page--; render();} });
+    next.addEventListener('click',()=>{ if (!next.disabled) {page++; render();} });
+    order.addEventListener('change',()=>filter(read()));
+    list.addEventListener('click',ev=>{
+      const button=ev.target.closest('.ii-select');
+      if (button) byId.get(button.parentElement.dataset.provider)?.querySelector('.ip-cmp-in')?.click();
+    });
+    function sync(ids) {
+      for (const row of entries) {
+        const yes = ids.includes(row.dataset.provider);
+        const button = row.querySelector('.ii-select');
+        button.setAttribute('aria-pressed',String(yes));
+        button.textContent = yes ? 'Selected' : 'Compare';
+        button.disabled = !yes && ids.length>=3;
+      }
+    }
+    return { filter, sync };
+  }
+  const panel = document.getElementById('intelligence');
+  const board = panel ? createBoard(panel) : null;
+
   const apply = (push) => {
     const f = read();
     let shown = 0;
@@ -84,6 +156,7 @@
     const active = f.q || f.counted || Object.keys(KEYS).some((k) => f[k]) || projectOn(f);
     count.textContent = active ? `Showing ${shown} of ${total} providers${projectOn(f) ? ' with matching projects' : ''}` : `${total} providers`;
     empty.hidden = shown > 0;
+    board?.filter(f);
     const url = toUrl(f);
     if (url !== `${location.pathname}${location.search}${location.hash}`) history[push ? 'pushState' : 'replaceState'](null, '', url);
   };
@@ -138,6 +211,7 @@
   function renderCmp() {
     for (const b of boxes) b.checked = chosen.includes(b.value);
     tray.hidden = false;
+    board?.sync(chosen);
     chosenList.replaceChildren(...chosen.map((id) => {
       const li = el('li');
       li.append(el('span', {}, nameOf(id)));
@@ -212,4 +286,51 @@
     boxes.find((b) => !b.closest('.ip').hidden)?.focus();
   });
   document.getElementById('cmp-go').addEventListener('click', () => { setTimeout(() => out.focus(), 0); });
+})();
+
+// Separate editorial research. No directory counts, comparison state or URL changes.
+;(() => {
+  const root = document.querySelector('#project-research');
+  if (!root) return;
+  const get = id => root.querySelector('#ir-' + id);
+  const view = get('view'), country = get('country'), stage = get('stage'), query = get('q');
+  const normal = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const items = Array.from(root.querySelectorAll('.ir-item'), el => ({el, text:normal(el.textContent)}));
+  const size = 6;
+  let page = 0;
+  function show(n) {
+    const projects = view.value === 'projects';
+    stage.closest('label').hidden = !projects;
+    const words = normal(query.value).split(/\s+/);
+    const matches = items.filter(({el, text}) =>
+      !!el.dataset.stage === projects && (!country.value || country.value === el.dataset.country) &&
+      (!projects || !stage.value || stage.value === el.dataset.stage) && words.every(w=>text.includes(w)));
+    page = Math.max(0, Math.min(n, Math.ceil(matches.length/size)-1));
+    const first = page*size, last = Math.min(matches.length, first+size);
+    const visible = new Set(matches.slice(first,last));
+    for (const item of items) {
+      item.el.hidden = !visible.has(item);
+      if (item.el.hidden) item.el.open = false;
+    }
+    get('range').textContent = matches.length ? (first+1)+'–'+last+' of '+matches.length+' '+view.value.replace('providers','organisations') : 'No matches. Try another location or reset.';
+    get('prev').disabled = page === 0;
+    get('next').disabled = last === matches.length;
+  }
+  function reset(term) {
+    view.value = 'projects';
+    query.value = term;
+    stage.value = country.value = '';
+    show(0);
+  }
+  for (const control of [view,query,country,stage]) control.addEventListener('input',()=>show(0));
+  get('clear').onclick = () => reset('');
+  get('prev').onclick = () => show(page-1);
+  get('next').onclick = () => show(page+1);
+  for (const button of root.querySelectorAll('[data-related]')) {
+    button.hidden = false;
+    button.onclick = () => { reset(button.dataset.related); query.focus(); };
+  }
+  if (!items.some(i=>i.el.dataset.stage)) view.value = 'providers';
+  show(0);
+  for (const el of root.querySelectorAll('.ir-filters,.ir-pager')) el.hidden = false;
 })();

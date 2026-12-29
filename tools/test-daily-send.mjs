@@ -845,6 +845,44 @@ test('changing a product status note changes the frozen digest and provider drif
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('editorial note is optional, linked once before the news, separate from the final product update and counts', () => {
+  const note = { title: 'Launching on Product Hunt', summary: 'Explore our catalogue and share which evidence helps you plan a deployment.', url: 'https://www.producthunt.com/products/whyhumanoid?launch=whyhumanoid', link_label: 'Explore whyhumanoid on Product Hunt' };
+  const update = { title: 'A new public feature', summary: 'A separately verified product improvement.', url: 'https://whyhumanoid.com/agents/', link_label: 'Explore the feature' };
+  const e = edition(DATE, { editorial_note: note, product_update: update });
+  assert.deepEqual(editionProblems(e), []);
+  const rendered = renderEdition(e);
+  for (const [part, news, footer] of [[rendered.html, '>Lead story<', FOOTER_MARK], [rendered.text, 'LEAD STORY', TEXT_FOOTER_MARK]]) {
+    assert.equal(part.replace(/\s+/g, ' ').split(note.summary).length - 1, 1);
+    assert.equal(part.split(note.url).length - 1, 1);
+    assert.ok(part.indexOf(note.title) < part.indexOf(news));
+    assert.ok(part.indexOf('What’s new in whyhumanoid') > part.indexOf(news));
+    assert.ok(part.indexOf(update.summary) < part.indexOf(footer));
+    assert.equal(part.split(UNSUBSCRIBE_PLACEHOLDER).length - 1, 1);
+  }
+  assert.match(rendered.html, /href="https:\/\/www.producthunt.com\/products\/whyhumanoid\?launch=whyhumanoid"/);
+  assert.match(rendered.text, /3 developments/);
+  assert.notEqual(rendered.digest, renderEdition({ ...e, editorial_note: { ...note, summary: 'Changed approved editorial copy.' } }).digest);
+  assert.notEqual(rendered.digest, renderEdition(edition()).digest);
+});
+
+test('editorial notes reject malformed payloads, private URLs, injected markup and campaign metadata', () => {
+  const note = { title: 'Project news', summary: 'A reviewed project announcement.', url: 'https://www.producthunt.com/products/whyhumanoid?launch=whyhumanoid', link_label: 'Explore the launch' };
+  for (const patch of [{ summary: '<script>bad</script>' }, { title: '{{injected}}' }, { summary: 'x'.repeat(1001) }, { url: 'http://localhost/private' }, { url: 'https://example.com/?token=secret' }, { broadcast_id: 'private' }, { intake_id: 'news_' + '1'.repeat(20) }]) assert.ok(editionProblems(edition(DATE, { editorial_note: { ...note, ...patch } })).length, JSON.stringify(patch));
+  for (const value of [null, [], [note], 'announcement']) assert.ok(editionProblems(edition(DATE, { editorial_note: value })).length);
+});
+
+test('provider drift in an editorial note still prevents scheduling', async () => {
+  const note = { title: 'Project launch', summary: 'This is the reviewed editorial announcement.', url: 'https://www.producthunt.com/products/whyhumanoid?launch=whyhumanoid', link_label: 'Explore the launch' };
+  const e = edition(DATE, { editorial_note: note });
+  const dir = privateDir(), env = ENV(dir), fake = fakeResend();
+  try {
+    const draft = await run(['draft', editionFile(e)], { env, fetch: fake.fetch }); assert.equal(draft.code, 0);
+    fake.broadcasts[0].html = fake.broadcasts[0].html.replace(note.summary, 'An unreviewed replacement.');
+    const result = await run(['schedule'], { env, fetch: fake.fetch }); assert.notEqual(result.code, 0);
+    assert.ok(!fake.calls.some(c => c.path.endsWith('/send')));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 // ---------------- Lead media ----------------
 
 const VIDEO = { type: 'video', image_url: 'https://pbs.twimg.com/amplify_video_thumb/1234567890/img/SyntheticPoster_1.jpg', url: 'https://x.com/synthetic/status/1234567890', alt: 'Synthetic robot & "bench" view.', credit: 'Synthetic Lab', credit_url: 'https://x.com/synthetic/status/1234567890', width: 2000, height: 720 };

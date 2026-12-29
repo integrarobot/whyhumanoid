@@ -10519,6 +10519,200 @@
       "known_pending": [
         "Vendor-reported operation does not establish independent confirmation or fleet size."
       ]
+    },
+    {
+      "plan_id": "WP-20261229-robotera-china-post-01",
+      "plan": "ops/weekly-update/plans/WP-20261229-robotera-china-post-01.json",
+      "editions": [
+        "source:2026-12-14:robotera-china-post-1",
+        "source:2026-11-23:robotera-china-post-2"
+      ],
+      "status": "written",
+      "operations": 8,
+      "cells": 316,
+      "private_cells": 316,
+      "public_plan_sha256": "6c2ecf691f187092317f323a6ff715cddd0f870e92ec7ba765921bd2006930c6",
+      "private_payload": {
+        "sha256": "f40c62b267cb73b6d75c4f398a7076a527e24ec2833dd4247cea70aece971359",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-29T05:28:35.504Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 316,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 412,
+        "records": 868,
+        "history": 388,
+        "previousPreserved": true,
+        "masterWritten": false
+      },
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261229-robotera-china-post-01",
+        "main": "281a7a2b8e9a5681c85aa094ec848d79b50bcd97",
+        "plan_sha256": "6c2ecf691f187092317f323a6ff715cddd0f870e92ec7ba765921bd2006930c6",
+        "payload_sha256": "f40c62b267cb73b6d75c4f398a7076a527e24ec2833dd4247cea70aece971359",
+        "cells_written": 316,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 862,
+          "Deployment Updates": 386,
+          "Clean Entities": 33,
+          "Evidence Relations": 15
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-29T06:05:56.936Z",
+        "formats_verified": 316,
+        "automatic_source_links": 6,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261229-robotera-china-post-01",
+        "public_plan_sha256": "6c2ecf691f187092317f323a6ff715cddd0f870e92ec7ba765921bd2006930c6",
+        "private_payload_sha256": "f40c62b267cb73b6d75c4f398a7076a527e24ec2833dd4247cea70aece971359",
+        "cells_checked": 316,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1174,
+        "ci": 52456927414,
+        "commit": "281a7a2b8e9a5681c85aa094ec848d79b50bcd97"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52461625246,
+          "run": 52461760623,
+          "snapshot": "2026-12-29T06:08:24.000Z",
+          "added": 6,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52461924171,
+          "run": 52462042349,
+          "snapshot": "2026-12-29T06:10:09.000Z",
+          "added": 2,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
+    },
+    {
+      "plan_id": "WP-20261229-nordline-deployments-01",
+      "plan": "ops/weekly-update/plans/WP-20261229-nordline-deployments-01.json",
+      "editions": [
+        "source:undated:nordline-deployments-1",
+        "source:2024-02-13:nordline-deployments-2",
+        "source:2025-03-03:nordline-deployments-3",
+        "source:2023-06-20:nordline-deployments-4",
+        "source:2026-10-06:nordline-deployments-5",
+        "source:2021-03-22:nordline-deployments-6",
+        "source:2020-06-01:nordline-deployments-7",
+        "source:2025-07-09:nordline-deployments-8",
+        "source:2026-05-27:nordline-deployments-9",
+        "source:2021-12-13:nordline-deployments-10",
+        "source:2026-04-07:nordline-deployments-11",
+        "source:2026-06-22:nordline-deployments-12",
+        "source:2019-07-08:nordline-deployments-13",
+        "source:2025-10-06:nordline-deployments-14",
+        "source:2026-11-25:nordline-deployments-15",
+        "source:2026-11-17:nordline-deployments-16",
+        "source:undated:nordline-deployments-17",
+        "source:undated:nordline-deployments-18",
+        "source:undated:nordline-deployments-19",
+        "source:2022-02-15:nordline-deployments-20"
+      ],
+      "status": "written",
+      "operations": 21,
+      "cells": 957,
+      "private_cells": 957,
+      "public_plan_sha256": "d03f39d8e72217b2610e6f6b87dedd0146d381e9992e535eccab61026bb86833",
+      "private_payload": {
+        "sha256": "f70f8055dac1c0b832f2289bf2d5e122331c957dda167cac0afa960b9562b55a",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-29T06:41:19.805Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 957,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 429,
+        "records": 888,
+        "history": 389,
+        "previousPreserved": true,
+        "masterWritten": false
+      },
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261229-nordline-deployments-01",
+        "main": "84a10b13db0e5b5e3b4316eb0e670a2a73574742",
+        "plan_sha256": "d03f39d8e72217b2610e6f6b87dedd0146d381e9992e535eccab61026bb86833",
+        "payload_sha256": "f70f8055dac1c0b832f2289bf2d5e122331c957dda167cac0afa960b9562b55a",
+        "cells_written": 957,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 868,
+          "Deployment Updates": 388,
+          "Clean Entities": 33,
+          "Evidence Relations": 15
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-29T07:19:31.563Z",
+        "formats_verified": 957,
+        "automatic_source_links": 20,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261229-nordline-deployments-01",
+        "public_plan_sha256": "d03f39d8e72217b2610e6f6b87dedd0146d381e9992e535eccab61026bb86833",
+        "private_payload_sha256": "f70f8055dac1c0b832f2289bf2d5e122331c957dda167cac0afa960b9562b55a",
+        "cells_checked": 957,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1180,
+        "ci": 52467192755,
+        "commit": "84a10b13db0e5b5e3b4316eb0e670a2a73574742"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52471870929,
+          "run": 52472003705,
+          "snapshot": "2026-12-29T07:21:43.000Z",
+          "added": 20,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52472148074,
+          "run": 52472275065,
+          "snapshot": "2026-12-29T07:23:53.000Z",
+          "added": 1,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }
