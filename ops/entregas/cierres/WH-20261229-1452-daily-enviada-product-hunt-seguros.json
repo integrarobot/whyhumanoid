@@ -1,0 +1,62 @@
+{
+  "id": "WH-20261229-1452-daily-enviada-product-hunt-seguros",
+  "tarea": "Comprobar el envío y publicar la copia exacta de la Daily del 29 de diciembre, con Product Hunt y cierre de seguros, dejando seguimiento posenvío de catálogo",
+  "origen": "Tarea permanente comprobar-why-humanoid-daily y encargos expresos de Javier; orden 29dic: newsletter primero, catálogo después",
+  "fecha": "2026-12-29T14:52:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Resend confirma sent a las 14:01:03 de Madrid: ocho noticias, nota aprobada de Product Hunt y cierre del panel público de seguros. Copia congelada conservada; sin reenvío.",
+    "Publicación estática exacta arriba de News y en su dirección permanente; las catorce noticias del 28 pasan al archivo. Todas las 1.031 direcciones anteriores conservadas.",
+    "Producto, nota de Product Hunt, fuentes, textos, orden y vídeo de archivo AES coinciden con la edición enviada.",
+    "Ocho evaluaciones posenvío completas de veinte categorías: 53 entidades, 48 pendientes de comparación/incorporación y cinco decisiones de no alta. La evaluación no acredita publicación del dato.",
+    "Recuperados 43 pendientes históricos de la cola ordinaria; doce recibos candidatos con integridad comprobada y cuatro consultas públicas MCP acotadas. No se toma turno ni se escribe maestro/D1."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Daily29 diciembre",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-29/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "PublicaciónPR1197",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1197"
+    },
+    {
+      "etiqueta": "CI del head publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52529241669"
+    },
+    {
+      "etiqueta": "Pages de la publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52533109872"
+    },
+    {
+      "etiqueta": "CI de main de la publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52533111840"
+    }
+  ],
+  "despliegue": [
+    "PR1197: head 92c9d6c82a6b8ec4beeb3cc9daaef4079b5c5b19 revisado; CI 52529241669 correcto en ambos jobs.",
+    "Fusión bb1ea41a8acee60a37f148bb8b33c06abd0af268. Pages 52533109872 correcto para ese commit.",
+    "Producción comprobada a las 14:45 de Madrid en cuatro combinaciones de anchura y JavaScript. No se importó catálogo ni se cambió Worker, acceso, horario, audiencia o credenciales.",
+    "Este registro se prepara en rama mientras termina CI de main 52533111840. No se fusiona hasta su éxito y el del CI del propio registro; su recibo final se conserva con la entrega."
+  ],
+  "verificaciones": [
+    "Ochenta y siete pruebas locales editoriales, Daily, empresas y CSP correctas; guardas editorial, pública, CSP y generación al día.",
+    "Producción a 390 y 1440 píxeles, con y sin JavaScript: ocho textos y fuentes exactos, fecha y posición, Product Hunt único, cierre y vídeo iguales a la copia enviada, sin desbordamientos.",
+    "Veinticinco URL actuales y anteriores con HTTP 200; 1.031 direcciones históricas conservadas y anterior edición de catorce noticias en el archivo.",
+    "Constatados sent, hashes y digest concordantes, ocho noticias y dos peticiones editoriales marcadas solo mediante su recibo real. No se acredita entrega individual ni lectura de Javier.",
+    "El envoltorio privado, la revisión aceptada, settings y los tres ficheros congelados conservan los hashes de preparación. El candidato preenvío de catálogo sigue ausente.",
+    "Evaluaciones y pendientes de catálogo en la misma cola, con responsable y siguiente revisión. No se presume incorporación por una ficha existente, plan o evaluación."
+  ],
+  "pendientes": [
+    "La incorporación de 48 evaluaciones de entidad de hoy sigue pendiente del contraste y del escritor exclusivo ordinario. Las cinco decisiones restantes no justifican otra alta.",
+    "Se conserva la pausa de nuevas importaciones indicada por la cuota, hasta el cambio de día UTC y la revalidación por el escritor; sin costes ni permisos nuevos.",
+    "Los 43 pendientes históricos conservan su reconciliación exacta; los recibos candidatos o las coincidencias de nombre no los cierran por sí mismos."
+  ],
+  "siguiente_accion": "Continuar la conciliación ordinaria y las revisiones posenvío existentes con la misma cola y recibos, verificar incorporación real web/API/MCP cuando proceda y no reenviar la Daily."
+}
