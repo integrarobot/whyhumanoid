@@ -10527,7 +10527,7 @@
         "source:2026-12-14:robotera-china-post-1",
         "source:2026-11-23:robotera-china-post-2"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 8,
       "cells": 316,
       "private_cells": 316,
@@ -10549,7 +10549,7 @@
         "previousPreserved": true,
         "masterWritten": false
       },
-      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "next": "No further write or import. Keep Hangzhou and Jianggao separate. Manufacturer attribution is unresolved in Jianggao.",
       "write_receipt": {
         "plan_id": "WP-20261229-robotera-china-post-01",
         "main": "281a7a2b8e9a5681c85aa094ec848d79b50bcd97",
@@ -10606,7 +10606,20 @@
           "changed": 0,
           "removed": 0
         }
-      ]
+      ],
+      "publication": {
+        "pr": 1176,
+        "commit": "4f79a75009f31c5e0e6d1a5aaa9f05a716142c8e",
+        "pages": 52465866383,
+        "ci": 52462305810,
+        "deployments": 52461760623,
+        "checked_at": "2026-12-29T06:40:34.374252+00:00",
+        "rest_and_mcp_verified": true,
+        "added_records": 6,
+        "new_cases": 1,
+        "history": 52462042349,
+        "added_milestones": 2
+      }
     },
     {
       "plan_id": "WP-20261229-nordline-deployments-01",
@@ -10633,7 +10646,7 @@
         "source:undated:nordline-deployments-19",
         "source:2022-02-15:nordline-deployments-20"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 21,
       "cells": 957,
       "private_cells": 957,
@@ -10655,7 +10668,7 @@
         "previousPreserved": true,
         "masterWritten": false
       },
-      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "next": "No further write or import. Keep ARA on hold. Retain the single DHL network identity.",
       "write_receipt": {
         "plan_id": "WP-20261229-nordline-deployments-01",
         "main": "84a10b13db0e5b5e3b4316eb0e670a2a73574742",
@@ -10712,7 +10725,20 @@
           "changed": 0,
           "removed": 0
         }
-      ]
+      ],
+      "publication": {
+        "pr": 1183,
+        "commit": "f59df05222607d96546897ab839f897089df0023",
+        "pages": 52477939782,
+        "ci": 52474335894,
+        "deployments": 52472003705,
+        "checked_at": "2026-12-29T08:06:19.201044+00:00",
+        "rest_and_mcp_verified": true,
+        "added_records": 20,
+        "new_cases": 17,
+        "history": 52472275065,
+        "added_milestones": 1
+      }
     }
   ]
 }
