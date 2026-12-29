@@ -1,8 +1,8 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-1067a7608f72` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-99eba17ce2ad` · Editorial review 2026-12-07 by Claude
 
-53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 96 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
+53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 98 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
 ## Cases with a customer-reported record and a catalogue humanoid
 
@@ -64,6 +64,7 @@
 
 - [EDION](<https://whyhumanoid.com/deployments/edion-namba-humanoid-retail-pilot/>): Humanoid trial units (exact models not disclosed) (version as recorded: Not disclosed)
 - [GXO Logistics](<https://whyhumanoid.com/deployments/locus-gxo-roermond-gbbrands-2026/>): Locus Robotics Locus mobile robots (model not disclosed) (version as recorded: Not disclosed)
+- [China Post Hangzhou Postal District Center](<https://whyhumanoid.com/deployments/robotera-chinapost-hangzhou/>): Robotera (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-frederick/>): Automated fulfillment system (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-groveland/>): Automated fulfillment system (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-pleasant-prairie/>): Automated fulfillment system (version as recorded: Not disclosed)
@@ -76,6 +77,7 @@
 - [DoorDash](<https://whyhumanoid.com/deployments/doordash-dot-tempe/>): DoorDash Dot (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/kroger-store-vision-network/>): Computer vision robots (version as recorded: Not disclosed)
 - [Bleckmann](<https://whyhumanoid.com/deployments/bleckmann-europe-humanoid-training-plan/>): Robot not recorded (version as recorded: Not disclosed)
+- [China Post Group Guangdong Branch](<https://whyhumanoid.com/deployments/chinapost-jianggao/>): Robot not recorded (version as recorded: Not disclosed)
 - [PEACEBIRD](<https://whyhumanoid.com/deployments/aitu-peacebird-ningbo/>): Aitu Technology AiNi (艾妮) (version as recorded: Not disclosed)
 - [GlobalFoundries](<https://whyhumanoid.com/deployments/bd-spot-gf-burlington/>): Boston Dynamics Spot (version as recorded: Not disclosed); Boston Dynamics Spot (version as recorded: Spot with Spot CAM+IR payload (software version not disclosed))
 - [GlobalFoundries](<https://whyhumanoid.com/deployments/bd-spot-gf-dresden/>): Boston Dynamics Spot (version as recorded: Not disclosed)
@@ -161,7 +163,7 @@
 
 ## How this answer is derived
 
-- Universe: all 862 public Deployments records in 411 cases (one case per deployment id). 217 records in 149 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 868 public Deployments records in 412 cases (one case per deployment id). 223 records in 151 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.
@@ -170,7 +172,7 @@
 ## Dates
 
 - Humanoids catalogue: 2026-12-23 (catalogue export (snapshot) date)
-- Deployments public records: 2026-12-28 (public preview export date)
+- Deployments public records: 2026-12-29 (public preview export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 
 Records are claims as their sources state them, not facts verified by Why Humanoid?. The canonical URL loads the current page, not an archived copy. [All answers](<https://whyhumanoid.com/answers/>)

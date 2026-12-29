@@ -1,23 +1,23 @@
 {
  "version": 1,
- "snapshot": "2026-12-28T20:38:01.291Z",
+ "snapshot": "2026-12-29T06:05:56.936Z",
  "totals": {
-  "records": 862,
-  "deployments": 411,
+  "records": 868,
+  "deployments": 412,
   "organisations": 292
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 111,
-   "pilot": 352,
+   "op": 113,
+   "pilot": 356,
    "ann": 128,
    "unc": 271
   },
   "by_sector": [
    {
     "key": "logistics",
-    "records": 157
+    "records": 163
    },
    {
     "key": "automotive_manufacturing",
@@ -219,7 +219,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 264
+    "records": 270
    },
    {
     "key": "United States",
@@ -329,7 +329,7 @@
    },
    {
     "key": "2026",
-    "records": 539
+    "records": 545
    },
    {
     "key": "other",
@@ -590,6 +590,39 @@
    "robot": 267,
    "level": "model",
    "sector": "food_service",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": true,
+   "status": {
+    "op": 2,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_china_post_guangdong",
+    "name": "China Post Group Guangdong Branch"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": null,
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
    "countries": [
     "China"
    ],
@@ -3913,14 +3946,14 @@
   {
    "stage": "pilot",
    "dated": true,
-   "tie": true,
+   "tie": false,
    "status": {
     "op": 0,
-    "pilot": 4,
+    "pilot": 7,
     "ann": 0,
     "unc": 1
    },
-   "records": 5,
+   "records": 8,
    "organisation": {
     "company": "org_china_post_hangzhou",
     "name": "China Post Hangzhou Postal District Center"
@@ -18376,7 +18409,7 @@
    "name": "Robotera (Robot Era)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 16
+    "maker": 19
    },
    "countries": [],
    "robots": [
@@ -18388,10 +18421,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 16,
+    "records": 19,
     "status": {
      "op": 0,
-     "pilot": 5,
+     "pilot": 8,
      "ann": 0,
      "unc": 11
     },
@@ -18406,6 +18439,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "China Post Hangzhou Postal District Center",
+      "company": "org_china_post_hangzhou",
+      "robot_recorded": "Robotera",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 7
+     },
      {
       "name": "China Post; SF Express",
       "company": "org_china_post_sf_express",
@@ -18423,24 +18474,6 @@
        2026
       ],
       "records": 5
-     },
-     {
-      "name": "China Post Hangzhou Postal District Center",
-      "company": "org_china_post_hangzhou",
-      "robot_recorded": "Robotera",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 3,
-       "ann": 0,
-       "unc": 1
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 4
      },
      {
       "name": "China Post Group Guangdong Branch",
@@ -18522,10 +18555,10 @@
     "robot_recorded": "Robotera",
     "country": "China",
     "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "ROBOTERA (PR Newswire)",
-    "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
-    "publication_date": "2026-11-26",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "China Post News (中国邮政报)",
+    "source_url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+    "publication_date": "2026-12-14",
     "match_level": null
    }
   },
@@ -32444,7 +32477,7 @@
    "name": "China Post Group Guangdong Branch",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 4
+    "customer_operator": 7
    },
    "countries": [
     "China"
@@ -32456,10 +32489,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 7,
     "status": {
-     "op": 0,
-     "pilot": 0,
+     "op": 2,
+     "pilot": 1,
      "ann": 0,
      "unc": 4
     },
@@ -32474,6 +32507,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": null,
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 2,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
      {
       "name": "Robotera (Robot Era)",
       "company": "mfr_robotera",
@@ -32514,13 +32565,13 @@
    },
    "evidence": {
     "organization_name": "China Post Group Guangdong Branch",
-    "robot_recorded": "Robotera",
+    "robot_recorded": null,
     "country": "China",
-    "status": "unc",
-    "verification_status": "vendor_reported",
-    "source_publisher": "ROBOTERA (PR Newswire)",
-    "source_url": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
-    "publication_date": "2026-11-17",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "China Post News (中国邮政报)",
+    "source_url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+    "publication_date": "2026-11-23",
     "match_level": null
    }
   },
@@ -32530,7 +32581,7 @@
    "name": "China Post Hangzhou Postal District Center",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 5
+    "customer_operator": 8
    },
    "countries": [
     "China"
@@ -32542,10 +32593,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 5,
+    "records": 8,
     "status": {
      "op": 0,
-     "pilot": 4,
+     "pilot": 7,
      "ann": 0,
      "unc": 1
     },
@@ -32568,7 +32619,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 3,
+       "pilot": 6,
        "ann": 0,
        "unc": 1
       },
@@ -32576,7 +32627,7 @@
        2026,
        2026
       ],
-      "records": 4
+      "records": 7
      },
      {
       "name": "Robotera (Robot Era)",
@@ -32603,10 +32654,10 @@
     "robot_recorded": "Robotera",
     "country": "China",
     "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "ROBOTERA (PR Newswire)",
-    "source_url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
-    "publication_date": "2026-11-26",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "China Post News (中国邮政报)",
+    "source_url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+    "publication_date": "2026-12-14",
     "match_level": null
    }
   },

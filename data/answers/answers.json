@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-1067a7608f72",
+ "snapshot_id": "answers-99eba17ce2ad",
  "inputs": [
   {
    "id": "humanoids",
@@ -13,7 +13,7 @@
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "meaning": "public preview export date"
   },
   {
@@ -2103,22 +2103,22 @@
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "meaning": "public preview export date"
     }
    ],
    "counts": {
-    "cases_total": 411,
-    "records_total": 862,
-    "customer_records_all": 217,
-    "customer_cases_all": 149,
+    "cases_total": 412,
+    "records_total": 868,
+    "customer_records_all": 223,
+    "customer_cases_all": 151,
     "humanoid_cases": 53,
     "humanoid_cases_exact": 32,
     "humanoid_cases_family": 21,
     "humanoid_customer_records": 80,
     "humanoid_records_publisher_is_org": 49,
-    "unresolved_cases": 96,
-    "unresolved_records": 133,
+    "unresolved_cases": 98,
+    "unresolved_records": 139,
     "humanoid_status": {
      "op": 5,
      "pilot": 31,
@@ -6582,6 +6582,103 @@
      "latest_customer_date": "2026-12-16"
     },
     {
+     "id": "dep_robotera_chinapost_hangzhou",
+     "path": "/deployments/robotera-chinapost-hangzhou/",
+     "records": 8,
+     "records_customer": 3,
+     "organisations": [
+      {
+       "name": "China Post Hangzhou Postal District Center",
+       "role": "customer_operator",
+       "path": "/companies/china-post-hangzhou/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-12-14",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-14",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-14",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-14",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Robotera",
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Robotera",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_robotera_chinapost_hz_006",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "浙江邮政：强网络提能力 答好“提速”必答题",
+       "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+       "date": "2026-12-14",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Hangzhou Postal District Center",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_robotera_chinapost_hz_007",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "浙江邮政：强网络提能力 答好“提速”必答题",
+       "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+       "date": "2026-12-14",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Hangzhou Postal District Center",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_robotera_chinapost_hz_008",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "浙江邮政：强网络提能力 答好“提速”必答题",
+       "url": "https://cped.chinapost.com.cn/cn/report/2612/4230-1.html",
+       "date": "2026-12-14",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Hangzhou Postal District Center",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       2
+      ],
+      [
+       "vendor_reported",
+       3
+      ]
+     ],
+     "latest_customer_date": "2026-12-14"
+    },
+    {
      "id": "dep_ocado_kroger_frederick",
      "path": "/deployments/ocado-kroger-frederick/",
      "records": 2,
@@ -7318,6 +7415,94 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2026-11-24"
+    },
+    {
+     "id": "dep_chinapost_jianggao",
+     "path": "/deployments/chinapost-jianggao/",
+     "records": 3,
+     "records_customer": 3,
+     "organisations": [
+      {
+       "name": "China Post Group Guangdong Branch",
+       "role": "customer_operator",
+       "path": "/companies/china-post-guangdong/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-11-23",
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-11-23",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-23",
+        "key": "op"
+       },
+       {
+        "date": "2026-11-23",
+        "key": "op"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-11-23: pilot or trial; 2026-11-23: in operation; 2026-11-23: in operation); the most advanced is shown. This is a reading rule, not new evidence."
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": null,
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Robot not recorded",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_chinapost_jianggao_001",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "分拣提智：智能“工友”显身手",
+       "url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+       "date": "2026-11-23",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Group Guangdong Branch",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_chinapost_jianggao_002",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "分拣提智：智能“工友”显身手",
+       "url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+       "date": "2026-11-23",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Group Guangdong Branch",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_chinapost_jianggao_003",
+       "publisher": "China Post News (中国邮政报)",
+       "title": "分拣提智：智能“工友”显身手",
+       "url": "https://ningxia.chinapost.com.cn/cn/report/2611/5976-1.html",
+       "date": "2026-11-23",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "China Post Group Guangdong Branch",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-11-23"
     },
     {
      "id": "dep_aitu_peacebird_ningbo",
@@ -12774,9 +12959,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 96 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "53 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 32 to an exact model and 21 to a model line only. Their current status as recorded: 5 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 98 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 862 public Deployments records in 411 cases (one case per deployment id). 217 records in 149 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 868 public Deployments records in 412 cases (one case per deployment id). 223 records in 151 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
