@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261229-1858-integradores-mundo",
+  "tarea": "Ampliar la investigación mundial de integradores de whyhumanoid",
+  "origen": "Javier",
+  "fecha": "2026-12-29T18:58:49+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex / GPT-6",
+  "cambios": [
+    "16 organizaciones y 17 proyectos de 16 países con 41 fuentes. La investigación reúne 90 organizaciones y 112 proyectos.",
+    "12 usos comunicados, dos anuncios, un piloto, una prueba y una demostración. JOYSTAR enlaza con la red Chery ya registrada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Investigación",
+      "url": "https://whyhumanoid.com/integrators/#project-research"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1202"
+    }
+  ],
+  "despliegue": [
+    "Claude aprobó 48dcbc9d58 tras dos correcciones. CI 52574038967 y Pages 52579979171 correctos. Fusión 7350b7e548 verificada en producción el 29 de diciembre a las 18:58 de Madrid."
+  ],
+  "verificaciones": [
+    "136 pruebas superadas. Cinco archivos públicos cotejados y 17 proyectos localizados desde sus fichas a 320, 390 y 1280 píxeles.",
+    "El directorio conserva 76 fichas. Sin cambios en el maestro o D1, sin correos ni reseñas nuevas."
+  ],
+  "pendientes": [
+    "La ubicación de un proyecto no garantiza soporte local. Varias fuentes describen trabajos históricos o internos."
+  ],
+  "siguiente_accion": "Contrastar la puesta en servicio y el soporte local antes de recomendar proveedores o proponer altas oficiales."
+}
