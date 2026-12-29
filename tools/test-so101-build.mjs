@@ -18,10 +18,24 @@ test('SO-101 has one lesson and two working entries',()=>{
 });
 test('SO-101 links resolve in generated output',()=>{
   for(const [,url] of lesson.matchAll(/<a href="([/#][^"]*)"/g)){
-    const [path,id]=url.split('#');
+    const [full,id]=url.split('#'),path=full.split('?')[0];
     const page=path?read(path.slice(1)+'index.html'):profile;
     if(id)assert.ok(page.includes('id="'+id+'"'),url);
   }
   const components=read('components/index.html');
   for(const family of ['structural_part','actuator'])assert.ok(components.includes('?fam='+family+'#catalogue'));
+});
+test('SO-101 families and steps read without JavaScript and follow the cited order',()=>{
+  const families=[...lesson.matchAll(/<article class="so-family" id="so-family-(\d)"[\s\S]*?<\/article>/g)];
+  assert.equal(families.length,5);
+  for(const [block] of families){
+    for(const k of ['qty','role','depends','process','capability','inspection'])assert.match(block,new RegExp('data-k="'+k+'"'),k);
+    assert.match(block,/href="https:\/\/(github\.com\/TheRobotStudio\/SO-ARM100\/tree\/141aea7bcac2744d92998e30268c413202a56f96|huggingface\.co\/docs\/lerobot\/so101)"/);
+  }
+  assert.match(lesson,/C001 · 1\/345/);
+  assert.match(lesson,/1\/191/);
+  const order=[...lesson.match(/<ol id="so-flow">([\s\S]*?)<\/ol>/)[1].matchAll(/\d\. ([A-Z][a-z]+ [a-z]+)/g)].map(m=>m[1]);
+  assert.deepEqual(order,['Prepare base','Seat servo','Fit holder','Fit horns']);
+  assert.match(lesson,/No supplier, part or process on this page has been validated/);
+  assert.doesNotMatch(lesson,/<script|\son[a-z]+=/i,'no inline script or handler (CSP)');
 });

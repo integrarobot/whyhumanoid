@@ -47,3 +47,11 @@
 #build .so-join svg>g.installed{opacity:1}
 #build .so-join svg>g.loose{opacity:1;transform:translate(0,-18px)}
 @media(max-width:650px){#build .so-join{grid-template-columns:1fr;gap:0}#build .so-join svg{max-width:240px}}
+#build .so-family{margin:14px 0 0;padding:0}
+#build .so-family+.so-family{border-top:1px solid var(--line);padding-top:14px}
+#build .so-family[hidden]{display:none}
+#build .so-family h3{font-size:clamp(24px,2.4vw,30px)}
+#build .so-family dl{margin:10px 0;display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:6px 14px}
+#build .so-family dt{font:12px/1.6 var(--f-mono);color:var(--bone-2);text-transform:uppercase;letter-spacing:.04em}
+#build .so-family dd{margin:0;font-size:15px}
+@media(max-width:520px){#build .so-family dl{grid-template-columns:1fr}#build .so-family dd{margin-bottom:6px}}
