@@ -232,6 +232,7 @@ export function renderEducation({ projects: input, archive = [], knownPath } = {
   return `<header class="edu-head">
 
 <h1>Education</h1>
+<p><a href="/other-robots/so-arm101/#build">Build the SO-101 base →</a> &nbsp; Interactive lesson · Stage 01</p>
 <p class="lede">Compare costs, build files and activity across robot projects.</p>
 </header>
 <aside class="edu-caution" role="note">Projects and educational entries can overlap. Check suitability and safety for your group before building.</aside>

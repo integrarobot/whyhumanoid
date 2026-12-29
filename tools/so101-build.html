@@ -1,0 +1,132 @@
+<section id="build" aria-labelledby="so-title">
+<div class="so-tag">SO-101 &nbsp; / &nbsp; Follower &nbsp; / &nbsp; Stage 01</div>
+<h2 id="so-title">Build the rotating base</h2>
+<p class="so-intro">Explore the parts, assemble the first joint and test how far a point travels when the base turns.</p>
+<nav aria-label="Build lesson"><a href="#so-assembly">01 Assembly</a><a href="#so-bom">02 Parts &amp; cost</a><a href="#so-run">03 Experiment</a><a href="#so-study">04 Study brief</a></nav>
+<noscript><p>Turn on JavaScript to assemble and run the virtual test. The five part families, the parts list and the source guides remain readable below.</p></noscript>
+<div id="so-assembly" class="so-grid">
+<div class="so-plate">
+<div class="so-line"><span class="so-tag">Exploded view</span><span id="so-progress">0 / 4 assembled</span></div>
+<svg viewBox="0 0 500 394" class="so-diagram" role="group" aria-label="Five selectable part families in the base assembly">
+<defs>
+<pattern id="so-grid" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 0L36 18M36 0L0 18" fill="none" stroke="#262a2e" stroke-width=".7"/></pattern>
+<g id="so-disk"><path d="M-39 0v9a39 15 0 0 0 78 0v-9" fill="#54585d"/><ellipse rx="39" ry="15"/><ellipse rx="12" ry="5" fill="#131619"/><g fill="#282c31"><ellipse cx="-25" rx="4" ry="2"/><ellipse cx="25" rx="4" ry="2"/><ellipse cy="-10" rx="4" ry="2"/><ellipse cy="10" rx="4" ry="2"/></g></g>
+<g id="so-bolt"><path d="M-3 0v24l3 3 3-3V0"/><rect x="-7" y="-3" width="14" height="7" rx="2"/><path d="M-3 10l6-3m-6 8 6-3m-6 8 6-3" stroke="#35363a"/></g>
+</defs>
+<path d="M0 250L250 125 500 250V394H0Z" fill="url(#so-grid)"/>
+<path d="M244 5V367M161 145V311M335 136V305" stroke="#76736a" stroke-dasharray="4 6"/>
+<g data-part="0"><path d="M92 310l151 65 155-73v-22L92 289Z" fill="#63676b"/><path fill-rule="evenodd" d="M92 289l152-69 154 60-155 73ZM183 285l61-28 60 23-61 30Z"/><path d="M150 274v-65l30 12v66ZM308 279v-62l29-13v61Z"/><g fill="#14171a"><ellipse cx="143" cy="289" rx="9" ry="4"/><ellipse cx="347" cy="282" rx="9" ry="4"/><ellipse cx="244" cy="330" rx="9" ry="4"/></g><path class="so-wire" d="M125 322H34"/><text x="32" y="346">01 Base</text></g>
+<g data-part="2"><use href="#so-disk" x="244" y="72"/><use href="#so-disk" x="244" y="239"/><path class="so-wire" d="M283 71H455"/><text x="352" y="62">03 Horns</text></g>
+<g data-part="1"><path d="M179 127l67-30 65 27v69l-67 31-65-29Z"/><path d="M179 127l65 27v70l-65-29Z" fill="#62686c"/><path d="M244 154l67-30v69l-67 31Z" fill="#3c444b"/><path d="M179 127l65 27 67-30M244 154v70" fill="none"/><ellipse cx="244" cy="122" rx="21" ry="9" fill="#343a40"/><path d="M233 108v12q11 9 22 0v-12Z"/><ellipse cx="244" cy="108" rx="11" ry="4"/><path d="M188 159l40 17m-40-8 40 17m-40-8 40 17" stroke="#282c30" stroke-width="4"/><path class="so-wire" d="M175 138H29"/><text x="28" y="128">02 Servo</text></g>
+<g data-part="3"><path d="M104 75V34l69 28v44l-13-5V71l-44-18v27Z"/><path d="M104 34l26-12 69 28-26 12Z"/><path d="M173 62l26-12v43l-26 13Z" fill="#505960"/><path class="so-wire" d="M103 60H24"/><text x="22" y="49">04</text><text x="22" y="82">Holder</text></g>
+<g data-part="4"><use href="#so-bolt" x="244" y="20"/><use href="#so-bolt" x="365" y="146"/><use href="#so-bolt" x="383" y="146"/><use href="#so-bolt" x="401" y="146"/><use href="#so-bolt" x="419" y="146"/><use href="#so-bolt" x="365" y="182"/><use href="#so-bolt" x="383" y="182"/><path class="so-wire" d="M366 218H475"/><text x="348" y="241">05 Screws</text></g>
+</svg>
+<div class="so-muted">Original schematic · Select a part to inspect it. Shapes and spacing are illustrative.</div>
+</div>
+<div class="so-panel">
+<div class="so-tag">Inspect a family</div>
+<div id="so-parts" class="so-buttons"></div>
+<div id="so-info" aria-live="polite">
+<article class="so-family" id="so-family-0" data-family="0" data-catalogue="structural_part">
+<h3>01 Printed base</h3><span class="so-tag" data-k="qty">1 × Printed base</span>
+<dl>
+<dt>Role</dt><dd data-k="role">Locates the first servo and carries the arm on the table.</dd>
+<dt>Depends on</dt><dd data-k="depends">The print revision in the reference repository. Nothing else in this stage.</dd>
+<dt>Material and process</dt><dd data-k="process">The reference print guide suggests PLA+. Check settings and fit for the selected revision.</dd>
+<dt>Capability question</dt><dd data-k="capability">Can a print shop hold the servo pocket and hole positions of this revision, and in which material?</dd>
+<dt>Inspection question</dt><dd data-k="inspection">Request measured pocket dimensions and a sample fit with the actual servo before ordering more.</dd>
+</dl>
+<p><a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96">Source: SO-ARM100 at 141aea7</a> · <a href="/components/?fam=structural_part#catalogue">Explore structural parts</a></p>
+</article>
+<article class="so-family" id="so-family-1" data-family="1" data-catalogue="actuator">
+<h3>02 Servo, joint 1 (ID 1)</h3><span class="so-tag" data-k="qty">1 × STS3215 · 7.4 V · C001 · 1/345</span>
+<dl>
+<dt>Role</dt><dd data-k="role">Turns the base about the vertical axis (shoulder pan). This page follows the follower arm, which uses the 7.4 V C001 variant with a 1/345 gear ratio at joint 1. The leader arm uses a different joint 1 ratio (1/191), so the two are not interchangeable here.</dd>
+<dt>Depends on</dt><dd data-k="depends">Its bus ID set to 1 before assembly, following the LeRobot motor setup. Fit the two horns before seating this motor in the printed base.</dd>
+<dt>Material and process</dt><dd data-k="process">Purchased actuator. Nothing on this page is manufactured or tested.</dd>
+<dt>Capability question</dt><dd data-k="capability">Can the seller state the exact part code, voltage and gear ratio on the label or invoice?</dd>
+<dt>Inspection question</dt><dd data-k="inspection">Does the label match C001, 7.4 V and 1/345? A generic listing for the same model name does not confirm the variant.</dd>
+</dl>
+<p><a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96">Source: follower parts list</a> · <a href="/components/?fam=actuator#catalogue">Explore actuators</a> · <a href="https://huggingface.co/docs/lerobot/so101">LeRobot gear ratios</a></p>
+</article>
+<article class="so-family" id="so-family-2" data-family="2" data-catalogue="actuator">
+<h3>03 Pair of horns</h3><span class="so-tag" data-k="qty">2 × Drive horn</span>
+<dl>
+<dt>Role</dt><dd data-k="role">The output interface of joint 1. The shoulder part attaches to them in the next stage.</dd>
+<dt>Depends on</dt><dd data-k="depends">Fit both horns to motor 1 before seating it in the base. The upper horn takes one M3×6 mm screw. The lower horn takes none in this stage.</dd>
+<dt>Material and process</dt><dd data-k="process">Check whether both horns ship with the servo. A substitute would be a separate part to specify.</dd>
+<dt>Capability question</dt><dd data-k="capability">If a substitute is proposed, can the supplier document spline compatibility with this servo variant?</dd>
+<dt>Inspection question</dt><dd data-k="inspection">Check spline fit, runout and full screw engagement on a sample.</dd>
+</dl>
+<p><a href="https://huggingface.co/docs/lerobot/so101">Source: LeRobot SO-101 guide, motor 1</a> · <a href="/components/?fam=actuator#catalogue">Explore actuators</a></p>
+</article>
+<article class="so-family" id="so-family-3" data-family="3" data-catalogue="structural_part">
+<h3>04 First motor holder</h3><span class="so-tag" data-k="qty">1 × First motor holder</span>
+<dl>
+<dt>Role</dt><dd data-k="role">Slides over the seated servo and retains it in the base.</dd>
+<dt>Depends on</dt><dd data-k="depends">The servo seated with its four screws. Two further M2×6 mm screws secure the holder, one per side.</dd>
+<dt>Material and process</dt><dd data-k="process">Printed part from the same print set as the base. Confirm its revision against the assembly guide.</dd>
+<dt>Capability question</dt><dd data-k="capability">Would another process only make sense at volume? Check orientation, volume and hole alignment on a sample first.</dd>
+<dt>Inspection question</dt><dd data-k="inspection">Does it slide on without force and align with both screw holes?</dd>
+</dl>
+<p><a href="https://huggingface.co/docs/lerobot/so101">Source: LeRobot SO-101 guide, motor 1</a> · <a href="/components/?fam=structural_part#catalogue">Explore structural parts</a></p>
+</article>
+<article class="so-family" id="so-family-4" data-family="4" data-catalogue="structural_part">
+<h3>05 Fasteners</h3><span class="so-tag" data-k="qty">6 × M2×6 mm · 1 × M3×6 mm</span>
+<dl>
+<dt>Role</dt><dd data-k="role">Six M2×6 mm screws: four fix the servo to the base and two fix the holder. One M3×6 mm screw secures the upper horn.</dd>
+<dt>Depends on</dt><dd data-k="depends">Each screw is used in the step that fits its part.</dd>
+<dt>Material and process</dt><dd data-k="process">Purchased standard fasteners. Thread and head type follow the kit, not this page.</dd>
+<dt>Capability question</dt><dd data-k="capability">Can the kit supplier confirm included quantities and thread specifications?</dd>
+<dt>Inspection question</dt><dd data-k="inspection">Count the screws, check length and confirm the heads clear neighbouring parts.</dd>
+</dl>
+<p><a href="https://huggingface.co/docs/lerobot/so101">Source: LeRobot SO-101 guide, motor 1</a> · <a href="/components/?fam=structural_part#catalogue">Explore structural parts</a></p>
+</article>
+</div>
+<p class="so-muted">Questions to ask, not findings. No supplier, part or process on this page has been validated for this arm.</p>
+</div></div>
+<div class="so-block">
+<h3>Assemble the base</h3>
+<p>Start with the preconfigured follower servo. Review the <a href="https://huggingface.co/docs/lerobot/so101">motor ID prerequisite</a> before physical assembly. This exercise runs entirely on screen. Follow the <a href="https://huggingface.co/docs/lerobot/so101#joint-1">current Joint 1 sequence</a>. The <a href="https://huggingface.co/docs/lerobot/v0.4.4/so101#joint-1">older v0.4.4 guide</a> fits the horns later.</p>
+<ol id="so-flow"><li>1. Prepare base: Identify the printed base and the follower servo already configured as ID 1.</li><li>2. Fit horns: Fit both horns before seating the servo. Secure the upper horn with one M3×6 mm screw. The lower horn takes none.</li><li>3. Seat servo: Place the servo in the base. Use four M2×6 mm screws, two from above and two from below.</li><li>4. Fit holder: Slide the first holder over the servo and secure it with two M2×6 mm screws, one per side. Stop before the shoulder.</li></ol>
+<div class="so-join"><svg viewBox="0 0 310 205" role="img" aria-label="Front view of the virtual assembly so far">
+<path d="M155 8V196" stroke="#65676a" stroke-dasharray="4 5"/>
+<g id="so-shell" fill="#777d82" stroke="#dbd6cd"><path d="M48 183V155H85V100H99V155H211V100H225V155H262V183Z"/><rect x="57" y="162" width="18" height="9" rx="3" fill="#151619"/><rect x="235" y="162" width="18" height="9" rx="3" fill="#151619"/></g>
+<g id="so-drive" stroke="#eae6dd" fill="#44494e"><rect x="101" y="44" width="108" height="93" rx="5"/><path d="M127 72H183M127 79H183M127 86H183"/></g>
+<g id="so-horns" stroke="#eae6dd" fill="#ffba5e"><rect x="122" y="30" width="66" height="14" rx="5"/><rect x="122" y="137" width="66" height="14" rx="5"/><path d="M148 30V23H162V30Z"/></g>
+<g id="so-mount" fill="#ffba5e"><circle cx="92" cy="112" r="4"/><circle cx="92" cy="133" r="4"/><circle cx="218" cy="112" r="4"/><circle cx="218" cy="133" r="4"/></g>
+<g id="so-retain" fill="#888d93" stroke="#eae6dd"><path d="M76 99V49H111V61H87V99ZM234 99V49H199V61H223V99Z"/><circle cx="82" cy="80" r="4" fill="#ffba5e"/><circle cx="228" cy="80" r="4" fill="#ffba5e"/></g>
+</svg><div><span class="so-tag">Virtual fit · front view</span><p id="so-guide" role="status"></p><div class="so-buttons"><button id="so-add" class="so-primary" disabled>Start assembly</button><button id="so-undo" disabled>Undo step</button><button id="so-reset" disabled>Reset assembly</button></div></div></div>
+</div>
+<div id="so-bom" class="so-block">
+<div class="so-tag">02 / Bill of materials</div><h3>What goes into this joint?</h3>
+<p>One follower base through the first holder. Price each item separately only if it is sold separately. Leave bundled parts blank to avoid counting them twice. The subtotal covers entered lines only.</p>
+<div class="so-buttons"><label>Currency <input id="so-currency" type="text" maxlength="3" value="EUR" size="4"></label><label>Quote date <input type="date" id="so-date"></label></div>
+<div id="so-list"><p>Base × 1 · STS3215 × 1 · horns × 2 · holder × 1 · M2×6 mm × 6 · M3×6 mm × 1. Prices unknown.</p></div>
+<p id="so-total" role="status"></p>
+<details><summary>Estimate filament cost</summary>
+<p>Optional, illustrative print estimate for the base and holder, in the currency above. Include supports in the mass. Excludes labour, energy, failed prints, tax and delivery. It is never added to the subtotal. Leave both fields blank to skip it.</p>
+<div class="so-buttons"><label>Mass (g) <input id="so-mass" type="number" min="0.1" max="10000" step="0.1" value="80"></label><label>Price per kg <input id="so-rate" type="number" min="0" max="10000" step=".01" value="25"></label></div>
+<p id="so-material"></p></details>
+<p>For a manufacturing study, compare <a href="/components/#explore">anatomy</a>, <a href="/components/#manufacturing">processes</a> and <a href="/components/#suppliers">suppliers</a>. Candidate processes require samples and inspection. Catalogue listings do not establish supply or fit for this arm.</p>
+</div>
+<div id="so-run" class="so-block">
+<div class="so-tag">03 / Kinematics</div><h3>Trace a turn</h3>
+<p>Follow a virtual point around the vertical axis, starting on +X. The radius is an assumption. No motor limits, loads, collisions or real reach are modelled.</p>
+<fieldset disabled id="so-controls"><legend>Planar rotation</legend>
+<div class="so-grid"><div><label>Radius (mm) <input id="so-radius" type="number" min="1" max="500" step="1" value="100"></label>
+<label>Turn (°) <input id="so-angle" type="number" min="-180" max="180" step="1" value="90"></label>
+<p>θ = degrees × π / 180<br>x = r cos θ &nbsp; · &nbsp; y = r sin θ<br>Arc length = r |θ|</p>
+<button class="so-primary" id="so-test">Run virtual turn</button>
+<p id="so-output" role="status">Complete all four assembly steps first.</p></div>
+<div><svg id="so-plot" viewBox="0 0 310 280" role="img" aria-label="Top view of the virtual point path"><path d="M20 140H290 M155 12V268" stroke="#706e68"/><text x="285" y="132">X</text><text x="164" y="20">Y</text><path id="so-arc" fill="none" stroke="#f0a23b" stroke-width="3"/><circle id="so-dot" cx="155" cy="140" r="6" fill="#ffba5e"/></svg><label>Replay <input id="so-frame" type="range" min="0" max="100" value="100" disabled></label><span id="so-instant"></span></div></div></fieldset>
+</div>
+<div id="so-study" class="so-block"><div class="so-tag">04 / Learning check</div><h3>What did the experiment prove?</h3>
+<div id="so-quiz"></div>
+<p id="so-ready" role="status">Complete the build, run a turn and check both answers to export.</p>
+<div class="so-buttons"><button id="so-brief" class="so-primary" disabled>Download study brief</button><button id="so-json" disabled>Export JSON</button></div>
+<p>Review the downloaded brief before using it in <a href="/deployment-planner/">Deployment Planner</a> or a <a href="/components/#report-component-manufacturing-study">manufacturing study</a>. All entries stay on this page until download. Reloading clears them.</p>
+<p><a href="/other-robots/education/">Browse Education</a> or continue with <a href="/simulators/pathways/education-contact/">contact experiments</a>, the <a href="/simulators/">simulation viewer</a> or <a href="/simulators/builder/">Simulator Builder</a>. For the shoulder and later stages, follow <a href="https://kitsmith.dev/so101/">Kitsmith’s full guide</a>.</p>
+</div>
+<p class="so-muted">Sources checked 29 Dec 2026 · <a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96">SO-ARM100 reference 141aea7</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/LICENSE">Repository licence</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/issues/179">Issue #179 on vendor geometry</a> · <a href="https://huggingface.co/docs/lerobot/so101">LeRobot assembly</a>. This original schematic excludes vendor servo and PCB geometry. Their separate licensing remains unconfirmed.</p>
+</section>

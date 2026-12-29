@@ -196,6 +196,8 @@ jobs:
         run: node --no-warnings tools/verify-integrator-selection.mjs
       - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
         run: node tools/verify-planner-physics.mjs --extended
+      - name: SO-101 follower base lesson (stage 01; generated page, cited order, static families, assembly, experiment, inputs, downloads, CSP)
+        run: node --test tools/test-so101-build.mjs && node tools/verify-so101.mjs
       - name: Work scope, deployment applicability and intervention economics (fictional local browser flow, WH-PD3)
         run: node --no-warnings tools/verify-pd3.mjs
       - name: Industrial Diversification Planner in the app (fictional local browser flow, free and paid account, published CSP, 320 px)
