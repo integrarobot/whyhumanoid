@@ -55,10 +55,7 @@ const robotHtml = (c, links) => {
   return `${esc(robotText(c))}${own.length ? ` · ${own.map((r) => `<a href="${r.path}">${esc(r.name)}${r.family ? ' (model line)' : ''}</a>`).join(', ')}` : ''}`;
 };
 const sourcesHtml = (c) => `<ul class="dc-src">${c.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.publisher || host(s.url))} ↗</a>` : esc(s.publisher || 'Source without a link')}${s.title ? ` <span class="dim">${esc(s.title)}</span>` : ''} <span class="dim">· ${esc(s.date ? dayText(s.date) : 'date not recorded')}</span></li>`).join('')}</ul>`;
-// Match the existing case label for the Beijing municipal notice in both record views.
-export const reporterLabel = (record) =>
-  record.verification_status === 'regulator_reported' && record.source_url === 'https://www.beijing.gov.cn/fuwu/lqfw/gggs/202607/t20260714_4761361.html'
-    ? 'Regulator reported' : REVIEW_LABELS[record.verification_status];
+export const reporterLabel = (record) => REVIEW_LABELS[record.verification_status];
 export const recordsHtml = (c) => `<details class="dc-records"><summary>${c.records} evidence record${c.records === 1 ? '' : 's'}</summary><ol>${c.public_records.map((r, i) => `<li><details><summary>Record ${i + 1} · ${esc(dayText(r.publication_date))} · ${esc(STATUS_DETAIL[r.operational_status] ?? 'Status not established')}</summary><dl class="dc-kv">${[
   ['Organisation', r.organization_name], ['Robot', [r.manufacturer, r.robot_model, r.robot_version].filter(Boolean).join(' ')],
   ['Sector', r.sector], ['Country', r.country], ['Task category', r.task_category],
