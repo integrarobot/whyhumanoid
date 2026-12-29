@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261229-0907-robotera-despliegues-publicados",
+  "tarea": "Publicar y comprobar los despliegues de China Post",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-29T09:07:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Seis evidencias del operador y dos hitos. Se amplía Hangzhou y se añade Jianggao."
+  ],
+  "urls": [
+    {
+      "etiqueta": "robotera chinapost hangzhou",
+      "url": "https://whyhumanoid.com/deployments/robotera-chinapost-hangzhou/"
+    },
+    {
+      "etiqueta": "chinapost jianggao",
+      "url": "https://whyhumanoid.com/deployments/chinapost-jianggao/"
+    }
+  ],
+  "despliegue": [
+    "PR 1174 y 1176, CI 52462305810, Pages 52465866383. Importación 52461760623 e historial 52462042349."
+  ],
+  "verificaciones": [
+    "316 celdas comprobadas sin diferencias. Se conservan las evidencias previas.",
+    "Verificadas 2 fichas en la web, la API REST y MCP. Simulación posterior sin cambios."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar el alcance de cada cifra. El PR 1183 aclara que ambas fases de Jianggao se documentan en un mismo informe."
+}
