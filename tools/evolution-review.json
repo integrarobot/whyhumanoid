@@ -456,6 +456,78 @@
         "label": "Roca Gallery, Barcelona · demonstration",
         "excerpt": "2026-10-19",
         "evidence_excerpt": "Named work reported by the provider, scope limited to listed projects"
+      },
+      {
+        "id": "geo-qt-rodney-house",
+        "project": "proj_qt_rodney_house",
+        "date": "2025-04-07",
+        "providers": [
+          "int_luxai"
+        ],
+        "row": "provider",
+        "label": "Rodney House School · deployment",
+        "excerpt": "2025-04-07",
+        "evidence_excerpt": "Named work reported by the provider, scope limited to listed projects"
+      },
+      {
+        "id": "geo-qt-bridge",
+        "project": "proj_qt_bridge",
+        "date": "2022-01-26",
+        "providers": [
+          "int_luxai"
+        ],
+        "row": "provider",
+        "label": "Bridge College · deployment",
+        "excerpt": "2022-01-26",
+        "evidence_excerpt": "Named work reported by the provider, scope limited to listed projects"
+      },
+      {
+        "id": "geo-qt-maple-grove",
+        "project": "proj_qt_maple_grove",
+        "date": "2024-04-09",
+        "providers": [
+          "int_luxai"
+        ],
+        "row": "provider",
+        "label": "Maple Grove School · deployment",
+        "excerpt": "2024-04-09",
+        "evidence_excerpt": "Named work reported by the provider, scope limited to listed projects"
+      },
+      {
+        "id": "geo-qt-acorn-park",
+        "project": "proj_qt_acorn_park",
+        "date": "2024-04-09",
+        "providers": [
+          "int_luxai"
+        ],
+        "row": "provider",
+        "label": "Acorn Park School · deployment",
+        "excerpt": "2024-04-09",
+        "evidence_excerpt": "Named work reported by the provider, scope limited to listed projects"
+      },
+      {
+        "id": "geo-qt-stretton",
+        "project": "proj_qt_stretton",
+        "date": "2025-10-22",
+        "providers": [
+          "int_luxai"
+        ],
+        "row": "provider",
+        "label": "The Stretton Shires School · trial",
+        "excerpt": "2025-10-22",
+        "evidence_excerpt": "Named work reported by the provider, scope limited to listed projects"
+      },
+      {
+        "id": "geo-postnl-leerdam-locker",
+        "project": "proj_postnl_leerdam_locker",
+        "date": "2025-10-21",
+        "providers": [
+          "int_smart_robot_solutions"
+        ],
+        "row": "corroborated",
+        "label": "PostNL · trial",
+        "excerpt": "PostNL, 21 October 2025",
+        "evidence_excerpt": "Operator confirms participation in a field test"
       }
     ],
     "not_counted": [

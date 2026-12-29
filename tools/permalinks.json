@@ -9223,6 +9223,13 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_smartrobot.solutions": {
+      "slugs": [
+        "smart-robot-solutions"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

@@ -1966,12 +1966,12 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "21 dated projects, partnerships and test results from 18 of 74 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "27 dated projects, partnerships and test results from 20 of 76 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Dates refer to published sources. Each selected site appears once. One report can cover several sites. A demonstration or trial does not establish routine use.",
    "unit": "events",
    "precision": "day",
    "domain": {
-    "start": "2024-01-01",
+    "start": "2022-01-01",
     "end": "2026-12-29"
    },
    "rows": [
@@ -1997,6 +1997,45 @@
     }
    ],
    "points": [
+    {
+     "id": "geo-qt-bridge",
+     "label": "Bridge College · deployment",
+     "row": "provider",
+     "date": "2022-01-26",
+     "precision": "day",
+     "x": "2022-01-26",
+     "reveal": "2022-01-26",
+     "note": "LuxAI",
+     "href": "/integrators/#project-proj_qt_bridge",
+     "hollow": false,
+     "t": "2022-01-26"
+    },
+    {
+     "id": "geo-qt-maple-grove",
+     "label": "Maple Grove School · deployment",
+     "row": "provider",
+     "date": "2024-04-09",
+     "precision": "day",
+     "x": "2024-04-09",
+     "reveal": "2024-04-09",
+     "note": "LuxAI",
+     "href": "/integrators/#project-proj_qt_maple_grove",
+     "hollow": false,
+     "t": "2024-04-09"
+    },
+    {
+     "id": "geo-qt-acorn-park",
+     "label": "Acorn Park School · deployment",
+     "row": "provider",
+     "date": "2024-04-09",
+     "precision": "day",
+     "x": "2024-04-09",
+     "reveal": "2024-04-09",
+     "note": "LuxAI",
+     "href": "/integrators/#project-proj_qt_acorn_park",
+     "hollow": false,
+     "t": "2024-04-09"
+    },
     {
      "id": "zion-agility",
      "label": "Zion Solutions Group and Agility Robotics integration partnership",
@@ -2048,6 +2087,45 @@
      "href": "/integrators/#project-upv-humantech",
      "hollow": false,
      "t": "2025-04-03"
+    },
+    {
+     "id": "geo-qt-rodney-house",
+     "label": "Rodney House School · deployment",
+     "row": "provider",
+     "date": "2025-04-07",
+     "precision": "day",
+     "x": "2025-04-07",
+     "reveal": "2025-04-07",
+     "note": "LuxAI",
+     "href": "/integrators/#project-proj_qt_rodney_house",
+     "hollow": false,
+     "t": "2025-04-07"
+    },
+    {
+     "id": "geo-postnl-leerdam-locker",
+     "label": "PostNL · trial",
+     "row": "corroborated",
+     "date": "2025-10-21",
+     "precision": "day",
+     "x": "2025-10-21",
+     "reveal": "2025-10-21",
+     "note": "Smart Robot Solutions",
+     "href": "/integrators/#project-proj_postnl_leerdam_locker",
+     "hollow": false,
+     "t": "2025-10-21"
+    },
+    {
+     "id": "geo-qt-stretton",
+     "label": "The Stretton Shires School · trial",
+     "row": "provider",
+     "date": "2025-10-22",
+     "precision": "day",
+     "x": "2025-10-22",
+     "reveal": "2025-10-22",
+     "note": "LuxAI",
+     "href": "/integrators/#project-proj_qt_stretton",
+     "hollow": false,
+     "t": "2025-10-22"
     },
     {
      "id": "orano-hoxo",
@@ -2272,19 +2350,19 @@
     }
    ],
    "final": {
-    "events": 21,
+    "events": 27,
     "by_row": {
-     "corroborated": 8,
+     "corroborated": 9,
      "announcement": 5,
-     "provider": 5,
+     "provider": 10,
      "simulation": 2,
      "external": 1
     }
    },
-   "summary": "21 dated events from 2024 to 2026-11-18: 8 corroborated by a customer, partner or university; 5 partnership or programme announced; 5 reported by the provider only; 2 simulation only; 1 reported by a third party. An announcement is not delivered work.",
+   "summary": "27 dated events from 2022 to 2026-11-18: 9 corroborated by a customer, partner or university; 5 partnership or programme announced; 10 reported by the provider only; 2 simulation only; 1 reported by a third party. An announcement is not delivered work.",
    "coverage": {
-    "included": 18,
-    "total": 74,
+    "included": 20,
+    "total": 76,
     "unit": "providers",
     "excluded": [
      {
@@ -2464,6 +2542,10 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Marriott Tulsa Hotel Southern Hills · Hotel lobby, Tulsa, Oklahoma",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Dongfeng Liuzhou Walker S1 plan",
       "count": 1
      },
@@ -2515,7 +2597,7 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "18 of 74 providers have dated evidence; 56 have none on their reviewed pages.",
+   "status_note": "20 of 76 providers have dated evidence; 56 have none on their reviewed pages.",
    "sources": [
     {
      "label": "Integrators atlas, snapshot 2026-12-29",
@@ -2530,6 +2612,24 @@
      "Evidence"
     ],
     "rows": [
+     [
+      "2022-01-26",
+      "Bridge College · deployment",
+      "LuxAI",
+      "Reported by the provider only"
+     ],
+     [
+      "2024-04-09",
+      "Maple Grove School · deployment",
+      "LuxAI",
+      "Reported by the provider only"
+     ],
+     [
+      "2024-04-09",
+      "Acorn Park School · deployment",
+      "LuxAI",
+      "Reported by the provider only"
+     ],
      [
       "2024-05-06",
       "Zion Solutions Group and Agility Robotics integration partnership",
@@ -2553,6 +2653,24 @@
       "UPV HumanTech humanoid demonstration",
       "Synergy Tech",
       "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2025-04-07",
+      "Rodney House School · deployment",
+      "LuxAI",
+      "Reported by the provider only"
+     ],
+     [
+      "2025-10-21",
+      "PostNL · trial",
+      "Smart Robot Solutions",
+      "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2025-10-22",
+      "The Stretton Shires School · trial",
+      "LuxAI",
+      "Reported by the provider only"
      ],
      [
       "2025-11-04",

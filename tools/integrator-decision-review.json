@@ -3,7 +3,7 @@
  "framework_version": "1.0.0",
  "cutoff": "2026-12-29",
  "reviewed_at": "2026-12-29",
- "reviewer": "Claude; Codex (wehumanoid public-source review); Codex (RoboSavvy minimal profile); Codex (ML Humanoids and E3R source review) and Codex (Spanish project evidence, 29 December 2026)",
+ "reviewer": "Claude; Codex (wehumanoid public-source review); Codex (RoboSavvy minimal profile); Codex (ML Humanoids and E3R source review) and Codex (Spanish project evidence, 29 December 2026) and Codex (international project evidence, 29 December 2026)",
  "nota": "Revisión de fuentes del catálogo, no hoja de proyecto. Cita IDs inmutables y extractos literales del corpus público; no añade hechos. Cada proveedor guarda la huella de sus registros fuente. La actualización del 08/12 revisa solo los datos y la interpretación afectados de DART; conserva las revisiones anteriores de los demás proveedores. La ampliación del 11/12 añade solo wehumanoid y conserva las revisiones anteriores de los demás proveedores; no implica una nueva revisión de todas sus fuentes. La ampliación del 14/12 añade solo ML Humanoids y E3R Automation Systems, sin reinterpretar las revisiones anteriores. La ampliación del 15/12 vuelve a leer los 50 proveedores cuyos registros cambiaron en el maestro y actualiza su valoración; conserva las revisiones anteriores de los otros 20. La segunda ampliación del 15/12 incorpora 31 proyectos y 6 capacidades nuevos del maestro: vuelve a leer los 59 proveedores cuyos registros cambiaron, modifica la valoración de 38 y mantiene la de los otros 21 tras comprobar que los cambios no la afectan.",
  "providers": {
   "int_1x_dynamics": {
@@ -12957,14 +12957,15 @@
    }
   },
   "int_intbot": {
-   "source_sha256": "b3209266916e267db51931fb639a928d0e19b712661a4d0058f36cb9706783dd",
+   "source_sha256": "e1624aae8f19896017111a5da77fb794f148794ba8d8b22e85c0d5bab327effc",
    "considered": [
     "cap_intbot_intbot_otonomus",
     "cap_intbot_services",
     "proj_intbot_otonomus",
-    "proj_intbot_sjc_airport"
+    "proj_intbot_sjc_airport",
+    "proj_tulse_marriott"
    ],
-   "nota_interna": "Todas las fuentes son de IntBot (intbot.ai) salvo el paquete G1 de Toborlife; la celda de plataformas mezcla ambas fuentes y se atribuye al proveedor por prudencia. Las 30 plazas del programa Founding 30 son oferta, no despliegues.",
+   "nota_interna": "Todas las fuentes son de IntBot (intbot.ai) salvo el paquete G1 de Toborlife; la celda de plataformas mezcla ambas fuentes y se atribuye al proveedor por prudencia. Las 30 plazas del programa Founding 30 son oferta, no despliegues. Revisados nuevos expedientes vinculados el 28 de diciembre. Las demostraciones y colaboraciones no avalan continuidad comercial.",
    "criteria": {
     "paid_repetition": {
      "coverage": "limited",
@@ -13378,7 +13379,7 @@
     },
     "team_domain": {
      "coverage": "limited",
-     "summary": "IntBot focuses on hospitality and events and describes one live hotel concierge deployment, which the hotel presented in September 2025; San José airport announced a four-month pilot of its humanoid in March 2026. It presents itself as a software and AI company that also runs an OEM-led solution and operated service. The people accountable for delivery, staffing and documented responses to failures are not described.",
+     "summary": "The hotel reported the arrival and setup of Tulse with IntBot. A subsequent podcast announcement identified IntBot as the technology provider. IntBot focuses on hospitality and events and describes one live hotel concierge deployment, which the hotel presented in September 2025; San José airport announced a four-month pilot of its humanoid in March 2026. It presents itself as a software and AI company that also runs an OEM-led solution and operated service. The people accountable for delivery, staffing and documented responses to failures are not described.",
      "evidence": [
       {
        "src": "catalogue",
@@ -13403,6 +13404,14 @@
        "excerpt": "San José Mineta International Airport: humanoid \"José\" at Terminal B, Gate 24, announced by the airport on 2026-03-24 for greeting and information in more than 50 languages",
        "attribution": "customer",
        "claim": "reported_activity"
+      },
+      {
+       "src": "project",
+       "id": "proj_tulse_marriott",
+       "field": "results",
+       "excerpt": "The hotel reported the arrival and setup of Tulse with IntBot. A subsequent podcast announcement identified IntBot as the technology provider.",
+       "attribution": "other_party",
+       "claim": "reported_activity"
       }
      ],
      "addressed": [
@@ -13412,7 +13421,8 @@
        "remaining": "Operating months and results at both sites are unknown.",
        "refs": [
         0,
-        2
+        2,
+        3
        ]
       },
       {
@@ -32908,6 +32918,442 @@
    "considered": [
     "cap_leitat_scope",
     "proj_agrobiotech_lleida"
+   ]
+  },
+  "int_luxai": {
+   "criteria": {
+    "paid_repetition": {
+     "coverage": "stated_only",
+     "summary": "LuxAI · QTrobot manufacturer for educator-led activities Paid repeat work, renewal terms and reference permissions remain open.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_luxai",
+       "field": "roles",
+       "excerpt": "QTrobot manufacturer for educator-led activities",
+       "attribution": "assessed_provider",
+       "claim": "description"
+      }
+     ],
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "note": "QTrobot manufacturer for educator-led activities",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "refs": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which sites still use the robot, how often and with how much staff preparation?"
+    },
+    "fleet_performance": {
+     "coverage": "unknown",
+     "summary": "LuxAI · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?"
+    },
+    "operations_integration": {
+     "coverage": "stated_only",
+     "summary": "LuxAI · Teacher-guided sessions Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_luxai",
+       "field": "teleoperation_and_data",
+       "excerpt": "Teacher-guided sessions",
+       "attribution": "assessed_provider",
+       "claim": "description"
+      }
+     ],
+     "addressed": [
+      {
+       "sub": "remaining_labour",
+       "note": "Teacher-guided sessions",
+       "remaining": "Site acceptance, error recovery, staffing and restoration times need a customer test.",
+       "refs": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?"
+    },
+    "repeatable_delivery": {
+     "coverage": "unknown",
+     "summary": "LuxAI · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?"
+    },
+    "economics_contract": {
+     "coverage": "unknown",
+     "summary": "LuxAI · A complete price for the same workload, support, travel and failure costs is missing.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?"
+    },
+    "data_learning": {
+     "coverage": "unknown",
+     "summary": "LuxAI · Data retention, training rights and export of logs need a written agreement.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?"
+    },
+    "team_domain": {
+     "coverage": "limited",
+     "summary": "LuxAI · A head teacher quoted by LuxAI describes introducing QTrobot using programmable speech and expanding its classroom use. Named responsibility for handover and long-term support needs confirmation.",
+     "evidence": [
+      {
+       "src": "project",
+       "id": "proj_qt_acorn_park",
+       "field": "results",
+       "excerpt": "A head teacher quoted by LuxAI describes introducing QTrobot using programmable speech and expanding its classroom use.",
+       "attribution": "assessed_provider",
+       "claim": "reported_activity"
+      }
+     ],
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "note": "A head teacher quoted by LuxAI describes introducing QTrobot using programmable speech and expanding its classroom use.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "refs": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?"
+    },
+    "continuity_exit": {
+     "coverage": "unknown",
+     "summary": "LuxAI · Spares, supported versions and the handover process are not established for a specific site.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?"
+    }
+   },
+   "nota_interna": "Lectura por tarea. Se separan las ubicaciones de proyectos y los territorios de servicio.",
+   "source_sha256": "738c8f6e49aea56846718a09a2dbafbd44e29030d43997cf585ea34cb791fd6d",
+   "considered": [
+    "cap_luxai_scope",
+    "proj_qt_acorn_park",
+    "proj_qt_bridge",
+    "proj_qt_maple_grove",
+    "proj_qt_rodney_house",
+    "proj_qt_stretton"
+   ]
+  },
+  "int_smart_robot_solutions": {
+   "criteria": {
+    "paid_repetition": {
+     "coverage": "stated_only",
+     "summary": "Smart Robot Solutions · Application development and field trials Paid repeat work, renewal terms and reference permissions remain open.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_smart_robot_solutions",
+       "field": "roles",
+       "excerpt": "Application development and field trials",
+       "attribution": "other_party",
+       "claim": "description"
+      }
+     ],
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "note": "Application development and field trials",
+       "remaining": "Paid repeat work, renewal terms and reference permissions remain open.",
+       "refs": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "reason": "Paid repeat work, renewal terms and reference permissions remain open."
+      }
+     ],
+     "next_question": "Which parcel sizes succeeded, how often did a person intervene and who would restore service on site?"
+    },
+    "fleet_performance": {
+     "coverage": "unknown",
+     "summary": "Smart Robot Solutions · There is no comparable shift log with exposure, interruptions, recovery time and accepted output.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "reason": "There is no comparable shift log with exposure, interruptions, recovery time and accepted output."
+      }
+     ],
+     "next_question": "How many tasks were accepted without help per staffed hour, including failed attempts?"
+    },
+    "operations_integration": {
+     "coverage": "unknown",
+     "summary": "Smart Robot Solutions · Site acceptance, error recovery, staffing and restoration times need a customer test.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "reason": "Site acceptance, error recovery, staffing and restoration times need a customer test."
+      }
+     ],
+     "next_question": "Who restores service when the robot cannot complete its task, and how long does that take?"
+    },
+    "repeatable_delivery": {
+     "coverage": "unknown",
+     "summary": "Smart Robot Solutions · The sources do not isolate engineering time or the cost of adapting a second site.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "reason": "The sources do not isolate engineering time or the cost of adapting a second site."
+      }
+     ],
+     "next_question": "How many engineering days did the second site need and what could be reused?"
+    },
+    "economics_contract": {
+     "coverage": "unknown",
+     "summary": "Smart Robot Solutions · A complete price for the same workload, support, travel and failure costs is missing.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "reason": "A complete price for the same workload, support, travel and failure costs is missing."
+      }
+     ],
+     "next_question": "What does a signed quotation include for training, staffing, support and acceptance?"
+    },
+    "data_learning": {
+     "coverage": "unknown",
+     "summary": "Smart Robot Solutions · Data retention, training rights and export of logs need a written agreement.",
+     "evidence": [],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "reason": "Data retention, training rights and export of logs need a written agreement."
+      }
+     ],
+     "next_question": "Who can access recordings and logs, and what can be exported or deleted at the end of the project?"
+    },
+    "team_domain": {
+     "coverage": "limited",
+     "summary": "Smart Robot Solutions · PostNL tested a humanoid to fill a locker and reported limitations with parcel sizes. Named responsibility for handover and long-term support needs confirmation.",
+     "evidence": [
+      {
+       "src": "project",
+       "id": "proj_postnl_leerdam_locker",
+       "field": "results",
+       "excerpt": "PostNL tested a humanoid to fill a locker and reported limitations with parcel sizes.",
+       "attribution": "other_party",
+       "claim": "reported_activity"
+      }
+     ],
+     "addressed": [
+      {
+       "sub": "deployment_experience",
+       "note": "PostNL tested a humanoid to fill a locker and reported limitations with parcel sizes.",
+       "remaining": "Named responsibility for handover and long-term support needs confirmation.",
+       "refs": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "reason": "Named responsibility for handover and long-term support needs confirmation."
+      }
+     ],
+     "next_question": "Which local team will be accountable for commissioning, acceptance and maintenance?"
+    },
+    "continuity_exit": {
+     "coverage": "stated_only",
+     "summary": "Smart Robot Solutions · The provider offers on-site implementation and maintenance. UBTECH describes a Dutch service role in a trade interview. Confirm the model, response times and parts coverage for the proposed site. Spares, supported versions and the handover process are not established for a specific site.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_smart_robot_solutions",
+       "field": "support",
+       "excerpt": "The provider offers on-site implementation and maintenance. UBTECH describes a Dutch service role in a trade interview. Confirm the model, response times and parts coverage for the proposed site.",
+       "attribution": "other_party",
+       "claim": "description"
+      }
+     ],
+     "addressed": [
+      {
+       "sub": "service_capacity",
+       "note": "The provider offers on-site implementation and maintenance. UBTECH describes a Dutch service role in a trade interview. Confirm the model, response times and parts coverage for the proposed site.",
+       "remaining": "Spares, supported versions and the handover process are not established for a specific site.",
+       "refs": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "reason": "Spares, supported versions and the handover process are not established for a specific site."
+      }
+     ],
+     "next_question": "What can the customer keep running independently if the supplier stops providing support?"
+    }
+   },
+   "nota_interna": "Lectura por tarea. Se separan las ubicaciones de proyectos y los territorios de servicio.",
+   "source_sha256": "197ca7b7cd85cae9cd328f623b25124a4325e92cb32d64eb0b3c74953e12e0ce",
+   "considered": [
+    "cap_smart_robot_solutions_service_scope",
+    "proj_postnl_leerdam_locker"
    ]
   }
  }

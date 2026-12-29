@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the whyhumanoid master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-29T11:07:25.598Z",
+ "snapshot": "2026-12-29T12:17:12.375Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 74
+  "rows": 76
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 69,
+   "count": 71,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -84,7 +84,9 @@
     "int_inrobics",
     "int_group_salto",
     "int_invelon",
-    "int_leitat"
+    "int_leitat",
+    "int_luxai",
+    "int_smart_robot_solutions"
    ]
   },
   {
@@ -117,14 +119,14 @@
    "status": "humanoid",
    "label": "Named project, corroborated",
    "explanation": "A named customer or partner project confirmed by the customer, a partner or a joint announcement. Pilot or proof-of-concept scale unless the sources say more.",
-   "count": 13
+   "count": 14
   },
   {
    "id": "provider_project",
    "status": "humanoid",
    "label": "Named project, provider-reported",
    "explanation": "A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources.",
-   "count": 19
+   "count": 20
   },
   {
    "id": "external_project",
@@ -177,16 +179,16 @@
   }
  ],
  "counts": {
-  "providers": 74,
-  "humanoid": 69,
+  "providers": 76,
+  "humanoid": 71,
   "projects": 8,
-  "linked_projects": 62,
-  "capabilities": 103,
+  "linked_projects": 69,
+  "capabilities": 105,
   "tasks": [
    {
     "id": "part_handling",
     "label": "Part and material handling",
-    "count": 12
+    "count": 13
    },
    {
     "id": "machine_tending",
@@ -196,7 +198,7 @@
    {
     "id": "tote_handling",
     "label": "Tote, bin and parcel handling",
-    "count": 8
+    "count": 9
    },
    {
     "id": "picking",
@@ -248,7 +250,7 @@
    {
     "id": "lead",
     "label": "Lead or system integration",
-    "count": 18
+    "count": 19
    },
    {
     "id": "oem",
@@ -307,7 +309,7 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 65,
+  "named_projects": 72,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
@@ -323,7 +325,7 @@
    {
     "id": "trial",
     "label": "Trial",
-    "count": 16
+    "count": 19
    },
    {
     "id": "pilot",
@@ -333,7 +335,7 @@
    {
     "id": "deployment",
     "label": "Deployment",
-    "count": 13
+    "count": 17
    }
   ],
   "roles": [
@@ -392,7 +394,7 @@
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 36
+    "count": 37
    },
    {
     "id": "teleoperation",
@@ -417,7 +419,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 39
+    "count": 40
    },
    {
     "id": "operations",
@@ -429,7 +431,7 @@
    {
     "id": "unitree",
     "label": "Unitree (any model)",
-    "count": 28
+    "count": 29
    },
    {
     "id": "unitree-g1",
@@ -459,7 +461,7 @@
    {
     "id": "ubtech",
     "label": "UBTECH",
-    "count": 5
+    "count": 6
    },
    {
     "id": "pudu",
@@ -534,7 +536,7 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 22
+    "count": 23
    }
   ],
   "sectors": [
@@ -546,12 +548,12 @@
    {
     "id": "logistics",
     "label": "Warehousing and logistics",
-    "count": 32
+    "count": 33
    },
    {
     "id": "research",
     "label": "Research and education",
-    "count": 34
+    "count": 36
    },
    {
     "id": "retail",
@@ -738,7 +740,7 @@
    {
     "id": "not-established",
     "label": "Not established",
-    "count": 18
+    "count": 20
    }
   ]
  },
@@ -746,61 +748,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 70,
+   "established": 72,
    "unknown": 4
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
    "established": 58,
-   "unknown": 16
+   "unknown": 18
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 69,
+   "established": 71,
    "unknown": 5
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 52,
+   "established": 54,
    "unknown": 22
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 66,
+   "established": 68,
    "unknown": 8
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 51,
-   "unknown": 23
+   "established": 52,
+   "unknown": 24
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 57,
-   "unknown": 17
+   "established": 58,
+   "unknown": 18
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 73,
+   "established": 75,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
-   "established": 12,
-   "unknown": 62
+   "established": 13,
+   "unknown": 63
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 64,
+   "established": 66,
    "unknown": 10
   }
  ],
@@ -1542,13 +1544,13 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-29T11:07:25.598Z",
+  "exported_at": "2026-12-29T12:17:12.375Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
-  "capabilities": 103,
-  "projects": 62,
+  "capabilities": 105,
+  "projects": 69,
   "linked_to_reviewed": [
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
@@ -8389,7 +8391,8 @@
    ],
    "projects": [
     "proj_intbot_otonomus",
-    "proj_intbot_sjc_airport"
+    "proj_intbot_sjc_airport",
+    "proj_tulse_marriott"
    ],
    "capabilities": [
     {
@@ -13038,6 +13041,250 @@
     "software": null,
     "makers": []
    }
+  },
+  {
+   "id": "int_luxai",
+   "sheet_row": 75,
+   "name": "LuxAI",
+   "display_name": "LuxAI",
+   "url": "https://luxai.com/",
+   "status": "humanoid",
+   "group": "provider_project",
+   "basis": "Named work reported by the provider, scope limited to listed projects",
+   "tags": {
+    "roles": [],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [
+     "lead"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "LuxAI",
+    "url": "https://luxai.com/",
+    "description": "LuxAI documents QTrobot classroom use, including activities led by educators at Rodney House School. The application is instructional and uses a tabletop platform.",
+    "provider_id": "int_luxai",
+    "canonical_name": "LuxAI",
+    "roles": "QTrobot manufacturer for educator-led activities",
+    "evidenced_location": "Capellen, Luxembourg",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "QTrobot, tabletop social robot",
+    "services": "Configure teacher-led communication activities",
+    "sectors": "Education",
+    "humanoid_claim_status": "Explicit platform or application scope: QTrobot, tabletop social robot",
+    "evidence_stage": "Named work reported by the provider, scope limited to listed projects",
+    "humanoid_project": "Rodney House School, Manchester · Support staff-led classroom activities (deployment)\nBridge College, Manchester · Support interactive teaching (deployment)\nMaple Grove School, Chester · Support guided speech and language sessions (deployment)\nAcorn Park School, Banham · Introduce programmable speech activities (deployment)\nThe Stretton Shires School · QTrobot introduction (trial)",
+    "software_stack": "QTrobot instructional software",
+    "teleoperation_and_data": "Teacher-guided sessions",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Manufacturer platform for educator-led activities",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/\nhttps://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/\nhttps://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/\nhttps://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/\nhttps://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/\nhttps://luxai.com/contact/\nhttps://luxai.com/blog/qtrobots-are-boosting-the-learning-chances-of-children-and-young-adults-with-learning-difficulties-disabilities-and-autism-in-the-north-west/",
+    "source_dates": "LuxAI reports published on 2022-01-26, 2024-04-09, 2025-04-07 and 2025-10-22. The two April 2024 accounts describe different schools. Contact and North West pages have no verified publication date.",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Named work reported by the provider, scope limited to listed projects.",
+    "limitations": "Open question for LuxAI: Which sites still use the robot, how often and with how much staff preparation?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "support"
+   ],
+   "sources": [
+    "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+    "https://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/",
+    "https://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/",
+    "https://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/",
+    "https://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/",
+    "https://luxai.com/contact/",
+    "https://luxai.com/blog/qtrobots-are-boosting-the-learning-chances-of-children-and-young-adults-with-learning-difficulties-disabilities-and-autism-in-the-north-west/"
+   ],
+   "projects": [
+    "proj_qt_acorn_park",
+    "proj_qt_bridge",
+    "proj_qt_maple_grove",
+    "proj_qt_rodney_house",
+    "proj_qt_stretton"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_luxai_scope",
+     "provider_id": "int_luxai",
+     "service": "QTrobot manufacturer for educator-led activities",
+     "task": "Configure teacher-led communication activities",
+     "tasks": [],
+     "platform": "QTrobot, tabletop social robot",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Manufacturer platform for educator-led activities",
+     "delivery_kind": null,
+     "interfaces": "QTrobot instructional software",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "provider_documented",
+     "statement": "LuxAI documents QTrobot classroom use, including activities led by educators at Rodney House School. The application is instructional and uses a tabletop platform.",
+     "source": {
+      "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "locator": "LuxAI article on Rodney House School and staff-led classroom activities"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Open question for LuxAI: Which sites still use the robot, how often and with how much staff preparation?",
+     "delivery_kind_basis": null,
+     "project_id": "proj_qt_rodney_house",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": []
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_smart_robot_solutions",
+   "sheet_row": 76,
+   "name": "Smart Robot Solutions",
+   "display_name": "Smart Robot Solutions",
+   "url": "https://smartrobot.solutions/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Operator confirms participation in a field test",
+   "tags": {
+    "roles": [],
+    "services": [
+     "software",
+     "support"
+    ],
+    "platforms": [
+     "unitree",
+     "ubtech"
+    ],
+    "sectors": [
+     "logistics",
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "part_handling",
+     "tote_handling"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Smart Robot Solutions",
+    "url": "https://smartrobot.solutions/",
+    "description": "PostNL names Smart Robot Solutions, written as Smartrobot Solutions in its release, as a partner in the Leerdam tests. The trial robot model is undisclosed.",
+    "provider_id": "int_smart_robot_solutions",
+    "canonical_name": "Smart Robot Solutions",
+    "roles": "Application development and field trials",
+    "evidenced_location": "Nijmegen, Netherlands",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Unitree and UBTECH platforms offered separately. PostNL model undisclosed.",
+    "services": "Adapt humanoid software and run site tests",
+    "sectors": "Parcel logistics and robotics development",
+    "humanoid_claim_status": "Humanoid trial partner at PostNL. The trial model was not identified.",
+    "evidence_stage": "Operator confirms participation in a field test",
+    "humanoid_project": "PostNL parcel locker trial in Leerdam",
+    "software_stack": "Custom software and hardware development",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "The provider offers on-site implementation and maintenance. UBTECH describes a Dutch service role in a trade interview. Confirm the model, response times and parts coverage for the proposed site.",
+    "delivery_model": "Consulting, development and implementation",
+    "pricing": "Not established in reviewed sources",
+    "source_urls": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/\nhttps://smartrobot.solutions/over-ons/\nhttps://www.rockingrobots.nl/humanoids-met-ingebouwde-vaardigheden-moeten-sneller-inzetbaar-worden/\nhttps://smartrobot.solutions/onderzoek-en-ontwikkeling-robots/\nhttps://smartrobot.solutions/contact/",
+    "source_dates": "PostNL, 21 October 2025. Rocking Robots, 11 September 2026. Provider pages undated.",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Operator confirms participation in a field test.",
+    "limitations": "The PostNL robot model remains unidentified. Open question for Smart Robot Solutions: Which parcel sizes succeeded, how often did a person intervene and who would restore service on site?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Confirm service area, technical acceptance and human support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+    "https://smartrobot.solutions/over-ons/",
+    "https://www.rockingrobots.nl/humanoids-met-ingebouwde-vaardigheden-moeten-sneller-inzetbaar-worden/",
+    "https://smartrobot.solutions/onderzoek-en-ontwikkeling-robots/",
+    "https://smartrobot.solutions/contact/"
+   ],
+   "projects": [
+    "proj_postnl_leerdam_locker"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_smart_robot_solutions_service_scope",
+     "provider_id": "int_smart_robot_solutions",
+     "service": "Application development and field trials",
+     "task": "Run a parcel logistics trial",
+     "tasks": [
+      "tote_handling"
+     ],
+     "platform": "Humanoid, model undisclosed",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Consulting, development and implementation",
+     "delivery_kind": null,
+     "interfaces": "Custom software and hardware development",
+     "support": "The provider offers on-site implementation and maintenance. UBTECH describes a Dutch service role in a trade interview. Confirm the model, response times and parts coverage for the proposed site.",
+     "evidence_stage": "customer_documented",
+     "statement": "PostNL identifies Smartrobot Solutions as its trial partner. The operator does not specify which partner programmed the humanoid.",
+     "source": {
+      "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "locator": "Nieuwe bezorgoplossingen and Robothond helpt pakketbezorger"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "The PostNL robot model remains unidentified. Open question for Smart Robot Solutions: Which parcel sizes succeeded, how often did a person intervene and who would restore service on site?",
+     "delivery_kind_basis": null,
+     "project_id": "proj_postnl_leerdam_locker",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "software",
+      "pilots",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "Unitree",
+     "UBTECH"
+    ]
+   }
   }
  ],
  "projects": [
@@ -15698,6 +15945,329 @@
    }
   },
   {
+   "id": "proj_postnl_leerdam_locker",
+   "name": "PostNL parcel locker test",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_smart_robot_solutions",
+     "role": "Robot trial partner identified by PostNL"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_postnl_leerdam_locker",
+    "name": "PostNL parcel locker test",
+    "customer": "PostNL",
+    "site": "Leerdam",
+    "country": "Netherlands",
+    "platforms": "Humanoid, model undisclosed",
+    "task": "Load parcels into a parcel locker",
+    "tasks": [
+     "part_handling",
+     "tote_handling"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_smart_robot_solutions",
+      "role": "Robot trial partner identified by PostNL",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "21 October 2025",
+    "results": "PostNL tested a humanoid to fill a locker and reported limitations with parcel sizes.",
+    "conditions": "The operator said further development was needed before use in public spaces.",
+    "sources": [
+     {
+      "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "locator": "PostNL newsroom, paragraphs on Leerdam, the partner, parcel sizes and use in public spaces. PostNL corporate post on the trial."
+     },
+     {
+      "url": "https://nl.linkedin.com/posts/postnl_postnl-innovatie-robotica-activity-7386388827126333440-herf",
+      "locator": "PostNL newsroom, paragraphs on Leerdam, the partner, parcel sizes and use in public spaces. PostNL corporate post on the trial."
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "The robot dog and service robot performed other tasks. PostNL does not identify the humanoid model, level of assistance, throughput or any subsequent installation.",
+    "unknown": [
+     "platforms"
+    ],
+    "reported": [
+     {
+      "provider_id": "int_smart_robot_solutions",
+      "capability_id": "cap_smart_robot_solutions_service_scope",
+      "evidence_stage": "customer_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_qt_acorn_park",
+   "name": "Acorn Park School, Banham · Introduce programmable speech activities",
+   "type": "linked",
+   "type_label": "Deployment",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_luxai",
+     "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open."
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_qt_acorn_park",
+    "name": "Acorn Park School, Banham · Introduce programmable speech activities",
+    "customer": "Acorn Park School",
+    "site": "Acorn Park School, Banham",
+    "country": "United Kingdom",
+    "platforms": "QTrobot, tabletop social robot by LuxAI",
+    "task": "Introduce programmable speech activities",
+    "tasks": [],
+    "stage": "deployment",
+    "participants": [
+     {
+      "provider_id": "int_luxai",
+      "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open.",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reported 2024-04-09",
+    "results": "A head teacher quoted by LuxAI describes introducing QTrobot using programmable speech and expanding its classroom use.",
+    "conditions": "Educator-led sessions",
+    "sources": [
+     {
+      "url": "https://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/",
+      "locator": "LuxAI · Banham · Introduce programmable speech activities"
+     },
+     {
+      "url": "https://www.acornpark.org.uk/contact/",
+      "locator": "LuxAI · Banham · Introduce programmable speech activities"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "School testimony appears on the supplier site. Usage period, staff time and outcomes are unverified.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_qt_bridge",
+   "name": "Bridge College, Manchester · Support interactive teaching",
+   "type": "linked",
+   "type_label": "Deployment",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_luxai",
+     "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open."
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_qt_bridge",
+    "name": "Bridge College, Manchester · Support interactive teaching",
+    "customer": "Bridge College",
+    "site": "Bridge College, Manchester",
+    "country": "United Kingdom",
+    "platforms": "QTrobot, tabletop social robot by LuxAI",
+    "task": "Support interactive teaching",
+    "tasks": [],
+    "stage": "deployment",
+    "participants": [
+     {
+      "provider_id": "int_luxai",
+      "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open.",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reported 2022-01-26",
+    "results": "LuxAI reports that staff at Bridge College used QTrobot for teaching, including during pandemic restrictions.",
+    "conditions": "Educator-led sessions",
+    "sources": [
+     {
+      "url": "https://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/",
+      "locator": "LuxAI · Manchester · Support interactive teaching"
+     },
+     {
+      "url": "https://luxai.com/blog/qtrobots-are-boosting-the-learning-chances-of-children-and-young-adults-with-learning-difficulties-disabilities-and-autism-in-the-north-west/",
+      "locator": "LuxAI · Manchester · Support interactive teaching"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "The report is historical. No learning effect, independent operation or current usage volume inferred.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_qt_maple_grove",
+   "name": "Maple Grove School, Chester · Support guided speech and language sessions",
+   "type": "linked",
+   "type_label": "Deployment",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_luxai",
+     "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open."
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_qt_maple_grove",
+    "name": "Maple Grove School, Chester · Support guided speech and language sessions",
+    "customer": "Maple Grove School",
+    "site": "Maple Grove School, Chester",
+    "country": "United Kingdom",
+    "platforms": "QTrobot, tabletop social robot by LuxAI",
+    "task": "Support guided speech and language sessions",
+    "tasks": [],
+    "stage": "deployment",
+    "participants": [
+     {
+      "provider_id": "int_luxai",
+      "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open.",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reported 2024-04-09",
+    "results": "LuxAI describes the school team using QTrobot during speech and language activities.",
+    "conditions": "Educator-led sessions",
+    "sources": [
+     {
+      "url": "https://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/",
+      "locator": "LuxAI · Chester · Support guided speech and language sessions"
+     },
+     {
+      "url": "https://www.maplegroveschool.org/contact/",
+      "locator": "LuxAI · Chester · Support guided speech and language sessions"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "The school contact page confirms location only. No controlled outcome or current usage rate established.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_qt_rodney_house",
+   "name": "Rodney House School, Manchester · Support staff-led classroom activities",
+   "type": "linked",
+   "type_label": "Deployment",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_luxai",
+     "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open."
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_qt_rodney_house",
+    "name": "Rodney House School, Manchester · Support staff-led classroom activities",
+    "customer": "Rodney House School",
+    "site": "Rodney House School, Manchester",
+    "country": "United Kingdom",
+    "platforms": "QTrobot, tabletop social robot by LuxAI",
+    "task": "Support staff-led classroom activities",
+    "tasks": [],
+    "stage": "deployment",
+    "participants": [
+     {
+      "provider_id": "int_luxai",
+      "role": "Platform manufacturer reporting educator-led use. On-site integration responsibility remains open.",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reported 2025-04-07",
+    "results": "LuxAI describes several years of classroom use at Rodney House School and references a UNESCO case study.",
+    "conditions": "Educator-led sessions",
+    "sources": [
+     {
+      "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "locator": "LuxAI · Manchester · Support staff-led classroom activities"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "The provider account establishes reported use. Current frequency and staff effort remain open.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_luxai",
+      "capability_id": "cap_luxai_scope",
+      "evidence_stage": "provider_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_qt_stretton",
+   "name": "The Stretton Shires School · QTrobot introduction",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_luxai",
+     "role": "QTrobot manufacturer reporting the school introduction. On-site integration responsibility remains unknown."
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_qt_stretton",
+    "name": "The Stretton Shires School · QTrobot introduction",
+    "customer": "The Stretton Shires School",
+    "site": "Stretton Shires School",
+    "country": "United Kingdom",
+    "platforms": "QTrobot, tabletop social robot by LuxAI",
+    "task": "Introduce a social robot in classrooms",
+    "tasks": [],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_luxai",
+      "role": "QTrobot manufacturer reporting the school introduction. On-site integration responsibility remains unknown.",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reported 2025-10-22",
+    "results": "LuxAI describes initial use in classrooms and specialised programmes at The Stretton Shires School.",
+    "conditions": "Classroom and specialised programme use reported. Session leader not specified.",
+    "sources": [
+     {
+      "url": "https://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/",
+      "locator": "LuxAI · The Stretton Shires School · Introduce a social robot in classrooms"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "The source establishes an introduction. Repeated sessions and continuing operation require confirmation.",
+    "unknown": [
+     "conditions"
+    ],
+    "reported": []
+   }
+  },
+  {
    "id": "proj_robic_gaudem",
    "name": "Comunidad de Madrid · Colegio Gaudem, Madrid",
    "type": "linked",
@@ -16180,6 +16750,62 @@
     "checked_at": "2026-12-15",
     "limitations": "Announcement by the two suppliers. No later source confirms that the proof of concept took place or continued.",
     "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_tulse_marriott",
+   "name": "Marriott Tulsa Hotel Southern Hills · Hotel lobby, Tulsa, Oklahoma",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_intbot",
+     "role": "Concierge technology partner named by the hotel"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_tulse_marriott",
+    "name": "Marriott Tulsa Hotel Southern Hills · Hotel lobby, Tulsa, Oklahoma",
+    "customer": "Marriott Tulsa Hotel Southern Hills",
+    "site": "Hotel lobby, Tulsa, Oklahoma",
+    "country": "United States",
+    "platforms": "Tulse, hotel concierge robot. Hardware model and version undisclosed.",
+    "task": "Set up a lobby robot for intended visitor guidance and language assistance",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_intbot",
+      "role": "Concierge technology partner named by the hotel",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Hotel post on 5 December 2025. Podcast announcement on 25 February 2026.",
+    "results": "The hotel reported the arrival and setup of Tulse with IntBot. A subsequent podcast announcement identified IntBot as the technology provider.",
+    "conditions": "Arrival and setup only. Intended uses include visitor guidance and language assistance. No guest-service trial results were reported.",
+    "sources": [
+     {
+      "url": "https://www.linkedin.com/posts/marriott-tulsa-hotel-southern-hills_hospitalityinnovation-smarthoteltech-guestexperience-activity-7402534879055310848-oppV",
+      "locator": "Hotel account, opening paragraph. The Lobby Talks Podcast, episode announcement."
+     },
+     {
+      "url": "https://www.linkedin.com/posts/the-lobby-talks-podcast_meetingplanners-eventtech-activity-7432572021416550400-saJX",
+      "locator": "Hotel account, opening paragraph. The Lobby Talks Podcast, episode announcement."
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "Tulse is a local name. Neither source establishes accepted shifts, autonomy, handoffs, commercial terms or current use.",
+    "unknown": [
+     "platforms"
+    ],
     "reported": []
    }
   },
