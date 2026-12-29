@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "source_digest": "d2ff0b88ef7786743c6e7b23fe8ab7d95ef025d0f37127a3fb31901801f75ecd",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-29",
+    "edition_id": "wh-daily-2026-12-29",
+    "subject": "Solar robots, RobbyAnt’s $840m round and Korea’s safety guidance",
+    "preheader": "Maximo’s hybrid field work, AGIBOT’s NORA concept, Ion, research picks and our Product Hunt launch.",
+    "review": {
+      "reviewed_at": "2026-12-29T12:15:43+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Today: a closer look at robots installing solar panels, fresh funding and product announcements, and South Korea’s humanoid safety guidance. We also revisit three dated research and clinical reports, with their limits made explicit.",
+    "glance": [
+      "Maximo’s CEO reports hybrid days above 600 modules per robot, with human support.",
+      "RobbyAnt announces RMB 6 billion; AGIBOT unveils its NORA concept.",
+      "South Korea publishes voluntary humanoid guidance; our new insurance evidence panel is live."
+    ],
+    "editorial_note": {
+      "title": "Launching on Product Hunt",
+      "summary": "Today we’re launching whyhumanoid on Product Hunt. You can explore the robot deployment cases, follow the evidence back to its sources and use the same catalogue through our public MCP. If you have tried it, we’d love to hear what data would help you decide how to deploy a robot.",
+      "url": "https://www.producthunt.com/products/whyhumanoid?launch=whyhumanoid",
+      "link_label": "Explore whyhumanoid on Product Hunt"
+    },
+    "product_update": {
+      "title": "Explore the new robot insurance evidence panel",
+      "summary": "Our new Robot insurance panel lets you filter and compare published coverage evidence by robot category, market and risk. It separates insurance from service plans, shows the basis of any listed cost, and links each record to its source and unresolved questions. Explore policy conditions and recorded claims before deciding what evidence to request for your own robot.",
+      "url": "https://whyhumanoid.com/insurance/",
+      "link_label": "Explore Robot insurance"
+    },
+    "lead_media": {
+      "type": "video",
+      "image_url": "https://i.ytimg.com/vi/-QFUvAbdlJk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-QFUvAbdlJk",
+      "alt": "An AES Maximo solar-installation demonstration with a worker beside the panel-handling robot. Archive video from July 2024.",
+      "credit": "AES · July 2024 archive demo; separate from December 2026 production figures",
+      "credit_url": "https://www.youtube.com/watch?v=-QFUvAbdlJk",
+      "width": 480,
+      "height": 360
+    },
+    "lead": {
+      "id": "daily-2026-12-29-01",
+      "title": "Maximo reports days above 600 solar modules with a human helper",
+      "summary": "Maximo’s CEO, Chris Shelton, told Ars Technica in a report published December 21 that some hybrid production days exceeded 600 modules per robot with one person supporting the machine. The tracked robot positions panels while a worker fastens them. Customers pay for completed construction tasks. Separately, EDP reported in October 2024 that Comau’s Hyperflex was being piloted on a 3 MW section of its 122 MW Peñaflor solar plant in Spain.",
+      "sources": [
+        "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
+        "https://maxrobotics.ai/",
+        "https://edp.com/en/media/news/edp-tests-construction-its-first-solar-park-automation-technology",
+        "https://www.comau.com/en/2025/09/26/comaus-hyperflex-featured-in-ifrs-world-robotics-2025-report-as-a-case-study-for-the-automation-of-edps-solar-park/"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-29-02",
+        "title": "MIT uses robotic electrospinning for seaweed-derived membranes",
+        "summary": "MIT Media Lab’s Critical Matter group used a robotic arm to grow membranes from seaweed-derived alginate and polyvinyl alcohol on a reusable aluminum frame. MIT reports a 3.25-meter pavilion and membranes of about 2 g/m². Presented at ACADIA in October and reported by MIT News on December 17, the work remains a research demonstrator: the membranes are fragile and water-soluble.",
+        "sources": [
+          "https://news.mit.edu/2026/waste-walls-growing-buildings-out-seaweed-1217",
+          "https://dspace.mit.edu/handle/1721.1/177943"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-29-03",
+        "title": "ATLAS adapts human-video motions for whole-body robot tasks",
+        "summary": "ATLAS adapts a human-video motion to a prompt using a pretrained agent and a frozen whole-body controller. In their November 29 preprint, the team reports 38/60 successful floor pickups on a Unitree G1, versus 15/60 without correction, across three objects. The learning method used five warm-up attempts, and sessions differed in calibration. The work remains a research demonstration.",
+        "sources": [
+          "https://arxiv.org/abs/2611.39194",
+          "https://atlas-humanoid.github.io/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-29-04",
+        "title": "AGIBOT unveils NORA, with a commercial version planned for 2027",
+        "summary": "AGIBOT unveiled its NORA concept on December 29, targeting entertainment and retail interactions. The company reports a height of 1.74 meters, a weight of 49 kg and 103 degrees of freedom when equipped with its 21-DoF hands, including 29 in the head. A commercial version is expected in 2027; no price was announced. These are launch specifications and intended uses, rather than evidence of customer deployments.",
+        "sources": [
+          "https://www.thepaper.cn/newsDetail_forward_34808586"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-29-05",
+        "title": "RobbyAnt announces a RMB 6 billion Series A",
+        "summary": "Ant Group-founded RobbyAnt said on December 29 that it raised RMB 6 billion (about $840 million) from more than 20 investors. The company plans to use the money for embodied foundation models and commercial deployment. Reuters reports that RobbyAnt did not disclose its valuation; the funding announcement does not establish a deployed robot fleet.",
+        "sources": [
+          "https://www.channelnewsasia.com/business/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round-6740536",
+          "https://www.ithome.com/1/048/937.htm"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-29-06",
+        "title": "Intuitive’s Ion helps clinicians biopsy and mark lung nodules",
+        "summary": "Intuitive’s Ion uses fiber-optic shape sensing to help physicians guide a catheter for lung biopsies and marker placement. In a December 23 profile, El Camino Health pulmonologist Ganesh Krishna describes fluorescent markers that help surgeons locate nodules during surgery. He identifies tumor ablation as a potential next application to explore. That is a future research direction, not an announced approval for Ion to treat tumors.",
+        "sources": [
+          "https://www.therobotreport.com/finding-tiny-lung-tumors-just-the-beginning-for-intuitives-ion-robot/",
+          "https://www.intuitive.com/en-us/products-and-services/ion"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-29-07",
+        "title": "Moore Threads introduces MT LambdaX for simulation, training and deployment",
+        "summary": "At MDC 2026 on December 29, Moore Threads introduced MT LambdaX and a partner alliance for embodied AI. Caiwen reports a humanoid demonstration running the Anchor 1 whole-body controller on an MTT E300 module, with S5000 used for cloud training. The new development is this platform and on-device demonstration; Anchor 1 itself was already covered in November. The report provides no production throughput or independent performance comparison.",
+        "sources": [
+          "https://finance.sina.com.cn/jjxw/2026-12-29/doc-inkfumfn5663482.shtml"
+        ],
+        "topic": "hardware"
+      },
+      {
+        "id": "daily-2026-12-29-08",
+        "title": "South Korea issues voluntary workplace safety guidance for humanoids",
+        "summary": "South Korea’s industry and labor ministries issued joint guidance on December 29 covering falls, collisions, trapping, and battery or electrical hazards for bipedal and wheeled humanoids. It is voluntary guidance; employers retain their existing legal safety duties. Working without a fence depends on risk assessment and adequate safeguards, with physical separation or access restrictions still needed where significant residual risks remain.",
+        "sources": [
+          "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/96b1cbf4dd19b3f392c22f99a54270ad",
+          "https://www.koreaherald.com/article/10983164"
+        ],
+        "topic": "policy"
+      }
+    ]
+  }
+}
