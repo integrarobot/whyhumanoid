@@ -1,0 +1,797 @@
+{
+  "checked": "2026-12-29",
+  "providers": {
+    "int_bravo": {
+      "people": [
+        {
+          "name": "Jesús Ángel Bravo",
+          "role": "CEO",
+          "category": "leadership",
+          "source": "https://bravorobots.com/empresa/sobre-bravo-robots",
+          "linkedin": "https://es.linkedin.com/in/jesusangelbravo"
+        },
+        {
+          "name": "Bruno Vilarasau",
+          "role": "Company team listing",
+          "category": "team",
+          "source": "https://es.linkedin.com/company/bravorobots",
+          "linkedin": "https://es.linkedin.com/in/brunovilarasau",
+          "period": "Role and dates not stated"
+        },
+        {
+          "name": "Guillermo Revilla Rivas",
+          "role": "Company team listing",
+          "category": "team",
+          "source": "https://es.linkedin.com/company/bravorobots",
+          "linkedin": "https://es.linkedin.com/in/guillermo-revilla",
+          "period": "Role and dates not stated"
+        },
+        {
+          "name": "Celia Barriocanal García",
+          "role": "Internship project on a Spanish voice assistant for Unitree G1",
+          "category": "team",
+          "source": "https://es.linkedin.com/company/bravorobots",
+          "linkedin": "https://es.linkedin.com/in/celia-barriocanal",
+          "period": "Project described on LinkedIn. Current employment unconfirmed."
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Lab and training",
+          "summary": "Bravo dates its launch in Bizkaia to 2025. It describes a Bilbao lab, university collaborations and student projects that lead to proofs of concept.",
+          "source": "https://bravorobots.com/empresa/sobre-bravo-robots"
+        },
+        {
+          "label": "Where to check delivery",
+          "summary": "Bravo lists international customers and brand partnerships. Confirm the application, commissioning team and spare parts plan for each site.",
+          "source": "https://bravorobots.com/empresa/sobre-bravo-robots"
+        },
+        {
+          "label": "Navarra",
+          "summary": "Bravo reports a €15,000 programme for Polo Iris Innovación to help local industry assess robotics and embedded AI. This was an advisory programme. Site acceptance remains unconfirmed.",
+          "source": "https://bravorobots.com/post/plan-de-dinamizacion-en-robotica-e-ia-embebida-para-la-industria-de-navarra"
+        }
+      ],
+      "accounts": []
+    },
+    "int_bumerania": {
+      "people": [
+        {
+          "name": "Isidro Fernández",
+          "role": "Founder and CEO",
+          "category": "founder",
+          "source": "https://bumerania.com/nuestro-equipo/",
+          "linkedin": "https://es.linkedin.com/in/isidrofernandezortuno"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Services by sector",
+          "summary": "Bumerania describes hotel logistics, hospital disinfection and agricultural applications. Confirm the robot model, staff training and repair arrangements for each site.",
+          "source": "https://bumerania.com/nuestro-equipo/"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "magic-villa-espana",
+          "kind": "operator",
+          "author": "Magic Hotel Group",
+          "task": "Villa España, Benidorm · Buffet service",
+          "summary": "The hotel operator reports faster service and less physical strain on staff after introducing Bumerania robots.",
+          "limit": "The post gives no benchmark, robot model or controlled measurement. The robot type remains unknown.",
+          "source": "https://es.linkedin.com/posts/magic-hotel-group_bumerania-en-villa-espa%C3%B1a-hotel-en-benidorm-activity-7402355361782968320-hTvf",
+          "date": null,
+          "robot": "Service robotics"
+        }
+      ]
+    },
+    "int_pal_robotics": {
+      "people": [
+        {
+          "name": "Francesco Ferro",
+          "role": "Co-founder and CEO",
+          "category": "founder",
+          "source": "https://pal-robotics.com/blog/francesco-ferro-appointed-president-of-eurobotics/",
+          "linkedin": "https://es.linkedin.com/in/francesco-ferro-88791a1"
+        },
+        {
+          "name": "Luca Marchionni",
+          "role": "CTO and head of the legged robotics business unit",
+          "category": "leadership",
+          "source": "https://pal-robotics.com/blog/luca-marchionni-robotics-journey-talos-mechatronics/",
+          "linkedin": "https://es.linkedin.com/in/lucamarchionni"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Engineering",
+          "summary": "The legged robotics unit describes how software and mechanical design decisions shaped the TALOS humanoid. Ask which team would adapt the robot for a new task.",
+          "source": "https://pal-robotics.com/blog/luca-marchionni-robotics-journey-talos-mechatronics/"
+        },
+        {
+          "label": "Technical user confirmation",
+          "summary": "CATIE reports selecting TIAGo as its development platform in early 2018 and receiving the robot in August. The team named it Epock. Commercial terms and the scope of PAL’s support remain undisclosed.",
+          "source": "https://robotics.catie.fr/"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "robocup-sydney",
+          "kind": "user",
+          "author": "Homer Team · University of Koblenz-Landau",
+          "task": "Sydney · RoboCup 2019",
+          "summary": "The team valued TIAGo’s controller and hardware for mobile manipulation and used effort feedback on a configuration without a wrist force sensor.",
+          "limit": "Competition experience published by PAL. Procurement and production use are unconfirmed.",
+          "source": "https://pal-robotics.com/blog/tiago-robot-robocup-2019/",
+          "date": "2019-07-16",
+          "robot": "Mobile manipulator"
+        },
+        {
+          "context": "robocup-sydney",
+          "kind": "user",
+          "author": "CATIE Robotics · Remi Fabre",
+          "task": "Sydney · RoboCup 2019",
+          "summary": "The team used wrist force and torque sensing for detecting abnormal forces and weighing objects. Transport issues reduced preparation time.",
+          "limit": "Same competition as Homer Team, with a different sensor configuration. The report does not establish a purchase.",
+          "source": "https://pal-robotics.com/blog/tiago-robot-robocup-2019/",
+          "date": "2019-07-16",
+          "robot": "Mobile manipulator"
+        }
+      ]
+    },
+    "int_robotnik": {
+      "people": [
+        {
+          "name": "Roberto Guzmán",
+          "role": "Founder and CEO in the company interview",
+          "category": "founder",
+          "source": "https://robotnik.eu/es/entrevista-a-roberto-guzman-fundador-y-ceo-de-robotnik/",
+          "linkedin": "https://es.linkedin.com/in/robertoguzman1",
+          "period": "October 2022"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Indoor mobile robotics",
+          "summary": "Robotnik describes configurable navigation and sensor connections for RB-THERON in retail and quality control. Check which sensors and commissioning work the proposed configuration includes.",
+          "source": "https://robotnik.eu/products/mobile-robots/rb-theron/"
+        }
+      ],
+      "accounts": []
+    },
+    "int_innov8": {
+      "people": [
+        {
+          "name": "Stéphane Bohbot",
+          "role": "Founder and president, Innov8 Robotics",
+          "category": "founder",
+          "source": "https://www.novaresteam.com/humanoid-robotics-novares-and-innov8-pioneer-the-deployment-of-humanoid-robots-in-the-automotive-supply-industry/",
+          "linkedin": "https://fr.linkedin.com/in/stephane-bohbot-96967"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Responsibilities at Seseña",
+          "summary": "Novares assigns integration, commissioning, safety, operator training and ongoing support to Innov8. Novares defines use cases and evaluates the system.",
+          "source": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "novares-sesena",
+          "kind": "operator",
+          "author": "Novares",
+          "task": "Seseña, Spain · Automotive handling",
+          "summary": "Novares reports 99.5% for part handling and 95% for box handling. It describes 200 cycles in 60 minutes and credits Innov8 with integration and training.",
+          "limit": "Proof of concept. Ask for the sample behind each percentage, intervention logs and sustained shift results.",
+          "source": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+          "date": "2026-11-17",
+          "robot": "Humanoid"
+        }
+      ]
+    },
+    "int_terra_robotics": {
+      "people": [
+        {
+          "name": "Murat Arpaci",
+          "role": "CEO identified by ID Logistics",
+          "category": "leadership",
+          "source": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf#page=2",
+          "linkedin": "https://de.linkedin.com/in/murat-arpaci-16892554",
+          "period": "November 2026"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Technical work in Germany",
+          "summary": "The teams tested sorting in parallel in Griesheim and Löhne. Ask for the acceptance criteria and an operator log from the later pilot.",
+          "source": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf#page=2"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "idl-griesheim",
+          "kind": "operator",
+          "author": "ID Logistics",
+          "task": "Germany · Sorting tests in Griesheim and Löhne",
+          "summary": "ID Logistics describes parallel testing with Terra and reports that the robots could distinguish cartons from mailing bags and sort them.",
+          "limit": "Joint development. An operational pilot was still planned when the release appeared.",
+          "source": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf#page=2",
+          "date": "2026-11",
+          "robot": "Humanoid"
+        }
+      ]
+    },
+    "int_agility_robotics": {
+      "people": [
+        {
+          "name": "Jonathan Hurst",
+          "role": "Co-founder and chief robot officer",
+          "category": "founder",
+          "source": "https://www.agilityrobotics.com/company-overview",
+          "linkedin": "https://www.linkedin.com/in/jonathanwhurst"
+        },
+        {
+          "name": "Damion Shelton",
+          "role": "Co-founder and board chair",
+          "category": "founder",
+          "source": "https://www.agilityrobotics.com/company-overview",
+          "linkedin": "https://www.linkedin.com/in/damion-shelton"
+        },
+        {
+          "name": "Peggy Johnson",
+          "role": "CEO",
+          "category": "leadership",
+          "source": "https://www.agilityrobotics.com/company-overview",
+          "linkedin": "https://www.linkedin.com/in/peggyljohnson"
+        },
+        {
+          "name": "Pras Velagapudi",
+          "role": "CTO",
+          "category": "leadership",
+          "source": "https://www.agilityrobotics.com/company-overview",
+          "linkedin": "https://www.linkedin.com/in/pvelagapudi"
+        },
+        {
+          "name": "Jennifer Hunter",
+          "role": "COO",
+          "category": "leadership",
+          "source": "https://www.agilityrobotics.com/company-overview",
+          "linkedin": "https://www.linkedin.com/in/jenjohnstonhunter"
+        },
+        {
+          "name": "Marco Marroquin",
+          "role": "Chief hardware officer",
+          "category": "leadership",
+          "source": "https://www.agilityrobotics.com/company-overview"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Engineering footprint",
+          "summary": "Agility lists Salem, Oregon, and Pittsburgh, Pennsylvania. Confirm which field engineers would support your shift and how the team handles stoppages.",
+          "source": "https://www.agilityrobotics.com/company-overview"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "gxo-flowery-branch",
+          "kind": "operator",
+          "author": "GXO Logistics",
+          "task": "Flowery Branch, Georgia · Tote handling",
+          "summary": "GXO reports that Digit moved over 100,000 totes in its warehouse. Its CEO describes operational benefits from working with Agility.",
+          "limit": "The release is a joint announcement. The volume is cumulative. It gives no comparable failure rate, and the 2027 expansion was a plan.",
+          "source": "https://investors.gxo.com/news-releases/news-release-details/gxo-and-agility-robotics-expand-partnership-accelerate",
+          "date": "2026-10-26",
+          "robot": "Humanoid"
+        }
+      ]
+    },
+    "int_apptronik": {
+      "people": [
+        {
+          "name": "Jeff Cardenas",
+          "role": "Co-founder and CEO",
+          "category": "founder",
+          "source": "https://apptronik.com/company/leadership",
+          "linkedin": "https://www.linkedin.com/in/jeffrey-cardenas"
+        },
+        {
+          "name": "Nick Paine",
+          "role": "Co-founder and CTO",
+          "category": "founder",
+          "source": "https://apptronik.com/company/leadership",
+          "linkedin": "https://www.linkedin.com/in/nipaine"
+        },
+        {
+          "name": "Daniel Chu",
+          "role": "Chief product officer",
+          "category": "leadership",
+          "source": "https://apptronik.com/company/leadership",
+          "linkedin": "https://www.linkedin.com/in/danmchu"
+        },
+        {
+          "name": "Steve O'Dea",
+          "role": "COO",
+          "category": "leadership",
+          "source": "https://apptronik.com/company/leadership",
+          "linkedin": "https://www.linkedin.com/in/steveodea"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Technical leadership",
+          "summary": "Co-founder Nick Paine worked on elastic actuators and controls for NASA’s Valkyrie. For Apollo projects, ask which operating tasks require human demonstrations.",
+          "source": "https://apptronik.com/company/leadership"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "mercedes-apollo",
+          "kind": "operator",
+          "author": "Mercedes-Benz",
+          "task": "Production trials · Training Apollo",
+          "summary": "Production staff demonstrated tasks through teleoperation and augmented reality. Mercedes-Benz reports gathering training data in a production environment.",
+          "limit": "The operator also announced an investment in Apptronik. Autonomous throughput is not established.",
+          "source": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html",
+          "date": "2025-03-18",
+          "robot": "Humanoid"
+        }
+      ]
+    },
+    "int_figure_ai": {
+      "people": [
+        {
+          "name": "Brett Adcock",
+          "role": "Founder and CEO in the founding plan",
+          "category": "founder",
+          "source": "https://www.figure.ai/master-plan",
+          "linkedin": "https://www.linkedin.com/in/brettadcock",
+          "period": "May 2022"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "End of the Spartanburg assignment",
+          "summary": "Figure reported in November 2025 that the Figure 02 robots had returned from BMW as the fleet was retired. The company describes an eleven-month assignment. Check the generation and site before using those results in a proposal.",
+          "source": "https://www.figure.ai/news/production-at-bmw"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "bmw-spartanburg",
+          "kind": "operator",
+          "author": "BMW Group",
+          "task": "Spartanburg, South Carolina · Sheet metal handling",
+          "summary": "BMW reports more than 90,000 component moves in about 1,250 hours and identifies early involvement of production IT, safety and logistics teams as essential.",
+          "limit": "These are totals for Figure 02 in a specific pilot. Obtain downtime and exception logs before estimating capacity.",
+          "source": "https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
+          "date": "2026-02-27",
+          "robot": "Humanoid"
+        }
+      ]
+    },
+    "int_robotlab": {
+      "people": [
+        {
+          "name": "Elad Inbar",
+          "role": "Founder and CEO",
+          "category": "founder",
+          "source": "https://www.robotlab.com/about/",
+          "linkedin": "https://www.linkedin.com/in/eladinbar"
+        },
+        {
+          "name": "Justin Bryson",
+          "role": "Director of implementations",
+          "category": "leadership",
+          "source": "https://www.robotlab.com/about/",
+          "linkedin": "https://www.linkedin.com/in/justin-bryson-bb763951"
+        },
+        {
+          "name": "Bryan Holmes",
+          "role": "Director of customer success",
+          "category": "leadership",
+          "source": "https://www.robotlab.com/about/",
+          "linkedin": "https://www.linkedin.com/in/bwh771"
+        },
+        {
+          "name": "Priscilla Eklund",
+          "role": "COO",
+          "category": "leadership",
+          "source": "https://www.robotlab.com/about/",
+          "linkedin": "https://www.linkedin.com/in/priscilla-eklund-17521835"
+        },
+        {
+          "name": "Anna Sandler",
+          "role": "CTO",
+          "category": "leadership",
+          "source": "https://www.robotlab.com/about/"
+        },
+        {
+          "name": "Cedric Vaudel",
+          "role": "VP of sales",
+          "category": "leadership",
+          "source": "https://www.robotlab.com/about/",
+          "linkedin": "https://www.linkedin.com/in/cedric-vaudel"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Contract and support",
+          "summary": "RobotLAB offers outright sales, leasing and a subscription that bundles deployment, training, service and parts. Confirm model eligibility and support coverage at the project site.",
+          "source": "https://www.robotlab.com/"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "anew-cleaning",
+          "kind": "testimonial",
+          "author": "Anew Healthcare · Mark Hastings",
+          "task": "Night cleaning",
+          "summary": "Hastings says quiet overnight cleaning freed up staff time.",
+          "limit": "The provider does not give measured noise levels, hours saved or the number of sites.",
+          "source": "https://www.robotlab.com/",
+          "date": null,
+          "robot": "Cleaning robot"
+        },
+        {
+          "context": "area254-delivery",
+          "kind": "testimonial",
+          "author": "AREA 254 · Jim Lewis",
+          "task": "Food delivery",
+          "summary": "The owner says staff can send several pizzas together while the host stays with the group.",
+          "limit": "The account does not quantify deliveries per hour or interventions.",
+          "source": "https://www.robotlab.com/",
+          "date": null,
+          "robot": "Delivery robot"
+        }
+      ]
+    },
+    "int_asylon_robotics": {
+      "people": [
+        {
+          "name": "Damon Henry",
+          "role": "Co-founder and CEO",
+          "category": "founder",
+          "source": "https://asylonrobotics.com/company/about-us/",
+          "linkedin": "https://www.linkedin.com/in/damonchenry"
+        },
+        {
+          "name": "Adam Mohamed",
+          "role": "Co-founder and CTO",
+          "category": "founder",
+          "source": "https://asylonrobotics.com/company/about-us/",
+          "linkedin": "https://www.linkedin.com/in/adamohamed"
+        },
+        {
+          "name": "Brent McLaughlin",
+          "role": "Co-founder and COO",
+          "category": "founder",
+          "source": "https://asylonrobotics.com/company/about-us/",
+          "linkedin": "https://www.linkedin.com/in/brent-mclaughlin"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Scope of references",
+          "summary": "The cited customer experiences concern security robots and aerial systems. Assess humanoid material handling separately.",
+          "source": "https://gxo.com/news_article/gxo-deploys-high-tech-dronedog-security-system/"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "gxo-clayton",
+          "kind": "operator",
+          "author": "GXO Logistics",
+          "task": "Clayton, Indiana · Site security",
+          "summary": "GXO’s security director describes live video and infrared monitoring for night patrols. The operator reports over 12,000 combined patrol and alarm-response missions.",
+          "limit": "The system combines ground and aerial robots. The total cannot be assigned to DroneDog alone.",
+          "source": "https://gxo.com/news_article/gxo-deploys-high-tech-dronedog-security-system/",
+          "date": "2022-06-08",
+          "robot": "Ground and aerial security"
+        },
+        {
+          "context": "pacwest-security",
+          "kind": "testimonial",
+          "author": "PacWest · Matthew Paschoal",
+          "task": "Security monitoring",
+          "summary": "The security lead credits the integration and live monitoring with cost savings and wider coverage.",
+          "limit": "Asylon selected the testimonial. The cost baseline and reporting period are missing.",
+          "source": "https://asylonrobotics.com/",
+          "date": null,
+          "robot": "Security robotics"
+        },
+        {
+          "context": "kia-inspections",
+          "kind": "testimonial",
+          "author": "Kia Georgia · Ryan Smith",
+          "task": "Georgia, US · Fence inspections",
+          "summary": "Asylon describes weekly aerial inspections of 14.2 miles of fencing. The customer’s security engineer reports lower inspection costs compared with vehicle patrols.",
+          "limit": "The provider published the case. Cost assumptions and independent confirmation of savings are missing.",
+          "source": "https://asylonrobotics.com/resources/case-studies/kia-automated-drone-security-system-case-study/",
+          "date": null,
+          "robot": "Aerial drones"
+        }
+      ]
+    },
+    "int_extend_robotics": {
+      "people": [
+        {
+          "name": "Chang Liu",
+          "role": "Founder and CEO",
+          "category": "founder",
+          "source": "https://www.extendrobotics.com/post/a-year-in-the-life-of-extend-robotics-2025"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Customer survey",
+          "summary": "The company reports positive comments on engineering support and troubleshooting in its own customer survey. The summary does not establish a site-specific service commitment.",
+          "source": "https://www.extendrobotics.com/post/partnership-behind-robotics-innovation-extend-robotics-achieves-8-8-10-customer-satisfaction-score"
+        }
+      ],
+      "accounts": []
+    },
+    "int_zion": {
+      "people": [
+        {
+          "name": "Jim Shaw",
+          "role": "Co-founder and president",
+          "category": "founder",
+          "source": "https://www.thezsg.com/team",
+          "linkedin": "https://www.linkedin.com/in/jim-shaw-zsg"
+        },
+        {
+          "name": "Jordan Frank",
+          "role": "Co-founder and EVP, sales and solutions",
+          "category": "founder",
+          "source": "https://www.thezsg.com/team",
+          "linkedin": "https://www.linkedin.com/in/jordan-frank-02b586ba"
+        },
+        {
+          "name": "Chuck Frank",
+          "role": "Co-founder",
+          "category": "founder",
+          "source": "https://www.thezsg.com/team",
+          "linkedin": "https://www.linkedin.com/in/chuckfrank"
+        },
+        {
+          "name": "Christian Seymour",
+          "role": "Director of engineering",
+          "category": "leadership",
+          "source": "https://www.thezsg.com/team",
+          "linkedin": "https://www.linkedin.com/in/christianseymour"
+        },
+        {
+          "name": "Jen Miller",
+          "role": "Director of project management",
+          "category": "leadership",
+          "source": "https://www.thezsg.com/team"
+        },
+        {
+          "name": "Jennifer Thomas",
+          "role": "Director of business development",
+          "category": "leadership",
+          "source": "https://www.thezsg.com/team"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Warehouse integration",
+          "summary": "Zion lists facility design and software selection alongside goods-to-person and pick-and-place integration. Ask which systems it commissions directly and who supports the interfaces.",
+          "source": "https://www.thezsg.com/solutions"
+        }
+      ],
+      "accounts": []
+    },
+    "int_wiredworkers": {
+      "people": [
+        {
+          "name": "Robbin Mennings",
+          "role": "Founder and CEO",
+          "category": "founder",
+          "source": "https://www.wiredworkers.io/about-us/",
+          "linkedin": "https://nl.linkedin.com/in/robbinmennings-cobots/en"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Factory integration",
+          "summary": "WiredWorkers lists the Netherlands, Belgium and Germany for its automation business. It offers product tests, cell design, acceptance testing and training. Confirm humanoid coverage separately.",
+          "source": "https://www.wiredworkers.io/about-us/"
+        }
+      ],
+      "accounts": []
+    },
+    "int_generation_robots": {
+      "people": [
+        {
+          "name": "Jérôme Laplace",
+          "role": "Founder and CEO of the group at the time of the funding announcement",
+          "category": "founder",
+          "source": "https://www.generationrobots.com/blog/fr/le-groupe-generation-robots-annonce-une-levee-de-fonds-de-3-millions-deuros/",
+          "linkedin": "https://fr.linkedin.com/in/jeromelaplace"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Research integration",
+          "summary": "The KERAAL project assigned mechanical, electronics and human–robot interaction work to the engineering team. Clinical adoption and current service terms require separate evidence.",
+          "source": "https://www.generationrobots.com/blog/fr/cas-client-le-robot-poppy-pour-le-projet-keraal/"
+        }
+      ],
+      "accounts": []
+    },
+    "int_e3r_automation": {
+      "people": [
+        {
+          "name": "Iker Vigo",
+          "role": "CEO identified by the company",
+          "category": "leadership",
+          "source": "https://es.linkedin.com/company/e3r-automation"
+        },
+        {
+          "name": "Johan Guillen",
+          "role": "Company team listing",
+          "category": "team",
+          "source": "https://es.linkedin.com/company/e3r-automation",
+          "linkedin": "https://es.linkedin.com/in/johan-guillen-0a9b79172/en",
+          "period": "Role and dates not stated"
+        },
+        {
+          "name": "Manel Díaz Riera",
+          "role": "Company team listing",
+          "category": "team",
+          "source": "https://es.linkedin.com/company/e3r-automation",
+          "linkedin": "https://es.linkedin.com/in/manel-diaz",
+          "period": "Role and dates not stated"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Intralogistics",
+          "summary": "E3R describes a software layer for coordinating multiple robot technologies. Ask for the exact fleet, warehouse system and recovery procedures demonstrated at a customer site.",
+          "source": "https://es.linkedin.com/company/e3r-automation"
+        }
+      ],
+      "accounts": []
+    },
+    "int_bleu": {
+      "people": [
+        {
+          "name": "Benoît Berkoukchi",
+          "role": "Co-founder",
+          "category": "founder",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/beno%C3%AEt-berkoukchi-539a4b11b"
+        },
+        {
+          "name": "Serena Ivaldi",
+          "role": "Co-founder",
+          "category": "founder",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/serenaivaldi"
+        },
+        {
+          "name": "Jean-Baptiste Mouret",
+          "role": "Co-founder",
+          "category": "founder",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/jean-baptiste-mouret-6333331"
+        },
+        {
+          "name": "Côme Perrot",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/c%C3%B4me-perrot",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "Hippolyte Henry",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/hippolyte-henry-902682195",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "Waldez Gomes",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/waldezgomes",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "Ahamed Mohamed",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/ahamedmohamed",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "Roman Klokov",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/rklokov",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "José Mendes Filho",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://fr.linkedin.com/in/mendesfilho",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "Alexandros Paraschos",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "linkedin": "https://de.linkedin.com/in/alexandros-paraschos-b6052835",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "Sébastien Dignoire",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "period": "Assignment to a specific site unconfirmed"
+        },
+        {
+          "name": "Mathilde Molavi",
+          "role": "Listed on the company team page",
+          "category": "team",
+          "source": "https://bleu-robotics.com/index",
+          "period": "Assignment to a specific site unconfirmed"
+        }
+      ],
+      "briefs": [
+        {
+          "label": "Software role",
+          "summary": "Bleu develops robot learning software. Novares identifies Innov8 as the integrator in Seseña. Ask who retrains and validates a changed task after handover.",
+          "source": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/"
+        }
+      ],
+      "accounts": [
+        {
+          "context": "novares-sesena",
+          "kind": "operator",
+          "author": "Novares",
+          "task": "Seseña, Spain · Task learning",
+          "summary": "Novares reports 11 minutes of demonstration for the first task and attributes the learning software to Bleu.",
+          "limit": "Same trial as Innov8. Demonstration time excludes full integration and validation.",
+          "source": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+          "date": "2026-11-17",
+          "robot": "Humanoid"
+        }
+      ]
+    },
+    "int_ml_humanoids": {
+      "people": [],
+      "briefs": [
+        {
+          "label": "Founding organisations",
+          "summary": "Vicomtech and Grupo Unceta established the company to adapt humanoids and collaborative robots for industry. The October 2026 announcement includes plans for integration, maintenance and upgrades.",
+          "source": "https://www.vicomtech.org/en/news/detail/654_vicomtech-and-grupo-unceta-establish-ml-humanoids-to-bring-humanoid-robotics-to-industry"
+        }
+      ],
+      "accounts": []
+    },
+    "int_probot": {
+      "people": [],
+      "briefs": [
+        {
+          "label": "Operating locations",
+          "summary": "Probot lists its office in Oulu and a hall in Kempele, Finland. Confirm availability of a technician for the requested platform at the destination site.",
+          "source": "https://probot.fi/en/contact"
+        }
+      ],
+      "accounts": []
+    }
+  }
+}
