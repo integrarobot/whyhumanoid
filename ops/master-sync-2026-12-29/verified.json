@@ -41,9 +41,9 @@
   "Grok": {
     "last_seq": 328,
     "complete_prose_items_reviewed": 8,
-    "paired_attachments_still_pending": true,
     "existing_assessment_ids_preserved": true,
-    "editorial_status_untouched": true
+    "editorial_status_untouched": true,
+    "attachment_basis": "Initial sync reported pending paired attachments. This review used the complete observed prose and authentic source reviews; no attachment bytes or hashes invented."
   },
   "AIM": {
     "live_portals": 6,
