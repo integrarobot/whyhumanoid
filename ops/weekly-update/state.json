@@ -10549,7 +10549,7 @@
         "previousPreserved": true,
         "masterWritten": false
       },
-      "next": "No further write or import. Keep Hangzhou and Jianggao separate. Manufacturer attribution is unresolved in Jianggao.",
+      "next": "Completed. Keep the two sites separate. The Jianggao report does not name a manufacturer for the fleet. No supplier attribution or further write is planned.",
       "write_receipt": {
         "plan_id": "WP-20261229-robotera-china-post-01",
         "main": "281a7a2b8e9a5681c85aa094ec848d79b50bcd97",
@@ -10618,7 +10618,14 @@
         "added_records": 6,
         "new_cases": 1,
         "history": 52462042349,
-        "added_milestones": 2
+        "added_milestones": 2,
+        "follow_up": {
+          "pr": 1183,
+          "change": "The Jianggao page now states that the same China Post report covers pilot and routine use. No evidence rows changed.",
+          "pages": 52477939782,
+          "checked_at": "2026-12-29T08:06:26.649402+00:00",
+          "web_api_mcp_verified": true
+        }
       }
     },
     {
@@ -10737,7 +10744,8 @@
         "added_records": 20,
         "new_cases": 17,
         "history": 52472275065,
-        "added_milestones": 1
+        "added_milestones": 1,
+        "additional_page_clarification": "The same release clarified the display of the Jianggao phases from the earlier China Post release. No additional deployment or milestone."
       }
     }
   ]
