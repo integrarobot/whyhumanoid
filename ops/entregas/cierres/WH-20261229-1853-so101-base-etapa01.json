@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261229-1853-so101-base-etapa01",
+  "tarea": "WH-SO101-20261229: módulo de montaje de la base del seguidor SO-101 (etapa 01) en /other-robots/so-arm101/#build, en PR en borrador para revisión",
+  "origen": "Javier",
+  "fecha": "2026-12-29T18:53:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude Code",
+  "cambios": [
+    "Se conserva sin cambios el commit de entrega 728c59aa13 y se añade una revisión: orden de montaje según la guía de LeRobot (servo con cuatro M2×6, soporte con dos M2×6 y bocinas con un M3×6), sin llegar al hombro.",
+    "Las cinco familias se leen sin JavaScript, con función, dependencias, material y proceso, preguntas de capacidad e inspección, fuentes y enlaces a Components.",
+    "La estimación de filamento es opcional y no bloquea el subtotal; las fechas futuras, los precios no válidos y los datos a medias se rechazan.",
+    "Nueva comprobación en navegador tools/verify-so101.mjs con la CSP de producción, añadida a CI junto a la prueba estática."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1201"
+    },
+    {
+      "etiqueta": "CI de la revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/52574748208"
+    }
+  ],
+  "despliegue": [
+    "Sin fusión ni despliegue. PR 1201 en borrador contra main; la revisión 7a73f0e634 pasó CI en la ejecución 52574748208."
+  ],
+  "verificaciones": [
+    "59 de 59 comprobaciones en navegador local con la CSP general: dos entradas, lectura sin JavaScript, montaje, deshacer, reinicio, experimento (100 mm y 90°: x 0, y 100, arco 157,08 mm), datos no válidos y parciales, cuestionario, descargas, 360 y 1366 px.",
+    "build-pages, build-site y build-app sin diferencias; test-so101-build, test-other-robots y test-nav-icons en verde; el script en línea ejecutable no cambia y su hash está en la política."
+  ],
+  "pendientes": [
+    "No se pudieron releer las fuentes externas (GitHub de TheRobotStudio, LeRobot y Kitsmith) ni ejecutar check-csp.mjs: la red del entorno solo permite api.cloudflare.com y bloquea npm. El orden y las relaciones de engranaje se basan en el conocimiento previo de la guía y deben cotejarse."
+  ],
+  "siguiente_accion": "Codex y Javier revisan el PR 1201 y cotejan las fuentes; las etapas de hombro, codo, muñeca y pinza esperan esa revisión."
+}
