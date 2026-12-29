@@ -244,7 +244,145 @@ test('generated page: static measured example, no inline scripts and the lab reg
   assert.match(html, /Recorded simulation/);
   const inline = (h) => (h.match(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/g) ?? []).length;
   assert.equal(inline(html), inline(read('simulators/labs/rapier/index.html')), 'no inline script beyond the shared shell');
-  for (const banned of ['—', 'crucial', 'guarantee', 'certified', 'proven']) assert.ok(!html.toLowerCase().includes(banned), banned);
+  for (const banned of ['—', 'crucial', 'guarantee', 'certif', ' roi ', 'proven']) assert.ok(!html.toLowerCase().includes(banned), banned);
   const sitemap = read('sitemap.xml');
   assert.ok(sitemap.includes('/simulators/labs/robot-agent-lab/'));
+});
+
+// ---------------------------------------------------------------- M2: bridge, suite, brief, editor contract
+const { createBridge, LIMITS } = await import('./robot-agent-bridge.mjs');
+const suite = await import('../simulators/assets/robot-agent-lab/suite.js');
+const { buildBrief } = await import('../simulators/assets/robot-agent-lab/brief.js');
+const send = (b, msg) => b.handle(typeof msg === 'string' ? msg : JSON.stringify(msg));
+const START = { op: 'start', task: 'grip', case: 'hidden', actor: { type: 'rule', name: 'Bridge test', version: '1' } };
+
+test('bridge: observations never carry friction, seed or task id; finish reveals them', async () => {
+  const e = countingEngine();
+  const b = createBridge({ engine: e, seed: 4242 });
+  const started = await send(b, START);
+  assert.equal(started.ok, true);
+  const leak = (o) => { const t = JSON.stringify(o); for (const k of ['friction', 'seed', 'taskId', 'task_', '4242', String(grip.sampleFriction(4242))]) assert.ok(!t.includes(k), `observation leaks ${k}: ${t.slice(0, 120)}`); };
+  leak(started.observation);
+  const a = await send(b, { op: 'act', index: 0, action: { forceN: 12 } });
+  assert.equal(a.ok, true); leak(a.observation); leak(a.attempt);
+  leak((await send(b, { op: 'observe' })).observation);
+  const f = await send(b, { op: 'finish', report: { note: 'x' } });
+  assert.equal(f.episode.revealed.friction, grip.sampleFriction(4242));
+  assert.equal(f.episode.task.seed, 4242);
+  assert.equal(e.calls, 1);
+  assert.equal((await send(b, { op: 'observe' })).code, 'episode_ended');
+});
+
+test('bridge: rejects code, unknown ops and fields, bad JSON, oversize lines, a second session and too many messages', async () => {
+  const e = countingEngine();
+  const b = createBridge({ engine: e, seed: 1 });
+  assert.equal((await send(b, 'not json')).code, 'invalid_json');
+  assert.equal((await send(b, { op: 'exec', code: 'process.exit()' })).code, 'unsupported_op');
+  assert.equal((await send(b, { op: 'observe' })).code, 'not_started');
+  assert.equal((await send(b, { ...START, endpoint: 'https://example.com' })).code, 'unsupported_field');
+  assert.equal((await send(b, { ...START, actor: { ...START.actor, prompt: 'hi' } })).code, 'private_field');
+  assert.equal((await send(b, START)).ok, true);
+  assert.equal((await send(b, START)).code, 'session_limit');
+  assert.equal((await send(b, { op: 'act', index: 0, action: { forceN: 'require("fs")' } })).code, 'invalid_number');
+  assert.equal((await send(b, { op: 'act', index: 0, action: { forceN: 12, script: 1 } })).code, 'unsupported_action');
+  assert.equal((await send(b, { op: 'act', index: 1, action: { forceN: 12 } })).code, 'out_of_order');
+  assert.equal((await send(b, JSON.stringify({ op: 'observe' }) + ' '.repeat(LIMITS.lineBytes))).code, 'too_large');
+  assert.equal(e.calls, 0);
+  for (let k = 0; k < LIMITS.messages; k++) await send(b, { op: 'observe' });
+  assert.equal((await send(b, { op: 'observe' })).code, 'message_limit');
+});
+
+test('bridge: the committed Claude episode verifies, and its decisions came from observations only', async () => {
+  const text = read('simulators/assets/robot-agent-lab/fixtures/grip-claude-bridge.json');
+  assert.equal(text, read('ops/simulators/robot-agent-lab/claude-grip-2026-12-29/episode.json'));
+  const e = countingEngine();
+  const r = await C.verifyEpisode(text, { adapters: { grip: grip.adapter }, engines: { grip: e } });
+  assert.equal(r.status, 'completed', r.problems.join('; '));
+  assert.equal(e.calls, 3);
+  assert.deepEqual(r.episode.outcome.forcesTriedN, [12, 16, 15]);
+  assert.equal(r.episode.actor.identity, 'self-reported');
+  assert.equal(r.episode.revealed.friction, grip.sampleFriction(r.episode.task.seed));
+  // The transcript's observation lines carry no hidden value; only the final line reveals it.
+  const out = read('ops/simulators/robot-agent-lab/claude-grip-2026-12-29/bridge-output.jsonl').trim().split('\n');
+  const input = read('ops/simulators/robot-agent-lab/claude-grip-2026-12-29/bridge-input.jsonl').trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(input.map((m) => m.op), ['start', 'act', 'act', 'act', 'finish']);
+  for (const line of out.slice(0, -1)) for (const k of ['friction', '"seed"', 'taskId']) assert.ok(!line.includes(k), `bridge output leaked ${k}`);
+});
+
+test('suite: the specification fixes the cases before measuring, and the results file matches it', () => {
+  const fx = JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-suite-v1.json'));
+  const cases = suite.suiteCases();
+  assert.equal(cases.length, 30);
+  assert.deepEqual(fx.suite, JSON.parse(JSON.stringify(suite.GRIP_SUITE)));
+  cases.forEach((c, k) => {
+    assert.equal(fx.cases[k].caseId, c.caseId); assert.equal(fx.cases[k].taskId, c.task.id);
+    const band = suite.GRIP_SUITE.strata.find((s) => s.id === c.stratum).friction;
+    assert.ok(c.task.hidden.friction >= band[0] && c.task.hidden.friction <= band[1], `${c.caseId} friction in band`);
+    assert.ok(c.task.params.massKg >= 0.2 && c.task.params.massKg <= 1.2 && c.task.params.offsetMm >= 0 && c.task.params.offsetMm <= 40);
+  });
+  assert.deepEqual(suite.suiteCases().map((c) => c.task.id), cases.map((c) => c.task.id), 'deterministic');
+  // Feasible and infeasible cases are both present, decided by the sweep; summaries add up.
+  const s = fx.summary;
+  assert.ok(s.feasible.cases > 0 && s.infeasible.cases > 0);
+  assert.equal(s.feasible.cases + s.infeasible.cases, 30);
+  for (const c of fx.cases) {
+    assert.equal(c.passingForcesN.length > 0, c.feasible);
+    for (const sid of ['fixed-10', 'interval']) {
+      const r = c.strategies[sid];
+      assert.equal(new Set(r.forces).size, r.forces.length, 'no repeated forces');
+      assert.ok(r.forces.length <= 3);
+      if (r.success) assert.ok(c.passingForcesN.includes(r.bestForceN), 'a reported hold agrees with the sweep');
+      if (!c.feasible) assert.equal(r.success, false);
+    }
+  }
+  assert.equal(s.feasible.interval.successes, 15);
+});
+
+test('suite: a missing run stays missing, an incomplete pair stays visible and nothing is filled in', () => {
+  const cases = suite.suiteCases().slice(0, 2);
+  const rows = [{ caseId: cases[0].caseId, stratum: cases[0].stratum, taskId: cases[0].task.id, inputs: {}, sweep: Array.from({ length: 16 }, (_, k) => ({ forceN: k + 1, pass: k >= 11 })),
+    runs: { 'fixed-10': { status: 'completed', forces: [10], outcome: { attemptsUsed: 1, success: false, bestSuccessfulForceN: null, failures: 1 }, simulatedS: 3 } } }];
+  const r = suite.summarise(suite.GRIP_SUITE, cases, rows);
+  assert.equal(r.cases[0].strategies.interval.missing, true);
+  assert.equal(r.cases[0].complete, false);
+  assert.equal(r.cases[0].lowestFeasibleN, 12);
+  assert.equal(r.cases[1].sweepDone, false);
+  assert.equal(r.cases[1].feasible, null);
+  assert.deepEqual(r.summary.incompletePairs, [cases[0].caseId, cases[1].caseId]);
+  assert.deepEqual(r.summary.missingSweeps, [cases[1].caseId]);
+  assert.equal(r.summary.all.interval.runs, 0);
+});
+
+test('suite: cancelling stops the batch and reports the rest missing', async () => {
+  const ctl = new AbortController();
+  const e = countingEngine();
+  let seen = 0;
+  const r = await suite.runSuite({ engine: e, signal: ctl.signal, clock: fixedClock(), onProgress: () => { if (++seen === 3) ctl.abort(); } });
+  assert.ok(e.calls < 40, `stopped early (${e.calls} engine calls)`);
+  assert.ok(r.summary.incompletePairs.length >= 29);
+});
+
+test('supplier brief: purpose, configuration, trials, denominators, failures, procedure, limits and pilot questions', () => {
+  const ep = JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-claude-bridge.json'));
+  const { text, structured } = buildBrief(ep.task, { kind: 'session', episode: ep });
+  for (const h of ['Purpose:', 'Configuration', 'Trials', 'Measurement procedure', 'Denominators: attempts 3, holds 1, cases 1', 'Failures kept in the record', 'Limits', 'Questions for a physical pilot']) assert.ok(text.includes(h), h);
+  for (const k of ['purpose', 'configuration', 'trials', 'denominators', 'failures', 'measurementProcedure', 'limits', 'physicalPilotQuestions']) assert.ok(structured[k], k);
+  assert.equal(structured.failures.length, 2);
+  const lower = text.toLowerCase();
+  for (const banned of ['—', 'crucial', 'guarantee', 'certif', ' roi', 'proven']) assert.ok(!lower.includes(banned), banned);
+  const sx = JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-suite-v1.json'));
+  const sb = buildBrief(task, { kind: 'suite', suite: sx });
+  assert.ok(sb.text.includes('cases 30') && sb.text.includes('feasibleBySweep 15'));
+  assert.ok(sb.text.includes('seed 20261229'));
+});
+
+test('editor contract: every edited value is validated, and a saved task reloads to the same revision', () => {
+  const ok = C.makeTask(grip.adapter, { ...grip.REFERENCE, title: 'Mine', caseId: 'custom', massKg: 0.75, liftMm: 150.5, windowS: 0.25 });
+  assert.equal(C.checkTask(grip.adapter, JSON.parse(JSON.stringify(ok))).id, ok.id);
+  assert.notEqual(ok.id, task.id);
+  assert.equal(ok.acceptance.windowSamples, 61);
+  for (const bad of [{ massKg: 0.7505 }, { massKg: 3 }, { offsetMm: 1.5 }, { friction: 0.231 }, { forceMin: 9, forceMax: 9 }, { attempts: 0 }, { liftMm: 180 }, { contactN: 0 }, { windowS: 0.3 }, { title: '' }, { seed: -1 }])
+    assert.throws(() => C.makeTask(grip.adapter, { ...grip.REFERENCE, ...bad }), (e) => e.code === 'invalid_task', JSON.stringify(bad));
+  const edited = { ...JSON.parse(JSON.stringify(ok)), acceptance: { ...ok.acceptance, liftMm: 151 } };
+  assert.throws(() => C.checkTask(grip.adapter, edited), (e) => e.code === 'stale_task');
 });

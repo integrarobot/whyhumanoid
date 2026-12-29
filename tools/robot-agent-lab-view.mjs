@@ -11,9 +11,11 @@ const signed = (n) => `${n.toFixed(3)} mm`;
 const N = (n) => `${n.toFixed(3)} N`;
 
 export const gripFixture = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-reference.json'));
+export const suiteFixture = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-suite-v1.json'));
+export const claudeEpisode = () => JSON.parse(read('simulators/assets/robot-agent-lab/fixtures/grip-claude-bridge.json'));
 
 // Sections in page order. Only sections that exist are linked.
-const PATHS = [['watch', 'Watch an agent'], ['try', 'Try it yourself'], ['method', 'Method and limits']];
+const PATHS = [['watch', 'Watch an agent'], ['try', 'Try it yourself'], ['compare', 'Compare agents'], ['create', 'Create a task'], ['evaluate', 'Evaluate a deployment'], ['bridge', 'Offline bridge'], ['method', 'Method and limits']];
 export const renderPaths = () => `<nav class="ral-paths" aria-label="Robot Agent Lab paths">${PATHS.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>`;
 
 const verdict = (v) => `<span class="${v.pass ? 'ral-pass' : 'ral-fail'}">${v.pass ? '✓ Held' : '✗ Not held'}</span>`;
@@ -30,7 +32,7 @@ export function renderEpisodeTable(ep, { caption } = {}) {
 <p class="ral-meta">${actorLine(ep.actor)}. ${ep.outcome.success ? `Lowest successful force it tried: ${ep.outcome.bestSuccessfulForceN} N, in ${ep.outcome.attemptsUsed} attempt${ep.outcome.attemptsUsed === 1 ? '' : 's'}.` : `No hold in ${ep.outcome.attemptsUsed} attempt${ep.outcome.attemptsUsed === 1 ? '' : 's'}.`} Revealed after the episode: friction ${ep.revealed.friction} on ${esc(ep.revealed.appliesTo)}. Episode <code>${esc(ep.id)}</code>.</p>`;
 }
 
-function watchSection(fx) {
+function watchSection(fx, claude) {
   const { codex, fixed, interval } = fx.episodes;
   return `<section class="ral-section" id="watch" aria-labelledby="watch-title" data-ral-watch>
 <h2 id="watch-title">Watch an agent</h2>
@@ -44,6 +46,9 @@ ${renderEpisodeTable(fixed, { caption: 'Fixed 10 N rule' })}
 <p>Interval search: middle first, the maximum after a failure, then halve the gap. A heuristic that assumes more force never loses the hold; that is not verified. On this case it chooses the same three forces as Codex.</p>
 ${renderEpisodeTable(interval, { caption: 'Interval search' })}
 </details>
+<h3>Live model decisions through the offline bridge: Claude, a new hidden case</h3>
+<p>Claude drove one episode through the <a href="#bridge">offline bridge</a> on 29 December 2026, one observation at a time, on a case whose friction was drawn from a random seed. Two of its three attempts failed; they stay in the record. Identity is self-reported and the separation was not enforced: Claude wrote this lab in the same session and could have read the process. The full episode, with every action and measurement in order: <a href="/simulators/assets/robot-agent-lab/fixtures/grip-claude-bridge.json">grip-claude-bridge.json</a>.</p>
+${renderEpisodeTable(claude, { caption: 'Claude · live decisions through the bridge, outcomes recomputed' })}
 <div class="ral-watch-live" data-ral-watch-live hidden></div>
 </section>`;
 }
@@ -65,7 +70,7 @@ function methodSection(fx) {
 <h3>Times</h3>
 <p>Simulated time is the 3.0 s trial. Playback speed only changes how fast you watch it. Engine wall time is measured in your browser for fresh runs and is not recorded for the fixtures.</p>
 <h3>Limits</h3>
-<p>One rigid cube, two guided jaws and a programmed lift in a Rapier 3D simulation. Friction is one model coefficient, not a measured surface; there is no pad deformation, wear, sensing or actuator model beyond the closing force. A simulated hold is not a gripper rating, a supplier result or a safety, throughput or reliability claim. Keeping hidden inputs out of an actor's observation is local separation for teaching, not tamper-proof certification.</p>
+<p>One rigid cube, two guided jaws and a programmed lift in a Rapier 3D simulation. Friction is one model coefficient, not a measured surface; there is no pad deformation, wear, sensing or actuator model beyond the closing force. A simulated hold is not a gripper rating, a supplier result or a safety, throughput or reliability claim. Keeping hidden inputs out of an actor's observation is local separation for teaching, not a tamper-proof evaluation.</p>
 <h3>Reproduce</h3>
 <pre><code>node --no-warnings tools/robot-agent-lab.mjs --check
 node --no-warnings tools/robot-agent-lab.mjs sweep --mass 0.5 --friction 0.23 --offset 0</code></pre>
@@ -73,7 +78,65 @@ node --no-warnings tools/robot-agent-lab.mjs sweep --mass 0.5 --friction 0.23 --
 </section>`;
 }
 
+const STRATEGIES = {
+  'fixed-10': { label: 'Fixed 10 N', type: 'deterministic rule', observes: 'nothing; one attempt, since a repeat is the identical trial' },
+  interval: { label: 'Interval search', type: 'deterministic rule', observes: 'its own earlier forces and verdicts' },
+};
+const pct = (a, b) => (b ? `${a} of ${b}` : 'none');
+
+function compareSection(sx) {
+  const s = sx.summary, spec = sx.suite, [A, B] = spec.strategies;
+  const groupRow = (label, g) => `<tr><th scope="row">${label}</th><td>${g.cases}</td>${spec.strategies.map((sid) => `<td>${pct(g[sid].successes, g[sid].runs)}</td><td>${g[sid].attempts}</td><td>${g[sid].failures}</td><td>${g[sid].atLowestFeasible}</td>`).join('')}</tr>`;
+  const caseRow = (c) => `<tr><th scope="row">${esc(c.caseId.replace('grip-suite-v1-', ''))}</th><td>${esc(c.stratum.replace('-friction', ''))}</td><td>${c.inputs.massKg.toFixed(3)}</td><td>${c.inputs.offsetMm}</td><td>${c.inputs.friction.toFixed(2)}</td><td>${c.feasible ? `${c.lowestFeasibleN} N` : 'none'}</td>${spec.strategies.map((sid) => { const r = c.strategies[sid]; return r.missing ? '<td colspan="3">missing</td>' : `<td>${r.forces.join(', ')}</td><td>${r.success ? `✓ ${r.bestForceN} N` : '✗'}</td><td>${r.gapToLowestFeasibleN ?? 'n/a'}</td>`; }).join('')}<td>${c.paired ? (c.paired.bestForceBminusA ?? 'n/a') : 'incomplete'}</td></tr>`;
+  return `<section class="ral-section" id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">Compare agents</h2>
+<p>Two strategies, each run once on the same ${s.all.cases} cases, with the same budget and the same evaluator. Both are deterministic rules written for this lab; neither is a language model. The suite is separate from the tutorial case and was specified before any result was computed.</p>
+<div class="ral-scroll"><table class="ral-table"><caption>Strategies</caption><thead><tr><th scope="col">Strategy</th><th scope="col">Type</th><th scope="col">Version</th><th scope="col">Observes</th><th scope="col">Budget</th><th scope="col">Sample</th></tr></thead><tbody>${spec.strategies.map((sid) => { const run = sx.cases.find((c) => !c.strategies[sid].missing); const st = STRATEGIES[sid]; return `<tr><th scope="row">${esc(st.label)}</th><td>${st.type}</td><td>1.0.0</td><td>${esc(st.observes)}</td><td>${spec.caps.attempts} attempts, ${spec.caps.forceN.join(' to ')} N, no repeats</td><td>${s.all[sid].runs} cases${run ? '' : ''}</td></tr>`; }).join('')}</tbody></table></div>
+<h3>Suite ${esc(spec.id)} ${esc(spec.version)}</h3>
+<p>Seed ${spec.seed}. ${spec.strata.map((x) => `${x.count} cases with friction ${x.friction[0]} to ${x.friction[1]}`).join(', ')}; mass ${spec.sampling.massKg[0]} to ${spec.sampling.massKg[1]} kg (three decimals), grasp offset ${spec.sampling.offsetMm[0]} to ${spec.sampling.offsetMm[1]} mm (whole). ${esc(spec.acceptance.replace(/^lab rule/, "Lab rule"))}. A separate sweep of all 16 forces per case decides which cases can be held at all; its answers never reach a strategy.</p>
+<div class="ral-scroll"><table class="ral-table"><caption>Results by feasibility (from the sweep)</caption><thead><tr><th scope="col" rowspan="2">Cases</th><th scope="col" rowspan="2">n</th>${spec.strategies.map((sid) => `<th scope="colgroup" colspan="4">${esc(STRATEGIES[sid].label)}</th>`).join('')}</tr><tr>${spec.strategies.map(() => '<th scope="col">Held</th><th scope="col">Attempts</th><th scope="col">Failed attempts</th><th scope="col">At lowest feasible force</th>').join('')}</tr></thead><tbody>${groupRow('Feasible', s.feasible)}${groupRow('Infeasible', s.infeasible)}${groupRow('All', s.all)}</tbody></table></div>
+<p>On the ${s.feasible.cases} feasible cases, interval search held every time and fixed 10 N held ${s.feasible[A].successes}. Interval search spends more attempts: ${s.all[B].attempts} against ${s.all[A].attempts}. Neither reliably finds the lowest feasible force; interval search lands on it in ${s.feasible[B].atLowestFeasible} of ${s.feasible.cases}. On the ${s.infeasible.cases} infeasible cases nothing from 1 to 16 N holds, so both fail, as they must. Incomplete pairs: ${s.incompletePairs.length ? esc(s.incompletePairs.join(', ')) : 'none'}. Cases where more force did not always keep the hold: ${s.nonMonotone.length ? esc(s.nonMonotone.join(', ')) : 'none in this suite'}, so here interval search is consistent with the sweep; that is not a proof for other cases.</p>
+<details><summary>Every case, with paired differences</summary>
+<div class="ral-scroll"><table class="ral-table ral-dense"><caption>Gap is the best successful force minus the lowest feasible force, in N. Difference is interval minus fixed best force, when both held.</caption><thead><tr><th scope="col">Case</th><th scope="col">Friction band</th><th scope="col">Mass kg</th><th scope="col">Offset mm</th><th scope="col">Friction</th><th scope="col">Lowest feasible</th>${spec.strategies.map((sid) => `<th scope="col">${esc(STRATEGIES[sid].label)} forces</th><th scope="col">Held</th><th scope="col">Gap</th>`).join('')}<th scope="col">Difference</th></tr></thead><tbody>${sx.cases.map(caseRow).join('')}</tbody></table></div></details>
+<p class="ral-meta">Engine: ${esc(sx.engine.build)}. Results file: <a href="/simulators/assets/robot-agent-lab/fixtures/grip-suite-v1.json">grip-suite-v1.json</a>, recomputed by <code>node --no-warnings tools/robot-agent-lab.mjs --check --suite</code>. Wall times are not stored; cost and tokens do not apply to rules and are not estimated.</p>
+<div class="ral-live" data-ral-compare-live hidden></div>
+</section>`;
+}
+
+function createSection() {
+  return `<section class="ral-section" id="create" aria-labelledby="create-title">
+<h2 id="create-title">Create a task</h2>
+<p>A constrained editor for the grip template: cube mass, grasp offset, friction (fixed or drawn from a seed and hidden), force range, attempts and the acceptance rule. Every value is checked against its unit and range. The task gets a revision id from its content: change any rule or input and it becomes a new revision, and results for the old one are marked stale. No code is accepted or run.</p>
+<div class="ral-live" data-ral-create-live hidden></div>
+<p class="ral-js-only">The editor needs JavaScript.</p>
+</section>`;
+}
+
+function evaluateSection(fx) {
+  return `<section class="ral-section" id="evaluate" aria-labelledby="evaluate-title">
+<h2 id="evaluate-title">Evaluate a deployment</h2>
+<p>Turn a simulated test into the questions a supplier must answer with the real gripper: purpose, configuration, trials, denominators, failures, measurement procedure, limits and physical pilot questions. The brief is generated in your browser from the results on screen, in English, as plain text and as structured JSON.</p>
+<div class="ral-live" data-ral-evaluate-live hidden></div>
+<p>To plan a pilot, open the <a href="/deployment-planner/">Deployment Planner guide</a> or your <a href="/planner/">Planner</a> and paste the brief where you keep the case's requirements. Nothing is sent to Planner from this page. For how results are read and when they are not comparable, see the <a href="/benchmarks/#atlas-method">Benchmarks method</a>; this lab does not write to the benchmark catalogue.</p>
+</section>`;
+}
+
+function bridgeSection() {
+  return `<section class="ral-section" id="bridge" aria-labelledby="bridge-title">
+<h2 id="bridge-title">Offline bridge for your own agent</h2>
+<p>Run an episode from your own program, offline, through JSON lines on standard input and output. Four operations: <code>start</code>, <code>observe</code>, <code>act</code> and <code>finish</code>. Actions are whole-newton forces only. The bridge accepts no code, shell input, model endpoint, upload or robot connection, and makes no network call. Observations never include the hidden friction, the seed or the task id; the episode file reveals them at the end. Limits: one episode per process, 40 messages, 4 KB per line.</p>
+<pre><code>printf '%s\n' \
+ '{"op":"start","task":"grip","case":"hidden","actor":{"type":"rule","name":"My rule","version":"1"}}' \
+ '{"op":"act","index":0,"action":{"forceN":12}}' \
+ '{"op":"finish"}' \
+ | node --no-warnings tools/robot-agent-bridge.mjs --out episode.json
+node --no-warnings tools/robot-agent-bridge.mjs verify episode.json
+node --no-warnings tools/robot-agent-bridge.mjs compare a.json --vs b.json</code></pre>
+<p>Import verifies size (2 MB), schema, versions, task revision and engine build, then recomputes every attempt; a recorded verdict that disagrees is replaced. An actor's name and type are self-reported unless you can verify them yourself. Do not put prompts, credentials, personal data or reasoning in an actor's fields; the import rejects the common ones.</p>
+</section>`;
+}
+
 export function renderStatic() {
   const fx = gripFixture();
-  return `${watchSection(fx)}\n${methodSection(fx)}`;
+  return [watchSection(fx, claudeEpisode()), compareSection(suiteFixture()), createSection(), evaluateSection(fx), bridgeSection(), methodSection(fx)].join('\n');
 }

@@ -5,6 +5,7 @@ import * as grip from './grip.js';
 import { expand, indexAt } from './replay.js';
 import { describeGrip, workerEngine } from './engines.js';
 import { mountPaths } from './paths.js';
+import { mountStudio } from './studio.js';
 
 const root = document.querySelector('[data-agent-lab]');
 const q = (s) => document.querySelector(s);
@@ -206,6 +207,7 @@ function endSession() {
   ui.tryStatus.textContent = `Session ended after ${o.attemptsUsed} attempt${o.attemptsUsed === 1 ? '' : 's'}. ${o.success ? `Lowest successful force you tried: ${o.bestSuccessfulForceN} N.` : 'No hold within the budget.'} Hidden friction was ${h.friction} on ${h.appliesTo}${s.task.seed !== null ? ` (seed ${s.task.seed})` : ''}. The lowest force you tried that held is not necessarily the lowest that works.`;
   ui.attempt.disabled = true; ui.finish.disabled = true;
   renderLog(); renderDownloads();
+  root.dispatchEvent(new CustomEvent('ral:session', { detail: ep }));
 }
 ui.finish.addEventListener('click', endSession);
 ui.attempt.addEventListener('click', async () => {
@@ -294,6 +296,7 @@ async function start() {
   }
   newSession();
   mountPaths({ fixture: state.fixture, task: state.task, engine, engineProblem: () => state.engineProblem });
+  mountStudio({ fixture: state.fixture, engine, engineProblem: () => state.engineProblem, root });
   setTimeout(followHash, 0);
 }
 start();

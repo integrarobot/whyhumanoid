@@ -3,10 +3,12 @@
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const mm = (n) => `${n < 0 && n > -0.5 ? '≈0' : n.toFixed(2)} mm`;
 
-export function mountPaths({ fixture }) {
+export async function mountPaths({ fixture }) {
+  const claude = await fetch(new URL('./fixtures/grip-claude-bridge.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const host = document.querySelector('[data-ral-watch-live]');
   if (!host || !fixture) return;
   const episodes = [['codex', 'Codex · recorded decisions'], ['fixed', 'Fixed 10 N rule'], ['interval', 'Interval search']].map(([k, label]) => ({ k, label, ep: fixture.episodes[k] }));
+  if (claude) episodes.splice(1, 0, { k: 'claude', label: 'Claude · live decisions, hidden case', ep: claude });
   host.innerHTML = `<h3>Step through an episode</h3><div class="ral-row"><label>Episode<select data-watch-ep>${episodes.map((e) => `<option value="${e.k}">${esc(e.label)}</option>`).join('')}</select></label><button type="button" data-watch-prev>Previous decision</button><button type="button" data-watch-next>Next decision</button></div><div class="ral-card" data-watch-card aria-live="polite"></div>`;
   host.hidden = false;
   const sel = host.querySelector('[data-watch-ep]'), card = host.querySelector('[data-watch-card]');

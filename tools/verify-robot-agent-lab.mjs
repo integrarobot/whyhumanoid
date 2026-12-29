@@ -9,6 +9,7 @@ import { readFileSync, createReadStream, existsSync, statSync, mkdirSync } from 
 import { join, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
+const require = createRequire(import.meta.url);
 
 const repo = fileURLToPath(new URL('../', import.meta.url)).replace(/\/$/, '');
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
@@ -162,7 +163,7 @@ for (const width of [320, 390, 1280, 1440]) {
 {
   const { page, context } = await open({ js: false });
   const body = await page.locator('main').textContent();
-  check(/148\.01 mm/.test(body) && /179\.22 mm/.test(body) && /Codex/.test(body) && /Method and limits/.test(body) && /needs JavaScript/.test(body), 'no JavaScript: measured example, decision log and method');
+  check(/148\.01 mm/.test(body) && /179\.22 mm/.test(body) && /Codex/.test(body) && /Method and limits/.test(body) && /needs JavaScript/.test(body) && /Interval search/.test(body) && /Claude/.test(body) && /Offline bridge/.test(body), 'no JavaScript: measured example, decision logs, suite results, bridge and method');
   await context.close();
 }
 
@@ -182,6 +183,111 @@ for (const width of [320, 390, 1280, 1440]) {
   await page.getByRole('button', { name: 'Run fresh' }).click();
   const s = await waitText(page, '[data-ral-status]', /unavailable/, 40000);
   check(/Live physics unavailable/.test(s) && await page.getByRole('button', { name: 'Run fresh' }).isDisabled() && /^Recorded simulation/.test(await text(page, '[data-ral-mode]')), 'failed engine load: live controls off, recorded runs kept', s);
+  await context.close();
+}
+
+// 8. Compare, Create and Evaluate: suite batch with cancel, verified imports, editor revisions, brief and handoff.
+{
+  const { page, context, requests } = await open();
+  await page.waitForSelector('[data-workbench-ready]');
+  await waitText(page, '[data-ral-status]', /Recorded/);
+  check(!requests.some((r) => r.endsWith('grip-suite-v1.json')) && await page.evaluate(() => window.__workers) === 0, 'nothing heavy on load: no suite file, no worker');
+  const nav = await page.$$eval('.ral-paths a', (as) => as.map((a) => a.getAttribute('href')));
+  check(nav.join() === '#watch,#try,#compare,#create,#evaluate,#bridge,#method' && (await page.$$eval(nav.join(','), (els) => els.length)) === 7, 'path links reach every section', nav);
+  // Watch: Claude's live episode is a step-through option, failures included.
+  await page.selectOption('[data-watch-ep]', 'claude');
+  check(/12 N per jaw/.test(await text(page, '[data-watch-card]')) && /✗/.test(await text(page, '[data-watch-card]')), "Claude's first decision and its failure are shown");
+
+  // Compare: start, cancel, no late overwrite; then a full run that matches the recording.
+  await page.locator('#compare').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Run 30 cases' }).click();
+  await waitText(page, '[data-suite-status]', /trials ·/, 60000);
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  const cancelled = await text(page, '[data-suite-status]');
+  await page.waitForTimeout(2500);
+  check(/^Cancelled at \d+ of \d+ trials/.test(cancelled) && (await text(page, '[data-suite-status]')) === cancelled && !(await page.locator('[data-suite-files] button').count()), 'suite cancel stops the worker and nothing late overwrites it', cancelled);
+  const t0 = Date.now();
+  await page.getByRole('button', { name: 'Run 30 cases' }).click();
+  const done = await waitText(page, '[data-suite-status]', /^Done in/, 240000);
+  check(/30 of 30 cases match the recorded results exactly/.test(done) && /Feasible 15, infeasible 15, incomplete pairs 0/.test(done), 'browser suite run reproduces all 30 recorded cases', { done, wallS: (Date.now() - t0) / 1000 });
+  check(await page.evaluate(() => window.__workers) >= 2, 'the suite ran in a worker');
+  let [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Suite results JSON' }).click()]);
+  const fresh = JSON.parse(readFileSync(await dl.path(), 'utf8'));
+  const rec = JSON.parse(readFileSync(join(repo, 'simulators/assets/robot-agent-lab/fixtures/grip-suite-v1.json'), 'utf8'));
+  check(JSON.stringify(fresh.summary) === JSON.stringify(rec.summary) && fresh.engine.build === rec.engine.build, 'suite export reads back with the recorded summary and engine build');
+  [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Suite CSV' }).click()]);
+  const csvText = readFileSync(await dl.path(), 'utf8');
+  check(csvText.split('\r\n').length === 32 && csvText.startsWith('"case","stratum","mass_kg"'), 'suite CSV has a header and 30 rows');
+
+  // Imports: a complete pair, an incomplete pair, a malformed file and a tampered verdict.
+  const fx = JSON.parse(readFileSync(join(repo, 'simulators/assets/robot-agent-lab/fixtures/grip-reference.json'), 'utf8'));
+  const tmp = (name, body) => { const f = join(out, name); require('node:fs').writeFileSync(f, body); return f; };
+  const tampered = structuredClone(fx.episodes.fixed); tampered.attempts[0].verdict.pass = true;
+  const fa = [tmp('a-codex.json', JSON.stringify(fx.episodes.codex)), tmp('a-bad.json', '{"schema":'), tmp('a-tampered.json', JSON.stringify(tampered))];
+  const fb = [tmp('b-interval.json', JSON.stringify(fx.episodes.interval)), join(repo, 'simulators/assets/robot-agent-lab/fixtures/grip-claude-bridge.json')];
+  await page.setInputFiles('[data-imp-a]', fa); await page.setInputFiles('[data-imp-b]', fb);
+  await page.getByRole('button', { name: 'Verify and compare' }).click();
+  const imp = await waitText(page, '[data-imp-out]', /Paired by task revision/, 60000);
+  check(/1 complete, 1 incomplete/.test(imp) && /a-bad\.json\s*invalid/.test(imp) && /a-tampered\.json\s*invalid/.test(imp) && /b-interval\.json\s*completed/.test(imp), 'import verifies each file, rejects malformed and tampered ones and keeps incomplete pairs', imp.slice(0, 400));
+
+  // Create: validated edits, new revision, fresh run tied to it, stale after a change, save and reload.
+  const status = () => text(page, '[data-editor-status]');
+  const r0 = (await status()).match(/task_[0-9a-f]{16}/)?.[0];
+  await page.locator('[data-editor] [name=massKg]').fill('5');
+  check(/Not a valid task: Cube mass/.test(await status()) && await page.getByRole('button', { name: 'Save task JSON' }).isDisabled(), 'out-of-range input is rejected with its unit and range');
+  await page.locator('[data-editor] [name=massKg]').fill('0.6');
+  const r1 = (await status()).match(/task_[0-9a-f]{16}/)?.[0];
+  check(r0 && r1 && r0 !== r1, 'a changed input makes a new revision', { r0, r1 });
+  check(/"friction": 0\.23/.test(await text(page, '[data-editor-preview]')) && /hiddenUntilTheEnd/.test(await text(page, '[data-editor-preview]')), 'preview shows the exact test and what stays hidden');
+  await page.getByRole('button', { name: 'Run fixed 10 N and interval search' }).click();
+  await waitText(page, '[data-editor-results]', new RegExp(`Fresh results for revision ${r1}`), 60000);
+  await page.locator('[data-editor] [name=liftMm]').fill('150');
+  check(await page.locator('[data-editor-results].ral-stale').count() === 1 && /stale/.test(await status()) && await page.locator('[data-editor-files] button').first().isDisabled(), 'a changed rule marks earlier results stale and disables their export');
+  [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save task JSON' }).click()]);
+  const saved = readFileSync(await dl.path(), 'utf8');
+  const r2 = JSON.parse(saved).id;
+  await page.getByRole('button', { name: 'Reference case' }).click();
+  await page.setInputFiles('[data-editor-load]', await dl.path());
+  await waitText(page, '[data-editor-status]', /^Loaded/, 10000);
+  check(new RegExp(`Loaded revision ${r2}`).test(await status()) && (await page.locator('[data-editor] [name=liftMm]').inputValue()) === '150', 'a saved task reloads to the same revision', await status());
+  const edited = JSON.parse(saved); edited.acceptance.liftMm = 140;
+  await page.setInputFiles('[data-editor-load]', tmp('edited-task.json', JSON.stringify(edited)));
+  await waitText(page, '[data-editor-status]', /^Not loaded/, 10000);
+  check(/Not loaded: .*new revision/.test(await status()), 'a task edited outside the editor is rejected as stale', await status());
+
+  // Evaluate: brief, plain-text fallback when copying is refused, copy when allowed, downloads read back.
+  await page.locator('#evaluate').scrollIntoViewIfNeeded();
+  const brief = () => page.locator('[data-brief-text]').inputValue();
+  check(/Purpose:/.test(await brief()) && /Questions for a physical pilot/.test(await brief()) && /Attempt 3: 12 N/.test(await brief()), 'the brief covers purpose, evidence and pilot questions');
+  await page.selectOption('[data-brief-source]', 'suite');
+  await page.waitForFunction(() => /cases 30/.test(document.querySelector('[data-brief-text]').value));
+  check(true, 'suite evidence attaches its denominators');
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) }, configurable: true }); });
+  await page.getByRole('button', { name: 'Copy for Planner' }).click();
+  check(/did not allow copying/.test(await text(page, '[data-brief-status]')) && await page.evaluate(() => { const t = document.querySelector('[data-brief-text]'); return document.activeElement === t && t.selectionEnd - t.selectionStart === t.value.length; }), 'copy refused: the plain text is selected as a fallback');
+  await page.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } }, configurable: true }); });
+  await page.getByRole('button', { name: 'Copy for Planner' }).click();
+  check((await page.evaluate(() => window.__copied)) === await brief() && /Copied/.test(await text(page, '[data-brief-status]')), 'copy for Planner copies the exact brief text');
+  [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download brief' }).click()]);
+  check(readFileSync(await dl.path(), 'utf8') === await brief(), 'brief download reads back identical to the text');
+  [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download structured results' }).click()]);
+  const st = JSON.parse(readFileSync(await dl.path(), 'utf8'));
+  check(st.kind === 'supplier-brief' && st.denominators.cases === 30 && st.physicalPilotQuestions.length >= 5, 'structured results read back');
+  const links = await page.$$eval('#evaluate a', (as) => as.map((a) => a.getAttribute('href')));
+  check(['/deployment-planner/', '/planner/', '/benchmarks/#atlas-method'].every((h) => links.includes(h)), 'links to the Planner entry and the Benchmarks method', links);
+  check(!requests.some((r) => /\/v1\/|planner\/api|\/app\//.test(r)), 'nothing was sent to Planner or the API');
+  // A finished session becomes available as evidence.
+  await tab(page, 'Try');
+  await page.locator('[data-ral-try-force]').fill('12');
+  await page.getByRole('button', { name: 'Submit attempt' }).click();
+  await waitText(page, '[data-ral-try-status]', /^Attempt 1/, 60000);
+  await page.getByRole('button', { name: 'Finish session' }).click();
+  await page.selectOption('[data-brief-source]', 'session');
+  await page.waitForFunction(() => /attempts 1, holds 1/.test(document.querySelector('[data-brief-text]').value));
+  check(true, 'your finished session can be attached to the brief');
+  await page.locator('#compare').screenshot({ path: join(out, 'compare-1280.png') });
+  await page.locator('#create').screenshot({ path: join(out, 'create-1280.png') });
+  await page.locator('#evaluate').screenshot({ path: join(out, 'evaluate-1280.png') });
   await context.close();
 }
 

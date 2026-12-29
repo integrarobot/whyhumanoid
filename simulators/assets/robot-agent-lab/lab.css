@@ -67,3 +67,18 @@
  .ral-readout{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #2b2f35;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.ral-lab *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Compare, Create, Evaluate (M2) */
+.ral-live{margin:12px 0}
+.ral-editor fieldset{border:1px solid #33373c;border-radius:6px;padding:6px 12px 8px;margin:8px 0;min-width:0}
+.ral-editor legend{font-size:12px;color:#b8b2a6;padding:0 4px}
+.ral-editor input[type=number]{width:7.5em}
+.ral-editor input[name=title]{width:min(22em,70vw)}
+.ral-pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:22em;overflow:auto;background:#121417;border:1px solid #33373c;border-radius:6px;padding:10px;font-size:12px}
+.ral-block{display:grid;gap:4px;font-size:13px;margin:8px 0}
+.ral-block textarea{width:100%;box-sizing:border-box;font:12px/1.45 ui-monospace,monospace;background:#121417;color:inherit;border:1px solid #33373c;border-radius:6px;padding:10px;resize:vertical}
+.ral-stale{opacity:.55}
+.ral-stale::before{content:"Stale: results for an earlier task revision";display:block;font-size:12px;color:#e3a16f;margin-bottom:4px}
+.ral-row progress{min-width:160px;height:14px}
+.ral-dense{font-size:12px}
+.ral-row input[type=file]{max-width:100%}

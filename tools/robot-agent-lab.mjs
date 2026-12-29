@@ -10,9 +10,11 @@ import { canonical, makeTask, runStrategy, SCHEMA, SCHEMA_VERSION } from '../sim
 import * as grip from '../simulators/assets/robot-agent-lab/grip.js';
 import { directGripEngine } from '../simulators/assets/robot-agent-lab/engines.js';
 import { compact } from '../simulators/assets/robot-agent-lab/replay.js';
+import { runSuite } from '../simulators/assets/robot-agent-lab/suite.js';
 
 const root = new URL('../', import.meta.url);
 export const GRIP_FIXTURE = 'simulators/assets/robot-agent-lab/fixtures/grip-reference.json';
+export const SUITE_FIXTURE = 'simulators/assets/robot-agent-lab/fixtures/grip-suite-v1.json';
 const arg = (name, d) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? Number(process.argv[i + 1]) : d; };
 
 export async function gripEngine() {
@@ -55,6 +57,15 @@ export async function buildGripFixture(engine) {
   };
 }
 
+/** Suite results without wall times, so a fresh computation can be compared byte for byte. */
+export async function buildSuiteFixture(engine) {
+  const t0 = performance.now();
+  const results = await runSuite({ engine, clock: fixedClock() });
+  const wallMs = performance.now() - t0;
+  for (const c of results.cases) for (const s of Object.values(c.strategies)) delete s.engineWallMs;
+  return { fixture: { ...results, engine: engine.describe(), generatedBy: 'node --no-warnings tools/robot-agent-lab.mjs suite' }, wallMs };
+}
+
 export const serialise = (value) => JSON.stringify(value) + '\n';
 export const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 
@@ -64,6 +75,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (mode === 'sweep') {
     const task = makeTask(grip.adapter, { ...grip.REFERENCE, massKg: arg('mass', 0.5), friction: arg('friction', 0.23), offsetMm: arg('offset', 0) });
     for (const r of await sweep(engine, task)) console.log(`${String(r.forceN).padStart(2)} N  ${r.pass ? 'held    ' : 'not held'}  min lift ${r.minLiftMm.toFixed(3)} mm  min contact ${Math.min(...r.minContactN).toFixed(4)} N`);
+  } else if (mode === 'suite' || (mode === '--check' && process.argv.includes('--suite'))) {
+    const { fixture, wallMs } = await buildSuiteFixture(engine);
+    const out = serialise(fixture);
+    const file = new URL(SUITE_FIXTURE, root);
+    const s = fixture.summary;
+    console.log(`Suite ${fixture.suite.id}: ${fixture.cases.length} cases, ${s.feasible.cases} feasible, ${s.infeasible.cases} infeasible, ${s.incompletePairs.length} incomplete pairs, non-monotone ${s.nonMonotone.length}. Wall time ${Math.round(wallMs)} ms (not stored).`);
+    if (mode === '--check') {
+      if (readFileSync(file, 'utf8') !== out) throw new Error(`${SUITE_FIXTURE} differs from a fresh computation.`);
+      console.log(`${SUITE_FIXTURE} matches a fresh computation (sha256 ${sha256(out).slice(0, 16)}).`);
+    } else { writeFileSync(file, out); console.log(`Wrote ${SUITE_FIXTURE} (sha256 ${sha256(out).slice(0, 16)}, ${out.length} bytes).`); }
   } else {
     const out = serialise(await buildGripFixture(engine));
     const file = new URL(GRIP_FIXTURE, root);
