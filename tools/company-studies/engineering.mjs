@@ -66,8 +66,8 @@ export function factories(){
  ['Oct 2026','The company reported early production on its high-volume lines, with hardware and process changes continuing.','The capacity table still described construction and gave no volume.','q326 q3call report'],
  ['Dec 2026','Musk described bringing up the Fremont line and reiterated its eventual design goal of one million units a year.','A 28 December flight report describes exterior work. It cannot establish line acceptance, output or internal use.','agmvideo transcript textagm texasvideo']
  ].map(([date,ca,tx,ids])=>`<article><div><h3>${date}</h3>${cite(ids)}</div><p><strong>Fremont, California</strong>${h(ca)}</p><p><strong>Giga Texas</strong>${h(tx)}</p></article>`).join('')}</div>`+
- fine(`Compare these dated observations with the ${link('','catalogue manufacturing records','manufacturing')}. A later statement about one site does not update the other.`))+
- fine('At the December meeting, Musk also forecast a useful robot at scale around Q4 2027. He did not assign that forecast to one site or specify an output rate for that quarter. '+cite('agmvideo transcript textagm'))+
+ fine(`Compare these dated observations with the ${link('','catalogue manufacturing records','manufacturing')}. A later statement about one site does not update the other.`)+
+ fine('At the December meeting, Musk also forecast a useful robot at scale around Q4 2027. He did not assign that forecast to one site or specify an output rate for that quarter. '+cite('agmvideo transcript textagm')))+
  section('capacity','What does one million measure?',
  'Four questions require four different records.',
  table(['Question','Evidence available','Missing evidence'],[
@@ -82,13 +82,13 @@ export function factories(){
  rows([
  ['Electromechanics','Precision and wear',claim('On the Q3 call Tesla engineers identified the hand and some bespoke gears as outstanding work. The team was building robots while hand development continued.','q3call q3arc fool')],
  ['Hands in service','A practical test','Keep the object, contamination, grip and wrist angle fixed. Record failures, drift, damaged parts, actuator temperature, replacement time and recalibration. Repeat across the actual product mix.'],
- ['Engineering roles','What recruitment can establish',claim('Vacancy records checked on 29 December 2026 advertised hand validation and actuator testing in Palo Alto and production planning in Fremont. A vacancy establishes the named function. It supplies neither a test result nor a staff count.','handval acttest planner')]
+ ['Engineering roles','What recruitment can establish',claim('Indexed vacancy records checked on 29 December 2026 advertised hand validation and actuator testing in Palo Alto and production planning in Fremont. A vacancy establishes the named function. It supplies neither a test result nor a staff count.','handval acttest planner')]
  ] )+fine(`Compare ${link('technology','six mechanical applications','patents')} with ${link('tasks','the teleoperated hand','task-catch')}. None supplies a mean time between failures.`))+
  section('suppliers','Who makes which part?',
  'Trace the difference between designing equipment, producing a component and supplying it for a specific revision.',
  dl([
  ['Tesla engineering',claim('In the December meeting Musk discussed precision gear production, Tesla-designed machinery and the role of the automation engineering team in Germany. The answer does not identify a vendor for each gear.','agmvideo transcript textagm')],
- ['Outside sourcing',claim('Listings checked on 29 December 2026 advertised supplier industrialisation and supplier quality work in low- and high-voltage electronics. An engineering role establishes an area of work. It does not award a contract.','supplyrole powerrole')],
+ ['Outside sourcing',claim('Indexed listings checked on 29 December 2026 advertised supplier industrialisation and supplier quality work in low- and high-voltage electronics. An engineering role establishes an area of work. It does not award a contract.','supplyrole powerrole')],
  ['Evidence for a named supplier','Request a customer-specific disclosure that identifies the part, robot revision, site and stage. Separate developing a sample from qualifying it, receiving a production order and shipping accepted parts.']
  ]))+
  section('uncertain','Three claims that stay outside the parts list',

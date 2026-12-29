@@ -15,7 +15,7 @@ export function buying(){
  section('access','What can you order?',
  'Ask for a dated offer naming the legal seller, the country, the revision, the included software, the acceptance test and the responsible service team.',
  dl([
- ['Tesla shop',claim('The Puerto Rico store lists the Factory Edition 2.5 as a 1:10 action figure. Its price, availability and points of articulation belong to a collectible.','figure')],
+ ['Tesla shop',claim('The Puerto Rico store entry checked on 29 December 2026 described the Factory Edition 2.5 as a 1:10 action figure. Its price, availability and points of articulation belong to a collectible.','figure')],
  ['Reservations',claim('Drive Tesla reported that Musk rejected a claim about orders opening in December. A reported denial of one date gives no confirmed launch date.','dateclaim')],
  ['Access model',claim('Asked about renting or selling at the November Baron conference, Musk tentatively favoured rental. The archive places the exchange at 30:23–30:48. The conversation gives neither a rate nor a contract. Ask about minimum terms, hours, permitted tasks and who bears downtime.','baronhost baron reservations')],
  ['Outside customers',claim('The October call put possible outside deliveries around the end of 2027. In December Musk suggested roughly a year for personal availability. He separately expected a useful robot at scale around Q4 2027, without assigning that estimate to one factory. These forecasts describe different events.','q3call fool agmvideo transcript textagm')]
@@ -76,39 +76,39 @@ export const accounts=[
 // IDs belong to the cited Inline XBRL filing. The same number can appear
 // with several contexts. Only the displayed periods and scopes are used here.
 const filed=[
- ['2025-01-01','2025-12-31',154,178,402,405],
- ['2025-01-01','2025-09-30',139,171,452,454],
- ['2026-01-01','2026-06-30',138,170,459,461],
- ['2026-01-01','2026-09-30',138,170,451,453]
+ ['2025-01-01','2025-12-31',1,154,178,402,405],
+ ['2025-01-01','2025-09-30',35,139,171,452,454],
+ ['2026-01-01','2026-06-30',1,138,170,459,461],
+ ['2026-01-01','2026-09-30',1,138,170,451,453]
 ];
 const concepts=['RevenueFromContractWithCustomerExcludingAssessedTax','ResearchAndDevelopmentExpense','NetCashProvidedByUsedInOperatingActivities','PaymentsToAcquirePropertyPlantAndEquipment'];
-const fact=(doc,from,to,id,concept,value,member='')=>({
+const fact=(doc,from,to,ctx,id,concept,value,member='')=>({
+ context:'c-'+ctx,unit:'usd',scale:6,decimals:-6,
  doc,from,to,id:'f-'+id,concept:'us-gaap:'+concept,value,member,
  url:ref(doc).url+'#f-'+id
 });
 export const facts=[
- ...accounts.flatMap((row,i)=>concepts.map((c,k)=>fact(row[5],filed[i][0],filed[i][1],filed[i][k+2],c,row[k+1]))),
- fact('sec-q3','2026-07-01','2026-09-30',136,concepts[0],28046),
- fact('sec-q3','2026-07-01','2026-09-30',168,concepts[1],2761),
- fact('sec-q3','2026-01-01','2026-09-30',1195,'Revenues',70241,'tsla:AutomotiveSegmentMember'),
- fact('sec-q3','2026-01-01','2026-09-30',1207,'Revenues',8428,'tsla:EnergyGenerationAndStorageSegmentMember')
+ ...accounts.flatMap((row,i)=>concepts.map((c,k)=>fact(row[5],filed[i][0],filed[i][1],filed[i][2],filed[i][k+3],c,row[k+1]))),
+ fact('sec-q3','2026-07-01','2026-09-30',33,136,concepts[0],28046),
+ fact('sec-q3','2026-07-01','2026-09-30',33,168,concepts[1],2761),
+ fact('sec-q3','2026-01-01','2026-09-30',357,1195,'Revenues',70241,'tsla:AutomotiveSegmentMember'),
+ fact('sec-q3','2026-01-01','2026-09-30',361,1207,'Revenues',8428,'tsla:EnergyGenerationAndStorageSegmentMember')
 ];
 // The issuer tags its total differently from its segment disclosures. Note 1
 // provides a second check, with the two leasing lines kept explicit.
 export const revenueNote=[
- [522,77191,'tsla:SalesAndServicesMember'],
- [526,1098,'tsla:AutomotiveLeasingMember'],
- [530,380,'tsla:EnergyGenerationAndStorageLeasingMember'],
- [534,78669,'']
-].map(([id,value,product])=>({...fact('sec-q3','2026-01-01','2026-09-30',id,concepts[0],value),product}));
-const contexts=[1,1,1,1,35,35,35,35,1,1,1,1,1,1,1,1,33,33,357,361,106,19,110,1];
-export const cells=[...facts,...revenueNote].map((f,i)=>({...f,context:'c-'+contexts[i],unit:'usd',scale:6,decimals:-6}));
+ [106,522,77191,'tsla:SalesAndServicesMember'],
+ [19,526,1098,'tsla:AutomotiveLeasingMember'],
+ [110,530,380,'tsla:EnergyGenerationAndStorageLeasingMember'],
+ [1,534,78669,'']
+].map(([ctx,id,value,product])=>({...fact('sec-q3','2026-01-01','2026-09-30',ctx,id,concepts[0],value),product}));
+export const cells=[...facts,...revenueNote];
 export const factCsv=()=>csv([['Issuer','Filing','Period start','Period end','Concept','Scope','Segment member','USD millions','Inline XBRL ID','SEC source','contextRef','unitRef','Scale','Decimals','Product or service member','Location'],
  ...cells.map((f,i)=>['Tesla, Inc.',ref(f.doc).title,f.from,f.to,f.concept,f.member?'Segment':f.product?'Product or service':'Consolidated',f.member,f.value,f.id,f.url,f.context,f.unit,f.scale,f.decimals,f.product||'',f.member?'Note 14':i>=facts.length?'Note 1':'Consolidated statements'])]);
 const num=n=>n.toLocaleString('en-US');
 const amount=(index,label='')=>{
  const f=cells[index];
- return `<a class="ot-amount" href="${h(f.url)}" rel="noopener noreferrer" title="${h(ref(f.doc).title+' · '+f.id)}" aria-label="${h(label+num(f.value)+' million US dollars · '+ref(f.doc).title+' · '+f.id)}">${label}${num(f.value)}</a>`;
+ return `<a class="ot-amount" href="${h(f.url)}" rel="noopener noreferrer" title="${h(ref(f.doc).title+' · '+f.id)}" aria-label="${h(label+num(f.value)+(label?' million · ':' million US dollars · ')+ref(f.doc).title+' · '+f.id)}">${label}${num(f.value)}</a>`;
 };
 export const operatingResidual=r=>r[3]-r[4];
 export const ratio=r=>(r[2]/r[1]*100).toFixed(1)+'%';
@@ -151,7 +151,7 @@ export function investment(){
  'Keep each forecast with the speaker, date and test that would resolve it.',
  cards([
  tile('January 2025','First outside deliveries',claim('On the FY 2024 call, Musk tentatively pointed to the second half of 2026. By October 2026 he was discussing the end of 2027. Evidence of a customer accepting a unit would carry more weight than either estimate.','q424call q424tx q3call fool')),
- tile('December 2026','The long-run revenue mix',claim('At about 33:33 in the annual meeting, both transcripts give Musk’s estimate as “probably 80% of Tesla’s revenue” in the long term. He separately expected Optimus to account for most of Tesla’s value. The percentage is a personal guess with no target year. It stays outside the financial table.','agmvideo transcript textagm')),
+ tile('December 2026','The long-run revenue mix',claim('At about 33:33 in the annual meeting, Musk gave a rough long-term estimate. Both transcripts record “Optimus is probably 80% of Tesla’s revenue”. He separately expected Optimus to account for most of Tesla’s value. He gave no target year. The estimate stays outside the financial table.','agmvideo transcript textagm')),
  tile('December 2026','A vote is a different record',claim('The December 8-K records the shareholder meeting and the votes. It does not validate production, hands, deliveries or the CEO’s long-run estimates.','events'))
  ]))+
  section('model','What would support a valuation?',

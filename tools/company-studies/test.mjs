@@ -138,6 +138,9 @@ test('the workbench still reads the unchanged evidence format from both studies'
  const clinical=readJSON(redirect(decisionPaths[0])+'data/hospital-evidence.json');
  assert.deepEqual(validate(study),[]);assert.deepEqual(validate(clinical),[]);
  assert.deepEqual(clinical,hospitalStudy.db);
+ const tasks=readJSON('/tools/universal-robots/cases.json').filter(row=>row.evidence==='Operator identifies project');
+ assert.equal(new Set(tasks.map(row=>row.id)).size,6);
+ assert.ok(read(universalPaths[0]).includes('href="'+universalPaths[0]+'method/#sample"><b>'+tasks.length+'</b><span>Projects named by operators</span>'));
  assert.ok(read(universalPaths[0]+'method/').includes('href="'+decisionPaths[0]+'method/#workbench"'));
  assert.ok(anchors.get(decisionPaths[0]+'method/').has('study-file'));
 });
@@ -226,9 +229,12 @@ test('reported quarter and segment amounts reconcile with the consolidated serie
  }
  assert.equal(facts.filter(f=>f.member).length,2);
  assert.equal(cells.length,24);
+ assert.ok(body.includes('Optimus is probably 80% of Tesla’s revenue'));
+ assert.ok(body.includes('The estimate stays outside the financial table.'));
+ assert.deepEqual(cells.slice(0,18).map(f=>f.context),[1,1,1,1,35,35,35,35,1,1,1,1,1,1,1,1,33,33].map(n=>'c-'+n));
  const figures=[...body.matchAll(/<a class="ot-amount" [^>]+aria-label="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
  assert.equal(figures.length,24);
- for(const [,label,number] of figures)assert.ok(label.startsWith(number+' million US dollars'),label);
+ for(const [,label,number] of figures)assert.ok(label.startsWith(number+(number.startsWith('$')?' million · ':' million US dollars · ')),label);
  assert.equal(new Set(cells.map(f=>f.url)).size,cells.length);
  for(const f of cells){
    assert.match(f.context,/^c-\d+$/);
