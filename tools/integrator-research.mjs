@@ -27,7 +27,7 @@ function card(x, related) {
   const info = project ? `<p>${e(x.result)}</p>
 <p><b>Roles</b> ${x.team.map(t=>e(t.name)+' · '+e(t.role)).join('<br>')}</p>
 <p>${e(x.site)} · ${e(x.time)}</p><p>${e(x.conditions)}</p>
-<p class="dim">${e(x.limit)}</p>${x.link ? `<p><a href="${e(x.link)}">Existing deployment record ↗</a></p>` : ''}` :
+<p class="dim">${e(x.limit)}</p>${x.link ? `<p><a href="${e(x.link)}">Existing deployment record</a></p>` : ''}` :
     `<p>${e(x.desc)}</p><p><b>Task</b> ${e(x.task)} · ${e(x.sector)}</p>
 <p><b>Location in source</b> ${e(x.place)}<br><b>Service area</b> ${e(x.area)}</p>
 <p>${e(x.level)}</p><p class="dim">${e(x.limits)}</p>

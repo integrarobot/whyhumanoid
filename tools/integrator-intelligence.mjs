@@ -115,7 +115,7 @@ export function intelligenceBoard(atlas, companyPath, dossiers, references, stat
 <div class="ii-controls"><label>Order <select id="ii-sort"><option value="source">Public accounts first</option><option value="projects">Most matching projects</option><option value="published">Newest dated account</option><option value="date">Latest source check</option><option value="name">Name A–Z</option></select></label><span id="ii-range" role="status"></span><button type="button" id="ii-prev">Previous</button><button type="button" id="ii-next">Next</button></div>
 <div class="ii-labels" aria-hidden="true"><span>Provider / base</span><span>Project stage</span><span>People</span><span>Public experience</span></div>
 <ul id="ii-results">${rows.map(x=>x.html).join('')}</ul>
-<p class="ii-note">Project filters narrow the linked work. People and accounts cover the whole provider. The source filter limits the context count to the selected source type. A public context groups accounts of the same event, including provider-selected testimonials. Dates in the last column refer to publication. A missing review leaves quality unknown.</p>
+<p class="ii-note">Project filters narrow the linked work. People and accounts cover the whole provider. The source filter limits the context count to the selected source type. A public context groups accounts of the same event, including provider-selected testimonials. The context count also includes a separately labelled, unverified store review. It gives no evidence about installation work. Dates in the last column refer to publication. A missing review leaves quality unknown.</p>
 <a href="#compare-selected">View comparison ↓</a> · <a href="#if-lists">Full directory ↓</a>
 </section>`;
 }

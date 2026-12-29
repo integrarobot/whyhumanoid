@@ -2315,12 +2315,11 @@
       "platform": "Diligent Robotics Moxi",
       "task": "Dispatch medicines and supplies to hospital units",
       "stage": "pilot",
-      "time": "14–15 September 2023",
-      "result": "Saint Luke’s announced a Moxi pilot. KCTV interviewed hospital staff about requests and deliveries to the units.",
+      "time": "14 September 2023",
+      "result": "KCTV interviewed staff about the Moxi pilot. The report describes more than 500 items delivered or retrieved during the first 20 days.",
       "conditions": "A central supply specialist describes staff filling each request before calling the robot.",
-      "limit": "Recheck the hospital page directly before publication. No verified time saving or permanent rollout.",
+      "limit": "The report gives no method for measuring time saved. The number of items does not establish a trip count or permanent rollout.",
       "sources": [
-        "https://www.saintlukeskc.org/news/kctv-saint-lukes-hospital-introduces-robotic-employees",
         "https://www.kctv5.com/2023/09/14/st-lukes-hospital-introduces-robotic-employees/",
         "https://www.diligentrobots.com/faq"
       ],

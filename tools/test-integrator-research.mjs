@@ -24,5 +24,5 @@ test('static research includes sources, cautions and no review aggregates',()=>{
   assert.match(html,/Sources ·/);
   assert.match(html,/outside the directory totals/);
   assert.match(html,/Existing deployment record/);
-  assert.doesNotMatch(html,/AggregateRating|reviewRating|@|\b(?:dep|rec)_/i);
+  assert.doesNotMatch(html,/before publication|recheck the|AggregateRating|reviewRating|@|\b(?:dep|rec)_/i);
 });
