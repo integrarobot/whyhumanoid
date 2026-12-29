@@ -71,8 +71,8 @@
     },
     {
       "id": "proj_aimoga_joystar_kl",
-      "name": "OMODA C5 JOYSTAR",
-      "site": "4S dealership, Kuala Lumpur",
+      "name": "JOYSTAR dealership",
+      "site": "4S showroom described by the brand as Kuala Lumpur",
       "country": "Malaysia",
       "platform": "AiMOGA humanoid associated with Mornine",
       "task": "Introduce vehicles to showroom visitors",
@@ -80,7 +80,7 @@
       "time": "Brand report dated 18 April 2025",
       "result": "OMODA & JAECOO reports that the humanoid took a sales consultant role at JOYSTAR. This is a site detail for the existing Chery network record.",
       "conditions": "The brand also describes a launch demonstration. It does not show that each demonstration task ran routinely at this dealer.",
-      "limit": "Hours in service, interventions and completed bookings remain unconfirmed by the dealer.",
+      "limit": "The exact branch, operating hours, interventions and completed bookings remain unconfirmed by the dealer.",
       "sources": [
         "https://www.omodajaecoo.com.my/news-events/the-journey-from-omoda-virtual-avatar-to-humanoid-robot-decoding-the-birth-of-the-omodajaecoo-aimoga-robot"
       ],
@@ -312,7 +312,7 @@
       "time": "Reported 22 February 2022",
       "result": "DHL and Element Logic describe 26 robots at the site. Element Logic reports ten workstations.",
       "conditions": "Robots bring bins to staffed stations. DHL gave annual capacity of up to 18 million items.",
-      "limit": "Actual annual volume, current staffing and availability were not established.",
+      "limit": "Actual annual volume, current staffing and continued operation at the site remain unconfirmed.",
       "sources": [
         "https://group.dhl.com/content/dam/deutschepostdhl/de/media-relations/press-releases/2022/pm-supply-chain-123tv-20220222.pdf",
         "https://www.elementlogic.net/de/cases/dhl-supply-chain-investiert-in-ein-autostore-system-von-element-logic/"
@@ -381,7 +381,7 @@
       "time": "Operator article updated on 4 June 2024 and undated Exotec case study",
       "result": "PcComponentes and Exotec identify Exotec by Dexter for the Skypod system. Robots bring bins from high storage to stationary staff.",
       "conditions": "PcComponentes identifies LM Group separately for downstream transport and sorting.",
-      "limit": "Ask how each throughput figure was measured, including staffing, order mix and the length of the observation period.",
+      "limit": "Exotec reports productivity gains. Ask for the staffing, order mix and observation period behind its comparison.",
       "sources": [
         "https://www.pccomponentes.com/blog/pccomponentes-apuesta-por-la-innovacion-logistica-aplicando-soluciones-pioneras-en-su-nuevo-centro-en-alhama-de-murcia",
         "https://www.exotec.com/case-studies/pc-componentes-case-study/"
@@ -2949,7 +2949,7 @@
       "id": "int_avanade",
       "name": "Avanade",
       "role": "Application integration for a bank branch",
-      "place": "Calgary, Alberta",
+      "place": "Project reference in Calgary, Alberta",
       "area": "Pilot site in Calgary",
       "platform": "SoftBank Robotics Pepper, social humanoid",
       "task": "Greet branch visitors and present banking information",
@@ -2986,7 +2986,7 @@
       "id": "int_aimoga_robotics",
       "name": "AiMOGA Robotics",
       "role": "Humanoid co-developer for automotive retail",
-      "place": "Kuala Lumpur dealership",
+      "place": "Project reference in Kuala Lumpur dealership",
       "area": "Malaysian showroom reference",
       "platform": "AiMOGA humanoid associated with Mornine",
       "task": "Introduce vehicles to showroom visitors",
@@ -3021,7 +3021,7 @@
       "id": "int_dematic",
       "name": "Dematic",
       "role": "Warehouse controls and storage integration",
-      "place": "Tomago, New South Wales",
+      "place": "Project reference in Tomago, New South Wales",
       "area": "Australian parts distribution reference",
       "platform": "AutoStore grid robots and Dematic warehouse controls",
       "task": "Retrieve spare parts for staffed picking stations",
@@ -3057,7 +3057,7 @@
     {
       "id": "int_right_epharmacy",
       "name": "Right ePharmacy",
-      "role": "Implementation partner for automated medicine collection",
+      "role": "Launch partner for automated medicine collection",
       "place": "Alexandra, Johannesburg",
       "area": "Gauteng public health reference",
       "platform": "Pharmacy Dispensing Unit with a robotic arm",
@@ -3113,7 +3113,7 @@
       "id": "int_geekplus",
       "name": "Geekplus",
       "role": "Warehouse robotics technology provider",
-      "place": "Lo Aguirre, Pudahuel",
+      "place": "Project reference in Lo Aguirre, Pudahuel",
       "area": "Project reference in Chile",
       "platform": "Geekplus warehouse robots",
       "task": "Move stored goods to fixed operator stations",
@@ -3155,7 +3155,7 @@
       "platform": "LEAP automated lamb processing system",
       "task": "Use imaging to guide robotic cutting on a processing line",
       "sector": "Food processing",
-      "desc": "Scott described X-ray and vision systems for the Finegand line. Silver Fern Farms reports commissioning the new system and describes earlier joint development with Scott.",
+      "desc": "Scott described X-ray and vision systems for the Finegand line. Silver Fern Farms reports launching the new system and describes earlier joint development with Scott.",
       "limits": "For a new line, ask how product variation, changeovers and cleaning affect throughput.",
       "level": "Contract announcement and operator annual review.",
       "sources": [
