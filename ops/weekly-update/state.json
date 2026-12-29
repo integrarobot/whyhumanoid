@@ -10940,6 +10940,59 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261229-integrators-us-uk-nl",
+      "plan": "ops/weekly-update/plans/WP-20261229-integrators-us-uk-nl.json",
+      "editions": [
+        "source:2025-04-07:integrators-international-row-1",
+        "source:2025-10-21:integrators-international-row-2",
+        "source:2025-04-07:integrators-international-row-3",
+        "source:2025-10-21:integrators-international-row-4",
+        "source:2025-12-05:integrators-international-row-5",
+        "source:2025-04-07:integrators-international-row-6",
+        "source:2022-01-26:integrators-international-row-7",
+        "source:2024-04-09:integrators-international-row-8",
+        "source:2024-04-09:integrators-international-row-9",
+        "source:2025-10-22:integrators-international-row-10",
+        "source:2025-10-21:integrators-international-row-11"
+      ],
+      "status": "awaiting_write",
+      "operations": 11,
+      "cells": 194,
+      "private_cells": 142,
+      "public_plan_sha256": "e401fd3d619ada272f4245c30ec6d6101f8bbb3ec846fe37d4888a8b39ce3f74",
+      "private_payload": {
+        "sha256": "bb2898d404cb5f6f05063d2df562684d96a67e62374070f1a729701374a8eab4",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-29T11:07:25.598Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 194,
+        "native_grid_bounds_verified": true
+      },
+      "local_simulation": {
+        "providers": 76,
+        "capabilities": 105,
+        "projects": 69,
+        "changes": {
+          "integrators": {
+            "added": 2,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 74
+          }
+        },
+        "previousPreserved": true,
+        "deploymentsUnchanged": 892,
+        "checkedCells": 194,
+        "off_catalogue_remaining": {
+          "providers": 74,
+          "projects": 95
+        }
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal integrators import and publication."
     }
   ]
 }
