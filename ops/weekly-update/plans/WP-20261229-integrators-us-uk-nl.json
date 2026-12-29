@@ -1,0 +1,2010 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261229-integrators-us-uk-nl",
+  "created_at": "2026-12-29T11:16:40Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-29T11:07:25.598Z",
+    "preconditions": [
+      "Exclusive writer. Recheck all headers, prior values, unique keys, blank rows and native bounds."
+    ]
+  },
+  "editions": [
+    {
+      "edition_id": "source:2025-04-07:integrators-international-row-1",
+      "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "title": "LuxAI",
+      "published": "2025-04-07",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-10-21:integrators-international-row-2",
+      "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "title": "Smart Robot Solutions",
+      "published": "2025-10-21",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-04-07:integrators-international-row-3",
+      "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "title": "Configure teacher-led communication activities",
+      "published": "2025-04-07",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-10-21:integrators-international-row-4",
+      "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "title": "Run a parcel logistics trial",
+      "published": "2025-10-21",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-12-05:integrators-international-row-5",
+      "url": "https://www.linkedin.com/posts/marriott-tulsa-hotel-southern-hills_hospitalityinnovation-smarthoteltech-guestexperience-activity-7402534879055310848-oppV",
+      "title": "Marriott Tulsa Hotel Southern Hills · Hotel lobby, Tulsa, Oklahoma",
+      "published": "2025-12-05",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-04-07:integrators-international-row-6",
+      "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "title": "Rodney House School, Manchester · Support staff-led classroom activities",
+      "published": "2025-04-07",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2022-01-26:integrators-international-row-7",
+      "url": "https://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/",
+      "title": "Bridge College, Manchester · Support interactive teaching",
+      "published": "2022-01-26",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-04-09:integrators-international-row-8",
+      "url": "https://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/",
+      "title": "Maple Grove School, Chester · Support guided speech and language sessions",
+      "published": "2024-04-09",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-04-09:integrators-international-row-9",
+      "url": "https://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/",
+      "title": "Acorn Park School, Banham · Introduce programmable speech activities",
+      "published": "2024-04-09",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-10-22:integrators-international-row-10",
+      "url": "https://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/",
+      "title": "The Stretton Shires School · Stretton Shires School",
+      "published": "2025-10-22",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-10-21:integrators-international-row-11",
+      "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "title": "PostNL parcel locker test",
+      "published": "2025-10-21",
+      "section": "Integrator project evidence",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "row-1",
+      "edition_id": "source:2025-04-07:integrators-international-row-1",
+      "order": 1,
+      "title": "LuxAI",
+      "link": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "row-2",
+      "edition_id": "source:2025-10-21:integrators-international-row-2",
+      "order": 1,
+      "title": "Smart Robot Solutions",
+      "link": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "new_information": "Organisation and documented role.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "row-3",
+      "edition_id": "source:2025-04-07:integrators-international-row-3",
+      "order": 1,
+      "title": "Configure teacher-led communication activities",
+      "link": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "row-4",
+      "edition_id": "source:2025-10-21:integrators-international-row-4",
+      "order": 1,
+      "title": "Run a parcel logistics trial",
+      "link": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "new_information": "Specific capability with a bounded source.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "row-5",
+      "edition_id": "source:2025-12-05:integrators-international-row-5",
+      "order": 1,
+      "title": "Marriott Tulsa Hotel Southern Hills · Hotel lobby, Tulsa, Oklahoma",
+      "link": "https://www.linkedin.com/posts/marriott-tulsa-hotel-southern-hills_hospitalityinnovation-smarthoteltech-guestexperience-activity-7402534879055310848-oppV",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing IntBot entry. New setup evidence only."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "row-6",
+      "edition_id": "source:2025-04-07:integrators-international-row-6",
+      "order": 1,
+      "title": "Rodney House School, Manchester · Support staff-led classroom activities",
+      "link": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+      "new_information": "Site and task evidence at stage deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "row-7",
+      "edition_id": "source:2022-01-26:integrators-international-row-7",
+      "order": 1,
+      "title": "Bridge College, Manchester · Support interactive teaching",
+      "link": "https://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/",
+      "new_information": "Site and task evidence at stage deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "row-8",
+      "edition_id": "source:2024-04-09:integrators-international-row-8",
+      "order": 1,
+      "title": "Maple Grove School, Chester · Support guided speech and language sessions",
+      "link": "https://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/",
+      "new_information": "Site and task evidence at stage deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "row-9",
+      "edition_id": "source:2024-04-09:integrators-international-row-9",
+      "order": 1,
+      "title": "Acorn Park School, Banham · Introduce programmable speech activities",
+      "link": "https://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/",
+      "new_information": "Site and task evidence at stage deployment.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "row-10",
+      "edition_id": "source:2025-10-22:integrators-international-row-10",
+      "order": 1,
+      "title": "The Stretton Shires School · Stretton Shires School",
+      "link": "https://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "row-11",
+      "edition_id": "source:2025-10-21:integrators-international-row-11",
+      "order": 1,
+      "title": "PostNL parcel locker test",
+      "link": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+      "new_information": "Site and task evidence at stage trial.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New integrator directory entry. No Deployment rows or links."
+      },
+      "ops": [
+        "op-011"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "row-1",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 76,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_luxai"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "LuxAI"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://luxai.com/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "LuxAI"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "LuxAI"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://luxai.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "LuxAI documents QTrobot classroom use, including activities led by educators at Rodney House School. The application is instructional and uses a tabletop platform."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_luxai"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "LuxAI"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "QTrobot manufacturer for educator-led activities"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Capellen, Luxembourg"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "QTrobot, tabletop social robot"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Configure teacher-led communication activities"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Education"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit platform or application scope: QTrobot, tabletop social robot"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Named work reported by the provider, scope limited to listed projects"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Rodney House School, Manchester · Support staff-led classroom activities (deployment)\nBridge College, Manchester · Support interactive teaching (deployment)\nMaple Grove School, Chester · Support guided speech and language sessions (deployment)\nAcorn Park School, Banham · Introduce programmable speech activities (deployment)\nThe Stretton Shires School · Stretton Shires School (trial)"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "QTrobot instructional software"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Teacher-guided sessions"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Manufacturer platform for educator-led activities"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project-specific pricing not established"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/\nhttps://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/\nhttps://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/\nhttps://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/\nhttps://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/\nhttps://luxai.com/contact/\nhttps://luxai.com/blog/qtrobots-are-boosting-the-learning-chances-of-children-and-young-adults-with-learning-difficulties-disabilities-and-autism-in-the-north-west/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "LuxAI reports published on 2022-01-26, 2024-04-09, 2025-04-07 and 2025-10-22. The two April 2024 accounts describe different schools."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-29"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Named work reported by the provider, scope limited to listed projects."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Open question for LuxAI: Which sites still use the robot, how often and with how much staff preparation?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+          "publisher": "LuxAI",
+          "published": "2025-04-07",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/",
+          "publisher": "LuxAI",
+          "published": "2024-04-09",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/",
+          "publisher": "LuxAI",
+          "published": "2025-10-22",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/",
+          "publisher": "LuxAI",
+          "published": "2024-04-09",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/",
+          "publisher": "LuxAI",
+          "published": "2022-01-26",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://luxai.com/contact/",
+          "publisher": "LuxAI",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://luxai.com/blog/qtrobots-are-boosting-the-learning-chances-of-children-and-young-adults-with-learning-difficulties-disabilities-and-autism-in-the-north-west/",
+          "publisher": "LuxAI",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "row-2",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 77,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_smart_robot_solutions"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "NAME",
+            "value": "Smart Robot Solutions"
+          },
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://smartrobot.solutions/"
+          },
+          {
+            "column": "E",
+            "header": "CANONICAL NAME",
+            "value": "Smart Robot Solutions"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Smart Robot Solutions"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://smartrobot.solutions/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "PostNL names Smart Robot Solutions, written as Smartrobot Solutions in its release, as a partner in the Leerdam tests. The trial robot model is undisclosed."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_smart_robot_solutions"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "Smart Robot Solutions"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Application development and field trials"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Nijmegen, Netherlands"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Unitree and UBTECH platforms offered separately. PostNL model undisclosed."
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Adapt humanoid software and run site tests"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Parcel logistics and robotics development"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid trial partner at PostNL. The trial model was not identified."
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Operator confirms participation in a field test"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "PostNL parcel locker trial in Leerdam"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Custom software and hardware development"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "The provider offers on-site implementation and maintenance. UBTECH describes a Dutch service role in a trade interview. Confirm the model, response times and parts coverage for the proposed site."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Consulting, development and implementation"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/\nhttps://smartrobot.solutions/over-ons/\nhttps://www.rockingrobots.nl/humanoids-met-ingebouwde-vaardigheden-moeten-sneller-inzetbaar-worden/\nhttps://smartrobot.solutions/onderzoek-en-ontwikkeling-robots/\nhttps://smartrobot.solutions/contact/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "PostNL, 21 October 2025. Rocking Robots, 11 September 2026. Provider pages undated."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-29"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Public-source review. Operator confirms participation in a field test"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "The PostNL robot model remains unidentified. Open question for Smart Robot Solutions: Which parcel sizes succeeded, how often did a person intervene and who would restore service on site?"
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Confirm service area, technical acceptance and human support before selection."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+          "publisher": "PostNL",
+          "published": "2025-10-21",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://www.rockingrobots.nl/humanoids-met-ingebouwde-vaardigheden-moeten-sneller-inzetbaar-worden/",
+          "publisher": "Rocking Robots",
+          "published": "2026-09-11",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://smartrobot.solutions/over-ons/",
+          "publisher": "Smart Robot Solutions",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://smartrobot.solutions/onderzoek-en-ontwikkeling-robots/",
+          "publisher": "Smart Robot Solutions",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://smartrobot.solutions/contact/",
+          "publisher": "Smart Robot Solutions",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "row-3",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 105,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "e7fac84195a91703396ada965a4c4917ce05563633ba6d73cda80b18c169e918"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "59551823d5d2614adf4263703205a9b3323638e1a7c65062d5ae684c069266d1"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dac2d47a4d763eee9671eb196ab0d909f9d514139bbbe82d542ea5b98388b724"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c95033d88fa8b24b1bb11c509ec61864f7889302c63d9a3c89a0812fb9daf463"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8a78600c5e3a6e8e15f34df976306dc8049aa342abff5d4d533b79b5fef76f8"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f096c2830913bd721b86db06296eb6215d0e7f00199f5dbab8379a886be4fdf4"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "83f6e761fd2aa61970f2fe66edda285765933993ea87354966fb03d6661159c0"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2edd4559ec5c49eeeb15a5809223892119fc698826f2cb1580a3311f27051f07"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "97b436529c3a278fe6604bda138e101a4c1eeb06d214d0b620f1f5220199f3e3"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "35c6bf0ce457086bdbf1475742e081162a581126b0ee8511d646e361e90c705a"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e523deab107f029473cc65c062213f9817e074068650603616182d21216571e2"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5dd60fbd3c09229fa3a60956069f4fd03d9b87617d0aa2547ae90723bdf6c843"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3d89bb6328ee9b7988ccc8155b87eb2042fbea9f02cb7ebfd216de47a4ee480b"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6520894c1e197dd5cc4a49080446ad342d2582aadaf38fbcc25472ce75aa2a54"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5b02df5b78532ca618db3847ee5e9fb0ca4148fd91db88fe91abe207e64dc989"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e94942c2b10ab56e1410897b75aa764957e0f04aaa3ca5cadfafd755b108d65b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+          "publisher": "LuxAI",
+          "published": "2025-04-07",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "row-4",
+      "kind": "append_row",
+      "sheet": "Integrator Capabilities",
+      "row": 106,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "value_hmac": "da49aa2985c1e5089b1d695ba7b7fbef71bb8c5f4542809887c7533fa6f637bd"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CAPABILITY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a4956eba49427185e4012fb7211fb4587766d8c576496a8246033285329d12a9"
+        },
+        {
+          "column": "B",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8052ee06de5bb44882713ad8c64d06f712053298319fc26a48cec48ba2ca1382"
+        },
+        {
+          "column": "C",
+          "header": "SERVICE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6d3c311b2e9180fe83dd1f7650c86b5b1b1d4d51f5627ce8730e757d8ff94a3f"
+        },
+        {
+          "column": "D",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f2d8246d0ae3b9120dcfa2a8ab04a6205732ff93278145171b58f4e95b568f9c"
+        },
+        {
+          "column": "E",
+          "header": "PLATFORM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2d9011496112a281b9723588f152aff15a88311a887aeac14af54aa4f6358416"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE TERRITORY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "634caa6476029197e494302b44a5380ce07d0a08d0d5b24217eaf6ddcf2231eb"
+        },
+        {
+          "column": "G",
+          "header": "DELIVERY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21d4cbd61394a73e51ca4b91c16e34b8861adeef329e751b351720f87d3e2779"
+        },
+        {
+          "column": "H",
+          "header": "INTERFACES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36e9a177c8b29f20b18e1e6fe827993bbf431fa6e3ee1c307b27a5f85621f5f9"
+        },
+        {
+          "column": "I",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "76bd9ef106b3e5f7c9780ace9bcdf46f7deb93fad6112a7800e02ea7abf13cf5"
+        },
+        {
+          "column": "J",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36a7cc9ea50ba086ca21b9602f3795108fe2813108ca1ef527c2503d7b62acdd"
+        },
+        {
+          "column": "K",
+          "header": "STATEMENT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fcba5dc914b7ca44be3e1a049a8d39d2bd0729f638e0a3e70eda30e524323a04"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab7286050a6d20d828a6dd500fafc55fd72f893921ed37d79b173f31f2802871"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18978da320eaaac46d623caaa37ff0f8424cda0d6a5b069047f36290273ff923"
+        },
+        {
+          "column": "N",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f0111e8eec865f242cab2afd2ae06979d6376858a7fb8ce5d8e6f45d568a5414"
+        },
+        {
+          "column": "O",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ef7a2440d8d791365231aa92b76e20f90dddfb8c4e3923f2d2e66aa4cdac5583"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+          "publisher": "PostNL",
+          "published": "2025-10-21",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "row-5",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 64,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "dec9064d43f72e9236ac38acfe94813d216814f88a87f47770770b7cb25621ae"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f91caec2f84ee310a0ffb0dbfd308f1d113f8ef1988add5fc88bc29af3fa3c04"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a0f103cb763d0388ad82038c02e0e26a0df7ccaccfad00e39330f2aad258222c"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bcd27bfac8ede713a306e841984a0cb39216a555806954aaac9476e9e62a59f6"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d9458a78088934d1b43b55ceb3851703628328d1ea22548dbc7f6a9bf4ea7f5c"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fcbfca4e187d5996bd3941e9b9f8d1d2f4d2d5dfa7b57dc599faeb68b2900a3e"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8be8865bf016771403356305273644a903d649252f5a97358491f5988ddf37f0"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d185ca4d3c409bcd23080fe23fc411e654403b592cc373b7f31f47bfd16a2f5d"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3166b8ec6792b10d040184eb47eb69c2ea8f2bb5d6b8e83a9f0ebfc6acd218f3"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50c5763052e24ef530a0c905263aef53f761b3dffb7275b1f48b2e02b589e852"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36b3b239e9989e9a67a8576da214a9ebdedcf82649b8a359da30d23b08a6b508"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "65c3e259f744a429300c52d7e8e2621364ece46ccae3f2ee24b59fbc9c622e89"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "654b8e294468e677faba41974a3ee6a99175a0898ada033a06b426afe8b6e5a1"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "20c376ce766c31de9197176e54191b7c11276f41056156a4be902124e2b3e4cf"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "48f15d5f93fe4ce2e17e07e0dcd7796132e6c4895d667de6755f23701209f5c7"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "875e6e05e2a6290191e17d63e0e05a6acad31a833ecd01a911835bd589eaff4b"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "787229b640334231b6365831c9aeba94e16b77baf2c11af49ae0b484334d4815"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/marriott-tulsa-hotel-southern-hills_hospitalityinnovation-smarthoteltech-guestexperience-activity-7402534879055310848-oppV",
+          "publisher": "Marriott Tulsa Hotel Southern Hills",
+          "published": "2025-12-05",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://www.linkedin.com/posts/the-lobby-talks-podcast_meetingplanners-eventtech-activity-7432572021416550400-saJX",
+          "publisher": "The Lobby Talks Podcast",
+          "published": "2026-02-25",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "row-6",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 65,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "4a0b9ef23d0f60d691f88fc439b490bf1f524c310939fb2fc8963aeee2bde1c3"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "891ce80540fac7a83623a894d7a236962338fdd1fc35f3df713460edd79a796b"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62fb911a5fb8b6385129283c774661d5be15c4dfc6181d67498138a4710f2ce9"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eddd31c9095199905099c481c8f8473fe5f56a87cf1ce5ef2cceef46a14095c3"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ccc3d6a586b7b96ee36643bfe20facac38c25ed86fb3bd838e442ccaa35711c6"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a1503aeaca98a6ceda585520e3b558839ca0769609d0d43fb9be6a1bbcc66907"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "97abfe1de5fe30259196d4fa6fafbedff5b7b222d978cd1d9e95e19d2b5b0a62"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b06ceda29439824fad87538fa68b5cc56e0a57ecced9f93be19c027cc2d49942"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6824ba1d4a8f35f191e41a8f9d6a3417526085b513be6d6fccf3a2d504f85e4a"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "30742e83de81f40169b9cebadc3df312067864c4d3a42d8db9964c934b0824a7"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "71be383840c1dcccdd04824b7aaddbaf58851fec0c165e54c2e8c22edde75a2c"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36907a497bf5dfe2d2043f7a1fd4af69b9c855f3b8844d2cf9dfa09ca2da632f"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ab0d12b7909bad389faf3368b1bc8981a4909dc4015ed7e02c2a7de4bc72fa5"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d33c170fa5c7d13260ee83071016fc971a78b52b1d8c9662b48333377fc8b379"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "411d04d7e2fa1145ff9cda13f3568f53f49b0b068823fec92a5a2509f4fba0a5"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07082abee7c6be782ede27388a11318a5265a8e3189276a4862ddf49408384ca"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1c8bbadbc052f3426532a1fd9c6ef8b22144217f734fc9fa62854efdbb368ff"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://luxai.com/blog/unesco-report-highlights-schools-successful-use-of-qtrobot-for-inclusive-education/",
+          "publisher": "LuxAI",
+          "published": "2025-04-07",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "row-7",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 66,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "a4d5de6e104a6c75e584012a4047dfcba263c48c9bad0c43d2376aa289af08a6"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e9a7cbbc168f93ff631c13600d9b0eb4b30455b5ceaab3c1bb14a9d68bf1c6c8"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d4f8b86e68b79d05309908a8f8223192586c472cdf63b2ee8226ebb4c54f9877"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "760e879c4b9b404bf01d4e3b2151c990a674aeeaadd00f3dccf5c554620c4992"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b7170d6783fbd6d67ae10de38a3f61e93cb2fd27ef8db12cc746a9777497f57b"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6dee63896583aeb5be207b93c2502bee2f0b935fad800412c38d02ec67d3dbb8"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "faea1b5905e6efe2f32d944080d4f529d63da84d822f81201141ebd2e6dbac1d"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "461d1b47210929f4454e927243e0f6009e14abe9f1ad0b91e2ec0e16ff897659"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aa01b1a1be50fca638062c612b98b99fa48ea3dacb1f7842173f09e221c72167"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a2b28893be39a9c62ace2baf69dc3adbc663ad9828642c1f08986061094bbefe"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "246f834831717c26934d970c27dc5845754beba2530775a2bc68a7e97b35dde1"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f6abfbff14b241df07ec99e9e2466e4a6783a9523592ab0cec7a5f53760f99a"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2ebb11696dd544a5c0d62ee1b90533b066c8fd411bf6fba7b12e7649462a21cc"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f15fea46044dbd95c5abadbd6b1ad821dc41b2e13698e186c2550179ffbff01f"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0915be42fe815a78d69e40a1a0630aeadbf632fba3087c91a937f8db266d17d7"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8afe6b0e9573be7729b60f4baef2433a4282bf69ab7c67110414851bd577eed3"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5ddfdacc1b43bac61fcfb02da837d12ea2017f569e67931174c36a6244657e3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://luxai.com/blog/helping-learners-with-autism-through-innovative-technology/",
+          "publisher": "LuxAI",
+          "published": "2022-01-26",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://luxai.com/blog/qtrobots-are-boosting-the-learning-chances-of-children-and-young-adults-with-learning-difficulties-disabilities-and-autism-in-the-north-west/",
+          "publisher": "LuxAI",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "row-8",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 67,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "d4553471a376ec56ac43ff39ff9db5a46f93c2268e36b4e194a6173cea6fb2e5"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f8588c9764e1c11ba409fc8b9f8f0c65d5be1ac5948dac76ea901ae1cb53b188"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "314b3a349a76d034b00a411029ab66c6a915f37ae4202f595852403c14aa41d2"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00f1fce77bdfc1eb68c19e7dce5ccef963fa134c7024ccdd366209e5c2f5ce0b"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "59c4257e4dd4065aced233fd598806b30e88f037ac03ad8d379e97c89de79987"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da749cbe1fce177efea44c207d63463126d0c4cc36a93cd7f0484cb877fee2dc"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "08c620bb3577e9a2c84a6a910a946bbf90f109b9aa7ca33202318843a5761cdc"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8fc8be6ab011d908e28e45ec096059006a38ca792b43c5c5ca9d3d171a61fad8"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d02b1ab4f0171308a3c985f3f2f00a7d44d2afcef4480a4935fd0655377992d9"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7d98e96a2ce432066e1b1767c99770b3a7802db427664684155b6b445de254f6"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "11768a1e664b8da50def7d25156ddb8008208587534e082c1729f568d08a895c"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f811b80ff0743549ffd371729d56549eea29b56f06d90628aa7bbb15b541ef6"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a9be1e2b7e31dff21b310872179d33f3895e24d304c2664dbbfe40cfc1f03787"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab8ca353d906310ae4401aeb4f15dcedf185288c54472acc8252b3f6af10c0fe"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1b3a7af12f362b41a9d9d274cf83b8d991aa57107b8e5f713801055510766481"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e572929a7de875001eb6feafa60c9e9f0982b9f384c570c8157082e8628e137"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "277a6ea3db4a10a38f54b1c37f8c5d97c86c4692036caa332dbe2cb0aeccacb7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://luxai.com/blog/robot-assisted-speech-and-language-intervention-for-special-needs-education/",
+          "publisher": "LuxAI",
+          "published": "2024-04-09",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://www.maplegroveschool.org/contact/",
+          "publisher": "Maple Grove School",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "row-9",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 68,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "2d2955317b30c4d3c3b416c58bde5ee7327cfafa746e77655f200fccc15ec37b"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b4ff99bc3e7dd24471376f3b943c434dc62e919eefb4978fba3e7f07c49a71aa"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "44a9eb66fe7ffadad297fa70cacee80843a4ee5bb6f774f10c244ec73302312e"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bbbaee86ba91dba62ceea165f036dfd18735463b62ea962cba42caeb2fceb29c"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0d39eeebd6bd9596b3a765ad5f0d8d847ad23252d0ddb126acfab9dd0cedbcf"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "57b5e98c7ac6539e9ca59dd620ea28e9400e28b7c30123373a88c046552f983b"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aca22d87fe2b35757ce9b9e48f68c9658d147a26fbee583e0ea22d93efed1980"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c561f8d5bcbe806b28ffe21ae6309fa66d66f42f38359780a5355ce678e7f9a"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "861cf1eed2518f0b5c25d4874b2a881bcd3161db93561b1168df35c48ab72d98"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f9274fcd53f4318fed6180012a8a19983f9ff637d46c707d19ca225f6b113c3"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "33c01d3b33d0d6ffa510af9b7f261e61addf5cf8eb7597550539d87c252cd83b"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "92c0b044499c35be66a77145299a648bdc0c92c90146b71dd998cb5fc2e5ea69"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e78c45efc85a6f685b333d7120d96ce4463819aa8ef1b0421b8996a7c4e635c0"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7cc542e124fecae75df3ffe5149728da746ff2837c4a1422e26afbc966db6907"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a8be6d57480d5f0bfab8430dd137d66224c9aa99de9b8c3d3b91df6800a8504a"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa474cc4db900bc9abdebb66cc86aebe4a5abd2b2b3284ccd6897bd0dc6c367b"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "75b9194c099a3169266139b94e7379e7417b5d30eeccbdd616bb577c929ec9d1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://luxai.com/blog/using-autism-robot-to-engage-students-with-autism-and-other-special-educational-needs/",
+          "publisher": "LuxAI",
+          "published": "2024-04-09",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://www.acornpark.org.uk/contact/",
+          "publisher": "Acorn Park School",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "row-10",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 69,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "5b631d2fb93a6a7b5611f6dc94ec80648463ada0dd81a2316bc6dda467121c34"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e527c01d725bf92b07d9307d39b6d21d0a291a1b169460cdb29ef290fefe5e1"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a746f21b8ece25f896acba7fd333f353a455b7c219ca449de35920098714164"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8bedf1f9c79a3629e8c5ac964bcc8208ecf532637e192abdd9437588ffb27da0"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a45f518b5c5890b47f360122d429d7aa4b435c96dc49f5411f6721789478016d"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f263e0f64ad80e2ade409dd245e003e57bfe8ca0412eba108497bd125a4da12"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0211878a8f0d53314368ef0cfa52e00d8a68f13fdb8fbca005ae82009a1994f"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "618e86f77d30494664bb8224d5244c0660137c6d378137528a1a7e748b13e49d"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7a07442129982a691bab132ecac4bbe6c3b8d6f46eca7b76dc1ac55e0cbfe290"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4098e9d65f081f0f32da64813c07cf929e7097d2b44c439e46c365186f36c8af"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "55cd94004e64b056aec396094504ef551e9c8850b6c4d039fae84b6c2c1bbc27"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e8224d2f944afef3695985d09c74526a41293c6e7cd8fd64bd08cc3eeda81b8"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "228572b1b0cf9e26012fbbbfe4ce64fdf9c14b08b16f71eccfbbcd8ddade94ce"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "47b7aa923061f8625d72da202d384eda4b93806857a280749649a01f0086219a"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "14b624442852eeba7baf6d4cf731a2cfa0534549057abe45fc07f34b6b5c6924"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ca2c29688ada17dd9fc6e0cd99b91625b054fcd648f676d3805f64f8d304c9dc"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d76da3507ef5a20597408d9662a1b66c603239ef42e82f76e53c15b5c1fd6825"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://luxai.com/blog/qt-robot-for-special-needs-education-arrives-at-the-shires-school/",
+          "publisher": "LuxAI",
+          "published": "2025-10-22",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "row-11",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 70,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "d45806bfffd2552f28d28e68d58987cf0be1354a175a022eb0e157f5667d98b4"
+        },
+        "unique": []
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e59fbd9778c670241c1733e3be4520d66ef3f6496be6a57d1aa7d189adf64b4f"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2c706eceb36e3f9b7290754822f65fd4095806f832f21bd9847f11c6043e6a82"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "22d79c8c4bb15291699cc909b8e373666b1f3596ca22e6dcfd34835ec52a1826"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d88cd668ee1daa891e2689983e4fcfd690f434089eea672af1fce929d9a930dd"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6777f1fa4e493ccad8420db44045aba56d540981d8cc051dbb8106405dbdd0e"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4a3d8dbffd6ecf50a39067889cf9422e955d91b156a4439eb36b90239aa7a18f"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "109a7259b8b7ea1892439aacd76ebc9c201e495acb9fa0b4b991eb8fb3f08d3f"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "de5c9af0239d8ce2edba825ccd3154baf34587ab32094accf8b00c34a77ae074"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "66c2e24aafb58615311532243fdec786b599b451bdac3cf309fc35937d604bc2"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e5d8151d84e93d19b71b42b45211343cb6fccfd17fdcdad44c980352db01ecb1"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6c23f8389d4c9db48f7d1d9cb4fb6b79e38816a97edc7d9dee911edba4e07514"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c8c01312cbfb303c107f12d1135c0294cea7f9c8038290f8d865216a51777307"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "192ba1f855207450899f144d592b8d65ac96bbfb2879f406d8137d61bb3bf5a9"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4fd8195d9a36d88b371a1b6002b45c93b19e11dc29d86fb31ab4fe1040f6ace0"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "39de6d71c0336e36262bb54611dba41d99f4d47b09ee843bf804f3ea07371b7d"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c3b7104a6a997211afa47959bfe4686093e799c9ff91961e4d9059ad157f83f1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://newsroom.postnl.nl/nl-NL/258062-postnl-experimenteert-met-robots-in-de-bezorging/",
+          "publisher": "PostNL",
+          "published": "2025-10-21",
+          "reviewed": "2026-12-29"
+        },
+        {
+          "url": "https://nl.linkedin.com/posts/postnl_postnl-innovatie-robotica-activity-7386388827126333440-herf",
+          "publisher": "PostNL",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-29"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private native writer handoff outside Git.",
+    "cells": 142,
+    "sha256": "13fb1d9719e9eb1bc368705e6e6341b1ed716752b8935893b990251a9e9678a6"
+  }
+}
