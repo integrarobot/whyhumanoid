@@ -10519,6 +10519,37 @@
       "known_pending": [
         "Vendor-reported operation does not establish independent confirmation or fleet size."
       ]
+    },
+    {
+      "plan_id": "WP-20261229-robotera-china-post-01",
+      "plan": "ops/weekly-update/plans/WP-20261229-robotera-china-post-01.json",
+      "editions": [
+        "source:2026-12-14:robotera-china-post-1",
+        "source:2026-11-23:robotera-china-post-2"
+      ],
+      "status": "awaiting_write",
+      "operations": 8,
+      "cells": 316,
+      "private_cells": 316,
+      "public_plan_sha256": "6c2ecf691f187092317f323a6ff715cddd0f870e92ec7ba765921bd2006930c6",
+      "private_payload": {
+        "sha256": "f40c62b267cb73b6d75c4f398a7076a527e24ec2833dd4247cea70aece971359",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-29T05:28:35.504Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 316,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 412,
+        "records": 868,
+        "history": 388,
+        "previousPreserved": true,
+        "masterWritten": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
     }
   ]
 }
