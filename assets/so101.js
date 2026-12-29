@@ -12,15 +12,14 @@
   });
   const shortLabels=['Base','Servo','Horns','Holder','Screws'];
   const bom=[['Printed base',1,0],['STS3215 · 7.4 V · C001 · 1/345',1,1],['Drive horn',2,2],['First motor holder',1,3],['M2×6 mm screw',6,4],['M3×6 mm screw',1,4]];
-  // Order follows the LeRobot SO-101 guide for motor 1: seat the motor, fit the holder, then the horns. Stop before the shoulder.
-  const steps=[
-    ['Prepare base','Identify the printed base and the follower servo, already set to ID 1.',0,[0]],
-    ['Seat servo','Seat the servo in the base and fix it with four M2×6 mm screws.',1,[1]],
-    ['Fit holder','Slide on the first motor holder and fix it with the last two M2×6 mm screws.',3,[3]],
-    ['Fit horns','Fit both horns. Only the upper horn takes the M3×6 mm screw. Stop before the shoulder.',2,[2,4]]
-  ];
+  // The current LeRobot Joint 1 sequence differs from v0.4.4. Read the static steps once, before rendering progress.
+  const partOrder=[0,2,1,3], completedParts=[[0],[2],[1],[3,4]];
+  const steps=[...$('flow').children].map((item,i)=>{
+    const [label,detail]=item.textContent.replace(/^\d+\. /,'').split(': ');
+    return [label,detail,partOrder[i],completedParts[i]];
+  });
   const questions=[
-    ['How many M2×6 mm screws does this stage use?',['Four','Six'],1,'Four fix the servo to the base and two fix the holder.'],
+    ['How many M2×6 mm screws does this stage use?',['Four','Six'],1,'Fit both horns first. Then use four M2×6 mm screws for the servo and two for the holder. The upper horn uses a separate M3×6 mm screw.'],
     ['At a fixed angle, what doubles when the radius doubles?',['Arc length','Rated payload'],0,'Arc length is proportional to radius. This model cannot estimate payload.']
   ];
   let count=0,run=null;
@@ -76,11 +75,12 @@
   function assemble(n){
     count=n;
     $('shell').classList.toggle('installed',n>=1);
-    $('drive').classList.toggle('loose',n===1);
-    $('drive').classList.toggle('installed',n>=2);
-    $('mount').classList.toggle('installed',n>=2);
-    $('retain').classList.toggle('installed',n>=3);
-    $('horns').classList.toggle('installed',n===4);
+    $('drive').classList.toggle('loose',n===1||n===2);
+    $('horns').classList.toggle('loose',n===2);
+    $('drive').classList.toggle('installed',n>=3);
+    $('mount').classList.toggle('installed',n>=3);
+    $('retain').classList.toggle('installed',n===4);
+    $('horns').classList.toggle('installed',n>=3);
     $('progress').textContent=n+' / 4 assembled';
     $('flow').innerHTML=steps.map(([title],i)=>'<li '+(i===n?'aria-current="step"':i<n?'class="done"':'')+'>'+(i<n?'✓ ':'')+(i+1)+'. '+title+'</li>').join('');
     const done=steps.slice(0,n).flatMap(s=>s[3]);
@@ -127,7 +127,7 @@
   });
   function save(json){
     const e=estimate();if(!run||count!==4||correct.size!==2||e.problem)return;
-    const scope='SO-101 follower · stage 01, base through the first motor holder and horns, before the shoulder · virtual assembly';
+    const scope='SO-101 follower · stage 01, base through the first motor holder, before the shoulder · virtual assembly';
     const limits='Assumed planar radius, positive rotation counterclockwise from +X. No hardware test, reach, payload, compatibility or supplier validation. Prices entered locally, excluding freight and tax.';
     const {problem,...bomData}=e;
     const data={version:2,kind:'so101-stage01-local-study',scope,steps:steps.map(s=>s[0]),reference:'Follower joint 1: STS3215, 7.4 V, C001, 1/345. The leader uses 1/191 at joint 1.',formula:'theta = degrees × π / 180; x = r cos theta; y = r sin theta; arc = r |theta|',limits,run,bom:bomData,checks:questions.map(([q,o,j])=>[q,o[j]]),links:[...new Set(links.filter(l=>!l.startsWith('#')).map(l=>new URL(l,'https://whyhumanoid.com/other-robots/so-arm101/').href))],sourcesChecked:'2026-12-29',createdLocally:new Date().toISOString()};

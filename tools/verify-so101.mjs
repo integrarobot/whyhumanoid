@@ -87,10 +87,12 @@ try {
     // Ordered assembly, undo, reset
     const add = page.locator('#so-add');
     check((await add.innerText()).includes('Prepare base'), 'first step is Prepare base');
-    await add.click(); check((await add.innerText()).includes('Seat servo'), 'second step is Seat servo');
-    await add.click(); check((await add.innerText()).includes('Fit holder'), 'third step is Fit holder');
-    await add.click(); check((await add.innerText()).includes('Fit horns'), 'fourth step is Fit horns');
-    await page.locator('#so-undo').click(); check((await add.innerText()).includes('Fit holder') && (await text(page, '#so-progress')) === '2 / 4 assembled', 'undo returns one step');
+    await add.click(); check((await add.innerText()).includes('Fit horns'), 'second step is Fit horns');
+    await add.click(); check((await add.innerText()).includes('Seat servo'), 'third step is Seat servo');
+    await add.click(); check((await add.innerText()).includes('Fit holder'), 'fourth step is Fit holder');
+    check(await page.locator('#so-horns.installed, #so-drive.installed, #so-mount.installed').count() === 3 && !await page.locator('#so-retain.installed').count(), 'motor and horns installed before holder');
+    await page.locator('#so-undo').click(); check((await add.innerText()).includes('Seat servo') && (await text(page, '#so-progress')) === '2 / 4 assembled', 'undo returns one step');
+    check(await page.locator('#so-horns.loose, #so-drive.loose').count() === 2 && !await page.locator('#so-mount.installed').count(), 'horns move with unseated servo');
     await page.locator('#so-reset').click(); check((await text(page, '#so-progress')) === '0 / 4 assembled' && await page.locator('#so-reset').isDisabled(), 'reset returns to zero');
     for (let i = 0; i < 4; i++) await add.click();
     check(await add.isDisabled() && (await text(page, '#so-progress')) === '4 / 4 assembled', 'assembly completes in four steps');
@@ -151,6 +153,7 @@ try {
     check(txt.suggestedFilename() === 'so101-base-study.txt' && /Arc 157\.08 mm/.test(body) && /Inspection question:/.test(body) && /USD 2\.70/.test(body), 'text brief downloaded with result, questions and filament');
     const [js] = await Promise.all([page.waitForEvent('download'), page.locator('#so-json').click()]);
     const data = JSON.parse(readFileSync(await js.path(), 'utf8'));
+    check(data.steps.join(' → ') === 'Prepare base → Fit horns → Seat servo → Fit holder' && body.includes(data.steps.join(' → ')), 'both exports match Joint 1');
     check(js.suggestedFilename() === 'so101-base-study.json' && data.run.arcMm === 157.07963 && data.run.endMm.x === 0 && data.run.endMm.y === 100, 'JSON run values');
     check(data.bom.rows.length === 6 && data.bom.rows.filter((r) => r.unitPrice === null).length === 4 && data.bom.subtotal === 4.1 && data.bom.currency === 'USD' && data.bom.quoteDate === '2026-12-29', 'JSON partial prices kept as null');
     check(data.bom.assumedFilament.estimate === 2.7 && data.bom.assumedFilament.includedInSubtotal === false && !('problem' in data.bom), 'JSON filament separate');

@@ -32,7 +32,7 @@
 <dl>
 <dt>Role</dt><dd data-k="role">Locates the first servo and carries the arm on the table.</dd>
 <dt>Depends on</dt><dd data-k="depends">The print revision in the reference repository. Nothing else in this stage.</dd>
-<dt>Material and process</dt><dd data-k="process">Printed part. Check material and print settings against the upstream print guide at the cited revision.</dd>
+<dt>Material and process</dt><dd data-k="process">The reference print guide suggests PLA+. Check settings and fit for the selected revision.</dd>
 <dt>Capability question</dt><dd data-k="capability">Can a print shop hold the servo pocket and hole positions of this revision, and in which material?</dd>
 <dt>Inspection question</dt><dd data-k="inspection">Request measured pocket dimensions and a sample fit with the actual servo before ordering more.</dd>
 </dl>
@@ -42,18 +42,18 @@
 <h3>02 Servo, joint 1 (ID 1)</h3><span class="so-tag" data-k="qty">1 × STS3215 · 7.4 V · C001 · 1/345</span>
 <dl>
 <dt>Role</dt><dd data-k="role">Turns the base about the vertical axis (shoulder pan). This page follows the follower arm, which uses the 7.4 V C001 variant with a 1/345 gear ratio at joint 1. The leader arm uses a different joint 1 ratio (1/191), so the two are not interchangeable here.</dd>
-<dt>Depends on</dt><dd data-k="depends">Its bus ID set to 1 before assembly, following the LeRobot motor setup. The printed base.</dd>
+<dt>Depends on</dt><dd data-k="depends">Its bus ID set to 1 before assembly, following the LeRobot motor setup. Fit the two horns before seating this motor in the printed base.</dd>
 <dt>Material and process</dt><dd data-k="process">Purchased actuator. Nothing on this page is manufactured or tested.</dd>
 <dt>Capability question</dt><dd data-k="capability">Can the seller state the exact part code, voltage and gear ratio on the label or invoice?</dd>
 <dt>Inspection question</dt><dd data-k="inspection">Does the label match C001, 7.4 V and 1/345? A generic listing for the same model name does not confirm the variant.</dd>
 </dl>
-<p><a href="https://huggingface.co/docs/lerobot/so101">Source: LeRobot SO-101 guide, motor 1</a> · <a href="/components/?fam=actuator#catalogue">Explore actuators</a></p>
+<p><a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96">Source: follower parts list</a> · <a href="/components/?fam=actuator#catalogue">Explore actuators</a> · <a href="https://huggingface.co/docs/lerobot/so101">LeRobot gear ratios</a></p>
 </article>
 <article class="so-family" id="so-family-2" data-family="2" data-catalogue="actuator">
 <h3>03 Pair of horns</h3><span class="so-tag" data-k="qty">2 × Drive horn</span>
 <dl>
 <dt>Role</dt><dd data-k="role">The output interface of joint 1. The shoulder part attaches to them in the next stage.</dd>
-<dt>Depends on</dt><dd data-k="depends">The seated servo and fitted holder. The upper horn takes one M3×6 mm screw. The lower horn takes none in this stage.</dd>
+<dt>Depends on</dt><dd data-k="depends">Fit both horns to motor 1 before seating it in the base. The upper horn takes one M3×6 mm screw. The lower horn takes none in this stage.</dd>
 <dt>Material and process</dt><dd data-k="process">Check whether both horns ship with the servo. A substitute would be a separate part to specify.</dd>
 <dt>Capability question</dt><dd data-k="capability">If a substitute is proposed, can the supplier document spline compatibility with this servo variant?</dd>
 <dt>Inspection question</dt><dd data-k="inspection">Check spline fit, runout and full screw engagement on a sample.</dd>
@@ -64,7 +64,7 @@
 <h3>04 First motor holder</h3><span class="so-tag" data-k="qty">1 × First motor holder</span>
 <dl>
 <dt>Role</dt><dd data-k="role">Slides over the seated servo and retains it in the base.</dd>
-<dt>Depends on</dt><dd data-k="depends">The servo seated with its four screws. Two further M2×6 mm screws.</dd>
+<dt>Depends on</dt><dd data-k="depends">The servo seated with its four screws. Two further M2×6 mm screws secure the holder, one per side.</dd>
 <dt>Material and process</dt><dd data-k="process">Printed part from the same print set as the base. Confirm its revision against the assembly guide.</dd>
 <dt>Capability question</dt><dd data-k="capability">Would another process only make sense at volume? Check orientation, volume and hole alignment on a sample first.</dd>
 <dt>Inspection question</dt><dd data-k="inspection">Does it slide on without force and align with both screw holes?</dd>
@@ -87,8 +87,8 @@
 </div></div>
 <div class="so-block">
 <h3>Assemble the base</h3>
-<p>Start with the preconfigured follower servo. Review the <a href="https://huggingface.co/docs/lerobot/so101">motor ID prerequisite</a> before physical assembly. This exercise runs entirely on screen.</p>
-<ol id="so-flow"><li>1. Prepare base: identify the printed base and the follower servo, already set to ID 1.</li><li>2. Seat servo: fix it in the base with four M2×6 mm screws.</li><li>3. Fit holder: slide on the first motor holder and fix it with two M2×6 mm screws.</li><li>4. Fit horns: fit both horns, with one M3×6 mm screw in the upper horn. Stop before the shoulder.</li></ol>
+<p>Start with the preconfigured follower servo. Review the <a href="https://huggingface.co/docs/lerobot/so101">motor ID prerequisite</a> before physical assembly. This exercise runs entirely on screen. Follow the <a href="https://huggingface.co/docs/lerobot/so101#joint-1">current Joint 1 sequence</a>. The <a href="https://huggingface.co/docs/lerobot/v0.4.4/so101#joint-1">older v0.4.4 guide</a> fits the horns later.</p>
+<ol id="so-flow"><li>1. Prepare base: Identify the printed base and the follower servo already configured as ID 1.</li><li>2. Fit horns: Fit both horns before seating the servo. Secure the upper horn with one M3×6 mm screw. The lower horn takes none.</li><li>3. Seat servo: Place the servo in the base. Use four M2×6 mm screws, two from above and two from below.</li><li>4. Fit holder: Slide the first holder over the servo and secure it with two M2×6 mm screws, one per side. Stop before the shoulder.</li></ol>
 <div class="so-join"><svg viewBox="0 0 310 205" role="img" aria-label="Front view of the virtual assembly so far">
 <path d="M155 8V196" stroke="#65676a" stroke-dasharray="4 5"/>
 <g id="so-shell" fill="#777d82" stroke="#dbd6cd"><path d="M48 183V155H85V100H99V155H211V100H225V155H262V183Z"/><rect x="57" y="162" width="18" height="9" rx="3" fill="#151619"/><rect x="235" y="162" width="18" height="9" rx="3" fill="#151619"/></g>
@@ -128,5 +128,5 @@
 <p>Review the downloaded brief before using it in <a href="/deployment-planner/">Deployment Planner</a> or a <a href="/components/#report-component-manufacturing-study">manufacturing study</a>. All entries stay on this page until download. Reloading clears them.</p>
 <p><a href="/other-robots/education/">Browse Education</a> or continue with <a href="/simulators/pathways/education-contact/">contact experiments</a>, the <a href="/simulators/">simulation viewer</a> or <a href="/simulators/builder/">Simulator Builder</a>. For the shoulder and later stages, follow <a href="https://kitsmith.dev/so101/">Kitsmith’s full guide</a>.</p>
 </div>
-<p class="so-muted">Sources checked 29 Dec 2026 · <a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96">SO-ARM100 reference 141aea7</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/LICENSE">Repository licence</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/issues/179">Vendor geometry question</a> · <a href="https://huggingface.co/docs/lerobot/so101">LeRobot assembly</a>. No vendor models included.</p>
+<p class="so-muted">Sources checked 29 Dec 2026 · <a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96">SO-ARM100 reference 141aea7</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/LICENSE">Repository licence</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/issues/179">Issue #179 on vendor geometry</a> · <a href="https://huggingface.co/docs/lerobot/so101">LeRobot assembly</a>. This original schematic excludes vendor servo and PCB geometry. Their separate licensing remains unconfirmed.</p>
 </section>

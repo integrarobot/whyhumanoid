@@ -35,7 +35,12 @@ test('SO-101 families and steps read without JavaScript and follow the cited ord
   assert.match(lesson,/C001 · 1\/345/);
   assert.match(lesson,/1\/191/);
   const order=[...lesson.match(/<ol id="so-flow">([\s\S]*?)<\/ol>/)[1].matchAll(/\d\. ([A-Z][a-z]+ [a-z]+)/g)].map(m=>m[1]);
-  assert.deepEqual(order,['Prepare base','Seat servo','Fit holder','Fit horns']);
+  assert.deepEqual(order,['Prepare base','Fit horns','Seat servo','Fit holder']);
+  assert.match(lesson,/2\. Fit horns: [^<]+upper horn with one M3×6 mm screw\. The lower horn takes none/);
+  assert.match(lesson,/3\. Seat servo: [^<]+two from above and two from below/);
+  assert.match(lesson,/4\. Fit holder: [^<]+one per side/);
+  assert.match(lesson,/so101#joint-1/);
+  assert.match(lesson,/excludes vendor servo and PCB geometry/);
   assert.match(lesson,/No supplier, part or process on this page has been validated/);
   assert.doesNotMatch(lesson,/<script|\son[a-z]+=/i,'no inline script or handler (CSP)');
 });
