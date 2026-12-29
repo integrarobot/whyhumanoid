@@ -10747,6 +10747,39 @@
         "added_milestones": 1,
         "additional_page_clarification": "The same release clarified the display of the Jianggao phases from the earlier China Post release. No additional deployment or milestone."
       }
+    },
+    {
+      "plan_id": "WP-20261229-balance-followup-01",
+      "plan": "ops/weekly-update/plans/WP-20261229-balance-followup-01.json",
+      "editions": [
+        "source:2026-12-10:balance-followup-1",
+        "source:2026-12-17:balance-followup-2",
+        "source:2026-07-14:balance-followup-3",
+        "source:2026-02-09:balance-followup-4"
+      ],
+      "status": "awaiting_write",
+      "operations": 8,
+      "cells": 256,
+      "private_cells": 256,
+      "public_plan_sha256": "4f127c9f448d2973c3434fed0c71c917b5927ed27efdcc4d1527e780916f2409",
+      "private_payload": {
+        "sha256": "784c7618f36fb3da493537398808d2710cdf74bb55624d80c909d2b820fc918a",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-29T08:15:47.522Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 256,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 433,
+        "records": 892,
+        "history": 393,
+        "previousPreserved": true,
+        "masterWritten": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
     }
   ]
 }
