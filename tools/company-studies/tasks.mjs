@@ -62,10 +62,13 @@ export function taskPage(){
  section('factory-use','Two different factory questions','One line makes robots. A different line would have to use them to make something else.',
  rows([
   ['May 2024','A workstation test',claim('The battery-cell sequence is evidence of a test. It gives no denominator for how many cells the system touched, damaged or put in the wrong slot.', 'cells'),go('tasks','Inspect the task','task-cells')],
+  ['June 2024','Two robots, according to Musk',claim('At the annual meeting Musk said two Optimus robots at Fremont were moving cells from the end of a line into a shipping container. He did not give a shift length, an intervention log or a robot revision.','agm24 agm24tx')],
+  ['July 2024','What the written record adds',claim('Tesla reported autonomous tasks on page 3 of its quarterly update and battery handling on page 8. Neither passage names the facility, the number of machines or the hardware revision. The catalogue labels the earlier pilot Gen 2. That version cannot be established from the update alone.','q224'),go('','See the catalogue case','tesla-optimus-internal-battery')],
   ['January 2025','An expectation for the year',claim('Musk expected several thousand robots to perform useful work by year-end. He also discussed using them inside Tesla before wider delivery.','q424call q424tx')],
+  ['April 2025','Building robots for wider use',claim('The first-quarter update described plans for 2025 builds on a pilot line at Fremont. A build plan gives no count of robots working elsewhere in the factory.','q125')],
   ['January 2026','A limit on the earlier expectation',claim('Asked how many units were doing production work, Musk described basic tasks, retired prototypes and learning in factories. He said use was still immaterial. He gave no active count in that answer.','q4call q4arc q4tx')],
   ['July to December 2026','Production and training',claim('Tesla planned to use initial builds for data collection. It then reported a production start in Fremont. In December, management described teaching tasks at Optimus Academy. None of those statements measures accepted output at a customer site.','q226 q326 agmvideo transcript'),go('manufacturing','Follow the line')]
- ]))+
+ ])+note('How to count the Fremont evidence','A video, an executive statement and a quarterly update may describe the same work. The records do not identify individual robots across dates. Keep the two machines mentioned in June as a dated claim. The later answer about limited use cannot tell us when any particular machine stopped.'))+
  section('task-register','Inspect one action at a time',
  `These ${tasks.length} entries describe actions in public material. Several come from a single recording. The same robot may appear more than once. The date identifies the source.`,
  filter('task-list','Find a task','Cells, docking, folding, hand…',tasks.map(t=>t[3]))+

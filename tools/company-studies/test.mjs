@@ -139,6 +139,7 @@ test('the workbench still reads the unchanged evidence format from both studies'
  assert.deepEqual(validate(study),[]);assert.deepEqual(validate(clinical),[]);
  assert.deepEqual(clinical,hospitalStudy.db);
  const tasks=readJSON('/tools/universal-robots/cases.json').filter(row=>row.evidence==='Operator identifies project');
+ assert.equal(tasks.length,6);
  assert.equal(new Set(tasks.map(row=>row.id)).size,6);
  assert.ok(read(universalPaths[0]).includes('href="'+universalPaths[0]+'method/#sample"><b>'+tasks.length+'</b><span>Projects named by operators</span>'));
  assert.ok(read(universalPaths[0]+'method/').includes('href="'+decisionPaths[0]+'method/#workbench"'));
@@ -184,6 +185,12 @@ test('every Optimus reference is used, every action is qualified and every CSV i
  assert.equal(read(url('sources')+'references.csv'),sourcesCsv());
  assert.equal(read(url('buying')+'trial.csv'),blankTrial());
  assert.equal(ref('baronhost').type,'Outside event');
+ assert.equal(ref('q224').date,'2024-07-23');
+ assert.equal(ref('agm24').date,'2024-06-13');
+ assert.equal(ref('agm24tx').type,'Transcript aid');
+ assert.ok(text.includes('That version cannot be established from the update alone.'));
+ assert.ok(anchors.get(url()).has('tesla-optimus-internal-battery'));
+ for(const page of [18,19])assert.ok(read(url('media')).includes('href="'+ref('q226').url+'#page='+page+'"'));
  assert.equal(ref('hand').accessed,'2026-12-07');
  assert.equal(ref('sec-q3').accessed,'2026-12-29');
  assert.equal(sources.filter(s=>s.type==='Recruitment'&&s.access==='Indexed vacancy details').length,8);

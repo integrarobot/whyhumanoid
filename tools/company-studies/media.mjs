@@ -20,6 +20,7 @@ export const screenings=[
  ['sort','Sorting demonstration · location unspecified','Watch the table layout. Tesla claims autonomous sorting under the conditions shown.','tasks','task-sort',0,''],
  ['gen2','Gen 2 · location unspecified','Separate the labelled mass and walking comparisons from the egg-handling demonstration.','technology','gen-2',0,''],
  ['cells','Factory test · site unspecified','Watch the speed labels and the person moving cells. Throughput cannot be timed from this edit.','tasks','task-cells',0,''],
+ ['agm24','Shareholder meeting · Fremont discussed','Listen for the specific number of robots and the work described. The transcript places the passage around 01:26:49. The meeting does not time the operation.','tasks','factory-use',0,'agm24tx'],
  ['wefilm','Event · California','A public presentation. A separate report identifies assistance during guest interactions.','tasks','task-event',0,'we wetx'],
  ['nav','Indoor route · location unspecified','Watch the tray, the direction of approach to the dock and the obstacles. These are different tasks.','tasks','task-dock',0,''],
  ['catch','Laboratory · location unspecified','The later hand catches a ball. Read the engineer’s identification of real-time teleoperation before interpreting the clip.','tasks','task-catch',0,'hand'],
@@ -39,10 +40,13 @@ const timestamp=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].slice(n>=3600?0
 export function media(){
  return intro('Optimus  /  Visual evidence','What the camera establishes',
  'A display identifies visible hardware. A selected clip may show a completed action. Who controlled it, what happened before it and how often the action failed require separate records.')+
- jumpbar([['photos','Photographs'],['recordings','Recordings'],['rights','Rights and access']])+
+ jumpbar([['photos','Photographs'],['fremont','Fremont line'],['recordings','Recordings'],['rights','Rights and access']])+
  section('photos','Three public displays','The photographs document external features on the dates credited. The photographers do not establish the internal revision, the control mode or a working deployment.',
  `<div class="ot-photo-grid">${photos.map(photo).join('')}</div>`+
  fine('The Ontario location comes from the Commons categories. The Shinsaibashi location comes from the file description. Dates are the dates listed by the photographers.'))+
+ section('fremont','Inside the Fremont plant','Tesla published two photographs of the Optimus production line in California on 22 July 2026. Its caption identifies the first generation of the line. It does not identify a robot generation, count accepted units or establish a production rate. '+cite('q226'),
+ `<p class="ot-links">${[18,19].map(page=>`<a href="${h(ref('q226').url)}#page=${page}" rel="noopener noreferrer">Tesla · PDF page ${page} ↗</a>`).join(' ')} ${link('manufacturing','Compare the factory records','lines')}</p>`+
+ fine('Both links open the original investor update. If the viewer starts at the front, use the printed page number.'))+
  section('recordings','Go to the original recording',
  'Each entry has a reading note and a link to the relevant evidence. Source dates identify announcements or uploads. A date on a video alone cannot establish the date of work.',
  filter('screenings','Find a recording','Hand, factory, training, Tesla Diner…',screenings.map(r=>ref(r[0]).type))+
