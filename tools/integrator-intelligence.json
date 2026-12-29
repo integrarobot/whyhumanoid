@@ -1034,7 +1034,14 @@
       "accounts": []
     },
     "int_dart": {
-      "people": [],
+      "people": [
+        {
+          "name": "Damien Blanc",
+          "role": "Represents Delta Bravo Corporation, the corporate president of DART Solutions. Also listed as publication director.",
+          "category": "team",
+          "source": "https://dartsolutions.tech/mentions-legales/"
+        }
+      ],
       "briefs": [
         {
           "label": "Custom sensor integration",
@@ -1767,7 +1774,38 @@
       "accounts": []
     },
     "int_isoftstone": {
-      "people": [],
+      "people": [
+        {
+          "name": "刘天文 (Liu Tianwen)",
+          "role": "Founder, group chairman and CEO",
+          "category": "founder",
+          "source": "https://www.isoftstone.com/management-team.html"
+        },
+        {
+          "name": "刘会福 (Liu Huifu)",
+          "role": "Group director and CTO, responsible for innovation and R&D",
+          "category": "leadership",
+          "source": "https://www.isoftstone.com/management-team.html"
+        },
+        {
+          "name": "车俊河 (Che Junhe)",
+          "role": "Group director and COO",
+          "category": "leadership",
+          "source": "https://www.isoftstone.com/management-team.html"
+        },
+        {
+          "name": "张成 (Zhang Cheng)",
+          "role": "Group director and CFO",
+          "category": "leadership",
+          "source": "https://www.isoftstone.com/management-team.html"
+        },
+        {
+          "name": "黄颖 (Huang Ying)",
+          "role": "Group director and chief human resources officer",
+          "category": "leadership",
+          "source": "https://www.isoftstone.com/management-team.html"
+        }
+      ],
       "briefs": [
         {
           "label": "Application engineering",
@@ -1912,7 +1950,26 @@
       "accounts": []
     },
     "int_robosavvy": {
-      "people": [],
+      "people": [
+        {
+          "name": "Dieuwke de Roos",
+          "role": "Director of RoboSavvy Limited, listed at Companies House",
+          "category": "leadership",
+          "source": "https://find-and-update.company-information.service.gov.uk/company/05239169/officers"
+        },
+        {
+          "name": "Maya Naomi Shweitzer",
+          "role": "Director of RoboSavvy Limited, listed at Companies House",
+          "category": "leadership",
+          "source": "https://find-and-update.company-information.service.gov.uk/company/05239169/officers"
+        },
+        {
+          "name": "Limor Shweitzer",
+          "role": "Company secretary of RoboSavvy Limited, listed at Companies House",
+          "category": "team",
+          "source": "https://find-and-update.company-information.service.gov.uk/company/05239169/officers"
+        }
+      ],
       "briefs": [
         {
           "label": "Selecting the hardware edition",
