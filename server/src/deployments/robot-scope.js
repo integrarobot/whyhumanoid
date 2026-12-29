@@ -56,7 +56,11 @@ export const TASK_LABELS = Object.freeze({
   assembly: 'Assembly', grinding: 'Grinding', not_specified: 'Task not specified in the sources',
 });
 // Deployments task category -> the Other Robots task it is a kind of, by definition. Material handling is not split.
-export const TASK_CROSSWALK = Object.freeze({ internal_transport: 'transport', machine_tending: 'manipulate', assembly: 'manipulate', grinding: 'manipulate', customer_assistance: 'interact' });
+export const TASK_CROSSWALK = Object.freeze({ internal_transport: 'transport', machine_tending: 'manipulate', assembly: 'manipulate', grinding: 'manipulate', customer_assistance: 'interact',
+  inventory_scanning: 'inspect', industrial_inspection: 'inspect', last_mile_delivery: 'deliver',
+  crop_treatment: 'cultivate', vineyard_weeding: 'cultivate', metal_finishing: 'manipulate',
+  fruit_harvesting: 'manipulate', meal_preparation: 'manipulate', overhead_drilling: 'manipulate', surgical_assistance: 'manipulate',
+});
 export const STATUS_LABELS = Object.freeze({
   op: 'In operation', pilot: 'Pilot or trial', ann: 'Announced', unc: 'Unconfirmed', research: 'Research', undated: 'Source date unknown',
 });
@@ -104,6 +108,9 @@ function deploymentTasks(c) {
   const out = [];
   for (const t of c.tasks) {
     const k = /not specified/i.test(t) ? 'not_specified' : key(t);
+    // Production automation names a process, without specifying the action to filter on.
+    // Keep it on the case page without guessing a manipulation or machine-tending task.
+    if (k === 'production_automation') continue;
     // A mapped source term can use the existing explorer vocabulary without adding a new public schema key.
     // The literal term stays in the catalogue record; unsupported, unmapped terms still fail validation.
     if (Object.hasOwn(TASK_LABELS, k) || !TASK_CROSSWALK[k]) out.push({ key: k, label: TASK_LABELS[k] ?? label(t), match: 'recorded' });

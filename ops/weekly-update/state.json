@@ -10633,7 +10633,7 @@
         "source:undated:nordline-deployments-19",
         "source:2022-02-15:nordline-deployments-20"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 21,
       "cells": 957,
       "private_cells": 957,
@@ -10655,7 +10655,64 @@
         "previousPreserved": true,
         "masterWritten": false
       },
-      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
+      "next": "Verify the site and agent records after Pages. Do not write or import again.",
+      "write_receipt": {
+        "plan_id": "WP-20261229-nordline-deployments-01",
+        "main": "84a10b13db0e5b5e3b4316eb0e670a2a73574742",
+        "plan_sha256": "d03f39d8e72217b2610e6f6b87dedd0146d381e9992e535eccab61026bb86833",
+        "payload_sha256": "f70f8055dac1c0b832f2289bf2d5e122331c957dda167cac0afa960b9562b55a",
+        "cells_written": 957,
+        "already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "prior_rows_preserved": {
+          "Deployments": 868,
+          "Deployment Updates": 388,
+          "Clean Entities": 33,
+          "Evidence Relations": 15
+        },
+        "credentials_sharing_or_identity_changes": false,
+        "source_modified": "2026-12-29T07:19:31.563Z",
+        "formats_verified": 957,
+        "automatic_source_links": 20,
+        "neighbors_unchanged": 64,
+        "tables_verified": true
+      },
+      "independent_readback": {
+        "plan_id": "WP-20261229-nordline-deployments-01",
+        "public_plan_sha256": "d03f39d8e72217b2610e6f6b87dedd0146d381e9992e535eccab61026bb86833",
+        "private_payload_sha256": "f70f8055dac1c0b832f2289bf2d5e122331c957dda167cac0afa960b9562b55a",
+        "cells_checked": 957,
+        "differences": 0,
+        "neighbour_cells_checked": 0,
+        "unexpected_changes": 0,
+        "live_market_changes": {}
+      },
+      "plan_review": {
+        "pr": 1180,
+        "ci": 52467192755,
+        "commit": "84a10b13db0e5b5e3b4316eb0e670a2a73574742"
+      },
+      "imports": [
+        {
+          "scope": "deployments",
+          "simulation": 52471870929,
+          "run": 52472003705,
+          "snapshot": "2026-12-29T07:21:43.000Z",
+          "added": 20,
+          "changed": 0,
+          "removed": 0
+        },
+        {
+          "scope": "deployment-updates",
+          "simulation": 52472148074,
+          "run": 52472275065,
+          "snapshot": "2026-12-29T07:23:53.000Z",
+          "added": 1,
+          "changed": 0,
+          "removed": 0
+        }
+      ]
     }
   ]
 }

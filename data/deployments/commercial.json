@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 412,
+  "cases": 429,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -31213,10 +31213,12 @@
     }
    ],
    "suppliers": [
-    "Multiple"
+    "Multiple",
+    "Locus Robotics"
    ],
    "robots": [
-    "Collaborative robots"
+    "Collaborative robots",
+    "Locus assisted-picking robot (model not disclosed)"
    ],
    "countries": [],
    "status": "op",
@@ -38622,6 +38624,481 @@
    "status": "op",
    "status_detail": "In operation",
    "status_as_of": "2026-11-23",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robco_linamar_valvetrain",
+   "outcome": null,
+   "path": "/deployments/robco-linamar-valvetrain/",
+   "organisations": [
+    {
+     "id": "org_linamar_valvetrain",
+     "name": "Linamar Valvetrain GmbH",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "RobCo"
+   ],
+   "robots": [
+    "RobCo modular production system (model not disclosed)"
+   ],
+   "countries": [],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_rivelin_raf_wittering",
+   "outcome": null,
+   "path": "/deployments/rivelin-raf-wittering/",
+   "organisations": [
+    {
+     "id": "org_raf_71_ir_squadron",
+     "name": "Royal Air Force, 71 (Inspect and Repair) Squadron",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Rivelin Robotics"
+   ],
+   "robots": [
+    "NetShape robotic finishing cell"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2024-02-13",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_dexory_gxo_oosterhout",
+   "outcome": null,
+   "path": "/deployments/dexory-gxo-oosterhout/",
+   "organisations": [
+    {
+     "id": "org_gxo",
+     "name": "GXO Logistics",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Dexory"
+   ],
+   "robots": [
+    "Dexory inventory robot (generation not disclosed)"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2025-03-03",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_brightpick_rohlik_prague",
+   "outcome": null,
+   "path": "/deployments/brightpick-rohlik-prague/",
+   "organisations": [
+    {
+     "id": "org_rohlik_group",
+     "name": "Rohlik Group",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Brightpick"
+   ],
+   "robots": [
+    "Brightpick robotic fulfilment solution (pilot configuration not fully specified)"
+   ],
+   "countries": [
+    "Czech Republic"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2023-06-20",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_exotec_decathlon_northampton",
+   "outcome": null,
+   "path": "/deployments/exotec-decathlon-northampton/",
+   "organisations": [
+    {
+     "id": "org_decathlon",
+     "name": "Decathlon",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Exotec"
+   ],
+   "robots": [
+    "Skypod"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2026-10-06",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_verity_ikea_spreitenbach",
+   "outcome": null,
+   "path": "/deployments/verity-ikea-spreitenbach/",
+   "organisations": [
+    {
+     "id": "org_ikea_switzerland",
+     "name": "IKEA Switzerland",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Verity"
+   ],
+   "robots": [
+    "Verity inventory drone (model not disclosed)"
+   ],
+   "countries": [
+    "Switzerland"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2021-03-22",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_starship_coop_milton_keynes",
+   "outcome": null,
+   "path": "/deployments/starship-coop-milton-keynes/",
+   "organisations": [
+    {
+     "id": "org_coop_uk",
+     "name": "Co-op (UK)",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Starship Technologies"
+   ],
+   "robots": [
+    "Starship delivery robot (generation not disclosed)"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2020-06-01",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_taurob_aker_bp_fenris",
+   "outcome": null,
+   "path": "/deployments/taurob-aker-bp-fenris/",
+   "organisations": [
+    {
+     "id": "org_aker_bp",
+     "name": "Aker BP",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Taurob"
+   ],
+   "robots": [
+    "Taurob inspection robot (model not disclosed)"
+   ],
+   "countries": [
+    "Norway"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-05-27",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_saga_clockhouse_kent_2021",
+   "outcome": null,
+   "path": "/deployments/saga-clockhouse-kent-2021/",
+   "organisations": [
+    {
+     "id": "org_clock_house_farm",
+     "name": "Clock House Farm",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Saga Robotics"
+   ],
+   "robots": [
+    "Thorvald"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2021-12-13",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_fieldwork_place_uk_norfolk",
+   "outcome": null,
+   "path": "/deployments/fieldwork-place-uk-norfolk/",
+   "organisations": [
+    {
+     "id": "org_place_uk",
+     "name": "PLACE UK",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Fieldwork Robotics"
+   ],
+   "robots": [
+    "Fieldwork raspberry-harvesting robot (model not disclosed)"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2026-06-22",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_naio_univitis_chateau_vergnes",
+   "outcome": null,
+   "path": "/deployments/naio-univitis-chateau-vergnes/",
+   "organisations": [
+    {
+     "id": "org_univitis",
+     "name": "Univitis",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Naïo Technologies"
+   ],
+   "robots": [
+    "Ted"
+   ],
+   "countries": [
+    "France"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2019-07-08",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_circus_meta_munich",
+   "outcome": null,
+   "path": "/deployments/circus-meta-munich/",
+   "organisations": [
+    {
+     "id": "org_meta",
+     "name": "Meta",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Circus Group"
+   ],
+   "robots": [
+    "CA-1"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2025-10-06",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_circus_meta_london",
+   "outcome": null,
+   "path": "/deployments/circus-meta-london/",
+   "organisations": [
+    {
+     "id": "org_meta",
+     "name": "Meta",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Circus Group"
+   ],
+   "robots": [
+    "CA-1"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "ann",
+   "status_detail": "Announced (planned or agreed)",
+   "status_as_of": "2026-11-25",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_goodbytz_robyns_leipzig",
+   "outcome": null,
+   "path": "/deployments/goodbytz-robyns-leipzig/",
+   "organisations": [
+    {
+     "id": "org_robyns_leipzig",
+     "name": "ROBYN'S Leipzig",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "goodBytz"
+   ],
+   "robots": [
+    "goodBytz robotic kitchen (revision not disclosed)"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-11-17",
+   "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_baubot_cartesius_utrecht",
+   "outcome": null,
+   "path": "/deployments/baubot-cartesius-utrecht/",
+   "organisations": [
+    {
+     "id": "org_fischer_baubot_services",
+     "name": "fischer BauBot Services GmbH",
+     "role": "technology_partner"
+    }
+   ],
+   "suppliers": [
+    "fischer / BauBot"
+   ],
+   "robots": [
+    "fischer BauBot (version not disclosed)"
+   ],
+   "countries": [
+    "Netherlands"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": null,
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_cmr_milton_keynes_versius",
+   "outcome": null,
+   "path": "/deployments/cmr-milton-keynes-versius/",
+   "organisations": [
+    {
+     "id": "org_milton_keynes_university_hospital",
+     "name": "Milton Keynes University Hospital NHS Foundation Trust",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "CMR Surgical"
+   ],
+   "robots": [
+    "Versius"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": null,
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_zenrobotics_remeo_vantaa",
+   "outcome": null,
+   "path": "/deployments/zenrobotics-remeo-vantaa/",
+   "organisations": [
+    {
+     "id": "org_remeo",
+     "name": "Remeo",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "ZenRobotics"
+   ],
+   "robots": [
+    "Heavy Picker",
+    "ZenRobotics sorting robot (model not disclosed)"
+   ],
+   "countries": [
+    "Finland"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2022-02-15",
    "reported_by": "customer_confirmed",
    "relationship_id": null,
    "commitment": "not_reviewed",
