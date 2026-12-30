@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261230-1247-buscador-contenido",
+  "tarea": "Llevar el buscador de portada a todas las páginas de contenido de whyhumanoid",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T12:47:01+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El buscador del catálogo aparece en 4.676 páginas interiores de 35 secciones. Respeta el idioma de la página y conserva los filtros locales.",
+    "En la portada de Simulators se sitúa junto al título en ordenador para mantener visibles los controles del G1."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de Unitree G1",
+      "url": "https://whyhumanoid.com/humanoids/unitree-g1-138/"
+    },
+    {
+      "etiqueta": "Página en español",
+      "url": "https://whyhumanoid.com/es/despliegue-de-robots/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    }
+  ],
+  "despliegue": [
+    "PR 1238, revisión 52738452368 y Pages 52742690415 correctos. El cambio publicado 7cc607305d coincide con el código probado."
+  ],
+  "verificaciones": [
+    "Cubiertas las 4.636 direcciones del mapa. Verificados en producción 49 documentos de las 35 secciones y cinco recursos.",
+    "Búsqueda real de LatentWorlds y vuelta a la página de origen en móvil y escritorio. Controles del G1 visibles en cuatro resoluciones."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener el formulario compartido al generar nuevas páginas de contenido."
+}
