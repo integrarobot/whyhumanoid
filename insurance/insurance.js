@@ -9,7 +9,7 @@ function filter(){
  let n=0;
  for(const a of articles){
   const d=a.dataset;
-  a.hidden=!!((category&&d.cat!==category)||(market&&d.market!==market)||
+  a.hidden=!!((category&&!d.cat.split('|').includes(category))||(market&&d.market!==market)||
    (risk&&!d.risk.split('|').includes(risk))||(type&&d.kind!==type)||
    ($('priced').checked&&d.priced!=='1')||(!$('plans').checked&&d.kind==='Service plan')||
    !words.every(w=>fold(d.search).includes(w)));

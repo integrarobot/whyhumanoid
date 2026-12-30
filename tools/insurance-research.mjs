@@ -75,6 +75,23 @@ export function validateResearch(data, records, date) {
     assert(risks.has(e.risk));
     refs(e.refs,sourceIds,true);
   }
+  for(const row of records){
+    if(row.alsoCategories){
+      const categories=[row.category,...row.alsoCategories];
+      assert(Array.isArray(row.alsoCategories) && categories.every(v=>present(v)&&!v.includes('|')) && new Set(categories).size===categories.length);
+    }
+    const ex=row.rental;
+    if(!ex)continue;
+    fields(ex,'operator hire delivery attendance fee tax listedTotal withTax');
+    assert(row.market==='Japan' && /\bG1\b/.test(row.robot) && row.type==='Rental tariff' && present(ex.operator));
+    assert(['included','excluded'].includes(ex.tax));
+    assert([ex.hire,ex.delivery,ex.attendance,ex.fee].every(n=>Number.isSafeInteger(n)&&n>=0) && ex.fee>0);
+    const total=ex.hire+ex.delivery+ex.attendance+ex.fee;
+    assert.equal(row.cost,'JPY '+ex.fee.toLocaleString('en-GB')+' / booking');
+    assert.equal(row.pricing,ex.tax==='included'?'Renter fee · tax included':'Renter fee · before tax');
+    assert(ex.listedTotal===null || ex.listedTotal===total,'Hire total must include each line exactly once');
+    assert(ex.withTax===null || (Number.isSafeInteger(ex.withTax) && (ex.tax==='included' ? ex.withTax===total : ex.withTax>=total)));
+  }
   for(const h of histories) {
     fields(h,'id robot scope use note steps events records risk checked');
     reviewed(h);
@@ -127,6 +144,7 @@ export function buildResearch({date, records, esc, link, label}) {
   const group = (title,items) => items.length ? `<div class="related"><span class="kicker">${title}</span>${items.join(' ')}</div>` : '';
   const family=records.filter(r=>/\bG1\b/.test(r.robot));
   const related = id => group('Explore further',[
+    ...(record[id].rental?['<a href="#rental-prices">G1 charges per booking →</a>']:[]),
     ...events.filter(e=>e.record===id).map(e=>caseLink(e.id)),
     ...histories.filter(h=>h.records.includes(id)||(h.id==='g1' && family.includes(record[id]))).map(historyLink),
     ...scenarios.filter(s=>s.records.includes(id)).map(s=>riskLink(s.id))
@@ -191,6 +209,24 @@ ${references(e.refs)}
 <div class="line"><button id="save-log" disabled>Save history (.json)</button><label class="file">Reopen saved history<input id="read-log" type="file" accept=".json,application/json"></label><button class="reset" id="clear-log" disabled>Clear log</button></div>
 <small>Reopen a file exported here to continue the same log. Check your file before sharing it. This page sends no entries to whyhumanoid.</small></div></div></section>`;
   const selector = (id,kind,title,good) => `<label>${title}<select class="assessment" data-scenario="${id}" data-step="${kind}" autocomplete="off"><option value="open">To verify</option><option value="verified">${good}</option><option value="gap">Gap identified</option><option value="skip">Not applicable</option></select></label>`;
+  const hireExamples=records.filter(r=>r.rental);
+  const yen=n=>'JPY '+n.toLocaleString('en-GB');
+  const bookingCard = r => {
+    const ex=r.rental, sum=ex.hire+ex.delivery+ex.attendance+ex.fee;
+    const basis=ex.tax==='included'?'Tax included':'Before tax';
+    const part=(title,n)=>`<div><dt>${title}</dt><dd>${yen(n)}</dd></div>`;
+    return `<div class="hire-example" data-provider="${r.id}"><div class="line"><b>${esc(ex.operator)}</b><span class="kicker">${basis}</span></div>
+<dl>${part('Basic hire',ex.hire)}${part('Packing and shipping',ex.delivery)}${part('First-day staff',ex.attendance)}${part('Protection charge',ex.fee)}</dl>
+<div class="line hire-total"><span>${ex.listedTotal===null?'Calculated subtotal':'Published total'}</span><b>${yen(sum)}</b></div>
+<small>${ex.withTax!==null ? yen(ex.withTax)+' including tax, as published.' : 'Sum of the listed charges. Travel or additional staff can cost extra.'}</small>
+<div class="refs">${link(r.source,'Rate card')} ${recordLink(r.id)}</div></div>`;
+  };
+  const hireCosts=hireExamples.length?`<div id="rental-prices"><span class="eyebrow">Japan · Unitree G1 Basic · 2 days, 1 night</span><h3>What does a renter actually pay?</h3>
+<p>Each provider separates protection from hire. ClearAI includes it in the displayed total. ROBO RENTA lists it as an extra. Both amounts below count it once. Staffing and terms differ.</p>
+<div class="two options">${hireExamples.map(bookingCard).join('')}</div>
+<p class="highlight"><b>What to check before comparing</b><br>ClearAI states that a renter pays no excess for breakage during normal use. Ask whether an unassisted fall qualifies. ROBO RENTA says the terms depend on the machine, venue and activity. Neither price reveals the premium the operator pays its insurer.</p>
+<div class="refs">${src('clearai-bundle')} ${src('clearai-r1')} ${src('clearai-go2')} ${src('clearai-as2w')} <a href="#risk-fall">Review a fall →</a></div>
+</div>`:'';
   const g1View=`<div id="g1-view" class="js">
 <div class="line"><div><span class="eyebrow">Unitree G1 &amp; G1 EDU</span><h3>Who would pay?</h3></div>
 <label>Evidence market<select id="g1-market" autocomplete="off"><option value="">All markets</option>${options(family,'market').replace('<option>Spain','<option selected>Spain')}</select></label></div>
@@ -198,8 +234,8 @@ ${references(e.refs)}
 <div class="line"><span id="g1-count" class="kicker" role="status"></span><button id="g1-all" class="reset">Show all markets</button></div>
 ${family.map(r=>`<details data-country="${esc(r.market)}" ${Object.entries(data.g1Notes).filter(([,n])=>n[r.id]).map(([id,n])=>`data-note-${id}="${esc(n[r.id])}"`).join(' ')}>
 <summary><span><b>${esc(r.company)}</b><small>${esc(r.market+' · '+r.type)}</small></span><span class="reading"></span><span class="mark"></span></summary>
-<div><small>${esc(r.robot)} · ${esc(r.limit||'Limit not disclosed')} · ${esc(r.excess||'Deductible not disclosed')}</small><p>${esc(r.scope)}</p><p>${esc(r.gap)}</p><div class="refs">${link(r.source,'Original source')} ${recordLink(r.id)}</div></div></details>`).join('')}
-<div class="refs"><a href="#history-g1">G1 history →</a><a href="#benchmark">Model the retained loss →</a></div></div>`;
+<div><small>${esc(r.robot)} · ${r.cost?esc(r.cost+' · '+r.pricing)+' · ':''}${esc(r.limit||'Limit not disclosed')} · ${esc(r.excess||'Deductible not disclosed')}</small><p>${esc(r.scope)}</p><p>${esc(r.gap)}</p><div class="refs">${link(r.source,'Original source')} ${recordLink(r.id)}</div></div></details>`).join('')}
+<div class="refs">${hireCosts?'<a href="#rental-prices">Japanese G1 fees →</a>':''}<a href="#history-g1">G1 history →</a><a href="#benchmark">Model the retained loss →</a></div></div>`;
   const riskCards = scenarios.map(s=>`<div class="risk-panel" id="risk-${s.id}" data-title="${esc(s.title)}">
 <span class="eyebrow">${esc(s.exposure)}</span><h3>${esc(s.title)}</h3><p class="situation"><b>Hypothetical case</b> · ${esc(s.example)}</p>
 <p class="consequence">${esc(s.impact)}</p>
@@ -233,5 +269,5 @@ ${g1View}<div class="reader"><nav aria-label="Loss scenarios" id="risk-menu" cla
 <div class="refs">${recordLink('pepper90')} ${recordLink('pepper100')} ${link(record.pepper90.source,'SoftBank terms')}</div>
 <div class="participate"><span class="eyebrow">Voluntary operator study</span><h3>What happened after a real claim?</h3>
 <p>We are gathering comparable experience by model, use, country and period. The calculator stays in your browser. We have no comparable operator sample to publish yet.</p><p>To ask about participating, send only a short expression of interest. We will explain the research and use of data before requesting details. Do not send policies, claim files, serial numbers or personal information about anyone involved.</p><a href="https://whyhumanoid.com/contact/">Ask about the study →</a></div></section>`;
-  return {cases,history,riskView,benchmark,related,nClaims,nRecalls,nIncidents,nHistories:histories.length,amount:money(incident.shanghai.settlement)};
+  return {cases,history,riskView,benchmark,related,hireCosts,nClaims,nRecalls,nIncidents,nHistories:histories.length,amount:money(incident.shanghai.settlement)};
 }

@@ -244,6 +244,116 @@
       "name": "WHOI · 2019 Form 990, Part VIII, line 11a",
       "url": "https://www.whoi.edu/wp-content/uploads/2021/04/2019WHOIForm990.pdf#page=15",
       "checked": "2026-12-30"
+    },
+    "clearai-g1": {
+      "name": "ClearAI · G1 rental breakdown",
+      "url": "https://clearai.jp/robot-rental/g1",
+      "checked": "2026-12-30"
+    },
+    "clearai-bundle": {
+      "name": "ClearAI · customer charges and terms",
+      "url": "https://clearai.jp/robot-rental",
+      "checked": "2026-12-30"
+    },
+    "clearai-r1": {
+      "name": "ClearAI · R1 pricing",
+      "url": "https://clearai.jp/robot-rental/r1",
+      "checked": "2026-12-30"
+    },
+    "clearai-go2": {
+      "name": "ClearAI · Go2 pricing",
+      "url": "https://clearai.jp/robot-rental/go2",
+      "checked": "2026-12-30"
+    },
+    "clearai-as2w": {
+      "name": "ClearAI · As2-W quotation components",
+      "url": "https://clearai.jp/robot-rental/as2-w",
+      "checked": "2026-12-30"
+    },
+    "robo-renta": {
+      "name": "ROBO RENTA · rental fee table and FAQ",
+      "url": "https://robo-renta.com/",
+      "checked": "2026-12-30"
+    },
+    "adrian-flux": {
+      "name": "Adrian Flux · home damage FAQ",
+      "url": "https://www.adrianflux.co.uk/domestic-humanoid-robot-insurance/",
+      "checked": "2026-12-30"
+    },
+    "tmhcc-original": {
+      "name": "Tokio Marine HCC · UK launch",
+      "url": "https://www.tmhcc.com/en/news-and-articles/company-news/tokio-marine-hcc-international-and-adrian-flux-partner-to-launch-domestic-humanoid-robot-coverage",
+      "checked": "2026-12-30"
+    },
+    "go2-spec": {
+      "name": "Unitree · Go2 controls and updates",
+      "url": "https://www.unitree.com/go2/",
+      "checked": "2026-12-30"
+    },
+    "go2-launch": {
+      "name": "Unitree · product timeline",
+      "url": "https://www.unitree.com/about/",
+      "checked": "2026-12-30"
+    },
+    "go2-lab": {
+      "name": "University of Maryland · MorFiC hardware trials",
+      "url": "https://robotics.umd.edu/news/story/one-robot-many-bodies-new-system-helps-fourlegged-robots-adapt",
+      "checked": "2026-12-30"
+    },
+    "intuitive-order": {
+      "name": "US District Court · Intuitive coverage dispute, order p. 2",
+      "url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_13-cv-04863/pdf/USCOURTS-cand-3_13-cv-04863-21.pdf#page=2",
+      "checked": "2026-12-30"
+    },
+    "intuitive-settlement": {
+      "name": "Intuitive · Q2 2017, insurance litigation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526717000101/isrg-20170630x10q.htm",
+      "checked": "2026-12-30"
+    },
+    "intuitive-retained": {
+      "name": "Intuitive · FY 2025, product liability",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm",
+      "checked": "2026-12-30"
+    },
+    "intuitive-installed": {
+      "name": "Intuitive · Q3 2026, global installed base",
+      "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm",
+      "checked": "2026-12-30"
+    },
+    "fda-monitor": {
+      "name": "FDA · Z-1428-2026, event 98200",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=217883",
+      "checked": "2026-12-30"
+    },
+    "fda-viewer": {
+      "name": "FDA · Z-1355-2026, event 98205",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=217888",
+      "checked": "2026-12-30"
+    },
+    "robotforhire-au": {
+      "name": "RobotForHire · G1 operator and insurance",
+      "url": "https://www.robotforhire.com.au/robot/unitree-g1",
+      "checked": "2026-12-30"
+    },
+    "robotforhire-au-home": {
+      "name": "RobotForHire · venue documentation",
+      "url": "https://www.robotforhire.com.au/",
+      "checked": "2026-12-30"
+    },
+    "robozin": {
+      "name": "Robozin · event package",
+      "url": "https://robozin.tech/",
+      "checked": "2026-12-30"
+    },
+    "mcm-g1": {
+      "name": "MCM Robotics · G1, insured local delivery",
+      "url": "https://mcmrobotics.co.za/robot/unitree-g1",
+      "checked": "2026-12-30"
+    },
+    "mcm-hire": {
+      "name": "MCM Robotics · event rental",
+      "url": "https://mcmrobotics.co.za/robot-hire",
+      "checked": "2026-12-30"
     }
   },
   "events": [
@@ -311,6 +421,35 @@
         "awarded": 55320,
         "deductible": 1000
       }
+    },
+    {
+      "market": "United States",
+      "occurred": null,
+      "settlement": {
+        "currency": "USD",
+        "amount": 10000000,
+        "scope": "Coverage dispute · agreed sum",
+        "note": "Agreed with Illinois Union. Receipt is unverified. The agreement concerns multiple manufacturer claims. It gives no individual patient award or repair cost and predates the 2026 notices."
+      },
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": "intuitive-liability",
+      "checked": "2026-12-30",
+      "id": "intuitive",
+      "kind": "Settlement",
+      "robot": "Intuitive Surgical · da Vinci",
+      "title": "Insurer and manufacturer settle a coverage dispute",
+      "use": "Manufacturer · product liability",
+      "reported": "2017-07-21",
+      "impact": "The dispute concerned the manufacturer’s defence and settlement costs for product liability claims. The 2013–14 policies applied to claims made during that period. The source does not isolate a particular unit or accident.",
+      "evidence": "On 13 June 2017, Illinois Union agreed to pay Intuitive USD 10 million. The policy remained in place for the historical period. A separate settlement with excess insurer Navigators was confidential.",
+      "question": "Which policy period applies, and do defence costs reduce the available limit?",
+      "refs": [
+        "intuitive-order",
+        "intuitive-settlement"
+      ],
+      "risk": "people"
     },
     {
       "id": "erith",
@@ -779,6 +918,52 @@
       "risk": "update",
       "record": null,
       "checked": "2026-12-30"
+    },
+    {
+      "market": "United States",
+      "occurred": null,
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-30",
+      "id": "davinci-monitor",
+      "kind": "Recall",
+      "robot": "da Vinci 5 · dual console",
+      "title": "Monitor can lose interface information",
+      "use": "Surgical · software P1.2.1",
+      "reported": "2026-02-18",
+      "impact": "The FDA lists 12 consoles in commerce for this notice. In a dual-console configuration, a software change could remove interface information from an external or tower monitor. Live endoscopic video could remain visible.",
+      "evidence": "Intuitive contacted customers on 17 November 2025. The notice describes a planned corrective patch. It does not show that any specific unit has received it.",
+      "question": "Which software release, console configuration and service record show whether this notice applies?",
+      "refs": [
+        "fda-monitor"
+      ],
+      "risk": "correction"
+    },
+    {
+      "market": "United States",
+      "occurred": null,
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "record": null,
+      "checked": "2026-12-30",
+      "id": "davinci-viewer",
+      "kind": "Recall",
+      "robot": "da Vinci 5 · viewer display",
+      "title": "One or both displays can lose the image",
+      "use": "Surgical · viewer firmware",
+      "reported": "2026-02-12",
+      "impact": "The FDA lists 47 units in commerce for this separate notice. Outdated viewer firmware could cause loss of the image in one or both displays. The quantity describes units in scope, with no inference about injuries.",
+      "evidence": "Intuitive initiated this correction on 30 December 2025. The notice describes a field visit to upgrade firmware. It gives no repair bill or measured downtime.",
+      "question": "Does the exact component match the notice, and is the corrective service visit documented?",
+      "refs": [
+        "fda-viewer"
+      ],
+      "risk": "correction"
     }
   ],
   "histories": [
@@ -808,6 +993,16 @@
           "when": "Dec 2026 review",
           "entry": "Tempo distinguishes staffed and self-service hire. Its rental page describes a deposit hold as a cap on damage charges. Check the local contract before treating that as a limit on liability.",
           "ref": "terms"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "ClearAI itemises the customer’s insurance charge in a Japanese G1 hire. Ask for the terms in force at each handover and the service record of the specific unit.",
+          "ref": "clearai-g1"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "In Australia, RobotForHire names its G1 Rocco and describes supervised events. This is one operator’s practice. Other G1 units can have different configurations and contracts.",
+          "ref": "robotforhire-au"
         }
       ],
       "events": [],
@@ -816,7 +1011,9 @@
         "toneart",
         "hiyu",
         "g1edu",
-        "tempo-g1"
+        "tempo-g1",
+        "clearai",
+        "robo-renta"
       ],
       "risk": "fall",
       "checked": "2026-12-30"
@@ -1175,6 +1372,103 @@
       ],
       "risk": "recovery",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "go2",
+      "robot": "Unitree Go2",
+      "scope": "Model family",
+      "use": "Quadruped · research and hire",
+      "note": "A university test and a commercial rental involve different machines and operating conditions. Confirm the software version and whether the operator may replace the controller before relying on the hire terms.",
+      "steps": [
+        {
+          "when": "12 Jul 2023",
+          "entry": "Unitree launched the Go2 quadruped with LiDAR.",
+          "ref": "go2-launch"
+        },
+        {
+          "when": "18 Sep 2026",
+          "entry": "University of Maryland researchers reported hardware tests with an experimental controller on the Go1 and Go2. The Go2 struggled more in that setup. These trials cannot establish claim frequency or the failure rate of a standard unit.",
+          "ref": "go2-lab"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "Unitree describes autonomous routing and software updates. Record the actual configuration and the date of each approved change.",
+          "ref": "go2-spec"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "ClearAI identifies a normal-use condition for damage to hired machines. Check permission for research modifications separately.",
+          "ref": "clearai-go2"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "ROBO RENTA distinguishes its Go2 Air and R&D hire terms. Ask which activities its protection fee covers.",
+          "ref": "robo-renta"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "In Brazil, Robozin includes insurance with an operated show. This says nothing about a laboratory controller or use outside the stated event service.",
+          "ref": "robozin"
+        }
+      ],
+      "events": [],
+      "records": [
+        "clearai",
+        "robo-renta",
+        "robozin"
+      ],
+      "risk": "update",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "davinci",
+      "robot": "Intuitive da Vinci",
+      "scope": "Model family",
+      "use": "Surgical · manufacturer and equipment records",
+      "note": "The 2013–14 insurance dispute and the two later da Vinci 5 corrections concern different periods and scopes. There is no evidence that the earlier policies paid for these corrections. Check the current official notice for the specific device.",
+      "steps": [
+        {
+          "when": "2013–14 policy period",
+          "entry": "The court’s October 2016 order describes the product liability policies and the aggregate retention for this period. It does not establish a payment.",
+          "ref": "intuitive-order"
+        },
+        {
+          "when": "13 Jun 2017",
+          "entry": "Intuitive settled with Illinois Union for USD 10 million. The company reported the agreement in its second-quarter filing.",
+          "ref": "intuitive-settlement"
+        },
+        {
+          "when": "FY 2025",
+          "entry": "Intuitive reported that it retained its product liability risk through a fronting policy.",
+          "ref": "intuitive-retained"
+        },
+        {
+          "when": "12 Feb 2026",
+          "entry": "The FDA posted a correction for specific viewer displays with outdated firmware.",
+          "ref": "fda-viewer"
+        },
+        {
+          "when": "18 Feb 2026",
+          "entry": "A separate FDA posting concerns software P1.2.1 and interface information on monitors.",
+          "ref": "fda-monitor"
+        },
+        {
+          "when": "30 Sep 2026",
+          "entry": "Intuitive reported about 12,094 da Vinci systems installed worldwide. The figure covers the whole family. It cannot provide a failure rate for the affected consoles.",
+          "ref": "intuitive-installed"
+        }
+      ],
+      "events": [
+        "intuitive",
+        "davinci-viewer",
+        "davinci-monitor"
+      ],
+      "records": [
+        "intuitive-liability",
+        "intuitive-retained"
+      ],
+      "risk": "correction",
+      "checked": "2026-12-30"
     }
   ],
   "scenarios": [
@@ -1195,11 +1489,15 @@
         "drimbot",
         "lease",
         "g1edu",
-        "sicher"
+        "sicher",
+        "clearai",
+        "robo-renta"
       ],
       "refs": [
         "g1",
-        "sicher"
+        "sicher",
+        "clearai-bundle",
+        "robo-renta"
       ],
       "checked": "2026-12-30",
       "consequence": "Equipment damage"
@@ -1212,23 +1510,34 @@
       "impact": "Injury, equipment in the operator’s care and the robot itself may involve three different limits.",
       "question": "Who is insured for the demonstration? Confirm guest injury, property in custody, defence costs, separate excesses and the venue certificate.",
       "control": "Check access boundaries, supervision and stop procedures. Keep the approved floor plan, training record and incident chronology.",
-      "contrast": "A public liability limit does not answer who pays to repair the robot.",
+      "contrast": "A visitor’s injury, a broken robot and damage to the house can fall under different terms. The UK household example gives a GBP 5,000 limit for sudden damage to the home or belongings.",
       "events": [
         "elite",
-        "nebraska"
+        "nebraska",
+        "intuitive"
       ],
       "records": [
         "hiyu",
         "toneart",
         "eyegentic",
         "tempo-g1",
-        "sicher"
+        "sicher",
+        "tmhcc",
+        "intuitive-liability",
+        "rocco",
+        "robozin"
       ],
       "refs": [
         "g1",
         "osha",
         "tempo",
-        "sicher"
+        "sicher",
+        "tmhcc-original",
+        "adrian-flux",
+        "intuitive-settlement",
+        "robotforhire-au",
+        "robotforhire-au-home",
+        "robozin"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or property damage"
@@ -1249,10 +1558,13 @@
         "chubb-delivery",
         "sompo-purchase",
         "beazley-subsea",
-        "abra"
+        "abra",
+        "mcm-delivery"
       ],
       "refs": [
-        "nantes-text"
+        "nantes-text",
+        "mcm-g1",
+        "mcm-hire"
       ],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment"
@@ -1296,11 +1608,13 @@
       "records": [
         "toneart",
         "sompo",
-        "ping-an"
+        "ping-an",
+        "clearai"
       ],
       "refs": [
         "spot",
-        "g1"
+        "g1",
+        "go2-spec"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or uncontrolled movement"
@@ -1312,7 +1626,7 @@
       "example": "After an update a robot follows the wrong path and hits a rack. The cause is still under investigation.",
       "impact": "A defect, a misconfiguration and an unauthorised command can trigger different policy conditions.",
       "question": "Are physical consequences of a software fault covered? Who pays for diagnostics, recovery and third-party damage while cause is unresolved?",
-      "control": "Preserve software and controller versions, change approvals, test results and time-synchronised logs. Protect any personal data in recordings.",
+      "control": "Keep the installed controller and software versions, change approvals, test results and time-synchronised logs. Record any custom control software separately. Protect personal data in recordings.",
       "contrast": "The mower recall shows why version records matter. A corrective update is different from proof that software caused a loss.",
       "events": [
         "husqvarna"
@@ -1324,7 +1638,8 @@
         "unive-milk"
       ],
       "refs": [
-        "g1"
+        "g1",
+        "go2-lab"
       ],
       "checked": "2026-12-30",
       "consequence": "Unintended motion or data loss"
@@ -1430,6 +1745,33 @@
       ],
       "checked": "2026-12-30",
       "consequence": "Damaged output or lost income"
+    },
+    {
+      "id": "correction",
+      "title": "A recall disrupts scheduled work",
+      "exposure": "Recall and field correction",
+      "example": "A supplier flags a component fitted to some units. An operator reschedules work while the affected units are identified and service visits are arranged.",
+      "impact": "A free repair can still leave the operator with transport, substitute equipment and lost bookings. Several units can be affected by the same component or software release.",
+      "question": "Who pays for the correction, substitute equipment and lost income? Must there be physical damage before interruption cover applies?",
+      "control": "Match the official notice to the exact model, component and version. Keep notification dates, authorised service records, release for use and actual downtime. Follow the current official instructions for each affected unit.",
+      "contrast": "The two da Vinci 5 notices identify different components. The mower notice also depends on use history. None establishes a payout. The manufacturer’s liability arrangements do not establish that an operator’s costs are covered.",
+      "events": [
+        "davinci-viewer",
+        "davinci-monitor",
+        "husqvarna"
+      ],
+      "records": [
+        "intuitive-retained",
+        "intuitive-liability"
+      ],
+      "refs": [
+        "fda-monitor",
+        "fda-viewer",
+        "husqvarna",
+        "intuitive-retained"
+      ],
+      "checked": "2026-12-30",
+      "consequence": "Correction costs and interruption"
     }
   ],
   "profiles": [
@@ -1472,7 +1814,8 @@
         "power",
         "update",
         "autonomy",
-        "fall"
+        "fall",
+        "correction"
       ]
     },
     {
@@ -1488,7 +1831,8 @@
         "fall",
         "people",
         "autonomy",
-        "service"
+        "service",
+        "correction"
       ]
     },
     {
@@ -1516,7 +1860,8 @@
         "autonomy",
         "power",
         "transit",
-        "interruption"
+        "interruption",
+        "correction"
       ]
     },
     {
@@ -1545,6 +1890,19 @@
         "service",
         "power"
       ]
+    },
+    {
+      "id": "clinical",
+      "title": "Hospital equipment manager",
+      "focus": "Separate the hospital’s equipment and service arrangements from the manufacturer’s liability. Use the current regulator and manufacturer notices for device-specific instructions.",
+      "risks": [
+        "correction",
+        "service",
+        "interruption",
+        "update",
+        "power",
+        "people"
+      ]
     }
   ],
   "g1Notes": {
@@ -1554,7 +1912,11 @@
       "drimbot": "Equipment insurance is stated. The fall clause is missing.",
       "lease": "The maintenance plan bills accidents separately. Verify your own equipment policy.",
       "toneart": "The limit shown is for liability. It cannot establish a payment for the G1.",
-      "tempo-g1": "The operated rental includes public liability. Ask who pays for damage to the hired G1 if nobody else is affected."
+      "tempo-g1": "The operated rental includes public liability. Ask who pays for damage to the hired G1 if nobody else is affected.",
+      "clearai": "The operator states no renter excess for normal-use breakage. Check an unassisted fall in writing.",
+      "robo-renta": "A protection fee is listed. The operator determines the terms for the chosen use at quotation.",
+      "rocco": "An operator and public liability are included. Ask whether physical damage to the robot itself is insured.",
+      "robozin": "A fall during a choreographed routine needs a specific answer on equipment damage and who bears the excess."
     },
     "people": {
       "hiyu": "Operating liability is included. Check the venue and injury limit.",
@@ -1565,12 +1927,20 @@
       "xkom": "The package includes liability. Verify the limit.",
       "dc": "A venue certificate can be arranged. Its precise scope is unknown.",
       "ping-an": "Product liability is described. Confirm separate operator liability.",
-      "tempo-g1": "Public liability is listed for the staffed service. Verify the insured parties, venue, exclusions and limit for this event."
+      "tempo-g1": "Public liability is listed for the staffed service. Verify the insured parties, venue, exclusions and limit for this event.",
+      "clearai": "Equipment breakage terms do not identify a visitor injury limit.",
+      "robo-renta": "The published fee leaves visitor liability unresolved.",
+      "rocco": "Public liability and venue paperwork are listed. Verify the insured parties, site, dates, exclusions and limit.",
+      "robozin": "An insurance inclusion is listed, but the liability limit and scope for guests need confirmation."
     },
     "transit": {
       "abra": "Transport and insurance appear in the quote. Transit cover is unverified.",
       "hiyu": "The statement covers the operating period. Verify collection, loading and the inbound journey.",
-      "tempo-g1": "Metro transport is mentioned for selected cities. Payment for theft or damage in transit is unverified."
+      "tempo-g1": "Metro transport is mentioned for selected cities. Payment for theft or damage in transit is unverified.",
+      "clearai": "The delivery and insurance lines are separate. Ask when custody changes.",
+      "robo-renta": "Packing and shipping have their own charge. Transit protection remains unverified.",
+      "mcm-delivery": "Local delivery is described as insured. Confirm the point of handover during unloading and if cover continues to installation.",
+      "robozin": "The package lists both transport and insurance. Check whether damage in transit is included."
     },
     "interruption": {
       "lease": "Covered repairs are described. The deadline for a replacement is unclear.",
@@ -1580,11 +1950,17 @@
       "toneart": "Non-autonomous demonstrations are specified. Require written terms for a change of mode.",
       "hiyu": "Operating liability is stated without a breakdown by control mode.",
       "g1edu": "Verify permitted programming, operation by the client and subletting.",
-      "tempo-g1": "Self-service and staffed rental are different arrangements. Confirm who may take the controls and whether autonomous operation is permitted."
+      "tempo-g1": "Self-service and staffed rental are different arrangements. Confirm who may take the controls and whether autonomous operation is permitted.",
+      "clearai": "A first-day engineer is required. Check who can operate the robot afterwards.",
+      "robo-renta": "Ask if the protection changes when the renter takes over from event staff.",
+      "rocco": "A trained operator controls Rocco throughout. Ask before changing the control mode.",
+      "robozin": "The operator plans choreography and a perimeter. Confirm whether any autonomous mode is allowed."
     },
     "update": {
       "ping-an": "Reported data leakage protection leaves physical damage from a software update unresolved.",
-      "g1edu": "Confirm which modifications and firmware changes are authorised for the EDU."
+      "g1edu": "Confirm which modifications and firmware changes are authorised for the EDU.",
+      "clearai": "Check whether approved R&D changes still meet the normal-use condition.",
+      "robo-renta": "The tariff distinguishes Basic and R&D. Ask which changes require written approval."
     },
     "power": {
       "drimbot": "Equipment insurance is stated. Verify whether charging accessories and damage to the premises are included."
