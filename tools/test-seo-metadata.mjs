@@ -104,7 +104,7 @@ test('every JSON-LD block parses, is safely escaped, uses schema.org and allowed
       assert.doesNotMatch(raw, /[<>&\u2028\u2029]/, `${path}: raw "<", ">", "&" or a line separator in JSON-LD`);
       assert.equal(raw, jsonLdText(value), `${path}: the block is the canonical escaped JSON of its value`);
       assert.equal(value['@context'], 'https://schema.org', path);
-      assert.ok(ALLOWED_TOP.has(value['@type']), `${path}: top-level type ${value['@type']}`);
+      assert.ok(ALLOWED_TOP.has(value['@type']) || (path === '/neo/' && value['@type'] === 'Article'), `${path}: top-level type ${value['@type']}`);
       walk(value, (v, k) => {
         if (k !== null) assert.ok(!FORBIDDEN_KEYS.has(k), `${path}: forbidden field ${k}`);
         if (v && typeof v === 'object' && v['@type']) assert.doesNotMatch(String(v['@type']), FORBIDDEN_TYPES, `${path}: forbidden type`);
@@ -169,6 +169,27 @@ function assertDatesShown(path, html, value) {
     }
   });
 }
+
+test('the NEO report names its publisher, visible dates and exact linked data file', () => {
+  const [p] = typed('Article');
+  assert.deepEqual(typed('Article').map(x => x.path), ['/neo/']);
+  const a = nodeOf(p,'Article');
+  assert.equal(a.headline,h1(p.html));
+  assert.equal(a.url,canonical(p.html));
+  assert.equal(a.inLanguage,'en');
+  assert.equal(a.publisher['@id'],ORG_ID);
+  assert.equal(a.author['@id'],ORG_ID);
+  assert.equal(a.isPartOf['@id'],WEBSITE_ID);
+  assert.equal(a.mentions['@type'],'Dataset');
+  assert.equal(a.mentions.distribution.contentUrl,SITE + '/data/robots/1x-neo-home.json');
+  assert.ok(p.html.includes('href="/data/robots/1x-neo-home.json"'));
+  for (const date of [a.datePublished,a.dateModified]) {
+    assert.match(date,/^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(p.html.includes('<time datetime="'+date+'">'));
+  }
+  assert.ok(a.dateModified >= a.datePublished);
+  for (const url of a.citation) assert.ok(p.html.includes('href="'+url.replaceAll('&','&amp;')+'"'),url);
+});
 
 test('articles: headline is the visible H1, url the canonical, English, publisher and author as shown, dates only as stated', () => {
   const blogs = typed('BlogPosting');

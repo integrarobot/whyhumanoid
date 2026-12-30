@@ -66,6 +66,7 @@ function llms(site, api, mcp, answers = []) {
     reports: 'Research findings, differences and assumptions across published reports.',
   };
   const additional = [
+    { label: '1X NEO at home', path: '/data/robots/1x-neo-home.json', summary: 'Public editorial JSON with dated rollout phases, purchase conditions, software, maker tests, media, recipient accounts and separate household observations. See /neo/ for the story and /neo/feed.xml for changes. Unknown quantities are null.' },
     { label: 'Manufacturing capacity and production', path: '/companies/#manufacturing-coverage', summary: 'Source-linked claims by manufacturer, facility and model: stated capacity, reported production and shipments, cadence and targets kept separate. Public HTTP /v1/atlases/manufacturing and MCP get_atlas with name manufacturing return the same dated claims, original units, qualifiers and limitations.' },
     { label: 'Reviewed deployment programmes', path: '/data/deployments/programs.json', summary: 'Programme-to-case grouping and reviewed progress markers, shared by the matrix, API and MCP; resolve evidence IDs through Deployments public records.' },
     { label: 'Structured Other Robots atlas', path: '/data/other-robots/atlas.json', summary: 'Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.' },
@@ -338,6 +339,10 @@ export function renderRobotMarkdown({ site, robot, classification, snapshot, che
     `[Canonical robot page](${site}${robot.path}) · [Method](${site}/method/)`,
     `Catalogue snapshot: ${snapshot}. ${evidence}`,
   ];
+  if (robot.path === '/humanoids/1x-neo-home-robot-1/') {
+    lines.push(`[NEO at home](${site}/neo/) · [Dated evidence in JSON](${site}/data/robots/1x-neo-home.json) · [RSS updates](${site}/neo/feed.xml)`,
+      'On 29 December 2026, 1X reported first deliveries to friends and family and removal of Expert Mode from the core product. Treat older references to Redwood and Expert Mode as launch history. Check the installed version and invitation terms. A recipient identified Carlton as a Friends & Family unit. Payment and task autonomy remain unverified.');
+  }
   if (classification) {
     lines.push(`Classification: ${plain(classification.label)}.`,
       ...classification.excerpts.map(({ field, text }) => `- **${plain(field)}**: ${plain(text)}`));
