@@ -921,6 +921,15 @@
    "other_robots_model_id": null,
    "basis": "The university hospital describes two humanoids by their local names. No manufacturer or catalogue model is assigned.",
    "review_state": "reviewed"
+  },
+  {
+   "manufacturer": "Kawasaki Heavy Industries / Foxconn",
+   "model": "Nurabot",
+   "class": "other",
+   "family": "mobile-manipulators",
+   "other_robots_model_id": null,
+   "basis": "Kawasaki describes two grasping arms and autonomous travel on the Nyokkey platform. Foxconn describes a mobile robot with dedicated storage. Hardware revision unspecified.",
+   "review_state": "reviewed"
   }
  ]
 }

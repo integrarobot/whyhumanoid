@@ -1,8 +1,8 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-e230bc9d6ff4` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-dc3110bae563` · Editorial review 2026-12-07 by Claude
 
-56 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 35 to an exact model and 21 to a model line only. Their current status as recorded: 8 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 107 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
+56 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 35 to an exact model and 21 to a model line only. Their current status as recorded: 8 in operation, 31 pilot or trial, 10 announced, 7 unconfirmed. Another 109 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
 ## Cases with a customer-reported record and a catalogue humanoid
 
@@ -72,6 +72,7 @@
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-groveland/>): Automated fulfillment system (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/ocado-kroger-pleasant-prairie/>): Automated fulfillment system (version as recorded: Not disclosed)
 - [Amazon](<https://whyhumanoid.com/deployments/amazon-rivr-austin-delivery-field-test-2026/>): RIVR (Amazon) Delivery robot (model not disclosed) (version as recorded: Not disclosed)
+- [Tungs' Taichung MetroHarbor Hospital](<https://whyhumanoid.com/deployments/nurabot-tungs-taichung/>): Kawasaki Heavy Industries / Foxconn Nurabot (version as recorded: Not disclosed)
 - [DoorDash](<https://whyhumanoid.com/deployments/doordash-dot-chandler/>): DoorDash Dot (version as recorded: Not disclosed)
 - [DoorDash](<https://whyhumanoid.com/deployments/doordash-dot-gilbert/>): DoorDash Dot (version as recorded: Not disclosed)
 - [DoorDash](<https://whyhumanoid.com/deployments/doordash-dot-mesa/>): DoorDash Dot (version as recorded: Not disclosed)
@@ -79,6 +80,7 @@
 - [DoorDash](<https://whyhumanoid.com/deployments/doordash-dot-scottsdale/>): DoorDash Dot (version as recorded: Not disclosed)
 - [DoorDash](<https://whyhumanoid.com/deployments/doordash-dot-tempe/>): DoorDash Dot (version as recorded: Not disclosed)
 - [The Kroger Co.](<https://whyhumanoid.com/deployments/kroger-store-vision-network/>): Computer vision robots (version as recorded: Not disclosed)
+- [Taipei Veterans General Hospital](<https://whyhumanoid.com/deployments/nurabot-tpe-vgh-chemotherapy/>): Kawasaki Heavy Industries / Foxconn Nurabot (version as recorded: Not disclosed)
 - [Bleckmann](<https://whyhumanoid.com/deployments/bleckmann-europe-humanoid-training-plan/>): Robot not recorded (version as recorded: Not disclosed)
 - [China Post Group Guangdong Branch](<https://whyhumanoid.com/deployments/chinapost-jianggao/>): Robot not recorded (version as recorded: Not disclosed)
 - [PEACEBIRD](<https://whyhumanoid.com/deployments/aitu-peacebird-ningbo/>): Aitu Technology AiNi (艾妮) (version as recorded: Not disclosed)
@@ -175,7 +177,7 @@
 
 ## How this answer is derived
 
-- Universe: all 903 public Deployments records in 444 cases (one case per deployment id). 236 records in 163 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 913 public Deployments records in 447 cases (one case per deployment id). 238 records in 165 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.
