@@ -49,7 +49,8 @@ Verified only through JAKA news items; no spec page captured. JAKA K1 and JAKA K
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding verification pending; Identity reviewed (official news items)
 - **Model identity**: JAKA π child-sized lightweight humanoid, jaka.com news items accessed 2026-11-19 (competed at 2026 World Humanoid Robot Games)
 - 2026-11-19 | Added: Stock, Valuation, Investors, Rounds | https://finance.sina.com.cn/stock/marketresearch/2025-07-05/doc-infepnsn5417693.shtml ; https://basic.10jqka.com.cn/A06253/event.html

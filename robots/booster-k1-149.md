@@ -46,7 +46,8 @@ Runtime differs strongly by edition
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Booster K1 Geek / Education / Professional, booster.tech/booster-k1 accessed 2026-11-19
 - 2026-11-19 | Added: YouTube | https://www.booster.tech/

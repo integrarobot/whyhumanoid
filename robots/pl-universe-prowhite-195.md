@@ -49,7 +49,8 @@ The page now describes ProWhite 2.0; confirm the version quoted. It gives 6 DoF 
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ProWhite humanoid robot, en.pl-universe.com accessed 2026-11-19
 - 2026-11-19 | https://en.pl-universe.com/Products/ProWhiteRobot

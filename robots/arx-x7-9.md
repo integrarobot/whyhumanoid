@@ -44,7 +44,8 @@ Confirm what the price covers: the same listing describes a two-arm wheeled plat
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: X7 | technical specifications pending; partial website/funding review
 - 2026-11-19 | Corrected: X https://x.com/ARX\_Zhang → https://x.com/ARXrobotics | https://arx-x.com/

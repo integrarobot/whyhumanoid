@@ -48,7 +48,8 @@ Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer uniden
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Noble Machines Moby (next generation announced 2026-12-09); specifications on the maker site do not name the generation
 - 2026-11-19 | Added: Careers | https://www.noblemachines.ai/

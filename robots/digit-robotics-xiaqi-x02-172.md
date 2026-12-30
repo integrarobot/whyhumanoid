@@ -46,7 +46,8 @@ Specifications come from the maker brochure for WRC 2026, not independently test
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed (product menu; specs image-only)
 - **Model identity**: 夏起 X02 general-purpose humanoid, digit.com.cn product menu accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.digit.com.cn/

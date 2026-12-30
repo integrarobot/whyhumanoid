@@ -67,7 +67,7 @@ try {
           links: [...h.querySelectorAll('a')].map(a => a.getAttribute('href')),
           emptyNav: [...h.querySelectorAll('nav')].some(n => !n.querySelector('a')),
           logo: !!h.querySelector('.brand img.wh-logo') && h.querySelector('.brand').getBoundingClientRect().width > 0,
-          reviewed: (() => { const r = h.querySelector('.hud-r'); return !!r && getComputedStyle(r).display !== 'none' && /^\s*Updated \d{1,2} \w+ \d{4}\s*$/.test(r.textContent) && /^\d{4}-\d{2}-\d{2}$/.test(r.querySelector('time')?.dateTime ?? ''); })(),
+          reviewed: (() => { const r = h.querySelector('.hud-r'); return !!r && getComputedStyle(r).display !== 'none' && /^\s*Source note \d{1,2} \w+ \d{4}\s*$/.test(r.textContent) && /^\d{4}-\d{2}-\d{2}$/.test(r.querySelector('time')?.dateTime ?? ''); })(),
           clock: !!document.getElementById('clock'),
         }));
         check(!head.toggle && !head.menu, `${width} /: no Categories toggle or category menu in the header`);

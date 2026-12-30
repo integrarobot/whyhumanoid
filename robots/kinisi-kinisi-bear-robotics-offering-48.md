@@ -48,7 +48,8 @@ Current specifications leave payload and reach unconfirmed; Interesting Engineer
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Kinisi; current Bear Robotics offering
 - 2026-11-19 | https://www.bearrobotics.ai/kinisi

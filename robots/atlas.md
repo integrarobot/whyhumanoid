@@ -54,7 +54,8 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Industrial Atlas; specification sheet dated 2025-12-23
 - 2026-11-19 | Added: Careers | https://bostondynamics.com/

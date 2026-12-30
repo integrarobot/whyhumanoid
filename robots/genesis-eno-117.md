@@ -33,7 +33,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-18
+- **Initial review**: 2026-11-18
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (Series A company release 2026-11-17; scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Genesis AI SAS / Eno
 - 2026-11-19 | Added: Careers | https://www.genesis.ai/

@@ -30,7 +30,8 @@ Robots Europa lists 26 DoF, 10 of them in the hands, which does not match the UB
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Walker C1; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Walker C. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026 | GA Robotics, UBTECH distributor | Walker C1 public announcement | https://ga-robotics.co.jp/pr/42500/ | Scope: Dated distributor announcement June 2026 and official WRC 2026 footage; year precision because earlier May video may precede distribution launch.

@@ -47,7 +47,8 @@ Beta participation is not general retail or routine commercial operation. The ti
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Memo; 2026 beta program
 - 2026-11-19 | Added: Careers | https://www.sunday.ai/

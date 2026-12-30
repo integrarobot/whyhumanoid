@@ -36,7 +36,8 @@ The USD 15,000 version has no secondary development: research use needs EDU. War
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: G1+; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-09-14 | TechShare, Unitree distributor | G1+ public product information release | https://techshare.co.jp/product/unitree/g1pl/ | Scope: Distributor explicitly states Unitree published G1+ product information on 14 September 2026; distinct from original G1 May 2024.

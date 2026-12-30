@@ -49,7 +49,8 @@ Launch figures come from press, not from a maker sheet. The 27-DoF hand is liste
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: MATRIX-3 third-generation flagship humanoid, matrixrobotics.ai/matrix-3 accessed 2026-11-19
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)

@@ -30,7 +30,8 @@ Robots Europa sells SKU Casbot-Mini but its text describes the full-size CASBOT 
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: CASBOT Mini; maker launch on 2026-04-10 confirmed by the Haidian district report, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://casbot.tech/

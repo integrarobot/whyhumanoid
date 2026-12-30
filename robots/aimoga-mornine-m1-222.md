@@ -41,7 +41,8 @@ Maker page claims a hand grasp of up to 1 kg, a different figure from the 1.5 kg
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Mornine M1; identity and specifications confirmed on the Chery Australia page, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None

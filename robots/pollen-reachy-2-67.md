@@ -49,7 +49,8 @@ Distinguish the base's 80 kg payload from 3 kg per arm. Budget for a separate AI
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Reachy 2; bimanual platform with optional base
 - 2026-12-03 | Introduction-date review | 2024 | Pollen Robotics | Reachy 2 public product documentation | https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Single-Arm-with-mobile-base-Datasheet.pdf#page=6 | Scope: Manufacturer 2024 datasheet; original Reachy distinct 2020 platform. Year only, not PDF upload month as launch day.

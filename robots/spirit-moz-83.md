@@ -50,7 +50,8 @@ Moz2 is now listed beside Moz1: confirm the generation offered. Moz1 is IP40 and
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Moz | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Careers, LinkedIn, Investors, Rounds | https://www.spirit-ai.com/ ; LinkedIn company page found via web search (slug and company description match official site) ; https://www.caixinglobal.com/2026-04-08/chinese-robotics-startup-spirit-ai-raises-145-million-102431806.html ; https://www.spirit-ai.com/news/34

@@ -62,7 +62,8 @@ certifications/CE still planned
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-18
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Digit 5; preliminary figures, not Digit 4
 - 2026-11-19 | Added: Careers | https://www.agilityrobotics.com/

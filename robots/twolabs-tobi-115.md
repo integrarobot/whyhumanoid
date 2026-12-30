@@ -32,7 +32,8 @@ Official site describes RL environments, evaluations and training datasets for A
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Tobi | technical specifications pending; partial website/funding review
 - 2026-11-19 | https://www.twolabs.ai/

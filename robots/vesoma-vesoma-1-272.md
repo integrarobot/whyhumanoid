@@ -27,6 +27,8 @@ Request evidence for this exact revision. Earlier walking prototypes and concept
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: Vesoma 1 | 2026-12-23
 - <https://vesoma.com/news/introducing-vesoma>
 

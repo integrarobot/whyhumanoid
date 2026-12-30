@@ -27,6 +27,8 @@ Check age restrictions, supervision and exact dimensions for Mini separately fro
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: 4NE1 Mini | 2026-12-23
 - <https://neura-robotics.com/neura-robotics-at-ces-2026/>
 

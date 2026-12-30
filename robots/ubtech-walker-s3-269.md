@@ -26,6 +26,8 @@ Verify load, duty cycle, swap conditions and applicable declaration. Product-pag
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: Walker S3 | 2026-12-23
 - <https://www.ubtrobot.com/en/humanoid/products/walker-s3>
 

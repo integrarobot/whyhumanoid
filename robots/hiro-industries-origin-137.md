@@ -48,7 +48,8 @@ Pre-delivery: the deposit buys a queue place, not a delivered unit. Kitting and 
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending (YC W27 listed; terms not disclosed); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Origin (HIRO's first robot); reserve and home pages accessed 2026-11-19; no version number or full specification sheet published
 - 2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://hiroindustries.com/

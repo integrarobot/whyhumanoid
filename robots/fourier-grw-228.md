@@ -37,7 +37,8 @@ Science and Technology Daily (2026-07) gives ~160 kg, 80 kg less than the maker 
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: GRW; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-07 | VCBeat | GRW debut at WAIC 2026 | https://www.vcbeathealth.com/article/60047 | Scope: Contemporaneous 18 July 2026 launch report; month precision, not report date as exact event day.

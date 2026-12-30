@@ -48,7 +48,8 @@ Extended-version hands are not part of the standard model; inherited mass/batter
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Standard T1
 - 2026-11-19 | Added: Battery / charging | https://www.cs.utexas.edu/~AustinVilla/humanoid/assets/qualification\_materials/2026/Booster\_T1\_specification.pdf

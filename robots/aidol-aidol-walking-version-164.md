@@ -47,7 +47,8 @@ Company calls it the first Russian anthropomorphic AI robot. Its home page now a
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: AIDOL walking version, aidoltech.ru accessed 2026-11-19; a desktop version (upper body) is also offered
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)

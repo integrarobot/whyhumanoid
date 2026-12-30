@@ -41,7 +41,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: CASBOT W1 wheeled embodied robot, casbot.tech/product/w1 accessed 2026-11-19
 - 2026-11-19 | Added: LinkedIn, Stock, Investors, Rounds | LinkedIn company page found via web search (homepage field matches official site) ; https://www.cs.com.cn/ssgs/01/2026/10/26/detail\_2026102610047252.html

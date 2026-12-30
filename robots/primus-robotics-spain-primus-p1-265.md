@@ -30,7 +30,8 @@ Distinguish the Spanish joint venture from US Primus Robotics. Prototype dates a
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-14
+- **Initial review**: 2026-12-14
+- **Latest dated source note (may cover one field)**: 2026-12-14
 - **Checks recorded**: Fagor Arrasate announcement dated 2026-03-25; Primus Robotics S.L. is a 50/50 joint venture with Funditec Intelligence. Primus P1 and Primus OS are announced. A first functional prototype is targeted for late 2027; initial 200 units/year and later 3,000-plus capacity are plans, not reported production. Technical and performance attributes remain unknown.
 - **Model identity**: Primus P1 development programme; identity and announcement scope reviewed 2026-12-14
 - ÁNIMA membership/profile only: https://anima-humanoides.es/asociados/primus-robotics

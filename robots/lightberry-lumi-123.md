@@ -40,7 +40,8 @@ confirm deliveries and support
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Lumi; adaptation with G1-compatible body
 - 2026-11-19 | Added: Careers | https://lightberry.com/

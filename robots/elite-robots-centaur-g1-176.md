@@ -48,7 +48,8 @@ Maker figures; height, weight, speed and runtime not found on the page. Full par
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official product page
 - **Model identity**: Centaur-G1 wheeled humanoid flagship (艾利特 Elite Robots), elibot.com/product/wheeled accessed 2026-11-19
 - 2026-11-19 | Added: Careers, LinkedIn | https://www.elibot.com/ ; LinkedIn company page found via web search (slug and company description match official site)

@@ -55,7 +55,8 @@ First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON 
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: XPENG Next-Gen IRON (2025), xpeng.com/technology/ai\_robot\_iron and AI Day 2025 press release accessed 2026-11-19
 - 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability | https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7 ; https://www.xpeng.com/technology/ai\_robot\_iron

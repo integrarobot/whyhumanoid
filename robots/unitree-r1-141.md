@@ -46,7 +46,8 @@ Arm figure is listed by Unitree under arm joint torque but given in kg; confirm 
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree R1 / R1 AIR / R1 EDU, unitree.com/R1 accessed 2026-11-19; R1-A / R1-A-D are separate application variants
 - 2026-11-19 | Added: YouTube | https://www.unitree.com/

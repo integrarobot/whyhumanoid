@@ -37,7 +37,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: E1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | Noetix Robotics | E1 product introduction | https://web.noetixrobotics.com/docs/通用人形机器人/E1%20人形机器人交付文档/ | Scope: Manufacturer manual explicitly states E1 was introduced in 2025.

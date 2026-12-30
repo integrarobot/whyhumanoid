@@ -31,7 +31,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Eden I industrial semi-humanoid; original Eden Robotics launch video explicitly names the robot, checked 2026-12-03
 - 2026-11-19 | Added: Careers | https://edenrobotics.ai/about/careers

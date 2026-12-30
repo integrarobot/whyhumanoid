@@ -47,7 +47,8 @@ Wheeled locomotion confirmed. Slope rating differs between maker texts (12° and
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: NAVIAI WA2 (全能搭档), zj-humanoid.com accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.zj-humanoid.com/

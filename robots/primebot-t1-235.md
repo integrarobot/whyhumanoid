@@ -32,7 +32,8 @@ The Robots Europa page contradicts itself (100 or 60 cm, 16.8 or 8.5 kg, 8 kg pa
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: T1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-07 | PrimeBOT / IFA exhibitor profile | T1 public introduction | https://www.ifa-berlin.com/exhibitors/primebot | Scope: Issuer exhibitor profile identifies July 2026 launch. Exact day varies across event reports; month precision.

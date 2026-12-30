@@ -44,7 +44,8 @@ Ask which variant is quoted. ATOM Max is a 41-DoF model with 6-DoF hands, RealSe
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Atom | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn, YouTube | https://www.dobot-robots.com/

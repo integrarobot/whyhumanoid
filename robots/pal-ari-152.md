@@ -45,7 +45,8 @@ Social/research robot, not for manipulation-heavy tasks. LiDAR navigation is a s
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL ARI social and collaborative robot, pal-robotics.com/robot/ari accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://pal-robotics.com/

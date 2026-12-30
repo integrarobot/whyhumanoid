@@ -46,7 +46,8 @@ Pre-order stage; verify delivery terms. Active learning is described for Pro, an
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Galbot ET1 entertainment humanoid, galbot.com/et1 accessed 2026-11-19 (Standard / Pro / Flagship)
 - 2026-11-19 | Added: YouTube, LinkedIn | https://www.galbot.com/; LinkedIn company page found via web search (slug and company description match official site)

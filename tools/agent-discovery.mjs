@@ -361,7 +361,8 @@ export function renderRobotMarkdown({ site, robot, classification, snapshot, che
   if (cases.length) lines.push('## Public deployment cases', cases.map(([name, path]) => `- [${plain(name)}](${site}${path})`).join('\n'));
   const sources = [...new Set(checks.urls.map(url).filter(Boolean))].map((address) => `- <${address}>`);
   const checkDetails = fields([
-    ['Last checked', checks.date],
+    ['Initial review', checks.date],
+    ['Latest dated source note (may cover one field)', checks.latestNote],
     ['Checks recorded', checks.statements.join('; ')],
     ['Model identity', robot.record['Model checked']],
   ]);

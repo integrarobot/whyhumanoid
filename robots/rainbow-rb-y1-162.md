@@ -45,7 +45,8 @@ Choose version: V1.2 wrist for precision, V1.3 wrist for VR teleoperation and AI
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Rainbow Robotics RB-Y1 (A and M versions), rainbow-robotics.com (Korean) accessed 2026-11-19
 - 2026-11-19 | Added: YouTube, Careers | https://rainbow-robotics.com/

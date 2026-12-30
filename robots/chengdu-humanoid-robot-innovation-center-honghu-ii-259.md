@@ -33,7 +33,8 @@ Height and mass are center-reported. The report also relays a &gt;50 kg generic 
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-10
+- **Initial review**: 2026-12-10
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source.
 - **Model identity**: Honghu II (鸿鹄贰号); industrial/engineering version introduced in December 2026 reporting. Source review only; not independently audited
 - 2026-12-11 | Science and Technology Daily relays centre-reported dimensions and payload claim; no comparable payload conditions or customer use | https://www.stdaily.com/web/gdxw/2026-12/07/content\_625885.html
