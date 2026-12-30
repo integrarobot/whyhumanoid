@@ -52,6 +52,45 @@ function sourceKey(u) {
   }
   return u.href;
 }
+const relationships = ['connected','developer','customer','undisclosed'];
+function recipientURL(url, urls) {
+  const u = new URL(safeLink(url));
+  check(!u.hash && (!u.searchParams.size || (u.hostname === 'www.youtube.com' &&
+    /^\?v=[-\w]{11}$/.test(u.search))), 'use a public permalink without tracking');
+  check(!/%(40|2f|5c)|@/i.test(u.pathname) && !/^(?:www\.)?(?:t\.co|bit\.ly|tinyurl\.com|lnkd\.in)$/.test(u.hostname), 'use the original permalink');
+  unique(urls, sourceKey(u));
+  check(!/(?:^|\.)1x\.tech$/i.test(u.hostname) && !/^\/(?:1x_tech|radbackwards|1x\.technologies|BerntBornich|Kenny___Rose)\//i.test(u.pathname), 'keep company and staff posts out of the owner count');
+}
+
+// A public statement of receipt is a lead for follow-up, never an observation of a home task.
+function checkReceipts(items, date, sources, clips, team) {
+  const claimed = new Set(items.flatMap(r=>r.sources));
+  const otherSources = Object.entries(sources).filter(([id])=>!claimed.has(id)).map(([,s])=>s.url);
+  const urls = new Set([...clips,...otherSources].map(url=>sourceKey(new URL(url))));
+  const ids = new Set();
+  for (const r of items) {
+    fields(r, 'id title published reviewed observed evidence relationship programme acquisition home_use control summary limits sources related_staff_post_id');
+    check(/^receipt-[a-z0-9-]+$/.test(r.id), 'receipt id');
+    unique(ids,r.id);
+    check(r.evidence === 'recipient_account' && relationships.includes(r.relationship), 'first-hand disclosure');
+    check(r.control === 'unknown' && r.home_use === null, 'record task evidence separately');
+    check([null,'purchase','loan','gift','subscription'].includes(r.acquisition), 'receipt terms');
+    check([r.published,r.reviewed].every(iso) && r.published <= r.reviewed && r.reviewed <= date &&
+      (r.observed === null || (iso(r.observed) && r.observed <= r.published)), 'receipt dates');
+    safeCopy(r.title,90);
+    safeCopy(r.summary);
+    safeCopy(r.limits);
+    if (r.programme !== null) safeCopy(r.programme,60);
+    check(Array.isArray(r.sources) && r.sources.length && sources[r.sources[0]]?.published === r.published, 'dated original required');
+    for (const k of r.sources) {
+      const s = sources[k];
+      check(s?.publisher === 'NEO recipient' && iso(s.published) && s.checked <= r.reviewed, 'recipient source');
+      recipientURL(s.url,urls);
+    }
+    check(r.related_staff_post_id === null || team.some(t=>t.id===r.related_staff_post_id), 'unknown team reference');
+  }
+  return ids.size;
+}
 // Redacted summaries only. No person, household address, files, raw submission or review notes.
 export function checkReports(items, date, archive = []) {
   const ids = new Set(), urls = new Set(archive.map(url=>sourceKey(new URL(url))));
@@ -59,16 +98,11 @@ export function checkReports(items, date, archive = []) {
     fields(row, 'id case_key observed published reviewed url task control version evidence relationship result attempts completed interventions elapsed_minutes human_minutes');
     check(/^obs-[a-z0-9-]+$/.test(row.id) && /^home-[a-z0-9]{6,12}$/.test(row.case_key), 'observation or anonymous case key');
     unique(ids, row.id);
-    const u = new URL(safeLink(row.url));
-    check(!u.hash && (!u.searchParams.size || (u.hostname === 'www.youtube.com' &&
-      /^\?v=[-\w]{11}$/.test(u.search))), 'use a public permalink without tracking');
-    check(!/%(40|2f|5c)|@/i.test(u.pathname) && !/^(?:www\.)?(?:t\.co|bit\.ly|tinyurl\.com|lnkd\.in)$/.test(u.hostname), 'use the original permalink');
-    unique(urls, sourceKey(u));
+    recipientURL(row.url,urls);
     check([row.observed, row.published, row.reviewed].every(iso) && row.observed <= row.published &&
       row.published <= row.reviewed && row.reviewed <= date, 'observation dates');
-    check(!/(?:^|\.)1x\.tech$/i.test(u.hostname) && !/^\/(?:1x_tech|radbackwards|1x\.technologies|BerntBornich|Kenny___Rose)\//i.test(u.pathname), 'keep company and staff posts out of the owner count');
     check(['owner_account','independently_corroborated'].includes(row.evidence), 'moderated observation required');
-    check(['connected','developer','customer','undisclosed'].includes(row.relationship), 'relationship required');
+    check(relationships.includes(row.relationship), 'relationship required');
     check(controlModes.includes(row.control), 'control mode required');
     safeCopy(row.task, 90);
     safeCopy(row.result);
@@ -115,7 +149,7 @@ export function assemble(site, record = read('record.json'), media = read('media
     fields(item, 'task percent');
     check(Number.isFinite(item.percent) && item.percent >= 0 && item.percent <= 100, 'trial percentage');
   }
-  fields(evidence, 'reviewed_through rule unknown owner_reports');
+  fields(evidence, 'reviewed_through rule unknown owner_reports recipient_reports');
   for (const entry of timeline) fields(entry, 'date title text sources');
   for (const entry of changes) fields(entry, 'date id title text section sources');
   for (const entry of record.decisions) fields(entry, 'title text sources');
@@ -176,6 +210,7 @@ export function assemble(site, record = read('record.json'), media = read('media
     // Link to the editorial context. The press kit is not a reusable open image dataset.
     return {id, generation, caption, credit: 'Courtesy of 1X', source: sources.press.url, page: site + NEO + '#photo-' + id};
   });
+  const recipient_report_count = checkReceipts(evidence.recipient_reports, evidence.reviewed_through, sources, clips, team);
   const reviewed_homes = checkReports(evidence.owner_reports, evidence.reviewed_through, [...clips, ...sourceURLs]);
   for (const channel of record.channels) {
     safeLink(channel.url);
@@ -184,7 +219,7 @@ export function assemble(site, record = read('record.json'), media = read('media
   }
   return {
     ...record, article: site + NEO, feed: site + FEED, staff_archive,
-    evidence: { ...evidence, reviewed_homes, report_count: evidence.owner_reports.length, control_modes: controlModes },
+    evidence: { ...evidence, recipient_report_count, reviewed_homes, report_count: evidence.owner_reports.length, control_modes: controlModes },
     media: { posts: posts.size, placements: videos.length, videos, images },
   };
 }

@@ -19,9 +19,11 @@ test('NEO uses exactly the reviewed sources and stable identifiers, leaving unkn
   assert.ok(d.media.images.length>=36);
   assert.ok(d.media.videos.length>=81);
   assert.ok(d.staff_archive.videos.length>=36);
+  assert.equal(d.evidence.recipient_report_count,d.evidence.recipient_reports.length);
   assert.equal(d.evidence.reviewed_homes,new Set(d.evidence.owner_reports.map(r=>r.case_key)).size);
   assert.equal(d.evidence.report_count,d.evidence.owner_reports.length);
   if (d.updated===reviewed) {
+    assert.equal(d.evidence.recipient_report_count,1);
     assert.equal(d.evidence.reviewed_homes,0);
     assert.equal(d.rollout.units_delivered,null);
     assert.equal(d.rollout.households_served,null);
@@ -61,6 +63,42 @@ test('all references are present without scripts, with visible credits and no ea
   assert.equal(read('neo/feed.xml'),rss(d));
   assert.ok(list('form#contact-form').length===1);
 });
+test('a recipient’s disclosure travels with the original and cannot turn a handover into a task',()=>{
+  const first=d.evidence.recipient_reports.find(r=>r.id==='receipt-carlton');
+  if (d.updated===reviewed) {
+    assert.equal(first.relationship,'connected');
+    assert.equal(first.programme,'Friends & Family');
+    assert.deepEqual([first.observed,first.acquisition,first.home_use,first.control],[null,null,null,'unknown']);
+    assert.equal(d.evidence.report_count,0);
+    assert.ok(doc.querySelector('.neo-hero a[href="#receipt-carlton"]'));
+    assert.ok(doc.querySelector('#dar-'+first.related_staff_post_id+' a[href="#receipt-carlton"]'));
+    assert.equal(first.sources.length,2);
+    for(const k of first.sources){
+      assert.ok(doc.querySelector('#receipt-carlton a[href="'+d.sources[k].url+'"]'));
+      assert.ok(rss(d).includes(d.sources[k].url));
+    }
+  }
+  for(const r of d.evidence.recipient_reports){
+    assert.ok(doc.getElementById(r.id));
+    assert.ok(r.sources.every(k=>doc.querySelector('#'+r.id+' a[href="'+d.sources[k].url+'"]')));
+  }
+  if (!first) return;
+  for (const diff of [{home_use:true},{control:'autonomous'},{observed:'2026-12-31'},{sources:[]},{relationship:'independent'},
+    {summary:'user@example.org'},{address:'private'},{sources:['update']},{sources:['carlton','carlton']},{related_staff_post_id:'missing'}]) {
+    const copy=structuredClone(record);
+    Object.assign(copy.evidence.recipient_reports.find(r=>r.id===first.id),diff);
+    assert.throws(()=>assemble(site,copy));
+  }
+  for(const url of ['https://x.com/alias/status/'+first.related_staff_post_id,'https://twitter.com/i/status/2137970838481883642',
+    'https://x.com/1x_tech/status/2137983082892329470','https://bit.ly/fixture']) {
+    const copy=structuredClone(record);
+    copy.sources.carltonfollowup.url=url;
+    assert.throws(()=>assemble(site,copy),/duplicate|company and staff|original permalink/);
+  }
+  const copy=structuredClone(record);
+  copy.evidence.recipient_reports.push({...first,id:'receipt-again'});
+  assert.throws(()=>assemble(site,copy),/duplicate/);
+});
 test('rejects private input, invented counts, dangerous URLs and duplicated clips',()=>{
   for (const mutate of [
     x=>x.evidence.private_notes='private',x=>x.evidence.owner_reports.push({alias:'fixture'}),
@@ -99,6 +137,7 @@ test('the same social post cannot become independent evidence through a differen
     'https://twitter.com/i/status/'+source('X'),
     'https://x.com/alias/status/'+d.staff_archive.videos[0].id,
     'https://x.com/alias/status/2137581615216046219',
+    ...(d.sources.carlton?['https://twitter.com/i/status/2137970838481883642']:[]),
     'https://x.com/BerntBornich/status/1111111111111111111',
     'https://blog.1x.tech/posts/1', 'https://t.co/short', 'https://example.org/a%40b'
   ]) {

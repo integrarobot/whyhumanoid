@@ -76,7 +76,7 @@ Read `evidence_stage` before using a claim: a demonstration or proof of concept 
 
 ## Additional public collections
 
-- [1X NEO at home](https://whyhumanoid.com/data/robots/1x-neo-home.json): Public editorial JSON with dated rollout phases, purchase conditions, software, maker tests, media and reviewed household observations. See /neo/ for the story and /neo/feed.xml for changes. Unknown quantities are null.
+- [1X NEO at home](https://whyhumanoid.com/data/robots/1x-neo-home.json): Public editorial JSON with dated rollout phases, purchase conditions, software, maker tests, media, recipient accounts and separate household observations. See /neo/ for the story and /neo/feed.xml for changes. Unknown quantities are null.
 - [Manufacturing capacity and production](https://whyhumanoid.com/companies/#manufacturing-coverage): Source-linked claims by manufacturer, facility and model: stated capacity, reported production and shipments, cadence and targets kept separate. Public HTTP /v1/atlases/manufacturing and MCP get_atlas with name manufacturing return the same dated claims, original units, qualifiers and limitations.
 - [Reviewed deployment programmes](https://whyhumanoid.com/data/deployments/programs.json): Programme-to-case grouping and reviewed progress markers, shared by the matrix, API and MCP; resolve evidence IDs through Deployments public records.
 - [Structured Other Robots atlas](https://whyhumanoid.com/data/other-robots/atlas.json): Models, cases, providers, links, families and workflows with sources, limitations and a content hash; also available through HTTP and MCP get_atlas with name other-robots. The legacy table stays separate.

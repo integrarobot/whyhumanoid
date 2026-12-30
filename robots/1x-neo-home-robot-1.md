@@ -6,7 +6,7 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 [NEO at home](https://whyhumanoid.com/neo/) · [Dated evidence in JSON](https://whyhumanoid.com/data/robots/1x-neo-home.json) · [RSS updates](https://whyhumanoid.com/neo/feed.xml)
 
-On 29 December 2026, 1X reported first deliveries to friends and family and removal of Expert Mode from the core product. Treat older references to Redwood and Expert Mode as launch history. Check the installed version and invitation terms.
+On 29 December 2026, 1X reported first deliveries to friends and family and removal of Expert Mode from the core product. Treat older references to Redwood and Expert Mode as launch history. Check the installed version and invitation terms. A recipient identified Carlton as a Friends & Family unit. Payment and task autonomy remain unverified.
 
 ## Before comparing
 

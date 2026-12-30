@@ -71,6 +71,10 @@ function archive(d) {
 
 function teamArchive(d) {
   const { staff_archive:staff } = d;
+  const receiptLink = id => {
+    const receipt = d.evidence.recipient_reports.find(r=>r.related_staff_post_id===id);
+    return receipt ? ` <a href="#${receipt.id}">Read the recipient’s account</a>` : '';
+  };
   const list = staff.videos;
   const years = [...new Set(list.map(x=>x.published.slice(0,4)))];
   const spotlight = id => {
@@ -86,7 +90,7 @@ function teamArchive(d) {
       <output id="neo-staff-count" aria-live="polite"></output></div>
     <ol class="neo-films neo-staff-films">${list.map(v=>`<li id="dar-${v.id}" data-staff="${v.published.slice(0,4)}">
       <div class="neo-film-meta"><span>${e(v.topic)} · ${duration(v.seconds)}</span>${stamp(v.published)}</div>
-      <div class="neo-film-name"><b>${e(v.title)}</b><p>${e(v.note)}</p></div>
+      <div class="neo-film-name"><b>${e(v.title)}</b><p>${e(v.note)}${receiptLink(v.id)}</p></div>
       <div class="neo-actions">${out(v.url,'Open on X',` aria-label="${e(v.title)} on X"`)}</div>
     </li>`).join('')}</ol>
     <button class="neo-more" data-more-staff type="button" hidden>Show more from Dar</button>
@@ -95,14 +99,24 @@ function teamArchive(d) {
 }
 
 function homeReports(d, api) {
-  const { evidence:{owner_reports:reports,reviewed_homes:homes} } = d;
+  const { evidence:{owner_reports:reports,reviewed_homes:homes,recipient_reports:receipts} } = d;
   return section('reports',8,'Field notes','Living with <em>NEO</em>',`A first impression is a starting point. At a week and a month we want to know whether the same job became easier, how much help it took and what changed after an update.`,`
+  ${receipts.map(r=>`<div class="neo-receipt" id="${r.id}">
+    <div>${eyebrow('Recipient account · '+(r.programme || r.relationship)+' · '+date(r.published))}
+      <h3>${e(r.title)}</h3><p>${e(r.summary)}</p>
+      <div class="neo-actions">${r.sources.map((k,i)=>out(d.sources[k].url,i?d.sources[k].title:(new URL(d.sources[k].url).hostname==='x.com'?'Original post on X':'Original post'),i===0?' class="neo-solid"':'')).join('')}</div>
+    </div>
+    <div>${eyebrow('What the posts leave open')}<p>${e(r.limits)}</p>
+      ${r.related_staff_post_id?`<p>The <a href="#dar-${r.related_staff_post_id}">designer’s post</a> refers to the same robot. We count the recipient’s account once.</p>`:''}
+      <p class="neo-fine">Reviewed ${stamp(r.reviewed)} · Control mode ${e(r.control)}</p>
+    </div>
+  </div>`).join('')}
   <div class="neo-columns"><div>
-    <h3>${homes ? homes+' documented '+(homes===1?'home':'homes') : 'Waiting for first-hand evidence'}</h3>
+    <h3>${homes ? homes+' documented '+(homes===1?'home':'homes') : 'What happens a week later?'}</h3>
     ${reports.length ? reports.map(r=>`<div class="neo-report" id="${r.id}"><b>${e(r.task)}</b> · ${stamp(r.observed)}<p>${e(r.result)}</p>
     <p>${e(r.case_key)} · ${e(r.relationship)} · ${e(r.evidence.replaceAll('_',' '))} · ${e(r.control.replaceAll('_',' '))} · ${e(r.version || 'Version unknown')}</p>
     <p>${['attempts','completed','interventions','elapsed_minutes','human_minutes'].map(k=>k.replaceAll('_',' ')+' '+(r[k]??'unknown')).join(' · ')}</p>
-    ${out(r.url, 'Original post')} · Published ${stamp(r.published)} · Reviewed ${stamp(r.reviewed)}</div>`).join('') : `<p>We have 1X’s account, its films and the designer’s posts. We have yet to verify a recipient’s own public account of using a delivered unit. This gap tells us about our coverage. The number of robots delivered remains unknown.</p>`}
+    ${out(r.url, 'Original post')} · Published ${stamp(r.published)} · Reviewed ${stamp(r.reviewed)}</div>`).join('') : `<p>We have yet to document a household task by a recipient. A useful next test would be the same load of laundry on two different days. How many items made it into the basket, who helped and how long did it take?</p>`}
     <h3>What counts?</h3>
     <ol class="neo-steps"><li>Trace the original post to someone who received a unit. Identify loans, staff connections, developer access and sponsorship.</li><li>Record the version, task, human help, time, attempts, failures and interruptions. Leave unseen steps unknown.</li><li>Group repeat visits to the same home. Seek a second source before calling an account corroborated. Preserve corrections and review requests to remove material.</li></ol>
     <p class="neo-fine">We link to public evidence after review. We seek permission before reproducing household images. For corrections or removal, ${out('https://whyhumanoid.com/contact/', 'contact the editor')}.</p>
@@ -128,7 +142,7 @@ function article(d, api) {
   const { rollout:r, software:sw, specifications:spec, commercial:c, lab, timeline, media, sources } = d;
   const cite = ids => `<div class="neo-cites">${ids.map(k=>out(sources[k].url, sources[k].publisher+' · '+sources[k].title)).join('')}</div>`;
   const film = id => media.videos.find(v=>v.platform === 'YouTube' && v.id===id);
-  const review = d.evidence.reviewed_homes;
+  const receipts = d.evidence.recipient_report_count;
   const dates = [...new Set(timeline.map(t=>t.date.slice(0,4)))];
   const photo = id => media.images.find(x=>x.id===id);
   const feature = (id, tag, body) => `<figure><a href="#photo-${id}"><img src="${photoURL(photo(id),true)}" loading="lazy" decoding="async" alt="${e(photo(id).caption)}" width="600" height="400"></a><figcaption>${credit}<h3>${tag}</h3><p>${body}</p></figcaption></figure>`;
@@ -147,7 +161,7 @@ function article(d, api) {
     <div class="neo-intro"><p class="neo-k">1X / Robot biography · Updated ${stamp(d.updated)}</p>
       <h1>NEO <em>at home</em></h1>
       <p class="neo-lead">Who has one, what can it do on its own, and when might it reach your front door?</p>
-      <p>1X says the first NEOs went to friends and family in the San Francisco Bay Area in December. We’re following the robot from those first handovers to the chores people can repeat at home.</p>
+      <p>1X says the first NEOs went to friends and family in the San Francisco Bay Area in December. One recipient has already given the robot a name. <a href="#receipt-carlton">Meet Carlton →</a></p>
       <div class="neo-actions"><a class="neo-solid" href="#homes">Follow deliveries ↓</a><a href="#buyer">Before you reserve →</a></div>
     </div>
     <div class="neo-portrait">
@@ -160,7 +174,7 @@ function article(d, api) {
   <nav class="neo-chapters" aria-label="In this story">${chapterLinks.map(([id,label],i)=>`<a href="#${id}"><span>${num(i+1)}</span> ${label}</a>`).join('')}</nav>
   <div class="neo-rail">
     <a href="#homes"><strong>${r.units_delivered===null?'Undisclosed':r.units_delivered}</strong><span>Units delivered</span></a>
-    <a href="#reports"><strong>${review}</strong><span>Homes documented here</span></a>
+    <a href="#reports"><strong>${receipts}</strong><span>First-hand recipient ${receipts===1?'account':'accounts'}</span></a>
     <a href="#gallery"><strong>${media.images.length}</strong><span>Press photographs</span></a>
     <a href="#films"><strong>${media.placements}</strong><span>1X channel appearances</span></a>
   </div>
@@ -168,7 +182,7 @@ function article(d, api) {
     `1X says more than 10,000 people reserved a robot in the first five days. It has yet to say how many people have received one. We track the two events separately.`,
     `<ol class="neo-phases">${r.phases.map((p,i)=>`<li data-stage="${p.status}">${eyebrow(p.time)}<h3>${e(p.title)}</h3><p>${e(p.body)}</p></li>`).join('')}</ol>
     <div class="neo-split"><div><h3>Why your place in line can change</h3><p>Within each phase, 1X lists proximity to a working service centre first, followed by reservation priority (including Early Access) and eligibility. A low reservation number alone gives you no delivery date.</p>${cite(r.sources)}</div>
-    <aside class="neo-watch">${eyebrow('From 1X · 29 Dec 2026')}<h3>The first handovers</h3><p>Watch the maker’s account of delivery day. We track recipients’ own reports separately.</p>
+    <aside class="neo-watch">${eyebrow('From 1X · 29 Dec 2026')}<h3>The first handovers</h3><p>Watch delivery day through 1X’s lens, then see <a href="#receipt-carlton">what one recipient posted</a>.</p>
       <div class="neo-actions">${player(film('8HwGn8u5sww'),'Play on this page') } ${out(film('8HwGn8u5sww').url,'YouTube')}</div>
       <p class="neo-fine">Only Play loads the privacy-enhanced YouTube player.</p></aside></div>`)}
   ${section('story',2,'Biography','Before the <em>front door</em>',
@@ -246,7 +260,7 @@ function article(d, api) {
   ${section('sources',9,'Reading room','Follow the <em>evidence</em>',
     `We distinguish company statements, press access, lab tests and first-hand reports. Dates refer to publication unless we identify an event separately. A published clip does not establish who controlled the robot.`,
     `<div class="neo-columns"><div><h3>Beyond the launch films</h3><p>Watch the Wall Street Journal’s hands-on test and interview together. Both predate the change to Expert Mode. The New Frontier visit offers another look at the robot before deliveries. None of these visits counts as a customer handover.</p>${cite(['wsj','interview','access','wired'])}
-    <p>Our next checks are the first recipient accounts, a service centre opening, developer terms, a V4 specification and tasks repeated after a software update.</p></div>
+    <p>We’re watching for updates from Carlton’s recipient, the next service centre, developer terms, a V4 specification and repeat tests after software updates.</p></div>
     <div><h3>Follow changes</h3>
       ${d.changes.slice(0,4).map(change=>`<p id="change-${e(change.id)}">${stamp(change.date)} · <a href="#${change.section}">${e(change.title)}</a></p><p>${e(change.text)}</p>`).join('')}
       <div class="neo-actions"><a class="neo-solid" href="${FEED}">RSS feed</a><a href="${DATA}">Public JSON for agents</a></div>
@@ -267,7 +281,7 @@ export function neoTeaser() {
 export function addNeo(files, {site, page, crumbs, version, api, jsonLdScript}) {
   const d = assemble(site);
   const title = '1X NEO at home: deliveries, price, photos and videos | whyhumanoid';
-  const description = 'Follow 1X NEO from prototype to first homes. Check delivery eligibility, the $200 deposit, autonomy tests, software changes, photographs and the full public video index.';
+  const description = 'Follow 1X NEO from prototype to first homes. Check delivery eligibility, the $200 deposit, autonomy tests, software changes, photographs and the video archive.';
   const graph = {
     '@context':'https://schema.org','@type':'Article','@id':d.article+'#article',url:d.article,headline:'NEO at home',
     description,inLanguage:'en',datePublished:'2026-12-30',dateModified:d.updated,
@@ -275,7 +289,7 @@ export function addNeo(files, {site, page, crumbs, version, api, jsonLdScript}) 
     about:{'@type':'Thing',name:d.robot.model,url:d.robot.canonical},
     citation:Object.values(d.sources).map(s=>s.url),
     mentions:{'@type':'Dataset',name:'1X NEO rollout evidence',url:site+DATA,dateModified:d.updated,
-      description:'Dated manufacturer claims, media references and reviewed household observations.',
+      description:'Dated manufacturer claims, media references, recipient accounts and separate household observations.',
       distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:site+DATA}},
   };
   files.set(NEO.slice(1)+'index.html',page({

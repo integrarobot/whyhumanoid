@@ -57,6 +57,10 @@ try {
   const count = async (selector,n)=>assert.equal(await page.locator(selector).count(),n,selector);
   const click = selector=>page.locator(selector).first().click();
   await count('[data-photo]',d.media.images.length);
+  await count('.neo-receipt',d.evidence.recipient_report_count);
+  for (const r of d.evidence.recipient_reports) {
+    for(const k of r.sources) await count('#'+r.id+' a[href="'+d.sources[k].url+'"]',1);
+  }
   await count('li[data-platform]',d.media.placements);
   await count('iframe',0);
   assert.equal(new URL(await page.locator('link[rel=canonical]').getAttribute('href')).pathname,NEO);

@@ -172,9 +172,31 @@
   },
   "evidence": {
     "reviewed_through": "2026-12-30",
-    "rule": "Each entry describes one observation. Count households by distinct case key, never by clips, reposts or reports. An empty set describes our coverage. Delivery volume, reliability and sustained labour savings remain unknown unless explicitly sourced.",
+    "rule": "Recipient reports document public accounts of receipt. Count task observations separately, grouping them by distinct household key. Neither count measures total deliveries. Unknown values stay null. Do not infer independence, payment or control mode from a post.",
     "unknown": "null",
-    "owner_reports": []
+    "owner_reports": [],
+    "recipient_reports": [
+      {
+        "id": "receipt-carlton",
+        "title": "A NEO called Carlton",
+        "published": "2026-12-29",
+        "reviewed": "2026-12-30",
+        "observed": null,
+        "evidence": "recipient_account",
+        "relationship": "connected",
+        "programme": "Friends & Family",
+        "acquisition": null,
+        "home_use": null,
+        "control": "unknown",
+        "summary": "The recipient shared a short clip and a photo, gave the robot a name and promised more footage. In a follow-up, the same person identified this as a Friends & Family unit and mentioned an early order.",
+        "limits": "The posts leave the handover date and payment terms open. We cannot tell who controlled the robot or how it handles a routine chore.",
+        "sources": [
+          "carlton",
+          "carltonfollowup"
+        ],
+        "related_staff_post_id": "2138000528206598550"
+      }
+    ]
   },
   "decisions": [
     {
@@ -204,6 +226,17 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-30",
+      "id": "carlton-first-report",
+      "title": "A recipient introduces Carlton",
+      "text": "We traced a clip in the designer’s diary back to a recipient. The original post and the author’s Friends & Family disclosure belong to one account. Control mode and purchase terms remain unknown.",
+      "section": "reports",
+      "sources": [
+        "carlton",
+        "carltonfollowup"
+      ]
+    },
     {
       "date": "2026-12-30",
       "id": "first-review",
@@ -501,6 +534,20 @@
       "url": "https://x.com/Kenny___Rose/status/2137584517187534933",
       "published": "2026-12-28",
       "checked": "2026-12-30"
+    },
+    "carlton": {
+      "publisher": "NEO recipient",
+      "title": "Introducing Carlton",
+      "published": "2026-12-29",
+      "url": "https://x.com/willdepue/status/2137970838481883642",
+      "checked": "2026-12-30"
+    },
+    "carltonfollowup": {
+      "publisher": "NEO recipient",
+      "title": "Friends & Family disclosure",
+      "published": "2026-12-29",
+      "url": "https://x.com/willdepue/status/2137983082892329470",
+      "checked": "2026-12-30"
     }
   },
   "timeline": [
@@ -656,6 +703,15 @@
         "update",
         "delivery",
         "daily"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "One of the robots gets a name",
+      "text": "A recipient introduces Carlton in a short video. The same person later identifies the NEO as a Friends & Family unit. The clip gives us a lead for follow-up, with no record yet of a repeatable household task.",
+      "sources": [
+        "carlton",
+        "carltonfollowup"
       ]
     }
   ]
