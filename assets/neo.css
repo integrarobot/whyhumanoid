@@ -108,7 +108,12 @@
 .neo-staff-find{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
 .neo-staff-find input{padding:9px 12px;min-height:44px;min-width:0}
 .neo-staff-films .neo-film-name p{font-size:15px;line-height:1.55;margin-top:6px;max-width:76ch}
-.neo-query{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.neo #watch-guide{margin:4px 0 24px;border-bottom:var(--rule)}
+.neo #watch-guide .neo-advice{margin:24px 0 0}
+.neo #watch-guide .neo-advice>div{display:flex;flex-direction:column;align-items:flex-start}
+.neo #watch-guide .neo-advice p{flex:1}
+.neo #watch-guide .neo-play{margin-top:14px}
+.neo-query{display:grid;align-items:end;gap:12px;grid-template-columns:minmax(200px,1fr) max-content max-content;width:min(100%,560px)}
 .neo-query span,.neo-intake label{display:block}
 .neo-query input,.neo-query select,.neo-intake :is(input,textarea,select){padding:10px 12px;width:100%;margin-top:6px;min-height:44px;min-width:0}
 .neo-query label:first-child{flex:1;min-width:min(100%,200px)}

@@ -187,6 +187,15 @@ export function assemble(site, record = read('record.json'), media = read('media
     check(iso(item.published) && item.published <= updated && item.title && item.topic, 'video metadata');
     return { ...item, url, collaboration: item.platform === 'Instagram' && item.author !== '1x.technologies' };
   }).sort((a,b) => b.published.localeCompare(a.published));
+  const viewing_guide = [
+    ['8HwGn8u5sww', 'Who gets one?', 'Look for the handover. What would you still need to see a week later?'],
+    ['QRyXV3csReA', 'What can it hold?', 'Watch the fingers and the wrist. Can you tell how heavy each object is?'],
+    ['lS_z60kjVEk', 'How does it learn?', 'Compare the predicted motion with a physical attempt. Then check the success rates by task below.'],
+  ].map(([id,question,prompt])=>{
+    const clip = videos.find(v=>v.platform==='YouTube' && v.id===id);
+    check(clip, 'missing viewing guide film');
+    return {id, question, prompt};
+  });
   const team = read('designer.json').map(item => {
     fields(item, 'id published topic title note seconds');
     check(/^\d{15,22}$/.test(item.id) && iso(item.published) && item.published <= updated &&
@@ -220,7 +229,7 @@ export function assemble(site, record = read('record.json'), media = read('media
   return {
     ...record, article: site + NEO, feed: site + FEED, staff_archive,
     evidence: { ...evidence, recipient_report_count, reviewed_homes, report_count: evidence.owner_reports.length, control_modes: controlModes },
-    media: { posts: posts.size, placements: videos.length, videos, images },
+    media: { posts: posts.size, placements: videos.length, videos, images, viewing_guide },
   };
 }
 

@@ -19,7 +19,7 @@ const groups = { home:'NEO', gamma:'Gamma', beta:'Beta' };
 const duration = sec => `${Math.floor(sec/60)}:${num(sec%60)}`;
 const scope = `<p class="neo-fine">The YouTube player loads from youtube-nocookie.com only when you choose Play. Playback connects to YouTube. Instagram and X open on their own sites.</p>`;
 function player(clip, label) {
-  return `<a class="neo-play" href="${e(clip.url)}" data-film="${e(clip.id)}" data-title="${e(clip.title)}" target="_blank" rel="noopener noreferrer">${play} ${e(label)} <span>${duration(clip.seconds)}</span></a>`;
+  return `<a class="neo-play" href="${e(clip.url)}" data-film="${e(clip.id)}" data-title="${e(clip.title)}" aria-label="${e(label)} · ${e(clip.title)} · ${duration(clip.seconds)}" target="_blank" rel="noopener noreferrer">${play} ${e(label)} <span>${duration(clip.seconds)}</span></a>`;
 }
 const filters = (name, opts, label) => `<div class="neo-filters" role="group" aria-label="${e(label)}">${opts.map(([key,title],i)=>`<button type="button" data-${name}="${e(key)}" aria-pressed="${i===0}">${e(title)}</button>`).join('')}</div>`;
 const photoURL = (p, sm=false) => '/assets/neo/press/'+p.id+(sm?'-sm':'')+'.jpg';
@@ -42,11 +42,18 @@ function gallery(d) {
 
 function archive(d) {
   const { videos, placements, posts } = d.media;
+  const guide = d.media.viewing_guide.map(r=>({...r,clip:videos.find(v=>v.platform==='YouTube' && v.id===r.id)}));
+  const runtime = duration(guide.reduce((sum,g)=>sum+g.clip.seconds,0));
   const collaborations = videos.filter(v=>v.collaboration).length;
   const channels = [['all','All '+placements], ...d.channels.map(c=>[c.platform,c.platform+' · '+videos.filter(v=>v.platform===c.platform).length])];
   const options = items => [...new Set(items)].map(x=>`<option>${e(x)}</option>`).join('');
   return section('films',4,'Video archive','Watch the <em>record</em>',`${placements} video appearances across ${posts} posts on 1X’s channels. Some films recur across platforms. The index includes ${collaborations} collaborations, earlier EVE work and company material for context.`,
   `<p class="neo-extra"><a href="#dar-sleeper">Also in the archive · ${d.staff_archive.videos.length} videos from 1X designer Dar Sleeper ↓</a></p>
+  <details id="watch-guide"><summary>Three films to start with <span>${runtime}</span></summary>
+    <p class="neo-fine">Three films by 1X. Each Play button connects to youtube-nocookie.com for that film.</p>
+    <div class="neo-advice">${guide.map(({clip,question,prompt},i)=>`<div>${eyebrow(num(i+1)+' / '+clip.title)}
+      <h3>${e(question)}</h3><p>${e(prompt)}</p>${player(clip,'Play')}</div>`).join('')}</div>
+  </details>
   <div class="neo-tools" data-enhance hidden>${filters('channel',channels,'Filter videos by platform')}
     <div class="neo-query"><label><span>Find a film</span><input type="search" id="neo-q" placeholder="Hands, factory, Beta…" maxlength="80"></label>
     <label><span>Subject</span><select id="neo-topic"><option value="">All subjects</option>${options(videos.map(v=>v.topic).sort())}</select></label>
@@ -90,7 +97,7 @@ function teamArchive(d) {
       <output id="neo-staff-count" aria-live="polite"></output></div>
     <ol class="neo-films neo-staff-films">${list.map(v=>`<li id="dar-${v.id}" data-staff="${v.published.slice(0,4)}">
       <div class="neo-film-meta"><span>${e(v.topic)} · ${duration(v.seconds)}</span>${stamp(v.published)}</div>
-      <div class="neo-film-name"><b>${e(v.title)}</b><p>${e(v.note)}${receiptLink(v.id)}</p></div>
+      <div class="neo-film-name"><b>${e(v.title)}</b><p>${e(v.note)}${receiptLink(v.id)}${v.id==='2050297095022866768'?' <a href="#clip-youtube-RhRGq1im_bM">Compare the YouTube cut</a>':''}</p></div>
       <div class="neo-actions">${out(v.url,'Open on X',` aria-label="${e(v.title)} on X"`)}</div>
     </li>`).join('')}</ol>
     <button class="neo-more" data-more-staff type="button" hidden>Show more from Dar</button>

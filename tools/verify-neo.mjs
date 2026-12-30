@@ -122,6 +122,12 @@ try {
     await click('#neo-reset');await click('[data-more-videos]');await count('[data-platform]:visible',21);
     await click('#neo-reset');
     assert.equal(providers.length, width===1440?0:1);
+    await click('#watch-guide summary');
+    await page.locator('#watch-guide').evaluate(el=>el.scrollIntoView());
+    await count('#watch-guide [data-film]:visible',d.media.viewing_guide.length);
+    await save(page,'guide-'+width);
+    await click('#watch-guide summary');
+    assert.equal(providers.length, width===1440?0:1);
     await click('.neo-watch [data-film]');
     await page.locator('#neo-screen iframe').waitFor();
     await page.waitForFunction(()=>document.querySelector('#neo-screen iframe')?.getAttribute('src')?.startsWith('https://www.youtube-nocookie.com/embed/'));
@@ -139,6 +145,19 @@ try {
   await page.locator('#contact-status[data-state=success]').waitFor();
   assert.equal(submissions.length,1);assert.match(submissions[0].subject,/NEO/);
   assert.equal(providers.length,2);
+  // Iterate over every original YouTube ID using the intercepted player above.
+  const youtube = d.media.videos.filter(v=>v.platform==='YouTube');
+  for (const clip of youtube) {
+    await page.goto(origin+NEO+'#clip-youtube-'+clip.id);
+    await click('#clip-youtube-'+clip.id+' [data-film]');
+    await page.frameLocator('#neo-screen iframe').locator('p').waitFor();
+    assert.equal(new URL(providers.at(-1).url).pathname,'/embed/'+clip.id);
+    assert.equal(providers.at(-1).referer,origin+'/');
+    assert.equal(await page.locator('#neo-original').getAttribute('href'),clip.url);
+    await page.keyboard.press('Escape');
+    await page.locator('#neo-screen iframe').waitFor({state:'detached'});
+  }
+  assert.equal(providers.length,2+youtube.length);
   await page.goto(origin+NEO+'#photo-beta-still-03');
   await page.locator('#photo-beta-still-03:visible').waitFor();
   await page.goto(origin+NEO+'#clip-youtube-20GHG-R9eFI');

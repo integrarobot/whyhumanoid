@@ -18,7 +18,7 @@ test('NEO uses exactly the reviewed sources and stable identifiers, leaving unkn
   assert.equal(d.robot.canonical,site+ROBOT);
   assert.ok(d.media.images.length>=36);
   assert.ok(d.media.videos.length>=81);
-  assert.ok(d.staff_archive.videos.length>=36);
+  assert.ok(d.staff_archive.videos.length>=38);
   assert.equal(d.evidence.recipient_report_count,d.evidence.recipient_reports.length);
   assert.equal(d.evidence.reviewed_homes,new Set(d.evidence.owner_reports.map(r=>r.case_key)).size);
   assert.equal(d.evidence.report_count,d.evidence.owner_reports.length);
@@ -31,6 +31,9 @@ test('NEO uses exactly the reviewed sources and stable identifiers, leaving unkn
     assert.equal(d.specifications.hand_dof.v4,null);
     assert.equal(d.software.expert_mode_in_core,false);
     assert.equal(d.media.posts,78);
+    assert.equal(d.staff_archive.videos.length,38);
+    assert.equal(d.staff_archive.videos.reduce((sum,item)=>sum+item.seconds,0),1153);
+    assert.equal(doc.querySelector('#watch-guide summary span').textContent,'8:04');
     assert.deepEqual(['YouTube','Instagram','X'].map(p=>d.media.videos.filter(v=>v.platform===p).length),[23,39,19]);
     assert.equal(d.media.videos.filter(v=>v.collaboration).length,6);
     assert.equal(d.media.videos.filter(v=>v.slide).length,7);
@@ -49,6 +52,7 @@ test('all references are present without scripts, with visible credits and no ea
   assert.equal(list('[data-photo]').length,d.media.images.length);
   assert.equal(list('[data-platform]').length,d.media.placements);
   assert.equal(list('[data-staff]').length,d.staff_archive.videos.length);
+  assert.deepEqual(list('#watch-guide [data-film]').map(el=>el.dataset.film),d.media.viewing_guide.map(g=>g.id));
   assert.equal(list('#neo [data-film]').every(el=>el.href.startsWith('https://www.youtube.com/watch?v=')),true);
   assert.equal(list('a[href^="#"]').every(el=>!!doc.getElementById(el.hash.slice(1))),true);
   const links=new Set(list('a').map(el=>el.href));

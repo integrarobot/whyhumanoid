@@ -929,6 +929,18 @@
         "relationship": "1X team"
       },
       {
+        "id": "2050297095022866768",
+        "published": "2026-05-01",
+        "topic": "Production",
+        "title": "The people behind Hayward",
+        "note": "1X staff talk about their work at the factory. The YouTube cut runs a few seconds longer. Both offer context about the team, with no count of completed robots.",
+        "seconds": 323,
+        "url": "https://x.com/radbackwards/status/2050297095022866768",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
         "id": "2017074996443828721",
         "published": "2026-01-30",
         "topic": "Culture",
@@ -1128,6 +1140,18 @@
         "note": "Head, suit, renders and film production from the team’s perspective.",
         "seconds": 6,
         "url": "https://x.com/radbackwards/status/1893040595628892182",
+        "platform": "X",
+        "author": "radbackwards",
+        "relationship": "1X team"
+      },
+      {
+        "id": "1880334654307451278",
+        "published": "2025-01-17",
+        "topic": "Beta",
+        "title": "A glimpse of Beta in a recruiting reel",
+        "note": "A search for a video producer takes us inside the lab. Watch for the black visor and white panels on the early robot.",
+        "seconds": 27,
+        "url": "https://x.com/radbackwards/status/1880334654307451278",
         "platform": "X",
         "author": "radbackwards",
         "relationship": "1X team"
@@ -2303,6 +2327,23 @@
         "credit": "Courtesy of 1X",
         "source": "https://www.1x.tech/press",
         "page": "https://whyhumanoid.com/neo/#photo-beta-full"
+      }
+    ],
+    "viewing_guide": [
+      {
+        "id": "8HwGn8u5sww",
+        "question": "Who gets one?",
+        "prompt": "Look for the handover. What would you still need to see a week later?"
+      },
+      {
+        "id": "QRyXV3csReA",
+        "question": "What can it hold?",
+        "prompt": "Watch the fingers and the wrist. Can you tell how heavy each object is?"
+      },
+      {
+        "id": "lS_z60kjVEk",
+        "question": "How does it learn?",
+        "prompt": "Compare the predicted motion with a physical attempt. Then check the success rates by task below."
       }
     ]
   }
