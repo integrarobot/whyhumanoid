@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/services.css?v=02180d691e">
 <link rel="stylesheet" href="/assets/diversification-report.css?v=33a7a26792">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"whyhumanoid","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Reports"}]}</script>
@@ -39,6 +41,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <span aria-current="page">Reports</span></nav><article class="svc-page">
 <header class="svc-hero"><div><p class="kicker">Reports · Research prepared for your company</p><h1>Your question.<br>Our analysis.</h1><p class="lede">Tell us what your company needs to decide. We research the options, check the sources and turn the findings into a report with practical next steps.</p><p>You provide the context. We prepare the analysis, with the evidence, assumptions and gaps made clear.</p><div class="svc-actions"><a class="svc-button" href="#report-options">Choose your report</a><a class="svc-button secondary" href="/app/#reports">Open your reports</a></div><p class="svc-small">Already ordered? Sign in to view your delivery.</p><p class="report-campaign"><a href="/robot-deployment-report/">Robot deployment report and ten case studies →</a> · <a href="/es/despliegue-de-robots/" lang="es" hreflang="es">Informe de despliegue de robots en español</a></p></div><aside class="svc-price"><p class="kicker">Company reports</p><p class="svc-amount">EUR 1,000</p><p>Plus VAT per company · robot deployment report · bank transfer</p><p><b>EUR 1,000</b> · industrial diversification package, per company, excluding applicable taxes</p><ul><li>Company-specific scope</li><li>Source-linked conclusions</li><li>Actions and questions to validate</li></ul><p class="svc-small">No subscription required. Read the scope and payment conditions for the report you choose before ordering.</p><a href="#process">How the service works ↓</a></aside></header>

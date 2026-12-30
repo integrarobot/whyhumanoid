@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { catalogueSearch, contentSearchHead } from './catalogue-search-view.mjs';
 import { buildApp } from './build-app.mjs';
 import { REVIEWED, compactAmount, parseAmount, pendingPrices, priceLabel } from './home-prices.mjs';
 
@@ -49,6 +50,24 @@ test('the home form is the only search in the hero and opens /app/?q=', () => {
   assert.equal(form.querySelector('input[type="search"]').name, 'q');
   assert.equal(form.querySelector('button.primary[type="submit"]').textContent, 'Search');
   assert.equal(d.querySelectorAll('.hero a[href^="/app/#search"]').length, 0);
+});
+
+test('one global form before the content of each listed page, independent dashboards and research chapters', () => {
+  const read = path => readFileSync(new URL(path, root), 'utf8');
+  const pages = new Set(['insurance/', 'status/', 'research/intuitive-surgical/', 'research/universal-robots/']);
+  for (const [, path] of read('sitemap.xml').matchAll(/<loc>https:\/\/whyhumanoid\.com\/([^<]*)<\/loc>/g)) {
+    if (path) pages.add(path);
+  }
+  for (const path of pages) {
+    const html = read(path + 'index.html');
+    const lang = html.includes('<html lang="es">') ? 'es' : 'en';
+    assert.ok(html.includes(contentSearchHead), path + ' loads the search assets');
+    assert.ok(html.includes('</header>\n' + catalogueSearch({ lang }) + '\n<main'), path + ' has the shared form');
+    assert.equal(html.split('id="wh-catalogue-q"').length, 2, path + ' has one global input');
+  }
+  for (const file of ['index.html', 'app/index.html', 'robots/index.html', 'news/confirm/index.html', 'community/index.html']) {
+    assert.ok(!read(file).includes('id="wh-catalogue-search"'), file + ' should keep its own layout');
+  }
 });
 
 for (const url of ['https://whyhumanoid.com/app/?q=LatentWorlds', 'https://whyhumanoid.com/app/#search?q=LatentWorlds']) {

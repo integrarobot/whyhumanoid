@@ -29,6 +29,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/editorial.css?v=e0a82c896a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"AMD buys Robotec.ai, a Polish developer of robot simulation tools","inLanguage":"en","url":"https://whyhumanoid.com/news/nl-2026-12-09-persona-el-framework-para-involucrar/11/","mainEntityOfPage":"https://whyhumanoid.com/news/nl-2026-12-09-persona-el-framework-para-involucrar/11/","publisher":{"@type":"Organization","@id":"https://whyhumanoid.com/#integrarobot","name":"Integrarobot","url":"https://integrarobot.com","founder":{"@type":"Person","name":"Javier Martín"},"brand":{"@type":"Brand","name":"whyhumanoid","logo":"https://whyhumanoid.com/assets/whyhumanoid-icon-256.png"}},"isPartOf":{"@type":"WebSite","@id":"https://whyhumanoid.com/#website","name":"whyhumanoid","url":"https://whyhumanoid.com/"},"author":{"@type":"Person","name":"Javier Martín"},"dateCreated":"2026-12-09","isBasedOn":{"@type":"BlogPosting","url":"https://www.integrarobot.com/p/persona-el-framework-para-involucrar","inLanguage":"es","datePublished":"2026-12-09","author":{"@type":"Person","name":"Javier Martín"},"publisher":{"@type":"Organization","@id":"https://whyhumanoid.com/#integrarobot","name":"Integrarobot","url":"https://integrarobot.com"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"News","item":"https://whyhumanoid.com/news/"},{"@type":"ListItem","position":2,"name":"2026","item":"https://whyhumanoid.com/news/2026/"},{"@type":"ListItem","position":3,"name":"PERSONA: the framework for involving workers in integrating robots into companies","item":"https://whyhumanoid.com/blog/nl-2026-12-09-persona-el-framework-para-involucrar/"},{"@type":"ListItem","position":4,"name":"Item 11"}]}</script>
@@ -39,6 +41,17 @@
   <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Search every category">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Search every category" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Model, maker, or task">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Search</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/news/">News</a> <span aria-hidden="true">/</span> <a href="/news/2026/">2026</a> <span aria-hidden="true">/</span> <a href="/blog/nl-2026-12-09-persona-el-framework-para-involucrar/">PERSONA: the framework for involving workers in integrating robots into companies</a> <span aria-hidden="true">/</span> <span aria-current="page">Item 11</span></nav><article class="ed-article">
 <p class="kicker">News</p>

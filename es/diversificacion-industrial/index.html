@@ -32,6 +32,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=4f67c8a01c">
+<link rel="stylesheet" href="/assets/catalogue-search.css?v=f9fd43bc66">
+<script src="/assets/catalogue-search.js?v=b0ec2fd464" defer></script>
 <link rel="stylesheet" href="/assets/services.css?v=02180d691e">
 <link rel="stylesheet" href="/assets/diversification-report.css?v=33a7a26792">
 <link rel="stylesheet" href="/assets/diversification-campaign.css?v=fdabcc63c7">
@@ -43,6 +45,17 @@
   <a class="session-link" href="/es/diversificacion-industrial/solicitud/">Solicitar informe</a><button type="button" class="session-exit" hidden>Salir</button>
   <span class="session-status" role="status" hidden></span>
 </nav></div></header>
+<form id="wh-catalogue-search" role="search" action="/app/" method="get" aria-label="Buscar en todo el catálogo">
+  <div class="search-row">
+    <div class="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.3"/></svg>
+      <input id="wh-catalogue-q" name="q" type="search" aria-label="Buscar en todo el catálogo" required maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Modelo, fabricante o tarea">
+      <button class="clear" id="wh-catalogue-q-clear" type="button" aria-label="Borrar búsqueda" hidden>Borrar</button>
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button class="btn primary" type="submit">Buscar</button>
+  </div>
+</form>
 <main>
 <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">whyhumanoid</a> <span aria-hidden="true">/</span> <a href="/reports/">Informes</a> <span aria-hidden="true">/</span> <span aria-current="page">Diversificación industrial</span></nav><article class="svc-page dv-page" lang="es">
 <p class="dv-lang"><a href="/industrial-diversification/" hreflang="en" lang="en">Read in English</a></p>
