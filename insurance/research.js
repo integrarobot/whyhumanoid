@@ -191,7 +191,7 @@
       currentHistory=target;
       focus=target;
     }
-    if(target===get('log')||target===get('method'))focus=target;
+    if(target===get('log')||target===get('method')||target===get('rental-prices'))focus=target;
     show(histories,currentHistory);
     for(const a of all('#history .side a'))current(a,a.hash==='#'+currentHistory.id);
     if(scenarios.includes(target)){

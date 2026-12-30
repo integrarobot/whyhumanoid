@@ -194,12 +194,12 @@
       ],
       "pricing": "Unknown",
       "cost": null,
-      "limit": null,
+      "limit": "Up to GBP 5,000 for sudden damage the robot causes to the home or insured belongings",
       "excess": null,
-      "scope": "The October 2026 launch describes theft, damage to the robot and sudden damage to the home, personal liability and emergency recovery or deactivation.",
-      "gap": "Household context. Commercial hire and public performances require separate evidence.",
-      "source": "https://www.tmhcc.com/en/news-and-articles/company-news/tokio-marine-hcc-international-and-adrian-flux-partner-to-launch-domestic-humanoid-robot-coverage",
-      "checked": "2026-12-29"
+      "scope": "The UK home insurance extension can include theft and accidental damage to the robot. Adrian Flux describes personal liability, sudden damage to the home or its contents and emergency assistance. The price depends on the household.",
+      "gap": "The GBP 5,000 figure is for the resulting damage to the home or belongings. Verify the separate value insured for the robot, liability limit and excess. Commercial hire or public demonstrations would need their own evidence.",
+      "source": "https://www.adrianflux.co.uk/domestic-humanoid-robot-insurance/",
+      "checked": "2026-12-30"
     },
     {
       "id": "hiobot",
@@ -1046,6 +1046,172 @@
       "gap": "Each filing identifies one year’s income. The full claim amount, policy terms and insurer are unverified. Check whether a lost vehicle must be replaced to receive the agreed value.",
       "source": "https://www.whoi.edu/wp-content/uploads/2021/11/2020-WHOI-Form-990-signed-no-Sch-B.pdf#page=15",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "clearai",
+      "category": "Humanoid",
+      "alsoCategories": [
+        "Quadruped"
+      ],
+      "market": "Japan",
+      "robot": "Unitree G1, R1, Go2 and As2-W",
+      "company": "ClearAI · robot rental",
+      "type": "Rental tariff",
+      "risks": [
+        "Rental",
+        "Damage"
+      ],
+      "pricing": "Renter fee · before tax",
+      "cost": "JPY 30,000 / booking",
+      "limit": null,
+      "excess": "No renter excess for normal-use breakage. Policy deductible undisclosed.",
+      "scope": "ClearAI itemises a JPY 30,000 insurance charge per hire before tax. Its published G1 total already includes it. A hardware engineer attends on day one. The company says it does not charge renters an excess for breakage during normal use.",
+      "gap": "Ask how normal use is defined for a solo fall, third-party operation or a changed controller. The fee does not establish the premium paid to an insurer, visitor liability or a repair limit.",
+      "source": "https://clearai.jp/robot-rental/g1",
+      "checked": "2026-12-30",
+      "rental": {
+        "operator": "ClearAI",
+        "hire": 100000,
+        "delivery": 30000,
+        "attendance": 100000,
+        "fee": 30000,
+        "tax": "excluded",
+        "listedTotal": 260000,
+        "withTax": 286000
+      }
+    },
+    {
+      "id": "robo-renta",
+      "category": "Humanoid",
+      "alsoCategories": [
+        "Quadruped"
+      ],
+      "market": "Japan",
+      "robot": "Unitree G1 and Go2",
+      "company": "ROBO RENTA · FINEXT",
+      "type": "Rental tariff",
+      "risks": [
+        "Rental",
+        "Equipment"
+      ],
+      "pricing": "Renter fee · tax included",
+      "cost": "JPY 33,000 / booking",
+      "limit": null,
+      "excess": null,
+      "scope": "ROBO RENTA lists a protection fee in addition to hire, round-trip packing and shipping, and a first-day briefing. The rate table names the G1 and Go2. The operator says protection depends on the machine, location and use.",
+      "gap": "Request the terms for the exact hire. A protection fee alone does not establish an insurance contract, the insurer’s price, third-party liability or a waiver of all repair charges.",
+      "source": "https://robo-renta.com/",
+      "checked": "2026-12-30",
+      "rental": {
+        "operator": "ROBO RENTA",
+        "hire": 55000,
+        "delivery": 33000,
+        "attendance": 33000,
+        "fee": 33000,
+        "tax": "included",
+        "listedTotal": null,
+        "withTax": null
+      }
+    },
+    {
+      "id": "intuitive-liability",
+      "category": "Surgical",
+      "market": "United States",
+      "robot": "da Vinci · manufacturer liability, 2013–14",
+      "company": "Illinois Union · Navigators Specialty",
+      "type": "Court record",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "USD 15m Illinois Union, with USD 5m per occurrence. Separate USD 10m excess layer from Navigators.",
+      "excess": "USD 5m aggregate self-insured retention under the Illinois Union policies.",
+      "scope": "Historical product liability for claims against Intuitive first made from 1 March 2013 to 1 March 2014. The court describes the layers on page 2. The manufacturer later disclosed separate settlements with the insurers.",
+      "gap": "Ask which policy year responds to a newly reported injury and who funds defence costs. These limits say nothing about the hospital’s equipment insurance or the cost of a software correction.",
+      "source": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_13-cv-04863/pdf/USCOURTS-cand-3_13-cv-04863-21.pdf#page=2",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "intuitive-retained",
+      "category": "Surgical",
+      "market": "United States",
+      "robot": "da Vinci manufacturer · product liability",
+      "company": "Intuitive Surgical · FY 2025",
+      "type": "Company filing",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In its 2025 annual report, Intuitive says it retains its product liability risk through a fronting policy. An insurer issues the policy while the manufacturer describes itself as self-insured for those claims.",
+      "gap": "A manufacturer retaining risk is different from a hospital insuring its own equipment. Verify who funds a claim, a field correction or an interruption to service. No terms for individual customers are established here.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm",
+      "checked": "2026-12-30"
+    },
+    {
+      "type": "Operator statement",
+      "category": "Humanoid",
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "rocco",
+      "market": "Australia",
+      "robot": "Unitree G1 · Rocco event hire",
+      "company": "RobotForHire",
+      "risks": [
+        "Liability",
+        "Rental"
+      ],
+      "scope": "RobotForHire lists public liability insurance, a trained operator for the full event and paperwork for the venue. Its G1 moves under operator control during bookings.",
+      "gap": "Ask for the current certificate and insured entities. A liability certificate does not tell the renter who pays to repair Rocco after a fall or whether autonomous use is permitted.",
+      "source": "https://www.robotforhire.com.au/robot/unitree-g1"
+    },
+    {
+      "type": "Operator statement",
+      "category": "Humanoid",
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "robozin",
+      "market": "Brazil",
+      "robot": "Unitree G1 and Go2 · staged events",
+      "alsoCategories": [
+        "Quadruped"
+      ],
+      "company": "Robozin",
+      "risks": [
+        "Rental",
+        "Unspecified"
+      ],
+      "scope": "Robozin includes insurance, transport, setup and technical operation in its event service for humanoids and quadrupeds. It describes a planned perimeter and choreography.",
+      "gap": "The statement does not identify what is insured. Check third-party injury, damage to the equipment, transit and the activities permitted on stage separately.",
+      "source": "https://robozin.tech/"
+    },
+    {
+      "type": "Distributor terms",
+      "category": "Humanoid",
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "checked": "2026-12-30",
+      "id": "mcm-delivery",
+      "market": "South Africa",
+      "robot": "Unitree G1 · delivery after purchase",
+      "company": "MCM Robotics",
+      "risks": [
+        "Transport"
+      ],
+      "scope": "On its G1 order page the distributor describes insured local delivery within South Africa. The order itemises landed costs. The amount attributable to insurance is not disclosed.",
+      "gap": "Confirm the beneficiary and where local cover starts and ends, including unloading. The distributor also hires out robots. Its sales terms do not establish insurance during a demonstration or a return journey.",
+      "source": "https://mcmrobotics.co.za/robot/unitree-g1"
     }
   ],
   "rates": [
@@ -1142,6 +1308,14 @@
       "UK breakdown cover is advertised for robotic production equipment. No particular FANUC model has been confirmed under that offer.",
       "industrial",
       "https://www.fanuc.eu/eu-en/news/fanuc-ships-its-one-millionth-robot"
+    ],
+    [
+      "Intuitive da Vinci",
+      "About 12,094 installed",
+      "Worldwide · 30 Sep 2026",
+      "Intuitive reports its installed base across the da Vinci family. Its product liability disclosure concerns the manufacturer. No hospital policy can be inferred from this figure.",
+      "intuitive-retained",
+      "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm"
     ]
   ]
 }

@@ -38,6 +38,27 @@ test('collection requires separate dated evidence and a matching paid claim',()=
   }
   rejects(d=>{d.events.find(e=>e.id==='drenthe').ruling.collection={...sample,ref:'dutch'}});
 });
+test('a Japanese customer charge is part of a booking, distinct from an annual premium',()=>{
+  const customer=records.filter(r=>r.rental);
+  assert(customer.every(r=>r.market==='Japan' && r.pricing.startsWith('Renter fee') && r.alsoCategories.includes('Quadruped')));
+  const clear=customer.find(r=>r.id==='clearai').rental;
+  assert.equal(clear.hire+clear.delivery+clear.attendance+clear.fee,clear.listedTotal);
+  assert.equal(clear.listedTotal,260000);
+  assert.equal(clear.withTax,286000);
+  const finext=customer.find(r=>r.id==='robo-renta').rental;
+  assert.equal(finext.hire+finext.delivery+finext.attendance+finext.fee,154000);
+  assert.equal(finext.listedTotal,null);
+  for(const bad of [{fee:0},{hire:-1},{tax:'unspecified'},{listedTotal:290000},{withTax:120000}]){
+    const altered=structuredClone(records);
+    Object.assign(altered.find(r=>r.id==='clearai').rental,bad);
+    assert.throws(()=>validateResearch(data,altered,date));
+  }
+  for(const bad of [{cost:'JPY 260,000 / booking'},{alsoCategories:['Humanoid']},{pricing:'Renter fee · tax included'}]){
+    const altered=structuredClone(records);
+    Object.assign(altered.find(r=>r.id==='clearai'),bad);
+    assert.throws(()=>validateResearch(data,altered,date));
+  }
+});
 test('published evidence is linked and internally consistent',()=>{
   validateResearch(data,records,date);
   const known=data.events.find(e=>e.id==='shanghai');
@@ -70,6 +91,19 @@ test('an order, an insurance payment and a manufacturer remedy are separate evid
   const reports=data.events.filter(e=>family.events.includes(e.id));
   assert.equal(new Set(reports.map(e=>e.robot)).size,2);
   assert.ok(reports.every(e=>e.kind==='Incident' && e.settlement===null));
+});
+test('manufacturer settlements cannot stand in for hospital cover or payments on later recalls',()=>{
+  const timeline=data.histories.find(h=>h.id==='davinci');
+  const reports=data.events.filter(e=>timeline.events.includes(e.id));
+  const settled=reports.find(e=>e.id==='intuitive');
+  assert.equal(settled.kind,'Settlement');
+  assert.equal(settled.settlement.amount,10000000);
+  assert.match(settled.settlement.note,/Receipt is unverified/);
+  const notices=reports.filter(e=>e.kind==='Recall');
+  assert.equal(new Set(notices.map(e=>data.sources[e.refs[0]].url)).size,2);
+  assert.ok(notices.every(e=>!e.record && !e.settlement && e.reported>settled.reported));
+  assert.ok(records.filter(r=>timeline.records.includes(r.id)).every(r=>!r.cost));
+  rejects(d=>{d.events.find(e=>e.id==='davinci-monitor').record=settled.record});
 });
 test('rejects duplicate IDs, broken references and invalid dates',()=>{
   rejects(d=>d.events.push(d.events[0]));

@@ -96,6 +96,20 @@ input[type=file]::file-selector-button{background:var(--edge);color:var(--ink);b
 #cost-tool h3{font-size:29px;margin-top:20px}
 #currency{display:inline-block;width:96px;margin:0 0 0 12px}
 .options{margin:22px 0 15px}
+#rental-prices{margin-top:42px}
+#rental-prices h3{margin:8px 0 12px}
+#rental-prices .hire-example{padding:clamp(14px,2.4vw,27px);min-width:0}
+.hire-example .line{gap:6px 12px}
+.hire-example .line:first-child b{font-size:21px}
+.hire-example dl{display:flex;flex-direction:column;margin:15px 0;gap:12px}
+.hire-example dl div{display:flex;gap:4px 10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.hire-example dt{font:inherit;color:var(--dim);text-transform:none;letter-spacing:normal}
+.hire-example dd,.hire-example .hire-total b{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hire-example dl div:last-child dd,.hire-example dl div:last-child dt{color:var(--amber);font-weight:600}
+.hire-example .hire-total{font-weight:600}
+.hire-example small{margin:8px 0 18px}
+.hire-example .refs{margin-top:auto}
+#rental-prices .highlight{max-width:none}
 #cost-tool .options h3{font-size:26px;margin:0 0 18px}
 .options .entries{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:auto}
 #cost-status{margin:22px 0 8px}
