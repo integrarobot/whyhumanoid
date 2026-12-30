@@ -11,6 +11,7 @@
 //   node tools/build-site.mjs --check            fail if index.html is not exactly the build of data/
 //   node tools/build-site.mjs --write-overrides  record rule/legacy disagreements as overrides (review the diff)
 
+import { latestInterview } from './protagonistas-view.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
@@ -338,7 +339,7 @@ ${renderExploreByTask()}
     <section class="cats-sec" id="categories" aria-labelledby="cats-h">
       <div class="cats-head"><h2 class="h2" id="cats-h">Browse <em>the catalogue</em></h2><p class="lbl">All catalogue records are free, including deployment details</p></div>
       <ul class="navdir">${items}</ul>
-      <p class="lbl">Also: <a href="/blog/">Blog</a> · <a href="/news/">News</a> · <a href="#database">browse every category as a table</a> · <a href="/companies/">every company</a> · <a href="/reports/deployment-records/">deployment records report</a> · <a href="/method/">method</a></p>
+      <p class="lbl">Also: <a href="/blog/">Blog</a> · <a href="/news/">News</a> · <a href="/protagonistas/">Protagonistas</a> · <a href="#database">browse every category as a table</a> · <a href="/companies/">every company</a> · <a href="/reports/deployment-records/">deployment records report</a> · <a href="/method/">method</a></p>
     </section>
     <!-- categories:end -->`;
 }
@@ -478,6 +479,7 @@ export function renderIndex(html, data) {
     `<link rel="stylesheet" href="/assets/deployment-operation.css?v=${ver('assets/deployment-operation.css')}">`,
     renderHomeDeploymentOperation(deploymentOperationCases(cases, deploymentData.snapshot)),
     renderHomeBenchmarkResults(benchmarks),
+    latestInterview(ver),
   ].join('\n');
   const metrics = homeMetrics();
   const counts = /<!-- statistics:start -->[\s\S]*?<!-- statistics:end -->/;

@@ -112,6 +112,7 @@ import { VIEWS as ROBOT_SCOPE_VIEWS, cardTitleProblems, caseRobotTypeHtml, model
 import { REG_FRAMEWORKS, REG_PATH, REG_REGISTER, platformOf, recordFor, regulationsModel } from './regulations.mjs';
 import { renderCeEvidenceLine, renderRegulationsPage, renderRobotRegulations } from './regulations-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
+import { interviewPages, interviewUrls } from './protagonistas-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
 import { companyRoute, declaredMakerRoutes, makerChainProblems, readMakersConfig } from './other-robots-makers.mjs';
 import { modelNotes } from './other-model-notes.mjs';
@@ -196,7 +197,7 @@ if (!readFileSync(new URL('assets/pages.css', root), 'utf8').includes(FOOTER_CSS
 const assetVersion = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
 // blog and news: the editorial sections (tools/editorial-view.mjs), outside the ten categories; newsletter holds the
 // redirects of the Blog's former addresses.
-const GENERATED_DIRS = ['answers', 'community', 'robots', 'companies', 'reports', 'method', 'planner', 'subscribe', 'blog', 'newsletter', 'news', 'wiki', 'offers', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
+const GENERATED_DIRS = ['answers', 'community', 'robots', 'companies', 'reports', 'method', 'planner', 'subscribe', 'blog', 'newsletter', 'news', 'protagonistas', 'wiki', 'offers', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -2414,7 +2415,7 @@ ${comparatorMethod()}
 const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), NEO, ...decisionPaths.slice(1), ...universalPaths.slice(1), ...teslaPaths.slice(1), ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), NEO, ...decisionPaths.slice(1), ...universalPaths.slice(1), ...teslaPaths.slice(1), ...Object.values(deploymentPaths), ...studyPaths, ...(diversificationIndexable() ? [DV_PATHS.en, DV_PATHS.es] : []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...interviewUrls(), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ...(simulatorsAtlas().ecosystem ? [PATHWAYS_PATH, ...simulatorsAtlas().ecosystem.workflows.map((w) => pathwayPath(w.id)), RECIPES_PATH, LAYERS_PATH] : []), SIMULATOR_BUILDER_PATH, ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...robotScopePaths(), COMMERCIAL_PATH, ...safetyPaths(safetySnapshot()), REG_PATH, ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2548,6 +2549,7 @@ export function buildPages(registry = readRegistry()) {
     body: `${crumbs([['/news/', 'News'], [null, 'Check your inbox']])}\n${checkInboxBody()}` }));
   files.set(`${CONFIRM_PATH.slice(1)}index.html`, page({ title: 'Confirm your subscription · Why Humanoid? Daily', description: 'Confirm your Why Humanoid? Daily subscription.', path: CONFIRM_PATH, noindex: true, head: `<meta name="referrer" content="no-referrer">\n${dailyCss}`,
     body: `${crumbs([['/news/', 'News'], [null, 'Confirm subscription']])}\n${confirmBody()}`, tail: `\n<script src="/assets/daily-confirm.js?v=${assetVersion('assets/daily-confirm.js')}" defer></script>` }));
+  for (const [f, html] of interviewPages({ page, crumbs, assetVersion })) files.set(f, html);
   // Wiki (Javier, 30 Nov 2026): robotics concepts with encyclopedia article structure, from knowledge/wiki/ (validated
   // in tools/wiki-model.mjs, outside the published site). Free, indexed and in the sitemap.
   const wiki = loadWiki();
