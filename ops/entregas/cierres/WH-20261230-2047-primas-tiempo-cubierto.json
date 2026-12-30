@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261230-2047-primas-tiempo-cubierto",
+  "tarea": "Cuantificar cuánto cambia el mercado de seguros con los meses de cobertura",
+  "origen": "Tarea programada de seguros de robots",
+  "fecha": "2026-12-30T20:47:57+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Comparación interactiva de la flota al cierre y las primas por tiempo cubierto. Con variación uniforme en 2035, el caso central pasa de 1.547,2 a 1.380,2 millones de USD y el peso de los humanoides del 51,3 % al 49,1 %."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Gráfico",
+      "url": "https://whyhumanoid.com/insurance/#market-timing"
+    },
+    {
+      "etiqueta": "Comparación con el automóvil",
+      "url": "https://whyhumanoid.com/insurance/#motor"
+    },
+    {
+      "etiqueta": "Estudio y datos",
+      "url": "https://whyhumanoid.com/insurance/robot-insurance-data-2026-12-30-v5.zip"
+    }
+  ],
+  "despliegue": [
+    "PR 1265, versión 670ba467e3, CI 52820218003 y Pages 52825538382 correctos."
+  ],
+  "verificaciones": [
+    "63 pruebas del panel y 228 barras comprobadas en nueve vistas. Se reconstruyeron 400 importes a partir de 4.800 cálculos mensuales.",
+    "45 fuentes de mercado, doce CSV con 1.241 filas y tres ediciones descargables verificadas en la web."
+  ],
+  "pendientes": [
+    "Faltan fechas reales de alta y baja y primas efectivas por grupo para contrastar el supuesto de variación uniforme."
+  ],
+  "siguiente_accion": "En la revisión diaria contrastaremos nuevas cifras de exposición, precios y resultados de siniestros."
+}
