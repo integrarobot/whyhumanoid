@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261230-1049-robbyant",
+  "tarea": "Aclaración sobre la ronda de RobbyAnt y caso de Figure en X",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T10:49:26+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Nota fechada con la conversión de referencia del BCE junto al original del 29 de diciembre. Misma ronda de 6.000 millones de yuanes. El correo se conserva íntegro.",
+    "Publicadas las dos aclaraciones en respuesta a los mensajes originales y el caso de Figure con infografía en español e inglés."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Aclaración",
+      "url": "https://whyhumanoid.com/news/roundup-2026-12-29-why-humanoid-daily/05/"
+    },
+    {
+      "etiqueta": "Daily",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-29/"
+    },
+    {
+      "etiqueta": "RobbyAnt @liderarmente",
+      "url": "https://x.com/liderarmente/status/2138200001813926195"
+    },
+    {
+      "etiqueta": "Figure @liderarmente",
+      "url": "https://x.com/liderarmente/status/2138200409240162423"
+    },
+    {
+      "etiqueta": "RobbyAnt @whyhumanoid",
+      "url": "https://x.com/whyhumanoid/status/2138200604539253031"
+    },
+    {
+      "etiqueta": "Figure @whyhumanoid",
+      "url": "https://x.com/whyhumanoid/status/2138200760756146434"
+    }
+  ],
+  "despliegue": [
+    "PR 1227, integración e1631f9065, Pages 52724245251."
+  ],
+  "verificaciones": [
+    "69 pruebas locales, controles de seguridad y regeneración. Cinco páginas públicas con una nota y tres fuentes. Siete archivos originales sin cambios. Cuatro enlaces verificados en X."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener la nota en el archivo al publicar la siguiente edición."
+}
