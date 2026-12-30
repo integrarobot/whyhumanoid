@@ -473,6 +473,34 @@
       "published": "2026-05-12",
       "url": "https://www.youtube.com/watch?v=XalZK6FNRMg",
       "checked": "2026-12-30"
+    },
+    "runfilm": {
+      "publisher": "1X",
+      "title": "The short cut",
+      "url": "https://x.com/1x_tech/status/2137579347502346581",
+      "published": "2026-12-28",
+      "checked": "2026-12-30"
+    },
+    "runlong": {
+      "publisher": "Bernt Børnich",
+      "title": "The longer run",
+      "url": "https://x.com/BerntBornich/status/2137581615216046219",
+      "published": "2026-12-28",
+      "checked": "2026-12-30"
+    },
+    "runset": {
+      "publisher": "cova",
+      "title": "Behind the scenes",
+      "url": "https://x.com/covacut/status/2137598353785716833",
+      "published": "2026-12-28",
+      "checked": "2026-12-30"
+    },
+    "runlocation": {
+      "publisher": "Kendall Pennington",
+      "title": "Location",
+      "url": "https://x.com/Kenny___Rose/status/2137584517187534933",
+      "published": "2026-12-28",
+      "checked": "2026-12-30"
     }
   },
   "timeline": [
@@ -607,6 +635,17 @@
       "text": "Release 2026.48.1 describes navigation, voice, manual recovery and a Linux developer kit. It also documents what happens when the person controlling NEO is the user.",
       "sources": [
         "product"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "A run across the Bonneville Salt Flats",
+      "text": "A day before the delivery announcement, 1X released a short film of NEO running in Utah. Its CEO posted a longer cut and cova shared a look behind the scenes. Watch the feet as the surface changes. We still don’t know the measured speed, the control mode or how many takes the team filmed.",
+      "sources": [
+        "runfilm",
+        "runlong",
+        "runset",
+        "runlocation"
       ]
     },
     {

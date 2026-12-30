@@ -87,3 +87,27 @@ test('repeat reports count one home and attempts remain separate from interventi
   }
   assert.throws(()=>checkReports([base,{...follow,url:base.url}],reviewed));
 });
+test('the same social post cannot become independent evidence through a different URL',()=>{
+  const base={id:'obs-identity',case_key:'home-xyz987',observed:'2026-12-28',published:'2026-12-29',reviewed,
+    task:'Laundry',control:'unknown',version:null,evidence:'owner_account',relationship:'undisclosed',
+    result:'One attempt on camera.',attempts:1,completed:1,interventions:null,elapsed_minutes:null,human_minutes:null};
+  const source=(platform)=>d.media.videos.find(v=>v.platform===platform).id;
+  for (const url of [
+    'https://youtu.be/'+source('YouTube'),
+    'https://www.youtube.com/shorts/'+source('YouTube'),
+    'https://www.instagram.com/p/'+source('Instagram')+'/',
+    'https://twitter.com/i/status/'+source('X'),
+    'https://x.com/alias/status/'+d.staff_archive.videos[0].id,
+    'https://x.com/alias/status/2137581615216046219',
+    'https://x.com/BerntBornich/status/1111111111111111111',
+    'https://blog.1x.tech/posts/1', 'https://t.co/short', 'https://example.org/a%40b'
+  ]) {
+    const copy=structuredClone(record);
+    copy.evidence.owner_reports.push({...base,url});
+    assert.throws(()=>assemble(site,copy),/duplicate|company and staff|original permalink/);
+  }
+  const link='https://www.youtube.com/watch?v=AbC123a_1-2';
+  assert.throws(()=>checkReports([{...base,url:link,control:'autonomous'}],reviewed),/zero interventions/);
+  assert.throws(()=>checkReports([{...base,url:link},{...base,id:'obs-two',url:'https://youtu.be/AbC123a_1-2'}],reviewed),/duplicate/);
+  assert.equal(checkReports([{...base,url:link,control:'autonomous',interventions:0}],reviewed),1);
+});

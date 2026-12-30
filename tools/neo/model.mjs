@@ -31,9 +31,30 @@ function safeCopy(value, max = 350) {
     !/(?:@|https?:|www\.|[\d (]+[-. ][\d ()-]{7,}|[<>])/i.test(value), 'review the public summary for private data or links');
 }
 export const controlModes = ['autonomous', 'user_control', 'assisted', 'scripted', 'mixed', 'unknown'];
+// Public post IDs survive a display-name change, a short YouTube URL and a different carousel slide.
+function sourceKey(u) {
+  const host=u.hostname.replace(/^(?:www|m|mobile)\./, '');
+  if (host === 'x.com' || host === 'twitter.com') {
+    const post=u.pathname.match(/^\/[A-Za-z0-9_]{1,15}\/status\/(\d{15,22})(?:\/video\/[1-4])?\/?$/);
+    check(post, 'X permalink');
+    return 'x:'+post[1];
+  }
+  if (host === 'instagram.com') {
+    const post=u.pathname.match(/^\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([-\w]{11})\/?$/);
+    check(post, 'Instagram permalink');
+    return 'instagram:'+post[1];
+  }
+  if (host === 'youtube.com' || host === 'youtu.be') {
+    const id=host==='youtu.be' ? u.pathname.slice(1) : u.pathname==='/watch' ? u.searchParams.get('v') :
+      u.pathname.match(/^\/(?:shorts|live)\/([-\w]{11})\/?$/)?.[1];
+    check(typeof id==='string' && /^[-\w]{11}$/.test(id),'YouTube permalink');
+    return 'youtube:'+id;
+  }
+  return u.href;
+}
 // Redacted summaries only. No person, household address, files, raw submission or review notes.
-export function checkReports(items, date) {
-  const ids = new Set(), urls = new Set();
+export function checkReports(items, date, archive = []) {
+  const ids = new Set(), urls = new Set(archive.map(url=>sourceKey(new URL(url))));
   for (const row of items) {
     fields(row, 'id case_key observed published reviewed url task control version evidence relationship result attempts completed interventions elapsed_minutes human_minutes');
     check(/^obs-[a-z0-9-]+$/.test(row.id) && /^home-[a-z0-9]{6,12}$/.test(row.case_key), 'observation or anonymous case key');
@@ -41,10 +62,11 @@ export function checkReports(items, date) {
     const u = new URL(safeLink(row.url));
     check(!u.hash && (!u.searchParams.size || (u.hostname === 'www.youtube.com' &&
       /^\?v=[-\w]{11}$/.test(u.search))), 'use a public permalink without tracking');
-    unique(urls, u.href);
+    check(!/%(40|2f|5c)|@/i.test(u.pathname) && !/^(?:www\.)?(?:t\.co|bit\.ly|tinyurl\.com|lnkd\.in)$/.test(u.hostname), 'use the original permalink');
+    unique(urls, sourceKey(u));
     check([row.observed, row.published, row.reviewed].every(iso) && row.observed <= row.published &&
       row.published <= row.reviewed && row.reviewed <= date, 'observation dates');
-    check(!/^(?:www\.)?1x\.tech$/i.test(u.hostname) && !/^\/(?:1x_tech|radbackwards|1x\.technologies)\//i.test(u.pathname), 'keep company and staff posts out of the owner count');
+    check(!/(?:^|\.)1x\.tech$/i.test(u.hostname) && !/^\/(?:1x_tech|radbackwards|1x\.technologies|BerntBornich|Kenny___Rose)\//i.test(u.pathname), 'keep company and staff posts out of the owner count');
     check(['owner_account','independently_corroborated'].includes(row.evidence), 'moderated observation required');
     check(['connected','developer','customer','undisclosed'].includes(row.relationship), 'relationship required');
     check(controlModes.includes(row.control), 'control mode required');
@@ -56,7 +78,7 @@ export function checkReports(items, date) {
       check(n === null || (Number.isFinite(n) && n >= 0 && (k.endsWith('_minutes') || Number.isInteger(n))), 'missing or invalid ' + k);
     }
     check(row.attempts !== 0 && (row.completed === null || (row.attempts !== null && row.completed <= row.attempts)), 'inconsistent attempts');
-    check(row.control !== 'autonomous' || !row.interventions, 'autonomy conflicts with an intervention');
+    check(row.control !== 'autonomous' || row.interventions === 0, 'autonomy needs evidence of zero interventions');
   }
   return new Set(items.map(x => x.case_key)).size;
 }
@@ -154,7 +176,7 @@ export function assemble(site, record = read('record.json'), media = read('media
     // Link to the editorial context. The press kit is not a reusable open image dataset.
     return {id, generation, caption, credit: 'Courtesy of 1X', source: sources.press.url, page: site + NEO + '#photo-' + id};
   });
-  const reviewed_homes = checkReports(evidence.owner_reports, evidence.reviewed_through);
+  const reviewed_homes = checkReports(evidence.owner_reports, evidence.reviewed_through, [...clips, ...sourceURLs]);
   for (const channel of record.channels) {
     safeLink(channel.url);
     safeLink(channel.index);

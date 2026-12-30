@@ -63,6 +63,7 @@ function archive(d) {
   <p id="neo-no-films" hidden>No match. Try a different subject or clear the filters.</p>
   <button class="neo-more" data-more-videos type="button" hidden>Show more videos</button>
   <details><summary>What does this archive cover?</summary><p>${e(d.coverage)} A carousel can contain several videos. Each points to the relevant slide, though Instagram may open at the first one. “Context” includes corporate history, merchandise and EVE. Platform dates can differ by time zone.</p>
+  <p>The <a href="https://www.1x.tech/press" target="_blank" rel="noopener noreferrer">1X press kits</a> also list separate footage for the media. On 30 December we found five Beta clips (shirt, coffee, wiping, watering and a teaser) and one Gamma film in the file lists. They sit outside the channel count. A file name alone cannot tell us whether it repeats a scene above.</p>
   <p>${d.channels.map(c=>out(c.url,c.platform)).join(' · ')} · ${out(d.channels[0].index,'Uploads playlist')} · ${out(d.channels[1].index,'Instagram grid')}</p></details>
   <dialog id="neo-player" class="neo-dialog" aria-labelledby="neo-film-title"><div class="neo-dialogbar"><span id="neo-film-title"></span><button type="button" data-close>Close ×</button></div>
   <div id="neo-screen"></div><p><a id="neo-original" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p></dialog>`);
