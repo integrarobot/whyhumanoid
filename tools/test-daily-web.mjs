@@ -133,3 +133,27 @@ test('sent lead media is projected exactly, shown once in the lead as a linked s
   const tampered = structuredClone(record); tampered.edition.lead_media.image_url = 'https://cdn.evil.org/a.jpg';
   assert.ok(dailyWebProblems(tampered).some((x) => x.startsWith('lead_media.image_url:')));
 });
+
+test('Daily currency clarification stays separate and fails closed on identity or source changes', async () => {
+  const { dailyCorrections, readStore, itemCorrection, readyNewsGroups } = await import('./editorial-model.mjs');
+  const { correctionNote } = await import('./editorial-view.mjs');
+  const store = readStore(root);
+  const record = store.daily.find(r => r.edition.date === '2026-12-29');
+  const note = JSON.parse(readFileSync(new URL('editorial/daily-corrections.json', root)))[0];
+  const group = readyNewsGroups(store, [], '2026-12-30').find(g => g.id === dailyGroupId(record.edition.date));
+  const correction = itemCorrection(store, group, group.items[4]);
+  assert.match(correction.text, /US\$899 million/);
+  assert.equal(itemCorrection(store, group, group.items[3]), null);
+  const before = JSON.stringify(record);
+  for (const latest of [true, false]) {
+    const html = renderDailyWeb(record, {latest, corrections: store.corrections, renderCorrection: correctionNote});
+    assert.equal(html.split(correctionNote(correction)).length, 2);
+    assert.ok(html.includes('about $840 million'));
+  }
+  assert.equal(JSON.stringify(record), before);
+  for (const bad of [{date:'2026-02-31'}, {story_id:'daily-2026-12-29-04'}, {original_sha256:'a'.repeat(64)},
+    {source_digest:'b'.repeat(64)}, {sources:['http://example.org']}, {sources:['https://user@example.org']}, {private:true}])
+    assert.throws(() => dailyCorrections([record], [{...note, ...bad}]), /Invalid Daily correction/);
+  assert.throws(() => dailyCorrections([record], [note, note]), /Duplicate/);
+  assert.ok(!correctionNote({...note, text:'<script>'}).includes('<script>'));
+});

@@ -124,6 +124,7 @@ import { EDUCATION_PATH, educationDescription, renderEducation } from './educati
 import { isLive as editorialLive, readStore as readEditorialStore } from './editorial-model.mjs';
 import { readDailyPreview, renderDailyPreview } from './daily-preview-view.mjs';
 import { dailyGroupId } from './daily-web-model.mjs';
+import { correctionNote } from './editorial-view.mjs';
 import { renderDailyWeb } from './daily-web-view.mjs';
 import { CHECK_INBOX_PATH, CONFIRM_PATH, checkInboxBody, confirmBody, renderDailySignup } from './daily-signup-view.mjs';
 import { componentsCore } from './export-components.mjs';
@@ -2540,7 +2541,7 @@ export function buildPages(registry = readRegistry()) {
   const daily = editorialStore.daily ?? [];
   const latestDaily = daily[0];
   const newsTop = { omitGroupId: latestDaily ? dailyGroupId(latestDaily.edition.date) : null,
-    html: `${renderDailySignup({ variant: 'home' })}\n` + (latestDaily ? `${renderDailyWeb(latestDaily, { latest: true })}\n<h2 class="dp-archive" id="news-archive">News archive</h2>` : renderDailyPreview(readDailyPreview(root))),
+    html: `${renderDailySignup({ variant: 'home' })}\n` + (latestDaily ? `${renderDailyWeb(latestDaily, { latest: true, corrections: editorialStore.corrections, renderCorrection: correctionNote })}\n<h2 class="dp-archive" id="news-archive">News archive</h2>` : renderDailyPreview(readDailyPreview(root))),
     head: `${previewCss}${dailyCss}<script src="/assets/daily-signup.js?v=${assetVersion('assets/daily-signup.js')}" defer></script>\n` };
   for (const [f, html] of editorialPages(editorialStore, { page, crumbs, assetVersion, redirect: redirectPage, newsTop, relatedCompanies: (id) => relatedCompaniesHtml(model.news.byItem.get(id)) })) files.set(f, html);
   files.set(`${CHECK_INBOX_PATH.slice(1)}index.html`, page({ title: 'Check your inbox · Why Humanoid? Daily', description: 'Confirm your Why Humanoid? Daily subscription with the link we have emailed you.', path: CHECK_INBOX_PATH, noindex: true, head: dailyCss,
