@@ -156,6 +156,7 @@ export function buildResearch({date, records, esc, link, label}) {
   const group = (title,items) => items.length ? `<div class="related"><span class="kicker">${title}</span>${items.join(' ')}</div>` : '';
   const family=records.filter(r=>/\bG1\b/.test(r.robot));
   const related = id => group('Explore further',[
+    ...(id==='serve-product'?['<a href="#motor-robots">Contract and fleet activity →</a>']:[]),
     ...(['if-sweden-mower','folksam-mower','automower','donau-garden-mower','hdi-garden-mower'].includes(id)?['<a href="#mower-cover">Home cover and repair costs →</a>']:[]),
     ...(record[id].illustration?['<a href="#service-rates">See the rate calculation →</a>']:[]),
     ...(record[id].rental?['<a href="#rental-prices">G1 charges per booking →</a>']:[]),

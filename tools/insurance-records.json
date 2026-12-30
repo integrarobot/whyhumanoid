@@ -1474,6 +1474,26 @@
       "gap": "These figures describe the home policy. The repair bill, valuation, age and deductible affect the actual payment. Check the schedule and private use before applying them to a mower.",
       "source": "https://www.folksam.se/forsakringar/hemforsakring/dina-saker",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "serve-product",
+      "category": "Mobile robot",
+      "market": "United States",
+      "robot": "Sidewalk delivery robots and Moxi",
+      "company": "Serve Robotics · FY 2025",
+      "type": "Company filing",
+      "risks": [
+        "Product",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In its 2025 annual report, Serve says it carries product liability insurance. The discussion covers potential injury and property damage involving sidewalk delivery robots and Moxi. The company warns of deductibles and limits.",
+      "gap": "The disclosure does not identify a premium, name an insurer or list the robots covered. Check operational liability, physical damage to the robot and any contractual requirements separately.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm",
+      "checked": "2026-12-30"
     }
   ],
   "rates": [
@@ -1578,6 +1598,14 @@
       "Intuitive reports its installed base across the da Vinci family. Its product liability disclosure concerns the manufacturer. No hospital policy can be inferred from this figure.",
       "intuitive-retained",
       "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm"
+    ],
+    [
+      "Serve Robotics",
+      "Over 2,000 robots",
+      "Sidewalk delivery fleet · 31 Dec 2025",
+      "Serve reports product liability insurance. The fleet count does not tell us how many robots carried separate cover, worked each day or were available to a particular platform.",
+      "serve-product",
+      "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm"
     ]
   ]
 }
