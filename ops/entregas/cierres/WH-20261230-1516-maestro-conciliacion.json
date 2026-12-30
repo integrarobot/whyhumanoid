@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261230-1516-maestro-conciliacion",
+  "tarea": "Conciliación diaria del maestro completo y publicaciones de sus propietarios",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid",
+  "fecha": "2026-12-30T15:16:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Leídas75pestañas,71activas. Conciliadas25evidencias nuevas y24filas de historial sin bajas ni cambios de filas anteriores.",
+    "Doce proyecciones y14archivos públicos exactos. Los1.175campos nativos nuevos coinciden con recibos deField,Nurabot yReuters; se conservan las fechas reales deAPI/MCP.",
+    "Recuperada comprobación acotada deKepler yDM1 tras reinicioUTC; siguen los dos campos debackend pendientes y la propuestaDM1 sin escribir.",
+    "Doce evaluaciones originales actualizadas; Daily realmente enviada7/7con seguimiento. AIM392identidades, cuatro incorporaciones de descubrimiento;17fuentes de radar revisadas con límites."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    }
+  ],
+  "despliegue": [
+    "Ninguna escritura nativa,importación,Worker,fusión odespliegue deproducción por esta rutina. Se reutilizan las publicaciones existentes."
+  ],
+  "verificaciones": [
+    "Cabeceras nativas actuales de seis rangos yexportación completa;782valores financieros volátiles excluidos.",
+    "Cuota actual bajo los umbrales;dos consultas acotadasAPI ydosMCP,sin barridos completos redundantes.",
+    "Se conserva la corrección histórica deNurabotTaipei con la relectura auténtica previa; validador real yexportador sin modificar.",
+    "Los estados editorial ycatálogo siguen separados;no envío ni cambio de edición congelada."
+  ],
+  "pendientes": [
+    "DM1/Kepler mantienen su autorización concreta pendiente. NEO conserva el plan del propietario existente.",
+    "Cuatro diferencias históricas técnicas,guía coreana completa yconfiguraciones deoperador siguen abiertas.",
+    "El creador dePRdel28dic devolvió422mustbeacollaborator. El cierre documental no acreditaPR,CI,fusión niPages."
+  ],
+  "siguiente_accion": "Reutilizar estos recibos en el próximo pase15:00Madrid con fuente,main,cuota,turno yautorización vigentes. Resolver fuentes/configuraciones ycerrar solo publicaciones comprobadas."
+}

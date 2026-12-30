@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-12-30T14:15:03.556598+00:00",
+  "status": "read_only_reconciliation_complete_existing_candidates_pending_approval",
+  "source_modified": "2026-12-30T12:05:18.779Z",
+  "source_tabs": 75,
+  "active_tabs": 71,
+  "full_export_headers_reused_and_compared": 71,
+  "fresh_native_header_ranges": 6,
+  "prior_ids_preserved": true,
+  "native_additions": {
+    "deployment_evidence": 25,
+    "deployment_updates_raw": 24
+  },
+  "volatile_financial_cells_excluded": 782,
+  "static_projection_tables_exact": 12,
+  "static_live_assets_exact": 14,
+  "all_25_new_native_records_equal_to_verified_owner_fields": true,
+  "owner_fields_compared": 1175,
+  "owner_proofs": "Field/Nurabot/Reuters authenticated dated web/API/MCP receipts; same native ID, field and source. No redundant reimport.",
+  "bounded_API_queries": 2,
+  "bounded_MCP_queries": 2,
+  "kepler": "Same two backend gaps reconfirmed; public HTML and Markdown contain demonstration. Existing candidate unchanged.",
+  "dm1": "Native three-cell candidate unwritten; API/MCP return0matches.",
+  "neo": "Reuse existing seven-cell master proposal and separate cohort/article assessments; no duplicated plan.",
+  "quota": {
+    "checked_at": "2026-12-30T14:14:22.961Z",
+    "rows_read": 2048609,
+    "rows_written": 8590,
+    "stop_reads": 4000000,
+    "stop_writes": 90000
+  },
+  "own_native_writes": 0,
+  "own_D1_DRY_TEST_APPLY": 0,
+  "own_worker_deployments": 0,
+  "own_production_merges": 0,
+  "postsend": {
+    "date": "2026-12-30",
+    "sent_stories": 7,
+    "followup_stories": 7,
+    "coverage_percent": 100,
+    "all_catalogue_facts_published": false,
+    "pre_send_gate_installed": false
+  },
+  "Grok": {
+    "last_seq": 342,
+    "main_facts": 11,
+    "supplement_facts": 10,
+    "updated_original_assessments": 12,
+    "existing_NEO_assessments_preserved": true,
+    "editorial_status_untouched": true,
+    "attachment_bytes_not_invented": true
+  },
+  "AIM": {
+    "portals": 6,
+    "pages": 20,
+    "records": 392,
+    "added": 4,
+    "removed": 0,
+    "excluded": 2,
+    "pending_configuration": 2
+  },
+  "radar": {
+    "sources": 17,
+    "technical_semantic_differences_pending": 4,
+    "monthly_external_failed": true,
+    "models": 485,
+    "components": 444,
+    "identity_reviews": 271,
+    "next_model": "AEON; existing maker values match, seven installed configurations not established"
+  },
+  "pending": {
+    "queue_owner": "integrators-eu-us-20261223",
+    "queue_edited": false,
+    "production_approval": "Specific authorization required for each concrete catalogue change. Insurance publication is owned by a separate routine.",
+    "next_step": "Existing daily31Dec15:00Madrid: fresh quota/source/main/queue; retain candidate approval and source/configuration gaps. No extra routine."
+  }
+}
