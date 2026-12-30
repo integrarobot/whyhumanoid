@@ -11134,6 +11134,43 @@
           "removed": 0
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261230-nurabot-three-sites-01",
+      "plan": "ops/weekly-update/plans/WP-20261230-nurabot-three-sites-01.json",
+      "editions": [
+        "source:2025-07-04:nurabot-1",
+        "source:2025-05-18:nurabot-2",
+        "source:2025-07-22:nurabot-3",
+        "source:2025-10-27:nurabot-4",
+        "source:2025-12-04:nurabot-5",
+        "source:2026-11-26:nurabot-6",
+        "source:2026-06-01:nurabot-7",
+        "source:2026-12-07:nurabot-8"
+      ],
+      "status": "awaiting_write",
+      "operations": 17,
+      "cells": 589,
+      "private_cells": 589,
+      "public_plan_sha256": "dc323aa0a4e72ed71630b15d49a061fe887c179549b7fe0fa3835d52ad2ea0c5",
+      "private_payload": {
+        "sha256": "4657208d36464a4286215a489319fa9d5a968a47e6b02f8f9837bfa60325c821",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-30T09:17:21.480Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 589,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 447,
+        "records": 913,
+        "history": 411,
+        "previousPreserved": true,
+        "masterWritten": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
     }
   ]
 }
