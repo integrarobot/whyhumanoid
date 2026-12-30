@@ -14,7 +14,8 @@
 .neo p{max-width:var(--measure)}
 .neo p+p{margin-top:13px}
 .neo a{text-decoration:none}
-.neo a:hover{text-decoration:underline;text-underline-offset:.2em}
+.neo p a,.neo li p a,.neo dd a,.neo .neo-references a,.neo a:hover{text-decoration:underline;text-underline-offset:.2em}
+.neo p a:hover,.neo dd a:hover,.neo .neo-references a:hover{text-decoration-thickness:2px}
 .neo :is(button,input,select,textarea){font:inherit;color:var(--bone);border:var(--rule);background:var(--ink-1);border-radius:4px;max-width:100%}
 .neo :is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid var(--amber-hi);outline-offset:3px}
 .neo :is(button,summary,select){cursor:pointer}
