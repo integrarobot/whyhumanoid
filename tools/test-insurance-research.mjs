@@ -12,6 +12,32 @@ function rejects(mutate){
   assert.throws(()=>validateResearch(copy,records,date));
 }
 
+test('one insured loss may have a separate recovery action without a second payout',()=>{
+  const paid=data.events.find(e=>e.id==='nantes');
+  assert.equal(paid.kind,'Paid claim');
+  assert.equal(paid.settlement.amount,54320);
+  assert.equal(paid.settlement.currency,paid.ruling.currency);
+  assert.equal(paid.ruling.awarded,55320);
+  assert.equal(paid.ruling.deductible,1000);
+  assert.equal(data.events.filter(e=>e.record==='chubb-delivery').length,1);
+  assert.deepEqual(data.events.filter(e=>e.id==='nereus').map(e=>[e.kind,e.settlement]),[['Insurance proceeds',null]]);
+  rejects(d=>{d.events.find(e=>e.id==='nereus').reported=null});
+  rejects(d=>{d.events.find(e=>e.id==='nereus').record=null});
+  rejects(d=>{d.events.find(e=>e.id==='nantes').ruling.date='2023-04-20'});
+  assert.equal(data.events.find(e=>e.id==='hercules').record,null);
+});
+test('collection requires separate dated evidence and a matching paid claim',()=>{
+  const example=structuredClone(data);
+  const event=example.events.find(e=>e.id==='nantes');
+  assert.equal(event.ruling.collection,undefined);
+  const sample={date:date,ref:event.refs[0],note:'Test only'};
+  event.ruling.collection=sample;
+  validateResearch(example,records,date);
+  for(const bad of [{date:'2000-01-01'},{ref:'invalid-ref'},{date:'2099-12-30'},{note:''}]){
+    rejects(d=>{d.events.find(e=>e.id==='nantes').ruling.collection={...sample,...bad}});
+  }
+  rejects(d=>{d.events.find(e=>e.id==='drenthe').ruling.collection={...sample,ref:'dutch'}});
+});
 test('published evidence is linked and internally consistent',()=>{
   validateResearch(data,records,date);
   const known=data.events.find(e=>e.id==='shanghai');
@@ -24,7 +50,7 @@ test('published evidence is linked and internally consistent',()=>{
   assert.equal(new Set(sites.map(e=>e.settlement.amount)).size,2);
 });
 test('a recall, court decision or reported incident cannot inherit another case payout',()=>{
-  for(const kind of ['Recall','Incident','Court decision'])rejects(d=>{
+  for(const kind of ['Recall','Incident','Court decision','Insurance proceeds'])rejects(d=>{
     d.events.find(e=>e.kind===kind).settlement=d.events.find(e=>e.kind==='Paid claim').settlement;
   });
   rejects(d=>{d.events.find(e=>e.kind==='Settlement').settlement.amount=0});

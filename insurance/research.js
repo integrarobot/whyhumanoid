@@ -42,7 +42,10 @@
     let matches=0;
     for(const card of cases){
       const d=card.dataset;
-      const rightKind=kind==='money'?paid.includes(d.kind):!kind||d.kind===kind;
+      const rightKind=kind==='money' ? paid.includes(d.kind)
+        : kind==='all-paid' ? paid.includes(d.kind)||d.kind==='Insurance proceeds'
+        : kind==='justice' ? d.ruling==='true'
+        : !kind||d.kind===kind;
       card.hidden=!rightKind||(!!market&&market!==d.market)||(!!topic&&topic!==d.risk)||
         !words.every(word=>normal(card.textContent).includes(word));
       if(!card.hidden) matches++;
