@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261230-1531-seguro-hogar-robot",
+  "tarea": "Documentar la protección de robots en seguros de hogar y permitir descargar los datos del panel",
+  "origen": "Javier Martín",
+  "fecha": "2026-12-30T15:31:53+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Comparación de If y Folksam en Suecia, gráfico de daños por tormenta y ejemplo de franquicias para una reparación de 3.000 coronas suecas.",
+    "Seis nuevos CSV con 72 referencias de cobertura, 24 sucesos, 62 entradas de 13 historiales, 11 riesgos, ocho indicadores de adopción y cinco observaciones sobre daños por tormenta."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Seguros de hogar",
+      "url": "https://whyhumanoid.com/insurance/#mower-cover"
+    },
+    {
+      "etiqueta": "Estudio mundial",
+      "url": "https://whyhumanoid.com/insurance/#market-size"
+    },
+    {
+      "etiqueta": "Comparador",
+      "url": "https://whyhumanoid.com/insurance/#directory"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/insurance/#market-data"
+    }
+  ],
+  "despliegue": [
+    "PR 1252, versión 145e6992c5, CI 52763915726 y Pages 52769702329 correctos."
+  ],
+  "verificaciones": [
+    "42 pruebas y control de seguridad. Nueve anchos en navegador, incluida la lectura sin JavaScript.",
+    "Verificadas las once descargas, 1.128 filas de diez CSV y el modelo JSON. Los cinco archivos del estudio de mercado mantienen sus valores."
+  ],
+  "pendientes": [
+    "Faltan la prima adicional por asegurar el robot y los pagos por año de exposición. La proporción de partes por tormenta con un robot no permite estimar esa frecuencia."
+  ],
+  "siguiente_accion": "Contrastar dos ofertas de hogar comparables con y sin robot y obtener pagos y años de exposición del mismo periodo."
+}
