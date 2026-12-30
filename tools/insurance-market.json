@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "version": 4,
+  "version": 5,
   "baseYear": 2025,
   "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Scenario estimate. Written premium totals remain unobserved.",
   "cases": [
@@ -417,6 +417,23 @@
     "droneFromUsd": 750
   },
   "motor": {
+    "timeExample": {
+      "source": "naictime",
+      "classification": "Illustration of calendar exposure, not a price observation",
+      "effective": "2008-10-01",
+      "contractMonths": 6,
+      "cars": 2,
+      "writtenUsd": 600,
+      "monthsCovered": [
+        3,
+        1
+      ],
+      "earnedUsd": [
+        300,
+        100
+      ],
+      "refundUsd": 200
+    },
     "world": [
       {
         "year": 2022,
@@ -982,6 +999,12 @@
     ]
   },
   "sources": [
+    {
+      "id": "naictime",
+      "label": "NAIC · Motor exposure and premium timing",
+      "scope": "2022/2023 Auto Insurance Database Report, adopted December 2025, PDF pp. 7–8. Definitions and a hypothetical cancellation, example 1. Timing assumptions for robots are our own.",
+      "url": "https://content.naic.org/sites/default/files/publication-aut-pb-auto-insurance-database.pdf?lv=true#page=7"
+    },
     {
       "id": "sigma26",
       "label": "Swiss Re Institute · sigma 2/2026",
