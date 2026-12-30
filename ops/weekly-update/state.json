@@ -11320,6 +11320,37 @@
         }
       ],
       "readback_notes": "The native comparison includes 207 surrounding cells. The separate workbook-plan neighbour field applies to sectioned lists only. The history change count includes two derived preview ranks. No other history content changed."
+    },
+    {
+      "plan_id": "WP-20261230-reuters-europe-01",
+      "plan": "ops/weekly-update/plans/WP-20261230-reuters-europe-01.json",
+      "editions": [
+        "source:2026-12-23:src-reuters-europe-20261223",
+        "source:2026-12-17:src-neura-gym-stuttgart-20261217"
+      ],
+      "status": "awaiting_write",
+      "operations": 9,
+      "cells": 273,
+      "private_cells": 273,
+      "public_plan_sha256": "91c5f5c499ca5bc54d2371c5c1aa95cf235c2402fa8e4a77f4d923910f612944",
+      "private_payload": {
+        "sha256": "6b39d33055d642f017f6210d21e1d74407d73a4aa76c0594447479c45e398b23",
+        "channel": "Private native writer payload outside Git"
+      },
+      "source_basis": "2026-12-30T11:26:12.979Z",
+      "preparation_required": false,
+      "preparation": {
+        "blank_cells": 273,
+        "table_ranges_verified": true
+      },
+      "local_simulation": {
+        "cases": 449,
+        "records": 917,
+        "history": 417,
+        "previousPreserved": true,
+        "masterWritten": false
+      },
+      "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
     }
   ]
 }
