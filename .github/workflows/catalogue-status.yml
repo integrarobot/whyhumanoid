@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python3 -m unittest discover -s tools/status
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: .status-cache/history.json
           key: wh-public-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -38,7 +38,7 @@ jobs:
           path: status/history.json
           retention-days: 30
           if-no-files-found: error
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         with:
           path: .status-cache/history.json
           key: wh-public-v1-${{ github.run_id }}-${{ github.run_attempt }}
