@@ -60,9 +60,10 @@ ${research.history}
 ${research.riskView}
 ${research.benchmark}
 <section id="prices"><span class="eyebrow">Price evidence</span><h2>What does cover cost?</h2>
-<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters.${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}</p>
+<p>A price is only comparable when the robot, use, insured risks and time period match. The examples include premiums, service plans and charges to renters.${research.hireCosts?' <a href="#rental-prices">See a G1 booking in Japan ↓</a>':''}${research.serviceRates?' <a href="#service-rates">Check a service robot rate ↓</a>':''}</p>
 <div class="scroll"><table><thead><tr><th>Market &amp; robot</th><th>Cost</th><th>Basis</th><th>Limit or share</th></tr></thead><tbody>${records.filter(r=>r.cost).map(r=>`<tr><td><a data-open="${r.id}" href="#${r.id}">${esc(r.company)}</a><small>${esc(r.market+' · '+r.robot)}</small></td><td>${esc(r.cost)}</td><td>${esc(r.pricing)}</td><td>${esc(r.limit||'Not disclosed')}</td></tr>`).join('')}</tbody></table></div>
 ${research.hireCosts}
+${research.serviceRates}
 <h3>One machine, two different premiums</h3><p>Selected HanseMerkur annual rates in Germany, including insurance tax. The last column refers to theft or total loss for private use. The commercial deductible for those losses is 10%.</p>
 <div class="scroll"><table><thead><tr><th>Husqvarna model</th><th>Private</th><th>Commercial</th><th>Private deductible</th></tr></thead><tbody>${rates.map(([model,a,b,d])=>`<tr><td>${esc(model)}</td><td>€${a.toFixed(2)}</td><td>€${b.toFixed(2)}</td><td>${d}%</td></tr>`).join('')}</tbody></table></div>
 ${link(records.find(r=>r.id==='automower').source,'HanseMerkur tariff and conditions')}</section>

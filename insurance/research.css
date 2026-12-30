@@ -23,6 +23,22 @@ button.reset:hover,a:focus-visible{text-decoration:underline}
 section .kicker,.badge,#risk-status,.timeline b{
   color:var(--dim);font:500 11px/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase
 }
+
+.claim-steps{list-style:none;padding:0;margin:20px 0}
+.claim-steps li{display:grid;grid-template-columns:minmax(0,1fr) 175px;gap:26px;padding:18px 0;border-top:1px solid var(--edge);align-items:center}
+.claim-steps li:last-child{border-bottom:1px solid var(--edge)}
+.claim-steps p{margin:4px 0 0;font-size:15px;max-width:74ch}
+.claim-steps label{width:100%;margin:0}
+.claim-steps select{width:100%;margin-top:5px}
+#claim-progress{font-size:15px;color:var(--amber)}
+#service-rates .options{margin-block:18px}
+#service-rates .options>div{border:1px solid var(--edge);padding:20px}
+#service-rates h4{font-size:21px;margin:12px 0 6px}
+#service-rates .options b{color:var(--amber);font-size:18px;font-variant-numeric:tabular-nums}
+@media(max-width:670px){
+ .claim-steps li{grid-template-columns:minmax(0,1fr);gap:10px}
+ #service-rates .options{grid-template-columns:minmax(0,1fr)}
+}
 .kicker{display:block}
 #method p,.ask,.history-panel p,.risk-panel p{max-width:84ch}
 .case-counts{align-items:stretch;padding:18px 0;gap:22px;margin-bottom:12px}

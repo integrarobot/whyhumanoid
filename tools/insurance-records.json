@@ -1212,6 +1212,115 @@
       "scope": "On its G1 order page the distributor describes insured local delivery within South Africa. The order itemises landed costs. The amount attributable to insurance is not disclosed.",
       "gap": "Confirm the beneficiary and where local cover starts and ends, including unloading. The distributor also hires out robots. Its sales terms do not establish insurance during a demonstration or a return journey.",
       "source": "https://mcmrobotics.co.za/robot/unitree-g1"
+    },
+    {
+      "id": "juzhibao",
+      "category": "Mobile robot",
+      "market": "China",
+      "robot": "Low-speed service robots · cleaning, inspection and delivery",
+      "company": "具智保 · Ju Zhi Bao",
+      "type": "Platform estimate",
+      "risks": [
+        "Liability",
+        "Damage"
+      ],
+      "pricing": "Illustrative premium",
+      "cost": "CNY 1,600 / robot / year",
+      "limit": "CNY 1 million for third-party liability in the example. The rate table lists limits up to CNY 5 million.",
+      "excess": "Higher tier shown as CNY 1,000 / 10%, lower tier as CNY 500 / 5%. Confirm how the amount and percentage interact.",
+      "scope": "The mainland China platform shows an annual example for ten low-speed service robots. The liability rate at the first limit is 0.16% for the higher excess tier and 0.20% for the lower tier. Equipment damage is a separate option.",
+      "gap": "This is a calculator example. Actual premium, issuing insurer, taxes and acceptance need confirmation. The table does not establish a humanoid rate. Check eligibility for testing, modified units, transport and overseas operation.",
+      "source": "https://www.robot-bao.com/products/",
+      "checked": "2026-12-30",
+      "illustration": {
+        "units": 10,
+        "annualTotal": 16000,
+        "liabilityLimit": 1000000,
+        "highExcessBps": 16,
+        "lowExcessBps": 20
+      }
+    },
+    {
+      "id": "china-united-rescue",
+      "category": "Industrial",
+      "market": "China",
+      "robot": "Industrial emergency response robots",
+      "company": "China United P&C · Shihezi",
+      "type": "Reported policy",
+      "risks": [
+        "Damage"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "CNY 6.03 million in total protection for two robots. The split is undisclosed.",
+      "excess": null,
+      "scope": "On 30 June 2026 the Shihezi branch signed a contract for two Xinjiang Tianye rescue robots. The report describes equipment damage protection designed around firefighting, hazardous materials and work at height.",
+      "gap": "Ask which rescue missions, heat damage, contamination, decontamination and lost equipment qualify. The reported total is neither the cost of insurance nor a payment after a loss.",
+      "source": "https://nynct.xinjiang.gov.cn/xjnynct/c113572/202607/a63bfcb21c9d414488457c456fb45712.shtml",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "sunshine-fujian",
+      "category": "Mixed fleet",
+      "market": "China",
+      "robot": "Robot showroom and public demonstration venue",
+      "company": "Sunshine P&C · Fujian with Funeng Insurance Brokers",
+      "type": "Reported policy",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Events"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "An August 2026 account describes a package for a Fujian robot centre where visitors interact with machines. It combines robot damage, public liability and property all risks cover.",
+      "gap": "Ask whether visitors can steer the robots and whether hired machines, mobile demonstrations and third-party venues are included. Check the separate limits and exclusions.",
+      "source": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/bxy/202608/t20260828_2840127.shtml",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "ccic-fujian",
+      "category": "Mixed fleet",
+      "market": "China",
+      "robot": "Robots for hire, performances and visitor guidance",
+      "company": "China Continent P&C · Fujian placement",
+      "type": "Reported policy",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Rental"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "A September 2026 report describes an initial placement for a robotics business in Fujian. The package includes robot damage and liability to third parties and addresses the rental chain.",
+      "gap": "About 500 additional robots were a plan. The initial number, models and insured parties are undisclosed. Verify who bears a loss during handover and use.",
+      "source": "https://finance.sina.com.cn/money/insurance/2026-09-08/doc-inirauhy6007003.shtml",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "chinalife-humanoid",
+      "category": "Humanoid",
+      "market": "China",
+      "robot": "Humanoid product and equipment risks",
+      "company": "China Life P&C · Shanghai",
+      "type": "Reported programme",
+      "risks": [
+        "Damage",
+        "Product",
+        "Cyber"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In June 2026 a Shanghai briefing described three modules for humanoids. They cover product quality and liability, cybersecurity and data security, and damage to the robot.",
+      "gap": "A programme description does not confirm a policy for a particular model or operator. Verify the effect of a software update, exclusions for testing and whether modules can be bought separately.",
+      "source": "https://finance.sina.com.cn/roll/2026-06-26/doc-inieuccq1910466.shtml",
+      "checked": "2026-12-30"
     }
   ],
   "rates": [
