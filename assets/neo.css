@@ -22,6 +22,7 @@
 .neo button{padding:9px 16px;min-height:44px;font-size:14px}
 .neo button:hover:not(:disabled),.neo button[aria-pressed=true]{color:var(--amber-hi);border-color:var(--amber);background:var(--amber-3)}
 .neo button:disabled{opacity:.6;cursor:wait}
+.neo :is(input,textarea)::placeholder{color:var(--bone-2);opacity:1}
 .neo :is(.neo-k,.neo-credit,.neo-fine,.neo-query span,time,.neo-tools output,.neo-film-name small,.neo-film-meta,.neo-portrait p,.neo-rail span,.neo-dialogbar,.neo-report b){font-family:var(--f-mono);font-size:12px;line-height:1.55;color:var(--bone-2)}
 .neo .neo-k{display:block;color:var(--amber-hi);text-transform:uppercase;letter-spacing:.085em}
 .neo .neo-k time{color:inherit;white-space:nowrap}
@@ -97,7 +98,7 @@
 .neo-filters{gap:7px}
 .neo-more{display:block;margin:26px auto 0}
 .neo-pictures{row-gap:30px}
-.neo-pictures a span{position:absolute;inset:auto 0 0 0;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:24px 12px 8px;background:linear-gradient(transparent,#000a);font:12px var(--f-mono);text-transform:uppercase}
+.neo-pictures a span{position:absolute;inset:auto 0 0 0;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:24px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.72) 48%);font:12px var(--f-mono);text-transform:uppercase}
 .neo-pictures a b{font-size:23px}
 .neo-pictures figcaption{font-size:15px;margin-top:11px;color:var(--bone)}
 .neo .neo-extra{margin-bottom:20px}
