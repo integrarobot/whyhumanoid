@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261230-1029-contraste-neo",
+  "tarea": "Mejorar el contraste de la galería y de los textos de ayuda de NEO",
+  "origen": "Javier",
+  "fecha": "2026-12-30T10:29:20+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Aumentó el contraste de la numeración de las fotos y de los ejemplos de los dos buscadores y el formulario."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Galería",
+      "url": "https://whyhumanoid.com/neo/#gallery"
+    },
+    {
+      "etiqueta": "Aportaciones",
+      "url": "https://whyhumanoid.com/neo/#reports"
+    }
+  ],
+  "despliegue": [
+    "PR 1224 y CI 52716363087 comprobados. Pages 52720871726 publicó f694dde78b56db4b4e8350fd93f9ce3a7bebc277."
+  ],
+  "verificaciones": [
+    "Revisión en siete tamaños de pantalla de las 36 fotos y tres campos. El contraste estimado más bajo supera 8 a 1.",
+    "Se comprobaron de nuevo 199 enlaces directos y 85 rutas y archivos. Las fotografías, el JSON y el RSS conservan el contenido original."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Repetir la comprobación de contraste cuando se añadan nuevas fotografías al reportaje.",
+  "corrige": "WH-20261230-0949-neo-en-casa"
+}
