@@ -68,6 +68,8 @@
   const marketRows=all('details',g1);
   function g1Evidence(){
     g1.hidden=profile.value!=='hire';
+    get('jump-g1').hidden=g1.hidden;
+    if(!g1.hidden)paragraph(get('jump-g1'),'Compare G1 cover · '+entryFor(riskId).dataset.title+' ↓');
     if(g1.hidden)return;
     entryFor(riskId).querySelector('.g1-slot').append(g1);
     const market=g1Market.value;
@@ -81,6 +83,10 @@
     get('g1-all').hidden=!market;
     paragraph(get('g1-count'),n+' of '+marketRows.length+' records');
   }
+  get('jump-g1').onclick=()=>{
+    g1Market.focus({preventScroll:true});
+    g1.scrollIntoView({block:'start'});
+  };
   g1Market.onchange=g1Evidence;
   get('g1-all').onclick=()=>{g1Market.value='';g1Evidence()};
   function priority(id){

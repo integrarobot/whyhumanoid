@@ -110,7 +110,8 @@ body:not(.interactive) .check-pair label,body:not(.interactive) :is(.case-tools,
 .exposure label{flex:0 0 220px}
 .exposure b{display:block;color:var(--ink);font-weight:500;margin:5px 0}
 .priority{font-size:14px}
-#g1-view{padding:20px;border:1px solid var(--edge)}
+#g1-view{padding:20px;border:1px solid var(--edge);scroll-margin-top:86px}
+#jump-g1{max-width:100%;height:auto;white-space:normal;line-height:1.35;padding:12px 14px;text-align:left}
 #g1-view h3{margin-top:5px;font-size:30px}
 #g1-view>.line:nth-of-type(2){min-height:44px}
 #g1-view>.refs{margin-top:14px}
@@ -165,7 +166,8 @@ body:not(.interactive) .check-pair label,body:not(.interactive) :is(.case-tools,
   .side{grid-template-columns:repeat(2,minmax(0,1fr))}
   .side a{font-size:14px;padding:12px 8px}
   .side small{font-size:12px}
-  .case-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px;padding:8px 0}
+  .case-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 8px;padding:8px 0}
+  .case-counts>div:nth-child(even){border:0}
   .case-counts>div{display:block;line-height:1.35;font-size:12px;padding:0 5px}
   .case-counts strong{display:block;margin-bottom:6px}
   .case-tools{gap:10px}

@@ -927,6 +927,65 @@
       "gap": "Check whether replacing the defective part itself is covered, as well as resulting damage, integration with the arm and policy limits. A component policy does not insure the entire robot.",
       "source": "https://www.cpic.com.cn/c/2026-10-08/1895203.shtml",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "tempo-g1",
+      "category": "Humanoid",
+      "market": "Multiple markets",
+      "robot": "Unitree G1 · operated rental",
+      "company": "Tempo Robots · staffed events",
+      "type": "Operator statement",
+      "risks": [
+        "Liability",
+        "Rental"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The G1 page lists public liability insurance and a risk assessment with an operated rental. It advertises hire in New Zealand, Australia, the UK, the US and the UAE.",
+      "gap": "Ask for a certificate for the specific country, named parties and event. A card hold in the rental terms does not establish a deductible. Check robot damage and self-service hire separately.",
+      "source": "https://www.temporobots.com/unitree-g1/",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "asr-dairy",
+      "category": "Agriculture",
+      "market": "Netherlands",
+      "robot": "GEA milking and feed system",
+      "company": "ASR · installer liability",
+      "type": "Court decision",
+      "risks": [
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": "EUR 10,000 applied in this dispute under clause 857",
+      "scope": "A Dutch court applied the installer’s liability policy to part of a dairy farm’s losses after installation and calibration errors. The farm acquired the installer’s policy claim after insolvency.",
+      "gap": "This is a past dispute. It establishes neither a retail product for farmers nor current terms. Check the treatment of commissioning errors and the evidence required to link them to lost output.",
+      "source": "https://uitspraken.rechtspraak.nl/details?id=ECLI%3ANL%3ARBMNE%3A2024%3A6209",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "unive-milk",
+      "category": "Agriculture",
+      "market": "Netherlands",
+      "robot": "Robotic milking systems",
+      "company": "Univé · Roerende Zaken Verzekering",
+      "type": "Policy wording",
+      "risks": [
+        "Equipment",
+        "Breakdown"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "Version 4 lists a milking robot as business electronics (§1.7). The external damage option excludes programming and operating errors (§2.5.2). Machine breakdown requires a machine specified on the schedule (§§1.8 and 2.7).",
+      "gap": "Check which options the farm holds. The exclusion relates to that external damage section. Ask separately about installation errors, losses from incorrect feed and business interruption.",
+      "source": "https://www.unive.nl/binaries/br/content/assets/regio-stadenland/zzp/voorwaarden-roerende-zakenverzekering.pdf#page=8",
+      "checked": "2026-12-30"
     }
   ],
   "rates": [
