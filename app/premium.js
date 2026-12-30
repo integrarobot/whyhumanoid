@@ -994,6 +994,8 @@
     if ((m = /^planner\/compare\/(dep_[a-z0-9_]{1,80})$/.exec(h))) return { view: 'planner', id: null, tab: null, compareDep: m[1] };
     // WH-EVAL3: a published benchmark result's link into an acceptance-trial draft: #planner/acceptance/<result_id>.
     if ((m = /^planner\/acceptance\/(res-[a-z0-9-]{1,200})$/.exec(h))) return { view: 'planner', id: null, tab: null, acceptanceResult: m[1] };
+    // Conceptual task replay (24 Dec 2026): the frozen scene of an issued release, or the synthetic example. The PDF links here.
+    if ((m = /^planner\/(case_[A-Za-z0-9_-]{6,64})\/replay\/(rel_[A-Za-z0-9_-]{6,64}|example)(?:\?lang=(en|es))?$/.exec(h))) return { view: 'planner', id: m[1], tab: 'replay', release: m[2], lang: m[3] ?? 'en' };
     if ((m = /^planner(?:\/(case_[A-Za-z0-9_-]{6,64})(?:\/([a-z]+))?)?(?:\?.*)?$/.exec(h))) return { view: 'planner', id: m[1] ?? null, tab: m[2] ?? null };
     // Industrial Diversification Planner (21 Dec 2026): #industrial, #industrial/<plan or example>[/<section>[/<card or version>]].
     if ((m = /^industrial(?:\/(idp_[A-Za-z0-9_-]{6,64}|example-(?:machining|plastics))(?:\/([a-z]+)(?:\/([A-Za-z0-9_-]{1,80}))?)?)?$/.exec(h))) return { view: 'industrial', id: m[1] ?? null, tab: m[2] ?? null, sub: m[3] ?? null };
@@ -4100,7 +4102,40 @@
     PL.tab = r.tab || 'overview';
     delete $('db-panel').dataset.where; // a navigation draws the tab afresh; only redraws in place keep typing
     if (r.tab === 'print') return plPrint();
+    if (r.tab === 'replay') return plReplay(r, t);
     await plRenderTab();
+  }
+  // Conceptual task replay (24 Dec 2026). Each issued release can carry one frozen scene; the viewer and its local editor are
+  // loaded on demand from /simulators/assets/task-replay/. Nothing edited here is saved or sent.
+  const TR_V = '1';
+  function plReplayLinks() {
+    const rels = (PL.view.releases || []).filter((r) => r.has_task_replay);
+    return `<section class="panel" id="pl-replay-links"><h3>Conceptual task simulation</h3><p class="rel-note">A simplified layout of one task with one option of your diagnosis: geometry only. It is not a physical simulation or a validation and gives no cycle time, capacity or safety result.</p>${rels.length ? `<ul class="ord-list">${rels.map((r) => `<li><a href="${plUrl('replay', '/' + esc(r.id))}">Simulation of the diagnosis issued ${when(r.issued_at)}</a> <span class="lbl">frozen with release ${esc(r.id)}</span></li>`).join('')}</ul>` : '<p class="db-empty">No issued diagnosis of this case includes a simulation yet.</p>'}<p><a class="btn ghost" href="${plUrl('replay', '/example')}">Open the synthetic example</a></p></section>`;
+  }
+  async function plReplay(r, t) {
+    const panel = $('db-panel'), c = PL.view.case;
+    const back = `<p><a href="${plUrl('diagnostic')}">${esc(c.name)} · Diagnostic</a></p>`;
+    panel.innerHTML = `${back}<h2 id="db-title">Conceptual task simulation</h2><div id="pl-replay"><p class="lbl">Loading…</p></div>`;
+    const host = $('pl-replay');
+    let mod, model;
+    try { [mod, model] = await Promise.all([import(`/simulators/assets/task-replay/view.js?v=${TR_V}`), import(`/simulators/assets/task-replay/model.mjs?v=${TR_V}`)]); }
+    catch { host.innerHTML = '<p class="notice">The simulation could not be loaded in this browser. The PDF lists the same layout, evidence and physical tests.</p>'; return; }
+    if (stale(t) || !host.isConnected) return;
+    if (r.release === 'example') {
+      host.innerHTML = '<p><button type="button" class="btn ghost" data-ex="transfer">Mobile transfer (humanoid)</button> <button type="button" class="btn ghost" data-ex="station">Fixed station (cobot)</button></p><div></div>';
+      const slot = host.lastElementChild;
+      const show = (k) => { slot.innerHTML = ''; mod.mount(slot, model.EXAMPLES[k], { language: r.lang, mode: 'example' }); };
+      host.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => show(b.dataset.ex)));
+      show('transfer');
+      return;
+    }
+    const res = await api(`/v1/planner/cases/${PL.id}/releases/${r.release}`);
+    if (stale(t) || !host.isConnected) return;
+    if (res.status === 403) { host.innerHTML = `<p class="notice">This simulation opens with the delivered diagnostic of this case, for the account that owns it. Sign in with that account, or <a href="${plUrl('replay', '/example')}">open the synthetic example</a>.</p>`; return; }
+    if (res.status !== 200) { host.innerHTML = `<p class="notice">This diagnosis is not in this case or this account. <a href="${plUrl('diagnostic')}">Back to the diagnostic</a></p>`; return; }
+    const scene = res.data.release.content?.task_replay;
+    if (!scene) { host.innerHTML = '<p class="db-empty">This issued diagnosis has no conceptual simulation.</p>'; return; }
+    mod.mount(host, scene, { language: r.lang, mode: 'frozen', releaseId: r.release });
   }
   async function plShowList(t) {
     const r = await api('/v1/planner/cases');
@@ -4145,7 +4180,7 @@
     else if (tab === 'context') body = plContextHtml();
     else if (tab === 'tasks') body = `${plAddForm('task', 'New task')}${plRecordList('task', (i) => (i.data.characteristics || []).length + ' characteristics')}`;
     else if (tab === 'requirements') body = `${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
-    else if (tab === 'diagnostic') body = await plDiagnosticHtml();
+    else if (tab === 'diagnostic') body = await plDiagnosticHtml() + plReplayLinks();
     else if (tab === 'plan') body = plPlanHtml();
     else if (tab === 'options') body = `<h3>Integrator selection</h3><p>Prepare a source-linked proposal for this case. Review and confirm before saving candidate options. <a href="/integrators/#integrator-selection">Start from the public directory</a>.</p><div id="pl-integrator-selection"></div>${plAgenteComparison()}<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
     else if (tab === 'suppliers') body = pcHtml();
@@ -4801,6 +4836,8 @@
     if (f.kind === 'date') return `<label>${esc(f.label)}<input type="date" data-f="${name}" value="${esc(v ?? '')}"></label>`;
     if (f.kind === 'urls') return `<label>${esc(f.label)} (one per line)<textarea data-f="${name}" data-urls rows="2">${esc((v || []).join('\n'))}</textarea></label>`;
     if (f.kind === 'multi') return `<fieldset><legend>${esc(f.label)}</legend>${f.options.map(([k, t]) => `<label><input type="checkbox" data-f="${name}" data-multi value="${esc(k)}"${(v || []).includes(k) ? ' checked' : ''}> ${esc(t)}</label>`).join(' ')}</fieldset>`;
+    if (f.kind === 'replay_absence') return `<p class="lbl">Every new diagnosis needs either the scene above or this justified absence, never both.</p><label>Why there is no simulation (at least 20 characters)<textarea data-f="${name}" data-absence="reason" rows="3" maxlength="2000">${esc(v?.reason ?? '')}</textarea></label><label>Measurements pending (one per line)<textarea data-f="${name}" data-absence="pending" rows="4">${esc((v?.pending_measurements || []).join('\n'))}</textarea></label>`;
+    if (f.kind === 'replay') return `<label>${esc(f.label)}<textarea data-f="${name}" data-jsontext rows="8" spellcheck="false">${esc(v ? JSON.stringify(v, null, 2) : '')}</textarea></label><p class="lbl">Bind it by key, exact title and exact configuration to one task priority (priorities[n]) and one alternative (alternatives[n]) of this release, with the same robot class as that alternative; duplicate titles are refused. Every measurement group needs its basis and source. Never enter cycle times, capacity or safety claims.</p><p><button type="button" class="btn ghost" data-replay-example>Insert the synthetic example</button> <button type="button" class="btn ghost" data-replay-preview>Preview</button></p><div data-replay-out></div>`;
     if (f.kind === 'economics') return `<label>${esc(f.label)}: an export of the scenario calculator (JSON) <input type="file" accept="application/json" data-econ-file="${name}"></label><input type="hidden" data-f="${name}" data-json value="${esc(v ? JSON.stringify(v) : '')}"><span class="lbl">${v ? 'A scenario is attached.' : 'No scenario attached.'}</span>`;
     return `<label>${esc(f.label)}${f.required ? ' *' : ''}<input type="text" maxlength="200" data-f="${name}" value="${esc(v ?? '')}"></label>`;
   }
@@ -4818,6 +4855,12 @@
       if (el.dataset.multi !== undefined) { if (el.checked) (out[k] ??= []).push(el.value); return; }
       const v = el.value;
       if (el.dataset.json !== undefined) { if (v) try { out[k] = JSON.parse(v); } catch { /* invalid file: server reports it */ } return; }
+      if (el.dataset.absence !== undefined) {
+        const lines = v.split('\n').map((x) => x.trim()).filter(Boolean);
+        if (el.dataset.absence === 'reason' ? v.trim() : lines.length) (out[k] ??= {})[el.dataset.absence === 'reason' ? 'reason' : 'pending_measurements'] = el.dataset.absence === 'reason' ? v.trim() : lines;
+        return;
+      }
+      if (el.dataset.jsontext !== undefined) { if (v.trim()) try { out[k] = JSON.parse(v); } catch { out[k] = v; } return; }
       if (el.dataset.urls !== undefined) { const l = v.split('\n').map((x) => x.trim()).filter(Boolean); if (l.length) out[k] = l; return; }
       if (el.dataset.num !== undefined) { if (v.trim() !== '') out[k] = Number(v); return; }
       if (v.trim() !== '') out[k] = v;
@@ -4836,6 +4879,15 @@
     return content;
   }
   function oprWire(form) {
+    form.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-replay-example],[data-replay-preview]');
+      if (!b) return;
+      const box = b.closest('section'), area = box.querySelector('[data-jsontext]'), out = box.querySelector('[data-replay-out]');
+      const [mod, model] = await Promise.all([import(`/simulators/assets/task-replay/view.js?v=${TR_V}`), import(`/simulators/assets/task-replay/model.mjs?v=${TR_V}`)]);
+      if (b.dataset.replayExample !== undefined) { area.value = JSON.stringify(model.EXAMPLES.transfer, null, 2); form.dispatchEvent(new Event('input')); }
+      let scene; try { scene = JSON.parse(area.value); } catch { out.innerHTML = '<p class="q-err">The scene is not valid JSON.</p>'; return; }
+      out.innerHTML = ''; mod.mount(out, scene, { mode: 'draft' });
+    });
     form.addEventListener('change', async (e) => {
       const input = e.target.closest('[data-econ-file]');
       if (!input || !input.files[0]) return;

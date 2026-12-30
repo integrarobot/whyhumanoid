@@ -162,6 +162,8 @@ export const RELEASE_CONTENT = {
   pilot: { scope: 'One line, one shift, four weeks.', measures: 'Crates per hour; damaged fruit per 1,000 crates.', targets: 'Provisional: the current manual rate.', acceptance: 'Rate at or above the manual rate with no increase in damage.', stop_criteria: 'Any safety incident or a rise in damage.', review_criteria: 'Weekly review with the shed supervisor.', next_decisions: 'Extend, change or stop after week four.' },
   actions: [{ title: 'Request two site visits', owner_label: 'Operations lead', priority: 'high', due_on: '2027-02-01' }, { title: 'Agree the pilot measures', due_on: '2027-02-15' }],
   milestones: [{ title: 'Pilot go or no-go', due_on: '2027-04-01' }],
+  // Review R1 (24 Dec 2026): every new release carries a scene or a justified absence (synthetic text).
+  task_replay_absence: { reason: 'The approved scope includes no authorised measurements of the packing shed (synthetic fixture).', pending_measurements: ['Shed floor area and pallet positions', 'Crate infeed position', 'Cobot base position and stated reach with gripper'] },
 };
 
 // A synthetic PDF over one chunk (512 KiB), so storage, hashing and reassembly are exercised.
