@@ -1004,7 +1004,7 @@ function companyPage(c, model, study=null) {
   const top = (c.listings || []).find((l) => chartOffered(DESK_INDEX.byKey.get(l.gf_symbol)));
   const body = `${crumbs([['/', 'whyhumanoid'], ['/companies/', 'Companies'], [null, c.name]])}
 <article class="entity${study?' cs-profile':''}">
-${study?`<div class="ir cs-shell">${study.nav}</div>`:''}<div class="co-head${top ? ' with-chart' : ''}"><div class="co-id">
+${study?`<div class="ir cs-shell">${study.nav}</div>`:''}<div class="co-head${top ? ' with-chart' : ''}"><div class="co-id"${study?' id="company-content" tabindex="-1"':''}>
 <p class="kicker">Company${humanoidMaker ? ' · humanoid robot maker' : c.robotList.length ? ' · planned robot, not confirmed' : ''}${makerModels ? ' · other robots' : ''}${c.listings?.length ? ' · listed' : ''}${c.integrator ? ' · integrator' : ''}${componentMaker ? ` · ${componentMaker}` : c.components?.length ? ' · components' : ''}</p>
 <h1>${esc(c.name)}</h1>
 ${c.categories?.length ? `<p class="meta">In ${c.categories.map((id) => { const k = CATEGORIES_BY_ID.get(id); return `<a href="${k.path}">${esc(k.label)}</a>`; }).join(' · ')}</p>` : ''}

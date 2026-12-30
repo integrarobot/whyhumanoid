@@ -1,19 +1,6 @@
-/* Native links and disclosures work without script. Add keyboard dismissal,
- * reliable deep linking into disclosures and a complete print version. */
+/* Native section links work without scripts. Reveal linked content and expand it for print. */
 (() => {
  'use strict';
- const menu=document.querySelector('#ir-top .cs-directory');
- if(menu){
-   const close=e=>{if(!menu.contains(e.target)||(e.type==='click'&&e.target.closest('a')))menu.open=false;};
-   document.addEventListener('click',close);
-   document.addEventListener('focusin',close);
-   menu.addEventListener('keydown',e=>{
-     if(e.key==='Escape' && menu.open){
-       menu.open=false;
-       menu.querySelector('summary').focus();
-     }
-   });
- }
  function reveal(){
    let id;
    try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}

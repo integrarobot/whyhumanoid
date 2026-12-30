@@ -61,11 +61,11 @@ function navigation(profile, slug, key, chapters, hasNews) {
  ).join('');
  const search = control('Search', home+'#find',false,' class="cs-search"');
  return `<nav id="ir-top" class="cs-nav" aria-label="${h(profile.name)} sections">
+<a class="cs-skip" href="#company-content">Skip to content <span aria-hidden="true">↓</span></a>
 <div class="cs-short">${control(key?profile.name:'Overview',home,!key)}
 ${shortcuts.map(([k,l])=>control(l,k.startsWith('#')?home+k:url(k),key===k)).join('')}${search}</div>
-<details class="cs-directory"><summary>All sections</summary>
 <div class="cs-menu"><div class="cs-directory-pages" data-route-list>${all}</div>
-<div class="cs-direct">${company.map(([p,t])=>control(t,p.startsWith('#')?home+p:p)).join('')}${search}</div></div></details>
+<div class="cs-direct">${company.map(([p,t])=>control(t,p.startsWith('#')?home+p:p)).join('')}${search}</div></div>
 </nav>`;
 }
 
@@ -101,7 +101,7 @@ export function writeChapter(ctx, files, {slug,chapters,key,article,head,tail,le
    files.set(dest,ctx.companyOverview(home,study));
  } else {
    const trail=ctx.crumbs([['/','whyhumanoid'],['/companies/','Companies'],[home,profile.name],[null,name]]);
-   const body=trail+`<div class="ir cs-shell">${nav}${article}</div>`;
+   const body=trail+`<div class="ir cs-shell">${nav}<div id="company-content" tabindex="-1">${article}</div></div>`;
    files.set(dest,ctx.page({title:`${profile.labels[key]||name} | ${profile.name} · whyhumanoid`,description,path,body,section:'companies',wide:true,head,tail,type:'article'}));
  }
  if(profile.legacy){
