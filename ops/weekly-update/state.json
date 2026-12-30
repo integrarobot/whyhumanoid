@@ -11332,7 +11332,7 @@
       "operations": 9,
       "cells": 273,
       "private_cells": 273,
-      "public_plan_sha256": "91c5f5c499ca5bc54d2371c5c1aa95cf235c2402fa8e4a77f4d923910f612944",
+      "public_plan_sha256": "f8a8b49f31e708d18aa7bce019f7a0f45d97370cc7b1bd9fe8ad76bfed0c460f",
       "private_payload": {
         "sha256": "6b39d33055d642f017f6210d21e1d74407d73a4aa76c0594447479c45e398b23",
         "channel": "Private native writer payload outside Git"
@@ -11348,7 +11348,12 @@
         "records": 917,
         "history": 417,
         "previousPreserved": true,
-        "masterWritten": false
+        "masterWritten": false,
+        "before": {
+          "records": 913,
+          "cases": 447,
+          "history": 412
+        }
       },
       "next": "Verify the exclusive turn, compare the live workbook and apply the reviewed plan once. Verify readback, quota, zero-removal imports and publication."
     }
