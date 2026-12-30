@@ -42,7 +42,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Star 1 | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Valuation, Investors, Rounds | https://www.prnewswire.com/news-releases/robotera-raises-rmb-1-billion-in-strategic-round-valuation-exceeds-rmb-10-billion-with-broad-industry-support-302722023.html ; https://www.prnewswire.com/news-releases/robotera-raises-over-usd-200-million-in-new-round-led-by-sf-group-hsg-and-idg-capital-302766752.html ; https://finance.sina.com.cn/wm/2026-07-06/doc-inifwwmp8562140.shtml

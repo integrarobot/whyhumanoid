@@ -46,7 +46,8 @@ Page gives both 70 kg and 80 kg, and a height of 1.6 m in the specification tabl
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 荆楚精灵 Jingchu Elf wheeled humanoid, jingchurobot.cn product page accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.jingchurobot.cn/

@@ -48,7 +48,8 @@ Maker page now shows LUS 2 at 57 kg, against 65 kg in this record: confirm the g
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: LUS | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.lumosbot.tech/

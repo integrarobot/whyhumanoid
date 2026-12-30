@@ -1,6 +1,7 @@
 (() => {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   const COLS = DATA.cols;
+  const reviews = JSON.parse(document.getElementById('rows')?.dataset.reviews || '{}');
   const CI = {}; COLS.forEach((c, i) => CI[c] = i);
   const F = (m, c) => (m.f[CI[c]] == null ? '' : String(m.f[CI[c]])).trim();
   const $ = (s, el = document) => el.querySelector(s);
@@ -328,7 +329,7 @@
         ['Investors', val(F(m, 'Investors')), F(m, 'Investors')],
       ])}</div>
       ${depSec(m)}
-      <div class="d-sec"><span class="lbl">Check log · ${esc(m.chk.date || 'no date')}</span><div class="log">${logLines(m)}</div></div>
+      <div class="d-sec"><span class="lbl">Initial review · ${esc(reviews[m.id]?.date || m.chk.date || 'no date')}</span><p>Latest dated source note · ${esc(reviews[m.id]?.latestNote || 'no date')}. A note may cover a single field.</p><div class="log">${logLines(m)}</div></div>
       <div class="d-sec"><span class="lbl">Model identity</span><p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--bone-2)">${val(F(m, 'Model checked'))}</p></div>
       <div class="d-sec"><span class="lbl">Links and sources</span>${soc ? `<div class="socials">${soc}</div>` : ''}<div class="links">${src || '<span class="na">No linked sources</span>'}</div></div>
       <div class="d-foot">Row ${m.row} of the Humanoids tab · values as recorded in the record</div>`;

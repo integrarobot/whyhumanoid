@@ -36,7 +36,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Walker C; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Walker C1. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | UBTECH / HKEX | Walker C public release | https://www.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf#page=16 | Scope: Issuer interim report 2025 explicitly says Walker C released and showcased at Osaka Expo; distinct from Walker C1.

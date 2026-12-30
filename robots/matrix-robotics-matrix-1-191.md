@@ -49,7 +49,8 @@ Ask for the rated speed: one maker page gives both 1.2 m/s and 7.6 km/h. MATRIX-
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed (site menu only)
 - **Model identity**: MATRIX-1 earlier-generation humanoid listed in matrixrobotics.ai menu, accessed 2026-11-19
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)

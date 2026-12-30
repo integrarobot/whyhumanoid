@@ -48,7 +48,8 @@ Manufacturer claims throughout: confirm the exact configuration, duty cycle, pay
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-27
+- **Initial review**: 2026-11-27
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: New row: iX identity, specifications and official links from the official product and About pages (rendered)
 - **Model identity**: iX wheeled humanoid (Simplexity Robotics), official product and About pages read in a rendered browser on 2026-11-27; manufacturer claims
 - 2026-11-27 | Funding (Valuation, Investors, Rounds): original Bloomberg report of 2026-11-23 attributing the round terms to chairman and co-founder Wang Kai (public excerpt read); not independently verified

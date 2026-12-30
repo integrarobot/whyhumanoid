@@ -46,7 +46,8 @@ Arm span 168 cm; 300 Nm peak hip torque; tech demonstrator
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: CyberOne (Xiaomi Robotics Lab), mi.com product page
 - 2026-11-19 | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/

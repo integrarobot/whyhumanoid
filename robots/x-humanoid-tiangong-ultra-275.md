@@ -27,6 +27,8 @@ Reuters reports 8.64 seconds in the 100 m at the 2026 World Humanoid Robot Games
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: TianGong Ultra | 2026-12-23
 - <https://www.investing.com/news/economy-news/exclusiveafter-outrunning-bolt-chinas-robot-champion-races-towards-realworld-work-4894812>
 - <https://www.humanoidsdaily.com/features/humanoid-robotics-physical-ai-2026-year-in-review>

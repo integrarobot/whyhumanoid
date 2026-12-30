@@ -28,7 +28,9 @@
 </form>
 <main>
 <div class="eyebrow">Catalogue / Status</div>
-<h1>Last 24 hours</h1>
+<h1>Catalogue snapshots</h1>
+<p id="current">See the <a href="/data/public/release.json">current catalogue release</a>.</p>
+<h2>Historical measurement</h2>
 <p id="stamp" role="status">Checking the latest public measurement…</p>
 <p id="error" role="alert"></p>
 <noscript>Open the <a href="history.json">public measurements</a> or enable JavaScript for comparisons.</noscript>
@@ -52,7 +54,7 @@
 </section>
 <section class="panel"><h2>Source checks</h2><div id="checks"></div><a href="history.json">Public history · JSON ↗</a><p><a href="https://github.com/integrarobot/whyhumanoid/actions/workflows/catalogue-status.yml">Daily measurement runs ↗</a></p></section>
 <section class="panel"><h2>Reading the counts</h2>
-<p>Open a row for its definition and source. Counts overlap. A robot, its maker and its deployments are different measures.</p>
+<p>Open a row for its definition and source. Humanoid records include entries of uncertain scope. The release counts identified models. Directory providers can offer services other than integration. Maker counts here refer only to deployment data. The expanded robot atlas also includes cases unique to Other Robots.</p>
 <p>New and removed compare identities at two cuts. Edited counts retained IDs with changed public fields. Changes within the window that cancel out are invisible. Group membership can change without a new case.</p>
 <p>— means unavailable. A zero requires a successful comparison. Page counts use addresses, not text revisions.</p></section>
 </aside></div></div>

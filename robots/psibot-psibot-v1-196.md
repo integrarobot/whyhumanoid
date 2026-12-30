@@ -49,7 +49,8 @@ Catalogue snapshot: 2026-12-23. Catalogue entries report what their sources say.
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: PsiBot V1 (灵初智能), psibot.ai product page accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.psibot.ai/

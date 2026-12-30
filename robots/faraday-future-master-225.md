@@ -37,7 +37,8 @@ Choose the version first: only Ultra lists secondary development, VR teleoperati
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: FF Master, now sold as FF Master Classic (Edu and Ultra); confirmed on the maker page, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-02-04 | Faraday Future | FF Master public introduction | https://www.youtube.com/watch?v=VU7wbDbjGZA | Scope: Issuer launch video and description explicitly introduce FF Futurist, FF Master and FX Aegis on 4 February 2026.

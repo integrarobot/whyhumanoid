@@ -56,7 +56,8 @@ Compare 8 kg continuous carry; 15 kg is a temporary load. Full production deploy
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AEON; Hexagon Robotics product specifications
 - 2026-11-19 | Added: Autonomy / supervision | https://hexagon.com/company/newsroom/press-releases/2025/hexagon-launches-aeon-a-humanoid-built-for-industry

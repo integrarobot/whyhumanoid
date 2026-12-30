@@ -36,11 +36,11 @@
 
   var ex = document.getElementById('db-export'); if (ex && exported) ex.textContent = exported;
 
-  // Humanoids: review dates from the records, export date from the snapshot.
-  var hd = document.getElementById('h-dates'), ci = (DATA.cols || []).indexOf('Sources / checked');
-  if (hd && ci >= 0) {
-    var ds = DATA.models.map(function (m) { var v = String(m.f[ci] || '').match(/^(\d{4}-\d{2}-\d{2})/); return v && v[1]; }).filter(Boolean).sort();
-    hd.textContent = (ds.length ? 'Records reviewed ' + day(ds[0]) + (ds[ds.length - 1] !== ds[0] ? ' to ' + day(ds[ds.length - 1]) : '') + ' · ' : '') + 'exported ' + day(DATA.snapshot) + ' (not a new check)';
+  // Source notes and the export describe different events.
+  var hd = document.getElementById('h-dates');
+  if (hd) {
+    var latest = document.querySelector('#age time')?.dateTime;
+    hd.textContent = (latest ? 'Latest dated source note ' + day(latest) + ' · ' : '') + 'exported ' + day(DATA.snapshot) + ' (not a new check)';
   }
 
   // Traceability: which fields hold sources, fact dates and review dates in each tab.

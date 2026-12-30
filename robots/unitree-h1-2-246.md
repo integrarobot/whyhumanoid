@@ -35,7 +35,8 @@ H1 figures do not apply to H1-2: H1 moves at 3.3 m/s and weighs ~47 kg, H1-2 sta
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: H1-2; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.unitree.com/h1/

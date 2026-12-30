@@ -48,7 +48,8 @@ The same page says "up to 4 hours" and "≥4 h" runtime: ask for hours under you
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: D7 | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Valuation, Investors, Rounds | https://www.pudurobotics.com/en/news/pudu-robotics-raises-150-million-exceeds-1-5-billion-valuation ; https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0932783.shtml

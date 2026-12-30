@@ -46,7 +46,8 @@ Specs not verified for C1
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Laborer (劳动者) family C1 multimodal interactive guide humanoid, glroad.com accessed 2026-11-19 (Wuhan Glroad)
 - 2026-11-19 | Added: Careers | https://www.glroad.com/

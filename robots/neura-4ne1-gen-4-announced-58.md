@@ -56,7 +56,8 @@ The 180 cm / 80 kg figures are not confirmed for Gen 4; request signed configura
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Page combines Gen 4 announcement and unversioned 4NE1 table; verify specifications
 - 2026-11-19 | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/

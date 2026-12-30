@@ -47,7 +47,8 @@ Ask whether 9 km/h is walking or running: the maker text says step speed, Ningbo
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: NAVIAI i3 (智御卫士) all-terrain bipedal robot, zj-humanoid.com accessed 2026-11-19 (Zhejiang Humanoid Robot Innovation Center)
 - 2026-11-19 | Added: Careers | https://www.zj-humanoid.com/

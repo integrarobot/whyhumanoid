@@ -35,7 +35,8 @@ Ask which edition the L1 offer is: only Flagship has stereo camera and 3D LiDAR.
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: LUMO L1; the maker page confirms DOBOT LUMO in Standard and Flagship editions but does not print L1, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None

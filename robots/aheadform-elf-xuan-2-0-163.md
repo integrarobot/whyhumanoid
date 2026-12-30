@@ -48,7 +48,8 @@ Hyper-realistic expressive robot for interaction, not a manipulation/work robot:
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Elf·Xuan 2.0, EIF series upper-body bionic robot, aheadform.com accessed 2026-11-19; Origin F1 / M1 desktop bionic heads not included
 - 2026-12-03 | Introduction-date review | 2026-08-18 | AheadForm | Elf-Xuan 2.0 public introduction | https://www.youtube.com/watch?v=Y04xlNj4giw | Scope: Explicit 2.0 body-platform introduction video; not 2024 Elf project start or an earlier head-only generation.

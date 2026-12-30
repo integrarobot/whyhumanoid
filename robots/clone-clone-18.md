@@ -48,7 +48,8 @@ Alpha edition; specifications (height, weight, runtime) not published on officia
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Clone | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Software, Platform / mobility, Sensors / compute, Price / availability, Buyer checks | https://www.clonerobotics.com/android

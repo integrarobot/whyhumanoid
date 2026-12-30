@@ -50,7 +50,8 @@ Height depends on mode; weight not in GAC release; first deployment on GAC car l
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: GoMate (GAC 3rd-gen embodied humanoid), GAC news 2024-12-27
 - 2026-11-19 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/

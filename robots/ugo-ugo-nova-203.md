@@ -49,7 +49,8 @@ Specifications from official product page; not independently tested
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ugo Nova, ugo.plus/ai/ugo-nova accessed 2026-11-19 (ugo Inc.)
 - 2026-11-19 | https://ugo.plus/ai/ugo-nova/

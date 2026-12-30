@@ -30,10 +30,10 @@ test('service entrances stay distinct from the ordered catalogue, including the 
       assert.ok(![...header.querySelectorAll('a')].some(a => CATEGORIES.some(c => a.getAttribute('href') === c.path)), file);
       assert.deepEqual([...header.querySelectorAll('nav')].map(n => n.className), ['service-nav'], file);
       for (const el of header.querySelectorAll('nav')) assert.ok(el.querySelector('a'), `${file}: no empty nav`);
-      // Kept: logo, review date, services. The live clock left on 26 Dec 2026.
+      // Kept: logo, source note date, services. The live clock left on 26 Dec 2026.
       assert.ok(bar.previousElementSibling.querySelector('.brand img.wh-logo'), file);
       assert.equal(d.getElementById('clock'), null, file);
-      assert.match(d.getElementById('age').textContent, /^Updated \d{1,2} [A-Z][a-z]{2} \d{4}$/, file);
+      assert.match(d.getElementById('age').textContent, /^Source note \d{1,2} [A-Z][a-z]{2} \d{4}$/, file);
     } else {
       // Inner pages keep their navigation as it is.
       assert.ok(bar.previousElementSibling.contains(d.getElementById('cat-menu')), file);
@@ -114,7 +114,7 @@ test('the home header generator removes only the category toggle and menu, idemp
     <nav class="hud-nav cats" id="cat-menu" aria-label="Categories">
       <a href="/humanoids/">Humanoids</a>
     </nav>
-    <div class="hud-r"><span class="age" id="age">Updated <time datetime="2026-12-16">16 Dec 2026</time></span></div>
+    <div class="hud-r"><span class="age" id="age">Source note <time datetime="2026-12-16">16 Dec 2026</time></span></div>
   </div></div>
   <div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area"><a href="/planner/">Planner</a></nav></div>
 </header><footer><nav class="rf-directory" aria-label="All categories"><a href="/humanoids/">Humanoids</a></nav></footer>`;

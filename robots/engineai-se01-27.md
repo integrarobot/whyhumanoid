@@ -48,7 +48,8 @@ Maker page lists a 1000 mAh battery next to 2 h endurance, which needs confirmat
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: SE01 | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Careers, LinkedIn, Valuation, Investors, Rounds | https://www.engineai.com.cn/ ; LinkedIn company page found via web search (slug and company description match official site) ; https://www.engineai.com.cn/about-news-media/55.html ; https://www.duoluntech.com/en/index.php/news/detail/297.html

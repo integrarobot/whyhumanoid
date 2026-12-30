@@ -45,7 +45,8 @@ Reach: ~92-96 cm vertical, 236-240 cm horizontal depending on configuration. Bor
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL TIAGo Pro, pal-robotics.com/robot/tiago-pro accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://pal-robotics.com/

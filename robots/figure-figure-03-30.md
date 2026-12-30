@@ -52,7 +52,8 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Figure 03; not Figure 02
 - 2026-11-19 | Corrected: Voice Not disclosed → Real-time speech-to-speech; upgraded audio system (speaker 2× size, ~4× power) | https://www.figure.ai/news/introducing-figure-03

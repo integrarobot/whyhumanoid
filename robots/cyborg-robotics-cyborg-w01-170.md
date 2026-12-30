@@ -46,7 +46,8 @@ Maker figures conflict: the November 2025 release gives 51 DoF and over 20 kg du
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed (homepage only)
 - **Model identity**: CYBORG-W01 wheeled humanoid, cyb-org.cn homepage accessed 2026-11-19
 - 2026-12-03 | Introduction-date review | 2025-11-14 | Cyborg Robotics | CYBORG-W01 unveiling at China Hi-Tech Fair | https://www.cyb-org.cn/index.php?id=38 | Scope: Issuer retrospective explicitly dates event 14 November; 1 December upload is not launch day.

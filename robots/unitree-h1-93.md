@@ -49,7 +49,8 @@ Published 3.3 m/s; &gt;5 m/s is potential. H1-2's 21 kg peak / 7 kg rated payloa
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Original H1; H1-2 is a different configuration
 - 2026-11-19 | Added: Careers | https://www.unitree.com/position/

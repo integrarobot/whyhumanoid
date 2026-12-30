@@ -47,7 +47,8 @@ Arm payload, arm repeatability and top speed are shown only in animated counters
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ZERITH H1 series wheeled-arm humanoid (零次方), zerith.com accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.zerith.com/

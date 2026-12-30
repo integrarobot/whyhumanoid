@@ -45,7 +45,8 @@ The name covers several generations (HUBO 2004, HUBO 2, DRC-HUBO+). The row mixe
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Hubo | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Careers | https://www.rainbow-robotics.com/

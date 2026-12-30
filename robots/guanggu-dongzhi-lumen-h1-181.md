@@ -46,7 +46,8 @@ Lumen S1 not reviewed
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Lumen H1 (光子家族) general-purpose service humanoid, hecbot.cn product page accessed 2026-11-19 (光谷东智)
 - 2026-11-19 | Added: Careers | https://www.hecbot.cn/

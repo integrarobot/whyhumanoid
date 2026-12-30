@@ -48,7 +48,8 @@ The 50 kg figure is not hand payload: commercial sheet states 3 kg per hand; Pro
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Standard GR-1; L / Pro variants separate
 - 2026-11-19 | Added: Valuation, Investors, Rounds | https://static.cninfo.com.cn/finalpage/2025-06-27/1223998765.PDF

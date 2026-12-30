@@ -40,7 +40,8 @@ Price and date are manufacturer offers; delivery and performance unverified
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: NORI A3; website announcement / sales offer
 - 2026-11-19 | https://www.norirobotics.com/

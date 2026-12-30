@@ -32,7 +32,8 @@ High-performance full-body tier; the maker uses high-dynamic only for U1 Ultra. 
 
 ## Sources and checks
 
-- **Last checked**: 2026-12-03
+- **Initial review**: 2026-12-03
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: UWORLD U1 Pro; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-06-30 | UBTECH / PRNewswire | UWORLD U1 Pro unveiling | https://www.aap.com.au/aapreleases/cision20260630ae95566/ | Scope: Issuer release explicitly dates series unveiling and individually names Pro and Ultra variants.

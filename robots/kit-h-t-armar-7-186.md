@@ -47,7 +47,8 @@ Research robot; specs not captured
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ARMAR-7 humanoid assistive robot, KIT High Performance Humanoid Technologies (H²T) site accessed 2026-11-19
 - 2026-12-03 | Introduction-date review | 2024 | KIT H2T | ARMAR-7 public demonstration | https://h2t.iar.kit.edu/pdf/Kossev2024.pdf#page=1 | Scope: Owning laboratory's dated 14 June 2024 Campusday report explicitly names ARMAR-7 kitchen demonstration on 8 June, and 17 June 2024 ZEISS film shows new generation. Year only, not a 2026 media rediscovery.

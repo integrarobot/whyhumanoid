@@ -46,7 +46,8 @@ Security-patrol positioning: check intended use and local rules. Weight varies b
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree H2-X and H2-X EDU, unitree.com/H2-X accessed 2026-11-19 ("next-generation full-size humanoid")
 - 2026-11-19 | Added: YouTube | https://www.unitree.com/

@@ -48,7 +48,8 @@ Payload is max carry and may need dynamic-model adjustment; endurance tested wal
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-03
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: THEMIS TH02 Gen2.5, official brochure (2026-05) accessed 2026-11-19
 - 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability, Autonomy / supervision, Buyer checks | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf

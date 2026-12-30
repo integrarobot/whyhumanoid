@@ -46,7 +46,8 @@ Hyper-realistic social humanoid, not a work robot. The maker claims 92% human-li
 
 ## Sources and checks
 
-- **Last checked**: 2026-11-19
+- **Initial review**: 2026-11-19
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Moya fully bionic robot, droidup.com/product/7 accessed 2026-11-19
 - 2026-12-03 | Introduction-date review | 2026 | New Atlas | Moya public presentation | https://newatlas.com/ai-humanoids/moya-droidup-lifelike-robot | Scope: Contemporaneous February 2026 launch reporting; year precision because January headquarters appearance and February media reveal dates differ.

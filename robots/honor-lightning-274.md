@@ -27,6 +27,8 @@ Competition entry Shandian. Beijing reports 50 min 26 s in the half marathon. Ch
 
 ## Sources and checks
 
+- **Initial review**: 2026-12-23
+- **Latest dated source note (may cover one field)**: 2026-12-23
 - **Model identity**: Lightning | 2026-12-23
 - <https://english.beijing.gov.cn/latest/news/202604/t20260419_4593508.html>
 - <https://www.humanoidsdaily.com/news/beijing-humanoid-half-marathon-honor-sweeps-podium-as-robots-shatter-human-world-record>

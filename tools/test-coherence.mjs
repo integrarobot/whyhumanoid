@@ -63,7 +63,7 @@ test('Humanoids: robots, uncertain scope and software counted apart; reviewed la
   const sw = cls.filter((c) => c.kind === 'software').length;
   const unc = cls.filter((c) => c.kind === 'uncertain').length;
   assert.equal(homeCount('/humanoids/'), cat.length - sw - unc);
-  assert.match(home, new RegExp(`humanoid robot models${unc ? ` · ${unc} of uncertain scope` : ''}${sw ? ` · ${sw} software models listed apart` : ''} · Free`));
+  assert.match(home, new RegExp(`identified humanoid models from ${cat.length} records${unc ? ` · ${unc} of uncertain scope` : ''}${sw ? ` · ${sw} software models listed apart` : ''} · Free`));
   const data = JSON.parse(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/.exec(home)[1]);
   assert.equal(data.models.find((m) => m.id === 132).mob, 'Wheeled', 'PokeBot: its record says wheeled and rejects the bipedal form');
   assert.ok(!JSON.stringify(cat).includes('consider moving'), 'no editor instruction in the public catalogue');
@@ -126,7 +126,7 @@ test('old addresses still answer: renamed or merged entries redirect', () => {
 test('freshness: every category card names its own date and kind; no blanket export date', () => {
   const fresh = [...home.matchAll(/<span class="meta fresh">([^<]*)<\/span>/g)].map((m) => m[1]);
   assert.equal(fresh.length, 10);
-  assert.ok(fresh.every((f) => /^(records checked up to|data snapshot of|originals checked) \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(f)), fresh.join(' | '));
+  assert.ok(fresh.every((f) => /^(latest source note|data snapshot of|originals checked) \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(f)), fresh.join(' | '));
   assert.ok(!/Humanoids free · exported/.test(home));
   const reportCount = json('data/reports/atlas.json').reports.length;
   assert.ok(home.includes(`<b>${reportCount}</b> external report editions in the Research library · 1 Why Humanoid? analysis listed separately`));
@@ -241,4 +241,56 @@ test('robot-first catalogue: cards, profiles and sources agree, family evidence 
     for (const section of ['rf-spec','company','rf-operate','rf-links','sources-checks','verification']) assert.ok(page.includes(`id="${section}"`), r.name + ' ' + section);
     for (const path of ['robot-deployment-report','industrial-diversification','planner']) assert.ok(page.includes(`href="/${path}/"`), r.name + ' ' + path);
   }
+});
+
+test('source notes preserve the initial review, dates of events and the scope of field checks', async () => {
+  const { RULES } = await import('./build-site.mjs');
+  const first = '2026-10-29 | Funding pending; Inherited specifications not revalidated';
+  const base = RULES.chk(first);
+  const check = RULES.chk([first, '2026-12-23 | Updated: Software | https://example.com/2027-01-30',
+    '2026-12-03 | Introduction-date review | 2027-02-01', '2027-02-01 | Event date | Demonstration',
+    '2027-02-30 | Invalid day', 'Announced on 2028-01-01'].join('\n'));
+  assert.equal(check.date, '2026-10-29');
+  assert.equal(check.latestNote, '2026-12-23');
+  for (const key of ['funding','specs','statements','website']) assert.deepEqual(check[key], base[key]);
+  assert.equal(RULES.chk('Checked 2026-12-23').date, '2026-12-23');
+  assert.equal(RULES.chk('https://example.com/; checked 2026-12-14.').date, '2026-12-14');
+  assert.equal(RULES.chk('https://example.com/2026-12-01').latestNote, null);
+  assert.equal(RULES.chk(null).date, null);
+  assert.equal(RULES.chk('No initial date\n2026-12-23 | Updated: price').date, null);
+});
+
+test('each catalogue entry shows its own initial review and most recent dated source note', async () => {
+  const { RULES } = await import('./build-site.mjs');
+  const rows = json('data/humanoids-catalogue.json').records;
+  const paths = json('data/pages.json').robots;
+  const embedded = JSON.parse(/id="data">([^]*?)<\/script>/.exec(home)[1]);
+  const cards = JSON.parse(/data-reviews='([^']+)'/.exec(home)[1].replaceAll('&quot;', '"'));
+  assert.equal(Object.keys(cards).length, embedded.homeFeatured.length);
+  const dates = [];
+  for (const row of rows) {
+    const source = row['Sources / checked'] || '';
+    const stamps = [...source.matchAll(/^\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(?!event date\b)\S/gim)].map(m => m[1]);
+    const initial = /^(\d{4}-\d{2}-\d{2})\s*\|/.exec(source)?.[1] ??
+      /(?:^|; )checked (\d{4}-\d{2}-\d{2})\.?$/im.exec(source.split('\n')[0])?.[1] ?? null;
+    const latest = [...stamps, initial].filter(Boolean).sort().at(-1) ?? null;
+    const card = RULES.chk(source);
+    if (embedded.homeFeatured.some(m => m.id === row.id)) assert.deepEqual(cards[row.id], { date: initial, latestNote: latest });
+    assert.deepEqual([card.date, card.latestNote], [initial, latest], String(row.id));
+    const page = read(paths[row.id].slice(1) + 'index.html');
+    for (const [label, value] of [['Initial review',initial],['Latest dated source note',latest]]) {
+      if (value) assert.ok(page.includes(`<dt>${label}</dt><dd>${value}</dd>`), row.id + ' ' + label);
+    }
+    const citations = [...page.matchAll(/<textarea class="cite-text"[^>]*>([^]*?)<\/textarea>/g)].map(m => m[1]);
+    assert.equal(citations.length, 2, String(row.id));
+    for (const citation of citations) {
+      if (initial) assert.ok(citation.includes('Initial record review ' + initial), String(row.id));
+      if (latest && latest !== initial) assert.ok(citation.includes('Latest dated source note ' + latest + ' (may cover one field)'), String(row.id));
+      assert.ok(citation.includes('snapshot exported ' + embedded.snapshot.slice(0, 10)), String(row.id));
+    }
+    if (latest) dates.push(latest);
+  }
+  const last = dates.sort().at(-1);
+  assert.ok(home.includes(`Source note <time datetime="${last}">`));
+  assert.doesNotMatch(home,/data-visit-count|data-(?:public-)?metric="(?:visits|subscribers|completed-reports)"/);
 });

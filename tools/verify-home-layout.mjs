@@ -19,6 +19,9 @@ for (const width of [1440, 1024, 768, 390, 320]) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   check((await page.goto(base + '/', { waitUntil: 'load' })).status() === 200, `${width}: home responds`);
+  for (const panel of await page.locator('details.rf-extras').all()) {
+    if (!await panel.evaluate(el => el.open)) await panel.locator(':scope > summary').click();
+  }
   await page.waitForSelector('#rows .row');
   await page.evaluate(() => document.fonts.ready);
   model = await page.$eval('#data', el => JSON.parse(el.textContent));
@@ -62,9 +65,7 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     const value = Number((await page.locator(`footer [data-public-metric="${key}"] b`).textContent()).replaceAll(',',''));
     check(value === count, `${width}: footer ${key} agrees with the canonical source`);
   }
-  check(!/Paid subscribers/.test(await page.locator('#eco').textContent()) && /44Newsletter subscribers/.test((await page.locator('#eco').textContent()).replace(/\s+/g,' ')), `${width}: newsletter count is labelled correctly`);
-  const visitDates = await page.locator('[data-visit-through]').allTextContents();
-  check(visitDates.length === 2 && new Set(visitDates).size === 1, `${width}: all displayed visit dates agree`);
+  check(await page.locator('[data-visit-through], [data-visit-count], [data-metric="subscribers"], [data-public-metric="subscribers"], [data-metric="completed-reports"], [data-public-metric="completed-reports"]').count() === 0, `${width}: only catalogue figures appear`);
   if (out && [1440,390].includes(width)) {
     await page.locator('#humanoids').scrollIntoViewIfNeeded();
     await page.screenshot({path:resolve(out, `humanoids-${width}.png`)});

@@ -48,7 +48,8 @@ A subscription is compulsory. Half the price is due before production and the de
 
 ## Sources and checks
 
-- **Last checked**: 2026-10-29
+- **Initial review**: 2026-10-29
+- **Latest dated source note (may cover one field)**: 2026-12-15
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Aria | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn | https://www.realbotix.com/
