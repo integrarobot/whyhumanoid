@@ -399,6 +399,36 @@
       "name": "Shanghai insurance briefing · China Life P&C",
       "url": "https://finance.sina.com.cn/roll/2026-06-26/doc-inieuccq1910466.shtml",
       "checked": "2026-12-30"
+    },
+    "emplifai": {
+      "name": "EmplifAI · display and demonstration plans",
+      "url": "https://emplif.ai/service/rent-unitree-g1",
+      "checked": "2026-12-30"
+    },
+    "emplifai-2025": {
+      "name": "EmplifAI · G1 rental launch, 10 July 2025",
+      "url": "https://prtimes.jp/main/html/rd/p/000000004.000157243.html",
+      "checked": "2026-12-30"
+    },
+    "posevo": {
+      "name": "Posevo · insurance and rules for public events",
+      "url": "https://posevo.de/roboter/sicherheit",
+      "checked": "2026-12-30"
+    },
+    "posevo-g1": {
+      "name": "Posevo · EVO / Unitree G1 with operator",
+      "url": "https://posevo.de/roboter/roboter-mieten/unitree-g1",
+      "checked": "2026-12-30"
+    },
+    "posevo-models": {
+      "name": "Posevo · G1, R1 and Go2 Pro",
+      "url": "https://posevo.de/roboter/modelle",
+      "checked": "2026-12-30"
+    },
+    "posevo-price": {
+      "name": "Posevo · what the day rate includes",
+      "url": "https://posevo.de/roboter/preise",
+      "checked": "2026-12-30"
     }
   },
   "events": [
@@ -1025,6 +1055,11 @@
           "ref": "wrc"
         },
         {
+          "when": "Jul 2025",
+          "entry": "At launch, EmplifAI said it would quote transport and insurance separately for its G1 rental service in Japan.",
+          "ref": "emplifai-2025"
+        },
+        {
           "when": "May 2026",
           "entry": "Hubei Daily reported insurance for one Wuhan buyer’s G1. The source lists liability and other protections, without an own-damage settlement.",
           "ref": "hubei"
@@ -1048,6 +1083,16 @@
           "when": "Dec 2026 review",
           "entry": "In Australia, RobotForHire names its G1 Rocco and describes supervised events. This is one operator’s practice. Other G1 units can have different configurations and contracts.",
           "ref": "robotforhire-au"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "EmplifAI now says it bears the premium for an unpowered display. Its staffed live demonstration has a separate description. Confirm the plan and dates on the booking.",
+          "ref": "emplifai"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "Posevo markets a customised G1 under the name EVO. Ask whether the certificate identifies the actual machine, configuration, operator and event.",
+          "ref": "posevo-g1"
         }
       ],
       "events": [],
@@ -1058,7 +1103,9 @@
         "g1edu",
         "tempo-g1",
         "clearai",
-        "robo-renta"
+        "robo-renta",
+        "emplifai",
+        "posevo"
       ],
       "risk": "fall",
       "checked": "2026-12-30"
@@ -1454,13 +1501,19 @@
           "when": "Dec 2026 review",
           "entry": "In Brazil, Robozin includes insurance with an operated show. This says nothing about a laboratory controller or use outside the stated event service.",
           "ref": "robozin"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "Posevo lists the Go2 Pro alongside two humanoids for events in Germany. Ask which variant is on the equipment schedule and what tasks the operator is authorised to perform.",
+          "ref": "posevo-models"
         }
       ],
       "events": [],
       "records": [
         "clearai",
         "robo-renta",
-        "robozin"
+        "robozin",
+        "posevo"
       ],
       "risk": "update",
       "checked": "2026-12-30"
@@ -1536,14 +1589,16 @@
         "g1edu",
         "sicher",
         "clearai",
-        "robo-renta"
+        "robo-renta",
+        "posevo"
       ],
       "refs": [
         "g1",
         "sicher",
         "clearai-bundle",
         "robo-renta",
-        "robo-bao-underwriting"
+        "robo-bao-underwriting",
+        "posevo"
       ],
       "checked": "2026-12-30",
       "consequence": "Equipment damage"
@@ -1554,9 +1609,9 @@
       "exposure": "Third-party liability",
       "example": "A robot falls into a visitor and breaks equipment hired from the venue.",
       "impact": "Injury, equipment in the operator’s care and the robot itself may involve three different limits.",
-      "question": "Who is insured for the demonstration? Confirm guest injury, property in custody, defence costs, separate excesses and the venue certificate.",
+      "question": "Who is insured for the demonstration? Ask when the venue can get a certificate and any required endorsement. Check guest injury, property in custody, defence costs and each excess.",
       "control": "Check access boundaries, supervision and stop procedures. Keep the approved floor plan, training record and incident chronology.",
-      "contrast": "A visitor’s injury, a broken robot and damage to the house can fall under different terms. The UK household example gives a GBP 5,000 limit for sudden damage to the home or belongings.",
+      "contrast": "Posevo offers proof with limits on request before signing. It also says customers can remain liable for damage attributable to them. A certificate alone cannot settle who would pay in this example. In a UK household example, a GBP 5,000 limit concerns sudden damage to the home or belongings.",
       "events": [
         "elite",
         "nebraska",
@@ -1574,7 +1629,8 @@
         "robozin",
         "juzhibao",
         "sunshine-fujian",
-        "ccic-fujian"
+        "ccic-fujian",
+        "posevo"
       ],
       "refs": [
         "g1",
@@ -1590,7 +1646,9 @@
         "jzb-products",
         "jzb-faq",
         "sunshine-fujian",
-        "ccic-fujian"
+        "ccic-fujian",
+        "posevo",
+        "posevo-price"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or property damage"
@@ -1657,7 +1715,7 @@
       "impact": "Supervision, control authority, training requirements and permitted territory may all change.",
       "question": "Which modes and operators are authorised? Ask what happens after a signal loss, a client takeover or a move to a new country.",
       "control": "Record the approved operating conditions, handover, stop test, communication loss procedure and actual mode at the time.",
-      "contrast": "One event operator specifies non-autonomous demonstrations. A separate trial programme describes selectable protection. Neither establishes cover for this change.",
+      "contrast": "An unpowered display, a staffed demonstration and autonomous use can involve different terms. EmplifAI distinguishes the first two. Posevo describes operator control throughout a public event.",
       "events": [
         "durham",
         "flight72"
@@ -1666,13 +1724,18 @@
         "toneart",
         "sompo",
         "ping-an",
-        "clearai"
+        "clearai",
+        "emplifai",
+        "posevo"
       ],
       "refs": [
         "spot",
         "g1",
         "go2-spec",
-        "robo-bao-solutions"
+        "robo-bao-solutions",
+        "posevo",
+        "emplifai",
+        "emplifai-2025"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or uncontrolled movement"
@@ -1979,7 +2042,8 @@
       "clearai": "The operator states no renter excess for normal-use breakage. Check an unassisted fall in writing.",
       "robo-renta": "A protection fee is listed. The operator determines the terms for the chosen use at quotation.",
       "rocco": "An operator and public liability are included. Ask whether physical damage to the robot itself is insured.",
-      "robozin": "A fall during a choreographed routine needs a specific answer on equipment damage and who bears the excess."
+      "robozin": "A fall during a choreographed routine needs a specific answer on equipment damage and who bears the excess.",
+      "posevo": "Electronics cover is listed. Ask for the clause on a fall without external impact."
     },
     "people": {
       "hiyu": "Operating liability is included. Check the venue and injury limit.",
@@ -1994,7 +2058,9 @@
       "clearai": "Equipment breakage terms do not identify a visitor injury limit.",
       "robo-renta": "The published fee leaves visitor liability unresolved.",
       "rocco": "Public liability and venue paperwork are listed. Verify the insured parties, site, dates, exclusions and limit.",
-      "robozin": "An insurance inclusion is listed, but the liability limit and scope for guests need confirmation."
+      "robozin": "An insurance inclusion is listed, but the liability limit and scope for guests need confirmation.",
+      "posevo": "The operator can provide proof before contracting. Check who is insured, residual client liability and any venue endorsement.",
+      "emplifai": "The company bears the premium for an unpowered display. The injury limit for a live demonstration is unknown."
     },
     "transit": {
       "abra": "Transport and insurance appear in the quote. Transit cover is unverified.",
@@ -2003,7 +2069,8 @@
       "clearai": "The delivery and insurance lines are separate. Ask when custody changes.",
       "robo-renta": "Packing and shipping have their own charge. Transit protection remains unverified.",
       "mcm-delivery": "Local delivery is described as insured. Confirm the point of handover during unloading and if cover continues to installation.",
-      "robozin": "The package lists both transport and insurance. Check whether damage in transit is included."
+      "robozin": "The package lists both transport and insurance. Check whether damage in transit is included.",
+      "emplifai": "Delivery is a separate charge. Ask which party is responsible between the carrier’s arrival and the display."
     },
     "interruption": {
       "lease": "Covered repairs are described. The deadline for a replacement is unclear.",
@@ -2017,7 +2084,9 @@
       "clearai": "A first-day engineer is required. Check who can operate the robot afterwards.",
       "robo-renta": "Ask if the protection changes when the renter takes over from event staff.",
       "rocco": "A trained operator controls Rocco throughout. Ask before changing the control mode.",
-      "robozin": "The operator plans choreography and a perimeter. Confirm whether any autonomous mode is allowed."
+      "robozin": "The operator plans choreography and a perimeter. Confirm whether any autonomous mode is allowed.",
+      "posevo": "A trained operator remains in control. Posevo rules out autonomous movement through crowds. Check any change in use.",
+      "emplifai": "The operator describes the insurance cost for a static display. Ask for written terms before powering up the G1."
     },
     "update": {
       "ping-an": "Reported data leakage protection leaves physical damage from a software update unresolved.",
