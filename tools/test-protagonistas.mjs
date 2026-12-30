@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { checkPortrait } from './protagonistas-photo.mjs';
 import { validateInterviews } from './protagonistas-model.mjs';
 import { interviewPath, interviews, interviewUrls, sectionPath } from './protagonistas-view.mjs';
 
@@ -32,6 +33,7 @@ test('each interview keeps the byline, original photo, complete answers and work
     assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'), 'https://whyhumanoid.com' + path);
     assert.ok(!doc.querySelector('meta[name=robots]'));
     assert.equal(doc.querySelector('h1').textContent, r.title);
+    assert.ok(doc.querySelector('title').textContent.includes(r.topic));
     assert.equal(doc.querySelector('.pi-name strong').textContent, r.name);
     assert.equal(doc.querySelector('.pi-feature img').getAttribute('src'), '/assets/protagonistas/' + r.photo.file);
     assert.equal(doc.querySelector('.pi-feature figcaption').textContent, r.photo.credit);
@@ -71,5 +73,17 @@ test('reject duplicate addresses, incomplete answers, hidden notes and unsafe so
     const item = structuredClone(original);
     edit(item);
     assert.throws(() => check([item]), /Invalid interview/);
+  }
+});
+
+test('portraits match their dimensions and reject EXIF, comments and damaged files', () => {
+  const { photo } = rows.find(r => r.slug === 'david-alonso-udit');
+  const bytes = readFileSync(new URL('../assets/protagonistas/' + photo.file, import.meta.url));
+  checkPortrait(photo, bytes);
+  assert.throws(() => checkPortrait({ ...photo, width: 10 }, bytes), /dimensions/);
+  assert.throws(() => checkPortrait(photo, bytes.subarray(0, 16)), /invalid JPEG/);
+  for (const type of [0xe1, 0xed, 0xfe]) {
+    const tagged = Buffer.concat([bytes.subarray(0, 2), Buffer.from([255, type, 0, 6]), Buffer.from('Exif'), bytes.subarray(2)]);
+    assert.throws(() => checkPortrait(photo, tagged), /metadata/);
   }
 });

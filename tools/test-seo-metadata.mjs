@@ -210,7 +210,7 @@ test('interview metadata describes the visible speaker, publication, photo and l
     const body = fragment(main(p.html));
     assert.equal(a.about.name, body.querySelector('.pi-name strong').textContent);
     assert.equal(a.image, SITE + body.querySelector('.pi-feature img').getAttribute('src'));
-    assert.deepEqual(a.citation, [...body.querySelectorAll('.pi-context li a')].map((x) => x.getAttribute('href')));
+    assert.deepEqual(a.citation ?? [], [...body.querySelectorAll('.pi-context li a')].map((x) => x.getAttribute('href')));
   }
 });
 

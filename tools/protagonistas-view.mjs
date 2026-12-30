@@ -1,6 +1,8 @@
 // Approved English interviews only. Drafts, correspondence and permissions stay outside Git.
 import { readFileSync, statSync } from 'node:fs';
 import { jsonLdScript, organizationRef, websiteRef, SITE_URL } from './structured-data.mjs';
+import { madridToday } from './editorial-model.mjs';
+import { checkPortrait } from './protagonistas-photo.mjs';
 import { validateInterviews } from './protagonistas-model.mjs';
 
 export const sectionPath = '/protagonistas/';
@@ -16,7 +18,14 @@ const sheet = (version) => `<link rel="stylesheet" href="/assets/protagonistas.c
 const intro = 'Meet the people who build robots and their components, integrate them, put them to work and train the next generation of engineers.';
 export function interviews() {
   const rows = JSON.parse(readFileSync(new URL('../editorial/protagonistas.json', import.meta.url), 'utf8'));
-  return validateInterviews(rows, (file) => statSync(new URL('../assets/protagonistas/' + file, import.meta.url), { throwIfNoEntry: false })?.isFile());
+  const path = file => new URL('../assets/protagonistas/' + file, import.meta.url);
+  const approved = validateInterviews(rows, (file) => statSync(path(file), { throwIfNoEntry: false })?.isFile());
+  const today = madridToday();
+  for (const r of approved) {
+    if (r.published > today) throw new Error('Future interviews must stay outside the public repository');
+    checkPortrait(r.photo, readFileSync(path(r.photo.file)));
+  }
+  return approved;
 }
 export const interviewUrls = () => [sectionPath, ...interviews().map(interviewPath)];
 
@@ -80,7 +89,7 @@ function articleData(r) {
     url: SITE_URL + interviewPath(r), image: SITE_URL + photoPath(r),
     publisher: organizationRef(), isPartOf: websiteRef(),
     about: { '@type': 'Person', name: r.name, affiliation: { '@type': 'Organization', name: r.organisation } },
-    citation: r.links.map((x) => x.url),
+    ...(r.links.length ? { citation: r.links.map((x) => x.url) } : {}),
   });
 }
 
@@ -95,7 +104,7 @@ export function interviewPages({ page, crumbs, assetVersion }) {
   </header>
   ${rows.map((r, i) => cover(r, i > 0)).join('\n  ')}
   <aside class="pi-pitch"><h2>Who should we interview next?</h2>
-    <p>Tell us about a robot, the job it was meant to do and who saw what happened. We interview people by email and publish in English. Please share only public information. We ask for permission before quoting a reply or using a photo.</p>
+    <p>Use “Protagonistas” as the subject. Tell us about a robot, the job it was meant to do and who saw what happened. We interview people by email and publish in English. Please share only public information. We ask for permission before quoting a reply or using a photo.</p>
     <a class="pi-go" href="/contact/">Suggest an interview <span aria-hidden="true">→</span></a>
   </aside>
 </div>`;
@@ -104,7 +113,7 @@ export function interviewPages({ page, crumbs, assetVersion }) {
     const path = interviewPath(r);
     const trail = crumbs([['/', 'whyhumanoid'], [sectionPath, 'Protagonistas'], [null, r.name]]);
     files.set(path.slice(1) + 'index.html', page({
-      title: `${r.name} on ${r.topic.toLowerCase()} · Protagonistas · whyhumanoid`,
+      title: `${r.name} · ${r.topic} · Protagonistas · whyhumanoid`,
       description: r.summary, path, type: 'article', head: head + articleData(r) + '\n',
       body: trail + '\n' + interview(r),
     }));
