@@ -111,6 +111,44 @@
     price:['Annual premium ($)',0,100000,0.01],fee:['Illustrative fee (%)',0,100,0.1],service:['Variable cost per robot ($)',0,100000,0.01],fixed:['Annual fixed cost ($)',0,100000000,1]
   };
   const covers={collision:'Collision',comprehensive:'Comprehensive',bodily:'Bodily injury',property:'Property liability'};
+  // This grid is a fixed experiment. It does not feed the editable estimates.
+  function twoFactor(d){
+    const working=inputs(d,1);
+    const h=d.segments.find(r=>r.id==='humanoid');
+    const prices=h.usd;
+    const shares=h.take.map(pair=>pair[1]);
+    return shares.flatMap(paidPct=>prices.map(usdPerUnit=>{
+      const groups=working.map(r=>r.id==='humanoid'?{...r,take35:paidPct,price:usdPerUnit}:r);
+      const result=estimate(groups,2035);
+      const row=result.rows.find(r=>r.id==='humanoid');
+      return {paidPct,usdPerUnit,humanoidUsd:row.premium,allSegmentsUsd:result.premium};
+    }));
+  }
+  function evidenceCsv(d){
+    const {usProgramme:u,korea:k,ningbo:n}=d.observations;
+    const idx=['source','market','period','measure','unit','value','definition'];
+    const rows=[idx];
+    const yr=u.fromYear+' to '+u.toYear;
+    const add=(y,m,unit,v,note)=>rows.push([u.sources[0],'US',y,m,unit,v,note]);
+    add(yr,'programme sample','companies',u.companies,'Companies with records, including applications or quotes');
+    u.comparison.forEach((y,i)=>{
+      add(y,'aggregate liability limit','USD million',u.limitsUsdM[i],'Deployed limit, not premium');
+      add(y,'liability premium per dollar of revenue','2022 = 100',u.premiumPerRevenueIndex[i],'Indexed ratio, not dollars per machine');
+      add(y,'median policy rate','2022 = 100',u.medianPolicyRateIndex[i],'Index computed from the reported percentage change');
+    });
+    for(const r of u.priceIndex){
+      add(yr,r.label,'AMR = 100',r.value,r.upper?'Lower end of reported range':'Relative pricing in one programme');
+      if(r.upper)add(yr,r.label,'AMR = 100',r.upper,'Upper end of reported range');
+    }
+    add(yr,'cyber incidents','percent of loss dollars',u.cyberLossDollarsPct,'Share of loss amounts in programme');
+    add(yr,'injury to the public','percent of loss dollars',u.publicInjuryLossDollarsPct,'Share of loss amounts in programme');
+    add(yr,'ever reported an incident','percent of companies',u.companiesEverReportingPct,'Across reporting period, not annual frequency');
+    rows.push([k.source,'South Korea',k.effectiveText,'effective text','legal provision','Article 24-3',k.scope]);
+    for(const [measure,unit,value] of [['rate ceiling','percent',n.maxRatePct],['support ceiling','percent of premium',n.subsidyCeilingPct],['absolute cap','CNY',n.subsidyCapCny]]){
+      rows.push([n.source,'Ningbo, China',n.start+' to '+n.end,measure,unit,value,n.scope]);
+    }
+    return rows.map(row=>row.map(item=>typeof item==='number'?String(item):'"'+String(item).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+  }
   const exportsFor = (d,custom,v,c) => ({
     ...d,definitions:{
       year:'Year-end active stock at 2030 to 2035. Annualised premium run rate, not earned revenue.',
@@ -128,6 +166,7 @@
       stress:'Claims per 100 insured robot-years × mean paid / 100, plus expenses. Shock is a single additional payment. Hypothetical.',
       channel:'Accounts × robots per account × conversion / 100 × price × fee / 100, before service and fixed costs. Hypothetical.'
     },
+    twoFactor2035:{note:'Published working fleet only. Vary the humanoid share with a separate premium and its annual price together. No probability weights. USD at 2025 prices.',rows:twoFactor(d)},
     oneFactor2035:{note:'Only the indicated input changes. Values follow the order of cases. Other inputs stay at Working. Amounts are year-end annualised USD at 2025 prices.',rows:sensitivity(d)},
     presets:d.cases.map((name,i)=>({name,inputs:inputs(d,i),annual:series(inputs(d,i)),growth:growth(inputs(d,i))})),
     custom:{inputs:custom,annual:series(custom),growth:growth(custom)},stress:{inputs:v,results:stress(v)},channel:{inputs:c,results:economics(c)}
@@ -171,7 +210,7 @@
     return rows.map(row=>row.map(item=>typeof item==='number'?String(item):'"'+String(item).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   }
   const api={sensitivity,growth,motorCsv,number,compact,usd,pct,diff,pure,motor,inputs,volume,line,estimate,years,series,driver,
-    example,stress,channel,economics,assumptions,lossFields,salesFields,covers,exportsFor,csv};
+    example,stress,channel,economics,assumptions,lossFields,salesFields,covers,exportsFor,csv,twoFactor,evidenceCsv};
   if(typeof document==='undefined'){
     globalThis.whyhumanoidMarket=Object.freeze(api);
     return;
@@ -299,17 +338,18 @@
     reset();
   }
   function save(kind){
-    if(bad.size&&kind!=='motor')return;
+    if(bad.size&&kind!=='motor'&&kind!=='evidence')return;
     const rows=kind!=='json';
-    const contents=kind==='motor'?motorCsv(d):rows?csv(d,custom):JSON.stringify(exportsFor(d,custom,readFields('loss'),readFields('sales')),null,2)+'\n';
+    const contents=kind==='motor'?motorCsv(d):kind==='evidence'?evidenceCsv(d):rows?csv(d,custom):JSON.stringify(exportsFor(d,custom,readFields('loss'),readFields('sales')),null,2)+'\n';
     const url=URL.createObjectURL(new Blob([contents],{type:(rows?'text/csv':'application/json')+';charset=utf-8'}));
     const a=document.createElement('a');
     a.href=url;
-    a.download=kind==='motor'?'whyhumanoid-motor-evidence-'+d.date+'.csv':'whyhumanoid-robot-insurance-market-'+d.date+'.'+kind;
+    a.download=kind==='motor'?'whyhumanoid-motor-evidence-'+d.date+'.csv':kind==='evidence'?'whyhumanoid-robot-evidence-'+d.date+'.csv':'whyhumanoid-robot-insurance-market-'+d.date+'.'+kind;
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   el('motor-csv').addEventListener('click',()=>save('motor'));
+  el('evidence-csv').addEventListener('click',()=>save('evidence'));
   for(const id of controls)el(id).addEventListener('click',()=>save(id.endsWith('csv')?'csv':'json'));
   el('cover').addEventListener('change',claims);
   startCase();claims();

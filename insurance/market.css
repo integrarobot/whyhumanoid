@@ -228,3 +228,19 @@
 .mr-shift>div:last-child{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;gap:10px;font-size:14px;margin-top:3px}
 .mr-shift>div:last-child span:last-child{text-align:right}
 .mr-shift .mr-bar{height:13px}
+
+#market-size .mr-field{margin:40px 0 0;padding-top:32px;border-top:1px solid var(--edge)}
+#market-size .mr-field h3{margin-top:12px}
+#market-size .mr-index-row{margin:18px 0;display:grid;grid-template-columns:1fr max-content;gap:6px 12px;align-items:end;font-size:15px;line-height:1.35}
+.mr-index-row b{font-variant-numeric:tabular-nums;font-weight:600}
+.mr-index-row .mr-bar{grid-column:1/-1;height:12px}
+.mr-index figcaption small{display:block;margin-top:3px}
+#market-size .mr-matrix tbody tr:last-child{color:inherit}
+#market-size .mr-matrix td{font-variant-numeric:tabular-nums}
+#market-size .mr-matrix strong{color:var(--amber);font-size:1.12em}
+@media(max-width:480px){
+ #market-size .mr-index-row{gap:6px 8px;font-size:14px}
+ #market-size .mr-matrix :is(td,th){padding-right:3px;letter-spacing:0}
+ #market-size .mr-matrix tbody th{font-size:13px}
+ #market-size .mr-matrix table{width:100%;font-size:13px}
+}

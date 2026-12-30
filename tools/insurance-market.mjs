@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import '../insurance/market.js';
 
-const {sensitivity,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
+const {sensitivity,twoFactor,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
   example,stress,channel,economics,assumptions,lossFields,salesFields,covers}=globalThis.whyhumanoidMarket;
 const data=JSON.parse(readFileSync(new URL('./insurance-market.json',import.meta.url),'utf8'));
 
@@ -41,6 +41,16 @@ export function checkMarket(d,asOf){
     });
     for(const a of series(groups))assert(a.premium>0 && a.paid>0 && Number.isFinite(a.premium));
   });
+  const {usProgramme:u,korea:k,ningbo:n}=d.observations;
+  assert.equal(d.version,2);
+  assert(u.sources.length===2 && [...u.sources,k.source,n.source].every(id=>refs.has(id)));
+  assert(Number.isInteger(u.companies)&&u.companies>0&&u.fromYear<=u.comparison[0]&&u.toYear===u.comparison[1]);
+  assert([u.limitsUsdM,u.premiumPerRevenueIndex,u.medianPolicyRateIndex].every(v=>v.length===2&&v.every(x=>Number.isFinite(x)&&x>0)));
+  assert(u.premiumPerRevenueIndex[0]===100&&u.medianPolicyRateIndex[0]===100);
+  assert(u.priceIndex.filter(r=>r.value===100&&r.label.includes('AMR')).length===1);
+  assert(u.priceIndex.every(r=>r.label&&Number.isFinite(r.value)&&r.value>0&&(!('upper' in r)||(Number.isFinite(r.upper)&&r.upper>r.value))));
+  assert([u.companiesEverReportingPct,u.publicInjuryLossDollarsPct,u.cyberLossDollarsPct,n.maxRatePct,n.subsidyCeilingPct].every(x=>Number.isFinite(x)&&x>0&&x<=100));
+  assert(n.start<=n.end&&n.subsidyCapCny>0&&k.effectiveText<=asOf);
   const {world,spain,usWritten,usPaid,esMix2024}=d.motor;
   assert.equal(world.at(-1).year,d.baseYear);
   for(const w of world)assert(refs.has(w.source)&&w.commercial>0&&w.personal>0);
@@ -115,7 +125,7 @@ export function buildMarket({date,esc:E,link,label,records}){
     ${kpi('2035 · without humanoids',usd(impact.withoutHumanoids),'Same assumptions for the other four groups')}
   </div>
   <p class="mr-note">The slow and expansion cases reach ${usd(scenarios[0].at(-1).premium)} and ${usd(scenarios[2].at(-1).premium)} in 2035. They combine different adoption, price and equipment lives. They carry no probability weights and set no statistical bounds.</p>
-  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-evidence">02 Evidence</a><a href="#motor">03 Motor</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
+  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
   const sourceTable=table('Year-end stock or annual sales · 2025 inputs',['Segment','Starting point','Measure','Source'],
     d.segments.map(g=>[E(g.label),n(g.base),g.metric==='stock'?'Active / installed':g.metric==='sales'?'Reported sales ≈':'Estimated shipments ≈',link(d.sources.find(r=>r.id===g.source).url,({industrial:'IFR',humanoid:'Omdia',consumer:'IFR',logistics:'IFR',surgery:'Intuitive'})[g.id])]));
   const assumptionsTables=d.segments.map((g,i)=>details(E(g.long)+' · assumptions by case',`<p>${E(g.cover)}</p><p>${E(g.reason)}</p>
@@ -136,6 +146,7 @@ export function buildMarket({date,esc:E,link,label,records}){
     <p>Move just one assumption between its slow and expansion settings. The largest swing comes from 2035 humanoid shipments. With every other input at the working level, this changes total premiums from ${usd(swing[0].amounts[0])} to ${usd(swing[0].amounts[2])}.</p>
     <p>Humanoids beat industrial robots in 2035 only if their paid share exceeds <b>${pct(pivot)}</b> at the working fleet sizes and prices. The working assumption is ${h.take}%. A renewal survey could change this conclusion even if shipment projections hold.</p>
     <small>Fixed comparison against the published working case. The five largest changes are ranked by the span between endpoints. The endpoints reflect chosen inputs. The changes have no probability weights and cannot be added together.</small>
+    <div class="mr-refs"><a href="#market-thresholds">Compare nine price and uptake combinations ↓</a></div>
     </div><figure class="mr-panel mr-swing"><figcaption>One assumption at a time <small>2035 annual premiums · centre line at ${usd(p1.premium)}</small></figcaption>
     ${swing.map(r=>{
       const g=d.segments.find(v=>v.id===r.id),a=50*(p1.premium-r.amounts[0])/reach,b=50*(r.amounts[2]-p1.premium)/reach;
@@ -143,6 +154,16 @@ export function buildMarket({date,esc:E,link,label,records}){
         <div><span>${usd(r.amounts[0])}</span><svg class="mr-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="8" class="mr-track"/><rect x="${50-a}" width="${a}" height="8" class="mr-second"/><rect x="50" width="${b}" height="8" class="mr-fill"/><line x1="50" y1="0" x2="50" y2="8"/></svg><span>${usd(r.amounts[2])}</span></div></div>`;
     }).join('')}
     <small>Left and right labels are resulting market sizes. The bars show their distance from the same reference.</small></figure></div>`;
+  const grid=twoFactor(d);
+  const hm=d.segments.find(r=>r.id==='humanoid');
+  const matrix=table('2035 · total annualised premiums, USD millions',['Paid share',...hm.usd.map(v=>'$'+n(v))],hm.take.map((pair,i)=>
+    [pair[1]+'%',...grid.slice(i*3,i*3+3).map((cell,j)=>i===1&&j===1?'<strong>'+n(cell.allSegmentsUsd/1e6)+'</strong>':n(cell.allSegmentsUsd/1e6))]),'mr-short mr-matrix');
+  const joint=`<div class="mr-halves mr-notes mr-focus" id="market-thresholds">
+   <div><h4>What if adoption and price both fall?</h4>
+    <p>Keep the working fleet, including ${compact(h.counted)} humanoids after allowing for overlap. If just ${grid[0].paidPct}% of those humanoids pay ${usd(grid[0].usdPerUnit)} a year, the total for all five segments falls to <b>${usd(grid[0].allSegmentsUsd)}</b>. At the same shipment volume, the result can still fall short of $1bn.</p>
+    <p>At ${usd(h.price)} a year, each percentage point of humanoid take-up changes the total by ${usd(h.counted*h.price/100)}. The next fact to seek is the number of machines paying a distinct renewal premium out of all those still in service.</p>
+   </div><div class="mr-panel"><h4>Two assumptions at a time</h4>
+    ${matrix}<small>Rows show the share of counted humanoids with paid cover. Columns give the price per covered humanoid per year. The centre is the published working case. Other segments stay fixed. Your edits above do not change this table.</small></div></div>`;
   const model=`${chapter('market-model','01','Market model','From machines in use to premiums')}
     <p class="mr-deck">Count active machines once. Estimate the share with a separately priced policy or add-on. Multiply by the annual amount paid per covered unit.</p>
     <p>For a fleet with one policy, allocate its premium across the covered machines only once. A robot covered under general liability with no identifiable extra premium contributes zero here. A renter’s booking fee, a warranty and the insured limit also contribute zero.</p>
@@ -191,7 +212,7 @@ export function buildMarket({date,esc:E,link,label,records}){
     <p><b>Boundary.</b> One incremental package per machine. We exclude general plant, home, motor, product liability, standalone cyber and malpractice policies, broker revenue and reinsurance. No worldwide figure is assigned to standalone drones, agricultural fleets, hospitality, inspection, many medical systems or other unmodelled groups. The result is neither a lower bound nor a measure of every policy exposed to robots.</p>
     <p><b>Why the scenarios differ.</b> Slow assumes short lives, self-insurance and broader policies. Working assumes separate cover is more common on commercial fleets than in homes. Expansion combines wider uptake with longer use and more expensive packages. These inputs can move in opposite directions. A cheap, widely distributed product could generate fewer dollars than the expansion case.</p>`)}
     ${assumptionsTables}
-    ${sensitivityView}
+    ${sensitivityView}${joint}
     <div class="mr-call">
     <h4>What would it take to reach 1% of motor?</h4>
     <p>One per cent of the 2025 motor benchmark is ${usd(T/100)} a year. At $650 per machine it takes ${compact(T/100/650)} paying machines. Even at 100% uptake across the working 2035 counted stock, keeping its segment prices, the model yields ${usd(impact.fullTake)}. Reaching the threshold would require more deployments, higher premiums or additional lines of cover.</p>
@@ -228,6 +249,35 @@ export function buildMarket({date,esc:E,link,label,records}){
     </div>
     <h4 class="mr-sub">What would change the working case?</h4>
     <p>Track three numbers together for each market and use. How many machines are still operating, how many pay a separate premium and what did comparable customers actually pay after renewal? Then test incurred claims against robot-hours, repair bills and time out of service. A higher shipment total alone cannot establish growth in premiums.</p>${more}`;
+  const u=obs.usProgramme, nb=obs.ningbo;
+  const [capThen,capNow]=u.limitsUsdM;
+  const [first,lastYear]=u.comparison;
+  const ceiling=Math.max(...u.priceIndex.map(x=>x.upper??x.value));
+  const indices=u.priceIndex.map(row=>{
+   const tail=(row.upper??row.value)-row.value;
+   return `<div class="mr-index-row"><span>${E(row.label)}</span><b>${row.value}${row.upper?' to '+row.upper:''}</b>${lineBar(100*row.value/ceiling,100*tail/ceiling)}</div>`;
+  }).join('');
+  const fieldEvidence=`<div id="market-field" class="mr-focus mr-field">
+    <div class="eyebrow">Evidence from robotics</div><h3>Insurance limits rose as rates fell</h3>
+    <div class="mr-halves"><div>
+     <p>Koop’s US programme drew on records for ${n(u.companies)} robotics companies over policy years ${u.fromYear} to ${u.toYear}. Its sample includes applications, quotes, policies and claims. A company can enter the sample without buying a policy.</p>
+     <p>From ${first} to ${lastYear}, aggregate liability limits rose from <b>$${capThen}m to $${capNow}m</b>. These figures measure cover available for losses. They tell us little about the premiums the insurer collected.</p>
+     <p>Liability premium per dollar of revenue fell <b>${100-u.premiumPerRevenueIndex[1]}%</b>. The median policy rate fell ${100-u.medianPolicyRateIndex[1]}%. Neither tells us how the price per machine changed.</p>
+     <p>For example, if revenue triples while premium and fleet size stay flat, premium per dollar of revenue falls by two thirds. Each robot still costs the same to insure. We keep the reported rate change outside the model.</p>
+    </div><figure class="mr-panel mr-index"><figcaption>Relative price by application<small>Koop’s US sample · autonomous mobile robot = 100</small></figcaption>
+     ${indices}<small>Index points. The last bar shows the reported range, from ${u.priceIndex.at(-1).value} to ${ceiling}. The values describe one programme. They cannot price a specific robot.</small>
+    </figure></div>
+    ${details('How to read the loss figures',`<p>Koop attributes ${u.cyberLossDollarsPct}% of loss dollars to cyber incidents and ${u.publicInjuryLossDollarsPct}% to cases involving injury to the public. The percentages describe amounts across this programme. A separate ${u.companiesEverReportingPct}% of companies had ever reported an incident. Without robot-years at risk, this gives no annual claim frequency per robot.</p><p>The public summaries do not provide the underlying files or enough detail to control for policy limits, applicant selection, revenue growth and changes in the mix of businesses. Both links describe the same study. ${record('koop','Programme record')}</p>`)}
+    ${refs(...u.sources)}
+    <div class="mr-halves mr-notes"><div>
+     <h4>When the operator must buy cover</h4>
+     <p>South Korea requires operators of safety-certified outdoor mobile robots to obtain liability insurance or mutual cover before operating them. The requirement concerns that defined group. It cannot establish how many warehouse robots or humanoids elsewhere buy a policy.</p>
+     <p>${record('korea-outdoor-liability','Historical group rate')} Check the current terms and whether there is separate cover for damage to the machine.</p>${refs(obs.korea.source)}
+    </div><div><h4>When someone else pays part of the premium</h4>
+     <p>In China, Ningbo’s measures for 2025–27 explore insurance for humanoid deployments. They set a premium-rate ceiling of ${nb.maxRatePct}% for support and envisage subsidies of up to ${nb.subsidyCeilingPct}% of premium, capped at CNY ${n(nb.subsidyCapCny/1e6)} million.</p>
+     <p>These are ceilings. For a hypothetical CNY 10,000 premium qualifying for the full percentage, a buyer would pay CNY ${n(10000*(1-nb.subsidyCeilingPct/100))} after support. The insurer would still receive CNY 10,000. We have no evidence here of a grant to an individual buyer.</p><p>${record('cpic-humanoid','Local product announcement')}</p>${refs(nb.source)}
+    </div></div>
+  </div>`;
   const worldBars=a.world.map(v=>`<div class="mr-series"><span>${v.year}</span>${lineBar(v.personal/10,v.commercial/10)}<b>$${n(v.personal+v.commercial)}bn</b></div>`).join('');
   const motorChapter=`${chapter('motor','03','Motor insurance','What a $995bn market can teach us')}
     <div class="mr-halves"><div><p class="mr-deck">Start with the vehicles on cover, then ask what else each buyer pays for. Liability is widespread. Fewer vehicles carry separate collision cover in the US data below.</p>
@@ -349,12 +399,12 @@ export function buildMarket({date,esc:E,link,label,records}){
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The JSON adds the input data, definitions, source links, cohort calculations and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
-   <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-download-csv">Download scenario data · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
+   <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The robot evidence CSV separates programme data from local rules on liability and subsidies. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The JSON adds the input data, definitions, source links, cohort calculations the two-factor table and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
+   <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-evidence-csv">Robot evidence · CSV</button><button id="mk-download-csv">Scenario data · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
    <p id="mk-export-note" class="mr-status" role="status"></p>
    <p>We distinguish reported results, forecasts by other researchers and our own assumptions. Source dates differ by series. Research reviewed ${label(d.date)}. Unverified private terms and individual operator replies are excluded.</p>
    <div class="mr-sources">${d.sources.map(s=>`<div>${link(s.url,s.label)}<small>${E(s.scope)}</small></div>`).join('')}</div>
    ${more}`;
   return {summary:`${usd(p1.premium)} in 2035? Explore the model →`,
-    html:`<section id="market-size" data-inputs="${E(JSON.stringify(d))}">${lead}${model}${evidence}${motorChapter}${claims}${margin}${economicsPanel}${sources}</section>`};
+    html:`<section id="market-size" data-inputs="${E(JSON.stringify(d))}">${lead}${model}${evidence}${fieldEvidence}${motorChapter}${claims}${margin}${economicsPanel}${sources}</section>`};
 }

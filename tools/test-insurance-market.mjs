@@ -28,6 +28,57 @@ test('both sides of the comparison have dated, attributable units',()=>{
   assert.equal(d.motor.spain.at(-1).earnedEurM,13794);
   assert.equal(d.motor.esMix2024.find(x=>x.cover==='Third-party injury').payouts,33.45);
 });
+
+test('published two-factor experiment holds the working fleet constant',()=>{
+  const {twoFactor}=globalThis.whyhumanoidMarket;
+  const grid=twoFactor(d);
+  assert.equal(grid.length,9);
+  const h=atEnd.rows.find(r=>r.id==='humanoid');
+  const rest=atEnd.premium-h.premium;
+  close(grid[4].allSegmentsUsd,atEnd.premium);
+  assert.equal(Math.round(grid[0].allSegmentsUsd/1e6),876);
+  assert.equal(Math.round(grid[8].allSegmentsUsd/1e6),2341);
+  for(const z of grid){
+    close(z.allSegmentsUsd-z.humanoidUsd,rest);
+    close(z.humanoidUsd,h.counted*(z.paidPct/100)*z.usdPerUnit);
+  }
+  const edited=structuredClone(working);
+  edited[1].price=2;
+  const obj=exportsFor(d,edited,example,channel);
+  assert.deepEqual(obj.twoFactor2035.rows,grid);
+  assert.notEqual(obj.custom.annual.at(-1).premium,grid[4].allSegmentsUsd);
+});
+
+test('robot evidence keeps its own denominator and remains separate from the scenarios',()=>{
+  const {evidenceCsv}=globalThis.whyhumanoidMarket;
+  const u=d.observations.usProgramme;
+  const raw=evidenceCsv(d);
+  assert.equal(raw.trim().split('\r\n').length,22);
+  assert.match(raw,/AMR = 100/);
+  assert.match(raw,/Article 24-3/);
+  assert.match(raw,/2000000/);
+  assert.match(raw,/percent of loss dollars/);
+  assert(!/NaN|undefined|Infinity/.test(raw));
+  assert.equal(u.companies,392);
+  assert.equal(u.premiumPerRevenueIndex[1],31);
+  assert.equal(u.priceIndex.at(-1).upper,700);
+  assert.equal(u.limitsUsdM[1]/u.limitsUsdM[0],7.15);
+  for(const mutate of [
+    x=>x.observations.usProgramme.priceIndex[5].upper=300,
+    x=>x.observations.ningbo.subsidyCeilingPct=120,
+    x=>x.observations.korea.source='missing',
+    x=>x.observations.usProgramme.priceIndex[2].value=60
+  ]){
+    const altered=structuredClone(d);
+    mutate(altered);
+    assert.throws(()=>checkMarket(altered,asOf));
+  }
+  const copy=structuredClone(d);
+  copy.observations.usProgramme.premiumPerRevenueIndex[1]=99;
+  assert.deepEqual(estimate(inputs(copy,1),2035),atEnd);
+  const page=read('insurance/index.html');
+  for(const anchor of ['market-field','market-thresholds','mk-evidence-csv'])assert(page.includes('id="'+anchor+'"'));
+});
 test('rejects duplicate or unsafe evidence, incoherent ratios and impossible assumptions',()=>{
   for(const change of [
     x=>x.sources.push(x.sources[0]),

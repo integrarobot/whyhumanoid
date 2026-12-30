@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "version": 1,
+  "version": 2,
   "baseYear": 2025,
   "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Scenario estimate. Written premium totals remain unobserved.",
   "cases": [
@@ -289,6 +289,76 @@
         8.27
       ],
       "cagr": 30
+    },
+    "usProgramme": {
+      "sources": [
+        "koopnews",
+        "koopreport"
+      ],
+      "companies": 392,
+      "fromYear": 2021,
+      "toYear": 2025,
+      "limitsUsdM": [
+        80,
+        572
+      ],
+      "comparison": [
+        2022,
+        2025
+      ],
+      "premiumPerRevenueIndex": [
+        100,
+        31
+      ],
+      "medianPolicyRateIndex": [
+        100,
+        60
+      ],
+      "priceIndex": [
+        {
+          "label": "Robotics software",
+          "value": 6
+        },
+        {
+          "label": "Drones",
+          "value": 50
+        },
+        {
+          "label": "Mobile robots (AMRs)",
+          "value": 100
+        },
+        {
+          "label": "Robot arms",
+          "value": 172
+        },
+        {
+          "label": "Delivery robots",
+          "value": 191
+        },
+        {
+          "label": "Cleaning, digging or moving loads near people",
+          "value": 360,
+          "upper": 700
+        }
+      ],
+      "cyberLossDollarsPct": 34,
+      "publicInjuryLossDollarsPct": 12,
+      "companiesEverReportingPct": 4,
+      "scope": "US robotics companies in one programme. Includes applications and quotes. Relative pricing, aggregate limits and reported loss shares cannot measure annual insured machine counts."
+    },
+    "korea": {
+      "source": "krdecree",
+      "effectiveText": "2026-12-01",
+      "scope": "Liability insurance or mutual cover before operating a safety-certified outdoor mobile robot."
+    },
+    "ningbo": {
+      "source": "ningbo",
+      "start": "2025-07-05",
+      "end": "2027-12-31",
+      "maxRatePct": 3,
+      "subsidyCeilingPct": 80,
+      "subsidyCapCny": 2000000,
+      "scope": "Municipal policy exploring application insurance for humanoids. Stated ceilings, conditional on eligibility. No proof of a subsidy paid."
     }
   },
   "prices": {
@@ -1043,6 +1113,30 @@
       "label": "Meticulous Research · 2026 outlook",
       "scope": "External model of 2026 and 2036 gross written premiums. Different perimeter.",
       "url": "https://www.meticulousresearch.com/meticulous-next/humanoid-and-industrial-robot-liability-insurance-outlook-2026-2036"
+    },
+    {
+      "id": "koopnews",
+      "label": "Koop · US underwriting sample",
+      "scope": "21 September 2026. Pricing index by use, capacity and losses. 392 firms with applications, quotes, policies or claims in 2021–25.",
+      "url": "https://www.koop.ai/news/robots-are-earning-the-worlds-trust-and-koop-has-the-data-to-prove-it"
+    },
+    {
+      "id": "koopreport",
+      "label": "Koop · report highlights",
+      "scope": "Public summary of the same sample. Liability premium per dollar of revenue, loss mix and restrictions.",
+      "url": "https://www.koop.ai/reports/in-bots-we-trust-report-2026"
+    },
+    {
+      "id": "krdecree",
+      "label": "South Korea · Article 24-3",
+      "scope": "Enforcement Decree of the Intelligent Robots Development and Distribution Promotion Act. Safety-certified outdoor mobile robots.",
+      "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=183081"
+    },
+    {
+      "id": "ningbo",
+      "label": "Ningbo · 2025 municipal measures",
+      "scope": "Section VII and closing provisions. Conditional support for humanoid application insurance. No award or payment implied.",
+      "url": "https://qf.ningbo.gov.cn/qfpt/zxfw/zc/art/2025/art_1548319206.html"
     }
   ]
 }
