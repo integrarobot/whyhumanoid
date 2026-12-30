@@ -9327,6 +9327,40 @@
       "organization_ids": [
         "org_uz_brussel"
       ]
+    },
+    "mfr_kawasaki_heavy_industries_foxconn": {
+      "slugs": [
+        "kawasaki-heavy-industries-foxconn"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_taichung_veterans_general_hospital": {
+      "slugs": [
+        "taichung-veterans-general-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_taichung_veterans_general_hospital"
+      ]
+    },
+    "org_taipei_veterans_general_hospital": {
+      "slugs": [
+        "taipei-veterans-general-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_taipei_veterans_general_hospital"
+      ]
+    },
+    "org_tungs_taichung_metroharbor_hospital": {
+      "slugs": [
+        "tungs-taichung-metroharbor-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_tungs_taichung_metroharbor_hospital"
+      ]
     }
   },
   "other_robots": {
@@ -12535,6 +12569,15 @@
     ],
     "dep_changzhou_first_guidance": [
       "changzhou-first-guidance"
+    ],
+    "dep_nurabot_tc_vgh_taichung": [
+      "nurabot-tc-vgh-taichung"
+    ],
+    "dep_nurabot_tpe_vgh_chemotherapy": [
+      "nurabot-tpe-vgh-chemotherapy"
+    ],
+    "dep_nurabot_tungs_taichung": [
+      "nurabot-tungs-taichung"
     ]
   },
   "software": [

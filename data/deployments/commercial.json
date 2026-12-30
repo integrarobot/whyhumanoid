@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 444,
+  "cases": 447,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -39501,6 +39501,90 @@
    "status": "op",
    "status_detail": "In operation",
    "status_as_of": "2026-03-04",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_nurabot_tc_vgh_taichung",
+   "outcome": null,
+   "path": "/deployments/nurabot-tc-vgh-taichung/",
+   "organisations": [
+    {
+     "id": "org_taichung_veterans_general_hospital",
+     "name": "Taichung Veterans General Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kawasaki Heavy Industries / Foxconn"
+   ],
+   "robots": [
+    "Nurabot"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": "unc",
+   "status_detail": "Operation claimed by the vendor, unconfirmed",
+   "status_as_of": "2025-12-04",
+   "reported_by": "vendor_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_nurabot_tpe_vgh_chemotherapy",
+   "outcome": null,
+   "path": "/deployments/nurabot-tpe-vgh-chemotherapy/",
+   "organisations": [
+    {
+     "id": "org_taipei_veterans_general_hospital",
+     "name": "Taipei Veterans General Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kawasaki Heavy Industries / Foxconn"
+   ],
+   "robots": [
+    "Nurabot"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": "pilot",
+   "status_detail": "Testing or demonstration",
+   "status_as_of": "2026-11-26",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_nurabot_tungs_taichung",
+   "outcome": null,
+   "path": "/deployments/nurabot-tungs-taichung/",
+   "organisations": [
+    {
+     "id": "org_tungs_taichung_metroharbor_hospital",
+     "name": "Tungs' Taichung MetroHarbor Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Kawasaki Heavy Industries / Foxconn"
+   ],
+   "robots": [
+    "Nurabot"
+   ],
+   "countries": [
+    "Taiwan"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-12-07",
    "reported_by": "customer_confirmed",
    "relationship_id": null,
    "commitment": "not_reviewed",

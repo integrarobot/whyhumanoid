@@ -349,8 +349,71 @@ const fieldReports = new Map(Object.entries({
     "Changzhou First People’s Hospital described two humanoids guiding visitors. Its earlier interaction count belongs to the underlying digital system."
   ]
 }));
+// Hospital reports apply only while the recorded sources and status still match.
+const nursingReports = new Map(Object.entries({
+  "nurabot-tc-vgh-taichung": {
+    "status": "Operation claimed by the vendor, unconfirmed",
+    "sources": [
+      [
+        "https://global.kawasaki.com/en/corp/newsroom/news/detail/?f=20250704_7252",
+        "2025-07-04"
+      ],
+      [
+        "https://blogs.nvidia.com/blog/foxconn-smart-hospital-robot/",
+        "2025-05-18"
+      ],
+      [
+        "https://www.foxconn.com/en-us/press-center/events/industry-events/1794",
+        "2025-07-22"
+      ],
+      [
+        "https://inews.setn.com/news/1741578",
+        "2025-10-27"
+      ],
+      [
+        "https://www.honhai.com/zh-tw/press-center/events/csr-events/1924",
+        "2025-12-04"
+      ]
+    ],
+    "task": "Ward deliveries and patient guidance",
+    "note": "During the trial, the hospital’s deputy nursing director described bedside deliveries of wound care kits and patient education materials. Other reports describe medicine and specimen transport, patient guidance and night patrols. Foxconn reported entry into service in December 2025. We found no hospital confirmation of routine use."
+  },
+  "nurabot-tpe-vgh-chemotherapy": {
+    "status": "Testing or demonstration",
+    "sources": [
+      [
+        "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+        "2026-11-26"
+      ]
+    ],
+    "task": "Chemotherapy medication handoff",
+    "note": "Taipei Veterans General Hospital demonstrated how Nurabot linked patient identity and the medication order to a nurse’s confirmation at handoff. A separate FARobot vehicle transported the medicine. The demonstration did not establish routine use or autonomous drug administration."
+  },
+  "nurabot-tungs-taichung": {
+    "status": "In operation",
+    "sources": [
+      [
+        "https://www.foxconn.com/en-us/press-center/events/csr-events/2045",
+        "2026-06-01"
+      ],
+      [
+        "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+        "2026-12-07"
+      ]
+    ],
+    "task": "Nursing support on hospital wards",
+    "note": "Tungs’ Taichung MetroHarbor Hospital confirmed in December 2026 that Nurabot assists nurses on the wards. The hospital assigned deliveries of supplies, medicines and specimens to a separate FARobot mobile robot. The start date of Nurabot’s service remains unknown."
+  }
+}));
+function nursingReport(c) {
+  const report = nursingReports.get(c.slug);
+  if (!report || report.status !== c.status.detail || report.sources.length !== c.sources?.length) return null;
+  return report.sources.every(([url, date]) => c.sources.some((s) => s.url === url && s.date === date)) ? report : null;
+}
 // Source-specific context. A later source or change of status requires a fresh reading.
 const sourceContext = (c) => {
+  const nursing = nursingReport(c);
+  if (nursing) return nursing.note;
   if (c.sources?.length !== 1) return '';
   const [source] = c.sources;
   const report = fieldReports.get(c.slug);
@@ -373,6 +436,8 @@ const sourceContext = (c) => {
 };
 
 function displayedTasks(c) {
+  const nursing = nursingReport(c);
+  if (nursing) return [nursing.task];
   if (c.sources?.length === 1 && c.tasks.length === 1 && c.tasks[0] === 'Task not specified in the sources' && sourceContext(c)) {
     if (fieldReports.has(c.slug)) return [fieldReports.get(c.slug)[3]];
     if (c.slug === 'state-grid-beijing-cigezhuang') return ['Validation and training programme'];
