@@ -2,6 +2,7 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {catalogueSearch, contentSearchHead} from './catalogue-search-view.mjs';
 import {buildResearch} from './insurance-research.mjs';
+import {buildMarket} from './insurance-market.mjs';
 const root=new URL('../',import.meta.url);
 const {date,records,rates,models}=JSON.parse(readFileSync(new URL('tools/insurance-records.json',root),'utf8'));
 const out=new URL('insurance/index.html',root);
@@ -27,12 +28,14 @@ const cost=r=>r.cost|| (r.pricing==='Bundled'?'Included in bundle':'Not disclose
 const options=(k,title)=>`<label>${title}<select id="${k}"><option value="">All ${title.toLowerCase()}</option>${[...new Set(records.flatMap(r=>values(r,k)))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`;
 const logo='<a class="brand" href="https://whyhumanoid.com/"><img width="35" height="35" alt="" src="../assets/whyhumanoid-logo.svg">Why Humanoid?</a>';
 const research=buildResearch({date,records,esc,link,label});
-const tabs=[['directory','Coverage'],['incidents','Claims &amp; incidents'],['history','Robot histories'],['risk','Risk review'],['benchmark','Cost comparison'],['prices','Prices'],['adoption','Popular robots'],['tests','Coverage gaps']];
+const market=buildMarket({date,esc,link,label,records});
+const tabs=[['directory','Coverage'],['market-size','Market size'],['incidents','Claims &amp; incidents'],['history','Robot histories'],['risk','Risk review'],['benchmark','Cost comparison'],['prices','Prices'],['adoption','Popular robots'],['tests','Coverage gaps']];
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robot insurance | Claims, histories, risk and costs | whyhumanoid</title>
-<meta name="description" content="Compare robot insurance, claims, incident reports, recalls and model histories. Review risks and calculate retained loss for a rental, a fleet or a home robot.">
+<title>Robot insurance | Market size, claims, risk and costs | whyhumanoid</title>
+<meta name="description" content="Explore robot insurance market scenarios for 2030 and 2035, motor insurance benchmarks, costs, claims, risk and robot histories. Download the data and test a fleet.">
 <link rel="canonical" href="https://whyhumanoid.com/insurance/">
+<link rel="stylesheet" href="market.css"><script defer src="market.js"></script>
 <link rel="icon" href="../assets/whyhumanoid-logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="insurance.css"><link rel="stylesheet" href="research.css"><script defer src="insurance.js"></script><script defer src="research.js"></script>
@@ -41,7 +44,7 @@ ${contentSearchHead}
 <body><a class="skip" href="#directory">Skip to evidence</a><header>${logo}<nav><a href="https://whyhumanoid.com/research/">Research</a><a href="https://whyhumanoid.com/companies/">Companies</a><a href="#method">Method</a></nav></header>
 ${catalogueSearch()}
 <main><div class="hero"><div><div class="eyebrow">Market research &nbsp; / &nbsp; ${label(date)}</div>
-<h1>Robot <em>insurance</em></h1><p>Who pays when a robot falls, breaks down or injures someone? Compare published terms with real incidents and trace the history of the machines involved.</p><div class="hero-actions"><a class="callout" href="#risk-fall">Review a G1 rental →</a><a href="#benchmark">Compare costs →</a></div></div>
+<h1>Robot <em>insurance</em></h1><p>Who pays when a robot falls, breaks down or injures someone? Compare published terms with real incidents and trace the history of the machines involved.</p><div class="hero-actions"><a class="mr-hero" href="#market-size">${market.summary}</a><a class="callout" href="#risk-fall">Review a G1 rental →</a><a href="#benchmark">Compare costs →</a></div></div>
 <aside><span class="eyebrow">Claim on record &nbsp; / &nbsp; China</span>
 <h2>${research.amount}</h2><p>PICC paid for a damaged camera and parts after a rental robot collided and fell. Would a fall without a collision qualify?</p><div class="refs"><a href="#case-shanghai">Read the claim →</a><a href="#qingtianzu" data-open="qingtianzu">Coverage record →</a></div></aside></div>
 <div class="stats">${[[records.length,'Coverage records'],[research.nClaims+research.nIncidents,'Claims &amp; incidents'],[research.nRecalls,'Recall notices'],[research.nHistories,'Robot histories']].map(([n,l])=>`<div><strong>${n}</strong> ${l}</div>`).join('')}</div>
@@ -59,6 +62,7 @@ ${records.map(r=>`<article id="${r.id}" data-cat="${esc(values(r,'category').joi
 <div class="body"><dl>${field('Robot',r.robot)}${field('Provider or operator',r.company)}${field('Market',r.market)}${field('Evidence',r.type)}${field('Cost',cost(r))}${field('Price basis',r.pricing)}${field('Limit or repair share',r.limit)}${field('Deductible or user share',r.excess)}${field('What the source says',r.scope)}${field('What to verify',r.gap)}</dl>
 <div class="line">${link(r.source,'Source · '+new URL(r.source).hostname.replace(/^www\\./,''))}<small>Checked ${label(r.checked)}${r.validUntil?' · Offer dated through '+label(r.validUntil):''}</small><a class="perma" href="#${r.id}">Record link</a></div>${research.related(r.id)}</div></details></article>`).join('\n')}
 </section>
+${market.html}
 ${research.cases}
 ${research.history}
 ${research.riskView}

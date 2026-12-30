@@ -197,6 +197,7 @@
     show(sections,section);
     for(const link of menu)current(link,link.hash==='#'+section.id);
     let focus=section;
+    if(section.id==='market-size' && target?.matches('.mr-heading,.mr-focus'))focus=target;
     if(target?.tagName==='ARTICLE'){
       if(target.hidden)get('clear').click();
       target.querySelector('details').open=true;
