@@ -269,10 +269,92 @@ ${drawer('What changed', 'Recent reports and updates to existing cases', whatCha
 
 // historyLine: the public latest-update line and coverage label (tools/deployment-updates-view.mjs), or '' without the
 // public history snapshot.
-// Source-specific context for four cases. A later source or change of status requires a fresh reading.
+// Historical field reports keyed by slug, original source, publication date and reported status.
+const fieldReports = new Map(Object.entries({
+  "robic-hnp-toledo": [
+    "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "2026-05-25",
+    "Pilot",
+    "Supervised rehabilitation exercises",
+    "The Toledo hospital evaluated a physical robot in a paediatric study. The programme also included home exercises with a virtual avatar."
+  ],
+  "robic-nino-jesus": [
+    "https://www.aei.gob.es/noticias/robic-robot-social-servicio-rehabilitacion-infantil",
+    "2026-05-25",
+    "Pilot",
+    "Supervised rehabilitation exercises",
+    "Niño Jesús evaluated Robic in a separate patient group within the same research programme as Toledo."
+  ],
+  "robic-gaudem": [
+    "https://www.comunidad.madrid/noticias/2026/08/17/comunidad-madrid-amplia-diez-centros-educativos-robotica-e-ia-reforzar-atencion-temprana-alumnos-necesidades-especiales",
+    "2026-08-17",
+    "Pilot",
+    "School activities with teachers and therapists",
+    "Madrid reported an eight-month pilot at Colegio Gaudem. Its announcement identified nine more schools for a future expansion."
+  ],
+  "juande-cordoba": [
+    "https://hsjdcordoba.es/el-cait-del-hospital-san-juan-de-dios-de-cordoba-incorpora-un-robot-como-apoyo-a-sus-terapias-para-ninos-con-dificultades-neuromotoras/",
+    "2024-06-27",
+    "In operation",
+    "Therapist-led motor exercises",
+    "The Córdoba centre reported that 20 children had interacted with Juande in therapist-led activities."
+  ],
+  "juande-sevilla": [
+    "https://www.sspa.juntadeandalucia.es/agenciadecalidadsanitaria/cait-sjd-sevilla/",
+    "2024-09-23",
+    "In operation",
+    "Motor and cognitive rehabilitation support",
+    "Andalusia’s quality agency documented Juande at the San Juan de Dios early intervention centre in Seville."
+  ],
+  "curro-virgen-rocio": [
+    "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-robot-curro-da-paso-haru-en-el-virgen-del-rocio-para-detectar-senales-sociales-y-emocionales-en",
+    "2023-11-15",
+    "In operation",
+    "Paediatric activity support",
+    "Historical use only. In 2023 the Andalusian Health Service described Curro’s earlier work and announced a planned transition to Haru."
+  ],
+  "ameca-hnf-paderborn": [
+    "https://www.hnf.de/das-hnf/presse/pressemitteilungen/ansicht/artikel/neue-attraktion-im-hnf-humanoider-roboter-ameca.html",
+    "2025-07-22",
+    "In operation",
+    "Visitor conversations",
+    "The Heinz Nixdorf MuseumsForum reported a stationary Ameca that could converse with visitors using ChatGPT."
+  ],
+  "ameca-nuremberg": [
+    "https://www.deutsches-museum.de/en/nuernberg/news?cHash=f56cce393fe14c0729c4501cb9ea5b46&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=491",
+    "2024-07-09",
+    "In operation",
+    "Visitor interaction",
+    "The Deutsches Museum described Ameca joining the Nuremberg exhibition after a guest appearance in 2022."
+  ],
+  "ameca-chm-mountain-view": [
+    "https://computerhistory.org/press-releases/computer-history-museum-unveils-chatbots-decoded-exploring-ai-exhibit/",
+    "2024-11-20",
+    "In operation",
+    "Multilingual visitor interaction",
+    "The Computer History Museum introduced Ameca as part of Chatbots Decoded in Mountain View."
+  ],
+  "pepper-uz-brussel": [
+    "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+    "2020-05-26",
+    "Pilot",
+    "Patient reception",
+    "UZ Brussel tested one Pepper robot under supervision to explain precautions to patients in Dutch and French."
+  ],
+  "changzhou-first-guidance": [
+    "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
+    "2026-03-04",
+    "In operation",
+    "Outpatient guidance",
+    "Changzhou First People’s Hospital described two humanoids guiding visitors. Its earlier interaction count belongs to the underlying digital system."
+  ]
+}));
+// Source-specific context. A later source or change of status requires a fresh reading.
 const sourceContext = (c) => {
   if (c.sources?.length !== 1) return '';
   const [source] = c.sources;
+  const report = fieldReports.get(c.slug);
+  if (report && source.url === report[0] && source.date === report[1] && c.status.detail === report[2]) return report[4];
   switch (c.slug) {
     case 'mimic-audi-ingolstadt-doors':
       return source.date === '2026-12-10' && source.url?.endsWith('/mimic-robotics-black-forest-labs-schielt-auf-roboter-2612-216211.html') && c.status.detail === 'Pilot'
@@ -292,6 +374,7 @@ const sourceContext = (c) => {
 
 function displayedTasks(c) {
   if (c.sources?.length === 1 && c.tasks.length === 1 && c.tasks[0] === 'Task not specified in the sources' && sourceContext(c)) {
+    if (fieldReports.has(c.slug)) return [fieldReports.get(c.slug)[3]];
     if (c.slug === 'state-grid-beijing-cigezhuang') return ['Validation and training programme'];
     if (c.slug === 'state-grid-hangzhou-vr-training') return ['Teleoperated switching practice'];
   }

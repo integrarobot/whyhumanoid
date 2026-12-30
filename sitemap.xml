@@ -699,6 +699,7 @@
   <url><loc>https://whyhumanoid.com/companies/cfb-group/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/champion/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/changhong/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/changzhou-first-peoples-hospital/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chasing/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chef-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chenfeng-group/</loc></url>
@@ -728,9 +729,11 @@
   <url><loc>https://whyhumanoid.com/companies/cognex/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/cognibotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/coherent/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/colegio-gaudem/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/columbia-university/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/stretch-commercial-customer-cohort/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/composites-martiartu/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/computer-history-museum/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/constellation-software/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/contactile/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/cosmicbrain/</loc></url>
@@ -760,6 +763,7 @@
   <url><loc>https://whyhumanoid.com/companies/delta-electronics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/denim-forward/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/dester/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/deutsches-museum/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/dexmate/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/dexory/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/dexterity/</loc></url>
@@ -913,6 +917,7 @@
   <url><loc>https://whyhumanoid.com/companies/heidelberger-druckmaschinen/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/heima/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/heinen-brothers/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/heinz-nixdorf-museumsforum/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hello-robot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/funiu/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/henn-na-hotel/</loc></url>
@@ -938,6 +943,9 @@
   <url><loc>https://whyhumanoid.com/companies/honprecision/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/horiba/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/horizon-robotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/hospital-infantil-universitario-nino-jesus/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/hospital-nacional-de-paraplejicos/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/hospital-universitario-virgen-del-rocio/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/huatian-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/huawei-cloudrobo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/huesker/</loc></url>
@@ -1200,6 +1208,7 @@
   <url><loc>https://whyhumanoid.com/companies/optex-group/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/opw-fluid-transfer-solutions/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/orbbec/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/sjd-spain/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ornua/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/osaro/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/oswego-county/</loc></url>
@@ -1377,6 +1386,7 @@
   <url><loc>https://whyhumanoid.com/companies/socionext/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/sodexo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/softbank-group/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/softbank-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/sonair/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/sony-semiconductor-solutions/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/spg/</loc></url>
@@ -1485,6 +1495,7 @@
   <url><loc>https://whyhumanoid.com/companies/unsupervized/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/unusual-machines/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ups/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/uz-brussel/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/valdres-skog/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/vale/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/valmet/</loc></url>
@@ -3054,6 +3065,17 @@
   <url><loc>https://whyhumanoid.com/deployments/state-grid-ordos-inspection/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/state-grid-beijing-cigezhuang/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/state-grid-hangzhou-vr-training/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/robic-hnp-toledo/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/robic-nino-jesus/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/robic-gaudem/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/juande-cordoba/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/juande-sevilla/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/curro-virgen-rocio/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/ameca-hnf-paderborn/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/ameca-nuremberg/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/ameca-chm-mountain-view/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/pepper-uz-brussel/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/changzhou-first-guidance/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/all-robots/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/humanoids/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/other-robots/</loc></url>

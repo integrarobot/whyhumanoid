@@ -9230,6 +9230,103 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_changzhou_first_peoples_hospital": {
+      "slugs": [
+        "changzhou-first-peoples-hospital"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_changzhou_first_peoples_hospital"
+      ]
+    },
+    "org_colegio_gaudem": {
+      "slugs": [
+        "colegio-gaudem"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_colegio_gaudem"
+      ]
+    },
+    "org_computer_history_museum": {
+      "slugs": [
+        "computer-history-museum"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_computer_history_museum"
+      ]
+    },
+    "org_deutsches_museum": {
+      "slugs": [
+        "deutsches-museum"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_deutsches_museum"
+      ]
+    },
+    "org_heinz_nixdorf_museumsforum": {
+      "slugs": [
+        "heinz-nixdorf-museumsforum"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_heinz_nixdorf_museumsforum"
+      ]
+    },
+    "org_hospital_infantil_universitario_nino_jesus": {
+      "slugs": [
+        "hospital-infantil-universitario-nino-jesus"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hospital_infantil_universitario_nino_jesus"
+      ]
+    },
+    "org_hospital_nacional_de_paraplejicos": {
+      "slugs": [
+        "hospital-nacional-de-paraplejicos"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hospital_nacional_de_paraplejicos"
+      ]
+    },
+    "org_hospital_universitario_virgen_del_rocio": {
+      "slugs": [
+        "hospital-universitario-virgen-del-rocio"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_hospital_universitario_virgen_del_rocio"
+      ]
+    },
+    "org_sjd_spain": {
+      "slugs": [
+        "sjd-spain"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_sjd_spain"
+      ]
+    },
+    "mfr_softbank_robotics": {
+      "slugs": [
+        "softbank-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_uz_brussel": {
+      "slugs": [
+        "uz-brussel"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_uz_brussel"
+      ]
     }
   },
   "other_robots": {
@@ -12405,6 +12502,39 @@
     ],
     "dep_state_grid_hangzhou_vr_training": [
       "state-grid-hangzhou-vr-training"
+    ],
+    "dep_robic_hnp_toledo": [
+      "robic-hnp-toledo"
+    ],
+    "dep_robic_nino_jesus": [
+      "robic-nino-jesus"
+    ],
+    "dep_robic_gaudem": [
+      "robic-gaudem"
+    ],
+    "dep_juande_cordoba": [
+      "juande-cordoba"
+    ],
+    "dep_juande_sevilla": [
+      "juande-sevilla"
+    ],
+    "dep_curro_virgen_rocio": [
+      "curro-virgen-rocio"
+    ],
+    "dep_ameca_hnf_paderborn": [
+      "ameca-hnf-paderborn"
+    ],
+    "dep_ameca_nuremberg": [
+      "ameca-nuremberg"
+    ],
+    "dep_ameca_chm_mountain_view": [
+      "ameca-chm-mountain-view"
+    ],
+    "dep_pepper_uz_brussel": [
+      "pepper-uz-brussel"
+    ],
+    "dep_changzhou_first_guidance": [
+      "changzhou-first-guidance"
     ]
   },
   "software": [

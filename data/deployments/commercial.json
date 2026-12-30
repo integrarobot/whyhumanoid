@@ -2,7 +2,7 @@
  "version": 1,
  "reviewed_on": "2026-12-22",
  "counts": {
-  "cases": 433,
+  "cases": 444,
   "followed": 282,
   "relationships": 226,
   "programmes": 25,
@@ -39208,6 +39208,300 @@
    "status_detail": "Testing or demonstration",
    "status_as_of": "2026-02-09",
    "reported_by": "media_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robic_hnp_toledo",
+   "outcome": null,
+   "path": "/deployments/robic-hnp-toledo/",
+   "organisations": [
+    {
+     "id": "org_hospital_nacional_de_paraplejicos",
+     "name": "Hospital Nacional de Parapléjicos",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Robic (Inrobics platform)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-05-25",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robic_nino_jesus",
+   "outcome": null,
+   "path": "/deployments/robic-nino-jesus/",
+   "organisations": [
+    {
+     "id": "org_hospital_infantil_universitario_nino_jesus",
+     "name": "Hospital Infantil Universitario Niño Jesús",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Robic (Inrobics platform)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-05-25",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_robic_gaudem",
+   "outcome": null,
+   "path": "/deployments/robic-gaudem/",
+   "organisations": [
+    {
+     "id": "org_colegio_gaudem",
+     "name": "Colegio Gaudem",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Robic (Inrobics platform)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2026-08-17",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_juande_cordoba",
+   "outcome": null,
+   "path": "/deployments/juande-cordoba/",
+   "organisations": [
+    {
+     "id": "org_sjd_spain",
+     "name": "Orden Hospitalaria de San Juan de Dios",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Juande (NAO-type robot)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-06-27",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_juande_sevilla",
+   "outcome": null,
+   "path": "/deployments/juande-sevilla/",
+   "organisations": [
+    {
+     "id": "org_sjd_spain",
+     "name": "Orden Hospitalaria de San Juan de Dios",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Juande (local name)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-09-23",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_curro_virgen_rocio",
+   "outcome": null,
+   "path": "/deployments/curro-virgen-rocio/",
+   "organisations": [
+    {
+     "id": "org_hospital_universitario_virgen_del_rocio",
+     "name": "Hospital Universitario Virgen del Rocío",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Curro (historical use)"
+   ],
+   "countries": [
+    "Spain"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2023-11-15",
+   "reported_by": "regulator_reported",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ameca_hnf_paderborn",
+   "outcome": null,
+   "path": "/deployments/ameca-hnf-paderborn/",
+   "organisations": [
+    {
+     "id": "org_heinz_nixdorf_museumsforum",
+     "name": "Heinz Nixdorf MuseumsForum",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Engineered Arts"
+   ],
+   "robots": [
+    "Ameca"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2025-07-22",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ameca_nuremberg",
+   "outcome": null,
+   "path": "/deployments/ameca-nuremberg/",
+   "organisations": [
+    {
+     "id": "org_deutsches_museum",
+     "name": "Deutsches Museum",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Engineered Arts"
+   ],
+   "robots": [
+    "Ameca"
+   ],
+   "countries": [
+    "Germany"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-07-09",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_ameca_chm_mountain_view",
+   "outcome": null,
+   "path": "/deployments/ameca-chm-mountain-view/",
+   "organisations": [
+    {
+     "id": "org_computer_history_museum",
+     "name": "Computer History Museum",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "Engineered Arts"
+   ],
+   "robots": [
+    "Ameca"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2024-11-20",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_pepper_uz_brussel",
+   "outcome": null,
+   "path": "/deployments/pepper-uz-brussel/",
+   "organisations": [
+    {
+     "id": "org_uz_brussel",
+     "name": "UZ Brussel",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [
+    "SoftBank Robotics"
+   ],
+   "robots": [
+    "Pepper"
+   ],
+   "countries": [
+    "Belgium"
+   ],
+   "status": "pilot",
+   "status_detail": "Pilot",
+   "status_as_of": "2020-05-26",
+   "reported_by": "customer_confirmed",
+   "relationship_id": null,
+   "commitment": "not_reviewed",
+   "changes": []
+  },
+  {
+   "case_id": "dep_changzhou_first_guidance",
+   "outcome": null,
+   "path": "/deployments/changzhou-first-guidance/",
+   "organisations": [
+    {
+     "id": "org_changzhou_first_peoples_hospital",
+     "name": "Changzhou First People’s Hospital",
+     "role": "customer_operator"
+    }
+   ],
+   "suppliers": [],
+   "robots": [
+    "Zhenzhen and Ruru (local names)"
+   ],
+   "countries": [
+    "China"
+   ],
+   "status": "op",
+   "status_detail": "In operation",
+   "status_as_of": "2026-03-04",
+   "reported_by": "customer_confirmed",
    "relationship_id": null,
    "commitment": "not_reviewed",
    "changes": []
