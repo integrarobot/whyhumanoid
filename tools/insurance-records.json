@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "records": [
     {
       "id": "wuhan",
@@ -18,7 +18,7 @@
       "scope": "In November 2025 the buyer reported paying just under CNY 5,000 per unit for one year of physical damage protection on two research robots.",
       "gap": "The model was not identified. This is not a G1 rate or a quotation for rentals.",
       "source": "https://news.hubeidaily.net/pc/c_4826533.html",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "automower",
@@ -59,7 +59,7 @@
       "scope": "A Wuhan firm obtained product liability, quality assurance, legal expense and information leakage protections for a G1 in May 2026.",
       "gap": "This is one buyer’s arrangement. A fall by the robot without an external impact is not established as a payable equipment claim.",
       "source": "https://news.hubeidaily.net/mobile/c_5533455.html",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "pepper90",
@@ -79,7 +79,7 @@
       "scope": "Eligible consumer and early developer units after the initial three-year term. Prices include tax. For a qualifying ¥300,000 accident repair, the owner’s share would be ¥150,000.",
       "gap": "Requires the monthly basic plan and timely enrolment. Service interruptions do not extend the subscription. Check current enrolment eligibility.",
       "source": "https://www.softbank.jp/robot/consumer/after37_price/insurance/",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "pepper100",
@@ -99,7 +99,7 @@
       "scope": "The higher tier pays eligible repair costs for ordinary failure and accidental damage caused by negligence. ¥8,800 more per month than Pack 90, including tax.",
       "gap": "Same three-year and basic-plan conditions. No third-party liability established. Previously submitted repairs are outside the pack.",
       "source": "https://www.softbank.jp/robot/consumer/after37_price/insurance/",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "qingtianzu",
@@ -119,7 +119,7 @@
       "scope": "The platform reports buying annual cover for more than 1,000 robots. PICC described a paid claim for camera and component damage when a robot collided and tipped over.",
       "gap": "Per robot, varying with value and use. The April 2026 report describes transit and use risks across this class of policies. A spontaneous fall remains untested.",
       "source": "https://www.jjckb.cn/20260425/329e8e5520314963bda11fc6598dcdec/c.html",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "coverdrone",
@@ -437,7 +437,7 @@
       "scope": "The operator names R+V for injury and property damage at fairs and non-autonomous demonstrations within Europe. Pure financial loss is shown separately at €100,000 per incident.",
       "gap": "Territory is conditional. Verify the event certificate. Autonomous operation and the cost of repairing the unit are unresolved.",
       "source": "https://www.roboticrental.de/insurance-coverage",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "eyegentic",
@@ -552,7 +552,7 @@
       "scope": "The rental guide states that liability insurance during operation is included in all rentals.",
       "gap": "Confirm certificate, permitted activity and own damage for each venue.",
       "source": "https://hiyurobotics.com/blog/guia-alquiler-robots-espana-2026.html",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "abra",
@@ -628,7 +628,7 @@
       "scope": "With maintenance included, normal wear and specified failures are handled without an additional charge.",
       "gap": "Accident and misuse damage are billed separately. The lessee’s insurance position is unknown.",
       "source": "https://www.roboticscenter.ai/leasing",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "ketty",
@@ -685,7 +685,7 @@
       "scope": "The Unitree G1 EDU listing advertises all-risk insurance in the rental package. The advertised instalment combines multiple services.",
       "gap": "Policy wording, insurer, excess, operating damage and third-party liability remain unverified. Confirm whether subletting is permitted.",
       "source": "https://www.rentingtec.com/producto/robot-humanoide-unitree-g1-edu/",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "korea-outdoor-liability",
@@ -785,6 +785,148 @@
       "gap": "Any deductible agreed in the policy applies. The factsheet does not establish a payout for theft or mechanical failure.",
       "source": "https://www.hdi.at/downloads/produktblaetter/factsheet_haushalt_garten.pdf",
       "checked": "2026-12-29"
+    },
+    {
+      "id": "islands-milk",
+      "category": "Agriculture",
+      "market": "Channel Islands",
+      "robot": "Robotic milking systems",
+      "company": "Islands Insurance · NFU Mutual",
+      "type": "Policy wording",
+      "risks": [
+        "Breakdown",
+        "Business interruption"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The June 2022 Farm Select wording lists mechanical and electrical failure and certain supply losses. Separate extensions address damage (pp. 28–29) and loss of income (p. 58). A maintenance agreement is required for the robot.",
+      "gap": "Check which extensions are on the schedule, their limits and the first seven days of cover. This edition does not establish present availability or terms elsewhere.",
+      "source": "https://www.islands.insure/wp-content/uploads/2022/08/Farm-Select-Policy-Wording.pdf#page=28",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "beazley-subsea",
+      "category": "Subsea",
+      "market": "United Kingdom",
+      "robot": "Subsea robots and ROVs",
+      "company": "Beazley Leviathan · London market",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Transit"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "This specialist facility describes physical damage, third-party liability and hull risks for subsea work. It lists deployment, recovery, operation, transport, maintenance and storage.",
+      "gap": "Its severed tether is an illustrative scenario. Verify actual recovery costs, depth restrictions, loss of hire, carrier and local issuing terms.",
+      "source": "https://www.beazley.com/en-001/products/marine-london-market/subsea/",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "munich-subsea",
+      "category": "Subsea",
+      "market": "United Kingdom",
+      "robot": "Underwater ROVs and AUVs",
+      "company": "Munich Re Specialty · Marine Equipment",
+      "type": "Insurance",
+      "risks": [
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The UK team works with brokers on underwater equipment owned or operated by specialist contractors. Worldwide territories can be considered. It lists £20m capacity per vessel and per storage location.",
+      "gap": "Underwriting capacity is not the limit for any given robot. Confirm territory, named perils, retrieval, transit and terms for a lost autonomous unit.",
+      "source": "https://www.munichre.com/specialty/global-markets-uk/en/solutions/marine-equipment-insurance.html",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "intact-subsea",
+      "category": "Subsea",
+      "market": "Ireland",
+      "robot": "Underwater ROVs and AUVs",
+      "company": "Intact Insurance · Maritime Equipment",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Recovery",
+        "Continuing hire"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The Irish product lists physical loss, destruction or damage to owned or hired equipment, wreck removal and liability for continuing hire charges. It explicitly names ROVs and AUVs.",
+      "gap": "Ask when hire charges stop, who must attempt salvage and what evidence is required for a missing unit. A continuing hire bill differs from the operator’s lost revenue.",
+      "source": "https://intactinsurance.ie/maritime-equipment",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "cpic-shanghai",
+      "category": "Mixed fleet",
+      "market": "China",
+      "robot": "Robots at live events",
+      "company": "CPIC P&C Shanghai · Jishizu 机时租",
+      "type": "Reported policy",
+      "risks": [
+        "Events"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "CPIC says it issued policies to the platform on 1 May 2026 and covered more than 100 in-person robot events over the May holiday across several Chinese regions.",
+      "gap": "The announcement gives no premium or claim outcome. The Qingtianzu camera payment involved a different insurer.",
+      "source": "https://sh.cpic.com.cn/c/2026-07-10/1884483.shtml",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "cpic-humanoid",
+      "category": "Humanoid",
+      "market": "China",
+      "robot": "Commercial humanoids",
+      "company": "CPIC P&C Ningbo · Jizhibao 机智保",
+      "type": "Insurance",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Rental"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "CPIC describes protection for damage to the robot, third-party liability and the insured’s other property. The 2025 announcement describes daily, weekly and monthly terms across sales, rental and use.",
+      "gap": "Confirm eligible models, setup and transport, the start and end of cover, limits and the party insured at handover. Short periods do not establish any price.",
+      "source": "https://www.cpic.com.cn/c/2025-11-17/1878326.shtml",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "cpic-hand",
+      "category": "Components",
+      "market": "China",
+      "robot": "Humanoid dexterous hands",
+      "company": "CPIC P&C Beijing · Component insurance",
+      "type": "Reported policy",
+      "risks": [
+        "Damage",
+        "Liability",
+        "Defects"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In September 2026 CPIC reported issuing cover for dexterous hand components. It describes damage during storage or use, including accidents, certain defects and operator error, plus third-party injuries and property damage in use.",
+      "gap": "Check whether replacing the defective part itself is covered, as well as resulting damage, integration with the arm and policy limits. A component policy does not insure the entire robot.",
+      "source": "https://www.cpic.com.cn/c/2026-10-08/1895203.shtml",
+      "checked": "2026-12-30"
     }
   ],
   "rates": [
