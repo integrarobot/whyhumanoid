@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the whyhumanoid master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-29T12:17:12.375Z",
+ "snapshot": "2026-12-30T15:40:19.000Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 76
+  "rows": 86
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 71,
+   "count": 81,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -86,7 +86,17 @@
     "int_invelon",
     "int_leitat",
     "int_luxai",
-    "int_smart_robot_solutions"
+    "int_smart_robot_solutions",
+    "int_furhat",
+    "int_brubotics",
+    "int_zora_bots",
+    "int_umotion",
+    "int_hive_robots",
+    "int_sir_robotics",
+    "int_robotics_center_us",
+    "int_verve_automation_usa",
+    "int_formic",
+    "int_manhattan_associates"
    ]
   },
   {
@@ -119,7 +129,7 @@
    "status": "humanoid",
    "label": "Named project, corroborated",
    "explanation": "A named customer or partner project confirmed by the customer, a partner or a joint announcement. Pilot or proof-of-concept scale unless the sources say more.",
-   "count": 14
+   "count": 17
   },
   {
    "id": "provider_project",
@@ -133,28 +143,28 @@
    "status": "humanoid",
    "label": "Named project, third-party account",
    "explanation": "A third party describes a named application. The operator has not verified continuing use or results in these sources.",
-   "count": 2
+   "count": 3
   },
   {
    "id": "partnership",
    "status": "humanoid",
    "label": "Partnership announced",
    "explanation": "An integration or service partnership or agreement announced by the provider, the manufacturer or both. No named end-customer completion.",
-   "count": 7
+   "count": 9
   },
   {
    "id": "technical",
    "status": "humanoid",
    "label": "Published technical or research work",
    "explanation": "Published documentation, code, lab engineering or a university-confirmed collaboration. Not a customer deployment.",
-   "count": 6
+   "count": 7
   },
   {
    "id": "offering",
    "status": "humanoid",
    "label": "Commercial offering",
    "explanation": "A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project.",
-   "count": 22
+   "count": 25
   },
   {
    "id": "simulation",
@@ -179,11 +189,11 @@
   }
  ],
  "counts": {
-  "providers": 76,
-  "humanoid": 71,
+  "providers": 86,
+  "humanoid": 81,
   "projects": 8,
-  "linked_projects": 69,
-  "capabilities": 105,
+  "linked_projects": 79,
+  "capabilities": 115,
   "tasks": [
    {
     "id": "part_handling",
@@ -203,12 +213,12 @@
    {
     "id": "picking",
     "label": "Picking",
-    "count": 8
+    "count": 9
    },
    {
     "id": "kitting_packing",
     "label": "Kitting, packing and sorting",
-    "count": 8
+    "count": 9
    },
    {
     "id": "assembly",
@@ -228,7 +238,7 @@
    {
     "id": "guidance_reception",
     "label": "Guidance and reception",
-    "count": 5
+    "count": 7
    },
    {
     "id": "data_collection",
@@ -250,29 +260,29 @@
    {
     "id": "lead",
     "label": "Lead or system integration",
-    "count": 19
+    "count": 22
    },
    {
     "id": "oem",
     "label": "OEM-led delivery",
-    "count": 14
+    "count": 15
    },
    {
     "id": "specialist",
     "label": "Specialist",
-    "count": 15
+    "count": 20
    }
   ],
   "regions": [
    {
     "id": "r-europe",
     "label": "Europe (a European country or Europe named)",
-    "count": 32
+    "count": 36
    },
    {
     "id": "r-usa",
     "label": "United States (named)",
-    "count": 11
+    "count": 12
    },
    {
     "id": "r-china",
@@ -309,13 +319,13 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 72,
+  "named_projects": 82,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
     "id": "announced",
     "label": "Announced",
-    "count": 7
+    "count": 11
    },
    {
     "id": "demonstration",
@@ -325,12 +335,12 @@
    {
     "id": "trial",
     "label": "Trial",
-    "count": 19
+    "count": 22
    },
    {
     "id": "pilot",
     "label": "Pilot",
-    "count": 15
+    "count": 18
    },
    {
     "id": "deployment",
@@ -347,17 +357,17 @@
    {
     "id": "integration",
     "label": "System integration",
-    "count": 52
+    "count": 57
    },
    {
     "id": "software",
     "label": "Software and AI",
-    "count": 37
+    "count": 42
    },
    {
     "id": "engineering",
     "label": "Engineering and R&D",
-    "count": 23
+    "count": 24
    },
    {
     "id": "training",
@@ -367,7 +377,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 23
+    "count": 24
    },
    {
     "id": "operations",
@@ -379,7 +389,7 @@
    {
     "id": "assessment",
     "label": "Assessment and selection",
-    "count": 25
+    "count": 26
    },
    {
     "id": "design",
@@ -394,17 +404,17 @@
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 37
+    "count": 38
    },
    {
     "id": "teleoperation",
     "label": "Teleoperation",
-    "count": 29
+    "count": 30
    },
    {
     "id": "pilots",
     "label": "Pilots and proofs of concept",
-    "count": 28
+    "count": 30
    },
    {
     "id": "safety",
@@ -419,7 +429,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 40
+    "count": 46
    },
    {
     "id": "operations",
@@ -431,12 +441,12 @@
    {
     "id": "unitree",
     "label": "Unitree (any model)",
-    "count": 29
+    "count": 32
    },
    {
     "id": "unitree-g1",
     "label": "Unitree G1",
-    "count": 24
+    "count": 25
    },
    {
     "id": "unitree-h1",
@@ -456,7 +466,7 @@
    {
     "id": "agility",
     "label": "Agility Robotics Digit",
-    "count": 5
+    "count": 6
    },
    {
     "id": "ubtech",
@@ -481,7 +491,7 @@
    {
     "id": "agibot",
     "label": "AgiBot",
-    "count": 10
+    "count": 11
    },
    {
     "id": "fourier",
@@ -536,34 +546,34 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 23
+    "count": 28
    }
   ],
   "sectors": [
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 41
+    "count": 46
    },
    {
     "id": "logistics",
     "label": "Warehousing and logistics",
-    "count": 33
+    "count": 34
    },
    {
     "id": "research",
     "label": "Research and education",
-    "count": 36
+    "count": 38
    },
    {
     "id": "retail",
     "label": "Retail, hospitality and reception",
-    "count": 17
+    "count": 18
    },
    {
     "id": "healthcare",
     "label": "Healthcare",
-    "count": 4
+    "count": 6
    },
    {
     "id": "events",
@@ -605,7 +615,7 @@
    {
     "id": "germany",
     "label": "Germany",
-    "count": 7
+    "count": 8
    },
    {
     "id": "finland",
@@ -630,7 +640,7 @@
    {
     "id": "italy",
     "label": "Italy",
-    "count": 0
+    "count": 1
    },
    {
     "id": "united-kingdom",
@@ -645,12 +655,12 @@
    {
     "id": "netherlands",
     "label": "Netherlands",
-    "count": 1
+    "count": 2
    },
    {
     "id": "belgium",
     "label": "Belgium",
-    "count": 1
+    "count": 2
    },
    {
     "id": "switzerland",
@@ -675,7 +685,7 @@
    {
     "id": "denmark",
     "label": "Denmark",
-    "count": 0
+    "count": 1
    },
    {
     "id": "norway",
@@ -685,7 +695,7 @@
    {
     "id": "united-states",
     "label": "United States",
-    "count": 10
+    "count": 11
    },
    {
     "id": "canada",
@@ -740,7 +750,7 @@
    {
     "id": "not-established",
     "label": "Not established",
-    "count": 20
+    "count": 25
    }
   ]
  },
@@ -748,61 +758,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 72,
+   "established": 82,
    "unknown": 4
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 58,
-   "unknown": 18
+   "established": 63,
+   "unknown": 23
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 71,
+   "established": 81,
    "unknown": 5
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 54,
-   "unknown": 22
+   "established": 60,
+   "unknown": 26
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 68,
+   "established": 78,
    "unknown": 8
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 52,
-   "unknown": 24
+   "established": 56,
+   "unknown": 30
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 58,
-   "unknown": 18
+   "established": 65,
+   "unknown": 21
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 75,
+   "established": 85,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
-   "established": 13,
+   "established": 23,
    "unknown": 63
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 66,
+   "established": 76,
    "unknown": 10
   }
  ],
@@ -1544,13 +1554,13 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-29T12:17:12.375Z",
+  "exported_at": "2026-12-30T15:40:19.000Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
-  "capabilities": 105,
-  "projects": 69,
+  "capabilities": 115,
+  "projects": 79,
   "linked_to_reviewed": [
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
@@ -9887,7 +9897,8 @@
     "proj_agibot_lingyi_aoi",
     "proj_agibot_longcheer_nanchang",
     "proj_pia_joyson_safety",
-    "proj_pia_siemens_amberg"
+    "proj_pia_siemens_amberg",
+    "proj_sir_agibot_italy"
    ],
    "capabilities": [
     {
@@ -13285,6 +13296,1264 @@
      "UBTECH"
     ]
    }
+  },
+  {
+   "id": "int_furhat",
+   "sheet_row": 77,
+   "name": "Furhat Robotics",
+   "display_name": "Furhat Robotics",
+   "url": "https://www.furhatrobotics.com/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Fraport documents a four-week passenger pilot in spring 2018. It identifies Furhat Robotics and DB Systel as collaborators.",
+   "tags": {
+    "roles": [],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [],
+    "territories": [
+     "germany"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "oem"
+    ],
+    "delivery_documented": [
+     "oem"
+    ],
+    "capability_territories": [
+     "germany"
+    ],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Furhat Robotics",
+    "url": "https://www.furhatrobotics.com/",
+    "description": "Furhat Robotics, co-founded by Samer Al Moubayed, developed a travel assistant with DB Systel. Fraport names both partners in a four-week Terminal 1 test. The robot head provided passenger information. This reference covers dialogue only.",
+    "provider_id": "int_furhat",
+    "canonical_name": "Furhat Robotics",
+    "roles": "OEM-led conversational application development",
+    "evidenced_location": "Stockholm, Sweden",
+    "service_coverage": "Furhat provides an online help centre. Confirm on-site service in Germany.",
+    "humanoid_platforms": "Furhat social robot head",
+    "services": "Answer questions about flights, shops and terminal services in German and English",
+    "sectors": "Passenger services",
+    "humanoid_claim_status": "Explicit platform or application scope: Furhat social robot head",
+    "evidence_stage": "Fraport documents a four-week passenger pilot in spring 2018. It identifies Furhat Robotics and DB Systel as collaborators.",
+    "humanoid_project": "Frankfurt Airport, Terminal 1, passenger information pilot with DB Systel",
+    "software_stack": "Furhat and DB Systel developed a conversational assistant for passenger information.",
+    "teleoperation_and_data": "The operator does not report escalation rates or how many enquiries staff resolved.",
+    "support": "The manufacturer provides a help centre and product documentation. The response time and terms for this site are unknown.",
+    "delivery_model": "Manufacturer and co-developer with DB Systel",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://www.fraport.com/content/dam/fraport-company/documents/konzern/verantwortung/publikationen/geord_nachhaltigkeitsberichte/2018/fraport-nachhaltigkeitsbericht--2018.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/fraport-nachhaltigkeitsbericht--2018.pdf#page=80\nhttps://www.fraport.com/de/newsroom/pressemitteilungen/2019/q2-2019/fraport-und-deutsche-bahn-testen-kuenstliche-intelligenz-am-flug.html\nhttps://www.furhatrobotics.com/use-cases-and-concepts/multilingual-robot-assistant\nhttps://www.furhatrobotics.com/privacy-policy\nhttps://www.furhatrobotics.com/resource-hub\nhttps://www.linkedin.com/company/furhat-robotics\nhttps://www.furhatrobotics.com/post/why-humanoid-robots-need-social-skills",
+    "source_dates": "Fraport 2018 sustainability report, pp. 80-81, and 8 April 2019 account of the earlier trial. Resource hub, support section.",
+    "reviewed_at": "2026-12-30",
+    "verification": "Operator and manufacturer accounts identify one Frankfurt pilot. Do not combine the 2018 results with the revised 2019 system.",
+    "limitations": "Who handled unanswered questions, how many conversations required staff and what support could be provided locally?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Social robot head. No mobile handling task or current airport contract established."
+   },
+   "unknown": [],
+   "sources": [
+    "https://www.fraport.com/content/dam/fraport-company/documents/konzern/verantwortung/publikationen/geord_nachhaltigkeitsberichte/2018/fraport-nachhaltigkeitsbericht--2018.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/fraport-nachhaltigkeitsbericht--2018.pdf#page=80",
+    "https://www.fraport.com/de/newsroom/pressemitteilungen/2019/q2-2019/fraport-und-deutsche-bahn-testen-kuenstliche-intelligenz-am-flug.html",
+    "https://www.furhatrobotics.com/use-cases-and-concepts/multilingual-robot-assistant",
+    "https://www.furhatrobotics.com/privacy-policy",
+    "https://www.furhatrobotics.com/resource-hub",
+    "https://www.linkedin.com/company/furhat-robotics",
+    "https://www.furhatrobotics.com/post/why-humanoid-robots-need-social-skills"
+   ],
+   "projects": [
+    "proj_furhat_db_frankfurt"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_furhat_scope",
+     "provider_id": "int_furhat",
+     "service": "OEM-led conversational application development",
+     "task": "Answer questions about flights, shops and terminal services in German and English",
+     "tasks": [],
+     "platform": "Furhat social robot head",
+     "service_territory": "Frankfurt Airport pilot. Confirm local maintenance coverage in Germany.",
+     "delivery": "OEM-led conversational application development",
+     "delivery_kind": "oem",
+     "interfaces": "Spoken passenger queries and projected facial expressions",
+     "support": "Site-specific support terms were not established in the airport account.",
+     "evidence_stage": "partner_documented",
+     "statement": "Fraport identifies both Furhat Robotics and DB Systel in a Terminal 1 test. Travellers could ask for information in German and English.",
+     "source": {
+      "url": "https://www.fraport.com/content/dam/fraport-company/documents/konzern/verantwortung/publikationen/geord_nachhaltigkeitsberichte/2018/fraport-nachhaltigkeitsbericht--2018.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/fraport-nachhaltigkeitsbericht--2018.pdf#page=80",
+      "locator": "Fraport, Nachhaltigkeitsbericht 2018, pp. 80-81"
+     },
+     "checked_at": "2026-12-30",
+     "limitations": "Who handled unanswered questions, how many conversations required staff and what support could be provided locally?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_furhat_db_frankfurt",
+     "task_status": "documented",
+     "territories": [
+      "germany"
+     ],
+     "platforms": [],
+     "services": [
+      "software"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_brubotics",
+   "sheet_row": 78,
+   "name": "BruBotics (VUB)",
+   "display_name": "BruBotics",
+   "url": "https://www.brubotics.eu/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "Application described by an operator, project partner or public authority",
+   "tags": {
+    "roles": [
+     "software"
+    ],
+    "services": [
+     "pilots"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "research",
+     "healthcare"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "guidance_reception"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "BruBotics (VUB)",
+    "url": "https://www.brubotics.eu/",
+    "description": "The VUB robotics laboratory programmed Pepper for a bilingual hospital reception test and supplied a robot for family video calls.",
+    "provider_id": "int_brubotics",
+    "canonical_name": "BruBotics (VUB)",
+    "roles": "University robotics laboratory and application developer",
+    "evidenced_location": "Brussels, Belgium",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Pepper",
+    "services": "Program bilingual greetings and reminders about infection prevention",
+    "sectors": "Healthcare and residential care research",
+    "humanoid_claim_status": "Explicit platform or application scope: Pepper",
+    "evidence_stage": "Application described by an operator, project partner or public authority",
+    "humanoid_project": "Hof ten Doenberghe · Residential care centre, Hoeilaart (trial)\nUZ Brussel · Outpatient reception, Jette, Brussels (pilot)",
+    "software_stack": "Research collaboration and application programming",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "University robotics laboratory and application developer | Recorded stages: trial, pilot",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://www.brubotics.eu/collaboration/rend\nhttps://www.brubotics.eu/news/overview/pepper-is-nieuwste-bewoner-woonzorgcentrum\nhttps://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+    "source_dates": "Hof ten Doenberghe · Residential care centre, Hoeilaart (2020-04-15) · UZ Brussel · Outpatient reception, Jette, Brussels (2020-05-26) · Sources reviewed 2026-12-29",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Application described by an operator, project partner or public authority.",
+    "limitations": "Open question for BruBotics (VUB): Which functions continued after the pilot and who provided technical support?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Specific Pepper work confirmed by UZ Brussel. BruBotics is a multidisciplinary university research consortium. Commercial integration and support coverage remain unconfirmed."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "support"
+   ],
+   "sources": [
+    "https://www.brubotics.eu/collaboration/rend",
+    "https://www.brubotics.eu/news/overview/pepper-is-nieuwste-bewoner-woonzorgcentrum",
+    "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19"
+   ],
+   "projects": [
+    "proj_pepper_hoeilaart",
+    "proj_pepper_uz_brussel"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_brubotics_scope",
+     "provider_id": "int_brubotics",
+     "service": "University robotics laboratory and application developer",
+     "task": "Program bilingual greetings and reminders about infection prevention",
+     "tasks": [],
+     "platform": "Pepper",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "University robotics laboratory and application developer",
+     "delivery_kind": null,
+     "interfaces": "Research collaboration and application programming",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "customer_documented",
+     "statement": "UZ Brussel credits BruBotics with programming Dutch and French guidance on Pepper.",
+     "source": {
+      "url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+      "locator": "BruBotics (VUB) · Program bilingual Dutch and French visitor guidance in a hospital reception area"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Open question for BruBotics (VUB): Which functions continued after the pilot and who provided technical support?",
+     "delivery_kind_basis": null,
+     "project_id": "proj_pepper_uz_brussel",
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "software"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_zora_bots",
+   "sheet_row": 79,
+   "name": "Zora Bots",
+   "display_name": "Zora Bots",
+   "url": "https://docs.zorabots.be/",
+   "status": "humanoid",
+   "group": "external_project",
+   "basis": "Named work described by a third party, continuing use unconfirmed",
+   "tags": {
+    "roles": [
+     "software"
+    ],
+    "services": [],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "healthcare"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "guidance_reception"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [
+     "specialist"
+    ],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Zora Bots",
+    "url": "https://docs.zorabots.be/",
+    "description": "Zora Bots supplied software for SoftBank Pepper in Belgian hospital reception trials. Focus and WTV identified Tommy Deblieck and Fabrice Goffin as founders in 2017. Current maintenance responsibility is unclear.",
+    "provider_id": "int_zora_bots",
+    "canonical_name": "Zora Bots",
+    "roles": "Social robot application software",
+    "evidenced_location": "Ostend, Belgium (Focus and WTV, 2017)",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Pepper",
+    "services": "Adapt humanoid interaction for hospital reception",
+    "sectors": "Healthcare",
+    "humanoid_claim_status": "Explicit platform or application scope: Pepper",
+    "evidence_stage": "Named work described by a third party, continuing use unconfirmed",
+    "humanoid_project": "CHR Citadelle · Hospital reception, Liège (trial)\nAZ Damiaan · Hospital reception, Ostend (trial)",
+    "software_stack": "Hospital interaction software",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Social robot application software | Recorded stages: trial",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://hrsquare.be/nl/robot-pepper-helpt-aan-het-onthaal-in-az-damiaan-oostende-en-chr-citadelle-luik-2/\nhttps://www.taipeitimes.com/News/biz/archives/2016/06/19/2003648928\nhttps://docs.zorabots.be/\nhttps://fortune.com/2016/06/13/pepper-robot-hospital/\nhttps://www.citadelle.be/sites/default/files/media/documents/2025-07/Citadelle-rapport_annuel-2018.pdf#page=21\nhttps://focus-wtv.be/nieuws/bart-versluys-neemt-kwart-aandelen-zora-bots",
+    "source_dates": "CHR Citadelle · Hospital reception, Liège (2016-06-20) · AZ Damiaan · Hospital reception, Ostend (2016-06-19) · Sources reviewed 2026-12-29 · Fortune (2016-06-13) · CHR Citadelle activity report (October 2018 entry) · Focus and WTV (2017-02-03)",
+    "reviewed_at": "2026-12-30",
+    "verification": "Public-source review. Named work described by a third party, continuing use unconfirmed.",
+    "limitations": "Open question for Zora Bots: Which organisation currently maintains the software and supports installed robots?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "support"
+   ],
+   "sources": [
+    "https://hrsquare.be/nl/robot-pepper-helpt-aan-het-onthaal-in-az-damiaan-oostende-en-chr-citadelle-luik-2/",
+    "https://www.taipeitimes.com/News/biz/archives/2016/06/19/2003648928",
+    "https://docs.zorabots.be/",
+    "https://fortune.com/2016/06/13/pepper-robot-hospital/",
+    "https://www.citadelle.be/sites/default/files/media/documents/2025-07/Citadelle-rapport_annuel-2018.pdf#page=21",
+    "https://focus-wtv.be/nieuws/bart-versluys-neemt-kwart-aandelen-zora-bots"
+   ],
+   "projects": [
+    "proj_pepper_az_damiaan",
+    "proj_pepper_liege"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_zora_bots_scope",
+     "provider_id": "int_zora_bots",
+     "service": "Social robot application software",
+     "task": "Develop hospital reception software for Pepper (2016 offer)",
+     "tasks": [
+      "guidance_reception"
+     ],
+     "platform": "Pepper",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Social robot application software",
+     "delivery_kind": "specialist",
+     "interfaces": "Hospital interaction software",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "offered",
+     "statement": "In June 2016, a Zora Bots spokesperson described a plan to assist hospital reception teams. Current supply and support are unknown.",
+     "source": {
+      "url": "https://fortune.com/2016/06/13/pepper-robot-hospital/",
+      "locator": "Fortune, 13 June 2016, quoting a Zora Bots spokesperson"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Open question for Zora Bots: Which organisation currently maintains the software and supports installed robots?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_pepper_liege",
+     "task_status": "offered",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "software",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_umotion",
+   "sheet_row": 80,
+   "name": "Umotion",
+   "display_name": "Umotion",
+   "url": "https://umotion.ai/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Provider reports delivery of a Unitree G1 EDU to VipaHelda BV. No operational task confirmed.",
+   "tags": {
+    "roles": [
+     "support"
+    ],
+    "services": [
+     "assessment",
+     "support"
+    ],
+    "platforms": [
+     "unitree",
+     "unitree-g1"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "netherlands",
+     "belgium"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [
+     "netherlands",
+     "belgium"
+    ],
+    "capability_platforms": [
+     "unitree",
+     "unitree-g1"
+    ],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Umotion",
+    "url": "https://umotion.ai/",
+    "description": "Umotion supplies Unitree robots and offers operator training and parts in the Benelux. It reports delivering a G1 EDU to VipaHelda, which planned to train the robot itself.",
+    "provider_id": "int_umotion",
+    "canonical_name": "Umotion",
+    "roles": "Equipment supplier and technical support partner",
+    "evidenced_location": "Terschuur, Netherlands",
+    "service_coverage": "Netherlands, Belgium and Luxembourg according to Umotion. Confirm the local maintenance team for each site.",
+    "humanoid_platforms": "Unitree G1 EDU and G1",
+    "services": "Supply humanoid platforms, assess feasibility and train operators",
+    "sectors": "Industrial robotics",
+    "humanoid_claim_status": "Unitree humanoid hardware and support offer",
+    "evidence_stage": "Provider reports delivery of a Unitree G1 EDU to VipaHelda BV. No operational task confirmed.",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Software and systems integration with specialist partners or the customer team",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Umotion offers training, parts and support. It works with specialists or the customer team on maintenance, integration, software and machinery safety.",
+    "delivery_model": "Supply and support, with project-specific integration responsibilities",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://umotion.ai/en/about-us\nhttps://nl.linkedin.com/posts/umotion-bv_umotion-unitree-g1edu-activity-7513949462961090565-zyzw\nhttps://umotion.ai/over-ons\nhttps://umotion.ai/en/news/g1-edu-vipahelda\nhttps://umotion.ai/producten/g1",
+    "source_dates": "Delivery reported 8 October 2026. Other service pages undated.",
+    "reviewed_at": "2026-12-30",
+    "verification": "Two supplier accounts describe the same handover. No customer confirmation of a working application.",
+    "limitations": "Who would sign off the integrated system and cover on-site maintenance for the selected task?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "humanoid_project",
+    "teleoperation_and_data"
+   ],
+   "sources": [
+    "https://umotion.ai/en/about-us",
+    "https://nl.linkedin.com/posts/umotion-bv_umotion-unitree-g1edu-activity-7513949462961090565-zyzw",
+    "https://umotion.ai/over-ons",
+    "https://umotion.ai/en/news/g1-edu-vipahelda",
+    "https://umotion.ai/producten/g1"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_umotion_scope",
+     "provider_id": "int_umotion",
+     "service": "Equipment supplier and technical support partner",
+     "task": "Supply humanoid platforms, assess feasibility and train operators",
+     "tasks": [],
+     "platform": "Unitree G1 EDU and G1",
+     "service_territory": "Netherlands, Belgium and Luxembourg according to Umotion. Confirm the local maintenance team for each site.",
+     "delivery": "Supply and support, with project-specific integration responsibilities",
+     "delivery_kind": "lead",
+     "interfaces": "Software and systems integration with specialist partners or the customer team",
+     "support": "Umotion offers training, parts and support. It works with specialists or the customer team on maintenance, integration, software and machinery safety.",
+     "evidence_stage": "offered",
+     "statement": "Umotion offers equipment, feasibility assessment and training. It describes working with specialist partners or customer teams on integration and maintenance.",
+     "source": {
+      "url": "https://umotion.ai/over-ons",
+      "locator": "Over ons, partner responsibilities and training and service sections"
+     },
+     "checked_at": "2026-12-30",
+     "limitations": "Who would sign off the integrated system and cover on-site maintenance for the selected task?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "offered",
+     "territories": [
+      "netherlands",
+      "belgium"
+     ],
+     "platforms": [
+      "unitree",
+      "unitree-g1"
+     ],
+     "services": [
+      "assessment",
+      "integration",
+      "software",
+      "training",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [
+     {
+      "id": 138,
+      "name": "Unitree G1",
+      "excerpt": null
+     }
+    ],
+    "software": null,
+    "makers": [
+     "Unitree"
+    ]
+   }
+  },
+  {
+   "id": "int_hive_robots",
+   "sheet_row": 81,
+   "name": "HIVE Robots",
+   "display_name": "HIVE Robots",
+   "url": "https://hiverobots.dk/",
+   "status": "humanoid",
+   "group": "corroborated_project",
+   "basis": "The operator confirms testing. AP documents human guidance at the store. Two industrial partnerships remain announcements.",
+   "tags": {
+    "roles": [
+     "integration"
+    ],
+    "services": [
+     "pilots",
+     "support"
+    ],
+    "platforms": [
+     "unitree"
+    ],
+    "sectors": [
+     "manufacturing",
+     "retail"
+    ],
+    "territories": [
+     "denmark"
+    ],
+    "tasks": [
+     "picking"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "lead",
+     "specialist"
+    ],
+    "delivery_documented": [
+     "lead",
+     "specialist"
+    ],
+    "capability_territories": [
+     "denmark"
+    ],
+    "capability_platforms": [
+     "unitree"
+    ],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "HIVE Robots",
+    "url": "https://hiverobots.dk/",
+    "description": "Salling Group confirms that føtex is testing and training a robot with HIVE. AP describes a person using VR controls to position bags of pasta on shelves in Lyngby after closing.",
+    "provider_id": "int_hive_robots",
+    "canonical_name": "HIVE Robots",
+    "roles": "Retail and industrial application integration",
+    "evidenced_location": "Kongens Lyngby, Denmark",
+    "service_coverage": "HIVE reports support through Ricoh in Denmark and the Nordics. Confirm site coverage.",
+    "humanoid_platforms": "Unitree humanoids, exact model unconfirmed at føtex",
+    "services": "Train shelf replenishment with operator demonstrations",
+    "sectors": "Retail and manufacturing",
+    "humanoid_claim_status": "Explicit platform or application scope: Unitree humanoids, exact model unconfirmed at føtex",
+    "evidence_stage": "The operator confirms testing. AP documents human guidance at the store. Two industrial partnerships remain announcements.",
+    "humanoid_project": "føtex (Salling Group) · Lyngby supermarket (pilot)\nDanfoss Power Solutions · Assembly site not disclosed (announced)\nGrundfos · Test location not disclosed (announced)",
+    "software_stack": "HIVE develops software and trains robots. The store trial used a human operator.",
+    "teleoperation_and_data": "AP reports VR glasses and handheld controllers for shelf training in Lyngby.",
+    "support": "HIVE names Ricoh as a service and technical support partner. Local dispatch and restoration times need confirmation.",
+    "delivery_model": "Retail and industrial application integration | Recorded stages: pilot, announced",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://dk.linkedin.com/posts/sallinggroup_k%C3%A6re-robot-i-dag-skal-du-fylde-tomme-hylder-activity-7439303021680926721-QCik\nhttps://hiverobots.dk/news/foetex-co-innovation-partnership\nhttps://www.euronews.com/2026/10/14/denmarks-biggest-retailer-is-training-robots-for-supermarket-night-shifts-when-will-they-b\nhttps://hiverobots.dk/\nhttps://hiverobots.dk/news/danfoss-humanoid-factory-partnership\nhttps://hiverobots.dk/news/grundfos-skills-development-partnership\nhttps://hiverobots.dk/news/ricoh-strategic-service-partnership\nhttps://dk.linkedin.com/company/hive-robots",
+    "source_dates": "føtex (Salling Group) · Lyngby supermarket (2026-10-14) · Danfoss Power Solutions · Assembly site not disclosed (2026-09-01) · Grundfos · Test location not disclosed (2024-12-25) · Sources reviewed 2026-12-30",
+    "reviewed_at": "2026-12-30",
+    "verification": "Salling Group confirms the partnership and training. AP identifies the store and shows how the operator guides the robot. No unattended shift or verified throughput.",
+    "limitations": "How many items per shift were accepted without help, and which local team handled exceptions?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [],
+   "sources": [
+    "https://dk.linkedin.com/posts/sallinggroup_k%C3%A6re-robot-i-dag-skal-du-fylde-tomme-hylder-activity-7439303021680926721-QCik",
+    "https://hiverobots.dk/news/foetex-co-innovation-partnership",
+    "https://www.euronews.com/2026/10/14/denmarks-biggest-retailer-is-training-robots-for-supermarket-night-shifts-when-will-they-b",
+    "https://hiverobots.dk/",
+    "https://hiverobots.dk/news/danfoss-humanoid-factory-partnership",
+    "https://hiverobots.dk/news/grundfos-skills-development-partnership",
+    "https://hiverobots.dk/news/ricoh-strategic-service-partnership",
+    "https://dk.linkedin.com/company/hive-robots"
+   ],
+   "projects": [
+    "proj_fotex_lyngby",
+    "proj_hive_danfoss",
+    "proj_hive_grundfos"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_hive_robots_scope",
+     "provider_id": "int_hive_robots",
+     "service": "Retail and industrial application integration",
+     "task": "Train shelf replenishment with operator demonstrations",
+     "tasks": [
+      "picking"
+     ],
+     "platform": "Unitree humanoids, exact model unconfirmed at føtex",
+     "service_territory": "HIVE reports support through Ricoh in Denmark and the Nordics. Confirm site coverage.",
+     "delivery": "Retail and industrial application integration",
+     "delivery_kind": "lead",
+     "interfaces": "HIVE develops software and trains robots. The store trial used a human operator.",
+     "support": "HIVE names Ricoh as a service and technical support partner. Local dispatch and restoration times need confirmation.",
+     "evidence_stage": "partner_documented",
+     "statement": "Salling Group confirms the training partnership with HIVE at føtex. Human-guided training does not establish independent replenishment.",
+     "source": {
+      "url": "https://dk.linkedin.com/posts/sallinggroup_k%C3%A6re-robot-i-dag-skal-du-fylde-tomme-hylder-activity-7439303021680926721-QCik",
+      "locator": "Salling Group on testing and training with HIVE"
+     },
+     "checked_at": "2026-12-30",
+     "limitations": "How many items per shift were accepted without help, and which local team handled exceptions?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_fotex_lyngby",
+     "task_status": "documented",
+     "territories": [
+      "denmark"
+     ],
+     "platforms": [
+      "unitree"
+     ],
+     "services": [
+      "integration",
+      "pilots",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "Unitree"
+    ]
+   }
+  },
+  {
+   "id": "int_sir_robotics",
+   "sheet_row": 82,
+   "name": "SIR S.p.A.",
+   "display_name": "SIR S.p.A.",
+   "url": "https://sir-mo.it/",
+   "status": "humanoid",
+   "group": "partnership",
+   "basis": "Integration agreement announced, delivery unconfirmed",
+   "tags": {
+    "roles": [
+     "integration",
+     "software"
+    ],
+    "services": [
+     "support"
+    ],
+    "platforms": [
+     "agibot"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "italy"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [
+     "italy"
+    ],
+    "capability_platforms": [
+     "agibot"
+    ],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "SIR S.p.A.",
+    "url": "https://sir-mo.it/",
+    "description": "SIR and AGIBOT announced a partnership for application development, system integration and local support in Italy.",
+    "provider_id": "int_sir_robotics",
+    "canonical_name": "SIR S.p.A.",
+    "roles": "Industrial systems integration and application software",
+    "evidenced_location": "Modena, Italy",
+    "service_coverage": "Italy: integration and local support announced with AGIBOT",
+    "humanoid_platforms": "AGIBOT humanoids, model allocation undisclosed",
+    "services": "Adapt robot applications to local production systems",
+    "sectors": "Industrial automation and services",
+    "humanoid_claim_status": "Explicit Italian partnership to integrate AGIBOT humanoids",
+    "evidence_stage": "Integration agreement announced, delivery unconfirmed",
+    "humanoid_project": "SIR and AGIBOT · Italian programme, installation not identified (announced)",
+    "software_stack": "Dedicated application software planned by SIR",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "SIR and AGIBOT announced local deployment and operational support in Italy. No model-specific service terms or site response times were published in the announcement.",
+    "delivery_model": "Industrial systems integration and application software | Recorded stages: announced",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://sir-mo.it/en/agibot-sir-event-milan/\nhttps://www.agibot.com/news/newsroom/agibot-debuts-in-italy-with-full-lineup-39\nhttps://sir-mo.it/en/contacts/",
+    "source_dates": "Milan launch on 30 January 2026",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Integration agreement announced, delivery unconfirmed.",
+    "limitations": "Which customer has accepted a task, on what version, and who maintains the installation locally?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Task and provider role identified in the cited material. Confirm service territory, site acceptance and support before selection."
+   },
+   "unknown": [
+    "teleoperation_and_data"
+   ],
+   "sources": [
+    "https://sir-mo.it/en/agibot-sir-event-milan/",
+    "https://www.agibot.com/news/newsroom/agibot-debuts-in-italy-with-full-lineup-39",
+    "https://sir-mo.it/en/contacts/"
+   ],
+   "projects": [
+    "proj_sir_agibot_italy"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_sir_robotics_scope",
+     "provider_id": "int_sir_robotics",
+     "service": "Industrial systems integration and application software",
+     "task": "Adapt robot applications to local production systems",
+     "tasks": [],
+     "platform": "AGIBOT humanoids, model allocation undisclosed",
+     "service_territory": "Italy: integration and local support announced with AGIBOT",
+     "delivery": "Industrial systems integration and application software",
+     "delivery_kind": "specialist",
+     "interfaces": "Dedicated application software planned by SIR",
+     "support": "SIR and AGIBOT announced local deployment and operational support in Italy. No model-specific service terms or site response times were published in the announcement.",
+     "evidence_stage": "offered",
+     "statement": "SIR and AGIBOT announced a partnership for application development, system integration and local support in Italy.",
+     "source": {
+      "url": "https://www.agibot.com/news/newsroom/agibot-debuts-in-italy-with-full-lineup-39",
+      "locator": "AGIBOT announcement, partnership with SIR and local operational support"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Which customer has accepted a task, on what version, and who maintains the installation locally?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_sir_agibot_italy",
+     "task_status": "offered",
+     "territories": [
+      "italy"
+     ],
+     "platforms": [
+      "agibot"
+     ],
+     "services": [
+      "integration",
+      "software",
+      "pilots",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "AgiBot"
+    ]
+   }
+  },
+  {
+   "id": "int_robotics_center_us",
+   "sheet_row": 83,
+   "name": "Robotics Center",
+   "display_name": "Robotics Center",
+   "url": "https://www.roboticscenter.ai/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Declared offering, no named customer delivery established",
+   "tags": {
+    "roles": [
+     "integration"
+    ],
+    "services": [
+     "teleoperation",
+     "support"
+    ],
+    "platforms": [
+     "unitree"
+    ],
+    "sectors": [
+     "research"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [
+     "research_education"
+    ],
+    "delivery": [
+     "lead"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [
+     "unitree"
+    ],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Robotics Center",
+    "url": "https://www.roboticscenter.ai/",
+    "description": "Robotics Center is a brand of DeepAware, Inc. It offers site assessments, hardware configuration, training and maintenance. Y Combinator lists Jerry Huang and Stela Tong as founders of DeepAware AI.",
+    "provider_id": "int_robotics_center_us",
+    "canonical_name": "Robotics Center",
+    "roles": "Custom robot system integration",
+    "evidenced_location": "San Francisco laboratory, California and Allston contact location, Massachusetts, United States",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Unitree and other humanoid platforms",
+    "services": "Assess a site and configure research hardware for a task",
+    "sectors": "Research and automation",
+    "humanoid_claim_status": "Explicit platform or application scope: Unitree and other humanoid platforms",
+    "evidence_stage": "Declared offering, no named customer delivery established",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "On-site assessment, leasing and maintenance",
+    "teleoperation_and_data": "Fleet teleoperation and data collection offered. Training permissions and data handling require agreement.",
+    "support": "Enterprise support terms are offered. Confirm on-site staffing, repair logistics, response times and exclusions for the chosen location.",
+    "delivery_model": "Custom robot system integration",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://www.roboticscenter.ai/use-cases/custom-robot-integration\nhttps://www.roboticscenter.ai/locations\nhttps://www.roboticscenter.ai/vendor-info\nhttps://www.roboticscenter.ai/about\nhttps://www.roboticscenter.ai/for-enterprise\nhttps://www.ycombinator.com/companies/deepaware-ai-robotics-center-of-silicon-valley",
+    "source_dates": "Sources reviewed 2026-12-29",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Declared offering, no named customer delivery established.",
+    "limitations": "Open question for Robotics Center: Which customer accepted a complete humanoid application and what did maintenance cover?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "The provider lists service locations. A city listing does not establish a staffed technical base or a completed installation."
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_project"
+   ],
+   "sources": [
+    "https://www.roboticscenter.ai/use-cases/custom-robot-integration",
+    "https://www.roboticscenter.ai/locations",
+    "https://www.roboticscenter.ai/vendor-info",
+    "https://www.roboticscenter.ai/about",
+    "https://www.roboticscenter.ai/for-enterprise",
+    "https://www.ycombinator.com/companies/deepaware-ai-robotics-center-of-silicon-valley"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_robotics_center_us_scope",
+     "provider_id": "int_robotics_center_us",
+     "service": "Custom robot system integration",
+     "task": "Assess a site and configure research hardware for a task",
+     "tasks": [
+      "research_education"
+     ],
+     "platform": "Unitree and other humanoid platforms",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Custom robot system integration",
+     "delivery_kind": "lead",
+     "interfaces": "On-site assessment, leasing and maintenance",
+     "support": "Enterprise support terms are offered. Confirm on-site staffing, repair logistics, response times and exclusions for the chosen location.",
+     "evidence_stage": "offered",
+     "statement": "Robotics Center describes site assessment, configuration, leasing and maintenance for humanoid and other hardware.",
+     "source": {
+      "url": "https://www.roboticscenter.ai/use-cases/custom-robot-integration",
+      "locator": "Robotics Center · Assess a site and configure research hardware for a task"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Open question for Robotics Center: Which customer accepted a complete humanoid application and what did maintenance cover?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "offered",
+     "territories": [],
+     "platforms": [
+      "unitree"
+     ],
+     "services": [
+      "assessment",
+      "integration",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "Unitree"
+    ]
+   }
+  },
+  {
+   "id": "int_verve_automation_usa",
+   "sheet_row": 84,
+   "name": "Verve Automation USA",
+   "display_name": "Verve Automation USA",
+   "url": "https://verveautomation.com/verve-automation-usa/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Declared offering, no named customer delivery established",
+   "tags": {
+    "roles": [
+     "integration",
+     "software"
+    ],
+    "services": [
+     "software",
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "united-states"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [
+     "united-states"
+    ],
+    "capability_platforms": [],
+    "regions": [
+     "r-usa"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Verve Automation USA",
+    "url": "https://verveautomation.com/verve-automation-usa/",
+    "description": "Verve Automation USA lists Fort Worth and Dover as its US bases. It offers VERVEY humanoid concierges, custom software and integration support. Its US examples omit customer names and figures.",
+    "provider_id": "int_verve_automation_usa",
+    "canonical_name": "Verve Automation USA",
+    "roles": "Automation systems and software integrator",
+    "evidenced_location": "Fort Worth, Texas and Dover, Delaware, United States",
+    "service_coverage": "United States: custom robotics offered nationally",
+    "humanoid_platforms": "VERVEY humanoid concierge offered. Delivered model not confirmed.",
+    "services": "Configure service robots and integrate custom software",
+    "sectors": "Industrial automation and services",
+    "humanoid_claim_status": "Explicit platform offering for humanoid reception. Customer delivery unconfirmed.",
+    "evidence_stage": "Declared offering, no named customer delivery established",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "AI vision and custom software, configuration unconfirmed",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "US integration and support offered. Service radius, response times and staffing are undisclosed.",
+    "delivery_model": "Automation systems and software integrator",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://verveautomation.com/verve-automation-usa/\nhttps://verveautomation.com/case-studies/usa/",
+    "source_dates": "Sources reviewed 2026-12-29",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Declared offering, no named customer delivery established.",
+    "limitations": "Open question for Verve Automation USA: Which humanoid task has reached site acceptance and what required custom software?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Use the US examples to discuss requirements. Request a named operator and evidence of site acceptance before selection."
+   },
+   "unknown": [
+    "humanoid_project",
+    "teleoperation_and_data"
+   ],
+   "sources": [
+    "https://verveautomation.com/verve-automation-usa/",
+    "https://verveautomation.com/case-studies/usa/"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_verve_automation_usa_scope",
+     "provider_id": "int_verve_automation_usa",
+     "service": "Automation systems and software integrator",
+     "task": "Configure service robots and integrate custom software",
+     "tasks": [],
+     "platform": "VERVEY humanoid concierge offered. Delivered model not confirmed.",
+     "service_territory": "United States: custom robotics offered nationally",
+     "delivery": "Automation systems and software integrator",
+     "delivery_kind": "specialist",
+     "interfaces": "AI vision and custom software, configuration unconfirmed",
+     "support": "US integration and support offered. Service radius, response times and staffing are undisclosed.",
+     "evidence_stage": "offered",
+     "statement": "Verve offers VERVEY humanoid concierges and US integration services.",
+     "source": {
+      "url": "https://verveautomation.com/verve-automation-usa/",
+      "locator": "Verve Automation USA · Configure service robots and integrate custom software"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Open question for Verve Automation USA: Which humanoid task has reached site acceptance and what required custom software?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "offered",
+     "territories": [
+      "united-states"
+     ],
+     "platforms": [],
+     "services": [
+      "integration",
+      "software",
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_formic",
+   "sheet_row": 85,
+   "name": "Formic",
+   "display_name": "Formic",
+   "url": "https://formic.co/",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Technical work or research, customer delivery unconfirmed",
+   "tags": {
+    "roles": [
+     "engineering"
+    ],
+    "services": [
+     "support"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [
+     "kitting_packing"
+    ],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Formic",
+    "url": "https://formic.co/",
+    "description": "Formic shows a wheeled humanoid packing cases in its lab. It separately advertises engineering-led pilots for 2026 and 2027, without identifying a customer for that task. Saman Farid described his role as co-founder and CEO in June 2024.",
+    "provider_id": "int_formic",
+    "canonical_name": "Formic",
+    "roles": "Robotics as a service and application engineering",
+    "evidenced_location": "Bolingbrook, Illinois, United States",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Wheeled two-handed humanoid, model unspecified",
+    "services": "Test case packing with a two-handed robot",
+    "sectors": "Manufacturing and packaging",
+    "humanoid_claim_status": "Explicit platform or application scope: Wheeled two-handed humanoid, model unspecified",
+    "evidence_stage": "Technical work or research, customer delivery unconfirmed",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Station-specific training and ongoing adjustment by Formic",
+    "teleoperation_and_data": "Formic offers data collection, monitoring and remote human intervention. Intervention frequency and data retention are undisclosed.",
+    "support": "On-site engineering and 24-hour remote monitoring offered. Response times and local staffing need confirmation.",
+    "delivery_model": "Robotics as a service and application engineering",
+    "pricing": "Monthly service model. Project-specific pricing not established.",
+    "source_urls": "https://formic.co/general-purpose-robots\nhttps://formic.co/resources/articles/formic-bolingbrook-facility-grand-opening-recap\nhttps://formic.co/resources/customer-stories/how-kari-out-automated-palletizing-without-capex\nhttps://formic.co/solutions/humanoids\nhttps://formic.co/resources/articles/the-next-chapter",
+    "source_dates": "Kari-Out case, 2026-03-11. Headquarters report, 2026-06-17. Founder account, 2024-06-25. Undated product pages.",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Technical work or research, customer delivery unconfirmed.",
+    "limitations": "Open question for Formic: Has case packing moved to a customer line and how many accepted cases per hour required no help?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "The case-packing example is a laboratory demonstration. Palletizing with industrial arms at Kari-Out is a separate application."
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_project"
+   ],
+   "sources": [
+    "https://formic.co/general-purpose-robots",
+    "https://formic.co/resources/articles/formic-bolingbrook-facility-grand-opening-recap",
+    "https://formic.co/resources/customer-stories/how-kari-out-automated-palletizing-without-capex",
+    "https://formic.co/solutions/humanoids",
+    "https://formic.co/resources/articles/the-next-chapter"
+   ],
+   "projects": [],
+   "capabilities": [
+    {
+     "id": "cap_formic_scope",
+     "provider_id": "int_formic",
+     "service": "Robotics as a service and application engineering",
+     "task": "Test case packing with a two-handed robot",
+     "tasks": [
+      "kitting_packing"
+     ],
+     "platform": "Wheeled two-handed humanoid, model unspecified",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Robotics as a service and application engineering",
+     "delivery_kind": null,
+     "interfaces": "Station-specific training and ongoing adjustment by Formic",
+     "support": "On-site engineering and 24-hour remote monitoring offered. Response times and local staffing need confirmation.",
+     "evidence_stage": "provider_documented",
+     "statement": "Formic labels the wheeled humanoid case-packing example as a lab demonstration. It offers on-site engineering and remote monitoring.",
+     "source": {
+      "url": "https://formic.co/general-purpose-robots",
+      "locator": "Formic · Test case packing with a two-handed robot"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Open question for Formic: Has case packing moved to a customer line and how many accepted cases per hour required no help?",
+     "delivery_kind_basis": null,
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [],
+     "platforms": [],
+     "services": [
+      "support"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_manhattan_associates",
+   "sheet_row": 86,
+   "name": "Manhattan Associates",
+   "display_name": "Manhattan Associates",
+   "url": "https://www.manh.com/",
+   "status": "humanoid",
+   "group": "partnership",
+   "basis": "Integration agreement announced, delivery unconfirmed",
+   "tags": {
+    "roles": [
+     "integration",
+     "software"
+    ],
+    "services": [],
+    "platforms": [
+     "agility"
+    ],
+    "sectors": [
+     "logistics"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [
+     "agility"
+    ],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Manhattan Associates",
+    "url": "https://www.manh.com/",
+    "description": "Agility Robotics and Manhattan Associates announced a plan to connect Digit and Agility Arc to Manhattan Active Warehouse Management. Manhattan announced Eric Clark as the successor to CEO Eddie Capel in February 2025.",
+    "provider_id": "int_manhattan_associates",
+    "canonical_name": "Manhattan Associates",
+    "roles": "Warehouse management software integration",
+    "evidenced_location": "Atlanta, Georgia, United States",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Agility Robotics Digit",
+    "services": "Connect fleet orchestration with warehouse tasks",
+    "sectors": "Warehouse logistics",
+    "humanoid_claim_status": "Explicit platform or application scope: Agility Robotics Digit",
+    "evidence_stage": "Integration agreement announced, delivery unconfirmed",
+    "humanoid_project": "Manhattan Associates and Agility Robotics · No customer site identified (announced)",
+    "software_stack": "Manhattan Active Warehouse Management and Agility Arc",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Warehouse management software integration | Recorded stages: announced",
+    "pricing": "Project-specific pricing not established",
+    "source_urls": "https://www.agilityrobotics.com/content/agility-robotics-and-manhattan-associates-partner-to-bring-ai-powered-humanoid-robots-into-the-warehouse\nhttps://www.manh.com/contact-us/office-locations\nhttps://www.manh.com/en-gb/about-us/newsroom/press-releases/manhattan-associates-announces-ceo-succession",
+    "source_dates": "Partnership announced 2024-04-04. CEO succession announced in February 2025. Office directory undated.",
+    "reviewed_at": "2026-12-29",
+    "verification": "Public-source review. Integration agreement announced, delivery unconfirmed.",
+    "limitations": "Open question for Manhattan Associates: Which site has executed live work orders and how are failed missions reconciled?",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "The partnership covers warehouse software. Installation, acceptance and field support for Digit at a customer site remain unconfirmed."
+   },
+   "unknown": [
+    "service_coverage",
+    "teleoperation_and_data",
+    "support"
+   ],
+   "sources": [
+    "https://www.agilityrobotics.com/content/agility-robotics-and-manhattan-associates-partner-to-bring-ai-powered-humanoid-robots-into-the-warehouse",
+    "https://www.manh.com/contact-us/office-locations",
+    "https://www.manh.com/en-gb/about-us/newsroom/press-releases/manhattan-associates-announces-ceo-succession"
+   ],
+   "projects": [
+    "proj_digit_manhattan"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_manhattan_associates_scope",
+     "provider_id": "int_manhattan_associates",
+     "service": "Warehouse management software integration",
+     "task": "Plan to connect warehouse tasks with Agility Arc",
+     "tasks": [],
+     "platform": "Agility Robotics Digit",
+     "service_territory": "Not established in reviewed sources",
+     "delivery": "Warehouse management software integration",
+     "delivery_kind": "specialist",
+     "interfaces": "Manhattan Active Warehouse Management and Agility Arc",
+     "support": "Not established in reviewed sources",
+     "evidence_stage": "partner_documented",
+     "statement": "Agility and Manhattan announced plans to connect Digit and Agility Arc with Manhattan Active Warehouse Management.",
+     "source": {
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-and-manhattan-associates-partner-to-bring-ai-powered-humanoid-robots-into-the-warehouse",
+      "locator": "Agility Robotics, 4 April 2024, warehouse software integration announcement"
+     },
+     "checked_at": "2026-12-29",
+     "limitations": "Open question for Manhattan Associates: Which site has executed live work orders and how are failed missions reconciled?",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_digit_manhattan",
+     "task_status": "planned",
+     "territories": [],
+     "platforms": [
+      "agility"
+     ],
+     "services": [
+      "integration",
+      "software"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "Agility Robotics"
+    ]
+   }
   }
  ],
  "projects": [
@@ -14590,6 +15859,62 @@
    }
   },
   {
+   "id": "proj_digit_manhattan",
+   "name": "Manhattan Associates and Agility Robotics · No customer site identified",
+   "type": "linked",
+   "type_label": "Announced",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_manhattan_associates",
+     "role": "Warehouse management software integration"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_digit_manhattan",
+    "name": "Manhattan Associates and Agility Robotics · No customer site identified",
+    "customer": "Manhattan Associates and Agility Robotics",
+    "site": "No customer site identified",
+    "country": "Not disclosed",
+    "platforms": "Digit",
+    "task": "Link Agility Arc with Manhattan Active Warehouse Management",
+    "tasks": [],
+    "stage": "announced",
+    "participants": [
+     {
+      "provider_id": "int_manhattan_associates",
+      "role": "Warehouse management software integration",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "2024-04-04",
+    "results": "Agility describes planned warehouse software integration.",
+    "conditions": "No operating period disclosed",
+    "sources": [
+     {
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-and-manhattan-associates-partner-to-bring-ai-powered-humanoid-robots-into-the-warehouse",
+      "locator": "Manhattan Associates and Agility Robotics · Link Agility Arc with Manhattan Active Warehouse Management"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "No live customer, commissioning date or performance data established for this integration. The announcement does not identify a field service provider.",
+    "unknown": [
+     "country"
+    ],
+    "reported": [
+     {
+      "provider_id": "int_manhattan_associates",
+      "capability_id": "cap_manhattan_associates_scope",
+      "evidence_stage": "partner_documented"
+     }
+    ]
+   }
+  },
+  {
    "id": "proj_dobot_rtj",
    "name": "DOBOT ATOM-W parts-sorting demonstrator",
    "type": "linked",
@@ -14747,6 +16072,130 @@
     "limitations": "Announcement of an initial phase. Robot count, start of work and performance are not published. Brookfield holds positions in both companies.",
     "unknown": [],
     "reported": []
+   }
+  },
+  {
+   "id": "proj_fotex_lyngby",
+   "name": "føtex (Salling Group) · Lyngby supermarket",
+   "type": "linked",
+   "type_label": "Pilot",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_hive_robots",
+     "role": "Software development and robot training"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_fotex_lyngby",
+    "name": "føtex (Salling Group) · Lyngby supermarket",
+    "customer": "føtex (Salling Group)",
+    "site": "Lyngby supermarket",
+    "country": "Denmark",
+    "platforms": "Unitree humanoid, version unconfirmed",
+    "task": "Restock shelves after closing",
+    "tasks": [],
+    "stage": "pilot",
+    "participants": [
+     {
+      "provider_id": "int_hive_robots",
+      "role": "Software development and robot training",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reported 2026-10-14",
+    "results": "Salling Group confirms testing with HIVE. AP describes a person using VR glasses and hand controllers to guide a Unitree robot as it places pasta bags on shelves in Lyngby.",
+    "conditions": "Human-guided training after closing time",
+    "sources": [
+     {
+      "url": "https://dk.linkedin.com/posts/sallinggroup_k%C3%A6re-robot-i-dag-skal-du-fylde-tomme-hylder-activity-7439303021680926721-QCik",
+      "locator": "Salling Group on the partnership, AP via Euronews on the task and HIVE on the pilot plan"
+     },
+     {
+      "url": "https://www.euronews.com/2026/10/14/denmarks-biggest-retailer-is-training-robots-for-supermarket-night-shifts-when-will-they-b",
+      "locator": "Salling Group on the partnership, AP via Euronews on the task and HIVE on the pilot plan"
+     },
+     {
+      "url": "https://hiverobots.dk/news/foetex-co-innovation-partnership",
+      "locator": "Salling Group on the partnership, AP via Euronews on the task and HIVE on the pilot plan"
+     }
+    ],
+    "checked_at": "2026-12-30",
+    "limitations": "AP dates the start of training to June 2026. Neither unattended shifts nor a sustained picking rate has been established.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_hive_robots",
+      "capability_id": "cap_hive_robots_scope",
+      "evidence_stage": "partner_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_furhat_db_frankfurt",
+   "name": "Fraport · Frankfurt Airport, Terminal 1",
+   "type": "linked",
+   "type_label": "Pilot",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_furhat",
+     "role": "Robot platform and joint development of the passenger assistant with DB Systel"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_furhat_db_frankfurt",
+    "name": "Fraport · Frankfurt Airport, Terminal 1",
+    "customer": "Fraport AG (airport operator)",
+    "site": "Terminal 1, Frankfurt Airport, Frankfurt am Main",
+    "country": "Germany",
+    "platforms": "Furhat social robot head",
+    "task": "Answer questions about flights, shops and terminal services in German and English",
+    "tasks": [],
+    "stage": "pilot",
+    "participants": [
+     {
+      "provider_id": "int_furhat",
+      "role": "Robot platform and joint development of the passenger assistant with DB Systel",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "Four weeks in spring 2018, reported in 2018 and revisited on 8 April 2019",
+    "results": "Fraport reports about 4,400 interactions and says 75% of passengers rated the exchange positively. It does not disclose how many people responded.",
+    "conditions": "The first test covered questions about flights and terminal services in German and English. Staff assistance and the number of unique users were not reported.",
+    "sources": [
+     {
+      "url": "https://www.fraport.com/content/dam/fraport-company/documents/konzern/verantwortung/publikationen/geord_nachhaltigkeitsberichte/2018/fraport-nachhaltigkeitsbericht--2018.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/fraport-nachhaltigkeitsbericht--2018.pdf#page=80",
+      "locator": "Fraport 2018 sustainability report, pp. 80-81. Fraport, 8 April 2019, retrospective on the four-week pilot. Furhat project account."
+     },
+     {
+      "url": "https://www.fraport.com/de/newsroom/pressemitteilungen/2019/q2-2019/fraport-und-deutsche-bahn-testen-kuenstliche-intelligenz-am-flug.html",
+      "locator": "Fraport 2018 sustainability report, pp. 80-81. Fraport, 8 April 2019, retrospective on the four-week pilot. Furhat project account."
+     },
+     {
+      "url": "https://www.furhatrobotics.com/use-cases-and-concepts/multilingual-robot-assistant",
+      "locator": "Fraport 2018 sustainability report, pp. 80-81. Fraport, 8 April 2019, retrospective on the four-week pilot. Furhat project account."
+     }
+    ],
+    "checked_at": "2026-12-30",
+    "limitations": "Passenger feedback measures the interaction, not the integration service. No task completion rate or ongoing operation established. The later six-week test concerns a revised version.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_furhat",
+      "capability_id": "cap_furhat_scope",
+      "evidence_stage": "partner_documented"
+     }
+    ]
    }
   },
   {
@@ -14990,6 +16439,106 @@
       "evidence_stage": "customer_documented"
      }
     ]
+   }
+  },
+  {
+   "id": "proj_hive_danfoss",
+   "name": "Danfoss Power Solutions · Assembly site not disclosed",
+   "type": "linked",
+   "type_label": "Announced",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_hive_robots",
+     "role": "Grasping research partner"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_hive_danfoss",
+    "name": "Danfoss Power Solutions · Assembly site not disclosed",
+    "customer": "Danfoss Power Solutions",
+    "site": "Assembly site not disclosed",
+    "country": "Not disclosed",
+    "platforms": "Humanoid, model unspecified",
+    "task": "Test five-finger grasping",
+    "tasks": [],
+    "stage": "announced",
+    "participants": [
+     {
+      "provider_id": "int_hive_robots",
+      "role": "Grasping research partner",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "2026-09-01",
+    "results": "HIVE announced a partnership to investigate grasping in assembly.",
+    "conditions": "No operating period disclosed",
+    "sources": [
+     {
+      "url": "https://hiverobots.dk/news/danfoss-humanoid-factory-partnership",
+      "locator": "HIVE announcement on five-finger grasping with Danfoss Power Solutions"
+     }
+    ],
+    "checked_at": "2026-12-30",
+    "limitations": "No evidence of sustained operation at a customer site in this record.",
+    "unknown": [
+     "country"
+    ],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_hive_grundfos",
+   "name": "Grundfos · Test location not disclosed",
+   "type": "linked",
+   "type_label": "Announced",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_hive_robots",
+     "role": "Robot skills development partner"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_hive_grundfos",
+    "name": "Grundfos · Test location not disclosed",
+    "customer": "Grundfos",
+    "site": "Test location not disclosed",
+    "country": "Not disclosed",
+    "platforms": "Humanoid, model unspecified",
+    "task": "Develop industrial robot skills",
+    "tasks": [],
+    "stage": "announced",
+    "participants": [
+     {
+      "provider_id": "int_hive_robots",
+      "role": "Robot skills development partner",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "2024-12-25",
+    "results": "HIVE lists engineering resources and its Robot GYM as part of a skills partnership.",
+    "conditions": "No operating period disclosed",
+    "sources": [
+     {
+      "url": "https://hiverobots.dk/news/grundfos-skills-development-partnership",
+      "locator": "HIVE announcement on industrial skills development with Grundfos"
+     }
+    ],
+    "checked_at": "2026-12-30",
+    "limitations": "No evidence of sustained operation at a customer site in this record.",
+    "unknown": [
+     "country"
+    ],
+    "reported": []
    }
   },
   {
@@ -15789,6 +17338,222 @@
    }
   },
   {
+   "id": "proj_pepper_az_damiaan",
+   "name": "AZ Damiaan · Hospital reception, Ostend",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_zora_bots",
+     "role": "Social robot application software"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_pepper_az_damiaan",
+    "name": "AZ Damiaan · Hospital reception, Ostend",
+    "customer": "AZ Damiaan",
+    "site": "Hospital reception, Ostend",
+    "country": "Belgium",
+    "platforms": "Pepper",
+    "task": "Reception introduction",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_zora_bots",
+      "role": "Social robot application software",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reported 2016-06-19",
+    "results": "Reuters documented Pepper’s introduction as a hospital receptionist with Zora Bots software.",
+    "conditions": "Assistance and intervention rates not disclosed",
+    "sources": [
+     {
+      "url": "https://www.taipeitimes.com/News/biz/archives/2016/06/19/2003648928",
+      "locator": "Robot aide ‘Pepper’ greets people at Belgian hospital - Taipei Times"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "Was routing to individual rooms subsequently used in daily service? No current operation, economics or autonomy inferred.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_pepper_hoeilaart",
+   "name": "Hof ten Doenberghe · Residential care centre, Hoeilaart",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_brubotics",
+     "role": "University laboratory lending Pepper to the care centre"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_pepper_hoeilaart",
+    "name": "Hof ten Doenberghe · Residential care centre, Hoeilaart",
+    "customer": "Hof ten Doenberghe",
+    "site": "Residential care centre, Hoeilaart",
+    "country": "Belgium",
+    "platforms": "Pepper",
+    "task": "Enable video calls with relatives",
+    "tasks": [],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_brubotics",
+      "role": "University laboratory lending Pepper to the care centre",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Reported 2020-04-15",
+    "results": "BruBotics describes lending a Pepper robot to the care centre for family video calls through Messenger using a 4G connection.",
+    "conditions": "Staff assistance and time per call were not quantified.",
+    "sources": [
+     {
+      "url": "https://www.brubotics.eu/news/overview/pepper-is-nieuwste-bewoner-woonzorgcentrum",
+      "locator": "BruBotics VUB · Hoeilaart · Enable video calls with relatives"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "The source describes the setup. Completed call volume, staff effort, privacy safeguards and duration remain unverified.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_pepper_liege",
+   "name": "CHR Citadelle · Hospital reception, Liège",
+   "type": "linked",
+   "type_label": "Trial",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_zora_bots",
+     "role": "Social robot application software"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_pepper_liege",
+    "name": "CHR Citadelle · Hospital reception, Liège",
+    "customer": "CHR Citadelle",
+    "site": "Hospital reception, Liège",
+    "country": "Belgium",
+    "platforms": "Pepper",
+    "task": "Introduce visitor guidance at reception",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_zora_bots",
+      "role": "Social robot application software",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Reception trial reported in June 2016. Hospital materials also describe Pepper in 2018.",
+    "results": "In June 2016, Fortune reported that Zora Bots was developing reception software for Pepper at two hospitals. In its 2018 report, CHR Citadelle described regular use for information in physiotherapy clinics and use at entrance hall events.",
+    "conditions": "Assistance and intervention rates not disclosed",
+    "sources": [
+     {
+      "url": "https://fortune.com/2016/06/13/pepper-robot-hospital/",
+      "locator": "Fortune and HR Square, June 2016. CHR Citadelle, 2018 activity report, October entry, p. 21. Citamag 10, p. 3, scheduled visitor welcome during Mobility Week."
+     },
+     {
+      "url": "https://hrsquare.be/nl/robot-pepper-helpt-aan-het-onthaal-in-az-damiaan-oostende-en-chr-citadelle-luik-2/",
+      "locator": "Fortune and HR Square, June 2016. CHR Citadelle, 2018 activity report, October entry, p. 21. Citamag 10, p. 3, scheduled visitor welcome during Mobility Week."
+     },
+     {
+      "url": "https://www.citadelle.be/sites/default/files/media/documents/2025-07/Citadelle-rapport_annuel-2018.pdf#page=21",
+      "locator": "Fortune and HR Square, June 2016. CHR Citadelle, 2018 activity report, October entry, p. 21. Citamag 10, p. 3, scheduled visitor welcome during Mobility Week."
+     },
+     {
+      "url": "https://citamag.citadelle.be/Webzines/Citamag-10/HTML/Citamag-10/assets/common/downloads/Citamag%2010.pdf#page=3",
+      "locator": "Fortune and HR Square, June 2016. CHR Citadelle, 2018 activity report, October entry, p. 21. Citamag 10, p. 3, scheduled visitor welcome during Mobility Week."
+     }
+    ],
+    "checked_at": "2026-12-30",
+    "limitations": "The hospital does not identify the 2018 software or establish continuity from 2016. A scheduled event is not a separate installation. The trial label concerns the 2016 introduction.",
+    "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_pepper_uz_brussel",
+   "name": "UZ Brussel · Outpatient reception, Jette, Brussels",
+   "type": "linked",
+   "type_label": "Pilot",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_brubotics",
+     "role": "University robotics laboratory and application developer"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_pepper_uz_brussel",
+    "name": "UZ Brussel · Outpatient reception, Jette, Brussels",
+    "customer": "UZ Brussel",
+    "site": "Outpatient reception, Jette, Brussels",
+    "country": "Belgium",
+    "platforms": "Pepper",
+    "task": "Bilingual reception",
+    "tasks": [
+     "guidance_reception"
+    ],
+    "stage": "pilot",
+    "participants": [
+     {
+      "provider_id": "int_brubotics",
+      "role": "University robotics laboratory and application developer",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Reported 2020-05-26",
+    "results": "UZ Brussel reports that BruBotics supplied one Pepper and programmed it to greet patients and explain infection precautions in Dutch and French.",
+    "conditions": "The hospital planned close human supervision during the introductory week.",
+    "sources": [
+     {
+      "url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
+      "locator": "UZ Brussel test sociale robot uit in de strijd tegen COVID-19"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "Did reception retain the robot? Temperature checks were planned separately. No current operation, economics or autonomy inferred.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_brubotics",
+      "capability_id": "cap_brubotics_scope",
+      "evidence_stage": "customer_documented"
+     }
+    ]
+   }
+  },
+  {
    "id": "proj_pia_joyson_safety",
    "name": "Joyson Safety I-Bot pre-operational trial",
    "type": "linked",
@@ -16578,6 +18343,70 @@
     "checked_at": "2026-12-15",
     "limitations": "Laboratory work, not care of residents. The municipality told SVT that the project is at an early stage.",
     "unknown": [],
+    "reported": []
+   }
+  },
+  {
+   "id": "proj_sir_agibot_italy",
+   "name": "SIR and AGIBOT · Italian programme, installation not identified",
+   "type": "linked",
+   "type_label": "Announced",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_sir_robotics",
+     "role": "Proposed systems integration and application software"
+    },
+    {
+     "id": "int_agibot",
+     "role": "Robot manufacturer and launch partner"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_sir_agibot_italy",
+    "name": "SIR and AGIBOT · Italian programme, installation not identified",
+    "customer": "No named end customer",
+    "site": "Milan launch event. Installation site undisclosed.",
+    "country": "Italy",
+    "platforms": "AGIBOT",
+    "task": "Local integration and application software",
+    "tasks": [],
+    "stage": "announced",
+    "participants": [
+     {
+      "provider_id": "int_sir_robotics",
+      "role": "Proposed systems integration and application software",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     },
+     {
+      "provider_id": "int_agibot",
+      "role": "Robot manufacturer and launch partner",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "2026-01-30",
+    "results": "AGIBOT and SIR announced plans for Italian integration and support. SIR describes an application software role.",
+    "conditions": "Public launch. No customer site, model assignment, acceptance or operating period reported.",
+    "sources": [
+     {
+      "url": "https://sir-mo.it/en/agibot-sir-event-milan/",
+      "locator": "SIR Milan announcement and AGIBOT partnership description"
+     },
+     {
+      "url": "https://www.agibot.com/news/newsroom/agibot-debuts-in-italy-with-full-lineup-39",
+      "locator": "SIR Milan announcement and AGIBOT partnership description"
+     }
+    ],
+    "checked_at": "2026-12-29",
+    "limitations": "No evidence of sustained operation at a customer site in this record.",
+    "unknown": [
+     "site"
+    ],
     "reported": []
    }
   },

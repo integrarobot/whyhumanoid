@@ -9363,6 +9363,76 @@
       "organization_ids": [
         "org_tungs_taichung_metroharbor_hospital"
       ]
+    },
+    "int_brubotics.eu": {
+      "slugs": [
+        "brubotics-vub"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_formic.co": {
+      "slugs": [
+        "formic"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_furhatrobotics.com": {
+      "slugs": [
+        "furhat-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_hiverobots.dk": {
+      "slugs": [
+        "hive-robots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_manh.com": {
+      "slugs": [
+        "manhattan-associates"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_roboticscenter.ai": {
+      "slugs": [
+        "robotics-center"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_sir-mo.it": {
+      "slugs": [
+        "sir-s-p-a"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_umotion.ai": {
+      "slugs": [
+        "umotion"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_verveautomation.com": {
+      "slugs": [
+        "verve-automation-usa"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_docs.zorabots.be": {
+      "slugs": [
+        "zora-bots"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
