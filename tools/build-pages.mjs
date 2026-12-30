@@ -2537,7 +2537,7 @@ export function buildPages(registry = readRegistry()) {
   const daily = editorialStore.daily ?? [];
   const latestDaily = daily[0];
   const newsTop = { omitGroupId: latestDaily ? dailyGroupId(latestDaily.edition.date) : null,
-    html: latestDaily ? `${renderDailyWeb(latestDaily, { latest: true })}\n${renderDailySignup()}\n<h2 class="dp-archive" id="news-archive">News archive</h2>` : `${renderDailySignup()}\n${renderDailyPreview(readDailyPreview(root))}`,
+    html: `${renderDailySignup({ variant: 'home' })}\n` + (latestDaily ? `${renderDailyWeb(latestDaily, { latest: true })}\n<h2 class="dp-archive" id="news-archive">News archive</h2>` : renderDailyPreview(readDailyPreview(root))),
     head: `${previewCss}${dailyCss}<script src="/assets/daily-signup.js?v=${assetVersion('assets/daily-signup.js')}" defer></script>\n` };
   for (const [f, html] of editorialPages(editorialStore, { page, crumbs, assetVersion, redirect: redirectPage, newsTop, relatedCompanies: (id) => relatedCompaniesHtml(model.news.byItem.get(id)) })) files.set(f, html);
   files.set(`${CHECK_INBOX_PATH.slice(1)}index.html`, page({ title: 'Check your inbox · Why Humanoid? Daily', description: 'Confirm your Why Humanoid? Daily subscription with the link we have emailed you.', path: CHECK_INBOX_PATH, noindex: true, head: dailyCss,
