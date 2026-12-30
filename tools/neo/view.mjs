@@ -111,11 +111,12 @@ function homeReports(d, api) {
   ${receipts.map(r=>`<div class="neo-receipt" id="${r.id}">
     <div>${eyebrow('Recipient account · '+(r.programme || r.relationship)+' · '+date(r.published))}
       <h3>${e(r.title)}</h3><p>${e(r.summary)}</p>
+      ${r.control_claim ? `<p>Asked about remote control, the recipient described the action in this clip as ${e(r.control_claim.mode.replaceAll('_',' '))}. We could not verify that claim.</p>` : ''}
       <div class="neo-actions">${r.sources.map((k,i)=>out(d.sources[k].url,i?d.sources[k].title:(new URL(d.sources[k].url).hostname==='x.com'?'Original post on X':'Original post'),i===0?' class="neo-solid"':'')).join('')}</div>
     </div>
     <div>${eyebrow('What the posts leave open')}<p>${e(r.limits)}</p>
       ${r.related_staff_post_id?`<p>The <a href="#dar-${r.related_staff_post_id}">designer’s post</a> refers to the same robot. We count the recipient’s account once.</p>`:''}
-      <p class="neo-fine">Reviewed ${stamp(r.reviewed)} · Control mode ${e(r.control)}</p>
+      <p class="neo-fine">Reviewed ${stamp(r.reviewed)} · Control mode unverified</p>
     </div>
   </div>`).join('')}
   <div class="neo-columns"><div>
@@ -150,7 +151,7 @@ function article(d, api) {
   const cite = ids => `<div class="neo-cites">${ids.map(k=>out(sources[k].url, sources[k].publisher+' · '+sources[k].title)).join('')}</div>`;
   const film = id => media.videos.find(v=>v.platform === 'YouTube' && v.id===id);
   const receipts = d.evidence.recipient_report_count;
-  const demo = d.evidence.maker_demo, companion = sw.companion;
+  const demo = d.evidence.maker_demo, companion = sw.companion, faq = d.product_faq, pack = spec.battery_comparison;
   const dates = [...new Set(timeline.map(t=>t.date.slice(0,4)))];
   const photo = id => media.images.find(x=>x.id===id);
   const feature = (id, tag, body) => `<figure><a href="#photo-${id}"><img src="${photoURL(photo(id),true)}" loading="lazy" decoding="async" alt="${e(photo(id).caption)}" width="600" height="400"></a><figcaption>${credit}<h3>${tag}</h3><p>${body}</p></figcaption></figure>`;
@@ -159,7 +160,8 @@ function article(d, api) {
     ['Height and weight',`5 ft 6 in (about ${Math.round(spec.height_in*2.54)} cm) · ${spec.mass_lb} lb (about ${Math.round(spec.mass_lb*0.45359237)} kg)`],
     ['Lifting and carrying',`Lift ${spec.lift_lb} lb · carry ${spec.carry_lb} lb · arm payload ${spec.per_arm_lb} lb. These are different ratings. Ask for the reach, grip and duration for your task.`],
     ['Walking and running',`${spec.walking_m_s} m/s walking · ${spec.max_running_m_s} m/s maximum running speed. Neither measures how quickly NEO completes a chore.`],
-    ['Battery',`${spec.battery_Wh} Wh · ${spec.runtime_h} hours claimed · ${spec.charge_minutes_per_hour_claimed} minutes of charging per hour of use. Ask for runtime under load.`],
+    ['Battery',`1X lists ${spec.battery_Wh} Wh in the specifications and ${pack.faq_kWh} kWh (${pack.faq_Wh} Wh) in its running cost FAQ. The ${pack.difference_Wh} Wh gap is unexplained. Ask for a photo of the battery label on the unit offered to you.`,'neo-battery'],
+    ['Runtime',`1X quotes ${spec.runtime_h} hours and ${spec.charge_minutes_per_hour_claimed} minutes of charging per hour of use. Ask how long it lasts on your particular task.`],
     ['Protection',`Body ${spec.ingress.body} · hands ${spec.ingress.hands}. The hand rating cannot be applied to the whole robot.`],
     ['Perception',spec.sensors.join(' · ')],
     ['Compute and radio',[spec.compute, ...spec.connectivity].join(' · ')],
@@ -233,7 +235,7 @@ function article(d, api) {
       </div>
     </aside>`)}
   ${section('software',6,'Hardware and software','Who is <em>in control?</em>',
-    `1X sold the idea of remote expert help in October 2025. In December 2026 it said it had removed Expert Mode from the core product. The owner still has ways to drive the robot.`,
+    `1X sold the idea of remote expert help in October 2025. In December 2026 it said it had removed Expert Mode from the core product. 1X describes autonomy as the default. Owners can still drive the robot.`,
     `<div class="neo-columns"><div>
        ${eyebrow('Release '+sw.release+' · '+date(sw.date))}<h3>What changed inside the head</h3>
        <p>1X says it stopped its vision-language-action programmes. A smaller version of the 1X World Model now runs on Thor inside NEO. It predicts how a scene might change and turns that prediction into motion, revisiting its plan four times a second.</p>
@@ -249,15 +251,15 @@ function article(d, api) {
        ${cite(['product','compute'])}
      </div><div>
        ${eyebrow('1X · consumer specifications')}<h3>Under the knit</h3>
-       <dl class="neo-dl">${table.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
+       <dl class="neo-dl">${table.map(([k,v,id])=>`<div${id?` id="${e(id)}"`:''}><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
        <h3>Which hands will arrive?</h3><p>The product sheet lists 22 degrees of freedom per hand. The V3 article counts 22 in the fingers and palm, plus three at the wrist. 1X says its fleet moved to V4. The comparable V4 figure and individual shipping configuration remain open.</p>
        <p>1X reports 230,480,697 tendon test cycles and a tenfold reliability improvement in 2026. A tendon on a test rig tells us little about the time between service calls in a household.</p>${cite(spec.sources)}
      </div></div>`)}
   ${section('buyer',7,'Buyer’s guide','Before you <em>reserve</em>',
     `Our view is to wait if you need reliable help with a particular chore. A reservation makes most sense for someone who accepts an uncertain date, early software and a limited service area.`,
     `<div class="neo-prices">
-      <div>${eyebrow('Early Access · US')}<strong>${usd(c.ownership)}</strong><p>Ownership with a three-year warranty, premium support and delivery priority as advertised.</p></div>
-      <div>${eyebrow('Standard · US')}<strong>${usd(c.subscription_per_month)}<small> / month</small></strong><p>The subscription lists a starter package and standard delivery. Ask what is included and how you can end it.</p></div>
+      <div>${eyebrow('Early Access · US')}<strong>${usd(c.ownership)}</strong><p>1X advertises a three-year warranty, premium support and priority delivery. Its FAQ says owners need no extra subscription.</p></div>
+      <div>${eyebrow('Standard · US')}<strong>${usd(c.subscription_per_month)}<small> / month</small></strong><p>1X lists a starter package and standard delivery. At the end you can extend the subscription or return NEO. Check the term and return costs.</p></div>
       <div>${eyebrow('Reservation')}<strong>${usd(c.reservation)}</strong><p>Due at pre-order. The terms credit the deposit towards a purchase. The final price may change before acceptance.</p></div>
     </div>
     <div class="neo-split"><div><h3>Start the clock when the invitation is sent</h3>
@@ -272,10 +274,13 @@ function article(d, api) {
       <p class="neo-fine">At a constant rate, payments first exceed ${usd(c.ownership)} in month ${months+1}. This only compares payments. It ignores ownership value, different service levels, taxes, delivery, repairs and cancellation terms. The deposit is excluded.</p>
     </div></div>
     <div class="neo-advice">${d.decisions.map(item=>`<div><h3>${e(item.title)}</h3><p>${e(item.text)}</p>${cite(item.sources)}</div>`).join('')}</div>
-    <details><summary>Privacy, cameras and visitors</summary>
+    <details id="neo-cooking"><summary>Can I count on NEO to cook dinner?</summary>
+      <p>1X says it initially restricts cooking. It suggests asking for recipes or help with the clean-up. The 2024 steak challenge featured a person operating NEO Beta remotely. That film gives you no way to judge whether a delivered unit can prepare dinner.</p>${cite(['product','cook'])}</details>
+    <details id="neo-data-sharing"><summary>Privacy, cameras and visitors</summary>
       <p>The release notes describe on-device face recognition, voice enrolment and profile deletion. Conversation context can persist across restarts for up to ${companion.context_hours_up_to} hours. ${e(companion.corrections)} How long recordings are kept remains unclear.</p>
-      <p>Ask what leaves the home, who can view footage, what is stored after deletion, whether training is optional and how a visitor can opt out. The published website privacy policy alone cannot answer those questions about the robot.</p>${cite(['product','privacy','update'])}</details>
-    <details><summary>Stops, repairs and access in your home</summary>
+      <p>${e(faq.data_for_requests)} The FAQ also offers an opt-out for sharing data to improve NEO. Ask whether it covers live corrections, what visitors can decline and how you can check the setting on your unit.</p>${cite(['product','privacy','update'])}</details>
+    <details id="neo-safe-use"><summary>Water, supervision and repairs</summary>
+      <p>${e(faq.use)} The FAQ calls the hands waterproof and cautions against getting the rest of the robot wet.</p>
       <p>Ask for the operating manual for the delivered hardware. Confirm restrictions near stairs, pets, children, hot objects and water, and what happens during a fall or loss of connectivity. Request written instructions for emergency stopping, account revocation, secure updates, repairs and returns.</p>
       <p>The soft exterior, low-inertia tendons and software controls are design features described by 1X. A safe operating envelope for your particular home still needs to be established.</p>${cite(['product','support'])}</details>
     <details><summary>Can I get one outside California?</summary>

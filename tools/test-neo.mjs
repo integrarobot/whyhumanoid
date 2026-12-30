@@ -76,7 +76,11 @@ test('a recipient’s disclosure travels with the original and cannot turn a han
     assert.equal(d.evidence.report_count,0);
     assert.ok(doc.querySelector('.neo-hero a[href="#receipt-carlton"]'));
     assert.ok(doc.querySelector('#dar-'+first.related_staff_post_id+' a[href="#receipt-carlton"]'));
-    assert.equal(first.sources.length,2);
+    assert.deepEqual(first.sources, ['carlton','carltonfollowup','carltonreply']);
+    assert.deepEqual(first.control_claim, {mode:'autonomous',source:'carltonreply',scope:'original_post',independently_verified:false});
+    assert.equal(d.sources[first.control_claim.source].url, 'https://x.com/willdepue/status/2137983158066754046');
+    assert.match(doc.getElementById(first.id).textContent, /recipient described the action in this clip as autonomous\. We could not verify/);
+    assert.match(doc.getElementById(first.id).textContent, /Control mode unverified/);
     for(const k of first.sources){
       assert.ok(doc.querySelector('#receipt-carlton a[href="'+d.sources[k].url+'"]'));
       assert.ok(rss(d).includes(d.sources[k].url));
@@ -93,6 +97,12 @@ test('a recipient’s disclosure travels with the original and cannot turn a han
     Object.assign(copy.evidence.recipient_reports.find(r=>r.id===first.id),diff);
     assert.throws(()=>assemble(site,copy));
   }
+  if(first.control_claim) for(const diff of [{mode:'unknown'},{independently_verified:true},{source:'carlton'},
+    {scope:'all_tasks'},{source:'update'},{source:'missing'},{private_contact:'private'}]){
+    const copy=structuredClone(record);
+    Object.assign(copy.evidence.recipient_reports.find(r=>r.id===first.id).control_claim,diff);
+    assert.throws(()=>assemble(site,copy));
+  }
   for(const url of ['https://x.com/alias/status/'+first.related_staff_post_id,'https://twitter.com/i/status/2137970838481883642',
     'https://x.com/1x_tech/status/2137983082892329470','https://bit.ly/fixture']) {
     const copy=structuredClone(record);
@@ -102,6 +112,38 @@ test('a recipient’s disclosure travels with the original and cannot turn a han
   const copy=structuredClone(record);
   copy.evidence.recipient_reports.push({...first,id:'receipt-again'});
   assert.throws(()=>assemble(site,copy),/duplicate/);
+});
+test('the buyer FAQ attributes both pack figures and keeps live-correction consent unresolved',()=>{
+  const {specifications:spec,product_faq:faq}=d;
+  const pack=spec.battery_comparison;
+  assert.equal(pack.faq_kWh*1000,pack.faq_Wh);
+  assert.equal(Math.abs(spec.battery_Wh-pack.faq_Wh),pack.difference_Wh);
+  assert.equal(pack.delivered_unit_Wh,null);
+  assert.equal(faq.independently_verified,false);
+  assert.equal(faq.opt_out_covers_live_corrections,null);
+  assert.equal(d.software.companion.training_opt_out,null);
+  if(d.updated===reviewed){
+    assert.deepEqual([spec.battery_Wh,pack.faq_Wh,pack.difference_Wh],[842,750,92]);
+    assert.match(doc.getElementById('software').textContent,/842 Wh.*0\.75 kWh \(750 Wh\).*92 Wh/);
+    assert.match(doc.getElementById('neo-cooking').textContent,/initially restricts cooking/);
+    assert.match(doc.getElementById('neo-data-sharing').textContent,/opt-out/);
+    assert.match(doc.getElementById('neo-safe-use').textContent,/moisture/);
+    assert.ok(doc.querySelector('#neo-cooking a[href="'+d.sources.cook.url+'"]'));
+    assert.equal(faq.autonomy_default_claimed,true);
+    assert.equal(faq.improvement_sharing_opt_out_claimed,true);
+  }
+  for(const diff of [{faq_Wh:842},{faq_kWh:750},{difference_Wh:0},{delivered_unit_Wh:842},{status:'verified'}]){
+    const copy=structuredClone(record);
+    Object.assign(copy.specifications.battery_comparison,diff);
+    assert.throws(()=>assemble(site,copy));
+  }
+  for(const diff of [{whole_robot_waterproof:true},{cooking_initially_restricted:false},
+    {independently_verified:true},{data_for_requests:'user@example.org'},{sources:['order']},
+    {additional_subscription_required_after_purchase:true},{opt_out_covers_live_corrections:true}]){
+    const copy=structuredClone(record);
+    Object.assign(copy.product_faq,diff);
+    assert.throws(()=>assemble(site,copy));
+  }
 });
 test('maker footage stays separate from counted attempts, measured outcomes and households',()=>{
   const demo = d.evidence.maker_demo;

@@ -71,7 +71,8 @@
     "sources": [
       "product",
       "hands",
-      "update"
+      "update",
+      "order"
     ],
     "height_in": 66,
     "mass_lb": 66,
@@ -103,7 +104,14 @@
       "Bluetooth",
       "5G"
     ],
-    "compute": "NVIDIA Thor"
+    "compute": "NVIDIA Thor",
+    "battery_comparison": {
+      "status": "conflicting_manufacturer_figures",
+      "faq_kWh": 0.75,
+      "faq_Wh": 750,
+      "difference_Wh": 92,
+      "delivered_unit_Wh": null
+    }
   },
   "software": {
     "date": "2026-12-27",
@@ -205,13 +213,20 @@
         "acquisition": null,
         "home_use": null,
         "control": "unknown",
-        "summary": "The recipient shared a short clip and a photo, gave the robot a name and promised more footage. In a follow-up, the same person identified this as a Friends & Family unit and mentioned an early order.",
-        "limits": "The posts leave the handover date and payment terms open. We cannot tell who controlled the robot or how it handles a routine chore.",
+        "summary": "The recipient named the robot Carlton and posted a video and a photo. A follow-up identified it as a Friends & Family unit and mentioned an early order.",
+        "limits": "We would need a control log or another way to check for human input. The handover date and payment terms remain open. We have yet to see the same chore repeated under comparable conditions.",
         "sources": [
           "carlton",
-          "carltonfollowup"
+          "carltonfollowup",
+          "carltonreply"
         ],
-        "related_staff_post_id": "2138000528206598550"
+        "related_staff_post_id": "2138000528206598550",
+        "control_claim": {
+          "mode": "autonomous",
+          "source": "carltonreply",
+          "scope": "original_post",
+          "independently_verified": false
+        }
       }
     ],
     "maker_demo": {
@@ -280,6 +295,18 @@
   "changes": [
     {
       "date": "2026-12-30",
+      "id": "carlton-control-and-buyer-faq",
+      "title": "What Carlton’s recipient says about control",
+      "text": "Asked about teleoperation, the recipient described the clip as autonomous. We have no independent control record. Our buyer’s guide also covers the initial cooking restriction, data sharing and two battery figures from 1X, 842 Wh and 750 Wh.",
+      "section": "reports",
+      "sources": [
+        "carltonreply",
+        "product",
+        "order"
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "id": "carlton-first-report",
       "title": "A recipient introduces Carlton",
       "text": "We traced a clip in the designer’s diary back to a recipient. The original post and the author’s Friends & Family disclosure belong to one account. Control mode and purchase terms remain unknown.",
@@ -337,14 +364,14 @@
     },
     "product": {
       "publisher": "1X",
-      "title": "Product sheet and release notes",
+      "title": "Product sheet, FAQ and release notes",
       "published": null,
       "url": "https://www.1x.tech/neo",
       "checked": "2026-12-30"
     },
     "order": {
       "publisher": "1X",
-      "title": "Consumer pricing",
+      "title": "Consumer pricing and FAQ",
       "published": null,
       "url": "https://www.1x.tech/order",
       "checked": "2026-12-30"
@@ -628,6 +655,13 @@
       "published": "2026-12-29",
       "url": "https://x.com/BerntBornich/status/2137969066807804296",
       "checked": "2026-12-30"
+    },
+    "carltonreply": {
+      "publisher": "NEO recipient",
+      "title": "Reply about teleoperation",
+      "published": "2026-12-29",
+      "url": "https://x.com/willdepue/status/2137983158066754046",
+      "checked": "2026-12-30"
     }
   },
   "timeline": [
@@ -805,6 +839,27 @@
       ]
     }
   ],
+  "product_faq": {
+    "evidence": "manufacturer_reported",
+    "checked": "2026-12-30",
+    "sources": [
+      "product",
+      "order"
+    ],
+    "additional_subscription_required_after_purchase": false,
+    "subscription_end_options": [
+      "extend",
+      "return"
+    ],
+    "cooking_initially_restricted": true,
+    "whole_robot_waterproof": false,
+    "use": "1X specifies firm ground in and around the home, warns that moisture may cause damage and asks users to stay attentive, especially around children, vulnerable people and pets.",
+    "autonomy_default_claimed": true,
+    "data_for_requests": "1X says it may send limited sensor data to its servers to handle an autonomous request and says it does not store that data.",
+    "improvement_sharing_opt_out_claimed": true,
+    "opt_out_covers_live_corrections": null,
+    "independently_verified": false
+  },
   "article": "https://whyhumanoid.com/neo/",
   "feed": "https://whyhumanoid.com/neo/feed.xml",
   "staff_archive": {
