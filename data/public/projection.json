@@ -1,17 +1,17 @@
 {
  "version": 1,
- "snapshot": "2026-12-30T10:23:20.822Z",
+ "snapshot": "2026-12-30T12:05:18.779Z",
  "totals": {
-  "records": 913,
-  "deployments": 447,
+  "records": 917,
+  "deployments": 449,
   "organisations": 320
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 126,
-   "pilot": 379,
-   "ann": 132,
+   "pilot": 381,
+   "ann": 134,
    "unc": 276
   },
   "by_sector": [
@@ -25,7 +25,7 @@
    },
    {
     "key": "manufacturing",
-    "records": 82
+    "records": 84
    },
    {
     "key": "healthcare",
@@ -128,6 +128,10 @@
     "records": 6
    },
    {
+    "key": "robotics_research",
+    "records": 6
+   },
+   {
     "key": "social assistance",
     "records": 6
    },
@@ -169,10 +173,6 @@
    },
    {
     "key": "Retail",
-    "records": 4
-   },
-   {
-    "key": "robotics_research",
     "records": 4
    },
    {
@@ -231,11 +231,11 @@
    },
    {
     "key": "Germany",
-    "records": 78
+    "records": 80
    },
    {
     "key": "Multiple countries (not named)",
-    "records": 35
+    "records": 37
    },
    {
     "key": "France",
@@ -353,7 +353,7 @@
    },
    {
     "key": "2026",
-    "records": 562
+    "records": 566
    },
    {
     "key": "other",
@@ -6725,6 +6725,72 @@
    "years": [
     2025,
     2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "maker": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "robot_recorded": "NEURA Robotics 4NE1",
+   "robot": 58,
+   "level": "model",
+   "sector": "robotics_research",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "maker": {
+    "company": "mfr_neura",
+    "name": "NEURA Robotics"
+   },
+   "robot_recorded": "NEURA Robotics MiPA",
+   "robot": null,
+   "level": null,
+   "sector": "robotics_research",
+   "countries": [
+    "Germany"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -14444,10 +14510,10 @@
    "status": {
     "op": 0,
     "pilot": 0,
-    "ann": 1,
+    "ann": 3,
     "unc": 0
    },
-   "records": 1,
+   "records": 3,
    "organisation": {
     "company": "org_schaeffler",
     "name": "Schaeffler Group"
@@ -18986,20 +19052,25 @@
    "name": "NEURA Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 6
+    "maker": 8,
+    "manufacturer_operator": 2
    },
-   "countries": [],
+   "countries": [
+    "Germany"
+   ],
    "robots": [
     58,
     271
    ],
-   "organization_ids": [],
+   "organization_ids": [
+    "org_neura_robotics"
+   ],
    "entity": null,
    "as_maker": {
-    "records": 6,
+    "records": 8,
     "status": {
      "op": 0,
-     "pilot": 3,
+     "pilot": 5,
      "ann": 3,
      "unc": 0
     },
@@ -19084,6 +19155,42 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "NEURA Robotics",
+      "company": "mfr_neura",
+      "robot_recorded": "NEURA Robotics 4NE1",
+      "robot": 58,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "NEURA Robotics",
+      "company": "mfr_neura",
+      "robot_recorded": "NEURA Robotics MiPA",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      }
@@ -20372,7 +20479,7 @@
    "name": "Humanoid (The Humanoid)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 32
+    "maker": 34
    },
    "countries": [],
    "robots": [
@@ -20386,11 +20493,11 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 32,
+    "records": 34,
     "status": {
      "op": 0,
      "pilot": 26,
-     "ann": 4,
+     "ann": 6,
      "unc": 2
     },
     "sectors": [
@@ -20464,6 +20571,24 @@
       "records": 7
      },
      {
+      "name": "Schaeffler Group",
+      "company": "org_schaeffler",
+      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+      "robot": 88,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 3,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
       "name": "Bosch",
       "company": "org_bosch",
       "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
@@ -20521,24 +20646,6 @@
       "name": "Bosch",
       "company": "org_bosch",
       "robot_recorded": "Humanoid HMND 01",
-      "robot": 88,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 1,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
-     },
-     {
-      "name": "Schaeffler Group",
-      "company": "org_schaeffler",
-      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
       "robot": 88,
       "level": "model",
       "status": {
@@ -31632,7 +31739,7 @@
    "name": "Schaeffler Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_investor": 6,
+    "customer_investor": 8,
     "customer_operator": 19
    },
    "countries": [
@@ -31645,11 +31752,11 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 25,
+    "records": 27,
     "status": {
      "op": 6,
      "pilot": 8,
-     "ann": 9,
+     "ann": 11,
      "unc": 2
     },
     "sectors": [
@@ -31720,6 +31827,24 @@
       "records": 5
      },
      {
+      "name": "Humanoid (The Humanoid)",
+      "company": "org_humanoid",
+      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+      "robot": 88,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 3,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
       "name": "Multiple / not disclosed",
       "company": null,
       "robot_recorded": "Multiple / not disclosed Humanoid systems",
@@ -31772,24 +31897,6 @@
        2025
       ],
       "records": 2
-     },
-     {
-      "name": "Humanoid (The Humanoid)",
-      "company": "org_humanoid",
-      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
-      "robot": 88,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 1,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
      }
     ]
    },
@@ -55807,10 +55914,10 @@
    }
   },
   "58": {
-   "records": 6,
+   "records": 7,
    "status": {
     "op": 0,
-    "pilot": 3,
+    "pilot": 4,
     "ann": 3,
     "unc": 0
    },
@@ -55895,6 +56002,24 @@
      "years": [
       2025,
       2025
+     ],
+     "records": 1
+    },
+    {
+     "name": "NEURA Robotics",
+     "company": "mfr_neura",
+     "robot_recorded": "NEURA Robotics 4NE1",
+     "robot": 58,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
      ],
      "records": 1
     }
@@ -56329,11 +56454,11 @@
    }
   },
   "88": {
-   "records": 30,
+   "records": 32,
    "status": {
     "op": 0,
     "pilot": 24,
-    "ann": 4,
+    "ann": 6,
     "unc": 2
    },
    "sectors": [
@@ -56407,6 +56532,24 @@
      "records": 7
     },
     {
+     "name": "Schaeffler Group",
+     "company": "org_schaeffler",
+     "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
+     "robot": 88,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 3,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 3
+    },
+    {
      "name": "Bosch",
      "company": "org_bosch",
      "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
@@ -56446,24 +56589,6 @@
      "name": "Bosch",
      "company": "org_bosch",
      "robot_recorded": "Humanoid HMND 01",
-     "robot": 88,
-     "level": "model",
-     "status": {
-      "op": 0,
-      "pilot": 0,
-      "ann": 1,
-      "unc": 0
-     },
-     "years": [
-      2026,
-      2026
-     ],
-     "records": 1
-    },
-    {
-     "name": "Schaeffler Group",
-     "company": "org_schaeffler",
-     "robot_recorded": "Humanoid HMND 01 Alpha Wheeled",
      "robot": 88,
      "level": "model",
      "status": {

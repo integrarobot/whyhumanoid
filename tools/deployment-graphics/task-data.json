@@ -3119,5 +3119,40 @@
     ],
     "question": "How many visitors reached the correct department after asking a robot?",
     "safety": "When does a member of staff take over an ambiguous request?"
+  },
+  "neura-founders-forum-palletizing-2026": {
+    "title": "Which part of palletizing did 4NE1 handle?",
+    "steps": [
+      [
+        "Shared task",
+        "NEURA reports that 4NE1 Gen 4 and MAiRA worked together on a palletizing task at its Founders Forum.",
+        1
+      ],
+      [
+        "Scope and limits",
+        "The report does not say which robot picked up each item, moved it or placed it on the pallet.",
+        1
+      ],
+      [
+        "Trace one cycle",
+        "Record the load, each robot’s actions and any intervention from the first pick to an accepted placement.",
+        0
+      ],
+      [
+        "Repeat with varied loads",
+        "Count stable placements, failed picks and resets per hour across a mix of package sizes and weights.",
+        0
+      ]
+    ],
+    "refs": [
+      [
+        "NEURA Robotics",
+        "NEURA Robotics Expands Physical AI Training Infrastructure with Flagship NEURA Gym in Stuttgart",
+        "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
+        "2026-12-17"
+      ]
+    ],
+    "question": "How many packages can the pair place correctly per hour without help, and how does that compare with MAiRA working alone?",
+    "safety": "If one robot stops while carrying a package, how does the cell prevent a collision or a dropped load before restart?"
   }
 }

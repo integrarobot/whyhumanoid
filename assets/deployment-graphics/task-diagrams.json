@@ -1,5 +1,5 @@
 {
-  "catalogue_snapshot": "2026-12-30T10:23:20.822Z",
+  "catalogue_snapshot": "2026-12-30T12:05:18.779Z",
   "scope": "Decision diagrams based on public sources. Editorial interpretations explain the limits of cited reports. No site verification is implied. Proposed checks, questions and safety reviews are suggestions by whyhumanoid and claim no result.",
   "guide": "Reference numbers start at 1 in the refs array of each item. A null reference marks a proposed check. A null date means the source date is unknown. Step order is editorial.",
   "items": [
@@ -3534,6 +3534,46 @@
           "title": "附三院人形导诊机器人“上岗”， 门诊服务“智”造新高度",
           "url": "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
           "date": "2026-03-04"
+        }
+      ]
+    },
+    {
+      "url": "https://whyhumanoid.com/deployments/neura-founders-forum-palletizing-2026/#task-diagram",
+      "title": "Which part of palletizing did 4NE1 handle?",
+      "steps": [
+        {
+          "label": "Shared task",
+          "explanation": "NEURA reports that 4NE1 Gen 4 and MAiRA worked together on a palletizing task at its Founders Forum.",
+          "basis": "cited_source",
+          "reference": 1
+        },
+        {
+          "label": "Scope and limits",
+          "explanation": "The report does not say which robot picked up each item, moved it or placed it on the pallet.",
+          "basis": "editorial_interpretation",
+          "reference": 1
+        },
+        {
+          "label": "Trace one cycle",
+          "explanation": "Record the load, each robot’s actions and any intervention from the first pick to an accepted placement.",
+          "basis": "proposed_check",
+          "reference": null
+        },
+        {
+          "label": "Repeat with varied loads",
+          "explanation": "Count stable placements, failed picks and resets per hour across a mix of package sizes and weights.",
+          "basis": "proposed_check",
+          "reference": null
+        }
+      ],
+      "question": "How many packages can the pair place correctly per hour without help, and how does that compare with MAiRA working alone?",
+      "safety": "If one robot stops while carrying a package, how does the cell prevent a collision or a dropped load before restart?",
+      "refs": [
+        {
+          "publisher": "NEURA Robotics",
+          "title": "NEURA Robotics Expands Physical AI Training Infrastructure with Flagship NEURA Gym in Stuttgart",
+          "url": "https://neura-robotics.com/neura-gym-stuttgart-physical-ai-training/",
+          "date": "2026-12-17"
         }
       ]
     }
