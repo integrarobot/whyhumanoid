@@ -23,12 +23,27 @@ test('published evidence is linked and internally consistent',()=>{
   }
   assert.equal(new Set(sites.map(e=>e.settlement.amount)).size,2);
 });
-test('a recall or a reported incident cannot inherit another case payout',()=>{
-  for(const kind of ['Recall','Incident'])rejects(d=>{
+test('a recall, court decision or reported incident cannot inherit another case payout',()=>{
+  for(const kind of ['Recall','Incident','Court decision'])rejects(d=>{
     d.events.find(e=>e.kind===kind).settlement=d.events.find(e=>e.kind==='Paid claim').settlement;
   });
   rejects(d=>{d.events.find(e=>e.kind==='Settlement').settlement.amount=0});
   rejects(d=>{d.events.find(e=>e.kind==='Recall').record=records[0].id});
+});
+test('an order, an insurance payment and a manufacturer remedy are separate evidence',()=>{
+  const ruling=data.events.find(e=>e.id==='drenthe');
+  assert.equal(ruling.kind,'Court decision');
+  assert.equal(ruling.settlement,null);
+  assert.equal(ruling.risk,'commissioning');
+  assert.equal(ruling.ruling.awarded,139478.82);
+  rejects(d=>{d.events.find(e=>e.id==='drenthe').ruling.date='2025-01-02'});
+  rejects(d=>{d.events.find(e=>e.id==='drenthe').ruling.awarded=-1});
+  rejects(d=>{delete d.events.find(e=>e.id==='drenthe').ruling});
+  rejects(d=>{d.events.find(e=>e.id==='drenthe').reported=null});
+  const family=data.histories.find(h=>h.id==='eufy');
+  const reports=data.events.filter(e=>family.events.includes(e.id));
+  assert.equal(new Set(reports.map(e=>e.robot)).size,2);
+  assert.ok(reports.every(e=>e.kind==='Incident' && e.settlement===null));
 });
 test('rejects duplicate IDs, broken references and invalid dates',()=>{
   rejects(d=>d.events.push(d.events[0]));

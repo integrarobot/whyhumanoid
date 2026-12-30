@@ -149,6 +149,46 @@
       "name": "OSHA · industrial robot systems",
       "url": "https://www.osha.gov/otm/section-4-safety-hazards/chapter-4",
       "checked": "2026-12-30"
+    },
+    "dutch": {
+      "name": "District Court of Midden-Nederland · ECLI:NL:RBMNE:2024:6209",
+      "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI%3ANL%3ARBMNE%3A2024%3A6209",
+      "checked": "2026-12-30"
+    },
+    "unive": {
+      "name": "Univé · Movable property v4 · pp. 8, 18, 20",
+      "url": "https://www.unive.nl/binaries/br/content/assets/regio-stadenland/zzp/voorwaarden-roerende-zakenverzekering.pdf#page=8",
+      "checked": "2026-12-30"
+    },
+    "tempo": {
+      "name": "Tempo Robots · G1 rental options",
+      "url": "https://www.temporobots.com/unitree-g1/",
+      "checked": "2026-12-30"
+    },
+    "terms": {
+      "name": "Tempo Robots · deposit and services",
+      "url": "https://www.temporobots.com/how-it-works/",
+      "checked": "2026-12-30"
+    },
+    "restart": {
+      "name": "US OSHA · accident 172270.015",
+      "url": "https://www.osha.gov/ords/imis/accidentsearch.accident_detail?id=172270.015",
+      "checked": "2026-12-30"
+    },
+    "january": {
+      "name": "Japan CAA · A202401129 · pp. 2, 9",
+      "url": "https://www.caa.go.jp/notice/assets/consumer_safety_cms202_250218_01.pdf#page=9",
+      "checked": "2026-12-30"
+    },
+    "august": {
+      "name": "Japan CAA · A202500637 · pp. 2, 6",
+      "url": "https://www.caa.go.jp/notice/assets/consumer_safety_cms202_250924_01.pdf#page=6",
+      "checked": "2026-12-30"
+    },
+    "anker": {
+      "name": "Anker Japan · battery check",
+      "url": "https://www.ankerjapan.com/pages/robovac-support",
+      "checked": "2026-12-30"
     }
   },
   "events": [
@@ -237,6 +277,108 @@
         "accounts"
       ],
       "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "drenthe",
+      "kind": "Court decision",
+      "market": "Netherlands",
+      "robot": "GEA milking and feed system",
+      "title": "Feed errors reduced milk production",
+      "use": "Dairy · commissioning",
+      "occurred": null,
+      "reported": "2024-11-11",
+      "impact": "The wrong type and quantity of feed affected milk production and herd health. The court accepted only part of the losses the dairy attributed to the installation.",
+      "evidence": "The award against ASR includes the deduction for the excess. Statutory interest and legal costs are separate. Payment and any appeal remain unverified.",
+      "settlement": null,
+      "repair": null,
+      "retained": "The court applied the deductible. The operator’s total retained loss is unknown.",
+      "downtime": null,
+      "question": "What records show when output changed and which losses the installation error caused? See paragraphs 2.23, 2.46 and 3.1.",
+      "refs": [
+        "dutch"
+      ],
+      "risk": "commissioning",
+      "record": "asr-dairy",
+      "checked": "2026-12-30",
+      "ruling": {
+        "date": "2024-10-30",
+        "currency": "EUR",
+        "claimed": 430662.11,
+        "awarded": 139478.82,
+        "deductible": 10000
+      }
+    },
+    {
+      "id": "g30-charge",
+      "kind": "Incident",
+      "market": "Japan",
+      "robot": "Eufy RoboVac G30 Hybrid · T2253",
+      "title": "Fire while charging",
+      "use": "Home · charging",
+      "occurred": "2025-01-02",
+      "reported": "2025-02-18",
+      "impact": "Fire damaged the vacuum and its surroundings in Yamanashi. A noise drew attention while the unit was charging.",
+      "evidence": "Japan’s Consumer Affairs Agency recorded case A202401129. The notice left the cause open, including whether the battery recall explained this fire.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Which battery and dock were in use? Check the scope of any battery replacement and damage to surrounding property.",
+      "refs": [
+        "january",
+        "anker"
+      ],
+      "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "g40-fire",
+      "kind": "Incident",
+      "market": "Japan",
+      "robot": "Eufy Clean G40+ · T2272",
+      "title": "Fire while the vacuum was running",
+      "use": "Home · in use",
+      "occurred": "2025-08-06",
+      "reported": "2025-09-24",
+      "impact": "A fire alarm led to the discovery of a fire involving the robot and its surroundings in Akita.",
+      "evidence": "Japan’s Consumer Affairs Agency recorded case A202500637. It suspected a battery problem and reported that investigators were still examining the cause.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Does the site record distinguish a fire in operation from one at the charging station? Check whether the installed battery was replaced.",
+      "refs": [
+        "august",
+        "anker"
+      ],
+      "risk": "power",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "restart",
+      "kind": "Incident",
+      "market": "United States",
+      "robot": "Industrial robot arm",
+      "title": "Restart during sensor maintenance",
+      "use": "Industrial · servicing",
+      "occurred": "2024-12-02",
+      "reported": null,
+      "impact": "A worker was fatally injured inside the enclosure when a colleague reset the machine while the worker was cleaning a sensor.",
+      "evidence": "OSHA reports that the entrance sensors had initially stopped the robot. The accident summary gives no insurance outcome or identifiable robot model.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Who can authorise restart after maintenance? Is there evidence that personnel are clear of the entire cell?",
+      "refs": [
+        "restart",
+        "osha"
+      ],
+      "risk": "service",
       "record": null,
       "checked": "2026-12-30"
     },
@@ -518,6 +660,11 @@
           "when": "Dec 2026 review",
           "entry": "Unitree lists over-the-air updates and different warranty periods for the G1 and EDU, subject to the warranty brochure. Record the actual version, modifications and operating mode.",
           "ref": "g1"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "Tempo distinguishes staffed and self-service hire. Its rental page describes a deposit hold as a cap on damage charges. Check the local contract before treating that as a limit on liability.",
+          "ref": "terms"
         }
       ],
       "events": [],
@@ -525,7 +672,8 @@
         "ping-an",
         "toneart",
         "hiyu",
-        "g1edu"
+        "g1edu",
+        "tempo-g1"
       ],
       "risk": "fall",
       "checked": "2026-12-30"
@@ -719,6 +867,84 @@
       "records": [],
       "risk": "autonomy",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "dairy",
+      "robot": "GEA dairy installation",
+      "scope": "Deployment",
+      "use": "Agriculture",
+      "note": "This timeline follows an installation in Drenthe. The decision addresses the installer’s obligations. It cannot establish a failure rate for the robot model.",
+      "steps": [
+        {
+          "when": "21 Sep 2015",
+          "entry": "The dairy put the new milking installation into use ten days after installation.",
+          "ref": "dutch"
+        },
+        {
+          "when": "Jan 2016",
+          "entry": "Two silos delivered 9% and 30% more feed than intended. Changing the dosage did not resolve the whole problem.",
+          "ref": "dutch"
+        },
+        {
+          "when": "6 Sep 2016",
+          "entry": "The farm discovered incorrect control connections for the two silos, resulting in the wrong feed.",
+          "ref": "dutch"
+        },
+        {
+          "when": "16 Jan 2018",
+          "entry": "The farm held the installer liable. After the installer’s insolvency the farm acquired its claim against ASR.",
+          "ref": "dutch"
+        },
+        {
+          "when": "30 Oct 2024",
+          "entry": "The court awarded part of the amount sought. The judgment does not prove receipt of funds.",
+          "ref": "dutch"
+        }
+      ],
+      "events": [
+        "drenthe"
+      ],
+      "records": [
+        "asr-dairy"
+      ],
+      "risk": "commissioning",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "eufy",
+      "robot": "Eufy robot vacuums",
+      "scope": "Model family",
+      "use": "Home",
+      "note": "Two different models and two incident IDs. These reports relate to the same battery campaign. They do not prove a common cause or show whether every unit was affected.",
+      "steps": [
+        {
+          "when": "22 Aug 2023",
+          "entry": "Anker Japan began a recall and exchange programme for selected robot vacuum batteries.",
+          "ref": "january"
+        },
+        {
+          "when": "2 Jan 2025",
+          "entry": "A T2253 caught fire during charging in Yamanashi. The February bulletin did not establish the cause.",
+          "ref": "january"
+        },
+        {
+          "when": "6 Aug 2025",
+          "entry": "A T2272 caught fire during use in Akita. The September bulletin recorded a suspected battery issue.",
+          "ref": "august"
+        },
+        {
+          "when": "Dec 2026 review",
+          "entry": "Anker Japan provides a serial check for affected batteries. Use the manufacturer’s check privately and retain the result with your service records.",
+          "ref": "anker"
+        }
+      ],
+      "events": [
+        "g30-charge",
+        "g40-fire"
+      ],
+      "records": [],
+      "risk": "power",
+      "checked": "2026-12-30"
     }
   ],
   "scenarios": [
@@ -762,11 +988,13 @@
       "records": [
         "hiyu",
         "toneart",
-        "eyegentic"
+        "eyegentic",
+        "tempo-g1"
       ],
       "refs": [
         "g1",
-        "osha"
+        "osha",
+        "tempo"
       ],
       "checked": "2026-12-30",
       "consequence": "Injury or property damage"
@@ -801,7 +1029,8 @@
       "contrast": "A paid repair can leave a gap in earnings. Site settlements and daily income limits answer different questions.",
       "events": [
         "erith",
-        "andover"
+        "andover",
+        "drenthe"
       ],
       "records": [
         "islands-milk",
@@ -852,7 +1081,8 @@
       "records": [
         "sompo",
         "koop",
-        "ping-an"
+        "ping-an",
+        "unive-milk"
       ],
       "refs": [
         "g1"
@@ -871,6 +1101,8 @@
       "contrast": "Several notices describe repairs or replacement. Only a separate claim record can establish an insurance payment.",
       "events": [
         "andover",
+        "g30-charge",
+        "g40-fire",
         "trueblue",
         "wybot",
         "seagull",
@@ -896,7 +1128,8 @@
       "contrast": "A stopped conveyor is different from an isolated cell. In agriculture, a service agreement can be a condition of the extension.",
       "events": [
         "navarra",
-        "nebraska"
+        "nebraska",
+        "restart"
       ],
       "records": [
         "industrial",
@@ -928,6 +1161,29 @@
       "refs": [],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment or salvage expense"
+    },
+    {
+      "id": "commissioning",
+      "title": "Correct motion, wrong output",
+      "exposure": "Installation and calibration",
+      "example": "A dosing robot runs every day. Output falls for weeks before the operator finds a calibration error.",
+      "impact": "Loss can build up without any physical breakdown. Extra material, lost output and damage to other property need separate evidence.",
+      "question": "Who is responsible after handover? Ask what triggers cover for installation errors, defective work and lost output when the robot still runs.",
+      "control": "Keep the acceptance test, expected and actual output, calibration records, service changes and the first signs of loss. Compare with a baseline for the same operating conditions.",
+      "contrast": "In Drenthe the court assessed the installer’s liability and evidence of each loss. In a separate Dutch product, an external damage option expressly excludes programming and operating errors. The two sources describe different policies.",
+      "events": [
+        "drenthe"
+      ],
+      "records": [
+        "asr-dairy",
+        "unive-milk"
+      ],
+      "refs": [
+        "dutch",
+        "unive"
+      ],
+      "checked": "2026-12-30",
+      "consequence": "Damaged output or lost income"
     }
   ],
   "profiles": [
@@ -964,6 +1220,7 @@
       "focus": "Link lost output to the actual repair and restart dates. Verify the service contract and replacement arrangements.",
       "risks": [
         "service",
+        "commissioning",
         "interruption",
         "people",
         "power",
@@ -981,6 +1238,7 @@
         "transit",
         "power",
         "update",
+        "commissioning",
         "fall",
         "people",
         "autonomy",
@@ -1005,6 +1263,7 @@
       "title": "Manufacturer or integrator",
       "focus": "Compare product liability, installation, controls and software responsibility against the customer’s own equipment cover.",
       "risks": [
+        "commissioning",
         "update",
         "service",
         "people",
@@ -1048,7 +1307,8 @@
       "g1edu": "The EDU bundle advertises all-risk insurance. Ask for the fall clause during use.",
       "drimbot": "Equipment insurance is stated. The fall clause is missing.",
       "lease": "The maintenance plan bills accidents separately. Verify your own equipment policy.",
-      "toneart": "The limit shown is for liability. It cannot establish a payment for the G1."
+      "toneart": "The limit shown is for liability. It cannot establish a payment for the G1.",
+      "tempo-g1": "The operated rental includes public liability. Ask who pays for damage to the hired G1 if nobody else is affected."
     },
     "people": {
       "hiyu": "Operating liability is included. Check the venue and injury limit.",
@@ -1058,11 +1318,13 @@
       "drimbot": "Professional liability is stated. Ask for the event wording.",
       "xkom": "The package includes liability. Verify the limit.",
       "dc": "A venue certificate can be arranged. Its precise scope is unknown.",
-      "ping-an": "Product liability is described. Confirm separate operator liability."
+      "ping-an": "Product liability is described. Confirm separate operator liability.",
+      "tempo-g1": "Public liability is listed for the staffed service. Verify the insured parties, venue, exclusions and limit for this event."
     },
     "transit": {
       "abra": "Transport and insurance appear in the quote. Transit cover is unverified.",
-      "hiyu": "The statement covers the operating period. Verify collection, loading and the inbound journey."
+      "hiyu": "The statement covers the operating period. Verify collection, loading and the inbound journey.",
+      "tempo-g1": "Metro transport is mentioned for selected cities. Payment for theft or damage in transit is unverified."
     },
     "interruption": {
       "lease": "Covered repairs are described. The deadline for a replacement is unclear.",
@@ -1071,7 +1333,8 @@
     "autonomy": {
       "toneart": "Non-autonomous demonstrations are specified. Require written terms for a change of mode.",
       "hiyu": "Operating liability is stated without a breakdown by control mode.",
-      "g1edu": "Verify permitted programming, operation by the client and subletting."
+      "g1edu": "Verify permitted programming, operation by the client and subletting.",
+      "tempo-g1": "Self-service and staffed rental are different arrangements. Confirm who may take the controls and whether autonomous operation is permitted."
     },
     "update": {
       "ping-an": "Reported data leakage protection leaves physical damage from a software update unresolved.",
