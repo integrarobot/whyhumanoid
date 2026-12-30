@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {evidenceFiles} from './insurance-evidence.mjs';
 
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
@@ -8,6 +9,22 @@ const book=JSON.parse(read('./insurance-records.json'));
 const study=JSON.parse(read('./insurance-research.json'));
 const files=evidenceFiles(book,study);
 const page=read('../insurance/index.html');
+
+// A cited edition is immutable. A future study may link a newer archive without rewriting this one.
+test('the 30 Dec 2026 data edition preserves the 13 public downloads and guide',()=>{
+  const file='robot-insurance-data-2026-12-30-v4.zip';
+  const data=readFileSync(new URL('../insurance/'+file,import.meta.url));
+  assert.equal(createHash('sha256').update(data).digest('hex'),'c6019e697dabc93d4326912e8012b46ce2400ea0fe88abfe4a4334095ddca3fa');
+  assert.equal(data.readUInt32LE(data.length-22),0x06054b50);
+  assert.equal(data.readUInt16LE(data.length-12),14);
+  assert(data.includes(Buffer.from('README.md')));
+  assert.equal(page.split('id="mk-archive"').length,2);
+  const match=page.match(/id="mk-archive" href="\.\/([a-z0-9-]+\.zip)" download/);
+  assert(match);
+  const archive=readFileSync(new URL('../insurance/'+match[1],import.meta.url));
+  assert(archive.length>0);
+  if(match[1]===file)assert(page.includes('30 Dec 2026 edition · 105 KB · 12 CSV files, the model in JSON and a reading guide'));
+});
 
 test('each public CSV is built from the same directory, with distinct units of observation',()=>{
   const counts={
