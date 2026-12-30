@@ -1,0 +1,44 @@
+# Checks of the Worker release and of the synthetic writer (ops/cloud). No environment, no secret, no deployment.
+name: cloud-checks
+on:
+  pull_request:
+    paths: ['ops/cloud/**', '.github/workflows/worker-rehearsal.yml', '.github/workflows/cloud-checks.yml', 'server/deploy/**']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - run: npm ci --prefix ops/cloud/tool --ignore-scripts --no-audit --no-fund
+      - name: Release sequence and adapter with the real Wrangler against a local imitation; synthetic writer
+        run: node --test ops/cloud/*.test.mjs
+      - name: The gate of the manual workflow refuses every wrong commit, approval or CI result
+        run: python3 ops/cloud/gate-test.py
+      - name: Workflow syntax
+        run: |
+          GOBIN="$RUNNER_TEMP" go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          "$RUNNER_TEMP/actionlint" .github/workflows/worker-rehearsal.yml .github/workflows/cloud-checks.yml
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [test, production]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.24.0
+      - run: npm ci --prefix ops/cloud/tool --ignore-scripts --no-audit --no-fund && npm ci --prefix server --ignore-scripts --no-audit --no-fund
+      - name: Rebuild the bundle, compare it with the reviewed hash, Wrangler dry run
+        run: bash ops/cloud/build.sh ${{ matrix.target }} | tee -a "$GITHUB_STEP_SUMMARY"

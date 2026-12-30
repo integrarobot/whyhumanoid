@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261224-1919-publicacion-nube-preparada",
+  "tarea": "Publicación desde la nube: Worker y escritor único, preparados y cerrados",
+  "origen": "Javier, con paquete técnico de Codex sobre la base 4b6b57b2",
+  "fecha": "2026-12-24T19:19:05+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Paquete de Codex importado sin cambios en un commit propio",
+    "Workflow manual del Worker con control previo de entornos, commit, CI y hashes exactos",
+    "Adaptador real de Cloudflare y GitHub, cerrado por cuatro barreras, con intención guardada antes de escribir, reversión y recibos sin datos ni secretos",
+    "Escritor único sintético con transiciones explícitas, primer lote por identidad y digest exactos y recuperación tras un corte",
+    "Guía para Javier desde el móvil y resultado del ensayo sintético del escritor: PASS en las dos fases el 24/12/2026, en una hoja privada con datos ficticios, comprobado por Codex; cerrado y sin repetición"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1140"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue. No se ha tocado producción, D1, el libro maestro, credenciales de producción ni automatizaciones. El permiso temporal de Google del ensayo se revocó"
+  ],
+  "verificaciones": [
+    "Hash, tamaño, manifiesto y parche del paquete coinciden; reproducidas sus 14 verificaciones y 23 pruebas",
+    "75 pruebas superadas, con negativos para cada corrección pedida por Codex; las del Worker usan el Wrangler 4.168.0 real contra una imitación local de Cloudflare y GitHub",
+    "14 controles del workflow y actionlint superados",
+    "Los dos paquetes del Worker se reconstruyen con los bytes y hashes revisados",
+    "La comprobación pública, en solo lectura y sin cuenta, pasa en los dos Workers publicados"
+  ],
+  "pendientes": [
+    "Nueva revisión independiente de Codex, tras sus dictámenes CHANGE sobre 70f1c33e, e39fdb18 y 66f10556",
+    "Sin verificar en real: API de Cloudflare, entornos y aprobación de GitHub, permisos de los tokens y, en Google Sheets, concurrencia real, corte real de red, volumen y exclusión frente a escritores anteriores",
+    "Decisión de Javier: segunda cuenta de GitHub que lance las publicaciones que apruebe",
+    "Bloqueado hasta probarlo: D1 de TEST sin clientes, privilegios mínimos, exclusión compartida con importaciones, demás publicadores detenidos y escritores locales detenidos"
+  ],
+  "siguiente_accion": "Codex revisa el PR 1140. Después, Javier decide si autoriza el ensayo sin claves descrito en ops/cloud/activacion-movil.md"
+}
