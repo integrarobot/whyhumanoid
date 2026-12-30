@@ -142,5 +142,8 @@ test('public section has unique routes, offline evidence, native controls and no
   assert.match(html,/\$995bn/);
   const js=read('insurance/market.js');
   assert(!/\b(fetch|sendBeacon|XMLHttpRequest|localStorage|sessionStorage|document\.cookie|innerHTML|eval|WebSocket)\b/.test(js));
-  assert(!/<(?:form|iframe)\b|\bon(?:click|input|change|load)=/i.test(html));
+  const search=/<form id="wh-catalogue-search" role="search" action="\/app\/" method="get" aria-label="Search every category">[\s\S]*?<\/form>/;
+  const bodyOnly=html.replace(search,'');
+  assert(!/<(?:form|iframe)\b|\bon(?:click|input|change|load)=/i.test(bodyOnly));
+  assert(!/<form\b/i.test(html.slice(html.indexOf('<main>'))));
 });

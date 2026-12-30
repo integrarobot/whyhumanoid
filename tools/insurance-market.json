@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "version": 1,
   "baseYear": 2025,
-  "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Model, not reported written premiums.",
+  "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Scenario estimate. Written premium totals remain unobserved.",
   "cases": [
     "Slow",
     "Working",
