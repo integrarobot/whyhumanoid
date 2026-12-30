@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261225-2056-via-de-publicacion-nube-worker-git-d1",
+  "tarea": "Vía de publicación desde la nube: sitio por Git, Worker en la misma versión y motor D1",
+  "origen": "Javier",
+  "fecha": "2026-12-25T20:56:42+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "claude",
+  "cambios": [
+    "El sitio se promociona con un único envío a la rama que lleva la versión esperada; un envío antiguo o tardío lo rechaza el propio Git",
+    "El código y los datos compilados en el Worker tienen una identidad, consultable en /v1/release cuando se despliegue, y un paso firmado por entorno en el turno",
+    "La migración y la admisión se prueban también en el motor D1 de Cloudflare, en local y sin cuenta",
+    "Corregidos los fallos de tres rondas de revisión independiente"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1141"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue ni activación. Dos importaciones simuladas contra TEST, de integradores y de despliegues, que no escriben nada"
+  ],
+  "verificaciones": [
+    "100 pruebas de publicación y 913 del servidor superadas",
+    "Lectura real de solo consulta: la rama y el último despliegue de Pages son el mismo commit y siete archivos públicos coinciden byte a byte",
+    "El Worker de main se reconstruye byte a byte igual que el registrado el 24 de diciembre",
+    "Un Worker anterior al PR 1137 rechaza el lote de integradores; el de main lo acepta"
+  ],
+  "pendientes": [
+    "Los lotes no están en el maestro: tiene 70 integradores y 857 registros de despliegues, los mismos totales que producción",
+    "Límite abierto: la identidad nombra las fuentes, no los bytes; el destino real debe comparar además la versión de Cloudflare",
+    "No consta que el Worker de main esté desplegado; falta una credencial de Cloudflare limitada a los dos Workers o hacerlo desde el Mac o el panel",
+    "main no tiene regla de protección: la aprobación no la impone Git",
+    "La migración 0019 no se ha aplicado en el D1 alojado"
+  ],
+  "siguiente_accion": "Codex confirma el turno del maestro, escribe los lotes revisados y da recibo. Javier decide cómo se despliega el Worker de main, primero en TEST"
+}

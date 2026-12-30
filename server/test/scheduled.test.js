@@ -30,6 +30,7 @@ test('every other trigger keeps its earlier behaviour: the outbox always, the im
   assert.deepEqual(await run(undefined), ['outbox']);
   assert.deepEqual(await run('0 3 * * *', { IMPORT_CRON: '0 3 * * *' }), ['outbox', 'import']);
   assert.deepEqual(await run('0 4 * * *', { IMPORT_CRON: '0 3 * * *' }), ['outbox']);
+  assert.deepEqual(await run('0 3 * * *', { IMPORT_CRON: '0 3 * * *', IMPORT_ADMISSION: 'on' }), ['outbox'], 'with admission on, no scheduled import');
 });
 
 test('wrangler.toml lists separate newsletter and report crons in both environments', () => {

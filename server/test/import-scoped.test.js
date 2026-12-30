@@ -557,7 +557,9 @@ const outsideBenchmarks = async (db) => ({
   identities: await table(db, 'SELECT * FROM identity_registry ORDER BY namespace, natural_key'),
 });
 const allTables = async (db) => {
-  const names = (await table(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")).map((r) => r.name);
+  // Every table of our own: the engines keep internal ones (sqlite_*, _cf_*) that D1 does not let anyone read.
+  const names = (await table(db, "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")).map((r) => r.name).filter((n) => !/^(sqlite_|_cf_)/.test(n));
+  for (const own of ['import_runs', 'premium_rows', 'search_docs', 'relation_graphs', 'identity_registry', 'accounts']) assert.ok(names.includes(own), `${own} is compared`);
   const state = {};
   for (const name of names) {
     assert.match(name, /^[a-z_]+$/);
@@ -929,7 +931,7 @@ test('pending rows without a directory tuple keep the sheet-row form across unch
 // Benchmark-scoped import (30 Nov 2026, Qualia batch, Codex): with benchmark_ids, only those benchmarks and their results
 // come from the workbook; every other benchmark and result D1 holds stays as it is, even when the workbook has changed
 // them, added new ones (as the separate AA-Robotics batch did) or dropped them. Same overlay for the dry run and the import.
-const { validScopedDatasets: validScope } = await import('../src/import/scoped.js');
+const validScope = validScopedDatasets;
 const selectionCase = () => {
   // Workbook after D1: bm-example-1 and its result res-example-1 edited, bm-example-12 replaced by bm-example-13 (new,
   // with res-example-13), and a second new benchmark bm-example-14 (an unrelated batch) taking the row of bm-example-11.
@@ -1337,4 +1339,40 @@ echo '{"ok":true}' > "$out"; printf 200
   assert.equal(stale.status, 1);
   assert.match(stale.stdout, /does not read dataset_ids/);
   assert.deepEqual(stale.calls, [probe], 'an older Worker never receives the import');
+});
+
+import { hmacSha256Hex } from '../src/crypto.js';
+import { installAdmission } from './admission-fixtures.js';
+const MAC='fixture-key-of-at-least-32-characters';
+test('Worker checks every tab against the generation before the real scoped batch',async t=>{
+  const db=createTestDb();
+  assert.equal((await runImport(db,base(),T0,{relationsConfig:config})).ok,true);
+  await installAdmission(db);
+  const tabs=GRAPH_DATASETS.map(id=>DATASETS_BY_ID.get(id).tab);
+  const values=edited();
+  const env={WORKBOOK_ID:'fixture',IMPORT_ENVIRONMENT:'test',IMPORT_MAC_KEY:MAC,DB:db};
+  const tags=await Promise.all(tabs.map(tab=>hmacSha256Hex(MAC,JSON.stringify(['test',2,tab,values[tab]]))));
+  const scope={datasets:GRAPH_DATASETS,dryRun:false,generation:2,expectedValues:JSON.stringify(tags)};
+  await db.prepare("INSERT INTO import_admission VALUES(2,'test',?,'apply','901','x','x','x',?,'ready',NULL,NULL)").bind(JSON.stringify(GRAPH_DATASETS), scope.expectedValues).run();
+  await db.prepare("UPDATE import_admission SET state='pending'").run();
+  let changed=-1;
+  t.mock.method(globalThis,'fetch',async()=>Response.json({valueRanges:tabs.map((tab,i)=>({values:i===changed?[]:values[tab]}))}));
+  const run=()=>importFromWorkbook(env,T0+1,'fixture',config,scope);
+  for (changed=0;changed<tabs.length;changed++) assert.equal((await run()).error,'workbook_snapshot_mismatch');
+  const result=await run();
+  assert.equal(result.ok,true,result.error);
+  assert.deepEqual(await db.prepare('SELECT state,import_id FROM import_admission').first(),{state:'committed',import_id:result.runId});
+});
+test('the real importer beside the guard: another scope commits, the Atlas without a reservation writes nothing', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, base(), T0, { relationsConfig: config })).ok, true);
+  await installAdmission(db);
+  const free = await runScopedImport(db, base(), T0 + 1, { datasets: ['stocks'] });
+  assert.equal(free.ok, true, free.error);
+  assert.equal((await db.prepare('SELECT status FROM import_runs WHERE id=?').bind(free.runId).first()).status, 'succeeded');
+  const rows = () => db.prepare("SELECT dataset,row_id,data FROM premium_rows ORDER BY dataset,row_id").all().then((r) => r.results);
+  const before = await rows();
+  await assert.rejects(runScopedImport(db, edited(), T0 + 2, { datasets: GRAPH_DATASETS, relationsConfig: config }), /stale import/);
+  await assert.rejects(runImport(db, edited(), T0 + 3, { relationsConfig: config }), /stale import/, 'a full import in flight');
+  assert.deepEqual(await rows(), before);
 });

@@ -23,7 +23,11 @@ import { associationStatements, driftProblems, inPlaceProblems, publicationState
 export async function runImport(db, valuesByTab, now, { relationsConfig = null } = {}) {
   const runId = newId('imp');
   const snapshotId = new Date(now * 1000).toISOString();
-  await db.prepare('INSERT INTO import_runs (id, started_at, status) VALUES (?, ?, ?)').bind(runId, now, 'running').run();
+  // The run is recorded with its outcome, never before: a refused or interrupted import leaves no unfinished record.
+  const recordFailure = (error) => db
+    .prepare('INSERT INTO import_runs (id, started_at, finished_at, status, error) VALUES (?, ?, ?, ?, ?)')
+    .bind(runId, now, now, 'failed', error)
+    .run();
 
   const normalised = [];
   const skipped = [];
@@ -119,16 +123,13 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
       }
     }
   } catch (error) {
-    await db
-      .prepare('UPDATE import_runs SET finished_at = ?, status = ?, error = ? WHERE id = ?')
-      .bind(now, 'failed', String(error.message ?? error), runId)
-      .run();
+    await recordFailure(String(error.message ?? error));
     if (error instanceof ImportError) return { ok: false, runId, error: error.message };
     throw error;
   }
 
   // Identity registrations commit in the same transaction as the rows: a failed import registers nothing.
-  const statements = [];
+  const statements = [db.prepare('INSERT INTO import_runs (id, started_at, status) VALUES (?, ?, ?)').bind(runId, now, 'running')];
   for (const { spec, rows } of normalised) {
     if (spec.idFields) continue;
     const identities = await resolveIdentities(db, spec.id, spec.idPrefix, rows, now);
@@ -174,10 +175,7 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
   };
   const relations = await relationStatements(db, { config: relationsConfig, rowsOf, snapshotId, now });
   if (!relations.report.ok && relations.report.error === 'invalid_relations_config') {
-    await db
-      .prepare('UPDATE import_runs SET finished_at = ?, status = ?, error = ? WHERE id = ?')
-      .bind(now, 'failed', 'invalid_relations_config', runId)
-      .run();
+    await recordFailure('invalid_relations_config');
     return { ok: false, runId, error: 'invalid_relations_config' };
   }
   if (!relations.report.ok) warnings.push(`relations: ${relations.report.error}`);

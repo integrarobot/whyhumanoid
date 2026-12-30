@@ -2,6 +2,7 @@
 // origin. Secrets come from the Workers secret store (wrangler secret put --env <test|production>), never from
 // wrangler.toml or Git. Test and production are separate environments with separate databases and keys.
 
+import { hmacSha256Hex } from './crypto.js';
 import { createApp } from './app.js';
 import { parseCommunityEmails } from './community/access.js';
 import { parseInternalAccessEmails } from './access/internal.js';
@@ -71,6 +72,9 @@ export function configFromEnv(env) {
     internalAccessEmails: parseInternalAccessEmails(env.INTERNAL_ACCESS_EMAILS),
     communityAccessEmails: parseCommunityEmails(env.COMMUNITY_ACCESS_EMAILS),
     // GitHub environment whose import workflow may run imports here: 'test' or 'production'.
+    // Import admission stays off until IMPORT_ADMISSION is exactly "on" (ops/publication/README.md).
+    guardWorkbook: env.IMPORT_ADMISSION === 'on',
+    workbookId: env.WORKBOOK_ID,
     importEnvironment: ['test', 'production'].includes(env.IMPORT_ENVIRONMENT) ? env.IMPORT_ENVIRONMENT : null,
     // Why Humanoid? Daily: service-wide daily cap of signup emails (default in server/src/newsletter/service.js). The
     // provider enforces the real sending quota; this cap only keeps margin for sign-in links.
@@ -93,7 +97,15 @@ export async function importFromWorkbook(env, now = Math.floor(Date.now() / 1000
     // The deployment-updates scope also reads the Deployments tab, only to hash the records its milestones reference.
     const tabs = [...new Set([...specs.map((d) => d.tab), ...extraReadTabs(scoped.datasets)])];
     const values = await fetchWorkbookValues({ sheetId: env.WORKBOOK_ID, tabs, clientEmail: env.GOOGLE_SA_EMAIL, privateKeyPem: env.GOOGLE_SA_PRIVATE_KEY, now, accessToken });
-    return runScopedImport(env.DB, values, now, { datasets: scoped.datasets, relationsConfig, dryRun: scoped.dryRun, componentIds: scoped.componentIds ?? null, benchmarkIds: scoped.benchmarkIds ?? null, humanoidIds: scoped.humanoidIds ?? null, datasetIds: scoped.datasetIds ?? null });
+    // An admitted import must read exactly the approved snapshot: one tag per tab, in this order.
+    if (scoped.generation !== undefined) {
+      if (!Number.isSafeInteger(scoped.generation) || !(env.IMPORT_MAC_KEY?.length >= 32) ||
+          tabs.some((tab) => !Array.isArray(values[tab]))) return { ok: false, error: 'missing_snapshot' };
+      const tags = await Promise.all(tabs.map((tab) => hmacSha256Hex(env.IMPORT_MAC_KEY,
+        JSON.stringify([env.IMPORT_ENVIRONMENT, scoped.generation, tab, values[tab]]))));
+      if (JSON.stringify(tags) !== scoped.expectedValues) return { ok: false, error: 'workbook_snapshot_mismatch' };
+    }
+    return runScopedImport(env.DB, values, now, { generation: scoped.generation ?? null, datasets: scoped.datasets, relationsConfig, dryRun: scoped.dryRun, componentIds: scoped.componentIds ?? null, benchmarkIds: scoped.benchmarkIds ?? null, humanoidIds: scoped.humanoidIds ?? null, datasetIds: scoped.datasetIds ?? null });
   }
   // Optional tabs (30 Nov 2026) are read apart, each on its own: a workbook without one still imports, and the import
   // keeps what D1 holds for it (server/src/import/run.js).
@@ -161,7 +173,8 @@ export const NEWSLETTER_RETRY_CRON = '*/15 * * * *';
 // Scheduled work, dispatched on the trigger. The newsletter cron runs only the newsletter retry. Every other trigger
 // keeps its earlier behaviour exactly: it retries due order emails from the outbox, and the workbook import runs only
 // on the cron named in IMPORT_CRON (none is configured: imports run from GitHub Actions), so adding an outbox cron
-// never starts an import. The tasks are injectable for tests (server/test/scheduled.test.js).
+// never starts an import. With import admission on, a scheduled import never runs: it cannot hold a reservation.
+// The tasks are injectable for tests (server/test/scheduled.test.js).
 export function runScheduled(event, env, ctx, tasks = {}) {
   const {
     outbox = (now) => deliverOutbox({ db: env.DB, mailer: mailerFor(env), now, limit: 50 }),
@@ -180,6 +193,10 @@ export function runScheduled(event, env, ctx, tasks = {}) {
   }
   ctx.waitUntil(Promise.resolve().then(() => outbox(now)).catch((e) => console.error('outbox retry failed', e?.message)));
   if (env.IMPORT_CRON && event?.cron === env.IMPORT_CRON) {
+    if (env.IMPORT_ADMISSION === 'on') {
+      console.error('scheduled workbook import blocked by admission policy');
+      return;
+    }
     ctx.waitUntil(
       Promise.resolve().then(() => importNow()).then((result) => {
         if (!result.ok) console.error('premium import failed', result.error);

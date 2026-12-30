@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261225-2134-registro-de-importacion-en-su-transaccio",
+  "tarea": "Corregir la revisión de Codex sobre d31944d2: registro de la importación completa y pruebas en el motor D1",
+  "origen": "Codex, encargo de Javier",
+  "fecha": "2026-12-25T21:34:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "La importación completa anota su registro en la misma transacción que sus filas: un rechazo o un corte ya no deja un registro sin terminar",
+    "Un fallo de validación se anota una sola vez, ya como fallido",
+    "Las pruebas recorren solo las tablas propias y no comparan metadatos del motor D1; el arnés local espera a las bases abiertas antes de cerrarse"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1141"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue, activación ni fusión"
+  ],
+  "verificaciones": [
+    "Importación, admisión, autorización y tareas programadas: 70 de 70 en SQLite y 70 de 70 en workerd",
+    "Servidor completo: 916 de 916 en SQLite. Publicación: 100 de 100",
+    "La regresión del registro falla con el código anterior y pasa con el nuevo"
+  ],
+  "pendientes": [
+    "El PR sigue en borrador y HOLD",
+    "La publicación de los lotes sigue pendiente de la escritura en el maestro y, para integradores, del Worker de main"
+  ],
+  "siguiente_accion": "Codex revisa el SHA nuevo. Quien opera Cloudflare comprueba la versión activa de los dos Workers"
+}

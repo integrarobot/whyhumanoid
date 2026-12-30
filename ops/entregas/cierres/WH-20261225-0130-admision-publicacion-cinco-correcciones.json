@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261225-0130-admision-publicacion-cinco-correcciones",
+  "tarea": "Admisión de publicaciones: cinco correcciones, inventario de Atlas y diseño del ensayo en Cloudflare",
+  "origen": "Codex, revisión independiente del PR 1141",
+  "fecha": "2026-12-25T01:30:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "claude",
+  "cambios": [
+    "La firma del sitio se comprueba sobre la instantánea reservada antes de admitir nada",
+    "El resultado observado se guarda primero: un corte en cualquier punto se cierra volviendo a mirar",
+    "Ningún turno se libera si producción no queda con su instantánea en todos los ámbitos protegidos",
+    "El paquete exige origen público revisado, formato y contenido por archivo",
+    "Fuera el enlace simbólico local a node_modules",
+    "Inventario comprobable de las superficies de Atlas y diseño sin conexión del ensayo con Durable Object y R2, con su coste"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1141"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue ni activación. No se ha creado ningún recurso de Cloudflare ni se ha tocado producción, D1, el libro maestro, permisos, secretos o flujos"
+  ],
+  "verificaciones": [
+    "Las cinco regresiones fallan en 7ac76f46 y pasan ahora",
+    "67 pruebas de publicación superadas, todas sintéticas",
+    "913 pruebas del servidor superadas",
+    "El paquete real de 7.142 archivos sigue saliendo idéntico"
+  ],
+  "pendientes": [
+    "GitHub Pages sigue en HOLD",
+    "Parte de Atlas va dentro del Worker y solo cambia al desplegarlo: tercera vía sin turno",
+    "D1 real sin probar: disparadores comprobados solo en SQLite",
+    "Una publicación que añade hitos revisados no puede volver a la lectura anterior: solo admite corrección hacia delante"
+  ],
+  "siguiente_accion": "Codex revisa el nuevo commit del PR 1141. Después, Javier decide si autoriza el ensayo sintético en Cloudflare"
+}

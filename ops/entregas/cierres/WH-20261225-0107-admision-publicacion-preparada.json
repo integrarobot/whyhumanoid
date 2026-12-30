@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261225-0107-admision-publicacion-preparada",
+  "tarea": "Admisión de publicaciones: coordinador único para D1 y el sitio, preparado y cerrado",
+  "origen": "Javier, con dos parches de protección preparados por Codex",
+  "fecha": "2026-12-25T01:07:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Los dos parches de Codex, importados sin cambios en un commit propio y después corregidos",
+    "Protección de D1 por conjunto de datos, apagada por defecto, para no bloquear los demás flujos",
+    "Coordinador con un solo turno, firma por paso, recuperación por observación y reversión firmada",
+    "Paquete completo y reproducible del sitio, y comparación del libro maestro como buzón de propuestas"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/1141"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue ni activación. No se ha tocado producción, D1, el libro maestro, permisos, secretos, Pages ni automatizaciones"
+  ],
+  "verificaciones": [
+    "49 pruebas de publicación y 79 de importación superadas, todas sintéticas",
+    "912 pruebas del servidor superadas",
+    "El paquete del sitio sale idéntico en dos compilaciones del mismo commit: 7.142 archivos y 828 MB",
+    "Guardia de datos públicos superada y fusión de prueba sin conflictos con el PR 1140"
+  ],
+  "pendientes": [
+    "GitHub Pages en HOLD: no permite exigir la versión anterior ni cerrar una petición en camino",
+    "Sin verificar en Cloudflare: los disparadores de D1 solo se han probado en SQLite",
+    "El flujo de importación actual no espera una reserva y no se ha modificado",
+    "Si el PR 1141 se fusiona, los hashes del Worker revisados en el PR 1140 dejan de servir y hay que revisarlos de nuevo"
+  ],
+  "siguiente_accion": "Codex revisa el PR 1141. Después, Javier decide si autoriza un ensayo aislado en Cloudflare TEST con un sitio sintético"
+}

@@ -306,7 +306,7 @@ export function validComponentIds(datasets, componentIds) {
     && datasets.includes('hardware') && !datasets.includes('component-software');
 }
 
-export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null, benchmarkIds = null, humanoidIds = null, datasetIds = null } = {}) {
+export async function runScopedImport(db, valuesByTab, now, { generation = null, datasets, relationsConfig = null, dryRun = false, componentIds = null, benchmarkIds = null, humanoidIds = null, datasetIds = null } = {}) {
   if (!validScopedDatasets(datasets, componentIds, benchmarkIds, humanoidIds, datasetIds)) {
     return { ok: false, error: 'invalid_scope', allowed: SCOPED_DATASETS };
   }
@@ -651,6 +651,9 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   await db.batch([
     db.prepare('INSERT INTO import_runs (id, started_at, status) VALUES (?, ?, ?)').bind(runId, now, 'running'),
     ...statements,
+    ...(generation == null ? [] : [db.prepare(
+      "UPDATE import_admission SET import_id=? WHERE generation=? AND state='pending' AND import_id IS NULL"
+    ).bind(runId, generation)]),
     db.prepare('UPDATE import_runs SET finished_at = ?, status = ?, counts = ?, warnings = ? WHERE id = ?')
       .bind(now, 'succeeded', JSON.stringify({ scoped: ids, ...counts, changes, relations: relations.report?.coverage ?? null, search, ...(ids.includes('deployments') || ids.includes('deployment-updates') ? { history } : {}) }), JSON.stringify({ warnings, review }), runId),
   ]);

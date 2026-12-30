@@ -4,9 +4,11 @@
 // With --staging it builds dist/worker.staging.js instead, for the TEST Worker only: the backend plus the public site
 // of a pinned commit (scripts/staging-entry.js, variable STAGING_SITE_COMMIT).
 // The test deployment was built with esbuild 0.27.7 and stripe 23.1.0; the same versions reproduce the same bytes.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fromDisk, releaseId, uncovered } from './release-id.mjs';
 import { applyBrand } from '../../tools/brand-view.mjs';
 
 const here = new URL('./', import.meta.url);
@@ -26,11 +28,18 @@ writeFileSync(
 );
 mkdirSync(new URL('../dist/', here), { recursive: true });
 const staging = process.argv.includes('--staging');
-const esbuild = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'esbuild';
+const named = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'esbuild';
+const esbuild = /[/\\]/.test(named) ? resolve(named) : named;
 const out = staging ? 'worker.staging.js' : 'worker.dashboard.js';
+const sources = fromDisk(path('../../')), meta = path(`../dist/${out}.meta.json`);
 execFileSync(esbuild, [
   path(staging ? 'staging-entry.js' : 'dashboard-entry.js'),
   '--bundle', '--format=esm', '--platform=browser', '--conditions=worker,browser', '--minify', '--loader:.ttf=binary',
+  `--define:WH_RELEASE=${JSON.stringify(JSON.stringify({ release: releaseId(sources), build: staging ? 'test' : 'production' }))}`, `--metafile=${meta}`,
   `--outfile=${path(`../dist/${out}`)}`, '--log-level=warning',
-], { stdio: 'inherit' });
+], { stdio: 'inherit', cwd: path('../../') });
+// The identity must cover whatever was really bundled.
+const missing = uncovered(JSON.parse(readFileSync(meta, 'utf8')), sources);
+rmSync(meta);
+if (missing.length) { rmSync(path(`../dist/${out}`)); throw new Error(`the release identity does not cover ${missing.join(', ')}`); }
 console.log(`built dist/${out}`);
