@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261230-0949-neo-en-casa",
+  "tarea": "Publicar la historia de NEO de 1X y documentar sus primeras entregas",
+  "origen": "Javier",
+  "fecha": "2026-12-30T09:49:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El reportaje reúne 44 fuentes, una guía de compra, 36 fotos y 119 referencias de vídeo. De estas, 81 proceden de los canales de 1X y 38 de su diseñador Dar Sleeper.",
+    "El registro separa la recepción de Carlton de las tareas en casa. Incluye formulario privado, JSON para agentes y RSS."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Reportaje",
+      "url": "https://whyhumanoid.com/neo/"
+    },
+    {
+      "etiqueta": "Datos públicos",
+      "url": "https://whyhumanoid.com/data/robots/1x-neo-home.json"
+    },
+    {
+      "etiqueta": "Actualizaciones",
+      "url": "https://whyhumanoid.com/neo/feed.xml"
+    }
+  ],
+  "despliegue": [
+    "PR 1214 y CI 52709902545 aprobados. GitHub Pages 52714482141 publicó la revisión 7836929053eeb0e5b7c855cbd725f4f540b134e0."
+  ],
+  "verificaciones": [
+    "85 rutas y archivos comprobados, 12 respuestas de seguridad y 17 anchos de pantalla. Las 36 fotos se abren y el lector de datos recorre seis documentos.",
+    "Se probaron los 23 enlaces de YouTube con reproducción simulada y un vídeo real tras pulsar Play. X e Instagram se abren en origen. El formulario se probó sin enviar mensajes."
+  ],
+  "pendientes": [
+    "1X aún no identifica el total de entregas. Falta documentar una tarea completa en casa y su grado de asistencia.",
+    "La revisión de siete campos del catálogo sigue en su cola habitual. El reportaje tiene datos propios."
+  ],
+  "siguiente_accion": "Revisar el 5 de enero de 2027 si hay nuevas pruebas de uso de Carlton. Registrar la versión, el resultado y la ayuda recibida."
+}
