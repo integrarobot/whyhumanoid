@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261230-1123-neo-carlton-faq",
+  "tarea": "Documentar la respuesta sobre Carlton y los límites de uso indicados por 1X",
+  "origen": "Javier",
+  "fecha": "2026-12-30T11:23:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El receptor de Carlton afirma que el robot se movía de forma autónoma en su vídeo. El modo de control sigue sin verificación independiente. El registro recoge una recepción declarada y ninguna tarea doméstica documentada por receptores.",
+    "La guía compara los 842 Wh de la ficha con los 750 Wh de las preguntas frecuentes. Explica las restricciones iniciales de cocina, la humedad, la supervisión, las cuotas y las opciones de datos. Se han actualizado el JSON y el RSS."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Carlton",
+      "url": "https://whyhumanoid.com/neo/#receipt-carlton"
+    },
+    {
+      "etiqueta": "Batería",
+      "url": "https://whyhumanoid.com/neo/#neo-battery"
+    },
+    {
+      "etiqueta": "Guía de compra",
+      "url": "https://whyhumanoid.com/neo/#buyer"
+    },
+    {
+      "etiqueta": "Datos públicos",
+      "url": "https://whyhumanoid.com/data/robots/1x-neo-home.json"
+    },
+    {
+      "etiqueta": "RSS",
+      "url": "https://whyhumanoid.com/neo/feed.xml"
+    }
+  ],
+  "despliegue": [
+    "PR 1231 y CI 52724048325 comprobados. Pages 52729438515 publicó c4f5b0f1e25e5e3c89e06392d647736c5cd8963c."
+  ],
+  "verificaciones": [
+    "Revisión de 45 fuentes y 200 enlaces directos. Se comprobaron 85 rutas y archivos, 12 respuestas de cabeceras, 17 anchos de pantalla y la lectura de seis documentos para agentes.",
+    "Los archivos de la galería, los estilos y el reproductor mantienen su contenido. Se comprobó la reproducción de YouTube tras un clic."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El equipo editorial contrastará la siguiente publicación del receptor. Para resolver la discrepancia de capacidad hace falta comprobar la etiqueta de una unidad entregada.",
+  "corrige": "WH-20261230-0949-neo-en-casa"
+}

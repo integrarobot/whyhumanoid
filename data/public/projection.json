@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-30T08:21:21.919Z",
+ "snapshot": "2026-12-30T10:23:20.822Z",
  "totals": {
-  "records": 903,
-  "deployments": 444,
-  "organisations": 317
+  "records": 913,
+  "deployments": 447,
+  "organisations": 320
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 125,
-   "pilot": 372,
-   "ann": 131,
-   "unc": 275
+   "op": 126,
+   "pilot": 379,
+   "ann": 132,
+   "unc": 276
   },
   "by_sector": [
    {
@@ -29,7 +29,7 @@
    },
    {
     "key": "healthcare",
-    "records": 44
+    "records": 54
    },
    {
     "key": "retail",
@@ -258,6 +258,10 @@
     "records": 15
    },
    {
+    "key": "Taiwan",
+    "records": 10
+   },
+   {
     "key": "Italy",
     "records": 8
    },
@@ -345,11 +349,11 @@
    },
    {
     "key": "2025",
-    "records": 143
+    "records": 150
    },
    {
     "key": "2026",
-    "records": 559
+    "records": 562
    },
    {
     "key": "other",
@@ -2943,6 +2947,39 @@
    "years": [
     2021,
     2021
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_tungs_taichung_metroharbor_hospital",
+    "name": "Tungs' Taichung MetroHarbor Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -8018,6 +8055,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_taipei_veterans_general_hospital",
+    "name": "Taipei Veterans General Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 2,
     "ann": 0,
     "unc": 0
@@ -12010,6 +12080,39 @@
    "years": [
     2026,
     2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 6,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 7,
+   "organisation": {
+    "company": "org_taichung_veterans_general_hospital",
+    "name": "Taichung Veterans General Hospital"
+   },
+   "maker": {
+    "company": "mfr_kawasaki_heavy_industries_foxconn",
+    "name": "Kawasaki Heavy Industries / Foxconn"
+   },
+   "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Taiwan"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2025
    ]
   },
   {
@@ -31254,6 +31357,106 @@
     "source_publisher": "UZ Brussel",
     "source_url": "https://uz-brussel.prezly.com/uz-brussel-test-sociale-robot-uit-in-de-strijd-tegen-covid-19",
     "publication_date": "2020-05-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "mfr_kawasaki_heavy_industries_foxconn",
+   "slug": "kawasaki-heavy-industries-foxconn",
+   "name": "Kawasaki Heavy Industries / Foxconn",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 10
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 10,
+    "status": {
+     "op": 1,
+     "pilot": 7,
+     "ann": 1,
+     "unc": 1
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2025,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Taichung Veterans General Hospital",
+      "company": "org_taichung_veterans_general_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 7
+     },
+     {
+      "name": "Tungs' Taichung MetroHarbor Hospital",
+      "company": "org_tungs_taichung_metroharbor_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
+     {
+      "name": "Taipei Veterans General Hospital",
+      "company": "org_taipei_veterans_general_hospital",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Tungs' Taichung MetroHarbor Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Tungs' Taichung MetroHarbor Hospital",
+    "source_url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+    "publication_date": "2026-12-07",
     "match_level": null
    }
   },
@@ -53951,6 +54154,210 @@
     "source_publisher": "Soochow University hospital administration",
     "source_url": "https://hospital-admin.suda.edu.cn/87/fc/c7767a690172/page.htm",
     "publication_date": "2026-03-04",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_taichung_veterans_general_hospital",
+   "slug": "taichung-veterans-general-hospital",
+   "name": "Taichung Veterans General Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 7
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_taichung_veterans_general_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 7,
+    "status": {
+     "op": 0,
+     "pilot": 6,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2025,
+     2025
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 6,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 7
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taichung Veterans General Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "pilot",
+    "verification_status": "partner_reported",
+    "source_publisher": "NVIDIA",
+    "source_url": "https://blogs.nvidia.com/blog/foxconn-smart-hospital-robot/",
+    "publication_date": "2025-05-18",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_taipei_veterans_general_hospital",
+   "slug": "taipei-veterans-general-hospital",
+   "name": "Taipei Veterans General Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_taipei_veterans_general_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Taipei Veterans General Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Taipei Veterans General Hospital",
+    "source_url": "https://www.vghtpe.gov.tw/vghtpe/News!one.action?nid=16749",
+    "publication_date": "2026-11-26",
+    "match_level": null
+   }
+  },
+  {
+   "id": "org_tungs_taichung_metroharbor_hospital",
+   "slug": "tungs-taichung-metroharbor-hospital",
+   "name": "Tungs' Taichung MetroHarbor Hospital",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Taiwan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_tungs_taichung_metroharbor_hospital"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Taiwan"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Kawasaki Heavy Industries / Foxconn",
+      "company": "mfr_kawasaki_heavy_industries_foxconn",
+      "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Tungs' Taichung MetroHarbor Hospital",
+    "robot_recorded": "Kawasaki Heavy Industries / Foxconn Nurabot",
+    "country": "Taiwan",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Tungs' Taichung MetroHarbor Hospital",
+    "source_url": "https://global.sltung.com.tw/news_d/486/502/1014/0/0/13005",
+    "publication_date": "2026-12-07",
     "match_level": null
    }
   }

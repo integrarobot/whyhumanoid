@@ -42,7 +42,10 @@ const failures = [];
 // Accept identifiers only if they already occur in the corresponding public identifier columns.
 const commercialFile = 'data/deployments/commercial.json';
 const commercialInputs = new Set([commercialFile,'tools/commercial-evidence.json']);
-const publicEvidenceIds = new Set(JSON.parse(read('data/preview/deployments.json')).rows.flatMap(r=>[r.record_id,r.deployment_id]));
+const publicDeployments = JSON.parse(read('data/preview/deployments.json')).rows;
+const publicEvidenceIds = new Set(publicDeployments.flatMap(r=>[r.record_id,r.deployment_id]));
+const publicCaseIds = new Set(publicDeployments.map(r => r.deployment_id));
+const { REVIEW_STATE_FILE: reviewLedgerPath } = await import('./export-deployment-updates.mjs');
 if (tracked.includes(commercialFile)) {
   const { buildFromRepository } = await import('./commercial-evidence.mjs');
   if (JSON.stringify(buildFromRepository()) !== JSON.stringify(JSON.parse(read(commercialFile)))) throw Error('Commercial evidence does not match the reviewed public build');
@@ -92,7 +95,13 @@ for (const file of tracked.filter(isText)) {
   // (dep_...) are public since 24 Nov 2026: they key the permanent case addresses (tools/permalinks.json, deployments/).
   // The public case history snapshot (1 Dec 2026) lists public record and case ids by design; its own check (rule 12)
   // proves each is a published Deployments row.
-  const ids = (text.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))) && file !== 'data/deployments/updates.json' && file !== PROGRAMS_FILE && file !== ROBOT_SCOPE_FILE
+  // Rule 12 checks every historical under-review case against the public case column, including closed reviews.
+  // Keep the generic ID scan for all other fields in that ledger, including any unexpected fields.
+  const idText = file === reviewLedgerPath
+    ? JSON.stringify(JSON.parse(text), (key, value) => key === 'under_review_deployment_ids' && Array.isArray(value)
+      ? value.filter(id => !publicCaseIds.has(id)) : value)
+    : text;
+  const ids = (idText.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))) && file !== 'data/deployments/updates.json' && file !== PROGRAMS_FILE && file !== ROBOT_SCOPE_FILE
     // The answers projection (7 Dec 2026) cites public record and case ids; its own check (rule 7b) proves each is public.
     && !(file === 'data/robot-deployments.json' && publicEvidenceIds.has(x)) && file !== ANSWERS_JSON && !(commercialInputs.has(file) && publicEvidenceIds.has(x)));
   if (ids.length && !file.startsWith('data/preview/')) fail(file, 'contains a premium-style record id', ids[0]);
@@ -401,7 +410,7 @@ for (const f of ['data/preview/hardware.json', 'data/preview/component-software.
   const { receiptsProblems, receiptsAppendOnlyProblems, reviewStateProblems, reviewStateAppendOnlyProblems, readReviewState, snapshotProblems: updatesProblems, readReceipts, RECEIPTS_FILE, REVIEW_STATE_FILE, UPDATES_FILE } = await import('./export-deployment-updates.mjs');
   const reviewLedger = readReviewState();
   if (!tracked.includes(REVIEW_STATE_FILE)) fail(REVIEW_STATE_FILE, 'the review state ledger must be tracked (an empty list until the first history import)');
-  for (const problem of reviewStateProblems(reviewLedger)) fail(REVIEW_STATE_FILE, problem);
+  for (const problem of reviewStateProblems(reviewLedger, publicCaseIds)) fail(REVIEW_STATE_FILE, problem);
   const ledger = readReceipts();
   if (!tracked.includes(RECEIPTS_FILE)) fail(RECEIPTS_FILE, 'the receipts ledger must be tracked (an empty list until the first product update)');
   for (const problem of receiptsProblems(ledger)) fail(RECEIPTS_FILE, problem);
