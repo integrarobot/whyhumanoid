@@ -57,7 +57,13 @@ test('the pages: payment gated, individual PDFs, sample downloadable, no link to
     assert.match(page, /<link rel="alternate" hreflang="es" href="https:\/\/whyhumanoid.com\/es\/diversificacion-industrial\/">/);
     assert.doesNotMatch(page, /<meta name="robots" content="noindex">/);
     assert.ok(sitemap.includes(`https://whyhumanoid.com${PATHS[lang]}`));
-    const requestTarget = lang === 'es' && GATES.spanishForm ? '/es/diversificacion-industrial/solicitud/' : ORDER_URLS[lang];
+    const requestTarget = 'https://estudios.integrarobot.com/diversificacion-industrial/#solicitar';
+    assert.equal(ORDER_URLS[lang],requestTarget);
+    assert.doesNotMatch(main,/Península|Baleares|mainland Spain|Balearic Islands|separate sector opportunities report|por separado, el informe general/);
+    assert.match(main,lang==='es'?/plan de 90 días/i:/90-day plan/i);
+    assert.match(main,lang==='es'?/siguen en validación y quedan fuera/:/under validation and are not included/);
+    assert.doesNotMatch(main.split('<aside class="svc-price">')[1].split('</aside>')[0],/agent|sector report|informe general/i);
+    if(lang==='en') assert.ok(main.includes('href="'+requestTarget+'">Request in Spanish</a>'));
     if(GATES.spanishForm) assert.ok(main.includes(`href="${requestTarget}"`));
     else assert.ok(!main.includes('>Comprar el informe<'));
     assert.ok(main.includes(html(PRICE.tax[lang])), 'price before taxes, applicable taxes added');
@@ -69,7 +75,7 @@ test('the pages: payment gated, individual PDFs, sample downloadable, no link to
     for (const href of main.match(/href="\/assets\/[^"?]+/g) ?? []) assert.ok(existsSync(new URL(href.slice(7), root)), `${lang}: ${href} exists`);
     assert.doesNotMatch(main,/mailto:|gratis|gratuit|\bfree\b/i);
     assert.equal((main.match(/class="dv-sheet" href="\/assets\/industrial-cases\/[a-z]+-(es|en)\.pdf"/g)||[]).length,10);
-    assert.ok(main.includes(lang==='es'?'IVA no incluido':'applicable taxes'));
+    assert.ok(main.includes(lang==='es'?'1.000 € + IVA':'applicable taxes'));
     assert.ok(!main.includes('/app/#reports?service=component-manufacturing-study'));
     assert.doesNotMatch(main, /-diez-fichas-es\.pdf|ten-case-sheets-en\.pdf/);
     if (!GATES.casebookPdf) assert.ok(!main.includes(PDF_PATHS[lang]), 'no casebook PDF link before the sheets are complete');
@@ -96,7 +102,10 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
     for (const en of ['>Categories<', '>Sign in<', '>Reports<', '>About<', '>Contact<', '>Your account<', '>Privacy<', 'Public values as recorded', 'aria-label="Breadcrumb"']) assert.ok(!page.includes(en), `${path}: no English chrome label ${en}`);
     assert.match(chrome, /aria-label="Categorías del catálogo \(en inglés\)" lang="en"/, 'catalogue links say they are in English');
     assert.match(chrome, /El catálogo y el resto de secciones están en inglés/);
-    if (GATES.spanishForm) assert.ok(!chrome.includes('href="/app/"'), `${path}: no English app link in the chrome`);
+    if (GATES.spanishForm) {
+      assert.ok(chrome.includes('class="session-link" href="/app/#reports" hreflang="en"'), 'account navigation stays separate');
+      assert.ok(chrome.includes('href="'+ORDER_URLS.es+'">Solicitar estudio'));
+    }
     else assert.ok(!chrome.includes(`href="${REQUEST_PATH_ES}"`), `${path}: the form page stays unlinked`);
   }
   if (!GATES.spanishForm) assert.ok(!read(`${PATHS.es.slice(1)}index.html`).includes(`href="${REQUEST_PATH_ES}"`), 'the form page stays unlinked until its Worker is deployed');
@@ -106,7 +115,9 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
   assert.match(page, /<script src="\/assets\/dv-solicitud\.js\?v=[0-9a-f]+" defer><\/script>/);
   for (const f of DV_ES_FIELDS) assert.ok(main.includes(`name="${f.id}"`) && main.includes(html(f.label)), `field ${f.id}`);
   assert.ok(main.includes(html(PRICE.full.es)));
-  assert.match(main, /name="activity"/);
+  assert.doesNotMatch(main, /id="dv-lead"/);
+  assert.ok(main.includes('href="'+ORDER_URLS.es+'"'));
+  assert.ok(main.includes('https://estudios.integrarobot.com/privacidad/'));
   assert.match(main, /recibamos el cuestionario/);
   assert.doesNotMatch(main, /210 €|1\.210|confirmación del pago/);
   assert.doesNotMatch(main,/dv-buy|Pagar 1.210/);
@@ -114,7 +125,8 @@ test('Spanish route: header, footer and request page in Spanish; the form is the
   const js = read('assets/dv-solicitud.js');
   assert.match(js, /return_to: 'diversificacion-es'/);
   assert.doesNotMatch(js, /purchase_es|checkout\.stripe/);
-  assert.match(js,/api\('contact'/);
+  assert.ok(!js.includes("api('contact'"));
+  assert.match(js, /params\(\).get\('pedido'\)/);
   assert.match(js, /if\(!o.paid_at\)/);
 });
 
@@ -129,7 +141,7 @@ test('both campaign pages lead with the competitor map, source each example and 
     for (const name of ['M-Lathe', 'Java Machining', 'Schaeffler', 'Hexagon Robotics']) assert.ok(section.includes(name));
     assert.ok(section.includes(lang === 'es' ? 'Sede en Alemania' : 'Headquarters in Germany'));
     assert.deepEqual(COPY.es.competitors.rows.map(r => r.slice(0, 2)), COPY.en.competitors.rows.map(r => r.slice(0, 2)));
-    assert.equal((section.match(/href="https:\/\//g)||[]).length, 3);
+    assert.equal((section.match(/href="https:\/\/(?!estudios\.integrarobot\.com)/g)||[]).length, 3);
     assert.ok(section.includes(SAMPLE_PDF+'?v=') && section.includes('#page=21"'));
     assert.ok(section.includes(ORDER_URLS[lang]));
   }
@@ -151,4 +163,33 @@ test('the worked example links to the Planner demo as another fictional plant; s
     assert.ok(example.includes(`href="${SAMPLE_PDF}?v=`) && example.includes(html(COPY[lang].casebookCta)), `${lang}: sample CTA`);
     assert.ok(read(PATHS[lang].slice(1) + 'index.html').includes(`href="${ORDER_URLS[lang]}">${COPY[lang].orderCta}</a>`), `${lang}: request CTA`);
   }
+});
+
+test('Reports distinguishes included work from prototypes and checks Planner access', () => {
+  const page = read('reports/index.html');
+  assert.match(page,/Sector analysis within your report and a 90-day plan/);
+  assert.match(page,/under validation and are not included/);
+  assert.match(page,/recipient’s right to access/);
+  assert.doesNotMatch(page,/General sector opportunity report and decision AI agent|mainland Spain/);
+});
+
+test('shared study offers retain price, invoice and delivery terms without the English form restriction', () => {
+  const conditions = BEFORE_PAYMENT.split(' Businesses with a tax address')[0];
+  assert.ok(conditions.endsWith('within 7 days of receiving your completed questionnaire.'));
+  for (const [file, count] of [['index.html',1], ['deployment-planner/index.html',1], ['components/index.html',1], ['deployments/index.html',2]]) {
+    const page = read(file);
+    assert.equal(page.split(conditions).length - 1, count, file);
+    assert.doesNotMatch(page, /mainland Spain|Balearic Islands|Península|Baleares/i, file);
+    if (file === 'components/index.html' || file === 'deployments/index.html') {
+      const offer = page.split('id="offer"')[1].split('</section>')[0];
+      for (const value of [conditions, 'initial enquiry carries no charge', 'href="/planner/"', 'href="/reports/"', 'href="/industrial-diversification/"']) assert.ok(offer.includes(value), file + ': ' + value);
+    }
+  }
+  assert.ok(read('components/index.html').includes('href="'+ORDER_URLS.en+'" hreflang="es">Request in Spanish</a>'));
+  assert.ok(read('deployments/index.html').includes('href="/robot-deployment-report/#enquiry"'));
+  assert.match(read('robot-deployment-report/index.html'), /This English form accepts tax addresses in mainland Spain and the Balearic Islands/);
+  const oldAnchor = read('es/despliegue-de-robots/index.html').split('id="enquiry"')[1].split('</section>')[0];
+  assert.ok(oldAnchor.includes('href="https://estudios.integrarobot.com/despliegue-de-robots/#solicitar"'));
+  assert.ok(read('reports/index.html').includes('href="/app/#reports">Open your reports</a>'));
+  assert.ok(read('planner/index.html').includes('href="/app/#planner">Open your Planner</a>'));
 });

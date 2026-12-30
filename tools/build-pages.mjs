@@ -28,13 +28,13 @@ import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AG
 import { catalogueSearch, contentSearchHead } from './catalogue-search-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails, diversificationCampaignLinks } from './services-view.mjs';
-import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, campaignLinks } from './deployment-report/offer.mjs';
+import { paths as deploymentPaths, copy as deploymentCopy, order as deploymentOrder, spanishOrder, campaignLinks } from './deployment-report/offer.mjs';
 import { outcomesFile, exportOutcomes } from './deployment-graphics/outcomes.mjs';
 import { graphicFiles, humanoidCases, evidenceChart, overview } from './deployment-graphics/view.mjs';
 import { series, studyPaths, edition, checkInfographics } from './deployment-report/series.mjs';
 import { deploymentReportBody } from './deployment-report/page-view.mjs';
 import { diversificationPageBody, diversificationIndexable } from './diversification/page-view.mjs';
-import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
+import { COPY as DV_COPY, DELIVERY as DV_DELIVERY, GATES as DV_GATES, PATHS as DV_PATHS, PDF_PATHS as DV_PDF_PATHS, PRICE as DV_PRICE, ORDER_URL as DV_SPANISH_ORDER, SAMPLE_PDF as DV_SAMPLE_PDF } from './diversification/offer.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
@@ -89,7 +89,7 @@ import { caseDescription, caseTitles, casePath, casesHtml, renderCasePage, rende
 import { renderDeploymentDataPilot } from './deployment-data-pilot-view.mjs';
 import { DOCUMENT_DEPLOYMENT_PATHS, documentDeploymentFiles, renderDocumentDeploymentEntry } from './document-a-deployment-view.mjs';
 import { caseHistoryLine, publicHistory, renderWhatChanged } from './deployment-updates-view.mjs';
-import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
+import { PUBLIC_REPORT_TERMS, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
 import { USAGE_LIMITS } from '../server/src/usage.js';
 import { readIntegratorsAtlas, renderIntegratorProfile, renderIntegratorsCategory, renderNamedBy } from './integrators-view.mjs';
 import { ASSESSMENTS_PATH, assessmentsDescription, readAssessments, renderAssessmentsPage, renderProfileAssessment } from './integrator-assessments-view.mjs';
@@ -579,10 +579,10 @@ const ES_CHROME = [
   ['aria-label="Categories">', 'aria-label="Categorías del catálogo (en inglés)" lang="en">'],
   ['aria-label="Subscriber area"', 'aria-label="Área de clientes"'],
   [/<a href="\/reports\/"( aria-current="page")?>Reports<\/a>(?=\s*<a class="session-link")/, '<a href="/reports/"$1 hreflang="en">Informes</a>'],
-  ['<a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>', (DV_GATES.spanishForm ? '<a class="session-link" href="/es/diversificacion-industrial/solicitud/">Solicitar informe</a>' : '<a class="session-link" href="/app/" hreflang="en">Entrar</a>') + '<button type="button" class="session-exit" hidden>Salir</button>'],
+  ['<a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>', '<a class="session-link" href="/app/#reports" hreflang="en">Entrar</a><button type="button" class="session-exit" hidden>Salir</button>'],
   ['aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a>', 'aria-label="Sitio (en inglés)" lang="en"><a href="/about/" lang="es">Quiénes somos</a><a href="/answers/" lang="es">Respuestas</a><a href="/contact/" lang="es">Contacto</a>'],
   ['<a href="/agents/">For agents</a><a href="/method/">Method</a>', '<a href="/agents/" lang="es">Para agentes</a><a href="/method/" lang="es">Método</a>'],
-  ['<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav>', `<nav class="more" aria-label="Más"><a href="/companies/">Empresas</a><a href="/reports/deployment-records/">Registros de despliegues</a><a href="/planner/">Planner</a><a href="/reports/">Informes</a>${DV_GATES.spanishForm ? '<a href="/es/diversificacion-industrial/solicitud/">Tu solicitud</a>' : '<a href="/app/" hreflang="en">Tu cuenta</a>'}<a href="/privacy/">Privacidad</a></nav>`],
+  ['<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav>', `<nav class="more" aria-label="Más"><a href="/companies/">Empresas</a><a href="/reports/deployment-records/">Registros de despliegues</a><a href="/planner/">Planner</a><a href="/reports/">Informes</a>${DV_GATES.spanishForm ? '<a href="/es/diversificacion-industrial/solicitud/">Solicitar estudio</a>' : '<a href="/app/" hreflang="en">Tu cuenta</a>'}<a href="/privacy/">Privacidad</a></nav>`],
   ['<p>whyhumanoid by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p>', '<p>whyhumanoid, de Integrarobot. El catálogo y el resto de secciones están en inglés: valores públicos tal como constan en la base de datos, con sus fuentes. Instantánea de datos y método en <a href="/" hreflang="en">whyhumanoid.com</a>.</p>'],
 ];
 function spanishChrome(html, path) {
@@ -591,7 +591,9 @@ function spanishChrome(html, path) {
     if (!(en instanceof RegExp ? en.test(out) : out.includes(en))) throw new Error(`Spanish page chrome: shared label not found, update ES_CHROME: ${String(en).slice(0, 80)}`);
     out = out.replace(en, es);
   }
-  if (path === deploymentPaths.es) out = out.replaceAll('href="'+DV_REQUEST_PATH_ES+'"','href="'+deploymentOrder+'"');
+  // Keep the account link separate. Only the commercial footer link follows the study.
+  const target = path.startsWith(deploymentPaths.es) ? spanishOrder : DV_SPANISH_ORDER;
+  if (DV_GATES.spanishForm) out = out.replace(`href="${DV_REQUEST_PATH_ES}">Solicitar estudio`, `href="${target}">Solicitar estudio`);
   return out;
 }
 const kv = (pairs) => `<dl class="kv">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
@@ -1127,7 +1129,7 @@ function serviceHtml(id, { showSamples = false } = {}) {
   const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : sv.id === 'component-manufacturing-study' ? diversificationCampaignLinks() : '';
   // Industrial diversification package (revision 3, draft): EUR 1,000 and seven days; no link to the USD checkout.
   if (sv.id === 'component-manufacturing-study') return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${samples}<p class="key"><b>${esc(DV_PRICE.display.en)} per company, ${esc(DV_PRICE.tax.en)} · one-off payment · no subscription required. We email the questionnaire and invoice you for payment by bank transfer once we receive your answers. ${esc(DV_DELIVERY.en)}</b></p><p class="cta"><a href="${DV_PATHS.en}">See the package and ten case studies →</a></p></aside>`;
-  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="${sv.delivery ? deploymentPaths.en : '/reports/'}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
+  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${sv.delivery ? campaignLinks() : ''}${samples}<p class="key"><b>${esc(PUBLIC_REPORT_TERMS)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="${sv.delivery ? deploymentPaths.en : '/reports/'}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 // evolution: false leaves the section's evolution chart out, for a page that places it itself (Deployments, after its
 // story). Every other caller keeps the chart right after the header.
@@ -2198,7 +2200,7 @@ function evidencePage() {
 // The public product guide for the private planning workspace.
 function plannerPage() {
   const body = `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, 'Deployment Planner']])}
-${renderPlannerGuide({ price: esc(price()), beforePayment: esc(BEFORE_PAYMENT), pdfVersion: assetVersion(DEMO_PDF_PATH.slice(1)) })}`;
+${renderPlannerGuide({ price: esc(price()), beforePayment: esc(PUBLIC_REPORT_TERMS), pdfVersion: assetVersion(DEMO_PDF_PATH.slice(1)) })}`;
   const head = `<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">
 <link rel="stylesheet" href="/assets/deployment-planner.css?v=${assetVersion('assets/deployment-planner.css')}">
 `;
