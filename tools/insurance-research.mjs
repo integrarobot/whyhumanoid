@@ -36,10 +36,19 @@ export function validateResearch(data, records, date) {
   }
   for(const s of Object.values(sources)) fields(s,'name url checked');
   for(const e of events) {
-    fields(e,'id kind market robot title use occurred reported impact evidence settlement repair retained downtime question refs risk record checked');
+    fields(e,'id kind market robot title use occurred reported impact evidence settlement repair retained downtime question refs risk record checked'+(e.ruling?' ruling':''));
     reviewed(e);
     requireText(e,'market robot title use impact evidence question');
-    assert(['Incident','Paid claim','Settlement','Recall'].includes(e.kind));
+    assert(['Incident','Paid claim','Settlement','Recall','Court decision'].includes(e.kind));
+    if(e.ruling){
+      fields(e.ruling,'date currency claimed awarded deductible');
+      const {date:decided,currency,claimed,awarded,deductible}=e.ruling;
+      assert(['Court decision','Paid claim','Settlement'].includes(e.kind) && day(decided) && decided<=e.checked);
+      assert((!e.occurred || e.occurred<=decided) && (!e.reported || decided<=e.reported));
+      assert(/^[A-Z]{3}$/.test(currency));
+      for(const value of [claimed,awarded,deductible])assert(value===null || (Number.isFinite(value) && value>=0));
+    }
+    if(e.kind==='Court decision') assert(e.ruling && e.reported && !e.settlement && !e.reported.startsWith('FY '), 'A court order needs its own date and cannot be counted as a payment');
     if(e.occurred !== null) assert(day(e.occurred) && e.occurred<=e.checked);
     if(e.reported !== null) {
       if(/^FY \d{4}$/.test(e.reported)) assert(e.reported.slice(3)<=e.checked.slice(0,4));
@@ -118,19 +127,23 @@ export function buildResearch({date, records, esc, link, label}) {
   const nClaims=events.filter(e=>e.settlement).length;
   const nRecalls=events.filter(e=>e.kind==='Recall').length;
   const nIncidents=events.length-nClaims-nRecalls;
+  const nDecisions=events.filter(e=>e.kind==='Court decision').length;
   const money = s => s.currency+' '+s.amount.toLocaleString('en-GB',{maximumFractionDigits:2});
   const fact = (title,value) => `<div><dt>${title}</dt><dd>${esc(value??'Not reported')}</dd></div>`;
   const stamp = d => d ? (d.startsWith('FY ') ? d : label(d)) : 'Date not given';
   const eventCard = e => {
     const amount=e.settlement;
+    const legal = e.ruling;
+    const sum = n=>n===null ? null : money({currency:legal.currency,amount:n});
     const notice=e.kind==='Recall';
-    const when=e.occurred ? stamp(e.occurred) : e.reported ? (notice?'Notice · ':'Report · ')+stamp(e.reported) : 'Date not given';
+    const when=e.occurred ? stamp(e.occurred) : e.reported ? (notice?'Notice · ':e.kind==='Court decision'?'Published · ':'Report · ')+stamp(e.reported) : 'Date not given';
     return `<details class="case" id="case-${e.id}" data-kind="${esc(e.kind)}" data-market="${esc(e.market)}" data-risk="${e.risk}">
 <summary><span class="badge${amount?' confirmed':''}">${esc(e.kind)}</span><span><b>${esc(e.title)}</b><small>${esc(e.robot)} · ${esc(e.market)}</small></span><span class="when">${esc(when)}<small>${esc(e.use)}</small></span><span class="value">${amount?money(amount):notice?'Safety notice':'Payment unknown'}<small>${amount?esc(amount.scope):esc(risk[e.risk].exposure)}</small></span><span class="mark"></span></summary>
 <div class="case-body"><div class="two"><div><span class="kicker">${notice?'Scope of notice':'Reported impact'}</span><p>${esc(e.impact)}</p></div><div><span class="kicker">${notice?'Published remedy':'What the record shows'}</span><p>${esc(e.evidence)}</p></div></div>
+${legal?`<dl class="facts">${fact('Judgment',stamp(legal.date))}${fact('Amount claimed',sum(legal.claimed))}${fact('Deductible applied',sum(legal.deductible))}${fact('Amount awarded',sum(legal.awarded))}${fact('Payment',amount?'See claim record':'Unverified')}</dl>`:''}
 ${amount?`<div class="highlight"><b>${esc(e.kind)} · ${money(amount)}</b><p>${esc(amount.note)}</p></div>`:''}
 ${notice?'<p>Consult the issuing authority for affected units and current instructions. Report counts describe this notice only. Insurance outcomes are unknown.</p>':
-`<dl class="facts">${fact('Event date',stamp(e.occurred))}${fact('Report or accounts',stamp(e.reported))}${fact('Robot repair bill',e.repair)}${fact('Retained loss',e.retained)}${fact('Time out of service',e.downtime)}</dl>`}
+`<dl class="facts">${legal&&!e.occurred?'':fact('Event date',stamp(e.occurred))}${fact(e.kind==='Court decision'?'Published':'Report or accounts',stamp(e.reported))}${fact('Robot repair bill',e.repair)}${fact('Retained loss',e.retained)}${fact('Time out of service',e.downtime)}</dl>`}
 <p class="ask">${esc(e.question)}</p>
 <div class="refs">${riskLink(e.risk)} ${e.record?recordLink(e.record):''} ${histories.filter(h=>h.events.includes(e.id)).map(historyLink).join(' ')}</div>
 ${references(e.refs)}
@@ -138,12 +151,12 @@ ${references(e.refs)}
   };
   const cases=`<section id="incidents"><div class="line"><h2>Claims &amp; incidents</h2><button class="js reset" id="case-reset">Reset filters</button></div>
 <p>Find out what was damaged, what was paid and how long recovery took. A site settlement can include buildings, inventory and lost trading income.</p>
-<div class="case-counts"><div><strong>${nClaims}</strong> Payments or settlements</div><div><strong>${nIncidents}</strong> Other incidents</div><div><strong>${nRecalls}</strong> Recall notices</div></div>
-<div class="case-tools js"><label>Search<input type="search" id="case-query" placeholder="Robot, event, operator…" autocomplete="off"></label>
+<div class="case-counts"><div><strong>${nClaims}</strong> Payments or settlements</div><div><strong>${nDecisions}</strong> Court ${nDecisions===1?'decision':'decisions'}</div><div><strong>${nIncidents-nDecisions}</strong> Other incidents</div><div><strong>${nRecalls}</strong> Recall notices</div></div>
+<div class="case-tools js"><label>Search<input type="search" id="case-query" placeholder="Robot or event" autocomplete="off"></label>
 <label>Evidence<select id="case-type"><option value="">All evidence</option><option value="money">Payments &amp; settlements</option>${options(events,'kind')}</select></label>
 <label>Location<select id="case-place"><option value="">All locations</option>${options(events,'market')}</select></label>
 <label>Risk<select id="case-risk"><option value="">All risks</option>${scenarios.filter(s=>events.some(e=>e.risk===s.id)).map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join('')}</select></label></div>
-<div class="line"><small>Each recall is one notice, even when it contains multiple reports. These counts cannot establish a failure rate.</small><span class="kicker js" role="status" id="case-count"></span></div>
+<div class="line"><small>An award does not prove payment. Each recall counts once even if it includes multiple reports. These counts cannot establish a failure rate.</small><span class="kicker js" role="status" id="case-count"></span></div>
 <div class="case-rows">${events.map(eventCard).join('\n')}</div><p id="case-empty" hidden>No results. Try a broader search.</p></section>`;
   const history=`<section id="history"><div class="line"><h2>Robot histories</h2><a href="#log">Build a private log ↓</a></div>
 <p>Trace a machine from a trial to an operating site, a repair or retirement. The label tells you whether the evidence follows one unit, a deployment, a fleet or a model family.</p>
@@ -170,7 +183,7 @@ ${references(e.refs)}
   const g1View=`<div id="g1-view" class="js">
 <div class="line"><div><span class="eyebrow">Unitree G1 &amp; G1 EDU</span><h3>Who would pay?</h3></div>
 <label>Evidence market<select id="g1-market" autocomplete="off"><option value="">All markets</option>${options(family,'market').replace('<option>Spain','<option selected>Spain')}</select></label></div>
-<small>${family.length} records · ${new Set(family.map(r=>r.market)).size} markets. The market locates the source, not where the cover applies.</small>
+<small>${family.length} records · ${new Set(family.map(r=>r.market).filter(m=>!['Multiple markets','Project specific'].includes(m))).size} named markets${family.some(r=>r.market==='Multiple markets')?' plus multi-market sources':''}. Verify the territory in the policy.</small>
 <div class="line"><span id="g1-count" class="kicker" role="status"></span><button id="g1-all" class="reset">Show all markets</button></div>
 ${family.map(r=>`<details data-country="${esc(r.market)}" ${Object.entries(data.g1Notes).filter(([,n])=>n[r.id]).map(([id,n])=>`data-note-${id}="${esc(n[r.id])}"`).join(' ')}>
 <summary><span><b>${esc(r.company)}</b><small>${esc(r.market+' · '+r.type)}</small></span><span class="reading"></span><span class="mark"></span></summary>
@@ -189,7 +202,7 @@ ${references(s.refs)}<div class="line"><small>Checked ${label(s.checked)}</small
   const riskView=`<section id="risk"><div class="line"><h2>Risk review</h2><a href="#benchmark">Compare the cost of a loss →</a></div>
 <p>Explore a possible loss, document the controls and identify the clauses still missing. Your answers describe the evidence you have. They cannot establish whether a robot is safe or a claim would be paid.</p>
 <div class="profile js"><label>Use case<select id="profile" autocomplete="off"><option value="all" data-ids="${scenarios.map(x=>x.id).join(' ')}" data-focus="Work through all scenarios. Mark any that do not apply to your deployment.">All scenarios</option>${profiles.map(p=>`<option value="${p.id}" data-ids="${p.risks.join(' ')}" data-focus="${esc(p.focus)}"${p.id==='hire'?' selected':''}>${esc(p.title)}</option>`).join('')}</select></label><p id="use-focus"></p></div>
-<div class="statusline js"><div><span role="status" id="risk-status"></span><small>Answers stay in this tab and are separate for each use case.</small></div><div class="actions"><button id="save-risk">Save review (.txt)</button><button class="reset" id="clear-risk">Reset use case</button></div></div>
+<div class="statusline js"><div><span role="status" id="risk-status"></span><small>Answers stay in this tab and are separate for each use case.</small></div><div class="actions"><button id="jump-g1" class="primary">G1 coverage ↓</button><button id="save-risk">Save review (.txt)</button><button class="reset" id="clear-risk">Reset use case</button></div></div>
 ${g1View}<div class="reader"><nav aria-label="Loss scenarios" id="risk-menu" class="side">${scenarios.map(s=>`<a href="#risk-${s.id}">${esc(s.title)}<small class="js"></small></a>`).join('')}</nav><div class="panels">${riskCards}</div></div>
 <p>For a real deployment, ask qualified safety and insurance professionals to review the site, local rules and complete policy. These examples come from different markets. Inclusion here does not establish a match for the selected use.</p></section>`;
   const number = (id,title,opts='') => `<label>${title}<input type="number" min="0" step="0.01" max="1000000000" autocomplete="off" placeholder="Unknown" id="${id}" ${opts}></label>`;
