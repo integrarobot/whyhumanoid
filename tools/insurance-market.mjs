@@ -112,7 +112,7 @@ export function explainMix(d,year) {
   return {year,grid,delta,amounts,shares:amounts.map(v=>v*100/delta)};
 }
 
-export function buildMarket({date,esc:E,link,label,records}){
+export function buildMarket({date,esc:E,link,label,records,exportsData}){
   const d=data;
   checkMarket(d,date);
   const a=d.motor, last=a.world.at(-1), prices=d.prices, obs=d.observations;
@@ -306,6 +306,7 @@ export function buildMarket({date,esc:E,link,label,records}){
       ['Consumer','$15',`${record('automower','German mower cover')} From €19.90 (about $${n(prices.mowerEurFrom*prices.usdPerEuro)}) per year for a specific model.`,'The assumption is below this outdoor example. Indoor device values may be lower. Their paid share is unknown.'],
       ['Surgery','$4,800',`Intuitive reports an average sales price near $1.60m for qualifying 2025 sales. The assumption is 0.30% of that reference. Annual service contracts of $95k–225k are excluded.`,'Equipment only. The selling price excludes operating leases and other items. Annual servicing is a separate expense.']
     ],'mr-prose')}
+    <p class="mr-note"><b>What if nobody buys separate cover for home robots?</b> With all consumer protection bundled into other policies, the 2035 working total falls by ${usd(p1.rows[3].premium)} to ${usd(p1.premium-p1.rows[3].premium)}, with all other segments unchanged. <a href="#mower-cover">Compare two Swedish home policies and a repair bill →</a></p>
     <p class="mr-note">Why use fractions of equipment value? Tokio Marine &amp; Nichido illustrates annual machinery cover at about ${pct(100*prices.building.premiumYen/prices.building.sumYen,2)} of insured value for bundled building equipment and ${pct(100*prices.boiler.premiumYen/prices.boiler.sumYen,2)} for a boiler with accessories in Japan. The Wuhan premium is near 1% of its limit. The comparison gives scale only. The assets, cover and deductibles differ, and a liability limit is not a machine value.</p>
     <small>Indicative translations use the Federal Reserve’s 2025 averages of CNY ${prices.yuanPerUsd} per dollar and $${prices.usdPerEuro} per euro. Local observations retain their original terms. We make no claim that taxes or benefits match.</small>
     ${refs('wuhan2','juzhibao','automower','fed','tk','isrg10')}
@@ -476,6 +477,10 @@ export function buildMarket({date,esc:E,link,label,records}){
    <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The robot evidence CSV separates programme data, incident counts, operating conditions and local rules on liability and subsidies. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The combinations CSV crosses three settings for each of four assumptions. It gives 81 combinations per year from 2030 to 2035, with a total and five segment amounts for each. The JSON adds the input data, definitions, source links, cohort calculations, the humanoid price table and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
    <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-evidence-csv">Robot evidence · CSV</button><button id="mk-download-csv">Scenario data · CSV</button><button id="mk-mix-csv">All combinations · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
    <p id="mk-export-note" class="mr-status" role="status"></p>
+   <h4 class="mr-sub">Public evidence files</h4>
+   <p>These CSV files cover the full directory, regardless of your filters. Each history has several entries. An event may appear in a history and several risk scenarios. Use the record IDs to follow the links. A blank amount means the figure is unknown or does not apply. Sales and installed fleets use different measures.</p>
+   <div class="mr-refs" id="mk-evidence-files">${exportsData.map(x=>`<a href="./${E(x.file)}" download><span>${E(x.label)}</span> <span>${x.count} ↓</span></a>`).join(' ')} <a href="./mower-claims.csv" download><span>Mower claim shares</span> <span>5 ↓</span></a></div>
+   <h4 class="mr-sub">Sources for the market model</h4>
    <p>We distinguish reported results, forecasts by other researchers and our own assumptions. Source dates differ by series. Research reviewed ${label(d.date)}. Unverified private terms and individual operator replies are excluded.</p>
    <div class="mr-sources">${d.sources.map(s=>`<div>${link(s.url,s.label)}<small>${E(s.scope)}</small></div>`).join('')}</div>
    ${more}`;

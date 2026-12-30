@@ -429,6 +429,36 @@
       "name": "Posevo · what the day rate includes",
       "url": "https://posevo.de/roboter/preise",
       "checked": "2026-12-30"
+    },
+    "if-terms": {
+      "name": "If · December 2026, §3.1.3",
+      "url": "https://www.if.se/globalassets/se/dokument/privat/villaforsakring-villkor.pdf#page=13",
+      "checked": "2026-12-30"
+    },
+    "if-loss": {
+      "name": "If Norway · theft reports, 2021",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/17912988/uvanlig-mange-tyverier-av-robotgressklippere?publisherId=17846751",
+      "checked": "2026-12-30"
+    },
+    "folksam-claims": {
+      "name": "Folksam · claims and deductibles",
+      "url": "https://www.folksam.se/anmal-skada/saker/andra-saker",
+      "checked": "2026-12-30"
+    },
+    "folksam-2018": {
+      "name": "Folksam · July 2018",
+      "url": "https://nyhetsrum.folksam.se/pressmeddelanden/askan-klipper-till-allt-fler-robotgrasklippare?d=2018-07-13&id=71A8178083ECE158",
+      "checked": "2026-12-30"
+    },
+    "folksam-2021": {
+      "name": "Folksam · July 2021",
+      "url": "https://nyhetsrum.folksam.se/pressmeddelanden/varning-for-ask--och-blixtovader-over-hela-sverige?d=2021-07-06&id=1FB7D86CC31A25D3",
+      "checked": "2026-12-30"
+    },
+    "folksam-2022": {
+      "name": "Folksam · July 2022",
+      "url": "https://nyhetsrum.folksam.se/pressmeddelanden/blixtar-och-dunder---det-har-behover-du-tanka-pa?d=2022-07-21&id=25F92C4CF6745F63",
+      "checked": "2026-12-30"
     }
   },
   "events": [

@@ -1433,6 +1433,47 @@
       "scope": "Marosol describes a liability package for businesses using service robots. It brings business liability, on-premises medical expenses and food product liability into one policy.",
       "gap": "The 2022 partnership concerned hospitality. Check current availability, medical sublimits and whether damage to the machine requires separate insurance. Other robots sold on the platform need their own evidence.",
       "source": "https://www.myrobotsolution.com/contents/success-story/523"
+    },
+    {
+      "id": "if-sweden-mower",
+      "category": "Lawn care",
+      "market": "Sweden",
+      "robot": "Robotic lawn mowers",
+      "company": "If · Villaförsäkring",
+      "type": "Insurance",
+      "risks": [
+        "Equipment",
+        "Damage",
+        "Theft"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "If treats the mower as movable property. Basic house cover includes lightning damage. If says theft of an unlocked mower and accidents such as dropping it require Villa Extra or Stor.",
+      "gap": "Check the home, cover level and policy schedule. Different conditions apply at a holiday home. The guide gives no separate price for the mower.",
+      "source": "https://www.if.se/privat/forsakringar/hemforsakring/villaforsakring/robotgrasklippare",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "folksam-mower",
+      "category": "Lawn care",
+      "market": "Sweden",
+      "robot": "Robotic lawn mowers",
+      "company": "Folksam · Hemförsäkring",
+      "type": "Insurance",
+      "risks": [
+        "Equipment",
+        "Damage"
+      ],
+      "pricing": "Bundled",
+      "cost": null,
+      "limit": "Mellan SEK 40,000 · Stor SEK 80,000 for the general accidental damage cover",
+      "excess": "Mellan SEK 1,800 · Stor SEK 900 in the personal property claims guide",
+      "scope": "Folksam names robotic mowers in its household belongings guide. Mellan and Stor include sudden, unforeseen damage. Bas omits this extra protection.",
+      "gap": "These figures describe the home policy. The repair bill, valuation, age and deductible affect the actual payment. Check the schedule and private use before applying them to a mower.",
+      "source": "https://www.folksam.se/forsakringar/hemforsakring/dina-saker",
+      "checked": "2026-12-30"
     }
   ],
   "rates": [

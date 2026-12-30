@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {householdExample} from './insurance-households.mjs';
 import {readFileSync} from 'node:fs';
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -155,6 +156,7 @@ export function buildResearch({date, records, esc, link, label}) {
   const group = (title,items) => items.length ? `<div class="related"><span class="kicker">${title}</span>${items.join(' ')}</div>` : '';
   const family=records.filter(r=>/\bG1\b/.test(r.robot));
   const related = id => group('Explore further',[
+    ...(['if-sweden-mower','folksam-mower','automower','donau-garden-mower','hdi-garden-mower'].includes(id)?['<a href="#mower-cover">Home cover and repair costs →</a>']:[]),
     ...(record[id].illustration?['<a href="#service-rates">See the rate calculation →</a>']:[]),
     ...(record[id].rental?['<a href="#rental-prices">G1 charges per booking →</a>']:[]),
     ...events.filter(e=>e.record===id).map(e=>caseLink(e.id)),
@@ -309,5 +311,6 @@ ${g1View}<div class="reader"><nav aria-label="Loss scenarios" id="risk-menu" cla
 <div class="refs">${recordLink('pepper90')} ${recordLink('pepper100')} ${link(record.pepper90.source,'SoftBank terms')}</div>
 <div class="participate"><span class="eyebrow">Voluntary operator study</span><h3>What happened after a real claim?</h3>
 <p>We are gathering comparable experience by model, use, country and period. The calculator stays in your browser. We have no comparable operator sample to publish yet.</p><p>To ask about participating, send only a short expression of interest. We will explain the research and use of data before requesting details. Do not send policies, claim files, serial numbers or personal information about anyone involved.</p><a href="https://whyhumanoid.com/contact/">Ask about the study →</a></div></section>`;
-  return {cases,history,riskView,benchmark,related,hireCosts,serviceRates,nClaims,nRecalls,nIncidents,nHistories:histories.length,amount:money(incident.shanghai.settlement)};
+  const household=householdExample({record,sources,src,recordLink});
+  return {cases,history,riskView,benchmark,related,hireCosts,serviceRates,household,nClaims,nRecalls,nIncidents,nHistories:histories.length,amount:money(incident.shanghai.settlement)};
 }
