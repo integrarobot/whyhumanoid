@@ -103,6 +103,24 @@ test('a recipient’s disclosure travels with the original and cannot turn a han
   copy.evidence.recipient_reports.push({...first,id:'receipt-again'});
   assert.throws(()=>assemble(site,copy),/duplicate/);
 });
+test('maker footage stays separate from counted attempts, measured outcomes and households',()=>{
+  const demo = d.evidence.maker_demo;
+  const pane = doc.getElementById(demo.id);
+  assert.ok(pane && !pane.closest('#reports'));
+  assert.ok(demo.sources.every(k=>pane.querySelector('a[href="'+d.sources[k].url+'"]')));
+  assert.equal(demo.rows*demo.columns,24);
+  for (const diff of [{attempts:24},{success_rate:100},{control:'autonomous'},{households:1},{panels:25},
+    {source:'unknown'},{published:'2025-12-29'},{address:'private'},{interventions:0}]) {
+    const copy=structuredClone(record);
+    Object.assign(copy.evidence.maker_demo,diff);
+    assert.throws(()=>assemble(site,copy));
+  }
+  for(const diff of [{retention_days:0.5},{training_opt_out:true},{response_seconds_claimed:[2,0.9]}]){
+    const copy=structuredClone(record);
+    Object.assign(copy.software.companion,diff);
+    assert.throws(()=>assemble(site,copy));
+  }
+});
 test('rejects private input, invented counts, dangerous URLs and duplicated clips',()=>{
   for (const mutate of [
     x=>x.evidence.private_notes='private',x=>x.evidence.owner_reports.push({alias:'fixture'}),
@@ -143,6 +161,8 @@ test('the same social post cannot become independent evidence through a differen
     'https://x.com/alias/status/2137581615216046219',
     ...(d.sources.carlton?['https://twitter.com/i/status/2137970838481883642']:[]),
     'https://x.com/BerntBornich/status/1111111111111111111',
+    'https://x.com/_sam_sinha_/status/1111111111111111111',
+    'https://x.com/alias/status/2137976286127571141',
     'https://blog.1x.tech/posts/1', 'https://t.co/short', 'https://example.org/a%40b'
   ]) {
     const copy=structuredClone(record);

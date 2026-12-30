@@ -91,7 +91,7 @@ try {
   }
   for(const width of [1440,390]) {
     await page.setViewportSize({width,height:width===1440?940:850});
-    for(const id of ['homes','gallery','films','dar-sleeper','lab','buyer','reports']){
+    for(const id of ['homes','gallery','films','dar-sleeper','lab','december-demo','buyer','reports']){
       await page.locator('#'+id).evaluate(el=>el.scrollIntoView());
       await save(page,id+'-'+width);
     }

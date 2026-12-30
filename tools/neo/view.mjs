@@ -150,6 +150,7 @@ function article(d, api) {
   const cite = ids => `<div class="neo-cites">${ids.map(k=>out(sources[k].url, sources[k].publisher+' · '+sources[k].title)).join('')}</div>`;
   const film = id => media.videos.find(v=>v.platform === 'YouTube' && v.id===id);
   const receipts = d.evidence.recipient_report_count;
+  const demo = d.evidence.maker_demo, companion = sw.companion;
   const dates = [...new Set(timeline.map(t=>t.date.slice(0,4)))];
   const photo = id => media.images.find(x=>x.id===id);
   const feature = (id, tag, body) => `<figure><a href="#photo-${id}"><img src="${photoURL(photo(id),true)}" loading="lazy" decoding="async" alt="${e(photo(id).caption)}" width="600" height="400"></a><figcaption>${credit}<h3>${tag}</h3><p>${body}</p></figcaption></figure>`;
@@ -218,7 +219,19 @@ function article(d, api) {
         <dl class="neo-dl"><div><dt>Teleoperated</dt><dd>A person directed Beta through the cooking challenge. ${out(sources.cook.url,'Production note')}</dd></div>
         <div><dt>Programmed</dt><dd>Waves, high fives and similar gestures can come from a built-in sequence. ${out(sources.product.url,'Release notes')}</dd></div>
         <div><dt>Autonomous attempt</dt><dd>Ask to see the command, full run, interventions and result. If the control mode is unclear, record it as unknown.</dd></div></dl>
-      </div></div>`)}
+      </div></div>
+    <aside id="${demo.id}" class="neo-demo" aria-labelledby="neo-demo-title">
+      <div>
+        ${eyebrow('1X World Model Lab · '+date(demo.published))}
+        <h3 id="neo-demo-title">${demo.panels} views. How many attempts?</h3>
+        <p>${e(demo.visible)}</p>
+        <div class="neo-actions">${out(sources[demo.source].url, 'Watch on X · '+duration(demo.seconds),' class="neo-solid"')}
+          <a href="#dar-2137978118728241579">See Dar’s mapping video</a></div>
+      </div>
+      <div><p>${e(demo.claim)}</p><p>${e(demo.limit)}</p>
+        ${cite(demo.sources.slice(1))}
+      </div>
+    </aside>`)}
   ${section('software',6,'Hardware and software','Who is <em>in control?</em>',
     `1X sold the idea of remote expert help in October 2025. In December 2026 it said it had removed Expert Mode from the core product. The owner still has ways to drive the robot.`,
     `<div class="neo-columns"><div>
@@ -226,6 +239,10 @@ function article(d, api) {
        <p>1X says it stopped its vision-language-action programmes. A smaller version of the 1X World Model now runs on Thor inside NEO. It predicts how a scene might change and turns that prediction into motion, revisiting its plan four times a second.</p>
        <p>The delivery update says NEO can build a map, find objects, navigate and attempt a spoken request on board. Success varies with the job and the room. Older product copy still describes Redwood, so check the software actually installed.</p>
        ${cite(['launch','update','delivery'])}
+       <h3>Getting to know the household</h3>
+       <p>1X describes a robot that turns towards the person talking and remembers names and places. It puts the response time at ${companion.response_seconds_claimed.join(' to ')} seconds, down from ${companion.previous_response_seconds_claimed.join(' to ')}. These are the company’s figures for conversation. A physical task can take much longer.</p>
+       <p>Owners can shape NEO’s tone with instructions. Gestures still come from a recorded library. 1X describes generating them to fit the conversation as future work.</p>
+       ${cite(['update','product'])}
        <h3>Controls and the SDK</h3>
        <p>NEO OS ${e(sw.os)} supports local control by keyboard and gamepad, phone-based recovery and a Quest 3 interface for users. 1X also lists a software stop. An operator can drive a robot even when a remote expert service is absent.</p>
        <p>SDK ${e(sw.sdk)} lists ${sw.cpp_endpoints} C++ endpoints on ${e(sw.sdk_platform)}, including joint commands, camera streams, task dispatch and simulation. Confirm permissions and local access before allowing another application to control a unit.</p>
@@ -256,7 +273,7 @@ function article(d, api) {
     </div></div>
     <div class="neo-advice">${d.decisions.map(item=>`<div><h3>${e(item.title)}</h3><p>${e(item.text)}</p>${cite(item.sources)}</div>`).join('')}</div>
     <details><summary>Privacy, cameras and visitors</summary>
-      <p>The release notes describe on-device face recognition, voice enrolment and profile deletion. Conversation context can persist across restarts for up to 12 hours. The year-end letter separately describes a pipeline for fleet data. Neither establishes the retention period for every kind of recording.</p>
+      <p>The release notes describe on-device face recognition, voice enrolment and profile deletion. Conversation context can persist across restarts for up to ${companion.context_hours_up_to} hours. ${e(companion.corrections)} How long recordings are kept remains unclear.</p>
       <p>Ask what leaves the home, who can view footage, what is stored after deletion, whether training is optional and how a visitor can opt out. The published website privacy policy alone cannot answer those questions about the robot.</p>${cite(['product','privacy','update'])}</details>
     <details><summary>Stops, repairs and access in your home</summary>
       <p>Ask for the operating manual for the delivered hardware. Confirm restrictions near stairs, pets, children, hot objects and water, and what happens during a fall or loss of connectivity. Request written instructions for emergency stopping, account revocation, secure updates, repairs and returns.</p>

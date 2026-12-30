@@ -124,7 +124,24 @@
       "product",
       "update",
       "delivery"
-    ]
+    ],
+    "companion": {
+      "scope": "1X descriptions in the December release notes and year-end review",
+      "response_seconds_claimed": [
+        0.9,
+        2
+      ],
+      "previous_response_seconds_claimed": [
+        2,
+        5
+      ],
+      "context_hours_up_to": 12,
+      "recognition": "On-device face recognition with enrolment and profile removal by voice",
+      "memory": "Conversations, enrolled people and named places",
+      "corrections": "1X says live corrections feed into training.",
+      "retention_days": null,
+      "training_opt_out": null
+    }
   },
   "lab": {
     "published": "2026-01-12",
@@ -197,6 +214,30 @@
         "related_staff_post_id": "2138000528206598550"
       }
     ],
+    "maker_demo": {
+      "id": "december-demo",
+      "published": "2026-12-29",
+      "evidence": "manufacturer_reported",
+      "source": "labtasks",
+      "sources": [
+        "labtasks",
+        "labreply",
+        "labhead"
+      ],
+      "seconds": 30,
+      "rows": 4,
+      "columns": 6,
+      "panels": 24,
+      "visible": "In different panels, hands approach a refrigerator, a roll of kitchen paper and the drum of a front-loading appliance.",
+      "claim": "Samarth Sinha, who leads the 1X World Model Lab, says the tasks run on the robot. In a reply he reports improving reliability without giving a rate.",
+      "limit": "The edit shows selected moments. We cannot count failed attempts or see how often a person helped. Onboard processing alone does not establish who directed each action.",
+      "control": "unknown",
+      "attempts": null,
+      "completed": null,
+      "interventions": null,
+      "success_rate": null,
+      "households": null
+    },
     "recipient_report_count": 1,
     "reviewed_homes": 0,
     "report_count": 0,
@@ -485,8 +526,8 @@
     },
     "daily": {
       "publisher": "Humanoids Daily",
-      "title": "Delivery coverage based on the announcement",
-      "published": null,
+      "title": "Delivery coverage and follow-up on Carlton",
+      "published": "2026-12-29",
       "url": "https://www.humanoidsdaily.com/news/1x-neo-deliveries-start-friends-family-developers-2027",
       "checked": "2026-12-30"
     },
@@ -558,6 +599,34 @@
       "title": "Friends & Family disclosure",
       "published": "2026-12-29",
       "url": "https://x.com/willdepue/status/2137983082892329470",
+      "checked": "2026-12-30"
+    },
+    "labhead": {
+      "publisher": "Samarth Sinha",
+      "title": "Joining 1X to lead the World Model Lab",
+      "published": "2026-06-04",
+      "url": "https://x.com/_sam_sinha_/status/2062571625967657322",
+      "checked": "2026-12-30"
+    },
+    "labtasks": {
+      "publisher": "Samarth Sinha",
+      "title": "A grid of tasks on NEO",
+      "published": "2026-12-29",
+      "url": "https://x.com/_sam_sinha_/status/2137976286127571141",
+      "checked": "2026-12-30"
+    },
+    "labreply": {
+      "publisher": "Samarth Sinha",
+      "title": "Follow-up on reliability",
+      "published": "2026-12-29",
+      "url": "https://x.com/_sam_sinha_/status/2137984592959205868",
+      "checked": "2026-12-30"
+    },
+    "ceoupdate": {
+      "publisher": "Bernt Børnich",
+      "title": "The year in film",
+      "published": "2026-12-29",
+      "url": "https://x.com/BerntBornich/status/2137969066807804296",
       "checked": "2026-12-30"
     }
   },
@@ -674,7 +743,8 @@
       "text": "1X set up a research group to scale the video models behind NEO. Its later decision to end work on vision-language-action models made this the centre of its autonomy strategy.",
       "sources": [
         "lab",
-        "update"
+        "update",
+        "labhead"
       ]
     },
     {
@@ -704,6 +774,15 @@
         "runlong",
         "runset",
         "runlocation"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Eight versions in one year",
+      "text": "In its year-end review, 1X counted eight iterations of the body and head. It says the latest body walked 23 days after assembly began. The company also reported moving headquarters from Palo Alto to San Carlos and starting production there. The speed of building a prototype tells us little about the time to deliver an order.",
+      "sources": [
+        "update",
+        "ceoupdate"
       ]
     },
     {

@@ -59,7 +59,7 @@ function recipientURL(url, urls) {
     /^\?v=[-\w]{11}$/.test(u.search))), 'use a public permalink without tracking');
   check(!/%(40|2f|5c)|@/i.test(u.pathname) && !/^(?:www\.)?(?:t\.co|bit\.ly|tinyurl\.com|lnkd\.in)$/.test(u.hostname), 'use the original permalink');
   unique(urls, sourceKey(u));
-  check(!/(?:^|\.)1x\.tech$/i.test(u.hostname) && !/^\/(?:1x_tech|radbackwards|1x\.technologies|BerntBornich|Kenny___Rose)\//i.test(u.pathname), 'keep company and staff posts out of the owner count');
+  check(!/(?:^|\.)1x\.tech$/i.test(u.hostname) && !/^\/(?:1x_tech|radbackwards|1x\.technologies|BerntBornich|Kenny___Rose|_sam_sinha_)\//i.test(u.pathname), 'keep company and staff posts out of the owner count');
 }
 
 // A public statement of receipt is a lead for follow-up, never an observation of a home task.
@@ -143,13 +143,29 @@ export function assemble(site, record = read('record.json'), media = read('media
   fields(specifications, 'scope sources height_in mass_lb lift_lb carry_lb per_arm_lb walking_m_s max_running_m_s battery_Wh runtime_h charge_minutes_per_hour_claimed ingress hand_dof sensors connectivity compute');
   fields(specifications.ingress, 'body hands');
   fields(specifications.hand_dof, 'product_sheet v3_including_wrist v3_fingers_palm v3_wrist v4');
-  fields(software, 'date release os sdk sdk_platform cpp_endpoints control expert_mode_in_core independently_verified sources');
+  fields(software, 'date release os sdk sdk_platform cpp_endpoints control expert_mode_in_core independently_verified sources companion');
+  const companion = software.companion;
+  fields(companion,'scope response_seconds_claimed previous_response_seconds_claimed context_hours_up_to recognition memory corrections retention_days training_opt_out');
+  for(const window of [companion.response_seconds_claimed,companion.previous_response_seconds_claimed]) {
+    check(Array.isArray(window) && window.length===2 && window.every(n=>Number.isFinite(n) && n>=0) && window[0]<=window[1], 'response time range');
+  }
+  check(Number.isFinite(companion.context_hours_up_to) && companion.context_hours_up_to>0 && companion.retention_days===null && companion.training_opt_out===null, 'do not infer data retention or consent');
   fields(lab, 'published model evidence attempts_per_task metric tasks sources');
   for (const item of lab.tasks) {
     fields(item, 'task percent');
     check(Number.isFinite(item.percent) && item.percent >= 0 && item.percent <= 100, 'trial percentage');
   }
-  fields(evidence, 'reviewed_through rule unknown owner_reports recipient_reports');
+  fields(evidence, 'reviewed_through rule unknown owner_reports recipient_reports maker_demo');
+  const film = evidence.maker_demo;
+  fields(film, 'id published evidence source sources seconds rows columns panels visible claim limit control attempts completed interventions success_rate households');
+  check(key.test(film.id) && film.evidence==='manufacturer_reported' && film.control==='unknown' &&
+    film.sources[0]===film.source && iso(film.published) && film.published===sources[film.source]?.published &&
+    film.published<=evidence.reviewed_through, 'maker footage attribution');
+  check([film.seconds,film.rows,film.columns,film.panels].every(n=>Number.isInteger(n) && n>0) &&
+    film.rows*film.columns===film.panels, 'maker film layout');
+  check([film.attempts,film.completed,film.interventions,film.success_rate,film.households].every(n=>n===null),
+    'a video grid cannot supply task statistics');
+  for(const text of [film.visible,film.claim,film.limit]) safeCopy(text);
   for (const entry of timeline) fields(entry, 'date title text sources');
   for (const entry of changes) fields(entry, 'date id title text section sources');
   for (const entry of record.decisions) fields(entry, 'title text sources');
@@ -168,7 +184,7 @@ export function assemble(site, record = read('record.json'), media = read('media
       (iso(item.published) && item.published <= item.checked)), 'source dates ' + k);
     unique(sourceURLs, safeLink(item.url));
   }
-  for (const item of [rollout, commercial, specifications, software, lab, ...record.decisions, ...timeline, ...changes]) {
+  for (const item of [rollout, commercial, specifications, software, lab, film, ...record.decisions, ...timeline, ...changes]) {
     check(item.sources.length && item.sources.every(k => Object.hasOwn(sources, k)), 'unknown source');
     if (item.date) check(iso(item.date) && item.date <= updated, 'entry date');
   }
