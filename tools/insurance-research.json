@@ -624,6 +624,96 @@
       "name": "AGX Drone Distributors · insurance referrals",
       "url": "https://www.agxdrone.com.au/pages/drone-insurance",
       "checked": "2026-12-30"
+    },
+    "fos-4921079": {
+      "name": "UK Financial Ombudsman · DRN-4921079",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4921079.pdf",
+      "checked": "2026-12-30"
+    },
+    "date-4921079": {
+      "name": "Decision date · 2024-08-23",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-4921079",
+      "checked": "2026-12-30"
+    },
+    "fos-3292939": {
+      "name": "UK Financial Ombudsman · DRN-3292939",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3292939.pdf",
+      "checked": "2026-12-30"
+    },
+    "date-3292939": {
+      "name": "Decision date · 2022-02-18",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-3292939",
+      "checked": "2026-12-30"
+    },
+    "fos-4882679": {
+      "name": "UK Financial Ombudsman · DRN-4882679",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4882679.pdf",
+      "checked": "2026-12-30"
+    },
+    "date-4882679": {
+      "name": "Decision date · 2024-07-09",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-4882679",
+      "checked": "2026-12-30"
+    },
+    "fos-4986880": {
+      "name": "UK Financial Ombudsman · DRN-4986880",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4986880.pdf",
+      "checked": "2026-12-30"
+    },
+    "date-4986880": {
+      "name": "Decision date · 2024-09-18",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-4986880",
+      "checked": "2026-12-30"
+    },
+    "fos-5015477": {
+      "name": "UK Financial Ombudsman · DRN-5015477",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5015477.pdf",
+      "checked": "2026-12-30"
+    },
+    "date-5015477": {
+      "name": "Decision date · 2024-10-11",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions/search?Keyword=DRN-5015477",
+      "checked": "2026-12-30"
+    },
+    "fo-loss": {
+      "name": "UK Financial Ombudsman · aircraft exclusion",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/case-studies/consumer-unhappy-insurer-declined-claim-replace-lost-drone",
+      "checked": "2026-12-30"
+    },
+    "fo-damage": {
+      "name": "UK Financial Ombudsman · gadget definition",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/case-studies/consumer-unhappy-his-insurance-claim-for-his-damaged-drone-wasnt-covered-by-his-policy",
+      "checked": "2026-12-30"
+    },
+    "uk-starr-commercial": {
+      "name": "Coverdrone and Starr · commercial distributor review, May 2025",
+      "checked": "2026-12-30",
+      "url": "https://www.coverdrone.com/wp-content/uploads/2025/06/Coverdrone-Fair-Value-Assessment-Commercial-May-2025.pdf"
+    },
+    "uk-starr-rec": {
+      "name": "Coverdrone and Starr · recreational distributor review, May 2025",
+      "checked": "2026-12-30",
+      "url": "https://www.coverdrone.com/wp-content/uploads/2025/06/Coverdrone-Fair-Value-Assessment-Recreational-May-2025.pdf"
+    },
+    "hollard-uas": {
+      "name": "Hollard · drone insurance",
+      "url": "https://www.hollard.co.za/business-and-people/specialist-sector-insurance/drone",
+      "checked": "2026-12-30"
+    },
+    "itoo-full": {
+      "name": "iTOO · product guide, PDF p. 32",
+      "url": "https://itoo.co.za/file/9641#page=32",
+      "checked": "2026-12-30"
+    },
+    "itoo-farming": {
+      "name": "iTOO · agricultural use, 13 May 2025",
+      "url": "https://itoo.co.za/the-hub/spotted-itoo-on-your-way-to-nampo-heres-what-were-all-about/",
+      "checked": "2026-12-30"
+    },
+    "tongling-print": {
+      "name": "People’s Daily · print edition, 12 May 2025",
+      "url": "https://paper.people.com.cn/rmrb/pc/attachement/202505/12/c06ba36b-7aef-41d4-83b1-8dbe1f27147e.pdf",
+      "checked": "2026-12-30"
     }
   },
   "events": [
@@ -1261,7 +1351,8 @@
       "refs": [
         "pingan-flight",
         "tongling-operator",
-        "tongling-later"
+        "tongling-later",
+        "tongling-print"
       ],
       "risk": "interruption"
     },
@@ -1335,6 +1426,131 @@
         "aaib-survey"
       ],
       "risk": "flyaway"
+    },
+    {
+      "id": "uk-mower",
+      "kind": "Settlement",
+      "market": "United Kingdom",
+      "robot": "Robot mower · shared limit",
+      "title": "Three items share one theft limit",
+      "use": "Business premises · outbuilding",
+      "occurred": null,
+      "reported": "2024-08-23",
+      "impact": "A theft claim in March 2023 included a robot mower, a conventional mower and a bicycle. The insurer initially indicated about GBP 7,000 across all three. It applied the outbuilding limit in June.",
+      "evidence": "The ombudsman accepted the GBP 3,000 limit. It upheld the complaint about the incorrect information and directed a separate GBP 150 remedy for inconvenience. A GBP 1,500 renewal discount was offered. Neither amount establishes another payment for the robot.",
+      "settlement": {
+        "currency": "GBP",
+        "amount": 3000,
+        "scope": "All three items · one outbuilding theft",
+        "note": "The June 2023 settlement covers the entire mixed claim. The share for the robot mower is unknown. The initial indication, discount offer and remedy are separate."
+      },
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Which machines are named and what is the most the whole fleet can recover from a single theft?",
+      "refs": [
+        "fos-4921079",
+        "date-4921079"
+      ],
+      "risk": "shared-limit",
+      "record": "uki-mower",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-liability",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone · liability only",
+      "title": "Liability cover leaves the drone uninsured",
+      "use": "Loss after an accident",
+      "occurred": null,
+      "reported": "2022-02-18",
+      "impact": "A 2021 customer selected GBP 1 million of liability cover and declined cover for the aircraft. A loss claim followed that autumn.",
+      "evidence": "The quote and schedule showed the aircraft was uninsured. The ombudsman found the decline reasonable. A goodwill offer to return the premium is separate from compensation for the drone. The historical policy cannot establish today’s price.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Can the operator point to a positive sum insured for the machine on the schedule, as well as a liability limit?",
+      "refs": [
+        "fos-3292939",
+        "date-3292939"
+      ],
+      "risk": "listed",
+      "record": null,
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-camera",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone and controller · excluded",
+      "title": "The insurer paid for the camera and lens",
+      "use": "Travel · bag stolen abroad",
+      "occurred": null,
+      "reported": "2024-07-09",
+      "impact": "A bag stolen abroad in 2023 held a drone, its controller, a camera and a lens. The insurer cited an explicit drone exclusion.",
+      "evidence": "Aviva paid GBP 650 each for the camera and lens. The ombudsman reviewed those limits. The GBP 1,300 total excludes the drone and controller, so the robot payment field stays blank.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Does the policy treat sensors, controllers and the machine as one insured set, separate items or excluded property?",
+      "refs": [
+        "fos-4882679",
+        "date-4882679"
+      ],
+      "risk": "listed",
+      "record": "aviva-travel",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-portable",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone · portable equipment",
+      "title": "A drone theft claim goes back for review",
+      "use": "Gadget policy · reported theft",
+      "occurred": null,
+      "reported": "2024-09-18",
+      "impact": "In 2018 the customer was told a drone fell outside gadget cover. The ombudsman found an open list of examples and no express exclusion in the policy it reviewed.",
+      "evidence": "The 2024 decision asked the insurer to reconsider after receiving evidence. It separately directed GBP 1,172.48 for laptop problems and GBP 200 for service. The decision gives no award for the drone.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "Can the insurer identify which items count as equipment and what remains to be proved after a claim is reopened?",
+      "refs": [
+        "fos-4986880",
+        "date-4986880"
+      ],
+      "risk": "listed",
+      "record": "evolution-gadget",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-hire-car",
+      "kind": "Incident",
+      "market": "United Kingdom",
+      "robot": "Drone · business property",
+      "title": "Ownership and cover disputed after a reported theft",
+      "use": "Hired vehicle · business journey",
+      "occurred": null,
+      "reported": "2024-10-11",
+      "impact": "A company reported a loss from a rental car in January 2024. The insurer queried the circumstances and whether the business owned the items. It declined the claim in May.",
+      "evidence": "The ombudsman identified a drone exclusion and found gaps in the purchase and ownership evidence. It did not uphold the complaint. The report alone does not establish that the loss occurred.",
+      "settlement": null,
+      "repair": null,
+      "retained": null,
+      "downtime": null,
+      "question": "If an employee bought a unit and a company uses it, which documents link the purchase, the insured owner and the trip?",
+      "refs": [
+        "fos-5015477",
+        "date-5015477"
+      ],
+      "risk": "transit",
+      "record": "hiscox-car",
+      "checked": "2026-12-30"
     }
   ],
   "histories": [
@@ -1972,6 +2188,105 @@
       "records": [],
       "risk": "autonomy",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-store",
+      "robot": "Robot mower · business premises",
+      "scope": "Single unit",
+      "use": "UK · settlement for a mixed claim",
+      "note": "The record follows the original mower and its owner’s replacement decision. The model, the mower’s share of the settlement and the final cost to the business are unknown.",
+      "steps": [
+        {
+          "when": "Mar 2023",
+          "entry": "The business reported one theft. The three items were absent from the schedule as individual entries.",
+          "ref": "fos-4921079"
+        },
+        {
+          "when": "23 Mar 2023",
+          "entry": "The insurer indicated about GBP 7,000 in total. The owner bought a replacement robot mower about a week later.",
+          "ref": "fos-4921079"
+        },
+        {
+          "when": "Jun 2023",
+          "entry": "The insurer settled the claim at the shared GBP 3,000 limit. It later offered a discount on renewal.",
+          "ref": "fos-4921079"
+        },
+        {
+          "when": "23 Aug 2024",
+          "entry": "The ombudsman accepted the limit and directed compensation for the earlier misinformation.",
+          "ref": "fos-4921079"
+        }
+      ],
+      "events": [
+        "uk-mower"
+      ],
+      "records": [
+        "uki-mower"
+      ],
+      "risk": "shared-limit",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-choice",
+      "robot": "Drone · selection at purchase",
+      "scope": "Single unit",
+      "use": "UK · equipment and third-party liability",
+      "note": "The policy summary described both sections. The individual schedule recorded the choice. There is no evidence of model, insured hull value or payment for the drone.",
+      "steps": [
+        {
+          "when": "2021",
+          "entry": "The buyer chose liability and left equipment cover out of the quote and policy.",
+          "ref": "fos-3292939"
+        },
+        {
+          "when": "Autumn 2021",
+          "entry": "The buyer reported losing the drone after an accident. Coverdrone declined the claim.",
+          "ref": "fos-3292939"
+        },
+        {
+          "when": "18 Feb 2022",
+          "entry": "The ombudsman did not uphold the complaint. A refund was offered as goodwill.",
+          "ref": "fos-3292939"
+        }
+      ],
+      "events": [
+        "uk-liability"
+      ],
+      "records": [],
+      "risk": "listed",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uk-owner",
+      "robot": "Drone · disputed ownership",
+      "scope": "Single unit",
+      "use": "UK · business equipment in a rental car",
+      "note": "The source describes a claim and the evidence requested. It leaves the underlying theft unverified. Keep the claim history apart from an incident rate.",
+      "steps": [
+        {
+          "when": "Jan 2024",
+          "entry": "The firm reported equipment stolen. The insurer sought an account of the trip and proof of purchase.",
+          "ref": "fos-5015477"
+        },
+        {
+          "when": "May 2024",
+          "entry": "The insurer declined the claim after seeking more information.",
+          "ref": "fos-5015477"
+        },
+        {
+          "when": "11 Oct 2024",
+          "entry": "The ombudsman found the response reasonable and also identified an aircraft exclusion.",
+          "ref": "fos-5015477"
+        }
+      ],
+      "events": [
+        "uk-hire-car"
+      ],
+      "records": [
+        "hiscox-car"
+      ],
+      "risk": "transit",
+      "checked": "2026-12-30"
     }
   ],
   "scenarios": [
@@ -2072,7 +2387,8 @@
       "control": "Keep dispatch photos, packaging instructions and signed handovers. Log each move between unloading and installation, including who supplied the lifting equipment.",
       "contrast": "In France the court found that custody changed before the robot fell. The seller’s insurer paid first. The buyer then faced a recovery claim.",
       "events": [
-        "nantes"
+        "nantes",
+        "uk-hire-car"
       ],
       "records": [
         "chubb-delivery",
@@ -2080,13 +2396,15 @@
         "beazley-subsea",
         "abra",
         "mcm-delivery",
-        "ccic-fujian"
+        "ccic-fujian",
+        "hiscox-car"
       ],
       "refs": [
         "nantes-text",
         "mcm-g1",
         "mcm-hire",
-        "ccic-fujian"
+        "ccic-fujian",
+        "fos-5015477"
       ],
       "checked": "2026-12-30",
       "consequence": "Loss of equipment"
@@ -2329,7 +2647,8 @@
       "control": "Preserve the aircraft and payload IDs, last verified position, control link status, relevant logs, recovery attempts and notification times. Avoid collecting unrelated personal data.",
       "contrast": "MAPFRE Brazil’s version 1.2 excludes flyaways. ICICI Lombard describes disappearance subject to the policy in India. Kyoei’s Japanese conditions exclude an unrecoverable aircraft. None establishes coverage for the UK incident.",
       "events": [
-        "bournemouth"
+        "bournemouth",
+        "uk-liability"
       ],
       "records": [
         "mapfre-drone",
@@ -2344,7 +2663,10 @@
         "icici-rpa",
         "japan-farm",
         "itoo-card",
-        "aero-hull"
+        "aero-hull",
+        "fos-3292939",
+        "itoo-full",
+        "hollard-uas"
       ],
       "consequence": "Equipment loss and search costs",
       "checked": "2026-12-30"
@@ -2372,6 +2694,69 @@
       ],
       "consequence": "Third-party crop and income loss",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "shared-limit",
+      "title": "Several machines share one limit",
+      "exposure": "Accumulation at one site",
+      "consequence": "A shortfall after theft or damage",
+      "example": "One break-in affects several robots, chargers and unrelated equipment in the same store. The owner has a value for each machine on file.",
+      "impact": "A per-location, per-event or shared extension limit can be much lower than the sum of those values. An earlier estimate can change after the insurer checks the schedule.",
+      "question": "For the same theft, what would the insurer pay for one robot, then for every machine at the site, after the deductible and any prior claims?",
+      "control": "Reconcile each location, robot and accessory with the policy schedule. List the applicable shared limits and ask for an example settlement before ordering replacements.",
+      "contrast": "In a UK outbuilding case, GBP 3,000 covered a three-item settlement including a robot mower. In a separate travel case the camera and lens attracted payment while the drone was excluded. Check which property any total represents.",
+      "events": [
+        "uk-mower",
+        "uk-camera"
+      ],
+      "records": [
+        "uki-mower",
+        "aviva-travel"
+      ],
+      "refs": [
+        "fos-4921079",
+        "fos-4882679"
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "listed",
+      "title": "The machine is missing from the cover",
+      "exposure": "Property, custody and valuation",
+      "consequence": "The owner pays to replace the equipment",
+      "example": "A customer can show a liability certificate after losing a hired robot. The supplier expects a replacement but the equipment section has no insured value.",
+      "impact": "Cover for third parties can leave the machine uninsured. Other contracts may treat an accessory differently or value the machine at a depreciated amount.",
+      "question": "Where does the schedule confirm damage, theft or non-recovery of this model in this use? Who is insured, which valuation applies and who receives any payment?",
+      "control": "Match the equipment register to the policy, including accessories, ownership and changes of operator. Keep the quote, final schedule, invoice and handover record. Request written confirmation of any unclear exclusions.",
+      "contrast": "UK examples turn on the exact definition. An exclusion for aircraft supported a decline, while multimedia wording led to a request to assess another claim. A decision to reconsider does not establish a payment.",
+      "events": [
+        "uk-liability",
+        "uk-camera",
+        "uk-portable",
+        "uk-hire-car"
+      ],
+      "records": [
+        "coverdrone",
+        "starr-commercial",
+        "hiscox-car",
+        "aviva-travel",
+        "evolution-gadget",
+        "itoo-drone"
+      ],
+      "refs": [
+        "fos-3292939",
+        "fos-4986880",
+        "fo-loss",
+        "fo-damage",
+        "uk-starr-commercial",
+        "uk-starr-rec",
+        "itoo-overview",
+        "itoo-card",
+        "itoo-full",
+        "hollard-uas",
+        "itoo-farming"
+      ],
+      "checked": "2026-12-30"
     }
   ],
   "profiles": [
@@ -2387,7 +2772,9 @@
         "autonomy",
         "update",
         "power",
-        "service"
+        "service",
+        "shared-limit",
+        "listed"
       ]
     },
     {
@@ -2399,7 +2786,9 @@
         "people",
         "fall",
         "update",
-        "service"
+        "service",
+        "shared-limit",
+        "listed"
       ]
     },
     {
@@ -2416,7 +2805,9 @@
         "autonomy",
         "fall",
         "correction",
-        "drift"
+        "drift",
+        "shared-limit",
+        "listed"
       ]
     },
     {
@@ -2434,7 +2825,9 @@
         "autonomy",
         "service",
         "correction",
-        "flyaway"
+        "flyaway",
+        "shared-limit",
+        "listed"
       ]
     },
     {
@@ -2447,7 +2840,8 @@
         "fall",
         "transit",
         "interruption",
-        "power"
+        "power",
+        "shared-limit"
       ]
     },
     {
@@ -2480,7 +2874,8 @@
         "transit",
         "flyaway",
         "drift",
-        "interruption"
+        "interruption",
+        "listed"
       ]
     },
     {
@@ -2493,7 +2888,8 @@
         "autonomy",
         "interruption",
         "service",
-        "power"
+        "power",
+        "listed"
       ]
     },
     {

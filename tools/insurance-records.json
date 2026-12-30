@@ -136,7 +136,7 @@
       "limit": "£1m public liability",
       "excess": null,
       "scope": "The provider also illustrates £1.62 a month. Its calculation is dated 4 February 2025 for recreational use with no claims history.",
-      "gap": "Liability only at this example price. Drone damage, theft and loss require separate equipment cover. Recheck pricing before use.",
+      "gap": "The example prices liability only. Select the equipment section for the drone itself and confirm damage, loss and theft on the schedule. A 2021 claim turned on that choice. Verify current terms and price.",
       "source": "https://www.coverdrone.com/coverdrone-policies/recreational/",
       "checked": "2026-12-30"
     },
@@ -1740,8 +1740,110 @@
         "Loss"
       ],
       "scope": "iTOO describes damage, disappearance, liability and personal accident for commercial operators. Its product card also refers to another person’s aircraft in the operator’s care. Hollard is the underwriting insurer.",
-      "gap": "The overview gives ZAR 2m and 30 kg. The equipment section and product card give ZAR 4m and 86 kg. Confirm the applicable weight, equipment limit and travel conditions in writing. We leave the limit unresolved.",
+      "gap": "iTOO lists ZAR 2m at 30 kg and ZAR 4m at 86 kg. Hollard describes replacement value at 86 kg. A separate iTOO guide gives ZAR 5m at 177 kg and market value. Confirm the applicable schedule, weight and valuation. No single limit is established.",
       "source": "https://itoo.co.za/product/drones/"
+    },
+    {
+      "id": "uki-mower",
+      "category": "Lawn care",
+      "market": "United Kingdom",
+      "robot": "Robot mower · outbuilding theft",
+      "company": "U K Insurance Limited",
+      "type": "Ombudsman decision",
+      "risks": [
+        "Theft",
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": "GBP 3,000 shared · one original cause",
+      "excess": null,
+      "scope": "A business protection policy extended contents cover to an outbuilding. A robot mower, a second mower and a bicycle shared one limit because they were not itemised and were stolen together.",
+      "gap": "Historical claim. The decision gives no allocation to the robot. Confirm the storage address, individually listed units and limit for one cause.",
+      "source": "https://www.financial-ombudsman.org.uk/decision/DRN-4921079.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "aviva-travel",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Drone and controller · travel exclusion",
+      "company": "Aviva Insurance Limited",
+      "type": "Ombudsman decision",
+      "risks": [
+        "Loss",
+        "Theft"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "In this travel policy, the insurer declined the drone and controller under an express exclusion. It settled the camera and lens stolen in the same bag.",
+      "gap": "The two payments of GBP 650 were for photographic equipment. The dispute concerned the limits on those items. This decision describes one travel policy.",
+      "source": "https://www.financial-ombudsman.org.uk/decision/DRN-4882679.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "evolution-gadget",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Portable equipment · disputed drone theft",
+      "company": "Evolution Insurance Company Limited",
+      "type": "Ombudsman decision",
+      "risks": [
+        "Theft",
+        "Equipment"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The ombudsman found that the examples of portable items in one gadget policy left room for a drone. The provider was asked to reconsider the claim once evidence was supplied.",
+      "gap": "Reconsideration leaves the remaining terms open. No drone payment is documented. Confirm the model, permitted use, evidence of purchase and any aircraft exclusion.",
+      "source": "https://www.financial-ombudsman.org.uk/decision/DRN-4986880.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "hiscox-car",
+      "category": "Drone",
+      "market": "United Kingdom",
+      "robot": "Business equipment · aircraft exclusion",
+      "company": "Hiscox Insurance Company Limited",
+      "type": "Ombudsman decision",
+      "risks": [
+        "Theft",
+        "Transit"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "A business reported equipment missing from a hired car. The ombudsman identified a drone exclusion and found the information supplied insufficient to establish the company’s loss.",
+      "gap": "Specific policy and facts. Check the owner on the invoice, the named insured and cover for each machine, including in an unattended rental vehicle.",
+      "source": "https://www.financial-ombudsman.org.uk/decision/DRN-5015477.pdf",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "starr-commercial",
+      "category": "Drone",
+      "market": "Multiple markets",
+      "robot": "Commercial drones · distributor assessment",
+      "company": "Starr · Coverdrone",
+      "type": "Distributor review",
+      "risks": [
+        "Damage",
+        "Loss",
+        "Transit",
+        "Liability"
+      ],
+      "pricing": "Unknown",
+      "cost": null,
+      "limit": null,
+      "excess": null,
+      "scope": "The May 2025 distributor review describes separately selected sections for equipment loss and liability. Equipment may be in flight, on the ground or in transit. Coverdrone handles claims under delegated authority.",
+      "gap": "Historical document. The heading and target market specify commercial operators, but the introduction mentions recreational use. Verify the policy, issuer and current territorial terms before relying on it.",
+      "checked": "2026-12-30",
+      "source": "https://www.coverdrone.com/wp-content/uploads/2025/06/Coverdrone-Fair-Value-Assessment-Commercial-May-2025.pdf"
     }
   ],
   "rates": [

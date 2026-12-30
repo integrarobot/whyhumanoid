@@ -480,8 +480,8 @@ export function buildMarket({date,esc:E,link,label,records,exportsData,sources:p
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-30-v4.zip" download>Download all data · ZIP ↓</a><small>30 Dec 2026 edition · 105 KB · 12 CSV files, the model in JSON and a reading guide</small></div>
-   <p>The ZIP uses this edition’s original assumptions. It works without JavaScript. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
+   <div class="mr-links"><a class="primary" id="mk-archive" href="./robot-insurance-data-2026-12-30-v4-r2.zip" download>Download all data · ZIP ↓</a><small>30 Dec 2026 · Edition 2 · 110 KB · 12 CSV files, the model in JSON and a reading guide</small></div>
+   <p>The ZIP includes <a href="#uk-claims">five UK claims decisions</a> and the original model assumptions. It works without JavaScript. <span class="js">To keep your changes, download the scenario CSV or the full model before you reload the page.</span></p>
    <h4 class="mr-sub">Individual downloads</h4>
    <p>Use the motor and robot CSVs to check observations by market, period and unit. Match each source ID to its link in the JSON. For annual drone premiums, subsidies and charges per hire, see the drone price file.</p>
    <p>The scenario CSV covers five segments at six year-ends. It includes the three published scenarios and your current case. The combinations CSV tests 81 sets of assumptions per year from 2030 to 2035. The JSON adds input data, definitions, cohort calculations, the humanoid price table and both local examples.</p>

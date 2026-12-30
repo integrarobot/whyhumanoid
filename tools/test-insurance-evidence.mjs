@@ -26,6 +26,50 @@ test('the 30 Dec 2026 data edition preserves the 13 public downloads and guide',
   if(match[1]===file)assert(page.includes('30 Dec 2026 edition · 105 KB · 12 CSV files, the model in JSON and a reading guide'));
 });
 
+test('five UK complaints separate a shared settlement from unrelated payments and directions to review',()=>{
+  const decisions=study.events.filter(e=>e.refs.some(key=>/^fos-[0-9]{7}$/.test(key)));
+  assert.equal(decisions.length,5);
+  for(const item of decisions){
+    const ref=item.refs.find(id=>id.startsWith('fos-')).slice(4);
+    assert.equal(study.sources['fos-'+ref].url,'https://www.financial-ombudsman.org.uk/decision/DRN-'+ref+'.pdf');
+    assert(item.refs.includes('date-'+ref));
+    assert(study.sources['date-'+ref].url.endsWith('Keyword=DRN-'+ref));
+    assert.equal(item.occurred,null);
+    assert.equal(item.ruling,undefined);
+    assert(study.sources['date-'+ref].name.includes(item.reported));
+    assert(page.includes('href="#case-'+item.id+'"'));
+  }
+  const paid=decisions.filter(x=>x.settlement);
+  assert.equal(paid.length,1);
+  assert.equal(paid[0].kind,'Settlement');
+  assert.equal(paid[0].id,'uk-mower');
+  assert.equal(paid[0].settlement.amount,3000);
+  assert.equal(paid[0].settlement.currency,'GBP');
+  assert.match(paid[0].settlement.scope,/three items/);
+  assert.match(paid[0].settlement.note,/share .* unknown/);
+  assert.match(decisions.find(e=>e.id==='uk-camera').evidence,/excludes the drone/);
+  assert.match(decisions.find(e=>e.id==='uk-portable').evidence,/no award for the drone/);
+  assert.equal(decisions.find(e=>e.id==='uk-liability').record,null);
+  for(const id of ['shared-limit','listed'])assert(study.profiles.find(p=>p.id==='hire').risks.includes(id));
+});
+test('a disputed valuation stays open and the historical Starr review is not a price',()=>{
+  const row=book.records.find(r=>r.id==='itoo-drone');
+  assert.equal(row.limit,null);
+  assert.equal(row.cost,null);
+  assert(row.gap.includes('replacement value') && row.gap.includes('market value'));
+  for(const text of ['30 kg','86 kg','177 kg'])assert(row.gap.includes(text));
+  assert.equal(book.records.find(r=>r.id==='starr-commercial').cost,null);
+  assert(page.includes('id="uk-claims"'));
+  for(const ref of ['hollard-uas','itoo-full','uk-starr-commercial','uk-starr-rec'])assert(page.includes(study.sources[ref].url));
+});
+test('the second evidence edition has a distinct permanent URL and a reproducible fingerprint',()=>{
+  const name='robot-insurance-data-2026-12-30-v4-r2.zip';
+  const data=readFileSync(new URL('../insurance/'+name,import.meta.url));
+  assert.equal(createHash('sha256').update(data).digest('hex'),'b4322b18a381117732b28cfa6d7dc8b4c7c31822744022d7124f98295e3420e0');
+  assert.equal(data.readUInt16LE(data.length-12),14);
+  if(page.includes('href="./'+name+'"'))assert(page.includes('30 Dec 2026 · Edition 2 · 110 KB'));
+});
+
 test('each public CSV is built from the same directory, with distinct units of observation',()=>{
   const counts={
     'coverage.csv':book.records.length,
