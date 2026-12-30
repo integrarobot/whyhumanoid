@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "version": 2,
+  "version": 3,
   "baseYear": 2025,
   "units": "Annualised USD at 2025 prices per year-end machine with identifiable paid coverage. Scenario estimate. Written premium totals remain unobserved.",
   "cases": [
@@ -349,6 +349,34 @@
     "korea": {
       "source": "krdecree",
       "effectiveText": "2026-12-01",
+      "reported": {
+        "source": "krreported",
+        "published": "2026-10-02",
+        "insuredMonth": "2026-09",
+        "insuredUnits": 357,
+        "fromYear": 2024,
+        "reports": 16,
+        "locations": {
+          "crosswalk": 10,
+          "sidewalk": 4,
+          "sideStreetOrParking": 2
+        },
+        "outcomes": {
+          "property": 15,
+          "injury": 1
+        },
+        "scope": "Money Today cited KIRIA for reported incidents and malfunctions. The insurance count is a separate snapshot. No matching insured exposure or claims payments were published."
+      },
+      "route": {
+        "source": "krflow",
+        "published": "2026-10-08",
+        "issued": "2026-10-07",
+        "product": "NEUBI FLOW",
+        "model": "NB015R3-F",
+        "certificate": "KIRIA-01-26-006-01",
+        "condition": "Remote approval before autonomous travel over a crosswalk without traffic lights.",
+        "scope": "Product and control-system certification. It identifies neither the insured fleet nor any robot involved in the incident series."
+      },
       "scope": "Liability insurance or mutual cover before operating a safety-certified outdoor mobile robot."
     },
     "ningbo": {
@@ -1137,6 +1165,18 @@
       "label": "Ningbo · 2025 municipal measures",
       "scope": "Section VII and closing provisions. Conditional support for humanoid application insurance. No award or payment implied.",
       "url": "https://qf.ningbo.gov.cn/qfpt/zxfw/zc/art/2025/art_1548319206.html"
+    },
+    {
+      "id": "krreported",
+      "label": "Money Today · Korea, 2 October 2026",
+      "scope": "A September snapshot of insured outdoor mobile robots and a separate cumulative count of incidents and malfunctions since 2024. Secondary reporting.",
+      "url": "https://www.mt.co.kr/economy/2026/10/02/2026100116290748945"
+    },
+    {
+      "id": "krflow",
+      "label": "KIRIA · NEUBI FLOW certificate",
+      "scope": "Korea Institute for Robot Industry Advancement. Published 8 October 2026. Operating condition 11 applies to model NB015R3-F at crossings without traffic lights.",
+      "url": "https://www.kiria.org/portal/info/portalInfoNotiDetail.do?notiCode=NOTI_000000000001111"
     }
   ]
 }

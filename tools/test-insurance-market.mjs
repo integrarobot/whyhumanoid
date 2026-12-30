@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {checkMarket} from './insurance-market.mjs';
+import {checkMarket,explainMix} from './insurance-market.mjs';
 
 const read = file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const d=JSON.parse(read('tools/insurance-market.json'));
 const asOf=JSON.parse(read('tools/insurance-records.json')).date;
-const {inputs,series,volume,line,estimate,motor,driver,stress,economics,example,channel,
+const {mixCases,mixCsv,inputs,series,volume,line,estimate,motor,driver,stress,economics,example,channel,
   pure,sensitivity,csv,motorCsv,exportsFor,growth}=globalThis.whyhumanoidMarket;
 const close=(v,n,eps=1e-6)=>assert(Math.abs(v-n)<eps,`${v} differs from ${n}`);
 const working=inputs(d,1);
@@ -27,6 +27,103 @@ test('both sides of the comparison have dated, attributable units',()=>{
   assert.deepEqual(d.motor.spain.map(x=>x.combined),[92.61,97.29,100.61,100.25,97.03]);
   assert.equal(d.motor.spain.at(-1).earnedEurM,13794);
   assert.equal(d.motor.esMix2024.find(x=>x.cover==='Third-party injury').payouts,33.45);
+});
+
+test('eligibility is applied once at either the account or conversion stage',()=>{
+  const eligible=economics({...channel,reachable:80});
+  assert.deepEqual(eligible,economics({...channel,conversion:10}));
+  assert.equal(eligible.bound,400);
+  assert.equal(eligible.contribution,-32800);
+  assert(read('insurance/index.html').includes('400 paying units and a $32.8k shortfall'));
+});
+
+test('outdoor robots separate the insured snapshot, cumulative reports and later certification',()=>{
+  const {reported:r,route:t}=d.observations.korea;
+  const csv=globalThis.whyhumanoidMarket.evidenceCsv(d);
+  assert.equal(r.insuredUnits,357);
+  assert.equal(r.reports,16);
+  assert.equal(r.locations.crosswalk,10);
+  assert.equal(r.outcomes.injury,1);
+  assert.equal(t.model,'NB015R3-F');
+  assert.equal(csv.split('\r\n').filter(x=>x.startsWith('"krreported",')).length,7);
+  assert(csv.includes(t.model)&&csv.includes(t.certificate)&&csv.includes(r.insuredMonth));
+  const html=read('insurance/index.html');
+  assert(html.includes('357 insured robots')&&html.includes('16 incidents or malfunctions since 2024'));
+  const copy=structuredClone(d);
+  copy.observations.korea.reported.insuredUnits=500;
+  assert.equal(mixCsv(copy),mixCsv(d));
+});
+
+test('fleet size, life, take-up and price can vary independently without changing a published preset',()=>{
+  const plans=d.cases.map((_,i)=>inputs(d,i)),before=structuredClone(plans);
+  for(const year of [2030,2035]){
+    const split=explainMix(d,year);
+    for(let i=0;i<plans.length;i++){
+      const expected=estimate(plans[i],year);
+      assert.deepEqual(mixCases(plans,year,i,i,i,i),expected);
+      close(split.grid[i][i],expected.premium);
+    }
+    const test=mixCases(plans,year,1,2,0,1);
+    test.rows.forEach((g,i)=>{
+      const comparator=estimate(plans[0],year).rows[i];
+      close(g.take,comparator.take);
+      close(g.price,plans[1][i].price);
+      assert.equal(g.cohorts.length,plans[2][i].life||1);
+      if(!plans[2][i].life)close(g.active,estimate(plans[1],year).rows[i].active);
+    });
+  }
+  assert.deepEqual(plans,before);
+});
+
+test('each driver receives its average marginal change over every order',()=>{
+  const plans=d.cases.map((_,i)=>inputs(d,i));
+  for(let year=2030;year<=2035;year++){
+    const {amounts,delta,shares}=explainMix(d,year);
+    close(delta,estimate(plans[2],year).premium-estimate(plans[0],year).premium);
+    close(amounts.reduce((x,a)=>x+a,0),delta,1e-4);
+    close(shares.reduce((x,a)=>x+a,0),100);
+    // Independent subset weights for 0, 1, 2 and 3 other inputs changed.
+    for(let k=0;k<4;k++){
+      let total=0;
+      for(let bits=0;bits<16;bits++){
+        if((bits>>k)&1)continue;
+        const ix=amounts.map((_,i)=>((bits>>i)&1)*2);
+        const count=ix.filter(Boolean).length;
+        const start=mixCases(plans,year,...ix).premium;
+        ix[k]=2;
+        total+=(mixCases(plans,year,...ix).premium-start)/[4,12,12,4][count];
+      }
+      close(total,amounts[k],1e-4);
+    }
+  }
+  const end=explainMix(d,2035);
+  close(end.grid[2][0]/1e6,530.03,0.005);
+  close(end.grid[0][1]/1e6,624.47,0.005);
+  close(end.shares[2]+end.shares[3],62.91,0.005);
+});
+
+test('combinations CSV contains every segment and reconciles every year without rounding inputs',()=>{
+  const raw=mixCsv(d);
+  assert(!/NaN|undefined|Infinity|@|<|=/.test(raw));
+  const [header,...lines]=raw.trim().split('\r\n');
+  assert.equal(header.split(',').length,11);
+  assert.equal(lines.length,486);
+  const keys=new Set();
+  for(const row of lines){
+    const values=row.split(',');
+    const [y,...tags]=values.slice(0,5);
+    assert(+y>=2030&&+y<=2035&&tags.every(t=>d.cases.includes(t)));
+    keys.add(values.slice(0,5).join(','));
+    const amounts=values.slice(5).map(Number);
+    assert.equal(amounts.length,6);
+    assert(amounts.every(n=>n>0));
+    close(amounts.slice(0,5).reduce((x,a)=>x+a,0),amounts.at(-1),0.000004);
+    if(tags.every(t=>t===tags[0]))close(amounts.at(-1),estimate(inputs(d,d.cases.indexOf(tags[0])),+y).premium,0.000001);
+  }
+  assert.equal(keys.size,486);
+  const html=read('insurance/index.html');
+  for(const id of ['market-mix','mk-mix-csv'])assert(html.includes('id="'+id+'"'));
+  for(const fact of ['$530m','$624m','62.9%','77.9%','24 possible orders'])assert(html.includes(fact));
 });
 
 test('published two-factor experiment holds the working fleet constant',()=>{
@@ -53,7 +150,7 @@ test('robot evidence keeps its own denominator and remains separate from the sce
   const {evidenceCsv}=globalThis.whyhumanoidMarket;
   const u=d.observations.usProgramme;
   const raw=evidenceCsv(d);
-  assert.equal(raw.trim().split('\r\n').length,22);
+  assert.equal(raw.trim().split('\r\n').length,30);
   assert.match(raw,/AMR = 100/);
   assert.match(raw,/Article 24-3/);
   assert.match(raw,/2000000/);
@@ -67,6 +164,11 @@ test('robot evidence keeps its own denominator and remains separate from the sce
     x=>x.observations.usProgramme.priceIndex[5].upper=300,
     x=>x.observations.ningbo.subsidyCeilingPct=120,
     x=>x.observations.korea.source='missing',
+    x=>x.observations.korea.route.source='missing',
+    x=>x.observations.korea.reported.insuredUnits=0,
+    x=>x.observations.korea.reported.locations.crosswalk=11,
+    x=>x.observations.korea.reported.outcomes.injury=2,
+    x=>x.observations.korea.route.issued='2026-09-11',
     x=>x.observations.usProgramme.priceIndex[2].value=60
   ]){
     const altered=structuredClone(d);

@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import '../insurance/market.js';
 
-const {sensitivity,twoFactor,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
+const {mixCases,sensitivity,twoFactor,growth,number:n,compact,usd,pct,diff,pure,motor,inputs,estimate,years,series,driver,
   example,stress,channel,economics,assumptions,lossFields,salesFields,covers}=globalThis.whyhumanoidMarket;
 const data=JSON.parse(readFileSync(new URL('./insurance-market.json',import.meta.url),'utf8'));
 
@@ -42,7 +42,19 @@ export function checkMarket(d,asOf){
     for(const a of series(groups))assert(a.premium>0 && a.paid>0 && Number.isFinite(a.premium));
   });
   const {usProgramme:u,korea:k,ningbo:n}=d.observations;
-  assert.equal(d.version,2);
+  assert.equal(d.version,3);
+  const {reported:p,route:t}=k;
+  assert([p.source,t.source].every(id=>refs.has(id))&&p.source!==t.source);
+  assert(/^\d{4}-\d{2}$/.test(p.insuredMonth)&&p.insuredMonth<p.published&&p.published<=asOf);
+  assert(p.fromYear<Number(p.published.slice(0,4)));
+  assert(Number.isInteger(p.insuredUnits)&&p.insuredUnits>0&&Number.isInteger(p.reports)&&p.reports>0);
+  for(const counts of [p.locations,p.outcomes]){
+    assert(Object.values(counts).every(v=>Number.isInteger(v)&&v>=0));
+    assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),p.reports);
+  }
+  assert(t.product&&t.model&&t.condition&&t.certificate&&t.issued<=t.published&&t.published<=asOf);
+  assert(t.issued>p.published,'Recheck the separation of the two sources');
+  assert.equal(p.insuredMonth,'2026-09','Refresh the month in the editorial comparison');
   assert(u.sources.length===2 && [...u.sources,k.source,n.source].every(id=>refs.has(id)));
   assert(Number.isInteger(u.companies)&&u.companies>0&&u.fromYear<=u.comparison[0]&&u.toYear===u.comparison[1]);
   assert([u.limitsUsdM,u.premiumPerRevenueIndex,u.medianPolicyRateIndex].every(v=>v.length===2&&v.every(x=>Number.isFinite(x)&&x>0)));
@@ -65,6 +77,39 @@ export function checkMarket(d,asOf){
     assert(Math.abs(c.reduce((a,v)=>a+v.premium,0)/r.liability.carYears-r.expenditure)<0.01);
   }
   for(const r of usPaid)for(const k of Object.keys(covers))assert(pure(r[k])>0);
+}
+
+// Average each marginal contribution across every possible order. Each path
+// telescopes from the slow to the expansion scenario without a residual.
+export function explainMix(d,year) {
+  const plans=d.cases.map((_,i)=>inputs(d,i));
+  const result=(...ids)=>mixCases(plans,year,...ids).premium;
+  const from=result(0,0,0,0),to=result(2,2,2,2);
+  const delta=to-from, contributions=[0,0,0,0];
+  let paths=0;
+  function walk(ids,last,moves){
+    if(!moves.length){
+      assert.equal(last,to);
+      paths++;
+      return;
+    }
+    for(const i of moves){
+      const next=[...ids];
+      next[i]=2;
+      const after=result(...next);
+      const left=moves.filter(k=>k!==i);
+      // A prefix with n unassigned drivers occurs in n! complete orders.
+      contributions[i]+=(after-last)*[1,1,2,6][left.length];
+      walk(next,after,left);
+    }
+  }
+  walk([0,0,0,0],from,[0,1,2,3]);
+  assert.equal(paths,24);
+  const amounts=contributions.map(v=>v/paths);
+  assert(delta>0&&amounts.every(v=>Number.isFinite(v)&&v>=0));
+  assert(Math.abs(amounts.reduce((x,v)=>x+v,0)-delta)<1e-4);
+  const grid=plans.map((_,i)=>plans.map((__,j)=>result(i,i,j,j)));
+  return {year,grid,delta,amounts,shares:amounts.map(v=>v*100/delta)};
 }
 
 export function buildMarket({date,esc:E,link,label,records}){
@@ -125,7 +170,7 @@ export function buildMarket({date,esc:E,link,label,records}){
     ${kpi('2035 · without humanoids',usd(impact.withoutHumanoids),'Same assumptions for the other four groups')}
   </div>
   <p class="mr-note">The slow and expansion cases reach ${usd(scenarios[0].at(-1).premium)} and ${usd(scenarios[2].at(-1).premium)} in 2035. They combine different adoption, price and equipment lives. They carry no probability weights and set no statistical bounds.</p>
-  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
+  <nav class="mr-contents" aria-label="Market analysis"><a href="#market-model">01 Model</a><a href="#market-sensitivity">Sensitivity</a><a href="#market-mix">Fleet &amp; take-up</a><a href="#market-evidence">02 Evidence</a><a href="#market-field">Robot policies</a><a href="#motor">03 Motor</a><a href="#motor-loss">04 Claims</a><a href="#motor-margin">05 Margins</a><a href="#market-economics">06 Fleet economics</a><a href="#market-data">07 Data &amp; sources</a></nav>`;
   const sourceTable=table('Year-end stock or annual sales · 2025 inputs',['Segment','Starting point','Measure','Source'],
     d.segments.map(g=>[E(g.label),n(g.base),g.metric==='stock'?'Active / installed':g.metric==='sales'?'Reported sales ≈':'Estimated shipments ≈',link(d.sources.find(r=>r.id===g.source).url,({industrial:'IFR',humanoid:'Omdia',consumer:'IFR',logistics:'IFR',surgery:'Intuitive'})[g.id])]));
   const assumptionsTables=d.segments.map((g,i)=>details(E(g.long)+' · assumptions by case',`<p>${E(g.cover)}</p><p>${E(g.reason)}</p>
@@ -164,6 +209,29 @@ export function buildMarket({date,esc:E,link,label,records}){
     <p>At ${usd(h.price)} a year, each percentage point of humanoid take-up changes the total by ${usd(h.counted*h.price/100)}. The next fact to seek is the number of machines paying a distinct renewal premium out of all those still in service.</p>
    </div><div class="mr-panel"><h4>Two assumptions at a time</h4>
     ${matrix}<small>Rows show the share of counted humanoids with paid cover. Columns give the price per covered humanoid per year. The centre is the published working case. Other segments stay fixed. Your edits above do not change this table.</small></div></div>`;
+  const earlyMix=explainMix(d,2030),lateMix=explainMix(d,2035);
+  const combinedShare=x=>pct(x.shares[2]+x.shares[3]);
+  const mixTable=x=>table(x.year+' · annualised premiums, USD millions',['Fleet',...d.cases],
+    x.grid.map((row,i)=>[d.cases[i],...row.map((v,j)=>i===1&&j===1?'<strong>'+n(v/1e6)+'</strong>':n(v/1e6))]),'mr-short mr-matrix');
+  const largeFleet=lateMix.grid[2][0],smallFleet=lateMix.grid[0][1];
+  assert(smallFleet>largeFleet,'Revisit the order of the two fleet examples');
+  const mixed=`<div class="mr-halves mr-notes mr-focus" id="market-mix">
+   <div><h4>Can a smaller fleet generate more premium?</h4>
+    <p>In 2035 the largest fleet generates <b>${usd(largeFleet)}</b> across all five segments if take-up and prices stay at their lowest settings. The smallest fleet generates <b>${usd(smallFleet)}</b> with take-up and prices at the middle settings.</p>
+    <p>If a policy covers an extra robot at no extra charge, the insured fleet grows while the premium stays flat. Ask at renewal how many machines carried a separate charge and what each cost.</p>
+    <figure class="mr-mix-gap"><figcaption>What separates Slow and Expansion? <small>Share of the ${usd(lateMix.delta)} difference in 2035</small></figcaption>
+     ${['Installed base and sales growth','Years in service','Share paying separately','Annual price per paying robot'].map((name,i)=>`<div class="mr-result"><div class="mr-line"><b>${name}</b><span>${pct(lateMix.shares[i])}</span></div>${lineBar(lateMix.shares[i])}</div>`).join('')}
+     <small>Paid share and price together explain ${combinedShare(lateMix)} of the gap in 2035 and ${combinedShare(earlyMix)} in 2030. The shares depend on the assumptions we chose.</small></figure>
+   </div>
+   <div class="mr-panel"><h4>Fleet size, take-up and price</h4>
+    <p>Read down for fleet growth and service life. Read across for paid share and price. All five segments change together.</p>
+    ${mixTable(lateMix)}
+    <small>The diagonal reproduces the three published cases. Figures use fixed assumptions in 2025 dollars. Moving the controls above leaves this comparison unchanged.</small>
+    ${details('See 2030 and check the calculation',`${mixTable(earlyMix)}
+     <p>We start with Slow. We change one of four assumptions at a time until we reach Expansion. Each step adds the change in total premium. We average each contribution over all 24 possible orders, then divide by the gap between the two totals.</p>
+     <p>Fleet growth includes shipment paths and net growth of installed machines. Service life applies only to segments based on sales or shipments. We hold overlap adjustments fixed. The percentages split a scenario difference. They carry no probability weights.</p>`)}
+    <div class="mr-refs"><a href="#market-data">Download all 81 combinations per year ↓</a></div>
+   </div></div>`;
   const model=`${chapter('market-model','01','Market model','From machines in use to premiums')}
     <p class="mr-deck">Count active machines once. Estimate the share with a separately priced policy or add-on. Multiply by the annual amount paid per covered unit.</p>
     <p>For a fleet with one policy, allocate its premium across the covered machines only once. A robot covered under general liability with no identifiable extra premium contributes zero here. A renter’s booking fee, a warranty and the insured limit also contribute zero.</p>
@@ -212,7 +280,7 @@ export function buildMarket({date,esc:E,link,label,records}){
     <p><b>Boundary.</b> One incremental package per machine. We exclude general plant, home, motor, product liability, standalone cyber and malpractice policies, broker revenue and reinsurance. No worldwide figure is assigned to standalone drones, agricultural fleets, hospitality, inspection, many medical systems or other unmodelled groups. The result is neither a lower bound nor a measure of every policy exposed to robots.</p>
     <p><b>Why the scenarios differ.</b> Slow assumes short lives, self-insurance and broader policies. Working assumes separate cover is more common on commercial fleets than in homes. Expansion combines wider uptake with longer use and more expensive packages. These inputs can move in opposite directions. A cheap, widely distributed product could generate fewer dollars than the expansion case.</p>`)}
     ${assumptionsTables}
-    ${sensitivityView}${joint}
+    ${sensitivityView}${joint}${mixed}
     <div class="mr-call">
     <h4>What would it take to reach 1% of motor?</h4>
     <p>One per cent of the 2025 motor benchmark is ${usd(T/100)} a year. At $650 per machine it takes ${compact(T/100/650)} paying machines. Even at 100% uptake across the working 2035 counted stock, keeping its segment prices, the model yields ${usd(impact.fullTake)}. Reaching the threshold would require more deployments, higher premiums or additional lines of cover.</p>
@@ -257,6 +325,7 @@ export function buildMarket({date,esc:E,link,label,records}){
    const tail=(row.upper??row.value)-row.value;
    return `<div class="mr-index-row"><span>${E(row.label)}</span><b>${row.value}${row.upper?' to '+row.upper:''}</b>${lineBar(100*row.value/ceiling,100*tail/ceiling)}</div>`;
   }).join('');
+  const {reported:kr,route:cr}=obs.korea;
   const fieldEvidence=`<div id="market-field" class="mr-focus mr-field">
     <div class="eyebrow">Evidence from robotics</div><h3>Insurance limits rose as rates fell</h3>
     <div class="mr-halves"><div>
@@ -272,7 +341,11 @@ export function buildMarket({date,esc:E,link,label,records}){
     <div class="mr-halves mr-notes"><div>
      <h4>When the operator must buy cover</h4>
      <p>South Korea requires operators of safety-certified outdoor mobile robots to obtain liability insurance or mutual cover before operating them. The requirement concerns that defined group. It cannot establish how many warehouse robots or humanoids elsewhere buy a policy.</p>
-     <p>${record('korea-outdoor-liability','Historical group rate')} Check the current terms and whether there is separate cover for damage to the machine.</p>${refs(obs.korea.source)}
+     <p>Money Today reported <b>${kr.insuredUnits} insured robots</b> in September 2026. A separate count from the Korea Institute for Robot Industry Advancement covered ${kr.reports} incidents or malfunctions since ${kr.fromYear}. Dividing one by the other would mix a snapshot with several years of events. We lack insured robot-years and payments for the same fleet.</p>
+     ${details('What to record at a pedestrian crossing',`<p>Of the ${kr.reports} reports, ${kr.locations.crosswalk} involved pedestrian crossings, ${kr.locations.sidewalk} involved sidewalks and ${kr.locations.sideStreetOrParking} involved side streets or parking areas. The same set included ${kr.outcomes.property} reports of property damage and ${kr.outcomes.injury} of injury. We cannot infer the risk per crossing without counting successful trips too.</p>
+       <p>In a later certificate, KIRIA specifies remote approval before autonomous travel over an unsignalled crossing for ${E(cr.product)} (${E(cr.model)}). The certificate is a separate example of a control. It does not link that model to any of the reported events.</p>
+       <p>For a comparable fleet, log crossings by type, approvals, interventions and losses. Match claim dates and payments to the same insured machines and period.</p>`)}
+     <p>${record('korea-outdoor-liability','Historical group rate')} Confirm today’s premium and physical damage cover before estimating revenue.</p>${refs(obs.korea.source,kr.source,cr.source)}
     </div><div><h4>When someone else pays part of the premium</h4>
      <p>In China, Ningbo’s measures for 2025–27 explore insurance for humanoid deployments. They set a premium-rate ceiling of ${nb.maxRatePct}% for support and envisage subsidies of up to ${nb.subsidyCeilingPct}% of premium, capped at CNY ${n(nb.subsidyCapCny/1e6)} million.</p>
      <p>These are ceilings. For a hypothetical CNY 10,000 premium qualifying for the full percentage, a buyer would pay CNY ${n(10000*(1-nb.subsidyCeilingPct/100))} after support. The insurer would still receive CNY 10,000. We have no evidence here of a grant to an individual buyer.</p><p>${record('cpic-humanoid','Local product announcement')}</p>${refs(nb.source)}
@@ -358,6 +431,7 @@ export function buildMarket({date,esc:E,link,label,records}){
       ${table('PICC P&C · motor segment',['Year','Revenue CNY bn','Loss','Expenses','Combined'],a.picc.map(v=>[v.year,n(v.revenueCnyM/1000,3),pct(v.loss),pct(v.expenses),pct(v.combined)]))}
       ${refs('picc25')}</div></div>${more}`;
   const z=stress(example),sales=economics(channel);
+  const eligible=economics({...channel,reachable:80});
   const economicsPanel=`${chapter('market-economics','06','Fleet economics','Would a robot programme make money?')}
     <p class="mr-deck">Start with a fleet where every machine has an operating log, a named operator and a repair history. Test the carrier’s risk separately from the distributor’s costs.</p>
     <p>Both examples are hypothetical. They use independent inputs and the same starting premium for illustration. The carrier’s expenses include distribution. Actual underwriting, regulated distribution and remuneration depend on the market and agreements. No product or price is offered here.</p>
@@ -379,7 +453,7 @@ export function buildMarket({date,esc:E,link,label,records}){
       </div>
       <div class="mr-panel">
        <div class="mr-line"><h4>Distribution partner</h4><button id="mk-sales-reset" class="js reset">Reset channel</button></div>
-       <p>How many reachable fleets actually buy? Compare fee income with the cost of acquiring and serving each machine.</p>
+       <p>How many reachable fleets buy through this channel? Define the pool first. Include any eligibility losses once in the account count or conversion rate.</p>
        <div class="mr-fields js">${fields('sales',salesFields,channel)}</div>
        <p role="status" id="mk-sales-status" class="mr-status"></p>
        <div class="mr-pair" aria-live="polite">
@@ -389,7 +463,7 @@ export function buildMarket({date,esc:E,link,label,records}){
          ${kpi('After stated costs',cell('sales-net',usd(sales.contribution)),'Illustrative annual contribution')}
        </div>
        <p id="mk-break">At ${usd(sales.unit)} per unit after variable costs, ${n(sales.minBound)} paying units cover the fixed cost.</p>
-       ${details('Check the channel math',`<p>In the example, 200 accounts × 20 robots × 25% conversion gives 1,000 covered units. The insurer receives $650,000 in premium. A hypothetical 12% fee generates $78,000 for the distributor.</p><p>Subtract $35 per covered unit and $50,000 of fixed annual costs. The shortfall is $7,000. The minimum scale depends on the fee and costs per renewal. These are illustrative inputs, independent of any actual agreement.</p>`)}
+       ${details('Check the channel math',`<p>In the example, 200 accounts × 20 robots × 25% conversion gives 1,000 covered units. The insurer receives $650,000 in premium. A hypothetical 12% fee generates $78,000 for the distributor.</p><p>Subtract $35 per covered unit and $50,000 of fixed annual costs. The shortfall is $7,000. The minimum scale depends on the fee and costs per renewal.</p><p>If only 80 of those 200 accounts need separate cover, and 25% of those 80 choose the distributor, enter 80 reachable accounts with 25% conversion. That yields ${n(eligible.bound)} paying units and a ${usd(-eligible.contribution)} shortfall. Entering all 200 with a 10% overall conversion rate gives the same answer. Applying both adjustments would count the loss twice.</p><p> These are illustrative inputs, independent of any actual agreement.</p>`)}
       </div>
     </div>
     <div class="mr-call">
@@ -399,8 +473,8 @@ export function buildMarket({date,esc:E,link,label,records}){
     <div class="mr-links"><a href="#incidents">See documented incidents →</a><a href="#benchmark">Compare retained costs →</a><a href="#risk">Review controls →</a></div>
     </div>${more}`;
   const sources=`${chapter('market-data','07','Data and methods','Inspect the numbers')}
-   <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The robot evidence CSV separates programme data from local rules on liability and subsidies. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The JSON adds the input data, definitions, source links, cohort calculations the two-factor table and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
-   <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-evidence-csv">Robot evidence · CSV</button><button id="mk-download-csv">Scenario data · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
+   <p>The motor CSV includes dated observations with geography, units and source IDs from the JSON. The robot evidence CSV separates programme data, incident counts, operating conditions and local rules on liability and subsidies. The scenario CSV contains all five segments at six year-ends for the three published scenarios and your current case. The combinations CSV crosses three settings for each of four assumptions. It gives 81 combinations per year from 2030 to 2035, with a total and five segment amounts for each. The JSON adds the input data, definitions, source links, cohort calculations, the humanoid price table and both local examples. The files are generated on this device. Inputs reset when you reload.</p>
+   <div class="mr-links js"><button id="mk-motor-csv">Motor insurance data · CSV</button><button id="mk-evidence-csv">Robot evidence · CSV</button><button id="mk-download-csv">Scenario data · CSV</button><button id="mk-mix-csv">All combinations · CSV</button><button id="mk-download-json">Download full model · JSON</button></div>
    <p id="mk-export-note" class="mr-status" role="status"></p>
    <p>We distinguish reported results, forecasts by other researchers and our own assumptions. Source dates differ by series. Research reviewed ${label(d.date)}. Unverified private terms and individual operator replies are excluded.</p>
    <div class="mr-sources">${d.sources.map(s=>`<div>${link(s.url,s.label)}<small>${E(s.scope)}</small></div>`).join('')}</div>
